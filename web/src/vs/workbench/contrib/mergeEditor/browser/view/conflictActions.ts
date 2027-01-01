@@ -15,9 +15,9 @@ import { ICodeEditor, IViewZoneChangeAccessor } from '@vswork/editor/browser/edi
 import { EditorOption } from '@vswork/editor/common/config/editorOptions.js';
 import { EDITOR_FONT_DEFAULTS } from '@vswork/editor/common/config/fontInfo.js';
 
-import { ModifiedBaseRange, ModifiedBaseRangeState, ModifiedBaseRangeStateKind } from '../model/modifiedBaseRange.js';
-import { FixedZoneWidget } from './fixedZoneWidget.js';
-import { MergeEditorViewModel } from './viewModel.js';
+import { ModifiedBaseRange, ModifiedBaseRangeState, ModifiedBaseRangeStateKind } from '@/vs/workbench/contrib/mergeEditor/browser/model/modifiedBaseRange.js';
+import { FixedZoneWidget } from '@/vs/workbench/contrib/mergeEditor/browser/view/fixedZoneWidget.js';
+import { MergeEditorViewModel } from '@/vs/workbench/contrib/mergeEditor/browser/view/viewModel.js';
 
 export class ConflictActionsFactory extends Disposable {
     private readonly _styleClassName: string;

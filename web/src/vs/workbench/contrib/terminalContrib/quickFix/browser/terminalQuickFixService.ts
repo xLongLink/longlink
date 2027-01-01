@@ -9,9 +9,9 @@ import { IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
 import { localize } from '@vswork/core/nls.js';
 import { ITerminalCommandSelector } from '@vswork/platform/terminal/common/terminal.js';
 
-import { isProposedApiEnabled } from '../../../../services/extensions/common/extensions.js';
-import { ExtensionsRegistry } from '../../../../services/extensions/common/extensionsRegistry.js';
-import { ITerminalQuickFixProvider, ITerminalQuickFixProviderSelector, ITerminalQuickFixService } from './quickFix.js';
+import { isProposedApiEnabled } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { ExtensionsRegistry } from '@/vs/workbench/services/extensions/common/extensionsRegistry.js';
+import { ITerminalQuickFixProvider, ITerminalQuickFixProviderSelector, ITerminalQuickFixService } from '@/vs/workbench/contrib/terminalContrib/quickFix/browser/quickFix.js';
 
 export class TerminalQuickFixService implements ITerminalQuickFixService {
     declare _serviceBrand: undefined;

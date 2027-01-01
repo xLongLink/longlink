@@ -10,7 +10,7 @@ import { IExtensionManifest } from '@vswork/platform/extensions/common/extension
 import { SyncDescriptor } from '@vswork/platform/instantiation/common/descriptors.js';
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 
-import { IWorkbenchContribution } from '../../../common/contributions.js';
+import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
 import {
     Extensions,
     IExtensionFeaturesRegistry,
@@ -18,9 +18,9 @@ import {
     IRenderedData,
     IRowData,
     ITableData
-} from '../../../services/extensionManagement/common/extensionFeatures.js';
-import { ExtensionsRegistry } from '../../../services/extensions/common/extensionsRegistry.js';
-import { ClearDisplayLanguageAction, ConfigureDisplayLanguageAction } from './localizationsActions.js';
+} from '@/vs/workbench/services/extensionManagement/common/extensionFeatures.js';
+import { ExtensionsRegistry } from '@/vs/workbench/services/extensions/common/extensionsRegistry.js';
+import { ClearDisplayLanguageAction, ConfigureDisplayLanguageAction } from '@/vs/workbench/contrib/localization/common/localizationsActions.js';
 
 export class BaseLocalizationWorkbenchContribution extends Disposable implements IWorkbenchContribution {
     constructor() {

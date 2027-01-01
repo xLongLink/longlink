@@ -10,9 +10,9 @@ import { ILabelService } from '@vswork/platform/label/common/label.js';
 import { IWorkspaceFolderLocationService } from '@vswork/platform/workspace/common/folderLocations.js';
 import { IWorkspaceContextService, WorkbenchState } from '@vswork/platform/workspace/common/workspace.js';
 
-import { IWorkbenchContribution } from '../../../common/contributions.js';
-import { IActivityService, IViewTitleBadge } from '../../../services/activity/common/activity.js';
-import { SESSIONS_FILES_VIEW_ID, VIEW_ID } from '../../files/common/files.js';
+import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
+import { IActivityService, IViewTitleBadge } from '@/vs/workbench/services/activity/common/activity.js';
+import { SESSIONS_FILES_VIEW_ID, VIEW_ID } from '@/vs/workbench/contrib/files/common/files.js';
 
 /** The views that show the files of the workspace folder, in the editor window and in the Agents window. */
 const FOLDER_VIEW_IDS = [VIEW_ID, SESSIONS_FILES_VIEW_ID];

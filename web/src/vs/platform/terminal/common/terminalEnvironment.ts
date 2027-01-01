@@ -11,7 +11,7 @@ import {
     PosixShellType,
     TerminalShellType,
     WindowsShellType
-} from './terminal.js';
+} from '@/vs/platform/terminal/common/terminal.js';
 
 /**
  * Aggressively escape non-windows paths to prepare for being sent to a shell. This will do some

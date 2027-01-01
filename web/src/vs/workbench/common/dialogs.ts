@@ -11,7 +11,7 @@ import { localize } from '@vswork/core/nls.js';
 import { IDialogArgs, IDialogHandler, IDialogResult } from '@vswork/platform/dialogs/common/dialogs.js';
 import { getRemoteName } from '@vswork/platform/remote/common/remoteHosts.js';
 
-import { IRemoteAgentService } from '../services/remote/common/remoteAgentService.js';
+import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
 
 export async function showAboutDialog(
     handler: IDialogHandler,

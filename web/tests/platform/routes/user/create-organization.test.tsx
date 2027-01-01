@@ -1,15 +1,14 @@
 // @vitest-environment happy-dom
 import { QueryClient } from '@tanstack/react-query';
 import userEvent from '@testing-library/user-event';
+import { mockFetch } from '@web/tests/http';
+import { membership } from '@web/tests/platform/render';
+import { withMounted } from '@web/tests/render';
 import { act } from 'react';
 import { expect, it, vi } from 'vitest';
 
 import CreateOrganization from '@/platform/routes/user/dialogs/create-organization';
 import OrganizationManagement from '@/platform/routes/user/organization-management';
-
-import { mockFetch } from '../../../http';
-import { withMounted } from '../../../render';
-import { membership } from '../../render';
 
 async function validateEmpty(user: ReturnType<typeof userEvent.setup>) {
     const dialog = document.querySelector('[role="dialog"]');

@@ -25,42 +25,42 @@ import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIden
 import { UriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentityService.js';
 import * as sinon from 'sinon';
 
-import { ICellViewModel } from '../../../../../../src/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
-import { INotebookEditorService } from '../../../../../../src/vs/workbench/contrib/notebook/browser/services/notebookEditorService.js';
-import { NotebookEditorWidgetService } from '../../../../../../src/vs/workbench/contrib/notebook/browser/services/notebookEditorServiceImpl.js';
-import { CellKind } from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { ICellViewModel } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { INotebookEditorService } from '@/vs/workbench/contrib/notebook/browser/services/notebookEditorService.js';
+import { NotebookEditorWidgetService } from '@/vs/workbench/contrib/notebook/browser/services/notebookEditorServiceImpl.js';
+import { CellKind } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
 import {
     CellMatch,
     NotebookCompatibleFileMatch
-} from '../../../../../../src/vs/workbench/contrib/search/browser/notebookSearch/notebookSearchModel.js';
-import { INotebookFileInstanceMatch } from '../../../../../../src/vs/workbench/contrib/search/browser/notebookSearch/notebookSearchModelBase.js';
+} from '@/vs/workbench/contrib/search/browser/notebookSearch/notebookSearchModel.js';
+import { INotebookFileInstanceMatch } from '@/vs/workbench/contrib/search/browser/notebookSearch/notebookSearchModelBase.js';
 import {
     INotebookCellMatchWithModel,
     INotebookFileMatchWithModel
-} from '../../../../../../src/vs/workbench/contrib/search/browser/notebookSearch/searchNotebookHelpers.js';
-import { IReplaceService } from '../../../../../../src/vs/workbench/contrib/search/browser/replace.js';
-import { FolderMatchImpl } from '../../../../../../src/vs/workbench/contrib/search/browser/searchTreeModel/folderMatch.js';
-import { MatchImpl } from '../../../../../../src/vs/workbench/contrib/search/browser/searchTreeModel/match.js';
-import { SearchModelImpl } from '../../../../../../src/vs/workbench/contrib/search/browser/searchTreeModel/searchModel.js';
-import { SearchResultImpl } from '../../../../../../src/vs/workbench/contrib/search/browser/searchTreeModel/searchResult.js';
+} from '@/vs/workbench/contrib/search/browser/notebookSearch/searchNotebookHelpers.js';
+import { IReplaceService } from '@/vs/workbench/contrib/search/browser/replace.js';
+import { FolderMatchImpl } from '@/vs/workbench/contrib/search/browser/searchTreeModel/folderMatch.js';
+import { MatchImpl } from '@/vs/workbench/contrib/search/browser/searchTreeModel/match.js';
+import { SearchModelImpl } from '@/vs/workbench/contrib/search/browser/searchTreeModel/searchModel.js';
+import { SearchResultImpl } from '@/vs/workbench/contrib/search/browser/searchTreeModel/searchResult.js';
 import {
     ISearchResult,
     ISearchTreeFolderMatch,
     isSearchTreeFolderMatchNoRoot,
     MATCH_PREFIX
-} from '../../../../../../src/vs/workbench/contrib/search/browser/searchTreeModel/searchTreeCommon.js';
-import { IEditorGroupsService } from '../../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IEditorService } from '../../../../../../src/vs/workbench/services/editor/common/editorService.js';
+} from '@/vs/workbench/contrib/search/browser/searchTreeModel/searchTreeCommon.js';
+import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import {
     IFileMatch,
     ITextSearchMatch,
     OneLineRange,
     QueryType,
     TextSearchMatch
-} from '../../../../../../src/vs/workbench/services/search/common/search.js';
-import { TestEditorGroupsService, TestEditorService } from '../../../browser/workbenchTestServices.js';
-import { MockLabelService } from '../../../services/label/common/mockLabelService.js';
-import { addToSearchResult, createFileUriFromPathFromRoot, getRootName } from './searchTestCommon.js';
+} from '@/vs/workbench/services/search/common/search.js';
+import { TestEditorGroupsService, TestEditorService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
+import { MockLabelService } from '@web/editor/tests/workbench/services/label/common/mockLabelService.js';
+import { addToSearchResult, createFileUriFromPathFromRoot, getRootName } from '@web/editor/tests/workbench/contrib/search/browser/searchTestCommon.js';
 
 const lineOneRange = new OneLineRange(1, 0, 1);
 

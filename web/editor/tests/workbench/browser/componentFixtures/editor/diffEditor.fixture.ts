@@ -21,7 +21,7 @@ import {
     defineComponentFixture,
     defineThemedFixtureGroup,
     registerWorkbenchServices
-} from '../fixtureUtils.js';
+} from '@web/editor/tests/workbench/browser/componentFixtures/fixtureUtils.js';
 
 interface IDiffEditorFixtureOptions {
     readonly variant: 'default' | 'compact';

@@ -27,7 +27,7 @@ import {
 import * as network from '@vswork/core/common/network.js';
 import * as strings from '@vswork/core/common/strings.js';
 import { URI } from '@vswork/core/common/uri.js';
-import './media/searchview.css';
+import '@/vs/workbench/contrib/search/browser/media/searchview.css';
 import { getDefaultHoverDelegate } from '@vswork/ui/base/hover/hoverDelegateFactory.js';
 import { ThemeIcon } from '@vswork/core/common/themables.js';
 import * as nls from '@vswork/core/nls.js';
@@ -74,16 +74,16 @@ import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIden
 import { IWorkspaceFolderLocationService } from '@vswork/platform/workspace/common/folderLocations.js';
 import { IWorkspaceContextService, WorkbenchState } from '@vswork/platform/workspace/common/workspace.js';
 
-import { OpenFolderAction } from '../../../browser/actions/workspaceActions.js';
-import { ResourceListDnDHandler } from '../../../browser/dnd.js';
-import { ResourceLabels } from '../../../browser/labels.js';
-import { IViewPaneOptions, ViewPane } from '../../../browser/parts/views/viewPane.js';
-import { IEditorPane } from '../../../common/editor.js';
-import { Memento } from '../../../common/memento.js';
-import { IViewDescriptorService } from '../../../common/views.js';
-import { ACTIVE_GROUP, IEditorService, SIDE_GROUP } from '../../../services/editor/common/editorService.js';
-import { IPreferencesService, ISettingsEditorOptions } from '../../../services/preferences/common/preferences.js';
-import { ITextQueryBuilderOptions, QueryBuilder } from '../../../services/search/common/queryBuilder.js';
+import { OpenFolderAction } from '@/vs/workbench/browser/actions/workspaceActions.js';
+import { ResourceListDnDHandler } from '@/vs/workbench/browser/dnd.js';
+import { ResourceLabels } from '@/vs/workbench/browser/labels.js';
+import { IViewPaneOptions, ViewPane } from '@/vs/workbench/browser/parts/views/viewPane.js';
+import { IEditorPane } from '@/vs/workbench/common/editor.js';
+import { Memento } from '@/vs/workbench/common/memento.js';
+import { IViewDescriptorService } from '@/vs/workbench/common/views.js';
+import { ACTIVE_GROUP, IEditorService, SIDE_GROUP } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IPreferencesService, ISettingsEditorOptions } from '@/vs/workbench/services/preferences/common/preferences.js';
+import { ITextQueryBuilderOptions, QueryBuilder } from '@/vs/workbench/services/search/common/queryBuilder.js';
 import {
     IPatternInfo,
     isAIKeyword,
@@ -96,30 +96,30 @@ import {
     SemanticSearchBehavior,
     TextSearchCompleteMessageType,
     ViewMode
-} from '../../../services/search/common/search.js';
-import { AISearchKeyword, TextSearchCompleteMessage } from '../../../services/search/common/searchExtTypes.js';
-import { ITextFileService } from '../../../services/textfile/common/textfiles.js';
-import { NotebookEditor } from '../../notebook/browser/notebookEditor.js';
-import { INotebookService } from '../../notebook/common/notebookService.js';
-import { ISCMRepository, ISCMService } from '../../scm/common/scm.js';
-import { createEditorFromSearchResult } from '../../searchEditor/browser/searchEditorActions.js';
-import * as Constants from '../common/constants.js';
+} from '@/vs/workbench/services/search/common/search.js';
+import { AISearchKeyword, TextSearchCompleteMessage } from '@/vs/workbench/services/search/common/searchExtTypes.js';
+import { ITextFileService } from '@/vs/workbench/services/textfile/common/textfiles.js';
+import { NotebookEditor } from '@/vs/workbench/contrib/notebook/browser/notebookEditor.js';
+import { INotebookService } from '@/vs/workbench/contrib/notebook/common/notebookService.js';
+import { ISCMRepository, ISCMService } from '@/vs/workbench/contrib/scm/common/scm.js';
+import { createEditorFromSearchResult } from '@/vs/workbench/contrib/searchEditor/browser/searchEditorActions.js';
+import * as Constants from '@/vs/workbench/contrib/search/common/constants.js';
 import {
     getOutOfWorkspaceEditorResources,
     getSearchNoResultsActions,
     SearchStateKey,
     SearchUIState
-} from '../common/search.js';
-import { ISearchHistoryService, ISearchHistoryValues, SearchHistoryService } from '../common/searchHistoryService.js';
-import { AIFolderMatchWorkspaceRootImpl } from './AISearch/aiSearchModel.js';
-import { INotebookFileInstanceMatch, isIMatchInNotebook } from './notebookSearch/notebookSearchModelBase.js';
-import { ExcludePatternInputWidget, IncludePatternInputWidget } from './patternInputWidget.js';
-import { IReplaceService } from './replace.js';
-import { IFindInFilesArgs } from './searchActionsBase.js';
-import { forcedExpandRecursively } from './searchActionsTopBar.js';
-import { searchMatchComparer } from './searchCompare.js';
-import { searchDetailsIcon } from './searchIcons.js';
-import { renderSearchMessage } from './searchMessage.js';
+} from '@/vs/workbench/contrib/search/common/search.js';
+import { ISearchHistoryService, ISearchHistoryValues, SearchHistoryService } from '@/vs/workbench/contrib/search/common/searchHistoryService.js';
+import { AIFolderMatchWorkspaceRootImpl } from '@/vs/workbench/contrib/search/browser/AISearch/aiSearchModel.js';
+import { INotebookFileInstanceMatch, isIMatchInNotebook } from '@/vs/workbench/contrib/search/browser/notebookSearch/notebookSearchModelBase.js';
+import { ExcludePatternInputWidget, IncludePatternInputWidget } from '@/vs/workbench/contrib/search/browser/patternInputWidget.js';
+import { IReplaceService } from '@/vs/workbench/contrib/search/browser/replace.js';
+import { IFindInFilesArgs } from '@/vs/workbench/contrib/search/browser/searchActionsBase.js';
+import { forcedExpandRecursively } from '@/vs/workbench/contrib/search/browser/searchActionsTopBar.js';
+import { searchMatchComparer } from '@/vs/workbench/contrib/search/browser/searchCompare.js';
+import { searchDetailsIcon } from '@/vs/workbench/contrib/search/browser/searchIcons.js';
+import { renderSearchMessage } from '@/vs/workbench/contrib/search/browser/searchMessage.js';
 import {
     FileMatchRenderer,
     FolderMatchRenderer,
@@ -127,7 +127,7 @@ import {
     SearchAccessibilityProvider,
     SearchDelegate,
     TextSearchResultRenderer
-} from './searchResultsView.js';
+} from '@/vs/workbench/contrib/search/browser/searchResultsView.js';
 import {
     FileMatchOrMatch,
     IChangeEvent,
@@ -148,9 +148,9 @@ import {
     ITextSearchHeading,
     RenderableMatch,
     SearchModelLocation
-} from './searchTreeModel/searchTreeCommon.js';
-import { ISearchViewModelWorkbenchService } from './searchTreeModel/searchViewModelWorkbenchService.js';
-import { SearchWidget } from './searchWidget.js';
+} from '@/vs/workbench/contrib/search/browser/searchTreeModel/searchTreeCommon.js';
+import { ISearchViewModelWorkbenchService } from '@/vs/workbench/contrib/search/browser/searchTreeModel/searchViewModelWorkbenchService.js';
+import { SearchWidget } from '@/vs/workbench/contrib/search/browser/searchWidget.js';
 
 const $ = dom.$;
 

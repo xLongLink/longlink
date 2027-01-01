@@ -20,9 +20,9 @@ import { ILogService } from '@vswork/platform/log/common/log.js';
 import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 
-import { EditorResourceAccessor, SideBySideEditor } from '../../../common/editor.js';
-import { IEditorService } from '../../editor/common/editorService.js';
-import { IExtensionService } from '../../extensions/common/extensions.js';
+import { EditorResourceAccessor, SideBySideEditor } from '@/vs/workbench/common/editor.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
 import {
     createQueryResourceFilter,
     DEFAULT_MAX_SEARCH_RESULTS,
@@ -50,8 +50,8 @@ import {
     SearchError,
     SearchErrorCode,
     SearchProviderType
-} from './search.js';
-import { editorMatchesToTextSearchResults, getTextSearchMatchWithModelContext } from './searchHelpers.js';
+} from '@/vs/workbench/services/search/common/search.js';
+import { editorMatchesToTextSearchResults, getTextSearchMatchWithModelContext } from '@/vs/workbench/services/search/common/searchHelpers.js';
 
 export class SearchService extends Disposable implements ISearchService {
     declare readonly _serviceBrand: undefined;

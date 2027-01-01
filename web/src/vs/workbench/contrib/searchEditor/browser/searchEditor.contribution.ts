@@ -30,38 +30,38 @@ import { IInstantiationService } from '@vswork/platform/instantiation/common/ins
 import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 
-import { EditorPaneDescriptor, IEditorPaneRegistry } from '../../../browser/editor.js';
-import { ActiveEditorContext } from '../../../common/contextkeys.js';
+import { EditorPaneDescriptor, IEditorPaneRegistry } from '@/vs/workbench/browser/editor.js';
+import { ActiveEditorContext } from '@/vs/workbench/common/contextkeys.js';
 import {
     IWorkbenchContribution,
     registerWorkbenchContribution2,
     WorkbenchPhase
-} from '../../../common/contributions.js';
+} from '@/vs/workbench/common/contributions.js';
 import {
     DEFAULT_EDITOR_ASSOCIATION,
     EditorExtensions,
     IEditorFactoryRegistry,
     IEditorSerializer
-} from '../../../common/editor.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
+} from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
 import {
     IEditorResolverService,
     RegisteredEditorPriority
-} from '../../../services/editor/common/editorResolverService.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { VIEW_ID } from '../../../services/search/common/search.js';
-import { IViewsService } from '../../../services/views/common/viewsService.js';
-import { IWorkingCopyIdentifier } from '../../../services/workingCopy/common/workingCopy.js';
+} from '@/vs/workbench/services/editor/common/editorResolverService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { VIEW_ID } from '@/vs/workbench/services/search/common/search.js';
+import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
+import { IWorkingCopyIdentifier } from '@/vs/workbench/services/workingCopy/common/workingCopy.js';
 import {
     IWorkingCopyEditorHandler,
     IWorkingCopyEditorService
-} from '../../../services/workingCopy/common/workingCopyEditorService.js';
-import { getSearchView } from '../../search/browser/searchActionsBase.js';
-import { searchNewEditorIcon, searchRefreshIcon } from '../../search/browser/searchIcons.js';
-import * as SearchConstants from '../../search/common/constants.js';
-import { searchConfigurationNode } from '../../search/common/search.js';
-import * as SearchEditorConstants from './constants.js';
-import { SearchEditor } from './searchEditor.js';
+} from '@/vs/workbench/services/workingCopy/common/workingCopyEditorService.js';
+import { getSearchView } from '@/vs/workbench/contrib/search/browser/searchActionsBase.js';
+import { searchNewEditorIcon, searchRefreshIcon } from '@/vs/workbench/contrib/search/browser/searchIcons.js';
+import * as SearchConstants from '@/vs/workbench/contrib/search/common/constants.js';
+import { searchConfigurationNode } from '@/vs/workbench/contrib/search/common/search.js';
+import * as SearchEditorConstants from '@/vs/workbench/contrib/searchEditor/browser/constants.js';
+import { SearchEditor } from '@/vs/workbench/contrib/searchEditor/browser/searchEditor.js';
 import {
     createEditorFromSearchResult,
     modifySearchEditorContextLinesCommand,
@@ -72,8 +72,8 @@ import {
     toggleSearchEditorContextLinesCommand,
     toggleSearchEditorRegexCommand,
     toggleSearchEditorWholeWordCommand
-} from './searchEditorActions.js';
-import { getOrMakeSearchEditorInput, SEARCH_EDITOR_EXT, SearchEditorInput } from './searchEditorInput.js';
+} from '@/vs/workbench/contrib/searchEditor/browser/searchEditorActions.js';
+import { getOrMakeSearchEditorInput, SEARCH_EDITOR_EXT, SearchEditorInput } from '@/vs/workbench/contrib/searchEditor/browser/searchEditorInput.js';
 
 const OpenInEditorCommandId = 'search.action.openInEditor';
 const OpenNewEditorToSideCommandId = 'search.action.openNewEditorToSide';

@@ -7,7 +7,7 @@ import { IDimension } from '@vswork/core/browser/dom.js';
 import { Event } from '@vswork/core/common/event.js';
 import { DisposableStore } from '@vswork/core/common/lifecycle.js';
 
-import { createDecorator } from '../../instantiation/common/instantiation.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 
 export const ILayoutService = createDecorator<ILayoutService>('layoutService');
 

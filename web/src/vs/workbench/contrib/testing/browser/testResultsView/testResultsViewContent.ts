@@ -30,23 +30,23 @@ import { ServiceCollection } from '@vswork/platform/instantiation/common/service
 import { IQuickInputService } from '@vswork/platform/quickinput/common/quickInput.js';
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 
-import { getTestingConfiguration, TestingConfigKeys, TestingResultsViewLayout } from '../../common/configuration.js';
-import { TestCommandId } from '../../common/constants.js';
-import { IObservableValue } from '../../common/observableValue.js';
-import { TestingContextKeys } from '../../common/testingContextKeys.js';
-import { capabilityContextKeys, ITestProfileService } from '../../common/testProfileService.js';
-import { LiveTestResult } from '../../common/testResult.js';
-import { ITestFollowup, ITestService } from '../../common/testService.js';
-import { ITestMessageStackFrame, TestRunProfileBitset } from '../../common/testTypes.js';
-import { AnyStackFrame, CallStackFrame, CallStackWidget, CustomStackFrame } from '../callStackWidget.js';
-import * as icons from '../icons.js';
+import { getTestingConfiguration, TestingConfigKeys, TestingResultsViewLayout } from '@/vs/workbench/contrib/testing/common/configuration.js';
+import { TestCommandId } from '@/vs/workbench/contrib/testing/common/constants.js';
+import { IObservableValue } from '@/vs/workbench/contrib/testing/common/observableValue.js';
+import { TestingContextKeys } from '@/vs/workbench/contrib/testing/common/testingContextKeys.js';
+import { capabilityContextKeys, ITestProfileService } from '@/vs/workbench/contrib/testing/common/testProfileService.js';
+import { LiveTestResult } from '@/vs/workbench/contrib/testing/common/testResult.js';
+import { ITestFollowup, ITestService } from '@/vs/workbench/contrib/testing/common/testService.js';
+import { ITestMessageStackFrame, TestRunProfileBitset } from '@/vs/workbench/contrib/testing/common/testTypes.js';
+import { AnyStackFrame, CallStackFrame, CallStackWidget, CustomStackFrame } from '@/vs/workbench/contrib/testing/browser/callStackWidget.js';
+import * as icons from '@/vs/workbench/contrib/testing/browser/icons.js';
 import {
     DiffContentProvider,
     IPeekOutputRenderer,
     MarkdownTestMessagePeek,
     PlainTextMessagePeek,
     TerminalMessagePeek
-} from './testResultsOutput.js';
+} from '@/vs/workbench/contrib/testing/browser/testResultsView/testResultsOutput.js';
 import {
     equalsSubject,
     getSubjectTestItem,
@@ -54,9 +54,9 @@ import {
     MessageSubject,
     TaskSubject,
     TestOutputSubject
-} from './testResultsSubject.js';
-import { OutputPeekTree } from './testResultsTree.js';
-import './testResultsViewContent.css';
+} from '@/vs/workbench/contrib/testing/browser/testResultsView/testResultsSubject.js';
+import { OutputPeekTree } from '@/vs/workbench/contrib/testing/browser/testResultsView/testResultsTree.js';
+import '@/vs/workbench/contrib/testing/browser/testResultsView/testResultsViewContent.css';
 
 /** UI state that can be saved/restored, used to give a nice experience when switching stack frames */
 export interface ITestResultsViewContentUiState {

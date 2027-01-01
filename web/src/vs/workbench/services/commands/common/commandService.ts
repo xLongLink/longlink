@@ -17,7 +17,7 @@ import { InstantiationType, registerSingleton } from '@vswork/platform/instantia
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 import { ILogService } from '@vswork/platform/log/common/log.js';
 
-import { IExtensionService } from '../../extensions/common/extensions.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
 
 export class CommandService extends Disposable implements ICommandService {
     declare readonly _serviceBrand: undefined;

@@ -31,12 +31,12 @@ import {
     UserDataSyncStoreType
 } from '@vswork/platform/userDataSync/common/userDataSync.js';
 
-import { IWorkbenchContribution } from '../../../common/contributions.js';
-import { IActivityService, IBadge, NumberBadge, ProgressBadge } from '../../../services/activity/common/activity.js';
-import { IBrowserWorkbenchEnvironmentService } from '../../../services/environment/browser/environmentService.js';
-import { IHostService } from '../../../services/host/browser/host.js';
-import { IUserDataSyncWorkbenchService } from '../../../services/userDataSync/common/userDataSync.js';
-import { UpdateGlobalActivityBadgeVisibleContext } from '../common/update.js';
+import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
+import { IActivityService, IBadge, NumberBadge, ProgressBadge } from '@/vs/workbench/services/activity/common/activity.js';
+import { IBrowserWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/browser/environmentService.js';
+import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
+import { IUserDataSyncWorkbenchService } from '@/vs/workbench/services/userDataSync/common/userDataSync.js';
+import { UpdateGlobalActivityBadgeVisibleContext } from '@/vs/workbench/contrib/update/common/update.js';
 
 export const CONTEXT_UPDATE_STATE = new RawContextKey<string>('updateState', StateType.Uninitialized);
 

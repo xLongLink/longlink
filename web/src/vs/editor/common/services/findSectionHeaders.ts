@@ -5,9 +5,9 @@
 
 import { regExpLeadsToEndlessLoop } from '@vswork/core/common/strings.js';
 
-import { IRange } from '../core/range.js';
-import { FoldingRules } from '../languages/languageConfiguration.js';
-import { isMultilineRegexSource } from '../model/textModelSearch.js';
+import { IRange } from '@/vs/editor/common/core/range.js';
+import { FoldingRules } from '@/vs/editor/common/languages/languageConfiguration.js';
+import { isMultilineRegexSource } from '@/vs/editor/common/model/textModelSearch.js';
 
 export interface ISectionHeaderFinderTarget {
     getLineCount(): number;

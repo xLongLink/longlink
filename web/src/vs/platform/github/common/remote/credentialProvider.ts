@@ -10,17 +10,17 @@ import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
 import { scopesMatch } from '@vswork/core/common/oauth.js';
 import { IChannel } from '@vswork/core/parts/ipc/common/ipc.js';
 
-import { parse } from '../client/schema.js';
-import { normalizeReadApiBaseUri } from '../githubEndpoints.js';
+import { parse } from '@/vs/platform/github/common/client/schema.js';
+import { normalizeReadApiBaseUri } from '@/vs/platform/github/common/githubEndpoints.js';
 import {
     GitHubAuthorizationContext,
     GitHubClientOptions,
     GitHubCredentialChange,
     GitHubRequestError,
     IGitHubCredentialProvider
-} from '../githubTypes.js';
-import { parseAuthorization } from './ipc.js';
-import { parseClientResponse } from './serialization.js';
+} from '@/vs/platform/github/common/githubTypes.js';
+import { parseAuthorization } from '@/vs/platform/github/common/remote/ipc.js';
+import { parseClientResponse } from '@/vs/platform/github/common/remote/serialization.js';
 
 export class RemoteGitHubCredentialProvider extends Disposable implements IGitHubCredentialProvider {
     private readonly _onDidChange = this._register(new Emitter<GitHubCredentialChange>());

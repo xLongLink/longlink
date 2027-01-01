@@ -10,7 +10,7 @@ import { URI } from '@vswork/core/common/uri.js';
 import { IEnvironmentService } from '@vswork/platform/environment/common/environment.js';
 import { FileOperationError, FileOperationResult, IFileService } from '@vswork/platform/files/common/files.js';
 
-import { ConfigurationKey, IConfigurationCache } from './configuration.js';
+import { ConfigurationKey, IConfigurationCache } from '@/vs/workbench/services/configuration/common/configuration.js';
 
 export class ConfigurationCache implements IConfigurationCache {
     private readonly cacheHome: URI;

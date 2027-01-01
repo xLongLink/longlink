@@ -22,7 +22,7 @@ import {
     TitleBarSetting
 } from '@vswork/platform/window/common/window.js';
 
-import { Part } from '../../../browser/part.js';
+import { Part } from '@/vs/workbench/browser/part.js';
 
 export const IWorkbenchLayoutService = refineServiceDecorator<ILayoutService, IWorkbenchLayoutService>(ILayoutService);
 

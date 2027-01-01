@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationTokenSource } from '../../../../../src/vs/base/common/cancellation.js';
-import { drainMicrotasksEmbedding } from './embedding.js';
-import { pushGlobalTimeApi } from './globalTimeApi.js';
-import { untilToken, VirtualTimeProcessor } from './processor.js';
-import { createRecordingRealTimeApi, RecordedTimerEvent } from './recordingTimeApi.js';
-import { realTimeApi } from './timeApi.js';
-import { VirtualClock } from './virtualClock.js';
-import { createVirtualTimeApi } from './virtualTimeApi.js';
+import { CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { drainMicrotasksEmbedding } from '@web/editor/tests/core/common/virtualScheduling/embedding.js';
+import { pushGlobalTimeApi } from '@web/editor/tests/core/common/virtualScheduling/globalTimeApi.js';
+import { untilToken, VirtualTimeProcessor } from '@web/editor/tests/core/common/virtualScheduling/processor.js';
+import { createRecordingRealTimeApi, RecordedTimerEvent } from '@web/editor/tests/core/common/virtualScheduling/recordingTimeApi.js';
+import { realTimeApi } from '@web/editor/tests/core/common/virtualScheduling/timeApi.js';
+import { VirtualClock } from '@web/editor/tests/core/common/virtualScheduling/virtualClock.js';
+import { createVirtualTimeApi } from '@web/editor/tests/core/common/virtualScheduling/virtualTimeApi.js';
 
 export interface RunWithFakedTimersOptions {
     readonly startTime?: number;

@@ -22,11 +22,11 @@ import { ServicesAccessor } from '@vswork/platform/instantiation/common/instanti
 import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 
-import { ViewPaneContainer } from '../../../browser/parts/views/viewPaneContainer.js';
-import { Extensions, IViewContainersRegistry, IViewsRegistry, ViewContainerLocation } from '../../../common/views.js';
-import { IViewsService } from '../../../services/views/common/viewsService.js';
-import { active, hasResult, mode, ReferencesView } from './referencesView.js';
-import { Query } from './search.js';
+import { ViewPaneContainer } from '@/vs/workbench/browser/parts/views/viewPaneContainer.js';
+import { Extensions, IViewContainersRegistry, IViewsRegistry, ViewContainerLocation } from '@/vs/workbench/common/views.js';
+import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
+import { active, hasResult, mode, ReferencesView } from '@/vs/workbench/contrib/references/browser/referencesView.js';
+import { Query } from '@/vs/workbench/contrib/references/browser/search.js';
 
 const id = 'references-view';
 const category = localize2('references', 'References');

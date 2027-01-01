@@ -34,22 +34,22 @@ import {
 } from '@vswork/platform/theme/common/sizeRegistry.js';
 import { SIZE_CUSTOMIZATIONS_SETTING } from '@vswork/platform/theme/common/sizeService.js';
 
-import { PartOverlayCorners } from '../../../../../../src/vs/workbench/browser/part.js';
+import { PartOverlayCorners } from '@/vs/workbench/browser/part.js';
 import {
     getFloatingEditorVerticalMargins,
     getFloatingPaneCompositeHorizontalMargins,
     getFloatingPanelOuterMargin,
     Parts,
     Position
-} from '../../../../../../src/vs/workbench/services/layout/browser/layoutService.js';
-import { generateColorThemeCSS } from '../../../../../../src/vs/workbench/services/themes/browser/colorThemeCss.js';
-import { WorkbenchSizeService } from '../../../../../../src/vs/workbench/services/themes/browser/workbenchSizeService.js';
-import { TestLayoutService } from '../../../browser/workbenchTestServices.js';
-import '../../../../../../src/vs/workbench/services/themes/common/themeConfiguration.js';
-import '../../../../../../src/vs/workbench/browser/media/floatingPanels.css';
-import '../../../../../../src/vs/workbench/browser/media/part.css';
-import '../../../../../../src/vs/workbench/contrib/modernUI/browser/media/editorBorder.css';
-import '../../../../../../src/vs/workbench/contrib/modernUI/browser/media/roundedCorners.css';
+} from '@/vs/workbench/services/layout/browser/layoutService.js';
+import { generateColorThemeCSS } from '@/vs/workbench/services/themes/browser/colorThemeCss.js';
+import { WorkbenchSizeService } from '@/vs/workbench/services/themes/browser/workbenchSizeService.js';
+import { TestLayoutService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
+import '@/vs/workbench/services/themes/common/themeConfiguration.js';
+import '@/vs/workbench/browser/media/floatingPanels.css';
+import '@/vs/workbench/browser/media/part.css';
+import '@/vs/workbench/contrib/modernUI/browser/media/editorBorder.css';
+import '@/vs/workbench/contrib/modernUI/browser/media/roundedCorners.css';
 import '@vswork/ui/base/dialog/dialog.css';
 import '@vswork/platform/quickinput/browser/media/quickInput.css';
 import { registerTestIframe } from '@vswork/core/tests/browser/testWindow.js';

@@ -5,7 +5,7 @@
 
 import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
 
-import { InputNumber } from './model/modifiedBaseRange.js';
+import { InputNumber } from '@/vs/workbench/contrib/mergeEditor/browser/model/modifiedBaseRange.js';
 export class MergeEditorTelemetry {
     constructor(@ITelemetryService private readonly telemetryService: ITelemetryService) {}
 

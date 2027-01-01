@@ -23,8 +23,8 @@ import {
     IQuickPickItem
 } from '@vswork/platform/quickinput/common/quickInput.js';
 
-import { ICustomEditorLabelService } from '../../services/editor/common/customEditorLabelService.js';
-import { extHostNamedCustomer, IExtHostContext } from '../../services/extensions/common/extHostCustomers.js';
+import { ICustomEditorLabelService } from '@/vs/workbench/services/editor/common/customEditorLabelService.js';
+import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
 import {
     ExtHostContext,
     ExtHostQuickOpenShape,
@@ -36,7 +36,7 @@ import {
     TransferQuickPick,
     TransferQuickPickItem,
     TransferQuickPickItemOrSeparator
-} from '../common/extHost.protocol.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
 
 interface QuickInputSession {
     input: IQuickInput;

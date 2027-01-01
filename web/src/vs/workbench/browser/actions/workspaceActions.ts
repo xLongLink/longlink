@@ -31,17 +31,17 @@ import {
     WorkbenchModeContext,
     WorkbenchStateContext,
     WorkspaceFolderCountContext
-} from '../../common/contextkeys.js';
-import { IEditorService } from '../../services/editor/common/editorService.js';
-import { IWorkbenchEnvironmentService } from '../../services/environment/common/environmentService.js';
-import { IHostService } from '../../services/host/browser/host.js';
-import { IWorkspaceEditingService } from '../../services/workspaces/common/workspaceEditing.js';
+} from '@/vs/workbench/common/contextkeys.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
+import { IWorkspaceEditingService } from '@/vs/workbench/services/workspaces/common/workspaceEditing.js';
 import {
     ADD_ROOT_FOLDER_COMMAND_ID,
     ADD_ROOT_FOLDER_LABEL,
     PICK_WORKSPACE_FOLDER_COMMAND_ID,
     SET_ROOT_FOLDER_COMMAND_ID
-} from './workspaceCommands.js';
+} from '@/vs/workbench/browser/actions/workspaceCommands.js';
 
 const workspacesCategory: ILocalizedString = localize2('workspaces', 'Workspaces');
 

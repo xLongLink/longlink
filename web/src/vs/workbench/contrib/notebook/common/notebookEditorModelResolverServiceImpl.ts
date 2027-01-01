@@ -25,33 +25,33 @@ import { IInstantiationService } from '@vswork/platform/instantiation/common/ins
 import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 
-import { RegisteredEditorPriority } from '../../../services/editor/common/editorResolverService.js';
-import { IExtensionService } from '../../../services/extensions/common/extensions.js';
-import { parse } from '../../../services/notebook/common/notebookDocumentService.js';
+import { RegisteredEditorPriority } from '@/vs/workbench/services/editor/common/editorResolverService.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { parse } from '@/vs/workbench/services/notebook/common/notebookDocumentService.js';
 import {
     FileWorkingCopyManager,
     IFileWorkingCopyManager
-} from '../../../services/workingCopy/common/fileWorkingCopyManager.js';
+} from '@/vs/workbench/services/workingCopy/common/fileWorkingCopyManager.js';
 import {
     CellUri,
     IResolvedNotebookEditorModel,
     NotebookEditorModelCreationOptions,
     NotebookSetting,
     NotebookWorkingCopyTypeIdentifier
-} from './notebookCommon.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
 import {
     NotebookFileWorkingCopyModel,
     NotebookFileWorkingCopyModelFactory,
     SimpleNotebookEditorModel
-} from './notebookEditorModel.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookEditorModel.js';
 import {
     INotebookConflictEvent,
     INotebookEditorModelResolverService,
     IUntitledNotebookResource
-} from './notebookEditorModelResolverService.js';
-import { INotebookLoggingService } from './notebookLoggingService.js';
-import { NotebookProviderInfo } from './notebookProvider.js';
-import { INotebookService } from './notebookService.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookEditorModelResolverService.js';
+import { INotebookLoggingService } from '@/vs/workbench/contrib/notebook/common/notebookLoggingService.js';
+import { NotebookProviderInfo } from '@/vs/workbench/contrib/notebook/common/notebookProvider.js';
+import { INotebookService } from '@/vs/workbench/contrib/notebook/common/notebookService.js';
 
 class NotebookModelReferenceCollection extends ReferenceCollection<Promise<IResolvedNotebookEditorModel>> {
     private readonly _disposables = new DisposableStore();

@@ -27,7 +27,7 @@ import { registerIcon } from '@vswork/platform/theme/common/iconRegistry.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 import { IWorkspace, IWorkspaceFolder } from '@vswork/platform/workspace/common/workspace.js';
 
-import { createColorStyleElement, getColorClass } from '../../terminal/browser/terminalIcon.js';
+import { createColorStyleElement, getColorClass } from '@/vs/workbench/contrib/terminal/browser/terminalIcon.js';
 import {
     ConfiguringTask,
     ContributedTask,
@@ -35,9 +35,9 @@ import {
     KeyedTaskIdentifier,
     Task,
     TaskSorter
-} from '../common/tasks.js';
-import { ITaskService, IWorkspaceFolderTaskResult } from '../common/taskService.js';
-import { TaskQuickPickEntryType } from './abstractTaskService.js';
+} from '@/vs/workbench/contrib/tasks/common/tasks.js';
+import { ITaskService, IWorkspaceFolderTaskResult } from '@/vs/workbench/contrib/tasks/common/taskService.js';
+import { TaskQuickPickEntryType } from '@/vs/workbench/contrib/tasks/browser/abstractTaskService.js';
 
 export const QUICKOPEN_DETAIL_CONFIG = 'task.quickOpen.detail';
 export const QUICKOPEN_SKIP_CONFIG = 'task.quickOpen.skip';

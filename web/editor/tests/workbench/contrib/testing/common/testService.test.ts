@@ -15,16 +15,16 @@ import { upcastPartial } from '@vswork/core/tests/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 
-import { MainThreadTestCollection } from '../../../../../../src/vs/workbench/contrib/testing/common/mainThreadTestCollection.js';
-import { TestId } from '../../../../../../src/vs/workbench/contrib/testing/common/testId.js';
+import { MainThreadTestCollection } from '@/vs/workbench/contrib/testing/common/mainThreadTestCollection.js';
+import { TestId } from '@/vs/workbench/contrib/testing/common/testId.js';
 import {
     ITestService,
     simplifyTestsToExecute,
     testsInFile,
     waitForTestToBeIdle
-} from '../../../../../../src/vs/workbench/contrib/testing/common/testService.js';
-import { TestDiffOpType, TestItemExpandState, TestsDiff } from '../../../../../../src/vs/workbench/contrib/testing/common/testTypes.js';
-import { getInitializedMainTestCollection, makeSimpleStubTree, TestTestCollection, TestTestItem } from './testStubs.js';
+} from '@/vs/workbench/contrib/testing/common/testService.js';
+import { TestDiffOpType, TestItemExpandState, TestsDiff } from '@/vs/workbench/contrib/testing/common/testTypes.js';
+import { getInitializedMainTestCollection, makeSimpleStubTree, TestTestCollection, TestTestItem } from '@web/editor/tests/workbench/contrib/testing/common/testStubs.js';
 
 suite('Workbench - Test Service', () => {
     const ds = ensureNoDisposablesAreLeakedInTestSuite();

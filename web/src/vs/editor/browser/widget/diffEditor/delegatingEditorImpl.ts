@@ -6,11 +6,11 @@
 import { Emitter } from '@vswork/core/common/event.js';
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 
-import { IEditorOptions } from '../../../common/config/editorOptions.js';
-import { IDimension } from '../../../common/core/2d/dimension.js';
-import { IPosition, Position } from '../../../common/core/position.js';
-import { IRange, Range } from '../../../common/core/range.js';
-import { ISelection, Selection } from '../../../common/core/selection.js';
+import { IEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
+import { IDimension } from '@/vs/editor/common/core/2d/dimension.js';
+import { IPosition, Position } from '@/vs/editor/common/core/position.js';
+import { IRange, Range } from '@/vs/editor/common/core/range.js';
+import { ISelection, Selection } from '@/vs/editor/common/core/selection.js';
 import {
     IDiffEditorViewModel,
     IEditor,
@@ -19,9 +19,9 @@ import {
     IEditorModel,
     IEditorViewState,
     ScrollType
-} from '../../../common/editorCommon.js';
-import { IModelDecorationsChangeAccessor, IModelDeltaDecoration } from '../../../common/model.js';
-import { CodeEditorWidget } from '../codeEditor/codeEditorWidget.js';
+} from '@/vs/editor/common/editorCommon.js';
+import { IModelDecorationsChangeAccessor, IModelDeltaDecoration } from '@/vs/editor/common/model.js';
+import { CodeEditorWidget } from '@/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
 
 export abstract class DelegatingEditor extends Disposable implements IEditor {
     private static idCounter = 0;

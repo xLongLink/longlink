@@ -48,19 +48,19 @@ import { ITerminalBackend, TerminalLocation, TerminalSettingId } from '@vswork/p
 import { IProcessDetails } from '@vswork/platform/terminal/common/terminalProcess.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { DEFAULT_LABELS_CONTAINER, IResourceLabel, ResourceLabels } from '../../../browser/labels.js';
-import { InlineEditInputBox } from '../../../browser/parts/views/inlineEditInputBox.js';
-import { IEditableData } from '../../../common/views.js';
+import { DEFAULT_LABELS_CONTAINER, IResourceLabel, ResourceLabels } from '@/vs/workbench/browser/labels.js';
+import { InlineEditInputBox } from '@/vs/workbench/browser/parts/views/inlineEditInputBox.js';
+import { IEditableData } from '@/vs/workbench/common/views.js';
 import {
     IDecorationData,
     IDecorationsProvider,
     IDecorationsService
-} from '../../../services/decorations/common/decorations.js';
-import { ILifecycleService } from '../../../services/lifecycle/common/lifecycle.js';
-import { TerminalCommandId } from '../common/terminal.js';
-import { TerminalContextKeys } from '../common/terminalContextKey.js';
-import { TerminalStorageKeys } from '../common/terminalStorageKeys.js';
-import { getTerminalAccessibleTitle, terminalStrings } from '../common/terminalStrings.js';
+} from '@/vs/workbench/services/decorations/common/decorations.js';
+import { ILifecycleService } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
+import { TerminalCommandId } from '@/vs/workbench/contrib/terminal/common/terminal.js';
+import { TerminalContextKeys } from '@/vs/workbench/contrib/terminal/common/terminalContextKey.js';
+import { TerminalStorageKeys } from '@/vs/workbench/contrib/terminal/common/terminalStorageKeys.js';
+import { getTerminalAccessibleTitle, terminalStrings } from '@/vs/workbench/contrib/terminal/common/terminalStrings.js';
 import {
     ITerminalConfigurationService,
     ITerminalEditingService,
@@ -68,12 +68,12 @@ import {
     ITerminalInstance,
     ITerminalService,
     TerminalDataTransfers
-} from './terminal.js';
-import { TerminalContextActionRunner } from './terminalContextMenu.js';
-import { getColorClass, getIconId, getUriClasses } from './terminalIcon.js';
-import { getColorForSeverity } from './terminalStatusList.js';
-import { getInstanceHoverInfo } from './terminalTooltip.js';
-import { getDroppedResource, getTerminalResourcesFromDragEvent, parseTerminalUri } from './terminalUri.js';
+} from '@/vs/workbench/contrib/terminal/browser/terminal.js';
+import { TerminalContextActionRunner } from '@/vs/workbench/contrib/terminal/browser/terminalContextMenu.js';
+import { getColorClass, getIconId, getUriClasses } from '@/vs/workbench/contrib/terminal/browser/terminalIcon.js';
+import { getColorForSeverity } from '@/vs/workbench/contrib/terminal/browser/terminalStatusList.js';
+import { getInstanceHoverInfo } from '@/vs/workbench/contrib/terminal/browser/terminalTooltip.js';
+import { getDroppedResource, getTerminalResourcesFromDragEvent, parseTerminalUri } from '@/vs/workbench/contrib/terminal/browser/terminalUri.js';
 
 const $ = DOM.$;
 

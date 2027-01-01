@@ -16,20 +16,20 @@ import { Color, RGBA } from '@vswork/core/common/color.js';
 import { IdGenerator } from '@vswork/core/common/idGenerator.js';
 import { DisposableStore } from '@vswork/core/common/lifecycle.js';
 import * as objects from '@vswork/core/common/objects.js';
-import './zoneWidget.css';
+import '@/vs/editor/contrib/zoneWidget/browser/zoneWidget.css';
 import {
     ICodeEditor,
     IOverlayWidget,
     IOverlayWidgetPosition,
     IViewZone,
     IViewZoneChangeAccessor
-} from '../../../browser/editorBrowser.js';
-import { EditorLayoutInfo, EditorOption } from '../../../common/config/editorOptions.js';
-import { IPosition, Position } from '../../../common/core/position.js';
-import { IRange, Range } from '../../../common/core/range.js';
-import { IEditorDecorationsCollection, ScrollType } from '../../../common/editorCommon.js';
-import { TrackedRangeStickiness } from '../../../common/model.js';
-import { ModelDecorationOptions } from '../../../common/model/textModel.js';
+} from '@/vs/editor/browser/editorBrowser.js';
+import { EditorLayoutInfo, EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { IPosition, Position } from '@/vs/editor/common/core/position.js';
+import { IRange, Range } from '@/vs/editor/common/core/range.js';
+import { IEditorDecorationsCollection, ScrollType } from '@/vs/editor/common/editorCommon.js';
+import { TrackedRangeStickiness } from '@/vs/editor/common/model.js';
+import { ModelDecorationOptions } from '@/vs/editor/common/model/textModel.js';
 
 export interface IOptions {
     showFrame?: boolean;

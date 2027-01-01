@@ -10,9 +10,9 @@ import { isDiffEditor } from '@vswork/editor/browser/editorBrowser.js';
 import { IAccessibilityService } from '@vswork/platform/accessibility/common/accessibility.js';
 import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
 
-import { IWorkbenchContribution } from '../../../common/contributions.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { AccessibilityVerbositySettingId } from '../../accessibility/browser/accessibilityConfiguration.js';
+import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { AccessibilityVerbositySettingId } from '@/vs/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
 
 export class DiffEditorActiveAnnouncementContribution extends Disposable implements IWorkbenchContribution {
     static readonly ID = 'workbench.contrib.diffEditorActiveAnnouncement';

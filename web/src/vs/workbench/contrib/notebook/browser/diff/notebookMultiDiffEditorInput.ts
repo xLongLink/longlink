@@ -8,16 +8,16 @@ import { ITextModelService } from '@vswork/editor/common/services/resolverServic
 import { ITextResourceConfigurationService } from '@vswork/editor/common/services/textResourceConfiguration.js';
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { ITextFileService } from '../../../../services/textfile/common/textfiles.js';
-import { MultiDiffEditorInput } from '../../../multiDiffEditor/browser/multiDiffEditorInput.js';
+import { ITextFileService } from '@/vs/workbench/services/textfile/common/textfiles.js';
+import { MultiDiffEditorInput } from '@/vs/workbench/contrib/multiDiffEditor/browser/multiDiffEditorInput.js';
 import {
     type IMultiDiffSourceResolver,
     IMultiDiffSourceResolverService,
     IResolvedMultiDiffSource
-} from '../../../multiDiffEditor/browser/multiDiffSourceResolverService.js';
-import { NotebookDiffEditorInput } from '../../common/notebookDiffEditorInput.js';
-import { NotebookEditorInput } from '../../common/notebookEditorInput.js';
-import { NotebookDiffViewModel } from './notebookDiffViewModel.js';
+} from '@/vs/workbench/contrib/multiDiffEditor/browser/multiDiffSourceResolverService.js';
+import { NotebookDiffEditorInput } from '@/vs/workbench/contrib/notebook/common/notebookDiffEditorInput.js';
+import { NotebookEditorInput } from '@/vs/workbench/contrib/notebook/common/notebookEditorInput.js';
+import { NotebookDiffViewModel } from '@/vs/workbench/contrib/notebook/browser/diff/notebookDiffViewModel.js';
 
 export const NotebookMultiDiffEditorScheme = 'multi-cell-notebook-diff-editor';
 

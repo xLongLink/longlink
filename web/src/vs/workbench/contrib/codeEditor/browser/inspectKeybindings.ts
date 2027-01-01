@@ -11,7 +11,7 @@ import { Categories } from '@vswork/platform/action/common/actionCommonCategorie
 import { Action2, registerAction2 } from '@vswork/platform/actions/common/actions.js';
 import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
 
-import { IEditorService } from '../../../services/editor/common/editorService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 
 class InspectKeyMap extends Action2 {
     constructor() {

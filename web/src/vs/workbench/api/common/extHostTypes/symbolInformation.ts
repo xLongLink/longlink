@@ -5,9 +5,9 @@
 
 import { URI } from '@vswork/core/common/uri.js';
 
-import { es5ClassCompat } from './es5ClassCompat.js';
-import { Location } from './location.js';
-import { Range } from './range.js';
+import { es5ClassCompat } from '@/vs/workbench/api/common/extHostTypes/es5ClassCompat.js';
+import { Location } from '@/vs/workbench/api/common/extHostTypes/location.js';
+import { Range } from '@/vs/workbench/api/common/extHostTypes/range.js';
 
 export enum SymbolKind {
     File = 0,

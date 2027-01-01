@@ -9,14 +9,14 @@ import { FuzzyScore } from '@vswork/core/common/filters.js';
 import { Iterable } from '@vswork/core/common/iterator.js';
 import { Disposable, RefCountedDisposable } from '@vswork/core/common/lifecycle.js';
 
-import { ICodeEditor } from '../../../browser/editorBrowser.js';
-import { ICodeEditorService } from '../../../browser/services/codeEditorService.js';
-import { EditorOption } from '../../../common/config/editorOptions.js';
-import { ISingleEditOperation } from '../../../common/core/editOperation.js';
-import { IPosition, Position } from '../../../common/core/position.js';
-import { IRange, Range } from '../../../common/core/range.js';
-import { IWordAtPosition } from '../../../common/core/wordHelper.js';
-import { registerEditorFeature } from '../../../common/editorFeatures.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { ISingleEditOperation } from '@/vs/editor/common/core/editOperation.js';
+import { IPosition, Position } from '@/vs/editor/common/core/position.js';
+import { IRange, Range } from '@/vs/editor/common/core/range.js';
+import { IWordAtPosition } from '@/vs/editor/common/core/wordHelper.js';
+import { registerEditorFeature } from '@/vs/editor/common/editorFeatures.js';
 import {
     Command,
     CompletionItemProvider,
@@ -25,20 +25,20 @@ import {
     InlineCompletionContext,
     InlineCompletions,
     InlineCompletionsProvider
-} from '../../../common/languages.js';
-import { ITextModel } from '../../../common/model.js';
-import { ILanguageFeaturesService } from '../../../common/services/languageFeatures.js';
-import { CompletionModel, LineContext } from './completionModel.js';
+} from '@/vs/editor/common/languages.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+import { CompletionModel, LineContext } from '@/vs/editor/contrib/suggest/browser/completionModel.js';
 import {
     CompletionItem,
     CompletionItemModel,
     CompletionOptions,
     provideSuggestionItems,
     QuickSuggestionsOptions
-} from './suggest.js';
-import { ISuggestMemoryService } from './suggestMemory.js';
-import { SuggestModel } from './suggestModel.js';
-import { WordDistance } from './wordDistance.js';
+} from '@/vs/editor/contrib/suggest/browser/suggest.js';
+import { ISuggestMemoryService } from '@/vs/editor/contrib/suggest/browser/suggestMemory.js';
+import { SuggestModel } from '@/vs/editor/contrib/suggest/browser/suggestModel.js';
+import { WordDistance } from '@/vs/editor/contrib/suggest/browser/wordDistance.js';
 
 class SuggestInlineCompletion implements InlineCompletion {
     readonly doNotLog = true;

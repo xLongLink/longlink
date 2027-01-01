@@ -14,22 +14,22 @@ import { isBoolean, isUndefined } from '@vswork/core/common/types.js';
 import { URI } from '@vswork/core/common/uri.js';
 import { generateUuid } from '@vswork/core/common/uuid.js';
 
-import { IConfigurationService } from '../../configuration/common/configuration.js';
-import { IExtensionGalleryService } from '../../extensionManagement/common/extensionManagement.js';
-import { IFileService } from '../../files/common/files.js';
-import { IInstantiationService } from '../../instantiation/common/instantiation.js';
-import { IStorageService, StorageScope, StorageTarget } from '../../storage/common/storage.js';
-import { ITelemetryService } from '../../telemetry/common/telemetry.js';
-import { IUserDataProfile, IUserDataProfilesService } from '../../userDataProfile/common/userDataProfile.js';
-import { ExtensionsSynchroniser } from './extensionsSync.js';
-import { GlobalStateSynchroniser } from './globalStateSync.js';
-import { KeybindingsSynchroniser } from './keybindingsSync.js';
-import { McpSynchroniser } from './mcpSync.js';
-import { PromptsSynchronizer } from './promptsSync/promptsSync.js';
-import { SettingsSynchroniser } from './settingsSync.js';
-import { isSyncObject } from './syncData.js';
-import { TasksSynchroniser } from './tasksSync.js';
-import { UserDataProfilesManifestSynchroniser } from './userDataProfilesManifestSync.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IExtensionGalleryService } from '@/vs/platform/extensionManagement/common/extensionManagement.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { IUserDataProfile, IUserDataProfilesService } from '@/vs/platform/userDataProfile/common/userDataProfile.js';
+import { ExtensionsSynchroniser } from '@/vs/platform/userDataSync/common/extensionsSync.js';
+import { GlobalStateSynchroniser } from '@/vs/platform/userDataSync/common/globalStateSync.js';
+import { KeybindingsSynchroniser } from '@/vs/platform/userDataSync/common/keybindingsSync.js';
+import { McpSynchroniser } from '@/vs/platform/userDataSync/common/mcpSync.js';
+import { PromptsSynchronizer } from '@/vs/platform/userDataSync/common/promptsSync/promptsSync.js';
+import { SettingsSynchroniser } from '@/vs/platform/userDataSync/common/settingsSync.js';
+import { isSyncObject } from '@/vs/platform/userDataSync/common/syncData.js';
+import { TasksSynchroniser } from '@/vs/platform/userDataSync/common/tasksSync.js';
+import { UserDataProfilesManifestSynchroniser } from '@/vs/platform/userDataSync/common/userDataProfilesManifestSync.js';
 import {
     ALL_SYNC_RESOURCES,
     createSyncHeaders,
@@ -61,7 +61,7 @@ import {
     UserDataSyncError,
     UserDataSyncErrorCode,
     UserDataSyncStoreError
-} from './userDataSync.js';
+} from '@/vs/platform/userDataSync/common/userDataSync.js';
 
 type SyncErrorClassification = {
     owner: 'sandy081';

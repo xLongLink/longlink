@@ -10,7 +10,7 @@ import { CommentThread, CommentThreadCollapsibleState } from '@vswork/editor/com
 import { IModelDeltaDecoration } from '@vswork/editor/common/model.js';
 import { ModelDecorationOptions } from '@vswork/editor/common/model/textModel.js';
 
-import { ICommentInfo, ICommentService } from './commentService.js';
+import { ICommentInfo, ICommentService } from '@/vs/workbench/contrib/comments/browser/commentService.js';
 
 class CommentThreadRangeDecoration implements IModelDeltaDecoration {
     private _decorationId: string | undefined;

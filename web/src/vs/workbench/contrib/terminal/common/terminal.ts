@@ -41,10 +41,10 @@ import {
     TitleEventSource
 } from '@vswork/platform/terminal/common/terminal.js';
 
-import { IExtensionPointDescriptor } from '../../../services/extensions/common/extensionsRegistry.js';
-import { AccessibilityCommandId } from '../../accessibility/common/accessibilityCommands.js';
-import { defaultTerminalContribCommandsToSkipShell } from '../terminalContribExports.js';
-import { IEnvironmentVariableInfo } from './environmentVariable.js';
+import { IExtensionPointDescriptor } from '@/vs/workbench/services/extensions/common/extensionsRegistry.js';
+import { AccessibilityCommandId } from '@/vs/workbench/contrib/accessibility/common/accessibilityCommands.js';
+import { defaultTerminalContribCommandsToSkipShell } from '@/vs/workbench/contrib/terminal/terminalContribExports.js';
+import { IEnvironmentVariableInfo } from '@/vs/workbench/contrib/terminal/common/environmentVariable.js';
 
 export const TERMINAL_VIEW_ID = 'terminal';
 

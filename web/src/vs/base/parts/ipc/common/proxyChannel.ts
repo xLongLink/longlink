@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { ErrorNoTelemetry } from '../../../common/errors.js';
-import { Event } from '../../../common/event.js';
-import type { DisposableStore } from '../../../common/lifecycle.js';
-import { revive } from '../../../common/marshalling.js';
-import * as strings from '../../../common/strings.js';
-import { isUndefinedOrNull } from '../../../common/types.js';
-import type { IChannel, IServerChannel } from './ipc.js';
+import { ErrorNoTelemetry } from '@/vs/base/common/errors.js';
+import { Event } from '@/vs/base/common/event.js';
+import type { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { revive } from '@/vs/base/common/marshalling.js';
+import * as strings from '@/vs/base/common/strings.js';
+import { isUndefinedOrNull } from '@/vs/base/common/types.js';
+import type { IChannel, IServerChannel } from '@/vs/base/parts/ipc/common/ipc.js';
 
 function isEvent(value: unknown): value is Event<unknown> {
     return typeof value === 'function';

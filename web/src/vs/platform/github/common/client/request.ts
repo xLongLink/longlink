@@ -8,11 +8,11 @@ import { CancellationToken } from '@vswork/core/common/cancellation.js';
 import { CancellationError, isCancellationError } from '@vswork/core/common/errors.js';
 import { DisposableStore } from '@vswork/core/common/lifecycle.js';
 
-import { GitHubRequestError, MissingCommitError } from '../githubTypes.js';
-import { parseResponseJson } from '../responseReader.js';
-import { GitHubRequestDomain, gitHubRequestDomains, RequestPriority } from '../types.js';
-import { ContentType } from './headers.js';
-import { parse } from './schema.js';
+import { GitHubRequestError, MissingCommitError } from '@/vs/platform/github/common/githubTypes.js';
+import { parseResponseJson } from '@/vs/platform/github/common/responseReader.js';
+import { GitHubRequestDomain, gitHubRequestDomains, RequestPriority } from '@/vs/platform/github/common/types.js';
+import { ContentType } from '@/vs/platform/github/common/client/headers.js';
+import { parse } from '@/vs/platform/github/common/client/schema.js';
 
 /** Caller attribution, scheduling, cache policy, and an optional tighter absolute request deadline. */
 export interface ApiRequestOptions {

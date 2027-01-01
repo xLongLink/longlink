@@ -11,10 +11,10 @@ import { IProductService } from '@vswork/platform/product/common/productService.
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 import { IUserDataProfilesService } from '@vswork/platform/userDataProfile/common/userDataProfile.js';
 
-import { IRemoteUserDataProfilesService } from '../../userDataProfile/common/remoteUserDataProfiles.js';
-import { IUserDataProfileService } from '../../userDataProfile/common/userDataProfile.js';
-import { DidChangeProfileEvent, IProfileAwareExtensionManagementService } from './extensionManagement.js';
-import { ProfileAwareExtensionManagementChannelClient } from './extensionManagementChannelClient.js';
+import { IRemoteUserDataProfilesService } from '@/vs/workbench/services/userDataProfile/common/remoteUserDataProfiles.js';
+import { IUserDataProfileService } from '@/vs/workbench/services/userDataProfile/common/userDataProfile.js';
+import { DidChangeProfileEvent, IProfileAwareExtensionManagementService } from '@/vs/workbench/services/extensionManagement/common/extensionManagement.js';
+import { ProfileAwareExtensionManagementChannelClient } from '@/vs/workbench/services/extensionManagement/common/extensionManagementChannelClient.js';
 
 export class RemoteExtensionManagementService
     extends ProfileAwareExtensionManagementChannelClient

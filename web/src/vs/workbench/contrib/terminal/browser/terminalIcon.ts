@@ -15,9 +15,9 @@ import { getIconRegistry } from '@vswork/platform/theme/common/iconRegistry.js';
 import { ColorScheme, isDark } from '@vswork/platform/theme/common/theme.js';
 import { IColorTheme } from '@vswork/platform/theme/common/themeService.js';
 
-import { ITerminalProfileResolverService } from '../common/terminal.js';
-import { ansiColorMap } from '../common/terminalColorRegistry.js';
-import { ITerminalInstance } from './terminal.js';
+import { ITerminalProfileResolverService } from '@/vs/workbench/contrib/terminal/common/terminal.js';
+import { ansiColorMap } from '@/vs/workbench/contrib/terminal/common/terminalColorRegistry.js';
+import { ITerminalInstance } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
 
 export function getColorClass(colorKey: string): string;
 export function getColorClass(profile: ITerminalProfile): string;

@@ -43,7 +43,7 @@ import {
     StatusbarEntryKinds,
     ToggleTooltipCommand,
     TooltipContent
-} from '../../../services/statusbar/browser/statusbar.js';
+} from '@/vs/workbench/services/statusbar/browser/statusbar.js';
 
 export class StatusbarEntryItem extends Disposable {
     private readonly label: StatusBarCodiconLabel;

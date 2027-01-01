@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { decodeKeybinding, Keybinding, KeyCodeChord } from '../../../../src/vs/base/common/keybindings.js';
+import { decodeKeybinding, Keybinding, KeyCodeChord } from '@/vs/base/common/keybindings.js';
 import {
     EVENT_KEY_CODE_MAP,
     IMMUTABLE_CODE_TO_KEY_CODE,
@@ -17,9 +17,9 @@ import {
     NATIVE_WINDOWS_KEY_CODE_TO_KEY_CODE,
     ScanCode,
     ScanCodeUtils
-} from '../../../../src/vs/base/common/keyCodes.js';
-import { OperatingSystem } from '../../../../src/vs/base/common/platform.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from './utils.js';
+} from '@/vs/base/common/keyCodes.js';
+import { OperatingSystem } from '@/vs/base/common/platform.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 suite('keyCodes', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

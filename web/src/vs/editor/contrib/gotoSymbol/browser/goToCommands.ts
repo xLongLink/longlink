@@ -29,32 +29,32 @@ import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindings
 import { INotificationService } from '@vswork/platform/notification/common/notification.js';
 import { IEditorProgressService } from '@vswork/platform/progress/common/progress.js';
 
-import { IActiveCodeEditor, ICodeEditor, isCodeEditor } from '../../../browser/editorBrowser.js';
-import { EditorAction2, ServicesAccessor } from '../../../browser/editorExtensions.js';
-import { ICodeEditorService } from '../../../browser/services/codeEditorService.js';
-import { EmbeddedCodeEditorWidget } from '../../../browser/widget/codeEditor/embeddedCodeEditorWidget.js';
-import { EditorOption, GoToLocationValues } from '../../../common/config/editorOptions.js';
-import * as corePosition from '../../../common/core/position.js';
-import { IRange, Range } from '../../../common/core/range.js';
-import { IWordAtPosition } from '../../../common/core/wordHelper.js';
-import { ScrollType } from '../../../common/editorCommon.js';
-import { EditorContextKeys } from '../../../common/editorContextKeys.js';
-import { isLocation, isLocationLink, Location, LocationLink } from '../../../common/languages.js';
-import { ITextModel } from '../../../common/model.js';
-import { ILanguageFeaturesService } from '../../../common/services/languageFeatures.js';
-import { CodeEditorStateFlag, EditorStateCancellationTokenSource } from '../../editorState/browser/editorState.js';
-import { MessageController } from '../../message/browser/messageController.js';
-import { PeekContext } from '../../peekView/browser/peekView.js';
+import { IActiveCodeEditor, ICodeEditor, isCodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { EditorAction2, ServicesAccessor } from '@/vs/editor/browser/editorExtensions.js';
+import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
+import { EmbeddedCodeEditorWidget } from '@/vs/editor/browser/widget/codeEditor/embeddedCodeEditorWidget.js';
+import { EditorOption, GoToLocationValues } from '@/vs/editor/common/config/editorOptions.js';
+import * as corePosition from '@/vs/editor/common/core/position.js';
+import { IRange, Range } from '@/vs/editor/common/core/range.js';
+import { IWordAtPosition } from '@/vs/editor/common/core/wordHelper.js';
+import { ScrollType } from '@/vs/editor/common/editorCommon.js';
+import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
+import { isLocation, isLocationLink, Location, LocationLink } from '@/vs/editor/common/languages.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+import { CodeEditorStateFlag, EditorStateCancellationTokenSource } from '@/vs/editor/contrib/editorState/browser/editorState.js';
+import { MessageController } from '@/vs/editor/contrib/message/browser/messageController.js';
+import { PeekContext } from '@/vs/editor/contrib/peekView/browser/peekView.js';
 import {
     getDeclarationsAtPosition,
     getDefinitionsAtPosition,
     getImplementationsAtPosition,
     getReferencesAtPosition,
     getTypeDefinitionsAtPosition
-} from './goToSymbol.js';
-import { ReferencesController } from './peek/referencesController.js';
-import { ReferencesModel } from './referencesModel.js';
-import { ISymbolNavigationService } from './symbolNavigation.js';
+} from '@/vs/editor/contrib/gotoSymbol/browser/goToSymbol.js';
+import { ReferencesController } from '@/vs/editor/contrib/gotoSymbol/browser/peek/referencesController.js';
+import { ReferencesModel } from '@/vs/editor/contrib/gotoSymbol/browser/referencesModel.js';
+import { ISymbolNavigationService } from '@/vs/editor/contrib/gotoSymbol/browser/symbolNavigation.js';
 
 MenuRegistry.appendMenuItem(MenuId.EditorContext, {
     submenu: MenuId.EditorContextPeek,

@@ -1,4 +1,4 @@
-import { Technology } from './technology';
+import { Technology } from '@/components/svg/technology';
 
 export function TailwindSketch() {
     return (

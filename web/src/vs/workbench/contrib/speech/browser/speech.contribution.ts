@@ -5,7 +5,7 @@
 
 import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
 
-import { ISpeechService } from '../common/speechService.js';
-import { SpeechService } from './speechService.js';
+import { ISpeechService } from '@/vs/workbench/contrib/speech/common/speechService.js';
+import { SpeechService } from '@/vs/workbench/contrib/speech/browser/speechService.js';
 
 registerSingleton(ISpeechService, SpeechService, InstantiationType.Eager /* Reads Extension Points */);

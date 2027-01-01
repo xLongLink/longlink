@@ -8,15 +8,15 @@ import assert from 'assert';
 import { splitLines } from '@vswork/core/common/strings.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { Position } from '../../../../../../src/vs/editor/common/core/position.js';
-import { Range } from '../../../../../../src/vs/editor/common/core/range.js';
-import { WordCharacterClassifier } from '../../../../../../src/vs/editor/common/core/wordCharacterClassifier.js';
-import { DefaultEndOfLine, ITextSnapshot, SearchData } from '../../../../../../src/vs/editor/common/model.js';
-import { PieceTreeBase } from '../../../../../../src/vs/editor/common/model/pieceTreeTextBuffer/pieceTreeBase.js';
-import { PieceTreeTextBuffer } from '../../../../../../src/vs/editor/common/model/pieceTreeTextBuffer/pieceTreeTextBuffer.js';
-import { PieceTreeTextBufferBuilder } from '../../../../../../src/vs/editor/common/model/pieceTreeTextBuffer/pieceTreeTextBufferBuilder.js';
-import { NodeColor, SENTINEL, TreeNode } from '../../../../../../src/vs/editor/common/model/pieceTreeTextBuffer/rbTreeBase.js';
-import { createTextModel } from '../../testTextModel.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { WordCharacterClassifier } from '@/vs/editor/common/core/wordCharacterClassifier.js';
+import { DefaultEndOfLine, ITextSnapshot, SearchData } from '@/vs/editor/common/model.js';
+import { PieceTreeBase } from '@/vs/editor/common/model/pieceTreeTextBuffer/pieceTreeBase.js';
+import { PieceTreeTextBuffer } from '@/vs/editor/common/model/pieceTreeTextBuffer/pieceTreeTextBuffer.js';
+import { PieceTreeTextBufferBuilder } from '@/vs/editor/common/model/pieceTreeTextBuffer/pieceTreeTextBufferBuilder.js';
+import { NodeColor, SENTINEL, TreeNode } from '@/vs/editor/common/model/pieceTreeTextBuffer/rbTreeBase.js';
+import { createTextModel } from '@web/editor/tests/editor/common/testTextModel.js';
 
 const alphabet = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ\r\n';
 

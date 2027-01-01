@@ -14,8 +14,8 @@ import { getSizeRegistry, sizeValueToCss } from '@vswork/platform/theme/common/s
 import { ISizeService } from '@vswork/platform/theme/common/sizeService.js';
 import { ColorScheme } from '@vswork/platform/theme/common/theme.js';
 
-import { IWorkbenchColorTheme, IWorkbenchThemeService } from '../../../services/themes/common/workbenchThemeService.js';
-import { WebviewStyles } from './webview.js';
+import { IWorkbenchColorTheme, IWorkbenchThemeService } from '@/vs/workbench/services/themes/common/workbenchThemeService.js';
+import { WebviewStyles } from '@/vs/workbench/contrib/webview/browser/webview.js';
 
 interface WebviewThemeData {
     readonly activeTheme: string;

@@ -11,8 +11,8 @@ import { IContextViewService } from '@vswork/platform/contextview/browser/contex
 import { IHoverService } from '@vswork/platform/hover/browser/hover.js';
 import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
 
-import { SimpleFindWidget } from '../../codeEditor/browser/find/simpleFindWidget.js';
-import { KEYBINDING_CONTEXT_WEBVIEW_FIND_WIDGET_FOCUSED } from './webview.js';
+import { SimpleFindWidget } from '@/vs/workbench/contrib/codeEditor/browser/find/simpleFindWidget.js';
+import { KEYBINDING_CONTEXT_WEBVIEW_FIND_WIDGET_FOCUSED } from '@/vs/workbench/contrib/webview/browser/webview.js';
 
 export interface WebviewFindDelegate {
     readonly hasFindResult: Event<boolean>;

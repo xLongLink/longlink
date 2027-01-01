@@ -15,11 +15,11 @@ import {
     IMergedEnvironmentVariableCollectionDiff
 } from '@vswork/platform/terminal/common/environmentVariable.js';
 
-import { IExtensionService } from '../../../services/extensions/common/extensions.js';
-import { IEnvironmentVariableInfo } from '../common/environmentVariable.js';
-import { ITerminalStatus, ITerminalStatusHoverAction, TerminalCommandId } from '../common/terminal.js';
-import { ITerminalService } from './terminal.js';
-import { TerminalStatus } from './terminalStatusList.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { IEnvironmentVariableInfo } from '@/vs/workbench/contrib/terminal/common/environmentVariable.js';
+import { ITerminalStatus, ITerminalStatusHoverAction, TerminalCommandId } from '@/vs/workbench/contrib/terminal/common/terminal.js';
+import { ITerminalService } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
+import { TerminalStatus } from '@/vs/workbench/contrib/terminal/browser/terminalStatusList.js';
 
 export class EnvironmentVariableInfoStale implements IEnvironmentVariableInfo {
     readonly requiresAction = true;

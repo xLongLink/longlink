@@ -6,8 +6,8 @@
 import { IStringDictionary } from '@vswork/core/common/collections.js';
 import * as objects from '@vswork/core/common/objects.js';
 
-import { ILogService } from '../../log/common/log.js';
-import { IStorageValue, SYNC_SERVICE_URL_TYPE } from './userDataSync.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { IStorageValue, SYNC_SERVICE_URL_TYPE } from '@/vs/platform/userDataSync/common/userDataSync.js';
 
 export interface IMergeResult {
     local: { added: IStringDictionary<IStorageValue>; removed: string[]; updated: IStringDictionary<IStorageValue> };

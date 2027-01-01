@@ -5,11 +5,11 @@
 
 import { derived, IReader } from '@vswork/core/common/observable.js';
 
-import { ObservableCodeEditor } from '../../../../../../../browser/observableCodeEditor.js';
-import { Size2D } from '../../../../../../../common/core/2d/size.js';
-import { LineRange } from '../../../../../../../common/core/ranges/lineRange.js';
-import { OffsetRange } from '../../../../../../../common/core/ranges/offsetRange.js';
-import { getMaxTowerHeightInAvailableArea } from '../../utils/towersLayout.js';
+import { ObservableCodeEditor } from '@/vs/editor/browser/observableCodeEditor.js';
+import { Size2D } from '@/vs/editor/common/core/2d/size.js';
+import { LineRange } from '@/vs/editor/common/core/ranges/lineRange.js';
+import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
+import { getMaxTowerHeightInAvailableArea } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/utils/towersLayout.js';
 
 /**
  * Layout constants used for the long-distance hint widget.

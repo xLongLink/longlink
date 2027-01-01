@@ -14,16 +14,16 @@ import { IConfigurationService } from '@vswork/platform/configuration/common/con
 import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js';
 import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
 
-import { EditorContextKeys } from '../../../common/editorContextKeys.js';
-import { ICodeEditor, IDiffEditor } from '../../editorBrowser.js';
-import { EditorAction2, ServicesAccessor } from '../../editorExtensions.js';
-import { ICodeEditorService } from '../../services/codeEditorService.js';
-import { DiffEditorWidget } from './diffEditorWidget.js';
-import './registrations.contribution.js';
+import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
+import { ICodeEditor, IDiffEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { EditorAction2, ServicesAccessor } from '@/vs/editor/browser/editorExtensions.js';
+import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
+import { DiffEditorWidget } from '@/vs/editor/browser/widget/diffEditor/diffEditorWidget.js';
+import '@/vs/editor/browser/widget/diffEditor/registrations.contribution.js';
 import { URI } from '@vswork/core/common/uri.js';
 
-import { EditorOption } from '../../../common/config/editorOptions.js';
-import { DiffEditorSelectionHunkToolbarContext } from './features/gutterFeature.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { DiffEditorSelectionHunkToolbarContext } from '@/vs/editor/browser/widget/diffEditor/features/gutterFeature.js';
 
 export class ToggleCollapseUnchangedRegions extends Action2 {
     constructor() {

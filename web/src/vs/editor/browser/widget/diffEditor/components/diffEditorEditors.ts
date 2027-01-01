@@ -17,16 +17,16 @@ import { IContextKeyService } from '@vswork/platform/contextkey/common/contextke
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
 
-import { EditorOptions, IEditorOptions } from '../../../../common/config/editorOptions.js';
-import { Position } from '../../../../common/core/position.js';
-import { IContentSizeChangedEvent } from '../../../../common/editorCommon.js';
-import { IEditorConstructionOptions } from '../../../config/editorConfiguration.js';
-import { IDiffEditorConstructionOptions } from '../../../editorBrowser.js';
-import { observableCodeEditor } from '../../../observableCodeEditor.js';
-import { CodeEditorWidget, ICodeEditorWidgetOptions } from '../../codeEditor/codeEditorWidget.js';
-import { DiffEditorOptions } from '../diffEditorOptions.js';
-import { IDiffCodeEditorWidgetOptions } from '../diffEditorWidget.js';
-import { OverviewRulerFeature } from '../features/overviewRulerFeature.js';
+import { EditorOptions, IEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { IContentSizeChangedEvent } from '@/vs/editor/common/editorCommon.js';
+import { IEditorConstructionOptions } from '@/vs/editor/browser/config/editorConfiguration.js';
+import { IDiffEditorConstructionOptions } from '@/vs/editor/browser/editorBrowser.js';
+import { observableCodeEditor } from '@/vs/editor/browser/observableCodeEditor.js';
+import { CodeEditorWidget, ICodeEditorWidgetOptions } from '@/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
+import { DiffEditorOptions } from '@/vs/editor/browser/widget/diffEditor/diffEditorOptions.js';
+import { IDiffCodeEditorWidgetOptions } from '@/vs/editor/browser/widget/diffEditor/diffEditorWidget.js';
+import { OverviewRulerFeature } from '@/vs/editor/browser/widget/diffEditor/features/overviewRulerFeature.js';
 
 export class DiffEditorEditors extends Disposable {
     public readonly original;

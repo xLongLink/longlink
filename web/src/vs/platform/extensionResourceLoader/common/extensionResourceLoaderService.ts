@@ -6,16 +6,16 @@
 import { CancellationToken } from '@vswork/core/common/cancellation.js';
 import { URI } from '@vswork/core/common/uri.js';
 
-import { IConfigurationService } from '../../configuration/common/configuration.js';
-import { IEnvironmentService } from '../../environment/common/environment.js';
-import { IExtensionGalleryManifestService } from '../../extensionManagement/common/extensionGalleryManifest.js';
-import { IFileService } from '../../files/common/files.js';
-import { InstantiationType, registerSingleton } from '../../instantiation/common/extensions.js';
-import { ILogService } from '../../log/common/log.js';
-import { IProductService } from '../../product/common/productService.js';
-import { asTextOrError, IRequestService } from '../../request/common/request.js';
-import { IStorageService } from '../../storage/common/storage.js';
-import { AbstractExtensionResourceLoaderService, IExtensionResourceLoaderService } from './extensionResourceLoader.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
+import { IExtensionGalleryManifestService } from '@/vs/platform/extensionManagement/common/extensionGalleryManifest.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { IProductService } from '@/vs/platform/product/common/productService.js';
+import { asTextOrError, IRequestService } from '@/vs/platform/request/common/request.js';
+import { IStorageService } from '@/vs/platform/storage/common/storage.js';
+import { AbstractExtensionResourceLoaderService, IExtensionResourceLoaderService } from '@/vs/platform/extensionResourceLoader/common/extensionResourceLoader.js';
 
 export class ExtensionResourceLoaderService extends AbstractExtensionResourceLoaderService {
     constructor(

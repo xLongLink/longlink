@@ -13,11 +13,11 @@ import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js
 import { InputFocusedContext } from '@vswork/platform/contextkey/common/contextkeys.js';
 import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { AccessibilityVerbositySettingId } from '../../accessibility/browser/accessibilityConfiguration.js';
-import { NOTEBOOK_CELL_LIST_FOCUSED } from '../common/notebookContextKeys.js';
-import { getNotebookEditorFromEditorPane } from './notebookBrowser.js';
-import { getAllOutputsText } from './viewModel/cellOutputTextHelper.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { AccessibilityVerbositySettingId } from '@/vs/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
+import { NOTEBOOK_CELL_LIST_FOCUSED } from '@/vs/workbench/contrib/notebook/common/notebookContextKeys.js';
+import { getNotebookEditorFromEditorPane } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { getAllOutputsText } from '@/vs/workbench/contrib/notebook/browser/viewModel/cellOutputTextHelper.js';
 
 export class NotebookAccessibleView implements IAccessibleViewImplementation {
     readonly priority = 100;

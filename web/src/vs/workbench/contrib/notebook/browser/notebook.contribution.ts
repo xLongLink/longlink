@@ -36,23 +36,23 @@ import { ILabelService } from '@vswork/platform/label/common/label.js';
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 import { IUndoRedoService } from '@vswork/platform/undoRedo/common/undoRedo.js';
 
-import { EditorPaneDescriptor, IEditorPaneRegistry } from '../../../browser/editor.js';
+import { EditorPaneDescriptor, IEditorPaneRegistry } from '@/vs/workbench/browser/editor.js';
 import {
     IWorkbenchContribution,
     registerWorkbenchContribution2,
     WorkbenchPhase
-} from '../../../common/contributions.js';
-import { EditorExtensions, IEditorFactoryRegistry, IEditorSerializer } from '../../../common/editor.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
-import { IEditorGroupsService } from '../../../services/editor/common/editorGroupsService.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { IExtensionService } from '../../../services/extensions/common/extensions.js';
-import { IWorkingCopyIdentifier } from '../../../services/workingCopy/common/workingCopy.js';
+} from '@/vs/workbench/common/contributions.js';
+import { EditorExtensions, IEditorFactoryRegistry, IEditorSerializer } from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { IWorkingCopyIdentifier } from '@/vs/workbench/services/workingCopy/common/workingCopy.js';
 import {
     IWorkingCopyEditorHandler,
     IWorkingCopyEditorService
-} from '../../../services/workingCopy/common/workingCopyEditorService.js';
-import { INotebookCellStatusBarService } from '../common/notebookCellStatusBarService.js';
+} from '@/vs/workbench/services/workingCopy/common/workingCopyEditorService.js';
+import { INotebookCellStatusBarService } from '@/vs/workbench/contrib/notebook/common/notebookCellStatusBarService.js';
 import {
     CellKind,
     CellUri,
@@ -63,69 +63,69 @@ import {
     NotebookMetadataUri,
     NotebookSetting,
     NotebookWorkingCopyTypeIdentifier
-} from '../common/notebookCommon.js';
-import { NotebookDiffEditorInput } from '../common/notebookDiffEditorInput.js';
-import { NotebookEditorInput, NotebookEditorInputOptions } from '../common/notebookEditorInput.js';
-import { INotebookEditorModelResolverService } from '../common/notebookEditorModelResolverService.js';
-import { NotebookModelResolverServiceImpl } from '../common/notebookEditorModelResolverServiceImpl.js';
-import { INotebookKernelHistoryService, INotebookKernelService } from '../common/notebookKernelService.js';
-import { INotebookRendererMessagingService } from '../common/notebookRendererMessagingService.js';
-import { INotebookService } from '../common/notebookService.js';
-import { INotebookEditorWorkerService } from '../common/services/notebookWorkerService.js';
-import { getFormattedOutputJSON, getStreamOutputData } from './diff/diffElementViewModel.js';
-import { NotebookTextDiffEditor } from './diff/notebookDiffEditor.js';
-import { NotebookEditor } from './notebookEditor.js';
-import { NotebookCellStatusBarService } from './services/notebookCellStatusBarServiceImpl.js';
-import { INotebookEditorService } from './services/notebookEditorService.js';
-import { NotebookEditorWidgetService } from './services/notebookEditorServiceImpl.js';
-import { NotebookKernelService } from './services/notebookKernelServiceImpl.js';
-import { NotebookRendererMessagingService } from './services/notebookRendererMessagingServiceImpl.js';
-import { NotebookService } from './services/notebookServiceImpl.js';
-import { NotebookEditorWorkerServiceImpl } from './services/notebookWorkerServiceImpl.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { NotebookDiffEditorInput } from '@/vs/workbench/contrib/notebook/common/notebookDiffEditorInput.js';
+import { NotebookEditorInput, NotebookEditorInputOptions } from '@/vs/workbench/contrib/notebook/common/notebookEditorInput.js';
+import { INotebookEditorModelResolverService } from '@/vs/workbench/contrib/notebook/common/notebookEditorModelResolverService.js';
+import { NotebookModelResolverServiceImpl } from '@/vs/workbench/contrib/notebook/common/notebookEditorModelResolverServiceImpl.js';
+import { INotebookKernelHistoryService, INotebookKernelService } from '@/vs/workbench/contrib/notebook/common/notebookKernelService.js';
+import { INotebookRendererMessagingService } from '@/vs/workbench/contrib/notebook/common/notebookRendererMessagingService.js';
+import { INotebookService } from '@/vs/workbench/contrib/notebook/common/notebookService.js';
+import { INotebookEditorWorkerService } from '@/vs/workbench/contrib/notebook/common/services/notebookWorkerService.js';
+import { getFormattedOutputJSON, getStreamOutputData } from '@/vs/workbench/contrib/notebook/browser/diff/diffElementViewModel.js';
+import { NotebookTextDiffEditor } from '@/vs/workbench/contrib/notebook/browser/diff/notebookDiffEditor.js';
+import { NotebookEditor } from '@/vs/workbench/contrib/notebook/browser/notebookEditor.js';
+import { NotebookCellStatusBarService } from '@/vs/workbench/contrib/notebook/browser/services/notebookCellStatusBarServiceImpl.js';
+import { INotebookEditorService } from '@/vs/workbench/contrib/notebook/browser/services/notebookEditorService.js';
+import { NotebookEditorWidgetService } from '@/vs/workbench/contrib/notebook/browser/services/notebookEditorServiceImpl.js';
+import { NotebookKernelService } from '@/vs/workbench/contrib/notebook/browser/services/notebookKernelServiceImpl.js';
+import { NotebookRendererMessagingService } from '@/vs/workbench/contrib/notebook/browser/services/notebookRendererMessagingServiceImpl.js';
+import { NotebookService } from '@/vs/workbench/contrib/notebook/browser/services/notebookServiceImpl.js';
+import { NotebookEditorWorkerServiceImpl } from '@/vs/workbench/contrib/notebook/browser/services/notebookWorkerServiceImpl.js';
 import {
     INotebookCellOutlineDataSourceFactory,
     NotebookCellOutlineDataSourceFactory
-} from './viewModel/notebookOutlineDataSourceFactory.js';
+} from '@/vs/workbench/contrib/notebook/browser/viewModel/notebookOutlineDataSourceFactory.js';
 
 // Editor Controller
-import './controller/coreActions.js';
-import './controller/insertCellActions.js';
-import './controller/executeActions.js';
-import './controller/sectionActions.js';
-import './controller/layoutActions.js';
-import './controller/editActions.js';
-import './controller/cellOutputActions.js';
-import './controller/apiActions.js';
-import './controller/foldingController.js';
-import './controller/variablesActions.js';
+import '@/vs/workbench/contrib/notebook/browser/controller/coreActions.js';
+import '@/vs/workbench/contrib/notebook/browser/controller/insertCellActions.js';
+import '@/vs/workbench/contrib/notebook/browser/controller/executeActions.js';
+import '@/vs/workbench/contrib/notebook/browser/controller/sectionActions.js';
+import '@/vs/workbench/contrib/notebook/browser/controller/layoutActions.js';
+import '@/vs/workbench/contrib/notebook/browser/controller/editActions.js';
+import '@/vs/workbench/contrib/notebook/browser/controller/cellOutputActions.js';
+import '@/vs/workbench/contrib/notebook/browser/controller/apiActions.js';
+import '@/vs/workbench/contrib/notebook/browser/controller/foldingController.js';
+import '@/vs/workbench/contrib/notebook/browser/controller/variablesActions.js';
 
 // Editor Contribution
-import './contrib/editorHint/emptyCellEditorHint.js';
-import './contrib/clipboard/notebookClipboard.js';
-import './contrib/find/notebookFind.js';
-import './contrib/format/formatting.js';
-import './contrib/saveParticipants/saveParticipants.js';
-import './contrib/layout/layoutActions.js';
-import './contrib/marker/markerProvider.js';
-import './contrib/navigation/arrow.js';
-import './contrib/outline/notebookOutline.js';
-import './contrib/profile/notebookProfile.js';
-import './contrib/cellStatusBar/statusBarProviders.js';
-import './contrib/cellStatusBar/contributedStatusBarItemController.js';
-import './contrib/cellStatusBar/executionStatusBarItemController.js';
-import './contrib/editorStatusBar/editorStatusBar.js';
-import './contrib/undoRedo/notebookUndoRedo.js';
-import './contrib/cellCommands/cellCommands.js';
-import './contrib/viewportWarmup/viewportWarmup.js';
-import './contrib/troubleshoot/layout.js';
-import './contrib/execute/executionEditorProgress.js';
-import './contrib/kernelDetection/notebookKernelDetection.js';
-import './contrib/multicursor/notebookMulticursor.js';
-import './contrib/multicursor/notebookSelectionHighlight.js';
-import './contrib/notebookVariables/notebookInlineVariables.js';
+import '@/vs/workbench/contrib/notebook/browser/contrib/editorHint/emptyCellEditorHint.js';
+import '@/vs/workbench/contrib/notebook/browser/contrib/clipboard/notebookClipboard.js';
+import '@/vs/workbench/contrib/notebook/browser/contrib/find/notebookFind.js';
+import '@/vs/workbench/contrib/notebook/browser/contrib/format/formatting.js';
+import '@/vs/workbench/contrib/notebook/browser/contrib/saveParticipants/saveParticipants.js';
+import '@/vs/workbench/contrib/notebook/browser/contrib/layout/layoutActions.js';
+import '@/vs/workbench/contrib/notebook/browser/contrib/marker/markerProvider.js';
+import '@/vs/workbench/contrib/notebook/browser/contrib/navigation/arrow.js';
+import '@/vs/workbench/contrib/notebook/browser/contrib/outline/notebookOutline.js';
+import '@/vs/workbench/contrib/notebook/browser/contrib/profile/notebookProfile.js';
+import '@/vs/workbench/contrib/notebook/browser/contrib/cellStatusBar/statusBarProviders.js';
+import '@/vs/workbench/contrib/notebook/browser/contrib/cellStatusBar/contributedStatusBarItemController.js';
+import '@/vs/workbench/contrib/notebook/browser/contrib/cellStatusBar/executionStatusBarItemController.js';
+import '@/vs/workbench/contrib/notebook/browser/contrib/editorStatusBar/editorStatusBar.js';
+import '@/vs/workbench/contrib/notebook/browser/contrib/undoRedo/notebookUndoRedo.js';
+import '@/vs/workbench/contrib/notebook/browser/contrib/cellCommands/cellCommands.js';
+import '@/vs/workbench/contrib/notebook/browser/contrib/viewportWarmup/viewportWarmup.js';
+import '@/vs/workbench/contrib/notebook/browser/contrib/troubleshoot/layout.js';
+import '@/vs/workbench/contrib/notebook/browser/contrib/execute/executionEditorProgress.js';
+import '@/vs/workbench/contrib/notebook/browser/contrib/kernelDetection/notebookKernelDetection.js';
+import '@/vs/workbench/contrib/notebook/browser/contrib/multicursor/notebookMulticursor.js';
+import '@/vs/workbench/contrib/notebook/browser/contrib/multicursor/notebookSelectionHighlight.js';
+import '@/vs/workbench/contrib/notebook/browser/contrib/notebookVariables/notebookInlineVariables.js';
 
 // Diff Editor Contribution
-import './diff/notebookDiffActions.js';
+import '@/vs/workbench/contrib/notebook/browser/diff/notebookDiffActions.js';
 
 import { ICodeEditorService } from '@vswork/editor/browser/services/codeEditorService.js';
 // Services
@@ -136,27 +136,27 @@ import { ILanguageFeaturesService } from '@vswork/editor/common/services/languag
 import { AccessibleViewRegistry } from '@vswork/platform/accessibility/browser/accessibleViewRegistry.js';
 import product from '@vswork/platform/product/common/product.js';
 
-import { COMMENTEDITOR_DECORATION_KEY } from '../../comments/browser/commentReply.js';
-import { DefaultFormatter } from '../../format/browser/formatActionsMultiple.js';
-import { getFormattedMetadataJSON } from '../common/model/notebookCellTextModel.js';
-import { getFormattedNotebookMetadataJSON } from '../common/model/notebookMetadataTextModel.js';
-import { INotebookExecutionService } from '../common/notebookExecutionService.js';
-import { INotebookExecutionStateService } from '../common/notebookExecutionStateService.js';
-import { INotebookKeymapService } from '../common/notebookKeymapService.js';
-import { INotebookLoggingService } from '../common/notebookLoggingService.js';
-import { NotebookVariables } from './contrib/notebookVariables/notebookVariables.js';
-import { NotebookMultiTextDiffEditor } from './diff/notebookMultiDiffEditor.js';
-import { NotebookMultiDiffEditorInput } from './diff/notebookMultiDiffEditorInput.js';
-import { NotebookAccessibilityHelp } from './notebookAccessibilityHelp.js';
-import { NotebookAccessibleView } from './notebookAccessibleView.js';
-import { NotebookOutputEditor } from './outputEditor/notebookOutputEditor.js';
-import { NotebookOutputEditorInput } from './outputEditor/notebookOutputEditorInput.js';
-import { NotebookExecutionService } from './services/notebookExecutionServiceImpl.js';
-import { NotebookExecutionStateService } from './services/notebookExecutionStateServiceImpl.js';
-import { NotebookKernelHistoryService } from './services/notebookKernelHistoryServiceImpl.js';
-import { NotebookKeymapService } from './services/notebookKeymapServiceImpl.js';
-import { NotebookLoggingService } from './services/notebookLoggingServiceImpl.js';
-import { INotebookOutlineEntryFactory, NotebookOutlineEntryFactory } from './viewModel/notebookOutlineEntryFactory.js';
+import { COMMENTEDITOR_DECORATION_KEY } from '@/vs/workbench/contrib/comments/browser/commentReply.js';
+import { DefaultFormatter } from '@/vs/workbench/contrib/format/browser/formatActionsMultiple.js';
+import { getFormattedMetadataJSON } from '@/vs/workbench/contrib/notebook/common/model/notebookCellTextModel.js';
+import { getFormattedNotebookMetadataJSON } from '@/vs/workbench/contrib/notebook/common/model/notebookMetadataTextModel.js';
+import { INotebookExecutionService } from '@/vs/workbench/contrib/notebook/common/notebookExecutionService.js';
+import { INotebookExecutionStateService } from '@/vs/workbench/contrib/notebook/common/notebookExecutionStateService.js';
+import { INotebookKeymapService } from '@/vs/workbench/contrib/notebook/common/notebookKeymapService.js';
+import { INotebookLoggingService } from '@/vs/workbench/contrib/notebook/common/notebookLoggingService.js';
+import { NotebookVariables } from '@/vs/workbench/contrib/notebook/browser/contrib/notebookVariables/notebookVariables.js';
+import { NotebookMultiTextDiffEditor } from '@/vs/workbench/contrib/notebook/browser/diff/notebookMultiDiffEditor.js';
+import { NotebookMultiDiffEditorInput } from '@/vs/workbench/contrib/notebook/browser/diff/notebookMultiDiffEditorInput.js';
+import { NotebookAccessibilityHelp } from '@/vs/workbench/contrib/notebook/browser/notebookAccessibilityHelp.js';
+import { NotebookAccessibleView } from '@/vs/workbench/contrib/notebook/browser/notebookAccessibleView.js';
+import { NotebookOutputEditor } from '@/vs/workbench/contrib/notebook/browser/outputEditor/notebookOutputEditor.js';
+import { NotebookOutputEditorInput } from '@/vs/workbench/contrib/notebook/browser/outputEditor/notebookOutputEditorInput.js';
+import { NotebookExecutionService } from '@/vs/workbench/contrib/notebook/browser/services/notebookExecutionServiceImpl.js';
+import { NotebookExecutionStateService } from '@/vs/workbench/contrib/notebook/browser/services/notebookExecutionStateServiceImpl.js';
+import { NotebookKernelHistoryService } from '@/vs/workbench/contrib/notebook/browser/services/notebookKernelHistoryServiceImpl.js';
+import { NotebookKeymapService } from '@/vs/workbench/contrib/notebook/browser/services/notebookKeymapServiceImpl.js';
+import { NotebookLoggingService } from '@/vs/workbench/contrib/notebook/browser/services/notebookLoggingServiceImpl.js';
+import { INotebookOutlineEntryFactory, NotebookOutlineEntryFactory } from '@/vs/workbench/contrib/notebook/browser/viewModel/notebookOutlineEntryFactory.js';
 
 /*--------------------------------------------------------------------------------------------- */
 

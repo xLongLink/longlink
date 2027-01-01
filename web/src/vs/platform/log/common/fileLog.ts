@@ -15,8 +15,8 @@ import {
     FileOperationResult,
     IFileService,
     whenProviderRegistered
-} from '../../files/common/files.js';
-import { BufferLogger } from './bufferLog.js';
+} from '@/vs/platform/files/common/files.js';
+import { BufferLogger } from '@/vs/platform/log/common/bufferLog.js';
 import {
     AbstractLoggerService,
     AbstractMessageLogger,
@@ -24,7 +24,7 @@ import {
     ILoggerOptions,
     ILoggerService,
     LogLevel
-} from './log.js';
+} from '@/vs/platform/log/common/log.js';
 
 const MAX_FILE_SIZE = 5 * ByteSize.MB;
 

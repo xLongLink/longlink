@@ -13,7 +13,7 @@ import { IContextKeyService } from '@vswork/platform/contextkey/common/contextke
 import { ExtensionIdentifier } from '@vswork/platform/extensions/common/extensions.js';
 import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { INotebookKernelSourceAction } from './notebookCommon.js';
+import { INotebookKernelSourceAction } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
 
 export interface ISelectedNotebooksChangeEvent {
     notebook: URI;

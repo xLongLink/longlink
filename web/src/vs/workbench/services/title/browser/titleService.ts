@@ -5,9 +5,9 @@
 
 import { createDecorator, IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { IAuxiliaryTitlebarPart, ITitlebarPart } from '../../../browser/parts/titlebar/titlebarPart.js';
-import { WindowTitle } from '../../../browser/parts/titlebar/windowTitle.js';
-import { IEditorGroupsContainer } from '../../editor/common/editorGroupsService.js';
+import { IAuxiliaryTitlebarPart, ITitlebarPart } from '@/vs/workbench/browser/parts/titlebar/titlebarPart.js';
+import { WindowTitle } from '@/vs/workbench/browser/parts/titlebar/windowTitle.js';
+import { IEditorGroupsContainer } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
 
 export const ITitleService = createDecorator<ITitleService>('titleService');
 

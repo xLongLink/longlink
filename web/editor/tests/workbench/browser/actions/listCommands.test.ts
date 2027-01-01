@@ -18,8 +18,8 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/comm
 import { CommandsRegistry } from '@vswork/platform/commands/common/commands.js';
 import { IListService, WorkbenchList, WorkbenchObjectTree } from '@vswork/platform/list/browser/listService.js';
 
-import { TestListService, workbenchInstantiationService } from '../workbenchTestServices.js';
-import '../../../../../src/vs/workbench/browser/actions/listCommands.js';
+import { TestListService, workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
+import '@/vs/workbench/browser/actions/listCommands.js';
 
 suite('List commands', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

@@ -6,7 +6,7 @@
 import { onUnexpectedError } from '@vswork/core/common/errors.js';
 import { MutableDisposable } from '@vswork/core/common/lifecycle.js';
 
-import { AbstractMessageLogger, DEFAULT_LOG_LEVEL, ILogger, log, LogLevel } from './log.js';
+import { AbstractMessageLogger, DEFAULT_LOG_LEVEL, ILogger, log, LogLevel } from '@/vs/platform/log/common/log.js';
 
 interface ILog {
     level: LogLevel;

@@ -14,8 +14,8 @@ import {
     IShareableItemDto,
     MainContext,
     MainThreadShareShape
-} from './extHost.protocol.js';
-import { DocumentSelector, Range } from './extHostTypeConverters.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
+import { DocumentSelector, Range } from '@/vs/workbench/api/common/extHostTypeConverters.js';
 
 export class ExtHostShare implements ExtHostShareShape {
     private static handlePool: number = 0;

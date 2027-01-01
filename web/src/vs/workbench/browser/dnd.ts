@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import './media/dnd.css';
+import '@/vs/workbench/browser/media/dnd.css';
 import { BroadcastDataChannel } from '@vswork/core/browser/broadcast.js';
 import { DataTransfers, IDragAndDropData } from '@vswork/core/browser/dnd.js';
 import {
@@ -71,12 +71,12 @@ import {
     isResourceDiffEditorInput,
     isResourceMergeEditorInput,
     isResourceSideBySideEditorInput
-} from '../common/editor.js';
-import { IEditorGroup } from '../services/editor/common/editorGroupsService.js';
-import { IEditorService } from '../services/editor/common/editorService.js';
-import { IHostService } from '../services/host/browser/host.js';
-import { ITextFileService } from '../services/textfile/common/textfiles.js';
-import { IWorkspaceEditingService } from '../services/workspaces/common/workspaceEditing.js';
+} from '@/vs/workbench/common/editor.js';
+import { IEditorGroup } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
+import { ITextFileService } from '@/vs/workbench/services/textfile/common/textfiles.js';
+import { IWorkspaceEditingService } from '@/vs/workbench/services/workspaces/common/workspaceEditing.js';
 
 /**
  * An input, such as a chat input, that takes the drags it accepts before the placement targets of the pane that

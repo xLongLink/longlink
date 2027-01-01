@@ -8,7 +8,7 @@ import assert from 'assert';
 import { asPromise, DeferredPromise } from '@vswork/core/common/async.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { nodeFetch } from './nodeFetch.js';
+import { nodeFetch } from '@web/editor/tests/platform/github/node/nodeFetch.js';
 import {
     gitHubDisconnectResponse,
     gitHubGraphQLResponse,
@@ -20,7 +20,7 @@ import {
     gitHubRedirectResponse,
     gitHubRestStep,
     ProgrammableGitHubServer
-} from './programmableGitHubServer.js';
+} from '@web/editor/tests/platform/github/node/programmableGitHubServer.js';
 
 function readJson(response: Response): Promise<unknown> {
     return response.json();

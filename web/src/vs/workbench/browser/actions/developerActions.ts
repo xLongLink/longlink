@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import './media/actions.css';
+import '@/vs/workbench/browser/actions/media/actions.css';
 
 import {
     $,
@@ -55,12 +55,12 @@ import { IQuickInputService, IQuickPickItem } from '@vswork/platform/quickinput/
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
 
-import { IEditorService } from '../../services/editor/common/editorService.js';
-import { windowLogId } from '../../services/log/common/logConstants.js';
-import { IOutputService } from '../../services/output/common/output.js';
-import { IUserDataProfileService } from '../../services/userDataProfile/common/userDataProfile.js';
-import { IWorkingCopyBackupService } from '../../services/workingCopy/common/workingCopyBackup.js';
-import { IWorkingCopyService } from '../../services/workingCopy/common/workingCopyService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { windowLogId } from '@/vs/workbench/services/log/common/logConstants.js';
+import { IOutputService } from '@/vs/workbench/services/output/common/output.js';
+import { IUserDataProfileService } from '@/vs/workbench/services/userDataProfile/common/userDataProfile.js';
+import { IWorkingCopyBackupService } from '@/vs/workbench/services/workingCopy/common/workingCopyBackup.js';
+import { IWorkingCopyService } from '@/vs/workbench/services/workingCopy/common/workingCopyService.js';
 
 class InspectContextKeysAction extends Action2 {
     constructor() {

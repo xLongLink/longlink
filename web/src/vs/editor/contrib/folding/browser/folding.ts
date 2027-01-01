@@ -10,7 +10,7 @@ import { KeyChord, KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
 import { Disposable, DisposableStore, IDisposable } from '@vswork/core/common/lifecycle.js';
 import { escapeRegExpCharacters } from '@vswork/core/common/strings.js';
 import * as types from '@vswork/core/common/types.js';
-import './folding.css';
+import '@/vs/editor/contrib/folding/browser/folding.css';
 import { Emitter, Event } from '@vswork/core/common/event.js';
 import { StopWatch } from '@vswork/core/common/stopwatch.js';
 import { URI } from '@vswork/core/common/uri.js';
@@ -21,7 +21,7 @@ import { IContextKey, IContextKeyService, RawContextKey } from '@vswork/platform
 import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
 import { INotificationService } from '@vswork/platform/notification/common/notification.js';
 
-import { ICodeEditor, IEditorMouseEvent, MouseTargetType } from '../../../browser/editorBrowser.js';
+import { ICodeEditor, IEditorMouseEvent, MouseTargetType } from '@/vs/editor/browser/editorBrowser.js';
 import {
     EditorAction,
     EditorContributionInstantiation,
@@ -29,25 +29,25 @@ import {
     registerEditorContribution,
     registerInstantiatedEditorAction,
     ServicesAccessor
-} from '../../../browser/editorExtensions.js';
-import { StableEditorScrollState } from '../../../browser/stableEditorScroll.js';
-import { ConfigurationChangedEvent, EditorOption } from '../../../common/config/editorOptions.js';
-import { IPosition } from '../../../common/core/position.js';
-import { IRange } from '../../../common/core/range.js';
-import { Selection } from '../../../common/core/selection.js';
-import { IEditorContribution, ScrollType } from '../../../common/editorCommon.js';
-import { EditorContextKeys } from '../../../common/editorContextKeys.js';
-import { FoldingRange, FoldingRangeKind, FoldingRangeProvider } from '../../../common/languages.js';
-import { ILanguageConfigurationService } from '../../../common/languages/languageConfigurationRegistry.js';
-import { ITextModel } from '../../../common/model.js';
+} from '@/vs/editor/browser/editorExtensions.js';
+import { StableEditorScrollState } from '@/vs/editor/browser/stableEditorScroll.js';
+import { ConfigurationChangedEvent, EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { IPosition } from '@/vs/editor/common/core/position.js';
+import { IRange } from '@/vs/editor/common/core/range.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { IEditorContribution, ScrollType } from '@/vs/editor/common/editorCommon.js';
+import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
+import { FoldingRange, FoldingRangeKind, FoldingRangeProvider } from '@/vs/editor/common/languages.js';
+import { ILanguageConfigurationService } from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
 import {
     IFeatureDebounceInformation,
     ILanguageFeatureDebounceService
-} from '../../../common/services/languageFeatureDebounce.js';
-import { ILanguageFeaturesService } from '../../../common/services/languageFeatures.js';
-import { IModelService } from '../../../common/services/model.js';
-import { IModelContentChangedEvent } from '../../../common/textModelEvents.js';
-import { FoldingDecorationProvider } from './foldingDecorations.js';
+} from '@/vs/editor/common/services/languageFeatureDebounce.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { IModelContentChangedEvent } from '@/vs/editor/common/textModelEvents.js';
+import { FoldingDecorationProvider } from '@/vs/editor/contrib/folding/browser/foldingDecorations.js';
 import {
     CollapseMemento,
     FoldingModel,
@@ -62,11 +62,11 @@ import {
     setCollapseStateLevelsUp,
     setCollapseStateUp,
     toggleCollapseState
-} from './foldingModel.js';
-import { FoldingRegion, FoldingRegions, FoldRange, FoldSource } from './foldingRanges.js';
-import { HiddenRangeModel } from './hiddenRangeModel.js';
-import { IndentRangeProvider } from './indentRangeProvider.js';
-import { SyntaxRangeProvider } from './syntaxRangeProvider.js';
+} from '@/vs/editor/contrib/folding/browser/foldingModel.js';
+import { FoldingRegion, FoldingRegions, FoldRange, FoldSource } from '@/vs/editor/contrib/folding/browser/foldingRanges.js';
+import { HiddenRangeModel } from '@/vs/editor/contrib/folding/browser/hiddenRangeModel.js';
+import { IndentRangeProvider } from '@/vs/editor/contrib/folding/browser/indentRangeProvider.js';
+import { SyntaxRangeProvider } from '@/vs/editor/contrib/folding/browser/syntaxRangeProvider.js';
 
 const CONTEXT_FOLDING_ENABLED = new RawContextKey<boolean>('foldingEnabled', false);
 

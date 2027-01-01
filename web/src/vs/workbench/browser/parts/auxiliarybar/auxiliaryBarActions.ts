@@ -21,16 +21,16 @@ import {
     IsAuxiliaryWindowContext,
     IsSessionsWindowContext,
     SecondarySideBarVisibleContext
-} from '../../../common/contextkeys.js';
-import { ViewContainerLocation, ViewContainerLocationToString } from '../../../common/views.js';
+} from '@/vs/workbench/common/contextkeys.js';
+import { ViewContainerLocation, ViewContainerLocationToString } from '@/vs/workbench/common/views.js';
 import {
     ActivityBarPosition,
     IWorkbenchLayoutService,
     LayoutSettings,
     Parts
-} from '../../../services/layout/browser/layoutService.js';
-import { IPaneCompositePartService } from '../../../services/panecomposite/browser/panecomposite.js';
-import { SwitchCompositeViewAction } from '../compositeBarActions.js';
+} from '@/vs/workbench/services/layout/browser/layoutService.js';
+import { IPaneCompositePartService } from '@/vs/workbench/services/panecomposite/browser/panecomposite.js';
+import { SwitchCompositeViewAction } from '@/vs/workbench/browser/parts/compositeBarActions.js';
 
 const maximizeIcon = registerIcon(
     'auxiliarybar-maximize',

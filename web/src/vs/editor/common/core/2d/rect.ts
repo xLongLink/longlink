@@ -5,9 +5,9 @@
 
 import { BugIndicatingError } from '@vswork/core/common/errors.js';
 
-import { OffsetRange } from '../ranges/offsetRange.js';
-import { Point } from './point.js';
-import { Size2D } from './size.js';
+import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
+import { Point } from '@/vs/editor/common/core/2d/point.js';
+import { Size2D } from '@/vs/editor/common/core/2d/size.js';
 
 export class Rect {
     public static fromPoint(point: Point): Rect {

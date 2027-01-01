@@ -14,9 +14,9 @@ import {
     DiffAlgorithmRollout,
     DiffTimingSampler,
     IDiffTimingSamplingOptions
-} from '../../../../../src/vs/editor/browser/services/diffAlgorithmRollout.js';
-import { IDiffTiming } from '../../../../../src/vs/editor/common/services/diffTiming.js';
-import { ITextResourceConfigurationService } from '../../../../../src/vs/editor/common/services/textResourceConfiguration.js';
+} from '@/vs/editor/browser/services/diffAlgorithmRollout.js';
+import { IDiffTiming } from '@/vs/editor/common/services/diffTiming.js';
+import { ITextResourceConfigurationService } from '@/vs/editor/common/services/textResourceConfiguration.js';
 
 suite('DiffAlgorithmRollout', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

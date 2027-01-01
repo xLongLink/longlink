@@ -37,16 +37,16 @@ import { ILabelService } from '@vswork/platform/label/common/label.js';
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 import { IUndoRedoService } from '@vswork/platform/undoRedo/common/undoRedo.js';
 
-import { EditorPaneDescriptor, IEditorPaneRegistry } from '../../../browser/editor.js';
+import { EditorPaneDescriptor, IEditorPaneRegistry } from '@/vs/workbench/browser/editor.js';
 import {
     IWorkbenchContribution,
     registerWorkbenchContribution2,
     WorkbenchPhase
-} from '../../../common/contributions.js';
-import { EditorExtensions, IEditorFactoryRegistry, IFileEditorInput } from '../../../common/editor.js';
-import { GUESSABLE_ENCODINGS, SUPPORTED_ENCODINGS } from '../../../services/textfile/common/encoding.js';
-import { IUntitledDocumentTelemetryService } from '../../../services/untitled/common/untitledDocumentTelemetry.js';
-import { DirtyFilesIndicator } from '../common/dirtyFilesIndicator.js';
+} from '@/vs/workbench/common/contributions.js';
+import { EditorExtensions, IEditorFactoryRegistry, IFileEditorInput } from '@/vs/workbench/common/editor.js';
+import { GUESSABLE_ENCODINGS, SUPPORTED_ENCODINGS } from '@/vs/workbench/services/textfile/common/encoding.js';
+import { IUntitledDocumentTelemetryService } from '@/vs/workbench/services/untitled/common/untitledDocumentTelemetry.js';
+import { DirtyFilesIndicator } from '@/vs/workbench/contrib/files/common/dirtyFilesIndicator.js';
 import {
     BINARY_TEXT_FILE_MODE,
     FILE_EDITOR_INPUT_ID,
@@ -54,18 +54,18 @@ import {
     LexicographicOptions,
     SortOrder,
     UndoConfirmLevel
-} from '../common/files.js';
-import { BinaryFileEditor } from './editors/binaryFileEditor.js';
-import { FileEditorInputSerializer, FileEditorWorkingCopyEditorHandler } from './editors/fileEditorHandler.js';
-import { FileEditorInput } from './editors/fileEditorInput.js';
-import { TextFileEditor } from './editors/textFileEditor.js';
-import { TextFileEditorTracker } from './editors/textFileEditorTracker.js';
-import { TextFileSaveErrorHandler } from './editors/textFileSaveErrorHandler.js';
-import { ExplorerService, UNDO_REDO_SOURCE } from './explorerService.js';
-import { ExplorerViewletViewsContribution } from './explorerViewlet.js';
-import { IExplorerService } from './files.js';
-import { UntitledDocumentTelemetry } from './untitledDocumentTelemetry.js';
-import { WorkspaceWatcher } from './workspaceWatcher.js';
+} from '@/vs/workbench/contrib/files/common/files.js';
+import { BinaryFileEditor } from '@/vs/workbench/contrib/files/browser/editors/binaryFileEditor.js';
+import { FileEditorInputSerializer, FileEditorWorkingCopyEditorHandler } from '@/vs/workbench/contrib/files/browser/editors/fileEditorHandler.js';
+import { FileEditorInput } from '@/vs/workbench/contrib/files/browser/editors/fileEditorInput.js';
+import { TextFileEditor } from '@/vs/workbench/contrib/files/browser/editors/textFileEditor.js';
+import { TextFileEditorTracker } from '@/vs/workbench/contrib/files/browser/editors/textFileEditorTracker.js';
+import { TextFileSaveErrorHandler } from '@/vs/workbench/contrib/files/browser/editors/textFileSaveErrorHandler.js';
+import { ExplorerService, UNDO_REDO_SOURCE } from '@/vs/workbench/contrib/files/browser/explorerService.js';
+import { ExplorerViewletViewsContribution } from '@/vs/workbench/contrib/files/browser/explorerViewlet.js';
+import { IExplorerService } from '@/vs/workbench/contrib/files/browser/files.js';
+import { UntitledDocumentTelemetry } from '@/vs/workbench/contrib/files/browser/untitledDocumentTelemetry.js';
+import { WorkspaceWatcher } from '@/vs/workbench/contrib/files/browser/workspaceWatcher.js';
 
 class FileUriLabelContribution implements IWorkbenchContribution {
     static readonly ID = 'workbench.contrib.fileUriLabel';

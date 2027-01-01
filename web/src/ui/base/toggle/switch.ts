@@ -6,9 +6,9 @@
 import { Emitter, Event } from '@vswork/core/common/event.js';
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 import * as dom from '@vswork/core/browser/dom.js';
-import { HoverStyle } from '../hover/hover.js';
-import { getBaseLayerHoverDelegate } from '../hover/hoverDelegate2.js';
-import './switch.css';
+import { HoverStyle } from '@/ui/base/hover/hover.js';
+import { getBaseLayerHoverDelegate } from '@/ui/base/hover/hoverDelegate2.js';
+import '@/ui/base/toggle/switch.css';
 
 export interface ISwitchOptions {
     readonly checked?: boolean;

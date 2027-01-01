@@ -26,9 +26,9 @@ import {
     GitUpstreamRefDto,
     MainContext,
     MainThreadGitExtensionShape
-} from './extHost.protocol.js';
-import { IExtHostExtensionService } from './extHostExtensionService.js';
-import { IExtHostRpcService } from './extHostRpcService.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
+import { IExtHostExtensionService } from '@/vs/workbench/api/common/extHostExtensionService.js';
+import { IExtHostRpcService } from '@/vs/workbench/api/common/extHostRpcService.js';
 
 const GIT_EXTENSION_ID = 'vscode.git';
 

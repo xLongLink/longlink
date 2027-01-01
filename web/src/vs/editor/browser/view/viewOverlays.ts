@@ -5,16 +5,16 @@
 
 import { createFastDomNode, FastDomNode } from '@vswork/core/browser/fastDomNode.js';
 
-import { EditorOption } from '../../common/config/editorOptions.js';
-import { StringBuilder } from '../../common/core/stringBuilder.js';
-import * as viewEvents from '../../common/viewEvents.js';
-import { ViewportData } from '../../common/viewLayout/viewLinesViewportData.js';
-import { ViewContext } from '../../common/viewModel/viewContext.js';
-import { applyFontInfo } from '../config/domFontInfo.js';
-import { DynamicViewOverlay } from './dynamicViewOverlay.js';
-import { RenderingContext, RestrictedRenderingContext } from './renderingContext.js';
-import { IVisibleLine, VisibleLinesCollection } from './viewLayer.js';
-import { ViewPart } from './viewPart.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { StringBuilder } from '@/vs/editor/common/core/stringBuilder.js';
+import * as viewEvents from '@/vs/editor/common/viewEvents.js';
+import { ViewportData } from '@/vs/editor/common/viewLayout/viewLinesViewportData.js';
+import { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
+import { applyFontInfo } from '@/vs/editor/browser/config/domFontInfo.js';
+import { DynamicViewOverlay } from '@/vs/editor/browser/view/dynamicViewOverlay.js';
+import { RenderingContext, RestrictedRenderingContext } from '@/vs/editor/browser/view/renderingContext.js';
+import { IVisibleLine, VisibleLinesCollection } from '@/vs/editor/browser/view/viewLayer.js';
+import { ViewPart } from '@/vs/editor/browser/view/viewPart.js';
 
 export class ViewOverlays extends ViewPart {
     private readonly _visibleLines: VisibleLinesCollection<ViewOverlayLine>;

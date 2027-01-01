@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { bufferToStream, VSBuffer } from '../../../common/buffer.js';
-import { CancellationToken } from '../../../common/cancellation.js';
-import { canceled } from '../../../common/errors.js';
-import { clearMarks, mark } from '../../../common/performance.js';
-import { StopWatch } from '../../../common/stopwatch.js';
-import { IHeaders, IRequestContext, IRequestOptions, OfflineError } from './request.js';
+import { bufferToStream, VSBuffer } from '@/vs/base/common/buffer.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { canceled } from '@/vs/base/common/errors.js';
+import { clearMarks, mark } from '@/vs/base/common/performance.js';
+import { StopWatch } from '@/vs/base/common/stopwatch.js';
+import { IHeaders, IRequestContext, IRequestOptions, OfflineError } from '@/vs/base/parts/request/common/request.js';
 
 export async function request(
     options: IRequestOptions,

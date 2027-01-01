@@ -10,8 +10,8 @@ import { ExtensionIdentifierSet, IExtensionDescription } from '@vswork/platform/
 import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
 import type * as vscode from 'vscode';
 
-import { ExtHostUrlsShape, MainContext, MainThreadUrlsShape } from './extHost.protocol.js';
-import { IExtHostRpcService } from './extHostRpcService.js';
+import { ExtHostUrlsShape, MainContext, MainThreadUrlsShape } from '@/vs/workbench/api/common/extHost.protocol.js';
+import { IExtHostRpcService } from '@/vs/workbench/api/common/extHostRpcService.js';
 
 export class ExtHostUrls implements ExtHostUrlsShape {
     declare _serviceBrand: undefined;

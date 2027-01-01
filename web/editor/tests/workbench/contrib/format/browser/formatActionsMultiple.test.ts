@@ -31,7 +31,7 @@ import { ExtensionIdentifier } from '@vswork/platform/extensions/common/extensio
 import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
 import { ServiceCollection } from '@vswork/platform/instantiation/common/serviceCollection.js';
 import { MockContextKeyService } from '@vswork/platform/tests/keybinding/common/mockKeybindingService.js';
-import '../../../../../../src/vs/workbench/contrib/format/browser/formatActionsMultiple.js';
+import '@/vs/workbench/contrib/format/browser/formatActionsMultiple.js';
 
 const IEditorCancellationTokens = createDecorator<{ add(): () => void }>('IEditorCancelService');
 

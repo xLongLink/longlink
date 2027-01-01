@@ -30,16 +30,16 @@ import { TestInstantiationService } from '@vswork/platform/tests/instantiation/c
 import {
     IExternalUriOpenerService,
     ILinkHandler
-} from '../../../../../../src/vs/workbench/contrib/externalUriOpener/common/externalUriOpenerService.js';
+} from '@/vs/workbench/contrib/externalUriOpener/common/externalUriOpenerService.js';
 import {
     AnythingQuickAccessProvider,
     IAnythingQuickPickItem
-} from '../../../../../../src/vs/workbench/contrib/search/browser/anythingQuickAccess.js';
-import { IAnythingQuickAccessProviderRunOptions } from '../../../../../../src/vs/workbench/contrib/search/common/search.js';
-import { IEditorGroup, IEditorGroupsService } from '../../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IOutlineService } from '../../../../../../src/vs/workbench/services/outline/browser/outline.js';
-import { ISearchService } from '../../../../../../src/vs/workbench/services/search/common/search.js';
-import { workbenchInstantiationService } from '../../../browser/workbenchTestServices.js';
+} from '@/vs/workbench/contrib/search/browser/anythingQuickAccess.js';
+import { IAnythingQuickAccessProviderRunOptions } from '@/vs/workbench/contrib/search/common/search.js';
+import { IEditorGroup, IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IOutlineService } from '@/vs/workbench/services/outline/browser/outline.js';
+import { ISearchService } from '@/vs/workbench/services/search/common/search.js';
+import { workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 
 suite('AnythingQuickAccess - links', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

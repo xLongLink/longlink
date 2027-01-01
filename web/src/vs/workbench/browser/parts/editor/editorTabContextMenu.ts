@@ -8,7 +8,7 @@ import { IAction } from '@vswork/core/common/actions.js';
 import { IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
 import { BrandedService, IConstructorSignature } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { EditorInput } from '../../../common/editor/editorInput.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
 
 /**
  * The context menu of an editor tab, as offered to an {@link IEditorTabContextMenuAdapter}.

@@ -7,7 +7,7 @@
 import { Color } from '@vswork/core/common/color.js';
 import * as nls from '@vswork/core/nls.js';
 
-import { registerColor, transparent } from '../colorUtils.js';
+import { registerColor, transparent } from '@/vs/platform/theme/common/colorUtils.js';
 
 export const foreground = registerColor(
     'foreground',

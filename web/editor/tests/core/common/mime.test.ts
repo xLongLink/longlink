@@ -5,8 +5,8 @@
 
 import assert from 'assert';
 
-import { getExtensionForMimeType, getMediaMime, getMediaOrTextMime, normalizeMimeType } from '../../../../src/vs/base/common/mime.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from './utils.js';
+import { getExtensionForMimeType, getMediaMime, getMediaOrTextMime, normalizeMimeType } from '@/vs/base/common/mime.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 suite('Mime', () => {
     test('normalize', () => {

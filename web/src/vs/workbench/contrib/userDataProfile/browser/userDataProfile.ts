@@ -34,15 +34,15 @@ import { IURLService } from '@vswork/platform/url/common/url.js';
 import { IUserDataProfile, IUserDataProfilesService } from '@vswork/platform/userDataProfile/common/userDataProfile.js';
 import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
 
-import { EditorPaneDescriptor, IEditorPaneRegistry } from '../../../browser/editor.js';
-import { IsSessionsWindowContext } from '../../../common/contextkeys.js';
-import { IWorkbenchContribution } from '../../../common/contributions.js';
-import { EditorExtensions, IEditorFactoryRegistry } from '../../../common/editor.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { IBrowserWorkbenchEnvironmentService } from '../../../services/environment/browser/environmentService.js';
-import { IHostService } from '../../../services/host/browser/host.js';
-import { ILifecycleService, LifecyclePhase } from '../../../services/lifecycle/common/lifecycle.js';
-import { ITextEditorService } from '../../../services/textfile/common/textEditorService.js';
+import { EditorPaneDescriptor, IEditorPaneRegistry } from '@/vs/workbench/browser/editor.js';
+import { IsSessionsWindowContext } from '@/vs/workbench/common/contextkeys.js';
+import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
+import { EditorExtensions, IEditorFactoryRegistry } from '@/vs/workbench/common/editor.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IBrowserWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/browser/environmentService.js';
+import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
+import { ILifecycleService, LifecyclePhase } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
+import { ITextEditorService } from '@/vs/workbench/services/textfile/common/textEditorService.js';
 import {
     CURRENT_PROFILE_CONTEXT,
     HAS_PROFILES_CONTEXT,
@@ -53,14 +53,14 @@ import {
     PROFILE_EXTENSION,
     PROFILES_CATEGORY,
     PROFILES_TITLE
-} from '../../../services/userDataProfile/common/userDataProfile.js';
-import { IWorkspaceTagsService } from '../../tags/common/workspaceTags.js';
-import { IUserDataProfilesEditor } from '../common/userDataProfile.js';
+} from '@/vs/workbench/services/userDataProfile/common/userDataProfile.js';
+import { IWorkspaceTagsService } from '@/vs/workbench/contrib/tags/common/workspaceTags.js';
+import { IUserDataProfilesEditor } from '@/vs/workbench/contrib/userDataProfile/common/userDataProfile.js';
 import {
     UserDataProfilesEditor,
     UserDataProfilesEditorInput,
     UserDataProfilesEditorInputSerializer
-} from './userDataProfilesEditor.js';
+} from '@/vs/workbench/contrib/userDataProfile/browser/userDataProfilesEditor.js';
 
 export const OpenProfileMenu = new MenuId('OpenProfile');
 const ProfilesMenu = new MenuId('Profiles');

@@ -43,34 +43,34 @@ import { INotificationService, Severity } from '@vswork/platform/notification/co
 import { IQuickInputService, ItemActivation } from '@vswork/platform/quickinput/common/quickInput.js';
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 
-import { CLOSE_EDITORS_AND_GROUP_COMMAND_ID } from '../../../browser/parts/editor/editorCommands.js';
+import { CLOSE_EDITORS_AND_GROUP_COMMAND_ID } from '@/vs/workbench/browser/parts/editor/editorCommands.js';
 import {
     ActiveEditorCanToggleReadonlyContext,
     ActiveEditorContext,
     EmptyWorkspaceSupportContext,
     IsSessionsWindowContext
-} from '../../../common/contextkeys.js';
-import { EditorResourceAccessor, SideBySideEditor } from '../../../common/editor.js';
-import { ViewContainerLocation } from '../../../common/views.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { IFilesConfigurationService } from '../../../services/filesConfiguration/common/filesConfigurationService.js';
-import { IHostService } from '../../../services/host/browser/host.js';
-import { IPaneCompositePartService } from '../../../services/panecomposite/browser/panecomposite.js';
-import { IPathService } from '../../../services/path/common/pathService.js';
-import { IRemoteAgentService } from '../../../services/remote/common/remoteAgentService.js';
-import { IViewsService } from '../../../services/views/common/viewsService.js';
-import { IWorkingCopy } from '../../../services/workingCopy/common/workingCopy.js';
-import { IWorkingCopyFileService } from '../../../services/workingCopy/common/workingCopyFileService.js';
-import { IWorkingCopyService } from '../../../services/workingCopy/common/workingCopyService.js';
-import { ExplorerItem, NewExplorerItem } from '../common/explorerModel.js';
-import { IFilesConfiguration, UndoConfirmLevel, VIEWLET_ID } from '../common/files.js';
+} from '@/vs/workbench/common/contextkeys.js';
+import { EditorResourceAccessor, SideBySideEditor } from '@/vs/workbench/common/editor.js';
+import { ViewContainerLocation } from '@/vs/workbench/common/views.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IFilesConfigurationService } from '@/vs/workbench/services/filesConfiguration/common/filesConfigurationService.js';
+import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
+import { IPaneCompositePartService } from '@/vs/workbench/services/panecomposite/browser/panecomposite.js';
+import { IPathService } from '@/vs/workbench/services/path/common/pathService.js';
+import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
+import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
+import { IWorkingCopy } from '@/vs/workbench/services/workingCopy/common/workingCopy.js';
+import { IWorkingCopyFileService } from '@/vs/workbench/services/workingCopy/common/workingCopyFileService.js';
+import { IWorkingCopyService } from '@/vs/workbench/services/workingCopy/common/workingCopyService.js';
+import { ExplorerItem, NewExplorerItem } from '@/vs/workbench/contrib/files/common/explorerModel.js';
+import { IFilesConfiguration, UndoConfirmLevel, VIEWLET_ID } from '@/vs/workbench/contrib/files/common/files.js';
 import {
     NEW_UNTITLED_FILE_COMMAND_ID,
     REVEAL_IN_EXPLORER_COMMAND_ID,
     SAVE_ALL_IN_GROUP_COMMAND_ID
-} from './fileConstants.js';
-import { BrowserFileUpload, FileDownload } from './fileImportExport.js';
-import { IExplorerService } from './files.js';
+} from '@/vs/workbench/contrib/files/browser/fileConstants.js';
+import { BrowserFileUpload, FileDownload } from '@/vs/workbench/contrib/files/browser/fileImportExport.js';
+import { IExplorerService } from '@/vs/workbench/contrib/files/browser/files.js';
 
 export const NEW_FILE_COMMAND_ID = 'explorer.newFile';
 export const NEW_FILE_LABEL = nls.localize2('newFile', 'New File...');

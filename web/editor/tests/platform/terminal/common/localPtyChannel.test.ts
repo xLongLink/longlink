@@ -11,8 +11,8 @@ import { DisposableStore } from '@vswork/core/common/lifecycle.js';
 import { upcastPartial } from '@vswork/core/tests/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { createLocalPtyChannel } from '../../../../../src/vs/platform/terminal/common/localPtyChannel.js';
-import { ILocalPtyService } from '../../../../../src/vs/platform/terminal/common/terminal.js';
+import { createLocalPtyChannel } from '@/vs/platform/terminal/common/localPtyChannel.js';
+import { ILocalPtyService } from '@/vs/platform/terminal/common/terminal.js';
 
 type PtyEventData<K extends keyof ILocalPtyService> = ILocalPtyService[K] extends Event<infer T> ? T : never;
 

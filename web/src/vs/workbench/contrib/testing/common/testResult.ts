@@ -16,16 +16,16 @@ import { localize } from '@vswork/core/nls.js';
 import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 
-import { ComputedStateCache, IComputedStateAccessor, refreshComputedState } from './getComputedState.js';
-import { TestCoverage } from './testCoverage.js';
-import { TestId } from './testId.js';
+import { ComputedStateCache, IComputedStateAccessor, refreshComputedState } from '@/vs/workbench/contrib/testing/common/getComputedState.js';
+import { TestCoverage } from '@/vs/workbench/contrib/testing/common/testCoverage.js';
+import { TestId } from '@/vs/workbench/contrib/testing/common/testId.js';
 import {
     makeEmptyCounts,
     maxPriority,
     statesInOrder,
     terminalStatePriorities,
     TestStateCount
-} from './testingStates.js';
+} from '@/vs/workbench/contrib/testing/common/testingStates.js';
 import {
     getMarkId,
     IRichLocation,
@@ -40,7 +40,7 @@ import {
     TestMessageType,
     TestResultItem,
     TestResultState
-} from './testTypes.js';
+} from '@/vs/workbench/contrib/testing/common/testTypes.js';
 
 export interface ITestRunTaskResults extends ITestRunTask {
     /**

@@ -5,12 +5,12 @@
 
 import assert from 'assert';
 
-import { IListRenderer, IListVirtualDelegate } from '../../../../../../src/ui/base/list/list.js';
-import { DefaultStyleController, List, unthemedListStyles } from '../../../../../../src/ui/base/list/listWidget.js';
-import { range } from '../../../../../../src/vs/base/common/arrays.js';
-import { timeout } from '../../../../../../src/vs/base/common/async.js';
-import { toDisposable } from '../../../../../../src/vs/base/common/lifecycle.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../common/utils.js';
+import { IListRenderer, IListVirtualDelegate } from '@/ui/base/list/list.js';
+import { DefaultStyleController, List, unthemedListStyles } from '@/ui/base/list/listWidget.js';
+import { range } from '@/vs/base/common/arrays.js';
+import { timeout } from '@/vs/base/common/async.js';
+import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 suite('ListWidget', function () {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

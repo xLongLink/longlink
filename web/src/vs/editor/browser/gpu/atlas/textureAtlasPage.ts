@@ -8,10 +8,10 @@ import { NKeyMap } from '@vswork/core/common/map.js';
 import { ILogService, LogLevel } from '@vswork/platform/log/common/log.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import type { IBoundingBox, IGlyphRasterizer } from '../raster/raster.js';
-import type { GlyphMap, IReadableTextureAtlasPage, ITextureAtlasAllocator, ITextureAtlasPageGlyph } from './atlas.js';
-import { TextureAtlasShelfAllocator } from './textureAtlasShelfAllocator.js';
-import { TextureAtlasSlabAllocator } from './textureAtlasSlabAllocator.js';
+import type { IBoundingBox, IGlyphRasterizer } from '@/vs/editor/browser/gpu/raster/raster.js';
+import type { GlyphMap, IReadableTextureAtlasPage, ITextureAtlasAllocator, ITextureAtlasPageGlyph } from '@/vs/editor/browser/gpu/atlas/atlas.js';
+import { TextureAtlasShelfAllocator } from '@/vs/editor/browser/gpu/atlas/textureAtlasShelfAllocator.js';
+import { TextureAtlasSlabAllocator } from '@/vs/editor/browser/gpu/atlas/textureAtlasSlabAllocator.js';
 
 export type AllocatorType =
     'shelf' | 'slab' | ((canvas: OffscreenCanvas, textureIndex: number) => ITextureAtlasAllocator);

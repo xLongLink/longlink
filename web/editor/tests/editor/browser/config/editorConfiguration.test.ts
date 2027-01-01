@@ -10,19 +10,19 @@ import { AccessibilitySupport, IAccessibilityService } from '@vswork/platform/ac
 import { MenuId } from '@vswork/platform/actions/common/actions.js';
 import { TestAccessibilityService } from '@vswork/platform/tests/accessibility/common/testAccessibilityService.js';
 
-import { EditorConfiguration, IEnvConfiguration } from '../../../../../src/vs/editor/browser/config/editorConfiguration.js';
-import { migrateOptions } from '../../../../../src/vs/editor/browser/config/migrateOptions.js';
-import { TabFocus } from '../../../../../src/vs/editor/browser/config/tabFocus.js';
+import { EditorConfiguration, IEnvConfiguration } from '@/vs/editor/browser/config/editorConfiguration.js';
+import { migrateOptions } from '@/vs/editor/browser/config/migrateOptions.js';
+import { TabFocus } from '@/vs/editor/browser/config/tabFocus.js';
 import {
     ConfigurationChangedEvent,
     EditorExperimentalGpuAcceleration,
     EditorOption,
     IEditorHoverOptions,
     IQuickSuggestionsOptions
-} from '../../../../../src/vs/editor/common/config/editorOptions.js';
-import { EditorZoom } from '../../../../../src/vs/editor/common/config/editorZoom.js';
-import { BareFontInfo, FontInfo } from '../../../../../src/vs/editor/common/config/fontInfo.js';
-import { TestConfiguration } from './testConfiguration.js';
+} from '@/vs/editor/common/config/editorOptions.js';
+import { EditorZoom } from '@/vs/editor/common/config/editorZoom.js';
+import { BareFontInfo, FontInfo } from '@/vs/editor/common/config/fontInfo.js';
+import { TestConfiguration } from '@web/editor/tests/editor/browser/config/testConfiguration.js';
 
 suite('Common Editor Config', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

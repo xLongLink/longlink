@@ -6,12 +6,12 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { IRange } from '../../../../../../src/vs/editor/common/core/range.js';
-import { FoldingModel } from '../../../../../../src/vs/editor/contrib/folding/browser/foldingModel.js';
-import { HiddenRangeModel } from '../../../../../../src/vs/editor/contrib/folding/browser/hiddenRangeModel.js';
-import { computeRanges } from '../../../../../../src/vs/editor/contrib/folding/browser/indentRangeProvider.js';
-import { createTextModel } from '../../../common/testTextModel.js';
-import { TestDecorationProvider } from './foldingModel.test.js';
+import { IRange } from '@/vs/editor/common/core/range.js';
+import { FoldingModel } from '@/vs/editor/contrib/folding/browser/foldingModel.js';
+import { HiddenRangeModel } from '@/vs/editor/contrib/folding/browser/hiddenRangeModel.js';
+import { computeRanges } from '@/vs/editor/contrib/folding/browser/indentRangeProvider.js';
+import { createTextModel } from '@web/editor/tests/editor/common/testTextModel.js';
+import { TestDecorationProvider } from '@web/editor/tests/editor/contrib/folding/browser/foldingModel.test.js';
 
 interface ExpectedRange {
     startLineNumber: number;

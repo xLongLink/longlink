@@ -14,7 +14,7 @@ import {
     observableValue
 } from '@vswork/core/common/observable.js';
 
-import { DiffEditorOptions } from '../diffEditorOptions.js';
+import { DiffEditorOptions } from '@/vs/editor/browser/widget/diffEditor/diffEditorOptions.js';
 
 export class SashLayout {
     public readonly sashLeft = derivedWithSetter(

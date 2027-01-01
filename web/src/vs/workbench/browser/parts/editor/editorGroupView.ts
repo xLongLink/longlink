@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { onUnexpectedError, toError } from '@vswork/core/common/errors.js';
-import './media/editorgroupview.css';
+import '@/vs/workbench/browser/parts/editor/media/editorgroupview.css';
 import {
     $,
     addDisposableListener,
@@ -89,7 +89,7 @@ import {
     TextCompareEditorActiveContext,
     TextCompareEditorVisibleContext,
     TwoEditorsSelectedInGroupContext
-} from '../../../common/contextkeys.js';
+} from '@/vs/workbench/common/contextkeys.js';
 import {
     CloseDirection,
     DEFAULT_EDITOR_ASSOCIATION,
@@ -112,8 +112,8 @@ import {
     SaveReason,
     SideBySideEditor,
     TEXT_DIFF_EDITOR_ID
-} from '../../../common/editor.js';
-import { DiffEditorInput } from '../../../common/editor/diffEditorInput.js';
+} from '@/vs/workbench/common/editor.js';
+import { DiffEditorInput } from '@/vs/workbench/common/editor/diffEditorInput.js';
 import {
     EditorGroupModel,
     IEditorOpenOptions,
@@ -122,15 +122,15 @@ import {
     isGroupEditorCloseEvent,
     isGroupEditorOpenEvent,
     isSerializedEditorGroupModel
-} from '../../../common/editor/editorGroupModel.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
-import { SideBySideEditorInput } from '../../../common/editor/sideBySideEditorInput.js';
+} from '@/vs/workbench/common/editor/editorGroupModel.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { SideBySideEditorInput } from '@/vs/workbench/common/editor/sideBySideEditorInput.js';
 import {
     EDITOR_GROUP_EMPTY_BACKGROUND,
     EDITOR_GROUP_HEADER_BORDER,
     EDITOR_GROUP_HEADER_NO_TABS_BACKGROUND,
     EDITOR_GROUP_HEADER_TABS_BACKGROUND
-} from '../../../common/theme.js';
+} from '@/vs/workbench/common/theme.js';
 import {
     GroupsOrder,
     IActiveEditorActions,
@@ -138,15 +138,15 @@ import {
     ICloseEditorOptions,
     ICloseEditorsFilter,
     IEditorReplacement
-} from '../../../services/editor/common/editorGroupsService.js';
-import { IEditorResolverService } from '../../../services/editor/common/editorResolverService.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
+} from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorResolverService } from '@/vs/workbench/services/editor/common/editorResolverService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import {
     AutoSaveMode,
     IFilesConfigurationService
-} from '../../../services/filesConfiguration/common/filesConfigurationService.js';
-import { IHostService } from '../../../services/host/browser/host.js';
-import { EditorProgressIndicator } from '../../../services/progress/browser/progressIndicator.js';
+} from '@/vs/workbench/services/filesConfiguration/common/filesConfigurationService.js';
+import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
+import { EditorProgressIndicator } from '@/vs/workbench/services/progress/browser/progressIndicator.js';
 import {
     EditorServiceImpl,
     fillActiveEditorViewState,
@@ -159,14 +159,14 @@ import {
     IInternalEditorOpenOptions,
     IInternalEditorTitleControlOptions,
     IInternalMoveCopyOptions
-} from './editor.js';
-import { EditorGroupWatermark } from './editorGroupWatermark.js';
-import { EditorPane } from './editorPane.js';
-import { EditorPanes } from './editorPanes.js';
-import { getEditorTelemetryId } from './editorTelemetry.js';
-import { EditorTitleControl } from './editorTitleControl.js';
-import { getEditorTransferVetoDetail } from './editorTransferVeto.js';
-import { createEditorTypeActions, getAvailableEditorTypes } from './editorTypePicker.js';
+} from '@/vs/workbench/browser/parts/editor/editor.js';
+import { EditorGroupWatermark } from '@/vs/workbench/browser/parts/editor/editorGroupWatermark.js';
+import { EditorPane } from '@/vs/workbench/browser/parts/editor/editorPane.js';
+import { EditorPanes } from '@/vs/workbench/browser/parts/editor/editorPanes.js';
+import { getEditorTelemetryId } from '@/vs/workbench/browser/parts/editor/editorTelemetry.js';
+import { EditorTitleControl } from '@/vs/workbench/browser/parts/editor/editorTitleControl.js';
+import { getEditorTransferVetoDetail } from '@/vs/workbench/browser/parts/editor/editorTransferVeto.js';
+import { createEditorTypeActions, getAvailableEditorTypes } from '@/vs/workbench/browser/parts/editor/editorTypePicker.js';
 
 export class EditorGroupView extends Themable implements IEditorGroupView {
     //#region factory

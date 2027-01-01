@@ -11,8 +11,8 @@ import {
 } from '@vswork/ui/base/contextview/contextview.js';
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 
-import { ILayoutService } from '../../layout/browser/layoutService.js';
-import { IContextViewDelegate, IContextViewService, IOpenContextView } from './contextView.js';
+import { ILayoutService } from '@/vs/platform/layout/browser/layoutService.js';
+import { IContextViewDelegate, IContextViewService, IOpenContextView } from '@/vs/platform/contextview/browser/contextView.js';
 
 export class ContextViewHandler extends Disposable implements IContextViewProvider {
     private openContextView: IOpenContextView | undefined;

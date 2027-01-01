@@ -26,27 +26,27 @@ import {
 } from '@vswork/platform/quickinput/common/quickAccess.js';
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 
-import { WorkbenchStateContext } from '../../../common/contextkeys.js';
+import { WorkbenchStateContext } from '@/vs/workbench/common/contextkeys.js';
 import {
     IWorkbenchContribution,
     registerWorkbenchContribution2,
     WorkbenchPhase
-} from '../../../common/contributions.js';
-import { tasksSchemaId } from '../../../services/configuration/common/configuration.js';
-import { Extensions as OutputExt, IOutputChannelRegistry } from '../../../services/output/common/output.js';
+} from '@/vs/workbench/common/contributions.js';
+import { tasksSchemaId } from '@/vs/workbench/services/configuration/common/configuration.js';
+import { Extensions as OutputExt, IOutputChannelRegistry } from '@/vs/workbench/services/output/common/output.js';
 import {
     IStatusbarEntry,
     IStatusbarEntryAccessor,
     IStatusbarService,
     StatusbarAlignment
-} from '../../../services/statusbar/browser/statusbar.js';
-import { ITerminalInstance, ITerminalService } from '../../terminal/browser/terminal.js';
-import { TerminalMenuBarGroup } from '../../terminal/browser/terminalMenus.js';
-import { TerminalContextKeys } from '../../terminal/common/terminalContextKey.js';
-import schemaVersion1 from '../common/jsonSchema_v1.js';
-import schemaVersion2, { updateProblemMatchers, updateTaskDefinitions } from '../common/jsonSchema_v2.js';
-import { ProblemMatcherRegistry } from '../common/problemMatcher.js';
-import { TaskDefinitionRegistry } from '../common/taskDefinitionRegistry.js';
+} from '@/vs/workbench/services/statusbar/browser/statusbar.js';
+import { ITerminalInstance, ITerminalService } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
+import { TerminalMenuBarGroup } from '@/vs/workbench/contrib/terminal/browser/terminalMenus.js';
+import { TerminalContextKeys } from '@/vs/workbench/contrib/terminal/common/terminalContextKey.js';
+import schemaVersion1 from '@/vs/workbench/contrib/tasks/common/jsonSchema_v1.js';
+import schemaVersion2, { updateProblemMatchers, updateTaskDefinitions } from '@/vs/workbench/contrib/tasks/common/jsonSchema_v2.js';
+import { ProblemMatcherRegistry } from '@/vs/workbench/contrib/tasks/common/problemMatcher.js';
+import { TaskDefinitionRegistry } from '@/vs/workbench/contrib/tasks/common/taskDefinitionRegistry.js';
 import {
     ITaskEvent,
     RerunAllRunningTasksCommandId,
@@ -58,11 +58,11 @@ import {
     TaskGroup,
     TASKS_CATEGORY,
     TaskSettingId
-} from '../common/tasks.js';
-import { ITaskService, TaskCommandsRegistered, TaskExecutionSupportedContext } from '../common/taskService.js';
-import { AbstractTaskService, ConfigureTaskAction } from './abstractTaskService.js';
-import { ManageAutomaticTaskRunning, RunAutomaticTasks } from './runAutomaticTasks.js';
-import { TasksQuickAccessProvider } from './tasksQuickAccess.js';
+} from '@/vs/workbench/contrib/tasks/common/tasks.js';
+import { ITaskService, TaskCommandsRegistered, TaskExecutionSupportedContext } from '@/vs/workbench/contrib/tasks/common/taskService.js';
+import { AbstractTaskService, ConfigureTaskAction } from '@/vs/workbench/contrib/tasks/browser/abstractTaskService.js';
+import { ManageAutomaticTaskRunning, RunAutomaticTasks } from '@/vs/workbench/contrib/tasks/browser/runAutomaticTasks.js';
+import { TasksQuickAccessProvider } from '@/vs/workbench/contrib/tasks/browser/tasksQuickAccess.js';
 
 registerWorkbenchContribution2(RunAutomaticTasks.ID, RunAutomaticTasks, WorkbenchPhase.Eventually);
 

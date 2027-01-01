@@ -11,11 +11,11 @@ import { URI } from '@vswork/core/common/uri.js';
 import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
 import { IMarkerService } from '@vswork/platform/markers/common/markers.js';
 
-import { OutlineChangeEvent, OutlineConfigKeys } from '../../../../services/outline/browser/outline.js';
-import { CellKind } from '../../common/notebookCommon.js';
-import { IActiveNotebookEditor, INotebookEditor } from '../notebookBrowser.js';
-import { INotebookOutlineEntryFactory, NotebookOutlineEntryFactory } from './notebookOutlineEntryFactory.js';
-import { OutlineEntry } from './OutlineEntry.js';
+import { OutlineChangeEvent, OutlineConfigKeys } from '@/vs/workbench/services/outline/browser/outline.js';
+import { CellKind } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { IActiveNotebookEditor, INotebookEditor } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { INotebookOutlineEntryFactory, NotebookOutlineEntryFactory } from '@/vs/workbench/contrib/notebook/browser/viewModel/notebookOutlineEntryFactory.js';
+import { OutlineEntry } from '@/vs/workbench/contrib/notebook/browser/viewModel/OutlineEntry.js';
 
 export interface INotebookCellOutlineDataSource {
     readonly activeElement: OutlineEntry | undefined;

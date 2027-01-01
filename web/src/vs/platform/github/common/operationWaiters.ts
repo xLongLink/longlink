@@ -7,7 +7,7 @@ import { CancellationToken, CancellationTokenSource } from '@vswork/core/common/
 import { CancellationError } from '@vswork/core/common/errors.js';
 import { DisposableStore } from '@vswork/core/common/lifecycle.js';
 
-import { IRequestScheduler } from './scheduler.js';
+import { IRequestScheduler } from '@/vs/platform/github/common/scheduler.js';
 
 /** One caller waiting for an operation, with its own cancellation and deadline. */
 interface IOperationWaiter<T> {

@@ -6,9 +6,9 @@
 import { Disposable, dispose, IDisposable } from '@vswork/core/common/lifecycle.js';
 import { IUndoRedoService } from '@vswork/platform/undoRedo/common/undoRedo.js';
 
-import { IUndoRedoDelegate, MultiModelEditStackElement } from '../model/editStack.js';
-import { IModelService } from './model.js';
-import { ITextModelService } from './resolverService.js';
+import { IUndoRedoDelegate, MultiModelEditStackElement } from '@/vs/editor/common/model/editStack.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { ITextModelService } from '@/vs/editor/common/services/resolverService.js';
 
 export class ModelUndoRedoParticipant extends Disposable implements IUndoRedoDelegate {
     constructor(

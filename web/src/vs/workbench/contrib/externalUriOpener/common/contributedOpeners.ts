@@ -7,9 +7,9 @@ import { onUnexpectedError } from '@vswork/core/common/errors.js';
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
 
-import { Memento } from '../../../common/memento.js';
-import { IExtensionService } from '../../../services/extensions/common/extensions.js';
-import { updateContributedOpeners } from './configuration.js';
+import { Memento } from '@/vs/workbench/common/memento.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { updateContributedOpeners } from '@/vs/workbench/contrib/externalUriOpener/common/configuration.js';
 
 interface RegisteredExternalOpener {
     readonly extensionId: string;

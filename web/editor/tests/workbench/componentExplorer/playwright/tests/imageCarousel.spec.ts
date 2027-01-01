@@ -5,7 +5,7 @@
 
 import { expect, test } from 'playwright/test';
 
-import { openFixture } from './utils.js';
+import { openFixture } from '@web/editor/tests/workbench/componentExplorer/playwright/tests/utils.js';
 
 test.describe('Image Carousel', () => {
     test('clicking next arrow advances to the next image', async ({ page }) => {

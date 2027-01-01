@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Disposable, IDisposable, toDisposable } from '../common/lifecycle.js';
-import { addDisposableListener, getWindow, onDidUnregisterWindow } from './dom.js';
-import { CodeWindow } from './window.js';
+import { Disposable, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { addDisposableListener, getWindow, onDidUnregisterWindow } from '@/vs/base/browser/dom.js';
+import { CodeWindow } from '@/vs/base/browser/window.js';
 
 export interface ISynchronizeAnimationsOptions {
     /**

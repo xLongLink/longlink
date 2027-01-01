@@ -5,6 +5,6 @@
 
 import { bootstrapWebWorker } from '@vswork/core/common/worker/webWorkerBootstrap.js';
 
-import { EditorWorker } from './editorWebWorker.js';
+import { EditorWorker } from '@/vs/editor/common/services/editorWebWorker.js';
 
 bootstrapWebWorker(() => new EditorWorker(null));

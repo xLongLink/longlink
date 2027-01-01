@@ -12,10 +12,10 @@ import { Scrollable, ScrollbarVisibility, ScrollEvent } from '@vswork/core/commo
 import * as types from '@vswork/core/common/types.js';
 import { $, addDisposableListener, append, getWindow, scheduleAtNextAnimationFrame } from '@vswork/core/browser/dom.js';
 import { DomEmitter } from '@vswork/core/browser/event.js';
-import { ISashEvent as IBaseSashEvent, Orientation, Sash, SashState } from '../sash/sash.js';
-import { SmoothScrollableElement } from '../scrollbar/scrollableElement.js';
-import './splitview.css';
-export { Orientation } from '../sash/sash.js';
+import { ISashEvent as IBaseSashEvent, Orientation, Sash, SashState } from '@/ui/base/sash/sash.js';
+import { SmoothScrollableElement } from '@/ui/base/scrollbar/scrollableElement.js';
+import '@/ui/base/splitview/splitview.css';
+export { Orientation } from '@/ui/base/sash/sash.js';
 
 export interface ISplitViewStyles {
     readonly separatorBorder: Color;

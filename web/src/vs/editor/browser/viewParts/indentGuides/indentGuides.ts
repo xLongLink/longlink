@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import './indentGuides.css';
+import '@/vs/editor/browser/viewParts/indentGuides/indentGuides.css';
 import { ArrayQueue } from '@vswork/core/common/arrays.js';
 import { Color } from '@vswork/core/common/color.js';
 import { isDefined } from '@vswork/core/common/types.js';
 import { registerThemingParticipant } from '@vswork/platform/theme/common/themeService.js';
 
-import { EditorOption, InternalGuidesOptions } from '../../../common/config/editorOptions.js';
+import { EditorOption, InternalGuidesOptions } from '@/vs/editor/common/config/editorOptions.js';
 import {
     editorActiveIndentGuide1,
     editorActiveIndentGuide2,
@@ -41,14 +41,14 @@ import {
     editorIndentGuide4,
     editorIndentGuide5,
     editorIndentGuide6
-} from '../../../common/core/editorColorRegistry.js';
-import { Position } from '../../../common/core/position.js';
-import { BracketPairGuidesClassNames } from '../../../common/model/guidesTextModelPart.js';
-import { HorizontalGuidesState, IndentGuide } from '../../../common/textModelGuides.js';
-import * as viewEvents from '../../../common/viewEvents.js';
-import { ViewContext } from '../../../common/viewModel/viewContext.js';
-import { DynamicViewOverlay } from '../../view/dynamicViewOverlay.js';
-import { RenderingContext } from '../../view/renderingContext.js';
+} from '@/vs/editor/common/core/editorColorRegistry.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { BracketPairGuidesClassNames } from '@/vs/editor/common/model/guidesTextModelPart.js';
+import { HorizontalGuidesState, IndentGuide } from '@/vs/editor/common/textModelGuides.js';
+import * as viewEvents from '@/vs/editor/common/viewEvents.js';
+import { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
+import { DynamicViewOverlay } from '@/vs/editor/browser/view/dynamicViewOverlay.js';
+import { RenderingContext } from '@/vs/editor/browser/view/renderingContext.js';
 
 /**
  * Indent guides are vertical lines that help identify the indentation level of

@@ -6,13 +6,13 @@
 import { URI } from '@vswork/core/common/uri.js';
 import { IFileDialogService, IOpenDialogOptions, ISaveDialogOptions } from '@vswork/platform/dialogs/common/dialogs.js';
 
-import { extHostNamedCustomer, IExtHostContext } from '../../services/extensions/common/extHostCustomers.js';
+import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
 import {
     MainContext,
     MainThreadDiaglogsShape,
     MainThreadDialogOpenOptions,
     MainThreadDialogSaveOptions
-} from '../common/extHost.protocol.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
 
 @extHostNamedCustomer(MainContext.MainThreadDialogs)
 export class MainThreadDialogs implements MainThreadDiaglogsShape {

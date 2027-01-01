@@ -7,9 +7,9 @@ import { Event, IValueWithChangeEvent } from '@vswork/core/common/event.js';
 import { URI } from '@vswork/core/common/uri.js';
 import { ContextKeyValue } from '@vswork/platform/contextkey/common/contextkey.js';
 
-import { IDiffEditorOptions } from '../../../common/config/editorOptions.js';
-import { ITextModel } from '../../../common/model.js';
-import { RefCounted } from '../diffEditor/utils.js';
+import { IDiffEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { RefCounted } from '@/vs/editor/browser/widget/diffEditor/utils.js';
 
 export interface IMultiDiffEditorModel {
     readonly documents: IValueWithChangeEvent<readonly RefCounted<IDocumentDiffItem>[] | 'loading'>;

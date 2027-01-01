@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IObservable, ITransaction } from '../observable.js';
-import { observableValueOpts } from './observables/observableValueOpts.js';
+import { IObservable, ITransaction } from '@/vs/base/common/observable.js';
+import { observableValueOpts } from '@/vs/base/common/observableInternal/observables/observableValueOpts.js';
 
 export class ObservableMap<K, V> implements Map<K, V> {
     private readonly _data = new Map<K, V>();

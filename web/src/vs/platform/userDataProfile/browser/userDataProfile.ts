@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { InMemoryUserDataProfilesService, IUserDataProfile } from '../common/userDataProfile.js';
+import { InMemoryUserDataProfilesService, IUserDataProfile } from '@/vs/platform/userDataProfile/common/userDataProfile.js';
 
 export class BrowserUserDataProfilesService extends InMemoryUserDataProfilesService {
     override getProfileForWorkspace(): IUserDataProfile {

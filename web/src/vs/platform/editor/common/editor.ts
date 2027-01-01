@@ -8,9 +8,9 @@ import { Event } from '@vswork/core/common/event.js';
 import { IDisposable } from '@vswork/core/common/lifecycle.js';
 import { URI } from '@vswork/core/common/uri.js';
 
-import { IContextKeyService } from '../../contextkey/common/contextkey.js';
-import { IUriIdentityService } from '../../uriIdentity/common/uriIdentity.js';
-import { IRectangle } from '../../window/common/window.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
+import { IRectangle } from '@/vs/platform/window/common/window.js';
 
 export interface IResolvableEditorModel extends IDisposable {
     /**

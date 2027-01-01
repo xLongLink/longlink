@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import type { ManagedSettingsChannel } from './copilotManagedSettings.js';
+import type { ManagedSettingsChannel } from '@/vs/platform/policy/common/copilotManagedSettings.js';
 
 /** Lifecycle of the `forceRemoteSettingsRefresh` fail-closed gate. */
 export const enum ManagedSettingsFreshnessState {

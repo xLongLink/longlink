@@ -6,11 +6,11 @@
 import { safeIntl } from '@vswork/core/common/date.js';
 import { Lazy } from '@vswork/core/common/lazy.js';
 
-import { EditOperation, ISingleEditOperation } from '../../../common/core/editOperation.js';
-import { Range } from '../../../common/core/range.js';
-import { Selection } from '../../../common/core/selection.js';
-import { ICommand, ICursorStateComputerData, IEditOperationBuilder } from '../../../common/editorCommon.js';
-import { ITextModel } from '../../../common/model.js';
+import { EditOperation, ISingleEditOperation } from '@/vs/editor/common/core/editOperation.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { ICommand, ICursorStateComputerData, IEditOperationBuilder } from '@/vs/editor/common/editorCommon.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
 
 export class SortLinesCommand implements ICommand {
     static _COLLATOR: Lazy<Intl.Collator> = safeIntl.Collator();

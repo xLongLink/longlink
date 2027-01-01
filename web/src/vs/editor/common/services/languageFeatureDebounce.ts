@@ -12,8 +12,8 @@ import { InstantiationType, registerSingleton } from '@vswork/platform/instantia
 import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
 import { ILogService } from '@vswork/platform/log/common/log.js';
 
-import { LanguageFeatureRegistry } from '../languageFeatureRegistry.js';
-import { ITextModel } from '../model.js';
+import { LanguageFeatureRegistry } from '@/vs/editor/common/languageFeatureRegistry.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
 
 export const ILanguageFeatureDebounceService = createDecorator<ILanguageFeatureDebounceService>(
     'ILanguageFeatureDebounceService'

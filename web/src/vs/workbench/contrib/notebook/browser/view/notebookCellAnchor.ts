@@ -9,11 +9,11 @@ import { IDisposable } from '@vswork/core/common/lifecycle.js';
 import { ScrollEvent } from '@vswork/core/common/scrollable.js';
 import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
 
-import { CellKind, NotebookCellExecutionState, NotebookSetting } from '../../common/notebookCommon.js';
-import { INotebookExecutionStateService } from '../../common/notebookExecutionStateService.js';
-import { CellFocusMode, ICellViewModel } from '../notebookBrowser.js';
-import { CodeCellViewModel } from '../viewModel/codeCellViewModel.js';
-import { CellViewModel } from '../viewModel/notebookViewModelImpl.js';
+import { CellKind, NotebookCellExecutionState, NotebookSetting } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { INotebookExecutionStateService } from '@/vs/workbench/contrib/notebook/common/notebookExecutionStateService.js';
+import { CellFocusMode, ICellViewModel } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { CodeCellViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/codeCellViewModel.js';
+import { CellViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/notebookViewModelImpl.js';
 
 export class NotebookCellAnchor implements IDisposable {
     private stopAnchoring = false;

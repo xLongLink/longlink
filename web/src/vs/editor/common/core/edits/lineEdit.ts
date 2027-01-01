@@ -7,12 +7,12 @@ import { compareBy, groupAdjacentBy, numberComparator } from '@vswork/core/commo
 import { assert, checkAdjacentItems } from '@vswork/core/common/assert.js';
 import { splitLines } from '@vswork/core/common/strings.js';
 
-import { Position } from '../position.js';
-import { Range } from '../range.js';
-import { LineRange } from '../ranges/lineRange.js';
-import { AbstractText } from '../text/abstractText.js';
-import { BaseStringEdit, StringEdit, StringReplacement } from './stringEdit.js';
-import { TextEdit, TextReplacement } from './textEdit.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { LineRange } from '@/vs/editor/common/core/ranges/lineRange.js';
+import { AbstractText } from '@/vs/editor/common/core/text/abstractText.js';
+import { BaseStringEdit, StringEdit, StringReplacement } from '@/vs/editor/common/core/edits/stringEdit.js';
+import { TextEdit, TextReplacement } from '@/vs/editor/common/core/edits/textEdit.js';
 
 export class LineEdit {
     public static readonly empty = new LineEdit([]);

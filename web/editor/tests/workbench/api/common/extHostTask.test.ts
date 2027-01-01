@@ -8,8 +8,8 @@ import assert from 'assert';
 import { URI } from '@vswork/core/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { TaskHandleDTO } from '../../../../../src/vs/workbench/api/common/extHostTask.js';
-import * as types from '../../../../../src/vs/workbench/api/common/extHostTypes.js';
+import { TaskHandleDTO } from '@/vs/workbench/api/common/extHostTask.js';
+import * as types from '@/vs/workbench/api/common/extHostTypes.js';
 
 suite('ExtHostTask', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

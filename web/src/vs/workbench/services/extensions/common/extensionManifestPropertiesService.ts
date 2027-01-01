@@ -31,8 +31,8 @@ import { ILogService } from '@vswork/platform/log/common/log.js';
 import { IProductService } from '@vswork/platform/product/common/productService.js';
 import { IWorkspaceTrustEnablementService } from '@vswork/platform/workspace/common/workspaceTrust.js';
 
-import { WORKSPACE_TRUST_EXTENSION_SUPPORT } from '../../workspaces/common/workspaceTrust.js';
-import { ExtensionsRegistry } from './extensionsRegistry.js';
+import { WORKSPACE_TRUST_EXTENSION_SUPPORT } from '@/vs/workbench/services/workspaces/common/workspaceTrust.js';
+import { ExtensionsRegistry } from '@/vs/workbench/services/extensions/common/extensionsRegistry.js';
 
 export const IExtensionManifestPropertiesService = createDecorator<IExtensionManifestPropertiesService>(
     'extensionManifestPropertiesService'

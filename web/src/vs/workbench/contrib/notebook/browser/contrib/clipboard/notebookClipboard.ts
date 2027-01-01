@@ -21,24 +21,24 @@ import { ServicesAccessor } from '@vswork/platform/instantiation/common/instanti
 import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
 import { ILogService } from '@vswork/platform/log/common/log.js';
 
-import { registerWorkbenchContribution2, WorkbenchPhase } from '../../../../../common/contributions.js';
-import { IEditorService } from '../../../../../services/editor/common/editorService.js';
-import { showWindowLogActionId } from '../../../../../services/log/common/logConstants.js';
-import { IWebview } from '../../../../webview/browser/webview.js';
-import { cloneNotebookCellTextModel, NotebookCellTextModel } from '../../../common/model/notebookCellTextModel.js';
+import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { showWindowLogActionId } from '@/vs/workbench/services/log/common/logConstants.js';
+import { IWebview } from '@/vs/workbench/contrib/webview/browser/webview.js';
+import { cloneNotebookCellTextModel, NotebookCellTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookCellTextModel.js';
 import {
     CellEditType,
     ICellEditOperation,
     ISelectionState,
     SelectionStateType
-} from '../../../common/notebookCommon.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
 import {
     NOTEBOOK_CELL_EDITABLE,
     NOTEBOOK_EDITOR_EDITABLE,
     NOTEBOOK_EDITOR_FOCUSED,
     NOTEBOOK_OUTPUT_FOCUSED
-} from '../../../common/notebookContextKeys.js';
-import { INotebookService } from '../../../common/notebookService.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookContextKeys.js';
+import { INotebookService } from '@/vs/workbench/contrib/notebook/common/notebookService.js';
 import {
     CellOverflowToolbarGroups,
     INotebookActionContext,
@@ -47,14 +47,14 @@ import {
     NOTEBOOK_OUTPUT_WEBVIEW_ACTION_WEIGHT,
     NotebookAction,
     NotebookCellAction
-} from '../../controller/coreActions.js';
+} from '@/vs/workbench/contrib/notebook/browser/controller/coreActions.js';
 import {
     cellRangeToViewCells,
     expandCellRangesWithHiddenCells,
     getNotebookEditorFromEditorPane,
     ICellViewModel,
     INotebookEditor
-} from '../../notebookBrowser.js';
+} from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
 
 let _logging: boolean = false;
 function toggleLogging() {

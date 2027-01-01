@@ -1,8 +1,7 @@
 import { Avatar, Stack, Text, Timestamp } from '@xlonglink/core/ui';
 
 import { zPageAdminUserSummary } from '@/lib/generated/platform-api-v1/zod.gen';
-
-import { Listing } from './listing';
+import { Listing } from '@/platform/routes/admin/listing';
 
 export default function Users() {
     return (

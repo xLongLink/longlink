@@ -5,11 +5,11 @@
 
 import { getMonacoEnvironment } from '@vswork/core/browser/browser.js';
 
-import { EditorAutoIndentStrategy, EditorOptions, WrappingIndent } from './common/config/editorOptions.js';
-import { createMonacoBaseAPI } from './common/services/editorBaseApi.js';
-import { FormattingConflicts } from './contrib/format/browser/format.js';
-import { createMonacoEditorAPI } from './standalone/browser/standaloneEditor.js';
-import { createMonacoLanguagesAPI } from './standalone/browser/standaloneLanguages.js';
+import { EditorAutoIndentStrategy, EditorOptions, WrappingIndent } from '@/vs/editor/common/config/editorOptions.js';
+import { createMonacoBaseAPI } from '@/vs/editor/common/services/editorBaseApi.js';
+import { FormattingConflicts } from '@/vs/editor/contrib/format/browser/format.js';
+import { createMonacoEditorAPI } from '@/vs/editor/standalone/browser/standaloneEditor.js';
+import { createMonacoLanguagesAPI } from '@/vs/editor/standalone/browser/standaloneLanguages.js';
 
 // Set defaults for standalone editor
 EditorOptions.wrappingIndent.defaultValue = WrappingIndent.None;

@@ -6,7 +6,7 @@
 import { IDisposable } from '@vswork/core/common/lifecycle.js';
 import { derived, IReader } from '@vswork/core/common/observable.js';
 
-import { Rect } from '../../../../../../common/core/2d/rect.js';
+import { Rect } from '@/vs/editor/common/core/2d/rect.js';
 
 export interface IVisualizationEffect {
     visualize(): IDisposable;

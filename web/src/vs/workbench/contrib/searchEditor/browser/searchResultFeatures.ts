@@ -11,10 +11,10 @@ import { Extensions, IConfigurationRegistry } from '@vswork/platform/configurati
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
 
-import { registerWorkbenchContribution2, WorkbenchPhase } from '../../../common/contributions.js';
-import { IPathService } from '../../../services/path/common/pathService.js';
-import { SEARCH_ELIDED_PREFIX, SEARCH_ELIDED_SUFFIX, SEARCH_RESULT_LANGUAGE_ID } from '../../../services/search/common/search.js';
-import { FILE_LINE_REGEX, RESULT_LINE_REGEX } from './constants.js';
+import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
+import { IPathService } from '@/vs/workbench/services/path/common/pathService.js';
+import { SEARCH_ELIDED_PREFIX, SEARCH_ELIDED_SUFFIX, SEARCH_RESULT_LANGUAGE_ID } from '@/vs/workbench/services/search/common/search.js';
+import { FILE_LINE_REGEX, RESULT_LINE_REGEX } from '@/vs/workbench/contrib/searchEditor/browser/constants.js';
 
 Registry.as<IConfigurationRegistry>(Extensions.Configuration).registerDefaultConfigurations([
     { overrides: { '[search-result]': { 'editor.lineNumbers': 'off' } } }

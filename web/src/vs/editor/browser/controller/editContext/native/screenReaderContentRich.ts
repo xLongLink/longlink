@@ -15,18 +15,18 @@ import {
     EditorOption,
     FindComputedEditorOptionValueById,
     IComputedEditorOptions
-} from '../../../../common/config/editorOptions.js';
-import { Range } from '../../../../common/core/range.js';
-import { Selection } from '../../../../common/core/selection.js';
-import { StringBuilder } from '../../../../common/core/stringBuilder.js';
-import { LineDecoration } from '../../../../common/viewLayout/lineDecorations.js';
-import { CharacterMapping, RenderLineInput, renderViewLine } from '../../../../common/viewLayout/viewLineRenderer.js';
-import { ISimpleModel } from '../../../../common/viewModel/screenReaderSimpleModel.js';
-import { ViewContext } from '../../../../common/viewModel/viewContext.js';
-import { ViewController } from '../../../view/viewController.js';
-import { getColumnOfNodeOffset } from '../../../viewParts/viewLines/viewLine.js';
-import { IPagedScreenReaderStrategy } from '../screenReaderUtils.js';
-import { IScreenReaderContent } from './screenReaderUtils.js';
+} from '@/vs/editor/common/config/editorOptions.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { StringBuilder } from '@/vs/editor/common/core/stringBuilder.js';
+import { LineDecoration } from '@/vs/editor/common/viewLayout/lineDecorations.js';
+import { CharacterMapping, RenderLineInput, renderViewLine } from '@/vs/editor/common/viewLayout/viewLineRenderer.js';
+import { ISimpleModel } from '@/vs/editor/common/viewModel/screenReaderSimpleModel.js';
+import { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
+import { ViewController } from '@/vs/editor/browser/view/viewController.js';
+import { getColumnOfNodeOffset } from '@/vs/editor/browser/viewParts/viewLines/viewLine.js';
+import { IPagedScreenReaderStrategy } from '@/vs/editor/browser/controller/editContext/screenReaderUtils.js';
+import { IScreenReaderContent } from '@/vs/editor/browser/controller/editContext/native/screenReaderUtils.js';
 
 const ttPolicy = createTrustedTypesPolicy('richScreenReaderContent', { createHTML: (value) => value });
 

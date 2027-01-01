@@ -12,7 +12,7 @@ import { getMediaMime } from '@vswork/core/common/mime.js';
 import { URI } from '@vswork/core/common/uri.js';
 import { localize } from '@vswork/core/nls.js';
 import { registerOpenEditorListeners } from '@vswork/platform/editor/browser/editor.js';
-import './media/chatImagePreview.css';
+import '@/vs/workbench/browser/media/chatImagePreview.css';
 
 const CHAT_IMAGE_HOVER_THUMBNAIL_MAX_SIZE = 768;
 const THUMBNAIL_DECODE_TIMEOUT_MS = 10_000;

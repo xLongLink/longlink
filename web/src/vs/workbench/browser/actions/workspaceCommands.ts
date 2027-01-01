@@ -29,8 +29,8 @@ import {
 import { hasWorkspaceFileExtension, IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
 import { IRecent, IWorkspacesService } from '@vswork/platform/workspaces/common/workspaces.js';
 
-import { IPathService } from '../../services/path/common/pathService.js';
-import { IWorkspaceEditingService } from '../../services/workspaces/common/workspaceEditing.js';
+import { IPathService } from '@/vs/workbench/services/path/common/pathService.js';
+import { IWorkspaceEditingService } from '@/vs/workbench/services/workspaces/common/workspaceEditing.js';
 
 export const ADD_ROOT_FOLDER_COMMAND_ID = 'addRootFolder';
 export const ADD_ROOT_FOLDER_LABEL: ILocalizedString = localize2('addFolderToWorkspace', 'Add Folder to Workspace...');

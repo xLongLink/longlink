@@ -16,24 +16,24 @@ import { Emitter, IValueWithChangeEvent } from '@vswork/core/common/event.js';
 import { mock } from '@vswork/core/tests/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { ActionWidgetDropdownActionViewItem } from '../../../../../src/vs/platform/actions/browser/actionWidgetDropdownActionViewItem.js';
+import { ActionWidgetDropdownActionViewItem } from '@/vs/platform/actions/browser/actionWidgetDropdownActionViewItem.js';
 import {
     IActionListCloseAnimation,
     IActionListDelegate,
     IActionListItem,
     IActionListOptions,
     IActionListUpdateOptions
-} from '../../../../../src/vs/platform/actionWidget/browser/actionList.js';
-import { IActionWidgetService } from '../../../../../src/vs/platform/actionWidget/browser/actionWidget.js';
+} from '@/vs/platform/actionWidget/browser/actionList.js';
+import { IActionWidgetService } from '@/vs/platform/actionWidget/browser/actionWidget.js';
 import {
     ACTION_WIDGET_DROPDOWN_MOTION_CLASS,
     ActionWidgetDropdown,
     actionWidgetDropdownCloseAnimation,
     IActionWidgetDropdownAction,
     withActionWidgetDropdownMotion
-} from '../../../../../src/vs/platform/actionWidget/browser/actionWidgetDropdown.js';
-import { NullTelemetryService } from '../../../../../src/vs/platform/telemetry/common/telemetryUtils.js';
-import { MockContextKeyService, MockKeybindingService } from '../../keybinding/common/mockKeybindingService.js';
+} from '@/vs/platform/actionWidget/browser/actionWidgetDropdown.js';
+import { NullTelemetryService } from '@/vs/platform/telemetry/common/telemetryUtils.js';
+import { MockContextKeyService, MockKeybindingService } from '@web/editor/tests/platform/keybinding/common/mockKeybindingService.js';
 
 interface ICapturedAction {
     readonly id: string;

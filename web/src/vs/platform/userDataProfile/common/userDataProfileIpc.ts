@@ -9,7 +9,7 @@ import { URI, UriDto } from '@vswork/core/common/uri.js';
 import { IURITransformer, transformIncomingURIs, transformOutgoingURIs } from '@vswork/core/common/uriIpc.js';
 import { IChannel, IServerChannel } from '@vswork/core/parts/ipc/common/ipc.js';
 
-import { IAnyWorkspaceIdentifier } from '../../workspace/common/workspace.js';
+import { IAnyWorkspaceIdentifier } from '@/vs/platform/workspace/common/workspace.js';
 import {
     DidChangeProfilesEvent,
     IUserDataProfile,
@@ -17,7 +17,7 @@ import {
     IUserDataProfilesService,
     IUserDataProfileUpdateOptions,
     reviveProfile
-} from './userDataProfile.js';
+} from '@/vs/platform/userDataProfile/common/userDataProfile.js';
 
 export class RemoteUserDataProfilesServiceChannel<TContext> implements IServerChannel<TContext> {
     constructor(

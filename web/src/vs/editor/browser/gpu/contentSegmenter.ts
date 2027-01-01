@@ -5,8 +5,8 @@
 
 import { safeIntl } from '@vswork/core/common/date.js';
 
-import type { ViewLineRenderingData } from '../../common/viewModel.js';
-import type { ViewLineOptions } from '../viewParts/viewLines/viewLineOptions.js';
+import type { ViewLineRenderingData } from '@/vs/editor/common/viewModel.js';
+import type { ViewLineOptions } from '@/vs/editor/browser/viewParts/viewLines/viewLineOptions.js';
 
 export interface IContentSegmenter {
     /**

@@ -9,9 +9,9 @@ import {
     IAccessibilitySignalService
 } from '@vswork/platform/accessibilitySignal/browser/accessibilitySignalService.js';
 
-import { IWorkbenchContribution } from '../../../common/contributions.js';
-import { SaveReason } from '../../../common/editor.js';
-import { IWorkingCopyService } from '../../../services/workingCopy/common/workingCopyService.js';
+import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
+import { SaveReason } from '@/vs/workbench/common/editor.js';
+import { IWorkingCopyService } from '@/vs/workbench/services/workingCopy/common/workingCopyService.js';
 
 export class SaveAccessibilitySignalContribution extends Disposable implements IWorkbenchContribution {
     static readonly ID = 'workbench.contrib.saveAccessibilitySignal';

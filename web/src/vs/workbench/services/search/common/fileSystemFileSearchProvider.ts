@@ -19,7 +19,7 @@ import { basename, joinPath } from '@vswork/core/common/resources.js';
 import { URI } from '@vswork/core/common/uri.js';
 import { FileType, IFileService } from '@vswork/platform/files/common/files.js';
 
-import { IgnoreFile } from './ignoreFile.js';
+import { IgnoreFile } from '@/vs/workbench/services/search/common/ignoreFile.js';
 import {
     IFileQuery,
     IFolderQuery,
@@ -28,7 +28,7 @@ import {
     isFilePatternMatch,
     ITextQuery,
     QueryGlobTester
-} from './search.js';
+} from '@/vs/workbench/services/search/common/search.js';
 
 interface IFileSearchCache extends IDisposable {
     readonly cancellation: CancellationTokenSource;

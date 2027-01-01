@@ -9,8 +9,8 @@ import { IDisposable } from '@vswork/core/common/lifecycle.js';
 import { ThemeIcon } from '@vswork/core/common/themables.js';
 import { URI } from '@vswork/core/common/uri.js';
 
-import { createDecorator } from '../../instantiation/common/instantiation.js';
-import { IWorkspaceFolder } from './workspace.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IWorkspaceFolder } from '@/vs/platform/workspace/common/workspace.js';
 
 /**
  * The identity of a folder location without its trailing separator. Unlike `removeTrailingPathSeparator`,

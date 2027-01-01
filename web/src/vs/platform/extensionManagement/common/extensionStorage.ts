@@ -9,18 +9,18 @@ import { Emitter, Event } from '@vswork/core/common/event.js';
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 import { isString, isStringArray } from '@vswork/core/common/types.js';
 
-import { IExtension } from '../../extensions/common/extensions.js';
-import { createDecorator } from '../../instantiation/common/instantiation.js';
-import { ILogService } from '../../log/common/log.js';
-import { IProductService } from '../../product/common/productService.js';
+import { IExtension } from '@/vs/platform/extensions/common/extensions.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { IProductService } from '@/vs/platform/product/common/productService.js';
 import {
     IProfileStorageValueChangeEvent,
     IStorageService,
     StorageScope,
     StorageTarget
-} from '../../storage/common/storage.js';
-import { IExtensionManagementService, IGalleryExtension } from './extensionManagement.js';
-import { adoptToGalleryExtensionId, areSameExtensions, getExtensionId, isRecord } from './extensionManagementUtil.js';
+} from '@/vs/platform/storage/common/storage.js';
+import { IExtensionManagementService, IGalleryExtension } from '@/vs/platform/extensionManagement/common/extensionManagement.js';
+import { adoptToGalleryExtensionId, areSameExtensions, getExtensionId, isRecord } from '@/vs/platform/extensionManagement/common/extensionManagementUtil.js';
 
 export interface IExtensionIdWithVersion {
     id: string;

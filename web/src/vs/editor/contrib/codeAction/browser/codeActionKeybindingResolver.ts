@@ -8,15 +8,15 @@ import { ResolvedKeybinding } from '@vswork/core/common/keybindings.js';
 import { Lazy } from '@vswork/core/common/lazy.js';
 import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
 
-import { CodeAction } from '../../../common/languages.js';
-import { CodeActionAutoApply, CodeActionCommandArgs, CodeActionKind } from '../common/types.js';
+import { CodeAction } from '@/vs/editor/common/languages.js';
+import { CodeActionAutoApply, CodeActionCommandArgs, CodeActionKind } from '@/vs/editor/contrib/codeAction/common/types.js';
 import {
     codeActionCommandId,
     fixAllCommandId,
     organizeImportsCommandId,
     refactorCommandId,
     sourceActionCommandId
-} from './codeAction.js';
+} from '@/vs/editor/contrib/codeAction/browser/codeAction.js';
 
 interface ResolveCodeActionKeybinding {
     readonly kind: HierarchicalKind;

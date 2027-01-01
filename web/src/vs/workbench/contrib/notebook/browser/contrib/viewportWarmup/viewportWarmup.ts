@@ -8,9 +8,9 @@ import { onUnexpectedError } from '@vswork/core/common/errors.js';
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 import { IAccessibilityService } from '@vswork/platform/accessibility/common/accessibility.js';
 
-import { CellKind } from '../../../common/notebookCommon.js';
-import { cellRangesToIndexes } from '../../../common/notebookRange.js';
-import { INotebookService } from '../../../common/notebookService.js';
+import { CellKind } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { cellRangesToIndexes } from '@/vs/workbench/contrib/notebook/common/notebookRange.js';
+import { INotebookService } from '@/vs/workbench/contrib/notebook/common/notebookService.js';
 import {
     CellEditState,
     IInsetRenderOutput,
@@ -18,9 +18,9 @@ import {
     INotebookEditorContribution,
     INotebookEditorDelegate,
     RenderOutputType
-} from '../../notebookBrowser.js';
-import { registerNotebookContribution } from '../../notebookEditorExtensions.js';
-import { CodeCellViewModel, outputDisplayLimit } from '../../viewModel/codeCellViewModel.js';
+} from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { registerNotebookContribution } from '@/vs/workbench/contrib/notebook/browser/notebookEditorExtensions.js';
+import { CodeCellViewModel, outputDisplayLimit } from '@/vs/workbench/contrib/notebook/browser/viewModel/codeCellViewModel.js';
 
 class NotebookViewportContribution extends Disposable implements INotebookEditorContribution {
     static id: string = 'workbench.notebook.viewportWarmup';

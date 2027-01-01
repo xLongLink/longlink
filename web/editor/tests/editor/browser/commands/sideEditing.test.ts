@@ -7,11 +7,11 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { EditOperation, ISingleEditOperation } from '../../../../../src/vs/editor/common/core/editOperation.js';
-import { Position } from '../../../../../src/vs/editor/common/core/position.js';
-import { Range } from '../../../../../src/vs/editor/common/core/range.js';
-import { Selection } from '../../../../../src/vs/editor/common/core/selection.js';
-import { withTestCodeEditor } from '../testCodeEditor.js';
+import { EditOperation, ISingleEditOperation } from '@/vs/editor/common/core/editOperation.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { withTestCodeEditor } from '@web/editor/tests/editor/browser/testCodeEditor.js';
 
 function testCommand(
     lines: string[],

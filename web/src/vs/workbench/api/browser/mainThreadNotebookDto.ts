@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as notebookCommon from '../../contrib/notebook/common/notebookCommon.js';
-import { CellExecutionUpdateType } from '../../contrib/notebook/common/notebookExecutionService.js';
+import * as notebookCommon from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { CellExecutionUpdateType } from '@/vs/workbench/contrib/notebook/common/notebookExecutionService.js';
 import {
     ICellExecuteUpdate,
     ICellExecutionComplete
-} from '../../contrib/notebook/common/notebookExecutionStateService.js';
-import * as extHostProtocol from '../common/extHost.protocol.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookExecutionStateService.js';
+import * as extHostProtocol from '@/vs/workbench/api/common/extHost.protocol.js';
 
 function toNotebookOutputItemDto(item: notebookCommon.IOutputItemDto): extHostProtocol.NotebookOutputItemDto {
     return { mime: item.mime, valueBytes: item.data };

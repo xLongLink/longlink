@@ -51,9 +51,9 @@ import { IUserDataProfilesService } from '@vswork/platform/userDataProfile/commo
 import { IWorkspaceFolder, IWorkspaceIdentifier, WorkbenchState } from '@vswork/platform/workspace/common/workspace.js';
 import { IStoredWorkspaceFolder } from '@vswork/platform/workspaces/common/workspaces.js';
 
-import { IBrowserWorkbenchEnvironmentService } from '../../environment/browser/environmentService.js';
-import type { IWorkbenchConstructionOptions } from '../../../browser/web.api.js';
-import { IRemoteAgentService } from '../../remote/common/remoteAgentService.js';
+import { IBrowserWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/browser/environmentService.js';
+import type { IWorkbenchConstructionOptions } from '@/vs/workbench/browser/web.api.js';
+import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
 import {
     APPLICATION_SCOPES,
     APPLY_ALL_PROFILES_SETTING,
@@ -66,14 +66,14 @@ import {
     REMOTE_MACHINE_SCOPES,
     TASKS_CONFIGURATION_KEY,
     WORKSPACE_SCOPES
-} from '../common/configuration.js';
+} from '@/vs/workbench/services/configuration/common/configuration.js';
 import {
     createLayoutConfigurationModel,
     parseLayoutSettings,
     StandaloneConfigurationModelParser,
     WorkspaceConfigurationModelParser
-} from '../common/configurationModels.js';
-import { IJSONEditingService } from '../common/jsonEditing.js';
+} from '@/vs/workbench/services/configuration/common/configurationModels.js';
+import { IJSONEditingService } from '@/vs/workbench/services/configuration/common/jsonEditing.js';
 
 export class DefaultConfiguration extends BaseDefaultConfiguration {
     static readonly DEFAULT_OVERRIDES_CACHE_EXISTS_KEY = 'DefaultOverridesCacheExists';

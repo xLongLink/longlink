@@ -18,10 +18,10 @@ import {
     ITextEditorDiffInformation,
     MainContext,
     MainThreadQuickDiffShape
-} from './extHost.protocol.js';
-import { ExtHostDocuments } from './extHostDocuments.js';
-import { DocumentSelector } from './extHostTypeConverters.js';
-import { TextEditorChangeKind } from './extHostTypes.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
+import { ExtHostDocuments } from '@/vs/workbench/api/common/extHostDocuments.js';
+import { DocumentSelector } from '@/vs/workbench/api/common/extHostTypeConverters.js';
+import { TextEditorChangeKind } from '@/vs/workbench/api/common/extHostTypes.js';
 
 class ExtHostSourceControlDiffInformation implements vscode.SourceControlDiffInformationProvider {
     private readonly _onDidChange = new Emitter<void>();

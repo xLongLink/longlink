@@ -12,12 +12,12 @@ import {
     CellEditType,
     ICellMetadataEdit,
     IDocumentMetadataEdit
-} from '../../../contrib/notebook/common/notebookCommon.js';
-import { es5ClassCompat } from './es5ClassCompat.js';
-import { NotebookEdit } from './notebooks.js';
-import { Position } from './position.js';
-import { Range } from './range.js';
-import { TextEdit } from './textEdit.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { es5ClassCompat } from '@/vs/workbench/api/common/extHostTypes/es5ClassCompat.js';
+import { NotebookEdit } from '@/vs/workbench/api/common/extHostTypes/notebooks.js';
+import { Position } from '@/vs/workbench/api/common/extHostTypes/position.js';
+import { Range } from '@/vs/workbench/api/common/extHostTypes/range.js';
+import { TextEdit } from '@/vs/workbench/api/common/extHostTypes/textEdit.js';
 
 export interface IFileOperationOptions {
     readonly overwrite?: boolean;

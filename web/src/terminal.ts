@@ -1,7 +1,7 @@
-import type { Connection } from './connection';
-import { openSocket } from './connection';
-import type { Engine } from './files';
-import type { Credentials, ProcessRequest, TerminalInput, WorkspaceProcess } from './protocol';
+import type { Connection } from '@/connection';
+import { openSocket } from '@/connection';
+import type { Engine } from '@/files';
+import type { Credentials, ProcessRequest, TerminalInput, WorkspaceProcess } from '@/protocol';
 
 type Config = { executable?: string; args?: string | string[]; cwd?: string | { path: string } };
 

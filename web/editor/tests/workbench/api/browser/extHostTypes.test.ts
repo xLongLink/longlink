@@ -13,7 +13,7 @@ import { assertType } from '@vswork/core/common/types.js';
 import { URI } from '@vswork/core/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import * as types from '../../../../../src/vs/workbench/api/common/extHostTypes.js';
+import * as types from '@/vs/workbench/api/common/extHostTypes.js';
 
 function assertToJSON(a: unknown, expected: unknown) {
     const raw = JSON.stringify(a);

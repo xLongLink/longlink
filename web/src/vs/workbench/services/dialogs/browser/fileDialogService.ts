@@ -28,7 +28,7 @@ import { HTMLFileSystemProvider } from '@vswork/platform/files/browser/htmlFileS
 import { WebFileSystemAccess } from '@vswork/platform/files/browser/webFileSystemAccess.js';
 import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
 
-import { AbstractFileDialogService } from './abstractFileDialogService.js';
+import { AbstractFileDialogService } from '@/vs/workbench/services/dialogs/browser/abstractFileDialogService.js';
 
 export class FileDialogService extends AbstractFileDialogService implements IFileDialogService {
     @memoize

@@ -7,7 +7,7 @@ import { Disposable } from '@vswork/core/common/lifecycle.js';
 import { URI } from '@vswork/core/common/uri.js';
 import type { IGrammar, IOnigLib, IRawTheme, Registry, StateStack } from 'vscode-textmate';
 
-import { IValidEmbeddedLanguagesMap, IValidGrammarDefinition, TMScopeRegistry } from './TMScopeRegistry.js';
+import { IValidEmbeddedLanguagesMap, IValidGrammarDefinition, TMScopeRegistry } from '@/vs/workbench/services/textMate/common/TMScopeRegistry.js';
 
 interface ITMGrammarFactoryHost {
     logTrace(msg: string): void;

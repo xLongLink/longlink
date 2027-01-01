@@ -5,8 +5,8 @@
 
 import assert from 'assert';
 
-import { Button, unthemedButtonStyles } from '../../../../../../src/ui/base/button/button.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../common/utils.js';
+import { Button, unthemedButtonStyles } from '@/ui/base/button/button.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 suite('Button', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

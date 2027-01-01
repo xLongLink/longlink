@@ -32,12 +32,12 @@ import { IContextMenuService } from '@vswork/platform/contextview/browser/contex
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 import { defaultToggleStyles } from '@vswork/platform/theme/browser/defaultStyles.js';
 
-import { InputState, ModifiedBaseRange, ModifiedBaseRangeState } from '../../model/modifiedBaseRange.js';
-import { applyObservableDecorations, setFields } from '../../utils.js';
-import { handledConflictMinimapOverViewRulerColor, unhandledConflictMinimapOverViewRulerColor } from '../colors.js';
-import { EditorGutter, IGutterItemInfo, IGutterItemView } from '../editorGutter.js';
-import { MergeEditorViewModel } from '../viewModel.js';
-import { CodeEditorView, createSelectionsAutorun, TitleMenu } from './codeEditorView.js';
+import { InputState, ModifiedBaseRange, ModifiedBaseRangeState } from '@/vs/workbench/contrib/mergeEditor/browser/model/modifiedBaseRange.js';
+import { applyObservableDecorations, setFields } from '@/vs/workbench/contrib/mergeEditor/browser/utils.js';
+import { handledConflictMinimapOverViewRulerColor, unhandledConflictMinimapOverViewRulerColor } from '@/vs/workbench/contrib/mergeEditor/browser/view/colors.js';
+import { EditorGutter, IGutterItemInfo, IGutterItemView } from '@/vs/workbench/contrib/mergeEditor/browser/view/editorGutter.js';
+import { MergeEditorViewModel } from '@/vs/workbench/contrib/mergeEditor/browser/view/viewModel.js';
+import { CodeEditorView, createSelectionsAutorun, TitleMenu } from '@/vs/workbench/contrib/mergeEditor/browser/view/editors/codeEditorView.js';
 
 export class InputCodeEditorView extends CodeEditorView {
     public readonly otherInputNumber;

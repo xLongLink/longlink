@@ -21,16 +21,16 @@ import {
 import { defaultInputBoxStyles } from '@vswork/platform/theme/browser/defaultStyles.js';
 import { getIconRegistry, IconContribution } from '@vswork/platform/theme/common/iconRegistry.js';
 
-import { TerminalIconPicker } from '../../../../../../src/vs/workbench/contrib/terminal/browser/terminalIconPicker.js';
-import { ProductIconThemeData } from '../../../../../../src/vs/workbench/services/themes/browser/productIconThemeData.js';
+import { TerminalIconPicker } from '@/vs/workbench/contrib/terminal/browser/terminalIconPicker.js';
+import { ProductIconThemeData } from '@/vs/workbench/services/themes/browser/productIconThemeData.js';
 import {
     getPickableIcons,
     IconPicker,
     resolvePickableIcon
-} from '../../../../../../src/vs/workbench/services/userDataProfile/browser/iconPicker.js';
-import { WorkbenchIconSelectBox } from '../../../../../../src/vs/workbench/services/userDataProfile/browser/iconSelectBox.js';
-import { DEFAULT_ICON } from '../../../../../../src/vs/workbench/services/userDataProfile/common/userDataProfileIcons.js';
-import { workbenchInstantiationService } from '../../../browser/workbenchTestServices.js';
+} from '@/vs/workbench/services/userDataProfile/browser/iconPicker.js';
+import { WorkbenchIconSelectBox } from '@/vs/workbench/services/userDataProfile/browser/iconSelectBox.js';
+import { DEFAULT_ICON } from '@/vs/workbench/services/userDataProfile/common/userDataProfileIcons.js';
+import { workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 import '@vswork/platform/quickinput/browser/media/quickInput.css';
 
 suite('Shared IconPicker', () => {

@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { DefaultLinesDiffComputer } from './defaultLinesDiffComputer/defaultLinesDiffComputer.js';
-import { getExternalLinesDiffComputer } from './externalLinesDiffComputer.js';
-import { LegacyLinesDiffComputer } from './legacyLinesDiffComputer.js';
-import { ILinesDiffComputer } from './linesDiffComputer.js';
+import { DefaultLinesDiffComputer } from '@/vs/editor/common/diff/defaultLinesDiffComputer/defaultLinesDiffComputer.js';
+import { getExternalLinesDiffComputer } from '@/vs/editor/common/diff/externalLinesDiffComputer.js';
+import { LegacyLinesDiffComputer } from '@/vs/editor/common/diff/legacyLinesDiffComputer.js';
+import { ILinesDiffComputer } from '@/vs/editor/common/diff/linesDiffComputer.js';
 
 export const linesDiffComputers = {
     getLegacy: () => new LegacyLinesDiffComputer(),

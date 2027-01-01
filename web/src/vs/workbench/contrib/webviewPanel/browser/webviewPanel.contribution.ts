@@ -11,27 +11,27 @@ import { SyncDescriptor } from '@vswork/platform/instantiation/common/descriptor
 import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 
-import { EditorPaneDescriptor, IEditorPaneRegistry } from '../../../browser/editor.js';
+import { EditorPaneDescriptor, IEditorPaneRegistry } from '@/vs/workbench/browser/editor.js';
 import {
     IWorkbenchContribution,
     registerWorkbenchContribution2,
     WorkbenchPhase
-} from '../../../common/contributions.js';
-import { EditorExtensions, IEditorFactoryRegistry } from '../../../common/editor.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
-import { IEditorGroup, IEditorGroupsService } from '../../../services/editor/common/editorGroupsService.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
+} from '@/vs/workbench/common/contributions.js';
+import { EditorExtensions, IEditorFactoryRegistry } from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { IEditorGroup, IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import {
     HideWebViewEditorFindCommand,
     ReloadWebviewAction,
     ShowWebViewEditorFindWidgetAction,
     WebViewEditorFindNextCommand,
     WebViewEditorFindPreviousCommand
-} from './webviewCommands.js';
-import { WebviewEditor } from './webviewEditor.js';
-import { WebviewInput } from './webviewEditorInput.js';
-import { WebviewEditorInputSerializer } from './webviewEditorInputSerializer.js';
-import { IWebviewWorkbenchService, WebviewEditorService } from './webviewWorkbenchService.js';
+} from '@/vs/workbench/contrib/webviewPanel/browser/webviewCommands.js';
+import { WebviewEditor } from '@/vs/workbench/contrib/webviewPanel/browser/webviewEditor.js';
+import { WebviewInput } from '@/vs/workbench/contrib/webviewPanel/browser/webviewEditorInput.js';
+import { WebviewEditorInputSerializer } from '@/vs/workbench/contrib/webviewPanel/browser/webviewEditorInputSerializer.js';
+import { IWebviewWorkbenchService, WebviewEditorService } from '@/vs/workbench/contrib/webviewPanel/browser/webviewWorkbenchService.js';
 
 Registry.as<IEditorPaneRegistry>(EditorExtensions.EditorPane).registerEditorPane(
     EditorPaneDescriptor.create(WebviewEditor, WebviewEditor.ID, localize('webview.editor.label', 'webview editor')),

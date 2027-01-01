@@ -6,12 +6,12 @@
 import * as strings from '@vswork/core/common/strings.js';
 import { Constants } from '@vswork/core/common/uint.js';
 
-import { CursorColumns } from '../core/cursorColumns.js';
-import { Position } from '../core/position.js';
-import { Range } from '../core/range.js';
-import { CursorConfiguration, ICursorSimpleModel, SelectionStartKind, SingleCursorState } from '../cursorCommon.js';
-import { PositionAffinity } from '../model.js';
-import { AtomicTabMoveOperations, Direction } from './cursorAtomicMoveOperations.js';
+import { CursorColumns } from '@/vs/editor/common/core/cursorColumns.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { CursorConfiguration, ICursorSimpleModel, SelectionStartKind, SingleCursorState } from '@/vs/editor/common/cursorCommon.js';
+import { PositionAffinity } from '@/vs/editor/common/model.js';
+import { AtomicTabMoveOperations, Direction } from '@/vs/editor/common/cursor/cursorAtomicMoveOperations.js';
 
 export class CursorPosition {
     _cursorPositionBrand: void = undefined;

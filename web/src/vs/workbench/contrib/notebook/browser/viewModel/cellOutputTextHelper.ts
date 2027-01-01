@@ -7,9 +7,9 @@ import { isTextStreamMime } from '@vswork/core/common/mime.js';
 import { IClipboardService } from '@vswork/platform/clipboard/common/clipboardService.js';
 import { ILogService } from '@vswork/platform/log/common/log.js';
 
-import { NotebookTextModel } from '../../common/model/notebookTextModel.js';
-import { IOutputItemDto } from '../../common/notebookCommon.js';
-import { ICellOutputViewModel, ICellViewModel } from '../notebookBrowser.js';
+import { NotebookTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
+import { IOutputItemDto } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { ICellOutputViewModel, ICellViewModel } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
 
 interface Error {
     name: string;

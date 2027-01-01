@@ -12,24 +12,24 @@ import { Range } from '@vswork/editor/common/core/range.js';
 import { StructuralDiffClassification, StructuralDiffNode, SymbolKind } from '@vswork/editor/common/languages.js';
 import { getListStyles } from '@vswork/platform/theme/browser/defaultStyles.js';
 
-import { SCMStructuralDiffRenderer } from '../../../../../../src/vs/workbench/contrib/scm/browser/scmStructuralDiffRenderer.js';
-import { ISCMResource } from '../../../../../../src/vs/workbench/contrib/scm/common/scm.js';
+import { SCMStructuralDiffRenderer } from '@/vs/workbench/contrib/scm/browser/scmStructuralDiffRenderer.js';
+import { ISCMResource } from '@/vs/workbench/contrib/scm/common/scm.js';
 import {
     getSCMStructuralDiffAriaLabel,
     getSCMStructuralDiffLabel,
     SCMStructuralDiffElement,
     SCMStructuralDiffNode,
     SCMStructuralDiffStatus
-} from '../../../../../../src/vs/workbench/contrib/scm/common/scmStructuralDiff.js';
-import '../../../../../../src/vs/workbench/browser/parts/views/media/views.css';
-import '../../../../../../src/vs/workbench/contrib/scm/browser/media/scm.css';
+} from '@/vs/workbench/contrib/scm/common/scmStructuralDiff.js';
+import '@/vs/workbench/browser/parts/views/media/views.css';
+import '@/vs/workbench/contrib/scm/browser/media/scm.css';
 import {
     ComponentFixtureContext,
     createEditorServices,
     defineComponentFixture,
     defineThemedFixtureGroup
-} from '../fixtureUtils.js';
-import { setGitDecorationColors } from './scmFixtureUtils.js';
+} from '@web/editor/tests/workbench/browser/componentFixtures/fixtureUtils.js';
+import { setGitDecorationColors } from '@web/editor/tests/workbench/browser/componentFixtures/scm/scmFixtureUtils.js';
 
 export default defineThemedFixtureGroup(
     { path: 'scm/' },

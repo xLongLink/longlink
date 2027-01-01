@@ -5,14 +5,14 @@
 
 import { IHeaders } from '@vswork/core/parts/request/common/request.js';
 
-import { IConfigurationService } from '../../configuration/common/configuration.js';
-import { IEnvironmentService } from '../../environment/common/environment.js';
-import { IFileService } from '../../files/common/files.js';
-import { IProductService } from '../../product/common/productService.js';
-import { IStorageService } from '../../storage/common/storage.js';
-import { ITelemetryService, TelemetryLevel } from '../../telemetry/common/telemetry.js';
-import { getTelemetryLevel, supportsTelemetry } from '../../telemetry/common/telemetryUtils.js';
-import { getServiceMachineId } from './serviceMachineId.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { IProductService } from '@/vs/platform/product/common/productService.js';
+import { IStorageService } from '@/vs/platform/storage/common/storage.js';
+import { ITelemetryService, TelemetryLevel } from '@/vs/platform/telemetry/common/telemetry.js';
+import { getTelemetryLevel, supportsTelemetry } from '@/vs/platform/telemetry/common/telemetryUtils.js';
+import { getServiceMachineId } from '@/vs/platform/externalServices/common/serviceMachineId.js';
 
 export async function resolveMarketplaceHeaders(
     version: string,

@@ -5,11 +5,11 @@
 
 import assert from 'assert';
 
-import { $ } from '../../../../../../src/vs/base/browser/dom.js';
-import { GridView, IView, Orientation, Sizing } from '../../../../../../src/ui/base/grid/gridview.js';
-import type { IBoundarySashes } from '../../../../../../src/ui/base/sash/sash.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../common/utils.js';
-import { nodesToArrays, TestView } from './util.js';
+import { $ } from '@/vs/base/browser/dom.js';
+import { GridView, IView, Orientation, Sizing } from '@/ui/base/grid/gridview.js';
+import type { IBoundarySashes } from '@/ui/base/sash/sash.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { nodesToArrays, TestView } from '@web/editor/tests/core/browser/ui/grid/util.js';
 
 suite('Gridview', function () {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

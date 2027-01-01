@@ -5,14 +5,14 @@
 
 import { toDisposable } from '@vswork/core/common/lifecycle.js';
 
-import { IConfigurationService } from '../../configuration/common/configuration.js';
-import { InstantiationType, registerSingleton } from '../../instantiation/common/extensions.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
 import {
     AbstractMeteredConnectionService,
     getIsBrowserConnectionMetered,
     IMeteredConnectionService,
     NavigatorWithConnection
-} from '../common/meteredConnection.js';
+} from '@/vs/platform/meteredConnection/common/meteredConnection.js';
 
 /**
  * Browser implementation of the metered connection service.

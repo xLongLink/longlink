@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { localize } from '../../nls.js';
-import { isMap, isScalar, isSeq, type ParsedNode, parseDocument } from './yaml-parser.js';
+import { localize } from '@/vs/nls.js';
+import { isMap, isScalar, isSeq, type ParsedNode, parseDocument } from '@/vs/base/common/yaml-parser.js';
 
 export function parse(input: string, errors: YamlParseError[] = [], options: ParseOptions = {}): YamlNode | undefined {
     // Keep scalars as strings and never resolve aliases or construct tagged objects.

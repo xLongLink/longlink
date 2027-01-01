@@ -7,13 +7,13 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { Range } from '../../../../../../src/vs/editor/common/core/range.js';
-import { DefaultEndOfLine } from '../../../../../../src/vs/editor/common/model.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { DefaultEndOfLine } from '@/vs/editor/common/model.js';
 import {
     IValidatedEditOperation,
     PieceTreeTextBuffer
-} from '../../../../../../src/vs/editor/common/model/pieceTreeTextBuffer/pieceTreeTextBuffer.js';
-import { createTextBufferFactory } from '../../../../../../src/vs/editor/common/model/textModel.js';
+} from '@/vs/editor/common/model/pieceTreeTextBuffer/pieceTreeTextBuffer.js';
+import { createTextBufferFactory } from '@/vs/editor/common/model/textModel.js';
 
 suite('PieceTreeTextBuffer._getInverseEdits', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

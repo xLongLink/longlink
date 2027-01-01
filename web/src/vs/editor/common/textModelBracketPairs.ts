@@ -6,10 +6,10 @@
 import { CallbackIterable } from '@vswork/core/common/arrays.js';
 import { Event } from '@vswork/core/common/event.js';
 
-import { IPosition } from './core/position.js';
-import { IRange, Range } from './core/range.js';
-import { ClosingBracketKind, OpeningBracketKind } from './languages/supports/languageBracketsConfiguration.js';
-import { PairAstNode } from './model/bracketPairsTextModelPart/bracketPairsTree/ast.js';
+import { IPosition } from '@/vs/editor/common/core/position.js';
+import { IRange, Range } from '@/vs/editor/common/core/range.js';
+import { ClosingBracketKind, OpeningBracketKind } from '@/vs/editor/common/languages/supports/languageBracketsConfiguration.js';
+import { PairAstNode } from '@/vs/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/ast.js';
 
 export interface IBracketPairsTextModelPart {
     /**

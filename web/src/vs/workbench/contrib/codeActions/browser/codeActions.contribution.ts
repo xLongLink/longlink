@@ -6,12 +6,12 @@
 import { Extensions, IConfigurationRegistry } from '@vswork/platform/configuration/common/configurationRegistry.js';
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 
-import { registerWorkbenchContribution2, WorkbenchPhase } from '../../../common/contributions.js';
+import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
 import {
     CodeActionsContribution,
     editorConfiguration,
     notebookEditorConfiguration
-} from './codeActionsContribution.js';
+} from '@/vs/workbench/contrib/codeActions/browser/codeActionsContribution.js';
 
 Registry.as<IConfigurationRegistry>(Extensions.Configuration).registerConfiguration(editorConfiguration);
 

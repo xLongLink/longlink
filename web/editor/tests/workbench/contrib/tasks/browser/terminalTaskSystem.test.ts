@@ -20,8 +20,8 @@ import { ShellIntegrationAddon } from '@vswork/platform/terminal/common/xterm/sh
 import { TestXtermLogger } from '@vswork/platform/tests/terminal/common/terminalTestHelpers.js';
 import { WorkspaceFolder } from '@vswork/platform/workspace/common/workspace.js';
 
-import { TerminalTaskSystem } from '../../../../../../src/vs/workbench/contrib/tasks/browser/terminalTaskSystem.js';
-import { ApplyToKind, FileLocationKind, ProblemMatcher } from '../../../../../../src/vs/workbench/contrib/tasks/common/problemMatcher.js';
+import { TerminalTaskSystem } from '@/vs/workbench/contrib/tasks/browser/terminalTaskSystem.js';
+import { ApplyToKind, FileLocationKind, ProblemMatcher } from '@/vs/workbench/contrib/tasks/common/problemMatcher.js';
 import {
     ContributedTask,
     DependsOrder,
@@ -34,15 +34,15 @@ import {
     TaskEventKind,
     TaskScope,
     TaskSourceKind
-} from '../../../../../../src/vs/workbench/contrib/tasks/common/tasks.js';
+} from '@/vs/workbench/contrib/tasks/common/tasks.js';
 import {
     assertTaskWorkspaceTrust,
     ITaskResolver,
     ITaskSummary
-} from '../../../../../../src/vs/workbench/contrib/tasks/common/taskSystem.js';
-import { ITerminalInstance } from '../../../../../../src/vs/workbench/contrib/terminal/browser/terminal.js';
-import { writeP } from '../../../../../../src/vs/workbench/contrib/terminal/browser/terminalTestHelpers.js';
-import { TestWorkspaceTrustManagementService } from '../../../common/workbenchTestServices.js';
+} from '@/vs/workbench/contrib/tasks/common/taskSystem.js';
+import { ITerminalInstance } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
+import { writeP } from '@/vs/workbench/contrib/terminal/browser/terminalTestHelpers.js';
+import { TestWorkspaceTrustManagementService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
 
 suite('TerminalTaskSystem shell integration', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

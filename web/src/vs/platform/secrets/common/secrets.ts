@@ -9,15 +9,15 @@ import { Emitter, Event } from '@vswork/core/common/event.js';
 import { Lazy } from '@vswork/core/common/lazy.js';
 import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
 
-import { IEncryptionService } from '../../encryption/common/encryptionService.js';
-import { createDecorator } from '../../instantiation/common/instantiation.js';
-import { ILogService } from '../../log/common/log.js';
+import { IEncryptionService } from '@/vs/platform/encryption/common/encryptionService.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
 import {
     InMemoryStorageService,
     IStorageService,
     StorageScope,
     StorageTarget
-} from '../../storage/common/storage.js';
+} from '@/vs/platform/storage/common/storage.js';
 
 /**
  * The storage key prefix used for all secrets.

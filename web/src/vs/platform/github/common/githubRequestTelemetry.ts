@@ -6,12 +6,12 @@
 import { Event } from '@vswork/core/common/event.js';
 import { Disposable, MutableDisposable } from '@vswork/core/common/lifecycle.js';
 
-import { ILogService } from '../../log/common/log.js';
-import { ITelemetryService, TelemetryLevel } from '../../telemetry/common/telemetry.js';
-import { getGitHubRequestFeature, GitHubRequestFeature } from './githubRequestMetadata.js';
-import { GitHubTelemetrySource } from './githubTypes.js';
-import { IRequestScheduler } from './scheduler.js';
-import { GitHubRequestDomain, gitHubRequestDomains, IRequestTiming, RequestContext, RequestOutcome } from './types.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { ITelemetryService, TelemetryLevel } from '@/vs/platform/telemetry/common/telemetry.js';
+import { getGitHubRequestFeature, GitHubRequestFeature } from '@/vs/platform/github/common/githubRequestMetadata.js';
+import { GitHubTelemetrySource } from '@/vs/platform/github/common/githubTypes.js';
+import { IRequestScheduler } from '@/vs/platform/github/common/scheduler.js';
+import { GitHubRequestDomain, gitHubRequestDomains, IRequestTiming, RequestContext, RequestOutcome } from '@/vs/platform/github/common/types.js';
 
 type Caller = GitHubRequestFeature;
 type Rejection = 'engine' | 'account' | 'caller' | 'waiter';

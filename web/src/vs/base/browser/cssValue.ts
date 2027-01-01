@@ -2,9 +2,9 @@
  *  Copyright (c) Microsoft Corporation. All rights reserved.
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
-import { Color } from '../common/color.js';
-import { FileAccess } from '../common/network.js';
-import { URI } from '../common/uri.js';
+import { Color } from '@/vs/base/common/color.js';
+import { FileAccess } from '@/vs/base/common/network.js';
+import { URI } from '@/vs/base/common/uri.js';
 
 export type CssFragment = string & { readonly __cssFragment: unique symbol };
 

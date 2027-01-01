@@ -9,17 +9,17 @@ import { Schemas } from '@vswork/core/common/network.js';
 import { joinPath } from '@vswork/core/common/resources.js';
 import { IStorage, Storage } from '@vswork/core/parts/storage/common/storage.js';
 
-import { IEnvironmentService } from '../../environment/common/environment.js';
-import { IRemoteService } from '../../ipc/common/services.js';
-import { isUserDataProfile, IUserDataProfile } from '../../userDataProfile/common/userDataProfile.js';
-import { IAnyWorkspaceIdentifier } from '../../workspace/common/workspace.js';
-import { AbstractStorageService, isProfileUsingDefaultStorage, StorageScope, WillSaveStateReason } from './storage.js';
+import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
+import { IRemoteService } from '@/vs/platform/ipc/common/services.js';
+import { isUserDataProfile, IUserDataProfile } from '@/vs/platform/userDataProfile/common/userDataProfile.js';
+import { IAnyWorkspaceIdentifier } from '@/vs/platform/workspace/common/workspace.js';
+import { AbstractStorageService, isProfileUsingDefaultStorage, StorageScope, WillSaveStateReason } from '@/vs/platform/storage/common/storage.js';
 import {
     ApplicationSharedStorageDatabaseClient,
     ApplicationStorageDatabaseClient,
     ProfileStorageDatabaseClient,
     WorkspaceStorageDatabaseClient
-} from './storageIpc.js';
+} from '@/vs/platform/storage/common/storageIpc.js';
 
 export class RemoteStorageService extends AbstractStorageService {
     private readonly applicationStorageProfile: IUserDataProfile;

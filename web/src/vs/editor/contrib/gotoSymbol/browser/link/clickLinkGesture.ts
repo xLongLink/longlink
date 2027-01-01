@@ -9,9 +9,9 @@ import { KeyCode } from '@vswork/core/common/keyCodes.js';
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 import * as platform from '@vswork/core/common/platform.js';
 
-import { ICodeEditor, IEditorMouseEvent, IMouseTarget } from '../../../../browser/editorBrowser.js';
-import { EditorOption, MouseMiddleClickAction } from '../../../../common/config/editorOptions.js';
-import { ICursorSelectionChangedEvent } from '../../../../common/cursorEvents.js';
+import { ICodeEditor, IEditorMouseEvent, IMouseTarget } from '@/vs/editor/browser/editorBrowser.js';
+import { EditorOption, MouseMiddleClickAction } from '@/vs/editor/common/config/editorOptions.js';
+import { ICursorSelectionChangedEvent } from '@/vs/editor/common/cursorEvents.js';
 
 function hasModifier(
     e: { ctrlKey: boolean; shiftKey: boolean; altKey: boolean; metaKey: boolean },

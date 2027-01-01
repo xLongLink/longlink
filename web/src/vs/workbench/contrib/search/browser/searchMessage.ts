@@ -21,7 +21,7 @@ import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
 import {
     TextSearchCompleteMessage,
     TextSearchCompleteMessageType
-} from '../../../services/search/common/searchExtTypes.js';
+} from '@/vs/workbench/services/search/common/searchExtTypes.js';
 
 export const renderSearchMessage = (
     message: TextSearchCompleteMessage,

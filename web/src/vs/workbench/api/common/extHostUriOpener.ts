@@ -19,7 +19,7 @@ import {
     IMainContext,
     MainContext,
     MainThreadUriOpenersShape
-} from './extHost.protocol.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
 
 export class ExtHostUriOpeners implements ExtHostUriOpenersShape {
     private static readonly supportedSchemes = new Set<string>([Schemas.http, Schemas.https]);

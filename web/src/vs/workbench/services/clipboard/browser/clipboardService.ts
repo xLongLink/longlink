@@ -15,7 +15,7 @@ import { ILogService } from '@vswork/platform/log/common/log.js';
 import { INotificationService, Severity } from '@vswork/platform/notification/common/notification.js';
 import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
 
-import { IWorkbenchEnvironmentService } from '../../environment/common/environmentService.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
 
 export class BrowserClipboardService extends BaseBrowserClipboardService {
     constructor(

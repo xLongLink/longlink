@@ -11,13 +11,13 @@ import {
     ListAstNode,
     PairAstNode,
     TextAstNode
-} from './ast.js';
-import { BeforeEditPositionMapper, TextEditInfo } from './beforeEditPositionMapper.js';
-import { concat23Trees, concat23TreesOfSameHeight } from './concat23Trees.js';
-import { lengthIsZero, lengthLessThan } from './length.js';
-import { NodeReader } from './nodeReader.js';
-import { SmallImmutableSet } from './smallImmutableSet.js';
-import { OpeningBracketId, Tokenizer, TokenKind } from './tokenizer.js';
+} from '@/vs/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/ast.js';
+import { BeforeEditPositionMapper, TextEditInfo } from '@/vs/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/beforeEditPositionMapper.js';
+import { concat23Trees, concat23TreesOfSameHeight } from '@/vs/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/concat23Trees.js';
+import { lengthIsZero, lengthLessThan } from '@/vs/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/length.js';
+import { NodeReader } from '@/vs/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/nodeReader.js';
+import { SmallImmutableSet } from '@/vs/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/smallImmutableSet.js';
+import { OpeningBracketId, Tokenizer, TokenKind } from '@/vs/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/tokenizer.js';
 
 /**
  * Non incrementally built ASTs are immutable.

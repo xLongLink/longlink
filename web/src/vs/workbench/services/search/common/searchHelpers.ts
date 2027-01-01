@@ -12,7 +12,7 @@ import {
     ITextSearchQuery,
     ITextSearchResult,
     TextSearchMatch
-} from './search.js';
+} from '@/vs/workbench/services/search/common/search.js';
 
 function editorMatchToTextSearchResult(
     matches: FindMatch[],

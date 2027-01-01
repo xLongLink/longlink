@@ -23,27 +23,27 @@ import { TestConfigurationService } from '@vswork/platform/tests/configuration/c
 import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
 import { NullOpenerService } from '@vswork/platform/tests/opener/common/nullOpenerService.js';
 
-import { Position } from '../../../../../../src/vs/editor/common/core/position.js';
-import { Range } from '../../../../../../src/vs/editor/common/core/range.js';
-import { HoverVerbosityAction, LinkProvider } from '../../../../../../src/vs/editor/common/languages.js';
-import { ILanguageFeaturesService } from '../../../../../../src/vs/editor/common/services/languageFeatures.js';
-import { RenderedContentHover } from '../../../../../../src/vs/editor/contrib/hover/browser/contentHoverRendered.js';
-import { EditorHoverStatusBar } from '../../../../../../src/vs/editor/contrib/hover/browser/contentHoverStatusBar.js';
-import { ContentHoverResult } from '../../../../../../src/vs/editor/contrib/hover/browser/contentHoverTypes.js';
-import { HoverStartSource } from '../../../../../../src/vs/editor/contrib/hover/browser/hoverOperation.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { HoverVerbosityAction, LinkProvider } from '@/vs/editor/common/languages.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+import { RenderedContentHover } from '@/vs/editor/contrib/hover/browser/contentHoverRendered.js';
+import { EditorHoverStatusBar } from '@/vs/editor/contrib/hover/browser/contentHoverStatusBar.js';
+import { ContentHoverResult } from '@/vs/editor/contrib/hover/browser/contentHoverTypes.js';
+import { HoverStartSource } from '@/vs/editor/contrib/hover/browser/hoverOperation.js';
 import {
     HoverRangeAnchor,
     IEditorHoverRenderContext,
     IHoverPart
-} from '../../../../../../src/vs/editor/contrib/hover/browser/hoverTypes.js';
-import { MarkdownHoverParticipant } from '../../../../../../src/vs/editor/contrib/hover/browser/markdownHoverParticipant.js';
-import { LinkDetector } from '../../../../../../src/vs/editor/contrib/links/browser/links.js';
+} from '@/vs/editor/contrib/hover/browser/hoverTypes.js';
+import { MarkdownHoverParticipant } from '@/vs/editor/contrib/hover/browser/markdownHoverParticipant.js';
+import { LinkDetector } from '@/vs/editor/contrib/links/browser/links.js';
 import {
     ITestCodeEditor,
     TestCodeEditorInstantiationOptions,
     withAsyncTestCodeEditor,
     withTestCodeEditor
-} from '../../../browser/testCodeEditor.js';
+} from '@web/editor/tests/editor/browser/testCodeEditor.js';
 
 class RecordingClipboardService extends TestClipboardService {
     readonly copied = new DeferredPromise<string>();

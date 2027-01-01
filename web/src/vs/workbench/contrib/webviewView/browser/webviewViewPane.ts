@@ -21,21 +21,21 @@ import { IProgressService } from '@vswork/platform/progress/common/progress.js';
 import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { ViewPane, ViewPaneShowActions } from '../../../browser/parts/views/viewPane.js';
-import { IViewletViewOptions } from '../../../browser/parts/views/viewsViewlet.js';
-import { Memento } from '../../../common/memento.js';
-import { IViewBadge, IViewDescriptorService } from '../../../common/views.js';
-import { IActivityService, NumberBadge } from '../../../services/activity/common/activity.js';
-import { IExtensionService } from '../../../services/extensions/common/extensions.js';
-import { IViewsService } from '../../../services/views/common/viewsService.js';
+import { ViewPane, ViewPaneShowActions } from '@/vs/workbench/browser/parts/views/viewPane.js';
+import { IViewletViewOptions } from '@/vs/workbench/browser/parts/views/viewsViewlet.js';
+import { Memento } from '@/vs/workbench/common/memento.js';
+import { IViewBadge, IViewDescriptorService } from '@/vs/workbench/common/views.js';
+import { IActivityService, NumberBadge } from '@/vs/workbench/services/activity/common/activity.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
 import {
     ExtensionKeyedWebviewOriginStore,
     IOverlayWebview,
     IWebviewService,
     WebviewContentPurpose
-} from '../../webview/browser/webview.js';
-import { WebviewWindowDragMonitor } from '../../webview/browser/webviewWindowDragMonitor.js';
-import { IWebviewViewService, WebviewView } from './webviewViewService.js';
+} from '@/vs/workbench/contrib/webview/browser/webview.js';
+import { WebviewWindowDragMonitor } from '@/vs/workbench/contrib/webview/browser/webviewWindowDragMonitor.js';
+import { IWebviewViewService, WebviewView } from '@/vs/workbench/contrib/webviewView/browser/webviewViewService.js';
 
 const storageKeys = { webviewState: 'webviewState' } as const;
 

@@ -17,12 +17,12 @@ import { IUpdateService } from '@vswork/platform/update/common/update.js';
 import { createBlobWorker } from '@vswork/platform/webWorker/browser/webWorkerServiceImpl.js';
 import { IWorkspaceContextService, WorkbenchState } from '@vswork/platform/workspace/common/workspace.js';
 
-import { ViewContainerLocation } from '../../../common/views.js';
-import { IEditorService } from '../../editor/common/editorService.js';
-import { IExtensionService } from '../../extensions/common/extensions.js';
-import { IWorkbenchLayoutService } from '../../layout/browser/layoutService.js';
-import { ILifecycleService, LifecyclePhase } from '../../lifecycle/common/lifecycle.js';
-import { IPaneCompositePartService } from '../../panecomposite/browser/panecomposite.js';
+import { ViewContainerLocation } from '@/vs/workbench/common/views.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { IWorkbenchLayoutService } from '@/vs/workbench/services/layout/browser/layoutService.js';
+import { ILifecycleService, LifecyclePhase } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
+import { IPaneCompositePartService } from '@/vs/workbench/services/panecomposite/browser/panecomposite.js';
 
 /* __GDPR__FRAGMENT__
 	"IMemoryInfo" : {

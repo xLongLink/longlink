@@ -10,7 +10,7 @@ import { DeferredPromise } from '@vswork/core/common/async.js';
 import { Event } from '@vswork/core/common/event.js';
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 
-import type { IGitHubEndpointProvider } from '../../../../../src/vs/platform/github/common/githubTypes.js';
+import type { IGitHubEndpointProvider } from '@/vs/platform/github/common/githubTypes.js';
 
 export type GitHubMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 type GitHubQueryPrimitive = string | number | boolean;

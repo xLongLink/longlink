@@ -10,12 +10,12 @@ import { InMemoryStorageService, StorageScope, StorageTarget } from '@vswork/pla
 import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
 import { MockContextKeyService } from '@vswork/platform/tests/keybinding/common/mockKeybindingService.js';
 
-import { DiffEditorOptionsService } from '../../../../../../src/vs/workbench/services/editor/browser/diffEditorOptionsService.js';
+import { DiffEditorOptionsService } from '@/vs/workbench/services/editor/browser/diffEditorOptionsService.js';
 import {
     SESSIONS_DIFF_EDITOR_WORD_WRAP_SETTING,
     SESSIONS_EDITOR_WORD_WRAP_SETTING,
     SessionsDiffViewModeContext
-} from '../../../../../../src/vs/workbench/services/editor/common/diffEditorOptionsService.js';
+} from '@/vs/workbench/services/editor/common/diffEditorOptionsService.js';
 
 suite('DiffEditorOptionsService', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

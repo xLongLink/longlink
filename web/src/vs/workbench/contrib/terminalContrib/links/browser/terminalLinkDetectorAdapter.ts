@@ -11,9 +11,9 @@ import { localize } from '@vswork/core/nls.js';
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 import type { IBufferLine, ILink, ILinkProvider, IViewportRange } from '@xterm/xterm';
 
-import { ITerminalLinkDetector, ITerminalSimpleLink, TerminalBuiltinLinkType, TerminalLinkType } from './links.js';
-import { TerminalLink } from './terminalLink.js';
-import { XtermLinkMatcherHandler } from './terminalLinkManager.js';
+import { ITerminalLinkDetector, ITerminalSimpleLink, TerminalBuiltinLinkType, TerminalLinkType } from '@/vs/workbench/contrib/terminalContrib/links/browser/links.js';
+import { TerminalLink } from '@/vs/workbench/contrib/terminalContrib/links/browser/terminalLink.js';
+import { XtermLinkMatcherHandler } from '@/vs/workbench/contrib/terminalContrib/links/browser/terminalLinkManager.js';
 
 export interface IActivateLinkEvent {
     link: ITerminalSimpleLink;

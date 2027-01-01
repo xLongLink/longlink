@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { toError } from '@vswork/core/common/errors.js';
-import './inspectEditorTokens.css';
+import '@/vs/workbench/contrib/codeEditor/browser/inspectEditorTokens/inspectEditorTokens.css';
 import type * as TreeSitter from '@vscode/tree-sitter-wasm';
 import * as dom from '@vswork/core/browser/dom.js';
 import { CancellationTokenSource } from '@vswork/core/common/cancellation.js';
@@ -52,15 +52,15 @@ import {
 } from '@vswork/platform/theme/common/tokenClassificationRegistry.js';
 import type { IGrammar, IToken, StateStack } from 'vscode-textmate';
 
-import { ITextMateTokenizationService } from '../../../../services/textMate/browser/textMateTokenizationFeature.js';
-import { findMatchingThemeRule } from '../../../../services/textMate/common/TMHelper.js';
+import { ITextMateTokenizationService } from '@/vs/workbench/services/textMate/browser/textMateTokenizationFeature.js';
+import { findMatchingThemeRule } from '@/vs/workbench/services/textMate/common/TMHelper.js';
 import {
     ColorThemeData,
     TextMateThemingRuleDefinitions,
     TokenStyleDefinition,
     TokenStyleDefinitions
-} from '../../../../services/themes/common/colorThemeData.js';
-import { IWorkbenchThemeService } from '../../../../services/themes/common/workbenchThemeService.js';
+} from '@/vs/workbench/services/themes/common/colorThemeData.js';
+import { IWorkbenchThemeService } from '@/vs/workbench/services/themes/common/workbenchThemeService.js';
 
 const $ = dom.$;
 

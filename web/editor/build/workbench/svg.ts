@@ -6,7 +6,7 @@
 import * as fs from 'fs';
 import * as path from 'path';
 
-import { mapWithConcurrency, MAX_CONCURRENT_FILE_OPERATIONS } from '../core/transpile.ts';
+import { mapWithConcurrency, MAX_CONCURRENT_FILE_OPERATIONS } from '@web/editor/build/core/transpile.ts';
 import type { OptimizeOptions } from 'svgo';
 
 const svgOptions: OptimizeOptions = {

@@ -5,12 +5,12 @@
 
 import { findLastIdxMonotonous } from '@vswork/core/common/arraysFind.js';
 
-import { StringEdit, StringReplacement } from '../edits/stringEdit.js';
-import type { TextEdit, TextReplacement } from '../edits/textEdit.js';
-import { Position } from '../position.js';
-import { Range } from '../range.js';
-import { OffsetRange } from '../ranges/offsetRange.js';
-import type { TextLength } from './textLength.js';
+import { StringEdit, StringReplacement } from '@/vs/editor/common/core/edits/stringEdit.js';
+import type { TextEdit, TextReplacement } from '@/vs/editor/common/core/edits/textEdit.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
+import type { TextLength } from '@/vs/editor/common/core/text/textLength.js';
 
 export abstract class PositionOffsetTransformerBase {
     abstract getOffset(position: Position): number;

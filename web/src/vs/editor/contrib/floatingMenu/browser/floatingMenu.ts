@@ -18,9 +18,9 @@ import { IContextKeyService } from '@vswork/platform/contextkey/common/contextke
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
 
-import { ICodeEditor, OverlayWidgetPositionPreference } from '../../../browser/editorBrowser.js';
-import { observableCodeEditor } from '../../../browser/observableCodeEditor.js';
-import { IEditorContribution } from '../../../common/editorCommon.js';
+import { ICodeEditor, OverlayWidgetPositionPreference } from '@/vs/editor/browser/editorBrowser.js';
+import { observableCodeEditor } from '@/vs/editor/browser/observableCodeEditor.js';
+import { IEditorContribution } from '@/vs/editor/common/editorCommon.js';
 
 export class FloatingEditorToolbar extends Disposable implements IEditorContribution {
     static readonly ID = 'editor.contrib.floatingToolbar';

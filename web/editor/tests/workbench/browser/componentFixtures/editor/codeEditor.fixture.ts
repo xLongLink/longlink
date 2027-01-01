@@ -15,7 +15,7 @@ import {
     createTextModel,
     defineComponentFixture,
     defineThemedFixtureGroup
-} from '../fixtureUtils.js';
+} from '@web/editor/tests/workbench/browser/componentFixtures/fixtureUtils.js';
 
 const SAMPLE_CODE = `// Welcome to VS Code
 function greet(name: string): string {

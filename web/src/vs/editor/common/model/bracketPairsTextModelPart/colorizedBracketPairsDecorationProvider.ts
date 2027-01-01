@@ -16,13 +16,13 @@ import {
     editorBracketHighlightingForeground5,
     editorBracketHighlightingForeground6,
     editorBracketHighlightingUnexpectedBracketForeground
-} from '../../core/editorColorRegistry.js';
-import { Range } from '../../core/range.js';
-import { BracketPairColorizationOptions, IModelDecoration } from '../../model.js';
-import { BracketInfo } from '../../textModelBracketPairs.js';
-import { IModelOptionsChangedEvent } from '../../textModelEvents.js';
-import { DecorationProvider } from '../decorationProvider.js';
-import { TextModel } from '../textModel.js';
+} from '@/vs/editor/common/core/editorColorRegistry.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { BracketPairColorizationOptions, IModelDecoration } from '@/vs/editor/common/model.js';
+import { BracketInfo } from '@/vs/editor/common/textModelBracketPairs.js';
+import { IModelOptionsChangedEvent } from '@/vs/editor/common/textModelEvents.js';
+import { DecorationProvider } from '@/vs/editor/common/model/decorationProvider.js';
+import { TextModel } from '@/vs/editor/common/model/textModel.js';
 
 export class ColorizedBracketPairsDecorationProvider extends Disposable implements DecorationProvider {
     private colorizationOptions: BracketPairColorizationOptions;

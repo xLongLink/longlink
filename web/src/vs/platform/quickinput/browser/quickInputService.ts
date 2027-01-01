@@ -9,11 +9,11 @@ import { onUnexpectedError } from '@vswork/core/common/errors.js';
 import { Emitter } from '@vswork/core/common/event.js';
 import { autorun, IObservable, observableValue } from '@vswork/core/common/observable.js';
 
-import { IConfigurationService } from '../../configuration/common/configuration.js';
-import { IContextKey, IContextKeyService, RawContextKey } from '../../contextkey/common/contextkey.js';
-import { IInstantiationService } from '../../instantiation/common/instantiation.js';
-import { ILayoutService } from '../../layout/browser/layoutService.js';
-import { IOpenerService } from '../../opener/common/opener.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextKey, IContextKeyService, RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILayoutService } from '@/vs/platform/layout/browser/layoutService.js';
+import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
 import {
     defaultButtonStyles,
     defaultCountBadgeStyles,
@@ -22,7 +22,7 @@ import {
     defaultProgressBarStyles,
     defaultToggleStyles,
     getListStyles
-} from '../../theme/browser/defaultStyles.js';
+} from '@/vs/platform/theme/browser/defaultStyles.js';
 import {
     activeContrastBorder,
     asCssVariable,
@@ -36,9 +36,9 @@ import {
     quickInputTitleBackground,
     widgetBorder,
     widgetShadow
-} from '../../theme/common/colorRegistry.js';
-import { IThemeService, Themable } from '../../theme/common/themeService.js';
-import { IQuickAccessController } from '../common/quickAccess.js';
+} from '@/vs/platform/theme/common/colorRegistry.js';
+import { IThemeService, Themable } from '@/vs/platform/theme/common/themeService.js';
+import { IQuickAccessController } from '@/vs/platform/quickinput/common/quickAccess.js';
 import {
     IInputBox,
     IInputOptions,
@@ -56,10 +56,10 @@ import {
     QuickInputAlignment,
     QuickInputHideReason,
     QuickPickInput
-} from '../common/quickInput.js';
-import { QuickAccessController } from './quickAccess.js';
-import { IQuickInputOptions, IQuickInputStyles, QuickInputHoverDelegate } from './quickInput.js';
-import { IQuickInputControllerHost, QuickInputController } from './quickInputController.js';
+} from '@/vs/platform/quickinput/common/quickInput.js';
+import { QuickAccessController } from '@/vs/platform/quickinput/browser/quickAccess.js';
+import { IQuickInputOptions, IQuickInputStyles, QuickInputHoverDelegate } from '@/vs/platform/quickinput/browser/quickInput.js';
+import { IQuickInputControllerHost, QuickInputController } from '@/vs/platform/quickinput/browser/quickInputController.js';
 
 export class QuickInputService extends Themable implements IQuickInputService {
     declare readonly _serviceBrand: undefined;

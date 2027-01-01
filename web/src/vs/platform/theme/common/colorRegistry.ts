@@ -3,17 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-export * from './colorUtils.js';
+export * from '@/vs/platform/theme/common/colorUtils.js';
 
 // Make sure all color files are exported
-export * from './colors/baseColors.js';
-export * from './colors/chartsColors.js';
-export * from './colors/confettiColors.js';
-export * from './colors/editorColors.js';
-export * from './colors/inputColors.js';
-export * from './colors/listColors.js';
-export * from './colors/menuColors.js';
-export * from './colors/minimapColors.js';
-export * from './colors/miscColors.js';
-export * from './colors/quickpickColors.js';
-export * from './colors/searchColors.js';
+export * from '@/vs/platform/theme/common/colors/baseColors.js';
+export * from '@/vs/platform/theme/common/colors/chartsColors.js';
+export * from '@/vs/platform/theme/common/colors/confettiColors.js';
+export * from '@/vs/platform/theme/common/colors/editorColors.js';
+export * from '@/vs/platform/theme/common/colors/inputColors.js';
+export * from '@/vs/platform/theme/common/colors/listColors.js';
+export * from '@/vs/platform/theme/common/colors/menuColors.js';
+export * from '@/vs/platform/theme/common/colors/minimapColors.js';
+export * from '@/vs/platform/theme/common/colors/miscColors.js';
+export * from '@/vs/platform/theme/common/colors/quickpickColors.js';
+export * from '@/vs/platform/theme/common/colors/searchColors.js';

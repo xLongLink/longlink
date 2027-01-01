@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { realTimeApi, TimeApi } from './timeApi.js';
-import { Trace, TraceContext } from './trace.js';
-import { EventSource } from './virtualClock.js';
+import { realTimeApi, TimeApi } from '@web/editor/tests/core/common/virtualScheduling/timeApi.js';
+import { Trace, TraceContext } from '@web/editor/tests/core/common/virtualScheduling/trace.js';
+import { EventSource } from '@web/editor/tests/core/common/virtualScheduling/virtualClock.js';
 
 /**
  * One entry in a real-time trace recording. Structurally compatible with

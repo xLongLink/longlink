@@ -7,15 +7,15 @@ import { CancellationToken } from '@vswork/core/common/cancellation.js';
 import { DisposableMap } from '@vswork/core/common/lifecycle.js';
 import { URI } from '@vswork/core/common/uri.js';
 
-import { IShareableItem, IShareProvider, IShareService } from '../../contrib/share/common/share.js';
-import { extHostNamedCustomer, IExtHostContext } from '../../services/extensions/common/extHostCustomers.js';
+import { IShareableItem, IShareProvider, IShareService } from '@/vs/workbench/contrib/share/common/share.js';
+import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
 import {
     ExtHostContext,
     ExtHostShareShape,
     IDocumentFilterDto,
     MainContext,
     MainThreadShareShape
-} from '../common/extHost.protocol.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
 
 @extHostNamedCustomer(MainContext.MainThreadShare)
 export class MainThreadShare implements MainThreadShareShape {

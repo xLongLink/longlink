@@ -14,9 +14,9 @@ import { IAction } from '@vswork/core/common/actions.js';
 import { Event } from '@vswork/core/common/event.js';
 import { IDisposable } from '@vswork/core/common/lifecycle.js';
 
-import { IMenuActionOptions, MenuId } from '../../actions/common/actions.js';
-import { IContextKeyService } from '../../contextkey/common/contextkey.js';
-import { createDecorator } from '../../instantiation/common/instantiation.js';
+import { IMenuActionOptions, MenuId } from '@/vs/platform/actions/common/actions.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 
 export const IContextViewService = createDecorator<IContextViewService>('contextViewService');
 

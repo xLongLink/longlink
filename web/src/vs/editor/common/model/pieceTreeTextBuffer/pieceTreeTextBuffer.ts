@@ -7,10 +7,10 @@ import { Emitter, Event } from '@vswork/core/common/event.js';
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 import * as strings from '@vswork/core/common/strings.js';
 
-import { countEOL, StringEOL } from '../../core/misc/eolCounter.js';
-import { Position } from '../../core/position.js';
-import { Range } from '../../core/range.js';
-import { TextChange } from '../../core/textChange.js';
+import { countEOL, StringEOL } from '@/vs/editor/common/core/misc/eolCounter.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { TextChange } from '@/vs/editor/common/core/textChange.js';
 import {
     ApplyEditsResult,
     EndOfLinePreference,
@@ -22,8 +22,8 @@ import {
     IValidEditOperation,
     SearchData,
     ValidAnnotatedEditOperation
-} from '../../model.js';
-import { PieceTreeBase, StringBuffer } from './pieceTreeBase.js';
+} from '@/vs/editor/common/model.js';
+import { PieceTreeBase, StringBuffer } from '@/vs/editor/common/model/pieceTreeTextBuffer/pieceTreeBase.js';
 
 export interface IValidatedEditOperation {
     sortIndex: number;

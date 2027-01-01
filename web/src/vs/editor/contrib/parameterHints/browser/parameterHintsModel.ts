@@ -8,13 +8,13 @@ import { onUnexpectedError } from '@vswork/core/common/errors.js';
 import { Emitter } from '@vswork/core/common/event.js';
 import { Disposable, MutableDisposable } from '@vswork/core/common/lifecycle.js';
 
-import { ICodeEditor } from '../../../browser/editorBrowser.js';
-import { EditorOption } from '../../../common/config/editorOptions.js';
-import { CharacterSet } from '../../../common/core/characterClassifier.js';
-import { ICursorSelectionChangedEvent } from '../../../common/cursorEvents.js';
-import { LanguageFeatureRegistry } from '../../../common/languageFeatureRegistry.js';
-import * as languages from '../../../common/languages.js';
-import { provideSignatureHelp } from './provideSignatureHelp.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { CharacterSet } from '@/vs/editor/common/core/characterClassifier.js';
+import { ICursorSelectionChangedEvent } from '@/vs/editor/common/cursorEvents.js';
+import { LanguageFeatureRegistry } from '@/vs/editor/common/languageFeatureRegistry.js';
+import * as languages from '@/vs/editor/common/languages.js';
+import { provideSignatureHelp } from '@/vs/editor/contrib/parameterHints/browser/provideSignatureHelp.js';
 
 export interface TriggerContext {
     readonly triggerKind: languages.SignatureHelpTriggerKind;

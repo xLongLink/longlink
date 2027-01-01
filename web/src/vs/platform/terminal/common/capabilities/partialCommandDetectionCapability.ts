@@ -7,7 +7,7 @@ import { Emitter, Event } from '@vswork/core/common/event.js';
 import { DisposableStore } from '@vswork/core/common/lifecycle.js';
 import type { IMarker, Terminal } from '@xterm/headless';
 
-import { IPartialCommandDetectionCapability, TerminalCapability } from './capabilities.js';
+import { IPartialCommandDetectionCapability, TerminalCapability } from '@/vs/platform/terminal/common/capabilities/capabilities.js';
 
 const Constants = {
     /**

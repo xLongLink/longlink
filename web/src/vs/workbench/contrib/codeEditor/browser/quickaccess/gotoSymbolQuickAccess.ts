@@ -49,14 +49,14 @@ import {
 } from '@vswork/platform/quickinput/common/quickInput.js';
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 
-import { IWorkbenchEditorConfiguration } from '../../../../common/editor.js';
-import { IEditorGroupsService } from '../../../../services/editor/common/editorGroupsService.js';
-import { IEditorService, SIDE_GROUP } from '../../../../services/editor/common/editorService.js';
-import { IOutline, IOutlineService, OutlineTarget } from '../../../../services/outline/browser/outline.js';
+import { IWorkbenchEditorConfiguration } from '@/vs/workbench/common/editor.js';
+import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService, SIDE_GROUP } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IOutline, IOutlineService, OutlineTarget } from '@/vs/workbench/services/outline/browser/outline.js';
 import {
     accessibilityHelpIsShown,
     accessibleViewIsShown
-} from '../../../accessibility/browser/accessibilityConfiguration.js';
+} from '@/vs/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
 
 /**
  * A single navigable entry backing the "no text editor" symbol picks (chat

@@ -104,39 +104,39 @@ import { IWorkspaceTrustRequestService } from '@vswork/platform/workspace/common
 import type { IProgressState } from '@xterm/addon-progress';
 import type { IMarker, Terminal as XTermTerminal } from '@xterm/xterm';
 
-import { getModernSideBarBackground, PANEL_BACKGROUND, SIDE_BAR_BACKGROUND } from '../../../common/theme.js';
-import { IViewDescriptorService, ViewContainerLocation } from '../../../common/views.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { IWorkbenchEnvironmentService } from '../../../services/environment/common/environmentService.js';
-import { IHistoryService } from '../../../services/history/common/history.js';
+import { getModernSideBarBackground, PANEL_BACKGROUND, SIDE_BAR_BACKGROUND } from '@/vs/workbench/common/theme.js';
+import { IViewDescriptorService, ViewContainerLocation } from '@/vs/workbench/common/views.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { IHistoryService } from '@/vs/workbench/services/history/common/history.js';
 import {
     isHorizontal,
     IWorkbenchLayoutService,
     LayoutSettings
-} from '../../../services/layout/browser/layoutService.js';
-import { IPathService } from '../../../services/path/common/pathService.js';
-import { IPreferencesService } from '../../../services/preferences/common/preferences.js';
-import { IViewsService } from '../../../services/views/common/viewsService.js';
-import { AccessibilityVerbositySettingId } from '../../accessibility/browser/accessibilityConfiguration.js';
-import { AccessibilityCommandId } from '../../accessibility/common/accessibilityCommands.js';
-import { IEnvironmentVariableInfo } from '../common/environmentVariable.js';
+} from '@/vs/workbench/services/layout/browser/layoutService.js';
+import { IPathService } from '@/vs/workbench/services/path/common/pathService.js';
+import { IPreferencesService } from '@/vs/workbench/services/preferences/common/preferences.js';
+import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
+import { AccessibilityVerbositySettingId } from '@/vs/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
+import { AccessibilityCommandId } from '@/vs/workbench/contrib/accessibility/common/accessibilityCommands.js';
+import { IEnvironmentVariableInfo } from '@/vs/workbench/contrib/terminal/common/environmentVariable.js';
 import {
     ITerminalProcessManager,
     ITerminalProfileResolverService,
     ProcessState,
     TERMINAL_VIEW_ID,
     TerminalCommandId
-} from '../common/terminal.js';
-import { TERMINAL_BACKGROUND_COLOR } from '../common/terminalColorRegistry.js';
-import { TerminalContextKeys } from '../common/terminalContextKey.js';
+} from '@/vs/workbench/contrib/terminal/common/terminal.js';
+import { TERMINAL_BACKGROUND_COLOR } from '@/vs/workbench/contrib/terminal/common/terminalColorRegistry.js';
+import { TerminalContextKeys } from '@/vs/workbench/contrib/terminal/common/terminalContextKey.js';
 import {
     getShellIntegrationTimeout,
     getUriLabelForShell,
     getWorkspaceForTerminal,
     preparePathForShell
-} from '../common/terminalEnvironment.js';
-import { getTerminalAccessibleTitle, terminalStrings } from '../common/terminalStrings.js';
-import { TerminalContribCommandId } from '../terminalContribExports.js';
+} from '@/vs/workbench/contrib/terminal/common/terminalEnvironment.js';
+import { getTerminalAccessibleTitle, terminalStrings } from '@/vs/workbench/contrib/terminal/common/terminalStrings.js';
+import { TerminalContribCommandId } from '@/vs/workbench/contrib/terminal/terminalContribExports.js';
 import {
     IRequestAddInstanceToGroupEvent,
     ITerminalConfigurationService,
@@ -144,20 +144,20 @@ import {
     ITerminalInstance,
     IXtermColorProvider,
     TerminalDataTransfers
-} from './terminal.js';
-import { createTerminalLaunchHelpAction } from './terminalActions.js';
-import { openContextMenu } from './terminalContextMenu.js';
-import { TerminalEditorInput } from './terminalEditorInput.js';
-import { TerminalExtensionsRegistry } from './terminalExtensions.js';
-import { createColorStyleElement, getColorClass, getStandardColors } from './terminalIcon.js';
-import { TerminalIconPicker } from './terminalIconPicker.js';
-import { TerminalProcessManager } from './terminalProcessManager.js';
-import { TerminalResizeDebouncer } from './terminalResizeDebouncer.js';
-import { ITerminalStatusList, TerminalStatus, TerminalStatusList } from './terminalStatusList.js';
-import { getDroppedResource, getTerminalResourcesFromDragEvent, getTerminalUri } from './terminalUri.js';
-import { TerminalWidgetManager } from './widgets/widgetManager.js';
-import { LineDataEventAddon } from './xterm/lineDataEventAddon.js';
-import { getXtermScaledDimensions, XtermTerminal } from './xterm/xtermTerminal.js';
+} from '@/vs/workbench/contrib/terminal/browser/terminal.js';
+import { createTerminalLaunchHelpAction } from '@/vs/workbench/contrib/terminal/browser/terminalActions.js';
+import { openContextMenu } from '@/vs/workbench/contrib/terminal/browser/terminalContextMenu.js';
+import { TerminalEditorInput } from '@/vs/workbench/contrib/terminal/browser/terminalEditorInput.js';
+import { TerminalExtensionsRegistry } from '@/vs/workbench/contrib/terminal/browser/terminalExtensions.js';
+import { createColorStyleElement, getColorClass, getStandardColors } from '@/vs/workbench/contrib/terminal/browser/terminalIcon.js';
+import { TerminalIconPicker } from '@/vs/workbench/contrib/terminal/browser/terminalIconPicker.js';
+import { TerminalProcessManager } from '@/vs/workbench/contrib/terminal/browser/terminalProcessManager.js';
+import { TerminalResizeDebouncer } from '@/vs/workbench/contrib/terminal/browser/terminalResizeDebouncer.js';
+import { ITerminalStatusList, TerminalStatus, TerminalStatusList } from '@/vs/workbench/contrib/terminal/browser/terminalStatusList.js';
+import { getDroppedResource, getTerminalResourcesFromDragEvent, getTerminalUri } from '@/vs/workbench/contrib/terminal/browser/terminalUri.js';
+import { TerminalWidgetManager } from '@/vs/workbench/contrib/terminal/browser/widgets/widgetManager.js';
+import { LineDataEventAddon } from '@/vs/workbench/contrib/terminal/browser/xterm/lineDataEventAddon.js';
+import { getXtermScaledDimensions, XtermTerminal } from '@/vs/workbench/contrib/terminal/browser/xterm/xtermTerminal.js';
 
 const osc = '\x1b]';
 const bel = '\x07';

@@ -20,7 +20,7 @@ import { basename, joinPath } from '@vswork/core/common/resources.js';
 import { URI } from '@vswork/core/common/uri.js';
 import { flakySuite } from '@vswork/core/tests/common/testUtils.js';
 
-import { IndexedDBFileSystemProvider } from '../../../../../src/vs/platform/files/browser/indexedDBFileSystemProvider.js';
+import { IndexedDBFileSystemProvider } from '@/vs/platform/files/browser/indexedDBFileSystemProvider.js';
 import {
     FileOperation,
     FileOperationError,
@@ -29,9 +29,9 @@ import {
     FileSystemProviderError,
     FileSystemProviderErrorCode,
     FileType
-} from '../../../../../src/vs/platform/files/common/files.js';
-import { FileService } from '../../../../../src/vs/platform/files/common/fileService.js';
-import { NullLogService } from '../../../../../src/vs/platform/log/common/log.js';
+} from '@/vs/platform/files/common/files.js';
+import { FileService } from '@/vs/platform/files/common/fileService.js';
+import { NullLogService } from '@/vs/platform/log/common/log.js';
 
 flakySuite('IndexedDBFileSystemProvider', function () {
     let service: FileService;

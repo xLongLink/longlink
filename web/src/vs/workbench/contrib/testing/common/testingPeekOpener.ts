@@ -8,9 +8,9 @@ import { IEditor } from '@vswork/editor/common/editorCommon.js';
 import { ITextEditorOptions } from '@vswork/platform/editor/common/editor.js';
 import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { MutableObservableValue } from './observableValue.js';
-import { ITestResult } from './testResult.js';
-import { TestResultItem } from './testTypes.js';
+import { MutableObservableValue } from '@/vs/workbench/contrib/testing/common/observableValue.js';
+import { ITestResult } from '@/vs/workbench/contrib/testing/common/testResult.js';
+import { TestResultItem } from '@/vs/workbench/contrib/testing/common/testTypes.js';
 
 export interface IShowResultOptions {
     /** Reveal the peek, if configured, in the given editor */

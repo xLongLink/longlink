@@ -9,12 +9,12 @@ import { DisposableStore, dispose, IDisposable, markAsSingleton, toDisposable } 
 import { LinkedList } from '@vswork/core/common/linkedList.js';
 import { ThemeIcon } from '@vswork/core/common/themables.js';
 
-import { ICommandAction, ICommandActionTitle, Icon, ILocalizedString } from '../../action/common/action.js';
-import { Categories } from '../../action/common/actionCommonCategories.js';
-import { CommandsRegistry, ICommandService } from '../../commands/common/commands.js';
-import { ContextKeyExpr, ContextKeyExpression, IContextKeyService } from '../../contextkey/common/contextkey.js';
-import { createDecorator, ServicesAccessor } from '../../instantiation/common/instantiation.js';
-import { IKeybindingRule, KeybindingsRegistry } from '../../keybinding/common/keybindingsRegistry.js';
+import { ICommandAction, ICommandActionTitle, Icon, ILocalizedString } from '@/vs/platform/action/common/action.js';
+import { Categories } from '@/vs/platform/action/common/actionCommonCategories.js';
+import { CommandsRegistry, ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { ContextKeyExpr, ContextKeyExpression, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { createDecorator, ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IKeybindingRule, KeybindingsRegistry } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
 
 export interface IMenuItem {
     command: ICommandAction;

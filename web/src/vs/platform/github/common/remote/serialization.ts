@@ -5,23 +5,23 @@
 
 import { CancellationError, isCancellationError } from '@vswork/core/common/errors.js';
 
-import { parseGitHubRequestId } from '../client/headers.js';
-import { parse, SchemaError } from '../client/schema.js';
+import { parseGitHubRequestId } from '@/vs/platform/github/common/client/headers.js';
+import { parse, SchemaError } from '@/vs/platform/github/common/client/schema.js';
 import {
     GitHubGraphQLError,
     GitHubRequestError,
     GitHubRequestRateLimitError,
     GitHubRequestTimeoutError,
     GitHubResponseMetadata
-} from '../githubTypes.js';
-import { RequestErrorKind } from '../types.js';
+} from '@/vs/platform/github/common/githubTypes.js';
+import { RequestErrorKind } from '@/vs/platform/github/common/types.js';
 import {
     ApiResponseMessage,
     GitHubErrorResponse,
     parseBodyText,
     SerializedGitHubError,
     SerializedRequestError
-} from './ipc.js';
+} from '@/vs/platform/github/common/remote/ipc.js';
 
 const parseErrorKind = parse.oneOf<RequestErrorKind>(
     'authentication',

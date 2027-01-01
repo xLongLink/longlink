@@ -6,8 +6,8 @@
 import { Disposable, DisposableMap } from '@vswork/core/common/lifecycle.js';
 import { ILabelService, ResourceLabelFormatter } from '@vswork/platform/label/common/label.js';
 
-import { extHostNamedCustomer, IExtHostContext } from '../../services/extensions/common/extHostCustomers.js';
-import { MainContext, MainThreadLabelServiceShape } from '../common/extHost.protocol.js';
+import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
+import { MainContext, MainThreadLabelServiceShape } from '@/vs/workbench/api/common/extHost.protocol.js';
 
 @extHostNamedCustomer(MainContext.MainThreadLabelService)
 export class MainThreadLabelService extends Disposable implements MainThreadLabelServiceShape {

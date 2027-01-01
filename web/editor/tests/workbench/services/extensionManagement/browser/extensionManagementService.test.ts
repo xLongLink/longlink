@@ -35,9 +35,9 @@ import {
     IExtensionManagementServerService,
     IProfileAwareExtensionManagementService,
     IWorkbenchExtensionManagementService
-} from '../../../../../../src/vs/workbench/services/extensionManagement/common/extensionManagement.js';
-import { ExtensionManagementService } from '../../../../../../src/vs/workbench/services/extensionManagement/common/extensionManagementService.js';
-import { TestContextService, TestProductService } from '../../../common/workbenchTestServices.js';
+} from '@/vs/workbench/services/extensionManagement/common/extensionManagement.js';
+import { ExtensionManagementService } from '@/vs/workbench/services/extensionManagement/common/extensionManagementService.js';
+import { TestContextService, TestProductService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
 
 const injectedCommandUri = 'command:workbench.action.files.newUntitledFile';
 const detailsLink = 'https://marketplace.example/items?itemName=pub.ext';

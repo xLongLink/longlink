@@ -10,28 +10,28 @@ import { LRUCache } from '@vswork/core/common/map.js';
 import { hasKey } from '@vswork/core/common/types.js';
 import { createCancellableFetch } from '@vswork/core/parts/request/common/fetch.js';
 
-import { ILogService } from '../../log/common/log.js';
-import { GraphQLRequest, parseGraphQLRequest, parseGraphQLResponse } from './client/graphql.js';
-import { parseRetryAfter } from './client/headers.js';
-import { SchemaError } from './client/schema.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { GraphQLRequest, parseGraphQLRequest, parseGraphQLResponse } from '@/vs/platform/github/common/client/graphql.js';
+import { parseRetryAfter } from '@/vs/platform/github/common/client/headers.js';
+import { SchemaError } from '@/vs/platform/github/common/client/schema.js';
 import {
     classifyGitHubHttpRateLimit,
     getGitHubRestResource,
     GitHubRateLimitCoordinator
-} from './githubRateLimitCoordinator.js';
-import { GitHubRequestMetadata } from './githubRequestMetadata.js';
-import { GitHubRequestTelemetry } from './githubRequestTelemetry.js';
+} from '@/vs/platform/github/common/githubRateLimitCoordinator.js';
+import { GitHubRequestMetadata } from '@/vs/platform/github/common/githubRequestMetadata.js';
+import { GitHubRequestTelemetry } from '@/vs/platform/github/common/githubRequestTelemetry.js';
 import {
     GitHubGraphQLError,
     GitHubRequestError,
     GitHubRequestRateLimitError,
     GitHubRequestTimeoutError,
     GitHubResponseMetadata
-} from './githubTypes.js';
-import { IInFlightOperation, OperationWaiters } from './operationWaiters.js';
-import { RequestQueue, RequestQueueOptions } from './requestQueue.js';
-import { cancelResponseBody, parseResponseJson, readBoundedResponse } from './responseReader.js';
-import { IRequestScheduler, schedulerDelay, systemRequestScheduler } from './scheduler.js';
+} from '@/vs/platform/github/common/githubTypes.js';
+import { IInFlightOperation, OperationWaiters } from '@/vs/platform/github/common/operationWaiters.js';
+import { RequestQueue, RequestQueueOptions } from '@/vs/platform/github/common/requestQueue.js';
+import { cancelResponseBody, parseResponseJson, readBoundedResponse } from '@/vs/platform/github/common/responseReader.js';
+import { IRequestScheduler, schedulerDelay, systemRequestScheduler } from '@/vs/platform/github/common/scheduler.js';
 import {
     AccountHandle,
     AnonymousAccount,
@@ -48,11 +48,11 @@ import {
     RequestPriority,
     RequestRateLimitError,
     RequestTimeoutError
-} from './types.js';
+} from '@/vs/platform/github/common/types.js';
 
 export type FetchFunction = RequestFetch;
-export { GitHubRequestError } from './githubTypes.js';
-export type { GitHubGraphQLError } from './githubTypes.js';
+export { GitHubRequestError } from '@/vs/platform/github/common/githubTypes.js';
+export type { GitHubGraphQLError } from '@/vs/platform/github/common/githubTypes.js';
 
 type GitHubFetchOptions = NonNullable<Parameters<FetchFunction>[1]> & {
     readonly cancellationToken: CancellationToken;

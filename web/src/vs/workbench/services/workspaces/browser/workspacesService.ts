@@ -42,7 +42,7 @@ import {
     toStoreData
 } from '@vswork/platform/workspaces/common/workspaces.js';
 
-import { IWorkbenchEnvironmentService } from '../../environment/common/environmentService.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
 
 export class BrowserWorkspacesService extends Disposable implements IWorkspacesService {
     static readonly RECENTLY_OPENED_KEY = 'recently.opened';

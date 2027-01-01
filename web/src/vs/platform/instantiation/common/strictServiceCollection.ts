@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { SyncDescriptor } from './descriptors.js';
-import { _util, ServiceIdentifier } from './instantiation.js';
-import { ServiceCollection } from './serviceCollection.js';
+import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
+import { _util, ServiceIdentifier } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
 
 /**
  * A service collection that rejects descriptor static arguments which

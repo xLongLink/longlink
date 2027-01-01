@@ -7,7 +7,7 @@ import { raceCancellationError } from '@vswork/core/common/async.js';
 import { CancellationToken } from '@vswork/core/common/cancellation.js';
 import { isSafari } from '@vswork/core/common/platform.js';
 
-import { ILogService } from '../../log/common/log.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
 
 /** Parses JSON using the caller's domain error for invalid syntax, without exposing response content. */
 export function parseResponseJson<T>(body: string, errorFactory: () => Error): T;

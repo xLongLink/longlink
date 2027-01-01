@@ -23,9 +23,9 @@ import {
     withNotificationActionTelemetry
 } from '@vswork/platform/notification/common/notificationTelemetry.js';
 
-import { IExtensionService } from '../../services/extensions/common/extensions.js';
-import { extHostNamedCustomer, IExtHostContext } from '../../services/extensions/common/extHostCustomers.js';
-import { MainContext, MainThreadMessageOptions, MainThreadMessageServiceShape } from '../common/extHost.protocol.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
+import { MainContext, MainThreadMessageOptions, MainThreadMessageServiceShape } from '@/vs/workbench/api/common/extHost.protocol.js';
 
 @extHostNamedCustomer(MainContext.MainThreadMessageService)
 export class MainThreadMessageService implements MainThreadMessageServiceShape {

@@ -17,16 +17,16 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/comm
 import { SymbolKind as LanguageSymbolKind } from '@vswork/editor/common/languages.js';
 import type * as vscode from 'vscode';
 
-import { MainThreadCustomEditorsShape } from '../../../../../src/vs/workbench/api/common/extHost.protocol.js';
-import { ExtHostCustomEditors } from '../../../../../src/vs/workbench/api/common/extHostCustomEditors.js';
-import { ExtHostDocuments } from '../../../../../src/vs/workbench/api/common/extHostDocuments.js';
-import { IExtensionStoragePaths } from '../../../../../src/vs/workbench/api/common/extHostStoragePaths.js';
-import { SymbolKind } from '../../../../../src/vs/workbench/api/common/extHostTypes.js';
-import { ExtHostWebviews } from '../../../../../src/vs/workbench/api/common/extHostWebview.js';
-import { ExtHostWebviewPanels } from '../../../../../src/vs/workbench/api/common/extHostWebviewPanels.js';
-import { ICustomEditorOutlineSymbol } from '../../../../../src/vs/workbench/contrib/customEditor/common/customEditor.js';
-import { nullExtensionDescription } from '../../../../../src/vs/workbench/services/extensions/common/extensions.js';
-import { SingleProxyRPCProtocol } from './testRPCProtocol.js';
+import { MainThreadCustomEditorsShape } from '@/vs/workbench/api/common/extHost.protocol.js';
+import { ExtHostCustomEditors } from '@/vs/workbench/api/common/extHostCustomEditors.js';
+import { ExtHostDocuments } from '@/vs/workbench/api/common/extHostDocuments.js';
+import { IExtensionStoragePaths } from '@/vs/workbench/api/common/extHostStoragePaths.js';
+import { SymbolKind } from '@/vs/workbench/api/common/extHostTypes.js';
+import { ExtHostWebviews } from '@/vs/workbench/api/common/extHostWebview.js';
+import { ExtHostWebviewPanels } from '@/vs/workbench/api/common/extHostWebviewPanels.js';
+import { ICustomEditorOutlineSymbol } from '@/vs/workbench/contrib/customEditor/common/customEditor.js';
+import { nullExtensionDescription } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { SingleProxyRPCProtocol } from '@web/editor/tests/workbench/api/common/testRPCProtocol.js';
 
 suite('ExtHostCustomEditors document disposal', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

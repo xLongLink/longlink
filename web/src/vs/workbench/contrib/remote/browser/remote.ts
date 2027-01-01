@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import './media/remoteViewlet.css';
+import '@/vs/workbench/contrib/remote/browser/media/remoteViewlet.css';
 import * as dom from '@vswork/core/browser/dom.js';
 import { IListVirtualDelegate } from '@vswork/ui/base/list/list.js';
 import { IAsyncDataSource, ITreeNode, ITreeRenderer } from '@vswork/ui/base/tree/tree.js';
@@ -50,10 +50,10 @@ import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 import { getVirtualWorkspaceLocation } from '@vswork/platform/workspace/common/virtualWorkspace.js';
 import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
 
-import { ReloadWindowAction } from '../../../browser/actions/windowActions.js';
-import { IViewPaneOptions, ViewPane } from '../../../browser/parts/views/viewPane.js';
-import { FilterViewPaneContainer } from '../../../browser/parts/views/viewsViewlet.js';
-import { IWorkbenchContribution } from '../../../common/contributions.js';
+import { ReloadWindowAction } from '@/vs/workbench/browser/actions/windowActions.js';
+import { IViewPaneOptions, ViewPane } from '@/vs/workbench/browser/parts/views/viewPane.js';
+import { FilterViewPaneContainer } from '@/vs/workbench/browser/parts/views/viewsViewlet.js';
+import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
 import {
     Extensions,
     IViewContainersRegistry,
@@ -61,17 +61,17 @@ import {
     IViewDescriptorService,
     IViewsRegistry,
     ViewContainerLocation
-} from '../../../common/views.js';
-import { IWorkbenchEnvironmentService } from '../../../services/environment/common/environmentService.js';
-import { IExtensionService, isProposedApiEnabled } from '../../../services/extensions/common/extensions.js';
-import { IExtensionPointUser } from '../../../services/extensions/common/extensionsRegistry.js';
-import { IWorkbenchLayoutService } from '../../../services/layout/browser/layoutService.js';
-import { IRemoteAgentService } from '../../../services/remote/common/remoteAgentService.js';
-import { HelpInformation, IRemoteExplorerService } from '../../../services/remote/common/remoteExplorerService.js';
-import { ITimerService } from '../../../services/timer/browser/timerService.js';
-import { SwitchRemoteViewItem } from './explorerViewItems.js';
-import { VIEWLET_ID } from './remoteExplorer.js';
-import * as icons from './remoteIcons.js';
+} from '@/vs/workbench/common/views.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { IExtensionService, isProposedApiEnabled } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { IExtensionPointUser } from '@/vs/workbench/services/extensions/common/extensionsRegistry.js';
+import { IWorkbenchLayoutService } from '@/vs/workbench/services/layout/browser/layoutService.js';
+import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
+import { HelpInformation, IRemoteExplorerService } from '@/vs/workbench/services/remote/common/remoteExplorerService.js';
+import { ITimerService } from '@/vs/workbench/services/timer/browser/timerService.js';
+import { SwitchRemoteViewItem } from '@/vs/workbench/contrib/remote/browser/explorerViewItems.js';
+import { VIEWLET_ID } from '@/vs/workbench/contrib/remote/browser/remoteExplorer.js';
+import * as icons from '@/vs/workbench/contrib/remote/browser/remoteIcons.js';
 
 interface IViewModel {
     readonly onDidChangeHelpInformation: Event<void>;

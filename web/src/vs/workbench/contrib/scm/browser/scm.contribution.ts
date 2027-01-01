@@ -29,18 +29,18 @@ import { IListService, WorkbenchList } from '@vswork/platform/list/browser/listS
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 import { registerIcon } from '@vswork/platform/theme/common/iconRegistry.js';
 
-import { RemoteNameContext } from '../../../common/contextkeys.js';
-import { registerWorkbenchContribution2, WorkbenchPhase } from '../../../common/contributions.js';
+import { RemoteNameContext } from '@/vs/workbench/common/contextkeys.js';
+import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
 import {
     Extensions as ViewContainerExtensions,
     IViewContainersRegistry,
     IViewsRegistry,
     ViewContainerLocation
-} from '../../../common/views.js';
-import { IViewsService } from '../../../services/views/common/viewsService.js';
-import { MANAGE_TRUST_COMMAND_ID, WorkspaceTrustContext } from '../../workspace/common/workspace.js';
-import { getGitCommitFoldingRanges } from '../common/gitCommitFolding.js';
-import '../common/gitColors.js';
+} from '@/vs/workbench/common/views.js';
+import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
+import { MANAGE_TRUST_COMMAND_ID, WorkspaceTrustContext } from '@/vs/workbench/contrib/workspace/common/workspace.js';
+import { getGitCommitFoldingRanges } from '@/vs/workbench/contrib/scm/common/gitCommitFolding.js';
+import '@/vs/workbench/contrib/scm/common/gitColors.js';
 import {
     HISTORY_VIEW_PANE_ID,
     ISCMProvider,
@@ -49,17 +49,17 @@ import {
     REPOSITORIES_VIEW_PANE_ID,
     VIEW_PANE_ID,
     VIEWLET_ID
-} from '../common/scm.js';
-import { SCMActiveRepositoryController, SCMActiveResourceContextKeyController } from './activity.js';
-import { SCMAccessibilityHelp } from './scmAccessibilityHelp.js';
-import { SCMHistoryViewPane } from './scmHistoryViewPane.js';
-import { SCMInputContextKeys } from './scmInput.js';
-import { SCMRepositoriesViewPane } from './scmRepositoriesViewPane.js';
-import { ContextKeys, SCMViewPane } from './scmViewPane.js';
-import { SCMViewPaneContainer } from './scmViewPaneContainer.js';
-import { RepositoryPicker } from './scmViewService.js';
-import { isSCMRepository } from './util.js';
-import { SCMWorkingSetController } from './workingSet.js';
+} from '@/vs/workbench/contrib/scm/common/scm.js';
+import { SCMActiveRepositoryController, SCMActiveResourceContextKeyController } from '@/vs/workbench/contrib/scm/browser/activity.js';
+import { SCMAccessibilityHelp } from '@/vs/workbench/contrib/scm/browser/scmAccessibilityHelp.js';
+import { SCMHistoryViewPane } from '@/vs/workbench/contrib/scm/browser/scmHistoryViewPane.js';
+import { SCMInputContextKeys } from '@/vs/workbench/contrib/scm/browser/scmInput.js';
+import { SCMRepositoriesViewPane } from '@/vs/workbench/contrib/scm/browser/scmRepositoriesViewPane.js';
+import { ContextKeys, SCMViewPane } from '@/vs/workbench/contrib/scm/browser/scmViewPane.js';
+import { SCMViewPaneContainer } from '@/vs/workbench/contrib/scm/browser/scmViewPaneContainer.js';
+import { RepositoryPicker } from '@/vs/workbench/contrib/scm/browser/scmViewService.js';
+import { isSCMRepository } from '@/vs/workbench/contrib/scm/browser/util.js';
+import { SCMWorkingSetController } from '@/vs/workbench/contrib/scm/browser/workingSet.js';
 
 ModesRegistry.registerLanguage({
     id: 'scminput',

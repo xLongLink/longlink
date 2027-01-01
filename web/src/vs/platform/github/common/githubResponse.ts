@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { GitHubRequestError } from './githubTransport.js';
+import { GitHubRequestError } from '@/vs/platform/github/common/githubTransport.js';
 
 export function nextLink(link: string | undefined): string | undefined {
     if (!link) {

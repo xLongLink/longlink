@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 
-import type { Conflict } from '../../../../../../protocol.js';
+import type { Conflict } from '@/protocol.js';
 export type { Conflict };
 
 export function resolveConflict(

@@ -11,8 +11,8 @@ import { IRange } from '@vswork/editor/common/core/range.js';
 import { ISelection } from '@vswork/editor/common/core/selection.js';
 import { ITextModel } from '@vswork/editor/common/model.js';
 
-import { ICustomTextEditorNavigation } from '../../contrib/customEditor/common/customTextEditorNavigation.js';
-import { ExtHostCustomEditorsShape, WebviewHandle } from '../common/extHost.protocol.js';
+import { ICustomTextEditorNavigation } from '@/vs/workbench/contrib/customEditor/common/customTextEditorNavigation.js';
+import { ExtHostCustomEditorsShape, WebviewHandle } from '@/vs/workbench/api/common/extHost.protocol.js';
 
 export class MainThreadCustomTextEditorNavigation extends Disposable implements ICustomTextEditorNavigation {
     private readonly _onDidChangeSelection = this._register(new Emitter<void>());

@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import './media/part.css';
-import './media/floatingPanels.css';
+import '@/vs/workbench/browser/media/part.css';
+import '@/vs/workbench/browser/media/floatingPanels.css';
 import {
     Dimension,
     getActiveDocument,
@@ -24,8 +24,8 @@ import { IStorageService } from '@vswork/platform/storage/common/storage.js';
 import { ISizeService } from '@vswork/platform/theme/common/sizeService.js';
 import { IColorTheme, IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { Component } from '../common/component.js';
-import { IWorkbenchLayoutService } from '../services/layout/browser/layoutService.js';
+import { Component } from '@/vs/workbench/common/component.js';
+import { IWorkbenchLayoutService } from '@/vs/workbench/services/layout/browser/layoutService.js';
 
 export interface IPartOptions {
     readonly hasTitle?: boolean;

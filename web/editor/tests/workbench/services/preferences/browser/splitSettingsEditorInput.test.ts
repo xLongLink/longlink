@@ -13,19 +13,19 @@ import { IResourceEditorInput } from '@vswork/platform/editor/common/editor.js';
 import { SyncDescriptor } from '@vswork/platform/instantiation/common/descriptors.js';
 import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
 
-import { DEFAULT_EDITOR_ASSOCIATION } from '../../../../../../src/vs/workbench/common/editor.js';
-import { findGroup } from '../../../../../../src/vs/workbench/services/editor/common/editorGroupFinder.js';
+import { DEFAULT_EDITOR_ASSOCIATION } from '@/vs/workbench/common/editor.js';
+import { findGroup } from '@/vs/workbench/services/editor/common/editorGroupFinder.js';
 import {
     GroupDirection,
     IEditorGroup,
     IEditorGroupsService
-} from '../../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
-import { ACTIVE_GROUP } from '../../../../../../src/vs/workbench/services/editor/common/editorService.js';
+} from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { ACTIVE_GROUP } from '@/vs/workbench/services/editor/common/editorService.js';
 import {
     getDefaultSettingsResource,
     ISettingsEditorOptions
-} from '../../../../../../src/vs/workbench/services/preferences/common/preferences.js';
-import { SplitSettingsEditorInput } from '../../../../../../src/vs/workbench/services/preferences/common/preferencesEditorInput.js';
+} from '@/vs/workbench/services/preferences/common/preferences.js';
+import { SplitSettingsEditorInput } from '@/vs/workbench/services/preferences/common/preferencesEditorInput.js';
 import {
     createEditorPart,
     ITestInstantiationService,
@@ -35,7 +35,7 @@ import {
     TestFileEditorInput,
     workbenchInstantiationService,
     workbenchTeardown
-} from '../../../browser/workbenchTestServices.js';
+} from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 
 suite('SplitSettingsEditorInput', () => {
     const TEST_EDITOR_ID = 'MyTestEditorForSplitSettingsEditorInput';

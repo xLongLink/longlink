@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IRectangle } from '../../window/common/window.js';
+import { IRectangle } from '@/vs/platform/window/common/window.js';
 
 /**
  * A window of macOS, as `CGWindowListCopyWindowInfo` describes it.

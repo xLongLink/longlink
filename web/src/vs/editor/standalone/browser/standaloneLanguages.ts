@@ -10,24 +10,24 @@ import { URI } from '@vswork/core/common/uri.js';
 import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
 import { IMarkerData, IMarkerService } from '@vswork/platform/markers/common/markers.js';
 
-import { Position } from '../../common/core/position.js';
-import { Range } from '../../common/core/range.js';
-import { MetadataConsts } from '../../common/encodedTokenAttributes.js';
-import * as languages from '../../common/languages.js';
-import { ILanguageExtensionPoint, ILanguageService } from '../../common/languages/language.js';
-import { LanguageConfiguration } from '../../common/languages/languageConfiguration.js';
-import { ILanguageConfigurationService } from '../../common/languages/languageConfigurationRegistry.js';
-import { ModesRegistry } from '../../common/languages/modesRegistry.js';
-import { LanguageSelector, score as scoreLanguageSelector } from '../../common/languageSelector.js';
-import * as model from '../../common/model.js';
-import { ILanguageFeaturesService } from '../../common/services/languageFeatures.js';
-import * as standaloneEnums from '../../common/standalone/standaloneEnums.js';
-import { EditDeltaInfo } from '../../common/textModelEditSource.js';
-import { compile } from '../common/monarch/monarchCompile.js';
-import { MonarchTokenizer } from '../common/monarch/monarchLexer.js';
-import { IMonarchLanguage } from '../common/monarch/monarchTypes.js';
-import { IStandaloneThemeService } from '../common/standaloneTheme.js';
-import { StandaloneServices } from './standaloneServices.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { MetadataConsts } from '@/vs/editor/common/encodedTokenAttributes.js';
+import * as languages from '@/vs/editor/common/languages.js';
+import { ILanguageExtensionPoint, ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { LanguageConfiguration } from '@/vs/editor/common/languages/languageConfiguration.js';
+import { ILanguageConfigurationService } from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
+import { ModesRegistry } from '@/vs/editor/common/languages/modesRegistry.js';
+import { LanguageSelector, score as scoreLanguageSelector } from '@/vs/editor/common/languageSelector.js';
+import * as model from '@/vs/editor/common/model.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+import * as standaloneEnums from '@/vs/editor/common/standalone/standaloneEnums.js';
+import { EditDeltaInfo } from '@/vs/editor/common/textModelEditSource.js';
+import { compile } from '@/vs/editor/standalone/common/monarch/monarchCompile.js';
+import { MonarchTokenizer } from '@/vs/editor/standalone/common/monarch/monarchLexer.js';
+import { IMonarchLanguage } from '@/vs/editor/standalone/common/monarch/monarchTypes.js';
+import { IStandaloneThemeService } from '@/vs/editor/standalone/common/standaloneTheme.js';
+import { StandaloneServices } from '@/vs/editor/standalone/browser/standaloneServices.js';
 
 /**
  * Register information about a new language.

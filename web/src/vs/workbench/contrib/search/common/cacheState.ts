@@ -7,7 +7,7 @@ import { onUnexpectedError } from '@vswork/core/common/errors.js';
 import { defaultGenerator } from '@vswork/core/common/idGenerator.js';
 import { equals } from '@vswork/core/common/objects.js';
 
-import { IFileQuery } from '../../../services/search/common/search.js';
+import { IFileQuery } from '@/vs/workbench/services/search/common/search.js';
 
 enum LoadingPhase {
     Created = 1,

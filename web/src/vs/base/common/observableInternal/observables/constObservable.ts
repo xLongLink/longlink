@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IObservable, IObservableWithChange, IObserver } from '../base.js';
-import { ConvenientObservable } from './baseObservable.js';
+import { IObservable, IObservableWithChange, IObserver } from '@/vs/base/common/observableInternal/base.js';
+import { ConvenientObservable } from '@/vs/base/common/observableInternal/observables/baseObservable.js';
 
 /**
  * Represents an efficient observable whose value never changes.

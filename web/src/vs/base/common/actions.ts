@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as nls from '../../nls.js';
-import { toError } from './errors.js';
-import { Emitter, Event } from './event.js';
-import { Disposable, IDisposable } from './lifecycle.js';
-import { isLinux, isWindows } from './platform.js';
+import * as nls from '@/vs/nls.js';
+import { toError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { isLinux, isWindows } from '@/vs/base/common/platform.js';
 
 export interface ITelemetryData {
     readonly from?: string;

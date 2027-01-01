@@ -13,27 +13,27 @@ import { Registry } from '@vswork/platform/registry/common/platform.js';
 import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
 import { IRectangle } from '@vswork/platform/window/common/window.js';
 
-import { RemoteNameContext } from '../../../common/contextkeys.js';
+import { RemoteNameContext } from '@/vs/workbench/common/contextkeys.js';
 import {
     IWorkbenchContribution,
     registerWorkbenchContribution2,
     WorkbenchPhase
-} from '../../../common/contributions.js';
+} from '@/vs/workbench/common/contributions.js';
 import {
     EditorExtensions,
     GroupIdentifier,
     IEditorFactoryRegistry,
     IEditorSerializer
-} from '../../../common/editor.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
-import { IAuxiliaryWindowService } from '../../../services/auxiliaryWindow/browser/auxiliaryWindowService.js';
-import { IEditorGroupsService } from '../../../services/editor/common/editorGroupsService.js';
+} from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { IAuxiliaryWindowService } from '@/vs/workbench/services/auxiliaryWindow/browser/auxiliaryWindowService.js';
+import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
 import {
     IEditorResolverService,
     RegisteredEditorPriority
-} from '../../../services/editor/common/editorResolverService.js';
-import { AUX_WINDOW_GROUP, IEditorService } from '../../../services/editor/common/editorService.js';
-import { ProcessExplorerEditorInput } from './processExplorerEditorInput.js';
+} from '@/vs/workbench/services/editor/common/editorResolverService.js';
+import { AUX_WINDOW_GROUP, IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { ProcessExplorerEditorInput } from '@/vs/workbench/contrib/processExplorer/browser/processExplorerEditorInput.js';
 
 //#region --- process explorer
 

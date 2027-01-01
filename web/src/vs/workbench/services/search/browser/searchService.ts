@@ -12,10 +12,10 @@ import { ILogService } from '@vswork/platform/log/common/log.js';
 import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 
-import type { IWorkbenchConstructionOptions } from '../../../browser/web.api.js';
-import { IEditorService } from '../../editor/common/editorService.js';
-import { IBrowserWorkbenchEnvironmentService } from '../../environment/browser/environmentService.js';
-import { IExtensionService } from '../../extensions/common/extensions.js';
+import type { IWorkbenchConstructionOptions } from '@/vs/workbench/browser/web.api.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IBrowserWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/browser/environmentService.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
 import {
     IFileMatch,
     IFileQuery,
@@ -27,8 +27,8 @@ import {
     OneLineRange,
     SearchProviderType,
     TextSearchMatch
-} from '../common/search.js';
-import { SearchService } from '../common/searchService.js';
+} from '@/vs/workbench/services/search/common/search.js';
+import { SearchService } from '@/vs/workbench/services/search/common/searchService.js';
 
 export class RemoteSearchService extends SearchService {
     constructor(

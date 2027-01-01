@@ -12,39 +12,39 @@ import { URI } from '@vswork/core/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 import { runWithFakedTimers } from '@vswork/core/tests/common/virtualScheduling/index.js';
 
-import { INativeEnvironmentService } from '../../../../../src/vs/platform/environment/common/environment.js';
-import { emptyExtensionMap } from '../../../../../src/vs/platform/extensionManagement/common/extensionManagementUtil.js';
+import { INativeEnvironmentService } from '@/vs/platform/environment/common/environment.js';
+import { emptyExtensionMap } from '@/vs/platform/extensionManagement/common/extensionManagementUtil.js';
 import {
     AbstractExtensionsProfileScannerService,
     IExtensionsProfileScannerService,
     IProfileExtensionsScanOptions
-} from '../../../../../src/vs/platform/extensionManagement/common/extensionsProfileScannerService.js';
+} from '@/vs/platform/extensionManagement/common/extensionsProfileScannerService.js';
 import {
     AbstractExtensionsScannerService,
     ExtensionScannerInput,
     IExtensionsScannerService,
     IScannedExtensionManifest,
     Translations
-} from '../../../../../src/vs/platform/extensionManagement/common/extensionsScannerService.js';
+} from '@/vs/platform/extensionManagement/common/extensionsScannerService.js';
 import {
     ExtensionType,
     getManifestCacheFileName,
     IExtensionManifest,
     TargetPlatform
-} from '../../../../../src/vs/platform/extensions/common/extensions.js';
-import { IFileService } from '../../../../../src/vs/platform/files/common/files.js';
-import { FileService } from '../../../../../src/vs/platform/files/common/fileService.js';
-import { InMemoryFileSystemProvider } from '../../../../../src/vs/platform/files/common/inMemoryFilesystemProvider.js';
-import { IInstantiationService } from '../../../../../src/vs/platform/instantiation/common/instantiation.js';
-import { ILogService, NullLogService } from '../../../../../src/vs/platform/log/common/log.js';
-import { IProductService } from '../../../../../src/vs/platform/product/common/productService.js';
-import { IUriIdentityService } from '../../../../../src/vs/platform/uriIdentity/common/uriIdentity.js';
-import { UriIdentityService } from '../../../../../src/vs/platform/uriIdentity/common/uriIdentityService.js';
+} from '@/vs/platform/extensions/common/extensions.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { FileService } from '@/vs/platform/files/common/fileService.js';
+import { InMemoryFileSystemProvider } from '@/vs/platform/files/common/inMemoryFilesystemProvider.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILogService, NullLogService } from '@/vs/platform/log/common/log.js';
+import { IProductService } from '@/vs/platform/product/common/productService.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
+import { UriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentityService.js';
 import {
     IUserDataProfilesService,
     UserDataProfilesService
-} from '../../../../../src/vs/platform/userDataProfile/common/userDataProfile.js';
-import { TestInstantiationService } from '../../instantiation/common/instantiationServiceMock.js';
+} from '@/vs/platform/userDataProfile/common/userDataProfile.js';
+import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
 
 let translations: Translations = emptyExtensionMap();
 const ROOT = URI.file('/ROOT');

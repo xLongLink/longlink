@@ -5,8 +5,8 @@
 
 import * as platform from '@vswork/core/common/platform.js';
 
-import { EditorOption, FindComputedEditorOptionValueById } from './editorOptions.js';
-import { EditorZoom } from './editorZoom.js';
+import { EditorOption, FindComputedEditorOptionValueById } from '@/vs/editor/common/config/editorOptions.js';
+import { EditorZoom } from '@/vs/editor/common/config/editorZoom.js';
 
 /**
  * Determined from empirical observations.

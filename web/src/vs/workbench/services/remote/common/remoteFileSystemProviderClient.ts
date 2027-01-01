@@ -13,7 +13,7 @@ import { ILogService } from '@vswork/platform/log/common/log.js';
 import { REMOTE_FILE_SYSTEM_CHANNEL_NAME } from '@vswork/platform/remote/common/remote.js';
 import { IRemoteAgentEnvironment } from '@vswork/platform/remote/common/remoteAgentEnvironment.js';
 
-import { IRemoteAgentConnection, IRemoteAgentService } from './remoteAgentService.js';
+import { IRemoteAgentConnection, IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
 
 export { REMOTE_FILE_SYSTEM_CHANNEL_NAME };
 

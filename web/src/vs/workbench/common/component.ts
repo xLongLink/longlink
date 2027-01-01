@@ -13,7 +13,7 @@ import {
 } from '@vswork/platform/storage/common/storage.js';
 import { IThemeService, Themable } from '@vswork/platform/theme/common/themeService.js';
 
-import { Memento } from './memento.js';
+import { Memento } from '@/vs/workbench/common/memento.js';
 
 export class Component<MementoType extends object = object> extends Themable {
     private readonly memento: Memento<MementoType>;

@@ -16,8 +16,8 @@ import { ITextModel } from '@vswork/editor/common/model.js';
 import { IMenu } from '@vswork/platform/actions/common/actions.js';
 import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { ISCMArtifact, ISCMArtifactGroup, ISCMArtifactProvider } from './artifact.js';
-import { ISCMHistoryProvider } from './history.js';
+import { ISCMArtifact, ISCMArtifactGroup, ISCMArtifactProvider } from '@/vs/workbench/contrib/scm/common/artifact.js';
+import { ISCMHistoryProvider } from '@/vs/workbench/contrib/scm/common/history.js';
 
 export const VIEWLET_ID = 'workbench.view.scm';
 export const VIEW_PANE_ID = 'workbench.scm';

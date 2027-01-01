@@ -24,7 +24,7 @@ import {
 import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
 import { registerColor } from '@vswork/platform/theme/common/colorRegistry.js';
 
-import { ICodeEditor } from '../../../browser/editorBrowser.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import {
     EditorAction,
     EditorCommand,
@@ -34,25 +34,25 @@ import {
     registerEditorContribution,
     registerModelAndPositionCommand,
     ServicesAccessor
-} from '../../../browser/editorExtensions.js';
-import { ICodeEditorService } from '../../../browser/services/codeEditorService.js';
-import { EditorOption } from '../../../common/config/editorOptions.js';
-import { ISingleEditOperation } from '../../../common/core/editOperation.js';
-import { IPosition, Position } from '../../../common/core/position.js';
-import { IRange, Range } from '../../../common/core/range.js';
-import { IEditorContribution, IEditorDecorationsCollection } from '../../../common/editorCommon.js';
-import { EditorContextKeys } from '../../../common/editorContextKeys.js';
-import { LanguageFeatureRegistry } from '../../../common/languageFeatureRegistry.js';
-import { LinkedEditingRangeProvider, LinkedEditingRanges } from '../../../common/languages.js';
-import { ILanguageConfigurationService } from '../../../common/languages/languageConfigurationRegistry.js';
-import { IModelDeltaDecoration, ITextModel, TrackedRangeStickiness } from '../../../common/model.js';
-import { ModelDecorationOptions } from '../../../common/model/textModel.js';
+} from '@/vs/editor/browser/editorExtensions.js';
+import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { ISingleEditOperation } from '@/vs/editor/common/core/editOperation.js';
+import { IPosition, Position } from '@/vs/editor/common/core/position.js';
+import { IRange, Range } from '@/vs/editor/common/core/range.js';
+import { IEditorContribution, IEditorDecorationsCollection } from '@/vs/editor/common/editorCommon.js';
+import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
+import { LanguageFeatureRegistry } from '@/vs/editor/common/languageFeatureRegistry.js';
+import { LinkedEditingRangeProvider, LinkedEditingRanges } from '@/vs/editor/common/languages.js';
+import { ILanguageConfigurationService } from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
+import { IModelDeltaDecoration, ITextModel, TrackedRangeStickiness } from '@/vs/editor/common/model.js';
+import { ModelDecorationOptions } from '@/vs/editor/common/model/textModel.js';
 import {
     IFeatureDebounceInformation,
     ILanguageFeatureDebounceService
-} from '../../../common/services/languageFeatureDebounce.js';
-import { ILanguageFeaturesService } from '../../../common/services/languageFeatures.js';
-import './linkedEditing.css';
+} from '@/vs/editor/common/services/languageFeatureDebounce.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+import '@/vs/editor/contrib/linkedEditing/browser/linkedEditing.css';
 
 export const CONTEXT_ONTYPE_RENAME_INPUT_VISIBLE = new RawContextKey<boolean>('LinkedEditingInputVisible', false);
 

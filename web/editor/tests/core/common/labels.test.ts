@@ -5,10 +5,10 @@
 
 import assert from 'assert';
 
-import * as labels from '../../../../src/vs/base/common/labels.js';
-import { isMacintosh, isWindows, OperatingSystem } from '../../../../src/vs/base/common/platform.js';
-import { URI } from '../../../../src/vs/base/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from './utils.js';
+import * as labels from '@/vs/base/common/labels.js';
+import { isMacintosh, isWindows, OperatingSystem } from '@/vs/base/common/platform.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 suite('Labels', () => {
     (!isWindows ? test.skip : test)('shorten - windows', () => {

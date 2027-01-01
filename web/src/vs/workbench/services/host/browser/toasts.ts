@@ -8,7 +8,7 @@ import { CancellationToken, CancellationTokenSource } from '@vswork/core/common/
 import { Emitter, Event } from '@vswork/core/common/event.js';
 import { DisposableStore, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
 
-import { IToastOptions, IToastResult } from './host.js';
+import { IToastOptions, IToastResult } from '@/vs/workbench/services/host/browser/host.js';
 
 export interface IShowToastController {
     onDidCreateToast: (toast: IDisposable) => void;

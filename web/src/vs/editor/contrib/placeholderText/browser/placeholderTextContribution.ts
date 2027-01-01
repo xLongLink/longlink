@@ -17,10 +17,10 @@ import {
     IReader
 } from '@vswork/core/common/observable.js';
 
-import { ICodeEditor } from '../../../browser/editorBrowser.js';
-import { observableCodeEditor } from '../../../browser/observableCodeEditor.js';
-import { EditorOption } from '../../../common/config/editorOptions.js';
-import { IEditorContribution } from '../../../common/editorCommon.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { observableCodeEditor } from '@/vs/editor/browser/observableCodeEditor.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { IEditorContribution } from '@/vs/editor/common/editorCommon.js';
 
 /**
  * Use the editor option to set the placeholder text.

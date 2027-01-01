@@ -20,15 +20,15 @@ import * as vscodeOniguruma from 'vscode-oniguruma';
 import * as vscodeTextmate from 'vscode-textmate';
 import type { IOnigLib, IRawTheme } from 'vscode-textmate';
 
-import { TextMateTokenizationSupport } from '../../../../../src/vs/workbench/services/textMate/browser/tokenizationSupport/textMateTokenizationSupport.js';
-import { TMGrammarFactory } from '../../../../../src/vs/workbench/services/textMate/common/TMGrammarFactory.js';
+import { TextMateTokenizationSupport } from '@/vs/workbench/services/textMate/browser/tokenizationSupport/textMateTokenizationSupport.js';
+import { TMGrammarFactory } from '@/vs/workbench/services/textMate/common/TMGrammarFactory.js';
 import {
     IValidEmbeddedLanguagesMap,
     IValidGrammarDefinition,
     IValidTokenTypeMap
-} from '../../../../../src/vs/workbench/services/textMate/common/TMScopeRegistry.js';
-import { ITextMateThemingRule } from '../../../../../src/vs/workbench/services/themes/common/workbenchThemeService.js';
-import { fixtureResourceUri, readFixtureBinaryResource, readFixtureTextResource } from './fixtureResourceLoader.js';
+} from '@/vs/workbench/services/textMate/common/TMScopeRegistry.js';
+import { ITextMateThemingRule } from '@/vs/workbench/services/themes/common/workbenchThemeService.js';
+import { fixtureResourceUri, readFixtureBinaryResource, readFixtureTextResource } from '@web/editor/tests/workbench/browser/componentFixtures/fixtureResourceLoader.js';
 
 const fixtureLanguageIds = [
     'typescript',

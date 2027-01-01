@@ -5,22 +5,22 @@
 
 import * as strings from '@vswork/core/common/strings.js';
 
-import { ReplaceCommand } from '../commands/replaceCommand.js';
-import { EditorAutoClosingEditStrategy, EditorAutoClosingStrategy } from '../config/editorOptions.js';
-import { CursorColumns } from '../core/cursorColumns.js';
-import { Position } from '../core/position.js';
-import { Range } from '../core/range.js';
-import { Selection } from '../core/selection.js';
+import { ReplaceCommand } from '@/vs/editor/common/commands/replaceCommand.js';
+import { EditorAutoClosingEditStrategy, EditorAutoClosingStrategy } from '@/vs/editor/common/config/editorOptions.js';
+import { CursorColumns } from '@/vs/editor/common/core/cursorColumns.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
 import {
     CursorConfiguration,
     EditOperationResult,
     EditOperationType,
     ICursorSimpleModel,
     isQuote
-} from '../cursorCommon.js';
-import { ICommand } from '../editorCommon.js';
-import { StandardAutoClosingPairConditional } from '../languages/languageConfiguration.js';
-import { MoveOperations } from './cursorMoveOperations.js';
+} from '@/vs/editor/common/cursorCommon.js';
+import { ICommand } from '@/vs/editor/common/editorCommon.js';
+import { StandardAutoClosingPairConditional } from '@/vs/editor/common/languages/languageConfiguration.js';
+import { MoveOperations } from '@/vs/editor/common/cursor/cursorMoveOperations.js';
 
 export class DeleteOperations {
     public static deleteRight(

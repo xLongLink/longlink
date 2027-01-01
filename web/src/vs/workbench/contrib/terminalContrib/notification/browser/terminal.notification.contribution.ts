@@ -10,13 +10,13 @@ import { INotificationService } from '@vswork/platform/notification/common/notif
 import { ITerminalLogService } from '@vswork/platform/terminal/common/terminal.js';
 import type { Terminal as RawXtermTerminal } from '@xterm/xterm';
 
-import type { ITerminalContribution, ITerminalInstance, IXtermTerminal } from '../../../terminal/browser/terminal.js';
+import type { ITerminalContribution, ITerminalInstance, IXtermTerminal } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
 import {
     type ITerminalContributionContext,
     registerTerminalContribution
-} from '../../../terminal/browser/terminalExtensions.js';
-import { TerminalOscNotificationsSettingId } from '../common/terminalNotificationConfiguration.js';
-import { TerminalNotificationHandler } from './terminalNotificationHandler.js';
+} from '@/vs/workbench/contrib/terminal/browser/terminalExtensions.js';
+import { TerminalOscNotificationsSettingId } from '@/vs/workbench/contrib/terminalContrib/notification/common/terminalNotificationConfiguration.js';
+import { TerminalNotificationHandler } from '@/vs/workbench/contrib/terminalContrib/notification/browser/terminalNotificationHandler.js';
 
 class TerminalOscNotificationsContribution extends Disposable implements ITerminalContribution {
     static readonly ID = 'terminal.oscNotifications';

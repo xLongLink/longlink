@@ -63,16 +63,16 @@ import {
 } from '@vswork/platform/userDataSync/common/userDataSync.js';
 import { IWorkspaceTrustManagementService } from '@vswork/platform/workspace/common/workspaceTrust.js';
 
-import { registerNavigableContainer } from '../../../browser/actions/widgetNavigationCommands.js';
-import { EditorPane } from '../../../browser/parts/editor/editorPane.js';
-import { IEditorMemento, IEditorOpenContext, IEditorPane } from '../../../common/editor.js';
+import { registerNavigableContainer } from '@/vs/workbench/browser/actions/widgetNavigationCommands.js';
+import { EditorPane } from '@/vs/workbench/browser/parts/editor/editorPane.js';
+import { IEditorMemento, IEditorOpenContext, IEditorPane } from '@/vs/workbench/common/editor.js';
 import {
     APPLICATION_SCOPES,
     IWorkbenchConfigurationService
-} from '../../../services/configuration/common/configuration.js';
-import { IManagedSettingsPresentationService } from '../../../services/configuration/common/managedSettingsPresentation.js';
-import { IEditorGroup, IEditorGroupsService } from '../../../services/editor/common/editorGroupsService.js';
-import { IExtensionService } from '../../../services/extensions/common/extensions.js';
+} from '@/vs/workbench/services/configuration/common/configuration.js';
+import { IManagedSettingsPresentationService } from '@/vs/workbench/services/configuration/common/managedSettingsPresentation.js';
+import { IEditorGroup, IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
 import {
     ALWAYS_SHOW_ADVANCED_SETTINGS_SETTING,
     IOpenSettingsOptions,
@@ -84,12 +84,12 @@ import {
     SettingMatchType,
     SettingValueType,
     validateSettingsEditorOptions
-} from '../../../services/preferences/common/preferences.js';
-import { SettingsEditor2Input } from '../../../services/preferences/common/preferencesEditorInput.js';
-import { Settings2EditorModel } from '../../../services/preferences/common/preferencesModels.js';
-import { IUserDataProfileService } from '../../../services/userDataProfile/common/userDataProfile.js';
-import { IUserDataSyncWorkbenchService } from '../../../services/userDataSync/common/userDataSync.js';
-import { SuggestEnabledInputWithHistory } from '../../codeEditor/browser/suggestEnabledInput/suggestEnabledInput.js';
+} from '@/vs/workbench/services/preferences/common/preferences.js';
+import { SettingsEditor2Input } from '@/vs/workbench/services/preferences/common/preferencesEditorInput.js';
+import { Settings2EditorModel } from '@/vs/workbench/services/preferences/common/preferencesModels.js';
+import { IUserDataProfileService } from '@/vs/workbench/services/userDataProfile/common/userDataProfile.js';
+import { IUserDataSyncWorkbenchService } from '@/vs/workbench/services/userDataSync/common/userDataSync.js';
+import { SuggestEnabledInputWithHistory } from '@/vs/workbench/contrib/codeEditor/browser/suggestEnabledInput/suggestEnabledInput.js';
 import {
     ADVANCED_SETTING_TAG,
     CONTEXT_SETTINGS_EDITOR,
@@ -113,18 +113,18 @@ import {
     STRING_MATCH_SEARCH_PROVIDER_NAME,
     TF_IDF_SEARCH_PROVIDER_NAME,
     WORKSPACE_TRUST_SETTING_TAG
-} from '../common/preferences.js';
+} from '@/vs/workbench/contrib/preferences/common/preferences.js';
 import {
     settingsHeaderBorder,
     settingsSashBorder,
     settingsTextInputBorder
-} from '../common/settingsEditorColorRegistry.js';
-import './media/settingsEditor2.css';
-import { preferencesClearInputIcon, preferencesFilterIcon } from './preferencesIcons.js';
-import { SettingsTarget, SettingsTargetsWidget } from './preferencesWidgets.js';
-import { ISettingOverrideClickEvent } from './settingsEditorSettingIndicators.js';
-import { getCommonlyUsedData, ITOCEntry, tocData } from './settingsLayout.js';
-import { SettingsSearchFilterDropdownMenuActionViewItem } from './settingsSearchMenu.js';
+} from '@/vs/workbench/contrib/preferences/common/settingsEditorColorRegistry.js';
+import '@/vs/workbench/contrib/preferences/browser/media/settingsEditor2.css';
+import { preferencesClearInputIcon, preferencesFilterIcon } from '@/vs/workbench/contrib/preferences/browser/preferencesIcons.js';
+import { SettingsTarget, SettingsTargetsWidget } from '@/vs/workbench/contrib/preferences/browser/preferencesWidgets.js';
+import { ISettingOverrideClickEvent } from '@/vs/workbench/contrib/preferences/browser/settingsEditorSettingIndicators.js';
+import { getCommonlyUsedData, ITOCEntry, tocData } from '@/vs/workbench/contrib/preferences/browser/settingsLayout.js';
+import { SettingsSearchFilterDropdownMenuActionViewItem } from '@/vs/workbench/contrib/preferences/browser/settingsSearchMenu.js';
 import {
     AbstractSettingRenderer,
     createTocTreeForExtensionSettings,
@@ -134,7 +134,7 @@ import {
     resolveSettingsTree,
     SettingsTree,
     SettingTreeRenderers
-} from './settingsTree.js';
+} from '@/vs/workbench/contrib/preferences/browser/settingsTree.js';
 import {
     ISettingsEditorViewState,
     parseQuery,
@@ -145,8 +145,8 @@ import {
     SettingsTreeGroupElement,
     SettingsTreeModel,
     SettingsTreeSettingElement
-} from './settingsTreeModels.js';
-import { createTOCIterator, TOCTree, TOCTreeModel } from './tocTree.js';
+} from '@/vs/workbench/contrib/preferences/browser/settingsTreeModels.js';
+import { createTOCIterator, TOCTree, TOCTreeModel } from '@/vs/workbench/contrib/preferences/browser/tocTree.js';
 
 export const enum SettingsFocusContext {
     Search,

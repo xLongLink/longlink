@@ -17,10 +17,10 @@ import {
     QuickPickInput
 } from '@vswork/platform/quickinput/common/quickInput.js';
 
-import { testConfigurationGroupNames } from '../common/constants.js';
-import { canUseProfileWithTest, ITestProfileService } from '../common/testProfileService.js';
-import { InternalTestItem, ITestRunProfile, TestRunProfileBitset } from '../common/testTypes.js';
-import { testingUpdateProfiles } from './icons.js';
+import { testConfigurationGroupNames } from '@/vs/workbench/contrib/testing/common/constants.js';
+import { canUseProfileWithTest, ITestProfileService } from '@/vs/workbench/contrib/testing/common/testProfileService.js';
+import { InternalTestItem, ITestRunProfile, TestRunProfileBitset } from '@/vs/workbench/contrib/testing/common/testTypes.js';
+import { testingUpdateProfiles } from '@/vs/workbench/contrib/testing/browser/icons.js';
 
 interface IConfigurationPickerOptions {
     /** Placeholder text */

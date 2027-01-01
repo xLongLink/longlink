@@ -22,14 +22,14 @@ import { WorkbenchAsyncDataTree } from '@vswork/platform/list/browser/listServic
 import { IQuickInputService } from '@vswork/platform/quickinput/common/quickInput.js';
 import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
 
-import { ViewPane } from '../../../browser/parts/views/viewPane.js';
-import { IEditorService, SIDE_GROUP } from '../../../services/editor/common/editorService.js';
-import { Call, DataSource as Calls } from '../../callHierarchy/browser/callHierarchyTree.js';
-import { CallHierarchyModel } from '../../callHierarchy/common/callHierarchy.js';
-import { DataSource as Types, Type } from '../../typeHierarchy/browser/typeHierarchyTree.js';
-import { TypeHierarchyModel } from '../../typeHierarchy/common/typeHierarchy.js';
-import { adjacent } from '../common/results.js';
-import { Query, search, SearchKind, titles } from './search.js';
+import { ViewPane } from '@/vs/workbench/browser/parts/views/viewPane.js';
+import { IEditorService, SIDE_GROUP } from '@/vs/workbench/services/editor/common/editorService.js';
+import { Call, DataSource as Calls } from '@/vs/workbench/contrib/callHierarchy/browser/callHierarchyTree.js';
+import { CallHierarchyModel } from '@/vs/workbench/contrib/callHierarchy/common/callHierarchy.js';
+import { DataSource as Types, Type } from '@/vs/workbench/contrib/typeHierarchy/browser/typeHierarchyTree.js';
+import { TypeHierarchyModel } from '@/vs/workbench/contrib/typeHierarchy/common/typeHierarchy.js';
+import { adjacent } from '@/vs/workbench/contrib/references/common/results.js';
+import { Query, search, SearchKind, titles } from '@/vs/workbench/contrib/references/browser/search.js';
 
 export const active = new RawContextKey<boolean>('reference-list.isActive', false);
 export const hasResult = new RawContextKey<boolean>('reference-list.hasResult', false);

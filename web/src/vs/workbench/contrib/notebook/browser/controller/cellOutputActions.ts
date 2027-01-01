@@ -15,24 +15,24 @@ import { IFileService } from '@vswork/platform/files/common/files.js';
 import { ILogService } from '@vswork/platform/log/common/log.js';
 import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
 
-import { IEditorService } from '../../../../services/editor/common/editorService.js';
-import { CellKind, CellUri } from '../../common/notebookCommon.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { CellKind, CellUri } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
 import {
     NOTEBOOK_CELL_HAS_HIDDEN_OUTPUTS,
     NOTEBOOK_CELL_HAS_OUTPUTS,
     NOTEBOOK_CELL_OUTPUT_MIMETYPE
-} from '../../common/notebookContextKeys.js';
-import { INotebookEditorModelResolverService } from '../../common/notebookEditorModelResolverService.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookContextKeys.js';
+import { INotebookEditorModelResolverService } from '@/vs/workbench/contrib/notebook/common/notebookEditorModelResolverService.js';
 import {
     getNotebookEditorFromEditorPane,
     ICellOutputViewModel,
     ICellViewModel,
     INotebookEditor
-} from '../notebookBrowser.js';
-import * as icons from '../notebookIcons.js';
-import { copyCellOutput } from '../viewModel/cellOutputTextHelper.js';
-import { CodeCellViewModel } from '../viewModel/codeCellViewModel.js';
-import { INotebookOutputActionContext, NOTEBOOK_ACTIONS_CATEGORY } from './coreActions.js';
+} from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import * as icons from '@/vs/workbench/contrib/notebook/browser/notebookIcons.js';
+import { copyCellOutput } from '@/vs/workbench/contrib/notebook/browser/viewModel/cellOutputTextHelper.js';
+import { CodeCellViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/codeCellViewModel.js';
+import { INotebookOutputActionContext, NOTEBOOK_ACTIONS_CATEGORY } from '@/vs/workbench/contrib/notebook/browser/controller/coreActions.js';
 
 export const COPY_OUTPUT_COMMAND_ID = 'notebook.cellOutput.copy';
 

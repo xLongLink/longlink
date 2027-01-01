@@ -17,7 +17,7 @@ import {
 } from '@vswork/platform/theme/common/colors/miscColors.js';
 import { IColorTheme } from '@vswork/platform/theme/common/themeService.js';
 
-import { ViewContainer } from '../../../common/views.js';
+import { ViewContainer } from '@/vs/workbench/common/views.js';
 
 export interface IActivity {
     readonly badge: IBadge;

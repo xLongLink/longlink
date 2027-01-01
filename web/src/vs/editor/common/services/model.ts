@@ -7,10 +7,10 @@ import { Event } from '@vswork/core/common/event.js';
 import { URI } from '@vswork/core/common/uri.js';
 import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { DocumentRangeSemanticTokensProvider, DocumentSemanticTokensProvider } from '../languages.js';
-import { ILanguageSelection } from '../languages/language.js';
-import { ITextBufferFactory, ITextModel, ITextModelCreationOptions } from '../model.js';
-import { TextModelEditSource } from '../textModelEditSource.js';
+import { DocumentRangeSemanticTokensProvider, DocumentSemanticTokensProvider } from '@/vs/editor/common/languages.js';
+import { ILanguageSelection } from '@/vs/editor/common/languages/language.js';
+import { ITextBufferFactory, ITextModel, ITextModelCreationOptions } from '@/vs/editor/common/model.js';
+import { TextModelEditSource } from '@/vs/editor/common/textModelEditSource.js';
 
 export const IModelService = createDecorator<IModelService>('modelService');
 

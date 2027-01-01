@@ -17,17 +17,17 @@ import {
     TimelineItem,
     TimelineOptions,
     TimelineTriggerKind
-} from '../../contrib/timeline/common/timeline.js';
-import { ExtHostTimelineShape, IMainContext, MainContext, MainThreadTimelineShape } from './extHost.protocol.js';
-import { CommandsConverter, ExtHostCommands } from './extHostCommands.js';
-import { MarkdownString } from './extHostTypeConverters.js';
+} from '@/vs/workbench/contrib/timeline/common/timeline.js';
+import { ExtHostTimelineShape, IMainContext, MainContext, MainThreadTimelineShape } from '@/vs/workbench/api/common/extHost.protocol.js';
+import { CommandsConverter, ExtHostCommands } from '@/vs/workbench/api/common/extHostCommands.js';
+import { MarkdownString } from '@/vs/workbench/api/common/extHostTypeConverters.js';
 import {
     MarkdownString as MarkdownStringType,
     ThemeColor,
     ThemeIcon,
     TimelineItem as TimelineItemType,
     TimelineTriggerKind as TimelineTriggerKindType
-} from './extHostTypes.js';
+} from '@/vs/workbench/api/common/extHostTypes.js';
 
 export interface IExtHostTimeline extends ExtHostTimelineShape {
     readonly _serviceBrand: undefined;

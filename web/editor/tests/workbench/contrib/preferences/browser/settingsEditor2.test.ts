@@ -45,40 +45,40 @@ import { TestConfigurationService } from '@vswork/platform/tests/configuration/c
 import { IUserDataSyncEnablementService } from '@vswork/platform/userDataSync/common/userDataSync.js';
 import * as sinon from 'sinon';
 
-import { SuggestEnabledInputWithHistory } from '../../../../../../src/vs/workbench/contrib/codeEditor/browser/suggestEnabledInput/suggestEnabledInput.js';
+import { SuggestEnabledInputWithHistory } from '@/vs/workbench/contrib/codeEditor/browser/suggestEnabledInput/suggestEnabledInput.js';
 import {
     SettingsTarget,
     SettingsTargetsWidget
-} from '../../../../../../src/vs/workbench/contrib/preferences/browser/preferencesWidgets.js';
+} from '@/vs/workbench/contrib/preferences/browser/preferencesWidgets.js';
 import {
     isSettingsSearchUpToDate,
     SettingsEditor2
-} from '../../../../../../src/vs/workbench/contrib/preferences/browser/settingsEditor2.js';
-import { SettingsTree, SettingTreeRenderers } from '../../../../../../src/vs/workbench/contrib/preferences/browser/settingsTree.js';
+} from '@/vs/workbench/contrib/preferences/browser/settingsEditor2.js';
+import { SettingsTree, SettingTreeRenderers } from '@/vs/workbench/contrib/preferences/browser/settingsTree.js';
 import {
     parseQuery,
     SettingsTreeElement,
     SettingsTreeModel,
     SettingsTreeSettingElement
-} from '../../../../../../src/vs/workbench/contrib/preferences/browser/settingsTreeModels.js';
-import { TOCTree, TOCTreeModel } from '../../../../../../src/vs/workbench/contrib/preferences/browser/tocTree.js';
-import { IPreferencesSearchService } from '../../../../../../src/vs/workbench/contrib/preferences/common/preferences.js';
-import { ILayoutSettings } from '../../../../../../src/vs/workbench/services/configuration/common/configuration.js';
+} from '@/vs/workbench/contrib/preferences/browser/settingsTreeModels.js';
+import { TOCTree, TOCTreeModel } from '@/vs/workbench/contrib/preferences/browser/tocTree.js';
+import { IPreferencesSearchService } from '@/vs/workbench/contrib/preferences/common/preferences.js';
+import { ILayoutSettings } from '@/vs/workbench/services/configuration/common/configuration.js';
 import {
     IManagedSettingsPresentationService,
     ManagedSettingsPresentationService
-} from '../../../../../../src/vs/workbench/services/configuration/common/managedSettingsPresentation.js';
-import { IEditorGroupsService } from '../../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
+} from '@/vs/workbench/services/configuration/common/managedSettingsPresentation.js';
+import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
 import {
     IPreferencesService,
     ISetting,
     ISettingsGroup,
     SettingValueType
-} from '../../../../../../src/vs/workbench/services/preferences/common/preferences.js';
-import { Settings2EditorModel } from '../../../../../../src/vs/workbench/services/preferences/common/preferencesModels.js';
-import { IUserDataSyncWorkbenchService } from '../../../../../../src/vs/workbench/services/userDataSync/common/userDataSync.js';
-import { workbenchInstantiationService } from '../../../browser/workbenchTestServices.js';
-import { sandboxSettings } from './sandboxSettings.js';
+} from '@/vs/workbench/services/preferences/common/preferences.js';
+import { Settings2EditorModel } from '@/vs/workbench/services/preferences/common/preferencesModels.js';
+import { IUserDataSyncWorkbenchService } from '@/vs/workbench/services/userDataSync/common/userDataSync.js';
+import { workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
+import { sandboxSettings } from '@web/editor/tests/workbench/contrib/preferences/browser/sandboxSettings.js';
 
 suite('SettingsTargetsWidget', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

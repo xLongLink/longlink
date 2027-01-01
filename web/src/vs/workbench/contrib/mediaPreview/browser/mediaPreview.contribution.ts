@@ -15,12 +15,12 @@ import { SyncDescriptor } from '@vswork/platform/instantiation/common/descriptor
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 
-import { EditorPaneDescriptor, IEditorPaneRegistry } from '../../../browser/editor.js';
+import { EditorPaneDescriptor, IEditorPaneRegistry } from '@/vs/workbench/browser/editor.js';
 import {
     IWorkbenchContribution,
     registerWorkbenchContribution2,
     WorkbenchPhase
-} from '../../../common/contributions.js';
+} from '@/vs/workbench/common/contributions.js';
 import {
     DEFAULT_EDITOR_ASSOCIATION,
     EditorExtensions,
@@ -29,16 +29,16 @@ import {
     IEditorFactoryRegistry,
     IEditorSerializer,
     IResourceDiffEditorInput
-} from '../../../common/editor.js';
-import { DiffEditorInput } from '../../../common/editor/diffEditorInput.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
-import { IEditorGroupsService } from '../../../services/editor/common/editorGroupsService.js';
+} from '@/vs/workbench/common/editor.js';
+import { DiffEditorInput } from '@/vs/workbench/common/editor/diffEditorInput.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
 import {
     IEditorResolverService,
     RegisteredEditorPriority
-} from '../../../services/editor/common/editorResolverService.js';
-import { IEditorService, IUntypedEditorReplacement } from '../../../services/editor/common/editorService.js';
-import { CustomEditorInput } from '../../customEditor/browser/customEditorInput.js';
+} from '@/vs/workbench/services/editor/common/editorResolverService.js';
+import { IEditorService, IUntypedEditorReplacement } from '@/vs/workbench/services/editor/common/editorService.js';
+import { CustomEditorInput } from '@/vs/workbench/contrib/customEditor/browser/customEditorInput.js';
 import {
     AUDIO_PREVIEW_EDITOR_ID,
     AUDIO_PREVIEW_FILE_PATTERN,
@@ -48,11 +48,11 @@ import {
     VIDEO_PREVIEW_EDITOR_ID,
     VIDEO_PREVIEW_FILE_PATTERN,
     VIDEO_PREVIEW_LOOP_SETTING
-} from '../common/mediaPreview.js';
-import { ActiveImagePreviewContextKeyContribution } from './activeMediaPreview.js';
-import { ImagePreviewEditor } from './imagePreviewEditor.js';
-import { ImagePreviewEditorInput } from './imagePreviewEditorInput.js';
-import { isMediaPlayerKind, MediaPlayerEditorInput, MediaPlayerKind } from './mediaPlayerEditorInput.js';
+} from '@/vs/workbench/contrib/mediaPreview/common/mediaPreview.js';
+import { ActiveImagePreviewContextKeyContribution } from '@/vs/workbench/contrib/mediaPreview/browser/activeMediaPreview.js';
+import { ImagePreviewEditor } from '@/vs/workbench/contrib/mediaPreview/browser/imagePreviewEditor.js';
+import { ImagePreviewEditorInput } from '@/vs/workbench/contrib/mediaPreview/browser/imagePreviewEditorInput.js';
+import { isMediaPlayerKind, MediaPlayerEditorInput, MediaPlayerKind } from '@/vs/workbench/contrib/mediaPreview/browser/mediaPlayerEditorInput.js';
 import {
     CopyImageAction,
     registerImageViewerCopyCommand,
@@ -61,8 +61,8 @@ import {
     SelectImageZoomLevelAction,
     ZoomInImageAction,
     ZoomOutImageAction
-} from './mediaPreviewActions.js';
-import { MediaPreviewStatusBarContribution } from './mediaPreviewStatusBar.js';
+} from '@/vs/workbench/contrib/mediaPreview/browser/mediaPreviewActions.js';
+import { MediaPreviewStatusBarContribution } from '@/vs/workbench/contrib/mediaPreview/browser/mediaPreviewStatusBar.js';
 
 // --- Configuration ---
 

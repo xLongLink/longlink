@@ -3,17 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '../../errors.js';
-import { IObservable, IObservableWithChange, IObserver, IReader, ITransaction } from '../base.js';
-import { DisposableStore, Event, IDisposable, toDisposable } from '../commonFacade/deps.js';
-import { DebugLocation } from '../debugLocation.js';
-import { DebugOwner } from '../debugName.js';
-import { _setKeepObserved, _setRecomputeInitiallyAndOnChange } from '../observables/baseObservable.js';
-import { derived, derivedOpts } from '../observables/derived.js';
-import { observableFromEvent } from '../observables/observableFromEvent.js';
-import { observableSignal } from '../observables/observableSignal.js';
-import { observableValue } from '../observables/observableValue.js';
-import { autorun } from '../reactions/autorun.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { IObservable, IObservableWithChange, IObserver, IReader, ITransaction } from '@/vs/base/common/observableInternal/base.js';
+import { DisposableStore, Event, IDisposable, toDisposable } from '@/vs/base/common/observableInternal/commonFacade/deps.js';
+import { DebugLocation } from '@/vs/base/common/observableInternal/debugLocation.js';
+import { DebugOwner } from '@/vs/base/common/observableInternal/debugName.js';
+import { _setKeepObserved, _setRecomputeInitiallyAndOnChange } from '@/vs/base/common/observableInternal/observables/baseObservable.js';
+import { derived, derivedOpts } from '@/vs/base/common/observableInternal/observables/derived.js';
+import { observableFromEvent } from '@/vs/base/common/observableInternal/observables/observableFromEvent.js';
+import { observableSignal } from '@/vs/base/common/observableInternal/observables/observableSignal.js';
+import { observableValue } from '@/vs/base/common/observableInternal/observables/observableValue.js';
+import { autorun } from '@/vs/base/common/observableInternal/reactions/autorun.js';
 
 export function observableFromPromise<T>(promise: Promise<T>): IObservable<{ value?: T }> {
     const observable = observableValue<{ value?: T }>('promiseValue', {});

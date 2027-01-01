@@ -14,7 +14,7 @@ import {
     TestFilesConfigurationService,
     TestServiceAccessor,
     workbenchInstantiationService
-} from '../../../browser/workbenchTestServices.js';
+} from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 
 suite('FilesConfigurationService', () => {
     const disposables = new DisposableStore();

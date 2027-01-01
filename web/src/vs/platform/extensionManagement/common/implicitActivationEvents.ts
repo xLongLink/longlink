@@ -7,8 +7,8 @@ import { IStringDictionary } from '@vswork/core/common/collections.js';
 import { onUnexpectedError } from '@vswork/core/common/errors.js';
 import { isStringArray } from '@vswork/core/common/types.js';
 
-import { ExtensionIdentifier, IExtensionDescription } from '../../extensions/common/extensions.js';
-import { emptyExtensionMap } from './extensionManagementUtil.js';
+import { ExtensionIdentifier, IExtensionDescription } from '@/vs/platform/extensions/common/extensions.js';
+import { emptyExtensionMap } from '@/vs/platform/extensionManagement/common/extensionManagementUtil.js';
 
 export interface IActivationEventsGenerator<T> {
     (contributions: readonly T[]): Iterable<string>;

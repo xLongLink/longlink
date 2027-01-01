@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 
 import { JSDOM } from 'jsdom';
 
-import { LinkDetector, linkify } from '../../../src/vs/workbench/contrib/notebook/browser/renderer/linkify';
+import { LinkDetector, linkify } from '@/vs/workbench/contrib/notebook/browser/renderer/linkify';
 
 const dom = new JSDOM();
 global.document = dom.window.document;

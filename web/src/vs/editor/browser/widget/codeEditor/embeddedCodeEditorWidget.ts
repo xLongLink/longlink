@@ -12,12 +12,12 @@ import { INotificationService } from '@vswork/platform/notification/common/notif
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 import { IUserInteractionService } from '@vswork/platform/userInteraction/browser/userInteractionService.js';
 
-import { ConfigurationChangedEvent, IEditorOptions } from '../../../common/config/editorOptions.js';
-import { ILanguageConfigurationService } from '../../../common/languages/languageConfigurationRegistry.js';
-import { ILanguageFeaturesService } from '../../../common/services/languageFeatures.js';
-import { ICodeEditor } from '../../editorBrowser.js';
-import { ICodeEditorService } from '../../services/codeEditorService.js';
-import { CodeEditorWidget, ICodeEditorWidgetOptions } from './codeEditorWidget.js';
+import { ConfigurationChangedEvent, IEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
+import { ILanguageConfigurationService } from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
+import { CodeEditorWidget, ICodeEditorWidgetOptions } from '@/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
 
 export class EmbeddedCodeEditorWidget extends CodeEditorWidget {
     private readonly _parentEditor: ICodeEditor;

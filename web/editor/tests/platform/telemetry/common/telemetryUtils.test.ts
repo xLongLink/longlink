@@ -12,9 +12,9 @@ import {
     normalizeModelRouterTelemetryId,
     TelemetryConfiguration,
     TelemetryLevel
-} from '../../../../../src/vs/platform/telemetry/common/telemetry.js';
-import { cleanData, cleanRemoteAuthority, getTelemetryLevel } from '../../../../../src/vs/platform/telemetry/common/telemetryUtils.js';
-import { TestConfigurationService } from '../../configuration/common/testConfigurationService.js';
+} from '@/vs/platform/telemetry/common/telemetry.js';
+import { cleanData, cleanRemoteAuthority, getTelemetryLevel } from '@/vs/platform/telemetry/common/telemetryUtils.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
 
 suite('TelemetryUtils', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

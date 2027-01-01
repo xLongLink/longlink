@@ -13,7 +13,7 @@ import {
     IWorkbenchContribution,
     registerWorkbenchContribution2,
     WorkbenchPhase
-} from '../../../common/contributions.js';
+} from '@/vs/workbench/common/contributions.js';
 
 /**
  * Remote counterpart to the local remove-on-failed-open in `WindowsMainService.resolvePath`

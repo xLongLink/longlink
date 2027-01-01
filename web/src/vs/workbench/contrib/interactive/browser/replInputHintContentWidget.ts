@@ -22,9 +22,9 @@ import { Position } from '@vswork/editor/common/core/position.js';
 import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
 import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
 
-import { AccessibilityVerbositySettingId } from '../../accessibility/browser/accessibilityConfiguration.js';
-import { AccessibilityCommandId } from '../../accessibility/common/accessibilityCommands.js';
-import { ReplEditorSettings } from './interactiveCommon.js';
+import { AccessibilityVerbositySettingId } from '@/vs/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
+import { AccessibilityCommandId } from '@/vs/workbench/contrib/accessibility/common/accessibilityCommands.js';
+import { ReplEditorSettings } from '@/vs/workbench/contrib/interactive/browser/interactiveCommon.js';
 
 export class ReplInputHintContentWidget extends Disposable implements IContentWidget {
     private static readonly ID = 'replInput.widget.emptyHint';

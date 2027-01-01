@@ -14,10 +14,10 @@ import { IInstantiationService } from '@vswork/platform/instantiation/common/ins
 import { IMarkdownRendererService } from '@vswork/platform/markdown/browser/markdownRenderer.js';
 import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
 
-import { ICodeEditor, IEditorMouseEvent, MouseTargetType } from '../../../../browser/editorBrowser.js';
-import { EditorOption } from '../../../../common/config/editorOptions.js';
-import { Range } from '../../../../common/core/range.js';
-import { IModelDecoration } from '../../../../common/model.js';
+import { ICodeEditor, IEditorMouseEvent, MouseTargetType } from '@/vs/editor/browser/editorBrowser.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { IModelDecoration } from '@/vs/editor/common/model.js';
 import {
     HoverAnchor,
     HoverAnchorType,
@@ -28,10 +28,10 @@ import {
     IRenderedHoverPart,
     IRenderedHoverParts,
     RenderedHoverParts
-} from '../../../hover/browser/hoverTypes.js';
-import { InlineCompletionsController } from '../controller/inlineCompletionsController.js';
-import { GhostTextView } from '../view/ghostText/ghostTextView.js';
-import { InlineSuggestionHintsContentWidget } from './inlineCompletionsHintsWidget.js';
+} from '@/vs/editor/contrib/hover/browser/hoverTypes.js';
+import { InlineCompletionsController } from '@/vs/editor/contrib/inlineCompletions/browser/controller/inlineCompletionsController.js';
+import { GhostTextView } from '@/vs/editor/contrib/inlineCompletions/browser/view/ghostText/ghostTextView.js';
+import { InlineSuggestionHintsContentWidget } from '@/vs/editor/contrib/inlineCompletions/browser/hintsWidget/inlineCompletionsHintsWidget.js';
 
 export class InlineCompletionsHover implements IHoverPart {
     constructor(

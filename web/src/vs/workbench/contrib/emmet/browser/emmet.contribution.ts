@@ -3,4 +3,4 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import './actions/expandAbbreviation.js';
+import '@/vs/workbench/contrib/emmet/browser/actions/expandAbbreviation.js';

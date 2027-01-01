@@ -1,5 +1,5 @@
-import { ContainerSketch } from './container';
-import { Sketch } from './sketch';
+import { ContainerSketch } from '@/components/svg/container';
+import { Sketch } from '@/components/svg/sketch';
 
 export function BuildingSketch() {
     return (

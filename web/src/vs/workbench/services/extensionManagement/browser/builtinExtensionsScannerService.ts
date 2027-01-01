@@ -22,7 +22,7 @@ import { ILogService } from '@vswork/platform/log/common/log.js';
 import { IProductService } from '@vswork/platform/product/common/productService.js';
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 
-import { IWorkbenchEnvironmentService } from '../../environment/common/environmentService.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
 
 interface IBundledExtension {
     extensionPath: string;

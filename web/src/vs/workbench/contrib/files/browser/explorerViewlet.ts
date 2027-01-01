@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import './media/explorerviewlet.css';
+import '@/vs/workbench/contrib/files/browser/media/explorerviewlet.css';
 import { isMouseEvent } from '@vswork/core/browser/dom.js';
 import { Codicon } from '@vswork/core/common/codicons.js';
 import { KeyChord, KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
@@ -26,22 +26,22 @@ import { registerIcon } from '@vswork/platform/theme/common/iconRegistry.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 import { IWorkspaceContextService, WorkbenchState } from '@vswork/platform/workspace/common/workspace.js';
 
-import { OpenRecentAction } from '../../../browser/actions/windowActions.js';
+import { OpenRecentAction } from '@/vs/workbench/browser/actions/windowActions.js';
 import {
     AddRootFolderAction,
     OpenFolderAction,
     OpenFolderViaWorkspaceAction
-} from '../../../browser/actions/workspaceActions.js';
-import { ViewPane } from '../../../browser/parts/views/viewPane.js';
-import { ViewPaneContainer } from '../../../browser/parts/views/viewPaneContainer.js';
-import { IViewletViewOptions } from '../../../browser/parts/views/viewsViewlet.js';
+} from '@/vs/workbench/browser/actions/workspaceActions.js';
+import { ViewPane } from '@/vs/workbench/browser/parts/views/viewPane.js';
+import { ViewPaneContainer } from '@/vs/workbench/browser/parts/views/viewPaneContainer.js';
+import { IViewletViewOptions } from '@/vs/workbench/browser/parts/views/viewsViewlet.js';
 import {
     OpenFolderWorkspaceSupportContext,
     RemoteNameContext,
     WorkbenchModeContext,
     WorkbenchStateContext
-} from '../../../common/contextkeys.js';
-import { IWorkbenchContribution } from '../../../common/contributions.js';
+} from '@/vs/workbench/common/contextkeys.js';
+import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
 import {
     Extensions,
     IViewContainersRegistry,
@@ -51,13 +51,13 @@ import {
     ViewContainer,
     ViewContainerLocation,
     ViewContentGroups
-} from '../../../common/views.js';
-import { IExtensionService } from '../../../services/extensions/common/extensions.js';
-import { IWorkbenchLayoutService } from '../../../services/layout/browser/layoutService.js';
-import { ExplorerViewletVisibleContext, IFilesConfiguration, VIEW_ID, VIEWLET_ID } from '../common/files.js';
-import { EmptyView } from './views/emptyView.js';
-import { ExplorerView } from './views/explorerView.js';
-import { OpenEditorsView } from './views/openEditorsView.js';
+} from '@/vs/workbench/common/views.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { IWorkbenchLayoutService } from '@/vs/workbench/services/layout/browser/layoutService.js';
+import { ExplorerViewletVisibleContext, IFilesConfiguration, VIEW_ID, VIEWLET_ID } from '@/vs/workbench/contrib/files/common/files.js';
+import { EmptyView } from '@/vs/workbench/contrib/files/browser/views/emptyView.js';
+import { ExplorerView } from '@/vs/workbench/contrib/files/browser/views/explorerView.js';
+import { OpenEditorsView } from '@/vs/workbench/contrib/files/browser/views/openEditorsView.js';
 
 const explorerViewIcon = registerIcon(
     'explorer-view-icon',

@@ -5,19 +5,19 @@
 
 import { CancellationToken } from '@vswork/core/common/cancellation.js';
 
-import { createDecorator } from '../../../instantiation/common/instantiation.js';
-import { IGitHubAccountClient } from '../account/account.js';
-import { IGitHubAnonymousClient } from '../anonymous/anonymous.js';
-import { ApiRequest, ApiResponseMetadata, parseRequest } from '../client/request.js';
-import { parse } from '../client/schema.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IGitHubAccountClient } from '@/vs/platform/github/common/account/account.js';
+import { IGitHubAnonymousClient } from '@/vs/platform/github/common/anonymous/anonymous.js';
+import { ApiRequest, ApiResponseMetadata, parseRequest } from '@/vs/platform/github/common/client/request.js';
+import { parse } from '@/vs/platform/github/common/client/schema.js';
 import {
     GitHubAuthorizationContext,
     GitHubClientOptions,
     GitHubGraphQLError,
     GitHubResponseMetadata,
     IGitHubCredentialProvider
-} from '../githubTypes.js';
-import { RequestErrorKind } from '../types.js';
+} from '@/vs/platform/github/common/githubTypes.js';
+import { RequestErrorKind } from '@/vs/platform/github/common/types.js';
 
 export const GITHUB_CHANNEL_NAME = 'github';
 export const GITHUB_CREDENTIALS_CHANNEL_NAME = 'githubCredentials';

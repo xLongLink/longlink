@@ -29,18 +29,18 @@ import { ILogService } from '@vswork/platform/log/common/log.js';
 import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
 import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
 
-import { IWorkbenchLayoutService } from '../../../services/layout/browser/layoutService.js';
-import { ICellRange } from '../../notebook/common/notebookRange.js';
-import { CommentContextKeys } from '../common/commentContextKeys.js';
-import { ICommentThreadChangedEvent } from '../common/commentModel.js';
+import { IWorkbenchLayoutService } from '@/vs/workbench/services/layout/browser/layoutService.js';
+import { ICellRange } from '@/vs/workbench/contrib/notebook/common/notebookRange.js';
+import { CommentContextKeys } from '@/vs/workbench/contrib/comments/common/commentContextKeys.js';
+import { ICommentThreadChangedEvent } from '@/vs/workbench/contrib/comments/common/commentModel.js';
 import {
     COMMENTS_SECTION,
     COMMENTS_THREAD_EXPERIMENTAL_STYLE_SETTING,
     CommentThreadStyle,
     ICommentsConfiguration
-} from '../common/commentsConfiguration.js';
-import { CommentMenus } from './commentMenus.js';
-import { CommentsModel, ICommentsModel } from './commentsModel.js';
+} from '@/vs/workbench/contrib/comments/common/commentsConfiguration.js';
+import { CommentMenus } from '@/vs/workbench/contrib/comments/browser/commentMenus.js';
+import { CommentsModel, ICommentsModel } from '@/vs/workbench/contrib/comments/browser/commentsModel.js';
 
 export const ICommentService = createDecorator<ICommentService>('commentService');
 

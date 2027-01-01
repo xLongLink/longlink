@@ -20,12 +20,12 @@ import {
     IWorkbenchContribution,
     registerWorkbenchContribution2,
     WorkbenchPhase
-} from '../../../common/contributions.js';
+} from '@/vs/workbench/common/contributions.js';
 import {
     IDecorationData,
     IDecorationsProvider,
     IDecorationsService
-} from '../../../services/decorations/common/decorations.js';
+} from '@/vs/workbench/services/decorations/common/decorations.js';
 
 class MarkersDecorationsProvider implements IDecorationsProvider {
     readonly label: string = localize('label', 'Problems');

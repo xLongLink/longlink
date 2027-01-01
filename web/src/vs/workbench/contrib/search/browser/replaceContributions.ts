@@ -4,9 +4,9 @@
  *--------------------------------------------------------------------------------------------*/
 import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
 
-import { registerWorkbenchContribution2, WorkbenchPhase } from '../../../common/contributions.js';
-import { IReplaceService } from './replace.js';
-import { ReplacePreviewContentProvider, ReplaceService } from './replaceService.js';
+import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
+import { IReplaceService } from '@/vs/workbench/contrib/search/browser/replace.js';
+import { ReplacePreviewContentProvider, ReplaceService } from '@/vs/workbench/contrib/search/browser/replaceService.js';
 
 export function registerContributions(): void {
     registerSingleton(IReplaceService, ReplaceService, InstantiationType.Delayed);

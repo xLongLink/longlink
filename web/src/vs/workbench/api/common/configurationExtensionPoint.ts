@@ -43,7 +43,7 @@ import {
     mcpSchemaId,
     tasksSchemaId,
     workspaceSettingsSchemaId
-} from '../../services/configuration/common/configuration.js';
+} from '@/vs/workbench/services/configuration/common/configuration.js';
 import {
     Extensions as ExtensionFeaturesExtensions,
     IExtensionFeaturesRegistry,
@@ -51,9 +51,9 @@ import {
     IRenderedData,
     IRowData,
     ITableData
-} from '../../services/extensionManagement/common/extensionFeatures.js';
-import { isProposedApiEnabled } from '../../services/extensions/common/extensions.js';
-import { ExtensionsRegistry, IExtensionPointUser } from '../../services/extensions/common/extensionsRegistry.js';
+} from '@/vs/workbench/services/extensionManagement/common/extensionFeatures.js';
+import { isProposedApiEnabled } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { ExtensionsRegistry, IExtensionPointUser } from '@/vs/workbench/services/extensions/common/extensionsRegistry.js';
 
 const jsonRegistry = Registry.as<IJSONContributionRegistry>(JSONExtensions.JSONContribution);
 const configurationRegistry = Registry.as<IConfigurationRegistry>(Extensions.Configuration);

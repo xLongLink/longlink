@@ -8,9 +8,9 @@ import { WindowIntervalTimer } from '@vswork/core/browser/dom.js';
 import { mainWindow } from '@vswork/core/browser/window.js';
 import { memoize } from '@vswork/core/common/decorators.js';
 
-import { IProductService } from '../../product/common/productService.js';
-import { AbstractSignService, IVsdaValidator } from '../common/abstractSignService.js';
-import { ISignService } from '../common/sign.js';
+import { IProductService } from '@/vs/platform/product/common/productService.js';
+import { AbstractSignService, IVsdaValidator } from '@/vs/platform/sign/common/abstractSignService.js';
+import { ISignService } from '@/vs/platform/sign/common/sign.js';
 
 type InitInput = RequestInfo | URL | Response | BufferSource | WebAssembly.Module;
 

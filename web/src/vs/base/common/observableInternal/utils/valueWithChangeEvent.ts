@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IObservable } from '../base.js';
-import { Event, IValueWithChangeEvent } from '../commonFacade/deps.js';
-import { DebugOwner } from '../debugName.js';
-import { observableFromEvent } from '../observables/observableFromEvent.js';
+import { IObservable } from '@/vs/base/common/observableInternal/base.js';
+import { Event, IValueWithChangeEvent } from '@/vs/base/common/observableInternal/commonFacade/deps.js';
+import { DebugOwner } from '@/vs/base/common/observableInternal/debugName.js';
+import { observableFromEvent } from '@/vs/base/common/observableInternal/observables/observableFromEvent.js';
 
 export class ValueWithChangeEventFromObservable<T> implements IValueWithChangeEvent<T> {
     constructor(public readonly observable: IObservable<T>) {}

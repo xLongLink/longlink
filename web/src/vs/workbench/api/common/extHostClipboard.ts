@@ -5,7 +5,7 @@
 
 import type * as vscode from 'vscode';
 
-import { IMainContext, MainContext } from './extHost.protocol.js';
+import { IMainContext, MainContext } from '@/vs/workbench/api/common/extHost.protocol.js';
 
 export class ExtHostClipboard {
     readonly value: vscode.Clipboard;

@@ -21,13 +21,13 @@ import { ServicesAccessor } from '@vswork/platform/instantiation/common/instanti
 import { AnythingQuickAccessProviderRunOptions } from '@vswork/platform/quickinput/common/quickAccess.js';
 import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
 
-import { EditorResourceAccessor, SideBySideEditor } from '../../../common/editor.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
+import { EditorResourceAccessor, SideBySideEditor } from '@/vs/workbench/common/editor.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import {
     ISearchComplete,
     ISearchConfiguration,
     ISearchConfigurationProperties
-} from '../../../services/search/common/search.js';
+} from '@/vs/workbench/services/search/common/search.js';
 
 /**
  * Supplies scoped file candidates while the Anything Quick Access provider retains query handling, scoring, sorting, and rendering.

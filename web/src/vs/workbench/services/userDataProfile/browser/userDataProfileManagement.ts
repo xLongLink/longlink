@@ -31,16 +31,16 @@ import {
     toWorkspaceIdentifier
 } from '@vswork/platform/workspace/common/workspace.js';
 
-import { CONFIG_NEW_WINDOW_PROFILE } from '../../../common/configuration.js';
-import { IWorkbenchEnvironmentService } from '../../environment/common/environmentService.js';
-import { IExtensionService } from '../../extensions/common/extensions.js';
-import { IHostService } from '../../host/browser/host.js';
+import { CONFIG_NEW_WINDOW_PROFILE } from '@/vs/workbench/common/configuration.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
 import {
     DidChangeUserDataProfileEvent,
     IProfileTemplateInfo,
     IUserDataProfileManagementService,
     IUserDataProfileService
-} from '../common/userDataProfile.js';
+} from '@/vs/workbench/services/userDataProfile/common/userDataProfile.js';
 
 export class UserDataProfileManagementService extends Disposable implements IUserDataProfileManagementService {
     readonly _serviceBrand: undefined;

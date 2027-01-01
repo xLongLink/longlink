@@ -23,30 +23,30 @@ import { UnthemedProductIconTheme } from '@vswork/platform/theme/browser/iconsSt
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 
-import { DEFAULT_LABELS_CONTAINER, ResourceLabels } from '../../../../../../src/vs/workbench/browser/labels.js';
-import '../../../../../../src/vs/workbench/contrib/scm/browser/media/scm.css';
-import { SCMStructuralDiffRenderer } from '../../../../../../src/vs/workbench/contrib/scm/browser/scmStructuralDiffRenderer.js';
-import { ISCMResource } from '../../../../../../src/vs/workbench/contrib/scm/common/scm.js';
+import { DEFAULT_LABELS_CONTAINER, ResourceLabels } from '@/vs/workbench/browser/labels.js';
+import '@/vs/workbench/contrib/scm/browser/media/scm.css';
+import { SCMStructuralDiffRenderer } from '@/vs/workbench/contrib/scm/browser/scmStructuralDiffRenderer.js';
+import { ISCMResource } from '@/vs/workbench/contrib/scm/common/scm.js';
 import {
     SCMStructuralDiffElement,
     SCMStructuralDiffNode
-} from '../../../../../../src/vs/workbench/contrib/scm/common/scmStructuralDiff.js';
-import { DecorationsService } from '../../../../../../src/vs/workbench/services/decorations/browser/decorationsService.js';
+} from '@/vs/workbench/contrib/scm/common/scmStructuralDiff.js';
+import { DecorationsService } from '@/vs/workbench/services/decorations/browser/decorationsService.js';
 import {
     IDecorationData,
     IDecorationsProvider,
     IDecorationsService
-} from '../../../../../../src/vs/workbench/services/decorations/common/decorations.js';
-import { INotebookDocumentService } from '../../../../../../src/vs/workbench/services/notebook/common/notebookDocumentService.js';
-import { ITextFileService } from '../../../../../../src/vs/workbench/services/textfile/common/textfiles.js';
+} from '@/vs/workbench/services/decorations/common/decorations.js';
+import { INotebookDocumentService } from '@/vs/workbench/services/notebook/common/notebookDocumentService.js';
+import { ITextFileService } from '@/vs/workbench/services/textfile/common/textfiles.js';
 import {
     ComponentFixtureContext,
     createEditorServices,
     defineComponentFixture,
     defineThemedFixtureGroup,
     registerWorkbenchServices
-} from '../fixtureUtils.js';
-import { setGitDecorationColors } from './scmFixtureUtils.js';
+} from '@web/editor/tests/workbench/browser/componentFixtures/fixtureUtils.js';
+import { setGitDecorationColors } from '@web/editor/tests/workbench/browser/componentFixtures/scm/scmFixtureUtils.js';
 
 interface SCMDecorationFixture {
     readonly resource: URI;

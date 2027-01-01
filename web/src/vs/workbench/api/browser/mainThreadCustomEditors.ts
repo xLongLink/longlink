@@ -31,52 +31,52 @@ import { IStorageService } from '@vswork/platform/storage/common/storage.js';
 import { IUndoRedoService, UndoRedoElementType } from '@vswork/platform/undoRedo/common/undoRedo.js';
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 
-import { IRevertOptions, ISaveOptions } from '../../common/editor.js';
+import { IRevertOptions, ISaveOptions } from '@/vs/workbench/common/editor.js';
 import {
     CustomEditorDiffInput,
     CustomEditorSideBySideDiffInput
-} from '../../contrib/customEditor/browser/customEditorDiffInput.js';
-import { CustomEditorInput } from '../../contrib/customEditor/browser/customEditorInput.js';
-import { CustomDocumentBackupData } from '../../contrib/customEditor/browser/customEditorInputFactory.js';
-import { CustomEditorOutline } from '../../contrib/customEditor/browser/customEditorOutline.js';
+} from '@/vs/workbench/contrib/customEditor/browser/customEditorDiffInput.js';
+import { CustomEditorInput } from '@/vs/workbench/contrib/customEditor/browser/customEditorInput.js';
+import { CustomDocumentBackupData } from '@/vs/workbench/contrib/customEditor/browser/customEditorInputFactory.js';
+import { CustomEditorOutline } from '@/vs/workbench/contrib/customEditor/browser/customEditorOutline.js';
 import {
     ICustomEditorModel,
     ICustomEditorOutlineSymbol,
     ICustomEditorService
-} from '../../contrib/customEditor/common/customEditor.js';
-import { CustomTextEditorModel } from '../../contrib/customEditor/common/customTextEditorModel.js';
+} from '@/vs/workbench/contrib/customEditor/common/customEditor.js';
+import { CustomTextEditorModel } from '@/vs/workbench/contrib/customEditor/common/customTextEditorModel.js';
 import {
     ExtensionKeyedWebviewOriginStore,
     WebviewExtensionDescription
-} from '../../contrib/webview/browser/webview.js';
-import { WebviewInput } from '../../contrib/webviewPanel/browser/webviewEditorInput.js';
-import { IWebviewWorkbenchService } from '../../contrib/webviewPanel/browser/webviewWorkbenchService.js';
-import { EditorGroupColumn, editorGroupToColumn } from '../../services/editor/common/editorGroupColumn.js';
-import { IEditorGroupsService } from '../../services/editor/common/editorGroupsService.js';
-import { IEditorService } from '../../services/editor/common/editorService.js';
-import { IWorkbenchEnvironmentService } from '../../services/environment/common/environmentService.js';
-import { IExtensionService } from '../../services/extensions/common/extensions.js';
-import { IExtHostContext } from '../../services/extensions/common/extHostCustomers.js';
-import { IOutlineService } from '../../services/outline/browser/outline.js';
-import { IPathService } from '../../services/path/common/pathService.js';
-import { IUntitledTextEditorService } from '../../services/untitled/common/untitledTextEditorService.js';
-import { ResourceWorkingCopy } from '../../services/workingCopy/common/resourceWorkingCopy.js';
+} from '@/vs/workbench/contrib/webview/browser/webview.js';
+import { WebviewInput } from '@/vs/workbench/contrib/webviewPanel/browser/webviewEditorInput.js';
+import { IWebviewWorkbenchService } from '@/vs/workbench/contrib/webviewPanel/browser/webviewWorkbenchService.js';
+import { EditorGroupColumn, editorGroupToColumn } from '@/vs/workbench/services/editor/common/editorGroupColumn.js';
+import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
+import { IOutlineService } from '@/vs/workbench/services/outline/browser/outline.js';
+import { IPathService } from '@/vs/workbench/services/path/common/pathService.js';
+import { IUntitledTextEditorService } from '@/vs/workbench/services/untitled/common/untitledTextEditorService.js';
+import { ResourceWorkingCopy } from '@/vs/workbench/services/workingCopy/common/resourceWorkingCopy.js';
 import {
     IWorkingCopy,
     IWorkingCopyBackup,
     IWorkingCopySaveEvent,
     NO_TYPE_ID,
     WorkingCopyCapabilities
-} from '../../services/workingCopy/common/workingCopy.js';
+} from '@/vs/workbench/services/workingCopy/common/workingCopy.js';
 import {
     IWorkingCopyFileService,
     WorkingCopyFileEvent
-} from '../../services/workingCopy/common/workingCopyFileService.js';
-import { IWorkingCopyService } from '../../services/workingCopy/common/workingCopyService.js';
-import * as extHostProtocol from '../common/extHost.protocol.js';
-import { MainThreadCustomTextEditorNavigation } from './mainThreadCustomTextEditorNavigation.js';
-import { MainThreadWebviewPanels } from './mainThreadWebviewPanels.js';
-import { MainThreadWebviews, reviveWebviewExtension } from './mainThreadWebviews.js';
+} from '@/vs/workbench/services/workingCopy/common/workingCopyFileService.js';
+import { IWorkingCopyService } from '@/vs/workbench/services/workingCopy/common/workingCopyService.js';
+import * as extHostProtocol from '@/vs/workbench/api/common/extHost.protocol.js';
+import { MainThreadCustomTextEditorNavigation } from '@/vs/workbench/api/browser/mainThreadCustomTextEditorNavigation.js';
+import { MainThreadWebviewPanels } from '@/vs/workbench/api/browser/mainThreadWebviewPanels.js';
+import { MainThreadWebviews, reviveWebviewExtension } from '@/vs/workbench/api/browser/mainThreadWebviews.js';
 
 const enum CustomEditorModelType {
     Custom,

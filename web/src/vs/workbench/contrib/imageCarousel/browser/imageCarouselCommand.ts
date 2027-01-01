@@ -7,7 +7,7 @@ import { VSBuffer } from '@vswork/core/common/buffer.js';
 import { generateUuid } from '@vswork/core/common/uuid.js';
 import { localize } from '@vswork/core/nls.js';
 
-import { IImageCarouselCollection } from './imageCarouselTypes.js';
+import { IImageCarouselCollection } from '@/vs/workbench/contrib/imageCarousel/browser/imageCarouselTypes.js';
 
 /**
  * Opens the Images Preview. Takes {@link IOpenImageCarouselCollectionArgs} or

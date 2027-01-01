@@ -11,7 +11,7 @@ import { IConfigurationService } from '@vswork/platform/configuration/common/con
 import type { ITerminalCommand } from '@vswork/platform/terminal/common/capabilities/capabilities.js';
 import { TerminalSettingId } from '@vswork/platform/terminal/common/terminal.js';
 
-import { terminalDecorationError, terminalDecorationIncomplete, terminalDecorationSuccess } from '../terminalIcons.js';
+import { terminalDecorationError, terminalDecorationIncomplete, terminalDecorationSuccess } from '@/vs/workbench/contrib/terminal/browser/terminalIcons.js';
 
 const enum DecorationStyles {
     DefaultDimension = 16,

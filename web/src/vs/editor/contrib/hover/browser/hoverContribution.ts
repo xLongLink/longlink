@@ -13,10 +13,10 @@ import {
     EditorContributionInstantiation,
     registerEditorAction,
     registerEditorContribution
-} from '../../../browser/editorExtensions.js';
-import { ContentHoverController } from './contentHoverController.js';
-import { GlyphHoverController } from './glyphHoverController.js';
-import { HIDE_LONG_LINE_WARNING_HOVER_ACTION_ID } from './hoverActionIds.js';
+} from '@/vs/editor/browser/editorExtensions.js';
+import { ContentHoverController } from '@/vs/editor/contrib/hover/browser/contentHoverController.js';
+import { GlyphHoverController } from '@/vs/editor/contrib/hover/browser/glyphHoverController.js';
+import { HIDE_LONG_LINE_WARNING_HOVER_ACTION_ID } from '@/vs/editor/contrib/hover/browser/hoverActionIds.js';
 import {
     DecreaseHoverVerbosityLevel,
     GoToBottomHoverAction,
@@ -31,14 +31,14 @@ import {
     ScrollUpHoverAction,
     ShowDefinitionPreviewHoverAction,
     ShowOrFocusHoverAction
-} from './hoverActions.js';
-import { HoverParticipantRegistry } from './hoverTypes.js';
-import { MarkdownHoverParticipant } from './markdownHoverParticipant.js';
-import { MarkerHoverParticipant } from './markerHoverParticipant.js';
-import './hover.css';
+} from '@/vs/editor/contrib/hover/browser/hoverActions.js';
+import { HoverParticipantRegistry } from '@/vs/editor/contrib/hover/browser/hoverTypes.js';
+import { MarkdownHoverParticipant } from '@/vs/editor/contrib/hover/browser/markdownHoverParticipant.js';
+import { MarkerHoverParticipant } from '@/vs/editor/contrib/hover/browser/markerHoverParticipant.js';
+import '@/vs/editor/contrib/hover/browser/hover.css';
 import { AccessibleViewRegistry } from '@vswork/platform/accessibility/browser/accessibleViewRegistry.js';
 
-import { ExtHoverAccessibleView, HoverAccessibilityHelp, HoverAccessibleView } from './hoverAccessibleViews.js';
+import { ExtHoverAccessibleView, HoverAccessibilityHelp, HoverAccessibleView } from '@/vs/editor/contrib/hover/browser/hoverAccessibleViews.js';
 
 registerEditorContribution(
     ContentHoverController.ID,

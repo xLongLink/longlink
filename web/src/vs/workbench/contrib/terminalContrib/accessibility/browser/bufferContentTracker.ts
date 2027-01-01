@@ -8,7 +8,7 @@ import { IConfigurationService } from '@vswork/platform/configuration/common/con
 import { ITerminalLogService, TerminalSettingId } from '@vswork/platform/terminal/common/terminal.js';
 import type { IMarker, Terminal } from '@xterm/xterm';
 
-import { IXtermTerminal } from '../../../terminal/browser/terminal.js';
+import { IXtermTerminal } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
 
 export class BufferContentTracker extends Disposable {
     /**

@@ -19,26 +19,26 @@ import {
 } from '@vswork/core/common/observable.js';
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { ICodeEditor } from '../../../../browser/editorBrowser.js';
-import { observableCodeEditor } from '../../../../browser/observableCodeEditor.js';
-import { EditorOption } from '../../../../common/config/editorOptions.js';
-import { sanitizeFontFamily } from '../../../../common/config/fontInfo.js';
-import { LineRange } from '../../../../common/core/ranges/lineRange.js';
-import { InlineCompletionsHintsWidget } from '../hintsWidget/inlineCompletionsHintsWidget.js';
-import { GhostTextOrReplacement } from '../model/ghostText.js';
-import { InlineCompletionsModel } from '../model/inlineCompletionsModel.js';
-import { InlineCompletionItem } from '../model/inlineSuggestionItem.js';
-import { convertItemsToStableObservables } from '../utils.js';
-import { GhostTextView, GhostTextWidgetWarning, IGhostTextWidgetData } from './ghostText/ghostTextView.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { observableCodeEditor } from '@/vs/editor/browser/observableCodeEditor.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { sanitizeFontFamily } from '@/vs/editor/common/config/fontInfo.js';
+import { LineRange } from '@/vs/editor/common/core/ranges/lineRange.js';
+import { InlineCompletionsHintsWidget } from '@/vs/editor/contrib/inlineCompletions/browser/hintsWidget/inlineCompletionsHintsWidget.js';
+import { GhostTextOrReplacement } from '@/vs/editor/contrib/inlineCompletions/browser/model/ghostText.js';
+import { InlineCompletionsModel } from '@/vs/editor/contrib/inlineCompletions/browser/model/inlineCompletionsModel.js';
+import { InlineCompletionItem } from '@/vs/editor/contrib/inlineCompletions/browser/model/inlineSuggestionItem.js';
+import { convertItemsToStableObservables } from '@/vs/editor/contrib/inlineCompletions/browser/utils.js';
+import { GhostTextView, GhostTextWidgetWarning, IGhostTextWidgetData } from '@/vs/editor/contrib/inlineCompletions/browser/view/ghostText/ghostTextView.js';
 import {
     InlineEditsGutterIndicator,
     InlineEditsGutterIndicatorData,
     InlineSuggestionGutterMenuData,
     SimpleInlineSuggestModel
-} from './inlineEdits/components/gutterIndicatorView.js';
-import { InlineEditsOnboardingExperience } from './inlineEdits/inlineEditsNewUsers.js';
-import { InlineCompletionViewKind, InlineEditTabAction } from './inlineEdits/inlineEditsViewInterface.js';
-import { InlineEditsViewAndDiffProducer } from './inlineEdits/inlineEditsViewProducer.js';
+} from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/components/gutterIndicatorView.js';
+import { InlineEditsOnboardingExperience } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsNewUsers.js';
+import { InlineCompletionViewKind, InlineEditTabAction } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsViewInterface.js';
+import { InlineEditsViewAndDiffProducer } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsViewProducer.js';
 
 export class InlineSuggestionsView extends Disposable {
     public static hot = createHotClass(this);

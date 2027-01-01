@@ -64,31 +64,31 @@ import {
 } from '@vswork/core/common/lifecycle.js';
 import { localize } from '@vswork/core/nls.js';
 
-import { IConfigurationService } from '../../configuration/common/configuration.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import {
     Extensions as ConfigurationExtensions,
     IConfigurationRegistry
-} from '../../configuration/common/configurationRegistry.js';
+} from '@/vs/platform/configuration/common/configurationRegistry.js';
 import {
     ContextKeyExpr,
     IContextKey,
     IContextKeyService,
     IScopedContextKeyService,
     RawContextKey
-} from '../../contextkey/common/contextkey.js';
-import { InputFocusedContextKey } from '../../contextkey/common/contextkeys.js';
-import { IContextViewService } from '../../contextview/browser/contextView.js';
-import { IEditorOptions } from '../../editor/common/editor.js';
-import { createDecorator, IInstantiationService, ServicesAccessor } from '../../instantiation/common/instantiation.js';
-import { IKeybindingService } from '../../keybinding/common/keybinding.js';
-import { ResultKind } from '../../keybinding/common/keybindingResolver.js';
-import { Registry } from '../../registry/common/platform.js';
+} from '@/vs/platform/contextkey/common/contextkey.js';
+import { InputFocusedContextKey } from '@/vs/platform/contextkey/common/contextkeys.js';
+import { IContextViewService } from '@/vs/platform/contextview/browser/contextView.js';
+import { IEditorOptions } from '@/vs/platform/editor/common/editor.js';
+import { createDecorator, IInstantiationService, ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { ResultKind } from '@/vs/platform/keybinding/common/keybindingResolver.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
 import {
     defaultFindWidgetStyles,
     defaultListStyles,
     getListStyles,
     IStyleOverride
-} from '../../theme/browser/defaultStyles.js';
+} from '@/vs/platform/theme/browser/defaultStyles.js';
 
 export type ListWidget<T = unknown, TInput = unknown, TFilterData = unknown> =
     | List<T>

@@ -13,7 +13,7 @@ import {
 import { IMenu, IMenuActionOptions, IMenuService, MenuId } from '@vswork/platform/actions/common/actions.js';
 import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
 
-import { IViewDescriptorService, ViewContainer, ViewContainerLocationToString } from '../../../common/views.js';
+import { IViewDescriptorService, ViewContainer, ViewContainerLocationToString } from '@/vs/workbench/common/views.js';
 
 export interface IViewMenuActionsOptions {
     readonly primaryActionGroups?: string[];

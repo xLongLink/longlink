@@ -7,10 +7,10 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { ArrayEdit, ArrayReplacement } from '../../../../../src/vs/editor/common/core/edits/arrayEdit.js';
-import { StringEdit, StringReplacement } from '../../../../../src/vs/editor/common/core/edits/stringEdit.js';
-import { OffsetRange } from '../../../../../src/vs/editor/common/core/ranges/offsetRange.js';
-import { Random } from './random.js';
+import { ArrayEdit, ArrayReplacement } from '@/vs/editor/common/core/edits/arrayEdit.js';
+import { StringEdit, StringReplacement } from '@/vs/editor/common/core/edits/stringEdit.js';
+import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
+import { Random } from '@web/editor/tests/editor/common/core/random.js';
 
 suite('Edit', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

@@ -27,10 +27,10 @@ import Severity from '@vswork/core/common/severity.js';
 import { isString } from '@vswork/core/common/types.js';
 import { localize } from '@vswork/core/nls.js';
 
-import { IContextKey, IContextKeyService } from '../../contextkey/common/contextkey.js';
-import { IContextMenuService } from '../../contextview/browser/contextView.js';
-import { IInstantiationService } from '../../instantiation/common/instantiation.js';
-import { ILayoutService } from '../../layout/browser/layoutService.js';
+import { IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILayoutService } from '@/vs/platform/layout/browser/layoutService.js';
 import {
     IInputBox,
     IInputOptions,
@@ -49,7 +49,7 @@ import {
     QuickInputType,
     QuickPickFocus,
     QuickPickInput
-} from '../common/quickInput.js';
+} from '@/vs/platform/quickinput/common/quickInput.js';
 import {
     backButton,
     EndOfQuickInputBoxContextKey,
@@ -64,10 +64,10 @@ import {
     QuickWidget,
     Visibilities,
     Writeable
-} from './quickInput.js';
-import { QuickInputBox } from './quickInputBox.js';
-import { QuickInputList } from './quickInputList.js';
-import './quickInputActions.js';
+} from '@/vs/platform/quickinput/browser/quickInput.js';
+import { QuickInputBox } from '@/vs/platform/quickinput/browser/quickInputBox.js';
+import { QuickInputList } from '@/vs/platform/quickinput/browser/quickInputList.js';
+import '@/vs/platform/quickinput/browser/quickInputActions.js';
 import { getZoomFactor } from '@vswork/core/browser/browser.js';
 import { StandardMouseEvent } from '@vswork/core/browser/mouseEvent.js';
 import { getAnchorRect, IAnchor } from '@vswork/ui/base/contextview/contextview.js';
@@ -76,12 +76,12 @@ import { AnchorAlignment, AnchorPosition, IRect, layout2d } from '@vswork/core/c
 import { autorun, IObservable, observableValue } from '@vswork/core/common/observable.js';
 import { Platform, platform, setTimeout0 } from '@vswork/core/common/platform.js';
 
-import { IConfigurationService } from '../../configuration/common/configuration.js';
-import { IStorageService, StorageScope, StorageTarget } from '../../storage/common/storage.js';
-import { defaultCheckboxStyles } from '../../theme/browser/defaultStyles.js';
-import { getWindowControlsStyle, WindowControlsStyle } from '../../window/common/window.js';
-import { QuickInputTreeController } from './tree/quickInputTreeController.js';
-import { QuickTree } from './tree/quickTree.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+import { defaultCheckboxStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
+import { getWindowControlsStyle, WindowControlsStyle } from '@/vs/platform/window/common/window.js';
+import { QuickInputTreeController } from '@/vs/platform/quickinput/browser/tree/quickInputTreeController.js';
+import { QuickTree } from '@/vs/platform/quickinput/browser/tree/quickTree.js';
 
 const $ = dom.$;
 

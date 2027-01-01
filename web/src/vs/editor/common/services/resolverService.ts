@@ -10,8 +10,8 @@ import { URI } from '@vswork/core/common/uri.js';
 import { IResolvableEditorModel } from '@vswork/platform/editor/common/editor.js';
 import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { ILanguageSelection } from '../languages/language.js';
-import { ITextBufferFactory, ITextModel, ITextSnapshot } from '../model.js';
+import { ILanguageSelection } from '@/vs/editor/common/languages/language.js';
+import { ITextBufferFactory, ITextModel, ITextSnapshot } from '@/vs/editor/common/model.js';
 
 export const ITextModelService = createDecorator<ITextModelService>('textModelService');
 

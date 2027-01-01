@@ -68,7 +68,7 @@ import { createProfileSchemaEnums } from '@vswork/platform/terminal/common/termi
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 import { IWorkspaceContextService, IWorkspaceFolder } from '@vswork/platform/workspace/common/workspace.js';
 
-import { PICK_WORKSPACE_FOLDER_COMMAND_ID } from '../../../browser/actions/workspaceCommands.js';
+import { PICK_WORKSPACE_FOLDER_COMMAND_ID } from '@/vs/workbench/browser/actions/workspaceCommands.js';
 import {
     AppearanceCustomization,
     AppearanceCustomizationControl,
@@ -76,53 +76,53 @@ import {
     IAppearanceCustomizationSummary,
     IAppearanceMenuOptions,
     mixedAppearanceValue
-} from '../../../browser/appearanceCustomization/appearanceCustomization.js';
+} from '@/vs/workbench/browser/appearanceCustomization/appearanceCustomization.js';
 import {
     AppearanceCustomizationEnabledContext,
     AppearanceCustomizationSettings
-} from '../../../browser/appearanceCustomization/appearanceCustomizationModel.js';
-import { logAppearanceCustomizationClosed } from '../../../browser/appearanceCustomization/appearanceCustomizationTelemetry.js';
-import { AppearanceEditorInput } from '../../../browser/appearanceCustomization/appearanceEditor.js';
-import { CLOSE_EDITOR_COMMAND_ID } from '../../../browser/parts/editor/editorCommands.js';
+} from '@/vs/workbench/browser/appearanceCustomization/appearanceCustomizationModel.js';
+import { logAppearanceCustomizationClosed } from '@/vs/workbench/browser/appearanceCustomization/appearanceCustomizationTelemetry.js';
+import { AppearanceEditorInput } from '@/vs/workbench/browser/appearanceCustomization/appearanceEditor.js';
+import { CLOSE_EDITOR_COMMAND_ID } from '@/vs/workbench/browser/parts/editor/editorCommands.js';
 import {
     IEditorTabContextMenuActions,
     IEditorTabContextMenuAdapter,
     IEditorTabContextMenuContext,
     registerEditorTabContextMenuAdapter
-} from '../../../browser/parts/editor/editorTabContextMenu.js';
+} from '@/vs/workbench/browser/parts/editor/editorTabContextMenu.js';
 import {
     APPEARANCE_OTHER_COLORS,
     APPEARANCE_PRESET_COLORS
-} from '../../../common/appearanceCustomization/appearanceValue.js';
-import { LayoutModeContext, ResourceContextKey } from '../../../common/contextkeys.js';
-import { isEditorCommandsContext } from '../../../common/editor.js';
-import { IConfigurationResolverService } from '../../../services/configurationResolver/common/configurationResolver.js';
-import { ConfigurationResolverExpression } from '../../../services/configurationResolver/common/configurationResolverExpression.js';
-import { editorGroupToColumn } from '../../../services/editor/common/editorGroupColumn.js';
-import { IEditorGroupsService } from '../../../services/editor/common/editorGroupsService.js';
+} from '@/vs/workbench/common/appearanceCustomization/appearanceValue.js';
+import { LayoutModeContext, ResourceContextKey } from '@/vs/workbench/common/contextkeys.js';
+import { isEditorCommandsContext } from '@/vs/workbench/common/editor.js';
+import { IConfigurationResolverService } from '@/vs/workbench/services/configurationResolver/common/configurationResolver.js';
+import { ConfigurationResolverExpression } from '@/vs/workbench/services/configurationResolver/common/configurationResolverExpression.js';
+import { editorGroupToColumn } from '@/vs/workbench/services/editor/common/editorGroupColumn.js';
+import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
 import {
     ACTIVE_GROUP,
     AUX_WINDOW_GROUP,
     IEditorService,
     SIDE_GROUP
-} from '../../../services/editor/common/editorService.js';
-import { IWorkbenchEnvironmentService } from '../../../services/environment/common/environmentService.js';
-import { IPreferencesService } from '../../../services/preferences/common/preferences.js';
-import { IRemoteAgentService } from '../../../services/remote/common/remoteAgentService.js';
+} from '@/vs/workbench/services/editor/common/editorService.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { IPreferencesService } from '@/vs/workbench/services/preferences/common/preferences.js';
+import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
 import {
     accessibleViewCurrentProviderId,
     accessibleViewIsShown,
     accessibleViewOnLastLine
-} from '../../accessibility/browser/accessibilityConfiguration.js';
+} from '@/vs/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
 import {
     IRemoteTerminalAttachTarget,
     ITerminalProfileResolverService,
     ITerminalProfileService,
     TERMINAL_VIEW_ID,
     TerminalCommandId
-} from '../common/terminal.js';
-import { TerminalContextKeys } from '../common/terminalContextKey.js';
-import { terminalStrings } from '../common/terminalStrings.js';
+} from '@/vs/workbench/contrib/terminal/common/terminal.js';
+import { TerminalContextKeys } from '@/vs/workbench/contrib/terminal/common/terminalContextKey.js';
+import { terminalStrings } from '@/vs/workbench/contrib/terminal/common/terminalStrings.js';
 import {
     Direction,
     ICreateTerminalOptions,
@@ -135,13 +135,13 @@ import {
     ITerminalInstanceService,
     ITerminalService,
     IXtermTerminal
-} from './terminal.js';
-import { InstanceContext, withTerminalAppearanceActions } from './terminalContextMenu.js';
-import { TerminalEditorInput } from './terminalEditorInput.js';
-import { getColorClass, getIconId, getUriClasses } from './terminalIcon.js';
-import { killTerminalIcon, newTerminalIcon } from './terminalIcons.js';
-import { ITerminalQuickPickItem } from './terminalProfileQuickpick.js';
-import { TerminalTabList } from './terminalTabsList.js';
+} from '@/vs/workbench/contrib/terminal/browser/terminal.js';
+import { InstanceContext, withTerminalAppearanceActions } from '@/vs/workbench/contrib/terminal/browser/terminalContextMenu.js';
+import { TerminalEditorInput } from '@/vs/workbench/contrib/terminal/browser/terminalEditorInput.js';
+import { getColorClass, getIconId, getUriClasses } from '@/vs/workbench/contrib/terminal/browser/terminalIcon.js';
+import { killTerminalIcon, newTerminalIcon } from '@/vs/workbench/contrib/terminal/browser/terminalIcons.js';
+import { ITerminalQuickPickItem } from '@/vs/workbench/contrib/terminal/browser/terminalProfileQuickpick.js';
+import { TerminalTabList } from '@/vs/workbench/contrib/terminal/browser/terminalTabsList.js';
 
 const appearanceCustomizationMenuModality: { entryPoint: 'pointerContext' | 'keyboardContext' } = {
     entryPoint: 'pointerContext'

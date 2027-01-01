@@ -10,7 +10,7 @@ import { KeyCode } from '@vswork/core/common/keyCodes.js';
 import { Disposable, toDisposable } from '@vswork/core/common/lifecycle.js';
 import { clamp } from '@vswork/core/common/numbers.js';
 import { localize } from '@vswork/core/nls.js';
-import './media/screenshotTool.css';
+import '@/vs/workbench/contrib/screenshotTool/browser/media/screenshotTool.css';
 
 export interface IScreenshotRect {
     readonly x: number;

@@ -7,15 +7,15 @@
 import { Color, RGBA } from '@vswork/core/common/color.js';
 import * as nls from '@vswork/core/nls.js';
 
-import { oneOf, registerColor } from '../colorUtils.js';
+import { oneOf, registerColor } from '@/vs/platform/theme/common/colorUtils.js';
 // Import the colors we need
-import { editorWidgetBackground, editorWidgetForeground } from './editorColors.js';
+import { editorWidgetBackground, editorWidgetForeground } from '@/vs/platform/theme/common/colors/editorColors.js';
 import {
     listActiveSelectionBackground,
     listActiveSelectionForeground,
     listActiveSelectionIconForeground,
     listFocusHighlightForeground
-} from './listColors.js';
+} from '@/vs/platform/theme/common/colors/listColors.js';
 
 export const quickInputBackground = registerColor(
     'quickInput.background',

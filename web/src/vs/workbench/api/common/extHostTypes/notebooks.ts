@@ -8,7 +8,7 @@ import { isTextStreamMime, Mimes, normalizeMimeType } from '@vswork/core/common/
 import { generateUuid } from '@vswork/core/common/uuid.js';
 import type * as vscode from 'vscode';
 
-import { es5ClassCompat } from './es5ClassCompat.js';
+import { es5ClassCompat } from '@/vs/workbench/api/common/extHostTypes/es5ClassCompat.js';
 
 export enum NotebookCellKind {
     Markup = 1,

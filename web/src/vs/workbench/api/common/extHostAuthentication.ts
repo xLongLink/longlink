@@ -42,16 +42,16 @@ import {
     IAuthenticationGetSessionsOptions,
     IAuthenticationProviderSessionOptions,
     INTERNAL_AUTH_PROVIDER_PREFIX
-} from '../../services/authentication/common/authentication.js';
-import { Proxied } from '../../services/extensions/common/proxyIdentifier.js';
-import { ExtHostAuthenticationShape, MainContext, MainThreadAuthenticationShape } from './extHost.protocol.js';
-import { IExtHostInitDataService } from './extHostInitDataService.js';
-import { IExtHostProgress } from './extHostProgress.js';
-import { IExtHostRpcService } from './extHostRpcService.js';
-import { Disposable, ProgressLocation } from './extHostTypes.js';
-import { IExtHostUrlsService } from './extHostUrls.js';
-import { IExtHostWindow } from './extHostWindow.js';
-import { XaaifyAuthProvider } from './extHostXaaAuthProvider.js';
+} from '@/vs/workbench/services/authentication/common/authentication.js';
+import { Proxied } from '@/vs/workbench/services/extensions/common/proxyIdentifier.js';
+import { ExtHostAuthenticationShape, MainContext, MainThreadAuthenticationShape } from '@/vs/workbench/api/common/extHost.protocol.js';
+import { IExtHostInitDataService } from '@/vs/workbench/api/common/extHostInitDataService.js';
+import { IExtHostProgress } from '@/vs/workbench/api/common/extHostProgress.js';
+import { IExtHostRpcService } from '@/vs/workbench/api/common/extHostRpcService.js';
+import { Disposable, ProgressLocation } from '@/vs/workbench/api/common/extHostTypes.js';
+import { IExtHostUrlsService } from '@/vs/workbench/api/common/extHostUrls.js';
+import { IExtHostWindow } from '@/vs/workbench/api/common/extHostWindow.js';
+import { XaaifyAuthProvider } from '@/vs/workbench/api/common/extHostXaaAuthProvider.js';
 
 export type IExtHostAuthentication = ExtHostAuthentication;
 export const IExtHostAuthentication = createDecorator<IExtHostAuthentication>('IExtHostAuthentication');

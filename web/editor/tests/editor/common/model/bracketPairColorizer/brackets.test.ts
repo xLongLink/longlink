@@ -8,13 +8,13 @@ import assert from 'assert';
 import { DisposableStore } from '@vswork/core/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { LanguageAgnosticBracketTokens } from '../../../../../../src/vs/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/brackets.js';
+import { LanguageAgnosticBracketTokens } from '@/vs/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/brackets.js';
 import {
     DenseKeyProvider,
     SmallImmutableSet
-} from '../../../../../../src/vs/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/smallImmutableSet.js';
-import { Token, TokenKind } from '../../../../../../src/vs/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/tokenizer.js';
-import { TestLanguageConfigurationService } from '../../modes/testLanguageConfigurationService.js';
+} from '@/vs/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/smallImmutableSet.js';
+import { Token, TokenKind } from '@/vs/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/tokenizer.js';
+import { TestLanguageConfigurationService } from '@web/editor/tests/editor/common/modes/testLanguageConfigurationService.js';
 
 suite('Bracket Pair Colorizer - Brackets', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

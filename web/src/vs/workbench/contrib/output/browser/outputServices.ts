@@ -25,9 +25,9 @@ import { Registry } from '@vswork/platform/registry/common/platform.js';
 import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
 import { telemetryLogId } from '@vswork/platform/telemetry/common/telemetryUtils.js';
 
-import { IWorkbenchEnvironmentService } from '../../../services/environment/common/environmentService.js';
-import { ILifecycleService } from '../../../services/lifecycle/common/lifecycle.js';
-import { IDefaultLogLevelsService } from '../../../services/log/common/defaultLogLevels.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { ILifecycleService } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
+import { IDefaultLogLevelsService } from '@/vs/workbench/services/log/common/defaultLogLevels.js';
 import {
     ACTIVE_OUTPUT_CHANNEL_CONTEXT,
     CONTEXT_ACTIVE_FILE_OUTPUT,
@@ -55,16 +55,16 @@ import {
     SHOW_INFO_FILTER_CONTEXT,
     SHOW_TRACE_FILTER_CONTEXT,
     SHOW_WARNING_FILTER_CONTEXT
-} from '../../../services/output/common/output.js';
-import { IViewsService } from '../../../services/views/common/viewsService.js';
+} from '@/vs/workbench/services/output/common/output.js';
+import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
 import {
     DelegatedOutputChannelModel,
     FileOutputChannelModel,
     IOutputChannelModel,
     MultiFileOutputChannelModel
-} from '../common/outputChannelModel.js';
-import { OutputLinkProvider } from './outputLinkProvider.js';
-import { OutputViewPane } from './outputView.js';
+} from '@/vs/workbench/contrib/output/common/outputChannelModel.js';
+import { OutputLinkProvider } from '@/vs/workbench/contrib/output/browser/outputLinkProvider.js';
+import { OutputViewPane } from '@/vs/workbench/contrib/output/browser/outputView.js';
 
 const OUTPUT_ACTIVE_CHANNEL_KEY = 'output.activechannel';
 

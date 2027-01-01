@@ -35,21 +35,21 @@ import {
     type IStatusbarEntry,
     IStatusbarService,
     StatusbarAlignment
-} from '../../../../services/statusbar/browser/statusbar.js';
+} from '@/vs/workbench/services/statusbar/browser/statusbar.js';
 import {
     IInternalXtermTerminal,
     ITerminalContribution,
     ITerminalInstance,
     IXtermTerminal
-} from '../../../terminal/browser/terminal.js';
-import { registerTerminalAction } from '../../../terminal/browser/terminalActions.js';
+} from '@/vs/workbench/contrib/terminal/browser/terminal.js';
+import { registerTerminalAction } from '@/vs/workbench/contrib/terminal/browser/terminalActions.js';
 import {
     type ITerminalContributionContext,
     registerTerminalContribution
-} from '../../../terminal/browser/terminalExtensions.js';
-import { TerminalContextKeys } from '../../../terminal/common/terminalContextKey.js';
-import { TerminalDeveloperCommandId } from '../common/terminal.developer.js';
-import './media/developer.css';
+} from '@/vs/workbench/contrib/terminal/browser/terminalExtensions.js';
+import { TerminalContextKeys } from '@/vs/workbench/contrib/terminal/common/terminalContextKey.js';
+import { TerminalDeveloperCommandId } from '@/vs/workbench/contrib/terminalContrib/developer/common/terminal.developer.js';
+import '@/vs/workbench/contrib/terminalContrib/developer/browser/media/developer.css';
 
 registerTerminalAction({
     id: TerminalDeveloperCommandId.ShowTextureAtlas,

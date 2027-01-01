@@ -11,13 +11,13 @@ import { clamp } from '@vswork/core/common/numbers.js';
 import { ThemeIcon } from '@vswork/core/common/themables.js';
 import { hasKey } from '@vswork/core/common/types.js';
 
-import { NotebookCellInternalMetadata } from '../../../common/notebookCommon.js';
-import { INotebookExecutionStateService } from '../../../common/notebookExecutionStateService.js';
-import { ICellViewModel, INotebookEditorDelegate } from '../../notebookBrowser.js';
-import { executingStateIcon } from '../../notebookIcons.js';
-import { CellViewModelStateChangeEvent } from '../../notebookViewEvents.js';
-import { CodeCellViewModel } from '../../viewModel/codeCellViewModel.js';
-import { CellContentPart } from '../cellPart.js';
+import { NotebookCellInternalMetadata } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { INotebookExecutionStateService } from '@/vs/workbench/contrib/notebook/common/notebookExecutionStateService.js';
+import { ICellViewModel, INotebookEditorDelegate } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { executingStateIcon } from '@/vs/workbench/contrib/notebook/browser/notebookIcons.js';
+import { CellViewModelStateChangeEvent } from '@/vs/workbench/contrib/notebook/browser/notebookViewEvents.js';
+import { CodeCellViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/codeCellViewModel.js';
+import { CellContentPart } from '@/vs/workbench/contrib/notebook/browser/view/cellPart.js';
 
 const UPDATE_EXECUTION_ORDER_GRACE_PERIOD = 200;
 

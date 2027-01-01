@@ -5,9 +5,9 @@
 
 import { CancellationToken } from '@vswork/core/common/cancellation.js';
 
-import { ApiPaginationOptions, ApiRequestOptions } from '../client/request.js';
-import { JsonObject, PageOptions, RepositoryRef } from '../client/types.js';
-import { Account, ChangedFile, Connection, CursorOptions, RepositoryIdentity } from './core.js';
+import { ApiPaginationOptions, ApiRequestOptions } from '@/vs/platform/github/common/client/request.js';
+import { JsonObject, PageOptions, RepositoryRef } from '@/vs/platform/github/common/client/types.js';
+import { Account, ChangedFile, Connection, CursorOptions, RepositoryIdentity } from '@/vs/platform/github/common/core/core.js';
 
 /** A repository's metadata, settings, and permissions. */
 export interface Repository extends RepositoryIdentity {

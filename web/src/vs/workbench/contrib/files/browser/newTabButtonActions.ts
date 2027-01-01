@@ -8,12 +8,12 @@ import { localize2 } from '@vswork/core/nls.js';
 import { IEditorOptions } from '@vswork/platform/editor/common/editor.js';
 import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { NewTabButtonEntryAction } from '../../../browser/parts/editor/newTabButton.js';
-import { DEFAULT_EDITOR_ASSOCIATION } from '../../../common/editor.js';
-import { IEditorGroup } from '../../../services/editor/common/editorGroupsService.js';
-import { IEditorResolverService } from '../../../services/editor/common/editorResolverService.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { IUntitledTextEditorService } from '../../../services/untitled/common/untitledTextEditorService.js';
+import { NewTabButtonEntryAction } from '@/vs/workbench/browser/parts/editor/newTabButton.js';
+import { DEFAULT_EDITOR_ASSOCIATION } from '@/vs/workbench/common/editor.js';
+import { IEditorGroup } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorResolverService } from '@/vs/workbench/services/editor/common/editorResolverService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IUntitledTextEditorService } from '@/vs/workbench/services/untitled/common/untitledTextEditorService.js';
 
 const MARKDOWN_EDITOR_ID = 'vscode.markdown.editor';
 

@@ -21,7 +21,7 @@ import { IMenu, IMenuService, MenuId } from '@vswork/platform/actions/common/act
 import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
 import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
 
-import { INotebookKernelSourceAction, INotebookTextModel } from '../../common/notebookCommon.js';
+import { INotebookKernelSourceAction, INotebookTextModel } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
 import {
     IKernelSourceActionProvider,
     INotebookKernel,
@@ -32,8 +32,8 @@ import {
     INotebookTextModelLike,
     ISelectedNotebooksChangeEvent,
     ISourceAction
-} from '../../common/notebookKernelService.js';
-import { INotebookService } from '../../common/notebookService.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookKernelService.js';
+import { INotebookService } from '@/vs/workbench/contrib/notebook/common/notebookService.js';
 
 class KernelInfo {
     private static _logicClock = 0;

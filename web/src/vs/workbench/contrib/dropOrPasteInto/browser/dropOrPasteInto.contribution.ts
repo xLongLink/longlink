@@ -5,9 +5,9 @@
 import { Extensions, IConfigurationRegistry } from '@vswork/platform/configuration/common/configurationRegistry.js';
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 
-import { registerWorkbenchContribution2, WorkbenchPhase } from '../../../common/contributions.js';
-import { DropOrPasteIntoCommands } from './commands.js';
-import { DropOrPasteSchemaContribution, editorConfiguration } from './configurationSchema.js';
+import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
+import { DropOrPasteIntoCommands } from '@/vs/workbench/contrib/dropOrPasteInto/browser/commands.js';
+import { DropOrPasteSchemaContribution, editorConfiguration } from '@/vs/workbench/contrib/dropOrPasteInto/browser/configurationSchema.js';
 
 registerWorkbenchContribution2(DropOrPasteIntoCommands.ID, DropOrPasteIntoCommands, WorkbenchPhase.Eventually);
 registerWorkbenchContribution2(

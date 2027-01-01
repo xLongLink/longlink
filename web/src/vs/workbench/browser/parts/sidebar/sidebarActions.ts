@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { asPromise } from '@vswork/core/common/async.js';
-import './media/sidebarpart.css';
+import '@/vs/workbench/browser/parts/sidebar/media/sidebarpart.css';
 import { KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
 import { localize2 } from '@vswork/core/nls.js';
 import { Categories } from '@vswork/platform/action/common/actionCommonCategories.js';
@@ -12,10 +12,10 @@ import { Action2, registerAction2 } from '@vswork/platform/actions/common/action
 import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
 import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
 
-import { SideBarVisibleContext } from '../../../common/contextkeys.js';
-import { ViewContainerLocation } from '../../../common/views.js';
-import { IWorkbenchLayoutService, Parts } from '../../../services/layout/browser/layoutService.js';
-import { IPaneCompositePartService } from '../../../services/panecomposite/browser/panecomposite.js';
+import { SideBarVisibleContext } from '@/vs/workbench/common/contextkeys.js';
+import { ViewContainerLocation } from '@/vs/workbench/common/views.js';
+import { IWorkbenchLayoutService, Parts } from '@/vs/workbench/services/layout/browser/layoutService.js';
+import { IPaneCompositePartService } from '@/vs/workbench/services/panecomposite/browser/panecomposite.js';
 
 registerAction2(
     class extends Action2 {

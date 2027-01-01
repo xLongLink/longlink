@@ -15,11 +15,11 @@ import { CommandsRegistry } from '@vswork/platform/commands/common/commands.js';
 import { ContextKeyExpr, IContextKey, IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
 import { IWorkspaceContextService, WorkbenchState } from '@vswork/platform/workspace/common/workspace.js';
 
-import { ResourceContextKey, WorkbenchStateContext } from '../../../common/contextkeys.js';
-import { IWorkbenchContribution } from '../../../common/contributions.js';
-import { IPreferencesService } from '../../../services/preferences/common/preferences.js';
-import { CONTEXT_HAS_WORKSPACE_SETTINGS, OPEN_USER_SETTINGS_UI_TITLE } from '../common/preferences.js';
-import { preferencesOpenSettingsIcon } from './preferencesIcons.js';
+import { ResourceContextKey, WorkbenchStateContext } from '@/vs/workbench/common/contextkeys.js';
+import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
+import { IPreferencesService } from '@/vs/workbench/services/preferences/common/preferences.js';
+import { CONTEXT_HAS_WORKSPACE_SETTINGS, OPEN_USER_SETTINGS_UI_TITLE } from '@/vs/workbench/contrib/preferences/common/preferences.js';
+import { preferencesOpenSettingsIcon } from '@/vs/workbench/contrib/preferences/browser/preferencesIcons.js';
 
 /**
  * Has two separate jobs, each with its own source:

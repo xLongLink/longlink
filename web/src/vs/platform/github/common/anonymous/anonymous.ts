@@ -5,10 +5,10 @@
 
 import { IDisposable } from '@vswork/core/common/lifecycle.js';
 
-import { IContentClient } from '../content/content.js';
-import { IOrganizationsClient } from '../core/organizations.js';
-import { ISearchClient } from '../core/search.js';
-import { IGistsClient } from '../gists/gists.js';
+import { IContentClient } from '@/vs/platform/github/common/content/content.js';
+import { IOrganizationsClient } from '@/vs/platform/github/common/core/organizations.js';
+import { ISearchClient } from '@/vs/platform/github/common/core/search.js';
+import { IGistsClient } from '@/vs/platform/github/common/gists/gists.js';
 
 /** A disposable client for public GitHub data. Cancelling acquisition does not dispose an acquired client. */
 export interface IGitHubAnonymousClient extends IDisposable {

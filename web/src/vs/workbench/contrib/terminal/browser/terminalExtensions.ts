@@ -6,9 +6,9 @@
 import { BrandedService, IConstructorSignature } from '@vswork/platform/instantiation/common/instantiation.js';
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 
-import { ITerminalProcessInfo, ITerminalProcessManager } from '../common/terminal.js';
-import { IDetachedTerminalInstance, ITerminalContribution, ITerminalInstance } from './terminal.js';
-import { TerminalWidgetManager } from './widgets/widgetManager.js';
+import { ITerminalProcessInfo, ITerminalProcessManager } from '@/vs/workbench/contrib/terminal/common/terminal.js';
+import { IDetachedTerminalInstance, ITerminalContribution, ITerminalInstance } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
+import { TerminalWidgetManager } from '@/vs/workbench/contrib/terminal/browser/widgets/widgetManager.js';
 
 export interface ITerminalContributionContext {
     instance: ITerminalInstance;

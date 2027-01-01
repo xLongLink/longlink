@@ -5,7 +5,7 @@ import { resolve } from 'node:path';
 
 import { $ } from 'bun';
 
-import { engines } from './manifest.ts';
+import { engines } from '@web/editor/artcraft/build/manifest.ts';
 
 await mkdir('.build', { recursive: true });
 await using target = await mkdtempDisposable('.build/artcraft-');

@@ -15,7 +15,7 @@ import {
     matchesDomainPattern,
     normalizeDomain,
     normalizeDomainPattern
-} from '../../../../../src/vs/platform/networkFilter/common/domainMatcher.js';
+} from '@/vs/platform/networkFilter/common/domainMatcher.js';
 
 suite('domainMatcher', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

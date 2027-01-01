@@ -8,14 +8,14 @@ import { Event } from '@vswork/core/common/event.js';
 import { localize } from '@vswork/core/nls.js';
 import { IDialogService } from '@vswork/platform/dialogs/common/dialogs.js';
 
-import { EditorInputCapabilities, GroupIdentifier } from '../../../common/editor.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
+import { EditorInputCapabilities, GroupIdentifier } from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
 import {
     GroupsOrder,
     IAuxiliaryEditorPart,
     IEditorGroup,
     IEditorPart
-} from '../../../services/editor/common/editorGroupsService.js';
+} from '@/vs/workbench/services/editor/common/editorGroupsService.js';
 
 /** Why an editor cannot move or copy to another group, as the editor says (see {@link EditorInput.canMove}). */
 export interface IEditorTransferVeto {

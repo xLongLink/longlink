@@ -17,7 +17,7 @@ import {
     getGitHubEnterpriseUri,
     gitHubEnterpriseUrisSetting,
     isValidGitHubEnterpriseUri
-} from '../../../../../../src/vs/workbench/services/accounts/common/githubEnterprise.js';
+} from '@/vs/workbench/services/accounts/common/githubEnterprise.js';
 
 suite('GitHub Enterprise enrollment configuration', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

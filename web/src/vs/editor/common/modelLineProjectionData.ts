@@ -5,11 +5,11 @@
 
 import { assertNever } from '@vswork/core/common/assert.js';
 
-import { WrappingIndent } from './config/editorOptions.js';
-import { FontInfo } from './config/fontInfo.js';
-import { Position } from './core/position.js';
-import { InjectedTextCursorStops, InjectedTextOptions, PositionAffinity } from './model.js';
-import { LineInjectedText } from './textModelEvents.js';
+import { WrappingIndent } from '@/vs/editor/common/config/editorOptions.js';
+import { FontInfo } from '@/vs/editor/common/config/fontInfo.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { InjectedTextCursorStops, InjectedTextOptions, PositionAffinity } from '@/vs/editor/common/model.js';
+import { LineInjectedText } from '@/vs/editor/common/textModelEvents.js';
 
 /**
  * *input*:

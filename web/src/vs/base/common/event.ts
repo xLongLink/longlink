@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancelablePromise } from './async.js';
-import { CancellationToken } from './cancellation.js';
-import { diffSets } from './collections.js';
-import { onUnexpectedError } from './errors.js';
-import { createSingleCallFunction } from './functional.js';
+import { CancelablePromise } from '@/vs/base/common/async.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { diffSets } from '@/vs/base/common/collections.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { createSingleCallFunction } from '@/vs/base/common/functional.js';
 import {
     combinedDisposable,
     Disposable,
@@ -15,12 +15,12 @@ import {
     DisposableStore,
     IDisposable,
     toDisposable
-} from './lifecycle.js';
-import { LinkedList } from './linkedList.js';
-import { IObservable, IObservableWithChange, IObserver } from './observable.js';
-import { env } from './process.js';
-import { StopWatch } from './stopwatch.js';
-import { MicrotaskDelay } from './symbols.js';
+} from '@/vs/base/common/lifecycle.js';
+import { LinkedList } from '@/vs/base/common/linkedList.js';
+import { IObservable, IObservableWithChange, IObserver } from '@/vs/base/common/observable.js';
+import { env } from '@/vs/base/common/process.js';
+import { StopWatch } from '@/vs/base/common/stopwatch.js';
+import { MicrotaskDelay } from '@/vs/base/common/symbols.js';
 
 // -----------------------------------------------------------------------------------------------------------------------
 // Uncomment the next line to print warnings whenever an emitter with listeners is disposed. That is a sign of code smell.

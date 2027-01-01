@@ -14,11 +14,11 @@ import { NullLogService } from '@vswork/platform/log/common/log.js';
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 import { restoreConfigurationRegistryAfterSuite } from '@vswork/platform/tests/configuration/common/configurationRegistryTestUtils.js';
 
-import { DefaultConfiguration } from '../../../../../../src/vs/workbench/services/configuration/browser/configuration.js';
-import { ConfigurationKey, IConfigurationCache } from '../../../../../../src/vs/workbench/services/configuration/common/configuration.js';
-import { BrowserWorkbenchEnvironmentService } from '../../../../../../src/vs/workbench/services/environment/browser/environmentService.js';
-import { TestEnvironmentService } from '../../../browser/workbenchTestServices.js';
-import { TestProductService } from '../../../common/workbenchTestServices.js';
+import { DefaultConfiguration } from '@/vs/workbench/services/configuration/browser/configuration.js';
+import { ConfigurationKey, IConfigurationCache } from '@/vs/workbench/services/configuration/common/configuration.js';
+import { BrowserWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/browser/environmentService.js';
+import { TestEnvironmentService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
+import { TestProductService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
 
 class ConfigurationCache implements IConfigurationCache {
     private readonly cache = new Map<string, string>();

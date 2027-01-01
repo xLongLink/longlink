@@ -8,8 +8,8 @@ import { IExtensionIdWithVersion } from '@vswork/platform/extensionManagement/co
 import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
 import { ILogService } from '@vswork/platform/log/common/log.js';
 
-import { ExtHostStorageShape, MainContext, MainThreadStorageShape } from './extHost.protocol.js';
-import { IExtHostRpcService } from './extHostRpcService.js';
+import { ExtHostStorageShape, MainContext, MainThreadStorageShape } from '@/vs/workbench/api/common/extHost.protocol.js';
+import { IExtHostRpcService } from '@/vs/workbench/api/common/extHostRpcService.js';
 
 export interface IStorageChangeEvent {
     shared: boolean;

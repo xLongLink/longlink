@@ -7,16 +7,16 @@ import { KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
 import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js';
 import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { EditorOption } from '../common/config/editorOptions.js';
-import { DeleteOperations } from '../common/cursor/cursorDeleteOperations.js';
-import { EnterOperation } from '../common/cursor/cursorTypeEditOperations.js';
-import { TypeOperations } from '../common/cursor/cursorTypeOperations.js';
-import { EditOperationType } from '../common/cursorCommon.js';
-import { EditorContextKeys } from '../common/editorContextKeys.js';
-import { IViewModel } from '../common/viewModel.js';
-import { CORE_WEIGHT, EditorOrNativeTextInputCommand } from './coreCommandBase.js';
-import { ICodeEditor } from './editorBrowser.js';
-import { EditorCommand, RedoCommand, registerEditorCommand, UndoCommand } from './editorExtensions.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { DeleteOperations } from '@/vs/editor/common/cursor/cursorDeleteOperations.js';
+import { EnterOperation } from '@/vs/editor/common/cursor/cursorTypeEditOperations.js';
+import { TypeOperations } from '@/vs/editor/common/cursor/cursorTypeOperations.js';
+import { EditOperationType } from '@/vs/editor/common/cursorCommon.js';
+import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
+import { IViewModel } from '@/vs/editor/common/viewModel.js';
+import { CORE_WEIGHT, EditorOrNativeTextInputCommand } from '@/vs/editor/browser/coreCommandBase.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { EditorCommand, RedoCommand, registerEditorCommand, UndoCommand } from '@/vs/editor/browser/editorExtensions.js';
 export abstract class CoreEditingCommand extends EditorCommand {
     public runEditorCommand(accessor: ServicesAccessor, editor: ICodeEditor, args: unknown): void {
         const viewModel = editor._getViewModel();

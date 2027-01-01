@@ -9,10 +9,10 @@ import { Disposable } from '@vswork/core/common/lifecycle.js';
 import { joinPath } from '@vswork/core/common/resources.js';
 import { localize } from '@vswork/core/nls.js';
 
-import { IEnvironmentService } from '../../environment/common/environment.js';
-import { ILogger, ILoggerService, LogLevel } from '../../log/common/log.js';
-import { IWorkspaceContextService } from '../../workspace/common/workspace.js';
-import { ITerminalLogService } from './terminal.js';
+import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
+import { ILogger, ILoggerService, LogLevel } from '@/vs/platform/log/common/log.js';
+import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
+import { ITerminalLogService } from '@/vs/platform/terminal/common/terminal.js';
 
 export class TerminalLogService extends Disposable implements ITerminalLogService {
     declare _serviceBrand: undefined;

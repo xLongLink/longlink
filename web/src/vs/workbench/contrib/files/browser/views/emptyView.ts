@@ -24,10 +24,10 @@ import {
     WorkbenchState
 } from '@vswork/platform/workspace/common/workspace.js';
 
-import { ResourcesDropHandler } from '../../../../browser/dnd.js';
-import { ViewPane } from '../../../../browser/parts/views/viewPane.js';
-import { IViewletViewOptions } from '../../../../browser/parts/views/viewsViewlet.js';
-import { IViewDescriptorService } from '../../../../common/views.js';
+import { ResourcesDropHandler } from '@/vs/workbench/browser/dnd.js';
+import { ViewPane } from '@/vs/workbench/browser/parts/views/viewPane.js';
+import { IViewletViewOptions } from '@/vs/workbench/browser/parts/views/viewsViewlet.js';
+import { IViewDescriptorService } from '@/vs/workbench/common/views.js';
 
 export class EmptyView extends ViewPane {
     static readonly ID: string = 'workbench.explorer.emptyView';

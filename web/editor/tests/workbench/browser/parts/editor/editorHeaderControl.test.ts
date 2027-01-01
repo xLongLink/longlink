@@ -23,11 +23,11 @@ import {
     IEditorGroupsView,
     IEditorGroupView,
     IEditorGroupViewOptions
-} from '../../../../../../src/vs/workbench/browser/parts/editor/editor.js';
-import { EditorHeaderControl } from '../../../../../../src/vs/workbench/browser/parts/editor/editorHeaderControl.js';
-import { IActiveEditorChangeEvent, IEditorCommandsContext } from '../../../../../../src/vs/workbench/common/editor.js';
-import { EditorInput } from '../../../../../../src/vs/workbench/common/editor/editorInput.js';
-import { workbenchInstantiationService } from '../../workbenchTestServices.js';
+} from '@/vs/workbench/browser/parts/editor/editor.js';
+import { EditorHeaderControl } from '@/vs/workbench/browser/parts/editor/editorHeaderControl.js';
+import { IActiveEditorChangeEvent, IEditorCommandsContext } from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 
 class TestHeaderEditorInput extends EditorInput {
     override get typeId(): string {

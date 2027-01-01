@@ -7,7 +7,7 @@ import { CharCode } from '@vswork/core/common/charCode.js';
 import { buildReplaceStringWithCasePreserved } from '@vswork/core/common/search.js';
 import * as strings from '@vswork/core/common/strings.js';
 
-import { IPatternInfo } from './search.js';
+import { IPatternInfo } from '@/vs/workbench/services/search/common/search.js';
 
 export class ReplacePattern {
     private _replacePattern: string;

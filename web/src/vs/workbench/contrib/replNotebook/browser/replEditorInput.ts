@@ -17,19 +17,19 @@ import { IFileService } from '@vswork/platform/files/common/files.js';
 import { ILabelService } from '@vswork/platform/label/common/label.js';
 import { registerIcon } from '@vswork/platform/theme/common/iconRegistry.js';
 
-import { EditorInputCapabilities } from '../../../common/editor.js';
-import { ICustomEditorLabelService } from '../../../services/editor/common/customEditorLabelService.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { IWorkbenchEnvironmentService } from '../../../services/environment/common/environmentService.js';
-import { IExtensionService } from '../../../services/extensions/common/extensions.js';
-import { IFilesConfigurationService } from '../../../services/filesConfiguration/common/filesConfigurationService.js';
-import { IPathService } from '../../../services/path/common/pathService.js';
-import { IInteractiveHistoryService } from '../../interactive/browser/interactiveHistoryService.js';
-import { NotebookTextModel } from '../../notebook/common/model/notebookTextModel.js';
-import { CellEditType, CellKind, NotebookSetting } from '../../notebook/common/notebookCommon.js';
-import { ICompositeNotebookEditorInput, NotebookEditorInput } from '../../notebook/common/notebookEditorInput.js';
-import { INotebookEditorModelResolverService } from '../../notebook/common/notebookEditorModelResolverService.js';
-import { INotebookService } from '../../notebook/common/notebookService.js';
+import { EditorInputCapabilities } from '@/vs/workbench/common/editor.js';
+import { ICustomEditorLabelService } from '@/vs/workbench/services/editor/common/customEditorLabelService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { IFilesConfigurationService } from '@/vs/workbench/services/filesConfiguration/common/filesConfigurationService.js';
+import { IPathService } from '@/vs/workbench/services/path/common/pathService.js';
+import { IInteractiveHistoryService } from '@/vs/workbench/contrib/interactive/browser/interactiveHistoryService.js';
+import { NotebookTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
+import { CellEditType, CellKind, NotebookSetting } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { ICompositeNotebookEditorInput, NotebookEditorInput } from '@/vs/workbench/contrib/notebook/common/notebookEditorInput.js';
+import { INotebookEditorModelResolverService } from '@/vs/workbench/contrib/notebook/common/notebookEditorModelResolverService.js';
+import { INotebookService } from '@/vs/workbench/contrib/notebook/common/notebookService.js';
 
 const replTabIcon = registerIcon(
     'repl-editor-label-icon',

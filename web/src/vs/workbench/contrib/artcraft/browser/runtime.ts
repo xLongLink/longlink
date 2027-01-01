@@ -5,7 +5,7 @@ import { mainWindow } from '@vswork/core/browser/window.js';
 import { asPromise } from '@vswork/core/common/async.js';
 import { FileAccess } from '@vswork/core/common/network.js';
 
-import { type AppId, apps } from './registry.js';
+import { type AppId, apps } from '@/vs/workbench/contrib/artcraft/browser/registry.js';
 
 type Api = {
     execute(command: string, params: { path?: string; force?: boolean }): Promise<unknown>;

@@ -20,16 +20,16 @@ import { isFirefox } from '@vswork/core/browser/browser.js';
 import { DataTransfers } from '@vswork/core/browser/dnd.js';
 import { addDisposableListener, EventHelper, EventLike, EventType } from '@vswork/core/browser/dom.js';
 import { EventType as TouchEventType, Gesture } from '@vswork/core/browser/touch.js';
-import { IContextViewProvider } from '../contextview/contextview.js';
-import { IHoverDelegate } from '../hover/hoverDelegate.js';
-import { getDefaultHoverDelegate } from '../hover/hoverDelegateFactory.js';
-import { ISelectBoxOptions, ISelectBoxStyles, ISelectOptionItem, SelectBox } from '../selectBox/selectBox.js';
-import { IToggleStyles } from '../toggle/toggle.js';
-import { IActionViewItem } from './actionbar.js';
-import './actionbar.css';
+import { IContextViewProvider } from '@/ui/base/contextview/contextview.js';
+import { IHoverDelegate } from '@/ui/base/hover/hoverDelegate.js';
+import { getDefaultHoverDelegate } from '@/ui/base/hover/hoverDelegateFactory.js';
+import { ISelectBoxOptions, ISelectBoxStyles, ISelectOptionItem, SelectBox } from '@/ui/base/selectBox/selectBox.js';
+import { IToggleStyles } from '@/ui/base/toggle/toggle.js';
+import { IActionViewItem } from '@/ui/base/actionbar/actionbar.js';
+import '@/ui/base/actionbar/actionbar.css';
 import * as nls from '@vswork/core/nls.js';
-import type { IManagedHover, IManagedHoverContent, IManagedHoverOptions } from '../hover/hover.js';
-import { getBaseLayerHoverDelegate } from '../hover/hoverDelegate2.js';
+import type { IManagedHover, IManagedHoverContent, IManagedHoverOptions } from '@/ui/base/hover/hover.js';
+import { getBaseLayerHoverDelegate } from '@/ui/base/hover/hoverDelegate2.js';
 
 export interface IBaseActionViewItemOptions {
     readonly draggable?: boolean;

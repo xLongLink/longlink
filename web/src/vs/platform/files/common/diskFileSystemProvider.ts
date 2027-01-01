@@ -11,8 +11,8 @@ import { Disposable, IDisposable, toDisposable } from '@vswork/core/common/lifec
 import { normalize } from '@vswork/core/common/path.js';
 import { URI } from '@vswork/core/common/uri.js';
 
-import { ILogService, LogLevel } from '../../log/common/log.js';
-import { IFileChange, IFileSystemProvider, IWatchOptions } from './files.js';
+import { ILogService, LogLevel } from '@/vs/platform/log/common/log.js';
+import { IFileChange, IFileSystemProvider, IWatchOptions } from '@/vs/platform/files/common/files.js';
 import {
     AbstractNonRecursiveWatcherClient,
     AbstractUniversalWatcherClient,
@@ -22,7 +22,7 @@ import {
     isRecursiveWatchRequest,
     IUniversalWatchRequest,
     reviveFileChanges
-} from './watcher.js';
+} from '@/vs/platform/files/common/watcher.js';
 
 export interface IDiskFileSystemProviderOptions {
     watcher?: {

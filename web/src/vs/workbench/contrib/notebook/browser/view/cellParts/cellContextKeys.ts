@@ -8,7 +8,7 @@ import { autorun } from '@vswork/core/common/observable.js';
 import { IContextKey, IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { NotebookCellExecutionState } from '../../../common/notebookCommon.js';
+import { NotebookCellExecutionState } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
 import {
     NOTEBOOK_CELL_EDITABLE,
     NOTEBOOK_CELL_EDITOR_FOCUSED,
@@ -24,16 +24,16 @@ import {
     NOTEBOOK_CELL_RESOURCE,
     NOTEBOOK_CELL_TYPE,
     NotebookCellExecutionStateContext
-} from '../../../common/notebookContextKeys.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookContextKeys.js';
 import {
     INotebookExecutionStateService,
     NotebookExecutionType
-} from '../../../common/notebookExecutionStateService.js';
-import { CellEditState, CellFocusMode, ICellViewModel, INotebookEditorDelegate } from '../../notebookBrowser.js';
-import { CellViewModelStateChangeEvent } from '../../notebookViewEvents.js';
-import { CodeCellViewModel } from '../../viewModel/codeCellViewModel.js';
-import { MarkupCellViewModel } from '../../viewModel/markupCellViewModel.js';
-import { CellContentPart } from '../cellPart.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookExecutionStateService.js';
+import { CellEditState, CellFocusMode, ICellViewModel, INotebookEditorDelegate } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { CellViewModelStateChangeEvent } from '@/vs/workbench/contrib/notebook/browser/notebookViewEvents.js';
+import { CodeCellViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/codeCellViewModel.js';
+import { MarkupCellViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/markupCellViewModel.js';
+import { CellContentPart } from '@/vs/workbench/contrib/notebook/browser/view/cellPart.js';
 
 export class CellContextKeyPart extends CellContentPart {
     private cellContextKeyManager: CellContextKeyManager;

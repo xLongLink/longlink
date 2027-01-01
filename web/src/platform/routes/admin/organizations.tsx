@@ -2,9 +2,8 @@ import { Avatar, Link, Stack } from '@xlonglink/core/ui';
 
 import { zPageOrganizationIdentity } from '@/lib/generated/platform-api-v1/zod.gen';
 import { StatusBadge } from '@/platform/components/status-badge';
-
-import { Listing, type ListingColumns } from './listing';
-import { MetadataStatus } from './metadata';
+import { Listing, type ListingColumns } from '@/platform/routes/admin/listing';
+import { MetadataStatus } from '@/platform/routes/admin/metadata';
 
 type OrganizationRow = ReturnType<typeof zPageOrganizationIdentity.parse>['items'][number];
 

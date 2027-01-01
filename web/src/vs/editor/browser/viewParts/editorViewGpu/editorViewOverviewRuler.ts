@@ -6,14 +6,14 @@
 import { onUnexpectedError } from '@vswork/core/common/errors.js';
 import type { Event } from '@vswork/core/common/event.js';
 
-import type { IOverviewRulerPainter, IOverviewRulerPainterFrame } from '../overviewRuler/decorationsOverviewRuler.js';
-import { EditorViewSurface, type IEditorViewSurfaceHost, packColor, packCssColor } from './editorViewSurfaces.js';
+import type { IOverviewRulerPainter, IOverviewRulerPainterFrame } from '@/vs/editor/browser/viewParts/overviewRuler/decorationsOverviewRuler.js';
+import { EditorViewSurface, type IEditorViewSurfaceHost, packColor, packCssColor } from '@/vs/editor/browser/viewParts/editorViewGpu/editorViewSurfaces.js';
 import type {
     EditorView,
     OverviewRulerConfig,
     OverviewRulerCursorInput,
     OverviewRulerDecorationGroup
-} from './editorViewTypes.js';
+} from '@/vs/editor/browser/viewParts/editorViewGpu/editorViewTypes.js';
 
 /**
  * Paints the overview ruler with the `@vscode/editor-view` renderer on an

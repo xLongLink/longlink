@@ -14,7 +14,7 @@ import {
     IFileOperationUndoRedoInfo,
     IWorkingCopyFileOperationParticipant,
     SourceTargetPair
-} from './workingCopyFileService.js';
+} from '@/vs/workbench/services/workingCopy/common/workingCopyFileService.js';
 
 export class WorkingCopyFileOperationParticipant extends Disposable {
     private readonly participants = new LinkedList<IWorkingCopyFileOperationParticipant>();

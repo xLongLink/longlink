@@ -15,10 +15,10 @@ import { IContextKey, IContextKeyService } from '@vswork/platform/contextkey/com
 import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
 import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
 
-import { TestingContextKeys } from './testingContextKeys.js';
-import { ITestProfileService } from './testProfileService.js';
-import { ITestResult, LiveTestResult, TestResultItemChange, TestResultItemChangeReason } from './testResult.js';
-import { ITestResultStorage, RETAIN_MAX_RESULTS } from './testResultStorage.js';
+import { TestingContextKeys } from '@/vs/workbench/contrib/testing/common/testingContextKeys.js';
+import { ITestProfileService } from '@/vs/workbench/contrib/testing/common/testProfileService.js';
+import { ITestResult, LiveTestResult, TestResultItemChange, TestResultItemChangeReason } from '@/vs/workbench/contrib/testing/common/testResult.js';
+import { ITestResultStorage, RETAIN_MAX_RESULTS } from '@/vs/workbench/contrib/testing/common/testResultStorage.js';
 import {
     ExtensionRunTestsRequest,
     ITestRunProfile,
@@ -26,7 +26,7 @@ import {
     TestResultItem,
     TestResultState,
     TestRunProfileBitset
-} from './testTypes.js';
+} from '@/vs/workbench/contrib/testing/common/testTypes.js';
 
 export type ResultChangeEvent =
     | { completed: LiveTestResult }

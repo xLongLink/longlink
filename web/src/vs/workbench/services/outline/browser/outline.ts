@@ -14,7 +14,7 @@ import { IEditorOptions } from '@vswork/platform/editor/common/editor.js';
 import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
 import { IWorkbenchDataTreeOptions } from '@vswork/platform/list/browser/listService.js';
 
-import { IEditorPane } from '../../../common/editor.js';
+import { IEditorPane } from '@/vs/workbench/common/editor.js';
 
 export const IOutlineService = createDecorator<IOutlineService>('IOutlineService');
 

@@ -72,33 +72,33 @@ import {
     IWorkspaceTrustRequestService
 } from '@vswork/platform/workspace/common/workspaceTrust.js';
 
-import { VirtualWorkspaceContext } from '../../../common/contextkeys.js';
-import { EditorResourceAccessor, SaveReason } from '../../../common/editor.js';
-import { IViewDescriptorService } from '../../../common/views.js';
-import { IConfigurationResolverService } from '../../../services/configurationResolver/common/configurationResolver.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { IWorkbenchEnvironmentService } from '../../../services/environment/common/environmentService.js';
-import { IExtensionService } from '../../../services/extensions/common/extensions.js';
-import { IHostService } from '../../../services/host/browser/host.js';
-import { ILifecycleService, ShutdownReason, StartupKind } from '../../../services/lifecycle/common/lifecycle.js';
-import { IOutputChannel, IOutputService } from '../../../services/output/common/output.js';
-import { IPaneCompositePartService } from '../../../services/panecomposite/browser/panecomposite.js';
-import { IPathService } from '../../../services/path/common/pathService.js';
-import { IPreferencesService } from '../../../services/preferences/common/preferences.js';
-import { IRemoteAgentService } from '../../../services/remote/common/remoteAgentService.js';
-import { workspaceTerminal } from '../../../services/terminal/common/embedderTerminalService.js';
-import { ITextFileService } from '../../../services/textfile/common/textfiles.js';
-import { IViewsService } from '../../../services/views/common/viewsService.js';
+import { VirtualWorkspaceContext } from '@/vs/workbench/common/contextkeys.js';
+import { EditorResourceAccessor, SaveReason } from '@/vs/workbench/common/editor.js';
+import { IViewDescriptorService } from '@/vs/workbench/common/views.js';
+import { IConfigurationResolverService } from '@/vs/workbench/services/configurationResolver/common/configurationResolver.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
+import { ILifecycleService, ShutdownReason, StartupKind } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
+import { IOutputChannel, IOutputService } from '@/vs/workbench/services/output/common/output.js';
+import { IPaneCompositePartService } from '@/vs/workbench/services/panecomposite/browser/panecomposite.js';
+import { IPathService } from '@/vs/workbench/services/path/common/pathService.js';
+import { IPreferencesService } from '@/vs/workbench/services/preferences/common/preferences.js';
+import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
+import { workspaceTerminal } from '@/vs/workbench/services/terminal/common/embedderTerminalService.js';
+import { ITextFileService } from '@/vs/workbench/services/textfile/common/textfiles.js';
+import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
 import {
     IWillRemoveFoldersEvent,
     IWorkspaceEditingService
-} from '../../../services/workspaces/common/workspaceEditing.js';
-import { Markers } from '../../markers/common/markers.js';
-import { ITerminalGroupService, ITerminalService } from '../../terminal/browser/terminal.js';
-import { ITerminalProfileResolverService } from '../../terminal/common/terminal.js';
-import { INamedProblemMatcher, ProblemMatcherRegistry } from '../common/problemMatcher.js';
-import * as TaskConfig from '../common/taskConfiguration.js';
-import { TaskDefinitionRegistry } from '../common/taskDefinitionRegistry.js';
+} from '@/vs/workbench/services/workspaces/common/workspaceEditing.js';
+import { Markers } from '@/vs/workbench/contrib/markers/common/markers.js';
+import { ITerminalGroupService, ITerminalService } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
+import { ITerminalProfileResolverService } from '@/vs/workbench/contrib/terminal/common/terminal.js';
+import { INamedProblemMatcher, ProblemMatcherRegistry } from '@/vs/workbench/contrib/tasks/common/problemMatcher.js';
+import * as TaskConfig from '@/vs/workbench/contrib/tasks/common/taskConfiguration.js';
+import { TaskDefinitionRegistry } from '@/vs/workbench/contrib/tasks/common/taskDefinitionRegistry.js';
 import {
     CommandString,
     ConfiguringTask,
@@ -128,7 +128,7 @@ import {
     TaskSourceKind,
     TasksSchemaProperties,
     USER_TASKS_GROUP_KEY
-} from '../common/tasks.js';
+} from '@/vs/workbench/contrib/tasks/common/tasks.js';
 import {
     CustomExecutionSupportedContext,
     ICustomizationProperties,
@@ -144,7 +144,7 @@ import {
     TaskCommandsRegistered,
     TaskExecutionSupportedContext,
     TasksAvailableContext
-} from '../common/taskService.js';
+} from '@/vs/workbench/contrib/tasks/common/taskService.js';
 import {
     assertTaskWorkspaceTrust,
     ITaskExecuteResult,
@@ -158,8 +158,8 @@ import {
     TaskExecuteKind,
     Triggers,
     VerifiedTask
-} from '../common/taskSystem.js';
-import { getTemplates as getTaskTemplates } from '../common/taskTemplates.js';
+} from '@/vs/workbench/contrib/tasks/common/taskSystem.js';
+import { getTemplates as getTaskTemplates } from '@/vs/workbench/contrib/tasks/common/taskTemplates.js';
 import {
     configureTaskIcon,
     isWorkspaceFolder,
@@ -167,8 +167,8 @@ import {
     QUICKOPEN_DETAIL_CONFIG,
     QUICKOPEN_SKIP_CONFIG,
     TaskQuickPick
-} from './taskQuickPick.js';
-import { TerminalTaskSystem } from './terminalTaskSystem.js';
+} from '@/vs/workbench/contrib/tasks/browser/taskQuickPick.js';
+import { TerminalTaskSystem } from '@/vs/workbench/contrib/tasks/browser/terminalTaskSystem.js';
 
 const QUICKOPEN_HISTORY_LIMIT_CONFIG = 'task.quickOpen.history';
 const PROBLEM_MATCHER_NEVER_CONFIG = 'task.problemMatchers.neverPrompt';

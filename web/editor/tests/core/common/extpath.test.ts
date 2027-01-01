@@ -5,10 +5,10 @@
 
 import assert from 'assert';
 
-import { CharCode } from '../../../../src/vs/base/common/charCode.js';
-import * as extpath from '../../../../src/vs/base/common/extpath.js';
-import { isWindows } from '../../../../src/vs/base/common/platform.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from './utils.js';
+import { CharCode } from '@/vs/base/common/charCode.js';
+import * as extpath from '@/vs/base/common/extpath.js';
+import { isWindows } from '@/vs/base/common/platform.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 suite('Paths', () => {
     test('toForwardSlashes', () => {

@@ -31,14 +31,14 @@ import {
     IUntypedEditorInput,
     IUntypedFileEditorInput,
     Verbosity
-} from '../../../../common/editor.js';
-import { BinaryEditorModel } from '../../../../common/editor/binaryEditorModel.js';
-import { EditorInput, IUntypedEditorOptions } from '../../../../common/editor/editorInput.js';
-import { AbstractTextResourceEditorInput } from '../../../../common/editor/textResourceEditorInput.js';
-import { ICustomEditorLabelService } from '../../../../services/editor/common/customEditorLabelService.js';
-import { IEditorService } from '../../../../services/editor/common/editorService.js';
-import { IFilesConfigurationService } from '../../../../services/filesConfiguration/common/filesConfigurationService.js';
-import { IPathService } from '../../../../services/path/common/pathService.js';
+} from '@/vs/workbench/common/editor.js';
+import { BinaryEditorModel } from '@/vs/workbench/common/editor/binaryEditorModel.js';
+import { EditorInput, IUntypedEditorOptions } from '@/vs/workbench/common/editor/editorInput.js';
+import { AbstractTextResourceEditorInput } from '@/vs/workbench/common/editor/textResourceEditorInput.js';
+import { ICustomEditorLabelService } from '@/vs/workbench/services/editor/common/customEditorLabelService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IFilesConfigurationService } from '@/vs/workbench/services/filesConfiguration/common/filesConfigurationService.js';
+import { IPathService } from '@/vs/workbench/services/path/common/pathService.js';
 import {
     EncodingMode,
     ITextFileEditorModel,
@@ -47,8 +47,8 @@ import {
     TextFileOperationError,
     TextFileOperationResult,
     TextFileResolveReason
-} from '../../../../services/textfile/common/textfiles.js';
-import { BINARY_FILE_EDITOR_ID, FILE_EDITOR_INPUT_ID, TEXT_FILE_EDITOR_ID } from '../../common/files.js';
+} from '@/vs/workbench/services/textfile/common/textfiles.js';
+import { BINARY_FILE_EDITOR_ID, FILE_EDITOR_INPUT_ID, TEXT_FILE_EDITOR_ID } from '@/vs/workbench/contrib/files/common/files.js';
 
 const enum ForceOpenAs {
     None,

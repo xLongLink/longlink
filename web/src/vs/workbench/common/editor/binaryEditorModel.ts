@@ -7,7 +7,7 @@ import { Mimes } from '@vswork/core/common/mime.js';
 import { URI } from '@vswork/core/common/uri.js';
 import { IFileService } from '@vswork/platform/files/common/files.js';
 
-import { EditorModel } from './editorModel.js';
+import { EditorModel } from '@/vs/workbench/common/editor/editorModel.js';
 
 /**
  * An editor model that just represents a resource that can be loaded.

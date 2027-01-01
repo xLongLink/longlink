@@ -7,7 +7,7 @@ import { renderAsPlaintext } from '@vswork/core/browser/markdownRenderer.js';
 import { IMarkdownString } from '@vswork/core/common/htmlContent.js';
 import { IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
 import { forAnsiStringParts, GraphemeIterator, removeAnsiEscapeCodes } from '@vswork/core/common/strings.js';
-import './media/testMessageColorizer.css';
+import '@/vs/workbench/contrib/testing/browser/media/testMessageColorizer.css';
 import { CodeEditorWidget } from '@vswork/editor/browser/widget/codeEditor/codeEditorWidget.js';
 import { Position } from '@vswork/editor/common/core/position.js';
 import { Range } from '@vswork/editor/common/core/range.js';

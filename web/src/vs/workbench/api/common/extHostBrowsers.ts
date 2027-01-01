@@ -17,9 +17,9 @@ import {
     IMainContext,
     MainContext,
     MainThreadBrowsersShape
-} from './extHost.protocol.js';
-import * as typeConverters from './extHostTypeConverters.js';
-import * as extHostTypes from './extHostTypes.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
+import * as typeConverters from '@/vs/workbench/api/common/extHostTypeConverters.js';
+import * as extHostTypes from '@/vs/workbench/api/common/extHostTypes.js';
 
 // #region Internal browser tab object
 

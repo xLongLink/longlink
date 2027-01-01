@@ -22,9 +22,9 @@ import { ApiProposalName } from '@vswork/platform/extensions/common/extensionsAp
 import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
 import { IV8Profile } from '@vswork/platform/profiling/common/profiling.js';
 
-import { ExtensionHostKind } from './extensionHostKind.js';
-import { ExtensionRunningLocation } from './extensionRunningLocation.js';
-import { IExtensionPoint } from './extensionsRegistry.js';
+import { ExtensionHostKind } from '@/vs/workbench/services/extensions/common/extensionHostKind.js';
+import { ExtensionRunningLocation } from '@/vs/workbench/services/extensions/common/extensionRunningLocation.js';
+import { IExtensionPoint } from '@/vs/workbench/services/extensions/common/extensionsRegistry.js';
 
 export const nullExtensionDescription = Object.freeze<IExtensionDescription>({
     identifier: new ExtensionIdentifier('nullExtensionDescription'),

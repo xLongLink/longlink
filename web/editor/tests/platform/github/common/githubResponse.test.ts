@@ -24,8 +24,8 @@ import {
     requiredNumber,
     requiredString,
     stringProperty
-} from '../../../../../src/vs/platform/github/common/githubResponse.js';
-import { GitHubRequestError } from '../../../../../src/vs/platform/github/common/githubTransport.js';
+} from '@/vs/platform/github/common/githubResponse.js';
+import { GitHubRequestError } from '@/vs/platform/github/common/githubTransport.js';
 
 suite('GitHub response helpers', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

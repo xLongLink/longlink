@@ -15,21 +15,21 @@ import {
     GitHubCredential,
     GitHubCredentialInvalidation,
     IGitHubCredentials
-} from '../../../../../src/vs/platform/github/common/githubCredentialService.js';
+} from '@/vs/platform/github/common/githubCredentialService.js';
 import {
     PullRequestCore,
     PullRequestFragment,
     PullRequestRef,
     PullRequestSubscriptionOptions
-} from '../../../../../src/vs/platform/github/common/githubPullRequestService.js';
-import { GitHubRequestError } from '../../../../../src/vs/platform/github/common/githubTransport.js';
-import { IPullRequestQuery, PullRequestFragmentResult } from '../../../../../src/vs/platform/github/common/pullRequestQueryService.js';
+} from '@/vs/platform/github/common/githubPullRequestService.js';
+import { GitHubRequestError } from '@/vs/platform/github/common/githubTransport.js';
+import { IPullRequestQuery, PullRequestFragmentResult } from '@/vs/platform/github/common/pullRequestQueryService.js';
 import {
     PullRequestPollingPolicy,
     PullRequestResourceService
-} from '../../../../../src/vs/platform/github/common/pullRequestResourceService.js';
-import { NullLogService } from '../../../../../src/vs/platform/log/common/log.js';
-import { FakeScheduler } from './fakeScheduler.js';
+} from '@/vs/platform/github/common/pullRequestResourceService.js';
+import { NullLogService } from '@/vs/platform/log/common/log.js';
+import { FakeScheduler } from '@web/editor/tests/platform/github/node/fakeScheduler.js';
 
 const account = { host: 'github.example.test', accountId: '101' };
 const ref: PullRequestRef = { ...account, owner: 'old-owner', repo: 'old-repo', number: 7 };

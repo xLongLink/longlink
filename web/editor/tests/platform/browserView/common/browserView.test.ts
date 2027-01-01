@@ -9,7 +9,7 @@ import { extUri, extUriIgnorePathCase } from '@vswork/core/common/resources.js';
 import { URI } from '@vswork/core/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { AGENT_HOST_SCHEME, toAgentHostUri } from '../../../../../src/vs/platform/agentHost/common/agentHostUri.js';
+import { AGENT_HOST_SCHEME, toAgentHostUri } from '@/vs/platform/agentHost/common/agentHostUri.js';
 import {
     BrowserViewPresentation,
     BrowserViewStorageScope,
@@ -22,7 +22,7 @@ import {
     isInMemoryStorageScope,
     matchesBrowserViewAudience,
     remoteUrlToFileUrl
-} from '../../../../../src/vs/platform/browserView/common/browserView.js';
+} from '@/vs/platform/browserView/common/browserView.js';
 
 suite('BrowserView', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

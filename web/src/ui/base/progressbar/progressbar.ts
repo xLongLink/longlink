@@ -8,8 +8,8 @@ import { Disposable, IDisposable, MutableDisposable } from '@vswork/core/common/
 import { isNumber } from '@vswork/core/common/types.js';
 import { localize } from '@vswork/core/nls.js';
 import { hide, show } from '@vswork/core/browser/dom.js';
-import { getProgressAccessibilitySignalScheduler } from './progressAccessibilitySignal.js';
-import './progressbar.css';
+import { getProgressAccessibilitySignalScheduler } from '@/ui/base/progressbar/progressAccessibilitySignal.js';
+import '@/ui/base/progressbar/progressbar.css';
 
 const CSS_DONE = 'done';
 const CSS_ACTIVE = 'active';

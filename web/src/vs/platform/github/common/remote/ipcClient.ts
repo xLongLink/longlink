@@ -11,14 +11,14 @@ import { Disposable, DisposableStore, toDisposable } from '@vswork/core/common/l
 import { generateUuid } from '@vswork/core/common/uuid.js';
 import { IChannel, IServerChannel } from '@vswork/core/parts/ipc/common/ipc.js';
 
-import { ILogService } from '../../../log/common/log.js';
-import { IGitHubAccountClient } from '../account/account.js';
-import { AccountClient } from '../account/accountClient.js';
-import { IGitHubAnonymousClient } from '../anonymous/anonymous.js';
-import { AnonymousClient } from '../anonymous/anonymousClient.js';
-import { ApiRequest, ApiResponse, BufferedApiRequestProvider } from '../client/request.js';
-import { withGitHubCredentialDeadline } from '../githubCredentialService.js';
-import { GitHubAuthorizationContext, GitHubRequestError } from '../githubTypes.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { IGitHubAccountClient } from '@/vs/platform/github/common/account/account.js';
+import { AccountClient } from '@/vs/platform/github/common/account/accountClient.js';
+import { IGitHubAnonymousClient } from '@/vs/platform/github/common/anonymous/anonymous.js';
+import { AnonymousClient } from '@/vs/platform/github/common/anonymous/anonymousClient.js';
+import { ApiRequest, ApiResponse, BufferedApiRequestProvider } from '@/vs/platform/github/common/client/request.js';
+import { withGitHubCredentialDeadline } from '@/vs/platform/github/common/githubCredentialService.js';
+import { GitHubAuthorizationContext, GitHubRequestError } from '@/vs/platform/github/common/githubTypes.js';
 import {
     ApiRequestMessage,
     ApiRequestTarget,
@@ -28,13 +28,13 @@ import {
     parseAuthorization,
     parseBodyText,
     parseRequestEnvelope
-} from './ipc.js';
+} from '@/vs/platform/github/common/remote/ipc.js';
 import {
     deserializeGitHubError,
     parseApiResponse,
     parseClientResponse,
     serializeGitHubError
-} from './serialization.js';
+} from '@/vs/platform/github/common/remote/serialization.js';
 
 /** GitHub IPC channel client implementation. */
 export class GitHubChannelClient implements ISharedProcessGitHubService {

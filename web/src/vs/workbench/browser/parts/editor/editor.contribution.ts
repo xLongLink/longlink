@@ -50,20 +50,20 @@ import {
     SideBySideEditorActiveContext,
     SplitEditorsVertically,
     TextCompareEditorActiveContext
-} from '../../../common/contextkeys.js';
-import { registerWorkbenchContribution2, WorkbenchPhase } from '../../../common/contributions.js';
-import { EditorExtensions, IEditorFactoryRegistry } from '../../../common/editor.js';
-import { DiffEditorInput, DiffEditorInputSerializer } from '../../../common/editor/diffEditorInput.js';
+} from '@/vs/workbench/common/contextkeys.js';
+import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
+import { EditorExtensions, IEditorFactoryRegistry } from '@/vs/workbench/common/editor.js';
+import { DiffEditorInput, DiffEditorInputSerializer } from '@/vs/workbench/common/editor/diffEditorInput.js';
 import {
     SideBySideEditorInput,
     SideBySideEditorInputSerializer
-} from '../../../common/editor/sideBySideEditorInput.js';
-import { TextResourceEditorInput } from '../../../common/editor/textResourceEditorInput.js';
+} from '@/vs/workbench/common/editor/sideBySideEditorInput.js';
+import { TextResourceEditorInput } from '@/vs/workbench/common/editor/textResourceEditorInput.js';
 import {
     UntitledTextEditorInputSerializer,
     UntitledTextEditorWorkingCopyEditorHandler
-} from '../../../services/untitled/common/untitledTextEditorHandler.js';
-import { UntitledTextEditorInput } from '../../../services/untitled/common/untitledTextEditorInput.js';
+} from '@/vs/workbench/services/untitled/common/untitledTextEditorHandler.js';
+import { UntitledTextEditorInput } from '@/vs/workbench/services/untitled/common/untitledTextEditorInput.js';
 import {
     ConfigureEditorAction,
     ConfigureEditorTabsAction,
@@ -76,9 +76,9 @@ import {
     ZenHideEditorTabsAction,
     ZenShowMultipleEditorTabsAction,
     ZenShowSingleEditorTabAction
-} from '../../actions/layoutActions.js';
-import { EditorPaneDescriptor, IEditorPaneRegistry } from '../../editor.js';
-import { getQuickNavigateHandler, inQuickPickContext } from '../../quickaccess.js';
+} from '@/vs/workbench/browser/actions/layoutActions.js';
+import { EditorPaneDescriptor, IEditorPaneRegistry } from '@/vs/workbench/browser/editor.js';
+import { getQuickNavigateHandler, inQuickPickContext } from '@/vs/workbench/browser/quickaccess.js';
 import {
     MoveEditorIntoNewPartAboveAction,
     MoveEditorIntoNewPartBelowAction,
@@ -88,9 +88,9 @@ import {
     MovePartLeftAction,
     MovePartRightAction,
     MovePartUpAction
-} from '../partGrid/partGridActions.js';
-import { BinaryResourceDiffEditor } from './binaryDiffEditor.js';
-import { DefaultEditorTelemetry } from './defaultEditorTelemetry.js';
+} from '@/vs/workbench/browser/parts/partGrid/partGridActions.js';
+import { BinaryResourceDiffEditor } from '@/vs/workbench/browser/parts/editor/binaryDiffEditor.js';
+import { DefaultEditorTelemetry } from '@/vs/workbench/browser/parts/editor/defaultEditorTelemetry.js';
 import {
     DIFF_SWAP_SIDES,
     DIFF_VIEW_MODE_INLINE_TEMPORARY,
@@ -101,7 +101,7 @@ import {
     SET_DIFF_VIEW_MODE_SIDE_BY_SIDE,
     TOGGLE_DIFF_IGNORE_TRIM_WHITESPACE,
     TOGGLE_DIFF_SIDE_BY_SIDE
-} from './diffEditorCommands.js';
+} from '@/vs/workbench/browser/parts/editor/diffEditorCommands.js';
 import {
     ClearEditorHistoryAction,
     ClearEditorHistoryWithoutConfirmAction,
@@ -214,8 +214,8 @@ import {
     ToggleEditorTypeAction,
     ToggleGroupSizesAction,
     ToggleMaximizeEditorGroupAction
-} from './editorActions.js';
-import { EditorAutoSave } from './editorAutoSave.js';
+} from '@/vs/workbench/browser/parts/editor/editorActions.js';
+import { EditorAutoSave } from '@/vs/workbench/browser/parts/editor/editorAutoSave.js';
 import {
     CLOSE_EDITOR_COMMAND_ID,
     CLOSE_EDITOR_GROUP_COMMAND_ID,
@@ -255,25 +255,25 @@ import {
     TOGGLE_SPLIT_EDITOR_IN_GROUP_LAYOUT,
     UNLOCK_GROUP_COMMAND_ID,
     UNPIN_EDITOR_COMMAND_ID
-} from './editorCommands.js';
-import { DynamicEditorConfigurations } from './editorConfiguration.js';
-import { MoveEditorToPartAction } from './editorPartActions.js';
+} from '@/vs/workbench/browser/parts/editor/editorCommands.js';
+import { DynamicEditorConfigurations } from '@/vs/workbench/browser/parts/editor/editorConfiguration.js';
+import { MoveEditorToPartAction } from '@/vs/workbench/browser/parts/editor/editorPartActions.js';
 import {
     ActiveGroupEditorsByMostRecentlyUsedQuickAccess,
     AllEditorsByAppearanceQuickAccess,
     AllEditorsByMostRecentlyUsedQuickAccess
-} from './editorQuickAccess.js';
+} from '@/vs/workbench/browser/parts/editor/editorQuickAccess.js';
 import {
     ChangeEncodingAction,
     ChangeEOLAction,
     ChangeLanguageAction,
     EditorStatusContribution
-} from './editorStatus.js';
-import { SideBySideEditor } from './sideBySideEditor.js';
-import { TextDiffEditor } from './textDiffEditor.js';
-import { TextResourceEditor } from './textResourceEditor.js';
-import { ViewEditorInput } from './viewEditorInput.js';
-import { ViewEditorPane } from './viewEditorPane.js';
+} from '@/vs/workbench/browser/parts/editor/editorStatus.js';
+import { SideBySideEditor } from '@/vs/workbench/browser/parts/editor/sideBySideEditor.js';
+import { TextDiffEditor } from '@/vs/workbench/browser/parts/editor/textDiffEditor.js';
+import { TextResourceEditor } from '@/vs/workbench/browser/parts/editor/textResourceEditor.js';
+import { ViewEditorInput } from '@/vs/workbench/browser/parts/editor/viewEditorInput.js';
+import { ViewEditorPane } from '@/vs/workbench/browser/parts/editor/viewEditorPane.js';
 
 //#region Editor Registrations
 

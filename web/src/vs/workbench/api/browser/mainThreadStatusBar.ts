@@ -11,16 +11,16 @@ import { ThemeColor } from '@vswork/core/common/themables.js';
 import { Command } from '@vswork/editor/common/languages.js';
 import { IAccessibilityInformation } from '@vswork/platform/accessibility/common/accessibility.js';
 
-import { extHostNamedCustomer, IExtHostContext } from '../../services/extensions/common/extHostCustomers.js';
-import { IStatusbarEntry, StatusbarAlignment } from '../../services/statusbar/browser/statusbar.js';
+import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
+import { IStatusbarEntry, StatusbarAlignment } from '@/vs/workbench/services/statusbar/browser/statusbar.js';
 import {
     ExtHostContext,
     ExtHostStatusBarShape,
     MainContext,
     MainThreadStatusBarShape,
     StatusBarItemDto
-} from '../common/extHost.protocol.js';
-import { IExtensionStatusBarItemService, StatusBarUpdateKind } from './statusBarExtensionPoint.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
+import { IExtensionStatusBarItemService, StatusBarUpdateKind } from '@/vs/workbench/api/browser/statusBarExtensionPoint.js';
 
 @extHostNamedCustomer(MainContext.MainThreadStatusBar)
 export class MainThreadStatusBar extends Disposable implements MainThreadStatusBarShape {

@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Range } from '../core/range.js';
-import { TrackedRangeStickiness as ActualTrackedRangeStickiness, TrackedRangeStickiness } from '../model.js';
-import { ModelDecorationOptions } from './textModel.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { TrackedRangeStickiness as ActualTrackedRangeStickiness, TrackedRangeStickiness } from '@/vs/editor/common/model.js';
+import { ModelDecorationOptions } from '@/vs/editor/common/model/textModel.js';
 
 //
 // The red-black tree is based on the "Introduction to Algorithms" by Cormen, Leiserson and Rivest.

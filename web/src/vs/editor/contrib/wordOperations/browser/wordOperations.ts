@@ -10,7 +10,7 @@ import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js
 import { IsWindowsContext } from '@vswork/platform/contextkey/common/contextkeys.js';
 import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
 
-import { ICodeEditor } from '../../../browser/editorBrowser.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import {
     EditorAction,
     EditorCommand,
@@ -18,20 +18,20 @@ import {
     registerEditorAction,
     registerEditorCommand,
     ServicesAccessor
-} from '../../../browser/editorExtensions.js';
-import { ReplaceCommand } from '../../../common/commands/replaceCommand.js';
-import { EditorOption, EditorOptions } from '../../../common/config/editorOptions.js';
-import { Position } from '../../../common/core/position.js';
-import { Range } from '../../../common/core/range.js';
-import { Selection } from '../../../common/core/selection.js';
-import { getMapForWordSeparators, WordCharacterClassifier } from '../../../common/core/wordCharacterClassifier.js';
-import { DeleteWordContext, WordNavigationType, WordOperations } from '../../../common/cursor/cursorWordOperations.js';
-import { CursorState } from '../../../common/cursorCommon.js';
-import { CursorChangeReason } from '../../../common/cursorEvents.js';
-import { ScrollType } from '../../../common/editorCommon.js';
-import { EditorContextKeys } from '../../../common/editorContextKeys.js';
-import { ILanguageConfigurationService } from '../../../common/languages/languageConfigurationRegistry.js';
-import { ITextModel } from '../../../common/model.js';
+} from '@/vs/editor/browser/editorExtensions.js';
+import { ReplaceCommand } from '@/vs/editor/common/commands/replaceCommand.js';
+import { EditorOption, EditorOptions } from '@/vs/editor/common/config/editorOptions.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { getMapForWordSeparators, WordCharacterClassifier } from '@/vs/editor/common/core/wordCharacterClassifier.js';
+import { DeleteWordContext, WordNavigationType, WordOperations } from '@/vs/editor/common/cursor/cursorWordOperations.js';
+import { CursorState } from '@/vs/editor/common/cursorCommon.js';
+import { CursorChangeReason } from '@/vs/editor/common/cursorEvents.js';
+import { ScrollType } from '@/vs/editor/common/editorCommon.js';
+import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
+import { ILanguageConfigurationService } from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
 
 export interface MoveWordOptions extends ICommandOptions {
     inSelectionMode: boolean;

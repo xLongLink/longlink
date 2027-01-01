@@ -7,9 +7,9 @@ import assert from 'assert';
 
 import * as sinon from 'sinon';
 
-import { memoize, throttle } from '../../../../src/vs/base/common/decorators.js';
-import { toDisposable } from '../../../../src/vs/base/common/lifecycle.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from './utils.js';
+import { memoize, throttle } from '@/vs/base/common/decorators.js';
+import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 suite('Decorators', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

@@ -1,15 +1,14 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
 import userEvent from '@testing-library/user-event';
+import { post } from '@web/tests/components/api-request';
+import { waitForRender, withMounted } from '@web/tests/render';
 import { Dialog } from '@xlonglink/core/ui';
 import { act, useState } from 'react';
 import { expect, it, vi } from 'vitest';
 
 import { ApiProvider } from '@/components/api';
 import { useApiError } from '@/lib/errors';
-
-import { waitForRender, withMounted } from '../render';
-import { post } from './api-request';
 
 /** Opens the same modal primitives used by the account and settings workflows. */
 function MembershipDialog() {

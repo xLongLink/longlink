@@ -7,8 +7,8 @@ import { Disposable, DisposableMap, DisposableStore } from '@vswork/core/common/
 import { URI } from '@vswork/core/common/uri.js';
 import { IMarker as ITaskMarker, IMarkerData, MarkerSeverity } from '@vswork/platform/markers/common/markers.js';
 
-import { ITerminalInstance } from '../../terminal/browser/terminal.js';
-import { AbstractProblemCollector } from '../common/problemCollectors.js';
+import { ITerminalInstance } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
+import { AbstractProblemCollector } from '@/vs/workbench/contrib/tasks/common/problemCollectors.js';
 
 interface ITerminalMarkerData {
     readonly resources: Map<string, URI>;

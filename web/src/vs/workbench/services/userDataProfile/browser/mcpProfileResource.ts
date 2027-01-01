@@ -11,15 +11,15 @@ import { ILogService } from '@vswork/platform/log/common/log.js';
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 import { IUserDataProfile, ProfileResourceType } from '@vswork/platform/userDataProfile/common/userDataProfile.js';
 
-import { API_OPEN_EDITOR_COMMAND_ID } from '../../../browser/parts/editor/editorCommands.js';
-import { ITreeItemCheckboxState, TreeItemCollapsibleState } from '../../../common/views.js';
+import { API_OPEN_EDITOR_COMMAND_ID } from '@/vs/workbench/browser/parts/editor/editorCommands.js';
+import { ITreeItemCheckboxState, TreeItemCollapsibleState } from '@/vs/workbench/common/views.js';
 import {
     IProfileResource,
     IProfileResourceChildTreeItem,
     IProfileResourceInitializer,
     IProfileResourceTreeItem,
     IUserDataProfileService
-} from '../common/userDataProfile.js';
+} from '@/vs/workbench/services/userDataProfile/common/userDataProfile.js';
 
 interface IMcpResourceContent {
     readonly mcp: string | null;

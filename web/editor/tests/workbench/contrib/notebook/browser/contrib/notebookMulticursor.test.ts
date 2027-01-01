@@ -13,8 +13,8 @@ import { PastePayload } from '@vswork/editor/browser/editorBrowser.js';
 import { CursorsController } from '@vswork/editor/common/cursor/cursor.js';
 import { Handler, ITriggerEditorOperationEvent } from '@vswork/editor/common/editorCommon.js';
 
-import { NotebookMultiCursorController } from '../../../../../../../src/vs/workbench/contrib/notebook/browser/contrib/multicursor/notebookMulticursor.js';
-import { ICellViewModel } from '../../../../../../../src/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { NotebookMultiCursorController } from '@/vs/workbench/contrib/notebook/browser/contrib/multicursor/notebookMulticursor.js';
+import { ICellViewModel } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
 
 interface TestNotebookMultiCursorController {
     handleEditorOperationEvent(event: ITriggerEditorOperationEvent): void;

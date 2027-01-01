@@ -10,14 +10,14 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/comm
 import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
 import { IColorTheme, IThemeService, ITokenStyle } from '@vswork/platform/theme/common/themeService.js';
 
-import { MetadataConsts } from '../../../../../src/vs/editor/common/encodedTokenAttributes.js';
-import { ILanguageService } from '../../../../../src/vs/editor/common/languages/language.js';
+import { MetadataConsts } from '@/vs/editor/common/encodedTokenAttributes.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
 import {
     SemanticTokensProviderStyling,
     toMultilineTokens2
-} from '../../../../../src/vs/editor/common/services/semanticTokensProviderStyling.js';
-import { SparseMultilineTokens } from '../../../../../src/vs/editor/common/tokens/sparseMultilineTokens.js';
-import { createModelServices } from '../testTextModel.js';
+} from '@/vs/editor/common/services/semanticTokensProviderStyling.js';
+import { SparseMultilineTokens } from '@/vs/editor/common/tokens/sparseMultilineTokens.js';
+import { createModelServices } from '@web/editor/tests/editor/common/testTextModel.js';
 
 suite('ModelService', () => {
     let disposables: DisposableStore;

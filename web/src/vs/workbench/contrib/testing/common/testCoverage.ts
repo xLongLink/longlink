@@ -11,9 +11,9 @@ import { IPrefixTreeNode, WellDefinedPrefixTree } from '@vswork/core/common/pref
 import { URI } from '@vswork/core/common/uri.js';
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 
-import { TestId } from './testId.js';
-import { LiveTestResult } from './testResult.js';
-import { CoverageDetails, DetailType, ICoverageCount, IFileCoverage } from './testTypes.js';
+import { TestId } from '@/vs/workbench/contrib/testing/common/testId.js';
+import { LiveTestResult } from '@/vs/workbench/contrib/testing/common/testResult.js';
+import { CoverageDetails, DetailType, ICoverageCount, IFileCoverage } from '@/vs/workbench/contrib/testing/common/testTypes.js';
 
 export interface ICoverageAccessor {
     getCoverageDetails: (

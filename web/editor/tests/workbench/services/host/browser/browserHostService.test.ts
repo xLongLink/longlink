@@ -12,15 +12,15 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/comm
 import { IResourceEditorInput, ITextEditorOptions } from '@vswork/platform/editor/common/editor.js';
 import { ILayoutService } from '@vswork/platform/layout/browser/layoutService.js';
 
-import { EditorCloseContext, IEditorCloseEvent, IUntypedEditorInput } from '../../../../../../src/vs/workbench/common/editor.js';
-import { BrowserHostService } from '../../../../../../src/vs/workbench/services/host/browser/browserHostService.js';
+import { EditorCloseContext, IEditorCloseEvent, IUntypedEditorInput } from '@/vs/workbench/common/editor.js';
+import { BrowserHostService } from '@/vs/workbench/services/host/browser/browserHostService.js';
 import {
     TestEditorService,
     TestFileEditorInput,
     TestLayoutService,
     workbenchInstantiationService
-} from '../../../browser/workbenchTestServices.js';
-import { TestFileService } from '../../../common/workbenchTestServices.js';
+} from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
+import { TestFileService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
 
 class WaitTestEditorService extends TestEditorService {
     private readonly _onDidCloseEditorEmitter = this._register(new Emitter<IEditorCloseEvent>());

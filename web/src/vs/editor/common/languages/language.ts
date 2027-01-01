@@ -8,7 +8,7 @@ import { IDisposable } from '@vswork/core/common/lifecycle.js';
 import { URI } from '@vswork/core/common/uri.js';
 import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { ILanguageIdCodec } from '../languages.js';
+import { ILanguageIdCodec } from '@/vs/editor/common/languages.js';
 
 export const ILanguageService = createDecorator<ILanguageService>('languageService');
 

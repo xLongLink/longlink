@@ -7,11 +7,11 @@ import { Disposable, DisposableStore, IDisposable, MutableDisposable } from '@vs
 import { localize } from '@vswork/core/nls.js';
 import { IContextKeyService, RawContextKey } from '@vswork/platform/contextkey/common/contextkey.js';
 
-import { SideBySideEditor } from '../../../browser/parts/editor/sideBySideEditor.js';
-import { IWorkbenchContribution } from '../../../common/contributions.js';
-import { IEditorPane } from '../../../common/editor.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { ImagePreviewEditor } from './imagePreviewEditor.js';
+import { SideBySideEditor } from '@/vs/workbench/browser/parts/editor/sideBySideEditor.js';
+import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
+import { IEditorPane } from '@/vs/workbench/common/editor.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { ImagePreviewEditor } from '@/vs/workbench/contrib/mediaPreview/browser/imagePreviewEditor.js';
 
 /**
  * Whether the active editor is an image preview, or for diffs, whether the side that was focused

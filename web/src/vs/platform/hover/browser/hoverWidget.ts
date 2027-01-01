@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import './hover.css';
+import '@/vs/platform/hover/browser/hover.css';
 import * as dom from '@vswork/core/browser/dom.js';
 import { status } from '@vswork/ui/base/aria/aria.js';
 import { AnchorAlignment, AnchorPosition } from '@vswork/ui/base/contextview/contextview.js';
@@ -36,10 +36,10 @@ import { isMacintosh } from '@vswork/core/common/platform.js';
 import { hasKey, isNumber } from '@vswork/core/common/types.js';
 import { localize } from '@vswork/core/nls.js';
 
-import { IAccessibilityService } from '../../accessibility/common/accessibility.js';
-import { IConfigurationService } from '../../configuration/common/configuration.js';
-import { IKeybindingService } from '../../keybinding/common/keybinding.js';
-import { IMarkdownRendererService } from '../../markdown/browser/markdownRenderer.js';
+import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { IMarkdownRendererService } from '@/vs/platform/markdown/browser/markdownRenderer.js';
 
 const $ = dom.$;
 type TargetRect = {

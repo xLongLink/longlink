@@ -5,10 +5,10 @@
 
 import { commonPrefixLength, commonSuffixLength } from '@vswork/core/common/strings.js';
 
-import { Position } from '../../../../common/core/position.js';
-import { Range } from '../../../../common/core/range.js';
-import { SelectionDirection } from '../../../../common/core/selection.js';
-import { ISimpleScreenReaderContentState } from '../screenReaderUtils.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { SelectionDirection } from '@/vs/editor/common/core/selection.js';
+import { ISimpleScreenReaderContentState } from '@/vs/editor/browser/controller/editContext/screenReaderUtils.js';
 
 export const _debugComposition = false;
 

@@ -15,8 +15,8 @@ import { ExtensionIdentifier } from '@vswork/platform/extensions/common/extensio
 import { IProductService } from '@vswork/platform/product/common/productService.js';
 import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
 
-import { IWorkbenchContribution } from '../../../common/contributions.js';
-import { IWorkbenchExtensionEnablementService } from '../../../services/extensionManagement/common/extensionManagement.js';
+import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
+import { IWorkbenchExtensionEnablementService } from '@/vs/workbench/services/extensionManagement/common/extensionManagement.js';
 
 export const showStartEntryInWeb = new RawContextKey<boolean>('showRemoteStartEntryInWeb', false);
 export class RemoteStartEntry extends Disposable implements IWorkbenchContribution {

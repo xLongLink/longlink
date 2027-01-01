@@ -9,8 +9,8 @@ import { Emitter } from '@vswork/core/common/event.js';
 import { DisposableStore, IDisposable } from '@vswork/core/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { UrlFinder } from '../../../../../../src/vs/workbench/contrib/remote/browser/urlFinder.js';
-import { ITerminalInstance, ITerminalService } from '../../../../../../src/vs/workbench/contrib/terminal/browser/terminal.js';
+import { UrlFinder } from '@/vs/workbench/contrib/remote/browser/urlFinder.js';
+import { ITerminalInstance, ITerminalService } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
 
 // Wait time for debounce tests - should be greater than the UrlFinder debounce timeout (500ms)
 const DEBOUNCE_WAIT_MS = 600;

@@ -36,8 +36,8 @@ import {
     getSessionsWindowMissingFeatures,
     getSessionsWindowSuggestedContributions,
     SessionsWindowMissingFeature
-} from '../../../../../../src/vs/workbench/services/extensions/common/extensionManifestPropertiesService.js';
-import { TestProductService, TestWorkspaceTrustEnablementService } from '../../../common/workbenchTestServices.js';
+} from '@/vs/workbench/services/extensions/common/extensionManifestPropertiesService.js';
+import { TestProductService, TestWorkspaceTrustEnablementService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
 
 function getExtensionManifest(properties: object = {}): IExtensionManifest {
     return Object.create({ name: 'a', publisher: 'pub', version: '1.0.0', ...properties }) as IExtensionManifest;

@@ -17,12 +17,12 @@ import {
     ConfigurationScope,
     Extensions,
     IConfigurationRegistry
-} from '../../configuration/common/configurationRegistry.js';
-import { ExtensionType, IExtension, IExtensionManifest, TargetPlatform } from '../../extensions/common/extensions.js';
-import { FileOperationError, FileOperationResult, IFileService, IFileStat } from '../../files/common/files.js';
-import { createDecorator } from '../../instantiation/common/instantiation.js';
-import { Registry } from '../../registry/common/platform.js';
-import { IExtensionGalleryManifest } from './extensionGalleryManifest.js';
+} from '@/vs/platform/configuration/common/configurationRegistry.js';
+import { ExtensionType, IExtension, IExtensionManifest, TargetPlatform } from '@/vs/platform/extensions/common/extensions.js';
+import { FileOperationError, FileOperationResult, IFileService, IFileStat } from '@/vs/platform/files/common/files.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { IExtensionGalleryManifest } from '@/vs/platform/extensionManagement/common/extensionGalleryManifest.js';
 
 export const EXTENSION_IDENTIFIER_PATTERN = '^([a-z0-9A-Z][a-z0-9-A-Z]*)\\.([a-z0-9A-Z][a-z0-9-A-Z]*)$';
 export const EXTENSION_IDENTIFIER_REGEX = new RegExp(EXTENSION_IDENTIFIER_PATTERN);

@@ -8,11 +8,11 @@ import { isEqual } from '@vswork/core/common/resources.js';
 import { URI } from '@vswork/core/common/uri.js';
 import * as nls from '@vswork/core/nls.js';
 
-import { EditorInputCapabilities } from '../../../../common/editor.js';
-import { EditorInput } from '../../../../common/editor/editorInput.js';
-import { NotebookCellTextModel } from '../../common/model/notebookCellTextModel.js';
-import { IResolvedNotebookEditorModel } from '../../common/notebookCommon.js';
-import { INotebookEditorModelResolverService } from '../../common/notebookEditorModelResolverService.js';
+import { EditorInputCapabilities } from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { NotebookCellTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookCellTextModel.js';
+import { IResolvedNotebookEditorModel } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { INotebookEditorModelResolverService } from '@/vs/workbench/contrib/notebook/common/notebookEditorModelResolverService.js';
 
 class ResolvedNotebookOutputEditorInputModel implements IDisposable {
     constructor(

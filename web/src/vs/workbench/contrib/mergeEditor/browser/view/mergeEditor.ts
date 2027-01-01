@@ -35,7 +35,7 @@ import {
 import { basename, isEqual } from '@vswork/core/common/resources.js';
 import { isDefined } from '@vswork/core/common/types.js';
 import { URI } from '@vswork/core/common/uri.js';
-import './media/mergeEditor.css';
+import '@/vs/workbench/contrib/mergeEditor/browser/view/media/mergeEditor.css';
 import { localize } from '@vswork/core/nls.js';
 import { ICodeEditor, IViewZoneChangeAccessor } from '@vswork/editor/browser/editorBrowser.js';
 import { ICodeEditorService } from '@vswork/editor/browser/services/codeEditorService.js';
@@ -51,24 +51,24 @@ import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/s
 import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { AbstractTextEditor } from '../../../../browser/parts/editor/textEditor.js';
+import { AbstractTextEditor } from '@/vs/workbench/browser/parts/editor/textEditor.js';
 import {
     DEFAULT_EDITOR_ASSOCIATION,
     EditorInputWithOptions,
     IEditorOpenContext,
     IResourceMergeEditorInput
-} from '../../../../common/editor.js';
-import { EditorInput } from '../../../../common/editor/editorInput.js';
-import { applyTextEditorOptions } from '../../../../common/editor/editorOptions.js';
-import { IEditorGroup, IEditorGroupsService } from '../../../../services/editor/common/editorGroupsService.js';
+} from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { applyTextEditorOptions } from '@/vs/workbench/common/editor/editorOptions.js';
+import { IEditorGroup, IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
 import {
     IEditorResolverService,
     MergeEditorInputFactoryFunction,
     RegisteredEditorPriority
-} from '../../../../services/editor/common/editorResolverService.js';
-import { IEditorService } from '../../../../services/editor/common/editorService.js';
-import { readTransientState, writeTransientState } from '../../../codeEditor/browser/toggleWordWrap.js';
-import { settingsSashBorder } from '../../../preferences/common/settingsEditorColorRegistry.js';
+} from '@/vs/workbench/services/editor/common/editorResolverService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { readTransientState, writeTransientState } from '@/vs/workbench/contrib/codeEditor/browser/toggleWordWrap.js';
+import { settingsSashBorder } from '@/vs/workbench/contrib/preferences/common/settingsEditorColorRegistry.js';
 import {
     ctxIsMergeEditor,
     ctxMergeBaseUri,
@@ -78,18 +78,18 @@ import {
     ctxMergeEditorShowNonConflictingChanges,
     ctxMergeResultUri,
     MergeEditorLayoutKind
-} from '../../common/mergeEditor.js';
-import { MergeEditorInput } from '../mergeEditorInput.js';
-import { IMergeEditorInputModel } from '../mergeEditorInputModel.js';
-import { MergeEditorModel } from '../model/mergeEditorModel.js';
-import { deepMerge, PersistentStore } from '../utils.js';
-import { BaseCodeEditorView } from './editors/baseCodeEditorView.js';
-import { ScrollSynchronizer } from './scrollSynchronizer.js';
-import { MergeEditorViewModel } from './viewModel.js';
-import { ViewZoneComputer } from './viewZones.js';
-import './colors.js';
-import { InputCodeEditorView } from './editors/inputCodeEditorView.js';
-import { ResultCodeEditorView } from './editors/resultCodeEditorView.js';
+} from '@/vs/workbench/contrib/mergeEditor/common/mergeEditor.js';
+import { MergeEditorInput } from '@/vs/workbench/contrib/mergeEditor/browser/mergeEditorInput.js';
+import { IMergeEditorInputModel } from '@/vs/workbench/contrib/mergeEditor/browser/mergeEditorInputModel.js';
+import { MergeEditorModel } from '@/vs/workbench/contrib/mergeEditor/browser/model/mergeEditorModel.js';
+import { deepMerge, PersistentStore } from '@/vs/workbench/contrib/mergeEditor/browser/utils.js';
+import { BaseCodeEditorView } from '@/vs/workbench/contrib/mergeEditor/browser/view/editors/baseCodeEditorView.js';
+import { ScrollSynchronizer } from '@/vs/workbench/contrib/mergeEditor/browser/view/scrollSynchronizer.js';
+import { MergeEditorViewModel } from '@/vs/workbench/contrib/mergeEditor/browser/view/viewModel.js';
+import { ViewZoneComputer } from '@/vs/workbench/contrib/mergeEditor/browser/view/viewZones.js';
+import '@/vs/workbench/contrib/mergeEditor/browser/view/colors.js';
+import { InputCodeEditorView } from '@/vs/workbench/contrib/mergeEditor/browser/view/editors/inputCodeEditorView.js';
+import { ResultCodeEditorView } from '@/vs/workbench/contrib/mergeEditor/browser/view/editors/resultCodeEditorView.js';
 
 export class MergeEditor extends AbstractTextEditor<IMergeEditorViewState> {
     static readonly ID = 'mergeEditor';

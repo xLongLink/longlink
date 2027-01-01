@@ -17,7 +17,7 @@ import { IInstantiationService } from '@vswork/platform/instantiation/common/ins
 import { ILogService } from '@vswork/platform/log/common/log.js';
 import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
 
-import { ReplacePattern } from '../../../../services/search/common/replace.js';
+import { ReplacePattern } from '@/vs/workbench/services/search/common/replace.js';
 import {
     IFileMatch,
     ISearchComplete,
@@ -28,9 +28,9 @@ import {
     ITextSearchStats,
     QueryType,
     SearchCompletionExitCode
-} from '../../../../services/search/common/search.js';
-import { INotebookSearchService } from '../../common/notebookSearch.js';
-import { SearchResultImpl } from './searchResult.js';
+} from '@/vs/workbench/services/search/common/search.js';
+import { INotebookSearchService } from '@/vs/workbench/contrib/search/common/notebookSearch.js';
+import { SearchResultImpl } from '@/vs/workbench/contrib/search/browser/searchTreeModel/searchResult.js';
 import {
     IChangeEvent,
     ISearchModel,
@@ -38,8 +38,8 @@ import {
     mergeSearchResultEvents,
     SEARCH_MODEL_PREFIX,
     SearchModelLocation
-} from './searchTreeCommon.js';
-import { ISearchViewModelWorkbenchService } from './searchViewModelWorkbenchService.js';
+} from '@/vs/workbench/contrib/search/browser/searchTreeModel/searchTreeCommon.js';
+import { ISearchViewModelWorkbenchService } from '@/vs/workbench/contrib/search/browser/searchTreeModel/searchViewModelWorkbenchService.js';
 
 export class SearchModelImpl extends Disposable implements ISearchModel {
     private _searchResult: ISearchResult;

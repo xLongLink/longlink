@@ -6,8 +6,8 @@ import { isHotReloadEnabled } from '@vswork/core/common/hotReload.js';
 import { IDisposable } from '@vswork/core/common/lifecycle.js';
 import { autorunWithStore, IObservable } from '@vswork/core/common/observable.js';
 
-import { SyncDescriptor } from '../../instantiation/common/descriptors.js';
-import { BrandedService, IInstantiationService } from '../../instantiation/common/instantiation.js';
+import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
+import { BrandedService, IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
 
 type Contribution<Args extends unknown[]> = new (...args: Args) => IDisposable;
 

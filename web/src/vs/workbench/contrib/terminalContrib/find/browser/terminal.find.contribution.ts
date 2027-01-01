@@ -13,7 +13,7 @@ import { IInstantiationService } from '@vswork/platform/instantiation/common/ins
 import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
 import type { Terminal as RawXtermTerminal } from '@xterm/xterm';
 
-import { findInFilesCommand } from '../../../search/browser/searchActionsBase.js';
+import { findInFilesCommand } from '@/vs/workbench/contrib/search/browser/searchActionsBase.js';
 import {
     IDetachedTerminalInstance,
     isDetachedTerminalInstance,
@@ -21,17 +21,17 @@ import {
     ITerminalInstance,
     ITerminalService,
     IXtermTerminal
-} from '../../../terminal/browser/terminal.js';
-import { registerActiveInstanceAction, registerActiveXtermAction } from '../../../terminal/browser/terminalActions.js';
+} from '@/vs/workbench/contrib/terminal/browser/terminal.js';
+import { registerActiveInstanceAction, registerActiveXtermAction } from '@/vs/workbench/contrib/terminal/browser/terminalActions.js';
 import {
     type IDetachedCompatibleTerminalContributionContext,
     type ITerminalContributionContext,
     registerTerminalContribution
-} from '../../../terminal/browser/terminalExtensions.js';
-import { TerminalContextKeys } from '../../../terminal/common/terminalContextKey.js';
-import { TerminalFindCommandId } from '../common/terminal.find.js';
-import './media/terminalFind.css';
-import { TerminalFindWidget } from './terminalFindWidget.js';
+} from '@/vs/workbench/contrib/terminal/browser/terminalExtensions.js';
+import { TerminalContextKeys } from '@/vs/workbench/contrib/terminal/common/terminalContextKey.js';
+import { TerminalFindCommandId } from '@/vs/workbench/contrib/terminalContrib/find/common/terminal.find.js';
+import '@/vs/workbench/contrib/terminalContrib/find/browser/media/terminalFind.css';
+import { TerminalFindWidget } from '@/vs/workbench/contrib/terminalContrib/find/browser/terminalFindWidget.js';
 
 // #region Terminal Contributions
 
@@ -274,7 +274,7 @@ registerActiveInstanceAction({
 
 import { AccessibleViewRegistry } from '@vswork/platform/accessibility/browser/accessibleViewRegistry.js';
 
-import { TerminalFindAccessibilityHelp } from './terminalFindAccessibilityHelp.js';
+import { TerminalFindAccessibilityHelp } from '@/vs/workbench/contrib/terminalContrib/find/browser/terminalFindAccessibilityHelp.js';
 
 AccessibleViewRegistry.register(new TerminalFindAccessibilityHelp());
 

@@ -20,7 +20,7 @@ import {
     IGitExtensionDelegate,
     IGitRepository,
     IGitService
-} from '../common/gitService.js';
+} from '@/vs/workbench/contrib/git/common/gitService.js';
 
 export class GitService extends Disposable implements IGitService {
     declare readonly _serviceBrand: undefined;

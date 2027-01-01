@@ -4,9 +4,8 @@ import { Navigate, useLocation } from 'react-router';
 
 import { ApiBoundary } from '@/components/api';
 import { useAuthenticatedUser, useUpdateUser } from '@/platform/hooks/use-user';
-
-import AppearanceSettings from './appearance';
-import Connections from './connections';
+import AppearanceSettings from '@/platform/routes/user/appearance';
+import Connections from '@/platform/routes/user/connections';
 
 export default function Settings() {
     const { hash, search } = useLocation();

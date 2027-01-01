@@ -18,22 +18,22 @@ import { TestConfigurationService } from '@vswork/platform/tests/configuration/c
 import type { IBuffer, Terminal } from '@xterm/xterm';
 import { SinonStub, stub, useFakeTimers } from 'sinon';
 
-import { writeP } from '../../../../../../../src/vs/workbench/contrib/terminal/browser/terminalTestHelpers.js';
-import { IXtermCore, XtermAttributes } from '../../../../../../../src/vs/workbench/contrib/terminal/browser/xterm-private.js';
+import { writeP } from '@/vs/workbench/contrib/terminal/browser/terminalTestHelpers.js';
+import { IXtermCore, XtermAttributes } from '@/vs/workbench/contrib/terminal/browser/xterm-private.js';
 import {
     IBeforeProcessDataEvent,
     ITerminalProcessManager
-} from '../../../../../../../src/vs/workbench/contrib/terminal/common/terminal.js';
+} from '@/vs/workbench/contrib/terminal/common/terminal.js';
 import {
     CharPredictState,
     IPrediction,
     PredictionStats,
     TypeAheadAddon
-} from '../../../../../../../src/vs/workbench/contrib/terminalContrib/typeAhead/browser/terminalTypeAheadAddon.js';
+} from '@/vs/workbench/contrib/terminalContrib/typeAhead/browser/terminalTypeAheadAddon.js';
 import {
     DEFAULT_LOCAL_ECHO_EXCLUDE,
     type ITerminalTypeAheadConfiguration
-} from '../../../../../../../src/vs/workbench/contrib/terminalContrib/typeAhead/common/terminalTypeAheadConfiguration.js';
+} from '@/vs/workbench/contrib/terminalContrib/typeAhead/common/terminalTypeAheadConfiguration.js';
 
 const CSI = `\x1b[`;
 

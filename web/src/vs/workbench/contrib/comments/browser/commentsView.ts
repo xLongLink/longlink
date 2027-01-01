@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import './media/panel.css';
+import '@/vs/workbench/contrib/comments/browser/media/panel.css';
 import * as dom from '@vswork/core/browser/dom.js';
 import type { ITreeElement } from '@vswork/ui/base/tree/tree.js';
 import { basename } from '@vswork/core/common/resources.js';
@@ -24,23 +24,23 @@ import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/s
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 
-import { registerNavigableContainer } from '../../../browser/actions/widgetNavigationCommands.js';
-import { ResourceLabels } from '../../../browser/labels.js';
-import { FilterViewPane, IViewPaneOptions } from '../../../browser/parts/views/viewPane.js';
-import { Memento } from '../../../common/memento.js';
-import { IViewDescriptorService } from '../../../common/views.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { IPathService } from '../../../services/path/common/pathService.js';
-import { AccessibilityVerbositySettingId } from '../../accessibility/browser/accessibilityConfiguration.js';
-import { AccessibleViewAction } from '../../accessibility/browser/accessibleViewActions.js';
-import { CommentNode, ICommentThreadChangedEvent, ResourceWithCommentThreads } from '../common/commentModel.js';
-import { CommentsViewFilterFocusContextKey, ICommentsView } from './comments.js';
-import { revealCommentThread } from './commentsController.js';
-import { ICommentService, IWorkspaceCommentThreadsEvent } from './commentService.js';
-import { FilterOptions } from './commentsFilterOptions.js';
-import { CommentsModel, type ICommentsModel, threadHasMeaningfulComments } from './commentsModel.js';
-import { COMMENTS_VIEW_TITLE, CommentsList, type CommentsTreeNode, Filter } from './commentsTreeViewer.js';
-import { CommentsFilters, CommentsFiltersChangeEvent, CommentsSortOrder } from './commentsViewActions.js';
+import { registerNavigableContainer } from '@/vs/workbench/browser/actions/widgetNavigationCommands.js';
+import { ResourceLabels } from '@/vs/workbench/browser/labels.js';
+import { FilterViewPane, IViewPaneOptions } from '@/vs/workbench/browser/parts/views/viewPane.js';
+import { Memento } from '@/vs/workbench/common/memento.js';
+import { IViewDescriptorService } from '@/vs/workbench/common/views.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IPathService } from '@/vs/workbench/services/path/common/pathService.js';
+import { AccessibilityVerbositySettingId } from '@/vs/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
+import { AccessibleViewAction } from '@/vs/workbench/contrib/accessibility/browser/accessibleViewActions.js';
+import { CommentNode, ICommentThreadChangedEvent, ResourceWithCommentThreads } from '@/vs/workbench/contrib/comments/common/commentModel.js';
+import { CommentsViewFilterFocusContextKey, ICommentsView } from '@/vs/workbench/contrib/comments/browser/comments.js';
+import { revealCommentThread } from '@/vs/workbench/contrib/comments/browser/commentsController.js';
+import { ICommentService, IWorkspaceCommentThreadsEvent } from '@/vs/workbench/contrib/comments/browser/commentService.js';
+import { FilterOptions } from '@/vs/workbench/contrib/comments/browser/commentsFilterOptions.js';
+import { CommentsModel, type ICommentsModel, threadHasMeaningfulComments } from '@/vs/workbench/contrib/comments/browser/commentsModel.js';
+import { COMMENTS_VIEW_TITLE, CommentsList, type CommentsTreeNode, Filter } from '@/vs/workbench/contrib/comments/browser/commentsTreeViewer.js';
+import { CommentsFilters, CommentsFiltersChangeEvent, CommentsSortOrder } from '@/vs/workbench/contrib/comments/browser/commentsViewActions.js';
 
 export const CONTEXT_KEY_HAS_COMMENTS = new RawContextKey<boolean>('commentsView.hasComments', false);
 export const CONTEXT_KEY_SOME_COMMENTS_EXPANDED = new RawContextKey<boolean>(

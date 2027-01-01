@@ -7,10 +7,10 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { Selection } from '../../../../../src/vs/editor/common/core/selection.js';
-import { TextChange } from '../../../../../src/vs/editor/common/core/textChange.js';
-import { EndOfLineSequence } from '../../../../../src/vs/editor/common/model.js';
-import { SingleModelEditStackData } from '../../../../../src/vs/editor/common/model/editStack.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { TextChange } from '@/vs/editor/common/core/textChange.js';
+import { EndOfLineSequence } from '@/vs/editor/common/model.js';
+import { SingleModelEditStackData } from '@/vs/editor/common/model/editStack.js';
 
 suite('EditStack', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

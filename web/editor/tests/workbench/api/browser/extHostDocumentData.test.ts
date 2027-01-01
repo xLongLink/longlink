@@ -12,9 +12,9 @@ import { Range } from '@vswork/editor/common/core/range.js';
 import { setDefaultGetWordAtTextConfig } from '@vswork/editor/common/core/wordHelper.js';
 import { IModelChangedEvent } from '@vswork/editor/common/model/mirrorTextModel.js';
 
-import { MainThreadDocumentsShape } from '../../../../../src/vs/workbench/api/common/extHost.protocol.js';
-import { ExtHostDocumentData } from '../../../../../src/vs/workbench/api/common/extHostDocumentData.js';
-import { Position } from '../../../../../src/vs/workbench/api/common/extHostTypes.js';
+import { MainThreadDocumentsShape } from '@/vs/workbench/api/common/extHost.protocol.js';
+import { ExtHostDocumentData } from '@/vs/workbench/api/common/extHostDocumentData.js';
+import { Position } from '@/vs/workbench/api/common/extHostTypes.js';
 
 suite('ExtHostDocumentData', () => {
     let data: ExtHostDocumentData;

@@ -43,23 +43,23 @@ import {
     IWorkbenchContribution,
     registerWorkbenchContribution2,
     WorkbenchPhase
-} from '../../../../../common/contributions.js';
-import { SaveReason } from '../../../../../common/editor.js';
-import { IEditorService } from '../../../../../services/editor/common/editorService.js';
+} from '@/vs/workbench/common/contributions.js';
+import { SaveReason } from '@/vs/workbench/common/editor.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import {
     IStoredFileWorkingCopy,
     IStoredFileWorkingCopyModel
-} from '../../../../../services/workingCopy/common/storedFileWorkingCopy.js';
+} from '@/vs/workbench/services/workingCopy/common/storedFileWorkingCopy.js';
 import {
     IStoredFileWorkingCopySaveParticipant,
     IStoredFileWorkingCopySaveParticipantContext,
     IWorkingCopyFileService
-} from '../../../../../services/workingCopy/common/workingCopyFileService.js';
-import { NotebookTextModel } from '../../../common/model/notebookTextModel.js';
-import { CellKind, NotebookSetting } from '../../../common/notebookCommon.js';
-import { NotebookFileWorkingCopyModel } from '../../../common/notebookEditorModel.js';
-import { getNotebookEditorFromEditorPane } from '../../notebookBrowser.js';
-import { NotebookMultiCursorController, NotebookMultiCursorState } from '../multicursor/notebookMulticursor.js';
+} from '@/vs/workbench/services/workingCopy/common/workingCopyFileService.js';
+import { NotebookTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
+import { CellKind, NotebookSetting } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { NotebookFileWorkingCopyModel } from '@/vs/workbench/contrib/notebook/common/notebookEditorModel.js';
+import { getNotebookEditorFromEditorPane } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { NotebookMultiCursorController, NotebookMultiCursorState } from '@/vs/workbench/contrib/notebook/browser/contrib/multicursor/notebookMulticursor.js';
 
 export abstract class NotebookSaveParticipant implements IStoredFileWorkingCopySaveParticipant {
     constructor(private readonly _editorService: IEditorService) {}

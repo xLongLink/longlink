@@ -16,15 +16,15 @@ import {
 } from '@vswork/platform/files/common/files.js';
 import { ILabelService } from '@vswork/platform/label/common/label.js';
 
-import { ICustomEditorLabelService } from '../../services/editor/common/customEditorLabelService.js';
-import { IFilesConfigurationService } from '../../services/filesConfiguration/common/filesConfigurationService.js';
+import { ICustomEditorLabelService } from '@/vs/workbench/services/editor/common/customEditorLabelService.js';
+import { IFilesConfigurationService } from '@/vs/workbench/services/filesConfiguration/common/filesConfigurationService.js';
 import {
     EditorInputCapabilities,
     EditorInputWithPreferredResource,
     IFileLimitedEditorInputOptions,
     Verbosity
-} from '../editor.js';
-import { EditorInput } from './editorInput.js';
+} from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
 
 /**
  * The base class for all editor inputs that open resources.

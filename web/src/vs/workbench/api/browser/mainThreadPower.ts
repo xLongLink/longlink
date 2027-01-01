@@ -5,8 +5,8 @@
 
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 
-import { extHostNamedCustomer, IExtHostContext } from '../../services/extensions/common/extHostCustomers.js';
-import { IPowerService } from '../../services/power/common/powerService.js';
+import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
+import { IPowerService } from '@/vs/workbench/services/power/common/powerService.js';
 import {
     ExtHostContext,
     ExtHostPowerShape,
@@ -15,7 +15,7 @@ import {
     PowerSaveBlockerType,
     PowerSystemIdleState,
     PowerThermalState
-} from '../common/extHost.protocol.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
 
 @extHostNamedCustomer(MainContext.MainThreadPower)
 export class MainThreadPower extends Disposable implements MainThreadPowerShape {

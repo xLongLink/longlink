@@ -17,13 +17,13 @@ import {
     IRenderedData,
     IRowData,
     ITableData
-} from '../../../services/extensionManagement/common/extensionFeatures.js';
-import { ExtensionsRegistry } from '../../../services/extensions/common/extensionsRegistry.js';
+} from '@/vs/workbench/services/extensionManagement/common/extensionFeatures.js';
+import { ExtensionsRegistry } from '@/vs/workbench/services/extensions/common/extensionsRegistry.js';
 import {
     ContributedNotebookRendererEntrypoint,
     NotebookEditorPriority,
     RendererMessagingSpec
-} from '../common/notebookCommon.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
 
 const NotebookEditorContribution = Object.freeze({
     type: 'type',

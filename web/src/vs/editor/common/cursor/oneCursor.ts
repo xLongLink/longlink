@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Position } from '../core/position.js';
-import { Range } from '../core/range.js';
-import { Selection } from '../core/selection.js';
-import { CursorState, ICursorSimpleModel, SelectionStartKind, SingleCursorState } from '../cursorCommon.js';
-import { PositionAffinity, TrackedRangeStickiness } from '../model.js';
-import { CursorContext } from './cursorContext.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { CursorState, ICursorSimpleModel, SelectionStartKind, SingleCursorState } from '@/vs/editor/common/cursorCommon.js';
+import { PositionAffinity, TrackedRangeStickiness } from '@/vs/editor/common/model.js';
+import { CursorContext } from '@/vs/editor/common/cursor/cursorContext.js';
 
 /**
  * Represents a single cursor.

@@ -8,11 +8,11 @@ import { CancellationError, onUnexpectedExternalError } from '@vswork/core/commo
 import { createCommandUri } from '@vswork/core/common/htmlContent.js';
 import { DisposableStore } from '@vswork/core/common/lifecycle.js';
 
-import { IPosition, Position } from '../../../common/core/position.js';
-import { Range } from '../../../common/core/range.js';
-import { LanguageFeatureRegistry } from '../../../common/languageFeatureRegistry.js';
-import { Command, InlayHint, InlayHintList, InlayHintsProvider } from '../../../common/languages.js';
-import { ITextModel } from '../../../common/model.js';
+import { IPosition, Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { LanguageFeatureRegistry } from '@/vs/editor/common/languageFeatureRegistry.js';
+import { Command, InlayHint, InlayHintList, InlayHintsProvider } from '@/vs/editor/common/languages.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
 
 export class InlayHintAnchor {
     constructor(

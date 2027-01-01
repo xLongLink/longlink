@@ -10,15 +10,15 @@ import { Disposable } from '@vswork/core/common/lifecycle.js';
 import { IExtensionDescription } from '@vswork/platform/extensions/common/extensions.js';
 import type * as vscode from 'vscode';
 
-import * as extHostProtocol from './extHost.protocol.js';
-import { ViewBadge } from './extHostTypeConverters.js';
-import * as extHostTypes from './extHostTypes.js';
+import * as extHostProtocol from '@/vs/workbench/api/common/extHost.protocol.js';
+import { ViewBadge } from '@/vs/workbench/api/common/extHostTypeConverters.js';
+import * as extHostTypes from '@/vs/workbench/api/common/extHostTypes.js';
 import {
     ExtHostWebview,
     ExtHostWebviews,
     shouldSerializeBuffersForPostMessage,
     toExtensionData
-} from './extHostWebview.js';
+} from '@/vs/workbench/api/common/extHostWebview.js';
 
 class ExtHostWebviewView extends Disposable implements vscode.WebviewView {
     readonly #handle: extHostProtocol.WebviewHandle;

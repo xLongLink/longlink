@@ -7,9 +7,9 @@ import { mainWindow } from '@vswork/core/browser/window.js';
 import { relativePath } from '@vswork/core/common/resources.js';
 import { URI } from '@vswork/core/common/uri.js';
 
-import { IEnvironmentService } from '../../environment/common/environment.js';
-import { IFileService } from '../../files/common/files.js';
-import { AdapterLogger, DEFAULT_LOG_LEVEL, ILogger, LogLevel } from '../common/log.js';
+import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { AdapterLogger, DEFAULT_LOG_LEVEL, ILogger, LogLevel } from '@/vs/platform/log/common/log.js';
 
 export interface IAutomatedWindow {
     codeAutomationLog(type: string, args: unknown[]): void;

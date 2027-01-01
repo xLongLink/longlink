@@ -2,10 +2,10 @@ import { copyFile, mkdir, rm } from 'node:fs/promises';
 
 import { $ } from 'bun';
 
-import { buildBrowserLibraries } from './build/core/browserLibraries';
-import { copyCodicons } from './build/core/codicons';
-import { copyRuntime } from './build/runtime';
-import { bundleToOutput } from './build/workbench/bundle';
+import { buildBrowserLibraries } from '@web/editor/build/core/browserLibraries';
+import { copyCodicons } from '@web/editor/build/core/codicons';
+import { copyRuntime } from '@web/editor/build/runtime';
+import { bundleToOutput } from '@web/editor/build/workbench/bundle';
 
 export async function build() {
     await rm('dist', { recursive: true, force: true });

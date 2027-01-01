@@ -18,7 +18,7 @@ import {
 import { IManagedSettingsService } from '@vswork/platform/policy/common/copilotManagedSettings.js';
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 
-import { ManagedSettingsPresentationService } from '../../../../../../src/vs/workbench/services/configuration/common/managedSettingsPresentation.js';
+import { ManagedSettingsPresentationService } from '@/vs/workbench/services/configuration/common/managedSettingsPresentation.js';
 
 suite('ManagedSettingsPresentationService', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

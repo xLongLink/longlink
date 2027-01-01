@@ -6,10 +6,10 @@
 import { handleAsync } from '@vswork/core/common/errors.js';
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 
-import { IBrowserViewWorkbenchService } from '../../contrib/browserView/common/browserView.js';
-import { ExtensionHostKind } from '../../services/extensions/common/extensionHostKind.js';
-import { extHostNamedCustomer, IExtHostContext } from '../../services/extensions/common/extHostCustomers.js';
-import { ExtHostContext, MainContext, MainThreadBrowserTunnelProxyShape } from '../common/extHost.protocol.js';
+import { IBrowserViewWorkbenchService } from '@/vs/workbench/contrib/browserView/common/browserView.js';
+import { ExtensionHostKind } from '@/vs/workbench/services/extensions/common/extensionHostKind.js';
+import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
+import { ExtHostContext, MainContext, MainThreadBrowserTunnelProxyShape } from '@/vs/workbench/api/common/extHost.protocol.js';
 
 /**
  * Renderer-side bridge for the browser proxies the local extension host runs,

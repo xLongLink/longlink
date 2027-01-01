@@ -17,9 +17,9 @@ import {
     ConfigurationMigration,
     Extensions as WorkbenchConfigurationExtensions,
     IConfigurationMigrationRegistry
-} from '../../../../../../src/vs/workbench/common/configuration.js';
-import { LayoutSettings } from '../../../../../../src/vs/workbench/services/layout/browser/layoutService.js';
-import '../../../../../../src/vs/workbench/browser/workbench.contribution.js';
+} from '@/vs/workbench/common/configuration.js';
+import { LayoutSettings } from '@/vs/workbench/services/layout/browser/layoutService.js';
+import '@/vs/workbench/browser/workbench.contribution.js';
 
 suite('FrostedGlassConfiguration', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

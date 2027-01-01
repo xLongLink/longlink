@@ -9,8 +9,8 @@ import {
     ConfigurationScope,
     Extensions as ConfigurationExtensions,
     IConfigurationRegistry
-} from '../../configuration/common/configurationRegistry.js';
-import { Registry } from '../../registry/common/platform.js';
+} from '@/vs/platform/configuration/common/configurationRegistry.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
 
 const configurationRegistry = Registry.as<IConfigurationRegistry>(ConfigurationExtensions.Configuration);
 configurationRegistry.registerConfiguration({

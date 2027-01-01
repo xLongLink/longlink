@@ -6,15 +6,15 @@
 import { OperatingSystem, OS } from '@vswork/core/common/platform.js';
 import * as nls from '@vswork/core/nls.js';
 
-import { IConfigurationService } from '../../configuration/common/configuration.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import {
     ConfigurationScope,
     Extensions as ConfigExtensions,
     IConfigurationNode,
     IConfigurationRegistry
-} from '../../configuration/common/configurationRegistry.js';
-import { Registry } from '../../registry/common/platform.js';
-import { WAYLAND_KEYMAP_SETTING_ID } from './keyboardLayoutService.js';
+} from '@/vs/platform/configuration/common/configurationRegistry.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { WAYLAND_KEYMAP_SETTING_ID } from '@/vs/platform/keyboardLayout/common/keyboardLayoutService.js';
 
 export const enum DispatchConfig {
     Code,

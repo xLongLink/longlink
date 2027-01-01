@@ -7,10 +7,10 @@ import { Event } from '@vswork/core/common/event.js';
 import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
 import { IProgressIndicator } from '@vswork/platform/progress/common/progress.js';
 
-import { PaneCompositeDescriptor } from '../../../browser/panecomposite.js';
-import { IPaneComposite } from '../../../common/panecomposite.js';
-import { ViewContainerLocation } from '../../../common/views.js';
-import { SINGLE_WINDOW_PARTS } from '../../layout/browser/layoutService.js';
+import { PaneCompositeDescriptor } from '@/vs/workbench/browser/panecomposite.js';
+import { IPaneComposite } from '@/vs/workbench/common/panecomposite.js';
+import { ViewContainerLocation } from '@/vs/workbench/common/views.js';
+import { SINGLE_WINDOW_PARTS } from '@/vs/workbench/services/layout/browser/layoutService.js';
 
 export const IPaneCompositePartService = createDecorator<IPaneCompositePartService>('paneCompositePartService');
 

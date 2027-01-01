@@ -26,18 +26,18 @@ import {
 import { registerTerminalDefaultProfileConfiguration } from '@vswork/platform/terminal/common/terminalPlatformConfiguration.js';
 import { terminalIconsEqual, terminalProfileArgsMatch } from '@vswork/platform/terminal/common/terminalProfiles.js';
 
-import { IWorkbenchEnvironmentService } from '../../../services/environment/common/environmentService.js';
-import { IExtensionService } from '../../../services/extensions/common/extensions.js';
-import { IRemoteAgentService } from '../../../services/remote/common/remoteAgentService.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
 import {
     IRegisterContributedProfileArgs,
     ITerminalProfileProvider,
     ITerminalProfileService
-} from '../common/terminal.js';
-import { TerminalContextKeys } from '../common/terminalContextKey.js';
-import { ITerminalContributionService } from '../common/terminalExtensionPoints.js';
-import { ITerminalInstanceService } from './terminal.js';
-import { refreshTerminalActions } from './terminalActions.js';
+} from '@/vs/workbench/contrib/terminal/common/terminal.js';
+import { TerminalContextKeys } from '@/vs/workbench/contrib/terminal/common/terminalContextKey.js';
+import { ITerminalContributionService } from '@/vs/workbench/contrib/terminal/common/terminalExtensionPoints.js';
+import { ITerminalInstanceService } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
+import { refreshTerminalActions } from '@/vs/workbench/contrib/terminal/browser/terminalActions.js';
 
 /*
  * Links TerminalService with TerminalProfileResolverService

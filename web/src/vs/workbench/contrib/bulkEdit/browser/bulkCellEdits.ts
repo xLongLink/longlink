@@ -13,8 +13,8 @@ import { WorkspaceEditMetadata } from '@vswork/editor/common/languages.js';
 import { IProgress } from '@vswork/platform/progress/common/progress.js';
 import { UndoRedoGroup, UndoRedoSource } from '@vswork/platform/undoRedo/common/undoRedo.js';
 
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { getNotebookEditorFromEditorPane } from '../../notebook/browser/notebookBrowser.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { getNotebookEditorFromEditorPane } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
 import {
     CellUri,
     ICellPartialMetadataEdit,
@@ -23,8 +23,8 @@ import {
     ISelectionState,
     IWorkspaceNotebookCellEdit,
     SelectionStateType
-} from '../../notebook/common/notebookCommon.js';
-import { INotebookEditorModelResolverService } from '../../notebook/common/notebookEditorModelResolverService.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { INotebookEditorModelResolverService } from '@/vs/workbench/contrib/notebook/common/notebookEditorModelResolverService.js';
 
 export class ResourceNotebookCellEdit extends ResourceEdit implements IWorkspaceNotebookCellEdit {
     static is(candidate: unknown): candidate is IWorkspaceNotebookCellEdit {

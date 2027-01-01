@@ -10,8 +10,8 @@ import * as json from '@vswork/core/common/json.js';
 import * as types from '@vswork/core/common/types.js';
 import { URI, UriComponents } from '@vswork/core/common/uri.js';
 
-import { createDecorator } from '../../instantiation/common/instantiation.js';
-import { IWorkspaceFolder } from '../../workspace/common/workspace.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IWorkspaceFolder } from '@/vs/platform/workspace/common/workspace.js';
 
 export const IConfigurationService = createDecorator<IConfigurationService>('configurationService');
 

@@ -8,7 +8,7 @@ import assert from 'assert';
 import { Color } from '@vswork/core/common/color.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { Registry } from '../../../../../src/vs/platform/registry/common/platform.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
 import {
     chartsBlue,
     chartsGreen,
@@ -25,9 +25,9 @@ import {
     confettiColor6,
     Extensions,
     IColorRegistry
-} from '../../../../../src/vs/platform/theme/common/colorRegistry.js';
-import { ColorScheme } from '../../../../../src/vs/platform/theme/common/theme.js';
-import { TestColorTheme } from './testThemeService.js';
+} from '@/vs/platform/theme/common/colorRegistry.js';
+import { ColorScheme } from '@/vs/platform/theme/common/theme.js';
+import { TestColorTheme } from '@web/editor/tests/platform/theme/common/testThemeService.js';
 
 suite('Confetti Colors', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

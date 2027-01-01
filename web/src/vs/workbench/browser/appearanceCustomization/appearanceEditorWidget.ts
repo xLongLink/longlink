@@ -20,9 +20,9 @@ import { inputBackground } from '@vswork/platform/theme/common/colors/inputColor
 import { asCssVariable } from '@vswork/platform/theme/common/colorUtils.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { getAppearanceIconKind, normalizeHexColor } from '../../common/appearanceCustomization/appearanceValue.js';
-import { AppearanceCustomization, IEmbeddedAppearance } from './appearanceCustomization.js';
-import { AppearanceCustomizationValue, IAppearanceCustomizationOptions } from './appearanceCustomizationModel.js';
+import { getAppearanceIconKind, normalizeHexColor } from '@/vs/workbench/common/appearanceCustomization/appearanceValue.js';
+import { AppearanceCustomization, IEmbeddedAppearance } from '@/vs/workbench/browser/appearanceCustomization/appearanceCustomization.js';
+import { AppearanceCustomizationValue, IAppearanceCustomizationOptions } from '@/vs/workbench/browser/appearanceCustomization/appearanceCustomizationModel.js';
 
 export interface IAppearanceEditorState {
     readonly name: string;

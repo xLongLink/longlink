@@ -8,7 +8,7 @@ import { Emitter } from '@vswork/core/common/event.js';
 import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
 import { constObservable, IObservable, IReader } from '@vswork/core/common/observable.js';
 
-import { createDecorator } from '../../instantiation/common/instantiation.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 
 export const IUserInteractionService = createDecorator<IUserInteractionService>('userInteractionService');
 

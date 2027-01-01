@@ -8,7 +8,7 @@ import { createFastDomNode, FastDomNode } from '@vswork/core/browser/fastDomNode
 import { PixelRatio } from '@vswork/core/browser/pixelRatio.js';
 import { IThemeService, Themable } from '@vswork/platform/theme/common/themeService.js';
 
-import { INotebookEditorDelegate, NotebookOverviewRulerLane } from '../notebookBrowser.js';
+import { INotebookEditorDelegate, NotebookOverviewRulerLane } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
 
 export class NotebookOverviewRuler extends Themable {
     private readonly _domNode: FastDomNode<HTMLCanvasElement>;

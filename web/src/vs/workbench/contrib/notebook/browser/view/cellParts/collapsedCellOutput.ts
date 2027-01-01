@@ -9,8 +9,8 @@ import { ThemeIcon } from '@vswork/core/common/themables.js';
 import { localize } from '@vswork/core/nls.js';
 import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
 
-import { EXPAND_CELL_OUTPUT_COMMAND_ID, INotebookEditor } from '../../notebookBrowser.js';
-import { CellContentPart } from '../cellPart.js';
+import { EXPAND_CELL_OUTPUT_COMMAND_ID, INotebookEditor } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { CellContentPart } from '@/vs/workbench/contrib/notebook/browser/view/cellPart.js';
 
 const $ = DOM.$;
 

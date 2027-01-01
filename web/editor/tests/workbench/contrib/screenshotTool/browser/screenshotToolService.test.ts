@@ -27,21 +27,21 @@ import {
     MockKeybindingService
 } from '@vswork/platform/tests/keybinding/common/mockKeybindingService.js';
 
-import { IEditorPane } from '../../../../../../src/vs/workbench/common/editor.js';
-import { ImageCarouselEditorInput } from '../../../../../../src/vs/workbench/contrib/imageCarousel/browser/imageCarouselEditorInput.js';
-import { resolveScreenshotSelection } from '../../../../../../src/vs/workbench/contrib/screenshotTool/browser/screenshotSelection.js';
+import { IEditorPane } from '@/vs/workbench/common/editor.js';
+import { ImageCarouselEditorInput } from '@/vs/workbench/contrib/imageCarousel/browser/imageCarouselEditorInput.js';
+import { resolveScreenshotSelection } from '@/vs/workbench/contrib/screenshotTool/browser/screenshotSelection.js';
 import {
     createScreenshotToolImage,
     getScreenshotToolImageData,
     ScreenshotToolEntryPoint,
     ScreenshotToolResult,
     ScreenshotToolSurface
-} from '../../../../../../src/vs/workbench/contrib/screenshotTool/browser/screenshotTool.js';
-import { ScreenshotToolService } from '../../../../../../src/vs/workbench/contrib/screenshotTool/browser/screenshotToolService.js';
-import { IEditorService } from '../../../../../../src/vs/workbench/services/editor/common/editorService.js';
-import { IHostService } from '../../../../../../src/vs/workbench/services/host/browser/host.js';
-import { IWorkbenchLayoutService } from '../../../../../../src/vs/workbench/services/layout/browser/layoutService.js';
-import { TestScreenshotToolTelemetryService } from './screenshotToolTestUtils.js';
+} from '@/vs/workbench/contrib/screenshotTool/browser/screenshotTool.js';
+import { ScreenshotToolService } from '@/vs/workbench/contrib/screenshotTool/browser/screenshotToolService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
+import { IWorkbenchLayoutService } from '@/vs/workbench/services/layout/browser/layoutService.js';
+import { TestScreenshotToolTelemetryService } from '@web/editor/tests/workbench/contrib/screenshotTool/browser/screenshotToolTestUtils.js';
 
 suite('ScreenshotTool', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

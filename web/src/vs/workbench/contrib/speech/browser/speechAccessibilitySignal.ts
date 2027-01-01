@@ -9,8 +9,8 @@ import {
     IAccessibilitySignalService
 } from '@vswork/platform/accessibilitySignal/browser/accessibilitySignalService.js';
 
-import { IWorkbenchContribution } from '../../../common/contributions.js';
-import { ISpeechService } from '../common/speechService.js';
+import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
+import { ISpeechService } from '@/vs/workbench/contrib/speech/common/speechService.js';
 
 export class SpeechAccessibilitySignalContribution extends Disposable implements IWorkbenchContribution {
     static readonly ID = 'workbench.contrib.speechAccessibilitySignal';

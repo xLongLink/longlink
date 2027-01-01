@@ -7,7 +7,7 @@ import { CancellationToken } from '@vswork/core/common/cancellation.js';
 import { basename } from '@vswork/core/common/path.js';
 import { CompletionItem, CompletionItemKind, CompletionItemProvider } from '@vswork/editor/common/languages.js';
 
-import { ISimpleCompletion, SimpleCompletionItem } from '../../../../services/suggest/browser/simpleCompletionItem.js';
+import { ISimpleCompletion, SimpleCompletionItem } from '@/vs/workbench/services/suggest/browser/simpleCompletionItem.js';
 
 export enum TerminalCompletionItemKind {
     // Extension host kinds

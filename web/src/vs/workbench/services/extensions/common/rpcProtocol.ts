@@ -14,14 +14,14 @@ import { isUriComponents } from '@vswork/core/common/uri.js';
 import { IURITransformer, transformIncomingURIs } from '@vswork/core/common/uriIpc.js';
 import { IMessagePassingProtocol } from '@vswork/core/parts/ipc/common/ipc.js';
 
-import { CanceledLazyPromise, LazyPromise } from './lazyPromise.js';
+import { CanceledLazyPromise, LazyPromise } from '@/vs/workbench/services/extensions/common/lazyPromise.js';
 import {
     getStringIdentifierForProxy,
     IRPCProtocol,
     Proxied,
     ProxyIdentifier,
     SerializableObjectWithBuffers
-} from './proxyIdentifier.js';
+} from '@/vs/workbench/services/extensions/common/proxyIdentifier.js';
 
 function isRpcMethod(value: unknown): value is (...args: unknown[]) => unknown {
     return typeof value === 'function';

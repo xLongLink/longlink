@@ -25,19 +25,19 @@ import {
 } from '@vswork/core/common/observable.js';
 import { isDefined } from '@vswork/core/common/types.js';
 
-import { ISerializedLineRange, LineRange, LineRangeSet } from '../../../common/core/ranges/lineRange.js';
-import { DefaultLinesDiffComputer } from '../../../common/diff/defaultLinesDiffComputer/defaultLinesDiffComputer.js';
-import { optimizeSequenceDiffs } from '../../../common/diff/defaultLinesDiffComputer/heuristicSequenceOptimizations.js';
-import { IDocumentDiff } from '../../../common/diff/documentDiffProvider.js';
-import { MovedText } from '../../../common/diff/linesDiffComputer.js';
-import { DetailedLineRangeMapping, LineRangeMapping, RangeMapping } from '../../../common/diff/rangeMapping.js';
-import { IDiffEditorModel, IDiffEditorViewModel } from '../../../common/editorCommon.js';
-import { ITextModel } from '../../../common/model.js';
-import { TextEditInfo } from '../../../common/model/bracketPairsTextModelPart/bracketPairsTree/beforeEditPositionMapper.js';
-import { combineTextEditInfos } from '../../../common/model/bracketPairsTextModelPart/bracketPairsTree/combineTextEditInfos.js';
-import { DiffEditorOptions } from './diffEditorOptions.js';
-import { IDiffProviderFactoryService } from './diffProviderFactoryService.js';
-import { filterWithPrevious } from './utils.js';
+import { ISerializedLineRange, LineRange, LineRangeSet } from '@/vs/editor/common/core/ranges/lineRange.js';
+import { DefaultLinesDiffComputer } from '@/vs/editor/common/diff/defaultLinesDiffComputer/defaultLinesDiffComputer.js';
+import { optimizeSequenceDiffs } from '@/vs/editor/common/diff/defaultLinesDiffComputer/heuristicSequenceOptimizations.js';
+import { IDocumentDiff } from '@/vs/editor/common/diff/documentDiffProvider.js';
+import { MovedText } from '@/vs/editor/common/diff/linesDiffComputer.js';
+import { DetailedLineRangeMapping, LineRangeMapping, RangeMapping } from '@/vs/editor/common/diff/rangeMapping.js';
+import { IDiffEditorModel, IDiffEditorViewModel } from '@/vs/editor/common/editorCommon.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { TextEditInfo } from '@/vs/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/beforeEditPositionMapper.js';
+import { combineTextEditInfos } from '@/vs/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/combineTextEditInfos.js';
+import { DiffEditorOptions } from '@/vs/editor/browser/widget/diffEditor/diffEditorOptions.js';
+import { IDiffProviderFactoryService } from '@/vs/editor/browser/widget/diffEditor/diffProviderFactoryService.js';
+import { filterWithPrevious } from '@/vs/editor/browser/widget/diffEditor/utils.js';
 
 export class DiffEditorViewModel extends Disposable implements IDiffEditorViewModel {
     private readonly _isDiffUpToDate = observableValue<boolean>(this, false);

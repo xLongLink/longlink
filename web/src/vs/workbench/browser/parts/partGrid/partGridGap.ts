@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import './media/partGrid.css';
+import '@/vs/workbench/browser/parts/partGrid/media/partGrid.css';
 import { isHTMLElement } from '@vswork/core/browser/dom.js';
 import { Direction, Grid, GridNode, isGridBranchNode, IView } from '@vswork/ui/base/grid/grid.js';
 import { Orientation } from '@vswork/ui/base/sash/sash.js';

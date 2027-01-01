@@ -32,8 +32,8 @@ import {
     getResourceToLoad,
     loadLocalResource,
     WebviewResourceResponse
-} from '../../../../../../src/vs/workbench/contrib/webview/browser/resourceLoading.js';
-import { TestFileService } from '../../../common/workbenchTestServices.js';
+} from '@/vs/workbench/contrib/webview/browser/resourceLoading.js';
+import { TestFileService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
 
 suite('Webview Resource Loading - getResourceToLoad', () => {
     const disposableStore = ensureNoDisposablesAreLeakedInTestSuite();

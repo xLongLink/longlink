@@ -37,23 +37,23 @@ import { IInstantiationService } from '@vswork/platform/instantiation/common/ins
 import { IProgress, IProgressStep, Progress } from '@vswork/platform/progress/common/progress.js';
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 
-import { SideBySideEditor } from '../../../browser/parts/editor/sideBySideEditor.js';
+import { SideBySideEditor } from '@/vs/workbench/browser/parts/editor/sideBySideEditor.js';
 import {
     IWorkbenchContribution,
     registerWorkbenchContribution2,
     WorkbenchPhase
-} from '../../../common/contributions.js';
-import { SaveReason } from '../../../common/editor.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { IHostService } from '../../../services/host/browser/host.js';
+} from '@/vs/workbench/common/contributions.js';
+import { SaveReason } from '@/vs/workbench/common/editor.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
 import {
     ITextFileEditorModel,
     ITextFileSaveParticipant,
     ITextFileSaveParticipantContext,
     ITextFileService
-} from '../../../services/textfile/common/textfiles.js';
-import { CustomEditorInput } from '../../customEditor/browser/customEditorInput.js';
-import { getModifiedRanges } from '../../format/browser/formatModified.js';
+} from '@/vs/workbench/services/textfile/common/textfiles.js';
+import { CustomEditorInput } from '@/vs/workbench/contrib/customEditor/browser/customEditorInput.js';
+import { getModifiedRanges } from '@/vs/workbench/contrib/format/browser/formatModified.js';
 
 export class TrimWhitespaceParticipant implements ITextFileSaveParticipant {
     constructor(

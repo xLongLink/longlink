@@ -5,7 +5,7 @@
 
 import { KeybindingsRegistry, KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
 
-import { ITerminalGroupService } from './terminal.js';
+import { ITerminalGroupService } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
 
 export function setupTerminalCommands(): void {
     registerOpenTerminalAtIndexCommands();

@@ -5,12 +5,12 @@
 
 import * as arrays from '@vswork/core/common/arrays.js';
 
-import { IRange, Range } from '../core/range.js';
-import { MetadataConsts } from '../encodedTokenAttributes.js';
-import { ILanguageIdCodec } from '../languages.js';
-import { ITextModel } from '../model.js';
-import { LineTokens } from './lineTokens.js';
-import { SparseMultilineTokens } from './sparseMultilineTokens.js';
+import { IRange, Range } from '@/vs/editor/common/core/range.js';
+import { MetadataConsts } from '@/vs/editor/common/encodedTokenAttributes.js';
+import { ILanguageIdCodec } from '@/vs/editor/common/languages.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { LineTokens } from '@/vs/editor/common/tokens/lineTokens.js';
+import { SparseMultilineTokens } from '@/vs/editor/common/tokens/sparseMultilineTokens.js';
 
 /**
  * Represents sparse tokens in a text model.

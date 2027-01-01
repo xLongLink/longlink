@@ -6,7 +6,7 @@
 import { IObjectTreeElement, ITreeNode } from '@vswork/ui/base/tree/tree.js';
 import { IMatch } from '@vswork/core/common/filters.js';
 
-import { IQuickTreeItem } from '../../common/quickInput.js';
+import { IQuickTreeItem } from '@/vs/platform/quickinput/common/quickInput.js';
 
 export interface IQuickTreeFilterData {
     readonly labelHighlights?: IMatch[];

@@ -7,8 +7,8 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { ReplayEntry } from '../../../../../src/vs/platform/terminal/common/terminalProcess.js';
-import { TerminalRecorder } from '../../../../../src/vs/platform/terminal/common/terminalRecorder.js';
+import { ReplayEntry } from '@/vs/platform/terminal/common/terminalProcess.js';
+import { TerminalRecorder } from '@/vs/platform/terminal/common/terminalRecorder.js';
 
 async function eventsEqual(recorder: TerminalRecorder, expected: ReplayEntry[]) {
     const actual = (await recorder.generateReplayEvent()).events;

@@ -32,38 +32,38 @@ import { ServiceCollection } from '@vswork/platform/instantiation/common/service
 import { ILogService } from '@vswork/platform/log/common/log.js';
 import { bindContextKey, observableConfigValue } from '@vswork/platform/observable/common/platformObservableUtils.js';
 
-import { IDiffEditorOptions } from '../../../common/config/editorOptions.js';
-import { Position } from '../../../common/core/position.js';
-import { IRange, Range } from '../../../common/core/range.js';
-import { OffsetRange } from '../../../common/core/ranges/offsetRange.js';
-import { ISelection, Selection } from '../../../common/core/selection.js';
-import { DetailedLineRangeMapping, RangeMapping } from '../../../common/diff/rangeMapping.js';
-import { IDiffEditor } from '../../../common/editorCommon.js';
-import { EditorContextKeys } from '../../../common/editorContextKeys.js';
-import { IMultiDiffResourceId, MULTI_DIFF_EDITOR_SYNC_SPLIT_VIEW_SETTING } from '../../../common/multiDiffEditor.js';
-import { ICodeEditor } from '../../editorBrowser.js';
-import { allowsTrueInlineDiffRendering } from '../diffEditor/components/diffEditorViewZones/diffEditorViewZones.js';
-import { translatePosition } from '../diffEditor/utils.js';
-import { ICompressedVirtualizedScrollLayout } from './compressedVirtualizedScrollLayout.js';
+import { IDiffEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { IRange, Range } from '@/vs/editor/common/core/range.js';
+import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
+import { ISelection, Selection } from '@/vs/editor/common/core/selection.js';
+import { DetailedLineRangeMapping, RangeMapping } from '@/vs/editor/common/diff/rangeMapping.js';
+import { IDiffEditor } from '@/vs/editor/common/editorCommon.js';
+import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
+import { IMultiDiffResourceId, MULTI_DIFF_EDITOR_SYNC_SPLIT_VIEW_SETTING } from '@/vs/editor/common/multiDiffEditor.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { allowsTrueInlineDiffRendering } from '@/vs/editor/browser/widget/diffEditor/components/diffEditorViewZones/diffEditorViewZones.js';
+import { translatePosition } from '@/vs/editor/browser/widget/diffEditor/utils.js';
+import { ICompressedVirtualizedScrollLayout } from '@/vs/editor/browser/widget/multiDiffEditor/compressedVirtualizedScrollLayout.js';
 import {
     CompressedVirtualizedScrollView,
     ICompressedVirtualizedScrollItem,
     ICompressedVirtualizedScrollItemContext
-} from './compressedVirtualizedScrollView.js';
+} from '@/vs/editor/browser/widget/multiDiffEditor/compressedVirtualizedScrollView.js';
 import {
     binaryFilePlaceholderContentHeight,
     DiffEditorItemBinding,
     DiffEditorItemTemplate,
     ISplitViewRatioSync
-} from './diffEditorItemTemplate.js';
-import { IDocumentDiffItem } from './model.js';
-import { formatDiffItemKey, formatUri, ILoggedDiffItem, MultiDiffEditorLogger } from './multiDiffEditorLogging.js';
-import { IMultiDiffEditorVariantConfiguration } from './multiDiffEditorOptions.js';
-import { DocumentDiffItemViewModel, MultiDiffEditorViewModel } from './multiDiffEditorViewModel.js';
-import { RevealOptions } from './multiDiffEditorWidget.js';
-import './style.css';
-import { ManagedVirtualizedItem, VirtualizedItemManager } from './virtualizedItemManager.js';
-import { IWorkbenchUIElementFactory } from './workbenchUIElementFactory.js';
+} from '@/vs/editor/browser/widget/multiDiffEditor/diffEditorItemTemplate.js';
+import { IDocumentDiffItem } from '@/vs/editor/browser/widget/multiDiffEditor/model.js';
+import { formatDiffItemKey, formatUri, ILoggedDiffItem, MultiDiffEditorLogger } from '@/vs/editor/browser/widget/multiDiffEditor/multiDiffEditorLogging.js';
+import { IMultiDiffEditorVariantConfiguration } from '@/vs/editor/browser/widget/multiDiffEditor/multiDiffEditorOptions.js';
+import { DocumentDiffItemViewModel, MultiDiffEditorViewModel } from '@/vs/editor/browser/widget/multiDiffEditor/multiDiffEditorViewModel.js';
+import { RevealOptions } from '@/vs/editor/browser/widget/multiDiffEditor/multiDiffEditorWidget.js';
+import '@/vs/editor/browser/widget/multiDiffEditor/style.css';
+import { ManagedVirtualizedItem, VirtualizedItemManager } from '@/vs/editor/browser/widget/multiDiffEditor/virtualizedItemManager.js';
+import { IWorkbenchUIElementFactory } from '@/vs/editor/browser/widget/multiDiffEditor/workbenchUIElementFactory.js';
 
 export class MultiDiffEditorWidgetImpl extends Disposable {
     private readonly _scrollView;

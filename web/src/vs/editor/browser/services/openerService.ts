@@ -29,7 +29,7 @@ import {
     ResolveExternalUriOptions
 } from '@vswork/platform/opener/common/opener.js';
 
-import { ICodeEditorService } from './codeEditorService.js';
+import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
 
 interface IExternalUriOpenTarget {
     readonly sourceUri: URI;

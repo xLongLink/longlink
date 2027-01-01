@@ -9,16 +9,16 @@ import { URI, UriComponents } from '@vswork/core/common/uri.js';
 import { IFileService } from '@vswork/platform/files/common/files.js';
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { IWorkbenchContribution } from '../../../../common/contributions.js';
-import { IEditorSerializer } from '../../../../common/editor.js';
-import { EditorInput } from '../../../../common/editor/editorInput.js';
-import { ITextEditorService } from '../../../../services/textfile/common/textEditorService.js';
-import { IWorkingCopyIdentifier, NO_TYPE_ID } from '../../../../services/workingCopy/common/workingCopy.js';
+import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
+import { IEditorSerializer } from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { ITextEditorService } from '@/vs/workbench/services/textfile/common/textEditorService.js';
+import { IWorkingCopyIdentifier, NO_TYPE_ID } from '@/vs/workbench/services/workingCopy/common/workingCopy.js';
 import {
     IWorkingCopyEditorHandler,
     IWorkingCopyEditorService
-} from '../../../../services/workingCopy/common/workingCopyEditorService.js';
-import { FileEditorInput } from './fileEditorInput.js';
+} from '@/vs/workbench/services/workingCopy/common/workingCopyEditorService.js';
+import { FileEditorInput } from '@/vs/workbench/contrib/files/browser/editors/fileEditorInput.js';
 
 interface ISerializedFileEditorInput {
     resourceJSON: UriComponents;

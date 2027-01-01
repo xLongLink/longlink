@@ -15,7 +15,7 @@ import { localize } from '@vswork/core/nls.js';
 import { Range } from '@vswork/editor/common/core/range.js';
 import { SymbolKinds, SymbolTag } from '@vswork/editor/common/languages.js';
 
-import { TypeHierarchyDirection, TypeHierarchyItem, TypeHierarchyModel } from '../common/typeHierarchy.js';
+import { TypeHierarchyDirection, TypeHierarchyItem, TypeHierarchyModel } from '@/vs/workbench/contrib/typeHierarchy/common/typeHierarchy.js';
 
 export class Type {
     constructor(

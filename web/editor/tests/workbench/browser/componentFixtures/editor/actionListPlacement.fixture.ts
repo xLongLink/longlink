@@ -18,8 +18,8 @@ import { ContextViewService } from '@vswork/platform/contextview/browser/context
 import { ILayoutService } from '@vswork/platform/layout/browser/layoutService.js';
 import { defaultButtonStyles } from '@vswork/platform/theme/browser/defaultStyles.js';
 
-import { createPullRequestResourceHover } from '../../../../../../src/vs/workbench/contrib/github/browser/githubResourceHover.js';
-import { createEditorServices, defineComponentFixture, defineThemedFixtureGroup } from '../fixtureUtils.js';
+import { createPullRequestResourceHover } from '@/vs/workbench/contrib/github/browser/githubResourceHover.js';
+import { createEditorServices, defineComponentFixture, defineThemedFixtureGroup } from '@web/editor/tests/workbench/browser/componentFixtures/fixtureUtils.js';
 
 function collectionFixture(
     count: number,

@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IPartialEditorMouseEvent, MouseTargetType } from '../../../../browser/editorBrowser.js';
-import { IRange } from '../../../../common/core/range.js';
-import { ColorDecorationInjectedTextMarker } from '../colorDetector.js';
+import { IPartialEditorMouseEvent, MouseTargetType } from '@/vs/editor/browser/editorBrowser.js';
+import { IRange } from '@/vs/editor/common/core/range.js';
+import { ColorDecorationInjectedTextMarker } from '@/vs/editor/contrib/colorPicker/browser/colorDetector.js';
 
 export function isOnColorDecorator(mouseEvent: IPartialEditorMouseEvent): boolean {
     const target = mouseEvent.target;

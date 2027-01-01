@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as platform from '../common/platform.js';
-import * as browser from './browser.js';
-import { mainWindow } from './window.js';
+import * as platform from '@/vs/base/common/platform.js';
+import * as browser from '@/vs/base/browser/browser.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
 
 export const enum KeyboardSupport {
     Always,

@@ -14,14 +14,14 @@ import { localize } from '@vswork/core/nls.js';
 import { IClipboardService } from '@vswork/platform/clipboard/common/clipboardService.js';
 import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
 
-import { EditorOption } from '../../../../../common/config/editorOptions.js';
-import { DetailedLineRangeMapping } from '../../../../../common/diff/rangeMapping.js';
-import { EndOfLineSequence, ITextModel } from '../../../../../common/model.js';
-import { IEditorMouseEvent, MouseTargetType } from '../../../../editorBrowser.js';
-import { CodeEditorWidget } from '../../../codeEditor/codeEditorWidget.js';
-import { DiffEditorWidget } from '../../diffEditorWidget.js';
-import { enableCopySelection } from './copySelection.js';
-import { RenderLinesResult } from './renderLines.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { DetailedLineRangeMapping } from '@/vs/editor/common/diff/rangeMapping.js';
+import { EndOfLineSequence, ITextModel } from '@/vs/editor/common/model.js';
+import { IEditorMouseEvent, MouseTargetType } from '@/vs/editor/browser/editorBrowser.js';
+import { CodeEditorWidget } from '@/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
+import { DiffEditorWidget } from '@/vs/editor/browser/widget/diffEditor/diffEditorWidget.js';
+import { enableCopySelection } from '@/vs/editor/browser/widget/diffEditor/components/diffEditorViewZones/copySelection.js';
+import { RenderLinesResult } from '@/vs/editor/browser/widget/diffEditor/components/diffEditorViewZones/renderLines.js';
 
 export class InlineDiffDeletedCodeMargin extends Disposable {
     private readonly _diffActions: HTMLElement;

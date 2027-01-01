@@ -8,8 +8,8 @@ import { onUnexpectedExternalError } from '@vswork/core/common/errors.js';
 import { HierarchicalKind } from '@vswork/core/common/hierarchicalKind.js';
 import { ActionSet } from '@vswork/platform/actionWidget/common/actionWidget.js';
 
-import { Position } from '../../../common/core/position.js';
-import * as languages from '../../../common/languages.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import * as languages from '@/vs/editor/common/languages.js';
 
 export const CodeActionKind = new (class {
     public readonly QuickFix = new HierarchicalKind('quickfix');

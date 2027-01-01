@@ -5,8 +5,8 @@
 
 import assert from 'assert';
 
-import { layout, LayoutAnchorPosition } from '../../../../src/vs/base/common/layout.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from './utils.js';
+import { layout, LayoutAnchorPosition } from '@/vs/base/common/layout.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 suite('Layout', function () {
     test('layout', () => {

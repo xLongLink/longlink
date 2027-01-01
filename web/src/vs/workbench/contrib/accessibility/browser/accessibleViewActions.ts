@@ -18,7 +18,7 @@ import { Action2, MenuId, registerAction2 } from '@vswork/platform/actions/commo
 import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js';
 import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
 
-import { AccessibilityCommandId } from '../common/accessibilityCommands.js';
+import { AccessibilityCommandId } from '@/vs/workbench/contrib/accessibility/common/accessibilityCommands.js';
 import {
     accessibilityHelpIsShown,
     accessibleViewContainsCodeBlocks,
@@ -29,7 +29,7 @@ import {
     accessibleViewIsShown,
     accessibleViewSupportsNavigation,
     accessibleViewVerbosityEnabled
-} from './accessibilityConfiguration.js';
+} from '@/vs/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
 
 const accessibleViewMenu = { id: MenuId.AccessibleView, group: 'navigation', when: accessibleViewIsShown };
 const commandPalette = { id: MenuId.CommandPalette, group: '', order: 1 };

@@ -5,8 +5,8 @@
 
 import { asPromise } from '@vswork/core/common/async.js';
 import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import './media/activitybarpart.css';
-import './media/activityaction.css';
+import '@/vs/workbench/browser/parts/activitybar/media/activitybarpart.css';
+import '@/vs/workbench/browser/parts/activitybar/media/activityaction.css';
 import { onDidChangeFullscreen } from '@vswork/core/browser/browser.js';
 import {
     $,
@@ -44,7 +44,7 @@ import { activeContrastBorder, contrastBorder, focusBorder } from '@vswork/platf
 import { IColorTheme, IThemeService, registerThemingParticipant } from '@vswork/platform/theme/common/themeService.js';
 import { getMenuBarVisibility, MenuSettings, TitleBarSetting } from '@vswork/platform/window/common/window.js';
 
-import { IsSessionsWindowContext } from '../../../common/contextkeys.js';
+import { IsSessionsWindowContext } from '@/vs/workbench/common/contextkeys.js';
 import {
     ACTIVITY_BAR_ACTIVE_BACKGROUND,
     ACTIVITY_BAR_ACTIVE_BORDER,
@@ -58,11 +58,11 @@ import {
     ACTIVITY_BAR_INACTIVE_FOREGROUND,
     MODERN_ACTIVITY_BAR_BACKGROUND,
     MODERN_ACTIVITY_BAR_INACTIVE_BACKGROUND
-} from '../../../common/theme.js';
-import { IViewDescriptorService, ViewContainerLocation, ViewContainerLocationToString } from '../../../common/views.js';
-import { IWorkbenchEnvironmentService } from '../../../services/environment/common/environmentService.js';
-import { IExtensionService } from '../../../services/extensions/common/extensions.js';
-import { IHostService } from '../../../services/host/browser/host.js';
+} from '@/vs/workbench/common/theme.js';
+import { IViewDescriptorService, ViewContainerLocation, ViewContainerLocationToString } from '@/vs/workbench/common/views.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
 import {
     ActivityBarPosition,
     FLOATING_PANEL_INNER_MARGIN,
@@ -75,15 +75,15 @@ import {
     LayoutSettings,
     Parts,
     Position
-} from '../../../services/layout/browser/layoutService.js';
-import { IViewsService } from '../../../services/views/common/viewsService.js';
-import { ToggleSidebarPositionAction, ToggleSidebarVisibilityAction } from '../../actions/layoutActions.js';
-import { Part } from '../../part.js';
-import { SwitchCompositeViewAction } from '../compositeBarActions.js';
-import { GlobalCompositeBar } from '../globalCompositeBar.js';
-import { IPaneCompositeBarOptions, PaneCompositeBar } from '../paneCompositeBar.js';
-import { IPaneCompositePart } from '../paneCompositePart.js';
-import { CustomMenubarControl } from '../titlebar/menubarControl.js';
+} from '@/vs/workbench/services/layout/browser/layoutService.js';
+import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
+import { ToggleSidebarPositionAction, ToggleSidebarVisibilityAction } from '@/vs/workbench/browser/actions/layoutActions.js';
+import { Part } from '@/vs/workbench/browser/part.js';
+import { SwitchCompositeViewAction } from '@/vs/workbench/browser/parts/compositeBarActions.js';
+import { GlobalCompositeBar } from '@/vs/workbench/browser/parts/globalCompositeBar.js';
+import { IPaneCompositeBarOptions, PaneCompositeBar } from '@/vs/workbench/browser/parts/paneCompositeBar.js';
+import { IPaneCompositePart } from '@/vs/workbench/browser/parts/paneCompositePart.js';
+import { CustomMenubarControl } from '@/vs/workbench/browser/parts/titlebar/menubarControl.js';
 
 export class ActivitybarPart extends Part {
     static readonly ACTION_HEIGHT = 48;

@@ -7,21 +7,21 @@ import { CancelablePromise, RunOnceScheduler } from '@vswork/core/common/async.j
 import { onUnexpectedError } from '@vswork/core/common/errors.js';
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 
-import { ICodeEditor } from '../../../browser/editorBrowser.js';
-import { EditorContributionInstantiation, registerEditorContribution } from '../../../browser/editorExtensions.js';
-import { EditorOption, IEditorMinimapOptions } from '../../../common/config/editorOptions.js';
-import { IEditorContribution, IEditorDecorationsCollection } from '../../../common/editorCommon.js';
-import { StandardTokenType } from '../../../common/encodedTokenAttributes.js';
-import { ILanguageConfigurationService } from '../../../common/languages/languageConfigurationRegistry.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { EditorContributionInstantiation, registerEditorContribution } from '@/vs/editor/browser/editorExtensions.js';
+import { EditorOption, IEditorMinimapOptions } from '@/vs/editor/common/config/editorOptions.js';
+import { IEditorContribution, IEditorDecorationsCollection } from '@/vs/editor/common/editorCommon.js';
+import { StandardTokenType } from '@/vs/editor/common/encodedTokenAttributes.js';
+import { ILanguageConfigurationService } from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
 import {
     IModelDeltaDecoration,
     MinimapPosition,
     MinimapSectionHeaderStyle,
     TrackedRangeStickiness
-} from '../../../common/model.js';
-import { ModelDecorationOptions } from '../../../common/model/textModel.js';
-import { IEditorWorkerService } from '../../../common/services/editorWorker.js';
-import { FindSectionHeaderOptions, SectionHeader } from '../../../common/services/findSectionHeaders.js';
+} from '@/vs/editor/common/model.js';
+import { ModelDecorationOptions } from '@/vs/editor/common/model/textModel.js';
+import { IEditorWorkerService } from '@/vs/editor/common/services/editorWorker.js';
+import { FindSectionHeaderOptions, SectionHeader } from '@/vs/editor/common/services/findSectionHeaders.js';
 
 export class SectionHeaderDetector extends Disposable implements IEditorContribution {
     public static readonly ID: string = 'editor.sectionHeaderDetector';

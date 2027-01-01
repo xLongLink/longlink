@@ -9,8 +9,8 @@ import { Disposable } from '@vswork/core/common/lifecycle.js';
 import { basename, dirname } from '@vswork/core/common/resources.js';
 import { IFileService } from '@vswork/platform/files/common/files.js';
 
-import { IWorkbenchEnvironmentService } from '../../../services/environment/common/environmentService.js';
-import { ILifecycleService } from '../../../services/lifecycle/common/lifecycle.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { ILifecycleService } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
 
 export class LogsDataCleaner extends Disposable {
     constructor(

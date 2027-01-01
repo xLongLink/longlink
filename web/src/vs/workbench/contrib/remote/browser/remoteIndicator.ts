@@ -45,22 +45,22 @@ import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.j
 import { getVirtualWorkspaceLocation } from '@vswork/platform/workspace/common/virtualWorkspace.js';
 import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
 
-import { ReloadWindowAction } from '../../../browser/actions/windowActions.js';
-import { IsSessionsWindowContext, RemoteNameContext, VirtualWorkspaceContext } from '../../../common/contextkeys.js';
-import { IWorkbenchContribution } from '../../../common/contributions.js';
-import { IBrowserWorkbenchEnvironmentService } from '../../../services/environment/browser/environmentService.js';
-import { IExtensionService } from '../../../services/extensions/common/extensions.js';
-import { IHostService } from '../../../services/host/browser/host.js';
+import { ReloadWindowAction } from '@/vs/workbench/browser/actions/windowActions.js';
+import { IsSessionsWindowContext, RemoteNameContext, VirtualWorkspaceContext } from '@/vs/workbench/common/contextkeys.js';
+import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
+import { IBrowserWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/browser/environmentService.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
 import {
     IRemoteAgentService,
     remoteConnectionLatencyMeasurer
-} from '../../../services/remote/common/remoteAgentService.js';
+} from '@/vs/workbench/services/remote/common/remoteAgentService.js';
 import {
     IStatusbarEntry,
     IStatusbarEntryAccessor,
     IStatusbarService,
     StatusbarAlignment
-} from '../../../services/statusbar/browser/statusbar.js';
+} from '@/vs/workbench/services/statusbar/browser/statusbar.js';
 
 type ActionGroup = [string, Array<MenuItemAction | SubmenuItemAction>];
 

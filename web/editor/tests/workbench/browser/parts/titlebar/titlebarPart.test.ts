@@ -44,20 +44,20 @@ import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 import { IUpdateService, StateType } from '@vswork/platform/update/common/update.js';
 import { getMenuBarVisibility, hasNativeMenu } from '@vswork/platform/window/common/window.js';
 
-import { CustomMenubarControl } from '../../../../../../src/vs/workbench/browser/parts/titlebar/menubarControl.js';
-import { BrowserTitlebarPart } from '../../../../../../src/vs/workbench/browser/parts/titlebar/titlebarPart.js';
-import { WindowTitle } from '../../../../../../src/vs/workbench/browser/parts/titlebar/windowTitle.js';
-import { ACCOUNTS_ACTIVITY_ID } from '../../../../../../src/vs/workbench/common/activity.js';
-import { IEditorPartOptions } from '../../../../../../src/vs/workbench/common/editor.js';
+import { CustomMenubarControl } from '@/vs/workbench/browser/parts/titlebar/menubarControl.js';
+import { BrowserTitlebarPart } from '@/vs/workbench/browser/parts/titlebar/titlebarPart.js';
+import { WindowTitle } from '@/vs/workbench/browser/parts/titlebar/windowTitle.js';
+import { ACCOUNTS_ACTIVITY_ID } from '@/vs/workbench/common/activity.js';
+import { IEditorPartOptions } from '@/vs/workbench/common/editor.js';
 import {
     MODERN_UI_INACTIVE_SHELL_BACKGROUND,
     MODERN_UI_SHELL_BACKGROUND,
     TITLE_BAR_ACTIVE_BACKGROUND,
     TITLE_BAR_INACTIVE_BACKGROUND
-} from '../../../../../../src/vs/workbench/common/theme.js';
-import { IActivityService } from '../../../../../../src/vs/workbench/services/activity/common/activity.js';
-import { IEditorGroupsContainer } from '../../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IHostService } from '../../../../../../src/vs/workbench/services/host/browser/host.js';
+} from '@/vs/workbench/common/theme.js';
+import { IActivityService } from '@/vs/workbench/services/activity/common/activity.js';
+import { IEditorGroupsContainer } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
 import {
     ActivityBarPosition,
     EditorActionsLocation,
@@ -66,15 +66,15 @@ import {
     IWorkbenchLayoutService,
     Parts,
     shouldShowCustomTitleBar
-} from '../../../../../../src/vs/workbench/services/layout/browser/layoutService.js';
-import { TestActivityService } from '../../../common/workbenchTestServices.js';
+} from '@/vs/workbench/services/layout/browser/layoutService.js';
+import { TestActivityService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
 import {
     TestContextMenuService,
     TestHostService,
     TestLayoutService,
     TestMenuService,
     workbenchInstantiationService
-} from '../../workbenchTestServices.js';
+} from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 
 function stubMenubarServices(instantiationService: TestInstantiationService): void {
     // The custom menu bar expects the main menu to have at least one (possibly empty) group.

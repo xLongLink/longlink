@@ -8,22 +8,22 @@ import { Emitter, Event } from '@vswork/core/common/event.js';
 import * as dom from '@vswork/core/browser/dom.js';
 import { IKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
 import { IMouseEvent } from '@vswork/core/browser/mouseEvent.js';
-import type { IActionViewItemProvider } from '../actionbar/actionbar.js';
-import { IContextViewProvider } from '../contextview/contextview.js';
+import type { IActionViewItemProvider } from '@/ui/base/actionbar/actionbar.js';
+import { IContextViewProvider } from '@/ui/base/contextview/contextview.js';
 import {
     HistoryInputBox,
     IInputBoxStyles,
     IInputValidator,
     IMessage as InputBoxMessage
-} from '../inputbox/inputBox.js';
-import { IToggleStyles, Toggle } from '../toggle/toggle.js';
-import { Widget } from '../widget.js';
-import { CaseSensitiveToggle, navigateToggles, RegexToggle, WholeWordsToggle } from './findInputToggles.js';
-import './findInput.css';
+} from '@/ui/base/inputbox/inputBox.js';
+import { IToggleStyles, Toggle } from '@/ui/base/toggle/toggle.js';
+import { Widget } from '@/ui/base/widget.js';
+import { CaseSensitiveToggle, navigateToggles, RegexToggle, WholeWordsToggle } from '@/ui/base/findinput/findInputToggles.js';
+import '@/ui/base/findinput/findInput.css';
 import { IHistory } from '@vswork/core/common/history.js';
 import { DisposableStore, MutableDisposable } from '@vswork/core/common/lifecycle.js';
 import * as nls from '@vswork/core/nls.js';
-import type { IHoverLifecycleOptions } from '../hover/hover.js';
+import type { IHoverLifecycleOptions } from '@/ui/base/hover/hover.js';
 
 export interface IFindInputOptions {
     readonly placeholder?: string;

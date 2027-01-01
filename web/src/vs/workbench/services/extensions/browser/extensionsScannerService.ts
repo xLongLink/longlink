@@ -17,8 +17,8 @@ import { IProductService } from '@vswork/platform/product/common/productService.
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 import { IUserDataProfilesService } from '@vswork/platform/userDataProfile/common/userDataProfile.js';
 
-import { IWorkbenchEnvironmentService } from '../../environment/common/environmentService.js';
-import { IUserDataProfileService } from '../../userDataProfile/common/userDataProfile.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { IUserDataProfileService } from '@/vs/workbench/services/userDataProfile/common/userDataProfile.js';
 
 export class ExtensionsScannerService extends AbstractExtensionsScannerService implements IExtensionsScannerService {
     constructor(

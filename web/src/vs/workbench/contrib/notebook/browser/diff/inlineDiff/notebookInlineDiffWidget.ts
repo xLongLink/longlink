@@ -10,14 +10,14 @@ import { EditorExtensionsRegistry } from '@vswork/editor/browser/editorExtension
 import { MenuId } from '@vswork/platform/actions/common/actions.js';
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { NotebookTextModel } from '../../../common/model/notebookTextModel.js';
-import { NotebookDiffEditorInput } from '../../../common/notebookDiffEditorInput.js';
-import { INotebookEditorOptions } from '../../notebookBrowser.js';
-import { NotebookEditorExtensionsRegistry } from '../../notebookEditorExtensions.js';
-import { NotebookEditorWidget } from '../../notebookEditorWidget.js';
-import { NotebookOptions } from '../../notebookOptions.js';
-import { IBorrowValue, INotebookEditorService } from '../../services/notebookEditorService.js';
-import { NotebookInlineDiffDecorationContribution } from './notebookInlineDiff.js';
+import { NotebookTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
+import { NotebookDiffEditorInput } from '@/vs/workbench/contrib/notebook/common/notebookDiffEditorInput.js';
+import { INotebookEditorOptions } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { NotebookEditorExtensionsRegistry } from '@/vs/workbench/contrib/notebook/browser/notebookEditorExtensions.js';
+import { NotebookEditorWidget } from '@/vs/workbench/contrib/notebook/browser/notebookEditorWidget.js';
+import { NotebookOptions } from '@/vs/workbench/contrib/notebook/browser/notebookOptions.js';
+import { IBorrowValue, INotebookEditorService } from '@/vs/workbench/contrib/notebook/browser/services/notebookEditorService.js';
+import { NotebookInlineDiffDecorationContribution } from '@/vs/workbench/contrib/notebook/browser/diff/inlineDiff/notebookInlineDiff.js';
 
 export class NotebookInlineDiffWidget extends Disposable {
     private widget: IBorrowValue<NotebookEditorWidget> = { value: undefined };

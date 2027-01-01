@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IProcessEnvironment } from '../../../common/platform.js';
-import { IProductConfiguration } from '../../../common/product.js';
+import { IProcessEnvironment } from '@/vs/base/common/platform.js';
+import { IProductConfiguration } from '@/vs/base/common/product.js';
 
 // #######################################################################
 // ###                                                                 ###

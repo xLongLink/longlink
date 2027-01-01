@@ -13,14 +13,14 @@ import { mock } from '@vswork/core/tests/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 import * as sinon from 'sinon';
 
-import { ISearchModel } from '../../../../../../src/vs/workbench/contrib/search/browser/searchTreeModel/searchTreeCommon.js';
-import { SearchView } from '../../../../../../src/vs/workbench/contrib/search/browser/searchView.js';
+import { ISearchModel } from '@/vs/workbench/contrib/search/browser/searchTreeModel/searchTreeCommon.js';
+import { SearchView } from '@/vs/workbench/contrib/search/browser/searchView.js';
 import {
     ISearchComplete,
     ISearchProgressItem,
     ITextQuery,
     SemanticSearchBehavior
-} from '../../../../../../src/vs/workbench/services/search/common/search.js';
+} from '@/vs/workbench/services/search/common/search.js';
 
 function createSearchView(members: object) {
     const view: unknown = Object.create(SearchView.prototype);

@@ -17,8 +17,8 @@ import {
     IResolvedTextEditorConfiguration,
     ITextEditorConfigurationUpdate,
     MainThreadTextEditorsShape
-} from './extHost.protocol.js';
-import * as TypeConverters from './extHostTypeConverters.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
+import * as TypeConverters from '@/vs/workbench/api/common/extHostTypeConverters.js';
 import {
     EndOfLine,
     Position,
@@ -26,7 +26,7 @@ import {
     Selection,
     TextEditorLineNumbersStyle,
     TextEditorRevealType
-} from './extHostTypes.js';
+} from '@/vs/workbench/api/common/extHostTypes.js';
 
 export class TextEditorDecorationType {
     private static readonly _Keys = new IdGenerator('TextEditorDecorationType');

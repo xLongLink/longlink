@@ -11,19 +11,19 @@ import { toDisposable } from '@vswork/core/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 import sinon from 'sinon';
 
-import { StringEdit } from '../../../../../src/vs/editor/common/core/edits/stringEdit.js';
-import { Position } from '../../../../../src/vs/editor/common/core/position.js';
-import { IRange, Range } from '../../../../../src/vs/editor/common/core/range.js';
-import { DefaultLinesDiffComputer } from '../../../../../src/vs/editor/common/diff/defaultLinesDiffComputer/defaultLinesDiffComputer.js';
-import { IPackageDiffComputer } from '../../../../../src/vs/editor/common/diff/externalLinesDiffComputer.js';
-import { ILinesDiffComputer, LinesDiff } from '../../../../../src/vs/editor/common/diff/linesDiffComputer.js';
-import { resolveLinesDiffComputerWithFallback } from '../../../../../src/vs/editor/common/diff/linesDiffWithFallback.js';
-import { TextEdit } from '../../../../../src/vs/editor/common/languages.js';
-import { IDiffTiming } from '../../../../../src/vs/editor/common/services/diffTiming.js';
-import { EditorWorker } from '../../../../../src/vs/editor/common/services/editorWebWorker.js';
-import { DiffAlgorithmName } from '../../../../../src/vs/editor/common/services/editorWorker.js';
-import { ICommonModel } from '../../../../../src/vs/editor/common/services/textModelSync/textModelSync.impl.js';
-import { createTextModel } from '../testTextModel.js';
+import { StringEdit } from '@/vs/editor/common/core/edits/stringEdit.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { IRange, Range } from '@/vs/editor/common/core/range.js';
+import { DefaultLinesDiffComputer } from '@/vs/editor/common/diff/defaultLinesDiffComputer/defaultLinesDiffComputer.js';
+import { IPackageDiffComputer } from '@/vs/editor/common/diff/externalLinesDiffComputer.js';
+import { ILinesDiffComputer, LinesDiff } from '@/vs/editor/common/diff/linesDiffComputer.js';
+import { resolveLinesDiffComputerWithFallback } from '@/vs/editor/common/diff/linesDiffWithFallback.js';
+import { TextEdit } from '@/vs/editor/common/languages.js';
+import { IDiffTiming } from '@/vs/editor/common/services/diffTiming.js';
+import { EditorWorker } from '@/vs/editor/common/services/editorWebWorker.js';
+import { DiffAlgorithmName } from '@/vs/editor/common/services/editorWorker.js';
+import { ICommonModel } from '@/vs/editor/common/services/textModelSync/textModelSync.impl.js';
+import { createTextModel } from '@web/editor/tests/editor/common/testTextModel.js';
 
 suite('EditorWebWorker', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

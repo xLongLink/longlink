@@ -16,7 +16,7 @@ import {
     createTextModel,
     defineComponentFixture,
     defineThemedFixtureGroup
-} from '../fixtureUtils.js';
+} from '@web/editor/tests/workbench/browser/componentFixtures/fixtureUtils.js';
 
 /**
  * Wraps into three view lines at `WORD_WRAP_COLUMN`, followed by a line short enough to

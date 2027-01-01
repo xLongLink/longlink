@@ -18,7 +18,7 @@ import {
     IWorkbenchContribution,
     registerWorkbenchContribution2,
     WorkbenchPhase
-} from '../../../common/contributions.js';
+} from '@/vs/workbench/common/contributions.js';
 
 export class InlineCompletionSchemaContribution extends Disposable implements IWorkbenchContribution {
     public static Id = 'vs.contrib.InlineCompletionSchemaContribution';

@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as viewEvents from '../../../common/viewEvents.js';
-import { ViewContext } from '../../../common/viewModel/viewContext.js';
-import { ViewGpuContext } from '../../gpu/viewGpuContext.js';
-import { DynamicViewOverlay } from '../../view/dynamicViewOverlay.js';
-import { RenderingContext } from '../../view/renderingContext.js';
-import { ViewLineOptions } from '../viewLines/viewLineOptions.js';
-import './gpuMark.css';
+import * as viewEvents from '@/vs/editor/common/viewEvents.js';
+import { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
+import { ViewGpuContext } from '@/vs/editor/browser/gpu/viewGpuContext.js';
+import { DynamicViewOverlay } from '@/vs/editor/browser/view/dynamicViewOverlay.js';
+import { RenderingContext } from '@/vs/editor/browser/view/renderingContext.js';
+import { ViewLineOptions } from '@/vs/editor/browser/viewParts/viewLines/viewLineOptions.js';
+import '@/vs/editor/browser/viewParts/gpuMark/gpuMark.css';
 
 /**
  * A mark on lines to make identification of GPU-rendered lines vs DOM easier.

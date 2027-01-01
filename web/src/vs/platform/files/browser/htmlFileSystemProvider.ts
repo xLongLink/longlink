@@ -17,7 +17,7 @@ import { newWriteableStream, ReadableStreamEvents } from '@vswork/core/common/st
 import { URI } from '@vswork/core/common/uri.js';
 import { localize } from '@vswork/core/nls.js';
 
-import { ILogService, LogLevel } from '../../log/common/log.js';
+import { ILogService, LogLevel } from '@/vs/platform/log/common/log.js';
 import {
     createFileSystemProviderError,
     ensureFileSystemProviderError,
@@ -35,8 +35,8 @@ import {
     IFileWriteOptions,
     IStat,
     IWatchOptions
-} from '../common/files.js';
-import { FileSystemObserverRecord, WebFileSystemAccess, WebFileSystemObserver } from './webFileSystemAccess.js';
+} from '@/vs/platform/files/common/files.js';
+import { FileSystemObserverRecord, WebFileSystemAccess, WebFileSystemObserver } from '@/vs/platform/files/browser/webFileSystemAccess.js';
 
 export class HTMLFileSystemProvider
     extends Disposable

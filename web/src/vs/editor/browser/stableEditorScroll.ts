@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Position } from '../common/core/position.js';
-import { ScrollType } from '../common/editorCommon.js';
-import { ICodeEditor } from './editorBrowser.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { ScrollType } from '@/vs/editor/common/editorCommon.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 
 export class StableEditorScrollState {
     public static capture(editor: ICodeEditor): StableEditorScrollState {

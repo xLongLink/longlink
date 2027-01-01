@@ -28,15 +28,15 @@ import {
 import {
     WorkspaceTrustEditor,
     WorkspaceTrustedUrisTable
-} from '../../../../../../src/vs/workbench/contrib/workspace/browser/workspaceTrustEditor.js';
-import { IWorkbenchConfigurationService } from '../../../../../../src/vs/workbench/services/configuration/common/configuration.js';
-import { WorkspaceTrustEditorInput } from '../../../../../../src/vs/workbench/services/workspaces/browser/workspaceTrustEditorInput.js';
+} from '@/vs/workbench/contrib/workspace/browser/workspaceTrustEditor.js';
+import { IWorkbenchConfigurationService } from '@/vs/workbench/services/configuration/common/configuration.js';
+import { WorkspaceTrustEditorInput } from '@/vs/workbench/services/workspaces/browser/workspaceTrustEditorInput.js';
 import {
     TestEditorGroupView,
     TestFileDialogService,
     workbenchInstantiationService
-} from '../../../browser/workbenchTestServices.js';
-import { TestWorkspaceTrustManagementService } from '../../../common/workbenchTestServices.js';
+} from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
+import { TestWorkspaceTrustManagementService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
 
 class PickerFileDialogService extends TestFileDialogService {
     nextPick: URI[] | undefined;

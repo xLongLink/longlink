@@ -7,15 +7,15 @@ import * as dom from '@vswork/core/browser/dom.js';
 import { Lazy } from '@vswork/core/common/lazy.js';
 import { Mutable } from '@vswork/core/common/types.js';
 
-import { EditorLayoutInfo, EditorOption } from '../../common/config/editorOptions.js';
-import { CursorColumns } from '../../common/core/cursorColumns.js';
-import { Position } from '../../common/core/position.js';
-import { Range as EditorRange } from '../../common/core/range.js';
-import { AtomicTabMoveOperations, Direction } from '../../common/cursor/cursorAtomicMoveOperations.js';
-import { PositionAffinity, TextDirection } from '../../common/model.js';
-import { InjectedText } from '../../common/modelLineProjectionData.js';
-import { IViewModel } from '../../common/viewModel.js';
-import { ViewContext } from '../../common/viewModel/viewContext.js';
+import { EditorLayoutInfo, EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { CursorColumns } from '@/vs/editor/common/core/cursorColumns.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range as EditorRange } from '@/vs/editor/common/core/range.js';
+import { AtomicTabMoveOperations, Direction } from '@/vs/editor/common/cursor/cursorAtomicMoveOperations.js';
+import { PositionAffinity, TextDirection } from '@/vs/editor/common/model.js';
+import { InjectedText } from '@/vs/editor/common/modelLineProjectionData.js';
+import { IViewModel } from '@/vs/editor/common/viewModel.js';
+import { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
 import {
     IMouseTarget,
     IMouseTargetContentEmpty,
@@ -33,19 +33,19 @@ import {
     IMouseTargetViewZone,
     IMouseTargetViewZoneData,
     MouseTargetType
-} from '../editorBrowser.js';
+} from '@/vs/editor/browser/editorBrowser.js';
 import {
     ClientCoordinates,
     CoordinatesRelativeToEditor,
     EditorMouseEvent,
     EditorPagePosition,
     PageCoordinates
-} from '../editorDom.js';
-import { HorizontalPosition } from '../view/renderingContext.js';
-import { PartFingerprint, PartFingerprints } from '../view/viewPart.js';
-import { IViewCursorRenderData } from '../viewParts/viewCursors/viewCursor.js';
-import { ViewLine } from '../viewParts/viewLines/viewLine.js';
-import { IPointerHandlerHelper, type IViewLineHitTestProvider } from './mouseHandler.js';
+} from '@/vs/editor/browser/editorDom.js';
+import { HorizontalPosition } from '@/vs/editor/browser/view/renderingContext.js';
+import { PartFingerprint, PartFingerprints } from '@/vs/editor/browser/view/viewPart.js';
+import { IViewCursorRenderData } from '@/vs/editor/browser/viewParts/viewCursors/viewCursor.js';
+import { ViewLine } from '@/vs/editor/browser/viewParts/viewLines/viewLine.js';
+import { IPointerHandlerHelper, type IViewLineHitTestProvider } from '@/vs/editor/browser/controller/mouseHandler.js';
 
 const enum HitTestResultType {
     Unknown,

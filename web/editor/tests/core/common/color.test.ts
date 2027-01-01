@@ -5,8 +5,8 @@
 
 import assert from 'assert';
 
-import { Color, HSLA, HSVA, RGBA } from '../../../../src/vs/base/common/color.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from './utils.js';
+import { Color, HSLA, HSVA, RGBA } from '@/vs/base/common/color.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 suite('Color', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

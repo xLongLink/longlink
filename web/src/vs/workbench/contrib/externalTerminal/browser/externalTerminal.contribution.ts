@@ -23,20 +23,20 @@ import { IFileService } from '@vswork/platform/files/common/files.js';
 import { IListService } from '@vswork/platform/list/browser/listService.js';
 import { TerminalLocation } from '@vswork/platform/terminal/common/terminal.js';
 
-import { ResourceContextKey } from '../../../common/contextkeys.js';
+import { ResourceContextKey } from '@/vs/workbench/common/contextkeys.js';
 import {
     IWorkbenchContribution,
     registerWorkbenchContribution2,
     WorkbenchPhase
-} from '../../../common/contributions.js';
-import { IEditorGroupsService } from '../../../services/editor/common/editorGroupsService.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { IRemoteAgentService } from '../../../services/remote/common/remoteAgentService.js';
-import { getMultiSelectedResources, IExplorerService } from '../../files/browser/files.js';
+} from '@/vs/workbench/common/contributions.js';
+import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
+import { getMultiSelectedResources, IExplorerService } from '@/vs/workbench/contrib/files/browser/files.js';
 import {
     ITerminalGroupService,
     ITerminalService as IIntegratedTerminalService
-} from '../../terminal/browser/terminal.js';
+} from '@/vs/workbench/contrib/terminal/browser/terminal.js';
 
 const OPEN_IN_TERMINAL_COMMAND_ID = 'openInTerminal';
 const OPEN_IN_INTEGRATED_TERMINAL_COMMAND_ID = 'openInIntegratedTerminal';

@@ -26,20 +26,20 @@ import { IContextKeyService } from '@vswork/platform/contextkey/common/contextke
 import { WorkbenchHoverDelegate } from '@vswork/platform/hover/browser/hover.js';
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { EditorOption } from '../../../../common/config/editorOptions.js';
-import { TextEdit } from '../../../../common/core/edits/textEdit.js';
-import { Range } from '../../../../common/core/range.js';
-import { LineRange, LineRangeSet } from '../../../../common/core/ranges/lineRange.js';
-import { OffsetRange } from '../../../../common/core/ranges/offsetRange.js';
-import { DetailedLineRangeMapping } from '../../../../common/diff/rangeMapping.js';
-import { TextModelText } from '../../../../common/model/textModelText.js';
-import { ActionRunnerWithContext } from '../../multiDiffEditor/utils.js';
-import { DiffEditorEditors } from '../components/diffEditorEditors.js';
-import { DiffEditorSash, SashLayout } from '../components/diffEditorSash.js';
-import { DiffEditorOptions } from '../diffEditorOptions.js';
-import { DiffEditorViewModel } from '../diffEditorViewModel.js';
-import { appendRemoveOnDispose, applyStyle, prependRemoveOnDispose } from '../utils.js';
-import { EditorGutter, IGutterItemInfo, IGutterItemView } from '../utils/editorGutter.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { TextEdit } from '@/vs/editor/common/core/edits/textEdit.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { LineRange, LineRangeSet } from '@/vs/editor/common/core/ranges/lineRange.js';
+import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
+import { DetailedLineRangeMapping } from '@/vs/editor/common/diff/rangeMapping.js';
+import { TextModelText } from '@/vs/editor/common/model/textModelText.js';
+import { ActionRunnerWithContext } from '@/vs/editor/browser/widget/multiDiffEditor/utils.js';
+import { DiffEditorEditors } from '@/vs/editor/browser/widget/diffEditor/components/diffEditorEditors.js';
+import { DiffEditorSash, SashLayout } from '@/vs/editor/browser/widget/diffEditor/components/diffEditorSash.js';
+import { DiffEditorOptions } from '@/vs/editor/browser/widget/diffEditor/diffEditorOptions.js';
+import { DiffEditorViewModel } from '@/vs/editor/browser/widget/diffEditor/diffEditorViewModel.js';
+import { appendRemoveOnDispose, applyStyle, prependRemoveOnDispose } from '@/vs/editor/browser/widget/diffEditor/utils.js';
+import { EditorGutter, IGutterItemInfo, IGutterItemView } from '@/vs/editor/browser/widget/diffEditor/utils/editorGutter.js';
 
 const emptyArr: never[] = [];
 const width = 35;

@@ -5,7 +5,7 @@
 
 import * as strings from '@vswork/core/common/strings.js';
 
-import { CursorColumns } from '../cursorColumns.js';
+import { CursorColumns } from '@/vs/editor/common/core/cursorColumns.js';
 
 function _normalizeIndentationFromWhitespace(str: string, indentSize: number, insertSpaces: boolean): string {
     let spacesCnt = 0;

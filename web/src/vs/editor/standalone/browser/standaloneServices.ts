@@ -6,12 +6,12 @@
 import { asPromise } from '@vswork/core/common/async.js';
 import '@vswork/platform/hover/browser/hoverService.js';
 import '@vswork/platform/undoRedo/common/undoRedoService.js';
-import '../../browser/services/inlineCompletionsService.js';
-import '../../common/services/languageFeatureDebounce.js';
-import '../../common/services/languageFeaturesService.js';
-import '../../common/services/semanticTokensStylingService.js';
-import './standaloneCodeEditorService.js';
-import './standaloneLayoutService.js';
+import '@/vs/editor/browser/services/inlineCompletionsService.js';
+import '@/vs/editor/common/services/languageFeatureDebounce.js';
+import '@/vs/editor/common/services/languageFeaturesService.js';
+import '@/vs/editor/common/services/semanticTokensStylingService.js';
+import '@/vs/editor/standalone/browser/standaloneCodeEditorService.js';
+import '@/vs/editor/standalone/browser/standaloneLayoutService.js';
 
 import * as dom from '@vswork/core/browser/dom.js';
 import { StandardKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
@@ -193,51 +193,51 @@ import {
     IWorkspaceTrustUriInfo
 } from '@vswork/platform/workspace/common/workspaceTrust.js';
 
-import { ICodeEditor, IDiffEditor } from '../../browser/editorBrowser.js';
+import { ICodeEditor, IDiffEditor } from '@/vs/editor/browser/editorBrowser.js';
 import {
     IBulkEditOptions,
     IBulkEditResult,
     IBulkEditService,
     ResourceEdit,
     ResourceTextEdit
-} from '../../browser/services/bulkEditService.js';
-import { ICodeEditorService } from '../../browser/services/codeEditorService.js';
-import { OpenerService } from '../../browser/services/openerService.js';
+} from '@/vs/editor/browser/services/bulkEditService.js';
+import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
+import { OpenerService } from '@/vs/editor/browser/services/openerService.js';
 import {
     IRenameSymbolTrackerService,
     NullRenameSymbolTrackerService
-} from '../../browser/services/renameSymbolTrackerService.js';
+} from '@/vs/editor/browser/services/renameSymbolTrackerService.js';
 import {
     isDiffEditorConfigurationKey,
     isEditorConfigurationKey
-} from '../../common/config/editorConfigurationSchema.js';
-import { EditorOption } from '../../common/config/editorOptions.js';
-import { EditOperation, ISingleEditOperation } from '../../common/core/editOperation.js';
-import { IPosition, Position as Pos } from '../../common/core/position.js';
-import { Range } from '../../common/core/range.js';
-import { getEditorFeatures } from '../../common/editorFeatures.js';
-import { WorkspaceEdit } from '../../common/languages.js';
-import { ILanguageService } from '../../common/languages/language.js';
-import { ITextModel } from '../../common/model.js';
-import { InMemoryTextModelService } from '../../common/services/inMemoryTextModelService.js';
-import { LanguageService } from '../../common/services/languageService.js';
-import { IMarkerDecorationsService } from '../../common/services/markerDecorations.js';
-import { MarkerDecorationsService } from '../../common/services/markerDecorationsService.js';
-import { IModelService } from '../../common/services/model.js';
-import { ModelService } from '../../common/services/modelService.js';
-import { ITextModelService } from '../../common/services/resolverService.js';
+} from '@/vs/editor/common/config/editorConfigurationSchema.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { EditOperation, ISingleEditOperation } from '@/vs/editor/common/core/editOperation.js';
+import { IPosition, Position as Pos } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { getEditorFeatures } from '@/vs/editor/common/editorFeatures.js';
+import { WorkspaceEdit } from '@/vs/editor/common/languages.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { InMemoryTextModelService } from '@/vs/editor/common/services/inMemoryTextModelService.js';
+import { LanguageService } from '@/vs/editor/common/services/languageService.js';
+import { IMarkerDecorationsService } from '@/vs/editor/common/services/markerDecorations.js';
+import { MarkerDecorationsService } from '@/vs/editor/common/services/markerDecorationsService.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { ModelService } from '@/vs/editor/common/services/modelService.js';
+import { ITextModelService } from '@/vs/editor/common/services/resolverService.js';
 import {
     ITextResourceConfigurationChangeEvent,
     ITextResourceConfigurationService,
     ITextResourcePropertiesService
-} from '../../common/services/textResourceConfiguration.js';
-import { ITreeSitterLibraryService } from '../../common/services/treeSitter/treeSitterLibraryService.js';
-import { StandaloneServicesNLS } from '../../common/standaloneStrings.js';
-import { IStandaloneThemeService } from '../common/standaloneTheme.js';
-import { StandaloneQuickInputService } from './quickInput/standaloneQuickInputService.js';
-import { StandaloneWebWorkerService } from './services/standaloneWebWorkerService.js';
-import { StandaloneThemeService } from './standaloneThemeService.js';
-import { StandaloneTreeSitterLibraryService } from './standaloneTreeSitterLibraryService.js';
+} from '@/vs/editor/common/services/textResourceConfiguration.js';
+import { ITreeSitterLibraryService } from '@/vs/editor/common/services/treeSitter/treeSitterLibraryService.js';
+import { StandaloneServicesNLS } from '@/vs/editor/common/standaloneStrings.js';
+import { IStandaloneThemeService } from '@/vs/editor/standalone/common/standaloneTheme.js';
+import { StandaloneQuickInputService } from '@/vs/editor/standalone/browser/quickInput/standaloneQuickInputService.js';
+import { StandaloneWebWorkerService } from '@/vs/editor/standalone/browser/services/standaloneWebWorkerService.js';
+import { StandaloneThemeService } from '@/vs/editor/standalone/browser/standaloneThemeService.js';
+import { StandaloneTreeSitterLibraryService } from '@/vs/editor/standalone/browser/standaloneTreeSitterLibraryService.js';
 
 class StandaloneEditorProgressService implements IEditorProgressService {
     declare readonly _serviceBrand: undefined;

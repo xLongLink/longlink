@@ -13,8 +13,8 @@ import { HTMLFileSystemProvider } from '@vswork/platform/files/browser/htmlFileS
 import { FileService } from '@vswork/platform/files/common/fileService.js';
 import { NullLogService } from '@vswork/platform/log/common/log.js';
 
-import { FileDialogService } from '../../../../../../src/vs/workbench/services/dialogs/browser/fileDialogService.js';
-import { workbenchInstantiationService } from '../../../browser/workbenchTestServices.js';
+import { FileDialogService } from '@/vs/workbench/services/dialogs/browser/fileDialogService.js';
+import { workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 
 suite('Browser FileDialogService', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

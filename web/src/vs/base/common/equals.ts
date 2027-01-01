@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as arrays from './arrays.js';
+import * as arrays from '@/vs/base/common/arrays.js';
 
 /*
  * Each function in this file which offers an equality comparison, has an accompanying

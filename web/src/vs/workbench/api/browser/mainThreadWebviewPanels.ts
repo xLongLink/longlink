@@ -17,34 +17,34 @@ import { ExtensionIdentifier } from '@vswork/platform/extensions/common/extensio
 import { IStorageService } from '@vswork/platform/storage/common/storage.js';
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 
-import { createEditorOpenError } from '../../common/editor.js';
-import { DiffEditorInput } from '../../common/editor/diffEditorInput.js';
-import { EditorInput } from '../../common/editor/editorInput.js';
-import { ExtensionKeyedWebviewOriginStore, WebviewOptions } from '../../contrib/webview/browser/webview.js';
-import { WebviewIconPath, WebviewInput } from '../../contrib/webviewPanel/browser/webviewEditorInput.js';
+import { createEditorOpenError } from '@/vs/workbench/common/editor.js';
+import { DiffEditorInput } from '@/vs/workbench/common/editor/diffEditorInput.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { ExtensionKeyedWebviewOriginStore, WebviewOptions } from '@/vs/workbench/contrib/webview/browser/webview.js';
+import { WebviewIconPath, WebviewInput } from '@/vs/workbench/contrib/webviewPanel/browser/webviewEditorInput.js';
 import {
     IWebViewShowOptions,
     IWebviewWorkbenchService,
     LazilyResolvedWebviewEditorInput
-} from '../../contrib/webviewPanel/browser/webviewWorkbenchService.js';
-import { editorGroupToColumn } from '../../services/editor/common/editorGroupColumn.js';
+} from '@/vs/workbench/contrib/webviewPanel/browser/webviewWorkbenchService.js';
+import { editorGroupToColumn } from '@/vs/workbench/services/editor/common/editorGroupColumn.js';
 import {
     GroupLocation,
     GroupsOrder,
     IEditorGroup,
     IEditorGroupsService,
     preferredSideBySideGroupDirection
-} from '../../services/editor/common/editorGroupsService.js';
+} from '@/vs/workbench/services/editor/common/editorGroupsService.js';
 import {
     ACTIVE_GROUP,
     IEditorService,
     PreferredGroup,
     SIDE_GROUP
-} from '../../services/editor/common/editorService.js';
-import { IExtensionService } from '../../services/extensions/common/extensions.js';
-import { IExtHostContext } from '../../services/extensions/common/extHostCustomers.js';
-import * as extHostProtocol from '../common/extHost.protocol.js';
-import { MainThreadWebviews, reviveWebviewContentOptions, reviveWebviewExtension } from './mainThreadWebviews.js';
+} from '@/vs/workbench/services/editor/common/editorService.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
+import * as extHostProtocol from '@/vs/workbench/api/common/extHost.protocol.js';
+import { MainThreadWebviews, reviveWebviewContentOptions, reviveWebviewExtension } from '@/vs/workbench/api/browser/mainThreadWebviews.js';
 
 /**
  * Bi-directional map between webview handles and inputs.

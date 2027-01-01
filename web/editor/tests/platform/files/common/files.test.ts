@@ -10,7 +10,7 @@ import { isLinux, isMacintosh, isWindows } from '@vswork/core/common/platform.js
 import { URI } from '@vswork/core/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite, toResource } from '@vswork/core/tests/common/utils.js';
 
-import { FileChangesEvent, FileChangeType, IFileChange, isParent } from '../../../../../src/vs/platform/files/common/files.js';
+import { FileChangesEvent, FileChangeType, IFileChange, isParent } from '@/vs/platform/files/common/files.js';
 
 suite('Files', () => {
     test('FileChangesEvent - basics', function () {

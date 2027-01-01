@@ -18,11 +18,11 @@ import { URI } from '@vswork/core/common/uri.js';
 import { generateUuid } from '@vswork/core/common/uuid.js';
 import { IHeaders, IRequestContext, IRequestOptions } from '@vswork/core/parts/request/common/request.js';
 
-import { IConfigurationService } from '../../configuration/common/configuration.js';
-import { IEnvironmentService } from '../../environment/common/environment.js';
-import { getServiceMachineId } from '../../externalServices/common/serviceMachineId.js';
-import { IFileService } from '../../files/common/files.js';
-import { IProductService } from '../../product/common/productService.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
+import { getServiceMachineId } from '@/vs/platform/externalServices/common/serviceMachineId.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { IProductService } from '@/vs/platform/product/common/productService.js';
 import {
     asJson,
     asText,
@@ -31,9 +31,9 @@ import {
     IRequestService,
     isSuccess,
     isSuccess as isSuccessContext
-} from '../../request/common/request.js';
-import { IStorageService, StorageScope, StorageTarget } from '../../storage/common/storage.js';
-import { isDictionaryOf, isSyncObject } from './syncData.js';
+} from '@/vs/platform/request/common/request.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+import { isDictionaryOf, isSyncObject } from '@/vs/platform/userDataSync/common/syncData.js';
 import {
     HEADER_EXECUTION_ID,
     HEADER_OPERATION_ID,
@@ -51,7 +51,7 @@ import {
     UserDataSyncErrorCode,
     UserDataSyncStoreError,
     UserDataSyncStoreType
-} from './userDataSync.js';
+} from '@/vs/platform/userDataSync/common/userDataSync.js';
 
 type IDownloadLatestDataType = {
     resources?: { [resourceId: string]: [IUserData] };

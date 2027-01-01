@@ -22,8 +22,8 @@ import { LogLevelToString } from '@vswork/platform/log/common/log.js';
 import { IProductService } from '@vswork/platform/product/common/productService.js';
 import { IPath } from '@vswork/platform/window/common/window.js';
 
-import { IWorkbenchConstructionOptions } from '../../../browser/web.api.js';
-import { IWorkbenchEnvironmentService } from '../common/environmentService.js';
+import { IWorkbenchConstructionOptions } from '@/vs/workbench/browser/web.api.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
 
 export const IBrowserWorkbenchEnvironmentService = refineServiceDecorator<
     IEnvironmentService,

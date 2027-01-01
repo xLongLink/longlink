@@ -15,11 +15,11 @@ import { ExtensionIdentifier } from '@vswork/platform/extensions/common/extensio
 import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
 import { IProductService } from '@vswork/platform/product/common/productService.js';
 
-import { IWebview, WebviewContentOptions, WebviewExtensionDescription } from '../../contrib/webview/browser/webview.js';
-import { IExtHostContext } from '../../services/extensions/common/extHostCustomers.js';
-import { SerializableObjectWithBuffers } from '../../services/extensions/common/proxyIdentifier.js';
-import * as extHostProtocol from '../common/extHost.protocol.js';
-import { deserializeWebviewMessage, serializeWebviewMessage } from '../common/extHostWebviewMessaging.js';
+import { IWebview, WebviewContentOptions, WebviewExtensionDescription } from '@/vs/workbench/contrib/webview/browser/webview.js';
+import { IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
+import { SerializableObjectWithBuffers } from '@/vs/workbench/services/extensions/common/proxyIdentifier.js';
+import * as extHostProtocol from '@/vs/workbench/api/common/extHost.protocol.js';
+import { deserializeWebviewMessage, serializeWebviewMessage } from '@/vs/workbench/api/common/extHostWebviewMessaging.js';
 
 export class MainThreadWebviews extends Disposable implements extHostProtocol.MainThreadWebviewsShape {
     private static readonly standardSupportedLinkSchemes = new Set([

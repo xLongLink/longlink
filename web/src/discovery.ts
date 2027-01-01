@@ -1,5 +1,5 @@
-import type { Workspace } from './protocol';
-import { editorVersion, isWorkspace } from './validators.js';
+import type { Workspace } from '@/protocol';
+import { editorVersion, isWorkspace } from '@/validators.js';
 
 export function endpoint(address: string) {
     const url = new URL(address);

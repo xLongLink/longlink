@@ -35,19 +35,19 @@ import { KeybindingResolver, ResultKind } from '@vswork/platform/keybinding/comm
 import { ILogService } from '@vswork/platform/log/common/log.js';
 import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
 
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { IHostService } from '../../../services/host/browser/host.js';
-import { IWorkbenchLayoutService } from '../../../services/layout/browser/layoutService.js';
-import { AccessibilityVerbositySettingId } from '../../accessibility/browser/accessibilityConfiguration.js';
-import { AccessibilityCommandId } from '../../accessibility/common/accessibilityCommands.js';
-import { ImageCarouselEditorInput } from '../../imageCarousel/browser/imageCarouselEditorInput.js';
-import { ScreenshotAnnotationEditor } from './screenshotAnnotation.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
+import { IWorkbenchLayoutService } from '@/vs/workbench/services/layout/browser/layoutService.js';
+import { AccessibilityVerbositySettingId } from '@/vs/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
+import { AccessibilityCommandId } from '@/vs/workbench/contrib/accessibility/common/accessibilityCommands.js';
+import { ImageCarouselEditorInput } from '@/vs/workbench/contrib/imageCarousel/browser/imageCarouselEditorInput.js';
+import { ScreenshotAnnotationEditor } from '@/vs/workbench/contrib/screenshotTool/browser/screenshotAnnotation.js';
 import {
     getScreenshotSelectionHint,
     IScreenshotRect,
     ScreenshotSelection,
     ScreenshotSelectionOverlay
-} from './screenshotSelection.js';
+} from '@/vs/workbench/contrib/screenshotTool/browser/screenshotSelection.js';
 import {
     getScreenshotToolImageData,
     IScreenshotToolCaptureEvent,
@@ -61,7 +61,7 @@ import {
     ScreenshotToolResult,
     ScreenshotToolSurface,
     toImageCarouselMarkUp
-} from './screenshotTool.js';
+} from '@/vs/workbench/contrib/screenshotTool/browser/screenshotTool.js';
 
 /** How long the window gets to repaint, without the overlay or UI that just closed, before it is captured. */
 const REPAINT_DELAY = 100;

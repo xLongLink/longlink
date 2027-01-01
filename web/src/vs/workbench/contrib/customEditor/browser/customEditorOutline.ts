@@ -17,8 +17,8 @@ import { SymbolKinds } from '@vswork/editor/common/languages.js';
 import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
 import { IEditorOptions } from '@vswork/platform/editor/common/editor.js';
 
-import { IWorkbenchContribution } from '../../../common/contributions.js';
-import { IEditorPane } from '../../../common/editor.js';
+import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
+import { IEditorPane } from '@/vs/workbench/common/editor.js';
 import {
     IOutline,
     IOutlineCreator,
@@ -28,10 +28,10 @@ import {
     OutlineConfigCollapseItemsValues,
     OutlineConfigKeys,
     OutlineTarget
-} from '../../../services/outline/browser/outline.js';
-import { DocumentSymbolFilter } from '../../codeEditor/browser/outline/documentSymbolsTree.js';
-import { ICustomEditorOutlineSymbol } from '../common/customEditor.js';
-import { CustomEditorInput } from './customEditorInput.js';
+} from '@/vs/workbench/services/outline/browser/outline.js';
+import { DocumentSymbolFilter } from '@/vs/workbench/contrib/codeEditor/browser/outline/documentSymbolsTree.js';
+import { ICustomEditorOutlineSymbol } from '@/vs/workbench/contrib/customEditor/common/customEditor.js';
+import { CustomEditorInput } from '@/vs/workbench/contrib/customEditor/browser/customEditorInput.js';
 
 /** The outline that an extension provides for a custom editor. */
 export class CustomEditorOutline extends Disposable {

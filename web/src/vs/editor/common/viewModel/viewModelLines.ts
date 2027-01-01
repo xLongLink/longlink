@@ -5,31 +5,31 @@
 
 import { IDisposable } from '@vswork/core/common/lifecycle.js';
 
-import { WrappingIndent } from '../config/editorOptions.js';
-import { FontInfo } from '../config/fontInfo.js';
-import { ICoordinatesConverter, IdentityCoordinatesConverter } from '../coordinatesConverter.js';
-import { IPosition, Position } from '../core/position.js';
-import { Range } from '../core/range.js';
-import { IModelDecoration, IModelDeltaDecoration, ITextModel, PositionAffinity } from '../model.js';
-import { ConstantTimePrefixSumComputer } from '../model/prefixSumComputer.js';
-import { ModelDecorationOptions } from '../model/textModel.js';
+import { WrappingIndent } from '@/vs/editor/common/config/editorOptions.js';
+import { FontInfo } from '@/vs/editor/common/config/fontInfo.js';
+import { ICoordinatesConverter, IdentityCoordinatesConverter } from '@/vs/editor/common/coordinatesConverter.js';
+import { IPosition, Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { IModelDecoration, IModelDeltaDecoration, ITextModel, PositionAffinity } from '@/vs/editor/common/model.js';
+import { ConstantTimePrefixSumComputer } from '@/vs/editor/common/model/prefixSumComputer.js';
+import { ModelDecorationOptions } from '@/vs/editor/common/model/textModel.js';
 import {
     ILineBreaksComputer,
     ILineBreaksComputerContext,
     ILineBreaksComputerFactory,
     InjectedText,
     ModelLineProjectionData
-} from '../modelLineProjectionData.js';
-import { LineInjectedText } from '../textModelEvents.js';
+} from '@/vs/editor/common/modelLineProjectionData.js';
+import { LineInjectedText } from '@/vs/editor/common/textModelEvents.js';
 import {
     BracketGuideOptions,
     IActiveIndentGuideInfo,
     IndentGuide,
     IndentGuideHorizontalLine
-} from '../textModelGuides.js';
-import * as viewEvents from '../viewEvents.js';
-import { ViewLineData } from '../viewModel.js';
-import { createModelLineProjection, IModelLineProjection } from './modelLineProjection.js';
+} from '@/vs/editor/common/textModelGuides.js';
+import * as viewEvents from '@/vs/editor/common/viewEvents.js';
+import { ViewLineData } from '@/vs/editor/common/viewModel.js';
+import { createModelLineProjection, IModelLineProjection } from '@/vs/editor/common/viewModel/modelLineProjection.js';
 
 export interface IViewModelLines extends IDisposable {
     createCoordinatesConverter(): ICoordinatesConverter;

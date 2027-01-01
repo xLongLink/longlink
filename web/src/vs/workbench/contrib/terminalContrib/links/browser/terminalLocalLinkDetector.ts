@@ -14,21 +14,21 @@ import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIden
 import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
 import type { IBufferLine, IBufferRange, Terminal } from '@xterm/xterm';
 
-import { ITerminalProcessManager } from '../../../terminal/common/terminal.js';
+import { ITerminalProcessManager } from '@/vs/workbench/contrib/terminal/common/terminal.js';
 import {
     ITerminalLinkDetector,
     ITerminalLinkResolver,
     ITerminalSimpleLink,
     ResolvedLink,
     TerminalBuiltinLinkType
-} from './links.js';
+} from '@/vs/workbench/contrib/terminalContrib/links/browser/links.js';
 import {
     getXtermRangesByAttr,
     osPathModule,
     TerminalLinkLine,
     updateLinkWithRelativeCwd
-} from './terminalLinkHelpers.js';
-import { detectLinks } from './terminalLinkParsing.js';
+} from '@/vs/workbench/contrib/terminalContrib/links/browser/terminalLinkHelpers.js';
+import { detectLinks } from '@/vs/workbench/contrib/terminalContrib/links/browser/terminalLinkParsing.js';
 
 const Constants = {
     /**

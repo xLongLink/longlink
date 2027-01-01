@@ -29,19 +29,19 @@ import {
     UndoRedoGroup
 } from '@vswork/platform/undoRedo/common/undoRedo.js';
 
-import { EditorModel } from '../../../../common/editor/editorModel.js';
-import { MergeEditorTelemetry } from '../telemetry.js';
-import { leftJoin } from '../utils.js';
-import { IMergeDiffComputer } from './diffComputer.js';
-import { MergeEditorLineRange } from './lineRange.js';
-import { DetailedLineRangeMapping, DocumentLineRangeMap, DocumentRangeMap, LineRangeMapping } from './mapping.js';
+import { EditorModel } from '@/vs/workbench/common/editor/editorModel.js';
+import { MergeEditorTelemetry } from '@/vs/workbench/contrib/mergeEditor/browser/telemetry.js';
+import { leftJoin } from '@/vs/workbench/contrib/mergeEditor/browser/utils.js';
+import { IMergeDiffComputer } from '@/vs/workbench/contrib/mergeEditor/browser/model/diffComputer.js';
+import { MergeEditorLineRange } from '@/vs/workbench/contrib/mergeEditor/browser/model/lineRange.js';
+import { DetailedLineRangeMapping, DocumentLineRangeMap, DocumentRangeMap, LineRangeMapping } from '@/vs/workbench/contrib/mergeEditor/browser/model/mapping.js';
 import {
     InputNumber,
     ModifiedBaseRange,
     ModifiedBaseRangeState,
     ModifiedBaseRangeStateKind
-} from './modifiedBaseRange.js';
-import { TextModelDiffChangeReason, TextModelDiffs, TextModelDiffState } from './textModelDiffs.js';
+} from '@/vs/workbench/contrib/mergeEditor/browser/model/modifiedBaseRange.js';
+import { TextModelDiffChangeReason, TextModelDiffs, TextModelDiffState } from '@/vs/workbench/contrib/mergeEditor/browser/model/textModelDiffs.js';
 
 export interface InputData {
     readonly textModel: ITextModel;

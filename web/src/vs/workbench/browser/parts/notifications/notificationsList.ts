@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import './media/notificationsList.css';
+import '@/vs/workbench/browser/parts/notifications/media/notificationsList.css';
 import {
     $,
     addDisposableListener,
@@ -25,17 +25,17 @@ import { WorkbenchList } from '@vswork/platform/list/browser/listService.js';
 import { withSeverityPrefix } from '@vswork/platform/notification/common/notification.js';
 import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
 
-import { NotificationFocusedContext } from '../../../common/contextkeys.js';
-import { INotificationViewItem, NotificationsPosition } from '../../../common/notifications.js';
+import { NotificationFocusedContext } from '@/vs/workbench/common/contextkeys.js';
+import { INotificationViewItem, NotificationsPosition } from '@/vs/workbench/common/notifications.js';
 import {
     logNotificationExpansion,
     logNotificationShown,
     NotificationTelemetrySurface
-} from '../../../common/notificationTelemetry.js';
-import { NOTIFICATIONS_BACKGROUND } from '../../../common/theme.js';
-import { CopyNotificationMessageAction } from './notificationsActions.js';
-import { NotificationActionRunner } from './notificationsCommands.js';
-import { NotificationRenderer, NotificationsListDelegate } from './notificationsViewer.js';
+} from '@/vs/workbench/common/notificationTelemetry.js';
+import { NOTIFICATIONS_BACKGROUND } from '@/vs/workbench/common/theme.js';
+import { CopyNotificationMessageAction } from '@/vs/workbench/browser/parts/notifications/notificationsActions.js';
+import { NotificationActionRunner } from '@/vs/workbench/browser/parts/notifications/notificationsCommands.js';
+import { NotificationRenderer, NotificationsListDelegate } from '@/vs/workbench/browser/parts/notifications/notificationsViewer.js';
 
 export interface INotificationsListOptions extends IListOptions<INotificationViewItem> {
     readonly widgetAriaLabel?: string;

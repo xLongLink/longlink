@@ -11,7 +11,7 @@ import { Emitter } from '@vswork/core/common/event.js';
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 import { URI } from '@vswork/core/common/uri.js';
 
-import { TestId } from './testId.js';
+import { TestId } from '@/vs/workbench/contrib/testing/common/testId.js';
 import {
     applyTestItemUpdate,
     ITestItem,
@@ -21,7 +21,7 @@ import {
     TestItemExpandState,
     TestsDiff,
     TestsDiffOp
-} from './testTypes.js';
+} from '@/vs/workbench/contrib/testing/common/testTypes.js';
 
 /**
  * @private

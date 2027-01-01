@@ -28,10 +28,10 @@ import {
     toWorkspaceIdentifier
 } from '@vswork/platform/workspace/common/workspace.js';
 
-import { IWorkspace, IWorkspaceProvider } from '../../../browser/web.api.js';
-import { IBrowserWorkbenchEnvironmentService } from '../../../services/environment/browser/environmentService.js';
-import { IHostService } from '../../../services/host/browser/host.js';
-import { IRemoteAgentService } from '../../../services/remote/common/remoteAgentService.js';
+import { IWorkspace, IWorkspaceProvider } from '@/vs/workbench/browser/web.api.js';
+import { IBrowserWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/browser/environmentService.js';
+import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
+import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
 
 class BrowserExtensionHostDebugService extends ExtensionHostDebugChannelClient implements IExtensionHostDebugService {
     private static readonly LAST_EXTENSION_DEVELOPMENT_WORKSPACE_KEY = 'debug.lastExtensionDevelopmentWorkspace';

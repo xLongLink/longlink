@@ -7,8 +7,8 @@ import { IExtensionDescription } from '@vswork/platform/extensions/common/extens
 import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
 import { ILogService } from '@vswork/platform/log/common/log.js';
 
-import * as extHostProtocol from './extHost.protocol.js';
-import { IExtHostRpcService } from './extHostRpcService.js';
+import * as extHostProtocol from '@/vs/workbench/api/common/extHost.protocol.js';
+import { IExtHostRpcService } from '@/vs/workbench/api/common/extHostRpcService.js';
 
 export interface IExtHostApiDeprecationService {
     readonly _serviceBrand: undefined;

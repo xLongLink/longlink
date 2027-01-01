@@ -13,28 +13,28 @@ import {
     EditorContributionInstantiation,
     registerEditorAction,
     registerEditorContribution
-} from '../../../browser/editorExtensions.js';
-import { Range } from '../../../common/core/range.js';
-import { registerEditorFeature } from '../../../common/editorFeatures.js';
-import { IColorPresentation } from '../../../common/languages.js';
-import { HoverParticipantRegistry } from '../../hover/browser/hoverTypes.js';
+} from '@/vs/editor/browser/editorExtensions.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { registerEditorFeature } from '@/vs/editor/common/editorFeatures.js';
+import { IColorPresentation } from '@/vs/editor/common/languages.js';
+import { HoverParticipantRegistry } from '@/vs/editor/contrib/hover/browser/hoverTypes.js';
 import {
     _findColorData,
     _setupColorCommand,
     ColorPresentationsCollector,
     ExtColorDataCollector,
     IExtColorData
-} from './color.js';
-import { ColorDetector } from './colorDetector.js';
-import { DefaultDocumentColorProviderFeature } from './defaultDocumentColorProvider.js';
-import { HoverColorPickerContribution } from './hoverColorPicker/hoverColorPickerContribution.js';
-import { HoverColorPickerParticipant } from './hoverColorPicker/hoverColorPickerParticipant.js';
+} from '@/vs/editor/contrib/colorPicker/browser/color.js';
+import { ColorDetector } from '@/vs/editor/contrib/colorPicker/browser/colorDetector.js';
+import { DefaultDocumentColorProviderFeature } from '@/vs/editor/contrib/colorPicker/browser/defaultDocumentColorProvider.js';
+import { HoverColorPickerContribution } from '@/vs/editor/contrib/colorPicker/browser/hoverColorPicker/hoverColorPickerContribution.js';
+import { HoverColorPickerParticipant } from '@/vs/editor/contrib/colorPicker/browser/hoverColorPicker/hoverColorPickerParticipant.js';
 import {
     HideStandaloneColorPicker,
     InsertColorWithStandaloneColorPicker,
     ShowOrFocusStandaloneColorPicker
-} from './standaloneColorPicker/standaloneColorPickerActions.js';
-import { StandaloneColorPickerController } from './standaloneColorPicker/standaloneColorPickerController.js';
+} from '@/vs/editor/contrib/colorPicker/browser/standaloneColorPicker/standaloneColorPickerActions.js';
+import { StandaloneColorPickerController } from '@/vs/editor/contrib/colorPicker/browser/standaloneColorPicker/standaloneColorPickerController.js';
 
 registerEditorAction(HideStandaloneColorPicker);
 registerEditorAction(InsertColorWithStandaloneColorPicker);

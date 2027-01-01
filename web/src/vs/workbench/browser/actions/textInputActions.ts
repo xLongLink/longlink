@@ -21,8 +21,8 @@ import { IClipboardService } from '@vswork/platform/clipboard/common/clipboardSe
 import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
 import { ILogService } from '@vswork/platform/log/common/log.js';
 
-import { IWorkbenchContribution, registerWorkbenchContribution2, WorkbenchPhase } from '../../common/contributions.js';
-import { IWorkbenchLayoutService } from '../../services/layout/browser/layoutService.js';
+import { IWorkbenchContribution, registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
+import { IWorkbenchLayoutService } from '@/vs/workbench/services/layout/browser/layoutService.js';
 
 export function createTextInputActions(clipboardService: IClipboardService, logService: ILogService): IAction[] {
     return [

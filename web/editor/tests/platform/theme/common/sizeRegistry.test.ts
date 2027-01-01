@@ -20,7 +20,7 @@ import {
     sizeForAllThemes,
     sizeValueToCss,
     toolsPanelCornerRadius
-} from '../../../../../src/vs/platform/theme/common/sizeRegistry.js';
+} from '@/vs/platform/theme/common/sizeRegistry.js';
 // Import baseSizes to ensure base size tokens are registered
 import {
     bodyFontSize,
@@ -30,9 +30,9 @@ import {
     cornerRadiusMedium,
     cornerRadiusSmall,
     strokeThickness
-} from '../../../../../src/vs/platform/theme/common/sizes/baseSizes.js';
-import { ColorScheme } from '../../../../../src/vs/platform/theme/common/theme.js';
-import { TestColorTheme } from './testThemeService.js';
+} from '@/vs/platform/theme/common/sizes/baseSizes.js';
+import { ColorScheme } from '@/vs/platform/theme/common/theme.js';
+import { TestColorTheme } from '@web/editor/tests/platform/theme/common/testThemeService.js';
 
 suite('Size Registry', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

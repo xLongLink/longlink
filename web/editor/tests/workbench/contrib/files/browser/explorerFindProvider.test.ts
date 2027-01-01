@@ -29,17 +29,17 @@ import {
 import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
 import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
 
-import { IExplorerService } from '../../../../../../src/vs/workbench/contrib/files/browser/files.js';
-import { ExplorerFindProvider, FilesFilter } from '../../../../../../src/vs/workbench/contrib/files/browser/views/explorerViewer.js';
-import { ExplorerItem } from '../../../../../../src/vs/workbench/contrib/files/common/explorerModel.js';
+import { IExplorerService } from '@/vs/workbench/contrib/files/browser/files.js';
+import { ExplorerFindProvider, FilesFilter } from '@/vs/workbench/contrib/files/browser/views/explorerViewer.js';
+import { ExplorerItem } from '@/vs/workbench/contrib/files/common/explorerModel.js';
 import {
     IFileMatch,
     IFileQuery,
     ISearchComplete,
     ISearchService
-} from '../../../../../../src/vs/workbench/services/search/common/search.js';
-import { workbenchInstantiationService } from '../../../browser/workbenchTestServices.js';
-import { NullFilesConfigurationService, TestFileService } from '../../../common/workbenchTestServices.js';
+} from '@/vs/workbench/services/search/common/search.js';
+import { workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
+import { NullFilesConfigurationService, TestFileService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
 
 function find(element: ExplorerItem, id: string): ExplorerItem | undefined {
     if (element.name === id) {

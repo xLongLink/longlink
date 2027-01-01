@@ -11,17 +11,17 @@ import { IContextKey, IContextKeyService } from '@vswork/platform/contextkey/com
 import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
 import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
 
-import { StoredValue } from './storedValue.js';
-import { TestId } from './testId.js';
-import { TestingContextKeys } from './testingContextKeys.js';
-import { IMainThreadTestController } from './testService.js';
+import { StoredValue } from '@/vs/workbench/contrib/testing/common/storedValue.js';
+import { TestId } from '@/vs/workbench/contrib/testing/common/testId.js';
+import { TestingContextKeys } from '@/vs/workbench/contrib/testing/common/testingContextKeys.js';
+import { IMainThreadTestController } from '@/vs/workbench/contrib/testing/common/testService.js';
 import {
     InternalTestItem,
     ITestItem,
     ITestRunProfile,
     TestRunProfileBitset,
     testRunProfileBitsetList
-} from './testTypes.js';
+} from '@/vs/workbench/contrib/testing/common/testTypes.js';
 
 export const ITestProfileService = createDecorator<ITestProfileService>('testProfileService');
 

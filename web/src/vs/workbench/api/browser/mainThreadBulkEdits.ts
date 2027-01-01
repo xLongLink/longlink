@@ -14,10 +14,10 @@ import { WorkspaceEdit } from '@vswork/editor/common/languages.js';
 import { ILogService } from '@vswork/platform/log/common/log.js';
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 
-import { ResourceNotebookCellEdit } from '../../contrib/bulkEdit/browser/bulkCellEdits.js';
-import { CellEditType } from '../../contrib/notebook/common/notebookCommon.js';
-import { extHostNamedCustomer, IExtHostContext } from '../../services/extensions/common/extHostCustomers.js';
-import { SerializableObjectWithBuffers } from '../../services/extensions/common/proxyIdentifier.js';
+import { ResourceNotebookCellEdit } from '@/vs/workbench/contrib/bulkEdit/browser/bulkCellEdits.js';
+import { CellEditType } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
+import { SerializableObjectWithBuffers } from '@/vs/workbench/services/extensions/common/proxyIdentifier.js';
 import {
     IWorkspaceCellEditDto,
     IWorkspaceEditDto,
@@ -25,7 +25,7 @@ import {
     IWorkspaceFileEditDto,
     MainContext,
     MainThreadBulkEditsShape
-} from '../common/extHost.protocol.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
 
 @extHostNamedCustomer(MainContext.MainThreadBulkEdits)
 export class MainThreadBulkEdits implements MainThreadBulkEditsShape {

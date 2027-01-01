@@ -22,9 +22,9 @@ import { IInstantiationService } from '@vswork/platform/instantiation/common/ins
 import { ServiceCollection } from '@vswork/platform/instantiation/common/serviceCollection.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { commentThreadStateBackgroundColorVar, commentThreadStateColorVar } from './commentColors.js';
-import { CommentGlyphWidget } from './commentGlyphWidget.js';
-import { ICommentService } from './commentService.js';
+import { commentThreadStateBackgroundColorVar, commentThreadStateColorVar } from '@/vs/workbench/contrib/comments/browser/commentColors.js';
+import { CommentGlyphWidget } from '@/vs/workbench/contrib/comments/browser/commentGlyphWidget.js';
+import { ICommentService } from '@/vs/workbench/contrib/comments/browser/commentService.js';
 import {
     commentThreadHasDraft,
     CommentWidgetFocus,
@@ -33,8 +33,8 @@ import {
     getCommentThreadWidgetStateColor,
     ICommentThreadEditorWidget,
     updateCommentThreadTemplateRange
-} from './commentThreadEditorWidget.js';
-import { CommentThreadWidget } from './commentThreadWidget.js';
+} from '@/vs/workbench/contrib/comments/browser/commentThreadEditorWidget.js';
+import { CommentThreadWidget } from '@/vs/workbench/contrib/comments/browser/commentThreadWidget.js';
 
 export function parseMouseDownInfoFromEvent(e: IEditorMouseEvent) {
     const range = e.target.range;

@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Disposable } from '../common/lifecycle.js';
-import { Mimes } from '../common/mime.js';
-import { addDisposableListener } from './dom.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { Mimes } from '@/vs/base/common/mime.js';
+import { addDisposableListener } from '@/vs/base/browser/dom.js';
 
 /**
  * A helper that will execute a provided function when the provided HTMLElement receives

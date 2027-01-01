@@ -25,24 +25,24 @@ import { IQuickInputService } from '@vswork/platform/quickinput/common/quickInpu
 import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
 import { restore, SinonSpy, spy, stub } from 'sinon';
 
-import { BreadcrumbsService, IBreadcrumbsService } from '../../../../../../src/vs/workbench/browser/parts/editor/breadcrumbs.js';
+import { BreadcrumbsService, IBreadcrumbsService } from '@/vs/workbench/browser/parts/editor/breadcrumbs.js';
 import {
     BreadcrumbsControl,
     BreadcrumbsControlFactory,
     IBreadcrumbsControlOptions
-} from '../../../../../../src/vs/workbench/browser/parts/editor/breadcrumbsControl.js';
-import { BreadcrumbsPicker } from '../../../../../../src/vs/workbench/browser/parts/editor/breadcrumbsPicker.js';
-import { IEditorGroupsView, IEditorGroupView } from '../../../../../../src/vs/workbench/browser/parts/editor/editor.js';
-import { IEditorPartOptions, IVisibleEditorPane } from '../../../../../../src/vs/workbench/common/editor.js';
-import { IEditorGroupsService } from '../../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
-import { ACTIVE_GROUP, IEditorService, SIDE_GROUP } from '../../../../../../src/vs/workbench/services/editor/common/editorService.js';
-import { IOutline, IOutlineService } from '../../../../../../src/vs/workbench/services/outline/browser/outline.js';
+} from '@/vs/workbench/browser/parts/editor/breadcrumbsControl.js';
+import { BreadcrumbsPicker } from '@/vs/workbench/browser/parts/editor/breadcrumbsPicker.js';
+import { IEditorGroupsView, IEditorGroupView } from '@/vs/workbench/browser/parts/editor/editor.js';
+import { IEditorPartOptions, IVisibleEditorPane } from '@/vs/workbench/common/editor.js';
+import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { ACTIVE_GROUP, IEditorService, SIDE_GROUP } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IOutline, IOutlineService } from '@/vs/workbench/services/outline/browser/outline.js';
 import {
     IWorkspaceFolderLabelService,
     WorkspaceFolderLabelService
-} from '../../../../../../src/vs/workbench/services/workspaces/common/workspaceFolderLabelService.js';
-import { createFileStat, TestFileService } from '../../../common/workbenchTestServices.js';
-import { TestFileEditorInput, workbenchInstantiationService } from '../../workbenchTestServices.js';
+} from '@/vs/workbench/services/workspaces/common/workspaceFolderLabelService.js';
+import { createFileStat, TestFileService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
+import { TestFileEditorInput, workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 
 suite('BreadcrumbsControl', () => {
     const resource = URI.file('/path/image.svg');

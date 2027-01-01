@@ -7,7 +7,7 @@ import * as performance from '@vswork/core/common/performance.js';
 import { OperatingSystem } from '@vswork/core/common/platform.js';
 import { URI, UriDto } from '@vswork/core/common/uri.js';
 
-import { IUserDataProfile } from '../../userDataProfile/common/userDataProfile.js';
+import { IUserDataProfile } from '@/vs/platform/userDataProfile/common/userDataProfile.js';
 
 export interface IRemoteAgentEnvironment {
     pid: number;

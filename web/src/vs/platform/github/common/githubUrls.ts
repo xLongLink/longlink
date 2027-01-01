@@ -5,7 +5,7 @@
 
 import { URI } from '@vswork/core/common/uri.js';
 
-import { deriveGitHubEndpoints } from './githubEndpoints.js';
+import { deriveGitHubEndpoints } from '@/vs/platform/github/common/githubEndpoints.js';
 
 /** Parses a github.com repository name or clone URL into owner/repository. */
 export function getGitHubRepositoryId(repository: string): string | undefined {

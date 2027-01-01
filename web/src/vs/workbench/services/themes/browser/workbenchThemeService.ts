@@ -35,22 +35,22 @@ import {
     IThemingRegistry
 } from '@vswork/platform/theme/common/themeService.js';
 
-import { IBrowserWorkbenchEnvironmentService } from '../../environment/browser/environmentService.js';
-import { IHostService } from '../../host/browser/host.js';
-import { IWorkbenchLayoutService } from '../../layout/browser/layoutService.js';
-import { IUserDataInitializationService } from '../../userData/browser/userDataInit.js';
-import { iconThemes, ThemeRegistry, themes } from '../common/builtinThemes.js';
-import { ColorThemeData } from '../common/colorThemeData.js';
-import { registerColorThemeSchemas } from '../common/colorThemeSchema.js';
-import { registerFileIconThemeSchemas } from '../common/fileIconThemeSchema.js';
-import { IHostColorSchemeService } from '../common/hostColorSchemeService.js';
-import { registerProductIconThemeSchemas } from '../common/productIconThemeSchema.js';
+import { IBrowserWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/browser/environmentService.js';
+import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
+import { IWorkbenchLayoutService } from '@/vs/workbench/services/layout/browser/layoutService.js';
+import { IUserDataInitializationService } from '@/vs/workbench/services/userData/browser/userDataInit.js';
+import { iconThemes, ThemeRegistry, themes } from '@/vs/workbench/services/themes/common/builtinThemes.js';
+import { ColorThemeData } from '@/vs/workbench/services/themes/common/colorThemeData.js';
+import { registerColorThemeSchemas } from '@/vs/workbench/services/themes/common/colorThemeSchema.js';
+import { registerFileIconThemeSchemas } from '@/vs/workbench/services/themes/common/fileIconThemeSchema.js';
+import { IHostColorSchemeService } from '@/vs/workbench/services/themes/common/hostColorSchemeService.js';
+import { registerProductIconThemeSchemas } from '@/vs/workbench/services/themes/common/productIconThemeSchema.js';
 import {
     ThemeConfiguration,
     updateColorThemeConfigurationSchemas,
     updateFileIconThemeConfigurationSchemas,
     updateProductIconThemeConfigurationSchemas
-} from '../common/themeConfiguration.js';
+} from '@/vs/workbench/services/themes/common/themeConfiguration.js';
 import {
     COLOR_THEME_DARK_INITIAL_COLORS,
     COLOR_THEME_LIGHT_INITIAL_COLORS,
@@ -64,11 +64,11 @@ import {
     ThemeSettingDefaults,
     ThemeSettings,
     ThemeSettingTarget
-} from '../common/workbenchThemeService.js';
-import { generateColorThemeCSS } from './colorThemeCss.js';
-import { FileIconThemeData, FileIconThemeLoader } from './fileIconThemeData.js';
-import { DEFAULT_PRODUCT_ICON_THEME_ID, ProductIconThemeData } from './productIconThemeData.js';
-import './workbenchSizeService.js';
+} from '@/vs/workbench/services/themes/common/workbenchThemeService.js';
+import { generateColorThemeCSS } from '@/vs/workbench/services/themes/browser/colorThemeCss.js';
+import { FileIconThemeData, FileIconThemeLoader } from '@/vs/workbench/services/themes/browser/fileIconThemeData.js';
+import { DEFAULT_PRODUCT_ICON_THEME_ID, ProductIconThemeData } from '@/vs/workbench/services/themes/browser/productIconThemeData.js';
+import '@/vs/workbench/services/themes/browser/workbenchSizeService.js';
 
 // implementation
 

@@ -1,4 +1,5 @@
 // @vitest-environment happy-dom
+import { withMounted } from '@web/tests/render';
 import { act, createElement, StrictMode, useLayoutEffect } from 'react';
 import { createRoot } from 'react-dom/client';
 import { ErrorBoundary } from 'react-error-boundary';
@@ -7,8 +8,6 @@ import { expect, it, vi } from 'vitest';
 
 import { ApiError } from '@/lib/api';
 import { useVerification, type VerificationRequest } from '@/lib/hooks/use-verification';
-
-import { withMounted } from '../../render';
 
 function verificationAttempts() {
     const attempts: {

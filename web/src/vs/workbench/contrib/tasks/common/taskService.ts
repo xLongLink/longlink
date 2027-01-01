@@ -25,8 +25,8 @@ import {
     Task,
     TaskRunSource,
     TaskSorter
-} from './tasks.js';
-import { ITaskSummary, ITaskSystemInfo, ITaskTerminateResponse } from './taskSystem.js';
+} from '@/vs/workbench/contrib/tasks/common/tasks.js';
+import { ITaskSummary, ITaskSystemInfo, ITaskTerminateResponse } from '@/vs/workbench/contrib/tasks/common/taskSystem.js';
 export type { ITaskSummary, Task, ITaskTerminateResponse as TaskTerminateResponse };
 export const CustomExecutionSupportedContext = new RawContextKey<boolean>(
     'customExecutionSupported',

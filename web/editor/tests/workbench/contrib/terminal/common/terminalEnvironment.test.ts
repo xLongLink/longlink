@@ -23,8 +23,8 @@ import {
     mergeEnvironments,
     preparePathForShell,
     shouldSetLangEnvVariable
-} from '../../../../../../src/vs/workbench/contrib/terminal/common/terminalEnvironment.js';
-import { TestContextService, TestHistoryService } from '../../../common/workbenchTestServices.js';
+} from '@/vs/workbench/contrib/terminal/common/terminalEnvironment.js';
+import { TestContextService, TestHistoryService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
 
 const wslPathBackend = {
     remoteAuthority: undefined,

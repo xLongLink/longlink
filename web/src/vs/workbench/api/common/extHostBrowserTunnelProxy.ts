@@ -6,7 +6,7 @@
 import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
 import { ITunnelProxyInfo } from '@vswork/platform/tunnel/common/tunnelProxy.js';
 
-import { ExtHostBrowserTunnelProxyShape } from './extHost.protocol.js';
+import { ExtHostBrowserTunnelProxyShape } from '@/vs/workbench/api/common/extHost.protocol.js';
 
 export const IExtHostBrowserTunnelProxy = createDecorator<IExtHostBrowserTunnelProxy>('IExtHostBrowserTunnelProxy');
 

@@ -13,10 +13,10 @@ import * as files from '@vswork/platform/files/common/files.js';
 import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
 import type * as vscode from 'vscode';
 
-import { MainContext, MainThreadFileSystemShape } from './extHost.protocol.js';
-import { IExtHostFileSystemInfo } from './extHostFileSystemInfo.js';
-import { IExtHostRpcService } from './extHostRpcService.js';
-import { FileSystemError } from './extHostTypes.js';
+import { MainContext, MainThreadFileSystemShape } from '@/vs/workbench/api/common/extHost.protocol.js';
+import { IExtHostFileSystemInfo } from '@/vs/workbench/api/common/extHostFileSystemInfo.js';
+import { IExtHostRpcService } from '@/vs/workbench/api/common/extHostRpcService.js';
+import { FileSystemError } from '@/vs/workbench/api/common/extHostTypes.js';
 
 export class ExtHostConsumerFileSystem {
     readonly _serviceBrand: undefined;

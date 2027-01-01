@@ -9,13 +9,13 @@ import { ICodeEditor } from '@vswork/editor/browser/editorBrowser.js';
 import { ICommandService } from '@vswork/platform/commands/common/commands.js';
 import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
 
-import { REOPEN_ACTIVE_EDITOR_WITH_COMMAND_ID } from '../../../../browser/parts/editor/editorCommands.js';
-import { DEFAULT_EDITOR_ASSOCIATION, IEditorCommandsContext } from '../../../../common/editor.js';
+import { REOPEN_ACTIVE_EDITOR_WITH_COMMAND_ID } from '@/vs/workbench/browser/parts/editor/editorCommands.js';
+import { DEFAULT_EDITOR_ASSOCIATION, IEditorCommandsContext } from '@/vs/workbench/common/editor.js';
 import {
     IEditorResolverService,
     RegisteredEditorInfo
-} from '../../../../services/editor/common/editorResolverService.js';
-import { IEditorService } from '../../../../services/editor/common/editorService.js';
+} from '@/vs/workbench/services/editor/common/editorResolverService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 
 export const markdownEditorId = 'vscode.markdown.editor';
 

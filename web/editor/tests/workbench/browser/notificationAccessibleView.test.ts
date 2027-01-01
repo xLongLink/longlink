@@ -22,10 +22,10 @@ import {
 import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
 import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
 
-import { NotificationAccessibleView } from '../../../../src/vs/workbench/browser/parts/notifications/notificationAccessibleView.js';
-import { INotificationViewItem, NotificationsModel } from '../../../../src/vs/workbench/common/notifications.js';
-import { TestNotificationTelemetryService } from '../common/testNotificationTelemetry.js';
-import { workbenchInstantiationService } from './workbenchTestServices.js';
+import { NotificationAccessibleView } from '@/vs/workbench/browser/parts/notifications/notificationAccessibleView.js';
+import { INotificationViewItem, NotificationsModel } from '@/vs/workbench/common/notifications.js';
+import { TestNotificationTelemetryService } from '@web/editor/tests/workbench/common/testNotificationTelemetry.js';
+import { workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 
 suite('NotificationAccessibleView', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

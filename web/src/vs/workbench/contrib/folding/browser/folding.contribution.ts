@@ -22,8 +22,8 @@ import {
     IWorkbenchContribution,
     registerWorkbenchContribution2,
     WorkbenchPhase
-} from '../../../common/contributions.js';
-import { IExtensionService } from '../../../services/extensions/common/extensions.js';
+} from '@/vs/workbench/common/contributions.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
 
 class DefaultFoldingRangeProvider extends Disposable implements IWorkbenchContribution {
     static readonly ID = 'workbench.contrib.defaultFoldingRangeProvider';

@@ -22,13 +22,13 @@ import {
     IRevertOptions,
     ISaveOptions,
     IUntypedEditorInput
-} from '../../../common/editor.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
-import { IResolvedNotebookEditorModel, NotebookSetting } from '../../notebook/common/notebookCommon.js';
-import { ICompositeNotebookEditorInput, NotebookEditorInput } from '../../notebook/common/notebookEditorInput.js';
-import { INotebookService } from '../../notebook/common/notebookService.js';
-import { IInteractiveDocumentService } from './interactiveDocumentService.js';
-import { IInteractiveHistoryService } from './interactiveHistoryService.js';
+} from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { IResolvedNotebookEditorModel, NotebookSetting } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { ICompositeNotebookEditorInput, NotebookEditorInput } from '@/vs/workbench/contrib/notebook/common/notebookEditorInput.js';
+import { INotebookService } from '@/vs/workbench/contrib/notebook/common/notebookService.js';
+import { IInteractiveDocumentService } from '@/vs/workbench/contrib/interactive/browser/interactiveDocumentService.js';
+import { IInteractiveHistoryService } from '@/vs/workbench/contrib/interactive/browser/interactiveHistoryService.js';
 
 export class InteractiveEditorInput extends EditorInput implements ICompositeNotebookEditorInput {
     static create(

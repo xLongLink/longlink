@@ -5,7 +5,7 @@
 
 import { asPromise } from '@vswork/core/common/async.js';
 import { handleAsync, onUnexpectedError } from '@vswork/core/common/errors.js';
-import './media/modalEditorPart.css';
+import '@/vs/workbench/browser/parts/editor/media/modalEditorPart.css';
 import {
     $,
     addDisposableListener,
@@ -70,7 +70,7 @@ import {
     EditorPartModalNavigationContext,
     EditorPartModalSidebarContext,
     EditorPartModalSidebarVisibleContext
-} from '../../../common/contextkeys.js';
+} from '@/vs/workbench/common/contextkeys.js';
 import {
     EditorCloseMethod,
     EditorInputCapabilities,
@@ -79,19 +79,19 @@ import {
     preventEditorClose,
     SideBySideEditor,
     Verbosity
-} from '../../../common/editor.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
-import { GroupActivationReason, IModalEditorPart } from '../../../services/editor/common/editorGroupsService.js';
+} from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { GroupActivationReason, IModalEditorPart } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
 import {
     IEditorService,
     USE_MODAL_EDITOR_SETTING,
     UseModalEditorMode
-} from '../../../services/editor/common/editorService.js';
-import { IHostService } from '../../../services/host/browser/host.js';
-import { IWorkbenchLayoutService, Parts } from '../../../services/layout/browser/layoutService.js';
-import { ResourceLabel } from '../../labels.js';
-import { IEditorGroupView, IEditorPartsView } from './editor.js';
-import { CloseEditorTabAction } from './editorActions.js';
+} from '@/vs/workbench/services/editor/common/editorService.js';
+import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
+import { IWorkbenchLayoutService, Parts } from '@/vs/workbench/services/layout/browser/layoutService.js';
+import { ResourceLabel } from '@/vs/workbench/browser/labels.js';
+import { IEditorGroupView, IEditorPartsView } from '@/vs/workbench/browser/parts/editor/editor.js';
+import { CloseEditorTabAction } from '@/vs/workbench/browser/parts/editor/editorActions.js';
 import {
     CLOSE_MODAL_EDITOR_COMMAND_ID,
     MOVE_MODAL_EDITOR_TO_MAIN_COMMAND_ID,
@@ -100,9 +100,9 @@ import {
     NAVIGATE_MODAL_EDITOR_PREVIOUS_COMMAND_ID,
     TOGGLE_MODAL_EDITOR_MAXIMIZED_COMMAND_ID,
     TOGGLE_MODAL_EDITOR_SIDEBAR_COMMAND_ID
-} from './editorCommands.js';
-import { EditorPart } from './editorPart.js';
-import { EditorCommandsContextActionRunner } from './editorTabsControl.js';
+} from '@/vs/workbench/browser/parts/editor/editorCommands.js';
+import { EditorPart } from '@/vs/workbench/browser/parts/editor/editorPart.js';
+import { EditorCommandsContextActionRunner } from '@/vs/workbench/browser/parts/editor/editorTabsControl.js';
 
 const MODAL_MIN_WIDTH = 400;
 const MODAL_MIN_HEIGHT = 300;

@@ -27,9 +27,9 @@ import { IInstantiationService } from '@vswork/platform/instantiation/common/ins
 import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
 import { IQuickInputService } from '@vswork/platform/quickinput/common/quickInput.js';
 
-import { IEditorGroupsService } from '../../../services/editor/common/editorGroupsService.js';
-import { CommandCenterLabel } from './commandCenterLabel.js';
-import { WindowTitle } from './windowTitle.js';
+import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { CommandCenterLabel } from '@/vs/workbench/browser/parts/titlebar/commandCenterLabel.js';
+import { WindowTitle } from '@/vs/workbench/browser/parts/titlebar/windowTitle.js';
 
 export class CommandCenterControl {
     private readonly _disposables = new DisposableStore();

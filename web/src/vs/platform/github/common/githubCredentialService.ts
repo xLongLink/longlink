@@ -9,12 +9,12 @@ import { Emitter, Event } from '@vswork/core/common/event.js';
 import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
 import { generateUuid } from '@vswork/core/common/uuid.js';
 
-import { ILogService } from '../../log/common/log.js';
-import { BackoffGate, BackoffPolicy } from './backoff.js';
-import { GitHubRequestError, IGitHubTransport } from './githubTransport.js';
-import { GitHubRequestTimeoutError, IGitHubEndpointProvider, IGitHubTokenProvider } from './githubTypes.js';
-import { IRequestScheduler, systemRequestScheduler } from './scheduler.js';
-import { AccountHandle } from './types.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { BackoffGate, BackoffPolicy } from '@/vs/platform/github/common/backoff.js';
+import { GitHubRequestError, IGitHubTransport } from '@/vs/platform/github/common/githubTransport.js';
+import { GitHubRequestTimeoutError, IGitHubEndpointProvider, IGitHubTokenProvider } from '@/vs/platform/github/common/githubTypes.js';
+import { IRequestScheduler, systemRequestScheduler } from '@/vs/platform/github/common/scheduler.js';
+import { AccountHandle } from '@/vs/platform/github/common/types.js';
 
 export interface GitHubCredential {
     readonly account: AccountHandle;

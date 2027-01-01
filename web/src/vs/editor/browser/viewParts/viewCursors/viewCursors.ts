@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import './viewCursors.css';
+import '@/vs/editor/browser/viewParts/viewCursors/viewCursors.css';
 import { getWindow, WindowIntervalTimer } from '@vswork/core/browser/dom.js';
 import { createFastDomNode, FastDomNode } from '@vswork/core/browser/fastDomNode.js';
 import { IntervalTimer, TimeoutTimer } from '@vswork/core/common/async.js';
@@ -14,7 +14,7 @@ import {
     EditorOption,
     TextEditorCursorBlinkingStyle,
     TextEditorCursorStyle
-} from '../../../common/config/editorOptions.js';
+} from '@/vs/editor/common/config/editorOptions.js';
 import {
     editorCursorBackground,
     editorCursorForeground,
@@ -22,14 +22,14 @@ import {
     editorMultiCursorPrimaryForeground,
     editorMultiCursorSecondaryBackground,
     editorMultiCursorSecondaryForeground
-} from '../../../common/core/editorColorRegistry.js';
-import { Position } from '../../../common/core/position.js';
-import { CursorChangeReason } from '../../../common/cursorEvents.js';
-import * as viewEvents from '../../../common/viewEvents.js';
-import { ViewContext } from '../../../common/viewModel/viewContext.js';
-import { RenderingContext, RestrictedRenderingContext } from '../../view/renderingContext.js';
-import { ViewPart } from '../../view/viewPart.js';
-import { CursorPlurality, IViewCursorRenderData, ViewCursor } from './viewCursor.js';
+} from '@/vs/editor/common/core/editorColorRegistry.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { CursorChangeReason } from '@/vs/editor/common/cursorEvents.js';
+import * as viewEvents from '@/vs/editor/common/viewEvents.js';
+import { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
+import { RenderingContext, RestrictedRenderingContext } from '@/vs/editor/browser/view/renderingContext.js';
+import { ViewPart } from '@/vs/editor/browser/view/viewPart.js';
+import { CursorPlurality, IViewCursorRenderData, ViewCursor } from '@/vs/editor/browser/viewParts/viewCursors/viewCursor.js';
 
 /**
  * View cursors is a view part responsible for rendering the primary cursor and

@@ -14,7 +14,7 @@ import {
 import { defaultExternalUriOpenerId } from '@vswork/platform/opener/common/opener.js';
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 
-import { workbenchConfigurationNodeBase } from '../../../common/configuration.js';
+import { workbenchConfigurationNodeBase } from '@/vs/workbench/common/configuration.js';
 
 export { defaultExternalUriOpenerId };
 

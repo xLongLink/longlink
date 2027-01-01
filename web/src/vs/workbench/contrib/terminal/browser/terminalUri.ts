@@ -9,7 +9,7 @@ import { isStringArray } from '@vswork/core/common/types.js';
 import { URI } from '@vswork/core/common/uri.js';
 import { CodeDataTransfers, getPathForFile } from '@vswork/platform/dnd/browser/dnd.js';
 
-import { ITerminalInstance, TerminalDataTransfers } from './terminal.js';
+import { ITerminalInstance, TerminalDataTransfers } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
 
 export interface ITerminalUriMetadata {
     title?: string;

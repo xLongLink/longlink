@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import './media/animatedCounterWidget.css';
+import '@/vs/workbench/browser/media/animatedCounterWidget.css';
 import * as dom from '@vswork/core/browser/dom.js';
 import { Throttler } from '@vswork/core/common/async.js';
 import { Disposable } from '@vswork/core/common/lifecycle.js';

@@ -5,7 +5,7 @@
 
 import { Disposable, IDisposable, MutableDisposable } from '@vswork/core/common/lifecycle.js';
 
-import { DocumentPasteEdit } from '../../../common/languages.js';
+import { DocumentPasteEdit } from '@/vs/editor/common/languages.js';
 
 /** Owns cached paste edits until they are disposed or transferred to another session. */
 export class PasteEditSession<T extends DocumentPasteEdit = DocumentPasteEdit> extends Disposable {

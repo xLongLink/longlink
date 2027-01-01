@@ -15,18 +15,18 @@ import { PrefixSumComputer } from '@vswork/editor/common/model/prefixSumComputer
 import { FindReplaceState, FindReplaceStateChangedEvent } from '@vswork/editor/contrib/find/browser/findState.js';
 import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
 
-import { NotebookTextModel } from '../../../common/model/notebookTextModel.js';
-import { CellKind, INotebookFindOptions, NotebookCellsChangeType } from '../../../common/notebookCommon.js';
+import { NotebookTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
+import { CellKind, INotebookFindOptions, NotebookCellsChangeType } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
 import {
     CellEditState,
     CellFindMatchWithIndex,
     CellWebviewFindMatch,
     ICellViewModel,
     INotebookEditor
-} from '../../notebookBrowser.js';
-import { NotebookViewModel } from '../../viewModel/notebookViewModelImpl.js';
-import { NotebookFindFilters } from './findFilters.js';
-import { FindMatchDecorationModel } from './findMatchDecorationModel.js';
+} from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { NotebookViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/notebookViewModelImpl.js';
+import { NotebookFindFilters } from '@/vs/workbench/contrib/notebook/browser/contrib/find/findFilters.js';
+import { FindMatchDecorationModel } from '@/vs/workbench/contrib/notebook/browser/contrib/find/findMatchDecorationModel.js';
 
 export class CellFindMatchModel implements CellFindMatchWithIndex {
     readonly cell: ICellViewModel;

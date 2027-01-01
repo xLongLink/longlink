@@ -6,17 +6,17 @@
 import { CharCode } from '@vswork/core/common/charCode.js';
 import * as strings from '@vswork/core/common/strings.js';
 
-import { EditorOption, IComputedEditorOptions, WrappingIndent } from '../config/editorOptions.js';
-import { FontInfo } from '../config/fontInfo.js';
-import { CharacterClassifier } from '../core/characterClassifier.js';
-import { InjectedTextOptions } from '../model.js';
+import { EditorOption, IComputedEditorOptions, WrappingIndent } from '@/vs/editor/common/config/editorOptions.js';
+import { FontInfo } from '@/vs/editor/common/config/fontInfo.js';
+import { CharacterClassifier } from '@/vs/editor/common/core/characterClassifier.js';
+import { InjectedTextOptions } from '@/vs/editor/common/model.js';
 import {
     ILineBreaksComputer,
     ILineBreaksComputerContext,
     ILineBreaksComputerFactory,
     ModelLineProjectionData
-} from '../modelLineProjectionData.js';
-import { FixedWidthInjectedTextRange, LineInjectedText } from '../textModelEvents.js';
+} from '@/vs/editor/common/modelLineProjectionData.js';
+import { FixedWidthInjectedTextRange, LineInjectedText } from '@/vs/editor/common/textModelEvents.js';
 
 export class MonospaceLineBreaksComputerFactory implements ILineBreaksComputerFactory {
     public static create(options: IComputedEditorOptions): MonospaceLineBreaksComputerFactory {

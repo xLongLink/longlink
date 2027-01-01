@@ -11,8 +11,8 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/comm
 import {
     quickInputButtonsToActionArrays,
     quickInputButtonToAction
-} from '../../../../../src/vs/platform/quickinput/browser/quickInputUtils.js';
-import { IQuickInputButton } from '../../../../../src/vs/platform/quickinput/common/quickInput.js';
+} from '@/vs/platform/quickinput/browser/quickInputUtils.js';
+import { IQuickInputButton } from '@/vs/platform/quickinput/common/quickInput.js';
 
 suite('QuickInputUtils', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

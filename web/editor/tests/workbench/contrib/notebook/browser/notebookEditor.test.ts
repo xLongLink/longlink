@@ -25,34 +25,34 @@ import * as sinon from 'sinon';
 import {
     expandCellRangesWithHiddenCells,
     INotebookEditor
-} from '../../../../../../src/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
-import { NotebookEditor } from '../../../../../../src/vs/workbench/contrib/notebook/browser/notebookEditor.js';
+} from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { NotebookEditor } from '@/vs/workbench/contrib/notebook/browser/notebookEditor.js';
 import {
     getDefaultNotebookCreationOptions,
     NotebookEditorWidget
-} from '../../../../../../src/vs/workbench/contrib/notebook/browser/notebookEditorWidget.js';
-import { INotebookEditorService } from '../../../../../../src/vs/workbench/contrib/notebook/browser/services/notebookEditorService.js';
-import { ListViewInfoAccessor } from '../../../../../../src/vs/workbench/contrib/notebook/browser/view/notebookCellList.js';
+} from '@/vs/workbench/contrib/notebook/browser/notebookEditorWidget.js';
+import { INotebookEditorService } from '@/vs/workbench/contrib/notebook/browser/services/notebookEditorService.js';
+import { ListViewInfoAccessor } from '@/vs/workbench/contrib/notebook/browser/view/notebookCellList.js';
 import {
     FoldingModel,
     updateFoldingStateAtIndex
-} from '../../../../../../src/vs/workbench/contrib/notebook/browser/viewModel/foldingModel.js';
-import { CellKind, NotebookSetting } from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookCommon.js';
-import { INotebookExecutionService } from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookExecutionService.js';
-import { INotebookExecutionStateService } from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookExecutionStateService.js';
-import { INotebookKernelService } from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookKernelService.js';
-import { INotebookLoggingService } from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookLoggingService.js';
-import { INotebookRendererMessagingService } from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookRendererMessagingService.js';
-import { INotebookService } from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookService.js';
-import { IEditorGroupsService } from '../../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IPreferencesService } from '../../../../../../src/vs/workbench/services/preferences/common/preferences.js';
-import { workbenchInstantiationService } from '../../../browser/workbenchTestServices.js';
+} from '@/vs/workbench/contrib/notebook/browser/viewModel/foldingModel.js';
+import { CellKind, NotebookSetting } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { INotebookExecutionService } from '@/vs/workbench/contrib/notebook/common/notebookExecutionService.js';
+import { INotebookExecutionStateService } from '@/vs/workbench/contrib/notebook/common/notebookExecutionStateService.js';
+import { INotebookKernelService } from '@/vs/workbench/contrib/notebook/common/notebookKernelService.js';
+import { INotebookLoggingService } from '@/vs/workbench/contrib/notebook/common/notebookLoggingService.js';
+import { INotebookRendererMessagingService } from '@/vs/workbench/contrib/notebook/common/notebookRendererMessagingService.js';
+import { INotebookService } from '@/vs/workbench/contrib/notebook/common/notebookService.js';
+import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IPreferencesService } from '@/vs/workbench/services/preferences/common/preferences.js';
+import { workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 import {
     createNotebookCellList,
     setupInstantiationService,
     TestNotebookExecutionStateService,
     withTestNotebook
-} from './testNotebookEditor.js';
+} from '@web/editor/tests/workbench/contrib/notebook/browser/testNotebookEditor.js';
 
 suite('NotebookEditor layout styles', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

@@ -3,8 +3,8 @@
 import { html, type TemplateResult } from '@vswork/core/browser/lit.js';
 import { localize } from '@vswork/core/nls.js';
 
-import { EditorElement } from './element.js';
-import './icon.js';
+import { EditorElement } from '@/ui/element.js';
+import '@/ui/icon.js';
 
 export class Dialog extends EditorElement {
     static override properties = { heading: { type: String }, content: { attribute: false } };

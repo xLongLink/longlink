@@ -23,14 +23,14 @@ import { IHoverService } from '@vswork/platform/hover/browser/hover.js';
 import { IUserDataProfilesService } from '@vswork/platform/userDataProfile/common/userDataProfile.js';
 import { IUserDataSyncEnablementService } from '@vswork/platform/userDataSync/common/userDataSync.js';
 
-import { IWorkbenchConfigurationService } from '../../../services/configuration/common/configuration.js';
+import { IWorkbenchConfigurationService } from '@/vs/workbench/services/configuration/common/configuration.js';
 import {
     ADVANCED_INDICATOR_DESCRIPTION,
     EXPERIMENTAL_INDICATOR_DESCRIPTION,
     POLICY_SETTING_TAG,
     PREVIEW_INDICATOR_DESCRIPTION
-} from '../common/preferences.js';
-import { SettingsTreeSettingElement } from './settingsTreeModels.js';
+} from '@/vs/workbench/contrib/preferences/common/preferences.js';
+import { SettingsTreeSettingElement } from '@/vs/workbench/contrib/preferences/browser/settingsTreeModels.js';
 
 const $ = DOM.$;
 

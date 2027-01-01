@@ -9,8 +9,8 @@ import Severity from '@vswork/core/common/severity.js';
 import { URI } from '@vswork/core/common/uri.js';
 import { localize } from '@vswork/core/nls.js';
 
-import { createDecorator } from '../../instantiation/common/instantiation.js';
-import { MarkerSeverity as SeverityValue } from './markerSeverity.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { MarkerSeverity as SeverityValue } from '@/vs/platform/markers/common/markerSeverity.js';
 
 export interface IMarkerReadOptions {
     owner?: string;

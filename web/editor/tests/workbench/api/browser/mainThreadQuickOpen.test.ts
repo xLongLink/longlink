@@ -20,9 +20,9 @@ import {
     QuickPickInput
 } from '@vswork/platform/quickinput/common/quickInput.js';
 
-import { MainThreadQuickOpen } from '../../../../../src/vs/workbench/api/browser/mainThreadQuickOpen.js';
-import { ICustomEditorLabelService } from '../../../../../src/vs/workbench/services/editor/common/customEditorLabelService.js';
-import { SingleProxyRPCProtocol } from '../common/testRPCProtocol.js';
+import { MainThreadQuickOpen } from '@/vs/workbench/api/browser/mainThreadQuickOpen.js';
+import { ICustomEditorLabelService } from '@/vs/workbench/services/editor/common/customEditorLabelService.js';
+import { SingleProxyRPCProtocol } from '@web/editor/tests/workbench/api/common/testRPCProtocol.js';
 
 suite('MainThreadQuickOpen pending item lifetime', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

@@ -53,8 +53,8 @@ import {
     NotificationsSettings,
     NotificationViewItem,
     NotificationViewItemContentChangeKind
-} from '../../../common/notifications.js';
-import { logNotificationInteraction, NotificationTelemetrySurface } from '../../../common/notificationTelemetry.js';
+} from '@/vs/workbench/common/notifications.js';
+import { logNotificationInteraction, NotificationTelemetrySurface } from '@/vs/workbench/common/notificationTelemetry.js';
 import {
     ClearNotificationAction,
     CollapseNotificationAction,
@@ -62,8 +62,8 @@ import {
     ExpandNotificationAction,
     getNotificationCollapseIcon,
     getNotificationExpandIcon
-} from './notificationsActions.js';
-import { NotificationActionRunner } from './notificationsCommands.js';
+} from '@/vs/workbench/browser/parts/notifications/notificationsActions.js';
+import { NotificationActionRunner } from '@/vs/workbench/browser/parts/notifications/notificationsCommands.js';
 
 /** Default height (px) of a single notification row. */
 export const DEFAULT_NOTIFICATION_ROW_HEIGHT = 42;

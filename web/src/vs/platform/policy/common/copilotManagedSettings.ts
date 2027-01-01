@@ -21,9 +21,9 @@ import {
 } from '@vswork/core/common/policy.js';
 import { isEmptyObject, isObject, isString } from '@vswork/core/common/types.js';
 
-import { IConfigurationService } from '../../configuration/common/configuration.js';
-import { createDecorator } from '../../instantiation/common/instantiation.js';
-import { PolicyDefinition } from './policy.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { PolicyDefinition } from '@/vs/platform/policy/common/policy.js';
 
 export type { ManagedSettingsData } from '@vswork/core/common/policy.js';
 

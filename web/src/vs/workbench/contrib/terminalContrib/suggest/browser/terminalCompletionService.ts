@@ -29,9 +29,9 @@ import {
     WindowsShellType
 } from '@vswork/platform/terminal/common/terminal.js';
 
-import { TerminalSuggestSettingId } from '../common/terminalSuggestConfiguration.js';
-import { type ITerminalCompletion, TerminalCompletionItemKind } from './terminalCompletionItem.js';
-import { gitBashToWindowsPath, windowsToGitBashPath } from './terminalGitBashHelpers.js';
+import { TerminalSuggestSettingId } from '@/vs/workbench/contrib/terminalContrib/suggest/common/terminalSuggestConfiguration.js';
+import { type ITerminalCompletion, TerminalCompletionItemKind } from '@/vs/workbench/contrib/terminalContrib/suggest/browser/terminalCompletionItem.js';
+import { gitBashToWindowsPath, windowsToGitBashPath } from '@/vs/workbench/contrib/terminalContrib/suggest/browser/terminalGitBashHelpers.js';
 
 export const ITerminalCompletionService = createDecorator<ITerminalCompletionService>('terminalCompletionService');
 

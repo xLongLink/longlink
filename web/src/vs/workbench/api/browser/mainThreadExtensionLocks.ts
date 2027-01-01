@@ -18,8 +18,8 @@ import { autorun, IObservable } from '@vswork/core/common/observable.js';
 import { generateUuid } from '@vswork/core/common/uuid.js';
 import { IExtensionLockService } from '@vswork/platform/extensions/common/extensionLock.js';
 
-import { extensionHostTerminationBudgetMs } from '../../services/extensions/common/extensionHostProtocol.js';
-import { ExtHostExtensionServiceShape } from '../common/extHost.protocol.js';
+import { extensionHostTerminationBudgetMs } from '@/vs/workbench/services/extensions/common/extensionHostProtocol.js';
+import { ExtHostExtensionServiceShape } from '@/vs/workbench/api/common/extHost.protocol.js';
 
 /**
  * A call of the extension host that waits for the lock or holds it. Disposing it gives up the

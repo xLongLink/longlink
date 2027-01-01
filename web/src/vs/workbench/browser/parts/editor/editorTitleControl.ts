@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import './media/editortitlecontrol.css';
+import '@/vs/workbench/browser/parts/editor/media/editortitlecontrol.css';
 import { clearNode, Dimension } from '@vswork/core/browser/dom.js';
 import { DisposableStore, MutableDisposable } from '@vswork/core/common/lifecycle.js';
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 import { IThemeService, Themable } from '@vswork/platform/theme/common/themeService.js';
 
-import { IEditorPartOptions } from '../../../common/editor.js';
-import { IReadonlyEditorGroupModel } from '../../../common/editor/editorGroupModel.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
+import { IEditorPartOptions } from '@/vs/workbench/common/editor.js';
+import { IReadonlyEditorGroupModel } from '@/vs/workbench/common/editor/editorGroupModel.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
 import {
     IEditorGroupMenuIds,
     IEditorGroupsView,
@@ -20,13 +20,13 @@ import {
     IEditorGroupViewOptions,
     IEditorPartsView,
     IInternalEditorOpenOptions
-} from './editor.js';
-import { EditorHeaderControl } from './editorHeaderControl.js';
-import { IEditorTabsControl } from './editorTabsControl.js';
-import { MultiEditorTabsControl } from './multiEditorTabsControl.js';
-import { MultiRowEditorControl } from './multiRowEditorTabsControl.js';
-import { NoEditorTabsControl } from './noEditorTabsControl.js';
-import { SingleEditorTabsControl } from './singleEditorTabsControl.js';
+} from '@/vs/workbench/browser/parts/editor/editor.js';
+import { EditorHeaderControl } from '@/vs/workbench/browser/parts/editor/editorHeaderControl.js';
+import { IEditorTabsControl } from '@/vs/workbench/browser/parts/editor/editorTabsControl.js';
+import { MultiEditorTabsControl } from '@/vs/workbench/browser/parts/editor/multiEditorTabsControl.js';
+import { MultiRowEditorControl } from '@/vs/workbench/browser/parts/editor/multiRowEditorTabsControl.js';
+import { NoEditorTabsControl } from '@/vs/workbench/browser/parts/editor/noEditorTabsControl.js';
+import { SingleEditorTabsControl } from '@/vs/workbench/browser/parts/editor/singleEditorTabsControl.js';
 
 export interface IEditorTitleControlDimensions {
     /**

@@ -15,19 +15,19 @@ import { NullLogService } from '@vswork/platform/log/common/log.js';
 import { IMarkerData, MarkerSeverity } from '@vswork/platform/markers/common/markers.js';
 import type * as vscode from 'vscode';
 
-import { IMarkerChange, MainThreadDiagnosticsShape } from '../../../../../src/vs/workbench/api/common/extHost.protocol.js';
-import { DiagnosticCollection, ExtHostDiagnostics } from '../../../../../src/vs/workbench/api/common/extHostDiagnostics.js';
-import { IExtHostDocumentsAndEditors } from '../../../../../src/vs/workbench/api/common/extHostDocumentsAndEditors.js';
-import { IExtHostFileSystemInfo } from '../../../../../src/vs/workbench/api/common/extHostFileSystemInfo.js';
+import { IMarkerChange, MainThreadDiagnosticsShape } from '@/vs/workbench/api/common/extHost.protocol.js';
+import { DiagnosticCollection, ExtHostDiagnostics } from '@/vs/workbench/api/common/extHostDiagnostics.js';
+import { IExtHostDocumentsAndEditors } from '@/vs/workbench/api/common/extHostDocumentsAndEditors.js';
+import { IExtHostFileSystemInfo } from '@/vs/workbench/api/common/extHostFileSystemInfo.js';
 import {
     Diagnostic,
     DiagnosticRelatedInformation,
     DiagnosticSeverity,
     Location,
     Range
-} from '../../../../../src/vs/workbench/api/common/extHostTypes.js';
-import { nullExtensionDescription } from '../../../../../src/vs/workbench/services/extensions/common/extensions.js';
-import { SingleProxyRPCProtocol } from '../common/testRPCProtocol.js';
+} from '@/vs/workbench/api/common/extHostTypes.js';
+import { nullExtensionDescription } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { SingleProxyRPCProtocol } from '@web/editor/tests/workbench/api/common/testRPCProtocol.js';
 
 suite('ExtHostDiagnostics', () => {
     class DiagnosticsShape extends mock<MainThreadDiagnosticsShape>() {

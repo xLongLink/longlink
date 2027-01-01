@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
+import { withMounted } from '@web/tests/render';
 import { Dashboard } from '@xlonglink/core/layouts';
 import { act } from 'react';
 import { Link, Route, Routes } from 'react-router';
@@ -9,8 +10,6 @@ import { z } from 'zod';
 import { ApiBoundary } from '@/components/api';
 import { ApiErrorContext } from '@/lib/errors';
 import { useApi } from '@/lib/hooks/use-api';
-
-import { withMounted } from '../render';
 
 const schema = z.object({ name: z.string() });
 /** Reads each route through the real validated API query. */

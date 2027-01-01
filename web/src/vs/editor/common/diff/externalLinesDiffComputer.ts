@@ -12,13 +12,13 @@ import type {
 // #endif
 import { resolveAmdNodeModulePath } from '@vswork/core/amdX.js';
 
-import { LineRange } from '../core/ranges/lineRange.js';
-import { OffsetRange } from '../core/ranges/offsetRange.js';
-import { StringText } from '../core/text/abstractText.js';
-import { ensureDependenciesAreSet } from '../core/text/positionToOffset.js';
-import { PositionOffsetTransformerBase } from '../core/text/positionToOffsetImpl.js';
-import { ILinesDiffComputer, ILinesDiffComputerOptions, LinesDiff, MovedText } from './linesDiffComputer.js';
-import { LineRangeMapping, lineRangeMappingFromRangeMappings, RangeMapping } from './rangeMapping.js';
+import { LineRange } from '@/vs/editor/common/core/ranges/lineRange.js';
+import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
+import { StringText } from '@/vs/editor/common/core/text/abstractText.js';
+import { ensureDependenciesAreSet } from '@/vs/editor/common/core/text/positionToOffset.js';
+import { PositionOffsetTransformerBase } from '@/vs/editor/common/core/text/positionToOffsetImpl.js';
+import { ILinesDiffComputer, ILinesDiffComputerOptions, LinesDiff, MovedText } from '@/vs/editor/common/diff/linesDiffComputer.js';
+import { LineRangeMapping, lineRangeMappingFromRangeMappings, RangeMapping } from '@/vs/editor/common/diff/rangeMapping.js';
 
 type ExternalDiffModule = { createDiffComputer: typeof createExternalDiffComputer };
 

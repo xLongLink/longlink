@@ -14,7 +14,7 @@ import { Command } from '@vswork/editor/common/languages.js';
 import { createDecorator, IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 import { ColorIdentifier } from '@vswork/platform/theme/common/colorRegistry.js';
 
-import { IAuxiliaryStatusbarPart, IStatusbarEntryContainer } from '../../../browser/parts/statusbar/statusbarPart.js';
+import { IAuxiliaryStatusbarPart, IStatusbarEntryContainer } from '@/vs/workbench/browser/parts/statusbar/statusbarPart.js';
 
 export const IStatusbarService = createDecorator<IStatusbarService>('statusbarService');
 

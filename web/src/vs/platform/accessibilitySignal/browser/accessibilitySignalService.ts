@@ -13,11 +13,11 @@ import { FileAccess } from '@vswork/core/common/network.js';
 import { derived, observableFromEvent, ValueWithChangeEventFromObservable } from '@vswork/core/common/observable.js';
 import { localize } from '@vswork/core/nls.js';
 
-import { IAccessibilityService } from '../../accessibility/common/accessibility.js';
-import { IConfigurationService } from '../../configuration/common/configuration.js';
-import { createDecorator } from '../../instantiation/common/instantiation.js';
-import { observableConfigValue } from '../../observable/common/platformObservableUtils.js';
-import { ITelemetryService } from '../../telemetry/common/telemetry.js';
+import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { observableConfigValue } from '@/vs/platform/observable/common/platformObservableUtils.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
 
 export const IAccessibilitySignalService = createDecorator<IAccessibilitySignalService>('accessibilitySignalService');
 

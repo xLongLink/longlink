@@ -10,12 +10,12 @@ import { URI } from '@vswork/core/common/uri.js';
 import { CommandsRegistry } from '@vswork/platform/commands/common/commands.js';
 import { RawContextKey } from '@vswork/platform/contextkey/common/contextkey.js';
 
-import { IPosition, Position } from '../../../common/core/position.js';
-import { LanguageFeatureRegistry } from '../../../common/languageFeatureRegistry.js';
-import * as languages from '../../../common/languages.js';
-import { ITextModel } from '../../../common/model.js';
-import { ILanguageFeaturesService } from '../../../common/services/languageFeatures.js';
-import { ITextModelService } from '../../../common/services/resolverService.js';
+import { IPosition, Position } from '@/vs/editor/common/core/position.js';
+import { LanguageFeatureRegistry } from '@/vs/editor/common/languageFeatureRegistry.js';
+import * as languages from '@/vs/editor/common/languages.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+import { ITextModelService } from '@/vs/editor/common/services/resolverService.js';
 
 export const Context = {
     Visible: new RawContextKey<boolean>('parameterHintsVisible', false),

@@ -9,15 +9,15 @@ import { revive } from '@vswork/core/common/marshalling.js';
 import { isString } from '@vswork/core/common/types.js';
 import { CommandsRegistry, ICommandMetadata, ICommandService } from '@vswork/platform/commands/common/commands.js';
 
-import { IExtensionService } from '../../services/extensions/common/extensions.js';
-import { extHostNamedCustomer, IExtHostContext } from '../../services/extensions/common/extHostCustomers.js';
-import { Dto, SerializableObjectWithBuffers } from '../../services/extensions/common/proxyIdentifier.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
+import { Dto, SerializableObjectWithBuffers } from '@/vs/workbench/services/extensions/common/proxyIdentifier.js';
 import {
     ExtHostCommandsShape,
     ExtHostContext,
     MainContext,
     MainThreadCommandsShape
-} from '../common/extHost.protocol.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
 
 @extHostNamedCustomer(MainContext.MainThreadCommands)
 export class MainThreadCommands implements MainThreadCommandsShape {

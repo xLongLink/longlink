@@ -16,10 +16,10 @@ import { IAccessibleViewImplementation } from '@vswork/platform/accessibility/br
 import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js';
 import { IInstantiationService, ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { AccessibilityVerbositySettingId } from '../../accessibility/browser/accessibilityConfiguration.js';
-import { CommentCommandId } from '../common/commentCommandIds.js';
-import { CommentContextKeys } from '../common/commentContextKeys.js';
-import { ctxCommentEditorFocused } from './simpleCommentEditor.js';
+import { AccessibilityVerbositySettingId } from '@/vs/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
+import { CommentCommandId } from '@/vs/workbench/contrib/comments/common/commentCommandIds.js';
+import { CommentContextKeys } from '@/vs/workbench/contrib/comments/common/commentContextKeys.js';
+import { ctxCommentEditorFocused } from '@/vs/workbench/contrib/comments/browser/simpleCommentEditor.js';
 
 export const CommentAccessibilityHelpNLS = {
     intro: nls.localize('intro', 'The editor contains commentable range(s). Some useful commands include:'),

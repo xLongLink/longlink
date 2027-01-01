@@ -8,7 +8,7 @@ import { onUnexpectedError } from '@vswork/core/common/errors.js';
 import { DisposableStore, dispose, IDisposable } from '@vswork/core/common/lifecycle.js';
 import { IContextKey, IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
 
-import { IExtensionService } from '../../../../services/extensions/common/extensions.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
 import {
     KERNEL_HAS_VARIABLE_PROVIDER,
     NOTEBOOK_CELL_TOOLBAR_LOCATION,
@@ -24,16 +24,16 @@ import {
     NOTEBOOK_MISSING_KERNEL_EXTENSION,
     NOTEBOOK_USE_CONSOLIDATED_OUTPUT_BUTTON,
     NOTEBOOK_VIEW_TYPE
-} from '../../common/notebookContextKeys.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookContextKeys.js';
 import {
     ICellExecutionStateChangedEvent,
     IExecutionStateChangedEvent,
     INotebookExecutionStateService,
     INotebookFailStateChangedEvent,
     NotebookExecutionType
-} from '../../common/notebookExecutionStateService.js';
-import { INotebookKernelService } from '../../common/notebookKernelService.js';
-import { ICellViewModel, INotebookEditorDelegate, KERNEL_EXTENSIONS } from '../notebookBrowser.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookExecutionStateService.js';
+import { INotebookKernelService } from '@/vs/workbench/contrib/notebook/common/notebookKernelService.js';
+import { ICellViewModel, INotebookEditorDelegate, KERNEL_EXTENSIONS } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
 
 export class NotebookEditorContextKeys {
     private readonly _notebookKernel: IContextKey<string>;

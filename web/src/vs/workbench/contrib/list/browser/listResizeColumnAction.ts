@@ -9,7 +9,7 @@ import { Action2 } from '@vswork/platform/actions/common/actions.js';
 import { IInstantiationService, ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
 import { IListService, WorkbenchListFocusContextKey } from '@vswork/platform/list/browser/listService.js';
 
-import { TableColumnResizeQuickPick } from './tableColumnResizeQuickPick.js';
+import { TableColumnResizeQuickPick } from '@/vs/workbench/contrib/list/browser/tableColumnResizeQuickPick.js';
 
 export class ListResizeColumnAction extends Action2 {
     constructor() {

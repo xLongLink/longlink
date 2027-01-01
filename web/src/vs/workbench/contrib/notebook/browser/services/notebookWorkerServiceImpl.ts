@@ -17,9 +17,9 @@ import { IModelService } from '@vswork/editor/common/services/model.js';
 import { WebWorkerDescriptor } from '@vswork/platform/webWorker/browser/webWorkerDescriptor.js';
 import { IWebWorkerService } from '@vswork/platform/webWorker/browser/webWorkerService.js';
 
-import { SnapshotContext } from '../../../../services/workingCopy/common/fileWorkingCopy.js';
-import { NotebookCellTextModel } from '../../common/model/notebookCellTextModel.js';
-import type { NotebookTextModel } from '../../common/model/notebookTextModel.js';
+import { SnapshotContext } from '@/vs/workbench/services/workingCopy/common/fileWorkingCopy.js';
+import { NotebookCellTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookCellTextModel.js';
+import type { NotebookTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
 import {
     CellUri,
     createNotebookDictionary,
@@ -27,10 +27,10 @@ import {
     INotebookDiffResult,
     NotebookCellsChangeType,
     NotebookRawContentEventDto
-} from '../../common/notebookCommon.js';
-import { INotebookService } from '../../common/notebookService.js';
-import { NotebookWorker } from '../../common/services/notebookWebWorker.js';
-import { INotebookEditorWorkerService } from '../../common/services/notebookWorkerService.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { INotebookService } from '@/vs/workbench/contrib/notebook/common/notebookService.js';
+import { NotebookWorker } from '@/vs/workbench/contrib/notebook/common/services/notebookWebWorker.js';
+import { INotebookEditorWorkerService } from '@/vs/workbench/contrib/notebook/common/services/notebookWorkerService.js';
 
 function snapshot(model: NotebookTextModel) {
     const data = model.createSnapshot({ context: SnapshotContext.Save, outputSizeLimit: 0 });

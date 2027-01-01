@@ -23,19 +23,19 @@ import { defaultKeybindingLabelStyles } from '@vswork/platform/theme/browser/def
 import { asCssVariable } from '@vswork/platform/theme/common/colorUtils.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { ObservableCodeEditor } from '../../../../../../browser/observableCodeEditor.js';
-import { Rect } from '../../../../../../common/core/2d/rect.js';
-import { Position } from '../../../../../../common/core/position.js';
-import { Range } from '../../../../../../common/core/range.js';
-import { IModelDeltaDecoration } from '../../../../../../common/model.js';
-import { inlineSuggestCommitId } from '../../../controller/commandIds.js';
+import { ObservableCodeEditor } from '@/vs/editor/browser/observableCodeEditor.js';
+import { Rect } from '@/vs/editor/common/core/2d/rect.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { IModelDeltaDecoration } from '@/vs/editor/common/model.js';
+import { inlineSuggestCommitId } from '@/vs/editor/contrib/inlineCompletions/browser/controller/commandIds.js';
 import {
     getEditorBlendedColor,
     inlineEditIndicatorPrimaryBackground,
     inlineEditIndicatorPrimaryBorder,
     inlineEditIndicatorPrimaryForeground
-} from '../theme.js';
-import { rectToProps } from '../utils/utils.js';
+} from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/theme.js';
+import { rectToProps } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/utils/utils.js';
 
 export class JumpToView extends Disposable {
     private readonly _style: 'label' | 'cursor';

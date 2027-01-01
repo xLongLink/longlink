@@ -38,12 +38,12 @@ import {
     IDecoration,
     IDecorationsService,
     IResourceDecorationChangeEvent
-} from '../services/decorations/common/decorations.js';
+} from '@/vs/workbench/services/decorations/common/decorations.js';
 import {
     extractCellOutputDetails,
     INotebookDocumentService
-} from '../services/notebook/common/notebookDocumentService.js';
-import { ITextFileService } from '../services/textfile/common/textfiles.js';
+} from '@/vs/workbench/services/notebook/common/notebookDocumentService.js';
+import { ITextFileService } from '@/vs/workbench/services/textfile/common/textfiles.js';
 
 export interface IResourceLabelProps {
     resource?: URI | { primary?: URI; secondary?: URI };

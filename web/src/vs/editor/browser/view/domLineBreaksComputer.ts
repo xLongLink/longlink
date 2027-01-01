@@ -8,18 +8,18 @@ import { CharCode } from '@vswork/core/common/charCode.js';
 import * as strings from '@vswork/core/common/strings.js';
 import { assertReturnsDefined } from '@vswork/core/common/types.js';
 
-import { WrappingIndent } from '../../common/config/editorOptions.js';
-import { FontInfo } from '../../common/config/fontInfo.js';
-import { StringBuilder } from '../../common/core/stringBuilder.js';
-import { InjectedTextOptions } from '../../common/model.js';
+import { WrappingIndent } from '@/vs/editor/common/config/editorOptions.js';
+import { FontInfo } from '@/vs/editor/common/config/fontInfo.js';
+import { StringBuilder } from '@/vs/editor/common/core/stringBuilder.js';
+import { InjectedTextOptions } from '@/vs/editor/common/model.js';
 import {
     ILineBreaksComputer,
     ILineBreaksComputerContext,
     ILineBreaksComputerFactory,
     ModelLineProjectionData
-} from '../../common/modelLineProjectionData.js';
-import { FixedWidthInjectedTextRange, LineInjectedText } from '../../common/textModelEvents.js';
-import { applyFontInfo } from '../config/domFontInfo.js';
+} from '@/vs/editor/common/modelLineProjectionData.js';
+import { FixedWidthInjectedTextRange, LineInjectedText } from '@/vs/editor/common/textModelEvents.js';
+import { applyFontInfo } from '@/vs/editor/browser/config/domFontInfo.js';
 
 const ttPolicy = createTrustedTypesPolicy('domLineBreaksComputer', { createHTML: (value) => value });
 

@@ -11,7 +11,7 @@ import { Emitter, Event } from '@vswork/core/common/event.js';
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 import { autorun, derived, IObservable, observableValue } from '@vswork/core/common/observable.js';
 import { ThemeIcon } from '@vswork/core/common/themables.js';
-import './lightBulbWidget.css';
+import '@/vs/editor/contrib/codeAction/browser/lightBulbWidget.css';
 import * as nls from '@vswork/core/nls.js';
 import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
 import { registerIcon } from '@vswork/platform/theme/common/iconRegistry.js';
@@ -22,15 +22,15 @@ import {
     IContentWidget,
     IContentWidgetPosition,
     IEditorMouseEvent
-} from '../../../browser/editorBrowser.js';
-import { EditorOption, ShowLightbulbIconMode } from '../../../common/config/editorOptions.js';
-import { IPosition } from '../../../common/core/position.js';
-import { Range } from '../../../common/core/range.js';
-import { GlyphMarginLane, IModelDecorationsChangeAccessor, TrackedRangeStickiness } from '../../../common/model.js';
-import { ModelDecorationOptions } from '../../../common/model/textModel.js';
-import { computeIndentLevel } from '../../../common/model/utils.js';
-import { CodeActionSet, CodeActionTrigger } from '../common/types.js';
-import { autoFixCommandId, quickFixCommandId } from './codeAction.js';
+} from '@/vs/editor/browser/editorBrowser.js';
+import { EditorOption, ShowLightbulbIconMode } from '@/vs/editor/common/config/editorOptions.js';
+import { IPosition } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { GlyphMarginLane, IModelDecorationsChangeAccessor, TrackedRangeStickiness } from '@/vs/editor/common/model.js';
+import { ModelDecorationOptions } from '@/vs/editor/common/model/textModel.js';
+import { computeIndentLevel } from '@/vs/editor/common/model/utils.js';
+import { CodeActionSet, CodeActionTrigger } from '@/vs/editor/contrib/codeAction/common/types.js';
+import { autoFixCommandId, quickFixCommandId } from '@/vs/editor/contrib/codeAction/browser/codeAction.js';
 
 const GUTTER_LIGHTBULB_ICON = registerIcon(
     'gutter-lightbulb',

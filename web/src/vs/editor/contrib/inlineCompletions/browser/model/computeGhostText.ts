@@ -6,12 +6,12 @@
 import { IDiffChange, LcsDiff } from '@vswork/core/common/diff/diff.js';
 import { getLeadingWhitespace } from '@vswork/core/common/strings.js';
 
-import { TextReplacement } from '../../../../common/core/edits/textEdit.js';
-import { Position } from '../../../../common/core/position.js';
-import { Range } from '../../../../common/core/range.js';
-import { ITextModel } from '../../../../common/model.js';
-import { GhostText, GhostTextPart } from './ghostText.js';
-import { singleTextRemoveCommonPrefix } from './singleTextEditHelpers.js';
+import { TextReplacement } from '@/vs/editor/common/core/edits/textEdit.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { GhostText, GhostTextPart } from '@/vs/editor/contrib/inlineCompletions/browser/model/ghostText.js';
+import { singleTextRemoveCommonPrefix } from '@/vs/editor/contrib/inlineCompletions/browser/model/singleTextEditHelpers.js';
 
 /**
  * @param previewSuffixLength Sets where to split `inlineCompletion.text`.

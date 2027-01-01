@@ -12,29 +12,29 @@ import { StopWatch } from '@vswork/core/common/stopwatch.js';
 import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { registerEditorFeature } from '../../../common/editorFeatures.js';
-import { LanguageFeatureRegistry } from '../../../common/languageFeatureRegistry.js';
-import { DocumentSemanticTokensProvider, SemanticTokens, SemanticTokensEdits } from '../../../common/languages.js';
-import { ITextModel } from '../../../common/model.js';
+import { registerEditorFeature } from '@/vs/editor/common/editorFeatures.js';
+import { LanguageFeatureRegistry } from '@/vs/editor/common/languageFeatureRegistry.js';
+import { DocumentSemanticTokensProvider, SemanticTokens, SemanticTokensEdits } from '@/vs/editor/common/languages.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
 import {
     IFeatureDebounceInformation,
     ILanguageFeatureDebounceService
-} from '../../../common/services/languageFeatureDebounce.js';
-import { ILanguageFeaturesService } from '../../../common/services/languageFeatures.js';
-import { IModelService } from '../../../common/services/model.js';
+} from '@/vs/editor/common/services/languageFeatureDebounce.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
 import {
     SemanticTokensProviderStyling,
     toMultilineTokens2
-} from '../../../common/services/semanticTokensProviderStyling.js';
-import { ISemanticTokensStylingService } from '../../../common/services/semanticTokensStyling.js';
-import { IModelContentChangedEvent } from '../../../common/textModelEvents.js';
+} from '@/vs/editor/common/services/semanticTokensProviderStyling.js';
+import { ISemanticTokensStylingService } from '@/vs/editor/common/services/semanticTokensStyling.js';
+import { IModelContentChangedEvent } from '@/vs/editor/common/textModelEvents.js';
 import {
     getDocumentSemanticTokens,
     hasDocumentSemanticTokensProvider,
     isSemanticTokens,
     isSemanticTokensEdits
-} from '../common/getSemanticTokens.js';
-import { isSemanticColoringEnabled, SEMANTIC_HIGHLIGHTING_SETTING_ID } from '../common/semanticTokensConfig.js';
+} from '@/vs/editor/contrib/semanticTokens/common/getSemanticTokens.js';
+import { isSemanticColoringEnabled, SEMANTIC_HIGHLIGHTING_SETTING_ID } from '@/vs/editor/contrib/semanticTokens/common/semanticTokensConfig.js';
 
 export class DocumentSemanticTokensFeature extends Disposable {
     private readonly _watchers = new ResourceMap<ModelSemanticColoring>();

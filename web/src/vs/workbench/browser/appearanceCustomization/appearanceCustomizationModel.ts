@@ -14,7 +14,7 @@ import {
     getAppearanceColorKind,
     getAppearanceIconKind,
     IAppearanceColor
-} from '../../common/appearanceCustomization/appearanceValue.js';
+} from '@/vs/workbench/common/appearanceCustomization/appearanceValue.js';
 
 export const mixedAppearanceValue = Symbol('mixedAppearanceValue');
 export type AppearanceCustomizationValue = string | undefined | typeof mixedAppearanceValue;

@@ -35,16 +35,16 @@ import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.j
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
 
-import { PaneComposite, PaneCompositeDescriptor, PaneCompositeRegistry } from '../../../browser/panecomposite.js';
-import { ViewPaneContainer } from '../../../browser/parts/views/viewPaneContainer.js';
-import { FilterViewPaneContainer } from '../../../browser/parts/views/viewsViewlet.js';
+import { PaneComposite, PaneCompositeDescriptor, PaneCompositeRegistry } from '@/vs/workbench/browser/panecomposite.js';
+import { ViewPaneContainer } from '@/vs/workbench/browser/parts/views/viewPaneContainer.js';
+import { FilterViewPaneContainer } from '@/vs/workbench/browser/parts/views/viewsViewlet.js';
 import {
     FocusedViewContext,
     getEnabledViewContainerContextKey,
     getVisbileViewContextKey,
     LayoutModeContext
-} from '../../../common/contextkeys.js';
-import { IPaneComposite } from '../../../common/panecomposite.js';
+} from '@/vs/workbench/common/contextkeys.js';
+import { IPaneComposite } from '@/vs/workbench/common/panecomposite.js';
 import {
     IView,
     IViewDescriptor,
@@ -52,13 +52,13 @@ import {
     IViewPaneContainer,
     ViewContainer,
     ViewContainerLocation
-} from '../../../common/views.js';
-import { IEditorGroupsService } from '../../editor/common/editorGroupsService.js';
-import { IEditorService } from '../../editor/common/editorService.js';
-import { IExtensionService } from '../../extensions/common/extensions.js';
-import { IWorkbenchLayoutService, Parts } from '../../layout/browser/layoutService.js';
-import { IPaneCompositePartService } from '../../panecomposite/browser/panecomposite.js';
-import { IViewsService } from '../common/viewsService.js';
+} from '@/vs/workbench/common/views.js';
+import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { IWorkbenchLayoutService, Parts } from '@/vs/workbench/services/layout/browser/layoutService.js';
+import { IPaneCompositePartService } from '@/vs/workbench/services/panecomposite/browser/panecomposite.js';
+import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
 
 export class ViewsService extends Disposable implements IViewsService {
     declare readonly _serviceBrand: undefined;

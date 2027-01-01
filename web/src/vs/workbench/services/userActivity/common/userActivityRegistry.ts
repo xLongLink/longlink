@@ -5,7 +5,7 @@
 
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { IUserActivityService } from './userActivityService.js';
+import { IUserActivityService } from '@/vs/workbench/services/userActivity/common/userActivityService.js';
 
 class UserActivityRegistry {
     private todo: { new (s: IUserActivityService, ...args: unknown[]): unknown }[] = [];

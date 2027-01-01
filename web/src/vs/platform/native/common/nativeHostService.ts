@@ -5,8 +5,8 @@
 
 import { ProxyChannel } from '@vswork/core/parts/ipc/common/ipc.js';
 
-import { IMainProcessService } from '../../ipc/common/mainProcessService.js';
-import { INativeHostService } from './native.js';
+import { IMainProcessService } from '@/vs/platform/ipc/common/mainProcessService.js';
+import { INativeHostService } from '@/vs/platform/native/common/native.js';
 
 // @ts-expect-error: interface is implemented via proxy
 export class NativeHostService implements INativeHostService {

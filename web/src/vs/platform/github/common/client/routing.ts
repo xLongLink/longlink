@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { GitHubRequestError } from '../githubTypes.js';
-import { MAX_PER_PAGE, RepositoryRef } from './types.js';
+import { GitHubRequestError } from '@/vs/platform/github/common/githubTypes.js';
+import { MAX_PER_PAGE, RepositoryRef } from '@/vs/platform/github/common/client/types.js';
 
 /** Encodes one opaque API identifier, rejecting empty identifiers and URL dot segments. */
 export function pathSegment(value: string): string {

@@ -5,9 +5,9 @@
 
 import assert from 'assert';
 
-import { timeout } from '../../../../src/vs/base/common/async.js';
-import { Cache } from '../../../../src/vs/base/common/cache.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from './utils.js';
+import { timeout } from '@/vs/base/common/async.js';
+import { Cache } from '@/vs/base/common/cache.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 suite('Cache', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

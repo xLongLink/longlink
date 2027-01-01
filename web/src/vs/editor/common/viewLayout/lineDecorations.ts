@@ -6,8 +6,8 @@
 import * as strings from '@vswork/core/common/strings.js';
 import { Constants } from '@vswork/core/common/uint.js';
 
-import { InlineDecoration, InlineDecorationType } from '../viewModel/inlineDecorations.js';
-import { LinePartMetadata } from './linePart.js';
+import { InlineDecoration, InlineDecorationType } from '@/vs/editor/common/viewModel/inlineDecorations.js';
+import { LinePartMetadata } from '@/vs/editor/common/viewLayout/linePart.js';
 
 export class LineDecoration {
     _lineDecorationBrand: void = undefined;

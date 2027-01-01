@@ -24,12 +24,12 @@ import {
     ItemActivation
 } from '@vswork/platform/quickinput/common/quickInput.js';
 
-import { PaneCompositeDescriptor } from '../../../browser/panecomposite.js';
-import { IViewDescriptorService, ViewContainer, ViewContainerLocation } from '../../../common/views.js';
-import { IOutputService } from '../../../services/output/common/output.js';
-import { IPaneCompositePartService } from '../../../services/panecomposite/browser/panecomposite.js';
-import { IViewsService } from '../../../services/views/common/viewsService.js';
-import { ITerminalGroupService, ITerminalService } from '../../terminal/browser/terminal.js';
+import { PaneCompositeDescriptor } from '@/vs/workbench/browser/panecomposite.js';
+import { IViewDescriptorService, ViewContainer, ViewContainerLocation } from '@/vs/workbench/common/views.js';
+import { IOutputService } from '@/vs/workbench/services/output/common/output.js';
+import { IPaneCompositePartService } from '@/vs/workbench/services/panecomposite/browser/panecomposite.js';
+import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
+import { ITerminalGroupService, ITerminalService } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
 
 interface IViewQuickPickItem extends IPickerQuickAccessItem {
     containerLabel: string;

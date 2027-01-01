@@ -59,8 +59,8 @@ import {
     WorkspaceTrustUriResponse
 } from '@vswork/platform/workspace/common/workspaceTrust.js';
 
-import { Memento } from '../../../common/memento.js';
-import { IWorkbenchEnvironmentService } from '../../environment/common/environmentService.js';
+import { Memento } from '@/vs/workbench/common/memento.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
 
 export const WORKSPACE_TRUST_ENABLED = 'security.workspace.trust.enabled';
 export const WORKSPACE_TRUST_STARTUP_PROMPT = 'security.workspace.trust.startupPrompt';

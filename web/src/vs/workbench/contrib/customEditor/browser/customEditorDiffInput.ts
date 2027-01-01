@@ -25,17 +25,17 @@ import {
     isResourceEditorInput,
     IUntypedEditorInput,
     Verbosity
-} from '../../../common/editor.js';
-import { EditorInput, IUntypedEditorOptions } from '../../../common/editor/editorInput.js';
-import { IEditorGroup } from '../../../services/editor/common/editorGroupsService.js';
-import { IFilesConfigurationService } from '../../../services/filesConfiguration/common/filesConfigurationService.js';
-import { IOverlayWebview, IWebviewService } from '../../webview/browser/webview.js';
-import { WebviewIconPath } from '../../webviewPanel/browser/webviewEditorInput.js';
+} from '@/vs/workbench/common/editor.js';
+import { EditorInput, IUntypedEditorOptions } from '@/vs/workbench/common/editor/editorInput.js';
+import { IEditorGroup } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IFilesConfigurationService } from '@/vs/workbench/services/filesConfiguration/common/filesConfigurationService.js';
+import { IOverlayWebview, IWebviewService } from '@/vs/workbench/contrib/webview/browser/webview.js';
+import { WebviewIconPath } from '@/vs/workbench/contrib/webviewPanel/browser/webviewEditorInput.js';
 import {
     IWebviewWorkbenchService,
     LazilyResolvedWebviewEditorInput
-} from '../../webviewPanel/browser/webviewWorkbenchService.js';
-import { ICustomEditorModel, ICustomEditorService } from '../common/customEditor.js';
+} from '@/vs/workbench/contrib/webviewPanel/browser/webviewWorkbenchService.js';
+import { ICustomEditorModel, ICustomEditorService } from '@/vs/workbench/contrib/customEditor/common/customEditor.js';
 
 interface CustomEditorDiffInputInitInfo {
     readonly originalResource: URI;

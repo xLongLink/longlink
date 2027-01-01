@@ -27,15 +27,15 @@ import {
     QuickPickInput
 } from '@vswork/platform/quickinput/common/quickInput.js';
 
-import { IActiveNotebookEditor } from '../../../../../../src/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
-import { NotebookKernelService } from '../../../../../../src/vs/workbench/contrib/notebook/browser/services/notebookKernelServiceImpl.js';
-import { KernelPickerMRUStrategy } from '../../../../../../src/vs/workbench/contrib/notebook/browser/viewParts/notebookKernelQuickPickStrategy.js';
-import { NotebookTextModel } from '../../../../../../src/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
-import { INotebookKernelSourceAction } from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookCommon.js';
-import { INotebookKernelHistoryService } from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookKernelService.js';
-import { INotebookService } from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookService.js';
-import { IExtensionService } from '../../../../../../src/vs/workbench/services/extensions/common/extensions.js';
-import { TestStorageService } from '../../../common/workbenchTestServices.js';
+import { IActiveNotebookEditor } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { NotebookKernelService } from '@/vs/workbench/contrib/notebook/browser/services/notebookKernelServiceImpl.js';
+import { KernelPickerMRUStrategy } from '@/vs/workbench/contrib/notebook/browser/viewParts/notebookKernelQuickPickStrategy.js';
+import { NotebookTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
+import { INotebookKernelSourceAction } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { INotebookKernelHistoryService } from '@/vs/workbench/contrib/notebook/common/notebookKernelService.js';
+import { INotebookService } from '@/vs/workbench/contrib/notebook/common/notebookService.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { TestStorageService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
 
 class RecordingQuickPick<T extends IQuickPickItem> extends Disposable {
     private readonly hideEvent = this._register(new Emitter<IQuickInputHideEvent>());

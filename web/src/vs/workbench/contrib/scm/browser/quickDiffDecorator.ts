@@ -5,7 +5,7 @@
 
 import * as nls from '@vswork/core/nls.js';
 
-import './media/dirtydiffDecorator.css';
+import '@/vs/workbench/contrib/scm/browser/media/dirtydiffDecorator.css';
 import * as domStylesheetsJs from '@vswork/core/browser/domStylesheets.js';
 import { Event } from '@vswork/core/common/event.js';
 import { Disposable, DisposableMap, DisposableStore, IReference } from '@vswork/core/common/lifecycle.js';
@@ -33,9 +33,9 @@ import { ServicesAccessor } from '@vswork/platform/instantiation/common/instanti
 import { themeColorFromId } from '@vswork/platform/theme/common/themeService.js';
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 
-import { IWorkbenchContribution } from '../../../common/contributions.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
+import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import {
     ChangeType,
     getChangeType,
@@ -47,8 +47,8 @@ import {
     overviewRulerDeletedForeground,
     overviewRulerModifiedForeground,
     QuickDiffProvider
-} from '../common/quickDiff.js';
-import { IQuickDiffModelService, QuickDiffModel } from './quickDiffModel.js';
+} from '@/vs/workbench/contrib/scm/common/quickDiff.js';
+import { IQuickDiffModelService, QuickDiffModel } from '@/vs/workbench/contrib/scm/browser/quickDiffModel.js';
 
 export const quickDiffDecorationCount = new RawContextKey<number>('quickDiffDecorationCount', 0);
 

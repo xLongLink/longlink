@@ -21,8 +21,8 @@ import {
     IUserDataProfileStorageService
 } from '@vswork/platform/userDataProfile/common/userDataProfileStorageService.js';
 
-import { IndexedDBStorageDatabase } from '../../storage/browser/storageService.js';
-import { IUserDataProfileService } from '../common/userDataProfile.js';
+import { IndexedDBStorageDatabase } from '@/vs/workbench/services/storage/browser/storageService.js';
+import { IUserDataProfileService } from '@/vs/workbench/services/userDataProfile/common/userDataProfile.js';
 
 export class UserDataProfileStorageService
     extends AbstractUserDataProfileStorageService

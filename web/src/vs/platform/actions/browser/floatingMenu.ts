@@ -9,8 +9,8 @@ import { IAction } from '@vswork/core/common/actions.js';
 import { Emitter } from '@vswork/core/common/event.js';
 import { Disposable, DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
 
-import { IContextKeyService } from '../../contextkey/common/contextkey.js';
-import { IInstantiationService } from '../../instantiation/common/instantiation.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
 import {
     asCssVariable,
     asCssVariableWithDefault,
@@ -19,9 +19,9 @@ import {
     contrastBorder,
     editorBackground,
     editorForeground
-} from '../../theme/common/colorRegistry.js';
-import { IMenu, IMenuService, MenuId } from '../common/actions.js';
-import { getFlatActionBarActions } from './menuEntryActionViewItem.js';
+} from '@/vs/platform/theme/common/colorRegistry.js';
+import { IMenu, IMenuService, MenuId } from '@/vs/platform/actions/common/actions.js';
+import { getFlatActionBarActions } from '@/vs/platform/actions/browser/menuEntryActionViewItem.js';
 
 export class FloatingClickWidget extends Widget {
     private readonly _onClick = this._register(new Emitter<void>());

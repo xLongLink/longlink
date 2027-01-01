@@ -12,9 +12,9 @@ import {
 } from '@vswork/platform/configuration/common/configurationRegistry.js';
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 
-import { workbenchConfigurationNodeBase } from '../../../common/configuration.js';
-import { registerWorkbenchContribution2, WorkbenchPhase } from '../../../common/contributions.js';
-import { SashGrippersController, SashSettingsController } from './sash.js';
+import { workbenchConfigurationNodeBase } from '@/vs/workbench/common/configuration.js';
+import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
+import { SashGrippersController, SashSettingsController } from '@/vs/workbench/contrib/sash/browser/sash.js';
 
 // Sash size contribution
 registerWorkbenchContribution2(SashSettingsController.ID, SashSettingsController, WorkbenchPhase.AfterRestored);

@@ -5,11 +5,11 @@
 
 import { mainWindow } from '@vswork/core/browser/window.js';
 
-import { MainEditorAreaVisibleContext } from '../../../common/contextkeys.js';
-import { EditorInputCapabilities } from '../../../common/editor.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
-import { IEditorGroupsService } from '../../../services/editor/common/editorGroupsService.js';
-import { IWorkbenchLayoutService, Parts } from '../../../services/layout/browser/layoutService.js';
+import { MainEditorAreaVisibleContext } from '@/vs/workbench/common/contextkeys.js';
+import { EditorInputCapabilities } from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IWorkbenchLayoutService, Parts } from '@/vs/workbench/services/layout/browser/layoutService.js';
 
 /**
  * Base class for Agents window editors whose content is surfaced in the docked

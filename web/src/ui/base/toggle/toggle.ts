@@ -19,12 +19,12 @@ import {
     isHTMLElement
 } from '@vswork/core/browser/dom.js';
 import { IKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
-import { IActionViewItemProvider } from '../actionbar/actionbar.js';
-import { BaseActionViewItem, IActionViewItemOptions } from '../actionbar/actionViewItems.js';
-import { HoverStyle, IHoverLifecycleOptions } from '../hover/hover.js';
-import { getBaseLayerHoverDelegate } from '../hover/hoverDelegate2.js';
-import { Widget } from '../widget.js';
-import './toggle.css';
+import { IActionViewItemProvider } from '@/ui/base/actionbar/actionbar.js';
+import { BaseActionViewItem, IActionViewItemOptions } from '@/ui/base/actionbar/actionViewItems.js';
+import { HoverStyle, IHoverLifecycleOptions } from '@/ui/base/hover/hover.js';
+import { getBaseLayerHoverDelegate } from '@/ui/base/hover/hoverDelegate2.js';
+import { Widget } from '@/ui/base/widget.js';
+import '@/ui/base/toggle/toggle.css';
 
 export interface IToggleOpts extends IToggleStyles {
     readonly actionClassName?: string;

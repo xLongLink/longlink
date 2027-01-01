@@ -9,9 +9,9 @@ import { Event } from '@vswork/core/common/event.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 import { IStorageService } from '@vswork/platform/storage/common/storage.js';
 
-import { IEditor } from '../../../../../../src/vs/editor/common/editorCommon.js';
-import { AbstractGotoLineQuickAccessProvider } from '../../../../../../src/vs/editor/contrib/quickAccess/browser/gotoLineQuickAccess.js';
-import { withTestCodeEditor } from '../../../browser/testCodeEditor.js';
+import { IEditor } from '@/vs/editor/common/editorCommon.js';
+import { AbstractGotoLineQuickAccessProvider } from '@/vs/editor/contrib/quickAccess/browser/gotoLineQuickAccess.js';
+import { withTestCodeEditor } from '@web/editor/tests/editor/browser/testCodeEditor.js';
 
 class TestGotoLineQuickAccessProvider extends AbstractGotoLineQuickAccessProvider {
     protected override onDidActiveTextEditorControlChange = Event.None;

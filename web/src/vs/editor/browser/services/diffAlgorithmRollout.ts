@@ -6,8 +6,8 @@
 import { URI } from '@vswork/core/common/uri.js';
 import { ITelemetryService, TelemetryLevel } from '@vswork/platform/telemetry/common/telemetry.js';
 
-import { DiffCaller, IDiffAlgorithmOptions, IDiffTiming } from '../../common/services/diffTiming.js';
-import { ITextResourceConfigurationService } from '../../common/services/textResourceConfiguration.js';
+import { DiffCaller, IDiffAlgorithmOptions, IDiffTiming } from '@/vs/editor/common/services/diffTiming.js';
+import { ITextResourceConfigurationService } from '@/vs/editor/common/services/textResourceConfiguration.js';
 
 /**
  * Settings that switch a caller from its old diff algorithm to `@vscode/diff`.

@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import './placeholderText.css';
+import '@/vs/editor/contrib/placeholderText/browser/placeholderText.css';
 import { localize } from '@vswork/core/nls.js';
 import { wrapInReloadableClass1 } from '@vswork/platform/observable/common/wrapInReloadableClass.js';
 import { registerColor } from '@vswork/platform/theme/common/colorUtils.js';
 
-import { EditorContributionInstantiation, registerEditorContribution } from '../../../browser/editorExtensions.js';
-import { ghostTextForeground } from '../../../common/core/editorColorRegistry.js';
-import { PlaceholderTextContribution } from './placeholderTextContribution.js';
+import { EditorContributionInstantiation, registerEditorContribution } from '@/vs/editor/browser/editorExtensions.js';
+import { ghostTextForeground } from '@/vs/editor/common/core/editorColorRegistry.js';
+import { PlaceholderTextContribution } from '@/vs/editor/contrib/placeholderText/browser/placeholderTextContribution.js';
 
 registerEditorContribution(
     PlaceholderTextContribution.ID,

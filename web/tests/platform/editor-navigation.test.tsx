@@ -1,15 +1,14 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
 import { QueryClient } from '@tanstack/react-query';
+import { mockFetch } from '@web/tests/http';
+import { TestAccountProvider, user } from '@web/tests/platform/render';
+import { waitForRender, withMounted } from '@web/tests/render';
 import { act } from 'react';
 import { useLocation } from 'react-router';
 import { expect, it } from 'vitest';
 
 import Editor from '@/platform/layouts/editor';
-
-import { mockFetch } from '../http';
-import { waitForRender, withMounted } from '../render';
-import { TestAccountProvider, user } from './render';
 
 function Location() {
     return <output>{useLocation().pathname}</output>;

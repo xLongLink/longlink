@@ -7,8 +7,8 @@ import { CancellationToken } from '@vswork/core/common/cancellation.js';
 import { Event } from '@vswork/core/common/event.js';
 import { scopesMatch } from '@vswork/core/common/oauth.js';
 
-import type { TelemetryLevel } from '../../telemetry/common/telemetry.js';
-import { RequestError, RequestErrorKind, RequestFetch } from './types.js';
+import type { TelemetryLevel } from '@/vs/platform/telemetry/common/telemetry.js';
+import { RequestError, RequestErrorKind, RequestFetch } from '@/vs/platform/github/common/types.js';
 
 /** Allowlisted hosting environments for GitHub telemetry. */
 export type GitHubTelemetrySource = 'workbench' | 'web' | 'agentHost' | 'sharedProcess' | 'other';

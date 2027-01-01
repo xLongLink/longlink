@@ -54,14 +54,14 @@ import {
     PanelVisibleContext,
     SideBarVisibleContext,
     TitleBarStyleContext
-} from '../../common/contextkeys.js';
+} from '@/vs/workbench/common/contextkeys.js';
 import {
     IViewDescriptor,
     IViewDescriptorService,
     ViewContainerLocation,
     ViewContainerLocationToString
-} from '../../common/views.js';
-import { IEditorGroupsService } from '../../services/editor/common/editorGroupsService.js';
+} from '@/vs/workbench/common/views.js';
+import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
 import {
     EditorActionsLocation,
     EditorTabsMode,
@@ -72,12 +72,12 @@ import {
     Position,
     positionToString,
     ZenModeSettings
-} from '../../services/layout/browser/layoutService.js';
-import { IPaneCompositePartService } from '../../services/panecomposite/browser/panecomposite.js';
-import { IPreferencesService } from '../../services/preferences/common/preferences.js';
-import { IViewsService } from '../../services/views/common/viewsService.js';
-import { ToggleAuxiliaryBarAction } from '../parts/auxiliarybar/auxiliaryBarActions.js';
-import { TogglePanelAction } from '../parts/panel/panelActions.js';
+} from '@/vs/workbench/services/layout/browser/layoutService.js';
+import { IPaneCompositePartService } from '@/vs/workbench/services/panecomposite/browser/panecomposite.js';
+import { IPreferencesService } from '@/vs/workbench/services/preferences/common/preferences.js';
+import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
+import { ToggleAuxiliaryBarAction } from '@/vs/workbench/browser/parts/auxiliarybar/auxiliaryBarActions.js';
+import { TogglePanelAction } from '@/vs/workbench/browser/parts/panel/panelActions.js';
 
 // Register Icons
 const menubarIcon = registerIcon('menuBar', Codicon.layoutMenubar, localize('menuBarIcon', 'Represents the menu bar'));

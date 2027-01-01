@@ -22,8 +22,8 @@ import { IKeybindingService } from '@vswork/platform/keybinding/common/keybindin
 import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
 import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
 
-import { IEditorCommandsContext } from '../../../common/editor.js';
-import './media/editorAddTabControl.css';
+import { IEditorCommandsContext } from '@/vs/workbench/common/editor.js';
+import '@/vs/workbench/browser/parts/editor/media/editorAddTabControl.css';
 
 const addTabActionId = 'editor.tabs.addTab';
 const addTabMenuClassName = 'editor-add-tab-menu';

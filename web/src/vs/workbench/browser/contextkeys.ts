@@ -83,17 +83,17 @@ import {
     WorkbenchStateContext,
     WorkspaceFolderCountContext,
     WorkspaceHasVirtualContentContext
-} from '../common/contextkeys.js';
-import { WorkspaceTrustContext } from '../contrib/workspace/common/workspace.js';
+} from '@/vs/workbench/common/contextkeys.js';
+import { WorkspaceTrustContext } from '@/vs/workbench/contrib/workspace/common/workspace.js';
 import {
     GroupDirection,
     IEditorGroupsService,
     preferredSideBySideGroupDirection
-} from '../services/editor/common/editorGroupsService.js';
-import { IEditorService } from '../services/editor/common/editorService.js';
-import { IWorkbenchEnvironmentService } from '../services/environment/common/environmentService.js';
-import { IWorkbenchLayoutService, Parts, positionToString } from '../services/layout/browser/layoutService.js';
-import { IWorkingCopyService } from '../services/workingCopy/common/workingCopyService.js';
+} from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { IWorkbenchLayoutService, Parts, positionToString } from '@/vs/workbench/services/layout/browser/layoutService.js';
+import { IWorkingCopyService } from '@/vs/workbench/services/workingCopy/common/workingCopyService.js';
 
 export class WorkbenchContextKeysHandler extends Disposable {
     private dirtyWorkingCopiesContext: IContextKey<boolean>;

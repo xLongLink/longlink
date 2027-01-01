@@ -12,16 +12,16 @@ import { emptyStream } from '@vswork/core/common/stream.js';
 import { URI } from '@vswork/core/common/uri.js';
 import { ILogService } from '@vswork/platform/log/common/log.js';
 
-import { ISaveOptions } from '../../../common/editor.js';
+import { ISaveOptions } from '@/vs/workbench/common/editor.js';
 import {
     IFileWorkingCopy,
     IFileWorkingCopyModel,
     IFileWorkingCopyModelFactory,
     SnapshotContext
-} from './fileWorkingCopy.js';
-import { IWorkingCopyBackup, IWorkingCopySaveEvent, WorkingCopyCapabilities } from './workingCopy.js';
-import { IWorkingCopyBackupService } from './workingCopyBackup.js';
-import { IWorkingCopyService } from './workingCopyService.js';
+} from '@/vs/workbench/services/workingCopy/common/fileWorkingCopy.js';
+import { IWorkingCopyBackup, IWorkingCopySaveEvent, WorkingCopyCapabilities } from '@/vs/workbench/services/workingCopy/common/workingCopy.js';
+import { IWorkingCopyBackupService } from '@/vs/workbench/services/workingCopy/common/workingCopyBackup.js';
+import { IWorkingCopyService } from '@/vs/workbench/services/workingCopy/common/workingCopyService.js';
 
 /**
  * Untitled file specific working copy model factory.

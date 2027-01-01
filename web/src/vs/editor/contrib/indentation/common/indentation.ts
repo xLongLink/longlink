@@ -5,14 +5,14 @@
 
 import * as strings from '@vswork/core/common/strings.js';
 
-import { ShiftCommand } from '../../../common/commands/shiftCommand.js';
-import { EditOperation, ISingleEditOperation } from '../../../common/core/editOperation.js';
-import { normalizeIndentation } from '../../../common/core/misc/indentation.js';
-import { Selection } from '../../../common/core/selection.js';
-import { StandardTokenType } from '../../../common/encodedTokenAttributes.js';
-import { ILanguageConfigurationService } from '../../../common/languages/languageConfigurationRegistry.js';
-import { ProcessedIndentRulesSupport } from '../../../common/languages/supports/indentationLineProcessor.js';
-import { ITextModel } from '../../../common/model.js';
+import { ShiftCommand } from '@/vs/editor/common/commands/shiftCommand.js';
+import { EditOperation, ISingleEditOperation } from '@/vs/editor/common/core/editOperation.js';
+import { normalizeIndentation } from '@/vs/editor/common/core/misc/indentation.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { StandardTokenType } from '@/vs/editor/common/encodedTokenAttributes.js';
+import { ILanguageConfigurationService } from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
+import { ProcessedIndentRulesSupport } from '@/vs/editor/common/languages/supports/indentationLineProcessor.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
 
 export function getReindentEditOperations(
     model: ITextModel,

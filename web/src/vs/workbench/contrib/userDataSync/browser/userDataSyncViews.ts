@@ -49,8 +49,8 @@ import {
 import {
     API_OPEN_DIFF_EDITOR_COMMAND_ID,
     API_OPEN_EDITOR_COMMAND_ID
-} from '../../../browser/parts/editor/editorCommands.js';
-import { TreeView, TreeViewPane } from '../../../browser/parts/views/treeView.js';
+} from '@/vs/workbench/browser/parts/editor/editorCommands.js';
+import { TreeView, TreeViewPane } from '@/vs/workbench/browser/parts/views/treeView.js';
 import {
     Extensions,
     ITreeItem,
@@ -60,8 +60,8 @@ import {
     TreeItemCollapsibleState,
     TreeViewItemHandleArg,
     ViewContainer
-} from '../../../common/views.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
+} from '@/vs/workbench/common/views.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import {
     AccountStatus,
     CONTEXT_ACCOUNT_STATE,
@@ -73,8 +73,8 @@ import {
     IUserDataSyncWorkbenchService,
     SYNC_CONFLICTS_VIEW_ID,
     SYNC_TITLE
-} from '../../../services/userDataSync/common/userDataSync.js';
-import { UserDataSyncConflictsViewPane } from './userDataSyncConflictsView.js';
+} from '@/vs/workbench/services/userDataSync/common/userDataSync.js';
+import { UserDataSyncConflictsViewPane } from '@/vs/workbench/contrib/userDataSync/browser/userDataSyncConflictsView.js';
 
 export class UserDataSyncDataViews extends Disposable {
     constructor(

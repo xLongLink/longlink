@@ -10,14 +10,14 @@ import { errorHandler, setUnexpectedErrorHandler } from '@vswork/core/common/err
 import { autorun, constObservable, IObservable, observableValue } from '@vswork/core/common/observable.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { ICompressedVirtualizedScrollViewContext } from '../../../../../src/vs/editor/browser/widget/multiDiffEditor/compressedVirtualizedScrollView.js';
+import { ICompressedVirtualizedScrollViewContext } from '@/vs/editor/browser/widget/multiDiffEditor/compressedVirtualizedScrollView.js';
 import {
     IVirtualizedItemBindingContext,
     VirtualizedItemBinding,
     VirtualizedItemManager,
     VirtualizedItemTemplate
-} from '../../../../../src/vs/editor/browser/widget/multiDiffEditor/virtualizedItemManager.js';
-import { OffsetRange } from '../../../../../src/vs/editor/common/core/ranges/offsetRange.js';
+} from '@/vs/editor/browser/widget/multiDiffEditor/virtualizedItemManager.js';
+import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
 
 suite('VirtualizedItemManager', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

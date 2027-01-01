@@ -11,12 +11,12 @@ import { DisposableStore } from '@vswork/core/common/lifecycle.js';
 import { URI } from '@vswork/core/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { AccountsActivityActionViewItem } from '../../../../../src/vs/workbench/browser/parts/globalCompositeBar.js';
-import { ACCOUNTS_SHARED_SIGN_IN_GROUP } from '../../../../../src/vs/workbench/common/activity.js';
+import { AccountsActivityActionViewItem } from '@/vs/workbench/browser/parts/globalCompositeBar.js';
+import { ACCOUNTS_SHARED_SIGN_IN_GROUP } from '@/vs/workbench/common/activity.js';
 import {
     AuthenticationSession,
     AuthenticationSessionAccount
-} from '../../../../../src/vs/workbench/services/authentication/common/authentication.js';
+} from '@/vs/workbench/services/authentication/common/authentication.js';
 
 interface IUpdateAvatarTestHarness {
     avatarImg: HTMLImageElement;

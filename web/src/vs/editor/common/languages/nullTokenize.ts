@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { ColorId, FontStyle, LanguageId, MetadataConsts, StandardTokenType } from '../encodedTokenAttributes.js';
-import { EncodedTokenizationResult, IState, Token, TokenizationResult } from '../languages.js';
+import { ColorId, FontStyle, LanguageId, MetadataConsts, StandardTokenType } from '@/vs/editor/common/encodedTokenAttributes.js';
+import { EncodedTokenizationResult, IState, Token, TokenizationResult } from '@/vs/editor/common/languages.js';
 
 export const NullState: IState = new (class implements IState {
     public clone(): IState {

@@ -8,7 +8,7 @@ import { Disposable, MutableDisposable, toDisposable } from '@vswork/core/common
 import { ICodeEditor, IViewZone } from '@vswork/editor/browser/editorBrowser.js';
 import { EditorOption } from '@vswork/editor/common/config/editorOptions.js';
 
-import { EDGE_MARGIN, getViewZoneOffset, IRect } from './commentThreadFloatingWidgetLayout.js';
+import { EDGE_MARGIN, getViewZoneOffset, IRect } from '@/vs/workbench/contrib/comments/browser/commentThreadFloatingWidgetLayout.js';
 
 /**
  * Space after the content of an editor that grows with its content, like the editors of the multi diff editor, which

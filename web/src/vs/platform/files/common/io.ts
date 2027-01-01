@@ -16,7 +16,7 @@ import {
     FileSystemProviderErrorCode,
     IFileReadStreamOptions,
     IFileSystemProviderWithOpenReadWriteCloseCapability
-} from './files.js';
+} from '@/vs/platform/files/common/files.js';
 
 export interface ICreateReadStreamOptions extends IFileReadStreamOptions {
     /**

@@ -6,9 +6,9 @@
 import { IDisposable } from '@vswork/core/common/lifecycle.js';
 import { IContextKey, IContextKeyService, RawContextKey } from '@vswork/platform/contextkey/common/contextkey.js';
 
-import { ICodeEditor } from '../../../browser/editorBrowser.js';
-import { CompletionModel } from './completionModel.js';
-import { ISelectedSuggestion } from './suggestWidget.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { CompletionModel } from '@/vs/editor/contrib/suggest/browser/completionModel.js';
+import { ISelectedSuggestion } from '@/vs/editor/contrib/suggest/browser/suggestWidget.js';
 
 export class SuggestAlternatives {
     static readonly OtherSuggestions = new RawContextKey<boolean>('hasOtherSuggestions', false);

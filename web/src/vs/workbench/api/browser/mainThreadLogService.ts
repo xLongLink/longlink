@@ -22,8 +22,8 @@ import {
     parseLogLevel
 } from '@vswork/platform/log/common/log.js';
 
-import { extHostNamedCustomer, IExtHostContext } from '../../services/extensions/common/extHostCustomers.js';
-import { ExtHostContext, MainContext, MainThreadLoggerShape } from '../common/extHost.protocol.js';
+import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
+import { ExtHostContext, MainContext, MainThreadLoggerShape } from '@/vs/workbench/api/common/extHost.protocol.js';
 
 @extHostNamedCustomer(MainContext.MainThreadLogger)
 export class MainThreadLoggerService implements MainThreadLoggerShape {

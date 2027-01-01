@@ -13,21 +13,21 @@ import { onUnexpectedError } from '@vswork/core/common/errors.js';
 import { Emitter, Event } from '@vswork/core/common/event.js';
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 
-import { IInstantiationService } from '../../../instantiation/common/instantiation.js';
-import { WorkbenchObjectTree } from '../../../list/browser/listService.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { WorkbenchObjectTree } from '@/vs/platform/list/browser/listService.js';
 import {
     IQuickTreeCheckboxEvent,
     IQuickTreeItem,
     IQuickTreeItemButtonEvent,
     QuickPickFocus
-} from '../../common/quickInput.js';
-import { IQuickInputStyles } from '../quickInput.js';
-import { QuickInputTreeDelegate } from './quickInputDelegate.js';
-import { getParentNodeState, IQuickTreeFilterData } from './quickInputTree.js';
-import { QuickTreeAccessibilityProvider } from './quickInputTreeAccessibilityProvider.js';
-import { QuickInputTreeFilter } from './quickInputTreeFilter.js';
-import { QuickInputCheckboxStateHandler, QuickInputTreeRenderer } from './quickInputTreeRenderer.js';
-import { QuickInputTreeSorter } from './quickInputTreeSorter.js';
+} from '@/vs/platform/quickinput/common/quickInput.js';
+import { IQuickInputStyles } from '@/vs/platform/quickinput/browser/quickInput.js';
+import { QuickInputTreeDelegate } from '@/vs/platform/quickinput/browser/tree/quickInputDelegate.js';
+import { getParentNodeState, IQuickTreeFilterData } from '@/vs/platform/quickinput/browser/tree/quickInputTree.js';
+import { QuickTreeAccessibilityProvider } from '@/vs/platform/quickinput/browser/tree/quickInputTreeAccessibilityProvider.js';
+import { QuickInputTreeFilter } from '@/vs/platform/quickinput/browser/tree/quickInputTreeFilter.js';
+import { QuickInputCheckboxStateHandler, QuickInputTreeRenderer } from '@/vs/platform/quickinput/browser/tree/quickInputTreeRenderer.js';
+import { QuickInputTreeSorter } from '@/vs/platform/quickinput/browser/tree/quickInputTreeSorter.js';
 
 const $ = dom.$;
 const flatHierarchyClass = 'quick-input-tree-flat';

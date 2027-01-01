@@ -13,9 +13,9 @@ import { ensureNoDisposablesAreLeakedInTestSuite, toResource } from '@vswork/cor
 import { createTextBufferFactoryFromStream } from '@vswork/editor/common/model/textModel.js';
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { TextFileEditorModel } from '../../../../../../src/vs/workbench/services/textfile/common/textFileEditorModel.js';
-import { TextFileEditorModelManager } from '../../../../../../src/vs/workbench/services/textfile/common/textFileEditorModelManager.js';
-import { TestServiceAccessor, workbenchInstantiationService } from '../../../browser/workbenchTestServices.js';
+import { TextFileEditorModel } from '@/vs/workbench/services/textfile/common/textFileEditorModel.js';
+import { TextFileEditorModelManager } from '@/vs/workbench/services/textfile/common/textFileEditorModelManager.js';
+import { TestServiceAccessor, workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 
 suite('Files - TextFileEditorModel (integration)', () => {
     const disposables = new DisposableStore();

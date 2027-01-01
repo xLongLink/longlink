@@ -9,22 +9,22 @@ import { StopWatch } from '@vswork/core/common/stopwatch.js';
 import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { ICodeEditor } from '../../../browser/editorBrowser.js';
-import { EditorContributionInstantiation, registerEditorContribution } from '../../../browser/editorExtensions.js';
-import { Range } from '../../../common/core/range.js';
-import { IEditorContribution } from '../../../common/editorCommon.js';
-import { LanguageFeatureRegistry } from '../../../common/languageFeatureRegistry.js';
-import { DocumentRangeSemanticTokensProvider } from '../../../common/languages.js';
-import { ITextModel } from '../../../common/model.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { EditorContributionInstantiation, registerEditorContribution } from '@/vs/editor/browser/editorExtensions.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { IEditorContribution } from '@/vs/editor/common/editorCommon.js';
+import { LanguageFeatureRegistry } from '@/vs/editor/common/languageFeatureRegistry.js';
+import { DocumentRangeSemanticTokensProvider } from '@/vs/editor/common/languages.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
 import {
     IFeatureDebounceInformation,
     ILanguageFeatureDebounceService
-} from '../../../common/services/languageFeatureDebounce.js';
-import { ILanguageFeaturesService } from '../../../common/services/languageFeatures.js';
-import { toMultilineTokens2 } from '../../../common/services/semanticTokensProviderStyling.js';
-import { ISemanticTokensStylingService } from '../../../common/services/semanticTokensStyling.js';
-import { getDocumentRangeSemanticTokens, hasDocumentRangeSemanticTokensProvider } from '../common/getSemanticTokens.js';
-import { isSemanticColoringEnabled, SEMANTIC_HIGHLIGHTING_SETTING_ID } from '../common/semanticTokensConfig.js';
+} from '@/vs/editor/common/services/languageFeatureDebounce.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+import { toMultilineTokens2 } from '@/vs/editor/common/services/semanticTokensProviderStyling.js';
+import { ISemanticTokensStylingService } from '@/vs/editor/common/services/semanticTokensStyling.js';
+import { getDocumentRangeSemanticTokens, hasDocumentRangeSemanticTokensProvider } from '@/vs/editor/contrib/semanticTokens/common/getSemanticTokens.js';
+import { isSemanticColoringEnabled, SEMANTIC_HIGHLIGHTING_SETTING_ID } from '@/vs/editor/contrib/semanticTokens/common/semanticTokensConfig.js';
 
 export class ViewportSemanticTokensContribution extends Disposable implements IEditorContribution {
     public static readonly ID = 'editor.contrib.viewportSemanticTokens';

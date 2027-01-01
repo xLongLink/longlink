@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { parseHeaderNumber, parseRetryAfter } from './client/headers.js';
-import { CooldownState } from './cooldownState.js';
-import { RequestQueue } from './requestQueue.js';
-import { RequestAccount } from './types.js';
+import { parseHeaderNumber, parseRetryAfter } from '@/vs/platform/github/common/client/headers.js';
+import { CooldownState } from '@/vs/platform/github/common/cooldownState.js';
+import { RequestQueue } from '@/vs/platform/github/common/requestQueue.js';
+import { RequestAccount } from '@/vs/platform/github/common/types.js';
 
 /** GitHub's documented floor for retrying a rate limit it gave no reset hint for. */
 const unhintedRateLimitCooldown = 60_000;

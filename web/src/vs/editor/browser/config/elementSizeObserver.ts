@@ -7,7 +7,7 @@ import { getWindow, scheduleAtNextAnimationFrame } from '@vswork/core/browser/do
 import { Emitter, Event } from '@vswork/core/common/event.js';
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 
-import { IDimension } from '../../common/core/2d/dimension.js';
+import { IDimension } from '@/vs/editor/common/core/2d/dimension.js';
 
 export class ElementSizeObserver extends Disposable {
     private _onDidChange = this._register(new Emitter<void>());

@@ -25,22 +25,22 @@ import {
     Extensions as WorkbenchExtensions,
     getWorkbenchContribution,
     IWorkbenchContributionsRegistry
-} from '../../../common/contributions.js';
-import { TextResourceEditorInput } from '../../../common/editor/textResourceEditorInput.js';
-import { ICustomEditorLabelService } from '../../../services/editor/common/customEditorLabelService.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { IExtensionService } from '../../../services/extensions/common/extensions.js';
-import { IFilesConfigurationService } from '../../../services/filesConfiguration/common/filesConfigurationService.js';
+} from '@/vs/workbench/common/contributions.js';
+import { TextResourceEditorInput } from '@/vs/workbench/common/editor/textResourceEditorInput.js';
+import { ICustomEditorLabelService } from '@/vs/workbench/services/editor/common/customEditorLabelService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { IFilesConfigurationService } from '@/vs/workbench/services/filesConfiguration/common/filesConfigurationService.js';
 import {
     ILifecycleService,
     LifecyclePhase,
     StartupKindToString
-} from '../../../services/lifecycle/common/lifecycle.js';
-import { IRemoteAgentService } from '../../../services/remote/common/remoteAgentService.js';
-import { ITextFileService } from '../../../services/textfile/common/textfiles.js';
-import { ITimerService } from '../../../services/timer/browser/timerService.js';
-import { writeTransientState } from '../../codeEditor/browser/toggleWordWrap.js';
-import { ITerminalService } from '../../terminal/browser/terminal.js';
+} from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
+import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
+import { ITextFileService } from '@/vs/workbench/services/textfile/common/textfiles.js';
+import { ITimerService } from '@/vs/workbench/services/timer/browser/timerService.js';
+import { writeTransientState } from '@/vs/workbench/contrib/codeEditor/browser/toggleWordWrap.js';
+import { ITerminalService } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
 
 export class PerfviewContrib {
     static get() {

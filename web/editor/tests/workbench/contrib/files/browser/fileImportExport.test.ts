@@ -17,9 +17,9 @@ import { NullLogService } from '@vswork/platform/log/common/log.js';
 import { Progress } from '@vswork/platform/progress/common/progress.js';
 import { UndoRedoGroup } from '@vswork/platform/undoRedo/common/undoRedo.js';
 
-import { BulkFileEdits } from '../../../../../../src/vs/workbench/contrib/bulkEdit/browser/bulkFileEdits.js';
-import { canMergeFolders, getMergeFileEdits } from '../../../../../../src/vs/workbench/contrib/files/browser/fileImportExport.js';
-import { workbenchInstantiationService } from '../../../browser/workbenchTestServices.js';
+import { BulkFileEdits } from '@/vs/workbench/contrib/bulkEdit/browser/bulkFileEdits.js';
+import { canMergeFolders, getMergeFileEdits } from '@/vs/workbench/contrib/files/browser/fileImportExport.js';
+import { workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 
 const symbolicLink = '/target/folder/link';
 

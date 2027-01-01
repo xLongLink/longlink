@@ -13,7 +13,7 @@ import { IModelService } from '@vswork/editor/common/services/model.js';
 import { IFileService } from '@vswork/platform/files/common/files.js';
 import { ILogService } from '@vswork/platform/log/common/log.js';
 
-import { ResourceNotebookCellEdit } from './bulkCellEdits.js';
+import { ResourceNotebookCellEdit } from '@/vs/workbench/contrib/bulkEdit/browser/bulkCellEdits.js';
 
 export class ConflictDetector {
     private readonly _conflicts = new ResourceMap<boolean>();

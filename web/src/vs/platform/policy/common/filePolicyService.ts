@@ -10,9 +10,9 @@ import { PolicyName } from '@vswork/core/common/policy.js';
 import { isObject } from '@vswork/core/common/types.js';
 import { URI } from '@vswork/core/common/uri.js';
 
-import { FileOperationError, FileOperationResult, IFileService } from '../../files/common/files.js';
-import { ILogService } from '../../log/common/log.js';
-import { AbstractPolicyService, IPolicyService, PolicyValue } from './policy.js';
+import { FileOperationError, FileOperationResult, IFileService } from '@/vs/platform/files/common/files.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { AbstractPolicyService, IPolicyService, PolicyValue } from '@/vs/platform/policy/common/policy.js';
 
 function keysDiff<T>(a: Map<string, T>, b: Map<string, T>): string[] {
     const result: string[] = [];

@@ -9,24 +9,24 @@ import { VSBuffer } from '@vswork/core/common/buffer.js';
 import { runWithFakedTimers } from '@vswork/core/tests/common/timeTravelScheduler.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { IEnvironmentService } from '../../../../../src/vs/platform/environment/common/environment.js';
-import { IFileService } from '../../../../../src/vs/platform/files/common/files.js';
-import { IStorageService, StorageScope, StorageTarget } from '../../../../../src/vs/platform/storage/common/storage.js';
-import { IUserDataProfile, IUserDataProfilesService } from '../../../../../src/vs/platform/userDataProfile/common/userDataProfile.js';
-import { IUserDataProfileStorageService } from '../../../../../src/vs/platform/userDataProfile/common/userDataProfileStorageService.js';
-import { isSyncData } from '../../../../../src/vs/platform/userDataSync/common/abstractSynchronizer.js';
+import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+import { IUserDataProfile, IUserDataProfilesService } from '@/vs/platform/userDataProfile/common/userDataProfile.js';
+import { IUserDataProfileStorageService } from '@/vs/platform/userDataProfile/common/userDataProfileStorageService.js';
+import { isSyncData } from '@/vs/platform/userDataSync/common/abstractSynchronizer.js';
 import {
     GlobalStateSynchroniser,
     parseGlobalState as readGlobalState
-} from '../../../../../src/vs/platform/userDataSync/common/globalStateSync.js';
-import { isSyncObject } from '../../../../../src/vs/platform/userDataSync/common/syncData.js';
+} from '@/vs/platform/userDataSync/common/globalStateSync.js';
+import { isSyncObject } from '@/vs/platform/userDataSync/common/syncData.js';
 import {
     IGlobalState,
     IUserDataSyncStoreService,
     SyncResource,
     SyncStatus
-} from '../../../../../src/vs/platform/userDataSync/common/userDataSync.js';
-import { UserDataSyncClient, UserDataSyncTestServer } from './userDataSyncClient.js';
+} from '@/vs/platform/userDataSync/common/userDataSync.js';
+import { UserDataSyncClient, UserDataSyncTestServer } from '@web/editor/tests/platform/userDataSync/common/userDataSyncClient.js';
 
 suite('GlobalStateSync', () => {
     const server = new UserDataSyncTestServer();

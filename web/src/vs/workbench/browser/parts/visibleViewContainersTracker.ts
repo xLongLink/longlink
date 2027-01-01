@@ -6,7 +6,7 @@
 import { Emitter, Event } from '@vswork/core/common/event.js';
 import { Disposable, DisposableMap } from '@vswork/core/common/lifecycle.js';
 
-import { IViewDescriptorService, ViewContainerLocation } from '../../common/views.js';
+import { IViewDescriptorService, ViewContainerLocation } from '@/vs/workbench/common/views.js';
 
 /**
  * Tracks the number of visible view containers at a given location.

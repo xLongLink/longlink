@@ -16,7 +16,7 @@ import {
     INotificationViewItem,
     NotificationChangeType,
     NotificationViewItemContentChangeKind
-} from '../../../common/notifications.js';
+} from '@/vs/workbench/common/notifications.js';
 
 export class NotificationsAlerts extends Disposable {
     constructor(private readonly model: INotificationsModel) {

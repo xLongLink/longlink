@@ -25,7 +25,7 @@ import { IFilesConfiguration } from '@vswork/platform/files/common/files.js';
 import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
 import { ITelemetryData } from '@vswork/platform/telemetry/common/telemetry.js';
 
-import { AISearchKeyword, GlobPattern, TextSearchCompleteMessageType } from './searchExtTypes.js';
+import { AISearchKeyword, GlobPattern, TextSearchCompleteMessageType } from '@/vs/workbench/services/search/common/searchExtTypes.js';
 
 export { TextSearchCompleteMessageType };
 

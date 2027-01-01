@@ -6,7 +6,7 @@
 import type { IManagedHoverContent, IManagedHoverOptions } from '@vswork/ui/base/hover/hover.js';
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 
-import type { IHoverService } from '../../../../../src/vs/platform/hover/browser/hover.js';
+import type { IHoverService } from '@/vs/platform/hover/browser/hover.js';
 
 export const NullHoverService: IHoverService = {
     _serviceBrand: undefined,

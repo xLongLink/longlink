@@ -7,7 +7,7 @@ import { $ } from '@vswork/core/browser/dom.js';
 import { ButtonBar, ButtonWithDropdown, IButton } from '@vswork/ui/base/button/button.js';
 import { createPixelSpinner } from '@vswork/ui/base/pixelSpinner/pixelSpinner.js';
 import { asPromise } from '@vswork/core/common/async.js';
-import './buttonbar.css';
+import '@/vs/platform/actions/browser/buttonbar.css';
 import { renderAsPlaintext } from '@vswork/core/browser/markdownRenderer.js';
 import { createInstantHoverDelegate } from '@vswork/ui/base/hover/hoverDelegateFactory.js';
 import {
@@ -28,14 +28,14 @@ import { autorun, IObservable } from '@vswork/core/common/observable.js';
 import { ThemeIcon } from '@vswork/core/common/themables.js';
 import { localize } from '@vswork/core/nls.js';
 
-import { IContextKeyService } from '../../contextkey/common/contextkey.js';
-import { IContextMenuService } from '../../contextview/browser/contextView.js';
-import { IHoverService } from '../../hover/browser/hover.js';
-import { IKeybindingService } from '../../keybinding/common/keybinding.js';
-import { ITelemetryService } from '../../telemetry/common/telemetry.js';
-import { IMenuActionOptions, IMenuService, MenuId, MenuItemAction } from '../common/actions.js';
-import { getActionBarActions } from './menuEntryActionViewItem.js';
-import { IToolBarRenderOptions } from './toolbar.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { IMenuActionOptions, IMenuService, MenuId, MenuItemAction } from '@/vs/platform/actions/common/actions.js';
+import { getActionBarActions } from '@/vs/platform/actions/browser/menuEntryActionViewItem.js';
+import { IToolBarRenderOptions } from '@/vs/platform/actions/browser/toolbar.js';
 
 export interface IButtonConfig {
     showIcon?: boolean;

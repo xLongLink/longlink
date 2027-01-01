@@ -24,7 +24,7 @@ import { ExtensionIdentifierMap, IExtensionDescription } from '@vswork/platform/
 import { ILogService } from '@vswork/platform/log/common/log.js';
 import type * as vscode from 'vscode';
 
-import { checkProposedApiEnabled, isProposedApiEnabled } from '../../services/extensions/common/extensions.js';
+import { checkProposedApiEnabled, isProposedApiEnabled } from '@/vs/workbench/services/extensions/common/extensions.js';
 import {
     ExtHostSCMShape,
     ICommandDto,
@@ -42,10 +42,10 @@ import {
     SCMRawResource,
     SCMRawResourceSplice,
     SCMRawResourceSplices
-} from './extHost.protocol.js';
-import { ExtHostCommands, isMarshalledArgument } from './extHostCommands.js';
-import { ExtHostDocuments } from './extHostDocuments.js';
-import { MarkdownString, SourceControlInputBoxValidationType } from './extHostTypeConverters.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
+import { ExtHostCommands, isMarshalledArgument } from '@/vs/workbench/api/common/extHostCommands.js';
+import { ExtHostDocuments } from '@/vs/workbench/api/common/extHostDocuments.js';
+import { MarkdownString, SourceControlInputBoxValidationType } from '@/vs/workbench/api/common/extHostTypeConverters.js';
 
 type ProviderHandle = number;
 type GroupHandle = number;

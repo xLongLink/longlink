@@ -18,22 +18,22 @@ import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.j
 import { WebWorkerDescriptor } from '@vswork/platform/webWorker/browser/webWorkerDescriptor.js';
 import { IWebWorkerService } from '@vswork/platform/webWorker/browser/webWorkerService.js';
 
-import { StringEdit } from '../../common/core/edits/stringEdit.js';
-import { Position } from '../../common/core/position.js';
-import { IRange, Range } from '../../common/core/range.js';
-import { LineRange } from '../../common/core/ranges/lineRange.js';
-import { OffsetRange } from '../../common/core/ranges/offsetRange.js';
-import { StringText } from '../../common/core/text/abstractText.js';
-import { IDocumentDiff, IDocumentDiffProviderOptions } from '../../common/diff/documentDiffProvider.js';
-import { IChange } from '../../common/diff/legacyLinesDiffComputer.js';
-import { ILinesDiffComputerOptions, MovedText } from '../../common/diff/linesDiffComputer.js';
-import { DetailedLineRangeMapping, LineRangeMapping, lineRangeMappingFromRangeMappings, lineRangeMappingToChange, RangeMapping } from '../../common/diff/rangeMapping.js';
-import * as languages from '../../common/languages.js';
-import { ILanguageConfigurationService } from '../../common/languages/languageConfigurationRegistry.js';
-import { EndOfLinePreference, ITextModel } from '../../common/model.js';
-import { isCompletionsEnabledWithTextResourceConfig } from '../../common/services/completionsEnablement.js';
-import { IDiffAlgorithmOptions } from '../../common/services/diffTiming.js';
-import { EditorWorker } from '../../common/services/editorWebWorker.js';
+import { StringEdit } from '@/vs/editor/common/core/edits/stringEdit.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { IRange, Range } from '@/vs/editor/common/core/range.js';
+import { LineRange } from '@/vs/editor/common/core/ranges/lineRange.js';
+import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
+import { StringText } from '@/vs/editor/common/core/text/abstractText.js';
+import { IDocumentDiff, IDocumentDiffProviderOptions } from '@/vs/editor/common/diff/documentDiffProvider.js';
+import { IChange } from '@/vs/editor/common/diff/legacyLinesDiffComputer.js';
+import { ILinesDiffComputerOptions, MovedText } from '@/vs/editor/common/diff/linesDiffComputer.js';
+import { DetailedLineRangeMapping, LineRangeMapping, lineRangeMappingFromRangeMappings, lineRangeMappingToChange, RangeMapping } from '@/vs/editor/common/diff/rangeMapping.js';
+import * as languages from '@/vs/editor/common/languages.js';
+import { ILanguageConfigurationService } from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
+import { EndOfLinePreference, ITextModel } from '@/vs/editor/common/model.js';
+import { isCompletionsEnabledWithTextResourceConfig } from '@/vs/editor/common/services/completionsEnablement.js';
+import { IDiffAlgorithmOptions } from '@/vs/editor/common/services/diffTiming.js';
+import { EditorWorker } from '@/vs/editor/common/services/editorWebWorker.js';
 import {
     DiffAlgorithmName,
     IEditorWorkerService,
@@ -41,15 +41,15 @@ import {
     IStringDiffOptions,
     IStringEditFromDiff,
     IUnicodeHighlightsResult
-} from '../../common/services/editorWorker.js';
-import { EditorWorkerHost } from '../../common/services/editorWorkerHost.js';
-import { FindSectionHeaderOptions, SectionHeader } from '../../common/services/findSectionHeaders.js';
-import { ILanguageFeaturesService } from '../../common/services/languageFeatures.js';
-import { IModelService } from '../../common/services/model.js';
-import { WorkerTextModelSyncClient } from '../../common/services/textModelSync/textModelSync.impl.js';
-import { ITextResourceConfigurationService } from '../../common/services/textResourceConfiguration.js';
-import { UnicodeHighlighterOptions } from '../../common/services/unicodeTextModelHighlighter.js';
-import { DiffAlgorithmRollout } from './diffAlgorithmRollout.js';
+} from '@/vs/editor/common/services/editorWorker.js';
+import { EditorWorkerHost } from '@/vs/editor/common/services/editorWorkerHost.js';
+import { FindSectionHeaderOptions, SectionHeader } from '@/vs/editor/common/services/findSectionHeaders.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { WorkerTextModelSyncClient } from '@/vs/editor/common/services/textModelSync/textModelSync.impl.js';
+import { ITextResourceConfigurationService } from '@/vs/editor/common/services/textResourceConfiguration.js';
+import { UnicodeHighlighterOptions } from '@/vs/editor/common/services/unicodeTextModelHighlighter.js';
+import { DiffAlgorithmRollout } from '@/vs/editor/browser/services/diffAlgorithmRollout.js';
 
 /**
  * Stop the worker if it was not needed for 5 min.

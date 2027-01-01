@@ -17,14 +17,14 @@ import { ILabelService } from '@vswork/platform/label/common/label.js';
 import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
 import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
 
-import { EditorInputCapabilities, Verbosity } from '../../../../../../src/vs/workbench/common/editor.js';
-import { AbstractResourceEditorInput } from '../../../../../../src/vs/workbench/common/editor/resourceEditorInput.js';
+import { EditorInputCapabilities, Verbosity } from '@/vs/workbench/common/editor.js';
+import { AbstractResourceEditorInput } from '@/vs/workbench/common/editor/resourceEditorInput.js';
 import {
     CustomEditorLabelService,
     ICustomEditorLabelService
-} from '../../../../../../src/vs/workbench/services/editor/common/customEditorLabelService.js';
-import { IFilesConfigurationService } from '../../../../../../src/vs/workbench/services/filesConfiguration/common/filesConfigurationService.js';
-import { workbenchInstantiationService } from '../../workbenchTestServices.js';
+} from '@/vs/workbench/services/editor/common/customEditorLabelService.js';
+import { IFilesConfigurationService } from '@/vs/workbench/services/filesConfiguration/common/filesConfigurationService.js';
+import { workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 
 suite('ResourceEditorInput', () => {
     const disposables = new DisposableStore();

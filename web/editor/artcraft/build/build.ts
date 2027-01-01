@@ -2,7 +2,7 @@
 
 import { $ } from 'bun';
 
-import { engines } from './manifest.ts';
+import { engines } from '@web/editor/artcraft/build/manifest.ts';
 
 const root = `${import.meta.dir}/..`;
 const { wordcraft, ...editors } = engines;

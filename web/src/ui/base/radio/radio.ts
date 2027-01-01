@@ -5,15 +5,15 @@
 
 import { Emitter } from '@vswork/core/common/event.js';
 import { ThemeIcon } from '@vswork/core/common/themables.js';
-import { Widget } from '../widget.js';
-import './radio.css';
+import { Widget } from '@/ui/base/widget.js';
+import '@/ui/base/radio/radio.css';
 import { KeyCode } from '@vswork/core/common/keyCodes.js';
 import { Disposable, DisposableMap, DisposableStore, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
 import { $, addDisposableListener, DisposableResizeObserver, EventHelper, EventType, getWindow } from '@vswork/core/browser/dom.js';
 import { StandardKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
-import { Button } from '../button/button.js';
-import { IHoverDelegate } from '../hover/hoverDelegate.js';
-import { createInstantHoverDelegate } from '../hover/hoverDelegateFactory.js';
+import { Button } from '@/ui/base/button/button.js';
+import { IHoverDelegate } from '@/ui/base/hover/hoverDelegate.js';
+import { createInstantHoverDelegate } from '@/ui/base/hover/hoverDelegateFactory.js';
 
 export interface IRadioStyles {
     readonly activeForeground?: string;

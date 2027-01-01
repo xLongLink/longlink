@@ -16,8 +16,8 @@ import { TernarySearchTree } from '@vswork/core/common/ternarySearchTree.js';
 import { URI, UriComponents } from '@vswork/core/common/uri.js';
 import { localize } from '@vswork/core/nls.js';
 
-import { IEnvironmentService } from '../../environment/common/environment.js';
-import { createDecorator } from '../../instantiation/common/instantiation.js';
+import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 
 export const IWorkspaceContextService = createDecorator<IWorkspaceContextService>('contextService');
 

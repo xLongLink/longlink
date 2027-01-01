@@ -19,27 +19,27 @@ import { URI } from '@vswork/core/common/uri.js';
 import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { DiffEditorViewMode, IDiffEditorOptions } from '../../../common/config/editorOptions.js';
-import { Range } from '../../../common/core/range.js';
-import { IDiffEditor } from '../../../common/editorCommon.js';
-import { IMultiDiffResourceId } from '../../../common/multiDiffEditor.js';
-import { ICodeEditor } from '../../editorBrowser.js';
-import { DiffEditorWidget } from '../diffEditor/diffEditorWidget.js';
-import './colors.js';
-import { DiffEditorItemTemplate } from './diffEditorItemTemplate.js';
-import { IDocumentDiffItem, IMultiDiffEditorModel } from './model.js';
+import { DiffEditorViewMode, IDiffEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { IDiffEditor } from '@/vs/editor/common/editorCommon.js';
+import { IMultiDiffResourceId } from '@/vs/editor/common/multiDiffEditor.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { DiffEditorWidget } from '@/vs/editor/browser/widget/diffEditor/diffEditorWidget.js';
+import '@/vs/editor/browser/widget/multiDiffEditor/colors.js';
+import { DiffEditorItemTemplate } from '@/vs/editor/browser/widget/multiDiffEditor/diffEditorItemTemplate.js';
+import { IDocumentDiffItem, IMultiDiffEditorModel } from '@/vs/editor/browser/widget/multiDiffEditor/model.js';
 import {
     getMultiDiffEditorVariantConfiguration,
     IMultiDiffEditorWidgetOptions,
     MultiDiffEditorVariant
-} from './multiDiffEditorOptions.js';
-import { DocumentDiffItemViewModel, MultiDiffEditorViewModel } from './multiDiffEditorViewModel.js';
+} from '@/vs/editor/browser/widget/multiDiffEditor/multiDiffEditorOptions.js';
+import { DocumentDiffItemViewModel, MultiDiffEditorViewModel } from '@/vs/editor/browser/widget/multiDiffEditor/multiDiffEditorViewModel.js';
 import {
     IMultiDiffEditorLayoutDebugState,
     IMultiDiffEditorViewState,
     MultiDiffEditorWidgetImpl
-} from './multiDiffEditorWidgetImpl.js';
-import { IWorkbenchUIElementFactory } from './workbenchUIElementFactory.js';
+} from '@/vs/editor/browser/widget/multiDiffEditor/multiDiffEditorWidgetImpl.js';
+import { IWorkbenchUIElementFactory } from '@/vs/editor/browser/widget/multiDiffEditor/workbenchUIElementFactory.js';
 
 export class MultiDiffEditorWidget extends Disposable {
     private readonly _dimension = observableValue<Dimension | undefined>(this, undefined);

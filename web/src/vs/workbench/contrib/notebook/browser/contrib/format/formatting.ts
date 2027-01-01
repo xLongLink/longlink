@@ -30,16 +30,16 @@ import {
     IWorkbenchContribution,
     registerWorkbenchContribution2,
     WorkbenchPhase
-} from '../../../../../common/contributions.js';
-import { IEditorService } from '../../../../../services/editor/common/editorService.js';
-import { NotebookSetting } from '../../../common/notebookCommon.js';
-import { NOTEBOOK_EDITOR_EDITABLE, NOTEBOOK_IS_ACTIVE_EDITOR } from '../../../common/notebookContextKeys.js';
-import { ICellExecutionParticipant, INotebookExecutionService } from '../../../common/notebookExecutionService.js';
-import { INotebookCellExecution } from '../../../common/notebookExecutionStateService.js';
-import { INotebookService } from '../../../common/notebookService.js';
-import { NOTEBOOK_ACTIONS_CATEGORY } from '../../controller/coreActions.js';
-import { getNotebookEditorFromEditorPane } from '../../notebookBrowser.js';
-import { CodeActionParticipantUtils } from '../saveParticipants/saveParticipants.js';
+} from '@/vs/workbench/common/contributions.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { NotebookSetting } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { NOTEBOOK_EDITOR_EDITABLE, NOTEBOOK_IS_ACTIVE_EDITOR } from '@/vs/workbench/contrib/notebook/common/notebookContextKeys.js';
+import { ICellExecutionParticipant, INotebookExecutionService } from '@/vs/workbench/contrib/notebook/common/notebookExecutionService.js';
+import { INotebookCellExecution } from '@/vs/workbench/contrib/notebook/common/notebookExecutionStateService.js';
+import { INotebookService } from '@/vs/workbench/contrib/notebook/common/notebookService.js';
+import { NOTEBOOK_ACTIONS_CATEGORY } from '@/vs/workbench/contrib/notebook/browser/controller/coreActions.js';
+import { getNotebookEditorFromEditorPane } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { CodeActionParticipantUtils } from '@/vs/workbench/contrib/notebook/browser/contrib/saveParticipants/saveParticipants.js';
 
 // format notebook
 registerAction2(

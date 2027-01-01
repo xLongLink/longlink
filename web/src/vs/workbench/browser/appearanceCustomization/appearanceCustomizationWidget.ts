@@ -33,15 +33,15 @@ import {
     getAppearanceIconKind,
     normalizeHexColor,
     toSingleEmoji
-} from '../../common/appearanceCustomization/appearanceValue.js';
-import { getPickableIcons, resolvePickableIcon } from '../../services/userDataProfile/browser/iconPicker.js';
-import { getCodiconSearchTerms } from '../../services/userDataProfile/browser/iconSelectBox.js';
+} from '@/vs/workbench/common/appearanceCustomization/appearanceValue.js';
+import { getPickableIcons, resolvePickableIcon } from '@/vs/workbench/services/userDataProfile/browser/iconPicker.js';
+import { getCodiconSearchTerms } from '@/vs/workbench/services/userDataProfile/browser/iconSelectBox.js';
 import {
     AppearanceCustomizationModel,
     AppearanceCustomizationProperty,
     mixedAppearanceValue
-} from './appearanceCustomizationModel.js';
-import './appearanceCustomization.css';
+} from '@/vs/workbench/browser/appearanceCustomization/appearanceCustomizationModel.js';
+import '@/vs/workbench/browser/appearanceCustomization/appearanceCustomization.css';
 
 export interface IAppearanceCustomizationDelegate {
     showAccessibleView(type: AccessibleViewType): void;

@@ -7,12 +7,12 @@ import { Event } from '@vswork/core/common/event.js';
 import { IDisposable } from '@vswork/core/common/lifecycle.js';
 import { isMacintosh } from '@vswork/core/common/platform.js';
 import { MarkdownActionHandler } from '@vswork/core/browser/markdownRenderer.js';
-import { AnchorPosition, IContextViewProvider } from '../contextview/contextview.js';
-import { IListStyles, unthemedListStyles } from '../list/listWidget.js';
-import { Widget } from '../widget.js';
-import './selectBox.css';
-import { SelectBoxList } from './selectBoxCustom.js';
-import { SelectBoxNative } from './selectBoxNative.js';
+import { AnchorPosition, IContextViewProvider } from '@/ui/base/contextview/contextview.js';
+import { IListStyles, unthemedListStyles } from '@/ui/base/list/listWidget.js';
+import { Widget } from '@/ui/base/widget.js';
+import '@/ui/base/selectBox/selectBox.css';
+import { SelectBoxList } from '@/ui/base/selectBox/selectBoxCustom.js';
+import { SelectBoxNative } from '@/ui/base/selectBox/selectBoxNative.js';
 
 // Public SelectBox interface - Calls routed to appropriate select implementation class
 

@@ -4,8 +4,8 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import './media/notificationsCenter.css';
-import './media/notificationsActions.css';
+import '@/vs/workbench/browser/parts/notifications/media/notificationsCenter.css';
+import '@/vs/workbench/browser/parts/notifications/media/notificationsActions.css';
 import { $, Dimension, getActiveElement, isAncestorOfActiveElement, isHTMLElement } from '@vswork/core/browser/dom.js';
 import { ActionBar } from '@vswork/ui/base/actionbar/actionbar.js';
 import { DropdownMenuActionViewItem } from '@vswork/ui/base/dropdown/dropdownActionViewItem.js';
@@ -33,7 +33,7 @@ import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.j
 import { IThemeService, Themable } from '@vswork/platform/theme/common/themeService.js';
 import { DEFAULT_CUSTOM_TITLEBAR_HEIGHT } from '@vswork/platform/window/common/window.js';
 
-import { NotificationsCenterVisibleContext } from '../../../common/contextkeys.js';
+import { NotificationsCenterVisibleContext } from '@/vs/workbench/common/contextkeys.js';
 import {
     getNotificationsPosition,
     INotificationChangeEvent,
@@ -42,15 +42,15 @@ import {
     NotificationsPosition,
     NotificationsSettings,
     NotificationViewItemContentChangeKind
-} from '../../../common/notifications.js';
-import { logNotificationInteraction } from '../../../common/notificationTelemetry.js';
+} from '@/vs/workbench/common/notifications.js';
+import { logNotificationInteraction } from '@/vs/workbench/common/notificationTelemetry.js';
 import {
     NOTIFICATIONS_CENTER_BORDER,
     NOTIFICATIONS_CENTER_HEADER_BACKGROUND,
     NOTIFICATIONS_CENTER_HEADER_FOREGROUND
-} from '../../../common/theme.js';
-import { IEditorGroupsService } from '../../../services/editor/common/editorGroupsService.js';
-import { IWorkbenchLayoutService, Parts } from '../../../services/layout/browser/layoutService.js';
+} from '@/vs/workbench/common/theme.js';
+import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IWorkbenchLayoutService, Parts } from '@/vs/workbench/services/layout/browser/layoutService.js';
 import {
     ClearAllNotificationsAction,
     ConfigureDoNotDisturbAction,
@@ -60,11 +60,11 @@ import {
     hideUpIcon,
     ToggleDoNotDisturbAction,
     ToggleDoNotDisturbBySourceAction
-} from './notificationsActions.js';
-import { INotificationsCenterController, NotificationActionRunner } from './notificationsCommands.js';
-import { getNotificationActivityBarColumnWidth, observeNotificationActivityBarColumn } from './notificationsLayout.js';
-import { NotificationsList } from './notificationsList.js';
-import { onDidChangeNotificationRowHeight } from './notificationsViewer.js';
+} from '@/vs/workbench/browser/parts/notifications/notificationsActions.js';
+import { INotificationsCenterController, NotificationActionRunner } from '@/vs/workbench/browser/parts/notifications/notificationsCommands.js';
+import { getNotificationActivityBarColumnWidth, observeNotificationActivityBarColumn } from '@/vs/workbench/browser/parts/notifications/notificationsLayout.js';
+import { NotificationsList } from '@/vs/workbench/browser/parts/notifications/notificationsList.js';
+import { onDidChangeNotificationRowHeight } from '@/vs/workbench/browser/parts/notifications/notificationsViewer.js';
 
 export class NotificationsCenter extends Themable implements INotificationsCenterController {
     private static readonly MAX_DIMENSIONS = new Dimension(450, 400);

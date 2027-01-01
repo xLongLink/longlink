@@ -11,33 +11,33 @@ import { URI } from '@vswork/core/common/uri.js';
 import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
 import { ILogService } from '@vswork/platform/log/common/log.js';
 
-import { EditorResourceAccessor, GroupModelChangeKind, SideBySideEditor } from '../../common/editor.js';
-import { DiffEditorInput } from '../../common/editor/diffEditorInput.js';
-import { isGroupEditorMoveEvent } from '../../common/editor/editorGroupModel.js';
-import { EditorInput } from '../../common/editor/editorInput.js';
-import { SideBySideEditorInput } from '../../common/editor/sideBySideEditorInput.js';
-import { AbstractTextResourceEditorInput } from '../../common/editor/textResourceEditorInput.js';
-import { CustomEditorInput } from '../../contrib/customEditor/browser/customEditorInput.js';
-import { isCustomEditorCompatibleInput } from '../../contrib/customEditor/common/customEditor.js';
-import { InteractiveEditorInput } from '../../contrib/interactive/browser/interactiveEditorInput.js';
-import { MergeEditorInput } from '../../contrib/mergeEditor/browser/mergeEditorInput.js';
-import { MultiDiffEditorInput } from '../../contrib/multiDiffEditor/browser/multiDiffEditorInput.js';
-import { NotebookEditorInput } from '../../contrib/notebook/common/notebookEditorInput.js';
-import { TerminalEditorInput } from '../../contrib/terminal/browser/terminalEditorInput.js';
-import { WebviewInput } from '../../contrib/webviewPanel/browser/webviewEditorInput.js';
+import { EditorResourceAccessor, GroupModelChangeKind, SideBySideEditor } from '@/vs/workbench/common/editor.js';
+import { DiffEditorInput } from '@/vs/workbench/common/editor/diffEditorInput.js';
+import { isGroupEditorMoveEvent } from '@/vs/workbench/common/editor/editorGroupModel.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { SideBySideEditorInput } from '@/vs/workbench/common/editor/sideBySideEditorInput.js';
+import { AbstractTextResourceEditorInput } from '@/vs/workbench/common/editor/textResourceEditorInput.js';
+import { CustomEditorInput } from '@/vs/workbench/contrib/customEditor/browser/customEditorInput.js';
+import { isCustomEditorCompatibleInput } from '@/vs/workbench/contrib/customEditor/common/customEditor.js';
+import { InteractiveEditorInput } from '@/vs/workbench/contrib/interactive/browser/interactiveEditorInput.js';
+import { MergeEditorInput } from '@/vs/workbench/contrib/mergeEditor/browser/mergeEditorInput.js';
+import { MultiDiffEditorInput } from '@/vs/workbench/contrib/multiDiffEditor/browser/multiDiffEditorInput.js';
+import { NotebookEditorInput } from '@/vs/workbench/contrib/notebook/common/notebookEditorInput.js';
+import { TerminalEditorInput } from '@/vs/workbench/contrib/terminal/browser/terminalEditorInput.js';
+import { WebviewInput } from '@/vs/workbench/contrib/webviewPanel/browser/webviewEditorInput.js';
 import {
     columnToEditorGroup,
     EditorGroupColumn,
     editorGroupToColumn
-} from '../../services/editor/common/editorGroupColumn.js';
+} from '@/vs/workbench/services/editor/common/editorGroupColumn.js';
 import {
     GroupDirection,
     IEditorGroup,
     IEditorGroupsService,
     preferredSideBySideGroupDirection
-} from '../../services/editor/common/editorGroupsService.js';
-import { IEditorsChangeEvent, IEditorService, SIDE_GROUP } from '../../services/editor/common/editorService.js';
-import { extHostNamedCustomer, IExtHostContext } from '../../services/extensions/common/extHostCustomers.js';
+} from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorsChangeEvent, IEditorService, SIDE_GROUP } from '@/vs/workbench/services/editor/common/editorService.js';
+import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
 import {
     AnyInputDto,
     ExtHostContext,
@@ -49,7 +49,7 @@ import {
     TabInputKind,
     TabModelOperationKind,
     TextDiffInputDto
-} from '../common/extHost.protocol.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
 
 interface TabInfo {
     tab: IEditorTabDto;

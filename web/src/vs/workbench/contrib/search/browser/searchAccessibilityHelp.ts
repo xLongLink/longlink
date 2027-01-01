@@ -16,11 +16,11 @@ import {
 import { IAccessibleViewImplementation } from '@vswork/platform/accessibility/browser/accessibleViewRegistry.js';
 import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { IViewsService } from '../../../services/views/common/viewsService.js';
-import { AccessibilityVerbositySettingId } from '../../accessibility/browser/accessibilityConfiguration.js';
-import { SearchContext } from '../common/constants.js';
-import { getSearchView } from './searchActionsBase.js';
-import { ISearchViewModelWorkbenchService } from './searchTreeModel/searchViewModelWorkbenchService.js';
+import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
+import { AccessibilityVerbositySettingId } from '@/vs/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
+import { SearchContext } from '@/vs/workbench/contrib/search/common/constants.js';
+import { getSearchView } from '@/vs/workbench/contrib/search/browser/searchActionsBase.js';
+import { ISearchViewModelWorkbenchService } from '@/vs/workbench/contrib/search/browser/searchTreeModel/searchViewModelWorkbenchService.js';
 
 export class SearchAccessibilityHelp implements IAccessibleViewImplementation {
     readonly priority = 105;

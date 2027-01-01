@@ -16,7 +16,7 @@ import {
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
 
-import { DefaultSettings } from '../../../../../../src/vs/workbench/services/preferences/common/preferencesModels.js';
+import { DefaultSettings } from '@/vs/workbench/services/preferences/common/preferencesModels.js';
 
 suite('DefaultSettings', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

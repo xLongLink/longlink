@@ -27,17 +27,17 @@ import {
 } from '@vswork/platform/storage/common/storage.js';
 import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
 
-import { NotebookKernelHistoryService } from '../../../../../../src/vs/workbench/contrib/notebook/browser/services/notebookKernelHistoryServiceImpl.js';
-import { NotebookKernelService } from '../../../../../../src/vs/workbench/contrib/notebook/browser/services/notebookKernelServiceImpl.js';
-import { NotebookTextModel } from '../../../../../../src/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
+import { NotebookKernelHistoryService } from '@/vs/workbench/contrib/notebook/browser/services/notebookKernelHistoryServiceImpl.js';
+import { NotebookKernelService } from '@/vs/workbench/contrib/notebook/browser/services/notebookKernelServiceImpl.js';
+import { NotebookTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
 import {
     INotebookKernel,
     INotebookKernelService,
     VariablesResult
-} from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookKernelService.js';
-import { INotebookLoggingService } from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookLoggingService.js';
-import { INotebookService } from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookService.js';
-import { setupInstantiationService } from './testNotebookEditor.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookKernelService.js';
+import { INotebookLoggingService } from '@/vs/workbench/contrib/notebook/common/notebookLoggingService.js';
+import { INotebookService } from '@/vs/workbench/contrib/notebook/common/notebookService.js';
+import { setupInstantiationService } from '@web/editor/tests/workbench/contrib/notebook/browser/testNotebookEditor.js';
 
 suite('NotebookKernelHistoryService', () => {
     let disposables: DisposableStore;

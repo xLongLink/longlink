@@ -19,8 +19,8 @@ import {
     ProcessPropertyType
 } from '@vswork/platform/terminal/common/terminal.js';
 
-import type { IBrowserWorkbenchEnvironmentService } from '../../environment/browser/environmentService.js';
-import type { IWorkbenchEnvironmentService } from '../../environment/common/environmentService.js';
+import type { IBrowserWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/browser/environmentService.js';
+import type { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
 
 export function workspaceTerminal(environment: IWorkbenchEnvironmentService) {
     return (environment as IBrowserWorkbenchEnvironmentService).options?.workspaceTerminal;

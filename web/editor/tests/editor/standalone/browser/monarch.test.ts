@@ -10,13 +10,13 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/comm
 import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
 import { NullLogService } from '@vswork/platform/log/common/log.js';
 
-import { Token, TokenizationRegistry } from '../../../../../src/vs/editor/common/languages.js';
-import { ILanguageService } from '../../../../../src/vs/editor/common/languages/language.js';
-import { LanguageService } from '../../../../../src/vs/editor/common/services/languageService.js';
-import { StandaloneConfigurationService } from '../../../../../src/vs/editor/standalone/browser/standaloneServices.js';
-import { compile } from '../../../../../src/vs/editor/standalone/common/monarch/monarchCompile.js';
-import { MonarchTokenizer } from '../../../../../src/vs/editor/standalone/common/monarch/monarchLexer.js';
-import { IMonarchLanguage } from '../../../../../src/vs/editor/standalone/common/monarch/monarchTypes.js';
+import { Token, TokenizationRegistry } from '@/vs/editor/common/languages.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { LanguageService } from '@/vs/editor/common/services/languageService.js';
+import { StandaloneConfigurationService } from '@/vs/editor/standalone/browser/standaloneServices.js';
+import { compile } from '@/vs/editor/standalone/common/monarch/monarchCompile.js';
+import { MonarchTokenizer } from '@/vs/editor/standalone/common/monarch/monarchLexer.js';
+import { IMonarchLanguage } from '@/vs/editor/standalone/common/monarch/monarchTypes.js';
 
 suite('Monarch', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

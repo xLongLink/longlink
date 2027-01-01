@@ -71,15 +71,15 @@ import { isVirtualResource } from '@vswork/platform/workspace/common/virtualWork
 import { IWorkspaceContextService, WorkbenchState } from '@vswork/platform/workspace/common/workspace.js';
 import { IWorkspaceTrustManagementService } from '@vswork/platform/workspace/common/workspaceTrust.js';
 
-import { EditorPane } from '../../../browser/parts/editor/editorPane.js';
-import { IEditorOpenContext } from '../../../common/editor.js';
-import { runIconForeground } from '../../../common/runColor.js';
+import { EditorPane } from '@/vs/workbench/browser/parts/editor/editorPane.js';
+import { IEditorOpenContext } from '@/vs/workbench/common/editor.js';
+import { runIconForeground } from '@/vs/workbench/common/runColor.js';
 import {
     APPLICATION_SCOPES,
     IWorkbenchConfigurationService
-} from '../../../services/configuration/common/configuration.js';
-import { IEditorGroup } from '../../../services/editor/common/editorGroupsService.js';
-import { WorkspaceTrustEditorInput } from '../../../services/workspaces/browser/workspaceTrustEditorInput.js';
+} from '@/vs/workbench/services/configuration/common/configuration.js';
+import { IEditorGroup } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { WorkspaceTrustEditorInput } from '@/vs/workbench/services/workspaces/browser/workspaceTrustEditorInput.js';
 
 export const shieldIcon = registerIcon(
     'workspace-trust-banner',

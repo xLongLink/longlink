@@ -107,4 +107,4 @@ export function throttle<T, A extends unknown[] = [T]>(delay: number, ...options
     });
 }
 
-export { cancelPreviousCalls } from './decorators/cancelPreviousCalls.js';
+export { cancelPreviousCalls } from '@/vs/base/common/decorators/cancelPreviousCalls.js';

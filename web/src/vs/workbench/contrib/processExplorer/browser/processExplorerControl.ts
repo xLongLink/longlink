@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import './media/processExplorer.css';
+import '@/vs/workbench/contrib/processExplorer/browser/media/processExplorer.css';
 import { $, append, Dimension, getDocument } from '@vswork/core/browser/dom.js';
 import { StandardKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
 import { IManagedHover } from '@vswork/ui/base/hover/hover.js';
@@ -32,7 +32,7 @@ import { WorkbenchDataTree } from '@vswork/platform/list/browser/listService.js'
 import { IResolvedProcessInformation } from '@vswork/platform/process/common/process.js';
 import { IProductService } from '@vswork/platform/product/common/productService.js';
 
-import { IRemoteAgentService } from '../../../services/remote/common/remoteAgentService.js';
+import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
 
 //#region --- process explorer tree
 

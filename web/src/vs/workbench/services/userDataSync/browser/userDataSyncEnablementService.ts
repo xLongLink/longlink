@@ -7,7 +7,7 @@ import { InstantiationType, registerSingleton } from '@vswork/platform/instantia
 import { IUserDataSyncEnablementService, SyncResource } from '@vswork/platform/userDataSync/common/userDataSync.js';
 import { UserDataSyncEnablementService as BaseUserDataSyncEnablementService } from '@vswork/platform/userDataSync/common/userDataSyncEnablementService.js';
 
-import { IBrowserWorkbenchEnvironmentService } from '../../environment/browser/environmentService.js';
+import { IBrowserWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/browser/environmentService.js';
 
 export class UserDataSyncEnablementService
     extends BaseUserDataSyncEnablementService

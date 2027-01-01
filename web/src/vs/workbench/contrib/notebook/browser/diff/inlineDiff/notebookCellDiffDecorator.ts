@@ -41,10 +41,10 @@ import {
     overviewRulerAddedForeground,
     overviewRulerDeletedForeground,
     overviewRulerModifiedForeground
-} from '../../../../scm/common/quickDiff.js';
-import { NotebookCellTextModel } from '../../../common/model/notebookCellTextModel.js';
-import { INotebookEditor } from '../../notebookBrowser.js';
-import { INotebookOriginalCellModelFactory } from './notebookOriginalCellModelFactory.js';
+} from '@/vs/workbench/contrib/scm/common/quickDiff.js';
+import { NotebookCellTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookCellTextModel.js';
+import { INotebookEditor } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { INotebookOriginalCellModelFactory } from '@/vs/workbench/contrib/notebook/browser/diff/inlineDiff/notebookOriginalCellModelFactory.js';
 
 //TODO: allow client to set read-only - chateditsession should set read-only while making changes
 export class NotebookCellDiffDecorator extends DisposableStore {

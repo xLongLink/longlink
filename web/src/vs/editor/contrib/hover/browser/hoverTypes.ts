@@ -8,11 +8,11 @@ import { CancellationToken } from '@vswork/core/common/cancellation.js';
 import { IDisposable } from '@vswork/core/common/lifecycle.js';
 import { BrandedService, IConstructorSignature } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { ICodeEditor, IEditorMouseEvent } from '../../../browser/editorBrowser.js';
-import { Position } from '../../../common/core/position.js';
-import { Range } from '../../../common/core/range.js';
-import { IModelDecoration } from '../../../common/model.js';
-import { HoverStartSource } from './hoverOperation.js';
+import { ICodeEditor, IEditorMouseEvent } from '@/vs/editor/browser/editorBrowser.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { IModelDecoration } from '@/vs/editor/common/model.js';
+import { HoverStartSource } from '@/vs/editor/contrib/hover/browser/hoverOperation.js';
 
 export interface IHoverPart {
     /**

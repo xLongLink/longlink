@@ -1,6 +1,6 @@
-import { Connection, type FileRequest, WorkspaceError } from './connection';
-import type { FileChange, Operation } from './protocol';
-import type { CancellationToken } from './vs/base/common/cancellation';
+import { Connection, type FileRequest, WorkspaceError } from '@/connection';
+import type { FileChange, Operation } from '@/protocol';
+import type { CancellationToken } from '@/vs/base/common/cancellation';
 
 export interface Resource {
     authority: string;

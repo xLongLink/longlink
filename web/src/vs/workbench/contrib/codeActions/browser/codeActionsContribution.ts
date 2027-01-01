@@ -26,7 +26,7 @@ import {
 import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 
-import { IWorkbenchContribution } from '../../../common/contributions.js';
+import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
 
 const createCodeActionsAutoSave = (description: string): IJSONSchema => {
     return {

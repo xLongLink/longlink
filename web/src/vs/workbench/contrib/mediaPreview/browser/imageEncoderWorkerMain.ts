@@ -5,6 +5,6 @@
 
 import { bootstrapWebWorker } from '@vswork/core/common/worker/webWorkerBootstrap.js';
 
-import { create } from './imageEncoderWorker.js';
+import { create } from '@/vs/workbench/contrib/mediaPreview/browser/imageEncoderWorker.js';
 
 bootstrapWebWorker(create);

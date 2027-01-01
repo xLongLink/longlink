@@ -12,8 +12,8 @@ import { NullTelemetryServiceShape } from '@vswork/platform/telemetry/common/tel
 import {
     AppearanceCustomizationModel,
     IAppearanceCustomizationSummary
-} from '../../../../src/vs/workbench/browser/appearanceCustomization/appearanceCustomizationModel.js';
-import { logAppearanceCustomizationClosed } from '../../../../src/vs/workbench/browser/appearanceCustomization/appearanceCustomizationTelemetry.js';
+} from '@/vs/workbench/browser/appearanceCustomization/appearanceCustomizationModel.js';
+import { logAppearanceCustomizationClosed } from '@/vs/workbench/browser/appearanceCustomization/appearanceCustomizationTelemetry.js';
 
 suite('Appearance customization telemetry', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

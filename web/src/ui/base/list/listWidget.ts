@@ -33,10 +33,10 @@ import { createStyleSheet } from '@vswork/core/browser/domStylesheets.js';
 import { DomEmitter } from '@vswork/core/browser/event.js';
 import { IKeyboardEvent, StandardKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
 import { Gesture } from '@vswork/core/browser/touch.js';
-import { alert, AriaRole } from '../aria/aria.js';
-import { ScrollableElementChangeOptions } from '../scrollbar/scrollableElementOptions.js';
-import { CombinedSpliceable } from './splice.js';
-import './list.css';
+import { alert, AriaRole } from '@/ui/base/aria/aria.js';
+import { ScrollableElementChangeOptions } from '@/ui/base/scrollbar/scrollableElementOptions.js';
+import { CombinedSpliceable } from '@/ui/base/list/splice.js';
+import '@/ui/base/list/list.css';
 import { autorun, constObservable, IObservable } from '@vswork/core/common/observable.js';
 import { IMouseWheelEvent, StandardMouseEvent } from '@vswork/core/browser/mouseEvent.js';
 import {
@@ -56,7 +56,7 @@ import {
     ListError,
     NotSelectableGroupId,
     NotSelectableGroupIdType
-} from './list.js';
+} from '@/ui/base/list/list.js';
 import {
     IListView,
     IListViewAccessibilityProvider,
@@ -65,7 +65,7 @@ import {
     IListViewOptionsUpdate,
     ListView,
     ListViewTargetSector
-} from './listView.js';
+} from '@/ui/base/list/listView.js';
 
 interface ITraitChangeEvent {
     indexes: number[];

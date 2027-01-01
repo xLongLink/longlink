@@ -13,9 +13,8 @@ import { zOAuthAvailability } from '@/lib/generated/platform-api-v1/zod.gen';
 import { useFormSubmit } from '@/lib/hooks/use-submit';
 import { clearSessionQueries } from '@/lib/react-query';
 import { useCurrentUser } from '@/platform/hooks/use-user';
-
-import { AuthLayout } from './auth-layout';
-import { emailPayloadSchema, emailSearch, passwordSchema } from './validation';
+import { AuthLayout } from '@/platform/routes/auth/auth-layout';
+import { emailPayloadSchema, emailSearch, passwordSchema } from '@/platform/routes/auth/validation';
 
 const loginSchema = emailPayloadSchema.extend({ password: passwordSchema });
 

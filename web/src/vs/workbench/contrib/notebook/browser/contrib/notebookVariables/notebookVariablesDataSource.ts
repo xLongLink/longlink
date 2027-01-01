@@ -7,13 +7,13 @@ import { IAsyncDataSource } from '@vswork/ui/base/tree/tree.js';
 import { CancellationTokenSource } from '@vswork/core/common/cancellation.js';
 import { localize } from '@vswork/core/nls.js';
 
-import { NotebookTextModel } from '../../../common/model/notebookTextModel.js';
+import { NotebookTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
 import {
     INotebookKernel,
     INotebookKernelService,
     variablePageSize,
     VariablesResult
-} from '../../../common/notebookKernelService.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookKernelService.js';
 
 export interface IEmptyScope {
     kind: 'empty';

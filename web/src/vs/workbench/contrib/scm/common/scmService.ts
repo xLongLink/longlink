@@ -28,7 +28,7 @@ import {
     ISCMRepository,
     ISCMService,
     SCMInputChangeReason
-} from './scm.js';
+} from '@/vs/workbench/contrib/scm/common/scm.js';
 
 class SCMInput extends Disposable implements ISCMInput {
     private _value = '';

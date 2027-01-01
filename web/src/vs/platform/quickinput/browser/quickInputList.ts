@@ -41,14 +41,14 @@ import { escape, ltrim } from '@vswork/core/common/strings.js';
 import { URI } from '@vswork/core/common/uri.js';
 import { localize } from '@vswork/core/nls.js';
 
-import { IAccessibilityService } from '../../accessibility/common/accessibility.js';
-import { IContextMenuService } from '../../contextview/browser/contextView.js';
-import { IInstantiationService } from '../../instantiation/common/instantiation.js';
-import { WorkbenchObjectTree } from '../../list/browser/listService.js';
-import { defaultCheckboxStyles } from '../../theme/browser/defaultStyles.js';
-import { asCssVariable } from '../../theme/common/colorUtils.js';
-import { isDark } from '../../theme/common/theme.js';
-import { IThemeService } from '../../theme/common/themeService.js';
+import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
+import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { WorkbenchObjectTree } from '@/vs/platform/list/browser/listService.js';
+import { defaultCheckboxStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
+import { asCssVariable } from '@/vs/platform/theme/common/colorUtils.js';
+import { isDark } from '@/vs/platform/theme/common/theme.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 import {
     IQuickPickItem,
     IQuickPickItemButtonEvent,
@@ -56,9 +56,9 @@ import {
     IQuickPickSeparatorButtonEvent,
     QuickPickFocus,
     QuickPickItem
-} from '../common/quickInput.js';
-import { IQuickInputStyles } from './quickInput.js';
-import { quickInputButtonsToActionArrays } from './quickInputUtils.js';
+} from '@/vs/platform/quickinput/common/quickInput.js';
+import { IQuickInputStyles } from '@/vs/platform/quickinput/browser/quickInput.js';
+import { quickInputButtonsToActionArrays } from '@/vs/platform/quickinput/browser/quickInputUtils.js';
 
 const $ = dom.$;
 

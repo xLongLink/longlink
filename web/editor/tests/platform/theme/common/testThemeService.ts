@@ -6,8 +6,8 @@
 import { Color } from '@vswork/core/common/color.js';
 import { Emitter, Event } from '@vswork/core/common/event.js';
 
-import { IconContribution } from '../../../../../src/vs/platform/theme/common/iconRegistry.js';
-import { ColorScheme } from '../../../../../src/vs/platform/theme/common/theme.js';
+import { IconContribution } from '@/vs/platform/theme/common/iconRegistry.js';
+import { ColorScheme } from '@/vs/platform/theme/common/theme.js';
 import {
     IColorTheme,
     IFileIconTheme,
@@ -15,7 +15,7 @@ import {
     IProductIconTheme,
     IThemeService,
     ITokenStyle
-} from '../../../../../src/vs/platform/theme/common/themeService.js';
+} from '@/vs/platform/theme/common/themeService.js';
 
 export class TestColorTheme implements IColorTheme {
     public readonly label = 'test';

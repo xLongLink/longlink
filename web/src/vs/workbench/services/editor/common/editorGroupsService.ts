@@ -38,9 +38,9 @@ import {
     IToolbarActions,
     IUntypedEditorInput,
     IVisibleEditorPane
-} from '../../../common/editor.js';
-import { IGroupModelChangeEvent } from '../../../common/editor/editorGroupModel.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
+} from '@/vs/workbench/common/editor.js';
+import { IGroupModelChangeEvent } from '@/vs/workbench/common/editor/editorGroupModel.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
 
 export const IEditorGroupsService = createDecorator<IEditorGroupsService>('editorGroupsService');
 

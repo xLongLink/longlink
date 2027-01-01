@@ -7,7 +7,7 @@ import { URI, UriComponents } from '@vswork/core/common/uri.js';
 import { Range } from '@vswork/editor/common/core/range.js';
 import { FindMatch, IReadonlyTextBuffer } from '@vswork/editor/common/model.js';
 
-import { IFileMatch, ITextSearchMatch, TextSearchMatch } from '../../../services/search/common/search.js';
+import { IFileMatch, ITextSearchMatch, TextSearchMatch } from '@/vs/workbench/services/search/common/search.js';
 
 export type IRawClosedNotebookFileMatch = INotebookFileMatchNoModel<UriComponents>;
 

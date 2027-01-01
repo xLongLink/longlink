@@ -21,15 +21,15 @@ import { InputFocusedContext, IsMacNativeContext } from '@vswork/platform/contex
 import { IFileService } from '@vswork/platform/files/common/files.js';
 import { MenuSettings } from '@vswork/platform/window/common/window.js';
 
-import { IEditorResolverService } from '../services/editor/common/editorResolverService.js';
+import { IEditorResolverService } from '@/vs/workbench/services/editor/common/editorResolverService.js';
 import {
     DEFAULT_EDITOR_ASSOCIATION,
     EditorInputCapabilities,
     EditorResourceAccessor,
     isDiffEditorInput,
     isSideBySideEditorInput
-} from './editor.js';
-import { EditorInput } from './editor/editorInput.js';
+} from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
 
 //#region < --- Workbench --- >
 

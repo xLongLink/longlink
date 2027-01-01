@@ -5,7 +5,7 @@
 
 import { IDisposable } from '@vswork/core/common/lifecycle.js';
 
-import { TextAreaEditContext } from './textAreaEditContext.js';
+import { TextAreaEditContext } from '@/vs/editor/browser/controller/editContext/textArea/textAreaEditContext.js';
 
 class TextAreaEditContextRegistryImpl {
     private _textAreaEditContextMapping: Map<string, TextAreaEditContext> = new Map();

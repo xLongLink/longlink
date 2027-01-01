@@ -8,10 +8,10 @@ import { Event } from '@vswork/core/common/event.js';
 import BaseSeverity from '@vswork/core/common/severity.js';
 import { localize } from '@vswork/core/nls.js';
 
-import { createDecorator } from '../../instantiation/common/instantiation.js';
-import type { LegacyExtensionLinkParsing } from './notificationLegacy.js';
-import { NotificationText } from './notificationMessage.js';
-import type { NotificationActionTelemetryId, NotificationTelemetry } from './notificationTelemetry.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import type { LegacyExtensionLinkParsing } from '@/vs/platform/notification/common/notificationLegacy.js';
+import { NotificationText } from '@/vs/platform/notification/common/notificationMessage.js';
+import type { NotificationActionTelemetryId, NotificationTelemetry } from '@/vs/platform/notification/common/notificationTelemetry.js';
 
 export import Severity = BaseSeverity;
 

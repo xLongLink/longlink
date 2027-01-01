@@ -21,10 +21,10 @@ import { INotificationService } from '@vswork/platform/notification/common/notif
 import { IQuickInputService } from '@vswork/platform/quickinput/common/quickInput.js';
 import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
 
-import { registerWorkbenchContribution2, WorkbenchPhase } from '../../../common/contributions.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { IBrowserWorkbenchEnvironmentService } from '../../../services/environment/browser/environmentService.js';
-import { ISCMInput, ISCMProvider, ISCMResource, ISCMResourceGroup, ISCMService } from '../../scm/common/scm.js';
+import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IBrowserWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/browser/environmentService.js';
+import { ISCMInput, ISCMProvider, ISCMResource, ISCMResourceGroup, ISCMService } from '@/vs/workbench/contrib/scm/common/scm.js';
 
 class WorkspaceGit extends Disposable {
     constructor(

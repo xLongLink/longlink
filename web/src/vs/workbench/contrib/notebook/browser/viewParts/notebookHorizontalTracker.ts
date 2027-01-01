@@ -9,7 +9,7 @@ import { Disposable } from '@vswork/core/common/lifecycle.js';
 import { isChrome, isMacintosh } from '@vswork/core/common/platform.js';
 import { CodeEditorWidget } from '@vswork/editor/browser/widget/codeEditor/codeEditorWidget.js';
 
-import { INotebookEditorDelegate } from '../notebookBrowser.js';
+import { INotebookEditorDelegate } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
 
 export class NotebookHorizontalTracker extends Disposable {
     constructor(

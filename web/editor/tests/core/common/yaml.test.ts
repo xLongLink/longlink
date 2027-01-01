@@ -14,8 +14,8 @@ import {
     YamlParseError,
     YamlScalarNode,
     YamlSequenceNode
-} from '../../../../src/vs/base/common/yaml.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from './utils.js';
+} from '@/vs/base/common/yaml.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 // Helper to parse and assert no errors
 function parseOk(input: string): YamlNode | undefined {

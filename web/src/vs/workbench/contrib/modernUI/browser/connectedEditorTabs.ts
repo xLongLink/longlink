@@ -6,14 +6,14 @@
 import { editorBackground } from '@vswork/platform/theme/common/colorRegistry.js';
 import { registerThemingParticipant } from '@vswork/platform/theme/common/themeService.js';
 
-import { CONNECTED_EDITOR_TABS_SELECTOR } from '../../../browser/parts/editor/editor.js';
+import { CONNECTED_EDITOR_TABS_SELECTOR } from '@/vs/workbench/browser/parts/editor/editor.js';
 import {
     EDITOR_GROUP_HEADER_CONNECTED_TABS_BACKGROUND,
     EDITOR_GROUP_HEADER_TABS_BACKGROUND,
     MODERN_EDITOR_TAB_HOVER_BACKGROUND
-} from '../../../common/theme.js';
-import { ColorThemeData } from '../../../services/themes/common/colorThemeData.js';
-import './media/connectedEditorTabs.css';
+} from '@/vs/workbench/common/theme.js';
+import { ColorThemeData } from '@/vs/workbench/services/themes/common/colorThemeData.js';
+import '@/vs/workbench/contrib/modernUI/browser/media/connectedEditorTabs.css';
 
 const connectedTabsSelector = `.monaco-workbench.modern-ui-tabs${CONNECTED_EDITOR_TABS_SELECTOR}`;
 const connectedEditorTabsSelector = `${connectedTabsSelector}.modern-ui`;

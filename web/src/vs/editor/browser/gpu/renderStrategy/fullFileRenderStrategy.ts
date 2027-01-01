@@ -7,8 +7,8 @@ import { getActiveWindow } from '@vswork/core/browser/dom.js';
 import { Color } from '@vswork/core/common/color.js';
 import { BugIndicatingError } from '@vswork/core/common/errors.js';
 
-import { CursorColumns } from '../../../common/core/cursorColumns.js';
-import type { IViewLineTokens } from '../../../common/tokens/lineTokens.js';
+import { CursorColumns } from '@/vs/editor/common/core/cursorColumns.js';
+import type { IViewLineTokens } from '@/vs/editor/common/tokens/lineTokens.js';
 import {
     type ViewConfigurationChangedEvent,
     type ViewDecorationsChangedEvent,
@@ -21,21 +21,21 @@ import {
     type ViewThemeChangedEvent,
     type ViewTokensChangedEvent,
     type ViewZonesChangedEvent
-} from '../../../common/viewEvents.js';
-import type { ViewportData } from '../../../common/viewLayout/viewLinesViewportData.js';
-import type { ViewLineRenderingData } from '../../../common/viewModel.js';
-import { InlineDecoration } from '../../../common/viewModel/inlineDecorations.js';
-import type { ViewContext } from '../../../common/viewModel/viewContext.js';
-import type { ViewLineOptions } from '../../viewParts/viewLines/viewLineOptions.js';
-import type { ITextureAtlasPageGlyph } from '../atlas/atlas.js';
-import { createContentSegmenter, type IContentSegmenter } from '../contentSegmenter.js';
-import { BindingId } from '../gpu.js';
-import { GPULifecycle } from '../gpuDisposable.js';
-import { quadVertices } from '../gpuUtils.js';
-import { GlyphRasterizer } from '../raster/glyphRasterizer.js';
-import { ViewGpuContext } from '../viewGpuContext.js';
-import { BaseRenderStrategy } from './baseRenderStrategy.js';
-import { fullFileRenderStrategyWgsl } from './fullFileRenderStrategy.wgsl.js';
+} from '@/vs/editor/common/viewEvents.js';
+import type { ViewportData } from '@/vs/editor/common/viewLayout/viewLinesViewportData.js';
+import type { ViewLineRenderingData } from '@/vs/editor/common/viewModel.js';
+import { InlineDecoration } from '@/vs/editor/common/viewModel/inlineDecorations.js';
+import type { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
+import type { ViewLineOptions } from '@/vs/editor/browser/viewParts/viewLines/viewLineOptions.js';
+import type { ITextureAtlasPageGlyph } from '@/vs/editor/browser/gpu/atlas/atlas.js';
+import { createContentSegmenter, type IContentSegmenter } from '@/vs/editor/browser/gpu/contentSegmenter.js';
+import { BindingId } from '@/vs/editor/browser/gpu/gpu.js';
+import { GPULifecycle } from '@/vs/editor/browser/gpu/gpuDisposable.js';
+import { quadVertices } from '@/vs/editor/browser/gpu/gpuUtils.js';
+import { GlyphRasterizer } from '@/vs/editor/browser/gpu/raster/glyphRasterizer.js';
+import { ViewGpuContext } from '@/vs/editor/browser/gpu/viewGpuContext.js';
+import { BaseRenderStrategy } from '@/vs/editor/browser/gpu/renderStrategy/baseRenderStrategy.js';
+import { fullFileRenderStrategyWgsl } from '@/vs/editor/browser/gpu/renderStrategy/fullFileRenderStrategy.wgsl.js';
 
 const enum Constants {
     IndicesPerCell = 6

@@ -14,7 +14,7 @@ import {
     createTextModel,
     defineComponentFixture,
     defineThemedFixtureGroup
-} from '../fixtureUtils.js';
+} from '@web/editor/tests/workbench/browser/componentFixtures/fixtureUtils.js';
 
 /** Four full-width characters should line up with eight narrow ones. */
 const GRID = [

@@ -20,8 +20,8 @@ import {
 } from '@vswork/platform/request/common/request.js';
 import { RequestChannelClient } from '@vswork/platform/request/common/requestIpc.js';
 
-import { windowLogGroup } from '../../log/common/logConstants.js';
-import { IRemoteAgentConnection, IRemoteAgentService } from '../../remote/common/remoteAgentService.js';
+import { windowLogGroup } from '@/vs/workbench/services/log/common/logConstants.js';
+import { IRemoteAgentConnection, IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
 
 export class BrowserRequestService extends AbstractRequestService implements IRequestService {
     declare readonly _serviceBrand: undefined;

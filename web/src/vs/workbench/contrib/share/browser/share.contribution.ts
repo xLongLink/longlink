@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import './share.css';
+import '@/vs/workbench/contrib/share/browser/share.css';
 import { CancellationToken } from '@vswork/core/common/cancellation.js';
 import { Codicon } from '@vswork/core/common/codicons.js';
 import { MarkdownString } from '@vswork/core/common/htmlContent.js';
@@ -30,13 +30,13 @@ import { IProgressService, ProgressLocation } from '@vswork/platform/progress/co
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
 
-import { workbenchConfigurationNodeBase } from '../../../common/configuration.js';
-import { WorkspaceFolderCountContext } from '../../../common/contextkeys.js';
-import { registerWorkbenchContribution2, WorkbenchPhase } from '../../../common/contributions.js';
-import { EditorResourceAccessor, SideBySideEditor } from '../../../common/editor.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { IShareService } from '../common/share.js';
-import { ShareProviderCountContext, ShareService } from './shareService.js';
+import { workbenchConfigurationNodeBase } from '@/vs/workbench/common/configuration.js';
+import { WorkspaceFolderCountContext } from '@/vs/workbench/common/contextkeys.js';
+import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
+import { EditorResourceAccessor, SideBySideEditor } from '@/vs/workbench/common/editor.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IShareService } from '@/vs/workbench/contrib/share/common/share.js';
+import { ShareProviderCountContext, ShareService } from '@/vs/workbench/contrib/share/browser/shareService.js';
 
 const targetMenus = [
     MenuId.EditorContextShare,

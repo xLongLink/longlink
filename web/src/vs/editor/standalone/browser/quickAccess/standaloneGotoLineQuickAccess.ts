@@ -11,11 +11,11 @@ import { IQuickInputService } from '@vswork/platform/quickinput/common/quickInpu
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 import { IStorageService } from '@vswork/platform/storage/common/storage.js';
 
-import { EditorAction, registerEditorAction, ServicesAccessor } from '../../../browser/editorExtensions.js';
-import { ICodeEditorService } from '../../../browser/services/codeEditorService.js';
-import { EditorContextKeys } from '../../../common/editorContextKeys.js';
-import { GoToLineNLS } from '../../../common/standaloneStrings.js';
-import { AbstractGotoLineQuickAccessProvider } from '../../../contrib/quickAccess/browser/gotoLineQuickAccess.js';
+import { EditorAction, registerEditorAction, ServicesAccessor } from '@/vs/editor/browser/editorExtensions.js';
+import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
+import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
+import { GoToLineNLS } from '@/vs/editor/common/standaloneStrings.js';
+import { AbstractGotoLineQuickAccessProvider } from '@/vs/editor/contrib/quickAccess/browser/gotoLineQuickAccess.js';
 
 export class StandaloneGotoLineQuickAccessProvider extends AbstractGotoLineQuickAccessProvider {
     protected readonly onDidActiveTextEditorControlChange = Event.None;

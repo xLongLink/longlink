@@ -21,18 +21,18 @@ import {
 import { ThemeIcon } from '@vswork/core/common/themables.js';
 import { localize } from '@vswork/core/nls.js';
 
-import { ILocalizedString } from '../../action/common/action.js';
-import { Categories } from '../../action/common/actionCommonCategories.js';
-import { ICommandService } from '../../commands/common/commands.js';
-import { IConfigurationChangeEvent, IConfigurationService } from '../../configuration/common/configuration.js';
-import { IDialogService } from '../../dialogs/common/dialogs.js';
-import { IInstantiationService } from '../../instantiation/common/instantiation.js';
-import { IKeybindingService } from '../../keybinding/common/keybinding.js';
-import { ILogService } from '../../log/common/log.js';
-import { IStorageService, StorageScope, StorageTarget, WillSaveStateReason } from '../../storage/common/storage.js';
-import { ITelemetryService } from '../../telemetry/common/telemetry.js';
-import { IQuickAccessProviderRunOptions } from '../common/quickAccess.js';
-import { IKeyMods, IQuickPickSeparator } from '../common/quickInput.js';
+import { ILocalizedString } from '@/vs/platform/action/common/action.js';
+import { Categories } from '@/vs/platform/action/common/actionCommonCategories.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IConfigurationChangeEvent, IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { IStorageService, StorageScope, StorageTarget, WillSaveStateReason } from '@/vs/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { IQuickAccessProviderRunOptions } from '@/vs/platform/quickinput/common/quickAccess.js';
+import { IKeyMods, IQuickPickSeparator } from '@/vs/platform/quickinput/common/quickInput.js';
 import {
     FastAndSlowPicks,
     IPickerQuickAccessItem,
@@ -40,7 +40,7 @@ import {
     PickerQuickAccessProvider,
     Picks,
     TriggerAction
-} from './pickerQuickAccess.js';
+} from '@/vs/platform/quickinput/browser/pickerQuickAccess.js';
 
 export interface ICommandQuickPick extends IPickerQuickAccessItem {
     readonly commandId: string;

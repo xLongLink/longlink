@@ -5,8 +5,8 @@
 
 import { strictEqual } from 'assert';
 
-import { localize, localize2 } from '../../../../src/vs/nls.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from './utils.js';
+import { localize, localize2 } from '@/vs/nls.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 suite('NLS', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

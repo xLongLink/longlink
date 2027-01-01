@@ -15,8 +15,8 @@ import { IAccessibleViewImplementation } from '@vswork/platform/accessibility/br
 import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
 import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
 
-import { OUTPUT_FILTER_FOCUS_CONTEXT } from '../../../services/output/common/output.js';
-import { AccessibilityVerbositySettingId } from '../../accessibility/browser/accessibilityConfiguration.js';
+import { OUTPUT_FILTER_FOCUS_CONTEXT } from '@/vs/workbench/services/output/common/output.js';
+import { AccessibilityVerbositySettingId } from '@/vs/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
 
 export class OutputAccessibilityHelp implements IAccessibleViewImplementation {
     readonly type = AccessibleViewType.Help;

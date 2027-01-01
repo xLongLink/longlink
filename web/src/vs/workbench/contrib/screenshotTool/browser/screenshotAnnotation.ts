@@ -20,7 +20,7 @@ import { Emitter, Event } from '@vswork/core/common/event.js';
 import { DisposableStore } from '@vswork/core/common/lifecycle.js';
 import { localize } from '@vswork/core/nls.js';
 import { defaultButtonStyles } from '@vswork/platform/theme/browser/defaultStyles.js';
-import './media/screenshotAnnotation.css';
+import '@/vs/workbench/contrib/screenshotTool/browser/media/screenshotAnnotation.css';
 
 const enum AnnotationTool {
     Select = 'select',

@@ -16,22 +16,22 @@ import { IQuickInputService, IQuickPickItem } from '@vswork/platform/quickinput/
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 import { MockScopableContextKeyService } from '@vswork/platform/tests/keybinding/common/mockKeybindingService.js';
 
-import { MoveEditorToPartAction } from '../../../../../../src/vs/workbench/browser/parts/editor/editorPartActions.js';
-import { EditorExtensions, IEditorFactoryRegistry } from '../../../../../../src/vs/workbench/common/editor.js';
-import { SideBySideEditorInput } from '../../../../../../src/vs/workbench/common/editor/sideBySideEditorInput.js';
-import { IAuxiliaryWindowService } from '../../../../../../src/vs/workbench/services/auxiliaryWindow/browser/auxiliaryWindowService.js';
+import { MoveEditorToPartAction } from '@/vs/workbench/browser/parts/editor/editorPartActions.js';
+import { EditorExtensions, IEditorFactoryRegistry } from '@/vs/workbench/common/editor.js';
+import { SideBySideEditorInput } from '@/vs/workbench/common/editor/sideBySideEditorInput.js';
+import { IAuxiliaryWindowService } from '@/vs/workbench/services/auxiliaryWindow/browser/auxiliaryWindowService.js';
 import {
     IContentPart,
     IEditorGroupsService,
     IEditorPart
-} from '../../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
+} from '@/vs/workbench/services/editor/common/editorGroupsService.js';
 import {
     createEditorParts,
     registerTestEditor,
     TestEditorParts,
     TestFileEditorInput,
     workbenchInstantiationService
-} from '../../workbenchTestServices.js';
+} from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 
 suite('Editor Part Actions', () => {
     const TEST_EDITOR_ID = 'MyFileEditorForEditorPartActions';

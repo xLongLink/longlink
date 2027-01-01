@@ -5,8 +5,8 @@
 
 import { IWebWorkerClient } from '@vswork/core/common/worker/webWorker.js';
 
-import { createDecorator } from '../../instantiation/common/instantiation.js';
-import { WebWorkerDescriptor } from './webWorkerDescriptor.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { WebWorkerDescriptor } from '@/vs/platform/webWorker/browser/webWorkerDescriptor.js';
 
 export const IWebWorkerService = createDecorator<IWebWorkerService>('IWebWorkerService');
 

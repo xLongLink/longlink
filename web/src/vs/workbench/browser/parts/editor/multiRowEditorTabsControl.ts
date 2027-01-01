@@ -7,20 +7,20 @@ import { Dimension } from '@vswork/core/browser/dom.js';
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { IEditorPartOptions } from '../../../common/editor.js';
-import { IReadonlyEditorGroupModel } from '../../../common/editor/editorGroupModel.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
-import { StickyEditorGroupModel, UnstickyEditorGroupModel } from '../../../common/editor/filteredEditorGroupModel.js';
+import { IEditorPartOptions } from '@/vs/workbench/common/editor.js';
+import { IReadonlyEditorGroupModel } from '@/vs/workbench/common/editor/editorGroupModel.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { StickyEditorGroupModel, UnstickyEditorGroupModel } from '@/vs/workbench/common/editor/filteredEditorGroupModel.js';
 import {
     IEditorGroupMenuIds,
     IEditorGroupsView,
     IEditorGroupView,
     IEditorPartsView,
     IInternalEditorOpenOptions
-} from './editor.js';
-import { IEditorTabsControl } from './editorTabsControl.js';
-import { IEditorTitleControlDimensions } from './editorTitleControl.js';
-import { MultiEditorTabsControl } from './multiEditorTabsControl.js';
+} from '@/vs/workbench/browser/parts/editor/editor.js';
+import { IEditorTabsControl } from '@/vs/workbench/browser/parts/editor/editorTabsControl.js';
+import { IEditorTitleControlDimensions } from '@/vs/workbench/browser/parts/editor/editorTitleControl.js';
+import { MultiEditorTabsControl } from '@/vs/workbench/browser/parts/editor/multiEditorTabsControl.js';
 
 export class MultiRowEditorControl extends Disposable implements IEditorTabsControl {
     private readonly stickyEditorTabsControl: IEditorTabsControl;

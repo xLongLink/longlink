@@ -19,9 +19,9 @@ import { IAccessibilityService } from '@vswork/platform/accessibility/common/acc
 import {
     ILanguageDetectionService,
     LanguageDetectionLanguageEventSource
-} from '../../services/languageDetection/common/languageDetectionWorkerService.js';
-import { ILanguageSupport } from '../../services/textfile/common/textfiles.js';
-import { EditorModel } from './editorModel.js';
+} from '@/vs/workbench/services/languageDetection/common/languageDetectionWorkerService.js';
+import { ILanguageSupport } from '@/vs/workbench/services/textfile/common/textfiles.js';
+import { EditorModel } from '@/vs/workbench/common/editor/editorModel.js';
 
 /**
  * The base text editor model leverages the code editor model. This class is only intended to be subclassed and not instantiated.

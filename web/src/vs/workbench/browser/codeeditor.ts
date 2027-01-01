@@ -29,7 +29,7 @@ import { IContextKeyService } from '@vswork/platform/contextkey/common/contextke
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
 
-import { IEditorService } from '../services/editor/common/editorService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 
 export interface IRangeHighlightDecoration {
     resource: URI;

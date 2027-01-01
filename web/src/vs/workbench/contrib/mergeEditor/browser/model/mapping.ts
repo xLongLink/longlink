@@ -10,9 +10,9 @@ import { Position } from '@vswork/editor/common/core/position.js';
 import { Range } from '@vswork/editor/common/core/range.js';
 import { ITextModel } from '@vswork/editor/common/model.js';
 
-import { LineRangeEdit } from './editing.js';
-import { MergeEditorLineRange } from './lineRange.js';
-import { addLength, lengthBetweenPositions, rangeContainsPosition, rangeIsBeforeOrTouching } from './rangeUtils.js';
+import { LineRangeEdit } from '@/vs/workbench/contrib/mergeEditor/browser/model/editing.js';
+import { MergeEditorLineRange } from '@/vs/workbench/contrib/mergeEditor/browser/model/lineRange.js';
+import { addLength, lengthBetweenPositions, rangeContainsPosition, rangeIsBeforeOrTouching } from '@/vs/workbench/contrib/mergeEditor/browser/model/rangeUtils.js';
 
 /**
  * Represents a mapping of an input line range to an output line range.

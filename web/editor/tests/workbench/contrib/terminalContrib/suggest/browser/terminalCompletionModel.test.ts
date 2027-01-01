@@ -10,10 +10,10 @@ import {
     type ITerminalCompletion,
     TerminalCompletionItem,
     TerminalCompletionItemKind
-} from '../../../../../../../src/vs/workbench/contrib/terminalContrib/suggest/browser/terminalCompletionItem.js';
-import { TerminalCompletionModel } from '../../../../../../../src/vs/workbench/contrib/terminalContrib/suggest/browser/terminalCompletionModel.js';
-import type { CompletionItemLabel } from '../../../../../../../src/vs/workbench/services/suggest/browser/simpleCompletionItem.js';
-import { LineContext } from '../../../../../../../src/vs/workbench/services/suggest/browser/simpleCompletionModel.js';
+} from '@/vs/workbench/contrib/terminalContrib/suggest/browser/terminalCompletionItem.js';
+import { TerminalCompletionModel } from '@/vs/workbench/contrib/terminalContrib/suggest/browser/terminalCompletionModel.js';
+import type { CompletionItemLabel } from '@/vs/workbench/services/suggest/browser/simpleCompletionItem.js';
+import { LineContext } from '@/vs/workbench/services/suggest/browser/simpleCompletionModel.js';
 
 function createItem(options: Partial<ITerminalCompletion>): TerminalCompletionItem {
     return new TerminalCompletionItem({

@@ -10,7 +10,7 @@ import {
 } from '@vswork/platform/extensionManagement/common/extensionManagement.js';
 import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { IWorkbenchExtensionEnablementService } from '../../../services/extensionManagement/common/extensionManagement.js';
+import { IWorkbenchExtensionEnablementService } from '@/vs/workbench/services/extensionManagement/common/extensionManagement.js';
 
 export interface IExtensionStatus {
     identifier: IExtensionIdentifier;

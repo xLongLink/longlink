@@ -23,8 +23,8 @@ import { FoldingRegions } from '@vswork/editor/contrib/folding/browser/foldingRa
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 import { IUndoRedoService } from '@vswork/platform/undoRedo/common/undoRedo.js';
 
-import { NotebookCellTextModel } from '../../common/model/notebookCellTextModel.js';
-import { NotebookTextModel } from '../../common/model/notebookTextModel.js';
+import { NotebookCellTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookCellTextModel.js';
+import { NotebookTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
 import {
     CellKind,
     createNotebookDictionary,
@@ -35,10 +35,10 @@ import {
     NotebookCellTextModelSplice,
     NotebookFindScopeType,
     SelectionStateType
-} from '../../common/notebookCommon.js';
-import { INotebookExecutionStateService, NotebookExecutionType } from '../../common/notebookExecutionStateService.js';
-import { cellIndexesToRanges, cellRangesToIndexes, ICellRange, reduceCellRanges } from '../../common/notebookRange.js';
-import { CellFindMatchModel } from '../contrib/find/findModel.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { INotebookExecutionStateService, NotebookExecutionType } from '@/vs/workbench/contrib/notebook/common/notebookExecutionStateService.js';
+import { cellIndexesToRanges, cellRangesToIndexes, ICellRange, reduceCellRanges } from '@/vs/workbench/contrib/notebook/common/notebookRange.js';
+import { CellFindMatchModel } from '@/vs/workbench/contrib/notebook/browser/contrib/find/findModel.js';
 import {
     CellEditState,
     CellFindMatchWithIndex,
@@ -55,12 +55,12 @@ import {
     INotebookViewCellsUpdateEvent,
     INotebookViewModel,
     isNotebookCellDecoration
-} from '../notebookBrowser.js';
-import { NotebookLayoutInfo, NotebookMetadataChangedEvent } from '../notebookViewEvents.js';
-import { NotebookCellSelectionCollection } from './cellSelectionCollection.js';
-import { CodeCellViewModel } from './codeCellViewModel.js';
-import { MarkupCellViewModel } from './markupCellViewModel.js';
-import { ViewContext } from './viewContext.js';
+} from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { NotebookLayoutInfo, NotebookMetadataChangedEvent } from '@/vs/workbench/contrib/notebook/browser/notebookViewEvents.js';
+import { NotebookCellSelectionCollection } from '@/vs/workbench/contrib/notebook/browser/viewModel/cellSelectionCollection.js';
+import { CodeCellViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/codeCellViewModel.js';
+import { MarkupCellViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/markupCellViewModel.js';
+import { ViewContext } from '@/vs/workbench/contrib/notebook/browser/viewModel/viewContext.js';
 
 const invalidFunc = () => {
     throw new Error(`Invalid change accessor`);

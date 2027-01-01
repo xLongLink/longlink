@@ -6,9 +6,9 @@
 import { Emitter } from '@vswork/core/common/event.js';
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 
-import { Selection } from './core/selection.js';
-import { CursorChangeReason } from './cursorEvents.js';
-import { IContentSizeChangedEvent } from './editorCommon.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { CursorChangeReason } from '@/vs/editor/common/cursorEvents.js';
+import { IContentSizeChangedEvent } from '@/vs/editor/common/editorCommon.js';
 import {
     IModelContentChangedEvent,
     IModelDecorationsChangedEvent,
@@ -18,9 +18,9 @@ import {
     IModelTokensChangedEvent,
     ModelFontChangedEvent as OriginalModelFontChangedEvent,
     ModelLineHeightChangedEvent as OriginalModelLineHeightChangedEvent
-} from './textModelEvents.js';
-import { ViewEventHandler } from './viewEventHandler.js';
-import { ViewEvent } from './viewEvents.js';
+} from '@/vs/editor/common/textModelEvents.js';
+import { ViewEventHandler } from '@/vs/editor/common/viewEventHandler.js';
+import { ViewEvent } from '@/vs/editor/common/viewEvents.js';
 
 export class ViewModelEventDispatcher extends Disposable {
     private readonly _onEvent = this._register(new Emitter<OutgoingViewModelEvent>());

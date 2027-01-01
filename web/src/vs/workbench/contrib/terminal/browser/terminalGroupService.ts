@@ -15,14 +15,14 @@ import { IInstantiationService } from '@vswork/platform/instantiation/common/ins
 import { IQuickInputService } from '@vswork/platform/quickinput/common/quickInput.js';
 import { IShellLaunchConfig } from '@vswork/platform/terminal/common/terminal.js';
 
-import { IViewDescriptorService } from '../../../common/views.js';
-import { IViewsService } from '../../../services/views/common/viewsService.js';
-import { TERMINAL_VIEW_ID } from '../common/terminal.js';
-import { TerminalContextKeys } from '../common/terminalContextKey.js';
-import { ITerminalGroup, ITerminalGroupService, ITerminalInstance } from './terminal.js';
-import { TerminalGroup } from './terminalGroup.js';
-import { getInstanceFromResource } from './terminalUri.js';
-import { TerminalViewPane } from './terminalView.js';
+import { IViewDescriptorService } from '@/vs/workbench/common/views.js';
+import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
+import { TERMINAL_VIEW_ID } from '@/vs/workbench/contrib/terminal/common/terminal.js';
+import { TerminalContextKeys } from '@/vs/workbench/contrib/terminal/common/terminalContextKey.js';
+import { ITerminalGroup, ITerminalGroupService, ITerminalInstance } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
+import { TerminalGroup } from '@/vs/workbench/contrib/terminal/browser/terminalGroup.js';
+import { getInstanceFromResource } from '@/vs/workbench/contrib/terminal/browser/terminalUri.js';
+import { TerminalViewPane } from '@/vs/workbench/contrib/terminal/browser/terminalView.js';
 
 export class TerminalGroupService extends Disposable implements ITerminalGroupService {
     declare _serviceBrand: undefined;

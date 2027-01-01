@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import './media/preferencesEditor.css';
+import '@/vs/workbench/contrib/preferences/browser/media/preferencesEditor.css';
 import * as DOM from '@vswork/core/browser/dom.js';
 import { ActionBar, ActionsOrientation } from '@vswork/ui/base/actionbar/actionbar.js';
 import { Action } from '@vswork/core/common/actions.js';
@@ -20,19 +20,19 @@ import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.j
 import { getInputBoxStyle } from '@vswork/platform/theme/browser/defaultStyles.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { EditorPane } from '../../../browser/parts/editor/editorPane.js';
-import { IEditorOpenContext } from '../../../common/editor.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
-import { IEditorGroup } from '../../../services/editor/common/editorGroupsService.js';
-import { CONTEXT_PREFERENCES_SEARCH_FOCUS } from '../common/preferences.js';
-import { settingsTextInputBorder } from '../common/settingsEditorColorRegistry.js';
+import { EditorPane } from '@/vs/workbench/browser/parts/editor/editorPane.js';
+import { IEditorOpenContext } from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { IEditorGroup } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { CONTEXT_PREFERENCES_SEARCH_FOCUS } from '@/vs/workbench/contrib/preferences/common/preferences.js';
+import { settingsTextInputBorder } from '@/vs/workbench/contrib/preferences/common/settingsEditorColorRegistry.js';
 import {
     Extensions,
     IPreferencesEditorPane,
     IPreferencesEditorPaneDescriptor,
     IPreferencesEditorPaneRegistry
-} from './preferencesEditorRegistry.js';
-import { SearchWidget } from './preferencesWidgets.js';
+} from '@/vs/workbench/contrib/preferences/browser/preferencesEditorRegistry.js';
+import { SearchWidget } from '@/vs/workbench/contrib/preferences/browser/preferencesWidgets.js';
 
 class PreferenceTabAction extends Action {
     constructor(

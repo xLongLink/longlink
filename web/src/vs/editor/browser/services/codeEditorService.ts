@@ -9,9 +9,9 @@ import { URI } from '@vswork/core/common/uri.js';
 import { ITextResourceEditorInput } from '@vswork/platform/editor/common/editor.js';
 import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { IDecorationRenderOptions } from '../../common/editorCommon.js';
-import { IModelDecorationOptions, ITextModel } from '../../common/model.js';
-import { ICodeEditor, IDiffEditor } from '../editorBrowser.js';
+import { IDecorationRenderOptions } from '@/vs/editor/common/editorCommon.js';
+import { IModelDecorationOptions, ITextModel } from '@/vs/editor/common/model.js';
+import { ICodeEditor, IDiffEditor } from '@/vs/editor/browser/editorBrowser.js';
 
 export const ICodeEditorService = createDecorator<ICodeEditorService>('codeEditorService');
 

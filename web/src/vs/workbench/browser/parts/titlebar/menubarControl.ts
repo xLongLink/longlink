@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import './media/menubarControl.css';
+import '@/vs/workbench/browser/parts/titlebar/media/menubarControl.css';
 import { isFullscreen, onDidChangeFullscreen } from '@vswork/core/browser/browser.js';
 import { BrowserFeatures } from '@vswork/core/browser/canIUse.js';
 import { addDisposableListener, Dimension, EventType } from '@vswork/core/browser/dom.js';
@@ -73,11 +73,11 @@ import {
     IWorkspacesService
 } from '@vswork/platform/workspaces/common/workspaces.js';
 
-import { IWorkbenchEnvironmentService } from '../../../services/environment/common/environmentService.js';
-import { IHostService } from '../../../services/host/browser/host.js';
-import { ActivityBarPosition, isCompactMenuInTitlebar } from '../../../services/layout/browser/layoutService.js';
-import { IPreferencesService } from '../../../services/preferences/common/preferences.js';
-import { OpenRecentAction } from '../../actions/windowActions.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
+import { ActivityBarPosition, isCompactMenuInTitlebar } from '@/vs/workbench/services/layout/browser/layoutService.js';
+import { IPreferencesService } from '@/vs/workbench/services/preferences/common/preferences.js';
+import { OpenRecentAction } from '@/vs/workbench/browser/actions/windowActions.js';
 
 export type IOpenRecentAction = IAction & { uri: URI; remoteAuthority?: string };
 

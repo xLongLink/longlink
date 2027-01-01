@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { compareBy, numberComparator } from './arrays.js';
-import { groupBy } from './collections.js';
-import { BugIndicatingError, onUnexpectedError, toError } from './errors.js';
-import { createSingleCallFunction } from './functional.js';
-import { Iterable } from './iterator.js';
-import { ResourceMap, SetMap } from './map.js';
-import { URI } from './uri.js';
+import { compareBy, numberComparator } from '@/vs/base/common/arrays.js';
+import { groupBy } from '@/vs/base/common/collections.js';
+import { BugIndicatingError, onUnexpectedError, toError } from '@/vs/base/common/errors.js';
+import { createSingleCallFunction } from '@/vs/base/common/functional.js';
+import { Iterable } from '@/vs/base/common/iterator.js';
+import { ResourceMap, SetMap } from '@/vs/base/common/map.js';
+import { URI } from '@/vs/base/common/uri.js';
 
 // #region Disposable Tracking
 

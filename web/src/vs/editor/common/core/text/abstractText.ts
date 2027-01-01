@@ -6,12 +6,12 @@
 import { assert } from '@vswork/core/common/assert.js';
 import { splitLines } from '@vswork/core/common/strings.js';
 
-import { Position } from '../position.js';
-import { Range } from '../range.js';
-import { LineRange } from '../ranges/lineRange.js';
-import { OffsetRange } from '../ranges/offsetRange.js';
-import { PositionOffsetTransformer } from './positionToOffsetImpl.js';
-import { TextLength } from './textLength.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { LineRange } from '@/vs/editor/common/core/ranges/lineRange.js';
+import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
+import { PositionOffsetTransformer } from '@/vs/editor/common/core/text/positionToOffsetImpl.js';
+import { TextLength } from '@/vs/editor/common/core/text/textLength.js';
 
 export abstract class AbstractText {
     abstract getValueOfRange(range: Range): string;

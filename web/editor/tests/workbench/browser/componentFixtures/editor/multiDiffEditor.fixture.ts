@@ -29,12 +29,12 @@ import {
     createTextModel,
     defineComponentFixture,
     defineThemedFixtureGroup
-} from '../fixtureUtils.js';
+} from '@web/editor/tests/workbench/browser/componentFixtures/fixtureUtils.js';
 import {
     createMultiDiffEditorFixtureDocuments,
     createMultiDiffEditorFixtureServices,
     createMultiDiffEditorFixtureWidget
-} from './multiDiffEditorFixtureUtils.js';
+} from '@web/editor/tests/workbench/browser/componentFixtures/editor/multiDiffEditorFixtureUtils.js';
 
 class DelayedDiffProviderFactoryService implements IDiffProviderFactoryService {
     declare readonly _serviceBrand: undefined;

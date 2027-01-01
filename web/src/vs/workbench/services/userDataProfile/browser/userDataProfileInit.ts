@@ -13,18 +13,18 @@ import { asJson, IRequestService } from '@vswork/platform/request/common/request
 import { IStorageService, StorageScope } from '@vswork/platform/storage/common/storage.js';
 import { ProfileResourceType } from '@vswork/platform/userDataProfile/common/userDataProfile.js';
 
-import { IBrowserWorkbenchEnvironmentService } from '../../environment/browser/environmentService.js';
-import { IUserDataInitializer } from '../../userData/browser/userDataInit.js';
+import { IBrowserWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/browser/environmentService.js';
+import { IUserDataInitializer } from '@/vs/workbench/services/userData/browser/userDataInit.js';
 import {
     IProfileResourceInitializer,
     IUserDataProfileService,
     IUserDataProfileTemplate
-} from '../common/userDataProfile.js';
-import { GlobalStateResourceInitializer } from './globalStateResource.js';
-import { KeybindingsResourceInitializer } from './keybindingsResource.js';
-import { McpResourceInitializer } from './mcpProfileResource.js';
-import { SettingsResourceInitializer } from './settingsResource.js';
-import { TasksResourceInitializer } from './tasksResource.js';
+} from '@/vs/workbench/services/userDataProfile/common/userDataProfile.js';
+import { GlobalStateResourceInitializer } from '@/vs/workbench/services/userDataProfile/browser/globalStateResource.js';
+import { KeybindingsResourceInitializer } from '@/vs/workbench/services/userDataProfile/browser/keybindingsResource.js';
+import { McpResourceInitializer } from '@/vs/workbench/services/userDataProfile/browser/mcpProfileResource.js';
+import { SettingsResourceInitializer } from '@/vs/workbench/services/userDataProfile/browser/settingsResource.js';
+import { TasksResourceInitializer } from '@/vs/workbench/services/userDataProfile/browser/tasksResource.js';
 
 export class UserDataProfileInitializer implements IUserDataInitializer {
     _serviceBrand: undefined;

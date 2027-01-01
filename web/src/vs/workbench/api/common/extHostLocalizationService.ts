@@ -15,9 +15,9 @@ import {
     IStringDetails,
     MainContext,
     MainThreadLocalizationShape
-} from './extHost.protocol.js';
-import { IExtHostInitDataService } from './extHostInitDataService.js';
-import { IExtHostRpcService } from './extHostRpcService.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
+import { IExtHostInitDataService } from '@/vs/workbench/api/common/extHostInitDataService.js';
+import { IExtHostRpcService } from '@/vs/workbench/api/common/extHostRpcService.js';
 
 export class ExtHostLocalizationService implements ExtHostLocalizationShape {
     readonly _serviceBrand: undefined;

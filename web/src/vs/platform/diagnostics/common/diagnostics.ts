@@ -7,8 +7,8 @@ import { IStringDictionary } from '@vswork/core/common/collections.js';
 import { ProcessItem } from '@vswork/core/common/processes.js';
 import { UriComponents } from '@vswork/core/common/uri.js';
 
-import { createDecorator } from '../../instantiation/common/instantiation.js';
-import { IWorkspace } from '../../workspace/common/workspace.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IWorkspace } from '@/vs/platform/workspace/common/workspace.js';
 
 export const ID = 'diagnosticsService';
 export const IDiagnosticsService = createDecorator<IDiagnosticsService>(ID);

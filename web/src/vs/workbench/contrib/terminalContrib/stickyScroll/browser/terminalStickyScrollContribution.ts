@@ -12,12 +12,12 @@ import { IKeybindingService } from '@vswork/platform/keybinding/common/keybindin
 import { TerminalCapability } from '@vswork/platform/terminal/common/capabilities/capabilities.js';
 import type { Terminal as RawXtermTerminal } from '@xterm/xterm';
 
-import { ITerminalContribution, ITerminalInstance, IXtermTerminal } from '../../../terminal/browser/terminal.js';
-import type { ITerminalContributionContext } from '../../../terminal/browser/terminalExtensions.js';
-import { TerminalInstance, TerminalInstanceColorProvider } from '../../../terminal/browser/terminalInstance.js';
-import { TerminalStickyScrollSettingId } from '../common/terminalStickyScrollConfiguration.js';
-import './media/stickyScroll.css';
-import { TerminalStickyScrollOverlay } from './terminalStickyScrollOverlay.js';
+import { ITerminalContribution, ITerminalInstance, IXtermTerminal } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
+import type { ITerminalContributionContext } from '@/vs/workbench/contrib/terminal/browser/terminalExtensions.js';
+import { TerminalInstance, TerminalInstanceColorProvider } from '@/vs/workbench/contrib/terminal/browser/terminalInstance.js';
+import { TerminalStickyScrollSettingId } from '@/vs/workbench/contrib/terminalContrib/stickyScroll/common/terminalStickyScrollConfiguration.js';
+import '@/vs/workbench/contrib/terminalContrib/stickyScroll/browser/media/stickyScroll.css';
+import { TerminalStickyScrollOverlay } from '@/vs/workbench/contrib/terminalContrib/stickyScroll/browser/terminalStickyScrollOverlay.js';
 
 export class TerminalStickyScrollContribution extends Disposable implements ITerminalContribution {
     static readonly ID = 'terminal.stickyScroll';

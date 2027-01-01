@@ -14,9 +14,9 @@ import {
     LogLevel
 } from '@vswork/platform/log/common/log.js';
 
-import { ExtHostLogLevelServiceShape, MainContext, MainThreadLoggerShape } from './extHost.protocol.js';
-import { IExtHostInitDataService } from './extHostInitDataService.js';
-import { IExtHostRpcService } from './extHostRpcService.js';
+import { ExtHostLogLevelServiceShape, MainContext, MainThreadLoggerShape } from '@/vs/workbench/api/common/extHost.protocol.js';
+import { IExtHostInitDataService } from '@/vs/workbench/api/common/extHostInitDataService.js';
+import { IExtHostRpcService } from '@/vs/workbench/api/common/extHostRpcService.js';
 
 export class ExtHostLoggerService extends AbstractLoggerService implements ExtHostLogLevelServiceShape {
     declare readonly _serviceBrand: undefined;

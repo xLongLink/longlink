@@ -18,9 +18,9 @@ import {
 } from '@vswork/platform/theme/common/colorRegistry.js';
 import { IColorTheme, IThemeService, Themable } from '@vswork/platform/theme/common/themeService.js';
 
-import { IDiffElementViewModelBase } from './diffElementViewModel.js';
-import { NotebookDiffEditorEventDispatcher } from './eventDispatcher.js';
-import { INotebookTextDiffEditor } from './notebookDiffEditorBrowser.js';
+import { IDiffElementViewModelBase } from '@/vs/workbench/contrib/notebook/browser/diff/diffElementViewModel.js';
+import { NotebookDiffEditorEventDispatcher } from '@/vs/workbench/contrib/notebook/browser/diff/eventDispatcher.js';
+import { INotebookTextDiffEditor } from '@/vs/workbench/contrib/notebook/browser/diff/notebookDiffEditorBrowser.js';
 
 const MINIMUM_SLIDER_SIZE = 20;
 

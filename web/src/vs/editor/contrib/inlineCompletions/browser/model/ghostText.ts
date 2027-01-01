@@ -7,12 +7,12 @@ import { equals } from '@vswork/core/common/arrays.js';
 import { assertFn, checkAdjacentItems } from '@vswork/core/common/assert.js';
 import { splitLines } from '@vswork/core/common/strings.js';
 
-import { TextEdit, TextReplacement } from '../../../../common/core/edits/textEdit.js';
-import { Position } from '../../../../common/core/position.js';
-import { Range } from '../../../../common/core/range.js';
-import { ColumnRange } from '../../../../common/core/ranges/columnRange.js';
-import { LineDecoration } from '../../../../common/viewLayout/lineDecorations.js';
-import { InlineDecoration } from '../../../../common/viewModel/inlineDecorations.js';
+import { TextEdit, TextReplacement } from '@/vs/editor/common/core/edits/textEdit.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { ColumnRange } from '@/vs/editor/common/core/ranges/columnRange.js';
+import { LineDecoration } from '@/vs/editor/common/viewLayout/lineDecorations.js';
+import { InlineDecoration } from '@/vs/editor/common/viewModel/inlineDecorations.js';
 
 export class GhostText {
     constructor(

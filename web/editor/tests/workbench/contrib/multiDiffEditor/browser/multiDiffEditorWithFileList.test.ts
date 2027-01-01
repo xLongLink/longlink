@@ -69,20 +69,20 @@ import {
 } from '@vswork/platform/userInteraction/browser/userInteractionService.js';
 import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
 
-import { IVisibleEditorPane } from '../../../../../../src/vs/workbench/common/editor.js';
-import { AccessibilityVerbositySettingId } from '../../../../../../src/vs/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
-import { AccessibilityCommandId } from '../../../../../../src/vs/workbench/contrib/accessibility/common/accessibilityCommands.js';
-import { FocusFileListAction } from '../../../../../../src/vs/workbench/contrib/multiDiffEditor/browser/actions.js';
-import { MultiDiffEditor } from '../../../../../../src/vs/workbench/contrib/multiDiffEditor/browser/multiDiffEditor.js';
+import { IVisibleEditorPane } from '@/vs/workbench/common/editor.js';
+import { AccessibilityVerbositySettingId } from '@/vs/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
+import { AccessibilityCommandId } from '@/vs/workbench/contrib/accessibility/common/accessibilityCommands.js';
+import { FocusFileListAction } from '@/vs/workbench/contrib/multiDiffEditor/browser/actions.js';
+import { MultiDiffEditor } from '@/vs/workbench/contrib/multiDiffEditor/browser/multiDiffEditor.js';
 import {
     MultiDiffEditorInput,
     MultiDiffEditorSerializer
-} from '../../../../../../src/vs/workbench/contrib/multiDiffEditor/browser/multiDiffEditorInput.js';
-import { MultiDiffEditorWithFileListWidget } from '../../../../../../src/vs/workbench/contrib/multiDiffEditor/browser/multiDiffEditorWithFileListWidget.js';
+} from '@/vs/workbench/contrib/multiDiffEditor/browser/multiDiffEditorInput.js';
+import { MultiDiffEditorWithFileListWidget } from '@/vs/workbench/contrib/multiDiffEditor/browser/multiDiffEditorWithFileListWidget.js';
 import {
     IMultiDiffSourceResolverService,
     MultiDiffEditorItem
-} from '../../../../../../src/vs/workbench/contrib/multiDiffEditor/browser/multiDiffSourceResolverService.js';
+} from '@/vs/workbench/contrib/multiDiffEditor/browser/multiDiffSourceResolverService.js';
 import {
     isMultiDiffEditorFileListHost,
     MultiDiffEditorFileListAvailableContext,
@@ -92,12 +92,12 @@ import {
     observableMultiDiffEditorFileListHidden,
     setMultiDiffEditorFileListViewMode,
     toggleMultiDiffEditorFileList
-} from '../../../../../../src/vs/workbench/contrib/multiDiffEditor/common/multiDiffEditor.js';
-import { ISCMViewService } from '../../../../../../src/vs/workbench/contrib/scm/common/scm.js';
-import { IEditorService } from '../../../../../../src/vs/workbench/services/editor/common/editorService.js';
-import { TextFileOperationError, TextFileOperationResult } from '../../../../../../src/vs/workbench/services/textfile/common/textfiles.js';
-import { TestEditorGroupView, workbenchInstantiationService } from '../../../browser/workbenchTestServices.js';
-import { TestContextService } from '../../../common/workbenchTestServices.js';
+} from '@/vs/workbench/contrib/multiDiffEditor/common/multiDiffEditor.js';
+import { ISCMViewService } from '@/vs/workbench/contrib/scm/common/scm.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { TextFileOperationError, TextFileOperationResult } from '@/vs/workbench/services/textfile/common/textfiles.js';
+import { TestEditorGroupView, workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
+import { TestContextService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
 
 class TestMultiDiffEditor extends MultiDiffEditor {
     override createEditor(parent: HTMLElement): void {

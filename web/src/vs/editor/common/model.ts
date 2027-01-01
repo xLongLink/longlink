@@ -11,20 +11,20 @@ import { ThemeColor } from '@vswork/core/common/themables.js';
 import { URI } from '@vswork/core/common/uri.js';
 import { UndoRedoGroup } from '@vswork/platform/undoRedo/common/undoRedo.js';
 
-import { ISingleEditOperation } from './core/editOperation.js';
-import { TextEdit } from './core/edits/textEdit.js';
-import { IPosition, Position } from './core/position.js';
-import { IRange, Range } from './core/range.js';
-import { Selection } from './core/selection.js';
-import { TextChange } from './core/textChange.js';
-import { WordCharacterClassifier } from './core/wordCharacterClassifier.js';
-import { IWordAtPosition } from './core/wordHelper.js';
-import { IEditorModel } from './editorCommon.js';
-import { FormattingOptions } from './languages.js';
-import { ILanguageSelection } from './languages/language.js';
-import { IModelContentChange } from './model/mirrorTextModel.js';
-import { IBracketPairsTextModelPart } from './textModelBracketPairs.js';
-import { TextModelEditSource } from './textModelEditSource.js';
+import { ISingleEditOperation } from '@/vs/editor/common/core/editOperation.js';
+import { TextEdit } from '@/vs/editor/common/core/edits/textEdit.js';
+import { IPosition, Position } from '@/vs/editor/common/core/position.js';
+import { IRange, Range } from '@/vs/editor/common/core/range.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { TextChange } from '@/vs/editor/common/core/textChange.js';
+import { WordCharacterClassifier } from '@/vs/editor/common/core/wordCharacterClassifier.js';
+import { IWordAtPosition } from '@/vs/editor/common/core/wordHelper.js';
+import { IEditorModel } from '@/vs/editor/common/editorCommon.js';
+import { FormattingOptions } from '@/vs/editor/common/languages.js';
+import { ILanguageSelection } from '@/vs/editor/common/languages/language.js';
+import { IModelContentChange } from '@/vs/editor/common/model/mirrorTextModel.js';
+import { IBracketPairsTextModelPart } from '@/vs/editor/common/textModelBracketPairs.js';
+import { TextModelEditSource } from '@/vs/editor/common/textModelEditSource.js';
 import {
     IModelContentChangedEvent,
     IModelDecorationsChangedEvent,
@@ -35,11 +35,11 @@ import {
     LineInjectedText,
     ModelFontChangedEvent,
     ModelLineHeightChangedEvent
-} from './textModelEvents.js';
-import { IGuidesTextModelPart } from './textModelGuides.js';
-import { ITokenizationTextModelPart } from './tokenizationTextModelPart.js';
-import { TokenArray } from './tokens/lineTokens.js';
-import { IViewModel } from './viewModel.js';
+} from '@/vs/editor/common/textModelEvents.js';
+import { IGuidesTextModelPart } from '@/vs/editor/common/textModelGuides.js';
+import { ITokenizationTextModelPart } from '@/vs/editor/common/tokenizationTextModelPart.js';
+import { TokenArray } from '@/vs/editor/common/tokens/lineTokens.js';
+import { IViewModel } from '@/vs/editor/common/viewModel.js';
 
 /**
  * Vertical Lane in the overview ruler of the editor.

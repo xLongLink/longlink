@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationToken, CancellationTokenSource } from '../cancellation.js';
-import { Disposable, DisposableMap } from '../lifecycle.js';
-import { assertDefined } from '../types.js';
+import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { Disposable, DisposableMap } from '@/vs/base/common/lifecycle.js';
+import { assertDefined } from '@/vs/base/common/types.js';
 
 /**
  * Helper type that represents a function that has an optional {@linkcode CancellationToken}

@@ -5,7 +5,7 @@
 
 import { CancellationToken } from '@vswork/core/common/cancellation.js';
 
-import { ApiRequestOptions } from '../client/request.js';
+import { ApiRequestOptions } from '@/vs/platform/github/common/client/request.js';
 
 /** A gist file and its inline content. */
 export interface GistFile {

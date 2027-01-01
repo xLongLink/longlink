@@ -12,9 +12,9 @@ import { FileAccess } from '@vswork/core/common/network.js';
 import { URI } from '@vswork/core/common/uri.js';
 import { generateUuid } from '@vswork/core/common/uuid.js';
 
-import { IBrowserResourceService } from '../common/browserResourceService.js';
-import { IFileService } from '../common/files.js';
-export { IBrowserResourceService } from '../common/browserResourceService.js';
+import { IBrowserResourceService } from '@/vs/platform/files/common/browserResourceService.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+export { IBrowserResourceService } from '@/vs/platform/files/common/browserResourceService.js';
 
 interface IObjectUrlEntry {
     readonly value: Promise<URI>;

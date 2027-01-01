@@ -6,7 +6,7 @@
 import { Emitter, Event } from '@vswork/core/common/event.js';
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 
-import { INotebookFindScope, NotebookFindScopeType } from '../../../common/notebookCommon.js';
+import { INotebookFindScope, NotebookFindScopeType } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
 
 export interface INotebookFindChangeEvent {
     markupInput?: boolean;

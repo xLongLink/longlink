@@ -12,12 +12,12 @@ import { DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js'
 import * as nls from '@vswork/core/nls.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { ICodeEditor } from '../../../../browser/editorBrowser.js';
-import { EditorOption } from '../../../../common/config/editorOptions.js';
-import { Range } from '../../../../common/core/range.js';
-import { DocumentColorProvider } from '../../../../common/languages.js';
-import { IModelDecoration } from '../../../../common/model.js';
-import { HoverStartSource } from '../../../hover/browser/hoverOperation.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { DocumentColorProvider } from '@/vs/editor/common/languages.js';
+import { IModelDecoration } from '@/vs/editor/common/model.js';
+import { HoverStartSource } from '@/vs/editor/contrib/hover/browser/hoverOperation.js';
 import {
     HoverAnchor,
     HoverAnchorType,
@@ -27,17 +27,17 @@ import {
     IRenderedHoverPart,
     IRenderedHoverParts,
     RenderedHoverParts
-} from '../../../hover/browser/hoverTypes.js';
-import { ColorDetector } from '../colorDetector.js';
-import { ColorPickerModel } from '../colorPickerModel.js';
+} from '@/vs/editor/contrib/hover/browser/hoverTypes.js';
+import { ColorDetector } from '@/vs/editor/contrib/colorPicker/browser/colorDetector.js';
+import { ColorPickerModel } from '@/vs/editor/contrib/colorPicker/browser/colorPickerModel.js';
 import {
     BaseColor,
     ColorPickerWidgetType,
     createColorHover,
     updateColorPresentations,
     updateEditorModel
-} from '../colorPickerParticipantUtils.js';
-import { ColorPickerWidget } from '../colorPickerWidget.js';
+} from '@/vs/editor/contrib/colorPicker/browser/colorPickerParticipantUtils.js';
+import { ColorPickerWidget } from '@/vs/editor/contrib/colorPicker/browser/colorPickerWidget.js';
 
 export class ColorHover implements IHoverPart, BaseColor {
     /**

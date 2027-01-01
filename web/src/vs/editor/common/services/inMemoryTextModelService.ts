@@ -10,10 +10,10 @@ import { Schemas } from '@vswork/core/common/network.js';
 import { URI } from '@vswork/core/common/uri.js';
 import { generateUuid } from '@vswork/core/common/uuid.js';
 
-import { ILanguageSelection } from '../languages/language.js';
-import { ITextBufferFactory, ITextModel, ITextSnapshot } from '../model.js';
-import { IModelService } from './model.js';
-import { IResolvedTextEditorModel, ITextModelService } from './resolverService.js';
+import { ILanguageSelection } from '@/vs/editor/common/languages/language.js';
+import { ITextBufferFactory, ITextModel, ITextSnapshot } from '@/vs/editor/common/model.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { IResolvedTextEditorModel, ITextModelService } from '@/vs/editor/common/services/resolverService.js';
 
 export class InMemoryTextModelService implements ITextModelService {
     declare readonly _serviceBrand: undefined;

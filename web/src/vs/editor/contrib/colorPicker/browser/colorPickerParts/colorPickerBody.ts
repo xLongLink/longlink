@@ -2,16 +2,16 @@
  *  Copyright (c) Microsoft Corporation. All rights reserved.
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
-import '../colorPicker.css';
+import '@/vs/editor/contrib/colorPicker/browser/colorPicker.css';
 import * as dom from '@vswork/core/browser/dom.js';
 import { Color, HSVA } from '@vswork/core/common/color.js';
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 
-import { ColorPickerModel } from '../colorPickerModel.js';
-import { ColorPickerWidgetType } from '../colorPickerParticipantUtils.js';
-import { InsertButton } from './colorPickerInsertButton.js';
-import { SaturationBox } from './colorPickerSaturationBox.js';
-import { HueStrip, OpacityStrip, Strip } from './colorPickerStrip.js';
+import { ColorPickerModel } from '@/vs/editor/contrib/colorPicker/browser/colorPickerModel.js';
+import { ColorPickerWidgetType } from '@/vs/editor/contrib/colorPicker/browser/colorPickerParticipantUtils.js';
+import { InsertButton } from '@/vs/editor/contrib/colorPicker/browser/colorPickerParts/colorPickerInsertButton.js';
+import { SaturationBox } from '@/vs/editor/contrib/colorPicker/browser/colorPickerParts/colorPickerSaturationBox.js';
+import { HueStrip, OpacityStrip, Strip } from '@/vs/editor/contrib/colorPicker/browser/colorPickerParts/colorPickerStrip.js';
 
 const $ = dom.$;
 

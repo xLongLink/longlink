@@ -21,7 +21,7 @@ import {
 } from '@vswork/platform/list/browser/listService.js';
 import { ILogService } from '@vswork/platform/log/common/log.js';
 
-import { registerWorkbenchContribution2, WorkbenchPhase } from '../../common/contributions.js';
+import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
 
 /** INavigableContainer represents a logical container composed of widgets that can
 	be navigated back and forth with key shortcuts */

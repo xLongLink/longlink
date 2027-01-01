@@ -45,20 +45,20 @@ import { IUserDataSyncAccountService } from '@vswork/platform/userDataSync/commo
 import { IUserDataSyncMachinesService } from '@vswork/platform/userDataSync/common/userDataSyncMachines.js';
 import { UserDataSyncStoreClient } from '@vswork/platform/userDataSync/common/userDataSyncStoreService.js';
 
-import { isDiffEditorInput } from '../../../common/editor.js';
-import { IViewDescriptorService } from '../../../common/views.js';
-import { getCurrentAuthenticationSessionInfo } from '../../authentication/browser/authenticationService.js';
+import { isDiffEditorInput } from '@/vs/workbench/common/editor.js';
+import { IViewDescriptorService } from '@/vs/workbench/common/views.js';
+import { getCurrentAuthenticationSessionInfo } from '@/vs/workbench/services/authentication/browser/authenticationService.js';
 import {
     AuthenticationSession,
     AuthenticationSessionsChangeEvent,
     IAuthenticationService
-} from '../../authentication/common/authentication.js';
-import { IEditorService } from '../../editor/common/editorService.js';
-import { IBrowserWorkbenchEnvironmentService } from '../../environment/browser/environmentService.js';
-import { IExtensionService } from '../../extensions/common/extensions.js';
-import { ILifecycleService } from '../../lifecycle/common/lifecycle.js';
-import { IUserDataInitializationService } from '../../userData/browser/userDataInit.js';
-import { IViewsService } from '../../views/common/viewsService.js';
+} from '@/vs/workbench/services/authentication/common/authentication.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IBrowserWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/browser/environmentService.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { ILifecycleService } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
+import { IUserDataInitializationService } from '@/vs/workbench/services/userData/browser/userDataInit.js';
+import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
 import {
     AccountStatus,
     CONTEXT_ACCOUNT_STATE,
@@ -75,7 +75,7 @@ import {
     SYNC_CONFLICTS_VIEW_ID,
     SYNC_TITLE,
     SYNC_VIEW_CONTAINER_ID
-} from '../common/userDataSync.js';
+} from '@/vs/workbench/services/userDataSync/common/userDataSync.js';
 
 type AccountQuickPickItem = {
     label: string;

@@ -6,7 +6,7 @@
 import * as dom from '@vswork/core/browser/dom.js';
 import { Radio } from '@vswork/ui/base/radio/radio.js';
 
-import { ComponentFixtureContext, defineComponentFixture, defineThemedFixtureGroup } from './fixtureUtils.js';
+import { ComponentFixtureContext, defineComponentFixture, defineThemedFixtureGroup } from '@web/editor/tests/workbench/browser/componentFixtures/fixtureUtils.js';
 
 export default defineThemedFixtureGroup(
     { path: 'platform/' },

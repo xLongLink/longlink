@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import './iconlabel.css';
+import '@/ui/base/iconLabel/iconlabel.css';
 import { IMatch } from '@vswork/core/common/filters.js';
 import {
     Disposable,
@@ -18,12 +18,12 @@ import { ThemeIcon } from '@vswork/core/common/themables.js';
 import { URI } from '@vswork/core/common/uri.js';
 import * as css from '@vswork/core/browser/cssValue.js';
 import * as dom from '@vswork/core/browser/dom.js';
-import { HighlightedLabel } from '../highlightedlabel/highlightedLabel.js';
-import type { IManagedHoverTooltipMarkdownString } from '../hover/hover.js';
-import { IHoverDelegate } from '../hover/hoverDelegate.js';
-import { getBaseLayerHoverDelegate } from '../hover/hoverDelegate2.js';
-import { getDefaultHoverDelegate } from '../hover/hoverDelegateFactory.js';
-import { createPixelSpinner, pixelSpinnerIcon } from '../pixelSpinner/pixelSpinner.js';
+import { HighlightedLabel } from '@/ui/base/highlightedlabel/highlightedLabel.js';
+import type { IManagedHoverTooltipMarkdownString } from '@/ui/base/hover/hover.js';
+import { IHoverDelegate } from '@/ui/base/hover/hoverDelegate.js';
+import { getBaseLayerHoverDelegate } from '@/ui/base/hover/hoverDelegate2.js';
+import { getDefaultHoverDelegate } from '@/ui/base/hover/hoverDelegateFactory.js';
+import { createPixelSpinner, pixelSpinnerIcon } from '@/ui/base/pixelSpinner/pixelSpinner.js';
 
 export interface IIconLabelCreationOptions {
     readonly supportHighlights?: boolean;

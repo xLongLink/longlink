@@ -29,10 +29,10 @@
 
 import assert from 'assert';
 
-import * as path from '../../../../src/vs/base/common/path.js';
-import { isWeb, isWindows } from '../../../../src/vs/base/common/platform.js';
-import * as process from '../../../../src/vs/base/common/process.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from './utils.js';
+import * as path from '@/vs/base/common/path.js';
+import { isWeb, isWindows } from '@/vs/base/common/platform.js';
+import * as process from '@/vs/base/common/process.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 suite('Paths (Node Implementation)', () => {
     const __filename = 'path.test.js';

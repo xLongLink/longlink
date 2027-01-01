@@ -1,4 +1,4 @@
-import type { Workspace } from './protocol';
+import type { Workspace } from '@/protocol';
 
 export type Project = { origin: string; secret: string; workspace: Workspace };
 

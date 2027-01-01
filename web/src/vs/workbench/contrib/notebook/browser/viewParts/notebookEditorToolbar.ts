@@ -37,13 +37,13 @@ import { WorkbenchHoverDelegate } from '@vswork/platform/hover/browser/hover.js'
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
 
-import { IEditorService } from '../../../../services/editor/common/editorService.js';
-import { NOTEBOOK_EDITOR_ID, NotebookSetting } from '../../common/notebookCommon.js';
-import { SELECT_KERNEL_ID } from '../controller/coreActions.js';
-import { INotebookEditorDelegate } from '../notebookBrowser.js';
-import { NotebookOptions } from '../notebookOptions.js';
-import { ActionViewWithLabel, UnifiedSubmenuActionView } from '../view/cellParts/cellActionView.js';
-import { NotebooKernelActionViewItem } from './notebookKernelView.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { NOTEBOOK_EDITOR_ID, NotebookSetting } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { SELECT_KERNEL_ID } from '@/vs/workbench/contrib/notebook/browser/controller/coreActions.js';
+import { INotebookEditorDelegate } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { NotebookOptions } from '@/vs/workbench/contrib/notebook/browser/notebookOptions.js';
+import { ActionViewWithLabel, UnifiedSubmenuActionView } from '@/vs/workbench/contrib/notebook/browser/view/cellParts/cellActionView.js';
+import { NotebooKernelActionViewItem } from '@/vs/workbench/contrib/notebook/browser/viewParts/notebookKernelView.js';
 
 interface IActionModel {
     action: IAction;

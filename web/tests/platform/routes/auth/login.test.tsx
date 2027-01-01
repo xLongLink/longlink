@@ -1,6 +1,10 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost","settings":{"navigation":{"disableChildPageNavigation":true}}}
 import userEvent from '@testing-library/user-event';
+import { mockFetch } from '@web/tests/http';
+import { user } from '@web/tests/platform/render';
+import { LocationProbe } from '@web/tests/platform/routes/auth/location';
+import { referencedElement, waitForRender, withMounted } from '@web/tests/render';
 import { act } from 'react';
 import { Route, Routes } from 'react-router';
 import { expect, it } from 'vitest';
@@ -12,11 +16,6 @@ import AuthenticatedLayout from '@/platform/layouts/authenticated';
 import { AccountLayout } from '@/platform/root';
 import Page from '@/platform/routes/auth/login';
 import McpAuthorization from '@/platform/routes/auth/mcp';
-
-import { mockFetch } from '../../../http';
-import { referencedElement, waitForRender, withMounted } from '../../../render';
-import { user } from '../../render';
-import { LocationProbe } from './location';
 
 function consent(request: Request, consentRequests: string[]) {
     consentRequests.push(request.url);

@@ -5,9 +5,9 @@
 
 import { toUint8 } from '@vswork/core/common/uint.js';
 
-import { MinimapCharRenderer } from './minimapCharRenderer.js';
-import { allCharCodes, Constants } from './minimapCharSheet.js';
-import { prebakedMiniMaps } from './minimapPreBaked.js';
+import { MinimapCharRenderer } from '@/vs/editor/browser/viewParts/minimap/minimapCharRenderer.js';
+import { allCharCodes, Constants } from '@/vs/editor/browser/viewParts/minimap/minimapCharSheet.js';
+import { prebakedMiniMaps } from '@/vs/editor/browser/viewParts/minimap/minimapPreBaked.js';
 
 /**
  * Creates character renderers. It takes a 'scale' that determines how large

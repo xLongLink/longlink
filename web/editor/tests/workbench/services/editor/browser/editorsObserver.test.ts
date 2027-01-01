@@ -15,11 +15,11 @@ import { IInstantiationService } from '@vswork/platform/instantiation/common/ins
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 import { WillSaveStateReason } from '@vswork/platform/storage/common/storage.js';
 
-import { EditorPart } from '../../../../../../src/vs/workbench/browser/parts/editor/editorPart.js';
-import { EditorsObserver } from '../../../../../../src/vs/workbench/browser/parts/editor/editorsObserver.js';
-import { EditorExtensions, EditorInputCapabilities, IEditorFactoryRegistry } from '../../../../../../src/vs/workbench/common/editor.js';
-import { SideBySideEditorInput } from '../../../../../../src/vs/workbench/common/editor/sideBySideEditorInput.js';
-import { GroupDirection, IEditorGroupsService } from '../../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
+import { EditorPart } from '@/vs/workbench/browser/parts/editor/editorPart.js';
+import { EditorsObserver } from '@/vs/workbench/browser/parts/editor/editorsObserver.js';
+import { EditorExtensions, EditorInputCapabilities, IEditorFactoryRegistry } from '@/vs/workbench/common/editor.js';
+import { SideBySideEditorInput } from '@/vs/workbench/common/editor/sideBySideEditorInput.js';
+import { GroupDirection, IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
 import {
     createEditorPart,
     registerTestEditor,
@@ -27,8 +27,8 @@ import {
     TestEditorPart,
     TestFileEditorInput,
     workbenchInstantiationService
-} from '../../../browser/workbenchTestServices.js';
-import { TestStorageService } from '../../../common/workbenchTestServices.js';
+} from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
+import { TestStorageService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
 
 suite('EditorsObserver', function () {
     const TEST_EDITOR_ID = 'MyTestEditorForEditorsObserver';

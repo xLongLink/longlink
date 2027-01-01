@@ -96,49 +96,49 @@ import {
 } from '@vswork/platform/workspaces/common/workspaceIdentifier.js';
 import { IStoredWorkspace } from '@vswork/platform/workspaces/common/workspaces.js';
 
-import { DefaultAccountService } from '../services/accounts/browser/defaultAccount.js';
-import { WorkspaceService } from '../services/configuration/browser/configurationService.js';
-import { IWorkbenchConfigurationService } from '../services/configuration/common/configuration.js';
-import { ConfigurationCache } from '../services/configuration/common/configurationCache.js';
-import { EncryptionService } from '../services/encryption/browser/encryptionService.js';
+import { DefaultAccountService } from '@/vs/workbench/services/accounts/browser/defaultAccount.js';
+import { WorkspaceService } from '@/vs/workbench/services/configuration/browser/configurationService.js';
+import { IWorkbenchConfigurationService } from '@/vs/workbench/services/configuration/common/configuration.js';
+import { ConfigurationCache } from '@/vs/workbench/services/configuration/common/configurationCache.js';
+import { EncryptionService } from '@/vs/workbench/services/encryption/browser/encryptionService.js';
 import {
     BrowserWorkbenchEnvironmentService,
     IBrowserWorkbenchEnvironmentService
-} from '../services/environment/browser/environmentService.js';
-import { IWorkbenchEnvironmentService } from '../services/environment/common/environmentService.js';
-import { IHostService } from '../services/host/browser/host.js';
-import { ILifecycleService, WillShutdownEvent } from '../services/lifecycle/common/lifecycle.js';
-import { windowLogGroup, windowLogId } from '../services/log/common/logConstants.js';
-import { DelayedLogChannel } from '../services/output/common/delayedLogChannel.js';
-import { AccountPolicyService, IAccountPolicyGateService } from '../services/policies/common/accountPolicyService.js';
-import { BrowserRemoteResourceLoader } from '../services/remote/browser/browserRemoteResourceHandler.js';
-import { RemoteAgentService } from '../services/remote/browser/remoteAgentService.js';
-import { IRemoteAgentService } from '../services/remote/common/remoteAgentService.js';
-import { IRemoteExplorerService } from '../services/remote/common/remoteExplorerService.js';
-import { RemoteFileSystemProviderClient } from '../services/remote/common/remoteFileSystemProviderClient.js';
-import { TunnelSource } from '../services/remote/common/tunnelModel.js';
-import { BrowserRequestService } from '../services/request/browser/requestService.js';
-import { BrowserSecretStorageService } from '../services/secrets/browser/secretStorageService.js';
-import { BrowserStorageService } from '../services/storage/browser/storageService.js';
-import { IEmbedderTerminalService } from '../services/terminal/common/embedderTerminalService.js';
-import { ITimerService } from '../services/timer/browser/timerService.js';
+} from '@/vs/workbench/services/environment/browser/environmentService.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
+import { ILifecycleService, WillShutdownEvent } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
+import { windowLogGroup, windowLogId } from '@/vs/workbench/services/log/common/logConstants.js';
+import { DelayedLogChannel } from '@/vs/workbench/services/output/common/delayedLogChannel.js';
+import { AccountPolicyService, IAccountPolicyGateService } from '@/vs/workbench/services/policies/common/accountPolicyService.js';
+import { BrowserRemoteResourceLoader } from '@/vs/workbench/services/remote/browser/browserRemoteResourceHandler.js';
+import { RemoteAgentService } from '@/vs/workbench/services/remote/browser/remoteAgentService.js';
+import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
+import { IRemoteExplorerService } from '@/vs/workbench/services/remote/common/remoteExplorerService.js';
+import { RemoteFileSystemProviderClient } from '@/vs/workbench/services/remote/common/remoteFileSystemProviderClient.js';
+import { TunnelSource } from '@/vs/workbench/services/remote/common/tunnelModel.js';
+import { BrowserRequestService } from '@/vs/workbench/services/request/browser/requestService.js';
+import { BrowserSecretStorageService } from '@/vs/workbench/services/secrets/browser/secretStorageService.js';
+import { BrowserStorageService } from '@/vs/workbench/services/storage/browser/storageService.js';
+import { IEmbedderTerminalService } from '@/vs/workbench/services/terminal/common/embedderTerminalService.js';
+import { ITimerService } from '@/vs/workbench/services/timer/browser/timerService.js';
 import {
     IUserDataInitializationService,
     IUserDataInitializer,
     UserDataInitializationService
-} from '../services/userData/browser/userDataInit.js';
-import { IUserDataProfileService } from '../services/userDataProfile/common/userDataProfile.js';
-import { UserDataProfileService } from '../services/userDataProfile/common/userDataProfileService.js';
-import { UserDataSyncInitializer } from '../services/userDataSync/browser/userDataSyncInit.js';
-import { IWorkingCopyService } from '../services/workingCopy/common/workingCopyService.js';
-import { CanonicalUriService } from '../services/workspaces/common/canonicalUriService.js';
+} from '@/vs/workbench/services/userData/browser/userDataInit.js';
+import { IUserDataProfileService } from '@/vs/workbench/services/userDataProfile/common/userDataProfile.js';
+import { UserDataProfileService } from '@/vs/workbench/services/userDataProfile/common/userDataProfileService.js';
+import { UserDataSyncInitializer } from '@/vs/workbench/services/userDataSync/browser/userDataSyncInit.js';
+import { IWorkingCopyService } from '@/vs/workbench/services/workingCopy/common/workingCopyService.js';
+import { CanonicalUriService } from '@/vs/workbench/services/workspaces/common/canonicalUriService.js';
 import {
     WorkspaceTrustEnablementService,
     WorkspaceTrustManagementService
-} from '../services/workspaces/common/workspaceTrust.js';
-import { ITunnel, IWorkbench, IWorkbenchConstructionOptions, IWorkspace } from './web.api.js';
-import { BrowserWindow } from './window.js';
-import { Workbench } from './workbench.js';
+} from '@/vs/workbench/services/workspaces/common/workspaceTrust.js';
+import { ITunnel, IWorkbench, IWorkbenchConstructionOptions, IWorkspace } from '@/vs/workbench/browser/web.api.js';
+import { BrowserWindow } from '@/vs/workbench/browser/window.js';
+import { Workbench } from '@/vs/workbench/browser/workbench.js';
 
 export interface IBrowserMainWorkbench {
     startup(): IInstantiationService;

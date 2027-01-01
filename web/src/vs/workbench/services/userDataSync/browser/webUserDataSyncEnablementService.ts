@@ -6,7 +6,7 @@
 import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
 import { IUserDataSyncEnablementService, SyncResource } from '@vswork/platform/userDataSync/common/userDataSync.js';
 
-import { UserDataSyncEnablementService } from './userDataSyncEnablementService.js';
+import { UserDataSyncEnablementService } from '@/vs/workbench/services/userDataSync/browser/userDataSyncEnablementService.js';
 
 export class WebUserDataSyncEnablementService
     extends UserDataSyncEnablementService

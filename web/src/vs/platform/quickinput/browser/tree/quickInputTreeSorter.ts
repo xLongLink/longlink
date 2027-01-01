@@ -6,7 +6,7 @@
 import { ITreeSorter } from '@vswork/ui/base/tree/tree.js';
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 
-import { IQuickTreeItem } from '../../common/quickInput.js';
+import { IQuickTreeItem } from '@/vs/platform/quickinput/common/quickInput.js';
 
 export class QuickInputTreeSorter extends Disposable implements ITreeSorter<IQuickTreeItem> {
     private _sortByLabel: boolean = true;

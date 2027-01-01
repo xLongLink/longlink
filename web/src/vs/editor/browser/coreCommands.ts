@@ -6,15 +6,15 @@
 import { ICommandMetadata } from '@vswork/platform/commands/common/commands.js';
 import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { Handler } from '../common/editorCommon.js';
-import * as editingCommands from './coreEditingCommands.js';
-import * as navigationCommands from './coreNavigationCommands.js';
-import { Command } from './editorExtensions.js';
-import { ICodeEditorService } from './services/codeEditorService.js';
+import { Handler } from '@/vs/editor/common/editorCommon.js';
+import * as editingCommands from '@/vs/editor/browser/coreEditingCommands.js';
+import * as navigationCommands from '@/vs/editor/browser/coreNavigationCommands.js';
+import { Command } from '@/vs/editor/browser/editorExtensions.js';
+import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
 
-export { CoreEditorCommand, NavigationCommandRevealType } from './coreCommandBase.js';
-export * as EditorScroll_ from './editorScroll.js';
-export * as RevealLine_ from './revealLine.js';
+export { CoreEditorCommand, NavigationCommandRevealType } from '@/vs/editor/browser/coreCommandBase.js';
+export * as EditorScroll_ from '@/vs/editor/browser/editorScroll.js';
+export * as RevealLine_ from '@/vs/editor/browser/revealLine.js';
 export const CoreNavigationCommands = navigationCommands;
 export const CoreEditingCommands = editingCommands;
 

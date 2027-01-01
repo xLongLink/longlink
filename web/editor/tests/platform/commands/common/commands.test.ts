@@ -7,7 +7,7 @@ import assert from 'assert';
 import { combinedDisposable } from '@vswork/core/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { CommandsRegistry } from '../../../../../src/vs/platform/commands/common/commands.js';
+import { CommandsRegistry } from '@/vs/platform/commands/common/commands.js';
 
 suite('Command Tests', function () {
     ensureNoDisposablesAreLeakedInTestSuite();

@@ -26,7 +26,7 @@ import {
     IDecorationRenderOptions,
     isThemeColor,
     IThemeDecorationRenderOptions
-} from '../../common/editorCommon.js';
+} from '@/vs/editor/common/editorCommon.js';
 import {
     IModelDecorationOptions,
     IModelDecorationOverviewRulerOptions,
@@ -34,9 +34,9 @@ import {
     ITextModel,
     OverviewRulerLane,
     TrackedRangeStickiness
-} from '../../common/model.js';
-import { ICodeEditor, IDiffEditor } from '../editorBrowser.js';
-import { ICodeEditorOpenHandler, ICodeEditorService } from './codeEditorService.js';
+} from '@/vs/editor/common/model.js';
+import { ICodeEditor, IDiffEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { ICodeEditorOpenHandler, ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
 
 export abstract class AbstractCodeEditorService extends Disposable implements ICodeEditorService {
     declare readonly _serviceBrand: undefined;

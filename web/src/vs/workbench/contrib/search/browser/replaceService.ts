@@ -23,22 +23,22 @@ import { IInstantiationService } from '@vswork/platform/instantiation/common/ins
 import { ILabelService } from '@vswork/platform/label/common/label.js';
 import { IProgress, IProgressStep } from '@vswork/platform/progress/common/progress.js';
 
-import { IWorkbenchContribution } from '../../../common/contributions.js';
-import { SaveSourceRegistry } from '../../../common/editor.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { ITextFileService } from '../../../services/textfile/common/textfiles.js';
-import { CellUri, IResolvedNotebookEditorModel } from '../../notebook/common/notebookCommon.js';
-import { INotebookEditorModelResolverService } from '../../notebook/common/notebookEditorModelResolverService.js';
-import { isIMatchInNotebook } from './notebookSearch/notebookSearchModelBase.js';
-import { IReplaceService } from './replace.js';
+import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
+import { SaveSourceRegistry } from '@/vs/workbench/common/editor.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { ITextFileService } from '@/vs/workbench/services/textfile/common/textfiles.js';
+import { CellUri, IResolvedNotebookEditorModel } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { INotebookEditorModelResolverService } from '@/vs/workbench/contrib/notebook/common/notebookEditorModelResolverService.js';
+import { isIMatchInNotebook } from '@/vs/workbench/contrib/search/browser/notebookSearch/notebookSearchModelBase.js';
+import { IReplaceService } from '@/vs/workbench/contrib/search/browser/replace.js';
 import {
     FileMatchOrMatch,
     ISearchTreeFileMatch,
     ISearchTreeMatch,
     isSearchTreeFileMatch,
     isSearchTreeMatch
-} from './searchTreeModel/searchTreeCommon.js';
-import { ISearchViewModelWorkbenchService } from './searchTreeModel/searchViewModelWorkbenchService.js';
+} from '@/vs/workbench/contrib/search/browser/searchTreeModel/searchTreeCommon.js';
+import { ISearchViewModelWorkbenchService } from '@/vs/workbench/contrib/search/browser/searchTreeModel/searchViewModelWorkbenchService.js';
 
 const REPLACE_PREVIEW = 'replacePreview';
 

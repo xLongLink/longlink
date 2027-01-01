@@ -11,7 +11,7 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/comm
 import {
     getSingleFolderWorkspaceIdentifier,
     getWorkspaceIdentifier
-} from '../../../../../src/vs/platform/workspaces/common/workspaceIdentifier.js';
+} from '@/vs/platform/workspaces/common/workspaceIdentifier.js';
 
 suite('Workspaces', () => {
     test('workspace identifiers are stable', function () {

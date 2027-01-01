@@ -8,7 +8,7 @@ import {
     AgentSandboxEnabledValue,
     IAgentSandboxUserConfiguredPaths,
     isAgentSandboxEnabledValue
-} from './settings.js';
+} from '@/vs/platform/sandbox/common/settings.js';
 
 type SandboxFileSystemPaths = Readonly<{
     readwritePaths?: readonly string[];

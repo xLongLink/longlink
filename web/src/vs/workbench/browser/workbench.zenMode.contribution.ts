@@ -20,13 +20,13 @@ import {
     InEditorZenModeContext,
     IsAuxiliaryWindowFocusedContext,
     IsSessionsWindowContext
-} from '../common/contextkeys.js';
-import { IWorkbenchLayoutService } from '../services/layout/browser/layoutService.js';
+} from '@/vs/workbench/common/contextkeys.js';
+import { IWorkbenchLayoutService } from '@/vs/workbench/services/layout/browser/layoutService.js';
 import {
     ZenHideEditorTabsAction,
     ZenShowMultipleEditorTabsAction,
     ZenShowSingleEditorTabAction
-} from './actions/layoutActions.js';
+} from '@/vs/workbench/browser/actions/layoutActions.js';
 
 // --- Configuration
 

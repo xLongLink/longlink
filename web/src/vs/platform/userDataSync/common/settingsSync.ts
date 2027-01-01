@@ -10,25 +10,25 @@ import { Event } from '@vswork/core/common/event.js';
 import { URI } from '@vswork/core/common/uri.js';
 import { localize } from '@vswork/core/nls.js';
 
-import { ConfigurationTarget, IConfigurationService } from '../../configuration/common/configuration.js';
-import { ConfigurationModelParser } from '../../configuration/common/configurationModels.js';
-import { IEnvironmentService } from '../../environment/common/environment.js';
-import { IExtensionManagementService } from '../../extensionManagement/common/extensionManagement.js';
-import { ExtensionType } from '../../extensions/common/extensions.js';
-import { FileOperationError, FileOperationResult, IFileService } from '../../files/common/files.js';
-import { IStorageService } from '../../storage/common/storage.js';
-import { ITelemetryService } from '../../telemetry/common/telemetry.js';
-import { IUriIdentityService } from '../../uriIdentity/common/uriIdentity.js';
-import { IUserDataProfile, IUserDataProfilesService } from '../../userDataProfile/common/userDataProfile.js';
+import { ConfigurationTarget, IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { ConfigurationModelParser } from '@/vs/platform/configuration/common/configurationModels.js';
+import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
+import { IExtensionManagementService } from '@/vs/platform/extensionManagement/common/extensionManagement.js';
+import { ExtensionType } from '@/vs/platform/extensions/common/extensions.js';
+import { FileOperationError, FileOperationResult, IFileService } from '@/vs/platform/files/common/files.js';
+import { IStorageService } from '@/vs/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
+import { IUserDataProfile, IUserDataProfilesService } from '@/vs/platform/userDataProfile/common/userDataProfile.js';
 import {
     AbstractInitializer,
     AbstractJsonFileSynchroniser,
     IAcceptResult,
     IFileResourcePreview,
     IMergeResult
-} from './abstractSynchronizer.js';
-import { getIgnoredSettings, isEmpty, merge, updateIgnoredSettings } from './settingsMerge.js';
-import { isSyncObject } from './syncData.js';
+} from '@/vs/platform/userDataSync/common/abstractSynchronizer.js';
+import { getIgnoredSettings, isEmpty, merge, updateIgnoredSettings } from '@/vs/platform/userDataSync/common/settingsMerge.js';
+import { isSyncObject } from '@/vs/platform/userDataSync/common/syncData.js';
 import {
     Change,
     getIgnoredSettingsForExtension,
@@ -47,7 +47,7 @@ import {
     USER_DATA_SYNC_SCHEME,
     UserDataSyncError,
     UserDataSyncErrorCode
-} from './userDataSync.js';
+} from '@/vs/platform/userDataSync/common/userDataSync.js';
 
 interface ISettingsResourcePreview extends IFileResourcePreview {
     previewResult: IMergeResult;

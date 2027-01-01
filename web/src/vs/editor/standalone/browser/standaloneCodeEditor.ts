@@ -31,26 +31,26 @@ import { IEditorProgressService } from '@vswork/platform/progress/common/progres
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 import { IUserInteractionService } from '@vswork/platform/userInteraction/browser/userInteractionService.js';
 
-import { IEditorConstructionOptions } from '../../browser/config/editorConfiguration.js';
-import { ICodeEditor, IDiffEditor, IDiffEditorConstructionOptions } from '../../browser/editorBrowser.js';
-import { ICodeEditorService } from '../../browser/services/codeEditorService.js';
-import { CodeEditorWidget } from '../../browser/widget/codeEditor/codeEditorWidget.js';
-import { DiffEditorWidget } from '../../browser/widget/diffEditor/diffEditorWidget.js';
-import { EditorMarkdownCodeBlockRenderer } from '../../browser/widget/markdownRenderer/browser/editorMarkdownCodeBlockRenderer.js';
-import { IDiffEditorOptions, IEditorOptions } from '../../common/config/editorOptions.js';
-import { InternalEditorAction } from '../../common/editorAction.js';
-import { IModelChangedEvent } from '../../common/editorCommon.js';
-import { ILanguageSelection, ILanguageService } from '../../common/languages/language.js';
-import { ILanguageConfigurationService } from '../../common/languages/languageConfigurationRegistry.js';
-import { PLAINTEXT_LANGUAGE_ID } from '../../common/languages/modesRegistry.js';
-import { ITextModel } from '../../common/model.js';
-import { ILanguageFeaturesService } from '../../common/services/languageFeatures.js';
-import { IModelService } from '../../common/services/model.js';
-import { StandaloneCodeEditorNLS } from '../../common/standaloneStrings.js';
-import { IStandaloneThemeService } from '../common/standaloneTheme.js';
-import { StandaloneCodeEditorService } from './standaloneCodeEditorService.js';
-import { StandaloneKeybindingService, updateConfigurationService } from './standaloneServices.js';
-import { StandaloneThemeService } from './standaloneThemeService.js';
+import { IEditorConstructionOptions } from '@/vs/editor/browser/config/editorConfiguration.js';
+import { ICodeEditor, IDiffEditor, IDiffEditorConstructionOptions } from '@/vs/editor/browser/editorBrowser.js';
+import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
+import { CodeEditorWidget } from '@/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
+import { DiffEditorWidget } from '@/vs/editor/browser/widget/diffEditor/diffEditorWidget.js';
+import { EditorMarkdownCodeBlockRenderer } from '@/vs/editor/browser/widget/markdownRenderer/browser/editorMarkdownCodeBlockRenderer.js';
+import { IDiffEditorOptions, IEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
+import { InternalEditorAction } from '@/vs/editor/common/editorAction.js';
+import { IModelChangedEvent } from '@/vs/editor/common/editorCommon.js';
+import { ILanguageSelection, ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { ILanguageConfigurationService } from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
+import { PLAINTEXT_LANGUAGE_ID } from '@/vs/editor/common/languages/modesRegistry.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { StandaloneCodeEditorNLS } from '@/vs/editor/common/standaloneStrings.js';
+import { IStandaloneThemeService } from '@/vs/editor/standalone/common/standaloneTheme.js';
+import { StandaloneCodeEditorService } from '@/vs/editor/standalone/browser/standaloneCodeEditorService.js';
+import { StandaloneKeybindingService, updateConfigurationService } from '@/vs/editor/standalone/browser/standaloneServices.js';
+import { StandaloneThemeService } from '@/vs/editor/standalone/browser/standaloneThemeService.js';
 
 /**
  * Description of an action contribution

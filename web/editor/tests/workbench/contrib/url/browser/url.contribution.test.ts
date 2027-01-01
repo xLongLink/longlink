@@ -14,8 +14,8 @@ import { IQuickInputService } from '@vswork/platform/quickinput/common/quickInpu
 import { IStorageService } from '@vswork/platform/storage/common/storage.js';
 import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
 
-import { TestStorageService } from '../../../common/workbenchTestServices.js';
-import '../../../../../../src/vs/workbench/contrib/url/browser/url.contribution.js';
+import { TestStorageService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
+import '@/vs/workbench/contrib/url/browser/url.contribution.js';
 
 suite('Open URL action', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

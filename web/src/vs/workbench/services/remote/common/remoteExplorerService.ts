@@ -15,8 +15,8 @@ import { TunnelInformation, TunnelPrivacy } from '@vswork/platform/remote/common
 import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
 import { ITunnelService, RemoteTunnel, TunnelProtocol } from '@vswork/platform/tunnel/common/tunnel.js';
 
-import { IEditableData } from '../../../common/views.js';
-import { ExtensionsRegistry, IExtensionPointUser } from '../../extensions/common/extensionsRegistry.js';
+import { IEditableData } from '@/vs/workbench/common/views.js';
+import { ExtensionsRegistry, IExtensionPointUser } from '@/vs/workbench/services/extensions/common/extensionsRegistry.js';
 import {
     Attributes,
     CandidatePort,
@@ -24,7 +24,7 @@ import {
     TunnelModel,
     TunnelProperties,
     TunnelSource
-} from './tunnelModel.js';
+} from '@/vs/workbench/services/remote/common/tunnelModel.js';
 
 export const IRemoteExplorerService = createDecorator<IRemoteExplorerService>('remoteExplorerService');
 export const REMOTE_EXPLORER_TYPE_KEY: string = 'remote.explorerType';

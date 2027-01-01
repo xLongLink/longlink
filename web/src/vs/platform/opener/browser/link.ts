@@ -12,13 +12,13 @@ import { Event } from '@vswork/core/common/event.js';
 import { KeyCode } from '@vswork/core/common/keyCodes.js';
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 
-import { IOpenerService } from '../common/opener.js';
-import './link.css';
+import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
+import '@/vs/platform/opener/browser/link.css';
 import type { IManagedHover } from '@vswork/ui/base/hover/hover.js';
 import { IHoverDelegate } from '@vswork/ui/base/hover/hoverDelegate.js';
 import { getDefaultHoverDelegate } from '@vswork/ui/base/hover/hoverDelegateFactory.js';
 
-import { IHoverService } from '../../hover/browser/hover.js';
+import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
 
 export interface ILinkDescriptor {
     readonly label: string | HTMLElement;

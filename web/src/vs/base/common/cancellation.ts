@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationError } from './errors.js';
-import { Emitter, Event } from './event.js';
-import { DisposableStore, IDisposable, toDisposable } from './lifecycle.js';
+import { CancellationError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { DisposableStore, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
 
 export interface CancellationToken {
     /**

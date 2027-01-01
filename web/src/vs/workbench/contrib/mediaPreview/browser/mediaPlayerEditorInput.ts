@@ -29,7 +29,7 @@ import { ILabelService } from '@vswork/platform/label/common/label.js';
 import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { SideBySideEditor } from '../../../browser/parts/editor/sideBySideEditor.js';
+import { SideBySideEditor } from '@/vs/workbench/browser/parts/editor/sideBySideEditor.js';
 import {
     EditorInputCapabilities,
     GroupIdentifier,
@@ -37,30 +37,30 @@ import {
     ISaveOptions,
     IUntypedEditorInput,
     Verbosity
-} from '../../../common/editor.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
-import { IEditorGroup, IEditorGroupsService } from '../../../services/editor/common/editorGroupsService.js';
+} from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { IEditorGroup, IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
 import {
     IEditorService,
     MODAL_GROUP,
     USE_MODAL_EDITOR_SETTING,
     UseModalEditorMode
-} from '../../../services/editor/common/editorService.js';
-import { ICustomEditorCompatibleInput } from '../../customEditor/common/customEditor.js';
-import { IOverlayWebview, IWebviewService } from '../../webview/browser/webview.js';
-import { asWebviewUri, webviewGenericCspSource } from '../../webview/common/webview.js';
-import { WebviewInput } from '../../webviewPanel/browser/webviewEditorInput.js';
-import { IMediaInfo, IMediaTrack, readMediaInfo } from '../common/mediaCodecs.js';
+} from '@/vs/workbench/services/editor/common/editorService.js';
+import { ICustomEditorCompatibleInput } from '@/vs/workbench/contrib/customEditor/common/customEditor.js';
+import { IOverlayWebview, IWebviewService } from '@/vs/workbench/contrib/webview/browser/webview.js';
+import { asWebviewUri, webviewGenericCspSource } from '@/vs/workbench/contrib/webview/common/webview.js';
+import { WebviewInput } from '@/vs/workbench/contrib/webviewPanel/browser/webviewEditorInput.js';
+import { IMediaInfo, IMediaTrack, readMediaInfo } from '@/vs/workbench/contrib/mediaPreview/common/mediaCodecs.js';
 import {
     AUDIO_PREVIEW_EDITOR_ID,
     isGitLfsPointer,
     VIDEO_PREVIEW_AUTO_PLAY_SETTING,
     VIDEO_PREVIEW_EDITOR_ID,
     VIDEO_PREVIEW_LOOP_SETTING
-} from '../common/mediaPreview.js';
-import { reopenInTextEditor } from './mediaPreviewErrors.js';
-import { saveMediaFileAs } from './mediaPreviewSaveAs.js';
-import './media/mediaPlayerEditor.css';
+} from '@/vs/workbench/contrib/mediaPreview/common/mediaPreview.js';
+import { reopenInTextEditor } from '@/vs/workbench/contrib/mediaPreview/browser/mediaPreviewErrors.js';
+import { saveMediaFileAs } from '@/vs/workbench/contrib/mediaPreview/browser/mediaPreviewSaveAs.js';
+import '@/vs/workbench/contrib/mediaPreview/browser/media/mediaPlayerEditor.css';
 
 export type MediaPlayerKind = 'audio' | 'video';
 

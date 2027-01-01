@@ -7,9 +7,9 @@ import { onUnexpectedError } from '@vswork/core/common/errors.js';
 import { joinPath } from '@vswork/core/common/resources.js';
 import { localize } from '@vswork/core/nls.js';
 
-import { IEnvironmentService } from '../../environment/common/environment.js';
-import { AbstractLogger, ILogger, ILoggerService } from '../../log/common/log.js';
-import { IUserDataSyncLogService, USER_DATA_SYNC_LOG_ID } from './userDataSync.js';
+import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
+import { AbstractLogger, ILogger, ILoggerService } from '@/vs/platform/log/common/log.js';
+import { IUserDataSyncLogService, USER_DATA_SYNC_LOG_ID } from '@/vs/platform/userDataSync/common/userDataSync.js';
 
 export class UserDataSyncLogService extends AbstractLogger implements IUserDataSyncLogService {
     declare readonly _serviceBrand: undefined;

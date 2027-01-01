@@ -5,8 +5,8 @@
 
 import { CancellationToken } from '@vswork/core/common/cancellation.js';
 
-import { ApiPaginationOptions, ApiRequestOptions } from '../client/request.js';
-import { PageOptions, RepositoryRef } from '../client/types.js';
+import { ApiPaginationOptions, ApiRequestOptions } from '@/vs/platform/github/common/client/request.js';
+import { PageOptions, RepositoryRef } from '@/vs/platform/github/common/client/types.js';
 import {
     Account,
     Actor,
@@ -18,8 +18,8 @@ import {
     NodeIdentity,
     RepositoryIdentity,
     Team
-} from './core.js';
-import { Commit } from './repositories.js';
+} from '@/vs/platform/github/common/core/core.js';
+import { Commit } from '@/vs/platform/github/common/core/repositories.js';
 
 /** REST merge-method spelling. GraphQL inputs use the separate uppercase spelling. */
 export type MergeMethod = 'merge' | 'squash' | 'rebase';

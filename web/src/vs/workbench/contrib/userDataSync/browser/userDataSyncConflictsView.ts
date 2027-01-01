@@ -33,23 +33,23 @@ import {
     MergeState
 } from '@vswork/platform/userDataSync/common/userDataSync.js';
 
-import { TreeViewPane } from '../../../browser/parts/views/treeView.js';
-import { IViewletViewOptions } from '../../../browser/parts/views/viewsViewlet.js';
-import { DEFAULT_EDITOR_ASSOCIATION } from '../../../common/editor.js';
+import { TreeViewPane } from '@/vs/workbench/browser/parts/views/treeView.js';
+import { IViewletViewOptions } from '@/vs/workbench/browser/parts/views/viewsViewlet.js';
+import { DEFAULT_EDITOR_ASSOCIATION } from '@/vs/workbench/common/editor.js';
 import {
     ITreeItem,
     IViewDescriptorService,
     TreeItemCollapsibleState,
     TreeViewItemHandleArg
-} from '../../../common/views.js';
-import { IAccessibleViewInformationService } from '../../../services/accessibility/common/accessibleViewInformationService.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
+} from '@/vs/workbench/common/views.js';
+import { IAccessibleViewInformationService } from '@/vs/workbench/services/accessibility/common/accessibleViewInformationService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import {
     getSyncAreaLabel,
     IUserDataSyncConflictsView,
     IUserDataSyncWorkbenchService,
     SYNC_CONFLICTS_VIEW_ID
-} from '../../../services/userDataSync/common/userDataSync.js';
+} from '@/vs/workbench/services/userDataSync/common/userDataSync.js';
 
 type UserDataSyncConflictResource = IUserDataSyncResource & IResourcePreview;
 

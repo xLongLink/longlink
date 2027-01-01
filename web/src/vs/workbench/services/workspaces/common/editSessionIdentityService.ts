@@ -16,7 +16,7 @@ import {
 } from '@vswork/platform/workspace/common/editSessions.js';
 import { IWorkspaceFolder } from '@vswork/platform/workspace/common/workspace.js';
 
-import { IExtensionService } from '../../extensions/common/extensions.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
 
 export class EditSessionIdentityService implements IEditSessionIdentityService {
     readonly _serviceBrand: undefined;

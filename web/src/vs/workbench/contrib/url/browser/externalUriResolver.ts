@@ -6,8 +6,8 @@
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
 
-import { IWorkbenchContribution } from '../../../common/contributions.js';
-import { IBrowserWorkbenchEnvironmentService } from '../../../services/environment/browser/environmentService.js';
+import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
+import { IBrowserWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/browser/environmentService.js';
 
 export class ExternalUriResolverContribution extends Disposable implements IWorkbenchContribution {
     static readonly ID = 'workbench.contrib.externalUriResolver';

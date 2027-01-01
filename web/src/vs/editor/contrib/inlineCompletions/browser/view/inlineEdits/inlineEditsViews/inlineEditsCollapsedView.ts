@@ -9,14 +9,14 @@ import { constObservable, derived, IObservable } from '@vswork/core/common/obser
 import { IAccessibilityService } from '@vswork/platform/accessibility/common/accessibility.js';
 import { asCssVariable } from '@vswork/platform/theme/common/colorUtils.js';
 
-import { ICodeEditor } from '../../../../../../browser/editorBrowser.js';
-import { ObservableCodeEditor, observableCodeEditor } from '../../../../../../browser/observableCodeEditor.js';
-import { Point } from '../../../../../../common/core/2d/point.js';
-import { singleTextRemoveCommonPrefix } from '../../../model/singleTextEditHelpers.js';
-import { IInlineEditsView } from '../inlineEditsViewInterface.js';
-import { InlineEditWithChanges } from '../inlineEditWithChanges.js';
-import { inlineEditIndicatorPrimaryBorder } from '../theme.js';
-import { getEditorValidOverlayRect, PathBuilder, rectToProps } from '../utils/utils.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { ObservableCodeEditor, observableCodeEditor } from '@/vs/editor/browser/observableCodeEditor.js';
+import { Point } from '@/vs/editor/common/core/2d/point.js';
+import { singleTextRemoveCommonPrefix } from '@/vs/editor/contrib/inlineCompletions/browser/model/singleTextEditHelpers.js';
+import { IInlineEditsView } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsViewInterface.js';
+import { InlineEditWithChanges } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditWithChanges.js';
+import { inlineEditIndicatorPrimaryBorder } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/theme.js';
+import { getEditorValidOverlayRect, PathBuilder, rectToProps } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/utils/utils.js';
 
 export class InlineEditsCollapsedView extends Disposable implements IInlineEditsView {
     readonly onDidClick = Event.None;

@@ -22,8 +22,8 @@ import {
 import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
 import { ILogService } from '@vswork/platform/log/common/log.js';
 
-import { DialogsModel } from '../../../common/dialogs.js';
-import { IWorkbenchEnvironmentService } from '../../environment/common/environmentService.js';
+import { DialogsModel } from '@/vs/workbench/common/dialogs.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
 
 export class DialogService extends Disposable implements IDialogService {
     declare readonly _serviceBrand: undefined;

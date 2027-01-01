@@ -9,8 +9,8 @@ import { asPromise } from '@vswork/core/common/async.js';
 import { Event } from '@vswork/core/common/event.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { CellKind } from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookCommon.js';
-import { withTestNotebook } from './testNotebookEditor.js';
+import { CellKind } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { withTestNotebook } from '@web/editor/tests/workbench/contrib/notebook/browser/testNotebookEditor.js';
 
 suite('CellDecorations', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

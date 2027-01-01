@@ -12,9 +12,9 @@ import { IProductService } from '@vswork/platform/product/common/productService.
 import { TerminalSettingId } from '@vswork/platform/terminal/common/terminal.js';
 import type { IBufferLine, Terminal } from '@xterm/xterm';
 
-import { ITerminalConfiguration, TERMINAL_CONFIG_SECTION } from '../../../terminal/common/terminal.js';
-import { ITerminalLinkDetector, ITerminalSimpleLink, TerminalBuiltinLinkType } from './links.js';
-import { TerminalLinkLine } from './terminalLinkHelpers.js';
+import { ITerminalConfiguration, TERMINAL_CONFIG_SECTION } from '@/vs/workbench/contrib/terminal/common/terminal.js';
+import { ITerminalLinkDetector, ITerminalSimpleLink, TerminalBuiltinLinkType } from '@/vs/workbench/contrib/terminalContrib/links/browser/links.js';
+import { TerminalLinkLine } from '@/vs/workbench/contrib/terminalContrib/links/browser/terminalLinkHelpers.js';
 
 const Constants = {
     /**

@@ -6,20 +6,20 @@
 import * as dom from '@vswork/core/browser/dom.js';
 import { Disposable, IDisposable } from '@vswork/core/common/lifecycle.js';
 
-import { EditorOption } from '../../common/config/editorOptions.js';
-import { Position } from '../../common/core/position.js';
-import { TextDirection } from '../../common/model.js';
-import { ViewContext } from '../../common/viewModel/viewContext.js';
-import { NavigationCommandRevealType } from '../coreCommands.js';
-import { IMouseTarget, IMouseTargetOutsideEditor } from '../editorBrowser.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { TextDirection } from '@/vs/editor/common/model.js';
+import { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
+import { NavigationCommandRevealType } from '@/vs/editor/browser/coreCommands.js';
+import { IMouseTarget, IMouseTargetOutsideEditor } from '@/vs/editor/browser/editorBrowser.js';
 import {
     createCoordinatesRelativeToEditor,
     createEditorPagePosition,
     EditorMouseEvent,
     PageCoordinates
-} from '../editorDom.js';
-import { IPointerHandlerHelper } from './mouseHandler.js';
-import { MouseTarget, MouseTargetFactory } from './mouseTarget.js';
+} from '@/vs/editor/browser/editorDom.js';
+import { IPointerHandlerHelper } from '@/vs/editor/browser/controller/mouseHandler.js';
+import { MouseTarget, MouseTargetFactory } from '@/vs/editor/browser/controller/mouseTarget.js';
 
 export abstract class DragScrolling extends Disposable {
     private _operation: DragScrollingOperation | null;

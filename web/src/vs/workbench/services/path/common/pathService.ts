@@ -14,8 +14,8 @@ import { IPathService, type IResourcePathProvider } from '@vswork/platform/path/
 import { getVirtualWorkspaceScheme } from '@vswork/platform/workspace/common/virtualWorkspace.js';
 import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
 
-import { IWorkbenchEnvironmentService } from '../../environment/common/environmentService.js';
-import { IRemoteAgentService } from '../../remote/common/remoteAgentService.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
 
 export { IPathService } from '@vswork/platform/path/common/pathService.js';
 export type { IResourcePathProvider } from '@vswork/platform/path/common/pathService.js';

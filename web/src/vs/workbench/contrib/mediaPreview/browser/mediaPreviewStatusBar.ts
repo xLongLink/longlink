@@ -7,19 +7,19 @@ import { Disposable, MutableDisposable } from '@vswork/core/common/lifecycle.js'
 import { localize } from '@vswork/core/nls.js';
 import { ByteSize } from '@vswork/platform/files/common/files.js';
 
-import { IWorkbenchContribution } from '../../../common/contributions.js';
-import { IEditorPane } from '../../../common/editor.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
+import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
+import { IEditorPane } from '@/vs/workbench/common/editor.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import {
     IStatusbarEntry,
     IStatusbarEntryAccessor,
     IStatusbarService,
     StatusbarAlignment
-} from '../../../services/statusbar/browser/statusbar.js';
-import { onDidChangeActiveInnerEditorPane } from './activeMediaPreview.js';
-import { ImagePreviewEditor } from './imagePreviewEditor.js';
-import { ImageViewerScale } from './imageViewer.js';
-import { MediaPlayerEditorInput } from './mediaPlayerEditorInput.js';
+} from '@/vs/workbench/services/statusbar/browser/statusbar.js';
+import { onDidChangeActiveInnerEditorPane } from '@/vs/workbench/contrib/mediaPreview/browser/activeMediaPreview.js';
+import { ImagePreviewEditor } from '@/vs/workbench/contrib/mediaPreview/browser/imagePreviewEditor.js';
+import { ImageViewerScale } from '@/vs/workbench/contrib/mediaPreview/browser/imageViewer.js';
+import { MediaPlayerEditorInput } from '@/vs/workbench/contrib/mediaPreview/browser/mediaPlayerEditorInput.js';
 
 export const SELECT_IMAGE_ZOOM_LEVEL_COMMAND_ID = 'imagePreview.selectZoomLevel';
 

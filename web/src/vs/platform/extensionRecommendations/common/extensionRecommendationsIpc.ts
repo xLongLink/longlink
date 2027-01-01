@@ -10,7 +10,7 @@ import {
     IExtensionRecommendationNotificationService,
     IExtensionRecommendations,
     RecommendationsNotificationResult
-} from './extensionRecommendations.js';
+} from '@/vs/platform/extensionRecommendations/common/extensionRecommendations.js';
 
 export class ExtensionRecommendationNotificationServiceChannelClient implements IExtensionRecommendationNotificationService {
     declare readonly _serviceBrand: undefined;

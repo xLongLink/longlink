@@ -8,11 +8,11 @@ import assert from 'assert';
 import { deepClone } from '@vswork/core/common/objects.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { ILocalizedString } from '../../../../../src/vs/platform/action/common/action.js';
-import { IConfigurationNode } from '../../../../../src/vs/platform/configuration/common/configurationRegistry.js';
-import { localizeManifest } from '../../../../../src/vs/platform/extensionManagement/common/extensionNls.js';
-import { IExtensionManifest } from '../../../../../src/vs/platform/extensions/common/extensions.js';
-import { NullLogger } from '../../../../../src/vs/platform/log/common/log.js';
+import { ILocalizedString } from '@/vs/platform/action/common/action.js';
+import { IConfigurationNode } from '@/vs/platform/configuration/common/configurationRegistry.js';
+import { localizeManifest } from '@/vs/platform/extensionManagement/common/extensionNls.js';
+import { IExtensionManifest } from '@/vs/platform/extensions/common/extensions.js';
+import { NullLogger } from '@/vs/platform/log/common/log.js';
 
 const manifest: IExtensionManifest = {
     name: 'test',

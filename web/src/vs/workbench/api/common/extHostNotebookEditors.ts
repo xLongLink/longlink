@@ -11,9 +11,9 @@ import {
     ExtHostNotebookEditorsShape,
     INotebookEditorPropertiesChangeData,
     INotebookEditorViewColumnInfo
-} from './extHost.protocol.js';
-import { ExtHostNotebookController } from './extHostNotebook.js';
-import * as typeConverters from './extHostTypeConverters.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
+import { ExtHostNotebookController } from '@/vs/workbench/api/common/extHostNotebook.js';
+import * as typeConverters from '@/vs/workbench/api/common/extHostTypeConverters.js';
 
 export class ExtHostNotebookEditors implements ExtHostNotebookEditorsShape {
     private readonly _onDidChangeNotebookEditorSelection = new Emitter<vscode.NotebookEditorSelectionChangeEvent>();

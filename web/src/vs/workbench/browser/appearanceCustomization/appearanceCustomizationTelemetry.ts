@@ -5,7 +5,7 @@
 
 import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
 
-import { IAppearanceCustomizationSummary } from './appearanceCustomizationModel.js';
+import { IAppearanceCustomizationSummary } from '@/vs/workbench/browser/appearanceCustomization/appearanceCustomizationModel.js';
 
 type AppearanceCustomizationSurface =
     'agentsGroup' | 'agentsSection' | 'editorGroup' | 'editorSection' | 'terminalPanel' | 'terminalEditor';

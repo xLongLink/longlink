@@ -6,7 +6,7 @@
 import { URI } from '@vswork/core/common/uri.js';
 import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
 
-import { LanguageFeatureRegistry, NotebookInfo, NotebookInfoResolver } from '../languageFeatureRegistry.js';
+import { LanguageFeatureRegistry, NotebookInfo, NotebookInfoResolver } from '@/vs/editor/common/languageFeatureRegistry.js';
 import {
     CodeActionProvider,
     CodeLensProvider,
@@ -40,8 +40,8 @@ import {
     SignatureHelpProvider,
     StructuralDiffProvider,
     TypeDefinitionProvider
-} from '../languages.js';
-import { ILanguageFeaturesService } from './languageFeatures.js';
+} from '@/vs/editor/common/languages.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
 
 export class LanguageFeaturesService implements ILanguageFeaturesService {
     declare _serviceBrand: undefined;

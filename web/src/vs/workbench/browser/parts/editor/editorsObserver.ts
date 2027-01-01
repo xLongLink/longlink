@@ -23,15 +23,15 @@ import {
     IEditorFactoryRegistry,
     IEditorIdentifier,
     IEditorPartOptionsChangeEvent
-} from '../../../common/editor.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
-import { SideBySideEditorInput } from '../../../common/editor/sideBySideEditorInput.js';
+} from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { SideBySideEditorInput } from '@/vs/workbench/common/editor/sideBySideEditorInput.js';
 import {
     GroupsOrder,
     IEditorGroup,
     IEditorGroupsContainer,
     IEditorGroupsService
-} from '../../../services/editor/common/editorGroupsService.js';
+} from '@/vs/workbench/services/editor/common/editorGroupsService.js';
 
 interface ISerializedEditorsList {
     entries: ISerializedEditorIdentifier[];

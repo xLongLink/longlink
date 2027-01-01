@@ -16,13 +16,13 @@ import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js
 import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
 import { IQuickInputService, IQuickPickItem } from '@vswork/platform/quickinput/common/quickInput.js';
 
-import { IEditorService } from '../../../../services/editor/common/editorService.js';
-import { IPreferencesService } from '../../../../services/preferences/common/preferences.js';
-import { NOTEBOOK_EDITOR_FOCUSED, NOTEBOOK_IS_ACTIVE_EDITOR } from '../../common/notebookContextKeys.js';
-import { INotebookService } from '../../common/notebookService.js';
-import { getNotebookEditorFromEditorPane } from '../notebookBrowser.js';
-import { INotebookEditorService } from '../services/notebookEditorService.js';
-import { NOTEBOOK_ACTIONS_CATEGORY } from './coreActions.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IPreferencesService } from '@/vs/workbench/services/preferences/common/preferences.js';
+import { NOTEBOOK_EDITOR_FOCUSED, NOTEBOOK_IS_ACTIVE_EDITOR } from '@/vs/workbench/contrib/notebook/common/notebookContextKeys.js';
+import { INotebookService } from '@/vs/workbench/contrib/notebook/common/notebookService.js';
+import { getNotebookEditorFromEditorPane } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { INotebookEditorService } from '@/vs/workbench/contrib/notebook/browser/services/notebookEditorService.js';
+import { NOTEBOOK_ACTIONS_CATEGORY } from '@/vs/workbench/contrib/notebook/browser/controller/coreActions.js';
 
 registerAction2(
     class NotebookConfigureLayoutAction extends Action2 {

@@ -11,7 +11,7 @@ import { ServicesAccessor } from '@vswork/platform/instantiation/common/instanti
 import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
 import { IQuickInputService } from '@vswork/platform/quickinput/common/quickInput.js';
 
-import * as Constants from '../common/constants.js';
+import * as Constants from '@/vs/workbench/contrib/search/common/constants.js';
 
 //#region Actions
 registerAction2(

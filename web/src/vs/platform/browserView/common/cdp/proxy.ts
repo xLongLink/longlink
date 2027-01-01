@@ -19,7 +19,7 @@ import {
     ICDPBrowserTarget,
     ICDPConnection,
     ICDPTarget
-} from './types.js';
+} from '@/vs/platform/browserView/common/cdp/types.js';
 
 /** The id of the connection's implicit root session, which needs no attach. */
 const ROOT_SESSION_ID = '';

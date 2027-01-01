@@ -18,7 +18,7 @@ import { InstantiationType, registerSingleton } from '@vswork/platform/instantia
 import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 
-import { GroupIdentifier, IEditorPartOptions } from '../../../common/editor.js';
+import { GroupIdentifier, IEditorPartOptions } from '@/vs/workbench/common/editor.js';
 
 export const IBreadcrumbsService = createDecorator<IBreadcrumbsService>('IEditorBreadcrumbsService');
 

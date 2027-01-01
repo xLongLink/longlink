@@ -19,20 +19,20 @@ import { IInstantiationService } from '@vswork/platform/instantiation/common/ins
 import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
 import { spy, stub } from 'sinon';
 
-import { IDiffEditorHeightCalculatorService } from '../../../../../../../src/vs/workbench/contrib/notebook/browser/diff/editorHeightCalculator.js';
-import { NotebookDiffEditorEventDispatcher } from '../../../../../../../src/vs/workbench/contrib/notebook/browser/diff/eventDispatcher.js';
-import { NotebookTextDiffEditor } from '../../../../../../../src/vs/workbench/contrib/notebook/browser/diff/notebookDiffEditor.js';
-import { NotebookDiffViewModel } from '../../../../../../../src/vs/workbench/contrib/notebook/browser/diff/notebookDiffViewModel.js';
+import { IDiffEditorHeightCalculatorService } from '@/vs/workbench/contrib/notebook/browser/diff/editorHeightCalculator.js';
+import { NotebookDiffEditorEventDispatcher } from '@/vs/workbench/contrib/notebook/browser/diff/eventDispatcher.js';
+import { NotebookTextDiffEditor } from '@/vs/workbench/contrib/notebook/browser/diff/notebookDiffEditor.js';
+import { NotebookDiffViewModel } from '@/vs/workbench/contrib/notebook/browser/diff/notebookDiffViewModel.js';
 import {
     CellKind,
     INotebookDiffEditorModel,
     INotebookDiffResult,
     IResolvedNotebookEditorModel
-} from '../../../../../../../src/vs/workbench/contrib/notebook/common/notebookCommon.js';
-import { NotebookDiffEditorInput } from '../../../../../../../src/vs/workbench/contrib/notebook/common/notebookDiffEditorInput.js';
-import { INotebookService } from '../../../../../../../src/vs/workbench/contrib/notebook/common/notebookService.js';
-import { INotebookEditorWorkerService } from '../../../../../../../src/vs/workbench/contrib/notebook/common/services/notebookWorkerService.js';
-import { withTestNotebookDiffModel } from '../testNotebookEditor.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { NotebookDiffEditorInput } from '@/vs/workbench/contrib/notebook/common/notebookDiffEditorInput.js';
+import { INotebookService } from '@/vs/workbench/contrib/notebook/common/notebookService.js';
+import { INotebookEditorWorkerService } from '@/vs/workbench/contrib/notebook/common/services/notebookWorkerService.js';
+import { withTestNotebookDiffModel } from '@web/editor/tests/workbench/contrib/notebook/browser/testNotebookEditor.js';
 
 suite('NotebookTextDiffEditor', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

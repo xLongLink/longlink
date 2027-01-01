@@ -7,10 +7,10 @@ import { Emitter } from '@vswork/core/common/event.js';
 import { URI, UriComponents } from '@vswork/core/common/uri.js';
 import type * as vscode from 'vscode';
 
-import { NotebookDocumentMetadata } from '../../contrib/notebook/common/notebookCommon.js';
-import { SerializableObjectWithBuffers } from '../../services/extensions/common/proxyIdentifier.js';
-import * as extHostProtocol from './extHost.protocol.js';
-import { ExtHostNotebookController } from './extHostNotebook.js';
+import { NotebookDocumentMetadata } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { SerializableObjectWithBuffers } from '@/vs/workbench/services/extensions/common/proxyIdentifier.js';
+import * as extHostProtocol from '@/vs/workbench/api/common/extHost.protocol.js';
+import { ExtHostNotebookController } from '@/vs/workbench/api/common/extHostNotebook.js';
 
 export class ExtHostNotebookDocuments implements extHostProtocol.ExtHostNotebookDocumentsShape {
     private readonly _onDidSaveNotebookDocument = new Emitter<vscode.NotebookDocument>();

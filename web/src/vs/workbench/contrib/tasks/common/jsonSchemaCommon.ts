@@ -6,7 +6,7 @@
 import { IJSONSchema } from '@vswork/core/common/jsonSchema.js';
 import * as nls from '@vswork/core/nls.js';
 
-import { Schemas } from './problemMatcher.js';
+import { Schemas } from '@/vs/workbench/contrib/tasks/common/problemMatcher.js';
 
 const schema: IJSONSchema = {
     definitions: {

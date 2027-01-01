@@ -22,19 +22,19 @@ import {
     EditorResourceAccessor,
     isEditorInput,
     IUntypedEditorInput
-} from '../../../../../../src/vs/workbench/common/editor.js';
-import { EditorInput } from '../../../../../../src/vs/workbench/common/editor/editorInput.js';
-import { SideBySideEditorInput } from '../../../../../../src/vs/workbench/common/editor/sideBySideEditorInput.js';
-import { IJSONEditingService } from '../../../../../../src/vs/workbench/services/configuration/common/jsonEditing.js';
-import { IEditorGroupsService, IModalEditorPart } from '../../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IEditorService, MODAL_GROUP, PreferredGroup } from '../../../../../../src/vs/workbench/services/editor/common/editorService.js';
-import { PreferencesService } from '../../../../../../src/vs/workbench/services/preferences/browser/preferencesService.js';
+} from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { SideBySideEditorInput } from '@/vs/workbench/common/editor/sideBySideEditorInput.js';
+import { IJSONEditingService } from '@/vs/workbench/services/configuration/common/jsonEditing.js';
+import { IEditorGroupsService, IModalEditorPart } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService, MODAL_GROUP, PreferredGroup } from '@/vs/workbench/services/editor/common/editorService.js';
+import { PreferencesService } from '@/vs/workbench/services/preferences/browser/preferencesService.js';
 import {
     IPreferencesService,
     ISettingsEditorOptions
-} from '../../../../../../src/vs/workbench/services/preferences/common/preferences.js';
-import { SplitSettingsEditorInput } from '../../../../../../src/vs/workbench/services/preferences/common/preferencesEditorInput.js';
-import { IRemoteAgentService } from '../../../../../../src/vs/workbench/services/remote/common/remoteAgentService.js';
+} from '@/vs/workbench/services/preferences/common/preferences.js';
+import { SplitSettingsEditorInput } from '@/vs/workbench/services/preferences/common/preferencesEditorInput.js';
+import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
 import {
     ITestInstantiationService,
     TestEditorGroupsService,
@@ -42,8 +42,8 @@ import {
     TestEditorService,
     TestRemoteAgentService,
     workbenchInstantiationService
-} from '../../../browser/workbenchTestServices.js';
-import { TestJSONEditingService } from '../../configuration/common/testServices.js';
+} from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
+import { TestJSONEditingService } from '@web/editor/tests/workbench/services/configuration/common/testServices.js';
 
 suite('PreferencesService', () => {
     let lastOpenUntypedEditor: IUntypedEditorInput | undefined;

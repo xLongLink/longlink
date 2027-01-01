@@ -12,14 +12,14 @@ import { InstantiationType, registerSingleton } from '@vswork/platform/instantia
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 import { ILabelService } from '@vswork/platform/label/common/label.js';
 
-import { IRemoteAgentService } from '../../remote/common/remoteAgentService.js';
+import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
 import {
     ExtensionInstallLocation,
     IExtensionManagementServer,
     IExtensionManagementServerService
-} from './extensionManagement.js';
-import { RemoteExtensionManagementService } from './remoteExtensionManagementService.js';
-import { WebExtensionManagementService } from './webExtensionManagementService.js';
+} from '@/vs/workbench/services/extensionManagement/common/extensionManagement.js';
+import { RemoteExtensionManagementService } from '@/vs/workbench/services/extensionManagement/common/remoteExtensionManagementService.js';
+import { WebExtensionManagementService } from '@/vs/workbench/services/extensionManagement/common/webExtensionManagementService.js';
 
 export class ExtensionManagementServerService implements IExtensionManagementServerService {
     declare readonly _serviceBrand: undefined;

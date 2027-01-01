@@ -11,7 +11,7 @@ import { ResourceMap } from '@vswork/core/common/map.js';
 import { waitForState } from '@vswork/core/common/observable.js';
 import { URI } from '@vswork/core/common/uri.js';
 
-import { GitRepository } from '../../contrib/git/browser/gitService.js';
+import { GitRepository } from '@/vs/workbench/contrib/git/browser/gitService.js';
 import {
     GitBranch,
     GitChange,
@@ -23,8 +23,8 @@ import {
     IGitExtensionDelegate,
     IGitRepository,
     IGitService
-} from '../../contrib/git/common/gitService.js';
-import { extHostNamedCustomer, IExtHostContext } from '../../services/extensions/common/extHostCustomers.js';
+} from '@/vs/workbench/contrib/git/common/gitService.js';
+import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
 import {
     ExtHostContext,
     ExtHostGitExtensionShape,
@@ -32,7 +32,7 @@ import {
     GitRepositoryStateDto,
     MainContext,
     MainThreadGitExtensionShape
-} from '../common/extHost.protocol.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
 
 function toGitRefType(type: GitRefTypeDto): GitRefType {
     switch (type) {

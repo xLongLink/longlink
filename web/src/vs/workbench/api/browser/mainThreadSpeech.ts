@@ -16,9 +16,9 @@ import {
     ISpeechToTextEvent,
     ITextToSpeechEvent,
     TextToSpeechStatus
-} from '../../contrib/speech/common/speechService.js';
-import { extHostNamedCustomer, IExtHostContext } from '../../services/extensions/common/extHostCustomers.js';
-import { ExtHostContext, ExtHostSpeechShape, MainContext, MainThreadSpeechShape } from '../common/extHost.protocol.js';
+} from '@/vs/workbench/contrib/speech/common/speechService.js';
+import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
+import { ExtHostContext, ExtHostSpeechShape, MainContext, MainThreadSpeechShape } from '@/vs/workbench/api/common/extHost.protocol.js';
 
 type SpeechToTextSession = { readonly onDidChange: Emitter<ISpeechToTextEvent> };
 

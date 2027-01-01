@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationToken } from '../../../../../src/vs/base/common/cancellation.js';
-import { Disposable, DisposableStore, IDisposable } from '../../../../../src/vs/base/common/lifecycle.js';
-import { Embedding, nextMacrotask } from './embedding.js';
-import { TimeApi } from './timeApi.js';
-import { ROOT_TRACE, TraceContext } from './trace.js';
-import { EventSource, VirtualClock, VirtualEvent, VirtualTime } from './virtualClock.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { Disposable, DisposableStore, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { Embedding, nextMacrotask } from '@web/editor/tests/core/common/virtualScheduling/embedding.js';
+import { TimeApi } from '@web/editor/tests/core/common/virtualScheduling/timeApi.js';
+import { ROOT_TRACE, TraceContext } from '@web/editor/tests/core/common/virtualScheduling/trace.js';
+import { EventSource, VirtualClock, VirtualEvent, VirtualTime } from '@web/editor/tests/core/common/virtualScheduling/virtualClock.js';
 
 // ============================================================================
 // Termination policy

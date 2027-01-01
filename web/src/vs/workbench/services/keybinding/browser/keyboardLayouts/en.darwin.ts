@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IKeymapInfo } from '../../common/keymapInfo.js';
-import { KeyboardLayoutContribution } from './_.contribution.js';
+import { IKeymapInfo } from '@/vs/workbench/services/keybinding/common/keymapInfo.js';
+import { KeyboardLayoutContribution } from '@/vs/workbench/services/keybinding/browser/keyboardLayouts/_.contribution.js';
 
 export const EN_US_DARWIN_LAYOUT: IKeymapInfo = {
     layout: { id: 'com.apple.keylayout.US', lang: 'en', localizedName: 'U.S.', isUSStandard: true },

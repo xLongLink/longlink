@@ -13,15 +13,15 @@ import {
     getNotebookEditorFromEditorPane,
     IActiveNotebookEditor,
     INotebookEditor
-} from '../../contrib/notebook/browser/notebookBrowser.js';
-import { INotebookEditorService } from '../../contrib/notebook/browser/services/notebookEditorService.js';
-import { NotebookTextModel } from '../../contrib/notebook/common/model/notebookTextModel.js';
-import { INotebookService } from '../../contrib/notebook/common/notebookService.js';
-import { editorGroupToColumn } from '../../services/editor/common/editorGroupColumn.js';
-import { IEditorGroupsService } from '../../services/editor/common/editorGroupsService.js';
-import { IEditorService } from '../../services/editor/common/editorService.js';
-import { extHostCustomer, IExtHostContext } from '../../services/extensions/common/extHostCustomers.js';
-import { SerializableObjectWithBuffers } from '../../services/extensions/common/proxyIdentifier.js';
+} from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { INotebookEditorService } from '@/vs/workbench/contrib/notebook/browser/services/notebookEditorService.js';
+import { NotebookTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
+import { INotebookService } from '@/vs/workbench/contrib/notebook/common/notebookService.js';
+import { editorGroupToColumn } from '@/vs/workbench/services/editor/common/editorGroupColumn.js';
+import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { extHostCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
+import { SerializableObjectWithBuffers } from '@/vs/workbench/services/extensions/common/proxyIdentifier.js';
 import {
     ExtHostContext,
     ExtHostNotebookShape,
@@ -29,10 +29,10 @@ import {
     INotebookEditorAddData,
     INotebookModelAddedData,
     MainContext
-} from '../common/extHost.protocol.js';
-import { MainThreadNotebookDocuments } from './mainThreadNotebookDocuments.js';
-import { NotebookDto } from './mainThreadNotebookDto.js';
-import { MainThreadNotebookEditors } from './mainThreadNotebookEditors.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
+import { MainThreadNotebookDocuments } from '@/vs/workbench/api/browser/mainThreadNotebookDocuments.js';
+import { NotebookDto } from '@/vs/workbench/api/browser/mainThreadNotebookDto.js';
+import { MainThreadNotebookEditors } from '@/vs/workbench/api/browser/mainThreadNotebookEditors.js';
 
 interface INotebookAndEditorDelta {
     removedDocuments: URI[];

@@ -9,7 +9,7 @@ import * as crypto from 'crypto';
 import { asPromise } from '@vswork/core/common/async.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { getHashedRemotesFromConfig as baseGetHashedRemotesFromConfig } from '../../../../../../src/vs/workbench/contrib/tags/common/workspaceTags.js';
+import { getHashedRemotesFromConfig as baseGetHashedRemotesFromConfig } from '@/vs/workbench/contrib/tags/common/workspaceTags.js';
 
 function hash(value: string): string {
     return crypto.createHash('sha256').update(value.toString()).digest('hex');

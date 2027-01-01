@@ -32,12 +32,12 @@ import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/s
 import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
 import { DisablementReason, IUpdateService, State, StateType } from '@vswork/platform/update/common/update.js';
 
-import { IWorkbenchContribution } from '../../../common/contributions.js';
-import { IHostService } from '../../../services/host/browser/host.js';
-import { UpdateTitleBarContext, UpdateTitleBarEditorVisibleContext } from '../common/update.js';
-import { computeProgressPercent } from '../common/updateUtils.js';
-import './media/updateTitleBarEntry.css';
-import { UpdateTooltip } from './updateTooltip.js';
+import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
+import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
+import { UpdateTitleBarContext, UpdateTitleBarEditorVisibleContext } from '@/vs/workbench/contrib/update/common/update.js';
+import { computeProgressPercent } from '@/vs/workbench/contrib/update/common/updateUtils.js';
+import '@/vs/workbench/contrib/update/browser/media/updateTitleBarEntry.css';
+import { UpdateTooltip } from '@/vs/workbench/contrib/update/browser/updateTooltip.js';
 
 const UPDATE_TITLE_BAR_ACTION_ID = 'workbench.actions.updateIndicator';
 

@@ -7,13 +7,13 @@ import { CancellationToken } from '@vswork/core/common/cancellation.js';
 import { CancellationError, isCancellationError } from '@vswork/core/common/errors.js';
 import { DisposableStore } from '@vswork/core/common/lifecycle.js';
 
-import { IGitHubCredentials, withGitHubCredentialDeadline } from '../githubCredentialService.js';
-import { normalizeReadApiBaseUri, resolveRawContentUrl, resolveReadApiUrl } from '../githubEndpoints.js';
-import { GitHubRestTextRequest, IGitHubTransport } from '../githubTransport.js';
-import { GitHubRequestError } from '../githubTypes.js';
-import { throwGraphQLErrors } from './graphql.js';
-import { getNextPagePath } from './pagination.js';
-import { ApiRequest, ApiResponse, BufferedApiRequestProvider, parseRequest } from './request.js';
+import { IGitHubCredentials, withGitHubCredentialDeadline } from '@/vs/platform/github/common/githubCredentialService.js';
+import { normalizeReadApiBaseUri, resolveRawContentUrl, resolveReadApiUrl } from '@/vs/platform/github/common/githubEndpoints.js';
+import { GitHubRestTextRequest, IGitHubTransport } from '@/vs/platform/github/common/githubTransport.js';
+import { GitHubRequestError } from '@/vs/platform/github/common/githubTypes.js';
+import { throwGraphQLErrors } from '@/vs/platform/github/common/client/graphql.js';
+import { getNextPagePath } from '@/vs/platform/github/common/client/pagination.js';
+import { ApiRequest, ApiResponse, BufferedApiRequestProvider, parseRequest } from '@/vs/platform/github/common/client/request.js';
 
 /** Executes REST, GraphQL, or public raw-content reads through a caller-owned engine. */
 export class LocalApiRequestProvider extends BufferedApiRequestProvider {

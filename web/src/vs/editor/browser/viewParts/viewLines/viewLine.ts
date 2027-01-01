@@ -9,11 +9,11 @@ import * as platform from '@vswork/core/common/platform.js';
 import * as strings from '@vswork/core/common/strings.js';
 import { isHighContrast } from '@vswork/platform/theme/common/theme.js';
 
-import { EditorFontLigatures } from '../../../common/config/editorOptions.js';
-import { OffsetRange } from '../../../common/core/ranges/offsetRange.js';
-import { StringBuilder } from '../../../common/core/stringBuilder.js';
-import { TextDirection } from '../../../common/model.js';
-import { LineDecoration } from '../../../common/viewLayout/lineDecorations.js';
+import { EditorFontLigatures } from '@/vs/editor/common/config/editorOptions.js';
+import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
+import { StringBuilder } from '@/vs/editor/common/core/stringBuilder.js';
+import { TextDirection } from '@/vs/editor/common/model.js';
+import { LineDecoration } from '@/vs/editor/common/viewLayout/lineDecorations.js';
 import {
     CharacterMapping,
     DomPosition,
@@ -21,15 +21,15 @@ import {
     RenderLineInput,
     renderViewLine,
     RenderWhitespace
-} from '../../../common/viewLayout/viewLineRenderer.js';
-import { ViewportData } from '../../../common/viewLayout/viewLinesViewportData.js';
-import { InlineDecorationType } from '../../../common/viewModel/inlineDecorations.js';
-import { ViewGpuContext } from '../../gpu/viewGpuContext.js';
-import { FloatHorizontalRange, VisibleRanges } from '../../view/renderingContext.js';
-import { IVisibleLine } from '../../view/viewLayer.js';
-import { DomReadingContext } from './domReadingContext.js';
-import { RangeUtil } from './rangeUtil.js';
-import type { ViewLineOptions } from './viewLineOptions.js';
+} from '@/vs/editor/common/viewLayout/viewLineRenderer.js';
+import { ViewportData } from '@/vs/editor/common/viewLayout/viewLinesViewportData.js';
+import { InlineDecorationType } from '@/vs/editor/common/viewModel/inlineDecorations.js';
+import { ViewGpuContext } from '@/vs/editor/browser/gpu/viewGpuContext.js';
+import { FloatHorizontalRange, VisibleRanges } from '@/vs/editor/browser/view/renderingContext.js';
+import { IVisibleLine } from '@/vs/editor/browser/view/viewLayer.js';
+import { DomReadingContext } from '@/vs/editor/browser/viewParts/viewLines/domReadingContext.js';
+import { RangeUtil } from '@/vs/editor/browser/viewParts/viewLines/rangeUtil.js';
+import type { ViewLineOptions } from '@/vs/editor/browser/viewParts/viewLines/viewLineOptions.js';
 
 const canUseFastRenderedViewLine = (function () {
     if (platform.isNative) {

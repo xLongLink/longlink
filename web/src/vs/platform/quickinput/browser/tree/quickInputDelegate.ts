@@ -5,8 +5,8 @@
 
 import { IListVirtualDelegate } from '@vswork/ui/base/list/list.js';
 
-import { IQuickTreeItem } from '../../common/quickInput.js';
-import { QuickInputTreeRenderer } from './quickInputTreeRenderer.js';
+import { IQuickTreeItem } from '@/vs/platform/quickinput/common/quickInput.js';
+import { QuickInputTreeRenderer } from '@/vs/platform/quickinput/browser/tree/quickInputTreeRenderer.js';
 
 /**
  * Delegate for QuickInputTree that provides height and template information.

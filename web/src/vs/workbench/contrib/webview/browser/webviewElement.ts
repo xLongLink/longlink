@@ -40,16 +40,16 @@ import { IRemoteAuthorityResolverService } from '@vswork/platform/remote/common/
 import { ITunnelService } from '@vswork/platform/tunnel/common/tunnel.js';
 import { WebviewPortMappingManager } from '@vswork/platform/webview/common/webviewPortMapping.js';
 
-import { IWorkbenchEnvironmentService } from '../../../services/environment/common/environmentService.js';
-import { IRemoteAgentService } from '../../../services/remote/common/remoteAgentService.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
 import {
     decodeAuthority,
     webviewGenericCspSource,
     webviewMouseActivityEvent,
     webviewRootResourceAuthority
-} from '../common/webview.js';
-import { loadLocalResource, WebviewResourceResponse } from './resourceLoading.js';
-import { WebviewThemeDataProvider } from './themeing.js';
+} from '@/vs/workbench/contrib/webview/common/webview.js';
+import { loadLocalResource, WebviewResourceResponse } from '@/vs/workbench/contrib/webview/browser/resourceLoading.js';
+import { WebviewThemeDataProvider } from '@/vs/workbench/contrib/webview/browser/themeing.js';
 import {
     areWebviewContentOptionsEqual,
     IWebviewElement,
@@ -58,9 +58,9 @@ import {
     WebviewInitInfo,
     WebviewMessageReceivedEvent,
     WebviewOptions
-} from './webview.js';
-import { WebviewFindDelegate, WebviewFindWidget } from './webviewFindWidget.js';
-import { FromWebviewMessage, KeyEvent, ToWebviewMessage, WebViewDragEvent } from './webviewMessages.js';
+} from '@/vs/workbench/contrib/webview/browser/webview.js';
+import { WebviewFindDelegate, WebviewFindWidget } from '@/vs/workbench/contrib/webview/browser/webviewFindWidget.js';
+import { FromWebviewMessage, KeyEvent, ToWebviewMessage, WebViewDragEvent } from '@/vs/workbench/contrib/webview/browser/webviewMessages.js';
 
 interface WebviewContent {
     readonly html: string;

@@ -2,7 +2,7 @@
 
 import { expect, test } from 'bun:test';
 
-import { adjacent } from '../../../../../src/vs/workbench/contrib/references/common/results.js';
+import { adjacent } from '@/vs/workbench/contrib/references/common/results.js';
 
 test('reference navigation wraps and handles dismissed selections and empty results', () => {
     const items = ['first', 'second', 'third'];

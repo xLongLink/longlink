@@ -6,9 +6,9 @@ import path from 'node:path';
 
 import { file, Glob, write } from 'bun';
 
-import { getProductionDependencies } from './core/dependencies.ts';
-import { createGlobFilter } from './core/glob.ts';
-import { mapWithConcurrency, MAX_CONCURRENT_FILE_OPERATIONS, UTF8_BOM } from './core/transpile.ts';
+import { getProductionDependencies } from '@web/editor/build/core/dependencies.ts';
+import { createGlobFilter } from '@web/editor/build/core/glob.ts';
+import { mapWithConcurrency, MAX_CONCURRENT_FILE_OPERATIONS, UTF8_BOM } from '@web/editor/build/core/transpile.ts';
 
 export function runtimeFiles() {
     const assets = new Glob('**/*');

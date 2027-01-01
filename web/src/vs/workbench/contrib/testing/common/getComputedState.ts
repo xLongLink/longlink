@@ -5,8 +5,8 @@
 
 import { Iterable } from '@vswork/core/common/iterator.js';
 
-import { makeEmptyCounts, maxPriority, statePriority, statesInOrder } from './testingStates.js';
-import { TestResultState } from './testTypes.js';
+import { makeEmptyCounts, maxPriority, statePriority, statesInOrder } from '@/vs/workbench/contrib/testing/common/testingStates.js';
+import { TestResultState } from '@/vs/workbench/contrib/testing/common/testTypes.js';
 
 /** Cached child aggregates, owned by the node whose children they describe. */
 export class ComputedStateCache {

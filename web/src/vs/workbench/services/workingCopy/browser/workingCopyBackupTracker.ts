@@ -5,14 +5,14 @@
 
 import { ILogService } from '@vswork/platform/log/common/log.js';
 
-import { IWorkbenchContribution } from '../../../common/contributions.js';
-import { IEditorService } from '../../editor/common/editorService.js';
-import { IFilesConfigurationService } from '../../filesConfiguration/common/filesConfigurationService.js';
-import { ILifecycleService, ShutdownReason } from '../../lifecycle/common/lifecycle.js';
-import { IWorkingCopyBackupService } from '../common/workingCopyBackup.js';
-import { WorkingCopyBackupTracker } from '../common/workingCopyBackupTracker.js';
-import { IWorkingCopyEditorService } from '../common/workingCopyEditorService.js';
-import { IWorkingCopyService } from '../common/workingCopyService.js';
+import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IFilesConfigurationService } from '@/vs/workbench/services/filesConfiguration/common/filesConfigurationService.js';
+import { ILifecycleService, ShutdownReason } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
+import { IWorkingCopyBackupService } from '@/vs/workbench/services/workingCopy/common/workingCopyBackup.js';
+import { WorkingCopyBackupTracker } from '@/vs/workbench/services/workingCopy/common/workingCopyBackupTracker.js';
+import { IWorkingCopyEditorService } from '@/vs/workbench/services/workingCopy/common/workingCopyEditorService.js';
+import { IWorkingCopyService } from '@/vs/workbench/services/workingCopy/common/workingCopyService.js';
 
 export class BrowserWorkingCopyBackupTracker extends WorkingCopyBackupTracker implements IWorkbenchContribution {
     static readonly ID = 'workbench.contrib.browserWorkingCopyBackupTracker';

@@ -23,10 +23,10 @@ import { IInstantiationService } from '@vswork/platform/instantiation/common/ins
 import { ILogService } from '@vswork/platform/log/common/log.js';
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 
-import { Extensions as ViewletExtensions, PaneCompositeRegistry } from '../../browser/panecomposite.js';
-import { CustomTreeView, TreeViewPane } from '../../browser/parts/views/treeView.js';
-import { ViewPaneContainer } from '../../browser/parts/views/viewPaneContainer.js';
-import { IWorkbenchContribution, registerWorkbenchContribution2, WorkbenchPhase } from '../../common/contributions.js';
+import { Extensions as ViewletExtensions, PaneCompositeRegistry } from '@/vs/workbench/browser/panecomposite.js';
+import { CustomTreeView, TreeViewPane } from '@/vs/workbench/browser/parts/views/treeView.js';
+import { ViewPaneContainer } from '@/vs/workbench/browser/parts/views/viewPaneContainer.js';
+import { IWorkbenchContribution, registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
 import {
     Extensions as ViewContainerExtensions,
     ICustomViewDescriptor,
@@ -35,11 +35,11 @@ import {
     IViewsRegistry,
     ViewContainer,
     ViewContainerLocation
-} from '../../common/views.js';
-import { VIEWLET_ID as EXPLORER } from '../../contrib/files/common/files.js';
-import { VIEWLET_ID as REMOTE } from '../../contrib/remote/browser/remoteExplorer.js';
-import { VIEWLET_ID as SCM } from '../../contrib/scm/common/scm.js';
-import { WebviewViewPane } from '../../contrib/webviewView/browser/webviewViewPane.js';
+} from '@/vs/workbench/common/views.js';
+import { VIEWLET_ID as EXPLORER } from '@/vs/workbench/contrib/files/common/files.js';
+import { VIEWLET_ID as REMOTE } from '@/vs/workbench/contrib/remote/browser/remoteExplorer.js';
+import { VIEWLET_ID as SCM } from '@/vs/workbench/contrib/scm/common/scm.js';
+import { WebviewViewPane } from '@/vs/workbench/contrib/webviewView/browser/webviewViewPane.js';
 import {
     Extensions as ExtensionFeaturesRegistryExtensions,
     IExtensionFeaturesRegistry,
@@ -47,14 +47,14 @@ import {
     IRenderedData,
     IRowData,
     ITableData
-} from '../../services/extensionManagement/common/extensionFeatures.js';
-import { isProposedApiEnabled } from '../../services/extensions/common/extensions.js';
+} from '@/vs/workbench/services/extensionManagement/common/extensionFeatures.js';
+import { isProposedApiEnabled } from '@/vs/workbench/services/extensions/common/extensions.js';
 import {
     ExtensionMessageCollector,
     ExtensionsRegistry,
     IExtensionPoint,
     IExtensionPointUser
-} from '../../services/extensions/common/extensionsRegistry.js';
+} from '@/vs/workbench/services/extensions/common/extensionsRegistry.js';
 
 export interface IUserFriendlyViewsContainerDescriptor {
     id: string;

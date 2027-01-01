@@ -23,22 +23,22 @@ import { ITextModel } from '@vswork/editor/common/model.js';
 import { ILanguageFeaturesService } from '@vswork/editor/common/services/languageFeatures.js';
 import { TestDiffProviderFactoryService } from '@vswork/editor/tests/browser/diff/testDiffProviderFactoryService.js';
 
-import { MultiDiffEditorWithFileListWidget } from '../../../../../../src/vs/workbench/contrib/multiDiffEditor/browser/multiDiffEditorWithFileListWidget.js';
+import { MultiDiffEditorWithFileListWidget } from '@/vs/workbench/contrib/multiDiffEditor/browser/multiDiffEditorWithFileListWidget.js';
 import {
     MultiDiffEditorFileListPosition,
     MultiDiffEditorFileListViewMode
-} from '../../../../../../src/vs/workbench/contrib/multiDiffEditor/common/multiDiffEditor.js';
+} from '@/vs/workbench/contrib/multiDiffEditor/common/multiDiffEditor.js';
 import {
     ComponentFixtureContext,
     defineComponentFixture,
     defineThemedFixtureGroup,
     waitForFixtureDomCondition
-} from '../fixtureUtils.js';
+} from '@web/editor/tests/workbench/browser/componentFixtures/fixtureUtils.js';
 import {
     createMultiDiffEditorFixtureDocument,
     createMultiDiffEditorFixtureServices,
     FixtureWorkbenchUIElementFactory
-} from './multiDiffEditorFixtureUtils.js';
+} from '@web/editor/tests/workbench/browser/componentFixtures/editor/multiDiffEditorFixtureUtils.js';
 
 interface IFileListFixtureOptions {
     readonly width: number;

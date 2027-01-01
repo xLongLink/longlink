@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import type { TokenInput } from './editorViewTypes.js';
+import type { TokenInput } from '@/vs/editor/browser/viewParts/editorViewGpu/editorViewTypes.js';
 
 /** The `text-decoration` lines drawn across text. */
 export interface ITextDecorationLines {

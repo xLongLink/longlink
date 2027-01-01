@@ -15,28 +15,28 @@ import {
     toDisposable
 } from '@vswork/core/common/lifecycle.js';
 
-import { createDecorator } from '../../instantiation/common/instantiation.js';
-import { ILogService } from '../../log/common/log.js';
-import { ITelemetryService } from '../../telemetry/common/telemetry.js';
-import { IGitHubAnonymousClient } from './anonymous/anonymous.js';
-import { AnonymousClient } from './anonymous/anonymousClient.js';
-import { BackoffGate } from './backoff.js';
-import { LocalApiRequestProvider } from './client/localApiRequestProvider.js';
-import { GitHubCredentialService, IGitHubCredentials } from './githubCredentialService.js';
-import { deriveGitHubEndpoints, normalizeReadApiBaseUri, resolveReadApiUrl } from './githubEndpoints.js';
-import { GitHubHostCapabilitiesService } from './githubHostCapabilitiesService.js';
-import { PullRequestMutationApi } from './githubPullRequestMutationService.js';
-import { GitHubQueryApi } from './githubQueryService.js';
-import { GitHubQueryService } from './githubQueryServiceImpl.js';
-import { GitHubRateLimitCoordinator } from './githubRateLimitCoordinator.js';
-import { GitHubRequestMetadata } from './githubRequestMetadata.js';
-import { GitHubRequestTelemetry } from './githubRequestTelemetry.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { IGitHubAnonymousClient } from '@/vs/platform/github/common/anonymous/anonymous.js';
+import { AnonymousClient } from '@/vs/platform/github/common/anonymous/anonymousClient.js';
+import { BackoffGate } from '@/vs/platform/github/common/backoff.js';
+import { LocalApiRequestProvider } from '@/vs/platform/github/common/client/localApiRequestProvider.js';
+import { GitHubCredentialService, IGitHubCredentials } from '@/vs/platform/github/common/githubCredentialService.js';
+import { deriveGitHubEndpoints, normalizeReadApiBaseUri, resolveReadApiUrl } from '@/vs/platform/github/common/githubEndpoints.js';
+import { GitHubHostCapabilitiesService } from '@/vs/platform/github/common/githubHostCapabilitiesService.js';
+import { PullRequestMutationApi } from '@/vs/platform/github/common/githubPullRequestMutationService.js';
+import { GitHubQueryApi } from '@/vs/platform/github/common/githubQueryService.js';
+import { GitHubQueryService } from '@/vs/platform/github/common/githubQueryServiceImpl.js';
+import { GitHubRateLimitCoordinator } from '@/vs/platform/github/common/githubRateLimitCoordinator.js';
+import { GitHubRequestMetadata } from '@/vs/platform/github/common/githubRequestMetadata.js';
+import { GitHubRequestTelemetry } from '@/vs/platform/github/common/githubRequestTelemetry.js';
 import {
     GitHubBootstrapReadOptions,
     GitHubRestResponse,
     GitHubTransport,
     IGitHubTransport
-} from './githubTransport.js';
+} from '@/vs/platform/github/common/githubTransport.js';
 import {
     GitHubAuthorizationContext,
     GitHubBootstrapClientOptions,
@@ -46,13 +46,13 @@ import {
     GitHubServiceOptions,
     IGitHubCredentialProvider,
     IGitHubEndpointProvider
-} from './githubTypes.js';
-import { PullRequestMutationService } from './pullRequestMutationService.js';
-import { PullRequestQueryService } from './pullRequestQueryService.js';
-import { IPullRequestResources, PullRequestResourceService } from './pullRequestResourceService.js';
-import { RequestQueue } from './requestQueue.js';
-import { systemRequestScheduler } from './scheduler.js';
-import { BootstrapAccount } from './types.js';
+} from '@/vs/platform/github/common/githubTypes.js';
+import { PullRequestMutationService } from '@/vs/platform/github/common/pullRequestMutationService.js';
+import { PullRequestQueryService } from '@/vs/platform/github/common/pullRequestQueryService.js';
+import { IPullRequestResources, PullRequestResourceService } from '@/vs/platform/github/common/pullRequestResourceService.js';
+import { RequestQueue } from '@/vs/platform/github/common/requestQueue.js';
+import { systemRequestScheduler } from '@/vs/platform/github/common/scheduler.js';
+import { BootstrapAccount } from '@/vs/platform/github/common/types.js';
 
 export const IGitHubService = createDecorator<IGitHubService>('gitHubService');
 

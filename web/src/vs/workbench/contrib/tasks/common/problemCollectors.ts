@@ -22,7 +22,7 @@ import {
     IProblemMatch,
     IWatchingPattern,
     ProblemMatcher
-} from './problemMatcher.js';
+} from '@/vs/workbench/contrib/tasks/common/problemMatcher.js';
 
 export const enum ProblemCollectorEventKind {
     BackgroundProcessingBegins = 'backgroundProcessingBegins',

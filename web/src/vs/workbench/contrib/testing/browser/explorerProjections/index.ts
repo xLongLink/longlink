@@ -13,8 +13,8 @@ import { Iterable } from '@vswork/core/common/iterator.js';
 import { IDisposable } from '@vswork/core/common/lifecycle.js';
 import { MarshalledId } from '@vswork/core/common/marshallingIds.js';
 
-import { InternalTestItem, ITestItemContext, TestItemExpandState, TestResultState } from '../../common/testTypes.js';
-import { isCollapsedInSerializedTestTree, ISerializedTestTreeCollapseState } from './testingViewState.js';
+import { InternalTestItem, ITestItemContext, TestItemExpandState, TestResultState } from '@/vs/workbench/contrib/testing/common/testTypes.js';
+import { isCollapsedInSerializedTestTree, ISerializedTestTreeCollapseState } from '@/vs/workbench/contrib/testing/browser/explorerProjections/testingViewState.js';
 
 /**
  * Describes a rendering of tests in the explorer view. Different

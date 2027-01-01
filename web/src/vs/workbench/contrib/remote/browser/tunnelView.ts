@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import './media/tunnelView.css';
+import '@/vs/workbench/contrib/remote/browser/media/tunnelView.css';
 import * as dom from '@vswork/core/browser/dom.js';
 import { ActionViewItem } from '@vswork/ui/base/actionbar/actionViewItems.js';
 import { Button } from '@vswork/ui/base/button/button.js';
@@ -58,18 +58,18 @@ import {
     TunnelProtocol
 } from '@vswork/platform/tunnel/common/tunnel.js';
 
-import { InlineEditInputBox } from '../../../browser/parts/views/inlineEditInputBox.js';
-import { IViewPaneOptions, ViewPane } from '../../../browser/parts/views/viewPane.js';
-import { STATUS_BAR_REMOTE_ITEM_BACKGROUND } from '../../../common/theme.js';
-import { IEditableData, IViewDescriptor, IViewDescriptorService } from '../../../common/views.js';
-import { IWorkbenchEnvironmentService } from '../../../services/environment/common/environmentService.js';
+import { InlineEditInputBox } from '@/vs/workbench/browser/parts/views/inlineEditInputBox.js';
+import { IViewPaneOptions, ViewPane } from '@/vs/workbench/browser/parts/views/viewPane.js';
+import { STATUS_BAR_REMOTE_ITEM_BACKGROUND } from '@/vs/workbench/common/theme.js';
+import { IEditableData, IViewDescriptor, IViewDescriptorService } from '@/vs/workbench/common/views.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
 import {
     IRemoteExplorerService,
     ITunnelItem,
     TUNNEL_VIEW_ID,
     TunnelEditId,
     TunnelType
-} from '../../../services/remote/common/remoteExplorerService.js';
+} from '@/vs/workbench/services/remote/common/remoteExplorerService.js';
 import {
     Attributes,
     CandidatePort,
@@ -81,9 +81,9 @@ import {
     TunnelCloseReason,
     TunnelModel,
     TunnelSource
-} from '../../../services/remote/common/tunnelModel.js';
-import { IViewsService } from '../../../services/views/common/viewsService.js';
-import { IExternalUriOpenerService } from '../../externalUriOpener/common/externalUriOpenerService.js';
+} from '@/vs/workbench/services/remote/common/tunnelModel.js';
+import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
+import { IExternalUriOpenerService } from '@/vs/workbench/contrib/externalUriOpener/common/externalUriOpenerService.js';
 import {
     appendPortsTableContainer,
     getPortsTableAddressHover,
@@ -93,7 +93,7 @@ import {
     PORTS_TABLE_CELL_TEMPLATE_ID,
     PORTS_TABLE_ROW_HEIGHT,
     PortsTableCellRenderer
-} from './portsTable.js';
+} from '@/vs/workbench/contrib/remote/browser/portsTable.js';
 import {
     copyAddressIcon,
     forwardedPortWithoutProcessIcon,
@@ -105,7 +105,7 @@ import {
     portsViewIcon,
     privatePortIcon,
     stopForwardIcon
-} from './remoteIcons.js';
+} from '@/vs/workbench/contrib/remote/browser/remoteIcons.js';
 
 export const openPreviewEnabledContext = new RawContextKey<boolean>('openPreviewEnabled', false);
 

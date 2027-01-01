@@ -13,17 +13,17 @@ import { ThemeIcon } from '@vswork/core/common/themables.js';
 import { mock } from '@vswork/core/tests/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { type IButtonConfigProvider, WorkbenchButtonBar } from '../../../../../src/vs/platform/actions/browser/buttonbar.js';
-import { MenuItemAction } from '../../../../../src/vs/platform/actions/common/actions.js';
-import { ICommandService } from '../../../../../src/vs/platform/commands/common/commands.js';
-import { IContextKeyService } from '../../../../../src/vs/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '../../../../../src/vs/platform/contextview/browser/contextView.js';
-import { IHoverService } from '../../../../../src/vs/platform/hover/browser/hover.js';
-import { IKeybindingService } from '../../../../../src/vs/platform/keybinding/common/keybinding.js';
-import { ITelemetryService } from '../../../../../src/vs/platform/telemetry/common/telemetry.js';
-import { NullTelemetryService } from '../../../../../src/vs/platform/telemetry/common/telemetryUtils.js';
-import { TestInstantiationService } from '../../instantiation/common/instantiationServiceMock.js';
-import { TestTelemetryService } from '../../telemetry/common/testTelemetryService.js';
+import { type IButtonConfigProvider, WorkbenchButtonBar } from '@/vs/platform/actions/browser/buttonbar.js';
+import { MenuItemAction } from '@/vs/platform/actions/common/actions.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { NullTelemetryService } from '@/vs/platform/telemetry/common/telemetryUtils.js';
+import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
+import { TestTelemetryService } from '@web/editor/tests/platform/telemetry/common/testTelemetryService.js';
 
 const SPINNER_SELECTOR = '.monaco-pixel-spinner';
 

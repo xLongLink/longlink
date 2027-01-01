@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { VSBuffer } from './buffer.js';
-import { MarshalledObject } from './marshalling.js';
-import { MarshalledId } from './marshallingIds.js';
-import { URI, UriComponents } from './uri.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { MarshalledObject } from '@/vs/base/common/marshalling.js';
+import { MarshalledId } from '@/vs/base/common/marshallingIds.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
 
 export interface IURITransformer {
     transformIncoming(uri: UriComponents): UriComponents;

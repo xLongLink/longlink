@@ -11,7 +11,7 @@ import { createToggleActionViewItemProvider, IToggleStyles, Toggle } from '@vswo
 import { IAction } from '@vswork/core/common/actions.js';
 import { Disposable, IDisposable } from '@vswork/core/common/lifecycle.js';
 import Severity from '@vswork/core/common/severity.js';
-import './media/quickInput.css';
+import '@/vs/platform/quickinput/browser/media/quickInput.css';
 
 const $ = dom.$;
 

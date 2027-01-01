@@ -6,12 +6,12 @@
 import { Disposable, MutableDisposable } from '@vswork/core/common/lifecycle.js';
 import * as nls from '@vswork/core/nls.js';
 
-import { IWorkbenchContribution } from '../../../common/contributions.js';
-import { IActivityService, NumberBadge } from '../../../services/activity/common/activity.js';
-import { IFilesConfigurationService } from '../../../services/filesConfiguration/common/filesConfigurationService.js';
-import { IWorkingCopy, WorkingCopyCapabilities } from '../../../services/workingCopy/common/workingCopy.js';
-import { IWorkingCopyService } from '../../../services/workingCopy/common/workingCopyService.js';
-import { VIEWLET_ID } from './files.js';
+import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
+import { IActivityService, NumberBadge } from '@/vs/workbench/services/activity/common/activity.js';
+import { IFilesConfigurationService } from '@/vs/workbench/services/filesConfiguration/common/filesConfigurationService.js';
+import { IWorkingCopy, WorkingCopyCapabilities } from '@/vs/workbench/services/workingCopy/common/workingCopy.js';
+import { IWorkingCopyService } from '@/vs/workbench/services/workingCopy/common/workingCopyService.js';
+import { VIEWLET_ID } from '@/vs/workbench/contrib/files/common/files.js';
 
 export class DirtyFilesIndicator extends Disposable implements IWorkbenchContribution {
     static readonly ID = 'workbench.contrib.dirtyFilesIndicator';

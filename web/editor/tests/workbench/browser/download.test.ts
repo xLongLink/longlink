@@ -17,7 +17,7 @@ import { IFileService } from '@vswork/platform/files/common/files.js';
 import { ISharedWebContentExtractorService } from '@vswork/platform/webContentExtractor/common/webContentExtractor.js';
 import sinon from 'sinon';
 
-import { downloadFile } from '../../../../src/vs/workbench/browser/download.js';
+import { downloadFile } from '@/vs/workbench/browser/download.js';
 
 suite('downloadFile', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

@@ -16,7 +16,7 @@ import {
 import { ColorScheme } from '@vswork/platform/theme/common/theme.js';
 import { IColorTheme } from '@vswork/platform/theme/common/themeService.js';
 
-import { ansiColorIdentifiers, registerColors } from '../../../../../../src/vs/workbench/contrib/terminal/common/terminalColorRegistry.js';
+import { ansiColorIdentifiers, registerColors } from '@/vs/workbench/contrib/terminal/common/terminalColorRegistry.js';
 
 registerColors();
 

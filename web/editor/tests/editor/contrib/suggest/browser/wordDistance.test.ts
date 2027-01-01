@@ -13,22 +13,22 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/comm
 import { NullLogService } from '@vswork/platform/log/common/log.js';
 import { NullTelemetryService } from '@vswork/platform/telemetry/common/telemetryUtils.js';
 
-import { EditorWorkerService } from '../../../../../../src/vs/editor/browser/services/editorWorkerService.js';
-import { IPosition } from '../../../../../../src/vs/editor/common/core/position.js';
-import { IRange } from '../../../../../../src/vs/editor/common/core/range.js';
-import { DEFAULT_WORD_REGEXP } from '../../../../../../src/vs/editor/common/core/wordHelper.js';
-import * as languages from '../../../../../../src/vs/editor/common/languages.js';
-import { ILanguageService } from '../../../../../../src/vs/editor/common/languages/language.js';
-import { ILanguageConfigurationService } from '../../../../../../src/vs/editor/common/languages/languageConfigurationRegistry.js';
-import { EditorWorker } from '../../../../../../src/vs/editor/common/services/editorWebWorker.js';
-import { LanguageFeaturesService } from '../../../../../../src/vs/editor/common/services/languageFeaturesService.js';
-import { IModelService } from '../../../../../../src/vs/editor/common/services/model.js';
-import { ITextResourceConfigurationService } from '../../../../../../src/vs/editor/common/services/textResourceConfiguration.js';
-import { CompletionItem } from '../../../../../../src/vs/editor/contrib/suggest/browser/suggest.js';
-import { WordDistance } from '../../../../../../src/vs/editor/contrib/suggest/browser/wordDistance.js';
-import { createCodeEditorServices, instantiateTestCodeEditor } from '../../../browser/testCodeEditor.js';
-import { TestLanguageConfigurationService } from '../../../common/modes/testLanguageConfigurationService.js';
-import { instantiateTextModel } from '../../../common/testTextModel.js';
+import { EditorWorkerService } from '@/vs/editor/browser/services/editorWorkerService.js';
+import { IPosition } from '@/vs/editor/common/core/position.js';
+import { IRange } from '@/vs/editor/common/core/range.js';
+import { DEFAULT_WORD_REGEXP } from '@/vs/editor/common/core/wordHelper.js';
+import * as languages from '@/vs/editor/common/languages.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { ILanguageConfigurationService } from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
+import { EditorWorker } from '@/vs/editor/common/services/editorWebWorker.js';
+import { LanguageFeaturesService } from '@/vs/editor/common/services/languageFeaturesService.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { ITextResourceConfigurationService } from '@/vs/editor/common/services/textResourceConfiguration.js';
+import { CompletionItem } from '@/vs/editor/contrib/suggest/browser/suggest.js';
+import { WordDistance } from '@/vs/editor/contrib/suggest/browser/wordDistance.js';
+import { createCodeEditorServices, instantiateTestCodeEditor } from '@web/editor/tests/editor/browser/testCodeEditor.js';
+import { TestLanguageConfigurationService } from '@web/editor/tests/editor/common/modes/testLanguageConfigurationService.js';
+import { instantiateTextModel } from '@web/editor/tests/editor/common/testTextModel.js';
 
 suite('suggest, word distance', function () {
     let distance: WordDistance;

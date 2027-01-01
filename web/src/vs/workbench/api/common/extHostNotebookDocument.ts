@@ -8,12 +8,12 @@ import { Schemas } from '@vswork/core/common/network.js';
 import { URI } from '@vswork/core/common/uri.js';
 import * as vscode from 'vscode';
 
-import * as notebookCommon from '../../contrib/notebook/common/notebookCommon.js';
-import * as extHostProtocol from './extHost.protocol.js';
-import { ExtHostDocuments } from './extHostDocuments.js';
-import { ExtHostDocumentsAndEditors } from './extHostDocumentsAndEditors.js';
-import * as extHostTypeConverters from './extHostTypeConverters.js';
-import { NotebookRange } from './extHostTypes.js';
+import * as notebookCommon from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import * as extHostProtocol from '@/vs/workbench/api/common/extHost.protocol.js';
+import { ExtHostDocuments } from '@/vs/workbench/api/common/extHostDocuments.js';
+import { ExtHostDocumentsAndEditors } from '@/vs/workbench/api/common/extHostDocumentsAndEditors.js';
+import * as extHostTypeConverters from '@/vs/workbench/api/common/extHostTypeConverters.js';
+import { NotebookRange } from '@/vs/workbench/api/common/extHostTypes.js';
 
 class RawContentChangeEvent {
     constructor(

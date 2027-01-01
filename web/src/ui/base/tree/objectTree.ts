@@ -6,21 +6,21 @@
 import { memoize } from '@vswork/core/common/decorators.js';
 import { Event } from '@vswork/core/common/event.js';
 import { Iterable } from '@vswork/core/common/iterator.js';
-import { IIdentityProvider, IKeyboardNavigationLabelProvider, IListVirtualDelegate } from '../list/list.js';
+import { IIdentityProvider, IKeyboardNavigationLabelProvider, IListVirtualDelegate } from '@/ui/base/list/list.js';
 import {
     AbstractTree,
     IAbstractTreeOptions,
     IAbstractTreeOptionsUpdate,
     IStickyScrollDelegate,
     StickyScrollNode
-} from './abstractTree.js';
+} from '@/ui/base/tree/abstractTree.js';
 import {
     CompressibleObjectTreeModel,
     ElementMapper,
     ICompressedTreeElement,
     ICompressedTreeNode
-} from './compressedObjectTreeModel.js';
-import { IObjectTreeModel, ObjectTreeModel } from './objectTreeModel.js';
+} from '@/ui/base/tree/compressedObjectTreeModel.js';
+import { IObjectTreeModel, ObjectTreeModel } from '@/ui/base/tree/objectTreeModel.js';
 import {
     ICollapseStateChangeEvent,
     IObjectTreeElement,
@@ -29,7 +29,7 @@ import {
     ITreeNode,
     ITreeRenderer,
     ITreeSorter
-} from './tree.js';
+} from '@/ui/base/tree/tree.js';
 
 export interface IObjectTreeOptions<T, TFilterData = void> extends IAbstractTreeOptions<T, TFilterData> {
     readonly sorter?: ITreeSorter<T>;

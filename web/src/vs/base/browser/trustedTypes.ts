@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '../common/errors.js';
-import { getMonacoEnvironment } from './browser.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { getMonacoEnvironment } from '@/vs/base/browser/browser.js';
 
 type TrustedTypePolicyOptions = import('trusted-types/lib/index.d.ts').TrustedTypePolicyOptions;
 

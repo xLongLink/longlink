@@ -13,31 +13,31 @@ import {
     MutableDisposable
 } from '@vswork/core/common/lifecycle.js';
 
-import { IPosition, Position } from '../../core/position.js';
-import { Range } from '../../core/range.js';
+import { IPosition, Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
 import {
     ILanguageConfigurationService,
     LanguageConfigurationServiceChangeEvent
-} from '../../languages/languageConfigurationRegistry.js';
-import { ignoreBracketsInToken } from '../../languages/supports.js';
-import { LanguageBracketsConfiguration } from '../../languages/supports/languageBracketsConfiguration.js';
-import { BracketsUtils, RichEditBracket, RichEditBrackets } from '../../languages/supports/richEditBrackets.js';
+} from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
+import { ignoreBracketsInToken } from '@/vs/editor/common/languages/supports.js';
+import { LanguageBracketsConfiguration } from '@/vs/editor/common/languages/supports/languageBracketsConfiguration.js';
+import { BracketsUtils, RichEditBracket, RichEditBrackets } from '@/vs/editor/common/languages/supports/richEditBrackets.js';
 import {
     BracketInfo,
     BracketPairInfo,
     BracketPairWithMinIndentationInfo,
     IBracketPairsTextModelPart,
     IFoundBracket
-} from '../../textModelBracketPairs.js';
+} from '@/vs/editor/common/textModelBracketPairs.js';
 import {
     IModelContentChangedEvent,
     IModelLanguageChangedEvent,
     IModelOptionsChangedEvent,
     IModelTokensChangedEvent
-} from '../../textModelEvents.js';
-import { LineTokens } from '../../tokens/lineTokens.js';
-import { TextModel } from '../textModel.js';
-import { BracketPairsTree } from './bracketPairsTree/bracketPairsTree.js';
+} from '@/vs/editor/common/textModelEvents.js';
+import { LineTokens } from '@/vs/editor/common/tokens/lineTokens.js';
+import { TextModel } from '@/vs/editor/common/model/textModel.js';
+import { BracketPairsTree } from '@/vs/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/bracketPairsTree.js';
 
 export class BracketPairsTextModelPart extends Disposable implements IBracketPairsTextModelPart {
     private readonly bracketPairsTree = this._register(new MutableDisposable<IReference<BracketPairsTree>>());

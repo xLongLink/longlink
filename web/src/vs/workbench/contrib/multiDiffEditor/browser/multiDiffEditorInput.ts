@@ -43,7 +43,7 @@ import { ITextResourceConfigurationService } from '@vswork/editor/common/service
 import { ConfirmResult } from '@vswork/platform/dialogs/common/dialogs.js';
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { IEditorConfiguration } from '../../../browser/parts/editor/textEditor.js';
+import { IEditorConfiguration } from '@/vs/workbench/browser/parts/editor/textEditor.js';
 import {
     DEFAULT_EDITOR_ASSOCIATION,
     EditorInputCapabilities,
@@ -54,25 +54,25 @@ import {
     IRevertOptions,
     ISaveOptions,
     IUntypedEditorInput
-} from '../../../common/editor.js';
-import { EditorInput, IEditorCloseHandler } from '../../../common/editor/editorInput.js';
+} from '@/vs/workbench/common/editor.js';
+import { EditorInput, IEditorCloseHandler } from '@/vs/workbench/common/editor/editorInput.js';
 import {
     IEditorResolverService,
     RegisteredEditorPriority
-} from '../../../services/editor/common/editorResolverService.js';
+} from '@/vs/workbench/services/editor/common/editorResolverService.js';
 import {
     ILanguageSupport,
     ITextFileEditorModel,
     ITextFileService,
     TextFileOperationError,
     TextFileOperationResult
-} from '../../../services/textfile/common/textfiles.js';
-import { MultiDiffEditorIcon } from './icons.contribution.js';
+} from '@/vs/workbench/services/textfile/common/textfiles.js';
+import { MultiDiffEditorIcon } from '@/vs/workbench/contrib/multiDiffEditor/browser/icons.contribution.js';
 import {
     IMultiDiffSourceResolverService,
     IResolvedMultiDiffSource,
     MultiDiffEditorItem
-} from './multiDiffSourceResolverService.js';
+} from '@/vs/workbench/contrib/multiDiffEditor/browser/multiDiffSourceResolverService.js';
 
 function isBinaryTextFileOperationError(error: unknown): error is TextFileOperationError {
     return (

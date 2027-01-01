@@ -22,16 +22,16 @@ import {
     ProgressLocation
 } from '@vswork/platform/progress/common/progress.js';
 
-import { MainThreadProgress } from '../../../../../src/vs/workbench/api/browser/mainThreadProgress.js';
+import { MainThreadProgress } from '@/vs/workbench/api/browser/mainThreadProgress.js';
 import {
     ExtHostProgressShape,
     IProgressOptionsDto,
     IProgressStepDto
-} from '../../../../../src/vs/workbench/api/common/extHost.protocol.js';
-import { ExtHostProgress } from '../../../../../src/vs/workbench/api/common/extHostProgress.js';
-import { ProgressLocation as ExtensionProgressLocation } from '../../../../../src/vs/workbench/api/common/extHostTypes.js';
-import { nullExtensionDescription } from '../../../../../src/vs/workbench/services/extensions/common/extensions.js';
-import { SingleProxyRPCProtocol } from '../common/testRPCProtocol.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
+import { ExtHostProgress } from '@/vs/workbench/api/common/extHostProgress.js';
+import { ProgressLocation as ExtensionProgressLocation } from '@/vs/workbench/api/common/extHostTypes.js';
+import { nullExtensionDescription } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { SingleProxyRPCProtocol } from '@web/editor/tests/workbench/api/common/testRPCProtocol.js';
 
 suite('MainThreadProgress', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

@@ -10,7 +10,7 @@ import {
 } from '@vswork/platform/configuration/common/configurationRegistry.js';
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 
-import { OutlineConfigKeys } from '../../../services/outline/browser/outline.js';
+import { OutlineConfigKeys } from '@/vs/workbench/services/outline/browser/outline.js';
 
 Registry.as<IConfigurationRegistry>(ConfigurationExtensions.Configuration).registerConfiguration({
     id: 'outline',

@@ -12,13 +12,13 @@ import { ManagedSettingsData } from '@vswork/core/common/policy.js';
 import { isObject } from '@vswork/core/common/types.js';
 import { URI } from '@vswork/core/common/uri.js';
 
-import { FileOperationError, FileOperationResult, IFileService } from '../../files/common/files.js';
-import { ILogService } from '../../log/common/log.js';
+import { FileOperationError, FileOperationResult, IFileService } from '@/vs/platform/files/common/files.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
 import {
     IFileManagedSettingsService,
     normalizeManagedSettings,
     RawManagedSettingsData
-} from './copilotManagedSettings.js';
+} from '@/vs/platform/policy/common/copilotManagedSettings.js';
 
 /**
  * Upper bound on the size of `managed-settings.json` we will read into the main process. A

@@ -14,32 +14,32 @@ import { createFileSystemProviderError, FileSystemProviderErrorCode } from '@vsw
 import { ILogService } from '@vswork/platform/log/common/log.js';
 import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
 
-import { IViewDescriptorService, ViewContainer, ViewContainerLocation } from '../../../common/views.js';
-import { IWorkbenchConfigurationService } from '../../../services/configuration/common/configuration.js';
-import { parseLayoutSettings } from '../../../services/configuration/common/configurationModels.js';
+import { IViewDescriptorService, ViewContainer, ViewContainerLocation } from '@/vs/workbench/common/views.js';
+import { IWorkbenchConfigurationService } from '@/vs/workbench/services/configuration/common/configuration.js';
+import { parseLayoutSettings } from '@/vs/workbench/services/configuration/common/configurationModels.js';
 import {
     EditorGroupLayout,
     GroupLayoutArgument,
     GroupOrientation,
     IEditorGroupsService
-} from '../../../services/editor/common/editorGroupsService.js';
-import { IExtensionService } from '../../../services/extensions/common/extensions.js';
+} from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
 import {
     IPartsLayoutState,
     IWorkbenchLayoutService,
     Position
-} from '../../../services/layout/browser/layoutService.js';
+} from '@/vs/workbench/services/layout/browser/layoutService.js';
 import {
     IPaneCompositePartService,
     IPinnedViewContainerState
-} from '../../../services/panecomposite/browser/panecomposite.js';
-import { getLayoutSettingsResource, ILayoutSettingsStore } from './layoutSettingsFileSystemProvider.js';
+} from '@/vs/workbench/services/panecomposite/browser/panecomposite.js';
+import { getLayoutSettingsResource, ILayoutSettingsStore } from '@/vs/workbench/contrib/namedLayouts/browser/layoutSettingsFileSystemProvider.js';
 import {
     DEFAULT_NAMED_LAYOUT_ID,
     INamedLayout,
     INamedLayoutsService,
     NAMED_LAYOUTS_ENABLED_SETTING
-} from './namedLayouts.js';
+} from '@/vs/workbench/contrib/namedLayouts/browser/namedLayouts.js';
 
 /**
  * The prefix of the keys that store the named layouts in the application storage, so that all profiles have the same layouts, which are

@@ -13,41 +13,41 @@ import * as platform from '@vswork/core/common/platform.js';
 import * as resources from '@vswork/core/common/resources.js';
 import { StopWatch } from '@vswork/core/common/stopwatch.js';
 import { URI } from '@vswork/core/common/uri.js';
-import './links.css';
+import '@/vs/editor/contrib/links/browser/links.css';
 import * as nls from '@vswork/core/nls.js';
 import { INotificationService } from '@vswork/platform/notification/common/notification.js';
 import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
 
-import { ICodeEditor, MouseTargetType } from '../../../browser/editorBrowser.js';
+import { ICodeEditor, MouseTargetType } from '@/vs/editor/browser/editorBrowser.js';
 import {
     EditorAction,
     EditorContributionInstantiation,
     registerEditorAction,
     registerEditorContribution,
     ServicesAccessor
-} from '../../../browser/editorExtensions.js';
-import { EditorOption } from '../../../common/config/editorOptions.js';
-import { Position } from '../../../common/core/position.js';
-import { IEditorContribution } from '../../../common/editorCommon.js';
-import { LanguageFeatureRegistry } from '../../../common/languageFeatureRegistry.js';
-import { LinkProvider } from '../../../common/languages.js';
+} from '@/vs/editor/browser/editorExtensions.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { IEditorContribution } from '@/vs/editor/common/editorCommon.js';
+import { LanguageFeatureRegistry } from '@/vs/editor/common/languageFeatureRegistry.js';
+import { LinkProvider } from '@/vs/editor/common/languages.js';
 import {
     IModelDecorationsChangeAccessor,
     IModelDeltaDecoration,
     TrackedRangeStickiness
-} from '../../../common/model.js';
-import { ModelDecorationOptions } from '../../../common/model/textModel.js';
+} from '@/vs/editor/common/model.js';
+import { ModelDecorationOptions } from '@/vs/editor/common/model/textModel.js';
 import {
     IFeatureDebounceInformation,
     ILanguageFeatureDebounceService
-} from '../../../common/services/languageFeatureDebounce.js';
-import { ILanguageFeaturesService } from '../../../common/services/languageFeatures.js';
+} from '@/vs/editor/common/services/languageFeatureDebounce.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
 import {
     ClickLinkGesture,
     ClickLinkKeyboardEvent,
     ClickLinkMouseEvent
-} from '../../gotoSymbol/browser/link/clickLinkGesture.js';
-import { getLinks, Link, LinksList } from './getLinks.js';
+} from '@/vs/editor/contrib/gotoSymbol/browser/link/clickLinkGesture.js';
+import { getLinks, Link, LinksList } from '@/vs/editor/contrib/links/browser/getLinks.js';
 
 export class LinkDetector extends Disposable implements IEditorContribution {
     public static readonly ID: string = 'editor.linkDetector';

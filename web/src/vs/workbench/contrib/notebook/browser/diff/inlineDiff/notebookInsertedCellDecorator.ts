@@ -5,9 +5,9 @@
 
 import { Disposable, DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
 
-import { overviewRulerAddedForeground } from '../../../../scm/common/quickDiff.js';
-import { INotebookEditor, NotebookOverviewRulerLane } from '../../notebookBrowser.js';
-import { CellDiffInfo } from '../notebookDiffViewModel.js';
+import { overviewRulerAddedForeground } from '@/vs/workbench/contrib/scm/common/quickDiff.js';
+import { INotebookEditor, NotebookOverviewRulerLane } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { CellDiffInfo } from '@/vs/workbench/contrib/notebook/browser/diff/notebookDiffViewModel.js';
 
 export class NotebookInsertedCellDecorator extends Disposable {
     private readonly decorators = this._register(new DisposableStore());

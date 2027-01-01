@@ -20,20 +20,20 @@ import { ConfirmResult, IDialogService, IPromptButton } from '@vswork/platform/d
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
 
-import { IRevertOptions, SaveSourceRegistry } from '../../../common/editor.js';
-import { EditorModel } from '../../../common/editor/editorModel.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
+import { IRevertOptions, SaveSourceRegistry } from '@/vs/workbench/common/editor.js';
+import { EditorModel } from '@/vs/workbench/common/editor/editorModel.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import {
     ITextFileEditorModel,
     ITextFileSaveOptions,
     ITextFileService
-} from '../../../services/textfile/common/textfiles.js';
-import { StorageCloseWithConflicts } from '../common/mergeEditor.js';
-import { MergeEditorInputData } from './mergeEditorInput.js';
-import { conflictMarkers } from './mergeMarkers/mergeMarkersController.js';
-import { MergeDiffComputer } from './model/diffComputer.js';
-import { InputData, MergeEditorModel } from './model/mergeEditorModel.js';
-import { MergeEditorTelemetry } from './telemetry.js';
+} from '@/vs/workbench/services/textfile/common/textfiles.js';
+import { StorageCloseWithConflicts } from '@/vs/workbench/contrib/mergeEditor/common/mergeEditor.js';
+import { MergeEditorInputData } from '@/vs/workbench/contrib/mergeEditor/browser/mergeEditorInput.js';
+import { conflictMarkers } from '@/vs/workbench/contrib/mergeEditor/browser/mergeMarkers/mergeMarkersController.js';
+import { MergeDiffComputer } from '@/vs/workbench/contrib/mergeEditor/browser/model/diffComputer.js';
+import { InputData, MergeEditorModel } from '@/vs/workbench/contrib/mergeEditor/browser/model/mergeEditorModel.js';
+import { MergeEditorTelemetry } from '@/vs/workbench/contrib/mergeEditor/browser/telemetry.js';
 
 export interface MergeEditorArgs {
     base: URI;

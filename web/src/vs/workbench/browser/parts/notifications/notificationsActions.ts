@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import './media/notificationsActions.css';
+import '@/vs/workbench/browser/parts/notifications/media/notificationsActions.css';
 import { Action } from '@vswork/core/common/actions.js';
 import { Codicon } from '@vswork/core/common/codicons.js';
 import { ThemeIcon } from '@vswork/core/common/themables.js';
@@ -16,7 +16,7 @@ import {
 } from '@vswork/platform/notification/common/notificationTelemetry.js';
 import { registerIcon } from '@vswork/platform/theme/common/iconRegistry.js';
 
-import { INotificationViewItem, NotificationsPosition } from '../../../common/notifications.js';
+import { INotificationViewItem, NotificationsPosition } from '@/vs/workbench/common/notifications.js';
 import {
     CLEAR_ALL_NOTIFICATIONS,
     CLEAR_NOTIFICATION,
@@ -25,7 +25,7 @@ import {
     HIDE_NOTIFICATIONS_CENTER,
     TOGGLE_DO_NOT_DISTURB_MODE,
     TOGGLE_DO_NOT_DISTURB_MODE_BY_SOURCE
-} from './notificationsCommands.js';
+} from '@/vs/workbench/browser/parts/notifications/notificationsCommands.js';
 
 const clearIcon = registerIcon(
     'notifications-clear',

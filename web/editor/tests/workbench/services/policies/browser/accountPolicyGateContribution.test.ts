@@ -38,14 +38,14 @@ import { MockContextKeyService } from '@vswork/platform/tests/keybinding/common/
 import { TestNotificationService } from '@vswork/platform/tests/notification/common/testNotificationService.js';
 import * as sinon from 'sinon';
 
-import { AccountPolicyGateContribution } from '../../../../../../src/vs/workbench/services/policies/browser/accountPolicyGateContribution.js';
+import { AccountPolicyGateContribution } from '@/vs/workbench/services/policies/browser/accountPolicyGateContribution.js';
 import {
     AccountPolicyGateState,
     AccountPolicyGateUnsatisfiedReason,
     ChatAccountPolicyGateActiveContext,
     IAccountPolicyGateInfo,
     IAccountPolicyGateService
-} from '../../../../../../src/vs/workbench/services/policies/common/accountPolicyService.js';
+} from '@/vs/workbench/services/policies/common/accountPolicyService.js';
 
 class TestAccountPolicyGateService extends mock<IAccountPolicyGateService>() {
     private _gateInfo: IAccountPolicyGateInfo = { state: AccountPolicyGateState.Inactive };

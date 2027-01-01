@@ -14,10 +14,10 @@ import { IContextKeyService } from '@vswork/platform/contextkey/common/contextke
 import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
 import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
 
-import { ICellRange } from '../../notebook/common/notebookRange.js';
-import { CommentFormActions } from './commentFormActions.js';
-import { CommentMenus } from './commentMenus.js';
-import { ICommentService } from './commentService.js';
+import { ICellRange } from '@/vs/workbench/contrib/notebook/common/notebookRange.js';
+import { CommentFormActions } from '@/vs/workbench/contrib/comments/browser/commentFormActions.js';
+import { CommentMenus } from '@/vs/workbench/contrib/comments/browser/commentMenus.js';
+import { ICommentService } from '@/vs/workbench/contrib/comments/browser/commentService.js';
 
 export class CommentThreadAdditionalActions<T extends IRange | ICellRange> extends Disposable {
     private _container: HTMLElement | null;

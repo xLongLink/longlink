@@ -9,7 +9,7 @@ import { equals } from '@vswork/core/common/objects.js';
 import { ManagedSettingsData } from '@vswork/core/common/policy.js';
 import { IChannel, IServerChannel } from '@vswork/core/parts/ipc/common/ipc.js';
 
-import { IFileManagedSettingsService, RawManagedSettingsData } from './copilotManagedSettings.js';
+import { IFileManagedSettingsService, RawManagedSettingsData } from '@/vs/platform/policy/common/copilotManagedSettings.js';
 
 export class FileManagedSettingsChannel implements IServerChannel {
     private readonly disposables = new DisposableStore();

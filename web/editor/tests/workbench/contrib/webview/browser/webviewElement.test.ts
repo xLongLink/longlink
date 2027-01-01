@@ -47,23 +47,23 @@ import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIden
 import { UriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentityService.js';
 import sinon from 'sinon';
 
-import { SASH_GRIPPERS_HIDDEN_ATTRIBUTE, SashGrippersController } from '../../../../../../src/vs/workbench/contrib/sash/browser/sash.js';
-import { WebviewThemeDataProvider } from '../../../../../../src/vs/workbench/contrib/webview/browser/themeing.js';
-import { WebviewOptions } from '../../../../../../src/vs/workbench/contrib/webview/browser/webview.js';
-import { WebviewElement } from '../../../../../../src/vs/workbench/contrib/webview/browser/webviewElement.js';
-import { FromWebviewMessage, ToWebviewMessage } from '../../../../../../src/vs/workbench/contrib/webview/browser/webviewMessages.js';
+import { SASH_GRIPPERS_HIDDEN_ATTRIBUTE, SashGrippersController } from '@/vs/workbench/contrib/sash/browser/sash.js';
+import { WebviewThemeDataProvider } from '@/vs/workbench/contrib/webview/browser/themeing.js';
+import { WebviewOptions } from '@/vs/workbench/contrib/webview/browser/webview.js';
+import { WebviewElement } from '@/vs/workbench/contrib/webview/browser/webviewElement.js';
+import { FromWebviewMessage, ToWebviewMessage } from '@/vs/workbench/contrib/webview/browser/webviewMessages.js';
 import {
     asWebviewUri,
     WebviewMouseActivity,
     webviewMouseActivityEvent,
     webviewRootResourceAuthority
-} from '../../../../../../src/vs/workbench/contrib/webview/common/webview.js';
-import { IWorkbenchEnvironmentService } from '../../../../../../src/vs/workbench/services/environment/common/environmentService.js';
+} from '@/vs/workbench/contrib/webview/common/webview.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
 import {
     IRemoteAgentConnection,
     IRemoteAgentService
-} from '../../../../../../src/vs/workbench/services/remote/common/remoteAgentService.js';
-import { TestFileService } from '../../../common/workbenchTestServices.js';
+} from '@/vs/workbench/services/remote/common/remoteAgentService.js';
+import { TestFileService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
 
 suite('WebviewElement', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

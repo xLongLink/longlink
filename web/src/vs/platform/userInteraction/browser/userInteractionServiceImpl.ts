@@ -7,8 +7,8 @@ import { getWindow, IFocusTracker, ModifierKeyEmitter, trackFocus } from '@vswor
 import { DisposableStore } from '@vswork/core/common/lifecycle.js';
 import { IObservable, IReader, observableFromEvent, observableValue } from '@vswork/core/common/observable.js';
 
-import { InstantiationType, registerSingleton } from '../../instantiation/common/extensions.js';
-import { IModifierKeyStatus, IUserInteractionService } from './userInteractionService.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { IModifierKeyStatus, IUserInteractionService } from '@/vs/platform/userInteraction/browser/userInteractionService.js';
 
 export class UserInteractionService implements IUserInteractionService {
     readonly _serviceBrand: undefined;

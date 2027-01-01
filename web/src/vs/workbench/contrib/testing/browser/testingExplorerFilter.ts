@@ -26,12 +26,12 @@ import {
     ContextScopedSuggestEnabledInputWithHistory,
     SuggestEnabledInputWithHistory,
     SuggestResultsProvider
-} from '../../codeEditor/browser/suggestEnabledInput/suggestEnabledInput.js';
-import { StoredValue } from '../common/storedValue.js';
-import { ITestExplorerFilterState, TestFilterTerm } from '../common/testExplorerFilterState.js';
-import { ITestService } from '../common/testService.js';
-import { denamespaceTestTag } from '../common/testTypes.js';
-import { testingFilterIcon } from './icons.js';
+} from '@/vs/workbench/contrib/codeEditor/browser/suggestEnabledInput/suggestEnabledInput.js';
+import { StoredValue } from '@/vs/workbench/contrib/testing/common/storedValue.js';
+import { ITestExplorerFilterState, TestFilterTerm } from '@/vs/workbench/contrib/testing/common/testExplorerFilterState.js';
+import { ITestService } from '@/vs/workbench/contrib/testing/common/testService.js';
+import { denamespaceTestTag } from '@/vs/workbench/contrib/testing/common/testTypes.js';
+import { testingFilterIcon } from '@/vs/workbench/contrib/testing/browser/icons.js';
 
 const testFilterDescriptions: { [K in TestFilterTerm]: string } = {
     [TestFilterTerm.Failed]: localize('testing.filters.showOnlyFailed', 'Show Only Failed Tests'),

@@ -8,9 +8,9 @@ import assert from 'assert';
 import { renderMarkdown } from '@vswork/core/browser/markdownRenderer.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { getEditorMarkdownSanitizerConfig } from '../../../../src/vs/editor/browser/editorMarkdownSanitizer.js';
-import { EditorOption, IEditorMarkdownImagesOptions } from '../../../../src/vs/editor/common/config/editorOptions.js';
-import { withTestCodeEditor } from './testCodeEditor.js';
+import { getEditorMarkdownSanitizerConfig } from '@/vs/editor/browser/editorMarkdownSanitizer.js';
+import { EditorOption, IEditorMarkdownImagesOptions } from '@/vs/editor/common/config/editorOptions.js';
+import { withTestCodeEditor } from '@web/editor/tests/editor/browser/testCodeEditor.js';
 
 suite('Editor Markdown images', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

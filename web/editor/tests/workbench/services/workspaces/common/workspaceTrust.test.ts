@@ -56,20 +56,20 @@ import {
     WorkspaceTrustUriResponse
 } from '@vswork/platform/workspace/common/workspaceTrust.js';
 
-import { Memento } from '../../../../../../src/vs/workbench/common/memento.js';
-import { IWorkbenchEnvironmentService } from '../../../../../../src/vs/workbench/services/environment/common/environmentService.js';
-import { CanonicalUriService } from '../../../../../../src/vs/workbench/services/workspaces/common/canonicalUriService.js';
+import { Memento } from '@/vs/workbench/common/memento.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { CanonicalUriService } from '@/vs/workbench/services/workspaces/common/canonicalUriService.js';
 import {
     WORKSPACE_TRUST_STORAGE_KEY,
     WorkspaceTrustEnablementService,
     WorkspaceTrustManagementService,
     WorkspaceTrustRequestService
-} from '../../../../../../src/vs/workbench/services/workspaces/common/workspaceTrust.js';
+} from '@/vs/workbench/services/workspaces/common/workspaceTrust.js';
 import {
     TestContextService,
     TestStorageService,
     TestWorkspaceTrustEnablementService
-} from '../../../common/workbenchTestServices.js';
+} from '@web/editor/tests/workbench/common/workbenchTestServices.js';
 
 /**
  * A window that shows another workspace in place under its own workspace id, as an editor window in Agents mode does.

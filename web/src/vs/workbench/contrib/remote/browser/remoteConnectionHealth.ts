@@ -16,14 +16,14 @@ import { getRemoteName, getRemoteServerRootPath } from '@vswork/platform/remote/
 import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
 import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
 
-import { IWorkbenchContribution } from '../../../common/contributions.js';
-import { IBannerService } from '../../../services/banner/browser/bannerService.js';
-import { IWorkbenchEnvironmentService } from '../../../services/environment/common/environmentService.js';
-import { IHostService } from '../../../services/host/browser/host.js';
+import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
+import { IBannerService } from '@/vs/workbench/services/banner/browser/bannerService.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
 import {
     IRemoteAgentService,
     remoteConnectionLatencyMeasurer
-} from '../../../services/remote/common/remoteAgentService.js';
+} from '@/vs/workbench/services/remote/common/remoteAgentService.js';
 
 const REMOTE_UNSUPPORTED_CONNECTION_CHOICE_KEY = 'remote.unsupportedConnectionChoice';
 const BANNER_REMOTE_UNSUPPORTED_CONNECTION_DISMISSED_KEY = 'workbench.banner.remote.unsupportedConnection.dismissed';

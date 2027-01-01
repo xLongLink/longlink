@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { stringHash } from '../hash.js';
-import { computeCodePoint, isHighSurrogate, isLowSurrogate } from '../strings.js';
-import { Constants } from '../uint.js';
-import { DiffChange } from './diffChange.js';
+import { stringHash } from '@/vs/base/common/hash.js';
+import { computeCodePoint, isHighSurrogate, isLowSurrogate } from '@/vs/base/common/strings.js';
+import { Constants } from '@/vs/base/common/uint.js';
+import { DiffChange } from '@/vs/base/common/diff/diffChange.js';
 
 export class StringDiffSequence implements ISequence {
     constructor(private source: string) {}

@@ -3,18 +3,18 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { BugIndicatingError, onUnexpectedError } from '../../../errors.js';
-import { hasKey, isDefined } from '../../../types.js';
-import { IObservable, IObserver } from '../../base.js';
-import { DebugLocation } from '../../debugLocation.js';
-import { BaseObservable } from '../../observables/baseObservable.js';
-import { Derived, DerivedState } from '../../observables/derivedImpl.js';
-import { FromEventObservable } from '../../observables/observableFromEvent.js';
-import { ObservableValue } from '../../observables/observableValue.js';
-import { AutorunObserver, AutorunState } from '../../reactions/autorunImpl.js';
-import { TransactionImpl } from '../../transaction.js';
-import { formatValue } from '../consoleObservableLogger.js';
-import { IChangeInformation, IObservableLogger, LoggedAutorun } from '../logging.js';
+import { BugIndicatingError, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { hasKey, isDefined } from '@/vs/base/common/types.js';
+import { IObservable, IObserver } from '@/vs/base/common/observableInternal/base.js';
+import { DebugLocation } from '@/vs/base/common/observableInternal/debugLocation.js';
+import { BaseObservable } from '@/vs/base/common/observableInternal/observables/baseObservable.js';
+import { Derived, DerivedState } from '@/vs/base/common/observableInternal/observables/derivedImpl.js';
+import { FromEventObservable } from '@/vs/base/common/observableInternal/observables/observableFromEvent.js';
+import { ObservableValue } from '@/vs/base/common/observableInternal/observables/observableValue.js';
+import { AutorunObserver, AutorunState } from '@/vs/base/common/observableInternal/reactions/autorunImpl.js';
+import { TransactionImpl } from '@/vs/base/common/observableInternal/transaction.js';
+import { formatValue } from '@/vs/base/common/observableInternal/logging/consoleObservableLogger.js';
+import { IChangeInformation, IObservableLogger, LoggedAutorun } from '@/vs/base/common/observableInternal/logging/logging.js';
 import {
     IObsDeclaration,
     ITransactionState,
@@ -22,9 +22,9 @@ import {
     ObserverInstanceState,
     ObsInstanceId,
     ObsStateUpdate
-} from './debuggerApi.js';
-import { registerDebugChannel } from './debuggerRpc.js';
-import { deepAssign, deepAssignDeleteNulls, Throttler } from './utils.js';
+} from '@/vs/base/common/observableInternal/logging/debugger/debuggerApi.js';
+import { registerDebugChannel } from '@/vs/base/common/observableInternal/logging/debugger/debuggerRpc.js';
+import { deepAssign, deepAssignDeleteNulls, Throttler } from '@/vs/base/common/observableInternal/logging/debugger/utils.js';
 
 interface IInstanceInfo {
     declarationId: number;

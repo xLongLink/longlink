@@ -5,10 +5,10 @@
 
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 
-import { ICodeEditor, MouseTargetType } from '../../../browser/editorBrowser.js';
-import { EditorContributionInstantiation, registerEditorContribution } from '../../../browser/editorExtensions.js';
-import { EditorOption } from '../../../common/config/editorOptions.js';
-import { IEditorContribution } from '../../../common/editorCommon.js';
+import { ICodeEditor, MouseTargetType } from '@/vs/editor/browser/editorBrowser.js';
+import { EditorContributionInstantiation, registerEditorContribution } from '@/vs/editor/browser/editorExtensions.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { IEditorContribution } from '@/vs/editor/common/editorCommon.js';
 
 class LongLinesHelper extends Disposable implements IEditorContribution {
     public static readonly ID = 'editor.contrib.longLinesHelper';

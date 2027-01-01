@@ -11,11 +11,11 @@ import { URI, UriComponents } from '@vswork/core/common/uri.js';
 import { ISerializedModelContentChangedEvent } from '@vswork/editor/common/textModelEvents.js';
 import type * as vscode from 'vscode';
 
-import { ExtHostDocumentsShape, IMainContext, MainContext, MainThreadDocumentsShape } from './extHost.protocol.js';
-import { ExtHostDocumentData, setWordDefinitionFor } from './extHostDocumentData.js';
-import { ExtHostDocumentsAndEditors } from './extHostDocumentsAndEditors.js';
-import * as TypeConverters from './extHostTypeConverters.js';
-import { TextDocumentChangeReason } from './extHostTypes.js';
+import { ExtHostDocumentsShape, IMainContext, MainContext, MainThreadDocumentsShape } from '@/vs/workbench/api/common/extHost.protocol.js';
+import { ExtHostDocumentData, setWordDefinitionFor } from '@/vs/workbench/api/common/extHostDocumentData.js';
+import { ExtHostDocumentsAndEditors } from '@/vs/workbench/api/common/extHostDocumentsAndEditors.js';
+import * as TypeConverters from '@/vs/workbench/api/common/extHostTypeConverters.js';
+import { TextDocumentChangeReason } from '@/vs/workbench/api/common/extHostTypes.js';
 
 export class ExtHostDocuments implements ExtHostDocumentsShape {
     private readonly _toDispose = new DisposableStore();

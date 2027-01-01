@@ -13,7 +13,7 @@ import { language } from '@vswork/core/common/platform.js';
 import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
 import type { IHoverService } from '@vswork/platform/hover/browser/hover.js';
 
-import { COMMENTS_SECTION, ICommentsConfiguration } from '../common/commentsConfiguration.js';
+import { COMMENTS_SECTION, ICommentsConfiguration } from '@/vs/workbench/contrib/comments/common/commentsConfiguration.js';
 
 export class TimestampWidget extends Disposable {
     private _date: HTMLElement;

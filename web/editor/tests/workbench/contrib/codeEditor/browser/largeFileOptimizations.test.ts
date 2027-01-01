@@ -15,8 +15,8 @@ import { createTextModel } from '@vswork/editor/tests/common/testTextModel.js';
 import { InMemoryStorageService } from '@vswork/platform/storage/common/storage.js';
 import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
 
-import { LargeFileOptimizationsWarner } from '../../../../../../src/vs/workbench/contrib/codeEditor/browser/largeFileOptimizations.js';
-import { NotificationService } from '../../../../../../src/vs/workbench/services/notification/common/notificationService.js';
+import { LargeFileOptimizationsWarner } from '@/vs/workbench/contrib/codeEditor/browser/largeFileOptimizations.js';
+import { NotificationService } from '@/vs/workbench/services/notification/common/notificationService.js';
 
 suite('LargeFileOptimizationsWarner', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

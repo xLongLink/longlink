@@ -17,8 +17,8 @@ import { TestInstantiationService } from '@vswork/platform/tests/instantiation/c
 import {
     IInlineEditInputBoxOptions,
     InlineEditInputBox
-} from '../../../../../../src/vs/workbench/browser/parts/views/inlineEditInputBox.js';
-import { IEditableData } from '../../../../../../src/vs/workbench/common/views.js';
+} from '@/vs/workbench/browser/parts/views/inlineEditInputBox.js';
+import { IEditableData } from '@/vs/workbench/common/views.js';
 
 suite('InlineEditInputBox', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

@@ -9,7 +9,7 @@ import { Disposable } from '@vswork/core/common/lifecycle.js';
 import { equals } from '@vswork/core/common/objects.js';
 import { IUserDataProfile } from '@vswork/platform/userDataProfile/common/userDataProfile.js';
 
-import { DidChangeUserDataProfileEvent, IUserDataProfileService } from './userDataProfile.js';
+import { DidChangeUserDataProfileEvent, IUserDataProfileService } from '@/vs/workbench/services/userDataProfile/common/userDataProfile.js';
 
 export class UserDataProfileService extends Disposable implements IUserDataProfileService {
     readonly _serviceBrand: undefined;

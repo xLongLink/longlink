@@ -6,7 +6,7 @@
 import type { Language, Parser, Query } from '@vscode/tree-sitter-wasm';
 import { IReader } from '@vswork/core/common/observable.js';
 
-import { ITreeSitterLibraryService } from '../../common/services/treeSitter/treeSitterLibraryService.js';
+import { ITreeSitterLibraryService } from '@/vs/editor/common/services/treeSitter/treeSitterLibraryService.js';
 
 export class StandaloneTreeSitterLibraryService implements ITreeSitterLibraryService {
     readonly _serviceBrand: undefined;

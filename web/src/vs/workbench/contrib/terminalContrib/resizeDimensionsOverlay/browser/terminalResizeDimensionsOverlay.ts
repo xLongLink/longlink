@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import './media/terminalResizeDimensionsOverlay.css';
+import '@/vs/workbench/contrib/terminalContrib/resizeDimensionsOverlay/browser/media/terminalResizeDimensionsOverlay.css';
 import { $ } from '@vswork/core/browser/dom.js';
 import { disposableTimeout } from '@vswork/core/common/async.js';
 import { Disposable, type IDisposable, MutableDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
 
-import type { IXtermTerminal } from '../../../terminal/browser/terminal.js';
-import type { XtermTerminal } from '../../../terminal/browser/xterm/xtermTerminal.js';
+import type { IXtermTerminal } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
+import type { XtermTerminal } from '@/vs/workbench/contrib/terminal/browser/xterm/xtermTerminal.js';
 
 const enum Constants {
     ResizeOverlayHideDelay = 500,

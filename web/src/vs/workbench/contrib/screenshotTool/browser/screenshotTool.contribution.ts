@@ -16,9 +16,9 @@ import {
 import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
 import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { AccessibilityVerbositySettingId } from '../../accessibility/browser/accessibilityConfiguration.js';
-import { IScreenshotToolService, ScreenshotToolActiveContext } from './screenshotTool.js';
-import { ScreenshotToolService } from './screenshotToolService.js';
+import { AccessibilityVerbositySettingId } from '@/vs/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
+import { IScreenshotToolService, ScreenshotToolActiveContext } from '@/vs/workbench/contrib/screenshotTool/browser/screenshotTool.js';
+import { ScreenshotToolService } from '@/vs/workbench/contrib/screenshotTool/browser/screenshotToolService.js';
 
 registerSingleton(IScreenshotToolService, ScreenshotToolService, InstantiationType.Delayed);
 

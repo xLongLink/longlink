@@ -6,21 +6,21 @@
 import { CharCode } from '@vswork/core/common/charCode.js';
 import * as strings from '@vswork/core/common/strings.js';
 
-import { EditorAutoClosingEditStrategy, EditorAutoClosingStrategy } from '../config/editorOptions.js';
-import { Position } from '../core/position.js';
-import { Range } from '../core/range.js';
-import { Selection } from '../core/selection.js';
+import { EditorAutoClosingEditStrategy, EditorAutoClosingStrategy } from '@/vs/editor/common/config/editorOptions.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
 import {
     getMapForWordSeparators,
     IntlWordSegmentData,
     WordCharacterClass,
     WordCharacterClassifier
-} from '../core/wordCharacterClassifier.js';
-import { IWordAtPosition } from '../core/wordHelper.js';
-import { CursorConfiguration, ICursorSimpleModel, SelectionStartKind, SingleCursorState } from '../cursorCommon.js';
-import { AutoClosingPairs } from '../languages/languageConfiguration.js';
-import { ITextModel } from '../model.js';
-import { DeleteOperations } from './cursorDeleteOperations.js';
+} from '@/vs/editor/common/core/wordCharacterClassifier.js';
+import { IWordAtPosition } from '@/vs/editor/common/core/wordHelper.js';
+import { CursorConfiguration, ICursorSimpleModel, SelectionStartKind, SingleCursorState } from '@/vs/editor/common/cursorCommon.js';
+import { AutoClosingPairs } from '@/vs/editor/common/languages/languageConfiguration.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { DeleteOperations } from '@/vs/editor/common/cursor/cursorDeleteOperations.js';
 
 interface IFindWordResult {
     /**

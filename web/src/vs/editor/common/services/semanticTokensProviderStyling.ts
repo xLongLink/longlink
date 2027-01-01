@@ -6,10 +6,10 @@
 import { ILogService, LogLevel } from '@vswork/platform/log/common/log.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { FontStyle, MetadataConsts, TokenMetadata } from '../encodedTokenAttributes.js';
-import { SemanticTokens, SemanticTokensLegend } from '../languages.js';
-import { ILanguageService } from '../languages/language.js';
-import { SparseMultilineTokens } from '../tokens/sparseMultilineTokens.js';
+import { FontStyle, MetadataConsts, TokenMetadata } from '@/vs/editor/common/encodedTokenAttributes.js';
+import { SemanticTokens, SemanticTokensLegend } from '@/vs/editor/common/languages.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { SparseMultilineTokens } from '@/vs/editor/common/tokens/sparseMultilineTokens.js';
 
 const SemanticTokensProviderStylingConstants = { NO_STYLING: 0b01111111111111111111111111111111 } as const;
 

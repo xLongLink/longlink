@@ -7,10 +7,10 @@ import { IStringDictionary } from '@vswork/core/common/collections.js';
 import { ErrorNoTelemetry } from '@vswork/core/common/errors.js';
 import { IProcessEnvironment } from '@vswork/core/common/platform.js';
 
-import { createDecorator } from '../../instantiation/common/instantiation.js';
-import { IWorkspaceFolderData } from '../../workspace/common/workspace.js';
-import { ConfigurationTarget } from './configuration.js';
-import { ConfigurationResolverExpression } from './configurationResolverExpression.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IWorkspaceFolderData } from '@/vs/platform/workspace/common/workspace.js';
+import { ConfigurationTarget } from '@/vs/platform/configuration/common/configuration.js';
+import { ConfigurationResolverExpression } from '@/vs/platform/configuration/common/configurationResolverExpression.js';
 
 export const IConfigurationResolverService =
     createDecorator<IConfigurationResolverService>('configurationResolverService');

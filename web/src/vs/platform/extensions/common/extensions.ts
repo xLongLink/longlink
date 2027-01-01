@@ -7,10 +7,10 @@ import Severity from '@vswork/core/common/severity.js';
 import * as strings from '@vswork/core/common/strings.js';
 import { URI } from '@vswork/core/common/uri.js';
 
-import { ILocalizedString } from '../../action/common/action.js';
-import { ExtensionKind } from '../../environment/common/environment.js';
-import { createDecorator } from '../../instantiation/common/instantiation.js';
-import { getRemoteName } from '../../remote/common/remoteHosts.js';
+import { ILocalizedString } from '@/vs/platform/action/common/action.js';
+import { ExtensionKind } from '@/vs/platform/environment/common/environment.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { getRemoteName } from '@/vs/platform/remote/common/remoteHosts.js';
 
 const USER_MANIFEST_CACHE_FILE_PREFIX = 'extensions.user';
 const BUILTIN_MANIFEST_CACHE_FILE_PREFIX = 'extensions.builtin';

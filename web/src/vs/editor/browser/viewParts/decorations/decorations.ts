@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import './decorations.css';
-import { EditorOption } from '../../../common/config/editorOptions.js';
-import { Range } from '../../../common/core/range.js';
-import * as viewEvents from '../../../common/viewEvents.js';
-import { ViewContext } from '../../../common/viewModel/viewContext.js';
-import { ViewModelDecoration } from '../../../common/viewModel/viewModelDecoration.js';
-import { DynamicViewOverlay } from '../../view/dynamicViewOverlay.js';
-import { HorizontalRange, LineVisibleRanges, RenderingContext } from '../../view/renderingContext.js';
+import '@/vs/editor/browser/viewParts/decorations/decorations.css';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import * as viewEvents from '@/vs/editor/common/viewEvents.js';
+import { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
+import { ViewModelDecoration } from '@/vs/editor/common/viewModel/viewModelDecoration.js';
+import { DynamicViewOverlay } from '@/vs/editor/browser/view/dynamicViewOverlay.js';
+import { HorizontalRange, LineVisibleRanges, RenderingContext } from '@/vs/editor/browser/view/renderingContext.js';
 
 interface INormalDecoration {
     readonly range: Range;

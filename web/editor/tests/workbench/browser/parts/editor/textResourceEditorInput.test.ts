@@ -11,10 +11,10 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/comm
 import { PLAINTEXT_LANGUAGE_ID } from '@vswork/editor/common/languages/modesRegistry.js';
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { TextResourceEditorInput } from '../../../../../../src/vs/workbench/common/editor/textResourceEditorInput.js';
-import { TextResourceEditorModel } from '../../../../../../src/vs/workbench/common/editor/textResourceEditorModel.js';
-import { snapshotToString } from '../../../../../../src/vs/workbench/services/textfile/common/textfiles.js';
-import { TestServiceAccessor, workbenchInstantiationService } from '../../workbenchTestServices.js';
+import { TextResourceEditorInput } from '@/vs/workbench/common/editor/textResourceEditorInput.js';
+import { TextResourceEditorModel } from '@/vs/workbench/common/editor/textResourceEditorModel.js';
+import { snapshotToString } from '@/vs/workbench/services/textfile/common/textfiles.js';
+import { TestServiceAccessor, workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 
 suite('TextResourceEditorInput', () => {
     const disposables = new DisposableStore();

@@ -10,9 +10,9 @@ import { mainWindow } from '@vswork/core/browser/window.js';
 import { toDisposable } from '@vswork/core/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { BannerPart } from '../../../../../../src/vs/workbench/browser/parts/banner/bannerPart.js';
-import { IBannerItem } from '../../../../../../src/vs/workbench/services/banner/browser/bannerService.js';
-import { workbenchInstantiationService } from '../../workbenchTestServices.js';
+import { BannerPart } from '@/vs/workbench/browser/parts/banner/bannerPart.js';
+import { IBannerItem } from '@/vs/workbench/services/banner/browser/bannerService.js';
+import { workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 
 suite('BannerPart', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

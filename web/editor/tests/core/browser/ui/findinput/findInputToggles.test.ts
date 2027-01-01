@@ -5,9 +5,9 @@
 
 import assert from 'assert';
 
-import { StandardKeyboardEvent } from '../../../../../../src/vs/base/browser/keyboardEvent.js';
-import { navigateToggles } from '../../../../../../src/ui/base/findinput/findInputToggles.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../common/utils.js';
+import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import { navigateToggles } from '@/ui/base/findinput/findInputToggles.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 const ESCAPE = 27;
 const LEFT_ARROW = 37;

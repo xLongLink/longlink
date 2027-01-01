@@ -5,8 +5,8 @@
 
 import assert from 'assert';
 
-import { rewriteMarkdownLinks } from '../../../../src/vs/base/common/markdownLinks.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from './utils.js';
+import { rewriteMarkdownLinks } from '@/vs/base/common/markdownLinks.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 suite('rewriteMarkdownLinks', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

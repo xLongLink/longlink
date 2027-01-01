@@ -35,10 +35,10 @@ import {
     IFileWriteOptions,
     IStat,
     IWatchOptions
-} from '../../files/common/files.js';
-import { ILogService } from '../../log/common/log.js';
-import { IUriIdentityService } from '../../uriIdentity/common/uriIdentity.js';
-import { IUserDataProfilesService } from '../../userDataProfile/common/userDataProfile.js';
+} from '@/vs/platform/files/common/files.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
+import { IUserDataProfilesService } from '@/vs/platform/userDataProfile/common/userDataProfile.js';
 
 /**
  * This is a wrapper on top of the local filesystem provider which will

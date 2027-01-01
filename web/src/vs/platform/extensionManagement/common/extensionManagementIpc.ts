@@ -10,10 +10,10 @@ import { URI, UriComponents } from '@vswork/core/common/uri.js';
 import { DefaultURITransformer, IURITransformer, transformAndReviveIncomingURIs } from '@vswork/core/common/uriIpc.js';
 import { IChannel, IServerChannel } from '@vswork/core/parts/ipc/common/ipc.js';
 
-import { ExtensionType, IExtensionManifest, TargetPlatform } from '../../extensions/common/extensions.js';
-import { IProductService } from '../../product/common/productService.js';
-import { RemoteAgentConnectionContext } from '../../remote/common/remoteAgentEnvironment.js';
-import { CommontExtensionManagementService } from './abstractExtensionManagementService.js';
+import { ExtensionType, IExtensionManifest, TargetPlatform } from '@/vs/platform/extensions/common/extensions.js';
+import { IProductService } from '@/vs/platform/product/common/productService.js';
+import { RemoteAgentConnectionContext } from '@/vs/platform/remote/common/remoteAgentEnvironment.js';
+import { CommontExtensionManagementService } from '@/vs/platform/extensionManagement/common/abstractExtensionManagementService.js';
 import {
     DidUninstallExtensionEvent,
     DidUpdateExtensionMetadata,
@@ -35,8 +35,8 @@ import {
     UninstallExtensionEvent,
     UninstallExtensionInfo,
     UninstallOptions
-} from './extensionManagement.js';
-import { isRecord } from './extensionManagementUtil.js';
+} from '@/vs/platform/extensionManagement/common/extensionManagement.js';
+import { isRecord } from '@/vs/platform/extensionManagement/common/extensionManagementUtil.js';
 
 function transformIncomingURI(uri: UriComponents, transformer: IURITransformer | null): URI;
 function transformIncomingURI(uri: UriComponents | undefined, transformer: IURITransformer | null): URI | undefined;

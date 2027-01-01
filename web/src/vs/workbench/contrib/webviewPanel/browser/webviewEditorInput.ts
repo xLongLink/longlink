@@ -20,9 +20,9 @@ import {
     IEditorPaneSelection,
     IUntypedEditorInput,
     Verbosity
-} from '../../../common/editor.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
-import { IOverlayWebview } from '../../webview/browser/webview.js';
+} from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { IOverlayWebview } from '@/vs/workbench/contrib/webview/browser/webview.js';
 
 export interface WebviewInputInitInfo {
     readonly viewType: string;

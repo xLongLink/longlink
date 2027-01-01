@@ -41,13 +41,13 @@ import { ILogService } from '@vswork/platform/log/common/log.js';
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 import { IPathData } from '@vswork/platform/window/common/window.js';
 
-import { IEditorGroup } from '../services/editor/common/editorGroupsService.js';
-import { IEditorService } from '../services/editor/common/editorService.js';
-import { IPreferencesService } from '../services/preferences/common/preferences.js';
-import { IEncodingSupport, ILanguageSupport } from '../services/textfile/common/textfiles.js';
-import { IComposite, ICompositeControl } from './composite.js';
-import { IReadonlyEditorGroupModel } from './editor/editorGroupModel.js';
-import type { EditorInput } from './editor/editorInput.js';
+import { IEditorGroup } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IPreferencesService } from '@/vs/workbench/services/preferences/common/preferences.js';
+import { IEncodingSupport, ILanguageSupport } from '@/vs/workbench/services/textfile/common/textfiles.js';
+import { IComposite, ICompositeControl } from '@/vs/workbench/common/composite.js';
+import { IReadonlyEditorGroupModel } from '@/vs/workbench/common/editor/editorGroupModel.js';
+import type { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
 
 // Static values for editor contributions
 export const EditorExtensions = {

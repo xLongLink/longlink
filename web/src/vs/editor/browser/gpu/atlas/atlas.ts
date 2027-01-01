@@ -5,7 +5,7 @@
 
 import type { NKeyMap } from '@vswork/core/common/map.js';
 
-import type { IBoundingBox, IRasterizedGlyph } from '../raster/raster.js';
+import type { IBoundingBox, IRasterizedGlyph } from '@/vs/editor/browser/gpu/raster/raster.js';
 
 /**
  * Information about a {@link IRasterizedGlyph rasterized glyph} that has been drawn to a texture

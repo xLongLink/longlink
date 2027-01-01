@@ -1,8 +1,7 @@
 import { html, LitElement, nothing } from 'lit';
 
+import { editorsPath } from '@/platform/layouts/navigation';
 import type { NavigationGroup } from '@/session';
-
-import { editorsPath } from './navigation';
 
 export interface SidebarModel {
     id: string;

@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 import userEvent from '@testing-library/user-event';
+import { hasViewport, withMounted } from '@web/tests/render';
 import { act } from 'react';
 import { Route, Routes } from 'react-router';
 import { afterEach, expect, it } from 'vitest';
@@ -8,8 +9,6 @@ import Legal from '@/platform/layouts/legal';
 import { HydrateFallback } from '@/platform/root';
 import Privacy from '@/platform/routes/legal/privacy';
 import Terms from '@/platform/routes/legal/terms';
-
-import { hasViewport, withMounted } from '../../render';
 
 if (!hasViewport(window)) throw new Error('Expected happy-dom');
 const viewport = window.happyDOM;

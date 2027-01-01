@@ -10,15 +10,15 @@ import { CancellationToken } from '@vswork/core/common/cancellation.js';
 import { toDisposable } from '@vswork/core/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { AccountClient } from '../../../../../src/vs/platform/github/common/account/accountClient.js';
+import { AccountClient } from '@/vs/platform/github/common/account/accountClient.js';
 import {
     ApiRequest,
     ApiRequestOptions,
     ApiResponse,
     IApiRequestProvider,
     PaginationOptions
-} from '../../../../../src/vs/platform/github/common/client/request.js';
-import { parse } from '../../../../../src/vs/platform/github/common/client/schema.js';
+} from '@/vs/platform/github/common/client/request.js';
+import { parse } from '@/vs/platform/github/common/client/schema.js';
 
 suite('GitHub account client', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

@@ -5,7 +5,7 @@
 
 import { IDisposable } from '@vswork/core/common/lifecycle.js';
 
-import { ITextModel } from '../../../model.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
 
 // Exported for tests
 export class ListNode implements IDisposable {

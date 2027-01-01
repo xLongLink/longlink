@@ -5,9 +5,9 @@
 
 import assert from 'assert';
 
-import { CancellationToken } from '../../../../src/vs/base/common/cancellation.js';
-import { TfIdfCalculator, TfIdfDocument, TfIdfScore } from '../../../../src/vs/base/common/tfIdf.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from './utils.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { TfIdfCalculator, TfIdfDocument, TfIdfScore } from '@/vs/base/common/tfIdf.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 /**
  * Generates all permutations of an array.

@@ -64,22 +64,22 @@ import {
     rewriteWorkspaceFileForNewLocation
 } from '@vswork/platform/workspaces/common/workspaces.js';
 
-import { SaveReason } from '../../../common/editor.js';
+import { SaveReason } from '@/vs/workbench/common/editor.js';
 import {
     IEditableWorkspaceContextService,
     IWorkbenchConfigurationService
-} from '../../configuration/common/configuration.js';
-import { IJSONEditingService, JSONEditingErrorCode } from '../../configuration/common/jsonEditing.js';
-import { IWorkbenchEnvironmentService } from '../../environment/common/environmentService.js';
-import { IHostService } from '../../host/browser/host.js';
-import { ITextFileService } from '../../textfile/common/textfiles.js';
-import { IUserDataProfileService } from '../../userDataProfile/common/userDataProfile.js';
+} from '@/vs/workbench/services/configuration/common/configuration.js';
+import { IJSONEditingService, JSONEditingErrorCode } from '@/vs/workbench/services/configuration/common/jsonEditing.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
+import { ITextFileService } from '@/vs/workbench/services/textfile/common/textfiles.js';
+import { IUserDataProfileService } from '@/vs/workbench/services/userDataProfile/common/userDataProfile.js';
 import {
     IDidEnterWorkspaceEvent,
     IWillRemoveFoldersEvent,
     IWorkspaceEditingService,
     IWorkspaceFoldersEditOptions
-} from '../common/workspaceEditing.js';
+} from '@/vs/workbench/services/workspaces/common/workspaceEditing.js';
 
 export class DidEnterWorkspaceEvent implements IDidEnterWorkspaceEvent {
     private readonly promises: Promise<void>[] = [];

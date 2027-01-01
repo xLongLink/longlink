@@ -31,21 +31,21 @@ import { IModelContentChangedEvent } from '@vswork/editor/common/textModelEvents
 import { IAccessibilityService } from '@vswork/platform/accessibility/common/accessibility.js';
 import { ILabelService } from '@vswork/platform/label/common/label.js';
 
-import { ISaveOptions, UntitledTextEditorOrigin } from '../../../common/editor.js';
-import { BaseTextEditorModel } from '../../../common/editor/textEditorModel.js';
-import { IEditorService } from '../../editor/common/editorService.js';
-import { ILanguageDetectionService } from '../../languageDetection/common/languageDetectionWorkerService.js';
-import { UTF8 } from '../../textfile/common/encoding.js';
-import { IEncodingSupport, ILanguageSupport, ITextFileService } from '../../textfile/common/textfiles.js';
+import { ISaveOptions, UntitledTextEditorOrigin } from '@/vs/workbench/common/editor.js';
+import { BaseTextEditorModel } from '@/vs/workbench/common/editor/textEditorModel.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { ILanguageDetectionService } from '@/vs/workbench/services/languageDetection/common/languageDetectionWorkerService.js';
+import { UTF8 } from '@/vs/workbench/services/textfile/common/encoding.js';
+import { IEncodingSupport, ILanguageSupport, ITextFileService } from '@/vs/workbench/services/textfile/common/textfiles.js';
 import {
     IWorkingCopy,
     IWorkingCopyBackup,
     IWorkingCopySaveEvent,
     NO_TYPE_ID,
     WorkingCopyCapabilities
-} from '../../workingCopy/common/workingCopy.js';
-import { IWorkingCopyBackupService } from '../../workingCopy/common/workingCopyBackup.js';
-import { IWorkingCopyService } from '../../workingCopy/common/workingCopyService.js';
+} from '@/vs/workbench/services/workingCopy/common/workingCopy.js';
+import { IWorkingCopyBackupService } from '@/vs/workbench/services/workingCopy/common/workingCopyBackup.js';
+import { IWorkingCopyService } from '@/vs/workbench/services/workingCopy/common/workingCopyService.js';
 
 export interface IUntitledTextEditorModel extends ITextEditorModel, ILanguageSupport, IEncodingSupport, IWorkingCopy {
     /**

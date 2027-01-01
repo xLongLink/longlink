@@ -9,7 +9,7 @@ import { mainWindow } from '@vswork/core/browser/window.js';
 import { toDisposable } from '@vswork/core/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { preloadsScriptStr } from '../../../../../../../src/vs/workbench/contrib/notebook/browser/view/renderers/webviewPreloads.js';
+import { preloadsScriptStr } from '@/vs/workbench/contrib/notebook/browser/view/renderers/webviewPreloads.js';
 
 interface IPostedWebviewMessage {
     __vscode_notebook_message: boolean;

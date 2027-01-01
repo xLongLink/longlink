@@ -18,10 +18,10 @@ import {
     FileOperationEvent,
     FileSystemProviderCapabilities,
     IFileStat
-} from '../../../../../src/vs/platform/files/common/files.js';
-import { FileService } from '../../../../../src/vs/platform/files/common/fileService.js';
-import { InMemoryFileSystemProvider } from '../../../../../src/vs/platform/files/common/inMemoryFilesystemProvider.js';
-import { NullLogService } from '../../../../../src/vs/platform/log/common/log.js';
+} from '@/vs/platform/files/common/files.js';
+import { FileService } from '@/vs/platform/files/common/fileService.js';
+import { InMemoryFileSystemProvider } from '@/vs/platform/files/common/inMemoryFilesystemProvider.js';
+import { NullLogService } from '@/vs/platform/log/common/log.js';
 
 function getByName(root: IFileStat, name: string): IFileStat | undefined {
     if (root.children === undefined) {

@@ -15,9 +15,9 @@ import {
 } from '@vswork/core/common/lifecycle.js';
 import { IStorage, IStorageDatabase, Storage } from '@vswork/core/parts/storage/common/storage.js';
 
-import { createDecorator } from '../../instantiation/common/instantiation.js';
-import { IRemoteService } from '../../ipc/common/services.js';
-import { ILogService } from '../../log/common/log.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IRemoteService } from '@/vs/platform/ipc/common/services.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
 import {
     AbstractStorageService,
     isProfileUsingDefaultStorage,
@@ -25,9 +25,9 @@ import {
     IStorageValueChangeEvent,
     StorageScope,
     StorageTarget
-} from '../../storage/common/storage.js';
-import { ApplicationStorageDatabaseClient, ProfileStorageDatabaseClient } from '../../storage/common/storageIpc.js';
-import { IUserDataProfile, IUserDataProfilesService, reviveProfile } from './userDataProfile.js';
+} from '@/vs/platform/storage/common/storage.js';
+import { ApplicationStorageDatabaseClient, ProfileStorageDatabaseClient } from '@/vs/platform/storage/common/storageIpc.js';
+import { IUserDataProfile, IUserDataProfilesService, reviveProfile } from '@/vs/platform/userDataProfile/common/userDataProfile.js';
 
 export interface IProfileStorageValueChanges {
     readonly profile: IUserDataProfile;

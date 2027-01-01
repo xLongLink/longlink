@@ -4,9 +4,9 @@
  *--------------------------------------------------------------------------------------------*/
 import assert from 'assert';
 
-import { parse, parseCommandArguments, stringify } from '../../../../src/vs/base/common/marshalling.js';
-import { URI } from '../../../../src/vs/base/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from './utils.js';
+import { parse, parseCommandArguments, stringify } from '@/vs/base/common/marshalling.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 suite('Marshalling', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

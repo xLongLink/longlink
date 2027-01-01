@@ -6,13 +6,13 @@
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 import { IMeteredConnectionService } from '@vswork/platform/meteredConnection/common/meteredConnection.js';
 
-import { extHostNamedCustomer, IExtHostContext } from '../../services/extensions/common/extHostCustomers.js';
+import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
 import {
     ExtHostContext,
     ExtHostMeteredConnectionShape,
     MainContext,
     MainThreadMeteredConnectionShape
-} from '../common/extHost.protocol.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
 
 @extHostNamedCustomer(MainContext.MainThreadMeteredConnection)
 export class MainThreadMeteredConnection extends Disposable implements MainThreadMeteredConnectionShape {

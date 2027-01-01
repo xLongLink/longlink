@@ -6,9 +6,8 @@ import { ApiBoundary, ApiProvider } from '@/components/api';
 import { AppearanceProvider } from '@/components/appearance';
 import { marketingPath } from '@/lib/appearance';
 import { AccountProvider } from '@/platform/account';
-
-import { Reader } from './layouts/reader';
-import { documentationNavigation, legalPages } from './publications';
+import { Reader } from '@/platform/layouts/reader';
+import { documentationNavigation, legalPages } from '@/platform/publications';
 
 export function AccountLayout({ children = <Outlet /> }: { children?: ReactNode }) {
     return (

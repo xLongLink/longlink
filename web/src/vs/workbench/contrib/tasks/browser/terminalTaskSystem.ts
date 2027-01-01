@@ -40,26 +40,26 @@ import {
 } from '@vswork/platform/workspace/common/workspace.js';
 import { IWorkspaceTrustManagementService } from '@vswork/platform/workspace/common/workspaceTrust.js';
 
-import { IViewDescriptorService, ViewContainerLocation } from '../../../common/views.js';
-import { IConfigurationResolverService } from '../../../services/configurationResolver/common/configurationResolver.js';
-import { IWorkbenchEnvironmentService } from '../../../services/environment/common/environmentService.js';
-import { IOutputService } from '../../../services/output/common/output.js';
-import { IPaneCompositePartService } from '../../../services/panecomposite/browser/panecomposite.js';
-import { IPathService } from '../../../services/path/common/pathService.js';
-import { IViewsService } from '../../../services/views/common/viewsService.js';
-import { Markers } from '../../markers/common/markers.js';
-import { ITerminalGroupService, ITerminalInstance, ITerminalService } from '../../terminal/browser/terminal.js';
-import { VSCodeOscProperty, VSCodeOscPt, VSCodeSequence } from '../../terminal/browser/terminalEscapeSequences.js';
-import { TerminalProcessExtHostProxy } from '../../terminal/browser/terminalProcessExtHostProxy.js';
-import { ITerminalProfileResolverService, TERMINAL_VIEW_ID } from '../../terminal/common/terminal.js';
+import { IViewDescriptorService, ViewContainerLocation } from '@/vs/workbench/common/views.js';
+import { IConfigurationResolverService } from '@/vs/workbench/services/configurationResolver/common/configurationResolver.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { IOutputService } from '@/vs/workbench/services/output/common/output.js';
+import { IPaneCompositePartService } from '@/vs/workbench/services/panecomposite/browser/panecomposite.js';
+import { IPathService } from '@/vs/workbench/services/path/common/pathService.js';
+import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
+import { Markers } from '@/vs/workbench/contrib/markers/common/markers.js';
+import { ITerminalGroupService, ITerminalInstance, ITerminalService } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
+import { VSCodeOscProperty, VSCodeOscPt, VSCodeSequence } from '@/vs/workbench/contrib/terminal/browser/terminalEscapeSequences.js';
+import { TerminalProcessExtHostProxy } from '@/vs/workbench/contrib/terminal/browser/terminalProcessExtHostProxy.js';
+import { ITerminalProfileResolverService, TERMINAL_VIEW_ID } from '@/vs/workbench/contrib/terminal/common/terminal.js';
 import {
     ProblemCollectorEventKind,
     ProblemHandlingStrategy,
     StartStopProblemCollector,
     WatchingProblemCollector
-} from '../common/problemCollectors.js';
-import { ProblemMatcher, ProblemMatcherRegistry /*, ProblemPattern, getResource */ } from '../common/problemMatcher.js';
-import { GroupKind } from '../common/taskConfiguration.js';
+} from '@/vs/workbench/contrib/tasks/common/problemCollectors.js';
+import { ProblemMatcher, ProblemMatcherRegistry /*, ProblemPattern, getResource */ } from '@/vs/workbench/contrib/tasks/common/problemMatcher.js';
+import { GroupKind } from '@/vs/workbench/contrib/tasks/common/taskConfiguration.js';
 import {
     CommandOptions,
     CommandString,
@@ -87,7 +87,7 @@ import {
     TaskEventKind,
     TaskScope,
     TaskSourceKind
-} from '../common/tasks.js';
+} from '@/vs/workbench/contrib/tasks/common/tasks.js';
 import {
     assertTaskWorkspaceTrust,
     IResolvedVariables,
@@ -104,9 +104,9 @@ import {
     TaskExecuteKind,
     Triggers,
     VerifiedTask
-} from '../common/taskSystem.js';
-import { TaskProblemMonitor } from './taskProblemMonitor.js';
-import { TaskTerminalStatus } from './taskTerminalStatus.js';
+} from '@/vs/workbench/contrib/tasks/common/taskSystem.js';
+import { TaskProblemMonitor } from '@/vs/workbench/contrib/tasks/browser/taskProblemMonitor.js';
+import { TaskTerminalStatus } from '@/vs/workbench/contrib/tasks/browser/taskTerminalStatus.js';
 
 interface ITerminalData {
     terminal: ITerminalInstance;

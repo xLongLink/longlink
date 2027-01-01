@@ -15,7 +15,7 @@ import { KeyCode } from '@vswork/core/common/keyCodes.js';
 import { DisposableStore, dispose, IDisposable, IReference } from '@vswork/core/common/lifecycle.js';
 import { Schemas } from '@vswork/core/common/network.js';
 import { basenameOrAuthority, dirname } from '@vswork/core/common/resources.js';
-import './referencesWidget.css';
+import '@/vs/editor/contrib/gotoSymbol/browser/peek/referencesWidget.css';
 import { DataTransfers, IDragAndDropData } from '@vswork/core/browser/dnd.js';
 import { ElementsDragAndDropData } from '@vswork/ui/base/list/listView.js';
 import { ITreeDragAndDrop, ITreeDragOverReaction } from '@vswork/ui/base/tree/tree.js';
@@ -27,18 +27,18 @@ import { IWorkbenchAsyncDataTreeOptions, WorkbenchAsyncDataTree } from '@vswork/
 import { withSelection } from '@vswork/platform/opener/common/opener.js';
 import { IColorTheme, IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { ICodeEditor } from '../../../../browser/editorBrowser.js';
-import { EmbeddedCodeEditorWidget } from '../../../../browser/widget/codeEditor/embeddedCodeEditorWidget.js';
-import { IEditorOptions } from '../../../../common/config/editorOptions.js';
-import { IRange, Range } from '../../../../common/core/range.js';
-import { ScrollType } from '../../../../common/editorCommon.js';
-import { Location } from '../../../../common/languages.js';
-import { PLAINTEXT_LANGUAGE_ID } from '../../../../common/languages/modesRegistry.js';
-import { IModelDeltaDecoration, TrackedRangeStickiness } from '../../../../common/model.js';
-import { ModelDecorationOptions, TextModel } from '../../../../common/model/textModel.js';
-import { ITextEditorModel, ITextModelService } from '../../../../common/services/resolverService.js';
-import * as peekView from '../../../peekView/browser/peekView.js';
-import { FileReferences, OneReference, ReferencesModel } from '../referencesModel.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { EmbeddedCodeEditorWidget } from '@/vs/editor/browser/widget/codeEditor/embeddedCodeEditorWidget.js';
+import { IEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
+import { IRange, Range } from '@/vs/editor/common/core/range.js';
+import { ScrollType } from '@/vs/editor/common/editorCommon.js';
+import { Location } from '@/vs/editor/common/languages.js';
+import { PLAINTEXT_LANGUAGE_ID } from '@/vs/editor/common/languages/modesRegistry.js';
+import { IModelDeltaDecoration, TrackedRangeStickiness } from '@/vs/editor/common/model.js';
+import { ModelDecorationOptions, TextModel } from '@/vs/editor/common/model/textModel.js';
+import { ITextEditorModel, ITextModelService } from '@/vs/editor/common/services/resolverService.js';
+import * as peekView from '@/vs/editor/contrib/peekView/browser/peekView.js';
+import { FileReferences, OneReference, ReferencesModel } from '@/vs/editor/contrib/gotoSymbol/browser/referencesModel.js';
 import {
     AccessibilityProvider,
     DataSource,
@@ -48,7 +48,7 @@ import {
     OneReferenceRenderer,
     StringRepresentationProvider,
     TreeElement
-} from './referencesTree.js';
+} from '@/vs/editor/contrib/gotoSymbol/browser/peek/referencesTree.js';
 
 class DecorationsManager implements IDisposable {
     private static readonly DecorationOptions = ModelDecorationOptions.register({

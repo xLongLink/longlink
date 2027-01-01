@@ -9,7 +9,7 @@ import { Disposable } from '@vswork/core/common/lifecycle.js';
 import { IHoverService } from '@vswork/platform/hover/browser/hover.js';
 import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
 
-import { IEditorHoverAction, IEditorHoverStatusBar } from './hoverTypes.js';
+import { IEditorHoverAction, IEditorHoverStatusBar } from '@/vs/editor/contrib/hover/browser/hoverTypes.js';
 
 const $ = dom.$;
 

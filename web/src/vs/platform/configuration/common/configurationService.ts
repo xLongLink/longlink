@@ -17,9 +17,9 @@ import { OperatingSystem, OS } from '@vswork/core/common/platform.js';
 import { extUriBiasedIgnorePathCase } from '@vswork/core/common/resources.js';
 import { URI } from '@vswork/core/common/uri.js';
 
-import { FileOperationError, FileOperationResult, IFileService } from '../../files/common/files.js';
-import { ILogService } from '../../log/common/log.js';
-import { IPolicyService, NullPolicyService } from '../../policy/common/policy.js';
+import { FileOperationError, FileOperationResult, IFileService } from '@/vs/platform/files/common/files.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { IPolicyService, NullPolicyService } from '@/vs/platform/policy/common/policy.js';
 import {
     ConfigurationTarget,
     IConfigurationChange,
@@ -32,15 +32,15 @@ import {
     IConfigurationValue,
     isConfigurationOverrides,
     isConfigurationUpdateOverrides
-} from './configuration.js';
-import { Configuration, ConfigurationChangeEvent, ConfigurationModel, UserSettings } from './configurationModels.js';
-import { keyFromOverrideIdentifiers } from './configurationRegistry.js';
+} from '@/vs/platform/configuration/common/configuration.js';
+import { Configuration, ConfigurationChangeEvent, ConfigurationModel, UserSettings } from '@/vs/platform/configuration/common/configurationModels.js';
+import { keyFromOverrideIdentifiers } from '@/vs/platform/configuration/common/configurationRegistry.js';
 import {
     DefaultConfiguration,
     IPolicyConfiguration,
     NullPolicyConfiguration,
     PolicyConfiguration
-} from './configurations.js';
+} from '@/vs/platform/configuration/common/configurations.js';
 
 export class ConfigurationService extends Disposable implements IConfigurationService, IDisposable {
     declare readonly _serviceBrand: undefined;

@@ -10,15 +10,15 @@ import { Disposable, toDisposable } from '@vswork/core/common/lifecycle.js';
 import { autorunWithStore, derived, IObservable } from '@vswork/core/common/observable.js';
 import { localize } from '@vswork/core/nls.js';
 
-import { Range } from '../../../../common/core/range.js';
-import { LineRange, LineRangeSet } from '../../../../common/core/ranges/lineRange.js';
-import { LineRangeMapping, RangeMapping } from '../../../../common/diff/rangeMapping.js';
-import { GlyphMarginLane } from '../../../../common/model.js';
-import { IGlyphMarginWidget, IGlyphMarginWidgetPosition } from '../../../editorBrowser.js';
-import { DiffEditorEditors } from '../components/diffEditorEditors.js';
-import { DiffEditorOptions } from '../diffEditorOptions.js';
-import { DiffEditorViewModel } from '../diffEditorViewModel.js';
-import { DiffEditorWidget } from '../diffEditorWidget.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { LineRange, LineRangeSet } from '@/vs/editor/common/core/ranges/lineRange.js';
+import { LineRangeMapping, RangeMapping } from '@/vs/editor/common/diff/rangeMapping.js';
+import { GlyphMarginLane } from '@/vs/editor/common/model.js';
+import { IGlyphMarginWidget, IGlyphMarginWidgetPosition } from '@/vs/editor/browser/editorBrowser.js';
+import { DiffEditorEditors } from '@/vs/editor/browser/widget/diffEditor/components/diffEditorEditors.js';
+import { DiffEditorOptions } from '@/vs/editor/browser/widget/diffEditor/diffEditorOptions.js';
+import { DiffEditorViewModel } from '@/vs/editor/browser/widget/diffEditor/diffEditorViewModel.js';
+import { DiffEditorWidget } from '@/vs/editor/browser/widget/diffEditor/diffEditorWidget.js';
 
 const emptyArr: never[] = [];
 

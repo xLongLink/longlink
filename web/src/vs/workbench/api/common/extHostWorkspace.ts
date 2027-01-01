@@ -34,15 +34,15 @@ import {
     IFileQueryBuilderOptions,
     ISearchPatternBuilder,
     ITextQueryBuilderOptions
-} from '../../services/search/common/queryBuilder.js';
-import { IRawFileMatch2, ITextSearchResult, resultIsMatch } from '../../services/search/common/search.js';
+} from '@/vs/workbench/services/search/common/queryBuilder.js';
+import { IRawFileMatch2, ITextSearchResult, resultIsMatch } from '@/vs/workbench/services/search/common/search.js';
 import {
     ExcludeSettingOptions,
     TextSearchContext2,
     TextSearchMatch2
-} from '../../services/search/common/searchExtTypes.js';
-import { toDecodeStream, toEncodeReadable, UTF8 } from '../../services/textfile/common/encoding.js';
-import { stringToSnapshot } from '../../services/textfile/common/textfiles.js';
+} from '@/vs/workbench/services/search/common/searchExtTypes.js';
+import { toDecodeStream, toEncodeReadable, UTF8 } from '@/vs/workbench/services/textfile/common/encoding.js';
+import { stringToSnapshot } from '@/vs/workbench/services/textfile/common/textfiles.js';
 import {
     ExtHostWorkspaceShape,
     IRelativePatternDto,
@@ -53,15 +53,15 @@ import {
     MainThreadMessageServiceShape,
     MainThreadTelemetryShape,
     MainThreadWorkspaceShape
-} from './extHost.protocol.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
 // Type-only import to avoid a runtime cycle with extHostConfiguration.ts.
-import type { ExtHostConfigProvider } from './extHostConfiguration.js';
-import { IExtHostFileSystemInfo } from './extHostFileSystemInfo.js';
-import { IExtHostInitDataService } from './extHostInitDataService.js';
-import { IExtHostRpcService } from './extHostRpcService.js';
-import { GlobPattern } from './extHostTypeConverters.js';
-import { Range } from './extHostTypes.js';
-import { IURITransformerService } from './extHostUriTransformerService.js';
+import type { ExtHostConfigProvider } from '@/vs/workbench/api/common/extHostConfiguration.js';
+import { IExtHostFileSystemInfo } from '@/vs/workbench/api/common/extHostFileSystemInfo.js';
+import { IExtHostInitDataService } from '@/vs/workbench/api/common/extHostInitDataService.js';
+import { IExtHostRpcService } from '@/vs/workbench/api/common/extHostRpcService.js';
+import { GlobPattern } from '@/vs/workbench/api/common/extHostTypeConverters.js';
+import { Range } from '@/vs/workbench/api/common/extHostTypes.js';
+import { IURITransformerService } from '@/vs/workbench/api/common/extHostUriTransformerService.js';
 
 export interface IExtHostWorkspaceProvider {
     getWorkspaceFolder2(uri: vscode.Uri, resolveParent?: boolean): Promise<vscode.WorkspaceFolder | undefined>;

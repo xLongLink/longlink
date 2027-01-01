@@ -21,7 +21,7 @@ import {
     IWorkingCopy,
     IWorkingCopyIdentifier,
     IWorkingCopySaveEvent as IBaseWorkingCopySaveEvent
-} from './workingCopy.js';
+} from '@/vs/workbench/services/workingCopy/common/workingCopy.js';
 
 export const IWorkingCopyService = createDecorator<IWorkingCopyService>('workingCopyService');
 

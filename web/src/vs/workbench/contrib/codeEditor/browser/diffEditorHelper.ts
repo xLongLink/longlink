@@ -17,9 +17,9 @@ import { IInstantiationService } from '@vswork/platform/instantiation/common/ins
 import { INotificationService, Severity } from '@vswork/platform/notification/common/notification.js';
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 
-import { FloatingEditorClickWidget } from '../../../browser/codeeditor.js';
-import { Extensions, IConfigurationMigrationRegistry } from '../../../common/configuration.js';
-import { DiffEditorAccessibilityHelp } from './diffEditorAccessibilityHelp.js';
+import { FloatingEditorClickWidget } from '@/vs/workbench/browser/codeeditor.js';
+import { Extensions, IConfigurationMigrationRegistry } from '@/vs/workbench/common/configuration.js';
+import { DiffEditorAccessibilityHelp } from '@/vs/workbench/contrib/codeEditor/browser/diffEditorAccessibilityHelp.js';
 
 class DiffEditorHelperContribution extends Disposable implements IDiffEditorContribution {
     public static readonly ID = 'editor.contrib.diffEditorHelper';

@@ -7,8 +7,8 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { IEditorOptions } from '../../../../../src/vs/editor/common/config/editorOptions.js';
-import { applyStandaloneMarkdownImagesDefault } from '../../../../../src/vs/editor/standalone/browser/standaloneCodeEditor.js';
+import { IEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
+import { applyStandaloneMarkdownImagesDefault } from '@/vs/editor/standalone/browser/standaloneCodeEditor.js';
 
 function apply(options: IEditorOptions, isUpdate?: boolean): IEditorOptions {
     return applyStandaloneMarkdownImagesDefault(options, isUpdate);

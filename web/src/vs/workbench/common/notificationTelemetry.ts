@@ -13,7 +13,7 @@ import {
 } from '@vswork/platform/notification/common/notificationTelemetry.js';
 import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
 
-import type { INotificationViewItem } from './notifications.js';
+import type { INotificationViewItem } from '@/vs/workbench/common/notifications.js';
 
 export type NotificationTelemetrySurface = 'toast' | 'center' | 'accessibleView';
 export type NotificationInteraction =

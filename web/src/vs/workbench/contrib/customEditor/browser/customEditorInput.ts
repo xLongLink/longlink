@@ -28,7 +28,7 @@ import { ILabelService } from '@vswork/platform/label/common/label.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 import { IUndoRedoService } from '@vswork/platform/undoRedo/common/undoRedo.js';
 
-import { TextEditorPaneSelection } from '../../../browser/parts/editor/textEditor.js';
+import { TextEditorPaneSelection } from '@/vs/workbench/browser/parts/editor/textEditor.js';
 import {
     createEditorOpenError,
     EditorInputCapabilities,
@@ -38,22 +38,22 @@ import {
     ISaveOptions,
     IUntypedEditorInput,
     Verbosity
-} from '../../../common/editor.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
-import { ICustomEditorLabelService } from '../../../services/editor/common/customEditorLabelService.js';
-import { IEditorGroupsService } from '../../../services/editor/common/editorGroupsService.js';
-import { IFilesConfigurationService } from '../../../services/filesConfiguration/common/filesConfigurationService.js';
-import { IWorkbenchLayoutService } from '../../../services/layout/browser/layoutService.js';
-import { IUntitledTextEditorService } from '../../../services/untitled/common/untitledTextEditorService.js';
-import { IOverlayWebview, IWebviewService } from '../../webview/browser/webview.js';
-import { WebviewIconPath } from '../../webviewPanel/browser/webviewEditorInput.js';
+} from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { ICustomEditorLabelService } from '@/vs/workbench/services/editor/common/customEditorLabelService.js';
+import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IFilesConfigurationService } from '@/vs/workbench/services/filesConfiguration/common/filesConfigurationService.js';
+import { IWorkbenchLayoutService } from '@/vs/workbench/services/layout/browser/layoutService.js';
+import { IUntitledTextEditorService } from '@/vs/workbench/services/untitled/common/untitledTextEditorService.js';
+import { IOverlayWebview, IWebviewService } from '@/vs/workbench/contrib/webview/browser/webview.js';
+import { WebviewIconPath } from '@/vs/workbench/contrib/webviewPanel/browser/webviewEditorInput.js';
 import {
     IWebviewWorkbenchService,
     LazilyResolvedWebviewEditorInput
-} from '../../webviewPanel/browser/webviewWorkbenchService.js';
-import { ICustomEditorModel, ICustomEditorService } from '../common/customEditor.js';
-import { ICustomTextEditorNavigation } from '../common/customTextEditorNavigation.js';
-import { CustomEditorOutline } from './customEditorOutline.js';
+} from '@/vs/workbench/contrib/webviewPanel/browser/webviewWorkbenchService.js';
+import { ICustomEditorModel, ICustomEditorService } from '@/vs/workbench/contrib/customEditor/common/customEditor.js';
+import { ICustomTextEditorNavigation } from '@/vs/workbench/contrib/customEditor/common/customTextEditorNavigation.js';
+import { CustomEditorOutline } from '@/vs/workbench/contrib/customEditor/browser/customEditorOutline.js';
 
 interface CustomEditorInputInitInfo {
     readonly resource: URI;

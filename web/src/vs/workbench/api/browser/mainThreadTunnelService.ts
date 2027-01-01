@@ -30,8 +30,8 @@ import {
     TunnelProviderFeatures
 } from '@vswork/platform/tunnel/common/tunnel.js';
 
-import { extHostNamedCustomer, IExtHostContext } from '../../services/extensions/common/extHostCustomers.js';
-import { IRemoteAgentService } from '../../services/remote/common/remoteAgentService.js';
+import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
+import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
 import {
     IRemoteExplorerService,
     PORT_AUTO_FORWARD_SETTING,
@@ -39,14 +39,14 @@ import {
     PORT_AUTO_SOURCE_SETTING_HYBRID,
     PORT_AUTO_SOURCE_SETTING_OUTPUT,
     PortsEnablement
-} from '../../services/remote/common/remoteExplorerService.js';
+} from '@/vs/workbench/services/remote/common/remoteExplorerService.js';
 import {
     CandidatePort,
     forwardedPortsFeaturesEnabled,
     makeAddress,
     TunnelCloseReason,
     TunnelSource
-} from '../../services/remote/common/tunnelModel.js';
+} from '@/vs/workbench/services/remote/common/tunnelModel.js';
 import {
     CandidatePortSource,
     ExtHostContext,
@@ -55,8 +55,8 @@ import {
     MainThreadTunnelServiceShape,
     PortAttributesSelector,
     TunnelDto
-} from '../common/extHost.protocol.js';
-import { TunnelDtoConverter } from '../common/extHostTunnelService.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
+import { TunnelDtoConverter } from '@/vs/workbench/api/common/extHostTunnelService.js';
 
 @extHostNamedCustomer(MainContext.MainThreadTunnelService)
 export class MainThreadTunnelService

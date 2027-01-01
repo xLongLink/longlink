@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IObservableWithChange, IReader } from './base.js';
-import { BugIndicatingError } from './commonFacade/deps.js';
+import { IObservableWithChange, IReader } from '@/vs/base/common/observableInternal/base.js';
+import { BugIndicatingError } from '@/vs/base/common/observableInternal/commonFacade/deps.js';
 
 export interface IChangeTracker<TChangeSummary> {
     createChangeSummary(previousChangeSummary: TChangeSummary | undefined): TChangeSummary;

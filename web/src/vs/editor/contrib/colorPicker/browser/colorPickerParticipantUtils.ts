@@ -6,13 +6,13 @@
 import { CancellationToken } from '@vswork/core/common/cancellation.js';
 import { Color, RGBA } from '@vswork/core/common/color.js';
 
-import { IActiveCodeEditor } from '../../../browser/editorBrowser.js';
-import { ISingleEditOperation } from '../../../common/core/editOperation.js';
-import { IRange, Range } from '../../../common/core/range.js';
-import { DocumentColorProvider, IColorInformation } from '../../../common/languages.js';
-import { ITextModel, TrackedRangeStickiness } from '../../../common/model.js';
-import { getColorPresentations } from './color.js';
-import { ColorPickerModel } from './colorPickerModel.js';
+import { IActiveCodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { ISingleEditOperation } from '@/vs/editor/common/core/editOperation.js';
+import { IRange, Range } from '@/vs/editor/common/core/range.js';
+import { DocumentColorProvider, IColorInformation } from '@/vs/editor/common/languages.js';
+import { ITextModel, TrackedRangeStickiness } from '@/vs/editor/common/model.js';
+import { getColorPresentations } from '@/vs/editor/contrib/colorPicker/browser/color.js';
+import { ColorPickerModel } from '@/vs/editor/contrib/colorPicker/browser/colorPickerModel.js';
 
 export const enum ColorPickerWidgetType {
     Hover = 'hover',

@@ -5,7 +5,7 @@
 
 import { URI } from '@vswork/core/common/uri.js';
 
-import { IJSONEditingService, IJSONValue } from '../../../../../../src/vs/workbench/services/configuration/common/jsonEditing.js';
+import { IJSONEditingService, IJSONValue } from '@/vs/workbench/services/configuration/common/jsonEditing.js';
 
 export class TestJSONEditingService implements IJSONEditingService {
     _serviceBrand: undefined;

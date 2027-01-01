@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { EditContext } from './editContextFactory.js';
+import { EditContext } from '@/vs/editor/browser/controller/editContext/native/editContextFactory.js';
 
 const COLOR_FOR_CONTROL_BOUNDS = 'blue';
 const COLOR_FOR_SELECTION_BOUNDS = 'red';

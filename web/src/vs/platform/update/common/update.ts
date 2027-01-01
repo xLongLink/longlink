@@ -6,7 +6,7 @@
 import { Event } from '@vswork/core/common/event.js';
 import { upcast } from '@vswork/core/common/types.js';
 
-import { createDecorator } from '../../instantiation/common/instantiation.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 
 export interface IUpdate {
     version: string; // Build commit ID

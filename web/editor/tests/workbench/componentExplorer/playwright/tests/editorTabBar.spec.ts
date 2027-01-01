@@ -5,7 +5,7 @@
 
 import { expect, test } from 'playwright/test';
 
-import { openFixture } from './utils.js';
+import { openFixture } from '@web/editor/tests/workbench/componentExplorer/playwright/tests/utils.js';
 
 test('Connected defaults do not surface the theme active-top accent', async ({ page }) => {
     await openFixture(page, 'editor/tabs/Styles/Connected/Dark', '.tabs-container > .tab.active');

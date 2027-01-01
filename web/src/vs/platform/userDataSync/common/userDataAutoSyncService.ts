@@ -22,10 +22,10 @@ import { isEqual } from '@vswork/core/common/resources.js';
 import { URI } from '@vswork/core/common/uri.js';
 import { localize } from '@vswork/core/nls.js';
 
-import { IMeteredConnectionService } from '../../meteredConnection/common/meteredConnection.js';
-import { IProductService } from '../../product/common/productService.js';
-import { IStorageService, StorageScope, StorageTarget } from '../../storage/common/storage.js';
-import { ITelemetryService } from '../../telemetry/common/telemetry.js';
+import { IMeteredConnectionService } from '@/vs/platform/meteredConnection/common/meteredConnection.js';
+import { IProductService } from '@/vs/platform/product/common/productService.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
 import {
     getSyncErrorForLog,
     IUserDataAutoSyncService,
@@ -40,9 +40,9 @@ import {
     UserDataAutoSyncError,
     UserDataSyncError,
     UserDataSyncErrorCode
-} from './userDataSync.js';
-import { IUserDataSyncAccountService } from './userDataSyncAccount.js';
-import { IUserDataSyncMachinesService } from './userDataSyncMachines.js';
+} from '@/vs/platform/userDataSync/common/userDataSync.js';
+import { IUserDataSyncAccountService } from '@/vs/platform/userDataSync/common/userDataSyncAccount.js';
+import { IUserDataSyncMachinesService } from '@/vs/platform/userDataSync/common/userDataSyncMachines.js';
 
 const disableMachineEventuallyKey = 'sync.disableMachineEventually';
 const sessionIdKey = 'sync.sessionId';

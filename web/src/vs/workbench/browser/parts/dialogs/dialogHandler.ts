@@ -31,8 +31,8 @@ import { ILogService } from '@vswork/platform/log/common/log.js';
 import { IMarkdownRendererService, openLinkFromMarkdown } from '@vswork/platform/markdown/browser/markdownRenderer.js';
 import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
 
-import { IHostService } from '../../../services/host/browser/host.js';
-import { createWorkbenchDialogOptions } from './dialog.js';
+import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
+import { createWorkbenchDialogOptions } from '@/vs/workbench/browser/parts/dialogs/dialog.js';
 
 export class BrowserDialogHandler extends AbstractDialogHandler {
     private static readonly ALLOWABLE_COMMANDS = new Set([

@@ -5,7 +5,7 @@
 
 import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { IRPCProtocol, Proxied, ProxyIdentifier } from '../../services/extensions/common/proxyIdentifier.js';
+import { IRPCProtocol, Proxied, ProxyIdentifier } from '@/vs/workbench/services/extensions/common/proxyIdentifier.js';
 
 export const IExtHostRpcService = createDecorator<IExtHostRpcService>('IExtHostRpcService');
 

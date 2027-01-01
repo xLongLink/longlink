@@ -6,31 +6,31 @@
 import { equals } from '@vswork/core/common/arrays.js';
 import { assertFn } from '@vswork/core/common/assert.js';
 
-import { Position } from '../../core/position.js';
-import { Range } from '../../core/range.js';
-import { LineRange } from '../../core/ranges/lineRange.js';
-import { OffsetRange } from '../../core/ranges/offsetRange.js';
-import { ArrayText } from '../../core/text/abstractText.js';
-import { ILinesDiffComputer, ILinesDiffComputerOptions, LinesDiff, MovedText } from '../linesDiffComputer.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { LineRange } from '@/vs/editor/common/core/ranges/lineRange.js';
+import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
+import { ArrayText } from '@/vs/editor/common/core/text/abstractText.js';
+import { ILinesDiffComputer, ILinesDiffComputerOptions, LinesDiff, MovedText } from '@/vs/editor/common/diff/linesDiffComputer.js';
 import {
     DetailedLineRangeMapping,
     LineRangeMapping,
     lineRangeMappingFromRangeMappings,
     RangeMapping
-} from '../rangeMapping.js';
-import { DateTimeout, InfiniteTimeout, ITimeout, SequenceDiff } from './algorithms/diffAlgorithm.js';
-import { DynamicProgrammingDiffing } from './algorithms/dynamicProgrammingDiffing.js';
-import { MyersDiffAlgorithm } from './algorithms/myersDiffAlgorithm.js';
-import { computeMovedLines } from './computeMovedLines.js';
+} from '@/vs/editor/common/diff/rangeMapping.js';
+import { DateTimeout, InfiniteTimeout, ITimeout, SequenceDiff } from '@/vs/editor/common/diff/defaultLinesDiffComputer/algorithms/diffAlgorithm.js';
+import { DynamicProgrammingDiffing } from '@/vs/editor/common/diff/defaultLinesDiffComputer/algorithms/dynamicProgrammingDiffing.js';
+import { MyersDiffAlgorithm } from '@/vs/editor/common/diff/defaultLinesDiffComputer/algorithms/myersDiffAlgorithm.js';
+import { computeMovedLines } from '@/vs/editor/common/diff/defaultLinesDiffComputer/computeMovedLines.js';
 import {
     extendDiffsToEntireWordIfAppropriate,
     optimizeSequenceDiffs,
     removeShortMatches,
     removeVeryShortMatchingLinesBetweenDiffs,
     removeVeryShortMatchingTextBetweenLongDiffs
-} from './heuristicSequenceOptimizations.js';
-import { LineSequence } from './lineSequence.js';
-import { LinesSliceCharSequence } from './linesSliceCharSequence.js';
+} from '@/vs/editor/common/diff/defaultLinesDiffComputer/heuristicSequenceOptimizations.js';
+import { LineSequence } from '@/vs/editor/common/diff/defaultLinesDiffComputer/lineSequence.js';
+import { LinesSliceCharSequence } from '@/vs/editor/common/diff/defaultLinesDiffComputer/linesSliceCharSequence.js';
 
 export class DefaultLinesDiffComputer implements ILinesDiffComputer {
     private readonly dynamicProgrammingDiffing = new DynamicProgrammingDiffing();

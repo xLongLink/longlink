@@ -13,23 +13,23 @@ import { listInactiveSelectionBackground } from '@vswork/platform/theme/common/c
 import { registerColor, transparent } from '@vswork/platform/theme/common/colorUtils.js';
 import type { Terminal as RawXtermTerminal } from '@xterm/xterm';
 
-import { PANEL_BORDER } from '../../../../common/theme.js';
+import { PANEL_BORDER } from '@/vs/workbench/common/theme.js';
 import {
     IDetachedTerminalInstance,
     ITerminalContribution,
     ITerminalInstance,
     IXtermTerminal
-} from '../../../terminal/browser/terminal.js';
+} from '@/vs/workbench/contrib/terminal/browser/terminal.js';
 import {
     type IDetachedCompatibleTerminalContributionContext,
     type ITerminalContributionContext,
     registerTerminalContribution
-} from '../../../terminal/browser/terminalExtensions.js';
+} from '@/vs/workbench/contrib/terminal/browser/terminalExtensions.js';
 import {
     type ITerminalCommandGuideConfiguration,
     terminalCommandGuideConfigSection,
     TerminalCommandGuideSettingId
-} from '../common/terminalCommandGuideConfiguration.js';
+} from '@/vs/workbench/contrib/terminalContrib/commandGuide/common/terminalCommandGuideConfiguration.js';
 
 // #region Terminal Contributions
 

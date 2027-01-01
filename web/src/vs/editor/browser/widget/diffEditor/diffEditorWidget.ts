@@ -34,42 +34,42 @@ import { ServiceCollection } from '@vswork/platform/instantiation/common/service
 import { bindContextKey } from '@vswork/platform/observable/common/platformObservableUtils.js';
 import { IEditorProgressService } from '@vswork/platform/progress/common/progress.js';
 
-import { IDiffEditorOptions } from '../../../common/config/editorOptions.js';
-import { IDimension } from '../../../common/core/2d/dimension.js';
-import { Position } from '../../../common/core/position.js';
-import { Range } from '../../../common/core/range.js';
-import { LineRange } from '../../../common/core/ranges/lineRange.js';
-import { CursorChangeReason, ICursorPositionChangedEvent } from '../../../common/cursorEvents.js';
-import { IDiffComputationResult, ILineChange } from '../../../common/diff/legacyLinesDiffComputer.js';
-import { LineRangeMapping, RangeMapping } from '../../../common/diff/rangeMapping.js';
+import { IDiffEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
+import { IDimension } from '@/vs/editor/common/core/2d/dimension.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { LineRange } from '@/vs/editor/common/core/ranges/lineRange.js';
+import { CursorChangeReason, ICursorPositionChangedEvent } from '@/vs/editor/common/cursorEvents.js';
+import { IDiffComputationResult, ILineChange } from '@/vs/editor/common/diff/legacyLinesDiffComputer.js';
+import { LineRangeMapping, RangeMapping } from '@/vs/editor/common/diff/rangeMapping.js';
 import {
     EditorType,
     IDiffEditorModel,
     IDiffEditorViewModel,
     IDiffEditorViewState
-} from '../../../common/editorCommon.js';
-import { EditorContextKeys } from '../../../common/editorContextKeys.js';
-import { IIdentifiedSingleEditOperation } from '../../../common/model.js';
-import { IEditorConstructionOptions } from '../../config/editorConfiguration.js';
-import { ICodeEditor, IDiffEditor, IDiffEditorConstructionOptions } from '../../editorBrowser.js';
-import { EditorExtensionsRegistry, IDiffEditorContributionDescription } from '../../editorExtensions.js';
-import { ICodeEditorService } from '../../services/codeEditorService.js';
-import { StableEditorScrollState } from '../../stableEditorScroll.js';
-import { CodeEditorWidget, ICodeEditorWidgetOptions } from '../codeEditor/codeEditorWidget.js';
-import { AccessibleDiffViewer, AccessibleDiffViewerModelFromEditors } from './components/accessibleDiffViewer.js';
-import { DiffEditorDecorations } from './components/diffEditorDecorations.js';
-import { DiffEditorEditors } from './components/diffEditorEditors.js';
-import { DiffEditorSash, SashLayout } from './components/diffEditorSash.js';
-import { DiffEditorViewZones } from './components/diffEditorViewZones/diffEditorViewZones.js';
-import { DelegatingEditor } from './delegatingEditorImpl.js';
-import { DiffEditorOptions, DiffEditorVariant } from './diffEditorOptions.js';
-import { DiffEditorViewModel, DiffMapping, DiffState } from './diffEditorViewModel.js';
-import { DiffEditorGutter } from './features/gutterFeature.js';
-import { HideUnchangedRegionsFeature } from './features/hideUnchangedRegionsFeature.js';
-import { MovedBlocksLinesFeature } from './features/movedBlocksLinesFeature.js';
-import { OverviewRulerFeature } from './features/overviewRulerFeature.js';
-import { RevertButtonsFeature } from './features/revertButtonsFeature.js';
-import './style.css';
+} from '@/vs/editor/common/editorCommon.js';
+import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
+import { IIdentifiedSingleEditOperation } from '@/vs/editor/common/model.js';
+import { IEditorConstructionOptions } from '@/vs/editor/browser/config/editorConfiguration.js';
+import { ICodeEditor, IDiffEditor, IDiffEditorConstructionOptions } from '@/vs/editor/browser/editorBrowser.js';
+import { EditorExtensionsRegistry, IDiffEditorContributionDescription } from '@/vs/editor/browser/editorExtensions.js';
+import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
+import { StableEditorScrollState } from '@/vs/editor/browser/stableEditorScroll.js';
+import { CodeEditorWidget, ICodeEditorWidgetOptions } from '@/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
+import { AccessibleDiffViewer, AccessibleDiffViewerModelFromEditors } from '@/vs/editor/browser/widget/diffEditor/components/accessibleDiffViewer.js';
+import { DiffEditorDecorations } from '@/vs/editor/browser/widget/diffEditor/components/diffEditorDecorations.js';
+import { DiffEditorEditors } from '@/vs/editor/browser/widget/diffEditor/components/diffEditorEditors.js';
+import { DiffEditorSash, SashLayout } from '@/vs/editor/browser/widget/diffEditor/components/diffEditorSash.js';
+import { DiffEditorViewZones } from '@/vs/editor/browser/widget/diffEditor/components/diffEditorViewZones/diffEditorViewZones.js';
+import { DelegatingEditor } from '@/vs/editor/browser/widget/diffEditor/delegatingEditorImpl.js';
+import { DiffEditorOptions, DiffEditorVariant } from '@/vs/editor/browser/widget/diffEditor/diffEditorOptions.js';
+import { DiffEditorViewModel, DiffMapping, DiffState } from '@/vs/editor/browser/widget/diffEditor/diffEditorViewModel.js';
+import { DiffEditorGutter } from '@/vs/editor/browser/widget/diffEditor/features/gutterFeature.js';
+import { HideUnchangedRegionsFeature } from '@/vs/editor/browser/widget/diffEditor/features/hideUnchangedRegionsFeature.js';
+import { MovedBlocksLinesFeature } from '@/vs/editor/browser/widget/diffEditor/features/movedBlocksLinesFeature.js';
+import { OverviewRulerFeature } from '@/vs/editor/browser/widget/diffEditor/features/overviewRulerFeature.js';
+import { RevertButtonsFeature } from '@/vs/editor/browser/widget/diffEditor/features/revertButtonsFeature.js';
+import '@/vs/editor/browser/widget/diffEditor/style.css';
 import {
     applyStyle,
     applyViewZones,
@@ -77,7 +77,7 @@ import {
     ObservableElementSizeObserver,
     RefCounted,
     translatePosition
-} from './utils.js';
+} from '@/vs/editor/browser/widget/diffEditor/utils.js';
 
 export interface IDiffCodeEditorWidgetOptions {
     /** Controls the presentation of unchanged-region disclosures. */

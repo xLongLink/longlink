@@ -7,20 +7,20 @@ import { Codicon } from '@vswork/core/common/codicons.js';
 import { Emitter, Event } from '@vswork/core/common/event.js';
 import { IKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
 import { IMouseEvent } from '@vswork/core/browser/mouseEvent.js';
-import { IContextViewProvider } from '../contextview/contextview.js';
+import { IContextViewProvider } from '@/ui/base/contextview/contextview.js';
 import {
     HistoryInputBox,
     IInputBoxStyles,
     IInputValidator,
     IMessage as InputBoxMessage
-} from '../inputbox/inputBox.js';
-import { IToggleStyles, Toggle } from '../toggle/toggle.js';
-import { Widget } from '../widget.js';
-import { IFindInputToggleOpts, navigateToggles } from './findInputToggles.js';
-import './findInput.css';
+} from '@/ui/base/inputbox/inputBox.js';
+import { IToggleStyles, Toggle } from '@/ui/base/toggle/toggle.js';
+import { Widget } from '@/ui/base/widget.js';
+import { IFindInputToggleOpts, navigateToggles } from '@/ui/base/findinput/findInputToggles.js';
+import '@/ui/base/findinput/findInput.css';
 import { IHistory } from '@vswork/core/common/history.js';
 import * as nls from '@vswork/core/nls.js';
-import { type IHoverLifecycleOptions } from '../hover/hover.js';
+import { type IHoverLifecycleOptions } from '@/ui/base/hover/hover.js';
 
 export interface IReplaceInputOptions {
     readonly placeholder?: string;

@@ -21,23 +21,23 @@ import {
     isResourceSideBySideEditorInput,
     isUntitledResourceEditorInput,
     IUntitledTextResourceEditorInput
-} from '../../../../../../src/vs/workbench/common/editor.js';
-import { DiffEditorInput } from '../../../../../../src/vs/workbench/common/editor/diffEditorInput.js';
-import { EditorInput } from '../../../../../../src/vs/workbench/common/editor/editorInput.js';
-import { SideBySideEditorInput } from '../../../../../../src/vs/workbench/common/editor/sideBySideEditorInput.js';
-import { TextResourceEditorInput } from '../../../../../../src/vs/workbench/common/editor/textResourceEditorInput.js';
-import { FileEditorInput } from '../../../../../../src/vs/workbench/contrib/files/browser/editors/fileEditorInput.js';
-import { TextEditorService } from '../../../../../../src/vs/workbench/services/textfile/common/textEditorService.js';
-import { ITextFileEditorModel } from '../../../../../../src/vs/workbench/services/textfile/common/textfiles.js';
-import { UntitledTextEditorInput } from '../../../../../../src/vs/workbench/services/untitled/common/untitledTextEditorInput.js';
-import { UntitledTextEditorModel } from '../../../../../../src/vs/workbench/services/untitled/common/untitledTextEditorModel.js';
+} from '@/vs/workbench/common/editor.js';
+import { DiffEditorInput } from '@/vs/workbench/common/editor/diffEditorInput.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { SideBySideEditorInput } from '@/vs/workbench/common/editor/sideBySideEditorInput.js';
+import { TextResourceEditorInput } from '@/vs/workbench/common/editor/textResourceEditorInput.js';
+import { FileEditorInput } from '@/vs/workbench/contrib/files/browser/editors/fileEditorInput.js';
+import { TextEditorService } from '@/vs/workbench/services/textfile/common/textEditorService.js';
+import { ITextFileEditorModel } from '@/vs/workbench/services/textfile/common/textfiles.js';
+import { UntitledTextEditorInput } from '@/vs/workbench/services/untitled/common/untitledTextEditorInput.js';
+import { UntitledTextEditorModel } from '@/vs/workbench/services/untitled/common/untitledTextEditorModel.js';
 import {
     registerTestEditor,
     registerTestResourceEditor,
     registerTestSideBySideEditor,
     TestFileEditorInput,
     workbenchInstantiationService
-} from '../../../browser/workbenchTestServices.js';
+} from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 
 suite('TextEditorService', () => {
     const TEST_EDITOR_ID = 'MyTestEditorForEditorService';

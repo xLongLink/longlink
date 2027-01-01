@@ -32,13 +32,13 @@ import {
     UserDataSyncMachinesService
 } from '@vswork/platform/userDataSync/common/userDataSyncMachines.js';
 
-import { getCurrentAuthenticationSessionInfo } from '../../../services/authentication/browser/authenticationService.js';
+import { getCurrentAuthenticationSessionInfo } from '@/vs/workbench/services/authentication/browser/authenticationService.js';
 import {
     AuthenticationSession,
     AuthenticationSessionsChangeEvent,
     IAuthenticationService
-} from '../../../services/authentication/common/authentication.js';
-import { IExtensionService } from '../../../services/extensions/common/extensions.js';
+} from '@/vs/workbench/services/authentication/common/authentication.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
 import {
     EDIT_SESSION_SYNC_CATEGORY,
     EDIT_SESSIONS_PENDING_KEY,
@@ -48,8 +48,8 @@ import {
     IEditSessionsLogService,
     IEditSessionsStorageService,
     SyncResource
-} from '../common/editSessions.js';
-import { EditSessionsStoreClient } from '../common/editSessionsStorageClient.js';
+} from '@/vs/workbench/contrib/editSessions/common/editSessions.js';
+import { EditSessionsStoreClient } from '@/vs/workbench/contrib/editSessions/common/editSessionsStorageClient.js';
 
 type ExistingSession = IQuickPickItem & { session: AuthenticationSession & { providerId: string } };
 type AuthenticationProviderOption = IQuickPickItem & { provider: IAuthenticationProvider };

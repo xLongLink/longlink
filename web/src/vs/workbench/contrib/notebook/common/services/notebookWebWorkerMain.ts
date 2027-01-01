@@ -5,6 +5,6 @@
 
 import { bootstrapWebWorker } from '@vswork/core/common/worker/webWorkerBootstrap.js';
 
-import { create } from './notebookWebWorker.js';
+import { create } from '@/vs/workbench/contrib/notebook/common/services/notebookWebWorker.js';
 
 bootstrapWebWorker(create);

@@ -20,15 +20,15 @@ import { Action2 } from '@vswork/platform/actions/common/actions.js';
 import { ContextKeyValue } from '@vswork/platform/contextkey/common/contextkey.js';
 import { IInstantiationService, ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { IActivityService, ProgressBadge } from '../../../services/activity/common/activity.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { ISCMProvider, ISCMRepository, ISCMResourceGroup, ISCMService } from '../../scm/common/scm.js';
+import { IActivityService, ProgressBadge } from '@/vs/workbench/services/activity/common/activity.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { ISCMProvider, ISCMRepository, ISCMResourceGroup, ISCMService } from '@/vs/workbench/contrib/scm/common/scm.js';
 import {
     IMultiDiffSourceResolver,
     IMultiDiffSourceResolverService,
     IResolvedMultiDiffSource,
     MultiDiffEditorItem
-} from './multiDiffSourceResolverService.js';
+} from '@/vs/workbench/contrib/multiDiffEditor/browser/multiDiffSourceResolverService.js';
 
 export class ScmMultiDiffSourceResolver implements IMultiDiffSourceResolver {
     private static readonly _scheme = 'scm-multi-diff-source';

@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import './symbolIcons.css';
+import '@/vs/editor/contrib/symbolIcons/browser/symbolIcons.css';
 import { localize } from '@vswork/core/nls.js';
 import { foreground, registerColor } from '@vswork/platform/theme/common/colorRegistry.js';
 

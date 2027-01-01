@@ -54,13 +54,13 @@ import { ILabelService } from '@vswork/platform/label/common/label.js';
 import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
 import { IProductService } from '@vswork/platform/product/common/productService.js';
 
-import { registerWindowDriver } from '../services/driver/browser/driver.js';
-import { IBrowserWorkbenchEnvironmentService } from '../services/environment/browser/environmentService.js';
-import { IWorkbenchEnvironmentService } from '../services/environment/common/environmentService.js';
-import { IHostService } from '../services/host/browser/host.js';
-import { IWorkbenchLayoutService } from '../services/layout/browser/layoutService.js';
-import { BrowserLifecycleService } from '../services/lifecycle/browser/lifecycleService.js';
-import { ILifecycleService, ShutdownReason } from '../services/lifecycle/common/lifecycle.js';
+import { registerWindowDriver } from '@/vs/workbench/services/driver/browser/driver.js';
+import { IBrowserWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/browser/environmentService.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
+import { IWorkbenchLayoutService } from '@/vs/workbench/services/layout/browser/layoutService.js';
+import { BrowserLifecycleService } from '@/vs/workbench/services/lifecycle/browser/lifecycleService.js';
+import { ILifecycleService, ShutdownReason } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
 
 export abstract class BaseWindow extends Disposable {
     private static TIMEOUT_HANDLES = Number.MIN_SAFE_INTEGER; // try to not compete with the IDs of native `setTimeout`

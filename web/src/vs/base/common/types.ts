@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { assert } from './assert.js';
+import { assert } from '@/vs/base/common/assert.js';
 
 /**
  * @returns whether the provided parameter is a JavaScript String or not.

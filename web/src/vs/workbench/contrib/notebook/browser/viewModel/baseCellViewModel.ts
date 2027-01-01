@@ -23,9 +23,9 @@ import {
     IWordWrapTransientState,
     readTransientState,
     writeTransientState
-} from '../../../codeEditor/browser/toggleWordWrap.js';
-import { NotebookCellTextModel } from '../../common/model/notebookCellTextModel.js';
-import { CellKind, INotebookCellStatusBarItem, INotebookFindOptions } from '../../common/notebookCommon.js';
+} from '@/vs/workbench/contrib/codeEditor/browser/toggleWordWrap.js';
+import { NotebookCellTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookCellTextModel.js';
+import { CellKind, INotebookCellStatusBarItem, INotebookFindOptions } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
 import {
     CellEditState,
     CellFocusMode,
@@ -34,10 +34,10 @@ import {
     CursorAtLineBoundary,
     IEditableCellViewModel,
     INotebookCellDecorationOptions
-} from '../notebookBrowser.js';
-import { NotebookOptionsChangeEvent } from '../notebookOptions.js';
-import { CellViewModelStateChangeEvent } from '../notebookViewEvents.js';
-import { ViewContext } from './viewContext.js';
+} from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { NotebookOptionsChangeEvent } from '@/vs/workbench/contrib/notebook/browser/notebookOptions.js';
+import { CellViewModelStateChangeEvent } from '@/vs/workbench/contrib/notebook/browser/notebookViewEvents.js';
+import { ViewContext } from '@/vs/workbench/contrib/notebook/browser/viewModel/viewContext.js';
 
 export abstract class BaseCellViewModel extends Disposable {
     protected readonly _onDidChangeEditorAttachState = this._register(new Emitter<void>());

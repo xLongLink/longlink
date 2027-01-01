@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IAction, IActionRunner } from '../common/actions.js';
-import { ResolvedKeybinding } from '../common/keybindings.js';
-import { OmitOptional } from '../common/types.js';
-import { StandardMouseEvent } from './mouseEvent.js';
+import { IAction, IActionRunner } from '@/vs/base/common/actions.js';
+import { ResolvedKeybinding } from '@/vs/base/common/keybindings.js';
+import { OmitOptional } from '@/vs/base/common/types.js';
+import { StandardMouseEvent } from '@/vs/base/browser/mouseEvent.js';
 import { IActionViewItem } from '@vswork/ui/base/actionbar/actionbar.js';
 import { IActionViewItemOptions } from '@vswork/ui/base/actionbar/actionViewItems.js';
 import {

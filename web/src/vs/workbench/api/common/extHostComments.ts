@@ -16,19 +16,19 @@ import * as languages from '@vswork/editor/common/languages.js';
 import { IExtensionDescription } from '@vswork/platform/extensions/common/extensions.js';
 import type * as vscode from 'vscode';
 
-import { MarshalledCommentThread } from '../../common/comments.js';
-import { checkProposedApiEnabled } from '../../services/extensions/common/extensions.js';
+import { MarshalledCommentThread } from '@/vs/workbench/common/comments.js';
+import { checkProposedApiEnabled } from '@/vs/workbench/services/extensions/common/extensions.js';
 import {
     CommentChanges,
     CommentThreadChanges,
     ExtHostCommentsShape,
     IMainContext,
     MainContext
-} from './extHost.protocol.js';
-import { ExtHostCommands, isMarshalledArgument } from './extHostCommands.js';
-import { ExtHostDocuments } from './extHostDocuments.js';
-import * as extHostTypeConverter from './extHostTypeConverters.js';
-import * as types from './extHostTypes.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
+import { ExtHostCommands, isMarshalledArgument } from '@/vs/workbench/api/common/extHostCommands.js';
+import { ExtHostDocuments } from '@/vs/workbench/api/common/extHostDocuments.js';
+import * as extHostTypeConverter from '@/vs/workbench/api/common/extHostTypeConverters.js';
+import * as types from '@/vs/workbench/api/common/extHostTypes.js';
 
 type ProviderHandle = number;
 

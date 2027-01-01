@@ -8,10 +8,10 @@ import { localize, localize2 } from '@vswork/core/nls.js';
 import { MenuId } from '@vswork/platform/actions/common/actions.js';
 import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
 
-import { ICodeEditor } from '../../../../browser/editorBrowser.js';
-import { EditorAction, EditorAction2, ServicesAccessor } from '../../../../browser/editorExtensions.js';
-import { EditorContextKeys } from '../../../../common/editorContextKeys.js';
-import { StandaloneColorPickerController } from './standaloneColorPickerController.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { EditorAction, EditorAction2, ServicesAccessor } from '@/vs/editor/browser/editorExtensions.js';
+import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
+import { StandaloneColorPickerController } from '@/vs/editor/contrib/colorPicker/browser/standaloneColorPicker/standaloneColorPickerController.js';
 
 export class ShowOrFocusStandaloneColorPicker extends EditorAction2 {
     constructor() {

@@ -10,10 +10,10 @@ import { IConfigurationService } from '@vswork/platform/configuration/common/con
 import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
 import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { EditorAutoIndentStrategy } from '../config/editorOptions.js';
-import { DEFAULT_WORD_REGEXP, ensureValidWordDefinition } from '../core/wordHelper.js';
-import { ITextModel } from '../model.js';
-import { ILanguageService } from './language.js';
+import { EditorAutoIndentStrategy } from '@/vs/editor/common/config/editorOptions.js';
+import { DEFAULT_WORD_REGEXP, ensureValidWordDefinition } from '@/vs/editor/common/core/wordHelper.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
 import {
     AutoClosingPairs,
     CharacterPair,
@@ -23,14 +23,14 @@ import {
     IAutoClosingPair,
     IndentationRule,
     LanguageConfiguration
-} from './languageConfiguration.js';
-import { PLAINTEXT_LANGUAGE_ID } from './modesRegistry.js';
-import { CharacterPairSupport } from './supports/characterPair.js';
-import { BracketElectricCharacterSupport } from './supports/electricCharacter.js';
-import { IndentRulesSupport } from './supports/indentRules.js';
-import { LanguageBracketsConfiguration } from './supports/languageBracketsConfiguration.js';
-import { OnEnterSupport } from './supports/onEnter.js';
-import { RichEditBrackets } from './supports/richEditBrackets.js';
+} from '@/vs/editor/common/languages/languageConfiguration.js';
+import { PLAINTEXT_LANGUAGE_ID } from '@/vs/editor/common/languages/modesRegistry.js';
+import { CharacterPairSupport } from '@/vs/editor/common/languages/supports/characterPair.js';
+import { BracketElectricCharacterSupport } from '@/vs/editor/common/languages/supports/electricCharacter.js';
+import { IndentRulesSupport } from '@/vs/editor/common/languages/supports/indentRules.js';
+import { LanguageBracketsConfiguration } from '@/vs/editor/common/languages/supports/languageBracketsConfiguration.js';
+import { OnEnterSupport } from '@/vs/editor/common/languages/supports/onEnter.js';
+import { RichEditBrackets } from '@/vs/editor/common/languages/supports/richEditBrackets.js';
 
 /**
  * Interface used to support insertion of mode specific comments.

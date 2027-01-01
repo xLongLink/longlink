@@ -9,7 +9,7 @@ import Severity from '@vswork/core/common/severity.js';
 import { URI } from '@vswork/core/common/uri.js';
 import * as nls from '@vswork/core/nls.js';
 
-import { IExtensionManifest } from './extensions.js';
+import { IExtensionManifest } from '@/vs/platform/extensions/common/extensions.js';
 
 export interface IParsedVersion {
     hasCaret: boolean;

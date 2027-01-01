@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IObservable, IObservableWithChange, IObserver, IReader } from '../base.js';
-import { DisposableStore } from '../commonFacade/deps.js';
-import { DebugLocation } from '../debugLocation.js';
-import { DebugOwner, getFunctionName } from '../debugName.js';
-import { debugGetObservableGraph } from '../logging/debugGetDependencyGraph.js';
-import { getLogger, logObservable } from '../logging/logging.js';
-import type { keepObserved, recomputeInitiallyAndOnChange } from '../utils/utils.js';
-import { derivedOpts } from './derived.js';
+import { IObservable, IObservableWithChange, IObserver, IReader } from '@/vs/base/common/observableInternal/base.js';
+import { DisposableStore } from '@/vs/base/common/observableInternal/commonFacade/deps.js';
+import { DebugLocation } from '@/vs/base/common/observableInternal/debugLocation.js';
+import { DebugOwner, getFunctionName } from '@/vs/base/common/observableInternal/debugName.js';
+import { debugGetObservableGraph } from '@/vs/base/common/observableInternal/logging/debugGetDependencyGraph.js';
+import { getLogger, logObservable } from '@/vs/base/common/observableInternal/logging/logging.js';
+import type { keepObserved, recomputeInitiallyAndOnChange } from '@/vs/base/common/observableInternal/utils/utils.js';
+import { derivedOpts } from '@/vs/base/common/observableInternal/observables/derived.js';
 
 let _derived: typeof derivedOpts;
 /**

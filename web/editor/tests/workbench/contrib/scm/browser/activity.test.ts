@@ -13,18 +13,18 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/comm
 import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
 import { MockContextKeyService } from '@vswork/platform/tests/keybinding/common/mockKeybindingService.js';
 
-import { SCMActiveRepositoryController } from '../../../../../../src/vs/workbench/contrib/scm/browser/activity.js';
-import { ISCMHistoryProvider } from '../../../../../../src/vs/workbench/contrib/scm/common/history.js';
+import { SCMActiveRepositoryController } from '@/vs/workbench/contrib/scm/browser/activity.js';
+import { ISCMHistoryProvider } from '@/vs/workbench/contrib/scm/common/history.js';
 import {
     ISCMProvider,
     ISCMRepository,
     ISCMResource,
     ISCMResourceGroup,
     ISCMViewService
-} from '../../../../../../src/vs/workbench/contrib/scm/common/scm.js';
-import { IActivity, IActivityService, NumberBadge } from '../../../../../../src/vs/workbench/services/activity/common/activity.js';
-import { IStatusbarService } from '../../../../../../src/vs/workbench/services/statusbar/browser/statusbar.js';
-import { ITitleService } from '../../../../../../src/vs/workbench/services/title/browser/titleService.js';
+} from '@/vs/workbench/contrib/scm/common/scm.js';
+import { IActivity, IActivityService, NumberBadge } from '@/vs/workbench/services/activity/common/activity.js';
+import { IStatusbarService } from '@/vs/workbench/services/statusbar/browser/statusbar.js';
+import { ITitleService } from '@/vs/workbench/services/title/browser/titleService.js';
 
 suite('SCMActiveRepositoryController', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

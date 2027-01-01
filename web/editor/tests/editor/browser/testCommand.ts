@@ -8,13 +8,13 @@ import assert from 'assert';
 import { DisposableStore } from '@vswork/core/common/lifecycle.js';
 import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { ISingleEditOperation } from '../../../../src/vs/editor/common/core/editOperation.js';
-import { IRange } from '../../../../src/vs/editor/common/core/range.js';
-import { ISelection, Selection } from '../../../../src/vs/editor/common/core/selection.js';
-import { ICommand, IEditOperationBuilder } from '../../../../src/vs/editor/common/editorCommon.js';
-import { ITextModel } from '../../../../src/vs/editor/common/model.js';
-import { instantiateTextModel } from '../common/testTextModel.js';
-import { createCodeEditorServices, instantiateTestCodeEditor } from './testCodeEditor.js';
+import { ISingleEditOperation } from '@/vs/editor/common/core/editOperation.js';
+import { IRange } from '@/vs/editor/common/core/range.js';
+import { ISelection, Selection } from '@/vs/editor/common/core/selection.js';
+import { ICommand, IEditOperationBuilder } from '@/vs/editor/common/editorCommon.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { instantiateTextModel } from '@web/editor/tests/editor/common/testTextModel.js';
+import { createCodeEditorServices, instantiateTestCodeEditor } from '@web/editor/tests/editor/browser/testCodeEditor.js';
 
 export function testCommand(
     lines: string[],

@@ -6,7 +6,7 @@
 import { matchesSomeScheme, Schemas } from '@vswork/core/common/network.js';
 import { URI } from '@vswork/core/common/uri.js';
 
-import { decodeUnreservedURLPathCharacters, normalizeURLPathSeparators, testUrlMatchesGlob } from './urlGlob.js';
+import { decodeUnreservedURLPathCharacters, normalizeURLPathSeparators, testUrlMatchesGlob } from '@/vs/platform/url/common/urlGlob.js';
 
 /**
  * Check whether a domain like https://www.microsoft.com matches

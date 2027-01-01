@@ -7,14 +7,14 @@ import { asPromise } from '@vswork/core/common/async.js';
 import { CancellationToken } from '@vswork/core/common/cancellation.js';
 import { URI } from '@vswork/core/common/uri.js';
 
-import { IConfigurationService } from '../../configuration/common/configuration.js';
-import { IEnvironmentService } from '../../environment/common/environment.js';
-import { IFileService } from '../../files/common/files.js';
-import { IStorageService } from '../../storage/common/storage.js';
-import { ITelemetryService } from '../../telemetry/common/telemetry.js';
-import { IUriIdentityService } from '../../uriIdentity/common/uriIdentity.js';
-import { IUserDataProfile } from '../../userDataProfile/common/userDataProfile.js';
-import { AbstractFileSynchroniser, IAcceptResult, IFileResourcePreview, IMergeResult } from './abstractSynchronizer.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { IStorageService } from '@/vs/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
+import { IUserDataProfile } from '@/vs/platform/userDataProfile/common/userDataProfile.js';
+import { AbstractFileSynchroniser, IAcceptResult, IFileResourcePreview, IMergeResult } from '@/vs/platform/userDataSync/common/abstractSynchronizer.js';
 import {
     Change,
     IRemoteUserData,
@@ -26,7 +26,7 @@ import {
     IUserDataSyncStoreService,
     SyncResource,
     USER_DATA_SYNC_SCHEME
-} from './userDataSync.js';
+} from '@/vs/platform/userDataSync/common/userDataSync.js';
 
 export interface IJsonResourcePreview extends IFileResourcePreview {
     previewResult: IMergeResult;

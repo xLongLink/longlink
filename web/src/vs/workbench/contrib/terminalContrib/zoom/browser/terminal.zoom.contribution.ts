@@ -21,15 +21,15 @@ import {
     ITerminalContribution,
     ITerminalInstance,
     IXtermTerminal
-} from '../../../terminal/browser/terminal.js';
-import { registerTerminalAction } from '../../../terminal/browser/terminalActions.js';
+} from '@/vs/workbench/contrib/terminal/browser/terminal.js';
+import { registerTerminalAction } from '@/vs/workbench/contrib/terminal/browser/terminalActions.js';
 import {
     type IDetachedCompatibleTerminalContributionContext,
     type ITerminalContributionContext,
     registerTerminalContribution
-} from '../../../terminal/browser/terminalExtensions.js';
-import { defaultTerminalFontSize } from '../../../terminal/common/terminalConfiguration.js';
-import { TerminalZoomCommandId, TerminalZoomSettingId } from '../common/terminal.zoom.js';
+} from '@/vs/workbench/contrib/terminal/browser/terminalExtensions.js';
+import { defaultTerminalFontSize } from '@/vs/workbench/contrib/terminal/common/terminalConfiguration.js';
+import { TerminalZoomCommandId, TerminalZoomSettingId } from '@/vs/workbench/contrib/terminalContrib/zoom/common/terminal.zoom.js';
 
 class TerminalMouseWheelZoomContribution extends Disposable implements ITerminalContribution {
     static readonly ID = 'terminal.mouseWheelZoom';

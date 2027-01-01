@@ -24,24 +24,24 @@ import {
 } from '@vswork/platform/terminal/common/capabilities/capabilities.js';
 import type { IDecoration, ITerminalAddon, Terminal as RawXtermTerminal } from '@xterm/xterm';
 
-import { AccessibilityVerbositySettingId } from '../../../accessibility/browser/accessibilityConfiguration.js';
+import { AccessibilityVerbositySettingId } from '@/vs/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
 import {
     IDetachedTerminalInstance,
     ITerminalConfigurationService,
     ITerminalContribution,
     ITerminalInstance,
     IXtermTerminal
-} from '../../../terminal/browser/terminal.js';
+} from '@/vs/workbench/contrib/terminal/browser/terminal.js';
 import {
     type IDetachedCompatibleTerminalContributionContext,
     type ITerminalContributionContext,
     registerTerminalContribution
-} from '../../../terminal/browser/terminalExtensions.js';
-import { TerminalInstance } from '../../../terminal/browser/terminalInstance.js';
-import { TerminalInitialHintSettingId } from '../common/terminalInitialHintConfiguration.js';
-import './media/terminalInitialHint.css';
-import { TerminalSuggestCommandId } from '../../suggest/common/terminal.suggest.js';
-import { TerminalSuggestSettingId } from '../../suggest/common/terminalSuggestConfiguration.js';
+} from '@/vs/workbench/contrib/terminal/browser/terminalExtensions.js';
+import { TerminalInstance } from '@/vs/workbench/contrib/terminal/browser/terminalInstance.js';
+import { TerminalInitialHintSettingId } from '@/vs/workbench/contrib/terminalContrib/inlineHint/common/terminalInitialHintConfiguration.js';
+import '@/vs/workbench/contrib/terminalContrib/inlineHint/browser/media/terminalInitialHint.css';
+import { TerminalSuggestCommandId } from '@/vs/workbench/contrib/terminalContrib/suggest/common/terminal.suggest.js';
+import { TerminalSuggestSettingId } from '@/vs/workbench/contrib/terminalContrib/suggest/common/terminalSuggestConfiguration.js';
 
 const $ = dom.$;
 

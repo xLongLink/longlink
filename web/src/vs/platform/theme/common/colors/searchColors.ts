@@ -6,10 +6,10 @@
 import * as nls from '@vswork/core/nls.js';
 
 // Import the effects we need
-import { registerColor, transparent } from '../colorUtils.js';
+import { registerColor, transparent } from '@/vs/platform/theme/common/colorUtils.js';
 // Import the colors we need
-import { foreground } from './baseColors.js';
-import { editorFindMatchHighlight, editorFindMatchHighlightBorder } from './editorColors.js';
+import { foreground } from '@/vs/platform/theme/common/colors/baseColors.js';
+import { editorFindMatchHighlight, editorFindMatchHighlightBorder } from '@/vs/platform/theme/common/colors/editorColors.js';
 
 export const searchResultsInfoForeground = registerColor(
     'search.resultsInfoForeground',

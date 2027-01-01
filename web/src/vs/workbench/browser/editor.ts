@@ -27,12 +27,12 @@ import {
     IEditorDescriptor as ICommonEditorDescriptor,
     IWillInstantiateEditorPaneEvent,
     SideBySideEditor
-} from '../common/editor.js';
-import { EditorInput } from '../common/editor/editorInput.js';
-import { IEditorGroup } from '../services/editor/common/editorGroupsService.js';
-import { IEditorService } from '../services/editor/common/editorService.js';
-import { IWorkingCopyService } from '../services/workingCopy/common/workingCopyService.js';
-import { EditorPane } from './parts/editor/editorPane.js';
+} from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { IEditorGroup } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IWorkingCopyService } from '@/vs/workbench/services/workingCopy/common/workingCopyService.js';
+import { EditorPane } from '@/vs/workbench/browser/parts/editor/editorPane.js';
 
 //#region Editor Pane Registry
 

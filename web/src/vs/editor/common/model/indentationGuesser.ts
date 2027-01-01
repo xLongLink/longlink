@@ -5,7 +5,7 @@
 
 import { CharCode } from '@vswork/core/common/charCode.js';
 
-import { ITextBuffer } from '../model.js';
+import { ITextBuffer } from '@/vs/editor/common/model.js';
 
 class SpacesDiffResult {
     public spacesDiff: number = 0;

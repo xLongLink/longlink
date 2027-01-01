@@ -11,7 +11,7 @@ import { URI, UriComponents } from '@vswork/core/common/uri.js';
 import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
 import { ITelemetryData, ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
 
-import { extHostNamedCustomer, IExtHostContext } from '../../services/extensions/common/extHostCustomers.js';
+import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
 import {
     IFileMatch,
     IFileQuery,
@@ -25,8 +25,8 @@ import {
     ITextQuery,
     QueryType,
     SearchProviderType
-} from '../../services/search/common/search.js';
-import { ExtHostContext, ExtHostSearchShape, MainContext, MainThreadSearchShape } from '../common/extHost.protocol.js';
+} from '@/vs/workbench/services/search/common/search.js';
+import { ExtHostContext, ExtHostSearchShape, MainContext, MainThreadSearchShape } from '@/vs/workbench/api/common/extHost.protocol.js';
 
 @extHostNamedCustomer(MainContext.MainThreadSearch)
 export class MainThreadSearch implements MainThreadSearchShape {

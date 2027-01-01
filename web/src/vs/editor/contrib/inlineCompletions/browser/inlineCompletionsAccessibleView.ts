@@ -15,14 +15,14 @@ import { IAccessibleViewImplementation } from '@vswork/platform/accessibility/br
 import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js';
 import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { ICodeEditor } from '../../../browser/editorBrowser.js';
-import { ICodeEditorService } from '../../../browser/services/codeEditorService.js';
-import { LineEdit } from '../../../common/core/edits/lineEdit.js';
-import { TextEdit } from '../../../common/core/edits/textEdit.js';
-import { TextModelText } from '../../../common/model/textModelText.js';
-import { InlineCompletionContextKeys } from './controller/inlineCompletionContextKeys.js';
-import { InlineCompletionsController } from './controller/inlineCompletionsController.js';
-import { InlineCompletionsModel } from './model/inlineCompletionsModel.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
+import { LineEdit } from '@/vs/editor/common/core/edits/lineEdit.js';
+import { TextEdit } from '@/vs/editor/common/core/edits/textEdit.js';
+import { TextModelText } from '@/vs/editor/common/model/textModelText.js';
+import { InlineCompletionContextKeys } from '@/vs/editor/contrib/inlineCompletions/browser/controller/inlineCompletionContextKeys.js';
+import { InlineCompletionsController } from '@/vs/editor/contrib/inlineCompletions/browser/controller/inlineCompletionsController.js';
+import { InlineCompletionsModel } from '@/vs/editor/contrib/inlineCompletions/browser/model/inlineCompletionsModel.js';
 
 export class InlineCompletionsAccessibleView implements IAccessibleViewImplementation {
     readonly type = AccessibleViewType.View;

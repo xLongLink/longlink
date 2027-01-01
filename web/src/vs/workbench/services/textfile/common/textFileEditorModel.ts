@@ -45,21 +45,21 @@ import {
     ProgressLocation
 } from '@vswork/platform/progress/common/progress.js';
 
-import { IRevertOptions, SaveReason, SaveSourceRegistry } from '../../../common/editor.js';
-import { BaseTextEditorModel } from '../../../common/editor/textEditorModel.js';
-import { IExtensionService } from '../../extensions/common/extensions.js';
-import { IFilesConfigurationService } from '../../filesConfiguration/common/filesConfigurationService.js';
-import { ILanguageDetectionService } from '../../languageDetection/common/languageDetectionWorkerService.js';
-import { IPathService } from '../../path/common/pathService.js';
+import { IRevertOptions, SaveReason, SaveSourceRegistry } from '@/vs/workbench/common/editor.js';
+import { BaseTextEditorModel } from '@/vs/workbench/common/editor/textEditorModel.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { IFilesConfigurationService } from '@/vs/workbench/services/filesConfiguration/common/filesConfigurationService.js';
+import { ILanguageDetectionService } from '@/vs/workbench/services/languageDetection/common/languageDetectionWorkerService.js';
+import { IPathService } from '@/vs/workbench/services/path/common/pathService.js';
 import {
     IWorkingCopyBackup,
     IWorkingCopyBackupMeta,
     NO_TYPE_ID,
     WorkingCopyCapabilities
-} from '../../workingCopy/common/workingCopy.js';
-import { IResolvedWorkingCopyBackup, IWorkingCopyBackupService } from '../../workingCopy/common/workingCopyBackup.js';
-import { IWorkingCopyService } from '../../workingCopy/common/workingCopyService.js';
-import { UTF8, UTF8_with_bom, UTF16be, UTF16le } from './encoding.js';
+} from '@/vs/workbench/services/workingCopy/common/workingCopy.js';
+import { IResolvedWorkingCopyBackup, IWorkingCopyBackupService } from '@/vs/workbench/services/workingCopy/common/workingCopyBackup.js';
+import { IWorkingCopyService } from '@/vs/workbench/services/workingCopy/common/workingCopyService.js';
+import { UTF8, UTF8_with_bom, UTF16be, UTF16le } from '@/vs/workbench/services/textfile/common/encoding.js';
 import {
     EncodingMode,
     IResolvedTextFileEditorModel,
@@ -72,7 +72,7 @@ import {
     TextFileEditorModelState,
     TextFileReconcileResult,
     TextFileResolveReason
-} from './textfiles.js';
+} from '@/vs/workbench/services/textfile/common/textfiles.js';
 
 interface IBackupMetaData extends IWorkingCopyBackupMeta {
     mtime: number;

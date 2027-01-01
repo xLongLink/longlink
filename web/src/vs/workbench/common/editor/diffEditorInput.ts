@@ -8,7 +8,7 @@ import { localize } from '@vswork/core/nls.js';
 import { isResolvedEditorModel } from '@vswork/platform/editor/common/editor.js';
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { IEditorService } from '../../services/editor/common/editorService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import {
     BINARY_DIFF_EDITOR_ID,
     EditorInputCapabilities,
@@ -21,13 +21,13 @@ import {
     IUntypedEditorInput,
     TEXT_DIFF_EDITOR_ID,
     Verbosity
-} from '../editor.js';
-import { DiffEditorModel } from './diffEditorModel.js';
-import { EditorInput, IUntypedEditorOptions } from './editorInput.js';
-import { EditorModel } from './editorModel.js';
-import { AbstractSideBySideEditorInputSerializer, SideBySideEditorInput } from './sideBySideEditorInput.js';
-import { TextDiffEditorModel } from './textDiffEditorModel.js';
-import { BaseTextEditorModel } from './textEditorModel.js';
+} from '@/vs/workbench/common/editor.js';
+import { DiffEditorModel } from '@/vs/workbench/common/editor/diffEditorModel.js';
+import { EditorInput, IUntypedEditorOptions } from '@/vs/workbench/common/editor/editorInput.js';
+import { EditorModel } from '@/vs/workbench/common/editor/editorModel.js';
+import { AbstractSideBySideEditorInputSerializer, SideBySideEditorInput } from '@/vs/workbench/common/editor/sideBySideEditorInput.js';
+import { TextDiffEditorModel } from '@/vs/workbench/common/editor/textDiffEditorModel.js';
+import { BaseTextEditorModel } from '@/vs/workbench/common/editor/textEditorModel.js';
 
 interface IDiffEditorInputLabels {
     readonly name: string;

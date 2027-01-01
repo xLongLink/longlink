@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { registerWorkbenchContribution2, WorkbenchPhase } from '../../../common/contributions.js';
-import { SyncScroll as ScrollLocking } from './scrollLocking.js';
+import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
+import { SyncScroll as ScrollLocking } from '@/vs/workbench/contrib/scrollLocking/browser/scrollLocking.js';
 
 registerWorkbenchContribution2(
     ScrollLocking.ID,

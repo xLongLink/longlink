@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { API, ChannelFactory, IChannelHandler, MakeSideAsync, SimpleTypedRpcConnection } from './rpc.js';
+import { API, ChannelFactory, IChannelHandler, MakeSideAsync, SimpleTypedRpcConnection } from '@/vs/base/common/observableInternal/logging/debugger/rpc.js';
 
 export function registerDebugChannel<T extends { channelId: string } & API>(
     channelId: T['channelId'],

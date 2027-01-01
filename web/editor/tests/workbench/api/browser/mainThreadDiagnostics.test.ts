@@ -13,9 +13,9 @@ import { IMarkerData } from '@vswork/platform/markers/common/markers.js';
 import { MarkerService } from '@vswork/platform/markers/common/markerService.js';
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 
-import { MainThreadDiagnostics } from '../../../../../src/vs/workbench/api/browser/mainThreadDiagnostics.js';
-import { mock } from '../../common/workbenchTestServices.js';
-import { SingleProxyRPCProtocol } from '../common/testRPCProtocol.js';
+import { MainThreadDiagnostics } from '@/vs/workbench/api/browser/mainThreadDiagnostics.js';
+import { mock } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
+import { SingleProxyRPCProtocol } from '@web/editor/tests/workbench/api/common/testRPCProtocol.js';
 
 suite('MainThreadDiagnostics', function () {
     let markerService: MarkerService;

@@ -7,12 +7,12 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { Range } from '../../../../../src/vs/editor/common/core/range.js';
-import { LineRange } from '../../../../../src/vs/editor/common/core/ranges/lineRange.js';
-import { DefaultLinesDiffComputer } from '../../../../../src/vs/editor/common/diff/defaultLinesDiffComputer/defaultLinesDiffComputer.js';
-import { LinesDiff } from '../../../../../src/vs/editor/common/diff/linesDiffComputer.js';
-import { DetailedLineRangeMapping, RangeMapping } from '../../../../../src/vs/editor/common/diff/rangeMapping.js';
-import { verifyLinesDiff } from '../../../../../src/vs/editor/common/diff/verifyLinesDiff.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { LineRange } from '@/vs/editor/common/core/ranges/lineRange.js';
+import { DefaultLinesDiffComputer } from '@/vs/editor/common/diff/defaultLinesDiffComputer/defaultLinesDiffComputer.js';
+import { LinesDiff } from '@/vs/editor/common/diff/linesDiffComputer.js';
+import { DetailedLineRangeMapping, RangeMapping } from '@/vs/editor/common/diff/rangeMapping.js';
+import { verifyLinesDiff } from '@/vs/editor/common/diff/verifyLinesDiff.js';
 
 suite('verifyLinesDiff', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

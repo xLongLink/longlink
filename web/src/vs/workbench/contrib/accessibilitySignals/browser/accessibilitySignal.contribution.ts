@@ -11,9 +11,9 @@ import { registerAction2 } from '@vswork/platform/actions/common/actions.js';
 import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
 import { wrapInReloadableClass0 } from '@vswork/platform/observable/common/wrapInReloadableClass.js';
 
-import { registerWorkbenchContribution2, WorkbenchPhase } from '../../../common/contributions.js';
-import { ShowAccessibilityAnnouncementHelp, ShowSignalSoundHelp } from './commands.js';
-import { EditorTextPropertySignalsContribution } from './editorTextPropertySignalsContribution.js';
+import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
+import { ShowAccessibilityAnnouncementHelp, ShowSignalSoundHelp } from '@/vs/workbench/contrib/accessibilitySignals/browser/commands.js';
+import { EditorTextPropertySignalsContribution } from '@/vs/workbench/contrib/accessibilitySignals/browser/editorTextPropertySignalsContribution.js';
 
 registerSingleton(IAccessibilitySignalService, AccessibilitySignalService, InstantiationType.Delayed);
 

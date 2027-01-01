@@ -14,7 +14,7 @@ import {
     IDeltaSemanticTokensDto,
     IFullSemanticTokensDto,
     ISemanticTokensDto
-} from '../../../../../src/vs/editor/common/services/semanticTokensDto.js';
+} from '@/vs/editor/common/services/semanticTokensDto.js';
 
 suite('SemanticTokensDto', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

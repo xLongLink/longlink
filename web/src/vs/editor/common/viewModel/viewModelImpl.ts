@@ -12,36 +12,36 @@ import * as platform from '@vswork/core/common/platform.js';
 import * as strings from '@vswork/core/common/strings.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { IEditorConfiguration } from '../config/editorConfiguration.js';
+import { IEditorConfiguration } from '@/vs/editor/common/config/editorConfiguration.js';
 import {
     ConfigurationChangedEvent,
     EditorOption,
     filterFontDecorations,
     filterValidationDecorations,
     FindComputedEditorOptionValueById
-} from '../config/editorOptions.js';
-import { EDITOR_FONT_DEFAULTS } from '../config/fontInfo.js';
-import { ICoordinatesConverter } from '../coordinatesConverter.js';
-import { IPosition, Position } from '../core/position.js';
-import { Range } from '../core/range.js';
-import { ISelection, Selection } from '../core/selection.js';
-import { CursorsController } from '../cursor/cursor.js';
+} from '@/vs/editor/common/config/editorOptions.js';
+import { EDITOR_FONT_DEFAULTS } from '@/vs/editor/common/config/fontInfo.js';
+import { ICoordinatesConverter } from '@/vs/editor/common/coordinatesConverter.js';
+import { IPosition, Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { ISelection, Selection } from '@/vs/editor/common/core/selection.js';
+import { CursorsController } from '@/vs/editor/common/cursor/cursor.js';
 import {
     CursorConfiguration,
     CursorState,
     EditOperationType,
     IColumnSelectData,
     PartialCursorState
-} from '../cursorCommon.js';
-import { CursorChangeReason } from '../cursorEvents.js';
-import { createDictionary } from '../dictionary.js';
-import { ICommand, ICursorState, IViewState, ScrollType } from '../editorCommon.js';
-import { EditorTheme } from '../editorTheme.js';
-import { ColorId } from '../encodedTokenAttributes.js';
-import { TokenizationRegistry } from '../languages.js';
-import { ILanguageConfigurationService } from '../languages/languageConfigurationRegistry.js';
-import { PLAINTEXT_LANGUAGE_ID } from '../languages/modesRegistry.js';
-import { tokenizeLineToHTML } from '../languages/textToHtmlTokenizer.js';
+} from '@/vs/editor/common/cursorCommon.js';
+import { CursorChangeReason } from '@/vs/editor/common/cursorEvents.js';
+import { createDictionary } from '@/vs/editor/common/dictionary.js';
+import { ICommand, ICursorState, IViewState, ScrollType } from '@/vs/editor/common/editorCommon.js';
+import { EditorTheme } from '@/vs/editor/common/editorTheme.js';
+import { ColorId } from '@/vs/editor/common/encodedTokenAttributes.js';
+import { TokenizationRegistry } from '@/vs/editor/common/languages.js';
+import { ILanguageConfigurationService } from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
+import { PLAINTEXT_LANGUAGE_ID } from '@/vs/editor/common/languages/modesRegistry.js';
+import { tokenizeLineToHTML } from '@/vs/editor/common/languages/textToHtmlTokenizer.js';
 import {
     EndOfLinePreference,
     IAttachedView,
@@ -52,25 +52,25 @@ import {
     PositionAffinity,
     TextDirection,
     TrackedRangeStickiness
-} from '../model.js';
+} from '@/vs/editor/common/model.js';
 import {
     ModelDecorationMinimapOptions,
     ModelDecorationOptions,
     ModelDecorationOverviewRulerOptions
-} from '../model/textModel.js';
+} from '@/vs/editor/common/model/textModel.js';
 import {
     ILineBreaksComputer,
     ILineBreaksComputerContext,
     ILineBreaksComputerFactory,
     InjectedText
-} from '../modelLineProjectionData.js';
-import { TextModelEditSource } from '../textModelEditSource.js';
-import * as textModelEvents from '../textModelEvents.js';
-import { BracketGuideOptions, IActiveIndentGuideInfo, IndentGuide } from '../textModelGuides.js';
-import { ViewEventHandler } from '../viewEventHandler.js';
-import * as viewEvents from '../viewEvents.js';
-import { CustomLineHeightData } from '../viewLayout/lineHeights.js';
-import { ViewLayout } from '../viewLayout/viewLayout.js';
+} from '@/vs/editor/common/modelLineProjectionData.js';
+import { TextModelEditSource } from '@/vs/editor/common/textModelEditSource.js';
+import * as textModelEvents from '@/vs/editor/common/textModelEvents.js';
+import { BracketGuideOptions, IActiveIndentGuideInfo, IndentGuide } from '@/vs/editor/common/textModelGuides.js';
+import { ViewEventHandler } from '@/vs/editor/common/viewEventHandler.js';
+import * as viewEvents from '@/vs/editor/common/viewEvents.js';
+import { CustomLineHeightData } from '@/vs/editor/common/viewLayout/lineHeights.js';
+import { ViewLayout } from '@/vs/editor/common/viewLayout/viewLayout.js';
 import {
     ILineHeightChangeAccessor,
     IViewModel,
@@ -80,7 +80,7 @@ import {
     ViewLineData,
     ViewLineRenderingData,
     ViewModelDecoration
-} from '../viewModel.js';
+} from '@/vs/editor/common/viewModel.js';
 import {
     FocusChangedEvent,
     HiddenAreasChangedEvent,
@@ -99,12 +99,12 @@ import {
     ViewModelEventsCollector,
     ViewZonesChangedEvent,
     WidgetFocusChangedEvent
-} from '../viewModelEventDispatcher.js';
-import { GlyphMarginLanesModel } from './glyphLanesModel.js';
-import { InlineDecoration } from './inlineDecorations.js';
-import { MinimapTokensColorTracker } from './minimapTokensColorTracker.js';
-import { ViewModelDecorations } from './viewModelDecorations.js';
-import { IViewModelLines, ViewModelLinesFromModelAsIs, ViewModelLinesFromProjectedModel } from './viewModelLines.js';
+} from '@/vs/editor/common/viewModelEventDispatcher.js';
+import { GlyphMarginLanesModel } from '@/vs/editor/common/viewModel/glyphLanesModel.js';
+import { InlineDecoration } from '@/vs/editor/common/viewModel/inlineDecorations.js';
+import { MinimapTokensColorTracker } from '@/vs/editor/common/viewModel/minimapTokensColorTracker.js';
+import { ViewModelDecorations } from '@/vs/editor/common/viewModel/viewModelDecorations.js';
+import { IViewModelLines, ViewModelLinesFromModelAsIs, ViewModelLinesFromProjectedModel } from '@/vs/editor/common/viewModel/viewModelLines.js';
 
 const USE_IDENTITY_LINES_COLLECTION = true;
 

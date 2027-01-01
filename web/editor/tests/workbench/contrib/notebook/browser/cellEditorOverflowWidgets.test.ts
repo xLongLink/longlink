@@ -55,37 +55,37 @@ import {
     IBaseCellEditorOptions,
     ICellViewModel,
     INotebookEditorCreationOptions
-} from '../../../../../../src/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
-import { CellContentPart, CellPartsCollection } from '../../../../../../src/vs/workbench/contrib/notebook/browser/view/cellPart.js';
-import { CellComments } from '../../../../../../src/vs/workbench/contrib/notebook/browser/view/cellParts/cellComments.js';
-import { CellContextKeyPart } from '../../../../../../src/vs/workbench/contrib/notebook/browser/view/cellParts/cellContextKeys.js';
-import { CellDragAndDropController } from '../../../../../../src/vs/workbench/contrib/notebook/browser/view/cellParts/cellDnd.js';
-import { CellExecutionPart } from '../../../../../../src/vs/workbench/contrib/notebook/browser/view/cellParts/cellExecution.js';
-import { CellOutputContainer } from '../../../../../../src/vs/workbench/contrib/notebook/browser/view/cellParts/cellOutput.js';
-import { CellProgressBar } from '../../../../../../src/vs/workbench/contrib/notebook/browser/view/cellParts/cellProgressBar.js';
-import { CellEditorStatusBar } from '../../../../../../src/vs/workbench/contrib/notebook/browser/view/cellParts/cellStatusPart.js';
+} from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { CellContentPart, CellPartsCollection } from '@/vs/workbench/contrib/notebook/browser/view/cellPart.js';
+import { CellComments } from '@/vs/workbench/contrib/notebook/browser/view/cellParts/cellComments.js';
+import { CellContextKeyPart } from '@/vs/workbench/contrib/notebook/browser/view/cellParts/cellContextKeys.js';
+import { CellDragAndDropController } from '@/vs/workbench/contrib/notebook/browser/view/cellParts/cellDnd.js';
+import { CellExecutionPart } from '@/vs/workbench/contrib/notebook/browser/view/cellParts/cellExecution.js';
+import { CellOutputContainer } from '@/vs/workbench/contrib/notebook/browser/view/cellParts/cellOutput.js';
+import { CellProgressBar } from '@/vs/workbench/contrib/notebook/browser/view/cellParts/cellProgressBar.js';
+import { CellEditorStatusBar } from '@/vs/workbench/contrib/notebook/browser/view/cellParts/cellStatusPart.js';
 import {
     BetweenCellToolbar,
     CellTitleToolbarPart
-} from '../../../../../../src/vs/workbench/contrib/notebook/browser/view/cellParts/cellToolbars.js';
-import { CellChatPart } from '../../../../../../src/vs/workbench/contrib/notebook/browser/view/cellParts/chat/cellChatPart.js';
-import { CollapsedCodeCellExecutionIcon } from '../../../../../../src/vs/workbench/contrib/notebook/browser/view/cellParts/codeCellExecutionIcon.js';
-import { CollapsedCellOutput } from '../../../../../../src/vs/workbench/contrib/notebook/browser/view/cellParts/collapsedCellOutput.js';
-import { NotebookCellEditorPool } from '../../../../../../src/vs/workbench/contrib/notebook/browser/view/notebookCellEditorPool.js';
-import { BaseCellRenderTemplate } from '../../../../../../src/vs/workbench/contrib/notebook/browser/view/notebookRenderingCommon.js';
+} from '@/vs/workbench/contrib/notebook/browser/view/cellParts/cellToolbars.js';
+import { CellChatPart } from '@/vs/workbench/contrib/notebook/browser/view/cellParts/chat/cellChatPart.js';
+import { CollapsedCodeCellExecutionIcon } from '@/vs/workbench/contrib/notebook/browser/view/cellParts/codeCellExecutionIcon.js';
+import { CollapsedCellOutput } from '@/vs/workbench/contrib/notebook/browser/view/cellParts/collapsedCellOutput.js';
+import { NotebookCellEditorPool } from '@/vs/workbench/contrib/notebook/browser/view/notebookCellEditorPool.js';
+import { BaseCellRenderTemplate } from '@/vs/workbench/contrib/notebook/browser/view/notebookRenderingCommon.js';
 import {
     CodeCellRenderer,
     MarkupCellRenderer
-} from '../../../../../../src/vs/workbench/contrib/notebook/browser/view/renderers/cellRenderer.js';
-import { CodeCellViewModel } from '../../../../../../src/vs/workbench/contrib/notebook/browser/viewModel/codeCellViewModel.js';
-import { MarkupCellViewModel } from '../../../../../../src/vs/workbench/contrib/notebook/browser/viewModel/markupCellViewModel.js';
-import { CellViewModel } from '../../../../../../src/vs/workbench/contrib/notebook/browser/viewModel/notebookViewModelImpl.js';
-import { CellKind } from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookCommon.js';
-import { NOTEBOOK_EDITOR_FOCUSED } from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookContextKeys.js';
-import { INotebookExecutionStateService } from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookExecutionStateService.js';
-import { INotebookLoggingService } from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookLoggingService.js';
-import { TestStorageService } from '../../../common/workbenchTestServices.js';
-import { withTestNotebook } from './testNotebookEditor.js';
+} from '@/vs/workbench/contrib/notebook/browser/view/renderers/cellRenderer.js';
+import { CodeCellViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/codeCellViewModel.js';
+import { MarkupCellViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/markupCellViewModel.js';
+import { CellViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/notebookViewModelImpl.js';
+import { CellKind } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { NOTEBOOK_EDITOR_FOCUSED } from '@/vs/workbench/contrib/notebook/common/notebookContextKeys.js';
+import { INotebookExecutionStateService } from '@/vs/workbench/contrib/notebook/common/notebookExecutionStateService.js';
+import { INotebookLoggingService } from '@/vs/workbench/contrib/notebook/common/notebookLoggingService.js';
+import { TestStorageService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
+import { withTestNotebook } from '@web/editor/tests/workbench/contrib/notebook/browser/testNotebookEditor.js';
 
 suite('Notebook cell editor overflow widgets', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

@@ -12,8 +12,8 @@ import { ThemeIcon } from '@vswork/core/common/themables.js';
 import { URI } from '@vswork/core/common/uri.js';
 import { localize } from '@vswork/core/nls.js';
 
-import { createDecorator } from '../../instantiation/common/instantiation.js';
-import { ITelemetryData } from '../../telemetry/common/telemetry.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ITelemetryData } from '@/vs/platform/telemetry/common/telemetry.js';
 
 export interface IDialogArgs {
     readonly confirmArgs?: IConfirmDialogArgs;

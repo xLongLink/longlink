@@ -16,19 +16,19 @@ import { IInstantiationService, ServicesAccessor } from '@vswork/platform/instan
 import { ServiceCollection } from '@vswork/platform/instantiation/common/serviceCollection.js';
 import { IEditorProgressService } from '@vswork/platform/progress/common/progress.js';
 
-import { GroupIdentifier, GroupModelChangeKind } from '../../../../common/editor.js';
-import { IEditorGroup, IEditorGroupsService } from '../../../../services/editor/common/editorGroupsService.js';
-import { IEditorService } from '../../../../services/editor/common/editorService.js';
-import { InteractiveWindowOpen, MOST_RECENT_REPL_EDITOR } from '../../common/notebookContextKeys.js';
-import { NotebookDiffEditorInput } from '../../common/notebookDiffEditorInput.js';
+import { GroupIdentifier, GroupModelChangeKind } from '@/vs/workbench/common/editor.js';
+import { IEditorGroup, IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { InteractiveWindowOpen, MOST_RECENT_REPL_EDITOR } from '@/vs/workbench/contrib/notebook/common/notebookContextKeys.js';
+import { NotebookDiffEditorInput } from '@/vs/workbench/contrib/notebook/common/notebookDiffEditorInput.js';
 import {
     isCompositeNotebookEditorInput,
     isNotebookEditorInput,
     NotebookEditorInput
-} from '../../common/notebookEditorInput.js';
-import { INotebookEditor, INotebookEditorCreationOptions } from '../notebookBrowser.js';
-import { getDefaultNotebookCreationOptions, NotebookEditorWidget } from '../notebookEditorWidget.js';
-import { IBorrowValue, INotebookEditorService } from './notebookEditorService.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookEditorInput.js';
+import { INotebookEditor, INotebookEditorCreationOptions } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { getDefaultNotebookCreationOptions, NotebookEditorWidget } from '@/vs/workbench/contrib/notebook/browser/notebookEditorWidget.js';
+import { IBorrowValue, INotebookEditorService } from '@/vs/workbench/contrib/notebook/browser/services/notebookEditorService.js';
 
 export class NotebookEditorWidgetService implements INotebookEditorService {
     readonly _serviceBrand: undefined;

@@ -29,7 +29,7 @@ import {
     UndoRedoSource
 } from '@vswork/platform/undoRedo/common/undoRedo.js';
 
-import { ITextFileService } from '../../../services/textfile/common/textfiles.js';
+import { ITextFileService } from '@/vs/workbench/services/textfile/common/textfiles.js';
 import {
     ICopyOperation,
     ICreateFileOperation,
@@ -39,7 +39,7 @@ import {
     IMoveOperation,
     IWorkingCopyFileService,
     WorkingCopyFileOperationCancellationError
-} from '../../../services/workingCopy/common/workingCopyFileService.js';
+} from '@/vs/workbench/services/workingCopy/common/workingCopyFileService.js';
 
 interface IFileOperation {
     toString(): string;

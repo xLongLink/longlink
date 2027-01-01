@@ -45,7 +45,7 @@ import { isFalsyOrWhitespace } from '@vswork/core/common/strings.js';
 import { isString, isStringArray } from '@vswork/core/common/types.js';
 import { URI } from '@vswork/core/common/uri.js';
 import { generateUuid } from '@vswork/core/common/uuid.js';
-import './media/views.css';
+import '@/vs/workbench/browser/parts/views/media/views.css';
 import { AriaRole } from '@vswork/ui/base/aria/aria.js';
 import { Button } from '@vswork/ui/base/button/button.js';
 import type { IManagedHoverTooltipMarkdownString } from '@vswork/ui/base/hover/hover.js';
@@ -117,16 +117,16 @@ import {
     TreeViewPaneHandleArg,
     ViewContainer,
     ViewContainerLocation
-} from '../../../common/views.js';
-import { IAccessibleViewInformationService } from '../../../services/accessibility/common/accessibleViewInformationService.js';
-import { IActivityService, NumberBadge } from '../../../services/activity/common/activity.js';
-import { IExtensionService } from '../../../services/extensions/common/extensions.js';
-import { fillEditorsDragData } from '../../dnd.js';
-import { IResourceLabel, ResourceLabels } from '../../labels.js';
-import { API_OPEN_DIFF_EDITOR_COMMAND_ID, API_OPEN_EDITOR_COMMAND_ID } from '../editor/editorCommands.js';
-import { CheckboxStateHandler, TreeItemCheckbox } from './checkbox.js';
-import { getLocationBasedViewColors, IViewPaneOptions, ViewPane } from './viewPane.js';
-import { IViewletViewOptions } from './viewsViewlet.js';
+} from '@/vs/workbench/common/views.js';
+import { IAccessibleViewInformationService } from '@/vs/workbench/services/accessibility/common/accessibleViewInformationService.js';
+import { IActivityService, NumberBadge } from '@/vs/workbench/services/activity/common/activity.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { fillEditorsDragData } from '@/vs/workbench/browser/dnd.js';
+import { IResourceLabel, ResourceLabels } from '@/vs/workbench/browser/labels.js';
+import { API_OPEN_DIFF_EDITOR_COMMAND_ID, API_OPEN_EDITOR_COMMAND_ID } from '@/vs/workbench/browser/parts/editor/editorCommands.js';
+import { CheckboxStateHandler, TreeItemCheckbox } from '@/vs/workbench/browser/parts/views/checkbox.js';
+import { getLocationBasedViewColors, IViewPaneOptions, ViewPane } from '@/vs/workbench/browser/parts/views/viewPane.js';
+import { IViewletViewOptions } from '@/vs/workbench/browser/parts/views/viewsViewlet.js';
 
 export class TreeViewPane extends ViewPane {
     protected readonly treeView: ITreeView;

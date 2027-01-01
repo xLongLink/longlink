@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IObservable, IObservableWithChange, IObserver, IReaderWithStore } from '../base.js';
-import { createChangeContext, IChangeTracker } from '../changeTracker.js';
+import { IObservable, IObservableWithChange, IObserver, IReaderWithStore } from '@/vs/base/common/observableInternal/base.js';
+import { createChangeContext, IChangeTracker } from '@/vs/base/common/observableInternal/changeTracker.js';
 import {
     assertFn,
     BugIndicatingError,
@@ -13,10 +13,10 @@ import {
     markAsDisposed,
     onBugIndicatingError,
     trackDisposable
-} from '../commonFacade/deps.js';
-import { DebugLocation } from '../debugLocation.js';
-import { DebugNameData } from '../debugName.js';
-import { getLogger } from '../logging/logging.js';
+} from '@/vs/base/common/observableInternal/commonFacade/deps.js';
+import { DebugLocation } from '@/vs/base/common/observableInternal/debugLocation.js';
+import { DebugNameData } from '@/vs/base/common/observableInternal/debugName.js';
+import { getLogger } from '@/vs/base/common/observableInternal/logging/logging.js';
 
 export const enum AutorunState {
     /**

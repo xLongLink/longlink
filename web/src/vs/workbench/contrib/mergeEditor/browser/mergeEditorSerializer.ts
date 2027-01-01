@@ -8,8 +8,8 @@ import { parse } from '@vswork/core/common/marshalling.js';
 import { URI } from '@vswork/core/common/uri.js';
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { IEditorSerializer } from '../../../common/editor.js';
-import { MergeEditorInput, MergeEditorInputData } from './mergeEditorInput.js';
+import { IEditorSerializer } from '@/vs/workbench/common/editor.js';
+import { MergeEditorInput, MergeEditorInputData } from '@/vs/workbench/contrib/mergeEditor/browser/mergeEditorInput.js';
 
 export class MergeEditorSerializer implements IEditorSerializer {
     canSerialize(): boolean {

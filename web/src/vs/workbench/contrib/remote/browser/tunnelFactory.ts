@@ -19,10 +19,10 @@ import {
     TunnelProtocol
 } from '@vswork/platform/tunnel/common/tunnel.js';
 
-import { IWorkbenchContribution } from '../../../common/contributions.js';
-import { IBrowserWorkbenchEnvironmentService } from '../../../services/environment/browser/environmentService.js';
-import { IRemoteExplorerService } from '../../../services/remote/common/remoteExplorerService.js';
-import { forwardedPortsFeaturesEnabled } from '../../../services/remote/common/tunnelModel.js';
+import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
+import { IBrowserWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/browser/environmentService.js';
+import { IRemoteExplorerService } from '@/vs/workbench/services/remote/common/remoteExplorerService.js';
+import { forwardedPortsFeaturesEnabled } from '@/vs/workbench/services/remote/common/tunnelModel.js';
 
 export class TunnelFactoryContribution extends Disposable implements IWorkbenchContribution {
     static readonly ID = 'workbench.contrib.tunnelFactory';

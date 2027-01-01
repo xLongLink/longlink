@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Range } from '../core/range.js';
-import { StandardTokenType } from '../encodedTokenAttributes.js';
-import { IModelDecoration, IModelDecorationOptions, ITextModel } from '../model.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { StandardTokenType } from '@/vs/editor/common/encodedTokenAttributes.js';
+import { IModelDecoration, IModelDecorationOptions, ITextModel } from '@/vs/editor/common/model.js';
 
 export class ViewModelDecoration {
     _viewModelDecorationBrand: void = undefined;

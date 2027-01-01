@@ -28,8 +28,8 @@ import {
 } from '@vswork/platform/theme/common/colorUtils.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { InlineCompletionEditorType } from '../../model/provideInlineCompletions.js';
-import { InlineEditTabAction } from './inlineEditsViewInterface.js';
+import { InlineCompletionEditorType } from '@/vs/editor/contrib/inlineCompletions/browser/model/provideInlineCompletions.js';
+import { InlineEditTabAction } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsViewInterface.js';
 
 export const originalBackgroundColor = registerColor(
     'inlineEdit.originalBackground',

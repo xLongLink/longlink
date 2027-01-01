@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import './highlightDecorations.css';
+import '@/vs/editor/contrib/wordHighlighter/browser/highlightDecorations.css';
 import * as nls from '@vswork/core/nls.js';
 import {
     activeContrastBorder,
@@ -14,9 +14,9 @@ import {
 } from '@vswork/platform/theme/common/colorRegistry.js';
 import { registerThemingParticipant, themeColorFromId } from '@vswork/platform/theme/common/themeService.js';
 
-import { DocumentHighlightKind } from '../../../common/languages.js';
-import { MinimapPosition, OverviewRulerLane, TrackedRangeStickiness } from '../../../common/model.js';
-import { ModelDecorationOptions } from '../../../common/model/textModel.js';
+import { DocumentHighlightKind } from '@/vs/editor/common/languages.js';
+import { MinimapPosition, OverviewRulerLane, TrackedRangeStickiness } from '@/vs/editor/common/model.js';
+import { ModelDecorationOptions } from '@/vs/editor/common/model/textModel.js';
 
 const wordHighlightBackground = registerColor(
     'editor.wordHighlightBackground',

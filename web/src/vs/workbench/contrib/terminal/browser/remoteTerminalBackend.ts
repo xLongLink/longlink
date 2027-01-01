@@ -41,18 +41,18 @@ import {
 import { IProcessDetails } from '@vswork/platform/terminal/common/terminalProcess.js';
 import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
 
-import { IWorkbenchContribution } from '../../../common/contributions.js';
-import { IConfigurationResolverService } from '../../../services/configurationResolver/common/configurationResolver.js';
-import { IHistoryService } from '../../../services/history/common/history.js';
-import { IRemoteAgentService } from '../../../services/remote/common/remoteAgentService.js';
-import { IStatusbarService } from '../../../services/statusbar/browser/statusbar.js';
-import { REMOTE_TERMINAL_CHANNEL_NAME, RemoteTerminalChannelClient } from '../common/remote/remoteTerminalChannel.js';
-import { ICompleteTerminalConfiguration, ITerminalConfiguration, TERMINAL_CONFIG_SECTION } from '../common/terminal.js';
-import { getWorkspaceForTerminal } from '../common/terminalEnvironment.js';
-import { TerminalStorageKeys } from '../common/terminalStorageKeys.js';
-import { BaseTerminalBackend } from './baseTerminalBackend.js';
-import { RemotePty } from './remotePty.js';
-import { ITerminalInstanceService } from './terminal.js';
+import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
+import { IConfigurationResolverService } from '@/vs/workbench/services/configurationResolver/common/configurationResolver.js';
+import { IHistoryService } from '@/vs/workbench/services/history/common/history.js';
+import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
+import { IStatusbarService } from '@/vs/workbench/services/statusbar/browser/statusbar.js';
+import { REMOTE_TERMINAL_CHANNEL_NAME, RemoteTerminalChannelClient } from '@/vs/workbench/contrib/terminal/common/remote/remoteTerminalChannel.js';
+import { ICompleteTerminalConfiguration, ITerminalConfiguration, TERMINAL_CONFIG_SECTION } from '@/vs/workbench/contrib/terminal/common/terminal.js';
+import { getWorkspaceForTerminal } from '@/vs/workbench/contrib/terminal/common/terminalEnvironment.js';
+import { TerminalStorageKeys } from '@/vs/workbench/contrib/terminal/common/terminalStorageKeys.js';
+import { BaseTerminalBackend } from '@/vs/workbench/contrib/terminal/browser/baseTerminalBackend.js';
+import { RemotePty } from '@/vs/workbench/contrib/terminal/browser/remotePty.js';
+import { ITerminalInstanceService } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
 
 export class RemoteTerminalBackendContribution implements IWorkbenchContribution {
     static ID = 'remoteTerminalBackend';

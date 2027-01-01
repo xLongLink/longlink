@@ -17,7 +17,7 @@ import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindings
 import { IMarker } from '@vswork/platform/markers/common/markers.js';
 import { registerIcon } from '@vswork/platform/theme/common/iconRegistry.js';
 
-import { ICodeEditor } from '../../../browser/editorBrowser.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import {
     EditorAction,
     EditorCommand,
@@ -27,14 +27,14 @@ import {
     registerEditorCommand,
     registerEditorContribution,
     ServicesAccessor
-} from '../../../browser/editorExtensions.js';
-import { ICodeEditorService } from '../../../browser/services/codeEditorService.js';
-import { Position } from '../../../common/core/position.js';
-import { Range } from '../../../common/core/range.js';
-import { IEditorContribution } from '../../../common/editorCommon.js';
-import { EditorContextKeys } from '../../../common/editorContextKeys.js';
-import { MarkerNavigationWidget } from './gotoErrorWidget.js';
-import { IMarkerNavigationService, MarkerList } from './markerNavigationService.js';
+} from '@/vs/editor/browser/editorExtensions.js';
+import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { IEditorContribution } from '@/vs/editor/common/editorCommon.js';
+import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
+import { MarkerNavigationWidget } from '@/vs/editor/contrib/gotoError/browser/gotoErrorWidget.js';
+import { IMarkerNavigationService, MarkerList } from '@/vs/editor/contrib/gotoError/browser/markerNavigationService.js';
 
 export class MarkerController implements IEditorContribution {
     static readonly ID = 'editor.contrib.markerController';

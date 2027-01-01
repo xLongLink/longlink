@@ -38,21 +38,21 @@ import { IDefaultAccountService } from '@vswork/platform/defaultAccount/common/d
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 import product from '@vswork/platform/product/common/product.js';
 
-import { ICodeEditor } from '../../../../browser/editorBrowser.js';
-import { observableCodeEditor } from '../../../../browser/observableCodeEditor.js';
-import { ICodeEditorService } from '../../../../browser/services/codeEditorService.js';
-import { IInlineCompletionsService } from '../../../../browser/services/inlineCompletionsService.js';
-import { EditorOption } from '../../../../common/config/editorOptions.js';
-import { CursorColumns } from '../../../../common/core/cursorColumns.js';
-import { StringReplacement } from '../../../../common/core/edits/stringEdit.js';
-import { TextEdit, TextReplacement } from '../../../../common/core/edits/textEdit.js';
-import { Position } from '../../../../common/core/position.js';
-import { Range } from '../../../../common/core/range.js';
-import { LineRange } from '../../../../common/core/ranges/lineRange.js';
-import { OffsetRange } from '../../../../common/core/ranges/offsetRange.js';
-import { Selection } from '../../../../common/core/selection.js';
-import { TextLength } from '../../../../common/core/text/textLength.js';
-import { ScrollType } from '../../../../common/editorCommon.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { observableCodeEditor } from '@/vs/editor/browser/observableCodeEditor.js';
+import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
+import { IInlineCompletionsService } from '@/vs/editor/browser/services/inlineCompletionsService.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { CursorColumns } from '@/vs/editor/common/core/cursorColumns.js';
+import { StringReplacement } from '@/vs/editor/common/core/edits/stringEdit.js';
+import { TextEdit, TextReplacement } from '@/vs/editor/common/core/edits/textEdit.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { LineRange } from '@/vs/editor/common/core/ranges/lineRange.js';
+import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { TextLength } from '@/vs/editor/common/core/text/textLength.js';
+import { ScrollType } from '@/vs/editor/common/editorCommon.js';
 import {
     IInlineCompletionChangeHint,
     InlineCompletion,
@@ -61,35 +61,35 @@ import {
     InlineCompletionsProvider,
     InlineCompletionTriggerKind,
     PartialAcceptTriggerKind
-} from '../../../../common/languages.js';
-import { ILanguageConfigurationService } from '../../../../common/languages/languageConfigurationRegistry.js';
-import { EndOfLinePreference, IModelDeltaDecoration, ITextModel } from '../../../../common/model.js';
-import { TextModelText } from '../../../../common/model/textModelText.js';
-import { IFeatureDebounceInformation } from '../../../../common/services/languageFeatureDebounce.js';
-import { ILanguageFeaturesService } from '../../../../common/services/languageFeatures.js';
-import { EditSources, TextModelEditSource } from '../../../../common/textModelEditSource.js';
-import { IModelContentChangedEvent } from '../../../../common/textModelEvents.js';
-import { getInlineCompletionsController } from '../controller/common.js';
-import { getEndPositionsAfterApplying, removeTextReplacementCommonSuffixPrefix } from '../utils.js';
-import { InlineCompletionViewData, InlineCompletionViewKind } from '../view/inlineEdits/inlineEditsViewInterface.js';
-import { computeGhostText } from './computeGhostText.js';
+} from '@/vs/editor/common/languages.js';
+import { ILanguageConfigurationService } from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
+import { EndOfLinePreference, IModelDeltaDecoration, ITextModel } from '@/vs/editor/common/model.js';
+import { TextModelText } from '@/vs/editor/common/model/textModelText.js';
+import { IFeatureDebounceInformation } from '@/vs/editor/common/services/languageFeatureDebounce.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+import { EditSources, TextModelEditSource } from '@/vs/editor/common/textModelEditSource.js';
+import { IModelContentChangedEvent } from '@/vs/editor/common/textModelEvents.js';
+import { getInlineCompletionsController } from '@/vs/editor/contrib/inlineCompletions/browser/controller/common.js';
+import { getEndPositionsAfterApplying, removeTextReplacementCommonSuffixPrefix } from '@/vs/editor/contrib/inlineCompletions/browser/utils.js';
+import { InlineCompletionViewData, InlineCompletionViewKind } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsViewInterface.js';
+import { computeGhostText } from '@/vs/editor/contrib/inlineCompletions/browser/model/computeGhostText.js';
 import {
     GhostText,
     GhostTextOrReplacement,
     ghostTextOrReplacementEquals,
     ghostTextsOrReplacementsEqual
-} from './ghostText.js';
-import { InlineCompletionsSource } from './inlineCompletionsSource.js';
-import { InlineCompletionItem, InlineEditItem, InlineSuggestionItem } from './inlineSuggestionItem.js';
+} from '@/vs/editor/contrib/inlineCompletions/browser/model/ghostText.js';
+import { InlineCompletionsSource } from '@/vs/editor/contrib/inlineCompletions/browser/model/inlineCompletionsSource.js';
+import { InlineCompletionItem, InlineEditItem, InlineSuggestionItem } from '@/vs/editor/contrib/inlineCompletions/browser/model/inlineSuggestionItem.js';
 import {
     InlineCompletionContextWithoutUuid,
     InlineCompletionEditorType,
     InlineSuggestRequestInfo,
     InlineSuggestSku
-} from './provideInlineCompletions.js';
-import { singleTextEditAugments, singleTextRemoveCommonPrefix } from './singleTextEditHelpers.js';
-import { SuggestItemInfo } from './suggestWidgetAdapter.js';
-import { TypingInterval } from './typingSpeed.js';
+} from '@/vs/editor/contrib/inlineCompletions/browser/model/provideInlineCompletions.js';
+import { singleTextEditAugments, singleTextRemoveCommonPrefix } from '@/vs/editor/contrib/inlineCompletions/browser/model/singleTextEditHelpers.js';
+import { SuggestItemInfo } from '@/vs/editor/contrib/inlineCompletions/browser/model/suggestWidgetAdapter.js';
+import { TypingInterval } from '@/vs/editor/contrib/inlineCompletions/browser/model/typingSpeed.js';
 
 export class InlineCompletionsModel extends Disposable {
     private readonly _source;

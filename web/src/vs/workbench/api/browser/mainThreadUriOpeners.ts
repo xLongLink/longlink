@@ -16,22 +16,22 @@ import { INotificationService, Severity } from '@vswork/platform/notification/co
 import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
 import { IStorageService } from '@vswork/platform/storage/common/storage.js';
 
-import { defaultExternalUriOpenerId } from '../../contrib/externalUriOpener/common/configuration.js';
-import { ContributedExternalUriOpenersStore } from '../../contrib/externalUriOpener/common/contributedOpeners.js';
+import { defaultExternalUriOpenerId } from '@/vs/workbench/contrib/externalUriOpener/common/configuration.js';
+import { ContributedExternalUriOpenersStore } from '@/vs/workbench/contrib/externalUriOpener/common/contributedOpeners.js';
 import {
     IExternalOpenerProvider,
     IExternalUriOpener,
     IExternalUriOpenerService
-} from '../../contrib/externalUriOpener/common/externalUriOpenerService.js';
-import { IExtensionService } from '../../services/extensions/common/extensions.js';
-import { extHostNamedCustomer, IExtHostContext } from '../../services/extensions/common/extHostCustomers.js';
-import { IHostService } from '../../services/host/browser/host.js';
+} from '@/vs/workbench/contrib/externalUriOpener/common/externalUriOpenerService.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
+import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
 import {
     ExtHostContext,
     ExtHostUriOpenersShape,
     MainContext,
     MainThreadUriOpenersShape
-} from '../common/extHost.protocol.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
 
 interface RegisteredOpenerMetadata {
     readonly schemes: ReadonlySet<string>;

@@ -8,19 +8,19 @@ import { MOUSE_CURSOR_TEXT_CSS_CLASS_NAME } from '@vswork/ui/base/mouseCursor/mo
 import { RunOnceScheduler } from '@vswork/core/common/async.js';
 import * as platform from '@vswork/core/common/platform.js';
 import { Constants } from '@vswork/core/common/uint.js';
-import './viewLines.css';
-import { EditorOption } from '../../../common/config/editorOptions.js';
-import { Position } from '../../../common/core/position.js';
-import { Range } from '../../../common/core/range.js';
-import { Selection } from '../../../common/core/selection.js';
-import { ScrollType } from '../../../common/editorCommon.js';
-import { TextDirection } from '../../../common/model.js';
-import * as viewEvents from '../../../common/viewEvents.js';
-import { ViewportData } from '../../../common/viewLayout/viewLinesViewportData.js';
-import { Viewport } from '../../../common/viewModel.js';
-import { ViewContext } from '../../../common/viewModel/viewContext.js';
-import { applyFontInfo } from '../../config/domFontInfo.js';
-import type { ViewGpuContext } from '../../gpu/viewGpuContext.js';
+import '@/vs/editor/browser/viewParts/viewLines/viewLines.css';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { ScrollType } from '@/vs/editor/common/editorCommon.js';
+import { TextDirection } from '@/vs/editor/common/model.js';
+import * as viewEvents from '@/vs/editor/common/viewEvents.js';
+import { ViewportData } from '@/vs/editor/common/viewLayout/viewLinesViewportData.js';
+import { Viewport } from '@/vs/editor/common/viewModel.js';
+import { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
+import { applyFontInfo } from '@/vs/editor/browser/config/domFontInfo.js';
+import type { ViewGpuContext } from '@/vs/editor/browser/gpu/viewGpuContext.js';
 import {
     HorizontalPosition,
     HorizontalRange,
@@ -28,12 +28,12 @@ import {
     IViewLines,
     LineVisibleRanges,
     VisibleRanges
-} from '../../view/renderingContext.js';
-import { VisibleLinesCollection } from '../../view/viewLayer.js';
-import { PartFingerprint, PartFingerprints, ViewPart } from '../../view/viewPart.js';
-import { DomReadingContext } from './domReadingContext.js';
-import { ViewLine } from './viewLine.js';
-import { ViewLineOptions } from './viewLineOptions.js';
+} from '@/vs/editor/browser/view/renderingContext.js';
+import { VisibleLinesCollection } from '@/vs/editor/browser/view/viewLayer.js';
+import { PartFingerprint, PartFingerprints, ViewPart } from '@/vs/editor/browser/view/viewPart.js';
+import { DomReadingContext } from '@/vs/editor/browser/viewParts/viewLines/domReadingContext.js';
+import { ViewLine } from '@/vs/editor/browser/viewParts/viewLines/viewLine.js';
+import { ViewLineOptions } from '@/vs/editor/browser/viewParts/viewLines/viewLineOptions.js';
 
 /**
  * Supplies real, glyph-measured horizontal metrics for `editorView` GPU mode,

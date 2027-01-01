@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { isHotReloadEnabled, registerHotReloadHandler } from './hotReload.js';
+import { isHotReloadEnabled, registerHotReloadHandler } from '@/vs/base/common/hotReload.js';
 import {
     constObservable,
     IObservable,
@@ -11,7 +11,7 @@ import {
     ISettableObservable,
     observableSignalFromEvent,
     observableValue
-} from './observable.js';
+} from '@/vs/base/common/observable.js';
 
 export function readHotReloadableExport<T>(value: T, reader: IReader | undefined): T {
     observeHotReloadableExports([value], reader);

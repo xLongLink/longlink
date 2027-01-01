@@ -10,8 +10,8 @@ import { Action2, registerAction2 } from '@vswork/platform/actions/common/action
 import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
 import { IUserDataProfilesService } from '@vswork/platform/userDataProfile/common/userDataProfile.js';
 
-import { IHostService } from '../../../services/host/browser/host.js';
-import { PROFILES_CATEGORY } from '../../../services/userDataProfile/common/userDataProfile.js';
+import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
+import { PROFILES_CATEGORY } from '@/vs/workbench/services/userDataProfile/common/userDataProfile.js';
 
 class CreateTransientProfileAction extends Action2 {
     static readonly ID = 'workbench.profiles.actions.createTemporaryProfile';

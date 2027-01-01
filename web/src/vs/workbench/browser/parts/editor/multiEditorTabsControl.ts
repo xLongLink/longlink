@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import './media/multieditortabscontrol.css';
+import '@/vs/workbench/browser/parts/editor/media/multieditortabscontrol.css';
 import { isSafari } from '@vswork/core/browser/browser.js';
 import {
     $,
@@ -77,10 +77,10 @@ import {
     preventEditorClose,
     SideBySideEditor,
     Verbosity
-} from '../../../common/editor.js';
-import { IReadonlyEditorGroupModel } from '../../../common/editor/editorGroupModel.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
-import { StickyEditorGroupModel, UnstickyEditorGroupModel } from '../../../common/editor/filteredEditorGroupModel.js';
+} from '@/vs/workbench/common/editor.js';
+import { IReadonlyEditorGroupModel } from '@/vs/workbench/common/editor/editorGroupModel.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { StickyEditorGroupModel, UnstickyEditorGroupModel } from '@/vs/workbench/common/editor/filteredEditorGroupModel.js';
 import {
     EDITOR_DRAG_AND_DROP_BACKGROUND,
     EDITOR_GROUP_HEADER_TABS_BACKGROUND,
@@ -107,22 +107,22 @@ import {
     TAB_UNFOCUSED_INACTIVE_BACKGROUND,
     TAB_UNFOCUSED_INACTIVE_MODIFIED_BORDER,
     WORKBENCH_BACKGROUND
-} from '../../../common/theme.js';
-import { IMergeGroupOptions, MergeGroupMode } from '../../../services/editor/common/editorGroupsService.js';
-import { IEditorResolverService } from '../../../services/editor/common/editorResolverService.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { IHostService } from '../../../services/host/browser/host.js';
-import { IPathService } from '../../../services/path/common/pathService.js';
+} from '@/vs/workbench/common/theme.js';
+import { IMergeGroupOptions, MergeGroupMode } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorResolverService } from '@/vs/workbench/services/editor/common/editorResolverService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
+import { IPathService } from '@/vs/workbench/services/path/common/pathService.js';
 import {
     DraggedEditorGroupIdentifier,
     DraggedEditorIdentifier,
     extractTreeDropData,
     isWindowDraggedOver,
     ResourcesDropHandler
-} from '../../dnd.js';
-import { computeEditorAriaLabel } from '../../editor.js';
-import { DEFAULT_LABELS_CONTAINER, IResourceLabel, ResourceLabels } from '../../labels.js';
-import { clearConnectedTabClipping, IConnectedTabBounds, updateConnectedTabClipping } from './connectedTabClipping.js';
+} from '@/vs/workbench/browser/dnd.js';
+import { computeEditorAriaLabel } from '@/vs/workbench/browser/editor.js';
+import { DEFAULT_LABELS_CONTAINER, IResourceLabel, ResourceLabels } from '@/vs/workbench/browser/labels.js';
+import { clearConnectedTabClipping, IConnectedTabBounds, updateConnectedTabClipping } from '@/vs/workbench/browser/parts/editor/connectedTabClipping.js';
 import {
     CONNECTED_EDITOR_TABS_SELECTOR,
     EditorServiceImpl,
@@ -132,14 +132,14 @@ import {
     IEditorPartsView,
     IInternalEditorOpenOptions,
     prepareMoveCopyEditors
-} from './editor.js';
-import { CloseEditorTabAction, CloseOtherEditorTabsInGroupAction, UnpinEditorAction } from './editorActions.js';
-import { EditorAddTabControl } from './editorAddTabControl.js';
-import { UNLOCK_GROUP_COMMAND_ID } from './editorCommands.js';
-import { EditorCommandsContextActionRunner, EditorTabsControl } from './editorTabsControl.js';
-import { IEditorTitleControlDimensions } from './editorTitleControl.js';
-import { getEditorsTransferVeto, getGroupTransferVeto } from './editorTransferVeto.js';
-import { PART_GRID_TOP_STRIP_CLASS } from './partGridClass.js';
+} from '@/vs/workbench/browser/parts/editor/editor.js';
+import { CloseEditorTabAction, CloseOtherEditorTabsInGroupAction, UnpinEditorAction } from '@/vs/workbench/browser/parts/editor/editorActions.js';
+import { EditorAddTabControl } from '@/vs/workbench/browser/parts/editor/editorAddTabControl.js';
+import { UNLOCK_GROUP_COMMAND_ID } from '@/vs/workbench/browser/parts/editor/editorCommands.js';
+import { EditorCommandsContextActionRunner, EditorTabsControl } from '@/vs/workbench/browser/parts/editor/editorTabsControl.js';
+import { IEditorTitleControlDimensions } from '@/vs/workbench/browser/parts/editor/editorTitleControl.js';
+import { getEditorsTransferVeto, getGroupTransferVeto } from '@/vs/workbench/browser/parts/editor/editorTransferVeto.js';
+import { PART_GRID_TOP_STRIP_CLASS } from '@/vs/workbench/browser/parts/editor/partGridClass.js';
 
 interface IEditorInputLabel {
     readonly editor: EditorInput;

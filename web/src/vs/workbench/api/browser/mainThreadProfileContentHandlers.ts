@@ -9,17 +9,17 @@ import { Disposable, DisposableMap, IDisposable } from '@vswork/core/common/life
 import { revive } from '@vswork/core/common/marshalling.js';
 import { URI } from '@vswork/core/common/uri.js';
 
-import { extHostNamedCustomer, IExtHostContext } from '../../services/extensions/common/extHostCustomers.js';
+import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
 import {
     ISaveProfileResult,
     IUserDataProfileImportExportService
-} from '../../services/userDataProfile/common/userDataProfile.js';
+} from '@/vs/workbench/services/userDataProfile/common/userDataProfile.js';
 import {
     ExtHostContext,
     ExtHostProfileContentHandlersShape,
     MainContext,
     MainThreadProfileContentHandlersShape
-} from '../common/extHost.protocol.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
 
 @extHostNamedCustomer(MainContext.MainThreadProfileContentHandlers)
 export class MainThreadProfileContentHandlers extends Disposable implements MainThreadProfileContentHandlersShape {

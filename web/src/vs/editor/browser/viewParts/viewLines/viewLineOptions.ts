@@ -5,8 +5,8 @@
 
 import type { ColorScheme } from '@vswork/platform/theme/common/theme.js';
 
-import type { IEditorConfiguration } from '../../../common/config/editorConfiguration.js';
-import { EditorOption } from '../../../common/config/editorOptions.js';
+import type { IEditorConfiguration } from '@/vs/editor/common/config/editorConfiguration.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
 
 export class ViewLineOptions {
     public readonly themeType: ColorScheme;

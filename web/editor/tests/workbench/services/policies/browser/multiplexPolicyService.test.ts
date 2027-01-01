@@ -35,8 +35,8 @@ import { PolicyValueSource } from '@vswork/platform/policy/common/policy.js';
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 import { createInMemoryFileService } from '@vswork/platform/tests/files/common/inMemoryFileService.js';
 
-import { DefaultAccountService } from '../../../../../../src/vs/workbench/services/accounts/browser/defaultAccount.js';
-import { AccountPolicyService } from '../../../../../../src/vs/workbench/services/policies/common/accountPolicyService.js';
+import { DefaultAccountService } from '@/vs/workbench/services/accounts/browser/defaultAccount.js';
+import { AccountPolicyService } from '@/vs/workbench/services/policies/common/accountPolicyService.js';
 
 const BASE_DEFAULT_ACCOUNT: IDefaultAccount = {
     authenticationProvider: { id: 'github', name: 'GitHub', enterprise: false },

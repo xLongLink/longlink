@@ -6,11 +6,11 @@
 import { onUnexpectedError } from '@vswork/core/common/errors.js';
 import { URI } from '@vswork/core/common/uri.js';
 
-import { Position } from '../../../../common/core/position.js';
-import { Range } from '../../../../common/core/range.js';
-import { AbstractText } from '../../../../common/core/text/abstractText.js';
-import { TextLength } from '../../../../common/core/text/textLength.js';
-import { ITextModel } from '../../../../common/model.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { AbstractText } from '@/vs/editor/common/core/text/abstractText.js';
+import { TextLength } from '@/vs/editor/common/core/text/textLength.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
 
 /**
  * An immutable view of a text model at a specific version.

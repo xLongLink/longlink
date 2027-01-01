@@ -14,13 +14,13 @@ import {
     IUpdateRequest
 } from '@vswork/core/parts/storage/common/storage.js';
 
-import { IUserDataProfile } from '../../userDataProfile/common/userDataProfile.js';
+import { IUserDataProfile } from '@/vs/platform/userDataProfile/common/userDataProfile.js';
 import {
     IAnyWorkspaceIdentifier,
     IEmptyWorkspaceIdentifier,
     ISerializedSingleFolderWorkspaceIdentifier,
     ISerializedWorkspaceIdentifier
-} from '../../workspace/common/workspace.js';
+} from '@/vs/platform/workspace/common/workspace.js';
 
 export type Key = string;
 export type Value = string;

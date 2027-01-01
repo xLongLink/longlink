@@ -23,15 +23,15 @@ import {
 } from '@vswork/platform/terminal/common/terminal.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { EditorInputCapabilities, IEditorIdentifier, IUntypedEditorInput } from '../../../common/editor.js';
-import { EditorInput, IEditorCloseHandler } from '../../../common/editor/editorInput.js';
-import { IEditorGroup } from '../../../services/editor/common/editorGroupsService.js';
-import { ILifecycleService, ShutdownReason, WillShutdownEvent } from '../../../services/lifecycle/common/lifecycle.js';
-import { ConfirmOnKill } from '../common/terminal.js';
-import { TerminalContextKeys } from '../common/terminalContextKey.js';
-import { getTerminalAccessibleTitle } from '../common/terminalStrings.js';
-import { ITerminalInstance, ITerminalInstanceService, terminalEditorId } from './terminal.js';
-import { getColorClass, getUriClasses } from './terminalIcon.js';
+import { EditorInputCapabilities, IEditorIdentifier, IUntypedEditorInput } from '@/vs/workbench/common/editor.js';
+import { EditorInput, IEditorCloseHandler } from '@/vs/workbench/common/editor/editorInput.js';
+import { IEditorGroup } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { ILifecycleService, ShutdownReason, WillShutdownEvent } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
+import { ConfirmOnKill } from '@/vs/workbench/contrib/terminal/common/terminal.js';
+import { TerminalContextKeys } from '@/vs/workbench/contrib/terminal/common/terminalContextKey.js';
+import { getTerminalAccessibleTitle } from '@/vs/workbench/contrib/terminal/common/terminalStrings.js';
+import { ITerminalInstance, ITerminalInstanceService, terminalEditorId } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
+import { getColorClass, getUriClasses } from '@/vs/workbench/contrib/terminal/browser/terminalIcon.js';
 
 export class TerminalEditorInput extends EditorInput implements IEditorCloseHandler {
     static readonly ID = 'workbench.editors.terminal';

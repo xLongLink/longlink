@@ -6,8 +6,8 @@
 import { ThemeIcon } from '@vswork/core/common/themables.js';
 import { URI, UriDto } from '@vswork/core/common/uri.js';
 
-import { ICommandMetadata } from '../../commands/common/commands.js';
-import { ContextKeyExpression } from '../../contextkey/common/contextkey.js';
+import { ICommandMetadata } from '@/vs/platform/commands/common/commands.js';
+import { ContextKeyExpression } from '@/vs/platform/contextkey/common/contextkey.js';
 
 export interface ILocalizedString {
     /**

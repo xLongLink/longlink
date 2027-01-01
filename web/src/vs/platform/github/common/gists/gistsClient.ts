@@ -5,10 +5,10 @@
 
 import { CancellationToken } from '@vswork/core/common/cancellation.js';
 
-import { ApiRequestOptions, IApiRequestProvider } from '../client/request.js';
-import { pathSegment } from '../client/routing.js';
-import { parse } from '../client/schema.js';
-import { CreateGistRequest, Gist, IGistsClient } from './gists.js';
+import { ApiRequestOptions, IApiRequestProvider } from '@/vs/platform/github/common/client/request.js';
+import { pathSegment } from '@/vs/platform/github/common/client/routing.js';
+import { parse } from '@/vs/platform/github/common/client/schema.js';
+import { CreateGistRequest, Gist, IGistsClient } from '@/vs/platform/github/common/gists/gists.js';
 
 export class GistsClient implements IGistsClient {
     constructor(private readonly _provider: IApiRequestProvider) {}

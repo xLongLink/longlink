@@ -18,24 +18,24 @@ import { IConfigurationService } from '@vswork/platform/configuration/common/con
 import { IWorkspaceTrustManagementService } from '@vswork/platform/workspace/common/workspaceTrust.js';
 import * as sinon from 'sinon';
 
-import { RunAutomaticTasks } from '../../../../../../src/vs/workbench/contrib/tasks/browser/runAutomaticTasks.js';
-import { TaskService } from '../../../../../../src/vs/workbench/contrib/tasks/browser/taskService.js';
+import { RunAutomaticTasks } from '@/vs/workbench/contrib/tasks/browser/runAutomaticTasks.js';
+import { TaskService } from '@/vs/workbench/contrib/tasks/browser/taskService.js';
 import {
     ContributedTask,
     RunOnOptions,
     Task,
     TaskScope,
     TaskSourceKind
-} from '../../../../../../src/vs/workbench/contrib/tasks/common/tasks.js';
-import { ITaskService, IWorkspaceFolderTaskResult } from '../../../../../../src/vs/workbench/contrib/tasks/common/taskService.js';
-import { ITaskSystemInfo } from '../../../../../../src/vs/workbench/contrib/tasks/common/taskSystem.js';
-import { ITerminalService } from '../../../../../../src/vs/workbench/contrib/terminal/browser/terminal.js';
-import { IConfigurationResolverService } from '../../../../../../src/vs/workbench/services/configurationResolver/common/configurationResolver.js';
-import { IWorkbenchEnvironmentService } from '../../../../../../src/vs/workbench/services/environment/common/environmentService.js';
-import { IOutputService } from '../../../../../../src/vs/workbench/services/output/common/output.js';
-import { IWorkspaceEditingService } from '../../../../../../src/vs/workbench/services/workspaces/common/workspaceEditing.js';
-import { workbenchInstantiationService } from '../../../browser/workbenchTestServices.js';
-import { TestWorkspaceTrustManagementService } from '../../../common/workbenchTestServices.js';
+} from '@/vs/workbench/contrib/tasks/common/tasks.js';
+import { ITaskService, IWorkspaceFolderTaskResult } from '@/vs/workbench/contrib/tasks/common/taskService.js';
+import { ITaskSystemInfo } from '@/vs/workbench/contrib/tasks/common/taskSystem.js';
+import { ITerminalService } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
+import { IConfigurationResolverService } from '@/vs/workbench/services/configurationResolver/common/configurationResolver.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { IOutputService } from '@/vs/workbench/services/output/common/output.js';
+import { IWorkspaceEditingService } from '@/vs/workbench/services/workspaces/common/workspaceEditing.js';
+import { workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
+import { TestWorkspaceTrustManagementService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
 
 class TestTaskService extends TaskService {
     get whenTaskSystemReady(): Promise<void> {

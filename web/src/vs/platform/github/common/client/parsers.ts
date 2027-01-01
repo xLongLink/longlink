@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { JsonObject, JsonValue } from './types.js';
+import { JsonObject, JsonValue } from '@/vs/platform/github/common/client/types.js';
 
 /** Indicates that a value does not match the expected schema. */
 export class SchemaError extends Error {

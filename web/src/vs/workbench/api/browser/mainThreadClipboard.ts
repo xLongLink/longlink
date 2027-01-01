@@ -6,8 +6,8 @@
 import { IClipboardService } from '@vswork/platform/clipboard/common/clipboardService.js';
 import { ILogService } from '@vswork/platform/log/common/log.js';
 
-import { extHostNamedCustomer, IExtHostContext } from '../../services/extensions/common/extHostCustomers.js';
-import { MainContext, MainThreadClipboardShape } from '../common/extHost.protocol.js';
+import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
+import { MainContext, MainThreadClipboardShape } from '@/vs/workbench/api/common/extHost.protocol.js';
 
 @extHostNamedCustomer(MainContext.MainThreadClipboard)
 export class MainThreadClipboard implements MainThreadClipboardShape {

@@ -25,19 +25,19 @@ import type * as vscode from 'vscode';
 import {
     INotebookContributionData,
     INotebookExclusiveDocumentFilter
-} from '../../contrib/notebook/common/notebookCommon.js';
-import { CellSearchModel } from '../../contrib/search/common/cellSearchModel.js';
-import { NotebookPriorityInfo } from '../../contrib/search/common/search.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { CellSearchModel } from '@/vs/workbench/contrib/search/common/cellSearchModel.js';
+import { NotebookPriorityInfo } from '@/vs/workbench/contrib/search/common/search.js';
 import {
     genericCellMatchesToTextSearchMatches,
     INotebookCellMatchNoModel,
     INotebookFileMatchNoModel,
     IRawClosedNotebookFileMatch
-} from '../../contrib/search/common/searchNotebookHelpers.js';
-import { globMatchesResource, RegisteredEditorPriority } from '../../services/editor/common/editorResolverService.js';
-import { SerializableObjectWithBuffers } from '../../services/extensions/common/proxyIdentifier.js';
-import { IFileQuery, ITextQuery, QueryType } from '../../services/search/common/search.js';
-import { Cache } from './cache.js';
+} from '@/vs/workbench/contrib/search/common/searchNotebookHelpers.js';
+import { globMatchesResource, RegisteredEditorPriority } from '@/vs/workbench/services/editor/common/editorResolverService.js';
+import { SerializableObjectWithBuffers } from '@/vs/workbench/services/extensions/common/proxyIdentifier.js';
+import { IFileQuery, ITextQuery, QueryType } from '@/vs/workbench/services/search/common/search.js';
+import { Cache } from '@/vs/workbench/api/common/cache.js';
 import {
     ExtHostNotebookShape,
     IMainContext,
@@ -52,7 +52,7 @@ import {
     MainThreadNotebookEditorsShape,
     MainThreadNotebookShape,
     NotebookDataDto
-} from './extHost.protocol.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
 import {
     ApiCommand,
     ApiCommandArgument,
@@ -60,15 +60,15 @@ import {
     CommandsConverter,
     ExtHostCommands,
     isMarshalledArgument
-} from './extHostCommands.js';
-import { ExtHostDocuments } from './extHostDocuments.js';
-import { ExtHostDocumentsAndEditors } from './extHostDocumentsAndEditors.js';
-import { IExtHostConsumerFileSystem } from './extHostFileSystemConsumer.js';
-import { ExtHostCell, ExtHostNotebookDocument } from './extHostNotebookDocument.js';
-import { ExtHostNotebookEditor } from './extHostNotebookEditor.js';
-import { IExtHostSearch } from './extHostSearch.js';
-import * as typeConverters from './extHostTypeConverters.js';
-import * as extHostTypes from './extHostTypes.js';
+} from '@/vs/workbench/api/common/extHostCommands.js';
+import { ExtHostDocuments } from '@/vs/workbench/api/common/extHostDocuments.js';
+import { ExtHostDocumentsAndEditors } from '@/vs/workbench/api/common/extHostDocumentsAndEditors.js';
+import { IExtHostConsumerFileSystem } from '@/vs/workbench/api/common/extHostFileSystemConsumer.js';
+import { ExtHostCell, ExtHostNotebookDocument } from '@/vs/workbench/api/common/extHostNotebookDocument.js';
+import { ExtHostNotebookEditor } from '@/vs/workbench/api/common/extHostNotebookEditor.js';
+import { IExtHostSearch } from '@/vs/workbench/api/common/extHostSearch.js';
+import * as typeConverters from '@/vs/workbench/api/common/extHostTypeConverters.js';
+import * as extHostTypes from '@/vs/workbench/api/common/extHostTypes.js';
 
 export class ExtHostNotebookController implements ExtHostNotebookShape {
     private static _notebookStatusBarItemProviderHandlePool: number = 0;

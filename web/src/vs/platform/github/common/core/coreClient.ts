@@ -6,12 +6,12 @@
 import { CancellationToken } from '@vswork/core/common/cancellation.js';
 import { isDefined } from '@vswork/core/common/types.js';
 
-import { parseGraphQLResponse, throwGraphQLErrors } from '../client/graphql.js';
-import { collectPages, nextPagePath, PaginatedApiRequest } from '../client/pagination.js';
-import { ApiRequest, ApiRequestOptions, IApiRequestProvider, PaginationOptions } from '../client/request.js';
-import { parse } from '../client/schema.js';
-import { GitHubRequestError } from '../githubTypes.js';
-import { GitHubRequestDomain } from '../types.js';
+import { parseGraphQLResponse, throwGraphQLErrors } from '@/vs/platform/github/common/client/graphql.js';
+import { collectPages, nextPagePath, PaginatedApiRequest } from '@/vs/platform/github/common/client/pagination.js';
+import { ApiRequest, ApiRequestOptions, IApiRequestProvider, PaginationOptions } from '@/vs/platform/github/common/client/request.js';
+import { parse } from '@/vs/platform/github/common/client/schema.js';
+import { GitHubRequestError } from '@/vs/platform/github/common/githubTypes.js';
+import { GitHubRequestDomain } from '@/vs/platform/github/common/types.js';
 import {
     Account,
     Actor,
@@ -24,7 +24,7 @@ import {
     Reaction,
     RepositoryIdentity,
     Team
-} from './core.js';
+} from '@/vs/platform/github/common/core/core.js';
 
 /** Executes GitHub REST and GraphQL operations and returns their parsed results. */
 export class CoreClient {

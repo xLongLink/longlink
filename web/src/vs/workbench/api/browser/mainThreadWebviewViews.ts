@@ -9,11 +9,11 @@ import { Disposable, DisposableMap, DisposableStore } from '@vswork/core/common/
 import { generateUuid } from '@vswork/core/common/uuid.js';
 import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
 
-import { IViewBadge } from '../../common/views.js';
-import { IWebviewViewService, WebviewView } from '../../contrib/webviewView/browser/webviewViewService.js';
-import { IExtHostContext } from '../../services/extensions/common/extHostCustomers.js';
-import * as extHostProtocol from '../common/extHost.protocol.js';
-import { MainThreadWebviews, reviveWebviewExtension } from './mainThreadWebviews.js';
+import { IViewBadge } from '@/vs/workbench/common/views.js';
+import { IWebviewViewService, WebviewView } from '@/vs/workbench/contrib/webviewView/browser/webviewViewService.js';
+import { IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
+import * as extHostProtocol from '@/vs/workbench/api/common/extHost.protocol.js';
+import { MainThreadWebviews, reviveWebviewExtension } from '@/vs/workbench/api/browser/mainThreadWebviews.js';
 
 export class MainThreadWebviewsViews extends Disposable implements extHostProtocol.MainThreadWebviewViewsShape {
     private readonly _proxy: extHostProtocol.ExtHostWebviewViewsShape;

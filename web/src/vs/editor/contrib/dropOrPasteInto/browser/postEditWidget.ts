@@ -27,15 +27,15 @@ import {
     ICodeEditor,
     IContentWidget,
     IContentWidgetPosition
-} from '../../../browser/editorBrowser.js';
-import { IBulkEditResult, IBulkEditService } from '../../../browser/services/bulkEditService.js';
-import { Range } from '../../../common/core/range.js';
-import { DocumentDropEdit, DocumentPasteEdit } from '../../../common/languages.js';
-import { TrackedRangeStickiness } from '../../../common/model.js';
-import { CodeEditorStateFlag, EditorStateCancellationTokenSource } from '../../editorState/browser/editorState.js';
-import { createCombinedWorkspaceEdit } from './edit.js';
-import { PasteEditSession } from './pasteEditSession.js';
-import './postEditWidget.css';
+} from '@/vs/editor/browser/editorBrowser.js';
+import { IBulkEditResult, IBulkEditService } from '@/vs/editor/browser/services/bulkEditService.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { DocumentDropEdit, DocumentPasteEdit } from '@/vs/editor/common/languages.js';
+import { TrackedRangeStickiness } from '@/vs/editor/common/model.js';
+import { CodeEditorStateFlag, EditorStateCancellationTokenSource } from '@/vs/editor/contrib/editorState/browser/editorState.js';
+import { createCombinedWorkspaceEdit } from '@/vs/editor/contrib/dropOrPasteInto/browser/edit.js';
+import { PasteEditSession } from '@/vs/editor/contrib/dropOrPasteInto/browser/pasteEditSession.js';
+import '@/vs/editor/contrib/dropOrPasteInto/browser/postEditWidget.css';
 
 interface EditSet<Edit extends DocumentPasteEdit | DocumentDropEdit> {
     readonly activeEditIndex: number;

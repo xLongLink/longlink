@@ -5,10 +5,10 @@
 
 import assert from 'assert';
 
-import { DisposableStore } from '../../../../../../src/vs/base/common/lifecycle.js';
-import { Client as MessagePortClient } from '../../../../../../src/vs/base/parts/ipc/browser/ipc.mp.js';
-import { ProxyChannel } from '../../../../../../src/vs/base/parts/ipc/common/ipc.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../common/utils.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { Client as MessagePortClient } from '@/vs/base/parts/ipc/browser/ipc.mp.js';
+import { ProxyChannel } from '@/vs/base/parts/ipc/common/ipc.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 suite('IPC, MessagePorts', () => {
     test('message passing', async () => {

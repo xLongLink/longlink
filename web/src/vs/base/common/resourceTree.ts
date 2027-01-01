@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { memoize } from './decorators.js';
-import * as paths from './path.js';
-import { extUri as defaultExtUri, IExtUri } from './resources.js';
-import { PathIterator } from './ternarySearchTree.js';
-import { URI } from './uri.js';
+import { memoize } from '@/vs/base/common/decorators.js';
+import * as paths from '@/vs/base/common/path.js';
+import { extUri as defaultExtUri, IExtUri } from '@/vs/base/common/resources.js';
+import { PathIterator } from '@/vs/base/common/ternarySearchTree.js';
+import { URI } from '@/vs/base/common/uri.js';
 
 export interface IResourceNode<T, C = void> {
     readonly uri: URI;

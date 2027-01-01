@@ -20,20 +20,20 @@ import { escapeRegExpCharacters } from '@vswork/core/common/strings.js';
 import { isArrayOf } from '@vswork/core/common/types.js';
 import { localize } from '@vswork/core/nls.js';
 
-import { IEnvironmentService } from '../../environment/common/environment.js';
-import { getServiceMachineId } from '../../externalServices/common/serviceMachineId.js';
-import { IFileService } from '../../files/common/files.js';
-import { createDecorator } from '../../instantiation/common/instantiation.js';
-import { IProductService } from '../../product/common/productService.js';
-import { IStorageService, StorageScope, StorageTarget } from '../../storage/common/storage.js';
-import { isSyncObject } from './syncData.js';
+import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
+import { getServiceMachineId } from '@/vs/platform/externalServices/common/serviceMachineId.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IProductService } from '@/vs/platform/product/common/productService.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+import { isSyncObject } from '@/vs/platform/userDataSync/common/syncData.js';
 import {
     getSyncErrorForLog,
     IUserData,
     IUserDataManifest,
     IUserDataSyncLogService,
     IUserDataSyncStoreService
-} from './userDataSync.js';
+} from '@/vs/platform/userDataSync/common/userDataSync.js';
 
 export interface IMachineData {
     id: string;

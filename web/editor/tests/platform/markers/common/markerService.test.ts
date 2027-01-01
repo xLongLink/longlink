@@ -8,8 +8,8 @@ import assert from 'assert';
 import { URI } from '@vswork/core/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { IMarkerData, MarkerSeverity } from '../../../../../src/vs/platform/markers/common/markers.js';
-import * as markerService from '../../../../../src/vs/platform/markers/common/markerService.js';
+import { IMarkerData, MarkerSeverity } from '@/vs/platform/markers/common/markers.js';
+import * as markerService from '@/vs/platform/markers/common/markerService.js';
 
 function randomMarkerData(severity = MarkerSeverity.Error): IMarkerData {
     return {

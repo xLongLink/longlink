@@ -2,6 +2,8 @@
 // @vitest-environment-options {"url":"http://localhost"}
 import { QueryClient } from '@tanstack/react-query';
 import userEvent from '@testing-library/user-event';
+import { consent, consentRequests, selectSolution, solution } from '@web/tests/platform/routes/auth/consent';
+import { waitForRender, withMounted } from '@web/tests/render';
 import { act, useState } from 'react';
 import { Link } from 'react-router';
 import { expect, it, vi } from 'vitest';
@@ -9,9 +11,6 @@ import { expect, it, vi } from 'vitest';
 import { AccountProvider } from '@/platform/account';
 import Page from '@/platform/routes/auth/mcp';
 import { SolutionChoices } from '@/platform/routes/auth/solution-choices';
-
-import { waitForRender, withMounted } from '../../../render';
-import { consent, consentRequests, selectSolution, solution } from './consent';
 
 it('withholds approval actions until the server has validated the consent request', async () => {
     // Arrange

@@ -14,12 +14,12 @@ import { ConfigurationTarget, IConfigurationService } from '@vswork/platform/con
 import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
 import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
 
-import { ITerminalConfigurationService, LinuxDistro } from '../../../../../../src/vs/workbench/contrib/terminal/browser/terminal.js';
-import { DEFAULT_COMMANDS_TO_SKIP_SHELL } from '../../../../../../src/vs/workbench/contrib/terminal/common/terminal.js';
+import { ITerminalConfigurationService, LinuxDistro } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
+import { DEFAULT_COMMANDS_TO_SKIP_SHELL } from '@/vs/workbench/contrib/terminal/common/terminal.js';
 import {
     TestTerminalConfigurationService,
     workbenchInstantiationService
-} from '../../../browser/workbenchTestServices.js';
+} from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 
 suite('Workbench - TerminalConfigurationService', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

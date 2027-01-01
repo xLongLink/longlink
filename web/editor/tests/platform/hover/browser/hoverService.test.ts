@@ -17,20 +17,20 @@ import { runWithFakedTimers } from '@vswork/core/tests/common/timeTravelSchedule
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 import * as sinon from 'sinon';
 
-import { IAccessibilityService } from '../../../../../src/vs/platform/accessibility/common/accessibility.js';
-import { IConfigurationService } from '../../../../../src/vs/platform/configuration/common/configuration.js';
-import { IContextMenuService } from '../../../../../src/vs/platform/contextview/browser/contextView.js';
-import { IHoverService, WorkbenchHoverDelegate } from '../../../../../src/vs/platform/hover/browser/hover.js';
-import { HoverService } from '../../../../../src/vs/platform/hover/browser/hoverService.js';
-import { HoverWidget } from '../../../../../src/vs/platform/hover/browser/hoverWidget.js';
-import { IKeybindingService } from '../../../../../src/vs/platform/keybinding/common/keybinding.js';
-import { NoMatchingKb } from '../../../../../src/vs/platform/keybinding/common/keybindingResolver.js';
-import { ILayoutService } from '../../../../../src/vs/platform/layout/browser/layoutService.js';
-import { IMarkdownRendererService } from '../../../../../src/vs/platform/markdown/browser/markdownRenderer.js';
-import { TestAccessibilityService } from '../../accessibility/common/testAccessibilityService.js';
-import { TestConfigurationService } from '../../configuration/common/testConfigurationService.js';
-import { TestInstantiationService } from '../../instantiation/common/instantiationServiceMock.js';
-import '../../../../../src/vs/platform/hover/browser/hover.css';
+import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { IHoverService, WorkbenchHoverDelegate } from '@/vs/platform/hover/browser/hover.js';
+import { HoverService } from '@/vs/platform/hover/browser/hoverService.js';
+import { HoverWidget } from '@/vs/platform/hover/browser/hoverWidget.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { NoMatchingKb } from '@/vs/platform/keybinding/common/keybindingResolver.js';
+import { ILayoutService } from '@/vs/platform/layout/browser/layoutService.js';
+import { IMarkdownRendererService } from '@/vs/platform/markdown/browser/markdownRenderer.js';
+import { TestAccessibilityService } from '@web/editor/tests/platform/accessibility/common/testAccessibilityService.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
+import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
+import '@/vs/platform/hover/browser/hover.css';
 
 suite('HoverService', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

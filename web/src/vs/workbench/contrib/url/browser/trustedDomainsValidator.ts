@@ -23,10 +23,10 @@ import {
     IWorkspaceTrustRequestService
 } from '@vswork/platform/workspace/common/workspaceTrust.js';
 
-import { IWorkbenchContribution } from '../../../common/contributions.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { configureOpenerTrustedDomainsHandler, readStaticTrustedDomains } from './trustedDomains.js';
-import { ITrustedDomainService } from './trustedDomainService.js';
+import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { configureOpenerTrustedDomainsHandler, readStaticTrustedDomains } from '@/vs/workbench/contrib/url/browser/trustedDomains.js';
+import { ITrustedDomainService } from '@/vs/workbench/contrib/url/browser/trustedDomainService.js';
 
 // Native OS dialogs grow without scrolling and can push buttons off-screen for long links.
 const MAX_NATIVE_DIALOG_DETAIL_LENGTH = 1000;

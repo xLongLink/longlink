@@ -5,7 +5,7 @@
 
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 
-import * as viewEvents from './viewEvents.js';
+import * as viewEvents from '@/vs/editor/common/viewEvents.js';
 
 export class ViewEventHandler extends Disposable {
     private _shouldRender: boolean;

@@ -9,11 +9,11 @@ import { InstantiationType, registerSingleton } from '@vswork/platform/instantia
 import { ILogService } from '@vswork/platform/log/common/log.js';
 import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
 
-import { registerWorkbenchContribution2, WorkbenchPhase } from '../../../common/contributions.js';
-import { IBrowserWorkbenchEnvironmentService } from '../../environment/browser/environmentService.js';
-import { IWorkingCopyBackupService } from '../common/workingCopyBackup.js';
-import { WorkingCopyBackupService } from '../common/workingCopyBackupService.js';
-import { BrowserWorkingCopyBackupTracker } from './workingCopyBackupTracker.js';
+import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
+import { IBrowserWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/browser/environmentService.js';
+import { IWorkingCopyBackupService } from '@/vs/workbench/services/workingCopy/common/workingCopyBackup.js';
+import { WorkingCopyBackupService } from '@/vs/workbench/services/workingCopy/common/workingCopyBackupService.js';
+import { BrowserWorkingCopyBackupTracker } from '@/vs/workbench/services/workingCopy/browser/workingCopyBackupTracker.js';
 
 export class BrowserWorkingCopyBackupService extends WorkingCopyBackupService {
     constructor(

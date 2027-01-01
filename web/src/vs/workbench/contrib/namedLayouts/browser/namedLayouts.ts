@@ -8,7 +8,7 @@ import { localize } from '@vswork/core/nls.js';
 import { ContextKeyExpr, RawContextKey } from '@vswork/platform/contextkey/common/contextkey.js';
 import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { LayoutSettings } from '../../../services/layout/browser/layoutService.js';
+import { LayoutSettings } from '@/vs/workbench/services/layout/browser/layoutService.js';
 
 export const NAMED_LAYOUTS_ENABLED_SETTING: string = LayoutSettings.NAMED_LAYOUTS;
 

@@ -6,8 +6,8 @@
 import { localize } from '@vswork/core/nls.js';
 import { RawContextKey } from '@vswork/platform/contextkey/common/contextkey.js';
 
-import { TestExplorerViewMode, TestExplorerViewSorting } from './constants.js';
-import { TestRunProfileBitset } from './testTypes.js';
+import { TestExplorerViewMode, TestExplorerViewSorting } from '@/vs/workbench/contrib/testing/common/constants.js';
+import { TestRunProfileBitset } from '@/vs/workbench/contrib/testing/common/testTypes.js';
 
 export const TestingContextKeys = (() => {
     const providerCount = new RawContextKey('testing.providerCount', 0);

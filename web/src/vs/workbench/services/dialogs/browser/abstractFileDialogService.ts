@@ -43,13 +43,13 @@ import {
 } from '@vswork/platform/workspace/common/workspace.js';
 import { IWorkspacesService } from '@vswork/platform/workspaces/common/workspaces.js';
 
-import { IEditorService } from '../../editor/common/editorService.js';
-import { IWorkbenchEnvironmentService } from '../../environment/common/environmentService.js';
-import { IHistoryService } from '../../history/common/history.js';
-import { IHostService } from '../../host/browser/host.js';
-import { IPathService } from '../../path/common/pathService.js';
-import { IRemoteAgentService } from '../../remote/common/remoteAgentService.js';
-import { ISimpleFileDialog, SimpleFileDialog } from './simpleFileDialog.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { IHistoryService } from '@/vs/workbench/services/history/common/history.js';
+import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
+import { IPathService } from '@/vs/workbench/services/path/common/pathService.js';
+import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
+import { ISimpleFileDialog, SimpleFileDialog } from '@/vs/workbench/services/dialogs/browser/simpleFileDialog.js';
 
 export abstract class AbstractFileDialogService implements IFileDialogService {
     declare readonly _serviceBrand: undefined;

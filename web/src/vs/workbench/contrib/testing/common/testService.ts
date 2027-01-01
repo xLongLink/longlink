@@ -20,10 +20,10 @@ import { Location } from '@vswork/editor/common/languages.js';
 import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 
-import { MutableObservableValue } from './observableValue.js';
-import { TestExclusions } from './testExclusions.js';
-import { TestId, TestIdPathParts } from './testId.js';
-import { ITestResult } from './testResult.js';
+import { MutableObservableValue } from '@/vs/workbench/contrib/testing/common/observableValue.js';
+import { TestExclusions } from '@/vs/workbench/contrib/testing/common/testExclusions.js';
+import { TestId, TestIdPathParts } from '@/vs/workbench/contrib/testing/common/testId.js';
+import { ITestResult } from '@/vs/workbench/contrib/testing/common/testResult.js';
 import {
     AbstractIncrementalTestCollection,
     ICallProfileRunHandler,
@@ -39,7 +39,7 @@ import {
     TestMessageFollowupResponse,
     TestRunProfileBitset,
     TestsDiff
-} from './testTypes.js';
+} from '@/vs/workbench/contrib/testing/common/testTypes.js';
 
 export const ITestService = createDecorator<ITestService>('testService');
 

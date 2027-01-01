@@ -51,25 +51,25 @@ import {
     ITerminalInstance,
     ITerminalLink,
     ITerminalService
-} from '../../contrib/terminal/browser/terminal.js';
-import { TerminalProcessExtHostProxy } from '../../contrib/terminal/browser/terminalProcessExtHostProxy.js';
-import { IEnvironmentVariableService } from '../../contrib/terminal/common/environmentVariable.js';
+} from '@/vs/workbench/contrib/terminal/browser/terminal.js';
+import { TerminalProcessExtHostProxy } from '@/vs/workbench/contrib/terminal/browser/terminalProcessExtHostProxy.js';
+import { IEnvironmentVariableService } from '@/vs/workbench/contrib/terminal/common/environmentVariable.js';
 import {
     IStartExtensionTerminalRequest,
     ITerminalProcessExtHostProxy,
     ITerminalProfileResolverService,
     ITerminalProfileService
-} from '../../contrib/terminal/common/terminal.js';
-import { ITerminalLinkProviderService } from '../../contrib/terminalContrib/links/browser/links.js';
+} from '@/vs/workbench/contrib/terminal/common/terminal.js';
+import { ITerminalLinkProviderService } from '@/vs/workbench/contrib/terminalContrib/links/browser/links.js';
 import {
     ITerminalQuickFix,
     ITerminalQuickFixService,
     TerminalQuickFixType
-} from '../../contrib/terminalContrib/quickFix/browser/quickFix.js';
-import { ITerminalCompletionService } from '../../contrib/terminalContrib/suggest/browser/terminalCompletionService.js';
-import { IWorkbenchEnvironmentService } from '../../services/environment/common/environmentService.js';
-import { extHostNamedCustomer, IExtHostContext } from '../../services/extensions/common/extHostCustomers.js';
-import { IRemoteAgentService } from '../../services/remote/common/remoteAgentService.js';
+} from '@/vs/workbench/contrib/terminalContrib/quickFix/browser/quickFix.js';
+import { ITerminalCompletionService } from '@/vs/workbench/contrib/terminalContrib/suggest/browser/terminalCompletionService.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
+import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
 import {
     ExtHostContext,
     ExtHostTerminalIdentifier,
@@ -80,7 +80,7 @@ import {
     MainThreadTerminalServiceShape,
     TerminalLaunchConfig,
     TerminalQuickFix
-} from '../common/extHost.protocol.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
 
 interface TerminalProcessProxyEntry extends IDisposable {
     readonly proxy: ITerminalProcessExtHostProxy;

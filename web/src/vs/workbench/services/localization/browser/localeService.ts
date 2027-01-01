@@ -14,8 +14,8 @@ import { ILanguagePackItem } from '@vswork/platform/languagePacks/common/languag
 import { ILogService } from '@vswork/platform/log/common/log.js';
 import { IProductService } from '@vswork/platform/product/common/productService.js';
 
-import { IHostService } from '../../host/browser/host.js';
-import { IActiveLanguagePackService, ILocaleService } from '../common/locale.js';
+import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
+import { IActiveLanguagePackService, ILocaleService } from '@/vs/workbench/services/localization/common/locale.js';
 
 const localeStorage = new (class LocaleStorage {
     private static readonly LOCAL_STORAGE_LOCALE_KEY = 'vscode.nls.locale';

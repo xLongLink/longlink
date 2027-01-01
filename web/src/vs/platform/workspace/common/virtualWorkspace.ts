@@ -6,7 +6,7 @@
 import { Schemas } from '@vswork/core/common/network.js';
 import { URI } from '@vswork/core/common/uri.js';
 
-import { IWorkspace } from './workspace.js';
+import { IWorkspace } from '@/vs/platform/workspace/common/workspace.js';
 
 export function isVirtualResource(resource: URI) {
     return resource.scheme !== Schemas.file && resource.scheme !== Schemas.vscodeRemote;

@@ -13,7 +13,7 @@ import { KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
 import { DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
 import { assertReturnsDefined } from '@vswork/core/common/types.js';
 import { URI } from '@vswork/core/common/uri.js';
-import './media/searchEditor.css';
+import '@/vs/workbench/contrib/searchEditor/browser/media/searchEditor.css';
 import { getDefaultHoverDelegate } from '@vswork/ui/base/hover/hoverDelegateFactory.js';
 import { ThemeIcon } from '@vswork/core/common/themables.js';
 import { localize } from '@vswork/core/nls.js';
@@ -48,12 +48,12 @@ import { inputBorder, registerColor } from '@vswork/platform/theme/common/colorR
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
 
-import { AbstractTextCodeEditor } from '../../../browser/parts/editor/textCodeEditor.js';
-import { EditorInputCapabilities, IEditorOpenContext } from '../../../common/editor.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
-import { IEditorGroup, IEditorGroupsService } from '../../../services/editor/common/editorGroupsService.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { ITextQueryBuilderOptions, QueryBuilder } from '../../../services/search/common/queryBuilder.js';
+import { AbstractTextCodeEditor } from '@/vs/workbench/browser/parts/editor/textCodeEditor.js';
+import { EditorInputCapabilities, IEditorOpenContext } from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { IEditorGroup, IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { ITextQueryBuilderOptions, QueryBuilder } from '@/vs/workbench/services/search/common/queryBuilder.js';
 import {
     DEFAULT_MAX_SEARCH_RESULTS,
     IPatternInfo,
@@ -61,19 +61,19 @@ import {
     ISearchConfigurationProperties,
     ITextQuery,
     SearchSortOrder
-} from '../../../services/search/common/search.js';
-import { TextSearchCompleteMessage } from '../../../services/search/common/searchExtTypes.js';
-import { ExcludePatternInputWidget, IncludePatternInputWidget } from '../../search/browser/patternInputWidget.js';
-import { searchDetailsIcon } from '../../search/browser/searchIcons.js';
-import { renderSearchMessage } from '../../search/browser/searchMessage.js';
-import { SearchModelImpl } from '../../search/browser/searchTreeModel/searchModel.js';
-import { ISearchResult } from '../../search/browser/searchTreeModel/searchTreeCommon.js';
-import { SearchWidget } from '../../search/browser/searchWidget.js';
-import { SearchContext } from '../../search/common/constants.js';
-import { getOutOfWorkspaceEditorResources } from '../../search/common/search.js';
-import { FILE_LINE_REGEX, InSearchEditor, RESULT_LINE_REGEX, SearchConfiguration, SearchEditorID, SearchEditorInputTypeId } from './constants.js';
-import type { SearchEditorInput } from './searchEditorInput.js';
-import { serializeSearchResultForEditor } from './searchEditorSerialization.js';
+} from '@/vs/workbench/services/search/common/search.js';
+import { TextSearchCompleteMessage } from '@/vs/workbench/services/search/common/searchExtTypes.js';
+import { ExcludePatternInputWidget, IncludePatternInputWidget } from '@/vs/workbench/contrib/search/browser/patternInputWidget.js';
+import { searchDetailsIcon } from '@/vs/workbench/contrib/search/browser/searchIcons.js';
+import { renderSearchMessage } from '@/vs/workbench/contrib/search/browser/searchMessage.js';
+import { SearchModelImpl } from '@/vs/workbench/contrib/search/browser/searchTreeModel/searchModel.js';
+import { ISearchResult } from '@/vs/workbench/contrib/search/browser/searchTreeModel/searchTreeCommon.js';
+import { SearchWidget } from '@/vs/workbench/contrib/search/browser/searchWidget.js';
+import { SearchContext } from '@/vs/workbench/contrib/search/common/constants.js';
+import { getOutOfWorkspaceEditorResources } from '@/vs/workbench/contrib/search/common/search.js';
+import { FILE_LINE_REGEX, InSearchEditor, RESULT_LINE_REGEX, SearchConfiguration, SearchEditorID, SearchEditorInputTypeId } from '@/vs/workbench/contrib/searchEditor/browser/constants.js';
+import type { SearchEditorInput } from '@/vs/workbench/contrib/searchEditor/browser/searchEditorInput.js';
+import { serializeSearchResultForEditor } from '@/vs/workbench/contrib/searchEditor/browser/searchEditorSerialization.js';
 
 const DEFAULT_QUERY_EDITOR_LAYOUT_OFFSET = 28;
 

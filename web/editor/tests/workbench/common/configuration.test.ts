@@ -25,8 +25,8 @@ import {
     ConfigurationMigrationWorkbenchContribution,
     Extensions,
     IConfigurationMigrationRegistry
-} from '../../../../src/vs/workbench/common/configuration.js';
-import { TestContextService } from './workbenchTestServices.js';
+} from '@/vs/workbench/common/configuration.js';
+import { TestContextService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
 
 suite('ConfigurationMigrationWorkbenchContribution', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

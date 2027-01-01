@@ -10,9 +10,9 @@ import Severity from '@vswork/core/common/severity.js';
 import { URI } from '@vswork/core/common/uri.js';
 import * as nls from '@vswork/core/nls.js';
 
-import { IDialogService } from '../../dialogs/common/dialogs.js';
-import { InstantiationType, registerSingleton } from '../../instantiation/common/extensions.js';
-import { INotificationService } from '../../notification/common/notification.js';
+import { IDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { INotificationService } from '@/vs/platform/notification/common/notification.js';
 import {
     IPastFutureElements,
     IResourceUndoRedoElement,
@@ -24,7 +24,7 @@ import {
     UndoRedoGroup,
     UndoRedoSource,
     UriComparisonKeyComputer
-} from './undoRedo.js';
+} from '@/vs/platform/undoRedo/common/undoRedo.js';
 
 const DEBUG = false;
 

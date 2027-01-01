@@ -21,7 +21,7 @@ import { ServicesAccessor } from '@vswork/platform/instantiation/common/instanti
 import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
 import { ILogService } from '@vswork/platform/log/common/log.js';
 
-import { IActiveCodeEditor, ICodeEditor, isDiffEditor } from '../../../browser/editorBrowser.js';
+import { IActiveCodeEditor, ICodeEditor, isDiffEditor } from '@/vs/editor/browser/editorBrowser.js';
 import {
     EditorAction,
     EditorContributionInstantiation,
@@ -29,29 +29,29 @@ import {
     registerEditorAction,
     registerEditorContribution,
     registerModelAndPositionCommand
-} from '../../../browser/editorExtensions.js';
-import { ICodeEditorService } from '../../../browser/services/codeEditorService.js';
-import { EditorOption } from '../../../common/config/editorOptions.js';
-import { Position } from '../../../common/core/position.js';
-import { Range } from '../../../common/core/range.js';
-import { Selection } from '../../../common/core/selection.js';
-import { IWordAtPosition } from '../../../common/core/wordHelper.js';
-import { CursorChangeReason, ICursorPositionChangedEvent } from '../../../common/cursorEvents.js';
-import { IDiffEditor, IEditorContribution, IEditorDecorationsCollection } from '../../../common/editorCommon.js';
-import { EditorContextKeys } from '../../../common/editorContextKeys.js';
-import { registerEditorFeature } from '../../../common/editorFeatures.js';
-import { LanguageFeatureRegistry } from '../../../common/languageFeatureRegistry.js';
+} from '@/vs/editor/browser/editorExtensions.js';
+import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { IWordAtPosition } from '@/vs/editor/common/core/wordHelper.js';
+import { CursorChangeReason, ICursorPositionChangedEvent } from '@/vs/editor/common/cursorEvents.js';
+import { IDiffEditor, IEditorContribution, IEditorDecorationsCollection } from '@/vs/editor/common/editorCommon.js';
+import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
+import { registerEditorFeature } from '@/vs/editor/common/editorFeatures.js';
+import { LanguageFeatureRegistry } from '@/vs/editor/common/languageFeatureRegistry.js';
 import {
     DocumentHighlight,
     DocumentHighlightProvider,
     MultiDocumentHighlightProvider
-} from '../../../common/languages.js';
-import { score } from '../../../common/languageSelector.js';
-import { IModelDeltaDecoration, ITextModel, shouldSynchronizeModel } from '../../../common/model.js';
-import { ILanguageFeaturesService } from '../../../common/services/languageFeatures.js';
-import { ITextModelService } from '../../../common/services/resolverService.js';
-import { getHighlightDecorationOptions } from './highlightDecorations.js';
-import { TextualDocumentHighlightProvider, TextualMultiDocumentHighlightFeature } from './textualHighlightProvider.js';
+} from '@/vs/editor/common/languages.js';
+import { score } from '@/vs/editor/common/languageSelector.js';
+import { IModelDeltaDecoration, ITextModel, shouldSynchronizeModel } from '@/vs/editor/common/model.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+import { ITextModelService } from '@/vs/editor/common/services/resolverService.js';
+import { getHighlightDecorationOptions } from '@/vs/editor/contrib/wordHighlighter/browser/highlightDecorations.js';
+import { TextualDocumentHighlightProvider, TextualMultiDocumentHighlightFeature } from '@/vs/editor/contrib/wordHighlighter/browser/textualHighlightProvider.js';
 
 const ctxHasWordHighlights = new RawContextKey<boolean>('hasWordHighlights', false);
 

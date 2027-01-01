@@ -6,7 +6,7 @@
 import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { ITextModel } from '../../../common/model.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
 
 export const SEMANTIC_HIGHLIGHTING_SETTING_ID = 'editor.semanticHighlighting';
 

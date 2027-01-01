@@ -16,8 +16,8 @@ import {
     ICellViewModel,
     INotebookEditor,
     INotebookEditorContribution
-} from '../../notebookBrowser.js';
-import { registerNotebookContribution } from '../../notebookEditorExtensions.js';
+} from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { registerNotebookContribution } from '@/vs/workbench/contrib/notebook/browser/notebookEditorExtensions.js';
 
 class NotebookSelectionHighlighter extends Disposable implements INotebookEditorContribution {
     static readonly id: string = 'notebook.selectionHighlighter';

@@ -5,10 +5,10 @@
 
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 
-import { IWorkbenchContribution } from '../../../common/contributions.js';
-import { IBrowserWorkbenchEnvironmentService } from '../../../services/environment/browser/environmentService.js';
-import { IRemoteExplorerService } from '../../../services/remote/common/remoteExplorerService.js';
-import { CandidatePort } from '../../../services/remote/common/tunnelModel.js';
+import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
+import { IBrowserWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/browser/environmentService.js';
+import { IRemoteExplorerService } from '@/vs/workbench/services/remote/common/remoteExplorerService.js';
+import { CandidatePort } from '@/vs/workbench/services/remote/common/tunnelModel.js';
 
 export class ShowCandidateContribution extends Disposable implements IWorkbenchContribution {
     static readonly ID = 'workbench.contrib.showPortCandidate';

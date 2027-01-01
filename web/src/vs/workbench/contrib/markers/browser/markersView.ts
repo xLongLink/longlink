@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import './media/markers.css';
+import '@/vs/workbench/contrib/markers/browser/media/markers.css';
 
 import * as dom from '@vswork/core/browser/dom.js';
 import { IKeyboardEvent, StandardKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
@@ -52,18 +52,18 @@ import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
 
-import { registerNavigableContainer } from '../../../browser/actions/widgetNavigationCommands.js';
-import { RangeHighlightDecorations } from '../../../browser/codeeditor.js';
-import { ResourceListDnDHandler } from '../../../browser/dnd.js';
-import { ResourceLabels } from '../../../browser/labels.js';
-import { FilterViewPane, IViewPaneOptions } from '../../../browser/parts/views/viewPane.js';
-import { EditorResourceAccessor, SideBySideEditor } from '../../../common/editor.js';
-import { Memento } from '../../../common/memento.js';
-import { IViewDescriptorService } from '../../../common/views.js';
-import { ACTIVE_GROUP, IEditorService, SIDE_GROUP } from '../../../services/editor/common/editorService.js';
-import { Markers, MarkersContextKeys, MarkersViewMode } from '../common/markers.js';
-import { IMarkersView } from './markers.js';
-import { FilterOptions } from './markersFilterOptions.js';
+import { registerNavigableContainer } from '@/vs/workbench/browser/actions/widgetNavigationCommands.js';
+import { RangeHighlightDecorations } from '@/vs/workbench/browser/codeeditor.js';
+import { ResourceListDnDHandler } from '@/vs/workbench/browser/dnd.js';
+import { ResourceLabels } from '@/vs/workbench/browser/labels.js';
+import { FilterViewPane, IViewPaneOptions } from '@/vs/workbench/browser/parts/views/viewPane.js';
+import { EditorResourceAccessor, SideBySideEditor } from '@/vs/workbench/common/editor.js';
+import { Memento } from '@/vs/workbench/common/memento.js';
+import { IViewDescriptorService } from '@/vs/workbench/common/views.js';
+import { ACTIVE_GROUP, IEditorService, SIDE_GROUP } from '@/vs/workbench/services/editor/common/editorService.js';
+import { Markers, MarkersContextKeys, MarkersViewMode } from '@/vs/workbench/contrib/markers/common/markers.js';
+import { IMarkersView } from '@/vs/workbench/contrib/markers/browser/markers.js';
+import { FilterOptions } from '@/vs/workbench/contrib/markers/browser/markersFilterOptions.js';
 import {
     compareMarkersByUri,
     Marker,
@@ -73,8 +73,8 @@ import {
     MarkerTableItem,
     RelatedInformation,
     ResourceMarkers
-} from './markersModel.js';
-import { MarkersTable } from './markersTable.js';
+} from '@/vs/workbench/contrib/markers/browser/markersModel.js';
+import { MarkersTable } from '@/vs/workbench/contrib/markers/browser/markersTable.js';
 import {
     Filter,
     FilterData,
@@ -84,9 +84,9 @@ import {
     RelatedInformationRenderer,
     ResourceMarkersRenderer,
     VirtualDelegate
-} from './markersTreeViewer.js';
-import { IMarkersFiltersChangeEvent, MarkersFilters } from './markersViewActions.js';
-import Messages from './messages.js';
+} from '@/vs/workbench/contrib/markers/browser/markersTreeViewer.js';
+import { IMarkersFiltersChangeEvent, MarkersFilters } from '@/vs/workbench/contrib/markers/browser/markersViewActions.js';
+import Messages from '@/vs/workbench/contrib/markers/browser/messages.js';
 
 function createResourceMarkersIterator(resourceMarkers: ResourceMarkers): Iterable<ITreeElement<MarkerElement>> {
     return Iterable.map(resourceMarkers.markers, (m) => {

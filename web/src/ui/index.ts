@@ -1,17 +1,17 @@
 /* SPDX-License-Identifier: MIT */
 
-import { BrowserToolbar } from './browser-toolbar.js';
-import { Dialog } from './dialog.js';
-import { Dropdown } from './dropdown.js';
-import { Icon } from './icon.js';
-import { Tabs } from './tabs.js';
-import { Toolbar } from './toolbar.js';
-import { Tree } from './tree.js';
+import { BrowserToolbar } from '@/ui/browser-toolbar.js';
+import { Dialog } from '@/ui/dialog.js';
+import { Dropdown } from '@/ui/dropdown.js';
+import { Icon } from '@/ui/icon.js';
+import { Tabs } from '@/ui/tabs.js';
+import { Toolbar } from '@/ui/toolbar.js';
+import { Tree } from '@/ui/tree.js';
 
 export { BrowserToolbar, Dialog, Dropdown, Icon, Tabs, Toolbar, Tree };
-export type { DropdownAction } from './dropdown.js';
-export type { Tab } from './tabs.js';
-export type { TreeItem } from './tree.js';
+export type { DropdownAction } from '@/ui/dropdown.js';
+export type { Tab } from '@/ui/tabs.js';
+export type { TreeItem } from '@/ui/tree.js';
 
 declare global {
     interface HTMLElementTagNameMap {

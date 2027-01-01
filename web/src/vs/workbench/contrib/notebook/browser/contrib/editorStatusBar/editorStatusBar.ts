@@ -16,22 +16,22 @@ import {
     IWorkbenchContribution,
     registerWorkbenchContribution2,
     WorkbenchPhase
-} from '../../../../../common/contributions.js';
-import { IEditorGroupsService, IEditorPart } from '../../../../../services/editor/common/editorGroupsService.js';
-import { IEditorService } from '../../../../../services/editor/common/editorService.js';
+} from '@/vs/workbench/common/contributions.js';
+import { IEditorGroupsService, IEditorPart } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import {
     IStatusbarEntry,
     IStatusbarEntryAccessor,
     IStatusbarService,
     StatusbarAlignment
-} from '../../../../../services/statusbar/browser/statusbar.js';
-import { NotebookTextModel } from '../../../common/model/notebookTextModel.js';
-import { NotebookCellsChangeType } from '../../../common/notebookCommon.js';
-import { INotebookKernel, INotebookKernelService } from '../../../common/notebookKernelService.js';
-import { SELECT_KERNEL_ID } from '../../controller/coreActions.js';
-import { SELECT_NOTEBOOK_INDENTATION_ID } from '../../controller/editActions.js';
-import { getNotebookEditorFromEditorPane, INotebookEditor } from '../../notebookBrowser.js';
-import { CENTER_ACTIVE_CELL } from '../navigation/arrow.js';
+} from '@/vs/workbench/services/statusbar/browser/statusbar.js';
+import { NotebookTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
+import { NotebookCellsChangeType } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { INotebookKernel, INotebookKernelService } from '@/vs/workbench/contrib/notebook/common/notebookKernelService.js';
+import { SELECT_KERNEL_ID } from '@/vs/workbench/contrib/notebook/browser/controller/coreActions.js';
+import { SELECT_NOTEBOOK_INDENTATION_ID } from '@/vs/workbench/contrib/notebook/browser/controller/editActions.js';
+import { getNotebookEditorFromEditorPane, INotebookEditor } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { CENTER_ACTIVE_CELL } from '@/vs/workbench/contrib/notebook/browser/contrib/navigation/arrow.js';
 
 class ImplictKernelSelector implements IDisposable {
     readonly dispose: () => void;

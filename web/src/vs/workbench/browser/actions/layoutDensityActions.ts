@@ -9,8 +9,8 @@ import { ConfigurationTarget, IConfigurationService } from '@vswork/platform/con
 import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js';
 import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { IWorkbenchEnvironmentService } from '../../services/environment/common/environmentService.js';
-import { LayoutSettings, ModernUIDensity } from '../../services/layout/browser/layoutService.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { LayoutSettings, ModernUIDensity } from '@/vs/workbench/services/layout/browser/layoutService.js';
 
 export const LayoutDensityMenu = new MenuId('LayoutDensityMenu');
 

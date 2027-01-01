@@ -11,16 +11,16 @@ import { IInstantiationService } from '@vswork/platform/instantiation/common/ins
 import { IStorageService } from '@vswork/platform/storage/common/storage.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { GroupIdentifier } from '../../../common/editor.js';
+import { GroupIdentifier } from '@/vs/workbench/common/editor.js';
 import {
     GroupDirection,
     IContentPart,
     ICreateEditorPartOptions
-} from '../../../services/editor/common/editorGroupsService.js';
-import { IHostService } from '../../../services/host/browser/host.js';
-import { IWorkbenchLayoutService } from '../../../services/layout/browser/layoutService.js';
-import { GroupTransferKind, IEditorGroupView, IEditorGroupViewOptions, IEditorPartsView } from './editor.js';
-import { EditorPart, IEditorPartUIState } from './editorPart.js';
+} from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
+import { IWorkbenchLayoutService } from '@/vs/workbench/services/layout/browser/layoutService.js';
+import { GroupTransferKind, IEditorGroupView, IEditorGroupViewOptions, IEditorPartsView } from '@/vs/workbench/browser/parts/editor/editor.js';
+import { EditorPart, IEditorPartUIState } from '@/vs/workbench/browser/parts/editor/editorPart.js';
 
 /**
  * An editor part that renders into a container of its owner. It behaves

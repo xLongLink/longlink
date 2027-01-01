@@ -13,14 +13,14 @@ import { SymbolKind } from '@vswork/editor/common/languages.js';
 import { RawContextKey } from '@vswork/platform/contextkey/common/contextkey.js';
 import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { IRevertOptions, ISaveOptions } from '../../../common/editor.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
+import { IRevertOptions, ISaveOptions } from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
 import {
     globMatchesResource,
     priorityToRank,
     RegisteredEditorPriority,
     RegisteredEditorPriorityInfo
-} from '../../../services/editor/common/editorResolverService.js';
+} from '@/vs/workbench/services/editor/common/editorResolverService.js';
 
 export const ICustomEditorService = createDecorator<ICustomEditorService>('customEditorService');
 

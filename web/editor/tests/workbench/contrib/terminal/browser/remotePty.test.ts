@@ -10,9 +10,9 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/comm
 import { NullLogService } from '@vswork/platform/log/common/log.js';
 import type { ITerminalLogService } from '@vswork/platform/terminal/common/terminal.js';
 
-import { RemotePty } from '../../../../../../src/vs/workbench/contrib/terminal/browser/remotePty.js';
-import type { RemoteTerminalChannelClient } from '../../../../../../src/vs/workbench/contrib/terminal/common/remote/remoteTerminalChannel.js';
-import type { IRemoteAgentService } from '../../../../../../src/vs/workbench/services/remote/common/remoteAgentService.js';
+import { RemotePty } from '@/vs/workbench/contrib/terminal/browser/remotePty.js';
+import type { RemoteTerminalChannelClient } from '@/vs/workbench/contrib/terminal/common/remote/remoteTerminalChannel.js';
+import type { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
 
 suite('RemotePty', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

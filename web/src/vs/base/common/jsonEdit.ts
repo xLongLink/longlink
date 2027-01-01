@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { findNodeAtLocation, parseTree } from './json.js';
+import { findNodeAtLocation, parseTree } from '@/vs/base/common/json.js';
 import {
     applyEdits,
     createScanner,
@@ -13,7 +13,7 @@ import {
     type JSONPath,
     modify,
     SyntaxKind
-} from './jsonc-parser.js';
+} from '@/vs/base/common/jsonc-parser.js';
 
 export { applyEdits };
 

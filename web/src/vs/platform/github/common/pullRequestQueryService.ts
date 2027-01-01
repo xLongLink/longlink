@@ -5,9 +5,9 @@
 
 import { CancellationToken } from '@vswork/core/common/cancellation.js';
 
-import { ILogService } from '../../log/common/log.js';
-import { GitHubCredential } from './githubCredentialService.js';
-import { IGitHubCapabilities } from './githubHostCapabilitiesService.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { GitHubCredential } from '@/vs/platform/github/common/githubCredentialService.js';
+import { IGitHubCapabilities } from '@/vs/platform/github/common/githubHostCapabilitiesService.js';
 import {
     PullRequestCheck,
     PullRequestChecks,
@@ -23,7 +23,7 @@ import {
     PullRequestReview,
     PullRequestReviewThread,
     PullRequestSubscriptionOptions
-} from './githubPullRequestService.js';
+} from '@/vs/platform/github/common/githubPullRequestService.js';
 import {
     arrayProperty,
     asArray,
@@ -40,10 +40,10 @@ import {
     requiredId,
     requiredString,
     stringProperty
-} from './githubResponse.js';
-import { GitHubGraphQLError, GitHubRequestError, IGitHubTransport } from './githubTransport.js';
-import { GitHubHostCapabilities, IGitHubEndpointProvider } from './githubTypes.js';
-import { PullRequestRequestPlanner } from './pullRequestRequestPlanner.js';
+} from '@/vs/platform/github/common/githubResponse.js';
+import { GitHubGraphQLError, GitHubRequestError, IGitHubTransport } from '@/vs/platform/github/common/githubTransport.js';
+import { GitHubHostCapabilities, IGitHubEndpointProvider } from '@/vs/platform/github/common/githubTypes.js';
+import { PullRequestRequestPlanner } from '@/vs/platform/github/common/pullRequestRequestPlanner.js';
 import {
     annotateRequiredCheckDependencies,
     getPullRequestCheckState,
@@ -51,8 +51,8 @@ import {
     getUnfinishedRequiredPullRequestCheckNames,
     parseWorkflowJobs,
     WorkflowJob
-} from './pullRequestRequiredChecks.js';
-import { IRequestScheduler, systemRequestScheduler } from './scheduler.js';
+} from '@/vs/platform/github/common/pullRequestRequiredChecks.js';
+import { IRequestScheduler, systemRequestScheduler } from '@/vs/platform/github/common/scheduler.js';
 
 /** How long an idle check suite of an app other than GitHub Actions is awaited before it is considered not to report. */
 const idleCheckSuiteGracePeriod = 10 * 1000;
@@ -397,7 +397,7 @@ export class PullRequestQueryService implements IPullRequestQuery {
         ref: PullRequestRef,
         credential: GitHubCredential,
         cancellationToken: CancellationToken,
-        priority: import('./types.js').RequestPriority
+        priority: import('@/vs/platform/github/common/types.js').RequestPriority
     ): Promise<PullRequestCore> {
         const response = await this._transport.rest<unknown>(
             credential.account,
@@ -419,7 +419,7 @@ export class PullRequestQueryService implements IPullRequestQuery {
         credential: GitHubCredential,
         route: string,
         cancellationToken: CancellationToken,
-        priority: import('./types.js').RequestPriority
+        priority: import('@/vs/platform/github/common/types.js').RequestPriority
     ): Promise<readonly unknown[]> {
         const result: unknown[] = [];
         let url: string | undefined = this._restUrl(ref, route);
@@ -444,7 +444,7 @@ export class PullRequestQueryService implements IPullRequestQuery {
         core: PullRequestCore,
         credential: GitHubCredential,
         cancellationToken: CancellationToken,
-        priority: import('./types.js').RequestPriority,
+        priority: import('@/vs/platform/github/common/types.js').RequestPriority,
         includeBodies: boolean
     ): Promise<readonly PullRequestReviewThread[]> {
         const result: PullRequestReviewThread[] = [];
@@ -486,7 +486,7 @@ export class PullRequestQueryService implements IPullRequestQuery {
         value: unknown,
         credential: GitHubCredential,
         cancellationToken: CancellationToken,
-        priority: import('./types.js').RequestPriority,
+        priority: import('@/vs/platform/github/common/types.js').RequestPriority,
         includeBodies: boolean
     ): Promise<PullRequestReviewThread> {
         const thread = asObject(value, 'GitHub review thread was malformed');
@@ -549,7 +549,7 @@ export class PullRequestQueryService implements IPullRequestQuery {
         core: PullRequestCore,
         credential: GitHubCredential,
         cancellationToken: CancellationToken,
-        priority: import('./types.js').RequestPriority,
+        priority: import('@/vs/platform/github/common/types.js').RequestPriority,
         includeRequiredness: boolean,
         loadRequired: boolean,
         includeOptional: boolean
@@ -616,7 +616,7 @@ export class PullRequestQueryService implements IPullRequestQuery {
         baseRef: string,
         credential: GitHubCredential,
         cancellationToken: CancellationToken,
-        priority: import('./types.js').RequestPriority
+        priority: import('@/vs/platform/github/common/types.js').RequestPriority
     ): Promise<readonly string[] | undefined> {
         // Branch names are case-sensitive, unlike the host, owner and repository.
         const key = `${ref.host}/${ref.owner}/${ref.repo}`.toLowerCase() + `#${baseRef}`;
@@ -667,7 +667,7 @@ export class PullRequestQueryService implements IPullRequestQuery {
         baseRef: string,
         credential: GitHubCredential,
         cancellationToken: CancellationToken,
-        priority: import('./types.js').RequestPriority
+        priority: import('@/vs/platform/github/common/types.js').RequestPriority
     ): Promise<readonly string[]> {
         try {
             const rules = await this._fetchRestArray(
@@ -699,7 +699,7 @@ export class PullRequestQueryService implements IPullRequestQuery {
         checks: readonly PullRequestCheck[],
         credential: GitHubCredential,
         cancellationToken: CancellationToken,
-        priority: import('./types.js').RequestPriority
+        priority: import('@/vs/platform/github/common/types.js').RequestPriority
     ): Promise<ReadonlyMap<string, ReadonlyMap<string, WorkflowJob> | undefined>> {
         const keyOf = (path: string) => `${ref.host}/${ref.owner}/${ref.repo}`.toLowerCase() + `@${headSha}:${path}`;
         const result = new Map<string, ReadonlyMap<string, WorkflowJob> | undefined>();
@@ -767,7 +767,7 @@ export class PullRequestQueryService implements IPullRequestQuery {
         core: PullRequestCore,
         credential: GitHubCredential,
         cancellationToken: CancellationToken,
-        priority: import('./types.js').RequestPriority,
+        priority: import('@/vs/platform/github/common/types.js').RequestPriority,
         includeRequiredness: boolean
     ): Promise<{ readonly headSha: string; readonly checks: readonly PullRequestCheck[] }> {
         const repositoryKey = `${ref.owner}/${ref.repo}`.toLowerCase();
@@ -808,7 +808,7 @@ export class PullRequestQueryService implements IPullRequestQuery {
         headSha: string,
         credential: GitHubCredential,
         cancellationToken: CancellationToken,
-        priority: import('./types.js').RequestPriority
+        priority: import('@/vs/platform/github/common/types.js').RequestPriority
     ): Promise<{ readonly suites: readonly PullRequestCheckSuite[]; readonly complete: boolean }> {
         try {
             return {
@@ -831,7 +831,7 @@ export class PullRequestQueryService implements IPullRequestQuery {
         core: PullRequestCore,
         credential: GitHubCredential,
         cancellationToken: CancellationToken,
-        priority: import('./types.js').RequestPriority,
+        priority: import('@/vs/platform/github/common/types.js').RequestPriority,
         includeRequiredness: boolean,
         includeWorkflowNames: boolean
     ): Promise<{ readonly headSha: string; readonly checks: readonly PullRequestCheck[] }> {
@@ -880,7 +880,7 @@ export class PullRequestQueryService implements IPullRequestQuery {
         headSha: string,
         credential: GitHubCredential,
         cancellationToken: CancellationToken,
-        priority: import('./types.js').RequestPriority
+        priority: import('@/vs/platform/github/common/types.js').RequestPriority
     ): Promise<readonly PullRequestCheckSuite[]> {
         const suites: PullRequestCheckSuite[] = [];
         let after: string | undefined;
@@ -927,7 +927,7 @@ export class PullRequestQueryService implements IPullRequestQuery {
         core: PullRequestCore,
         credential: GitHubCredential,
         cancellationToken: CancellationToken,
-        priority: import('./types.js').RequestPriority
+        priority: import('@/vs/platform/github/common/types.js').RequestPriority
     ): Promise<PullRequestChecks> {
         const checks: PullRequestCheck[] = [];
         let url: string | undefined = this._restUrl(
@@ -976,7 +976,7 @@ export class PullRequestQueryService implements IPullRequestQuery {
         core: PullRequestCore,
         credential: GitHubCredential,
         cancellationToken: CancellationToken,
-        priority: import('./types.js').RequestPriority,
+        priority: import('@/vs/platform/github/common/types.js').RequestPriority,
         mergeQueueSupported: boolean,
         mergeQueueRemovalsSupported: boolean
     ): Promise<PullRequestMergeability> {
@@ -1049,7 +1049,7 @@ export class PullRequestQueryService implements IPullRequestQuery {
         sha: string,
         credential: GitHubCredential,
         cancellationToken: CancellationToken,
-        priority: import('./types.js').RequestPriority
+        priority: import('@/vs/platform/github/common/types.js').RequestPriority
     ): Promise<readonly PullRequestCheck[] | undefined> {
         const key = `${ref.host}/${ref.owner}/${ref.repo}@${sha}`.toLowerCase();
         const cached = this._mergeGroupFailures.get(key);
@@ -1120,7 +1120,7 @@ export class PullRequestQueryService implements IPullRequestQuery {
         core: PullRequestCore,
         credential: GitHubCredential,
         cancellationToken: CancellationToken,
-        priority: import('./types.js').RequestPriority
+        priority: import('@/vs/platform/github/common/types.js').RequestPriority
     ): Promise<PullRequestMergeability> {
         const response = await this._transport.rest<unknown>(
             credential.account,

@@ -7,14 +7,14 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { StringEdit } from '../../../../../src/vs/editor/common/core/edits/stringEdit.js';
-import { OffsetRange } from '../../../../../src/vs/editor/common/core/ranges/offsetRange.js';
+import { StringEdit } from '@/vs/editor/common/core/edits/stringEdit.js';
+import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
 import {
     AnnotatedString,
     AnnotationsUpdate,
     IAnnotation,
     IAnnotationUpdate
-} from '../../../../../src/vs/editor/common/model/tokens/annotations.js';
+} from '@/vs/editor/common/model/tokens/annotations.js';
 
 // ============================================================================
 // Visual Annotation Test Infrastructure

@@ -6,7 +6,7 @@
 import { stripIcons } from '@vswork/core/common/iconLabels.js';
 import { localize } from '@vswork/core/nls.js';
 
-import { TestResultState, TestRunProfileBitset } from './testTypes.js';
+import { TestResultState, TestRunProfileBitset } from '@/vs/workbench/contrib/testing/common/testTypes.js';
 
 export const enum Testing {
     // marked as "extension" so that any existing test extensions are assigned to it.

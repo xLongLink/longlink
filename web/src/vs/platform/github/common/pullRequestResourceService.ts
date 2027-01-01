@@ -8,9 +8,9 @@ import { CancellationToken, CancellationTokenSource } from '@vswork/core/common/
 import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
 import { IObservable, ISettableObservable, observableValue } from '@vswork/core/common/observable.js';
 
-import { ILogService } from '../../log/common/log.js';
-import { backoffDelay, BackoffPolicy } from './backoff.js';
-import { GitHubCredential, GitHubCredentialInvalidation, IGitHubCredentials } from './githubCredentialService.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { backoffDelay, BackoffPolicy } from '@/vs/platform/github/common/backoff.js';
+import { GitHubCredential, GitHubCredentialInvalidation, IGitHubCredentials } from '@/vs/platform/github/common/githubCredentialService.js';
 import {
     FragmentState,
     GitHubFragmentError,
@@ -27,17 +27,17 @@ import {
     PullRequestSnapshot,
     PullRequestSubscription,
     PullRequestSubscriptionOptions
-} from './githubPullRequestService.js';
-import { GitHubRequestError, isSamlEnforcementError } from './githubTransport.js';
+} from '@/vs/platform/github/common/githubPullRequestService.js';
+import { GitHubRequestError, isSamlEnforcementError } from '@/vs/platform/github/common/githubTransport.js';
 import {
     EffectivePullRequestFragmentInterest,
     pullRequestOptionsForFragment,
     unionPullRequestInterests
-} from './pullRequestInterests.js';
-import { IPullRequestQuery, PullRequestFragmentResult } from './pullRequestQueryService.js';
-import { classifyRequiredPullRequestChecks, getPullRequestCheckState } from './pullRequestRequiredChecks.js';
-import { PullRequestScheduler } from './pullRequestScheduler.js';
-import { IRequestScheduler, systemRequestScheduler } from './scheduler.js';
+} from '@/vs/platform/github/common/pullRequestInterests.js';
+import { IPullRequestQuery, PullRequestFragmentResult } from '@/vs/platform/github/common/pullRequestQueryService.js';
+import { classifyRequiredPullRequestChecks, getPullRequestCheckState } from '@/vs/platform/github/common/pullRequestRequiredChecks.js';
+import { PullRequestScheduler } from '@/vs/platform/github/common/pullRequestScheduler.js';
+import { IRequestScheduler, systemRequestScheduler } from '@/vs/platform/github/common/scheduler.js';
 
 export interface IPullRequestResources {
     subscribePullRequest(ref: PullRequestRef, options: PullRequestSubscriptionOptions): PullRequestSubscription;

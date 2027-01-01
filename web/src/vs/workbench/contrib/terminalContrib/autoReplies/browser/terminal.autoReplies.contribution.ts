@@ -15,14 +15,14 @@ import {
     type IWorkbenchContribution,
     registerWorkbenchContribution2,
     WorkbenchPhase
-} from '../../../../common/contributions.js';
-import { ILifecycleService } from '../../../../services/lifecycle/common/lifecycle.js';
-import { ITerminalInstanceService } from '../../../terminal/browser/terminal.js';
-import { TERMINAL_CONFIG_SECTION } from '../../../terminal/common/terminal.js';
+} from '@/vs/workbench/common/contributions.js';
+import { ILifecycleService } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
+import { ITerminalInstanceService } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
+import { TERMINAL_CONFIG_SECTION } from '@/vs/workbench/contrib/terminal/common/terminal.js';
 import {
     type ITerminalAutoRepliesConfiguration,
     TerminalAutoRepliesSettingId
-} from '../common/terminalAutoRepliesConfiguration.js';
+} from '@/vs/workbench/contrib/terminalContrib/autoReplies/common/terminalAutoRepliesConfiguration.js';
 
 const enum Constants {
     /**

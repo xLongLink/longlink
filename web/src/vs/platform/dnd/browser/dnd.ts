@@ -18,15 +18,15 @@ import { isNative, isWeb } from '@vswork/core/common/platform.js';
 import { URI, UriComponents } from '@vswork/core/common/uri.js';
 import { localize } from '@vswork/core/nls.js';
 
-import { IDialogService } from '../../dialogs/common/dialogs.js';
-import { IBaseTextResourceEditorInput, ITextEditorSelection } from '../../editor/common/editor.js';
-import { HTMLFileSystemProvider } from '../../files/browser/htmlFileSystemProvider.js';
-import { WebFileSystemAccess } from '../../files/browser/webFileSystemAccess.js';
-import { ByteSize, IFileService } from '../../files/common/files.js';
-import { IInstantiationService, ServicesAccessor } from '../../instantiation/common/instantiation.js';
-import { IMarker } from '../../markers/common/markers.js';
-import { extractSelection } from '../../opener/common/opener.js';
-import { Registry } from '../../registry/common/platform.js';
+import { IDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
+import { IBaseTextResourceEditorInput, ITextEditorSelection } from '@/vs/platform/editor/common/editor.js';
+import { HTMLFileSystemProvider } from '@/vs/platform/files/browser/htmlFileSystemProvider.js';
+import { WebFileSystemAccess } from '@/vs/platform/files/browser/webFileSystemAccess.js';
+import { ByteSize, IFileService } from '@/vs/platform/files/common/files.js';
+import { IInstantiationService, ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IMarker } from '@/vs/platform/markers/common/markers.js';
+import { extractSelection } from '@/vs/platform/opener/common/opener.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
 
 //#region Editor / Resources DND
 

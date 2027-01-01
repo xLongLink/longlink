@@ -16,17 +16,17 @@ import { ISelection } from '@vswork/editor/common/core/selection.js';
 import { IExtensionDescription } from '@vswork/platform/extensions/common/extensions.js';
 import type * as vscode from 'vscode';
 
-import { ICustomEditorOutlineSymbol } from '../../contrib/customEditor/common/customEditor.js';
-import { EditorGroupColumn } from '../../services/editor/common/editorGroupColumn.js';
-import { checkProposedApiEnabled, isProposedApiEnabled } from '../../services/extensions/common/extensions.js';
-import { Cache } from './cache.js';
-import * as extHostProtocol from './extHost.protocol.js';
-import { ExtHostDocuments } from './extHostDocuments.js';
-import { IExtensionStoragePaths } from './extHostStoragePaths.js';
-import * as typeConverters from './extHostTypeConverters.js';
-import * as extHostTypes from './extHostTypes.js';
-import { ExtHostWebviews, shouldSerializeBuffersForPostMessage, toExtensionData } from './extHostWebview.js';
-import { ExtHostWebviewPanels } from './extHostWebviewPanels.js';
+import { ICustomEditorOutlineSymbol } from '@/vs/workbench/contrib/customEditor/common/customEditor.js';
+import { EditorGroupColumn } from '@/vs/workbench/services/editor/common/editorGroupColumn.js';
+import { checkProposedApiEnabled, isProposedApiEnabled } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { Cache } from '@/vs/workbench/api/common/cache.js';
+import * as extHostProtocol from '@/vs/workbench/api/common/extHost.protocol.js';
+import { ExtHostDocuments } from '@/vs/workbench/api/common/extHostDocuments.js';
+import { IExtensionStoragePaths } from '@/vs/workbench/api/common/extHostStoragePaths.js';
+import * as typeConverters from '@/vs/workbench/api/common/extHostTypeConverters.js';
+import * as extHostTypes from '@/vs/workbench/api/common/extHostTypes.js';
+import { ExtHostWebviews, shouldSerializeBuffersForPostMessage, toExtensionData } from '@/vs/workbench/api/common/extHostWebview.js';
+import { ExtHostWebviewPanels } from '@/vs/workbench/api/common/extHostWebviewPanels.js';
 
 interface CustomTextEditorNavigationEntry {
     readonly viewType: string;

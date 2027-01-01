@@ -41,7 +41,7 @@ import {
     AppearanceCustomizationSettings,
     IAppearanceCustomizationOptions,
     IAppearanceMenuOptions
-} from './appearanceCustomizationModel.js';
+} from '@/vs/workbench/browser/appearanceCustomization/appearanceCustomizationModel.js';
 import {
     AppearanceCombinedPanel,
     getAppearanceAccessibleContent,
@@ -49,9 +49,9 @@ import {
     IAppearanceCustomizationDelegate,
     IAppearanceEmojiPicker,
     IAppearancePanelState
-} from './appearanceCustomizationWidget.js';
+} from '@/vs/workbench/browser/appearanceCustomization/appearanceCustomizationWidget.js';
 
-export { mixedAppearanceValue } from './appearanceCustomizationModel.js';
+export { mixedAppearanceValue } from '@/vs/workbench/browser/appearanceCustomization/appearanceCustomizationModel.js';
 export type {
     AppearanceCustomizationControl,
     AppearanceCustomizationProperty,
@@ -60,7 +60,7 @@ export type {
     IAppearanceCustomizationPatch,
     IAppearanceCustomizationSummary,
     IAppearanceMenuOptions
-} from './appearanceCustomizationModel.js';
+} from '@/vs/workbench/browser/appearanceCustomization/appearanceCustomizationModel.js';
 
 export const appearanceCustomizationVerbositySettingKey = 'accessibility.verbosity.appearanceCustomization';
 const appearanceActionId = 'appearanceCustomization.appearance';

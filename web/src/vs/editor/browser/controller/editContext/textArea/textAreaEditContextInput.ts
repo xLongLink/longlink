@@ -16,9 +16,9 @@ import { OperatingSystem } from '@vswork/core/common/platform.js';
 import * as strings from '@vswork/core/common/strings.js';
 import { ILogService } from '@vswork/platform/log/common/log.js';
 
-import { Position } from '../../../../common/core/position.js';
-import { Selection } from '../../../../common/core/selection.js';
-import { ViewContext } from '../../../../common/viewModel/viewContext.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
 import {
     ClipboardStoredMetadata,
     CopyOptions,
@@ -27,8 +27,8 @@ import {
     IClipboardCopyEvent,
     IClipboardPasteEvent,
     InMemoryClipboardMetadataManager
-} from '../clipboardUtils.js';
-import { _debugComposition, ITextAreaWrapper, ITypeData, TextAreaState } from './textAreaEditContextState.js';
+} from '@/vs/editor/browser/controller/editContext/clipboardUtils.js';
+import { _debugComposition, ITextAreaWrapper, ITypeData, TextAreaState } from '@/vs/editor/browser/controller/editContext/textArea/textAreaEditContextState.js';
 
 export const TextAreaSyntethicEvents = { Tap: '-monaco-textarea-synthetic-tap' };
 

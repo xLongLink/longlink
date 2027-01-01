@@ -10,8 +10,8 @@ import { originalFSPath } from '@vswork/core/common/resources.js';
 import { URI, UriComponents } from '@vswork/core/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { getTerminalInternalOptions } from '../../../../../src/vs/workbench/api/common/extHost.api.impl.js';
-import { nullExtensionDescription } from '../../../../../src/vs/workbench/services/extensions/common/extensions.js';
+import { getTerminalInternalOptions } from '@/vs/workbench/api/common/extHost.api.impl.js';
+import { nullExtensionDescription } from '@/vs/workbench/services/extensions/common/extensions.js';
 
 suite('ExtHost API', function () {
     test('issue #51387: originalFSPath', function () {

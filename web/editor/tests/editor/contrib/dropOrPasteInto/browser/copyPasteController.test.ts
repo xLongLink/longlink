@@ -20,10 +20,10 @@ import { IProgressService } from '@vswork/platform/progress/common/progress.js';
 import { IQuickInputService } from '@vswork/platform/quickinput/common/quickInput.js';
 import sinon from 'sinon';
 
-import { IBulkEditService, ResourceEdit, ResourceTextEdit } from '../../../../../../src/vs/editor/browser/services/bulkEditService.js';
-import { DocumentPasteEditProvider, WorkspaceEdit } from '../../../../../../src/vs/editor/common/languages.js';
-import { CopyPasteController } from '../../../../../../src/vs/editor/contrib/dropOrPasteInto/browser/copyPasteController.js';
-import { withAsyncTestCodeEditor } from '../../../browser/testCodeEditor.js';
+import { IBulkEditService, ResourceEdit, ResourceTextEdit } from '@/vs/editor/browser/services/bulkEditService.js';
+import { DocumentPasteEditProvider, WorkspaceEdit } from '@/vs/editor/common/languages.js';
+import { CopyPasteController } from '@/vs/editor/contrib/dropOrPasteInto/browser/copyPasteController.js';
+import { withAsyncTestCodeEditor } from '@web/editor/tests/editor/browser/testCodeEditor.js';
 
 suite('CopyPasteController - paste edit session', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

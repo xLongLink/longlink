@@ -10,7 +10,7 @@ import { localize } from '@vswork/core/nls.js';
 import { IHoverService } from '@vswork/platform/hover/browser/hover.js';
 import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
 
-import { getOrganizationSupportActionTooltip, openOrganizationSupport } from '../common/organizationSupport.js';
+import { getOrganizationSupportActionTooltip, openOrganizationSupport } from '@/vs/workbench/services/policies/common/organizationSupport.js';
 
 /** A "Contact your administrator" link; dispose it to remove its click handlers and hover. */
 export interface IContactAdministratorLink extends IDisposable {

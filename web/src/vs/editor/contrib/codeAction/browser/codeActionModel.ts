@@ -15,14 +15,14 @@ import { IContextKey, IContextKeyService, RawContextKey } from '@vswork/platform
 import { IMarkerService } from '@vswork/platform/markers/common/markers.js';
 import { IEditorProgressService, Progress } from '@vswork/platform/progress/common/progress.js';
 
-import { ICodeEditor } from '../../../browser/editorBrowser.js';
-import { EditorOption, ShowLightbulbIconMode } from '../../../common/config/editorOptions.js';
-import { Position } from '../../../common/core/position.js';
-import { Selection } from '../../../common/core/selection.js';
-import { LanguageFeatureRegistry } from '../../../common/languageFeatureRegistry.js';
-import { CodeActionProvider, CodeActionTriggerType } from '../../../common/languages.js';
-import { CodeActionKind, CodeActionSet, CodeActionTrigger, CodeActionTriggerSource } from '../common/types.js';
-import { getCodeActions } from './codeAction.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { EditorOption, ShowLightbulbIconMode } from '@/vs/editor/common/config/editorOptions.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { LanguageFeatureRegistry } from '@/vs/editor/common/languageFeatureRegistry.js';
+import { CodeActionProvider, CodeActionTriggerType } from '@/vs/editor/common/languages.js';
+import { CodeActionKind, CodeActionSet, CodeActionTrigger, CodeActionTriggerSource } from '@/vs/editor/contrib/codeAction/common/types.js';
+import { getCodeActions } from '@/vs/editor/contrib/codeAction/browser/codeAction.js';
 
 export const SUPPORTED_CODE_ACTIONS = new RawContextKey<string>('supportedCodeAction', '');
 

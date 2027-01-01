@@ -2,15 +2,15 @@
  *  Copyright (c) Microsoft Corporation. All rights reserved.
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
-import '../colorPicker.css';
+import '@/vs/editor/contrib/colorPicker/browser/colorPicker.css';
 import * as dom from '@vswork/core/browser/dom.js';
 import { GlobalPointerMoveMonitor } from '@vswork/core/browser/globalPointerMoveMonitor.js';
 import { Color, RGBA } from '@vswork/core/common/color.js';
 import { Emitter, Event } from '@vswork/core/common/event.js';
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 
-import { ColorPickerModel } from '../colorPickerModel.js';
-import { ColorPickerWidgetType } from '../colorPickerParticipantUtils.js';
+import { ColorPickerModel } from '@/vs/editor/contrib/colorPicker/browser/colorPickerModel.js';
+import { ColorPickerWidgetType } from '@/vs/editor/contrib/colorPicker/browser/colorPickerParticipantUtils.js';
 
 const $ = dom.$;
 

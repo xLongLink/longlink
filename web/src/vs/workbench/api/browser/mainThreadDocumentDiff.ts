@@ -7,13 +7,13 @@ import { URI, UriComponents } from '@vswork/core/common/uri.js';
 import { IRange } from '@vswork/editor/common/core/range.js';
 import { IEditorWorkerService } from '@vswork/editor/common/services/editorWorker.js';
 
-import { extHostNamedCustomer, IExtHostContext } from '../../services/extensions/common/extHostCustomers.js';
+import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
 import {
     IDocumentDiffLineChangeDto,
     IDocumentDiffResultDto,
     MainContext,
     MainThreadDocumentDiffShape
-} from '../common/extHost.protocol.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
 
 @extHostNamedCustomer(MainContext.MainThreadDocumentDiff)
 export class MainThreadDocumentDiff implements MainThreadDocumentDiffShape {

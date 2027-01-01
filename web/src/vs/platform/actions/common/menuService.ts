@@ -12,11 +12,11 @@ import { Iterable } from '@vswork/core/common/iterator.js';
 import { Disposable, DisposableStore, IDisposable } from '@vswork/core/common/lifecycle.js';
 import { localize } from '@vswork/core/nls.js';
 
-import { ICommandAction, ILocalizedString } from '../../action/common/action.js';
-import { ICommandService } from '../../commands/common/commands.js';
-import { ContextKeyExpression, IContextKeyService } from '../../contextkey/common/contextkey.js';
-import { IKeybindingService } from '../../keybinding/common/keybinding.js';
-import { IStorageService, StorageScope, StorageTarget } from '../../storage/common/storage.js';
+import { ICommandAction, ILocalizedString } from '@/vs/platform/action/common/action.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { ContextKeyExpression, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
 import {
     IMenu,
     IMenuActionOptions,
@@ -33,7 +33,7 @@ import {
     MenuItemAction,
     MenuRegistry,
     SubmenuItemAction
-} from './actions.js';
+} from '@/vs/platform/actions/common/actions.js';
 
 export class MenuService extends Disposable implements IMenuService {
     declare readonly _serviceBrand: undefined;

@@ -7,9 +7,9 @@
 import { Color } from '@vswork/core/common/color.js';
 import * as nls from '@vswork/core/nls.js';
 
-import { registerColor, transparent } from '../colorUtils.js';
+import { registerColor, transparent } from '@/vs/platform/theme/common/colorUtils.js';
 // Import the colors we need
-import { contrastBorder, focusBorder } from './baseColors.js';
+import { contrastBorder, focusBorder } from '@/vs/platform/theme/common/colors/baseColors.js';
 
 // ----- sash
 

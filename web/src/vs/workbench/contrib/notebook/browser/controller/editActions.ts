@@ -27,15 +27,15 @@ import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindings
 import { INotificationService } from '@vswork/platform/notification/common/notification.js';
 import { IQuickInputService, IQuickPickItem, QuickPickInput } from '@vswork/platform/quickinput/common/quickInput.js';
 
-import { IEditorService } from '../../../../services/editor/common/editorService.js';
-import { ILanguageDetectionService } from '../../../../services/languageDetection/common/languageDetectionWorkerService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { ILanguageDetectionService } from '@/vs/workbench/services/languageDetection/common/languageDetectionWorkerService.js';
 import {
     CellEditType,
     CellKind,
     ICellEditOperation,
     NotebookCellExecutionState,
     NotebookSetting
-} from '../../common/notebookCommon.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
 import {
     NOTEBOOK_CELL_EDITABLE,
     NOTEBOOK_CELL_HAS_OUTPUTS,
@@ -50,20 +50,20 @@ import {
     NOTEBOOK_OUTPUT_FOCUSED,
     NOTEBOOK_OUTPUT_INPUT_FOCUSED,
     NOTEBOOK_USE_CONSOLIDATED_OUTPUT_BUTTON
-} from '../../common/notebookContextKeys.js';
-import { INotebookExecutionStateService } from '../../common/notebookExecutionStateService.js';
-import { INotebookKernelService } from '../../common/notebookKernelService.js';
-import { ICellRange } from '../../common/notebookRange.js';
-import { NotebookInlineVariablesController } from '../contrib/notebookVariables/notebookInlineVariables.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookContextKeys.js';
+import { INotebookExecutionStateService } from '@/vs/workbench/contrib/notebook/common/notebookExecutionStateService.js';
+import { INotebookKernelService } from '@/vs/workbench/contrib/notebook/common/notebookKernelService.js';
+import { ICellRange } from '@/vs/workbench/contrib/notebook/common/notebookRange.js';
+import { NotebookInlineVariablesController } from '@/vs/workbench/contrib/notebook/browser/contrib/notebookVariables/notebookInlineVariables.js';
 import {
     CellEditState,
     CHANGE_CELL_LANGUAGE,
     DETECT_CELL_LANGUAGE,
     getNotebookEditorFromEditorPane,
     QUIT_EDIT_CELL_COMMAND_ID
-} from '../notebookBrowser.js';
-import * as icons from '../notebookIcons.js';
-import { changeCellToKind, runDeleteAction } from './cellOperations.js';
+} from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import * as icons from '@/vs/workbench/contrib/notebook/browser/notebookIcons.js';
+import { changeCellToKind, runDeleteAction } from '@/vs/workbench/contrib/notebook/browser/controller/cellOperations.js';
 import {
     CELL_TITLE_CELL_GROUP_ID,
     CELL_TITLE_OUTPUT_GROUP_ID,
@@ -76,14 +76,14 @@ import {
     NotebookAction,
     NotebookCellAction,
     NotebookMultiCellAction
-} from './coreActions.js';
+} from '@/vs/workbench/contrib/notebook/browser/controller/coreActions.js';
 import {
     NotebookChangeTabDisplaySize,
     NotebookIndentationToSpacesAction,
     NotebookIndentationToTabsAction,
     NotebookIndentUsingSpaces,
     NotebookIndentUsingTabs
-} from './notebookIndentationActions.js';
+} from '@/vs/workbench/contrib/notebook/browser/controller/notebookIndentationActions.js';
 
 const CLEAR_ALL_CELLS_OUTPUTS_COMMAND_ID = 'notebook.clearAllCellsOutputs';
 const EDIT_CELL_COMMAND_ID = 'notebook.cell.edit';

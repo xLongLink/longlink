@@ -10,19 +10,19 @@ import { IStorageService } from '@vswork/platform/storage/common/storage.js';
 import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { BaseBinaryResourceEditor } from '../../../../browser/parts/editor/binaryEditor.js';
-import { isEditorInputWithOptions } from '../../../../common/editor.js';
-import { DiffEditorInput } from '../../../../common/editor/diffEditorInput.js';
-import { EditorInput } from '../../../../common/editor/editorInput.js';
-import { OpenWithEditorPicker } from '../../../../services/editor/browser/openWithEditorPicker.js';
-import { IEditorGroup } from '../../../../services/editor/common/editorGroupsService.js';
+import { BaseBinaryResourceEditor } from '@/vs/workbench/browser/parts/editor/binaryEditor.js';
+import { isEditorInputWithOptions } from '@/vs/workbench/common/editor.js';
+import { DiffEditorInput } from '@/vs/workbench/common/editor/diffEditorInput.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { OpenWithEditorPicker } from '@/vs/workbench/services/editor/browser/openWithEditorPicker.js';
+import { IEditorGroup } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
 import {
     IEditorResolverService,
     ResolvedEditor,
     ResolvedStatus
-} from '../../../../services/editor/common/editorResolverService.js';
-import { BINARY_FILE_EDITOR_ID, BINARY_TEXT_FILE_MODE } from '../../common/files.js';
-import { FileEditorInput } from './fileEditorInput.js';
+} from '@/vs/workbench/services/editor/common/editorResolverService.js';
+import { BINARY_FILE_EDITOR_ID, BINARY_TEXT_FILE_MODE } from '@/vs/workbench/contrib/files/common/files.js';
+import { FileEditorInput } from '@/vs/workbench/contrib/files/browser/editors/fileEditorInput.js';
 
 /**
  * An implementation of editor for binary files that cannot be displayed.

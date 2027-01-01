@@ -7,11 +7,11 @@ import { CancellationToken, CancellationTokenSource } from '@vswork/core/common/
 import { DisposableStore, IDisposable } from '@vswork/core/common/lifecycle.js';
 import * as strings from '@vswork/core/common/strings.js';
 
-import { IActiveCodeEditor, ICodeEditor } from '../../../browser/editorBrowser.js';
-import { Position } from '../../../common/core/position.js';
-import { IRange, Range } from '../../../common/core/range.js';
-import { ITextModel } from '../../../common/model.js';
-import { EditorKeybindingCancellationTokenSource } from './keybindingCancellation.js';
+import { IActiveCodeEditor, ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { IRange, Range } from '@/vs/editor/common/core/range.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { EditorKeybindingCancellationTokenSource } from '@/vs/editor/contrib/editorState/browser/keybindingCancellation.js';
 
 export const enum CodeEditorStateFlag {
     Value = 1,

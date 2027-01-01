@@ -21,19 +21,19 @@ import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIden
 import { IWorkspaceContextService, toWorkspaceFolder } from '@vswork/platform/workspace/common/workspace.js';
 import { toWorkspaceFolders } from '@vswork/platform/workspaces/common/workspaces.js';
 
-import { EditorInput } from '../../../../../../src/vs/workbench/common/editor/editorInput.js';
-import { IEditorGroup, IEditorGroupsService } from '../../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IPathService } from '../../../../../../src/vs/workbench/services/path/common/pathService.js';
-import { ISearchPathsInfo, QueryBuilder } from '../../../../../../src/vs/workbench/services/search/common/queryBuilder.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { IEditorGroup, IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IPathService } from '@/vs/workbench/services/path/common/pathService.js';
+import { ISearchPathsInfo, QueryBuilder } from '@/vs/workbench/services/search/common/queryBuilder.js';
 import {
     IFileQuery,
     IFolderQuery,
     IPatternInfo,
     ITextQuery,
     QueryType
-} from '../../../../../../src/vs/workbench/services/search/common/search.js';
-import { TestEnvironmentService, TestPathService } from '../../../browser/workbenchTestServices.js';
-import { TestContextService } from '../../../common/workbenchTestServices.js';
+} from '@/vs/workbench/services/search/common/search.js';
+import { TestEnvironmentService, TestPathService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
+import { TestContextService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
 
 const DEFAULT_EDITOR_CONFIG = {};
 const DEFAULT_USER_CONFIG = { useIgnoreFiles: true, useGlobalIgnoreFiles: true, useParentIgnoreFiles: true };

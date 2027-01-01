@@ -8,7 +8,7 @@ import { isObject, isString } from '@vswork/core/common/types.js';
 import { localize, localize2 } from '@vswork/core/nls.js';
 import { IQuickInputService, type QuickPickItem } from '@vswork/platform/quickinput/common/quickInput.js';
 
-import { registerTerminalAction } from '../../../terminal/browser/terminalActions.js';
+import { registerTerminalAction } from '@/vs/workbench/contrib/terminal/browser/terminalActions.js';
 
 export const enum TerminalSendSignalCommandId {
     SendSignal = 'workbench.action.terminal.sendSignal'

@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { ITextModel } from '../../model.js';
-import { Position } from '../position.js';
-import { PositionOffsetTransformerBase } from './positionToOffset.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { PositionOffsetTransformerBase } from '@/vs/editor/common/core/text/positionToOffset.js';
 
 export function getPositionOffsetTransformerFromTextModel(textModel: ITextModel): PositionOffsetTransformerBase {
     return new PositionOffsetTransformerWithTextModel(textModel);

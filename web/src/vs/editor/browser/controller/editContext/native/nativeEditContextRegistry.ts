@@ -5,7 +5,7 @@
 
 import { IDisposable } from '@vswork/core/common/lifecycle.js';
 
-import { NativeEditContext } from './nativeEditContext.js';
+import { NativeEditContext } from '@/vs/editor/browser/controller/editContext/native/nativeEditContext.js';
 
 class NativeEditContextRegistryImpl {
     private _nativeEditContextMapping: Map<string, NativeEditContext> = new Map();

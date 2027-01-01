@@ -5,13 +5,13 @@
 
 import { binarySearch, isFalsyOrEmpty } from '@vswork/core/common/arrays.js';
 
-import { ICodeEditor } from '../../../browser/editorBrowser.js';
-import { EditorOption } from '../../../common/config/editorOptions.js';
-import { IPosition } from '../../../common/core/position.js';
-import { Range } from '../../../common/core/range.js';
-import { CompletionItem, CompletionItemKind } from '../../../common/languages.js';
-import { IEditorWorkerService } from '../../../common/services/editorWorker.js';
-import { BracketSelectionRangeProvider } from '../../smartSelect/browser/bracketSelections.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { IPosition } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { CompletionItem, CompletionItemKind } from '@/vs/editor/common/languages.js';
+import { IEditorWorkerService } from '@/vs/editor/common/services/editorWorker.js';
+import { BracketSelectionRangeProvider } from '@/vs/editor/contrib/smartSelect/browser/bracketSelections.js';
 
 export abstract class WordDistance {
     static readonly None = new (class extends WordDistance {

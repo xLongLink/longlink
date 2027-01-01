@@ -9,8 +9,8 @@ import { Disposable, DisposableStore, toDisposable } from '@vswork/core/common/l
 import { clamp } from '@vswork/core/common/numbers.js';
 import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
 
-import { IWorkbenchContribution } from '../../../common/contributions.js';
-import { AccessibilityWorkbenchSettingId, ViewDimUnfocusedOpacityProperties } from './accessibilityConfiguration.js';
+import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
+import { AccessibilityWorkbenchSettingId, ViewDimUnfocusedOpacityProperties } from '@/vs/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
 
 export class UnfocusedViewDimmingContribution extends Disposable implements IWorkbenchContribution {
     static readonly ID = 'workbench.contrib.unfocusedViewDimming';

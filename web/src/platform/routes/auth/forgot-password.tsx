@@ -4,9 +4,8 @@ import { useForm } from 'react-hook-form';
 
 import { api } from '@/lib/api';
 import { useFormSubmit } from '@/lib/hooks/use-submit';
-
-import { AuthLayout, PasswordConfirmation } from './auth-layout';
-import { emailPayloadSchema } from './validation';
+import { AuthLayout, PasswordConfirmation } from '@/platform/routes/auth/auth-layout';
+import { emailPayloadSchema } from '@/platform/routes/auth/validation';
 
 /** Requests a password reset email without disclosing whether an account exists. */
 export default function ForgotPassword() {

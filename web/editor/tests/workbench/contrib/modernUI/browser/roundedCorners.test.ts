@@ -20,10 +20,10 @@ import {
     defaultInputBoxStyles
 } from '@vswork/platform/theme/browser/defaultStyles.js';
 import '@vswork/editor/contrib/suggest/browser/media/suggest.css';
-import '../../../../../../src/vs/workbench/services/suggest/browser/media/suggest.css';
-import '../../../../../../src/vs/workbench/contrib/modernUI/browser/media/roundedCorners.css';
-import '../../../../../../src/vs/workbench/contrib/modernUI/browser/media/frostedGlass.css';
-import '../../../../../../src/vs/workbench/contrib/modernUI/browser/media/suggestWidget.css';
+import '@/vs/workbench/services/suggest/browser/media/suggest.css';
+import '@/vs/workbench/contrib/modernUI/browser/media/roundedCorners.css';
+import '@/vs/workbench/contrib/modernUI/browser/media/frostedGlass.css';
+import '@/vs/workbench/contrib/modernUI/browser/media/suggestWidget.css';
 
 suite('Dialog corners', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

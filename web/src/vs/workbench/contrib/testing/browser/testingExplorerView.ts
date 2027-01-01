@@ -79,38 +79,38 @@ import { ColorScheme } from '@vswork/platform/theme/common/theme.js';
 import { IThemeService, registerThemingParticipant } from '@vswork/platform/theme/common/themeService.js';
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 
-import { registerNavigableContainer } from '../../../browser/actions/widgetNavigationCommands.js';
-import { ViewPane } from '../../../browser/parts/views/viewPane.js';
-import { IViewletViewOptions } from '../../../browser/parts/views/viewsViewlet.js';
-import { DiffEditorInput } from '../../../common/editor/diffEditorInput.js';
-import { IViewDescriptorService } from '../../../common/views.js';
-import { IActivityService, IconBadge, NumberBadge } from '../../../services/activity/common/activity.js';
-import { IEditorGroupsService } from '../../../services/editor/common/editorGroupsService.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { getTestingConfiguration, TestingConfigKeys, TestingCountBadge } from '../common/configuration.js';
+import { registerNavigableContainer } from '@/vs/workbench/browser/actions/widgetNavigationCommands.js';
+import { ViewPane } from '@/vs/workbench/browser/parts/views/viewPane.js';
+import { IViewletViewOptions } from '@/vs/workbench/browser/parts/views/viewsViewlet.js';
+import { DiffEditorInput } from '@/vs/workbench/common/editor/diffEditorInput.js';
+import { IViewDescriptorService } from '@/vs/workbench/common/views.js';
+import { IActivityService, IconBadge, NumberBadge } from '@/vs/workbench/services/activity/common/activity.js';
+import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { getTestingConfiguration, TestingConfigKeys, TestingCountBadge } from '@/vs/workbench/contrib/testing/common/configuration.js';
 import {
     labelForTestInState,
     TestCommandId,
     TestExplorerViewMode,
     TestExplorerViewSorting,
     Testing
-} from '../common/constants.js';
-import { StoredValue } from '../common/storedValue.js';
+} from '@/vs/workbench/contrib/testing/common/constants.js';
+import { StoredValue } from '@/vs/workbench/contrib/testing/common/storedValue.js';
 import {
     ITestExplorerFilterState,
     TestExplorerFilterState,
     TestFilterTerm
-} from '../common/testExplorerFilterState.js';
-import { TestId } from '../common/testId.js';
-import { TestingContextKeys } from '../common/testingContextKeys.js';
-import { ITestingContinuousRunService } from '../common/testingContinuousRunService.js';
-import { ITestingPeekOpener } from '../common/testingPeekOpener.js';
-import { collectTestStateCounts, CountSummary, getTestProgressText } from '../common/testingProgressMessages.js';
-import { cmpPriority, isFailedState, isStateWithResult, statesInOrder } from '../common/testingStates.js';
-import { canUseProfileWithTest, ITestProfileService } from '../common/testProfileService.js';
-import { LiveTestResult, TestResultItemChangeReason } from '../common/testResult.js';
-import { ITestResultService } from '../common/testResultService.js';
-import { IMainThreadTestCollection, ITestService, testCollectionIsEmpty } from '../common/testService.js';
+} from '@/vs/workbench/contrib/testing/common/testExplorerFilterState.js';
+import { TestId } from '@/vs/workbench/contrib/testing/common/testId.js';
+import { TestingContextKeys } from '@/vs/workbench/contrib/testing/common/testingContextKeys.js';
+import { ITestingContinuousRunService } from '@/vs/workbench/contrib/testing/common/testingContinuousRunService.js';
+import { ITestingPeekOpener } from '@/vs/workbench/contrib/testing/common/testingPeekOpener.js';
+import { collectTestStateCounts, CountSummary, getTestProgressText } from '@/vs/workbench/contrib/testing/common/testingProgressMessages.js';
+import { cmpPriority, isFailedState, isStateWithResult, statesInOrder } from '@/vs/workbench/contrib/testing/common/testingStates.js';
+import { canUseProfileWithTest, ITestProfileService } from '@/vs/workbench/contrib/testing/common/testProfileService.js';
+import { LiveTestResult, TestResultItemChangeReason } from '@/vs/workbench/contrib/testing/common/testResult.js';
+import { ITestResultService } from '@/vs/workbench/contrib/testing/common/testResultService.js';
+import { IMainThreadTestCollection, ITestService, testCollectionIsEmpty } from '@/vs/workbench/contrib/testing/common/testService.js';
 import {
     InternalTestItem,
     ITestRunProfile,
@@ -120,22 +120,22 @@ import {
     TestResultState,
     testResultStateToContextValues,
     TestRunProfileBitset
-} from '../common/testTypes.js';
+} from '@/vs/workbench/contrib/testing/common/testTypes.js';
 import {
     ITestTreeProjection,
     TestExplorerTreeElement,
     TestItemTreeElement,
     TestTreeErrorMessage
-} from './explorerProjections/index.js';
-import { ListProjection } from './explorerProjections/listProjection.js';
-import { TestingObjectTree } from './explorerProjections/testingObjectTree.js';
-import { ISerializedTestTreeCollapseState } from './explorerProjections/testingViewState.js';
-import { getTestItemContextOverlay } from './explorerProjections/testItemContextOverlay.js';
-import { TreeProjection } from './explorerProjections/treeProjection.js';
-import * as icons from './icons.js';
-import './media/testing.css';
-import { ReRunLastRun } from './testExplorerActions.js';
-import { TestingExplorerFilter } from './testingExplorerFilter.js';
+} from '@/vs/workbench/contrib/testing/browser/explorerProjections/index.js';
+import { ListProjection } from '@/vs/workbench/contrib/testing/browser/explorerProjections/listProjection.js';
+import { TestingObjectTree } from '@/vs/workbench/contrib/testing/browser/explorerProjections/testingObjectTree.js';
+import { ISerializedTestTreeCollapseState } from '@/vs/workbench/contrib/testing/browser/explorerProjections/testingViewState.js';
+import { getTestItemContextOverlay } from '@/vs/workbench/contrib/testing/browser/explorerProjections/testItemContextOverlay.js';
+import { TreeProjection } from '@/vs/workbench/contrib/testing/browser/explorerProjections/treeProjection.js';
+import * as icons from '@/vs/workbench/contrib/testing/browser/icons.js';
+import '@/vs/workbench/contrib/testing/browser/media/testing.css';
+import { ReRunLastRun } from '@/vs/workbench/contrib/testing/browser/testExplorerActions.js';
+import { TestingExplorerFilter } from '@/vs/workbench/contrib/testing/browser/testingExplorerFilter.js';
 
 const enum LastFocusState {
     Input,

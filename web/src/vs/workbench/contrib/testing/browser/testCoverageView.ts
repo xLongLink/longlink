@@ -43,22 +43,22 @@ import { IQuickInputService, IQuickPickItem, QuickPickInput } from '@vswork/plat
 import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { IResourceLabel, ResourceLabels } from '../../../browser/labels.js';
-import { IViewPaneOptions, ViewAction, ViewPane } from '../../../browser/parts/views/viewPane.js';
-import { IViewDescriptorService } from '../../../common/views.js';
-import { ACTIVE_GROUP, IEditorService, SIDE_GROUP } from '../../../services/editor/common/editorService.js';
-import { TestCommandId, Testing } from '../common/constants.js';
-import { onObservableChange } from '../common/observableUtils.js';
+import { IResourceLabel, ResourceLabels } from '@/vs/workbench/browser/labels.js';
+import { IViewPaneOptions, ViewAction, ViewPane } from '@/vs/workbench/browser/parts/views/viewPane.js';
+import { IViewDescriptorService } from '@/vs/workbench/common/views.js';
+import { ACTIVE_GROUP, IEditorService, SIDE_GROUP } from '@/vs/workbench/services/editor/common/editorService.js';
+import { TestCommandId, Testing } from '@/vs/workbench/contrib/testing/common/constants.js';
+import { onObservableChange } from '@/vs/workbench/contrib/testing/common/observableUtils.js';
 import {
     BypassedFileCoverage,
     ComputedFileCoverage,
     FileCoverage,
     getTotalCoveragePercent,
     TestCoverage
-} from '../common/testCoverage.js';
-import { ITestCoverageService } from '../common/testCoverageService.js';
-import { TestId } from '../common/testId.js';
-import { TestingContextKeys } from '../common/testingContextKeys.js';
+} from '@/vs/workbench/contrib/testing/common/testCoverage.js';
+import { ITestCoverageService } from '@/vs/workbench/contrib/testing/common/testCoverageService.js';
+import { TestId } from '@/vs/workbench/contrib/testing/common/testId.js';
+import { TestingContextKeys } from '@/vs/workbench/contrib/testing/common/testingContextKeys.js';
 import {
     CoverageDetails,
     DetailType,
@@ -66,10 +66,10 @@ import {
     IDeclarationCoverage,
     ITestItem,
     TestResultState
-} from '../common/testTypes.js';
-import * as coverUtils from './codeCoverageDisplayUtils.js';
-import { testingStatesToIcons, testingWasCovered } from './icons.js';
-import { CoverageBarSource, ManagedTestCoverageBars } from './testCoverageBars.js';
+} from '@/vs/workbench/contrib/testing/common/testTypes.js';
+import * as coverUtils from '@/vs/workbench/contrib/testing/browser/codeCoverageDisplayUtils.js';
+import { testingStatesToIcons, testingWasCovered } from '@/vs/workbench/contrib/testing/browser/icons.js';
+import { CoverageBarSource, ManagedTestCoverageBars } from '@/vs/workbench/contrib/testing/browser/testCoverageBars.js';
 
 const enum CoverageSortOrder {
     Coverage,

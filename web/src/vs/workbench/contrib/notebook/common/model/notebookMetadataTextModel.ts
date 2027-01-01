@@ -20,7 +20,7 @@ import {
     NotebookDocumentMetadata,
     NotebookMetadataUri,
     TransientDocumentMetadata
-} from '../notebookCommon.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
 
 export function getFormattedNotebookMetadataJSON(
     transientMetadata: TransientDocumentMetadata | undefined,

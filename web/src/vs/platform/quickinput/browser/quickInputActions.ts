@@ -8,14 +8,14 @@ import { isMacintosh } from '@vswork/core/common/platform.js';
 import { PartialExcept } from '@vswork/core/common/types.js';
 import { localize } from '@vswork/core/nls.js';
 
-import { ICommandHandler } from '../../commands/common/commands.js';
-import { ContextKeyExpr } from '../../contextkey/common/contextkey.js';
-import { InputFocusedContext } from '../../contextkey/common/contextkeys.js';
+import { ICommandHandler } from '@/vs/platform/commands/common/commands.js';
+import { ContextKeyExpr } from '@/vs/platform/contextkey/common/contextkey.js';
+import { InputFocusedContext } from '@/vs/platform/contextkey/common/contextkeys.js';
 import {
     ICommandAndKeybindingRule,
     KeybindingsRegistry,
     KeybindingWeight
-} from '../../keybinding/common/keybindingsRegistry.js';
+} from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
 import {
     IInputBox,
     IQuickInputService,
@@ -25,8 +25,8 @@ import {
     IQuickTreeItem,
     QuickInputType,
     QuickPickFocus
-} from '../common/quickInput.js';
-import { endOfQuickInputBoxContext, inQuickInputContext, quickInputTypeContextKeyValue } from './quickInput.js';
+} from '@/vs/platform/quickinput/common/quickInput.js';
+import { endOfQuickInputBoxContext, inQuickInputContext, quickInputTypeContextKeyValue } from '@/vs/platform/quickinput/browser/quickInput.js';
 
 function registerQuickInputCommandAndKeybindingRule(
     rule: PartialExcept<ICommandAndKeybindingRule, 'id' | 'handler'>,

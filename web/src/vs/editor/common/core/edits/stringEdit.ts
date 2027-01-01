@@ -5,9 +5,9 @@
 
 import { commonPrefixLength, commonSuffixLength } from '@vswork/core/common/strings.js';
 
-import { OffsetRange } from '../ranges/offsetRange.js';
-import { StringText } from '../text/abstractText.js';
-import { BaseEdit, BaseReplacement } from './edit.js';
+import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
+import { StringText } from '@/vs/editor/common/core/text/abstractText.js';
+import { BaseEdit, BaseReplacement } from '@/vs/editor/common/core/edits/edit.js';
 
 type AnyStringReplacement = BaseStringReplacement<AnyStringReplacement>;
 type StringEditOf<T extends BaseStringReplacement<T>> = BaseStringEdit<T, StringEditOf<T>>;

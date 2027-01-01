@@ -19,14 +19,14 @@ import {
     IGitHubCreateGistDto,
     IGitHubGistDto,
     MainThreadGitHubShape
-} from '../../../../../src/vs/workbench/api/common/extHost.protocol.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
 import {
     createInternalGitHubModule,
     ExtHostGitHub,
     GitHubError,
     InternalGitHubModuleFactory
-} from '../../../../../src/vs/workbench/api/common/extHostGitHub.js';
-import { nullExtensionDescription } from '../../../../../src/vs/workbench/services/extensions/common/extensions.js';
+} from '@/vs/workbench/api/common/extHostGitHub.js';
+import { nullExtensionDescription } from '@/vs/workbench/services/extensions/common/extensions.js';
 
 const gistDto: IGitHubGistDto = {
     id: 'gist-id',

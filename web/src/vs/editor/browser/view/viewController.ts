@@ -8,17 +8,17 @@ import { IMouseWheelEvent } from '@vswork/core/browser/mouseEvent.js';
 import * as platform from '@vswork/core/common/platform.js';
 import { containsRTL } from '@vswork/core/common/strings.js';
 
-import { IEditorConfiguration } from '../../common/config/editorConfiguration.js';
-import { EditorOption } from '../../common/config/editorOptions.js';
-import { Position } from '../../common/core/position.js';
-import { Selection } from '../../common/core/selection.js';
-import { StandardTokenType } from '../../common/encodedTokenAttributes.js';
-import { ITextModel } from '../../common/model.js';
-import { IViewModel } from '../../common/viewModel.js';
-import { CoreNavigationCommands, NavigationCommandRevealType } from '../coreCommands.js';
-import type { MoveCommandOptions } from '../coreNavigationCommands.js';
-import { IEditorMouseEvent, IPartialEditorMouseEvent } from '../editorBrowser.js';
-import { ViewUserInputEvents } from './viewUserInputEvents.js';
+import { IEditorConfiguration } from '@/vs/editor/common/config/editorConfiguration.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { StandardTokenType } from '@/vs/editor/common/encodedTokenAttributes.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { IViewModel } from '@/vs/editor/common/viewModel.js';
+import { CoreNavigationCommands, NavigationCommandRevealType } from '@/vs/editor/browser/coreCommands.js';
+import type { MoveCommandOptions } from '@/vs/editor/browser/coreNavigationCommands.js';
+import { IEditorMouseEvent, IPartialEditorMouseEvent } from '@/vs/editor/browser/editorBrowser.js';
+import { ViewUserInputEvents } from '@/vs/editor/browser/view/viewUserInputEvents.js';
 
 export interface IMouseDispatchData {
     position: Position;

@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as nls from '../../nls.js';
-import { IAction } from './actions.js';
-import * as arrays from './arrays.js';
+import * as nls from '@/vs/nls.js';
+import { IAction } from '@/vs/base/common/actions.js';
+import * as arrays from '@/vs/base/common/arrays.js';
 
 function isRecord(value: unknown): value is Record<string, unknown> {
     return typeof value === 'object' && value !== null;

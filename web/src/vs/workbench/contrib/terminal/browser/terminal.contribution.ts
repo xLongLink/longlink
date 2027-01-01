@@ -19,28 +19,28 @@ import { ITerminalLogService } from '@vswork/platform/terminal/common/terminal.j
 import { TerminalLogService } from '@vswork/platform/terminal/common/terminalLogService.js';
 import { registerTerminalPlatformConfiguration } from '@vswork/platform/terminal/common/terminalPlatformConfiguration.js';
 
-import { AppearanceEditor, AppearanceEditorInput } from '../../../browser/appearanceCustomization/appearanceEditor.js';
-import { EditorPaneDescriptor, IEditorPaneRegistry } from '../../../browser/editor.js';
-import { ViewPaneContainer } from '../../../browser/parts/views/viewPaneContainer.js';
-import { registerWorkbenchContribution2, WorkbenchPhase } from '../../../common/contributions.js';
-import { EditorExtensions, IEditorFactoryRegistry } from '../../../common/editor.js';
+import { AppearanceEditor, AppearanceEditorInput } from '@/vs/workbench/browser/appearanceCustomization/appearanceEditor.js';
+import { EditorPaneDescriptor, IEditorPaneRegistry } from '@/vs/workbench/browser/editor.js';
+import { ViewPaneContainer } from '@/vs/workbench/browser/parts/views/viewPaneContainer.js';
+import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
+import { EditorExtensions, IEditorFactoryRegistry } from '@/vs/workbench/common/editor.js';
 import {
     Extensions as ViewContainerExtensions,
     IViewContainersRegistry,
     IViewsRegistry,
     ViewContainerLocation,
     WindowEnablement
-} from '../../../common/views.js';
-import { ITerminalProfileService, TERMINAL_VIEW_ID, TerminalCommandId } from '../common/terminal.js';
-import { registerColors } from '../common/terminalColorRegistry.js';
-import { registerTerminalConfiguration } from '../common/terminalConfiguration.js';
-import { terminalStrings } from '../common/terminalStrings.js';
-import { TerminalEditingService } from './terminalEditingService.js';
-import { parseDroppedStrings } from './terminalUri.js';
-import './media/terminal.css';
-import './media/widgets.css';
-import './media/xterm.css';
-import { RemoteTerminalBackendContribution } from './remoteTerminalBackend.js';
+} from '@/vs/workbench/common/views.js';
+import { ITerminalProfileService, TERMINAL_VIEW_ID, TerminalCommandId } from '@/vs/workbench/contrib/terminal/common/terminal.js';
+import { registerColors } from '@/vs/workbench/contrib/terminal/common/terminalColorRegistry.js';
+import { registerTerminalConfiguration } from '@/vs/workbench/contrib/terminal/common/terminalConfiguration.js';
+import { terminalStrings } from '@/vs/workbench/contrib/terminal/common/terminalStrings.js';
+import { TerminalEditingService } from '@/vs/workbench/contrib/terminal/browser/terminalEditingService.js';
+import { parseDroppedStrings } from '@/vs/workbench/contrib/terminal/browser/terminalUri.js';
+import '@/vs/workbench/contrib/terminal/browser/media/terminal.css';
+import '@/vs/workbench/contrib/terminal/browser/media/widgets.css';
+import '@/vs/workbench/contrib/terminal/browser/media/xterm.css';
+import { RemoteTerminalBackendContribution } from '@/vs/workbench/contrib/terminal/browser/remoteTerminalBackend.js';
 import {
     ITerminalConfigurationService,
     ITerminalEditingService,
@@ -50,27 +50,27 @@ import {
     ITerminalService,
     TerminalDataTransfers,
     terminalEditorId
-} from './terminal.js';
+} from '@/vs/workbench/contrib/terminal/browser/terminal.js';
 import {
     ITerminalAppearanceCustomization,
     registerTerminalActions,
     TerminalAppearanceCustomization,
     TerminalAppearanceMenuModality
-} from './terminalActions.js';
-import { setupTerminalCommands } from './terminalCommands.js';
-import { TerminalConfigurationService } from './terminalConfigurationService.js';
-import { TerminalEditor } from './terminalEditor.js';
-import { TerminalEditorInput } from './terminalEditorInput.js';
-import { TerminalInputSerializer } from './terminalEditorSerializer.js';
-import { TerminalEditorService } from './terminalEditorService.js';
-import { TerminalGroupService } from './terminalGroupService.js';
-import { terminalViewIcon } from './terminalIcons.js';
-import { TerminalInstanceService } from './terminalInstanceService.js';
-import { TerminalMainContribution } from './terminalMainContribution.js';
-import { setupTerminalMenus } from './terminalMenus.js';
-import { TerminalProfileService } from './terminalProfileService.js';
-import { TerminalService } from './terminalService.js';
-import { TerminalViewPane } from './terminalView.js';
+} from '@/vs/workbench/contrib/terminal/browser/terminalActions.js';
+import { setupTerminalCommands } from '@/vs/workbench/contrib/terminal/browser/terminalCommands.js';
+import { TerminalConfigurationService } from '@/vs/workbench/contrib/terminal/browser/terminalConfigurationService.js';
+import { TerminalEditor } from '@/vs/workbench/contrib/terminal/browser/terminalEditor.js';
+import { TerminalEditorInput } from '@/vs/workbench/contrib/terminal/browser/terminalEditorInput.js';
+import { TerminalInputSerializer } from '@/vs/workbench/contrib/terminal/browser/terminalEditorSerializer.js';
+import { TerminalEditorService } from '@/vs/workbench/contrib/terminal/browser/terminalEditorService.js';
+import { TerminalGroupService } from '@/vs/workbench/contrib/terminal/browser/terminalGroupService.js';
+import { terminalViewIcon } from '@/vs/workbench/contrib/terminal/browser/terminalIcons.js';
+import { TerminalInstanceService } from '@/vs/workbench/contrib/terminal/browser/terminalInstanceService.js';
+import { TerminalMainContribution } from '@/vs/workbench/contrib/terminal/browser/terminalMainContribution.js';
+import { setupTerminalMenus } from '@/vs/workbench/contrib/terminal/browser/terminalMenus.js';
+import { TerminalProfileService } from '@/vs/workbench/contrib/terminal/browser/terminalProfileService.js';
+import { TerminalService } from '@/vs/workbench/contrib/terminal/browser/terminalService.js';
+import { TerminalViewPane } from '@/vs/workbench/contrib/terminal/browser/terminalView.js';
 
 // Register services
 registerSingleton(ITerminalLogService, TerminalLogService, InstantiationType.Delayed);

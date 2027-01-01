@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { compareBy, numberComparator, tieBreakComparators } from '../../../../../src/vs/base/common/arrays.js';
-import { Emitter } from '../../../../../src/vs/base/common/event.js';
-import { IDisposable } from '../../../../../src/vs/base/common/lifecycle.js';
-import { Trace } from './trace.js';
+import { compareBy, numberComparator, tieBreakComparators } from '@/vs/base/common/arrays.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { IDisposable } from '@/vs/base/common/lifecycle.js';
+import { Trace } from '@web/editor/tests/core/common/virtualScheduling/trace.js';
 
 export type VirtualTime = number;
 

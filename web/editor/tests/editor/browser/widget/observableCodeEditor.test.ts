@@ -9,12 +9,12 @@ import { DisposableStore } from '@vswork/core/common/lifecycle.js';
 import { derivedHandleChanges, IObservable } from '@vswork/core/common/observable.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { ICodeEditor } from '../../../../../src/vs/editor/browser/editorBrowser.js';
-import { ObservableCodeEditor, observableCodeEditor } from '../../../../../src/vs/editor/browser/observableCodeEditor.js';
-import { Position } from '../../../../../src/vs/editor/common/core/position.js';
-import { Range } from '../../../../../src/vs/editor/common/core/range.js';
-import { ViewModel } from '../../../../../src/vs/editor/common/viewModel/viewModelImpl.js';
-import { withTestCodeEditor } from '../testCodeEditor.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { ObservableCodeEditor, observableCodeEditor } from '@/vs/editor/browser/observableCodeEditor.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { ViewModel } from '@/vs/editor/common/viewModel/viewModelImpl.js';
+import { withTestCodeEditor } from '@web/editor/tests/editor/browser/testCodeEditor.js';
 
 suite('CodeEditorWidget', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

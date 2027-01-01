@@ -12,7 +12,7 @@ import {
     ITerminalQuickFixTerminalCommandAction,
     TerminalQuickFixActionInternal,
     TerminalQuickFixType
-} from './quickFix.js';
+} from '@/vs/workbench/contrib/terminalContrib/quickFix/browser/quickFix.js';
 
 export const GitCommandLineRegex = /git/;
 export const GitFastForwardPullOutputRegex = /and can be fast-forwarded/;

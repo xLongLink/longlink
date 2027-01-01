@@ -13,7 +13,7 @@ import { IHoverService } from '@vswork/platform/hover/browser/hover.js';
 import { TerminalSettingId } from '@vswork/platform/terminal/common/terminal.js';
 import type { IViewportRange } from '@xterm/xterm';
 
-import { ITerminalWidget } from './widgets.js';
+import { ITerminalWidget } from '@/vs/workbench/contrib/terminal/browser/widgets/widgets.js';
 
 const $ = dom.$;
 

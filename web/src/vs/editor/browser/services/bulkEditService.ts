@@ -18,9 +18,9 @@ import {
     WorkspaceEdit,
     WorkspaceEditMetadata,
     WorkspaceFileEditOptions
-} from '../../common/languages.js';
-import { TextModelEditSource } from '../../common/textModelEditSource.js';
-import { ICodeEditor } from '../editorBrowser.js';
+} from '@/vs/editor/common/languages.js';
+import { TextModelEditSource } from '@/vs/editor/common/textModelEditSource.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 
 export const IBulkEditService = createDecorator<IBulkEditService>('IWorkspaceEditService');
 

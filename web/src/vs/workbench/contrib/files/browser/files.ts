@@ -14,12 +14,12 @@ import { createDecorator, ServicesAccessor } from '@vswork/platform/instantiatio
 import { IListService } from '@vswork/platform/list/browser/listService.js';
 import { ProgressLocation } from '@vswork/platform/progress/common/progress.js';
 
-import { EditorResourceAccessor, IEditorIdentifier, SideBySideEditor } from '../../../common/editor.js';
-import { IEditableData } from '../../../common/views.js';
-import { IEditorGroupsService } from '../../../services/editor/common/editorGroupsService.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { ExplorerItem } from '../common/explorerModel.js';
-import { ISortOrderConfiguration, OpenEditor } from '../common/files.js';
+import { EditorResourceAccessor, IEditorIdentifier, SideBySideEditor } from '@/vs/workbench/common/editor.js';
+import { IEditableData } from '@/vs/workbench/common/views.js';
+import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { ExplorerItem } from '@/vs/workbench/contrib/files/common/explorerModel.js';
+import { ISortOrderConfiguration, OpenEditor } from '@/vs/workbench/contrib/files/common/files.js';
 
 export interface IExplorerService {
     readonly _serviceBrand: undefined;

@@ -10,25 +10,25 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/comm
 import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
 import { TestThemeService } from '@vswork/platform/tests/theme/common/testThemeService.js';
 
-import { NavigationCommandRevealType } from '../../../../../src/vs/editor/browser/coreCommands.js';
-import { ViewController } from '../../../../../src/vs/editor/browser/view/viewController.js';
-import { ViewUserInputEvents } from '../../../../../src/vs/editor/browser/view/viewUserInputEvents.js';
-import { Position } from '../../../../../src/vs/editor/common/core/position.js';
-import { MetadataConsts, StandardTokenType } from '../../../../../src/vs/editor/common/encodedTokenAttributes.js';
+import { NavigationCommandRevealType } from '@/vs/editor/browser/coreCommands.js';
+import { ViewController } from '@/vs/editor/browser/view/viewController.js';
+import { ViewUserInputEvents } from '@/vs/editor/browser/view/viewUserInputEvents.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { MetadataConsts, StandardTokenType } from '@/vs/editor/common/encodedTokenAttributes.js';
 import {
     EncodedTokenizationResult,
     ITokenizationSupport,
     TokenizationRegistry
-} from '../../../../../src/vs/editor/common/languages.js';
-import { ILanguageService } from '../../../../../src/vs/editor/common/languages/language.js';
-import { ILanguageConfigurationService } from '../../../../../src/vs/editor/common/languages/languageConfigurationRegistry.js';
-import { NullState } from '../../../../../src/vs/editor/common/languages/nullTokenize.js';
-import { MonospaceLineBreaksComputerFactory } from '../../../../../src/vs/editor/common/viewModel/monospaceLineBreaksComputer.js';
-import { ViewModel } from '../../../../../src/vs/editor/common/viewModel/viewModelImpl.js';
-import { TestLanguageConfigurationService } from '../../common/modes/testLanguageConfigurationService.js';
-import { instantiateTextModel } from '../../common/testTextModel.js';
-import { TestConfiguration } from '../config/testConfiguration.js';
-import { createCodeEditorServices } from '../testCodeEditor.js';
+} from '@/vs/editor/common/languages.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { ILanguageConfigurationService } from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
+import { NullState } from '@/vs/editor/common/languages/nullTokenize.js';
+import { MonospaceLineBreaksComputerFactory } from '@/vs/editor/common/viewModel/monospaceLineBreaksComputer.js';
+import { ViewModel } from '@/vs/editor/common/viewModel/viewModelImpl.js';
+import { TestLanguageConfigurationService } from '@web/editor/tests/editor/common/modes/testLanguageConfigurationService.js';
+import { instantiateTextModel } from '@web/editor/tests/editor/common/testTextModel.js';
+import { TestConfiguration } from '@web/editor/tests/editor/browser/config/testConfiguration.js';
+import { createCodeEditorServices } from '@web/editor/tests/editor/browser/testCodeEditor.js';
 
 suite('ViewController - Bracket content selection', () => {
     let disposables: DisposableStore;

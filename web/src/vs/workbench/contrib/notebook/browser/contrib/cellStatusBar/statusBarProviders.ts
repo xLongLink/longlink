@@ -13,24 +13,24 @@ import { IConfigurationService } from '@vswork/platform/configuration/common/con
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
 
-import { registerWorkbenchContribution2, WorkbenchPhase } from '../../../../../common/contributions.js';
+import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
 import {
     ILanguageDetectionService,
     LanguageDetectionHintConfig
-} from '../../../../../services/languageDetection/common/languageDetectionWorkerService.js';
-import { NotebookCellTextModel } from '../../../common/model/notebookCellTextModel.js';
-import { NotebookTextModel } from '../../../common/model/notebookTextModel.js';
-import { INotebookCellStatusBarService } from '../../../common/notebookCellStatusBarService.js';
+} from '@/vs/workbench/services/languageDetection/common/languageDetectionWorkerService.js';
+import { NotebookCellTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookCellTextModel.js';
+import { NotebookTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
+import { INotebookCellStatusBarService } from '@/vs/workbench/contrib/notebook/common/notebookCellStatusBarService.js';
 import {
     CellKind,
     CellStatusbarAlignment,
     INotebookCellStatusBarItem,
     INotebookCellStatusBarItemList,
     INotebookCellStatusBarItemProvider
-} from '../../../common/notebookCommon.js';
-import { INotebookKernelService } from '../../../common/notebookKernelService.js';
-import { INotebookService } from '../../../common/notebookService.js';
-import { CHANGE_CELL_LANGUAGE, DETECT_CELL_LANGUAGE } from '../../notebookBrowser.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { INotebookKernelService } from '@/vs/workbench/contrib/notebook/common/notebookKernelService.js';
+import { INotebookService } from '@/vs/workbench/contrib/notebook/common/notebookService.js';
+import { CHANGE_CELL_LANGUAGE, DETECT_CELL_LANGUAGE } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
 
 class CellStatusBarLanguagePickerProvider implements INotebookCellStatusBarItemProvider {
     readonly viewType = '*';

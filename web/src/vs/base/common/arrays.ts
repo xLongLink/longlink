@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { findFirstIdxMonotonousOrArrLen } from './arraysFind.js';
-import { CancellationToken } from './cancellation.js';
-import { CancellationError } from './errors.js';
-import { ISplice } from './sequence.js';
+import { findFirstIdxMonotonousOrArrLen } from '@/vs/base/common/arraysFind.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { CancellationError } from '@/vs/base/common/errors.js';
+import { ISplice } from '@/vs/base/common/sequence.js';
 
 /**
  * Returns the last entry and the initial N-1 entries of the array, as a tuple of [rest, last].

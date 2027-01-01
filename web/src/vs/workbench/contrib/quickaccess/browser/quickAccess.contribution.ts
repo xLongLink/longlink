@@ -13,13 +13,13 @@ import { HelpQuickAccessProvider } from '@vswork/platform/quickinput/browser/hel
 import { Extensions, IQuickAccessRegistry } from '@vswork/platform/quickinput/common/quickAccess.js';
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 
-import { getQuickNavigateHandler, inQuickPickContext } from '../../../browser/quickaccess.js';
+import { getQuickNavigateHandler, inQuickPickContext } from '@/vs/workbench/browser/quickaccess.js';
 import {
     ClearCommandHistoryAction,
     CommandsQuickAccessProvider,
     ShowAllCommandsAction
-} from './commandsQuickAccess.js';
-import { OpenViewPickerAction, QuickAccessViewPickerAction, ViewQuickAccessProvider } from './viewQuickAccess.js';
+} from '@/vs/workbench/contrib/quickaccess/browser/commandsQuickAccess.js';
+import { OpenViewPickerAction, QuickAccessViewPickerAction, ViewQuickAccessProvider } from '@/vs/workbench/contrib/quickaccess/browser/viewQuickAccess.js';
 
 //#region Quick Access Proviers
 

@@ -5,8 +5,8 @@
 
 import { registerAction2 } from '@vswork/platform/actions/common/actions.js';
 
-import { registerWorkbenchContribution2, WorkbenchPhase } from '../../../common/contributions.js';
-import { LanguageStatusContribution, ResetAction } from './languageStatus.js';
+import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
+import { LanguageStatusContribution, ResetAction } from '@/vs/workbench/contrib/languageStatus/browser/languageStatus.js';
 
 registerWorkbenchContribution2(LanguageStatusContribution.Id, LanguageStatusContribution, WorkbenchPhase.AfterRestored);
 registerAction2(ResetAction);

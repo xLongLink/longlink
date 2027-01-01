@@ -10,23 +10,23 @@ import { isWeb } from '@vswork/core/common/platform.js';
 import { format2 } from '@vswork/core/common/strings.js';
 import { URI } from '@vswork/core/common/uri.js';
 
-import { IConfigurationService } from '../../configuration/common/configuration.js';
-import { IEnvironmentService } from '../../environment/common/environment.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
 import {
     ExtensionGalleryResourceType,
     getExtensionGalleryManifestResourceUri,
     IExtensionGalleryManifest,
     IExtensionGalleryManifestService
-} from '../../extensionManagement/common/extensionGalleryManifest.js';
-import { TargetPlatform } from '../../extensions/common/extensions.js';
-import { getServiceMachineId } from '../../externalServices/common/serviceMachineId.js';
-import { IFileService } from '../../files/common/files.js';
-import { createDecorator } from '../../instantiation/common/instantiation.js';
-import { ILogService } from '../../log/common/log.js';
-import { IProductService } from '../../product/common/productService.js';
-import { IStorageService } from '../../storage/common/storage.js';
-import { TelemetryLevel } from '../../telemetry/common/telemetry.js';
-import { getTelemetryLevel, supportsTelemetry } from '../../telemetry/common/telemetryUtils.js';
+} from '@/vs/platform/extensionManagement/common/extensionGalleryManifest.js';
+import { TargetPlatform } from '@/vs/platform/extensions/common/extensions.js';
+import { getServiceMachineId } from '@/vs/platform/externalServices/common/serviceMachineId.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { IProductService } from '@/vs/platform/product/common/productService.js';
+import { IStorageService } from '@/vs/platform/storage/common/storage.js';
+import { TelemetryLevel } from '@/vs/platform/telemetry/common/telemetry.js';
+import { getTelemetryLevel, supportsTelemetry } from '@/vs/platform/telemetry/common/telemetryUtils.js';
 
 const WEB_EXTENSION_RESOURCE_END_POINT_SEGMENT = '/web-extension-resource/';
 

@@ -10,20 +10,20 @@ import { URI, UriComponents } from '@vswork/core/common/uri.js';
 import { PLAINTEXT_LANGUAGE_ID } from '@vswork/editor/common/languages/modesRegistry.js';
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { IWorkbenchContribution } from '../../../common/contributions.js';
-import { IEditorSerializer } from '../../../common/editor.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
-import { IWorkbenchEnvironmentService } from '../../environment/common/environmentService.js';
-import { IFilesConfigurationService } from '../../filesConfiguration/common/filesConfigurationService.js';
-import { IPathService } from '../../path/common/pathService.js';
-import { ITextEditorService } from '../../textfile/common/textEditorService.js';
-import { IWorkingCopyIdentifier, NO_TYPE_ID } from '../../workingCopy/common/workingCopy.js';
+import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
+import { IEditorSerializer } from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { IFilesConfigurationService } from '@/vs/workbench/services/filesConfiguration/common/filesConfigurationService.js';
+import { IPathService } from '@/vs/workbench/services/path/common/pathService.js';
+import { ITextEditorService } from '@/vs/workbench/services/textfile/common/textEditorService.js';
+import { IWorkingCopyIdentifier, NO_TYPE_ID } from '@/vs/workbench/services/workingCopy/common/workingCopy.js';
 import {
     IWorkingCopyEditorHandler,
     IWorkingCopyEditorService
-} from '../../workingCopy/common/workingCopyEditorService.js';
-import { UntitledTextEditorInput } from './untitledTextEditorInput.js';
-import { IUntitledTextEditorService } from './untitledTextEditorService.js';
+} from '@/vs/workbench/services/workingCopy/common/workingCopyEditorService.js';
+import { UntitledTextEditorInput } from '@/vs/workbench/services/untitled/common/untitledTextEditorInput.js';
+import { IUntitledTextEditorService } from '@/vs/workbench/services/untitled/common/untitledTextEditorService.js';
 
 interface ISerializedUntitledTextEditorInput {
     readonly resourceJSON: UriComponents;

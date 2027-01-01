@@ -6,21 +6,21 @@
 import * as dom from '@vswork/core/browser/dom.js';
 import { createFastDomNode, FastDomNode } from '@vswork/core/browser/fastDomNode.js';
 
-import { EditorOption } from '../../../common/config/editorOptions.js';
-import { IDimension } from '../../../common/core/2d/dimension.js';
-import { IPosition, Position } from '../../../common/core/position.js';
-import { PositionAffinity } from '../../../common/model.js';
-import * as viewEvents from '../../../common/viewEvents.js';
-import { ViewportData } from '../../../common/viewLayout/viewLinesViewportData.js';
-import { IViewModel } from '../../../common/viewModel.js';
-import { ViewContext } from '../../../common/viewModel/viewContext.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { IDimension } from '@/vs/editor/common/core/2d/dimension.js';
+import { IPosition, Position } from '@/vs/editor/common/core/position.js';
+import { PositionAffinity } from '@/vs/editor/common/model.js';
+import * as viewEvents from '@/vs/editor/common/viewEvents.js';
+import { ViewportData } from '@/vs/editor/common/viewLayout/viewLinesViewportData.js';
+import { IViewModel } from '@/vs/editor/common/viewModel.js';
+import { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
 import {
     ContentWidgetPositionPreference,
     IContentWidget,
     IContentWidgetRenderedCoordinate
-} from '../../editorBrowser.js';
-import { RenderingContext, RestrictedRenderingContext } from '../../view/renderingContext.js';
-import { PartFingerprint, PartFingerprints, ViewPart } from '../../view/viewPart.js';
+} from '@/vs/editor/browser/editorBrowser.js';
+import { RenderingContext, RestrictedRenderingContext } from '@/vs/editor/browser/view/renderingContext.js';
+import { PartFingerprint, PartFingerprints, ViewPart } from '@/vs/editor/browser/view/viewPart.js';
 
 /**
  * Clearance kept between a widget overflowing the editor and the left/right edges of the window.

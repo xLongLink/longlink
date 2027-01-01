@@ -44,39 +44,39 @@ import { IInstantiationService } from '@vswork/platform/instantiation/common/ins
 import { ILogService } from '@vswork/platform/log/common/log.js';
 import { observableConfigValue } from '@vswork/platform/observable/common/platformObservableUtils.js';
 
-import { StringEdit } from '../../../../common/core/edits/stringEdit.js';
-import { Position } from '../../../../common/core/position.js';
-import { Range } from '../../../../common/core/range.js';
+import { StringEdit } from '@/vs/editor/common/core/edits/stringEdit.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
 import {
     Command,
     InlineCompletionEndOfLifeReasonKind,
     InlineCompletionsProvider,
     InlineCompletionTriggerKind
-} from '../../../../common/languages.js';
-import { ILanguageConfigurationService } from '../../../../common/languages/languageConfigurationRegistry.js';
-import { ITextModel } from '../../../../common/model.js';
-import { offsetEditFromContentChanges } from '../../../../common/model/textModelStringEdit.js';
-import { isCompletionsEnabledFromObject } from '../../../../common/services/completionsEnablement.js';
-import { IFeatureDebounceInformation } from '../../../../common/services/languageFeatureDebounce.js';
-import { ITextModelService } from '../../../../common/services/resolverService.js';
-import { IModelContentChangedEvent } from '../../../../common/textModelEvents.js';
+} from '@/vs/editor/common/languages.js';
+import { ILanguageConfigurationService } from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { offsetEditFromContentChanges } from '@/vs/editor/common/model/textModelStringEdit.js';
+import { isCompletionsEnabledFromObject } from '@/vs/editor/common/services/completionsEnablement.js';
+import { IFeatureDebounceInformation } from '@/vs/editor/common/services/languageFeatureDebounce.js';
+import { ITextModelService } from '@/vs/editor/common/services/resolverService.js';
+import { IModelContentChangedEvent } from '@/vs/editor/common/textModelEvents.js';
 import {
     formatRecordableLogEntry,
     IRecordableEditorLogEntry,
     IRecordableLogEntry,
     StructuredLogger
-} from '../structuredLogger.js';
-import { InlineCompletionEndOfLifeEvent, sendInlineCompletionsEndOfLifeTelemetry } from '../telemetry.js';
-import { wait } from '../utils.js';
-import { InlineSuggestionIdentity, InlineSuggestionItem } from './inlineSuggestionItem.js';
+} from '@/vs/editor/contrib/inlineCompletions/browser/structuredLogger.js';
+import { InlineCompletionEndOfLifeEvent, sendInlineCompletionsEndOfLifeTelemetry } from '@/vs/editor/contrib/inlineCompletions/browser/telemetry.js';
+import { wait } from '@/vs/editor/contrib/inlineCompletions/browser/utils.js';
+import { InlineSuggestionIdentity, InlineSuggestionItem } from '@/vs/editor/contrib/inlineCompletions/browser/model/inlineSuggestionItem.js';
 import {
     InlineCompletionContextWithoutUuid,
     InlineSuggestRequestInfo,
     provideInlineCompletions,
     runWhenCancelled
-} from './provideInlineCompletions.js';
-import { RenameSymbolProcessor } from './renameSymbolProcessor.js';
-import { TextModelValueReference } from './textModelValueReference.js';
+} from '@/vs/editor/contrib/inlineCompletions/browser/model/provideInlineCompletions.js';
+import { RenameSymbolProcessor } from '@/vs/editor/contrib/inlineCompletions/browser/model/renameSymbolProcessor.js';
+import { TextModelValueReference } from '@/vs/editor/contrib/inlineCompletions/browser/model/textModelValueReference.js';
 
 export class InlineCompletionsSource extends Disposable {
     private static _requestId = 0;

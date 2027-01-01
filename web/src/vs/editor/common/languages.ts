@@ -19,17 +19,17 @@ import { localize } from '@vswork/core/nls.js';
 import { ExtensionIdentifier } from '@vswork/platform/extensions/common/extensions.js';
 import { IMarkerData } from '@vswork/platform/markers/common/markers.js';
 
-import { EditOperation, ISingleEditOperation } from './core/editOperation.js';
-import { IPosition, Position } from './core/position.js';
-import { IRange, Range } from './core/range.js';
-import { Selection } from './core/selection.js';
-import { LanguageId } from './encodedTokenAttributes.js';
-import { LanguageSelector } from './languageSelector.js';
-import * as model from './model.js';
-import { EditDeltaInfo } from './textModelEditSource.js';
-import { FontTokensUpdate } from './textModelEvents.js';
-import { TokenizationRegistry as TokenizationRegistryImpl } from './tokenizationRegistry.js';
-import { ContiguousMultilineTokens } from './tokens/contiguousMultilineTokens.js';
+import { EditOperation, ISingleEditOperation } from '@/vs/editor/common/core/editOperation.js';
+import { IPosition, Position } from '@/vs/editor/common/core/position.js';
+import { IRange, Range } from '@/vs/editor/common/core/range.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { LanguageId } from '@/vs/editor/common/encodedTokenAttributes.js';
+import { LanguageSelector } from '@/vs/editor/common/languageSelector.js';
+import * as model from '@/vs/editor/common/model.js';
+import { EditDeltaInfo } from '@/vs/editor/common/textModelEditSource.js';
+import { FontTokensUpdate } from '@/vs/editor/common/textModelEvents.js';
+import { TokenizationRegistry as TokenizationRegistryImpl } from '@/vs/editor/common/tokenizationRegistry.js';
+import { ContiguousMultilineTokens } from '@/vs/editor/common/tokens/contiguousMultilineTokens.js';
 
 /**
  * @internal

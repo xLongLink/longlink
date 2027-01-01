@@ -15,8 +15,8 @@ import {
 import { CDPEvent, CDPRequest, CDPResponse } from '@vswork/platform/browserView/common/cdp/types.js';
 import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
 
-import type { PreferredGroup } from '../../../services/editor/common/editorService.js';
-import { BrowserEditorInput, IBrowserEditorInputData } from '../common/browserEditorInput.js';
+import type { PreferredGroup } from '@/vs/workbench/services/editor/common/editorService.js';
+import { BrowserEditorInput, IBrowserEditorInputData } from '@/vs/workbench/contrib/browserView/common/browserEditorInput.js';
 import {
     IBrowserViewCDPService,
     IBrowserViewContextualFilter,
@@ -27,7 +27,7 @@ import {
     IBrowserViewOpenHandler,
     IBrowserViewWorkbenchCreateOptions,
     IBrowserViewWorkbenchService
-} from '../common/browserView.js';
+} from '@/vs/workbench/contrib/browserView/common/browserView.js';
 
 class WebBrowserViewWorkbenchService implements IBrowserViewWorkbenchService {
     declare readonly _serviceBrand: undefined;

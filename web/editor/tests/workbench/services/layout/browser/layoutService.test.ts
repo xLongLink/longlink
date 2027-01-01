@@ -24,8 +24,8 @@ import {
     type PanelAlignment,
     Parts,
     Position
-} from '../../../../../../src/vs/workbench/services/layout/browser/layoutService.js';
-import { TestLayoutService } from '../../../browser/workbenchTestServices.js';
+} from '@/vs/workbench/services/layout/browser/layoutService.js';
+import { TestLayoutService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 
 suite('LayoutService - isFloatingTopEdgeExposed', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

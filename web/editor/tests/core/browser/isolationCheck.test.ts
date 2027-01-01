@@ -5,9 +5,9 @@
 
 import assert from 'assert';
 
-import { mainWindow } from '../../../../src/vs/base/browser/window.js';
-import { onUnexpectedError } from '../../../../src/vs/base/common/errors.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '../common/utils.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 import {
     createAnimationFrameQueueDetector,
     fakeTimersDetector,
@@ -16,7 +16,7 @@ import {
     installIsolationCheck,
     leftoverDomDetector,
     scrollDetector
-} from './isolationCheck.js';
+} from '@web/editor/tests/core/browser/isolationCheck.js';
 
 suite('Isolation check', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

@@ -5,7 +5,7 @@
 
 import { IAction } from '@vswork/core/common/actions.js';
 
-import { EXTENSION_IDENTIFIER_REGEX } from '../../extensionManagement/common/extensionManagement.js';
+import { EXTENSION_IDENTIFIER_REGEX } from '@/vs/platform/extensionManagement/common/extensionManagement.js';
 
 /** Audited, content-independent types. These IDs must not be used for notification deduplication. */
 export enum NotificationTelemetryId {

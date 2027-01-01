@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import './media/singleeditortabscontrol.css';
+import '@/vs/workbench/browser/parts/editor/media/singleeditortabscontrol.css';
 import {
     $,
     addDisposableListener,
@@ -31,14 +31,14 @@ import {
     preventEditorClose,
     SideBySideEditor,
     Verbosity
-} from '../../../common/editor.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
-import { TAB_ACTIVE_FOREGROUND, TAB_UNFOCUSED_ACTIVE_FOREGROUND } from '../../../common/theme.js';
-import { IResourceLabel, ResourceLabel } from '../../labels.js';
-import { BreadcrumbsControlFactory } from './breadcrumbsControl.js';
-import { CLOSE_EDITOR_COMMAND_ID, UNLOCK_GROUP_COMMAND_ID } from './editorCommands.js';
-import { EditorTabsControl } from './editorTabsControl.js';
-import { IEditorTitleControlDimensions } from './editorTitleControl.js';
+} from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { TAB_ACTIVE_FOREGROUND, TAB_UNFOCUSED_ACTIVE_FOREGROUND } from '@/vs/workbench/common/theme.js';
+import { IResourceLabel, ResourceLabel } from '@/vs/workbench/browser/labels.js';
+import { BreadcrumbsControlFactory } from '@/vs/workbench/browser/parts/editor/breadcrumbsControl.js';
+import { CLOSE_EDITOR_COMMAND_ID, UNLOCK_GROUP_COMMAND_ID } from '@/vs/workbench/browser/parts/editor/editorCommands.js';
+import { EditorTabsControl } from '@/vs/workbench/browser/parts/editor/editorTabsControl.js';
+import { IEditorTitleControlDimensions } from '@/vs/workbench/browser/parts/editor/editorTitleControl.js';
 
 interface IRenderedEditorLabel {
     readonly editor?: EditorInput;

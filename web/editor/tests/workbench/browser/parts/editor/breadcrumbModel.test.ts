@@ -17,11 +17,11 @@ import { Workspace } from '@vswork/platform/tests/workspace/common/testWorkspace
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 import { IWorkspaceFoldersChangeEvent, WorkspaceFolder } from '@vswork/platform/workspace/common/workspace.js';
 
-import { BreadcrumbsModel, FileElement } from '../../../../../../src/vs/workbench/browser/parts/editor/breadcrumbsModel.js';
-import { IOutlineService } from '../../../../../../src/vs/workbench/services/outline/browser/outline.js';
-import { IWorkspaceFolderLabelService } from '../../../../../../src/vs/workbench/services/workspaces/common/workspaceFolderLabelService.js';
-import { TestContextService } from '../../../common/workbenchTestServices.js';
-import { MockLabelService } from '../../../services/label/common/mockLabelService.js';
+import { BreadcrumbsModel, FileElement } from '@/vs/workbench/browser/parts/editor/breadcrumbsModel.js';
+import { IOutlineService } from '@/vs/workbench/services/outline/browser/outline.js';
+import { IWorkspaceFolderLabelService } from '@/vs/workbench/services/workspaces/common/workspaceFolderLabelService.js';
+import { TestContextService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
+import { MockLabelService } from '@web/editor/tests/workbench/services/label/common/mockLabelService.js';
 
 suite('Breadcrumb Model', function () {
     let model: BreadcrumbsModel;

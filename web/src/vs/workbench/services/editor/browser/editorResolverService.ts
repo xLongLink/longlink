@@ -51,13 +51,13 @@ import {
     isUntitledResourceEditorInput,
     IUntypedEditorInput,
     SideBySideEditor
-} from '../../../common/editor.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
-import { SideBySideEditorInput } from '../../../common/editor/sideBySideEditorInput.js';
-import { IExtensionService } from '../../extensions/common/extensions.js';
-import { IUntitledTextEditorService } from '../../untitled/common/untitledTextEditorService.js';
-import { findGroup } from '../common/editorGroupFinder.js';
-import { IEditorGroup, IEditorGroupsService } from '../common/editorGroupsService.js';
+} from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { SideBySideEditorInput } from '@/vs/workbench/common/editor/sideBySideEditorInput.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { IUntitledTextEditorService } from '@/vs/workbench/services/untitled/common/untitledTextEditorService.js';
+import { findGroup } from '@/vs/workbench/services/editor/common/editorGroupFinder.js';
+import { IEditorGroup, IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
 import {
     diffEditorsAssociationsSettingId,
     EditorAssociation,
@@ -83,9 +83,9 @@ import {
     ResolvedEditor,
     ResolvedStatus,
     toRegisteredEditorPriorityInfo
-} from '../common/editorResolverService.js';
-import { PreferredGroup } from '../common/editorService.js';
-import { CONFIGURE_DEFAULT_EDITOR_COMMAND_ID } from './openWithEditorPicker.js';
+} from '@/vs/workbench/services/editor/common/editorResolverService.js';
+import { PreferredGroup } from '@/vs/workbench/services/editor/common/editorService.js';
+import { CONFIGURE_DEFAULT_EDITOR_COMMAND_ID } from '@/vs/workbench/services/editor/browser/openWithEditorPicker.js';
 
 const SCHEME_PREFIX_REGEX = /^([a-zA-Z][a-zA-Z0-9+.-]*):/;
 

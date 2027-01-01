@@ -14,9 +14,9 @@ import {
     ITerminalProfileContribution
 } from '@vswork/platform/terminal/common/terminal.js';
 
-import { isProposedApiEnabled } from '../../../services/extensions/common/extensions.js';
-import * as extensionsRegistry from '../../../services/extensions/common/extensionsRegistry.js';
-import { terminalContributionsDescriptor } from './terminal.js';
+import { isProposedApiEnabled } from '@/vs/workbench/services/extensions/common/extensions.js';
+import * as extensionsRegistry from '@/vs/workbench/services/extensions/common/extensionsRegistry.js';
+import { terminalContributionsDescriptor } from '@/vs/workbench/contrib/terminal/common/terminal.js';
 
 // terminal extension point
 const terminalsExtPoint = extensionsRegistry.ExtensionsRegistry.registerExtensionPoint<ITerminalContributions>(

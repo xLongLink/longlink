@@ -23,7 +23,7 @@ import { TestXtermLogger } from '@vswork/platform/tests/terminal/common/terminal
 import type { Terminal } from '@xterm/xterm';
 import * as sinon from 'sinon';
 
-import { writeP } from '../../../../../../../src/vs/workbench/contrib/terminal/browser/terminalTestHelpers.js';
+import { writeP } from '@/vs/workbench/contrib/terminal/browser/terminalTestHelpers.js';
 
 class TestShellIntegrationAddon extends ShellIntegrationAddon {
     getCommandDetectionMock(terminal: Terminal): sinon.SinonMock {

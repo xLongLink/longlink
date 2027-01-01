@@ -5,6 +5,6 @@
 
 import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
 
-import { IWebviewViewService, WebviewViewService } from './webviewViewService.js';
+import { IWebviewViewService, WebviewViewService } from '@/vs/workbench/contrib/webviewView/browser/webviewViewService.js';
 
 registerSingleton(IWebviewViewService, WebviewViewService, InstantiationType.Delayed);

@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { handleAsync, onUnexpectedError } from '@vswork/core/common/errors.js';
-import './media/editorstatus.css';
+import '@/vs/workbench/browser/parts/editor/media/editorstatus.css';
 import { getWindowById, runAtThisOrScheduleAtNextAnimationFrame } from '@vswork/core/browser/dom.js';
 import { Promises, timeout } from '@vswork/core/common/async.js';
 import { Emitter, Event } from '@vswork/core/common/event.js';
@@ -51,35 +51,35 @@ import { IMarker, IMarkerData, IMarkerService, MarkerSeverity } from '@vswork/pl
 import { IQuickInputService, IQuickPickItem, QuickPickInput } from '@vswork/platform/quickinput/common/quickInput.js';
 import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
 
-import { IWorkbenchContribution } from '../../../common/contributions.js';
-import { EditorResourceAccessor, IEditorPane, IFileEditorInput, SideBySideEditor } from '../../../common/editor.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
-import { SideBySideEditorInput } from '../../../common/editor/sideBySideEditorInput.js';
-import { IEditorGroupsService, IEditorPart } from '../../../services/editor/common/editorGroupsService.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
+import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
+import { EditorResourceAccessor, IEditorPane, IFileEditorInput, SideBySideEditor } from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { SideBySideEditorInput } from '@/vs/workbench/common/editor/sideBySideEditorInput.js';
+import { IEditorGroupsService, IEditorPart } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import {
     AutomaticLanguageDetectionLikelyWrongClassification,
     AutomaticLanguageDetectionLikelyWrongId,
     IAutomaticLanguageDetectionLikelyWrongData,
     ILanguageDetectionService
-} from '../../../services/languageDetection/common/languageDetectionWorkerService.js';
-import { IPreferencesService } from '../../../services/preferences/common/preferences.js';
+} from '@/vs/workbench/services/languageDetection/common/languageDetectionWorkerService.js';
+import { IPreferencesService } from '@/vs/workbench/services/preferences/common/preferences.js';
 import {
     IStatusbarEntry,
     IStatusbarEntryAccessor,
     IStatusbarService,
     StatusbarAlignment
-} from '../../../services/statusbar/browser/statusbar.js';
-import { SUPPORTED_ENCODINGS } from '../../../services/textfile/common/encoding.js';
+} from '@/vs/workbench/services/statusbar/browser/statusbar.js';
+import { SUPPORTED_ENCODINGS } from '@/vs/workbench/services/textfile/common/encoding.js';
 import {
     EncodingMode,
     IEncodingSupport,
     ILanguageSupport,
     ITextFileService
-} from '../../../services/textfile/common/textfiles.js';
-import { UntitledTextEditorInput } from '../../../services/untitled/common/untitledTextEditorInput.js';
-import { BinaryResourceDiffEditor } from './binaryDiffEditor.js';
-import { BaseBinaryResourceEditor } from './binaryEditor.js';
+} from '@/vs/workbench/services/textfile/common/textfiles.js';
+import { UntitledTextEditorInput } from '@/vs/workbench/services/untitled/common/untitledTextEditorInput.js';
+import { BinaryResourceDiffEditor } from '@/vs/workbench/browser/parts/editor/binaryDiffEditor.js';
+import { BaseBinaryResourceEditor } from '@/vs/workbench/browser/parts/editor/binaryEditor.js';
 
 class SideBySideEditorEncodingSupport implements IEncodingSupport {
     constructor(

@@ -41,8 +41,8 @@ import {
     IWorkbenchContribution,
     registerWorkbenchContribution2,
     WorkbenchPhase
-} from '../../../common/contributions.js';
-import { IWorkbenchGitHubService } from '../../../services/github/common/githubService.js';
+} from '@/vs/workbench/common/contributions.js';
+import { IWorkbenchGitHubService } from '@/vs/workbench/services/github/common/githubService.js';
 
 const githubRepositoryProviderId = 'workbench.github.repositoryLinkPresentation';
 const githubIssueProviderId = 'workbench.github.issueLinkPresentation';

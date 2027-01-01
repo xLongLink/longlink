@@ -1,15 +1,14 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
 import { useQueryClient } from '@tanstack/react-query';
+import { post } from '@web/tests/components/api-request';
+import { mountRoot, waitForRender } from '@web/tests/render';
 import { act } from 'react';
 import { toast, Toaster } from 'sonner';
 import { expect, it, vi } from 'vitest';
 
 import { ApiProvider } from '@/components/api';
 import { useApiError } from '@/lib/errors';
-
-import { mountRoot, waitForRender } from '../render';
-import { post } from './api-request';
 
 /** Exercises the reporter used by imperative API workflows. */
 function ChangeOrder() {

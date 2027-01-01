@@ -7,11 +7,11 @@ import { createFastDomNode, FastDomNode } from '@vswork/core/browser/fastDomNode
 import { createTrustedTypesPolicy } from '@vswork/core/browser/trustedTypes.js';
 import { BugIndicatingError } from '@vswork/core/common/errors.js';
 
-import { EditorOption } from '../../common/config/editorOptions.js';
-import { StringBuilder } from '../../common/core/stringBuilder.js';
-import * as viewEvents from '../../common/viewEvents.js';
-import { ViewportData } from '../../common/viewLayout/viewLinesViewportData.js';
-import { ViewContext } from '../../common/viewModel/viewContext.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { StringBuilder } from '@/vs/editor/common/core/stringBuilder.js';
+import * as viewEvents from '@/vs/editor/common/viewEvents.js';
+import { ViewportData } from '@/vs/editor/common/viewLayout/viewLinesViewportData.js';
+import { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
 
 /**
  * Represents a visible line

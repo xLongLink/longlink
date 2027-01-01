@@ -11,8 +11,8 @@ import { AnchorPosition } from '@vswork/core/common/layout.js';
 import { Disposable, toDisposable } from '@vswork/core/common/lifecycle.js';
 import { localize } from '@vswork/core/nls.js';
 
-import { ActionListItemKind, IActionListItem } from './actionList.js';
-import { IActionWidgetService } from './actionWidget.js';
+import { ActionListItemKind, IActionListItem } from '@/vs/platform/actionWidget/browser/actionList.js';
+import { IActionWidgetService } from '@/vs/platform/actionWidget/browser/actionWidget.js';
 
 export interface IMultiSelectDropdownItem {
     /** Unique across all sections. */

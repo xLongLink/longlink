@@ -31,14 +31,14 @@ import { createDecorator, IInstantiationService } from '@vswork/platform/instant
 import { IProgressService, ProgressLocation } from '@vswork/platform/progress/common/progress.js';
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 
-import { IWorkbenchEnvironmentService } from '../../../services/environment/common/environmentService.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
 import {
     EncodingMode,
     IResolvedTextFileEditorModel,
     isTextFileEditorModel,
     ITextFileEditorModel,
     ITextFileService
-} from '../../../services/textfile/common/textfiles.js';
+} from '@/vs/workbench/services/textfile/common/textfiles.js';
 import {
     compareChanges,
     getModifiedEndLineNumber,
@@ -46,8 +46,8 @@ import {
     QuickDiff,
     QuickDiffChange,
     QuickDiffResult
-} from '../common/quickDiff.js';
-import { ISCMRepository, ISCMService } from '../common/scm.js';
+} from '@/vs/workbench/contrib/scm/common/quickDiff.js';
+import { ISCMRepository, ISCMService } from '@/vs/workbench/contrib/scm/common/scm.js';
 
 export const IQuickDiffModelService = createDecorator<IQuickDiffModelService>('IQuickDiffModelService');
 

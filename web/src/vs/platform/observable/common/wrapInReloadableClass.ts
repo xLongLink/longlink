@@ -5,8 +5,8 @@
 import { readHotReloadableExport } from '@vswork/core/common/hotReloadHelpers.js';
 import { IDisposable } from '@vswork/core/common/lifecycle.js';
 
-import { BrandedService } from '../../instantiation/common/instantiation.js';
-import { wrapInHotClass0, wrapInHotClass1 } from './wrapInHotClass.js';
+import { BrandedService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { wrapInHotClass0, wrapInHotClass1 } from '@/vs/platform/observable/common/wrapInHotClass.js';
 
 type Contribution<Args extends unknown[]> = new (...args: Args) => IDisposable;
 

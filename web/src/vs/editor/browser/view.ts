@@ -18,26 +18,26 @@ import { IInstantiationService } from '@vswork/platform/instantiation/common/ins
 import { getThemeTypeSelector, IColorTheme } from '@vswork/platform/theme/common/themeService.js';
 import { IUserInteractionService } from '@vswork/platform/userInteraction/browser/userInteractionService.js';
 
-import { IEditorConfiguration } from '../common/config/editorConfiguration.js';
-import { EditorOption } from '../common/config/editorOptions.js';
-import { Position } from '../common/core/position.js';
-import { Range } from '../common/core/range.js';
-import { Selection } from '../common/core/selection.js';
-import { CursorChangeReason } from '../common/cursorEvents.js';
-import { ScrollType } from '../common/editorCommon.js';
-import { GlyphMarginLane, IGlyphMarginLanesModel } from '../common/model.js';
-import { ViewEventHandler } from '../common/viewEventHandler.js';
-import * as viewEvents from '../common/viewEvents.js';
-import { ViewportData } from '../common/viewLayout/viewLinesViewportData.js';
-import { IViewModel } from '../common/viewModel.js';
-import { ViewContext } from '../common/viewModel/viewContext.js';
-import { IClipboardCopyEvent, IClipboardPasteEvent } from './controller/editContext/clipboardUtils.js';
-import { AbstractEditContext } from './controller/editContext/editContext.js';
-import { NativeEditContext } from './controller/editContext/native/nativeEditContext.js';
-import { IVisibleRangeProvider, TextAreaEditContext } from './controller/editContext/textArea/textAreaEditContext.js';
-import { IPointerHandlerHelper } from './controller/mouseHandler.js';
-import { PointerHandlerLastRenderData } from './controller/mouseTarget.js';
-import { PointerHandler } from './controller/pointerHandler.js';
+import { IEditorConfiguration } from '@/vs/editor/common/config/editorConfiguration.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { CursorChangeReason } from '@/vs/editor/common/cursorEvents.js';
+import { ScrollType } from '@/vs/editor/common/editorCommon.js';
+import { GlyphMarginLane, IGlyphMarginLanesModel } from '@/vs/editor/common/model.js';
+import { ViewEventHandler } from '@/vs/editor/common/viewEventHandler.js';
+import * as viewEvents from '@/vs/editor/common/viewEvents.js';
+import { ViewportData } from '@/vs/editor/common/viewLayout/viewLinesViewportData.js';
+import { IViewModel } from '@/vs/editor/common/viewModel.js';
+import { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
+import { IClipboardCopyEvent, IClipboardPasteEvent } from '@/vs/editor/browser/controller/editContext/clipboardUtils.js';
+import { AbstractEditContext } from '@/vs/editor/browser/controller/editContext/editContext.js';
+import { NativeEditContext } from '@/vs/editor/browser/controller/editContext/native/nativeEditContext.js';
+import { IVisibleRangeProvider, TextAreaEditContext } from '@/vs/editor/browser/controller/editContext/textArea/textAreaEditContext.js';
+import { IPointerHandlerHelper } from '@/vs/editor/browser/controller/mouseHandler.js';
+import { PointerHandlerLastRenderData } from '@/vs/editor/browser/controller/mouseTarget.js';
+import { PointerHandler } from '@/vs/editor/browser/controller/pointerHandler.js';
 import {
     IContentWidget,
     IContentWidgetPosition,
@@ -48,48 +48,48 @@ import {
     IOverlayWidget,
     IOverlayWidgetPosition,
     IViewZoneChangeAccessor
-} from './editorBrowser.js';
-import { ViewGpuContext } from './gpu/viewGpuContext.js';
-import { DynamicViewOverlay } from './view/dynamicViewOverlay.js';
-import { LineVisibleRanges, RenderingContext, RestrictedRenderingContext } from './view/renderingContext.js';
-import { ICommandDelegate, ViewController } from './view/viewController.js';
-import { ContentViewOverlays, MarginViewOverlays } from './view/viewOverlays.js';
-import { PartFingerprint, PartFingerprints, ViewPart } from './view/viewPart.js';
-import { ViewUserInputEvents } from './view/viewUserInputEvents.js';
-import { BlockDecorations } from './viewParts/blockDecorations/blockDecorations.js';
-import { ViewContentWidgets } from './viewParts/contentWidgets/contentWidgets.js';
+} from '@/vs/editor/browser/editorBrowser.js';
+import { ViewGpuContext } from '@/vs/editor/browser/gpu/viewGpuContext.js';
+import { DynamicViewOverlay } from '@/vs/editor/browser/view/dynamicViewOverlay.js';
+import { LineVisibleRanges, RenderingContext, RestrictedRenderingContext } from '@/vs/editor/browser/view/renderingContext.js';
+import { ICommandDelegate, ViewController } from '@/vs/editor/browser/view/viewController.js';
+import { ContentViewOverlays, MarginViewOverlays } from '@/vs/editor/browser/view/viewOverlays.js';
+import { PartFingerprint, PartFingerprints, ViewPart } from '@/vs/editor/browser/view/viewPart.js';
+import { ViewUserInputEvents } from '@/vs/editor/browser/view/viewUserInputEvents.js';
+import { BlockDecorations } from '@/vs/editor/browser/viewParts/blockDecorations/blockDecorations.js';
+import { ViewContentWidgets } from '@/vs/editor/browser/viewParts/contentWidgets/contentWidgets.js';
 import {
     CurrentLineHighlightOverlay,
     CurrentLineMarginHighlightOverlay
-} from './viewParts/currentLineHighlight/currentLineHighlight.js';
-import { DecorationsOverlay } from './viewParts/decorations/decorations.js';
-import { EditorScrollbar } from './viewParts/editorScrollbar/editorScrollbar.js';
+} from '@/vs/editor/browser/viewParts/currentLineHighlight/currentLineHighlight.js';
+import { DecorationsOverlay } from '@/vs/editor/browser/viewParts/decorations/decorations.js';
+import { EditorScrollbar } from '@/vs/editor/browser/viewParts/editorScrollbar/editorScrollbar.js';
 import {
     EDITOR_VIEW_GPU_CAPABILITIES,
     EditorViewGpu,
     type EditorViewGpuCapabilities
-} from './viewParts/editorViewGpu/editorViewGpu.js';
-import { GlyphMarginWidgets } from './viewParts/glyphMargin/glyphMargin.js';
-import { GpuMarkOverlay } from './viewParts/gpuMark/gpuMark.js';
-import { IndentGuidesOverlay } from './viewParts/indentGuides/indentGuides.js';
-import { LineNumbersOverlay } from './viewParts/lineNumbers/lineNumbers.js';
-import { LinesDecorationsOverlay } from './viewParts/linesDecorations/linesDecorations.js';
-import { Margin } from './viewParts/margin/margin.js';
-import { MarginViewLineDecorationsOverlay } from './viewParts/marginDecorations/marginDecorations.js';
-import { Minimap } from './viewParts/minimap/minimap.js';
-import { ViewOverlayWidgets } from './viewParts/overlayWidgets/overlayWidgets.js';
-import { DecorationsOverviewRuler } from './viewParts/overviewRuler/decorationsOverviewRuler.js';
-import { OverviewRuler } from './viewParts/overviewRuler/overviewRuler.js';
-import { Rulers } from './viewParts/rulers/rulers.js';
-import { RulersGpu } from './viewParts/rulersGpu/rulersGpu.js';
-import { ScrollDecorationViewPart } from './viewParts/scrollDecoration/scrollDecoration.js';
-import { SelectionsOverlay } from './viewParts/selections/selections.js';
-import { ViewCursors } from './viewParts/viewCursors/viewCursors.js';
-import { ViewLines } from './viewParts/viewLines/viewLines.js';
-import { ViewLinesGpu } from './viewParts/viewLinesGpu/viewLinesGpu.js';
-import { ViewZones } from './viewParts/viewZones/viewZones.js';
-import { WhitespaceOverlay } from './viewParts/whitespace/whitespace.js';
-import { WordWrapIndicatorOverlay } from './viewParts/wordWrapIndicator/wordWrapIndicator.js';
+} from '@/vs/editor/browser/viewParts/editorViewGpu/editorViewGpu.js';
+import { GlyphMarginWidgets } from '@/vs/editor/browser/viewParts/glyphMargin/glyphMargin.js';
+import { GpuMarkOverlay } from '@/vs/editor/browser/viewParts/gpuMark/gpuMark.js';
+import { IndentGuidesOverlay } from '@/vs/editor/browser/viewParts/indentGuides/indentGuides.js';
+import { LineNumbersOverlay } from '@/vs/editor/browser/viewParts/lineNumbers/lineNumbers.js';
+import { LinesDecorationsOverlay } from '@/vs/editor/browser/viewParts/linesDecorations/linesDecorations.js';
+import { Margin } from '@/vs/editor/browser/viewParts/margin/margin.js';
+import { MarginViewLineDecorationsOverlay } from '@/vs/editor/browser/viewParts/marginDecorations/marginDecorations.js';
+import { Minimap } from '@/vs/editor/browser/viewParts/minimap/minimap.js';
+import { ViewOverlayWidgets } from '@/vs/editor/browser/viewParts/overlayWidgets/overlayWidgets.js';
+import { DecorationsOverviewRuler } from '@/vs/editor/browser/viewParts/overviewRuler/decorationsOverviewRuler.js';
+import { OverviewRuler } from '@/vs/editor/browser/viewParts/overviewRuler/overviewRuler.js';
+import { Rulers } from '@/vs/editor/browser/viewParts/rulers/rulers.js';
+import { RulersGpu } from '@/vs/editor/browser/viewParts/rulersGpu/rulersGpu.js';
+import { ScrollDecorationViewPart } from '@/vs/editor/browser/viewParts/scrollDecoration/scrollDecoration.js';
+import { SelectionsOverlay } from '@/vs/editor/browser/viewParts/selections/selections.js';
+import { ViewCursors } from '@/vs/editor/browser/viewParts/viewCursors/viewCursors.js';
+import { ViewLines } from '@/vs/editor/browser/viewParts/viewLines/viewLines.js';
+import { ViewLinesGpu } from '@/vs/editor/browser/viewParts/viewLinesGpu/viewLinesGpu.js';
+import { ViewZones } from '@/vs/editor/browser/viewParts/viewZones/viewZones.js';
+import { WhitespaceOverlay } from '@/vs/editor/browser/viewParts/whitespace/whitespace.js';
+import { WordWrapIndicatorOverlay } from '@/vs/editor/browser/viewParts/wordWrapIndicator/wordWrapIndicator.js';
 
 export interface IContentWidgetData {
     widget: IContentWidget;

@@ -7,7 +7,7 @@ import { Color } from '@vswork/core/common/color.js';
 import * as editorColorRegistry from '@vswork/editor/common/core/editorColorRegistry.js';
 import * as colorRegistry from '@vswork/platform/theme/common/colorRegistry.js';
 
-import { IColorMap, ITextMateThemingRule } from './workbenchThemeService.js';
+import { IColorMap, ITextMateThemingRule } from '@/vs/workbench/services/themes/common/workbenchThemeService.js';
 
 const settingToColorIdMapping: { [settingId: string]: string[] } = {};
 function addSettingMapping(settingId: string, colorId: string) {

@@ -27,10 +27,10 @@ import {
 } from '@vswork/platform/quickinput/browser/pickerQuickAccess.js';
 import { IKeyMods, IQuickPickItemWithResource } from '@vswork/platform/quickinput/common/quickInput.js';
 
-import { IWorkbenchEditorConfiguration } from '../../../common/editor.js';
-import { IEditorGroupsService } from '../../../services/editor/common/editorGroupsService.js';
-import { ACTIVE_GROUP, IEditorService, SIDE_GROUP } from '../../../services/editor/common/editorService.js';
-import { getWorkspaceSymbols, IWorkspaceSymbol, IWorkspaceSymbolProvider } from '../common/search.js';
+import { IWorkbenchEditorConfiguration } from '@/vs/workbench/common/editor.js';
+import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { ACTIVE_GROUP, IEditorService, SIDE_GROUP } from '@/vs/workbench/services/editor/common/editorService.js';
+import { getWorkspaceSymbols, IWorkspaceSymbol, IWorkspaceSymbolProvider } from '@/vs/workbench/contrib/search/common/search.js';
 
 export interface ISymbolQuickPickItem extends IPickerQuickAccessItem, IQuickPickItemWithResource {
     score?: number;

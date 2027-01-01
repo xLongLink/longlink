@@ -12,8 +12,8 @@ import { IInstantiationService } from '@vswork/platform/instantiation/common/ins
 import { ILogService } from '@vswork/platform/log/common/log.js';
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 
-import { IEditorResolverService } from '../../../../services/editor/common/editorResolverService.js';
-import { QueryBuilder } from '../../../../services/search/common/queryBuilder.js';
+import { IEditorResolverService } from '@/vs/workbench/services/editor/common/editorResolverService.js';
+import { QueryBuilder } from '@/vs/workbench/services/search/common/queryBuilder.js';
 import {
     createQueryResourceFilter,
     DEFAULT_MAX_SEARCH_RESULTS,
@@ -24,19 +24,19 @@ import {
     ISearchService,
     ITextQuery,
     QueryType
-} from '../../../../services/search/common/search.js';
-import { NotebookEditorWidget } from '../../../notebook/browser/notebookEditorWidget.js';
-import { INotebookEditorService } from '../../../notebook/browser/services/notebookEditorService.js';
-import { INotebookService } from '../../../notebook/common/notebookService.js';
-import { INotebookSearchService } from '../../common/notebookSearch.js';
-import { NotebookPriorityInfo } from '../../common/search.js';
-import { INotebookFileMatchNoModel } from '../../common/searchNotebookHelpers.js';
+} from '@/vs/workbench/services/search/common/search.js';
+import { NotebookEditorWidget } from '@/vs/workbench/contrib/notebook/browser/notebookEditorWidget.js';
+import { INotebookEditorService } from '@/vs/workbench/contrib/notebook/browser/services/notebookEditorService.js';
+import { INotebookService } from '@/vs/workbench/contrib/notebook/common/notebookService.js';
+import { INotebookSearchService } from '@/vs/workbench/contrib/search/common/notebookSearch.js';
+import { NotebookPriorityInfo } from '@/vs/workbench/contrib/search/common/search.js';
+import { INotebookFileMatchNoModel } from '@/vs/workbench/contrib/search/common/searchNotebookHelpers.js';
 import {
     contentMatchesToTextSearchMatches,
     INotebookCellMatchWithModel,
     INotebookFileMatchWithModel,
     webviewMatchesToTextSearchMatches
-} from './searchNotebookHelpers.js';
+} from '@/vs/workbench/contrib/search/browser/notebookSearch/searchNotebookHelpers.js';
 
 interface IOpenNotebookSearchResults {
     results: ResourceMap<INotebookFileMatchWithModel | null>;

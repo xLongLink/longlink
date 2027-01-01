@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import './media/auxiliaryBarPart.css';
+import '@/vs/workbench/browser/parts/auxiliarybar/media/auxiliaryBarPart.css';
 import { ActionsOrientation, IActionViewItem } from '@vswork/ui/base/actionbar/actionbar.js';
 import { HoverPosition } from '@vswork/ui/base/hover/hoverWidget.js';
 import { LayoutPriority } from '@vswork/ui/base/splitview/splitview.js';
@@ -28,7 +28,7 @@ import { IStorageService } from '@vswork/platform/storage/common/storage.js';
 import { contrastBorder } from '@vswork/platform/theme/common/colorRegistry.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { ActiveAuxiliaryContext, AuxiliaryBarFocusContext } from '../../../common/contextkeys.js';
+import { ActiveAuxiliaryContext, AuxiliaryBarFocusContext } from '@/vs/workbench/common/contextkeys.js';
 import {
     ACTIVITY_BAR_BADGE_BACKGROUND,
     ACTIVITY_BAR_BADGE_FOREGROUND,
@@ -44,22 +44,22 @@ import {
     SIDE_BAR_BORDER,
     SIDE_BAR_FOREGROUND,
     SIDE_BAR_TITLE_BORDER
-} from '../../../common/theme.js';
-import { IViewDescriptorService, ViewContainerLocation } from '../../../common/views.js';
-import { IExtensionService } from '../../../services/extensions/common/extensions.js';
+} from '@/vs/workbench/common/theme.js';
+import { IViewDescriptorService, ViewContainerLocation } from '@/vs/workbench/common/views.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
 import {
     ActivityBarPosition,
     IWorkbenchLayoutService,
     LayoutSettings,
     Parts,
     Position
-} from '../../../services/layout/browser/layoutService.js';
-import { ToggleSidebarPositionAction } from '../../actions/layoutActions.js';
-import { Extensions } from '../../panecomposite.js';
-import { IPaneCompositeBarOptions } from '../paneCompositeBar.js';
-import { AbstractPaneCompositePart, CompositeBarPosition } from '../paneCompositePart.js';
-import { VisibleViewContainersTracker } from '../visibleViewContainersTracker.js';
-import { ToggleAuxiliaryBarAction } from './auxiliaryBarActions.js';
+} from '@/vs/workbench/services/layout/browser/layoutService.js';
+import { ToggleSidebarPositionAction } from '@/vs/workbench/browser/actions/layoutActions.js';
+import { Extensions } from '@/vs/workbench/browser/panecomposite.js';
+import { IPaneCompositeBarOptions } from '@/vs/workbench/browser/parts/paneCompositeBar.js';
+import { AbstractPaneCompositePart, CompositeBarPosition } from '@/vs/workbench/browser/parts/paneCompositePart.js';
+import { VisibleViewContainersTracker } from '@/vs/workbench/browser/parts/visibleViewContainersTracker.js';
+import { ToggleAuxiliaryBarAction } from '@/vs/workbench/browser/parts/auxiliarybar/auxiliaryBarActions.js';
 
 /**
  * A title action view item that knows the width it needs because it does not shrink, such as a split button with a label.

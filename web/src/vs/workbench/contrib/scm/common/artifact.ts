@@ -8,7 +8,7 @@ import { ThemeIcon } from '@vswork/core/common/themables.js';
 import { URI } from '@vswork/core/common/uri.js';
 import { Command } from '@vswork/editor/common/languages.js';
 
-import { ISCMRepository } from './scm.js';
+import { ISCMRepository } from '@/vs/workbench/contrib/scm/common/scm.js';
 
 export interface ISCMArtifactProvider {
     readonly onDidChangeArtifacts: Event<string[]>;

@@ -10,11 +10,11 @@ import { IConfigurationService } from '@vswork/platform/configuration/common/con
 import { observableConfigValue } from '@vswork/platform/observable/common/platformObservableUtils.js';
 import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
 
-import { IWorkbenchContribution } from '../../../common/contributions.js';
-import { IEditorGroupsService, IEditorWorkingSet } from '../../../services/editor/common/editorGroupsService.js';
-import { IWorkbenchLayoutService, Parts } from '../../../services/layout/browser/layoutService.js';
-import { ISCMRepository, ISCMService } from '../common/scm.js';
-import { getProviderKey } from './util.js';
+import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
+import { IEditorGroupsService, IEditorWorkingSet } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IWorkbenchLayoutService, Parts } from '@/vs/workbench/services/layout/browser/layoutService.js';
+import { ISCMRepository, ISCMService } from '@/vs/workbench/contrib/scm/common/scm.js';
+import { getProviderKey } from '@/vs/workbench/contrib/scm/browser/util.js';
 
 type ISCMSerializedWorkingSet = {
     readonly providerKey: string;

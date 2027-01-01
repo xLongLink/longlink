@@ -13,7 +13,7 @@ import { FuzzyScore } from '@vswork/core/common/filters.js';
 import { DisposableStore } from '@vswork/core/common/lifecycle.js';
 import { Mutable } from '@vswork/core/common/types.js';
 import { URI } from '@vswork/core/common/uri.js';
-import './bulkEdit.css';
+import '@/vs/workbench/contrib/bulkEdit/browser/preview/bulkEdit.css';
 import { localize } from '@vswork/core/nls.js';
 import { ResourceEdit } from '@vswork/editor/browser/services/bulkEditService.js';
 import { IRange } from '@vswork/editor/common/core/range.js';
@@ -34,18 +34,18 @@ import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/s
 import { defaultButtonStyles } from '@vswork/platform/theme/browser/defaultStyles.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { ResourceLabels } from '../../../../browser/labels.js';
-import { ViewPane } from '../../../../browser/parts/views/viewPane.js';
-import { IViewletViewOptions } from '../../../../browser/parts/views/viewsViewlet.js';
-import { IMultiDiffEditorResource, IResourceDiffEditorInput } from '../../../../common/editor.js';
-import { IViewDescriptorService } from '../../../../common/views.js';
-import { ACTIVE_GROUP, IEditorService, SIDE_GROUP } from '../../../../services/editor/common/editorService.js';
+import { ResourceLabels } from '@/vs/workbench/browser/labels.js';
+import { ViewPane } from '@/vs/workbench/browser/parts/views/viewPane.js';
+import { IViewletViewOptions } from '@/vs/workbench/browser/parts/views/viewsViewlet.js';
+import { IMultiDiffEditorResource, IResourceDiffEditorInput } from '@/vs/workbench/common/editor.js';
+import { IViewDescriptorService } from '@/vs/workbench/common/views.js';
+import { ACTIVE_GROUP, IEditorService, SIDE_GROUP } from '@/vs/workbench/services/editor/common/editorService.js';
 import {
     BulkEditPreviewProvider,
     BulkFileOperation,
     BulkFileOperations,
     BulkFileOperationType
-} from './bulkEditPreview.js';
+} from '@/vs/workbench/contrib/bulkEdit/browser/preview/bulkEditPreview.js';
 import {
     BulkEditAccessibilityProvider,
     BulkEditDataSource,
@@ -61,7 +61,7 @@ import {
     FileElementRenderer,
     TextEditElement,
     TextEditElementRenderer
-} from './bulkEditTree.js';
+} from '@/vs/workbench/contrib/bulkEdit/browser/preview/bulkEditTree.js';
 
 const enum State {
     Data = 'data',

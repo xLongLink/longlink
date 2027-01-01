@@ -19,8 +19,8 @@ import { MarkerService } from '@vswork/platform/markers/common/markerService.js'
 import {
     ProblemCollectorEventKind,
     WatchingProblemCollector
-} from '../../../../../../src/vs/workbench/contrib/tasks/common/problemCollectors.js';
-import { ApplyToKind, FileLocationKind, ProblemMatcher } from '../../../../../../src/vs/workbench/contrib/tasks/common/problemMatcher.js';
+} from '@/vs/workbench/contrib/tasks/common/problemCollectors.js';
+import { ApplyToKind, FileLocationKind, ProblemMatcher } from '@/vs/workbench/contrib/tasks/common/problemMatcher.js';
 
 class CountingRegExp extends RegExp {
     count = 0;

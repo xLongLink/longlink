@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@vswork/ui/base/codicons/codiconStyles.js'; // The codicon symbol styles are defined here and must be loaded
-import '../../../contrib/symbolIcons/browser/symbolIcons.js'; // The codicon symbol colors are defined here and must be loaded to get colors
+import '@/vs/editor/contrib/symbolIcons/browser/symbolIcons.js'; // The codicon symbol colors are defined here and must be loaded to get colors
 import { Event } from '@vswork/core/common/event.js';
 import { KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
 import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
@@ -13,13 +13,13 @@ import { Extensions, IQuickAccessRegistry } from '@vswork/platform/quickinput/co
 import { IQuickInputService, ItemActivation } from '@vswork/platform/quickinput/common/quickInput.js';
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 
-import { EditorAction, registerEditorAction } from '../../../browser/editorExtensions.js';
-import { ICodeEditorService } from '../../../browser/services/codeEditorService.js';
-import { EditorContextKeys } from '../../../common/editorContextKeys.js';
-import { ILanguageFeaturesService } from '../../../common/services/languageFeatures.js';
-import { QuickOutlineNLS } from '../../../common/standaloneStrings.js';
-import { IOutlineModelService } from '../../../contrib/documentSymbols/browser/outlineModel.js';
-import { AbstractGotoSymbolQuickAccessProvider } from '../../../contrib/quickAccess/browser/gotoSymbolQuickAccess.js';
+import { EditorAction, registerEditorAction } from '@/vs/editor/browser/editorExtensions.js';
+import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
+import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+import { QuickOutlineNLS } from '@/vs/editor/common/standaloneStrings.js';
+import { IOutlineModelService } from '@/vs/editor/contrib/documentSymbols/browser/outlineModel.js';
+import { AbstractGotoSymbolQuickAccessProvider } from '@/vs/editor/contrib/quickAccess/browser/gotoSymbolQuickAccess.js';
 
 export class StandaloneGotoSymbolQuickAccessProvider extends AbstractGotoSymbolQuickAccessProvider {
     protected readonly onDidActiveTextEditorControlChange = Event.None;

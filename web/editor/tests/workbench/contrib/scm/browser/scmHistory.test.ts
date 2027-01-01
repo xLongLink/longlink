@@ -14,12 +14,12 @@ import {
     historyItemRefColor,
     historyItemRemoteRefColor,
     toISCMHistoryItemViewModelArray
-} from '../../../../../../src/vs/workbench/contrib/scm/browser/scmHistory.js';
+} from '@/vs/workbench/contrib/scm/browser/scmHistory.js';
 import {
     ISCMHistoryItem,
     ISCMHistoryItemRef,
     SCMIncomingHistoryItemId
-} from '../../../../../../src/vs/workbench/contrib/scm/common/history.js';
+} from '@/vs/workbench/contrib/scm/common/history.js';
 
 function toSCMHistoryItem(id: string, parentIds: string[], references?: ISCMHistoryItemRef[]): ISCMHistoryItem {
     return { id, parentIds, subject: '', message: '', references } satisfies ISCMHistoryItem;

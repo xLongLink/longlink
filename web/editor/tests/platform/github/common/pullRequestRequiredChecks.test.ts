@@ -7,14 +7,14 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { PullRequestCheck, PullRequestChecks } from '../../../../../src/vs/platform/github/common/githubPullRequestService.js';
+import { PullRequestCheck, PullRequestChecks } from '@/vs/platform/github/common/githubPullRequestService.js';
 import {
     annotateRequiredCheckDependencies,
     classifyRequiredPullRequestChecks,
     getRequiredPullRequestChecksStatus,
     getUnfinishedRequiredPullRequestCheckNames,
     parseWorkflowJobs
-} from '../../../../../src/vs/platform/github/common/pullRequestRequiredChecks.js';
+} from '@/vs/platform/github/common/pullRequestRequiredChecks.js';
 
 /**
  * A workflow whose `PR Gate` aggregates the jobs it needs, as microsoft/vscode's does. YAML must be indented with spaces.

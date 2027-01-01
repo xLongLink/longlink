@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IDisposable } from '../../../../../src/vs/base/common/lifecycle.js';
-import { realTimeApi, TimeApi } from './timeApi.js';
-import { ROOT_TRACE, TraceContext } from './trace.js';
-import { VirtualClock } from './virtualClock.js';
+import { IDisposable } from '@/vs/base/common/lifecycle.js';
+import { realTimeApi, TimeApi } from '@web/editor/tests/core/common/virtualScheduling/timeApi.js';
+import { ROOT_TRACE, TraceContext } from '@web/editor/tests/core/common/virtualScheduling/trace.js';
+import { VirtualClock } from '@web/editor/tests/core/common/virtualScheduling/virtualClock.js';
 
 // V8 default `Error.stackTraceLimit` of 10 swallows everything past the
 // first async boundary in the stacks we capture for trace diagnostics.
@@ -212,4 +212,4 @@ export function createVirtualTimeApi(clock: VirtualClock, options?: CreateVirtua
 }
 
 // Re-exported for convenience: many tests want to install both at once.
-export { pushGlobalTimeApi } from './globalTimeApi.js';
+export { pushGlobalTimeApi } from '@web/editor/tests/core/common/virtualScheduling/globalTimeApi.js';

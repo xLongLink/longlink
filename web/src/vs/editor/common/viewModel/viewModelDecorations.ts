@@ -5,18 +5,18 @@
 
 import { IDisposable } from '@vswork/core/common/lifecycle.js';
 
-import { IEditorConfiguration } from '../config/editorConfiguration.js';
-import { filterFontDecorations, filterValidationDecorations } from '../config/editorOptions.js';
-import { ICoordinatesConverter } from '../coordinatesConverter.js';
-import { Range } from '../core/range.js';
-import { IModelDecoration, ITextModel } from '../model.js';
+import { IEditorConfiguration } from '@/vs/editor/common/config/editorConfiguration.js';
+import { filterFontDecorations, filterValidationDecorations } from '@/vs/editor/common/config/editorOptions.js';
+import { ICoordinatesConverter } from '@/vs/editor/common/coordinatesConverter.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { IModelDecoration, ITextModel } from '@/vs/editor/common/model.js';
 import {
     IInlineModelDecorationsComputerContext,
     InlineModelDecorationsComputer,
     IViewDecorationsCollection
-} from './inlineDecorations.js';
-import { ViewModelDecoration } from './viewModelDecoration.js';
-import { IViewModelLines } from './viewModelLines.js';
+} from '@/vs/editor/common/viewModel/inlineDecorations.js';
+import { ViewModelDecoration } from '@/vs/editor/common/viewModel/viewModelDecoration.js';
+import { IViewModelLines } from '@/vs/editor/common/viewModel/viewModelLines.js';
 
 export class ViewModelDecorations implements IDisposable {
     private readonly editorId: number;

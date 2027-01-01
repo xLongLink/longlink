@@ -7,10 +7,10 @@ import { fail, strictEqual } from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { ConsoleLogger, ILogService } from '../../../../../src/vs/platform/log/common/log.js';
-import { LogService } from '../../../../../src/vs/platform/log/common/logService.js';
-import { RequestStore } from '../../../../../src/vs/platform/terminal/common/requestStore.js';
-import { TestInstantiationService } from '../../instantiation/common/instantiationServiceMock.js';
+import { ConsoleLogger, ILogService } from '@/vs/platform/log/common/log.js';
+import { LogService } from '@/vs/platform/log/common/logService.js';
+import { RequestStore } from '@/vs/platform/terminal/common/requestStore.js';
+import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
 
 suite('RequestStore', () => {
     let instantiationService: TestInstantiationService;

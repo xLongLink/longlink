@@ -22,8 +22,8 @@ import {
     RemoteAuthorityResolverErrorCode,
     RemoteConnectionType,
     WebSocketRemoteConnection
-} from '../common/remoteAuthorityResolver.js';
-import { ISocketFactory } from '../common/remoteSocketFactoryService.js';
+} from '@/vs/platform/remote/common/remoteAuthorityResolver.js';
+import { ISocketFactory } from '@/vs/platform/remote/common/remoteSocketFactoryService.js';
 
 export interface IWebSocketFactory {
     create(url: string, debugLabel: string): IWebSocket;

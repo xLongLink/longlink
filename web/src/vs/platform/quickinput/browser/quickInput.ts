@@ -23,14 +23,14 @@ import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
 import { isIOS } from '@vswork/core/common/platform.js';
 import Severity from '@vswork/core/common/severity.js';
 import { ThemeIcon } from '@vswork/core/common/themables.js';
-import './media/quickInput.css';
+import '@/vs/platform/quickinput/browser/media/quickInput.css';
 import type { IHoverOptions } from '@vswork/ui/base/hover/hover.js';
 import { observableValue } from '@vswork/core/common/observable.js';
 import { localize } from '@vswork/core/nls.js';
 
-import { IConfigurationService } from '../../configuration/common/configuration.js';
-import { ContextKeyExpr, RawContextKey } from '../../contextkey/common/contextkey.js';
-import { IHoverService, WorkbenchHoverDelegate } from '../../hover/browser/hover.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { ContextKeyExpr, RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IHoverService, WorkbenchHoverDelegate } from '@/vs/platform/hover/browser/hover.js';
 import {
     IInputBox,
     IKeyMods,
@@ -52,15 +52,15 @@ import {
     QuickInputHideReason,
     QuickInputType,
     QuickPickFocus
-} from '../common/quickInput.js';
-import { QuickInputBox } from './quickInputBox.js';
-import { QuickInputList } from './quickInputList.js';
+} from '@/vs/platform/quickinput/common/quickInput.js';
+import { QuickInputBox } from '@/vs/platform/quickinput/browser/quickInputBox.js';
+import { QuickInputList } from '@/vs/platform/quickinput/browser/quickInputList.js';
 import {
     quickInputButtonsToActionArrays,
     quickInputButtonToAction,
     renderQuickInputDescription
-} from './quickInputUtils.js';
-import { QuickInputTreeController } from './tree/quickInputTreeController.js';
+} from '@/vs/platform/quickinput/browser/quickInputUtils.js';
+import { QuickInputTreeController } from '@/vs/platform/quickinput/browser/tree/quickInputTreeController.js';
 
 export const inQuickInputContextKeyValue = 'inQuickInput';
 export const InQuickInputContextKey = new RawContextKey<boolean>(

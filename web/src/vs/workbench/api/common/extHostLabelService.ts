@@ -11,7 +11,7 @@ import {
     IMainContext,
     MainContext,
     MainThreadLabelServiceShape
-} from './extHost.protocol.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
 
 export class ExtHostLabelService implements ExtHostLabelServiceShape {
     private readonly _proxy: MainThreadLabelServiceShape;

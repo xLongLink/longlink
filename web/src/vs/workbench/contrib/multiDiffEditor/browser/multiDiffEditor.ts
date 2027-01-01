@@ -38,13 +38,13 @@ import { IStorageService } from '@vswork/platform/storage/common/storage.js';
 import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { ResourceLabel } from '../../../browser/labels.js';
-import { AbstractEditorWithViewState } from '../../../browser/parts/editor/editorWithViewState.js';
-import { ICompositeControl } from '../../../common/composite.js';
-import { IEditorOpenContext } from '../../../common/editor.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
-import { IEditorGroup, IEditorGroupsService } from '../../../services/editor/common/editorGroupsService.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
+import { ResourceLabel } from '@/vs/workbench/browser/labels.js';
+import { AbstractEditorWithViewState } from '@/vs/workbench/browser/parts/editor/editorWithViewState.js';
+import { ICompositeControl } from '@/vs/workbench/common/composite.js';
+import { IEditorOpenContext } from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { IEditorGroup, IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import {
     bindMultiDiffEditorFileListContextKeys,
     MULTI_DIFF_EDITOR_ID,
@@ -56,10 +56,10 @@ import {
     observableWorkbenchMultiDiffEditorVariant,
     sortMultiDiffEditorFileListItems,
     toggleMultiDiffEditorFileList
-} from '../common/multiDiffEditor.js';
-import { IDocumentDiffItemWithMultiDiffEditorItem, MultiDiffEditorInput } from './multiDiffEditorInput.js';
-import { MultiDiffEditorWithFileListWidget } from './multiDiffEditorWithFileListWidget.js';
-import { MultiDiffEditorItem } from './multiDiffSourceResolverService.js';
+} from '@/vs/workbench/contrib/multiDiffEditor/common/multiDiffEditor.js';
+import { IDocumentDiffItemWithMultiDiffEditorItem, MultiDiffEditorInput } from '@/vs/workbench/contrib/multiDiffEditor/browser/multiDiffEditorInput.js';
+import { MultiDiffEditorWithFileListWidget } from '@/vs/workbench/contrib/multiDiffEditor/browser/multiDiffEditorWithFileListWidget.js';
+import { MultiDiffEditorItem } from '@/vs/workbench/contrib/multiDiffEditor/browser/multiDiffSourceResolverService.js';
 
 type ResourceOrder = (resources: readonly MultiDiffEditorItem[]) => readonly MultiDiffEditorItem[];
 

@@ -31,10 +31,10 @@ import {
     IConfigurationInitData,
     MainContext,
     MainThreadConfigurationShape
-} from './extHost.protocol.js';
-import { IExtHostRpcService } from './extHostRpcService.js';
-import { ConfigurationTarget as ExtHostConfigurationTarget } from './extHostTypes.js';
-import { ExtHostWorkspace, IExtHostWorkspace } from './extHostWorkspace.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
+import { IExtHostRpcService } from '@/vs/workbench/api/common/extHostRpcService.js';
+import { ConfigurationTarget as ExtHostConfigurationTarget } from '@/vs/workbench/api/common/extHostTypes.js';
+import { ExtHostWorkspace, IExtHostWorkspace } from '@/vs/workbench/api/common/extHostWorkspace.js';
 
 function lookUp(tree: unknown, key: string) {
     if (key) {

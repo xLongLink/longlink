@@ -28,9 +28,9 @@ import type {
     EditorInputWithOptions,
     IResourceDiffEditorInput,
     IResourceMergeEditorInput
-} from '../../../../common/editor.js';
-import { Memento } from '../../../../common/memento.js';
-import type { IEditorGroup } from '../../../../services/editor/common/editorGroupsService.js';
+} from '@/vs/workbench/common/editor.js';
+import { Memento } from '@/vs/workbench/common/memento.js';
+import type { IEditorGroup } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
 import {
     DiffEditorInputFactoryFunction,
     EditorInputFactoryFunction,
@@ -41,17 +41,17 @@ import {
     RegisteredEditorPriority,
     RegisteredEditorRegistrationInfo,
     UntitledEditorInputFactoryFunction
-} from '../../../../services/editor/common/editorResolverService.js';
-import { IExtensionService, isProposedApiEnabled } from '../../../../services/extensions/common/extensions.js';
-import { IExtensionPointUser } from '../../../../services/extensions/common/extensionsRegistry.js';
+} from '@/vs/workbench/services/editor/common/editorResolverService.js';
+import { IExtensionService, isProposedApiEnabled } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { IExtensionPointUser } from '@/vs/workbench/services/extensions/common/extensionsRegistry.js';
 import {
     INotebookDocument,
     INotebookDocumentService
-} from '../../../../services/notebook/common/notebookDocumentService.js';
-import { SnapshotContext } from '../../../../services/workingCopy/common/fileWorkingCopy.js';
-import { MergeEditorInput } from '../../../mergeEditor/browser/mergeEditorInput.js';
-import { NotebookCellTextModel } from '../../common/model/notebookCellTextModel.js';
-import { NotebookTextModel } from '../../common/model/notebookTextModel.js';
+} from '@/vs/workbench/services/notebook/common/notebookDocumentService.js';
+import { SnapshotContext } from '@/vs/workbench/services/workingCopy/common/fileWorkingCopy.js';
+import { MergeEditorInput } from '@/vs/workbench/contrib/mergeEditor/browser/mergeEditorInput.js';
+import { NotebookCellTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookCellTextModel.js';
+import { NotebookTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
 import {
     ACCESSIBLE_NOTEBOOK_DISPLAY_ORDER,
     CellUri,
@@ -72,22 +72,22 @@ import {
     BUILTIN_OUTPUT_RENDERER,
     RENDERER_EQUIVALENT_EXTENSIONS,
     RENDERER_NOT_AVAILABLE
-} from '../../common/notebookCommon.js';
-import { NotebookDiffEditorInput } from '../../common/notebookDiffEditorInput.js';
-import { NotebookEditorInput } from '../../common/notebookEditorInput.js';
-import { INotebookEditorModelResolverService } from '../../common/notebookEditorModelResolverService.js';
-import { NotebookOutputRendererInfo, NotebookStaticPreloadInfo } from '../../common/notebookOutputRenderer.js';
-import { NotebookEditorDescriptor, NotebookProviderInfo } from '../../common/notebookProvider.js';
-import { ICellRange } from '../../common/notebookRange.js';
-import { INotebookSerializer, INotebookService, SimpleNotebookProviderInfo } from '../../common/notebookService.js';
-import { NotebookMultiDiffEditorInput } from '../diff/notebookMultiDiffEditorInput.js';
-import { INotebookEditorOptions } from '../notebookBrowser.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { NotebookDiffEditorInput } from '@/vs/workbench/contrib/notebook/common/notebookDiffEditorInput.js';
+import { NotebookEditorInput } from '@/vs/workbench/contrib/notebook/common/notebookEditorInput.js';
+import { INotebookEditorModelResolverService } from '@/vs/workbench/contrib/notebook/common/notebookEditorModelResolverService.js';
+import { NotebookOutputRendererInfo, NotebookStaticPreloadInfo } from '@/vs/workbench/contrib/notebook/common/notebookOutputRenderer.js';
+import { NotebookEditorDescriptor, NotebookProviderInfo } from '@/vs/workbench/contrib/notebook/common/notebookProvider.js';
+import { ICellRange } from '@/vs/workbench/contrib/notebook/common/notebookRange.js';
+import { INotebookSerializer, INotebookService, SimpleNotebookProviderInfo } from '@/vs/workbench/contrib/notebook/common/notebookService.js';
+import { NotebookMultiDiffEditorInput } from '@/vs/workbench/contrib/notebook/browser/diff/notebookMultiDiffEditorInput.js';
+import { INotebookEditorOptions } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
 import {
     INotebookEditorContribution,
     notebookPreloadExtensionPoint,
     notebookRendererExtensionPoint,
     notebooksExtensionPoint
-} from '../notebookExtensionPoint.js';
+} from '@/vs/workbench/contrib/notebook/browser/notebookExtensionPoint.js';
 
 interface NotebookProviderInfoStoreMemento {
     editors: NotebookProviderInfo[];

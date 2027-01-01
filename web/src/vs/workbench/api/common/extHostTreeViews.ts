@@ -29,18 +29,18 @@ import {
     TreeCommand,
     TreeViewItemHandleArg,
     TreeViewPaneHandleArg
-} from '../../common/views.js';
-import { checkProposedApiEnabled } from '../../services/extensions/common/extensions.js';
+} from '@/vs/workbench/common/views.js';
+import { checkProposedApiEnabled } from '@/vs/workbench/services/extensions/common/extensions.js';
 import {
     CheckboxUpdate,
     DataTransferDTO,
     ExtHostTreeViewsShape,
     MainThreadTreeViewsShape,
     TreeChildrenGroupDto
-} from './extHost.protocol.js';
-import { CommandsConverter, ExtHostCommands } from './extHostCommands.js';
-import { DataTransfer, MarkdownString, ViewBadge } from './extHostTypeConverters.js';
-import * as extHostTypes from './extHostTypes.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
+import { CommandsConverter, ExtHostCommands } from '@/vs/workbench/api/common/extHostCommands.js';
+import { DataTransfer, MarkdownString, ViewBadge } from '@/vs/workbench/api/common/extHostTypeConverters.js';
+import * as extHostTypes from '@/vs/workbench/api/common/extHostTypes.js';
 
 type TreeItemHandle = string;
 

@@ -23,9 +23,9 @@ import { IOpener, IOpenerService } from '@vswork/platform/opener/common/opener.j
 import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
 import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
 
-import { REVEAL_IN_EXPLORER_COMMAND_ID } from '../../../../../../src/vs/workbench/contrib/files/browser/fileConstants.js';
-import { WorkbenchOpenerContribution } from '../../../../../../src/vs/workbench/contrib/opener/browser/opener.contribution.js';
-import { IWorkbenchEnvironmentService } from '../../../../../../src/vs/workbench/services/environment/common/environmentService.js';
+import { REVEAL_IN_EXPLORER_COMMAND_ID } from '@/vs/workbench/contrib/files/browser/fileConstants.js';
+import { WorkbenchOpenerContribution } from '@/vs/workbench/contrib/opener/browser/opener.contribution.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
 
 suite('WorkbenchOpenerContribution', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

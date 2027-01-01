@@ -21,47 +21,47 @@ import {
 } from '@vswork/core/common/observable.js';
 import * as strings from '@vswork/core/common/strings.js';
 
-import { applyFontInfo } from '../../../../../browser/config/domFontInfo.js';
+import { applyFontInfo } from '@/vs/editor/browser/config/domFontInfo.js';
 import {
     ContentWidgetPositionPreference,
     ICodeEditor,
     IContentWidgetPosition,
     IViewZoneChangeAccessor,
     MouseTargetType
-} from '../../../../../browser/editorBrowser.js';
-import { observableCodeEditor } from '../../../../../browser/observableCodeEditor.js';
+} from '@/vs/editor/browser/editorBrowser.js';
+import { observableCodeEditor } from '@/vs/editor/browser/observableCodeEditor.js';
 import {
     EditorFontLigatures,
     EditorOption,
     IComputedEditorOptions
-} from '../../../../../common/config/editorOptions.js';
-import { StringEdit, StringReplacement } from '../../../../../common/core/edits/stringEdit.js';
-import { Position } from '../../../../../common/core/position.js';
-import { Range } from '../../../../../common/core/range.js';
-import { ColumnRange } from '../../../../../common/core/ranges/columnRange.js';
-import { RangeSingleLine } from '../../../../../common/core/ranges/rangeSingleLine.js';
-import { StringBuilder } from '../../../../../common/core/stringBuilder.js';
-import { IconPath, InlineCompletionWarning } from '../../../../../common/languages.js';
-import { ILanguageService } from '../../../../../common/languages/language.js';
+} from '@/vs/editor/common/config/editorOptions.js';
+import { StringEdit, StringReplacement } from '@/vs/editor/common/core/edits/stringEdit.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { ColumnRange } from '@/vs/editor/common/core/ranges/columnRange.js';
+import { RangeSingleLine } from '@/vs/editor/common/core/ranges/rangeSingleLine.js';
+import { StringBuilder } from '@/vs/editor/common/core/stringBuilder.js';
+import { IconPath, InlineCompletionWarning } from '@/vs/editor/common/languages.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
 import {
     IModelDeltaDecoration,
     InjectedTextCursorStops,
     ITextModel,
     PositionAffinity
-} from '../../../../../common/model.js';
-import { LineTokens } from '../../../../../common/tokens/lineTokens.js';
-import { LineDecoration } from '../../../../../common/viewLayout/lineDecorations.js';
-import { RenderLineInput, renderViewLine } from '../../../../../common/viewLayout/viewLineRenderer.js';
-import { GhostText, GhostTextReplacement, IGhostTextLine } from '../../model/ghostText.js';
-import './ghostTextView.css';
+} from '@/vs/editor/common/model.js';
+import { LineTokens } from '@/vs/editor/common/tokens/lineTokens.js';
+import { LineDecoration } from '@/vs/editor/common/viewLayout/lineDecorations.js';
+import { RenderLineInput, renderViewLine } from '@/vs/editor/common/viewLayout/viewLineRenderer.js';
+import { GhostText, GhostTextReplacement, IGhostTextLine } from '@/vs/editor/contrib/inlineCompletions/browser/model/ghostText.js';
+import '@/vs/editor/contrib/inlineCompletions/browser/view/ghostText/ghostTextView.css';
 import { IMouseEvent, StandardMouseEvent } from '@vswork/core/browser/mouseEvent.js';
 import { equals, sum } from '@vswork/core/common/arrays.js';
 import { equalsIfDefinedC, IEquatable, thisEqualsC } from '@vswork/core/common/equals.js';
 
-import { CodeEditorWidget } from '../../../../../browser/widget/codeEditor/codeEditorWidget.js';
-import { TokenWithTextArray } from '../../../../../common/tokens/tokenWithTextArray.js';
-import { InlineDecorationType } from '../../../../../common/viewModel/inlineDecorations.js';
-import { InlineCompletionViewData } from '../inlineEdits/inlineEditsViewInterface.js';
+import { CodeEditorWidget } from '@/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
+import { TokenWithTextArray } from '@/vs/editor/common/tokens/tokenWithTextArray.js';
+import { InlineDecorationType } from '@/vs/editor/common/viewModel/inlineDecorations.js';
+import { InlineCompletionViewData } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsViewInterface.js';
 
 export interface IGhostTextWidgetData {
     readonly ghostText: GhostText | GhostTextReplacement;

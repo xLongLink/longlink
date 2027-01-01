@@ -6,11 +6,11 @@
 import * as arrays from '@vswork/core/common/arrays.js';
 import { readUInt32BE, writeUInt32BE } from '@vswork/core/common/buffer.js';
 
-import { countEOL } from '../core/misc/eolCounter.js';
-import { Position } from '../core/position.js';
-import { IRange } from '../core/range.js';
-import { LineRange } from '../core/ranges/lineRange.js';
-import { ContiguousTokensEditing } from './contiguousTokensEditing.js';
+import { countEOL } from '@/vs/editor/common/core/misc/eolCounter.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { IRange } from '@/vs/editor/common/core/range.js';
+import { LineRange } from '@/vs/editor/common/core/ranges/lineRange.js';
+import { ContiguousTokensEditing } from '@/vs/editor/common/tokens/contiguousTokensEditing.js';
 
 /**
  * Represents contiguous tokens over a contiguous range of lines.

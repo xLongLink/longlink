@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import './media/notificationsToasts.css';
+import '@/vs/workbench/browser/parts/notifications/media/notificationsToasts.css';
 import {
     $,
     addDisposableListener,
@@ -39,7 +39,7 @@ import { asCssVariable } from '@vswork/platform/theme/common/colorRegistry.js';
 import { IThemeService, Themable } from '@vswork/platform/theme/common/themeService.js';
 import { DEFAULT_CUSTOM_TITLEBAR_HEIGHT } from '@vswork/platform/window/common/window.js';
 
-import { NotificationsToastsVisibleContext } from '../../../common/contextkeys.js';
+import { NotificationsToastsVisibleContext } from '@/vs/workbench/common/contextkeys.js';
 import {
     getNotificationsPosition,
     INotificationChangeEvent,
@@ -49,18 +49,18 @@ import {
     NotificationsPosition,
     NotificationsSettings,
     NotificationViewItemContentChangeKind
-} from '../../../common/notifications.js';
-import { NOTIFICATIONS_BACKGROUND, NOTIFICATIONS_TOAST_BORDER } from '../../../common/theme.js';
-import { IEditorGroupsService } from '../../../services/editor/common/editorGroupsService.js';
-import { IWorkbenchEnvironmentService } from '../../../services/environment/common/environmentService.js';
-import { IHostService } from '../../../services/host/browser/host.js';
-import { IWorkbenchLayoutService, Parts } from '../../../services/layout/browser/layoutService.js';
-import { ILifecycleService, LifecyclePhase } from '../../../services/lifecycle/common/lifecycle.js';
-import { INotificationsToastController } from './notificationsCommands.js';
-import { getNotificationActivityBarColumnWidth, observeNotificationActivityBarColumn } from './notificationsLayout.js';
-import { NotificationsList } from './notificationsList.js';
-import { onDidChangeNotificationRowHeight } from './notificationsViewer.js';
-import { PendingNotificationToasts } from './pendingNotificationToasts.js';
+} from '@/vs/workbench/common/notifications.js';
+import { NOTIFICATIONS_BACKGROUND, NOTIFICATIONS_TOAST_BORDER } from '@/vs/workbench/common/theme.js';
+import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
+import { IWorkbenchLayoutService, Parts } from '@/vs/workbench/services/layout/browser/layoutService.js';
+import { ILifecycleService, LifecyclePhase } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
+import { INotificationsToastController } from '@/vs/workbench/browser/parts/notifications/notificationsCommands.js';
+import { getNotificationActivityBarColumnWidth, observeNotificationActivityBarColumn } from '@/vs/workbench/browser/parts/notifications/notificationsLayout.js';
+import { NotificationsList } from '@/vs/workbench/browser/parts/notifications/notificationsList.js';
+import { onDidChangeNotificationRowHeight } from '@/vs/workbench/browser/parts/notifications/notificationsViewer.js';
+import { PendingNotificationToasts } from '@/vs/workbench/browser/parts/notifications/pendingNotificationToasts.js';
 
 interface INotificationToast {
     readonly item: INotificationViewItem;

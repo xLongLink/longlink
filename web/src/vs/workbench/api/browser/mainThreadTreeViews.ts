@@ -31,19 +31,19 @@ import {
     IViewsRegistry,
     NoTreeViewError,
     ResolvableTreeItem
-} from '../../common/views.js';
-import { IExtensionService } from '../../services/extensions/common/extensions.js';
-import { extHostNamedCustomer, IExtHostContext } from '../../services/extensions/common/extHostCustomers.js';
-import { IViewsService } from '../../services/views/common/viewsService.js';
+} from '@/vs/workbench/common/views.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
+import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
 import {
     ExtHostContext,
     ExtHostTreeViewsShape,
     MainContext,
     MainThreadTreeViewsShape,
     TreeChildrenGroupDto
-} from '../common/extHost.protocol.js';
-import * as typeConvert from '../common/extHostTypeConverters.js';
-import { DataTransferFileCache } from '../common/shared/dataTransferCache.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
+import * as typeConvert from '@/vs/workbench/api/common/extHostTypeConverters.js';
+import { DataTransferFileCache } from '@/vs/workbench/api/common/shared/dataTransferCache.js';
 
 @extHostNamedCustomer(MainContext.MainThreadTreeViews)
 export class MainThreadTreeViews extends Disposable implements MainThreadTreeViewsShape {

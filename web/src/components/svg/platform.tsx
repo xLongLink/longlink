@@ -1,5 +1,5 @@
-import { DeploymentSketch } from './deployment';
-import { Sketch } from './sketch';
+import { DeploymentSketch } from '@/components/svg/deployment';
+import { Sketch } from '@/components/svg/sketch';
 
 export function PlatformSketch() {
     return (

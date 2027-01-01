@@ -15,9 +15,9 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/comm
 import { StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
 import { TestThemeService } from '@vswork/platform/tests/theme/common/testThemeService.js';
 
-import { Part, relayoutWorkbenchParts, updateSashEndpoints } from '../../../../src/vs/workbench/browser/part.js';
-import { TestStorageService } from '../common/workbenchTestServices.js';
-import { TestLayoutService } from './workbenchTestServices.js';
+import { Part, relayoutWorkbenchParts, updateSashEndpoints } from '@/vs/workbench/browser/part.js';
+import { TestStorageService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
+import { TestLayoutService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 import '@vswork/ui/base/sash/sash.css';
 
 suite('Workbench parts', () => {

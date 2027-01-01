@@ -15,7 +15,7 @@ import { NullLogService } from '@vswork/platform/log/common/log.js';
 import {
     WebLocksExtensionLockService,
     WindowExtensionLockService
-} from '../../../../../../src/vs/workbench/services/extensions/browser/extensionLockService.js';
+} from '@/vs/workbench/services/extensions/browser/extensionLockService.js';
 
 suite('ExtensionLockService (browser)', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

@@ -27,35 +27,35 @@ import { TerminalLocation, TerminalLocationConfigValue } from '@vswork/platform/
 import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
 import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
 
-import { MainThreadTerminalService } from '../../../../../src/vs/workbench/api/browser/mainThreadTerminalService.js';
-import { ExtHostTerminalServiceShape } from '../../../../../src/vs/workbench/api/common/extHost.protocol.js';
-import { IViewDescriptorService } from '../../../../../src/vs/workbench/common/views.js';
+import { MainThreadTerminalService } from '@/vs/workbench/api/browser/mainThreadTerminalService.js';
+import { ExtHostTerminalServiceShape } from '@/vs/workbench/api/common/extHost.protocol.js';
+import { IViewDescriptorService } from '@/vs/workbench/common/views.js';
 import {
     ITerminalEditorService,
     ITerminalGroupService,
     ITerminalInstance,
     ITerminalInstanceService,
     ITerminalService
-} from '../../../../../src/vs/workbench/contrib/terminal/browser/terminal.js';
-import { TerminalEditorService } from '../../../../../src/vs/workbench/contrib/terminal/browser/terminalEditorService.js';
-import { TerminalGroupService } from '../../../../../src/vs/workbench/contrib/terminal/browser/terminalGroupService.js';
-import { TerminalInstanceService } from '../../../../../src/vs/workbench/contrib/terminal/browser/terminalInstanceService.js';
-import { TerminalService } from '../../../../../src/vs/workbench/contrib/terminal/browser/terminalService.js';
+} from '@/vs/workbench/contrib/terminal/browser/terminal.js';
+import { TerminalEditorService } from '@/vs/workbench/contrib/terminal/browser/terminalEditorService.js';
+import { TerminalGroupService } from '@/vs/workbench/contrib/terminal/browser/terminalGroupService.js';
+import { TerminalInstanceService } from '@/vs/workbench/contrib/terminal/browser/terminalInstanceService.js';
+import { TerminalService } from '@/vs/workbench/contrib/terminal/browser/terminalService.js';
 import {
     IEnvironmentVariableCollectionWithPersistence,
     IEnvironmentVariableService
-} from '../../../../../src/vs/workbench/contrib/terminal/common/environmentVariable.js';
-import { ITerminalConfiguration, ITerminalProfileService } from '../../../../../src/vs/workbench/contrib/terminal/common/terminal.js';
-import { ITerminalLinkProviderService } from '../../../../../src/vs/workbench/contrib/terminalContrib/links/browser/links.js';
-import { ITerminalQuickFixService } from '../../../../../src/vs/workbench/contrib/terminalContrib/quickFix/browser/quickFix.js';
-import { ITerminalCompletionService } from '../../../../../src/vs/workbench/contrib/terminalContrib/suggest/browser/terminalCompletionService.js';
-import { IWorkbenchEnvironmentService } from '../../../../../src/vs/workbench/services/environment/common/environmentService.js';
-import { IExtHostContext } from '../../../../../src/vs/workbench/services/extensions/common/extHostCustomers.js';
-import { ProxyIdentifier } from '../../../../../src/vs/workbench/services/extensions/common/proxyIdentifier.js';
-import { IViewsService } from '../../../../../src/vs/workbench/services/views/common/viewsService.js';
-import { TestTerminalProfileService, workbenchInstantiationService } from '../../browser/workbenchTestServices.js';
-import { TestViewDescriptorService } from '../../contrib/terminal/browser/xterm/xtermTestUtils.js';
-import { AnyCallRPCProtocol } from '../common/testRPCProtocol.js';
+} from '@/vs/workbench/contrib/terminal/common/environmentVariable.js';
+import { ITerminalConfiguration, ITerminalProfileService } from '@/vs/workbench/contrib/terminal/common/terminal.js';
+import { ITerminalLinkProviderService } from '@/vs/workbench/contrib/terminalContrib/links/browser/links.js';
+import { ITerminalQuickFixService } from '@/vs/workbench/contrib/terminalContrib/quickFix/browser/quickFix.js';
+import { ITerminalCompletionService } from '@/vs/workbench/contrib/terminalContrib/suggest/browser/terminalCompletionService.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
+import { ProxyIdentifier } from '@/vs/workbench/services/extensions/common/proxyIdentifier.js';
+import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
+import { TestTerminalProfileService, workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
+import { TestViewDescriptorService } from '@web/editor/tests/workbench/contrib/terminal/browser/xterm/xtermTestUtils.js';
+import { AnyCallRPCProtocol } from '@web/editor/tests/workbench/api/common/testRPCProtocol.js';
 
 suite('MainThreadTerminalService', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

@@ -9,21 +9,21 @@ import { VSBuffer } from '@vswork/core/common/buffer.js';
 import { CancellationToken } from '@vswork/core/common/cancellation.js';
 import { mock } from '@vswork/core/tests/common/mock.js';
 
-import { ImageCarouselEditor } from '../../../../../src/vs/workbench/contrib/imageCarousel/browser/imageCarouselEditor.js';
-import { ImageCarouselEditorInput } from '../../../../../src/vs/workbench/contrib/imageCarousel/browser/imageCarouselEditorInput.js';
+import { ImageCarouselEditor } from '@/vs/workbench/contrib/imageCarousel/browser/imageCarouselEditor.js';
+import { ImageCarouselEditorInput } from '@/vs/workbench/contrib/imageCarousel/browser/imageCarouselEditorInput.js';
 import {
     ICarouselImage,
     IImageCarouselCollection
-} from '../../../../../src/vs/workbench/contrib/imageCarousel/browser/imageCarouselTypes.js';
-import { IEditorGroup } from '../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
+} from '@/vs/workbench/contrib/imageCarousel/browser/imageCarouselTypes.js';
+import { IEditorGroup } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
 import {
     ComponentFixtureContext,
     createEditorServices,
     defineComponentFixture,
     defineThemedFixtureGroup,
     registerWorkbenchServices
-} from './fixtureUtils.js';
-import '../../../../../src/vs/workbench/contrib/imageCarousel/browser/media/imageCarousel.css';
+} from '@web/editor/tests/workbench/browser/componentFixtures/fixtureUtils.js';
+import '@/vs/workbench/contrib/imageCarousel/browser/media/imageCarousel.css';
 import { Schemas } from '@vswork/core/common/network.js';
 import { IFileDialogService } from '@vswork/platform/dialogs/common/dialogs.js';
 import { IFileService } from '@vswork/platform/files/common/files.js';
@@ -36,7 +36,7 @@ import {
 } from '@vswork/platform/webContentExtractor/common/webContentExtractor.js';
 import { IWebWorkerService } from '@vswork/platform/webWorker/browser/webWorkerService.js';
 
-import { IWebviewService } from '../../../../../src/vs/workbench/contrib/webview/browser/webview.js';
+import { IWebviewService } from '@/vs/workbench/contrib/webview/browser/webview.js';
 
 function createSolidPng(r: number, g: number, b: number, width: number = 64, height: number = 64): VSBuffer {
     const canvas = mainWindow.document.createElement('canvas');

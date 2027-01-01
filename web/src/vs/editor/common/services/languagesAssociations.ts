@@ -11,7 +11,7 @@ import { DataUri } from '@vswork/core/common/resources.js';
 import { endsWithIgnoreCase, equals, startsWithUTF8BOM } from '@vswork/core/common/strings.js';
 import { URI } from '@vswork/core/common/uri.js';
 
-import { PLAINTEXT_LANGUAGE_ID } from '../languages/modesRegistry.js';
+import { PLAINTEXT_LANGUAGE_ID } from '@/vs/editor/common/languages/modesRegistry.js';
 
 export interface ILanguageAssociation {
     readonly id: string;

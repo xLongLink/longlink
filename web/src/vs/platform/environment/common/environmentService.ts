@@ -12,9 +12,9 @@ import { env } from '@vswork/core/common/process.js';
 import { joinPath } from '@vswork/core/common/resources.js';
 import { URI } from '@vswork/core/common/uri.js';
 
-import { IProductService } from '../../product/common/productService.js';
-import { NativeParsedArgs } from './argv.js';
-import { ExtensionKind, IExtensionHostDebugParams, INativeEnvironmentService } from './environment.js';
+import { IProductService } from '@/vs/platform/product/common/productService.js';
+import { NativeParsedArgs } from '@/vs/platform/environment/common/argv.js';
+import { ExtensionKind, IExtensionHostDebugParams, INativeEnvironmentService } from '@/vs/platform/environment/common/environment.js';
 
 export const EXTENSION_IDENTIFIER_WITH_LOG_REGEX = /^([^.]+\..+)[:=](.+)$/;
 

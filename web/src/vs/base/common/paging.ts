@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { range } from './arrays.js';
-import { CancellationToken, CancellationTokenSource } from './cancellation.js';
-import { CancellationError } from './errors.js';
-import { Emitter, Event } from './event.js';
+import { range } from '@/vs/base/common/arrays.js';
+import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { CancellationError } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
 
 /**
  * A Pager is a stateless abstraction over a paged collection.

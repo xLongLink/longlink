@@ -19,12 +19,12 @@ import {
     IQuickPickSeparator
 } from '@vswork/platform/quickinput/common/quickInput.js';
 
-import { AllowedExtension, IAuthenticationService } from '../../../../services/authentication/common/authentication.js';
+import { AllowedExtension, IAuthenticationService } from '@/vs/workbench/services/authentication/common/authentication.js';
 import {
     IAccountQuery,
     IAuthenticationQueryService
-} from '../../../../services/authentication/common/authenticationQuery.js';
-import { IExtensionService } from '../../../../services/extensions/common/extensions.js';
+} from '@/vs/workbench/services/authentication/common/authenticationQuery.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
 
 export class ManageTrustedExtensionsForAccountAction extends Action2 {
     constructor() {

@@ -21,21 +21,21 @@ import type * as vscode from 'vscode';
 import {
     MainThreadExtensionServiceShape,
     MainThreadSecretStateShape
-} from '../../../../../src/vs/workbench/api/common/extHost.protocol.js';
-import { IExtHostConfiguration } from '../../../../../src/vs/workbench/api/common/extHostConfiguration.js';
-import { IExtensionModule } from '../../../../../src/vs/workbench/api/common/extHostExtensionActivator.js';
-import { ExtHostExtensionLocks } from '../../../../../src/vs/workbench/api/common/extHostExtensionLockService.js';
-import { AbstractExtHostExtensionService, IHostUtils } from '../../../../../src/vs/workbench/api/common/extHostExtensionService.js';
-import { IExtHostInitDataService } from '../../../../../src/vs/workbench/api/common/extHostInitDataService.js';
-import { IExtHostLocalizationService } from '../../../../../src/vs/workbench/api/common/extHostLocalizationService.js';
-import { IExtHostManagedSockets } from '../../../../../src/vs/workbench/api/common/extHostManagedSockets.js';
-import { IExtHostTerminalService } from '../../../../../src/vs/workbench/api/common/extHostTerminalService.js';
-import { IExtHostTunnelService } from '../../../../../src/vs/workbench/api/common/extHostTunnelService.js';
-import { ExtensionRuntime } from '../../../../../src/vs/workbench/api/common/extHostTypes.js';
-import { IExtHostWorkspace } from '../../../../../src/vs/workbench/api/common/extHostWorkspace.js';
-import { extensionHostTerminationBudgetMs } from '../../../../../src/vs/workbench/services/extensions/common/extensionHostProtocol.js';
-import { nullExtensionDescription } from '../../../../../src/vs/workbench/services/extensions/common/extensions.js';
-import { AnyCallRPCProtocol } from '../common/testRPCProtocol.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
+import { IExtHostConfiguration } from '@/vs/workbench/api/common/extHostConfiguration.js';
+import { IExtensionModule } from '@/vs/workbench/api/common/extHostExtensionActivator.js';
+import { ExtHostExtensionLocks } from '@/vs/workbench/api/common/extHostExtensionLockService.js';
+import { AbstractExtHostExtensionService, IHostUtils } from '@/vs/workbench/api/common/extHostExtensionService.js';
+import { IExtHostInitDataService } from '@/vs/workbench/api/common/extHostInitDataService.js';
+import { IExtHostLocalizationService } from '@/vs/workbench/api/common/extHostLocalizationService.js';
+import { IExtHostManagedSockets } from '@/vs/workbench/api/common/extHostManagedSockets.js';
+import { IExtHostTerminalService } from '@/vs/workbench/api/common/extHostTerminalService.js';
+import { IExtHostTunnelService } from '@/vs/workbench/api/common/extHostTunnelService.js';
+import { ExtensionRuntime } from '@/vs/workbench/api/common/extHostTypes.js';
+import { IExtHostWorkspace } from '@/vs/workbench/api/common/extHostWorkspace.js';
+import { extensionHostTerminationBudgetMs } from '@/vs/workbench/services/extensions/common/extensionHostProtocol.js';
+import { nullExtensionDescription } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { AnyCallRPCProtocol } from '@web/editor/tests/workbench/api/common/testRPCProtocol.js';
 
 class TestExtHostExtensionService extends AbstractExtHostExtensionService {
     readonly extensionRuntime = ExtensionRuntime.Node;
