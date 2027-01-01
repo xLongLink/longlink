@@ -5,9 +5,8 @@
 
 import { Disposable } from '@/vs/base/common/lifecycle.js';
 import { LRUCache } from '@/vs/base/common/map.js';
-import { Schemas } from '@/vs/base/common/network.js';
 import { join } from '@/vs/base/common/path.js';
-import { isWindows, OperatingSystem } from '@/vs/base/common/platform.js';
+import { isWindows } from '@/vs/base/common/platform.js';
 import { env } from '@/vs/base/common/process.js';
 import { isNumber } from '@/vs/base/common/types.js';
 import { URI } from '@/vs/base/common/uri.js';
@@ -22,7 +21,6 @@ import { IInstantiationService, ServicesAccessor } from '@/vs/platform/instantia
 import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
 import { GeneralShellType, PosixShellType, TerminalShellType } from '@/vs/platform/terminal/common/terminal.js';
 
-import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
 import { TerminalHistorySettingId } from '@/vs/workbench/contrib/terminalContrib/history/common/terminal.history.js';
 
 /**
@@ -274,14 +272,12 @@ export function clearShellFileHistory() {
 
 export async function fetchBashHistory(accessor: ServicesAccessor): Promise<IShellFileHistoryEntry | undefined> {
     const fileService = accessor.get(IFileService);
-    const remoteAgentService = accessor.get(IRemoteAgentService);
-    const remoteEnvironment = await remoteAgentService.getEnvironment();
-    if (remoteEnvironment?.os === OperatingSystem.Windows || (!remoteEnvironment && isWindows)) {
+    if (isWindows) {
         return undefined;
     }
     const sourceLabel = '~/.bash_history';
-    const home = remoteEnvironment?.userHome?.fsPath ?? env.HOME;
-    const resolvedFile = await fetchFileContents(home, '.bash_history', false, fileService, remoteAgentService);
+    const home = env.HOME;
+    const resolvedFile = await fetchFileContents(home, '.bash_history', fileService);
     if (resolvedFile === undefined) {
         return undefined;
     }
@@ -323,15 +319,13 @@ export async function fetchBashHistory(accessor: ServicesAccessor): Promise<IShe
 
 export async function fetchZshHistory(accessor: ServicesAccessor): Promise<IShellFileHistoryEntry | undefined> {
     const fileService = accessor.get(IFileService);
-    const remoteAgentService = accessor.get(IRemoteAgentService);
-    const remoteEnvironment = await remoteAgentService.getEnvironment();
-    if (remoteEnvironment?.os === OperatingSystem.Windows || (!remoteEnvironment && isWindows)) {
+    if (isWindows) {
         return undefined;
     }
 
     const sourceLabel = '~/.zsh_history';
-    const home = remoteEnvironment?.userHome?.fsPath ?? env.HOME;
-    const resolvedFile = await fetchFileContents(home, '.zsh_history', false, fileService, remoteAgentService);
+    const home = env.HOME;
+    const resolvedFile = await fetchFileContents(home, '.zsh_history', fileService);
     if (resolvedFile === undefined) {
         return undefined;
     }
@@ -349,12 +343,10 @@ export async function fetchZshHistory(accessor: ServicesAccessor): Promise<IShel
 
 export async function fetchPythonHistory(accessor: ServicesAccessor): Promise<IShellFileHistoryEntry | undefined> {
     const fileService = accessor.get(IFileService);
-    const remoteAgentService = accessor.get(IRemoteAgentService);
-    const remoteEnvironment = await remoteAgentService.getEnvironment();
 
     const sourceLabel = '~/.python_history';
-    const home = remoteEnvironment?.userHome?.fsPath ?? env.HOME;
-    const resolvedFile = await fetchFileContents(home, '.python_history', false, fileService, remoteAgentService);
+    const home = env.HOME;
+    const resolvedFile = await fetchFileContents(home, '.python_history', fileService);
 
     if (resolvedFile === undefined) {
         return undefined;
@@ -375,28 +367,22 @@ export async function fetchPythonHistory(accessor: ServicesAccessor): Promise<IS
 
 export async function fetchPwshHistory(accessor: ServicesAccessor): Promise<IShellFileHistoryEntry | undefined> {
     const fileService: Pick<IFileService, 'readFile'> = accessor.get(IFileService);
-    const remoteAgentService: Pick<IRemoteAgentService, 'getConnection' | 'getEnvironment'> =
-        accessor.get(IRemoteAgentService);
     let folderPrefix: string | undefined;
     let filePath: string;
-    const remoteEnvironment = await remoteAgentService.getEnvironment();
-    const isFileWindows = remoteEnvironment?.os === OperatingSystem.Windows || (!remoteEnvironment && isWindows);
     let sourceLabel: string;
-    if (isFileWindows) {
+    if (isWindows) {
         folderPrefix = env.APPDATA;
         filePath = 'Microsoft\\Windows\\PowerShell\\PSReadLine\\ConsoleHost_history.txt';
         sourceLabel = `$APPDATA\\Microsoft\\Windows\\PowerShell\\PSReadLine\\ConsoleHost_history.txt`;
     } else {
-        folderPrefix = remoteEnvironment?.userHome?.fsPath ?? env.HOME;
+        folderPrefix = env.HOME;
         filePath = '.local/share/powershell/PSReadline/ConsoleHost_history.txt';
         sourceLabel = `~/${filePath}`;
     }
     const resolvedFile = await fetchFileContents(
         folderPrefix,
         filePath,
-        isFileWindows,
         fileService,
-        remoteAgentService
     );
     if (resolvedFile === undefined) {
         return undefined;
@@ -454,9 +440,7 @@ export async function fetchPwshHistory(accessor: ServicesAccessor): Promise<IShe
 
 export async function fetchFishHistory(accessor: ServicesAccessor): Promise<IShellFileHistoryEntry | undefined> {
     const fileService = accessor.get(IFileService);
-    const remoteAgentService = accessor.get(IRemoteAgentService);
-    const remoteEnvironment = await remoteAgentService.getEnvironment();
-    if (remoteEnvironment?.os === OperatingSystem.Windows || (!remoteEnvironment && isWindows)) {
+    if (isWindows) {
         return undefined;
     }
 
@@ -482,10 +466,10 @@ export async function fetchFishHistory(accessor: ServicesAccessor): Promise<IShe
         filePath = 'fish/fish_history';
     } else {
         sourceLabel = '~/.local/share/fish/fish_history';
-        folderPrefix = remoteEnvironment?.userHome?.fsPath ?? env.HOME;
+        folderPrefix = env.HOME;
         filePath = '.local/share/fish/fish_history';
     }
-    const resolvedFile = await fetchFileContents(folderPrefix, filePath, false, fileService, remoteAgentService);
+    const resolvedFile = await fetchFileContents(folderPrefix, filePath, fileService);
     if (resolvedFile === undefined) {
         return undefined;
     }
@@ -529,20 +513,12 @@ export function sanitizeFishHistoryCmd(cmd: string): string {
 async function fetchFileContents(
     folderPrefix: string | undefined,
     filePath: string,
-    isFileWindows: boolean,
     fileService: Pick<IFileService, 'readFile'>,
-    remoteAgentService: Pick<IRemoteAgentService, 'getConnection'>
 ): Promise<{ resource: URI; content: string } | undefined> {
     if (!folderPrefix) {
         return undefined;
     }
-    const connection = remoteAgentService.getConnection();
-    const isRemote = !!connection?.remoteAuthority;
-    const resource = URI.from({
-        scheme: isRemote ? Schemas.vscodeRemote : Schemas.file,
-        authority: isRemote ? connection.remoteAuthority : undefined,
-        path: URI.file(join(folderPrefix, filePath)).path
-    });
+    const resource = URI.file(join(folderPrefix, filePath));
     let content: IFileContent;
     try {
         content = await fileService.readFile(resource);

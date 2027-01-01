@@ -3,8 +3,6 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise } from '@/vs/base/common/async.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
 import '@/ui/workbench/parts/activitybar/media/activitybarpart.css';
 import '@/ui/workbench/parts/activitybar/media/activityaction.css';
 import { onDidChangeFullscreen } from '@/vs/base/browser/browser.js';
@@ -26,25 +24,17 @@ import { IAction, Separator, SubmenuAction, toAction } from '@/vs/base/common/ac
 import { KeyCode } from '@/vs/base/common/keyCodes.js';
 import { DisposableStore, MutableDisposable } from '@/vs/base/common/lifecycle.js';
 import { assertReturnsDefined } from '@/vs/base/common/types.js';
-import { localize, localize2 } from '@/vs/nls.js';
-import { Categories } from '@/vs/platform/action/common/actionCommonCategories.js';
+import { localize } from '@/vs/nls.js';
 import { getContextMenuActions } from '@/ui/base/actions/menuEntryActionViewItem.js';
-import {
-    Action2,
-    IMenuService,
-    MenuId,
-    MenuRegistry,
-    registerAction2
-} from '@/vs/platform/actions/common/actions.js';
+import { IMenuService, MenuId } from '@/vs/platform/actions/common/actions.js';
 import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { ContextKeyExpr, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IInstantiationService, ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
 import { IStorageService } from '@/vs/platform/storage/common/storage.js';
 import { activeContrastBorder, contrastBorder, focusBorder } from '@/vs/platform/theme/common/colorRegistry.js';
 import { IColorTheme, IThemeService, registerThemingParticipant } from '@/vs/platform/theme/common/themeService.js';
 import { getMenuBarVisibility, MenuSettings, TitleBarSetting } from '@/vs/platform/window/common/window.js';
 
-import { IsSessionsWindowContext } from '@/vs/workbench/common/contextkeys.js';
 import {
     ACTIVITY_BAR_ACTIVE_BACKGROUND,
     ACTIVITY_BAR_ACTIVE_BORDER,
@@ -59,7 +49,7 @@ import {
     MODERN_ACTIVITY_BAR_BACKGROUND,
     MODERN_ACTIVITY_BAR_INACTIVE_BACKGROUND
 } from '@/vs/workbench/common/theme.js';
-import { IViewDescriptorService, ViewContainerLocation, ViewContainerLocationToString } from '@/vs/workbench/common/views.js';
+import { IViewDescriptorService, ViewContainerLocation } from '@/vs/workbench/common/views.js';
 import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
 import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
 import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
@@ -79,7 +69,6 @@ import {
 import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
 import { ToggleSidebarPositionAction, ToggleSidebarVisibilityAction } from '@/vs/workbench/browser/actions/layoutActions.js';
 import { Part } from '@/ui/workbench/part.js';
-import { SwitchCompositeViewAction } from '@/ui/workbench/parts/compositeBarActions.js';
 import { GlobalCompositeBar } from '@/ui/workbench/parts/globalCompositeBar.js';
 import { IPaneCompositeBarOptions, PaneCompositeBar } from '@/ui/workbench/parts/paneCompositeBar.js';
 import { IPaneCompositePart } from '@/ui/workbench/parts/paneCompositePart.js';
@@ -839,247 +828,6 @@ export class ActivityBarCompositeBar extends PaneCompositeBar {
         return actions;
     }
 }
-
-registerAction2(
-    class extends Action2 {
-        constructor() {
-            super({
-                id: 'workbench.action.activityBarLocation.default',
-                title: {
-                    ...localize2('positionActivityBarDefault', 'Move Activity Bar to Side'),
-                    mnemonicTitle: localize(
-                        { key: 'miDefaultActivityBar', comment: ['&& denotes a mnemonic'] },
-                        '&&Default'
-                    )
-                },
-                shortTitle: localize('default', 'Default'),
-                category: Categories.View,
-                toggled: ContextKeyExpr.equals(
-                    `config.${LayoutSettings.ACTIVITY_BAR_LOCATION}`,
-                    ActivityBarPosition.DEFAULT
-                ),
-                menu: [
-                    { id: MenuId.ActivityBarPositionMenu, order: 1 },
-                    {
-                        id: MenuId.CommandPalette,
-                        when: ContextKeyExpr.and(
-                            ContextKeyExpr.notEquals(
-                                `config.${LayoutSettings.ACTIVITY_BAR_LOCATION}`,
-                                ActivityBarPosition.DEFAULT
-                            ),
-                            IsSessionsWindowContext.negate()
-                        )
-                    }
-                ]
-            });
-        }
-        run(accessor: ServicesAccessor): void {
-            const configurationService = accessor.get(IConfigurationService);
-            configurationService
-                .updateValue(LayoutSettings.ACTIVITY_BAR_LOCATION, ActivityBarPosition.DEFAULT)
-                ?.catch(onUnexpectedError);
-        }
-    }
-);
-
-registerAction2(
-    class extends Action2 {
-        constructor() {
-            super({
-                id: 'workbench.action.activityBarLocation.top',
-                title: {
-                    ...localize2('positionActivityBarTop', 'Move Activity Bar to Top'),
-                    mnemonicTitle: localize({ key: 'miTopActivityBar', comment: ['&& denotes a mnemonic'] }, '&&Top')
-                },
-                shortTitle: localize('top', 'Top'),
-                category: Categories.View,
-                toggled: ContextKeyExpr.equals(
-                    `config.${LayoutSettings.ACTIVITY_BAR_LOCATION}`,
-                    ActivityBarPosition.TOP
-                ),
-                menu: [
-                    { id: MenuId.ActivityBarPositionMenu, order: 2 },
-                    {
-                        id: MenuId.CommandPalette,
-                        when: ContextKeyExpr.and(
-                            ContextKeyExpr.notEquals(
-                                `config.${LayoutSettings.ACTIVITY_BAR_LOCATION}`,
-                                ActivityBarPosition.TOP
-                            ),
-                            IsSessionsWindowContext.negate()
-                        )
-                    }
-                ]
-            });
-        }
-        run(accessor: ServicesAccessor): void {
-            const configurationService = accessor.get(IConfigurationService);
-            configurationService
-                .updateValue(LayoutSettings.ACTIVITY_BAR_LOCATION, ActivityBarPosition.TOP)
-                ?.catch(onUnexpectedError);
-        }
-    }
-);
-
-registerAction2(
-    class extends Action2 {
-        constructor() {
-            super({
-                id: 'workbench.action.activityBarLocation.bottom',
-                title: {
-                    ...localize2('positionActivityBarBottom', 'Move Activity Bar to Bottom'),
-                    mnemonicTitle: localize(
-                        { key: 'miBottomActivityBar', comment: ['&& denotes a mnemonic'] },
-                        '&&Bottom'
-                    )
-                },
-                shortTitle: localize('bottom', 'Bottom'),
-                category: Categories.View,
-                toggled: ContextKeyExpr.equals(
-                    `config.${LayoutSettings.ACTIVITY_BAR_LOCATION}`,
-                    ActivityBarPosition.BOTTOM
-                ),
-                menu: [
-                    { id: MenuId.ActivityBarPositionMenu, order: 3 },
-                    {
-                        id: MenuId.CommandPalette,
-                        when: ContextKeyExpr.and(
-                            ContextKeyExpr.notEquals(
-                                `config.${LayoutSettings.ACTIVITY_BAR_LOCATION}`,
-                                ActivityBarPosition.BOTTOM
-                            ),
-                            IsSessionsWindowContext.negate()
-                        )
-                    }
-                ]
-            });
-        }
-        run(accessor: ServicesAccessor): void {
-            const configurationService = accessor.get(IConfigurationService);
-            configurationService
-                .updateValue(LayoutSettings.ACTIVITY_BAR_LOCATION, ActivityBarPosition.BOTTOM)
-                ?.catch(onUnexpectedError);
-        }
-    }
-);
-
-registerAction2(
-    class extends Action2 {
-        constructor() {
-            super({
-                id: 'workbench.action.activityBarLocation.hide',
-                title: {
-                    ...localize2('hideActivityBar', 'Hide Activity Bar'),
-                    mnemonicTitle: localize(
-                        { key: 'miHideActivityBar', comment: ['&& denotes a mnemonic'] },
-                        '&&Hidden'
-                    )
-                },
-                shortTitle: localize('hide', 'Hidden'),
-                category: Categories.View,
-                toggled: ContextKeyExpr.equals(
-                    `config.${LayoutSettings.ACTIVITY_BAR_LOCATION}`,
-                    ActivityBarPosition.HIDDEN
-                ),
-                menu: [
-                    { id: MenuId.ActivityBarPositionMenu, order: 4 },
-                    {
-                        id: MenuId.CommandPalette,
-                        when: ContextKeyExpr.and(
-                            ContextKeyExpr.notEquals(
-                                `config.${LayoutSettings.ACTIVITY_BAR_LOCATION}`,
-                                ActivityBarPosition.HIDDEN
-                            ),
-                            IsSessionsWindowContext.negate()
-                        )
-                    }
-                ]
-            });
-        }
-        run(accessor: ServicesAccessor): void {
-            const configurationService = accessor.get(IConfigurationService);
-            configurationService
-                .updateValue(LayoutSettings.ACTIVITY_BAR_LOCATION, ActivityBarPosition.HIDDEN)
-                ?.catch(onUnexpectedError);
-        }
-    }
-);
-
-MenuRegistry.appendMenuItem(MenuId.MenubarAppearanceMenu, {
-    submenu: MenuId.ActivityBarPositionMenu,
-    title: localize('positionActivituBar', 'Activity Bar Position'),
-    group: '3_workbench_layout_move',
-    order: 2,
-    when: IsSessionsWindowContext.negate()
-});
-
-MenuRegistry.appendMenuItem(MenuId.ViewContainerTitleContext, {
-    submenu: MenuId.ActivityBarPositionMenu,
-    title: localize('positionActivituBar', 'Activity Bar Position'),
-    when: ContextKeyExpr.or(
-        ContextKeyExpr.equals('viewContainerLocation', ViewContainerLocationToString(ViewContainerLocation.Sidebar)),
-        ContextKeyExpr.equals(
-            'viewContainerLocation',
-            ViewContainerLocationToString(ViewContainerLocation.AuxiliaryBar)
-        )
-    ),
-    group: '3_workbench_layout_move',
-    order: 1
-});
-
-registerAction2(
-    class extends SwitchCompositeViewAction {
-        constructor() {
-            super(
-                {
-                    id: 'workbench.action.previousSideBarView',
-                    title: localize2('previousSideBarView', 'Previous Primary Side Bar View'),
-                    category: Categories.View,
-                    f1: true
-                },
-                ViewContainerLocation.Sidebar,
-                -1
-            );
-        }
-    }
-);
-
-registerAction2(
-    class extends SwitchCompositeViewAction {
-        constructor() {
-            super(
-                {
-                    id: 'workbench.action.nextSideBarView',
-                    title: localize2('nextSideBarView', 'Next Primary Side Bar View'),
-                    category: Categories.View,
-                    f1: true
-                },
-                ViewContainerLocation.Sidebar,
-                1
-            );
-        }
-    }
-);
-
-registerAction2(
-    class FocusActivityBarAction extends Action2 {
-        constructor() {
-            super({
-                id: 'workbench.action.focusActivityBar',
-                title: localize2('focusActivityBar', 'Focus Activity Bar'),
-                category: Categories.View,
-                f1: true
-            });
-        }
-
-        run(accessor: ServicesAccessor): Promise<void> {
-            return asPromise(() => {
-                const layoutService = accessor.get(IWorkbenchLayoutService);
-                layoutService.focusPart(Parts.ACTIVITYBAR_PART);
-            });
-        }
-    }
-);
 
 registerThemingParticipant((theme, collector) => {
     const activityBarActiveBorderColor = theme.getColor(ACTIVITY_BAR_ACTIVE_BORDER);

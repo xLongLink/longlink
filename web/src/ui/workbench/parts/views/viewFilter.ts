@@ -3,6 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
+import { viewFilterMenu, viewFilterSubmenu } from '@/vs/workbench/browser/parts/views/viewMenuActions.js';
 import * as DOM from '@/vs/base/browser/dom.js';
 import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
 import { IActionViewItemOptions } from '@/ui/base/actionbar/actionViewItems.js';
@@ -10,7 +11,6 @@ import { HistoryInputBox } from '@/ui/base/inputbox/inputBox.js';
 import { Widget } from '@/ui/base/widget.js';
 import { IAction } from '@/vs/base/common/actions.js';
 import { Delayer, disposableTimeout } from '@/vs/base/common/async.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
 import { Emitter } from '@/vs/base/common/event.js';
 import { KeyCode } from '@/vs/base/common/keyCodes.js';
 import { IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
@@ -18,7 +18,7 @@ import { localize } from '@/vs/nls.js';
 import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
 import { SubmenuEntryActionViewItem } from '@/ui/base/actions/menuEntryActionViewItem.js';
 import { HiddenItemStrategy, MenuWorkbenchToolBar } from '@/ui/base/actions/toolbar.js';
-import { MenuId, MenuRegistry, SubmenuItemAction } from '@/vs/platform/actions/common/actions.js';
+import { SubmenuItemAction } from '@/vs/platform/actions/common/actions.js';
 import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import { IContextKey, IContextKeyService, RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
 import { IContextViewService } from '@/vs/platform/contextview/browser/contextView.js';
@@ -33,15 +33,6 @@ import {
     badgeForeground,
     contrastBorder
 } from '@/vs/platform/theme/common/colorRegistry.js';
-
-const viewFilterMenu = new MenuId('menu.view.filter');
-export const viewFilterSubmenu = new MenuId('submenu.view.filter');
-MenuRegistry.appendMenuItem(viewFilterMenu, {
-    submenu: viewFilterSubmenu,
-    title: localize('more filters', 'More Filters...'),
-    group: 'navigation',
-    icon: Codicon.filter
-});
 
 class MoreFiltersActionViewItem extends SubmenuEntryActionViewItem {
     private _checked: boolean = false;

@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { setFullscreen } from '@/vs/base/browser/browser.js';
-import { addDisposableListener, detectFullscreen, domContentLoaded, EventType, getWindow } from '@/vs/base/browser/dom.js';
+import { detectFullscreen, domContentLoaded, getWindow } from '@/vs/base/browser/dom.js';
 import { IndexedDB } from '@/vs/base/browser/indexedDB.js';
 import { mainWindow } from '@/vs/base/browser/window.js';
 import { asPromise, DeferredPromise, timeout } from '@/vs/base/common/async.js';
@@ -19,9 +19,9 @@ import { mark } from '@/vs/base/common/performance.js';
 import { dirname, joinPath } from '@/vs/base/common/resources.js';
 import { URI, UriComponents } from '@/vs/base/common/uri.js';
 import { localize, localize2 } from '@/vs/nls.js';
-import { getCodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+
 import { IEditorWorkerService } from '@/vs/editor/common/services/editorWorker.js';
-import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+
 import { Categories } from '@/vs/platform/action/common/actionCommonCategories.js';
 import { Action2, MenuId, registerAction2 } from '@/vs/platform/actions/common/actions.js';
 import { ICommandService } from '@/vs/platform/commands/common/commands.js';
@@ -72,7 +72,6 @@ import { isFolderToOpen, isWorkspaceToOpen } from '@/vs/platform/window/common/w
 import { ICanonicalUriService } from '@/vs/platform/workspace/common/canonicalUri.js';
 import {
     IAnyWorkspaceIdentifier,
-    isSingleFolderWorkspaceIdentifier,
     isTemporaryWorkspace,
     isWorkspaceIdentifier,
     IWorkspaceContextService,
@@ -103,7 +102,6 @@ import { ILifecycleService, WillShutdownEvent } from '@/vs/workbench/services/li
 import { windowLogGroup, windowLogId } from '@/vs/workbench/services/log/common/logConstants.js';
 import { DelayedLogChannel } from '@/vs/workbench/services/output/common/delayedLogChannel.js';
 import { AccountPolicyService, IAccountPolicyGateService } from '@/vs/workbench/services/policies/common/accountPolicyService.js';
-import { IRemoteAgentService, nullRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
 import { BrowserRequestService } from '@/vs/workbench/services/request/browser/requestService.js';
 import { BrowserSecretStorageService } from '@/vs/workbench/services/secrets/browser/secretStorageService.js';
 import { BrowserStorageService } from '@/vs/workbench/services/storage/browser/storageService.js';
@@ -173,19 +171,7 @@ export class BrowserMain extends Disposable {
             accessor.get(IEditorWorkerService).workspaceDiff = this.configuration.workspaceDiff;
             if (this.configuration.onReady) {
                 const workingCopies = accessor.get(IWorkingCopyService);
-                const editors = accessor.get(IEditorService);
-                this.configuration.onReady({
-                    hasDirty: () => workingCopies.hasDirty,
-                    readDraft: () => {
-                        const model = getCodeEditor(editors.activeTextEditorControl)?.getModel();
-                        return model?.uri.scheme === Schemas.untitled || model?.uri.scheme === Schemas.tmp
-                            ? model.getValue()
-                            : undefined;
-                    },
-                    openDraft: async (contents) => {
-                        await editors.openEditor({ resource: undefined, contents, options: { pinned: true } });
-                    }
-                });
+                this.configuration.onReady({ hasDirty: () => workingCopies.hasDirty });
             }
             const commandService = accessor.get(ICommandService);
             const lifecycleService = accessor.get(ILifecycleService);
@@ -362,17 +348,6 @@ export class BrowserMain extends Disposable {
             logsPath
         );
 
-        const temporary = this._register(new InMemoryFileSystemProvider());
-        this._register(fileService.registerProvider(Schemas.tmp, temporary));
-        if (isSingleFolderWorkspaceIdentifier(workspace) && workspace.uri.scheme === Schemas.tmp) {
-            const folder = workspace.uri;
-            await fileService.createFolder(folder);
-            this._register(
-                addDisposableListener(mainWindow, EventType.BEFORE_UNLOAD, (event: BeforeUnloadEvent) => {
-                    if (temporary.hasChildren(folder)) event.preventDefault();
-                })
-            );
-        }
         if (this.configuration.workspaceFileSystem) {
             this._register(fileService.registerProvider('vswork', this.configuration.workspaceFileSystem));
         }
@@ -437,9 +412,6 @@ export class BrowserMain extends Disposable {
         const userDataProfileService = new UserDataProfileService(userDataProfilesService.defaultProfile);
         serviceCollection.set(IUserDataProfileService, userDataProfileService);
 
-        const remoteAgentService = nullRemoteAgentService;
-        serviceCollection.set(IRemoteAgentService, remoteAgentService);
-
         // Default Account
         const defaultAccountService = this._register(new DefaultAccountService());
         serviceCollection.set(IDefaultAccountService, defaultAccountService);
@@ -461,13 +433,11 @@ export class BrowserMain extends Disposable {
             userDataProfileService,
             userDataProfilesService,
             fileService,
-            remoteAgentService,
             uriIdentityService,
             policyService,
             logService,
             loggerService,
-            remoteAuthorityResolverService,
-            productService
+            remoteAuthorityResolverService
         );
 
         return { serviceCollection, configurationService, logService };
@@ -480,13 +450,11 @@ export class BrowserMain extends Disposable {
         userDataProfileService: IUserDataProfileService,
         userDataProfilesService: BrowserUserDataProfilesService,
         fileService: FileService,
-        remoteAgentService: IRemoteAgentService,
         uriIdentityService: IUriIdentityService,
         policyService: IPolicyService,
         logService: ILogService,
         loggerService: ILoggerService,
-        remoteAuthorityResolverService: IRemoteAuthorityResolverService,
-        productService: IProductService
+        remoteAuthorityResolverService: IRemoteAuthorityResolverService
     ): Promise<IWorkbenchConfigurationService> {
         const { configurationService, storageService } = await this.createWorkspaceConfigAndStorageServices(
             serviceCollection,
@@ -495,7 +463,6 @@ export class BrowserMain extends Disposable {
             userDataProfileService,
             userDataProfilesService,
             fileService,
-            remoteAgentService,
             uriIdentityService,
             policyService,
             logService,
@@ -512,7 +479,7 @@ export class BrowserMain extends Disposable {
         // !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
         // Request Service
-        const requestService = new BrowserRequestService(remoteAgentService, configurationService, loggerService);
+        const requestService = new BrowserRequestService(configurationService, loggerService);
         serviceCollection.set(IRequestService, requestService);
 
         // !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
@@ -562,7 +529,6 @@ export class BrowserMain extends Disposable {
         userDataProfileService: IUserDataProfileService,
         userDataProfilesService: BrowserUserDataProfilesService,
         fileService: FileService,
-        remoteAgentService: IRemoteAgentService,
         uriIdentityService: IUriIdentityService,
         policyService: IPolicyService,
         logService: ILogService,
@@ -575,7 +541,6 @@ export class BrowserMain extends Disposable {
                 userDataProfileService,
                 userDataProfilesService,
                 fileService,
-                remoteAgentService,
                 uriIdentityService,
                 policyService,
                 logService
@@ -760,7 +725,6 @@ export class BrowserMain extends Disposable {
         userDataProfileService: IUserDataProfileService,
         userDataProfilesService: IUserDataProfilesService,
         fileService: FileService,
-        remoteAgentService: IRemoteAgentService,
         uriIdentityService: IUriIdentityService,
         policyService: IPolicyService,
         logService: ILogService
@@ -783,7 +747,7 @@ export class BrowserMain extends Disposable {
         }
 
         const configurationCache = new ConfigurationCache(
-            [Schemas.file, Schemas.vscodeUserData, Schemas.tmp, 'vswork'],
+            [Schemas.file, Schemas.vscodeUserData, 'vswork'],
             environmentService,
             fileService
         );
@@ -793,7 +757,6 @@ export class BrowserMain extends Disposable {
             userDataProfileService,
             userDataProfilesService,
             fileService,
-            remoteAgentService,
             uriIdentityService,
             logService,
             policyService

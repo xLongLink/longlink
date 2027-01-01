@@ -3,31 +3,20 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onDidChangeFullscreen } from '@/vs/base/browser/browser.js';
-import { $, getActiveWindow, hide, show } from '@/vs/base/browser/dom.js';
+import { compactWindowEmitter } from '@/vs/workbench/browser/parts/editor/auxiliaryEditorActions.js';
+import { $, hide, show } from '@/vs/base/browser/dom.js';
 import { mainWindow } from '@/vs/base/browser/window.js';
-import { asPromise } from '@/vs/base/common/async.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
 import { onUnexpectedError } from '@/vs/base/common/errors.js';
 import { Emitter, Event } from '@/vs/base/common/event.js';
-import { DisposableStore, markAsSingleton, MutableDisposable } from '@/vs/base/common/lifecycle.js';
-import { isNative } from '@/vs/base/common/platform.js';
-import { localize, localize2 } from '@/vs/nls.js';
-import { Categories } from '@/vs/platform/action/common/actionCommonCategories.js';
-import { Action2, MenuId, registerAction2 } from '@/vs/platform/actions/common/actions.js';
+import { DisposableStore, MutableDisposable } from '@/vs/base/common/lifecycle.js';
 import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { ContextKeyExpr, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
 import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
 import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
 import { IStorageService } from '@/vs/platform/storage/common/storage.js';
 import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
-import { hasCustomTitlebar } from '@/vs/platform/window/common/window.js';
 
-import {
-    IsAuxiliaryWindowContext,
-    IsAuxiliaryWindowFocusedContext,
-    IsCompactTitleBarContext
-} from '@/vs/workbench/common/contextkeys.js';
+import { IsAuxiliaryWindowContext } from '@/vs/workbench/common/contextkeys.js';
 import { EditorCloseContext } from '@/vs/workbench/common/editor.js';
 import {
     IAuxiliaryWindowOpenOptions,
@@ -43,12 +32,9 @@ import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
 import {
     IWorkbenchLayoutService,
     Parts,
-    shouldShowCustomTitleBar
 } from '@/vs/workbench/services/layout/browser/layoutService.js';
 import { ILifecycleService } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
 import { IStatusbarService } from '@/vs/workbench/services/statusbar/browser/statusbar.js';
-import { ITitleService } from '@/vs/workbench/services/title/browser/titleService.js';
-import { IAuxiliaryTitlebarPart } from '@/ui/workbench/parts/titlebar/titlebarPart.js';
 import { WindowTitle } from '@/vs/workbench/browser/parts/titlebar/windowTitle.js';
 import { IEditorGroupView, IEditorPartsView } from '@/vs/workbench/browser/parts/editor/editor.js';
 import { EditorPart, IEditorPartUIState } from '@/ui/workbench/parts/editor/editorPart.js';
@@ -65,76 +51,6 @@ export interface ICreateAuxiliaryEditorPartResult {
     readonly disposables: DisposableStore;
 }
 
-const compactWindowEmitter = markAsSingleton(new Emitter<{ windowId: number; compact: boolean | 'toggle' }>());
-
-registerAction2(
-    class extends Action2 {
-        constructor() {
-            super({
-                id: 'workbench.action.toggleCompactAuxiliaryWindow',
-                title: localize2('toggleCompactAuxiliaryWindow', 'Toggle Window Compact Mode'),
-                category: Categories.View,
-                f1: true,
-                precondition: IsAuxiliaryWindowFocusedContext
-            });
-        }
-
-        override run(): Promise<void> {
-            return asPromise(() => {
-                compactWindowEmitter.fire({ windowId: getActiveWindow().vscodeWindowId, compact: 'toggle' });
-            });
-        }
-    }
-);
-
-registerAction2(
-    class extends Action2 {
-        constructor() {
-            super({
-                id: 'workbench.action.enableCompactAuxiliaryWindow',
-                title: localize('enableCompactAuxiliaryWindow', 'Turn On Compact Mode'),
-                icon: Codicon.screenFull,
-                menu: {
-                    id: MenuId.LayoutControlMenu,
-                    when: ContextKeyExpr.and(IsCompactTitleBarContext.toNegated(), IsAuxiliaryWindowContext),
-                    order: 0,
-                    group: 'navigation'
-                }
-            });
-        }
-
-        override run(): Promise<void> {
-            return asPromise(() => {
-                compactWindowEmitter.fire({ windowId: getActiveWindow().vscodeWindowId, compact: true });
-            });
-        }
-    }
-);
-
-registerAction2(
-    class extends Action2 {
-        constructor() {
-            super({
-                id: 'workbench.action.disableCompactAuxiliaryWindow',
-                title: localize('disableCompactAuxiliaryWindow', 'Turn Off Compact Mode'),
-                icon: Codicon.screenNormal,
-                menu: {
-                    id: MenuId.LayoutControlMenu,
-                    when: ContextKeyExpr.and(IsCompactTitleBarContext, IsAuxiliaryWindowContext),
-                    order: 0,
-                    group: 'navigation'
-                }
-            });
-        }
-
-        override run(): Promise<void> {
-            return asPromise(() => {
-                compactWindowEmitter.fire({ windowId: getActiveWindow().vscodeWindowId, compact: false });
-            });
-        }
-    }
-);
-
 export class AuxiliaryEditorPart {
     private static STATUS_BAR_VISIBILITY = 'workbench.statusBar.visible';
 
@@ -148,10 +64,7 @@ export class AuxiliaryEditorPart {
         @IConfigurationService
         private readonly configurationService: IConfigurationService,
         @IStatusbarService private readonly statusbarService: IStatusbarService,
-        @ITitleService private readonly titleService: ITitleService,
-        @IEditorService private readonly editorService: IEditorService,
-        @IWorkbenchLayoutService
-        private readonly layoutService: IWorkbenchLayoutService
+        @IEditorService private readonly editorService: IEditorService
     ) {}
 
     async create(label: string, options?: IAuxiliaryEditorPartOpenOptions): Promise<ICreateAuxiliaryEditorPartResult> {
@@ -166,10 +79,6 @@ export class AuxiliaryEditorPart {
 
             if (statusbarVisible) {
                 editorPartHeightOffset += statusbarPart.height;
-            }
-
-            if (titlebarPart && titlebarVisible) {
-                editorPartHeightOffset += titlebarPart.height;
             }
 
             return editorPartHeightOffset;
@@ -187,22 +96,6 @@ export class AuxiliaryEditorPart {
             }
         }
 
-        function updateTitlebarVisibility(fromEvent: boolean): void {
-            if (!titlebarPart) {
-                return;
-            }
-
-            if (titlebarVisible) {
-                show(titlebarPart.container);
-            } else {
-                hide(titlebarPart.container);
-            }
-
-            if (fromEvent) {
-                auxiliaryWindow.layout();
-            }
-        }
-
         function updateCompact(newCompact: boolean): void {
             if (newCompact === compact) {
                 return;
@@ -210,7 +103,6 @@ export class AuxiliaryEditorPart {
 
             compact = newCompact;
             auxiliaryWindow.updateOptions({ compact });
-            titlebarPart?.updateOptions({ compact });
             editorPart.updateOptions({ compact, compactAllowsSplit });
 
             const oldStatusbarVisible = statusbarVisible;
@@ -249,48 +141,7 @@ export class AuxiliaryEditorPart {
         );
 
         // Titlebar
-        let titlebarPart: IAuxiliaryTitlebarPart | undefined = undefined;
-        let titlebarVisible = false;
-        const useCustomTitle = isNative && hasCustomTitlebar(this.configurationService); // custom title in aux windows only enabled in native
-        if (useCustomTitle) {
-            titlebarPart = disposables.add(
-                this.titleService.createAuxiliaryTitlebarPart(
-                    auxiliaryWindow.container,
-                    editorPart,
-                    scopedEditorPartInstantiationService
-                )
-            );
-            titlebarPart.updateOptions({ compact });
-            titlebarVisible = shouldShowCustomTitleBar(this.configurationService, auxiliaryWindow.window, undefined);
-
-            const handleTitleBarVisibilityEvent = () => {
-                const oldTitlebarPartVisible = titlebarVisible;
-                titlebarVisible = shouldShowCustomTitleBar(
-                    this.configurationService,
-                    auxiliaryWindow.window,
-                    undefined
-                );
-                if (oldTitlebarPartVisible !== titlebarVisible) {
-                    updateTitlebarVisibility(true);
-                }
-            };
-
-            disposables.add(titlebarPart.onDidChange(() => auxiliaryWindow.layout()));
-            disposables.add(this.layoutService.onDidChangePartVisibility(() => handleTitleBarVisibilityEvent()));
-            disposables.add(
-                onDidChangeFullscreen((windowId) => {
-                    if (windowId !== auxiliaryWindow.window.vscodeWindowId) {
-                        return; // ignore all but our window
-                    }
-
-                    handleTitleBarVisibilityEvent();
-                })
-            );
-
-            updateTitlebarVisibility(false);
-        } else {
-            disposables.add(scopedEditorPartInstantiationService.createInstance(WindowTitle, auxiliaryWindow.window));
-        }
+        disposables.add(scopedEditorPartInstantiationService.createInstance(WindowTitle, auxiliaryWindow.window));
 
         // Statusbar
         const statusbarPart = disposables.add(
@@ -357,11 +208,8 @@ export class AuxiliaryEditorPart {
         // have a chance to react.
         disposables.add(
             auxiliaryWindow.onWillLayout((dimension) => {
-                const titlebarPartHeight = titlebarPart?.height ?? 0;
-                titlebarPart?.layout(dimension.width, titlebarPartHeight, 0, 0);
-
                 const editorPartHeight = dimension.height - computeEditorPartHeightOffset();
-                editorPart.layout(dimension.width, editorPartHeight, titlebarPartHeight, 0);
+                editorPart.layout(dimension.width, editorPartHeight, 0, 0);
 
                 statusbarPart.layout(dimension.width, statusbarPart.height, dimension.height - statusbarPart.height, 0);
             })

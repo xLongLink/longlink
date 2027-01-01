@@ -165,7 +165,6 @@ export interface IConfigurationEditingOptions extends IConfigurationUpdateOption
 
 export const enum EditableConfigurationTarget {
     USER_LOCAL = 1,
-    USER_REMOTE,
     WORKSPACE,
     WORKSPACE_FOLDER,
     LAYOUT
@@ -184,7 +183,6 @@ export class ConfigurationEditing {
     private queue: Queue<void>;
 
     constructor(
-        private readonly remoteSettingsResource: URI | null,
         @IWorkbenchConfigurationService
         private readonly configurationService: IWorkbenchConfigurationService,
         @IWorkspaceContextService
@@ -453,9 +451,6 @@ export class ConfigurationEditing {
             case EditableConfigurationTarget.USER_LOCAL:
                 this.preferencesService.openUserSettings(options)?.catch(onUnexpectedError);
                 break;
-            case EditableConfigurationTarget.USER_REMOTE:
-                this.preferencesService.openRemoteSettings(options)?.catch(onUnexpectedError);
-                break;
             case EditableConfigurationTarget.WORKSPACE:
                 this.preferencesService.openWorkspaceSettings(options)?.catch(onUnexpectedError);
                 break;
@@ -611,11 +606,6 @@ export class ConfigurationEditing {
                             'errorInvalidConfiguration',
                             'Unable to write into user settings. Please open the user settings to correct errors/warnings in it and try again.'
                         );
-                    case EditableConfigurationTarget.USER_REMOTE:
-                        return nls.localize(
-                            'errorInvalidRemoteConfiguration',
-                            'Unable to write into remote user settings. Please open the remote user settings to correct errors/warnings in it and try again.'
-                        );
                     case EditableConfigurationTarget.WORKSPACE:
                         return nls.localize(
                             'errorInvalidConfigurationWorkspace',
@@ -662,11 +652,6 @@ export class ConfigurationEditing {
                         return nls.localize(
                             'errorConfigurationFileDirty',
                             'Unable to write into user settings because the file has unsaved changes. Please save the user settings file first and then try again.'
-                        );
-                    case EditableConfigurationTarget.USER_REMOTE:
-                        return nls.localize(
-                            'errorRemoteConfigurationFileDirty',
-                            'Unable to write into remote user settings because the file has unsaved changes. Please save the remote user settings file first and then try again.'
                         );
                     case EditableConfigurationTarget.WORKSPACE:
                         return nls.localize(
@@ -721,11 +706,6 @@ export class ConfigurationEditing {
                             'errorConfigurationFileModifiedSince',
                             'Unable to write into user settings because the content of the file is newer.'
                         );
-                    case EditableConfigurationTarget.USER_REMOTE:
-                        return nls.localize(
-                            'errorRemoteConfigurationFileModifiedSince',
-                            'Unable to write into remote user settings because the content of the file is newer.'
-                        );
                     case EditableConfigurationTarget.WORKSPACE:
                         return nls.localize(
                             'errorConfigurationFileModifiedSinceWorkspace',
@@ -749,8 +729,6 @@ export class ConfigurationEditing {
         switch (target) {
             case EditableConfigurationTarget.USER_LOCAL:
                 return nls.localize('userTarget', 'User Settings');
-            case EditableConfigurationTarget.USER_REMOTE:
-                return nls.localize('remoteUserTarget', 'Remote User Settings');
             case EditableConfigurationTarget.WORKSPACE:
                 return nls.localize('workspaceTarget', 'Workspace Settings');
             case EditableConfigurationTarget.WORKSPACE_FOLDER:
@@ -837,8 +815,7 @@ export class ConfigurationEditing {
             // Global launches are not supported
             if (
                 operation.workspaceStandAloneConfigurationKey !== MCP_CONFIGURATION_KEY &&
-                (target === EditableConfigurationTarget.USER_LOCAL ||
-                    target === EditableConfigurationTarget.USER_REMOTE)
+                    target === EditableConfigurationTarget.USER_LOCAL
             ) {
                 throw this.toConfigurationEditingError(
                     ConfigurationEditingErrorCode.ERROR_INVALID_USER_TARGET,
@@ -1019,7 +996,7 @@ export class ConfigurationEditing {
             // Only the layout that was active when the value was updated: none means that no named layout was active, also when one is active now
             return { key, jsonPath, value: config.value, resource: layoutSettingsResource, target };
         }
-        if (target === EditableConfigurationTarget.USER_LOCAL || target === EditableConfigurationTarget.USER_REMOTE) {
+        if (target === EditableConfigurationTarget.USER_LOCAL) {
             return {
                 key,
                 jsonPath,
@@ -1066,9 +1043,6 @@ export class ConfigurationEditing {
                 }
                 return this.userDataProfileService.currentProfile.settingsResource;
             }
-        }
-        if (target === EditableConfigurationTarget.USER_REMOTE) {
-            return this.remoteSettingsResource;
         }
         const workbenchState = this.contextService.getWorkbenchState();
         if (workbenchState !== WorkbenchState.EMPTY) {

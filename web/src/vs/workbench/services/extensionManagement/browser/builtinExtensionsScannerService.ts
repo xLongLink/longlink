@@ -5,11 +5,9 @@
 
 import { mainWindow } from '@/vs/base/browser/window.js';
 import { builtinExtensionsPath, FileAccess } from '@/vs/base/common/network.js';
-import { isWeb, Language } from '@/vs/base/common/platform.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { isWeb } from '@/vs/base/common/platform.js';
 import { getGalleryExtensionId } from '@/vs/platform/extensionManagement/common/extensionManagementUtil.js';
 import { ITranslations, localizeManifest } from '@/vs/platform/extensionManagement/common/extensionNls.js';
-import { IExtensionResourceLoaderService } from '@/vs/platform/extensionResourceLoader/common/extensionResourceLoader.js';
 import {
     ExtensionType,
     IBuiltinExtensionsScannerService,
@@ -19,7 +17,6 @@ import {
 } from '@/vs/platform/extensions/common/extensions.js';
 import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
 import { ILogService } from '@/vs/platform/log/common/log.js';
-import { IProductService } from '@/vs/platform/product/common/productService.js';
 import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
 
 import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
@@ -37,29 +34,13 @@ export class BuiltinExtensionsScannerService implements IBuiltinExtensionsScanne
 
     private readonly builtinExtensionsPromises: Promise<IExtension>[] = [];
 
-    private nlsUrl: URI | undefined;
-
     constructor(
         @IWorkbenchEnvironmentService
         environmentService: IWorkbenchEnvironmentService,
         @IUriIdentityService uriIdentityService: IUriIdentityService,
-        @IExtensionResourceLoaderService
-        private readonly extensionResourceLoaderService: IExtensionResourceLoaderService,
-        @IProductService productService: IProductService,
-        @ILogService private readonly logService: ILogService
+        @ILogService logService: ILogService
     ) {
         if (isWeb) {
-            const nlsBaseUrl = productService.extensionsGallery?.nlsBaseUrl;
-            // Only use the nlsBaseUrl if we are using a language other than the default, English.
-            if (nlsBaseUrl && productService.commit && !Language.isDefaultVariant()) {
-                this.nlsUrl = URI.joinPath(
-                    URI.parse(nlsBaseUrl),
-                    productService.commit,
-                    productService.version,
-                    Language.value()
-                );
-            }
-
             const builtinExtensionsServiceUrl = FileAccess.asBrowserUri(builtinExtensionsPath);
             if (builtinExtensionsServiceUrl) {
                 let bundledExtensions: IBundledExtension[] = [];
@@ -92,7 +73,7 @@ export class BuiltinExtensionsScannerService implements IBuiltinExtensionsScanne
                         type: ExtensionType.System,
                         isBuiltin: true,
                         manifest: e.packageNLS
-                            ? await this.localizeManifest(id, e.packageJSON, e.packageNLS)
+                            ? localizeManifest(logService, e.packageJSON, e.packageNLS)
                             : e.packageJSON,
                         readmeUrl: e.readmePath
                             ? uriIdentityService.extUri.joinPath(builtinExtensionsServiceUrl, e.readmePath)
@@ -112,26 +93,6 @@ export class BuiltinExtensionsScannerService implements IBuiltinExtensionsScanne
 
     async scanBuiltinExtensions(): Promise<IExtension[]> {
         return [...(await Promise.all(this.builtinExtensionsPromises))];
-    }
-
-    private async localizeManifest(
-        extensionId: string,
-        manifest: IExtensionManifest,
-        fallbackTranslations: ITranslations
-    ): Promise<IExtensionManifest> {
-        if (!this.nlsUrl) {
-            return localizeManifest(this.logService, manifest, fallbackTranslations);
-        }
-        // the `package` endpoint returns the translations in a key-value format similar to the package.nls.json file.
-        const uri = URI.joinPath(this.nlsUrl, extensionId, 'package');
-        try {
-            const res = await this.extensionResourceLoaderService.readExtensionResource(uri);
-            const json = JSON.parse(res.toString()) as ITranslations;
-            return localizeManifest(this.logService, manifest, json, fallbackTranslations);
-        } catch (e) {
-            this.logService.error(e as Error);
-            return localizeManifest(this.logService, manifest, fallbackTranslations);
-        }
     }
 }
 

@@ -1,0 +1,762 @@
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+import assert from 'assert';
+
+import { asPromise } from '@/vs/base/common/async.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { Event } from '@/vs/base/common/event.js';
+import { hash } from '@/vs/base/common/hash.js';
+import * as json from '@/vs/base/common/json.js';
+import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { PolicyCategory } from '@/vs/base/common/policy.js';
+import { joinPath } from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
+import * as uuid from '@/vs/base/common/uuid.js';
+import { runWithFakedTimers } from '@web/tests/editor/core/common/timeTravelScheduler.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
+import { ITextModelService } from '@/vs/editor/common/services/resolverService.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { ConfigurationTarget, IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import {
+    Extensions as ConfigurationExtensions,
+    IConfigurationRegistry
+} from '@/vs/platform/configuration/common/configurationRegistry.js';
+import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { FileService } from '@/vs/platform/files/common/fileService.js';
+import { InMemoryFileSystemProvider } from '@/vs/platform/files/common/inMemoryFilesystemProvider.js';
+import { NullLogService } from '@/vs/platform/log/common/log.js';
+import { INotificationService } from '@/vs/platform/notification/common/notification.js';
+import { FilePolicyService } from '@/vs/platform/policy/common/filePolicyService.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
+import { UriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentityService.js';
+import { FileUserDataProvider } from '@/vs/platform/userData/common/fileUserDataProvider.js';
+import {
+    InMemoryUserDataProfilesService,
+    IUserDataProfilesService
+} from '@/vs/platform/userDataProfile/common/userDataProfile.js';
+import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
+import { getSingleFolderWorkspaceIdentifier } from '@/vs/platform/workspaces/common/workspaceIdentifier.js';
+import * as sinon from 'sinon';
+
+import { CommandService } from '@/vs/workbench/services/commands/common/commandService.js';
+import { WorkspaceService } from '@/vs/workbench/services/configuration/browser/configurationService.js';
+import {
+    FOLDER_SETTINGS_PATH,
+    IConfigurationCache,
+    USER_STANDALONE_CONFIGURATIONS,
+    WORKSPACE_STANDALONE_CONFIGURATIONS
+} from '@/vs/workbench/services/configuration/common/configuration.js';
+import {
+    ConfigurationEditing,
+    ConfigurationEditingError,
+    ConfigurationEditingErrorCode,
+    EditableConfigurationTarget
+} from '@/vs/workbench/services/configuration/common/configurationEditing.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IBrowserWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/browser/environmentService.js';
+import {
+    IKeybindingEditingService,
+    KeybindingsEditingService
+} from '@/vs/workbench/services/keybinding/common/keybindingEditing.js';
+import { IPreferencesService } from '@/vs/workbench/services/preferences/common/preferences.js';
+import { ITextFileService } from '@/vs/workbench/services/textfile/common/textfiles.js';
+import { TextModelResolverService } from '@/vs/workbench/services/textmodelResolver/common/textModelResolverService.js';
+import { IUserDataProfileService } from '@/vs/workbench/services/userDataProfile/common/userDataProfile.js';
+import { UserDataProfileService } from '@/vs/workbench/services/userDataProfile/common/userDataProfileService.js';
+import {
+    TestEnvironmentService,
+    TestTextFileService,
+    workbenchInstantiationService
+} from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
+
+const ROOT = URI.file('tests').with({ scheme: 'vscode-tests' });
+
+class ConfigurationCache implements IConfigurationCache {
+    needsCaching(_resource: URI): boolean {
+        return false;
+    }
+    read(): Promise<string> {
+        return Promise.resolve('');
+    }
+    async write(): Promise<void> {}
+    async remove(): Promise<void> {}
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+    return !!value && typeof value === 'object' && !Array.isArray(value);
+}
+function parseSettings(text: string) {
+    const value: unknown = json.parse(text);
+    assert.ok(isRecord(value));
+    return value;
+}
+suite('ConfigurationEditing', () => {
+    let instantiationService: TestInstantiationService;
+    let userDataProfileService: IUserDataProfileService;
+    let environmentService: IBrowserWorkbenchEnvironmentService;
+    let fileService: IFileService;
+    let workspaceService: WorkspaceService;
+    let testObject: ConfigurationEditing;
+
+    suiteSetup(() => {
+        const configurationRegistry = Registry.as<IConfigurationRegistry>(ConfigurationExtensions.Configuration);
+        configurationRegistry.registerConfiguration({
+            id: '_test',
+            type: 'object',
+            properties: {
+                'configurationEditing.service.testSetting': { type: 'string', default: 'isSet' },
+                'configurationEditing.service.testSettingTwo': { type: 'string', default: 'isSet' },
+                'configurationEditing.service.testSettingThree': { type: 'string', default: 'isSet' },
+                'configurationEditing.service.layoutSetting': {
+                    type: 'string',
+                    default: 'isSet',
+                    layoutOverridable: true
+                },
+                'configurationEditing.service.policySetting': {
+                    type: 'string',
+                    default: 'isSet',
+                    policy: {
+                        name: 'configurationEditing.service.policySetting',
+                        category: PolicyCategory.Extensions,
+                        minimumVersion: '1.0.0',
+                        localization: { description: { key: '', value: '' } }
+                    }
+                }
+            }
+        });
+    });
+
+    const disposables = ensureNoDisposablesAreLeakedInTestSuite();
+
+    setup(async () => {
+        disposables.add(toDisposable(() => sinon.restore()));
+        const logService = new NullLogService();
+        fileService = disposables.add(new FileService(logService));
+        const fileSystemProvider = disposables.add(new InMemoryFileSystemProvider());
+        disposables.add(fileService.registerProvider(ROOT.scheme, fileSystemProvider));
+
+        const workspaceFolder = joinPath(ROOT, uuid.generateUuid());
+        await fileService.createFolder(workspaceFolder);
+
+        instantiationService = workbenchInstantiationService(undefined, disposables);
+        environmentService = TestEnvironmentService;
+        environmentService.policyFile = joinPath(workspaceFolder, 'policies.json');
+        instantiationService.stub(IEnvironmentService, environmentService);
+        const uriIdentityService = disposables.add(new UriIdentityService(fileService));
+        const userDataProfilesService = instantiationService.stub(
+            IUserDataProfilesService,
+            disposables.add(
+                new InMemoryUserDataProfilesService(environmentService, fileService, uriIdentityService, logService)
+            )
+        );
+        userDataProfileService = disposables.add(new UserDataProfileService(userDataProfilesService.defaultProfile));
+        instantiationService.stub(IUserDataProfileService, userDataProfileService);
+        disposables.add(
+            fileService.registerProvider(
+                Schemas.vscodeUserData,
+                disposables.add(
+                    new FileUserDataProvider(
+                        ROOT.scheme,
+                        fileSystemProvider,
+                        Schemas.vscodeUserData,
+                        userDataProfilesService,
+                        uriIdentityService,
+                        logService
+                    )
+                )
+            )
+        );
+        instantiationService.stub(IFileService, fileService);
+        workspaceService = disposables.add(
+            new WorkspaceService(
+                { configurationCache: new ConfigurationCache() },
+                environmentService,
+                userDataProfileService,
+                userDataProfilesService,
+                fileService,
+                uriIdentityService,
+                new NullLogService(),
+                disposables.add(new FilePolicyService(environmentService.policyFile, fileService, logService))
+            )
+        );
+        await workspaceService.initialize({ id: hash(workspaceFolder.toString()).toString(16), uri: workspaceFolder });
+        instantiationService.stub(IWorkspaceContextService, workspaceService);
+
+        await workspaceService.initialize(getSingleFolderWorkspaceIdentifier(workspaceFolder));
+        instantiationService.stub(IConfigurationService, workspaceService);
+        instantiationService.stub(
+            IKeybindingEditingService,
+            disposables.add(instantiationService.createInstance(KeybindingsEditingService))
+        );
+        instantiationService.stub(
+            ITextFileService,
+            disposables.add(instantiationService.createInstance(TestTextFileService))
+        );
+        instantiationService.stub(
+            ITextModelService,
+            <ITextModelService>disposables.add(instantiationService.createInstance(TextModelResolverService))
+        );
+        instantiationService.stub(ICommandService, CommandService);
+        testObject = instantiationService.createInstance(ConfigurationEditing);
+    });
+
+    test('errors cases - invalid key', async () => {
+        try {
+            await testObject.writeConfiguration(
+                EditableConfigurationTarget.WORKSPACE,
+                { key: 'unknown.key', value: 'value' },
+                { donotNotifyError: true }
+            );
+        } catch (error: unknown) {
+            assert.ok(error instanceof ConfigurationEditingError);
+            assert.strictEqual(error.code, ConfigurationEditingErrorCode.ERROR_UNKNOWN_KEY);
+            return;
+        }
+        assert.fail('Should fail with ERROR_UNKNOWN_KEY');
+    });
+
+    test('errors cases - no workspace', async () => {
+        await workspaceService.initialize({ id: uuid.generateUuid() });
+        try {
+            await testObject.writeConfiguration(
+                EditableConfigurationTarget.WORKSPACE,
+                { key: 'configurationEditing.service.testSetting', value: 'value' },
+                { donotNotifyError: true }
+            );
+        } catch (error: unknown) {
+            assert.ok(error instanceof ConfigurationEditingError);
+            assert.strictEqual(error.code, ConfigurationEditingErrorCode.ERROR_NO_WORKSPACE_OPENED);
+            return;
+        }
+        assert.fail('Should fail with ERROR_NO_WORKSPACE_OPENED');
+    });
+
+    test('errors cases - invalid configuration', async () => {
+        await fileService.writeFile(
+            userDataProfileService.currentProfile.settingsResource,
+            VSBuffer.fromString(',,,,,,,,,,,,,,')
+        );
+        try {
+            await testObject.writeConfiguration(
+                EditableConfigurationTarget.USER_LOCAL,
+                { key: 'configurationEditing.service.testSetting', value: 'value' },
+                { donotNotifyError: true }
+            );
+        } catch (error: unknown) {
+            assert.ok(error instanceof ConfigurationEditingError);
+            assert.strictEqual(error.code, ConfigurationEditingErrorCode.ERROR_INVALID_CONFIGURATION);
+            return;
+        }
+        assert.fail('Should fail with ERROR_INVALID_CONFIGURATION');
+    });
+
+    test('errors cases - invalid global MCP configuration', async () => {
+        const resource = joinPath(environmentService.userRoamingDataHome, USER_STANDALONE_CONFIGURATIONS.mcp);
+        await fileService.writeFile(resource, VSBuffer.fromString(',,,,,,,,,,,,,,'));
+        try {
+            await testObject.writeConfiguration(
+                EditableConfigurationTarget.USER_LOCAL,
+                { key: 'mcp.configurationEditing.service.testSetting', value: 'value' },
+                { donotNotifyError: true }
+            );
+        } catch (error: unknown) {
+            assert.ok(error instanceof ConfigurationEditingError);
+            assert.strictEqual(error.code, ConfigurationEditingErrorCode.ERROR_INVALID_CONFIGURATION);
+            return;
+        }
+        assert.fail('Should fail with ERROR_INVALID_CONFIGURATION');
+    });
+
+    test('errors cases - dirty', async () => {
+        instantiationService.stub(ITextFileService, 'isDirty', true);
+        try {
+            await testObject.writeConfiguration(
+                EditableConfigurationTarget.USER_LOCAL,
+                { key: 'configurationEditing.service.testSetting', value: 'value' },
+                { donotNotifyError: true }
+            );
+        } catch (error: unknown) {
+            assert.ok(error instanceof ConfigurationEditingError);
+            assert.strictEqual(error.code, ConfigurationEditingErrorCode.ERROR_CONFIGURATION_FILE_DIRTY);
+            return;
+        }
+        assert.fail('Should fail with ERROR_CONFIGURATION_FILE_DIRTY error.');
+    });
+
+    test('Open Settings of a write to the settings of a layout that failed opens the settings of that layout, also once another layout or none is active', async () => {
+        const debugResource = joinPath(ROOT, 'layouts', 'debug', 'settings.json');
+        await fileService.writeFile(debugResource, VSBuffer.fromString(',,,,,,,,,,,,,,'));
+        workspaceService.setLayoutSettings({ name: 'Debug', resource: debugResource });
+        const opened: string[] = [];
+        instantiationService.stub(IPreferencesService, {
+            openLayoutSettings: () =>
+                asPromise(() => {
+                    opened.push(`settings of ${workspaceService.layoutSettings?.name}`);
+                    return undefined;
+                })
+        });
+        instantiationService.stub(IEditorService, 'openEditor', (editor: { resource: URI }) =>
+            asPromise(() => {
+                opened.push(editor.resource.toString());
+                return undefined;
+            })
+        );
+        const prompt = sinon.spy(instantiationService.get(INotificationService), 'prompt');
+        const configurationEditing = instantiationService.createInstance(ConfigurationEditing);
+
+        await configurationEditing.writeConfiguration(
+            EditableConfigurationTarget.LAYOUT,
+            { key: 'configurationEditing.service.layoutSetting', value: 'value' },
+            { layoutSettingsResource: debugResource }
+        );
+        const message = prompt.firstCall.args[1];
+        const openSettings = prompt.firstCall.args[2].find((choice) => choice.label === 'Open Settings')!;
+        openSettings.run();
+        workspaceService.setLayoutSettings({
+            name: 'Focus',
+            resource: joinPath(ROOT, 'layouts', 'focus', 'settings.json')
+        });
+        openSettings.run();
+        workspaceService.setLayoutSettings(undefined);
+        openSettings.run();
+
+        assert.deepStrictEqual(
+            { message, opened },
+            {
+                message:
+                    'Unable to write into layout settings. Please open the layout settings to correct errors/warnings in it and try again.',
+                opened: ['settings of Debug', debugResource.toString(), debugResource.toString()]
+            }
+        );
+    });
+
+    for (const switchProfile of [false, true]) {
+        test(`Save and Retry preserves the original profile's settings and drafts${switchProfile ? ' after switching profiles' : ''}`, async () => {
+            workspaceService.acquireInstantiationService(instantiationService);
+            const profilesService = instantiationService.get(IUserDataProfilesService);
+            const profile = await profilesService.createNamedProfile('Profile A');
+            const otherProfile = await profilesService.createNamedProfile('Profile B');
+            const key = 'configurationEditing.service.testSetting';
+            const draftKey = 'configurationEditing.service.testSettingTwo';
+            await fileService.writeFile(
+                profile.settingsResource,
+                VSBuffer.fromString(JSON.stringify({ [key]: 'profile A' }))
+            );
+            await fileService.writeFile(
+                otherProfile.settingsResource,
+                VSBuffer.fromString(JSON.stringify({ [key]: 'profile B' }))
+            );
+            await userDataProfileService.updateCurrentProfile(profile);
+
+            const model = disposables.add(
+                await instantiationService.get(ITextModelService).createModelReference(profile.settingsResource)
+            );
+            const otherModel = disposables.add(
+                await instantiationService.get(ITextModelService).createModelReference(otherProfile.settingsResource)
+            );
+            const textFileService = instantiationService.get(ITextFileService);
+            try {
+                model.object.textEditorModel.setValue(JSON.stringify({ [key]: 'profile A', [draftKey]: 'draft A' }));
+                otherModel.object.textEditorModel.setValue(
+                    JSON.stringify({ [key]: 'profile B', [draftKey]: 'draft B' })
+                );
+                const prompt = sinon.spy(instantiationService.get(INotificationService), 'prompt');
+
+                await workspaceService.updateValue(key, 'updated A', ConfigurationTarget.USER_LOCAL);
+                assert.strictEqual(prompt.callCount, 1);
+                const retry = prompt.firstCall.args[2][0];
+                assert.strictEqual(retry.label, 'Save and Retry');
+                if (switchProfile) {
+                    await userDataProfileService.updateCurrentProfile(otherProfile);
+                }
+                await retry.run();
+
+                assert.deepStrictEqual(
+                    {
+                        settings: parseSettings(
+                            (await fileService.readFile(profile.settingsResource)).value.toString()
+                        ),
+                        otherSettings: parseSettings(
+                            (await fileService.readFile(otherProfile.settingsResource)).value.toString()
+                        ),
+                        dirty: textFileService.isDirty(profile.settingsResource),
+                        otherDirty: textFileService.isDirty(otherProfile.settingsResource),
+                        otherDraft: parseSettings(otherModel.object.textEditorModel.getValue())
+                    },
+                    {
+                        settings: { [key]: 'updated A', [draftKey]: 'draft A' },
+                        otherSettings: { [key]: 'profile B' },
+                        dirty: false,
+                        otherDirty: true,
+                        otherDraft: { [key]: 'profile B', [draftKey]: 'draft B' }
+                    }
+                );
+            } finally {
+                await textFileService.revert(profile.settingsResource);
+                await textFileService.revert(otherProfile.settingsResource);
+                const disposed = Promise.all([
+                    Event.toPromise(model.object.textEditorModel.onWillDispose),
+                    Event.toPromise(otherModel.object.textEditorModel.onWillDispose)
+                ]);
+                model.dispose();
+                otherModel.dispose();
+                await disposed;
+            }
+        });
+    }
+
+    test('do not notify error', async () => {
+        instantiationService.stub(ITextFileService, 'isDirty', true);
+        const target = sinon.stub();
+        instantiationService.stub(INotificationService, <INotificationService>{
+            prompt: target,
+            _serviceBrand: undefined,
+            filter: false,
+            onDidChangeFilter: undefined!,
+            notify: null!,
+            error: null!,
+            info: null!,
+            warn: null!,
+            status: null!,
+            setFilter: null!,
+            getFilter: null!,
+            getFilters: null!,
+            removeFilter: null!
+        });
+        try {
+            await testObject.writeConfiguration(
+                EditableConfigurationTarget.USER_LOCAL,
+                { key: 'configurationEditing.service.testSetting', value: 'value' },
+                { donotNotifyError: true }
+            );
+        } catch (error: unknown) {
+            assert.ok(error instanceof ConfigurationEditingError);
+            assert.strictEqual(false, target.calledOnce);
+            assert.strictEqual(error.code, ConfigurationEditingErrorCode.ERROR_CONFIGURATION_FILE_DIRTY);
+            return;
+        }
+        assert.fail('Should fail with ERROR_CONFIGURATION_FILE_DIRTY error.');
+    });
+
+    test('errors cases - ERROR_POLICY_CONFIGURATION', () =>
+        runWithFakedTimers({ useFakeTimers: true }, async () => {
+            const promise = Event.toPromise(instantiationService.get(IConfigurationService).onDidChangeConfiguration);
+            await fileService.writeFile(
+                environmentService.policyFile!,
+                VSBuffer.fromString('{ "configurationEditing.service.policySetting": "policyValue" }')
+            );
+            await promise;
+            try {
+                await testObject.writeConfiguration(
+                    EditableConfigurationTarget.USER_LOCAL,
+                    { key: 'configurationEditing.service.policySetting', value: 'value' },
+                    { donotNotifyError: true }
+                );
+            } catch (error: unknown) {
+                assert.ok(error instanceof ConfigurationEditingError);
+                assert.strictEqual(error.code, ConfigurationEditingErrorCode.ERROR_POLICY_CONFIGURATION);
+                return;
+            }
+            assert.fail('Should fail with ERROR_POLICY_CONFIGURATION');
+        }));
+
+    test('write policy setting - when not set', async () => {
+        await testObject.writeConfiguration(
+            EditableConfigurationTarget.USER_LOCAL,
+            { key: 'configurationEditing.service.policySetting', value: 'value' },
+            { donotNotifyError: true }
+        );
+        const contents = await fileService.readFile(userDataProfileService.currentProfile.settingsResource);
+        const parsed = parseSettings(contents.value.toString());
+        assert.strictEqual(parsed['configurationEditing.service.policySetting'], 'value');
+    });
+
+    test('write one setting - empty file', async () => {
+        await testObject.writeConfiguration(EditableConfigurationTarget.USER_LOCAL, {
+            key: 'configurationEditing.service.testSetting',
+            value: 'value'
+        });
+        const contents = await fileService.readFile(userDataProfileService.currentProfile.settingsResource);
+        const parsed = parseSettings(contents.value.toString());
+        assert.strictEqual(parsed['configurationEditing.service.testSetting'], 'value');
+    });
+
+    test('write one setting - existing file', async () => {
+        await fileService.writeFile(
+            userDataProfileService.currentProfile.settingsResource,
+            VSBuffer.fromString('{ "my.super.setting": "my.super.value" }')
+        );
+        await testObject.writeConfiguration(EditableConfigurationTarget.USER_LOCAL, {
+            key: 'configurationEditing.service.testSetting',
+            value: 'value'
+        });
+
+        const contents = await fileService.readFile(userDataProfileService.currentProfile.settingsResource);
+        const parsed = parseSettings(contents.value.toString());
+        assert.strictEqual(parsed['configurationEditing.service.testSetting'], 'value');
+        assert.strictEqual(parsed['my.super.setting'], 'my.super.value');
+    });
+
+    test('remove an existing setting - existing file', async () => {
+        await fileService.writeFile(
+            userDataProfileService.currentProfile.settingsResource,
+            VSBuffer.fromString(
+                '{ "my.super.setting": "my.super.value", "configurationEditing.service.testSetting": "value" }'
+            )
+        );
+        await testObject.writeConfiguration(EditableConfigurationTarget.USER_LOCAL, {
+            key: 'configurationEditing.service.testSetting',
+            value: undefined
+        });
+
+        const contents = await fileService.readFile(userDataProfileService.currentProfile.settingsResource);
+        const parsed = parseSettings(contents.value.toString());
+        assert.deepStrictEqual(Object.keys(parsed), ['my.super.setting']);
+        assert.strictEqual(parsed['my.super.setting'], 'my.super.value');
+    });
+
+    test('remove non existing setting - existing file', async () => {
+        await fileService.writeFile(
+            userDataProfileService.currentProfile.settingsResource,
+            VSBuffer.fromString('{ "my.super.setting": "my.super.value" }')
+        );
+        await testObject.writeConfiguration(EditableConfigurationTarget.USER_LOCAL, {
+            key: 'configurationEditing.service.testSetting',
+            value: undefined
+        });
+
+        const contents = await fileService.readFile(userDataProfileService.currentProfile.settingsResource);
+        const parsed = parseSettings(contents.value.toString());
+        assert.deepStrictEqual(Object.keys(parsed), ['my.super.setting']);
+        assert.strictEqual(parsed['my.super.setting'], 'my.super.value');
+    });
+
+    test('write overridable settings to user settings', async () => {
+        const key = '[language]';
+        const value = { 'configurationEditing.service.testSetting': 'overridden value' };
+        await testObject.writeConfiguration(EditableConfigurationTarget.USER_LOCAL, { key, value });
+
+        const contents = await fileService.readFile(userDataProfileService.currentProfile.settingsResource);
+        const parsed = parseSettings(contents.value.toString());
+        assert.deepStrictEqual(parsed[key], value);
+    });
+
+    test('write overridable settings to workspace settings', async () => {
+        const key = '[language]';
+        const value = { 'configurationEditing.service.testSetting': 'overridden value' };
+        await testObject.writeConfiguration(EditableConfigurationTarget.WORKSPACE, { key, value });
+
+        const contents = await fileService.readFile(
+            joinPath(workspaceService.getWorkspace().folders[0].uri, FOLDER_SETTINGS_PATH)
+        );
+        const parsed = parseSettings(contents.value.toString());
+        assert.deepStrictEqual(parsed[key], value);
+    });
+
+    test('write overridable settings to workspace folder settings', async () => {
+        const key = '[language]';
+        const value = { 'configurationEditing.service.testSetting': 'overridden value' };
+        const folderSettingsFile = joinPath(workspaceService.getWorkspace().folders[0].uri, FOLDER_SETTINGS_PATH);
+        await testObject.writeConfiguration(
+            EditableConfigurationTarget.WORKSPACE_FOLDER,
+            { key, value },
+            { scopes: { resource: folderSettingsFile } }
+        );
+
+        const contents = await fileService.readFile(folderSettingsFile);
+        const parsed = parseSettings(contents.value.toString());
+        assert.deepStrictEqual(parsed[key], value);
+    });
+
+    test('write workspace standalone setting - empty file', async () => {
+        const target = joinPath(
+            workspaceService.getWorkspace().folders[0].uri,
+            WORKSPACE_STANDALONE_CONFIGURATIONS.mcp
+        );
+        await testObject.writeConfiguration(EditableConfigurationTarget.WORKSPACE, {
+            key: 'mcp.service.testSetting',
+            value: 'value'
+        });
+
+        const contents = await fileService.readFile(target);
+        const parsed = parseSettings(contents.value.toString());
+        assert.strictEqual(parsed['service.testSetting'], 'value');
+    });
+
+    test('write user standalone setting - empty file', async () => {
+        const target = joinPath(environmentService.userRoamingDataHome, USER_STANDALONE_CONFIGURATIONS.mcp);
+        await testObject.writeConfiguration(EditableConfigurationTarget.USER_LOCAL, {
+            key: 'mcp.service.testSetting',
+            value: 'value'
+        });
+
+        const contents = await fileService.readFile(target);
+        const parsed = parseSettings(contents.value.toString());
+        assert.strictEqual(parsed['service.testSetting'], 'value');
+    });
+
+    test('write workspace standalone setting - existing file', async () => {
+        const target = joinPath(
+            workspaceService.getWorkspace().folders[0].uri,
+            WORKSPACE_STANDALONE_CONFIGURATIONS.mcp
+        );
+        await fileService.writeFile(target, VSBuffer.fromString('{ "my.super.setting": "my.super.value" }'));
+
+        await testObject.writeConfiguration(EditableConfigurationTarget.WORKSPACE, {
+            key: 'mcp.service.testSetting',
+            value: 'value'
+        });
+
+        const contents = await fileService.readFile(target);
+        const parsed = parseSettings(contents.value.toString());
+        assert.strictEqual(parsed['service.testSetting'], 'value');
+        assert.strictEqual(parsed['my.super.setting'], 'my.super.value');
+    });
+
+    test('write user standalone mcp setting - existing file', async () => {
+        const target = joinPath(environmentService.userRoamingDataHome, USER_STANDALONE_CONFIGURATIONS.mcp);
+        await fileService.writeFile(target, VSBuffer.fromString('{ "my.super.setting": "my.super.value" }'));
+
+        await testObject.writeConfiguration(EditableConfigurationTarget.USER_LOCAL, {
+            key: 'mcp.service.testSetting',
+            value: 'value'
+        });
+
+        const contents = await fileService.readFile(target);
+        const parsed = parseSettings(contents.value.toString());
+        assert.strictEqual(parsed['service.testSetting'], 'value');
+        assert.strictEqual(parsed['my.super.setting'], 'my.super.value');
+    });
+
+    test('write workspace standalone setting - empty file - full JSON', async () => {
+        await testObject.writeConfiguration(EditableConfigurationTarget.WORKSPACE, {
+            key: 'mcp',
+            value: { servers: { example: { command: 'example' } } }
+        });
+
+        const target = joinPath(
+            workspaceService.getWorkspace().folders[0].uri,
+            WORKSPACE_STANDALONE_CONFIGURATIONS.mcp
+        );
+        const contents = await fileService.readFile(target);
+        const parsed = parseSettings(contents.value.toString());
+        assert.deepStrictEqual(parsed.servers, { example: { command: 'example' } });
+    });
+
+    test('write user standalone setting - empty file - full JSON', async () => {
+        await testObject.writeConfiguration(EditableConfigurationTarget.USER_LOCAL, {
+            key: 'mcp',
+            value: { servers: { example: { command: 'example' } } }
+        });
+
+        const target = joinPath(environmentService.userRoamingDataHome, USER_STANDALONE_CONFIGURATIONS.mcp);
+        const contents = await fileService.readFile(target);
+        const parsed = parseSettings(contents.value.toString());
+        assert.deepStrictEqual(parsed.servers, { example: { command: 'example' } });
+    });
+
+    test('write workspace standalone setting - existing file - full JSON', async () => {
+        const target = joinPath(
+            workspaceService.getWorkspace().folders[0].uri,
+            WORKSPACE_STANDALONE_CONFIGURATIONS.mcp
+        );
+        await fileService.writeFile(target, VSBuffer.fromString('{ "my.super.setting": "my.super.value" }'));
+
+        await testObject.writeConfiguration(EditableConfigurationTarget.WORKSPACE, {
+            key: 'mcp',
+            value: { servers: { example: { command: 'example' } } }
+        });
+
+        const contents = await fileService.readFile(target);
+        const parsed = parseSettings(contents.value.toString());
+        assert.deepStrictEqual(parsed.servers, { example: { command: 'example' } });
+    });
+
+    test('write user standalone setting - existing file - full JSON', async () => {
+        const target = joinPath(environmentService.userRoamingDataHome, USER_STANDALONE_CONFIGURATIONS.mcp);
+        await fileService.writeFile(target, VSBuffer.fromString('{ "my.super.setting": "my.super.value" }'));
+
+        await testObject.writeConfiguration(EditableConfigurationTarget.USER_LOCAL, {
+            key: 'mcp',
+            value: { servers: { example: { command: 'example' } } }
+        });
+
+        const contents = await fileService.readFile(target);
+        const parsed = parseSettings(contents.value.toString());
+        assert.deepStrictEqual(parsed.servers, { example: { command: 'example' } });
+    });
+
+    test('write workspace standalone setting - existing file with JSON errors - full JSON', async () => {
+        const target = joinPath(
+            workspaceService.getWorkspace().folders[0].uri,
+            WORKSPACE_STANDALONE_CONFIGURATIONS.mcp
+        );
+        await fileService.writeFile(target, VSBuffer.fromString('{ "my.super.setting": ')); // invalid JSON
+
+        await testObject.writeConfiguration(EditableConfigurationTarget.WORKSPACE, {
+            key: 'mcp',
+            value: { servers: { example: { command: 'example' } } }
+        });
+
+        const contents = await fileService.readFile(target);
+        const parsed = parseSettings(contents.value.toString());
+        assert.deepStrictEqual(parsed.servers, { example: { command: 'example' } });
+    });
+
+    test('write user standalone setting - existing file with JSON errors - full JSON', async () => {
+        const target = joinPath(environmentService.userRoamingDataHome, USER_STANDALONE_CONFIGURATIONS.mcp);
+        await fileService.writeFile(target, VSBuffer.fromString('{ "my.super.setting": ')); // invalid JSON
+
+        await testObject.writeConfiguration(EditableConfigurationTarget.USER_LOCAL, {
+            key: 'mcp',
+            value: { servers: { example: { command: 'example' } } }
+        });
+
+        const contents = await fileService.readFile(target);
+        const parsed = parseSettings(contents.value.toString());
+        assert.deepStrictEqual(parsed.servers, { example: { command: 'example' } });
+    });
+
+    test('write workspace standalone setting should replace complete file', async () => {
+        const target = joinPath(
+            workspaceService.getWorkspace().folders[0].uri,
+            WORKSPACE_STANDALONE_CONFIGURATIONS.mcp
+        );
+        await fileService.writeFile(
+            target,
+            VSBuffer.fromString('{"servers":{"old":{"command":"old"}}}')
+        );
+
+        await testObject.writeConfiguration(EditableConfigurationTarget.WORKSPACE, {
+            key: 'mcp',
+            value: { servers: { example: { command: 'example' } } }
+        });
+
+        const actual = await fileService.readFile(target);
+        const expected = JSON.stringify({ servers: { example: { command: 'example' } } }, null, '\t');
+        assert.strictEqual(actual.value.toString(), expected);
+    });
+
+    test('write user standalone setting should replace complete file', async () => {
+        const target = joinPath(environmentService.userRoamingDataHome, USER_STANDALONE_CONFIGURATIONS.mcp);
+        await fileService.writeFile(
+            target,
+            VSBuffer.fromString('{"servers":{"old":{"command":"old"}}}')
+        );
+
+        await testObject.writeConfiguration(EditableConfigurationTarget.USER_LOCAL, {
+            key: 'mcp',
+            value: { servers: { example: { command: 'example' } } }
+        });
+
+        const actual = await fileService.readFile(target);
+        const expected = JSON.stringify({ servers: { example: { command: 'example' } } }, null, '\t');
+        assert.strictEqual(actual.value.toString(), expected);
+    });
+});

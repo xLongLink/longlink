@@ -43,8 +43,6 @@ export const AccessibleViewProviderId = {
     Hover: 'hover',
     Notification: 'notification',
     EmptyEditorHint: 'emptyEditorHint',
-    Comments: 'comments',
-    CommentThread: 'commentThread',
     Repl: 'repl',
     ReplHelp: 'replHelp',
     RunAndDebug: 'runAndDebug',

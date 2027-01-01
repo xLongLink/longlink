@@ -21,7 +21,6 @@ import {
     DisposableStore,
     IDisposable
 } from '@/vs/base/common/lifecycle.js';
-import { isNative } from '@/vs/base/common/platform.js';
 import { ThemeIcon } from '@/vs/base/common/themables.js';
 import { hasKey, isString } from '@/vs/base/common/types.js';
 import { URI, UriComponents } from '@/vs/base/common/uri.js';
@@ -42,7 +41,7 @@ import { IActivityService } from '@/vs/workbench/services/activity/common/activi
 import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
 import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
 import { IWorkbenchLayoutService, LayoutSettings, Parts } from '@/vs/workbench/services/layout/browser/layoutService.js';
-import { IPinnedViewContainerState } from '@/ui/workbench/services/panecomposite/panecomposite.js';
+import { IPinnedViewContainerState } from '@/vs/workbench/services/panecomposite/browser/panecomposite.js';
 import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
 import { Before2D, ICompositeDragAndDrop } from '@/vs/workbench/browser/dnd.js';
 import { CompositeBar, CompositeDragAndDrop, ICompositeBarItem } from '@/ui/workbench/parts/compositeBar.js';
@@ -721,11 +720,7 @@ export class PaneCompositeBar extends Disposable {
             }
         }
 
-        // Check cache only if extensions are not yet registered and current window is not native (desktop) remote connection window
-        if (
-            !this.hasExtensionsRegistered &&
-            !(this.part === Parts.SIDEBAR_PART && this.environmentService.remoteAuthority && isNative)
-        ) {
+        if (!this.hasExtensionsRegistered) {
             cachedViewContainer =
                 cachedViewContainer || this.cachedViewContainers.find(({ id }) => id === viewContainerId);
 

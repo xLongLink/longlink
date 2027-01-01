@@ -1,4 +1,4 @@
-import { develop } from '@web/editor/build/develop';
+import { develop } from '@web/scripts/editor/develop';
 import { missing, pages } from '@web/scripts/pages';
 
 import platform from '@/platform/index.html';

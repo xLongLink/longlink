@@ -48,7 +48,6 @@ import { IBrowserWorkbenchEnvironmentService } from '@/vs/workbench/services/env
 import { IHistoryService } from '@/vs/workbench/services/history/common/history.js';
 import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
 import { IPathService } from '@/vs/workbench/services/path/common/pathService.js';
-import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
 import { ISimpleFileDialog, SimpleFileDialog } from '@/ui/workbench/services/dialogs/simpleFileDialog.js';
 
 export abstract class AbstractFileDialogService implements IFileDialogService {
@@ -77,8 +76,6 @@ export abstract class AbstractFileDialogService implements IFileDialogService {
         @ICodeEditorService
         protected readonly codeEditorService: ICodeEditorService,
         @ILogService protected readonly logService: ILogService,
-        @IRemoteAgentService
-        private readonly remoteAgentService: IRemoteAgentService
     ) {}
 
     async defaultFilePath(
@@ -87,14 +84,6 @@ export abstract class AbstractFileDialogService implements IFileDialogService {
     ): Promise<URI> {
         // Check for last active file first...
         let candidate = this.historyService.getLastActiveFile(schemeFilter, authorityFilter);
-
-        // Skip user data files (e.g. Machine/settings.json) as default path candidates
-        if (candidate && (await this.isRemoteUserData(candidate))) {
-            this.logService.debug(
-                `[FileDialogService] Skipping last active file as it is a remote user data resource: ${String(candidate)}`
-            );
-            candidate = undefined;
-        }
 
         // ...then for last active file root
         if (!candidate) {
@@ -129,15 +118,6 @@ export abstract class AbstractFileDialogService implements IFileDialogService {
         // ...then for last active file
         if (!candidate) {
             candidate = this.historyService.getLastActiveFile(schemeFilter, authorityFilter);
-
-            // Skip user data files (e.g. Machine/settings.json) as default path candidates
-            if (candidate && (await this.isRemoteUserData(candidate))) {
-                this.logService.debug(
-                    `[FileDialogService] Skipping last active file as it is a remote user data resource: ${String(candidate)}`
-                );
-                candidate = undefined;
-            }
-
             if (candidate) {
                 this.logService.debug(
                     `[FileDialogService] Default folder path using parent of last active file: ${String(candidate)}`
@@ -292,21 +272,13 @@ export abstract class AbstractFileDialogService implements IFileDialogService {
         return result;
     }
 
-    protected addFileSchemaIfNeeded(schema: string, _isFolder?: boolean): string[] {
-        return schema === Schemas.untitled
-            ? [Schemas.file]
-            : schema !== Schemas.file
-              ? [schema, Schemas.file]
-              : [schema];
-    }
-
     protected async pickFileFolderAndOpenSimplified(
         schema: string,
         options: IPickAndOpenOptions,
         preferNewWindow: boolean
     ): Promise<void> {
         const title = nls.localize('openFileOrFolder.title', 'Open File or Folder');
-        const availableFileSystems = this.addFileSchemaIfNeeded(schema);
+        const availableFileSystems = [schema];
 
         const uris = await this.pickResource({
             canSelectFiles: true,
@@ -347,7 +319,7 @@ export abstract class AbstractFileDialogService implements IFileDialogService {
         preferNewWindow: boolean
     ): Promise<void> {
         const title = nls.localize('openFile.title', 'Open File');
-        const availableFileSystems = this.addFileSchemaIfNeeded(schema);
+        const availableFileSystems = [schema];
 
         const uris = await this.pickResource({
             canSelectFiles: true,
@@ -386,7 +358,7 @@ export abstract class AbstractFileDialogService implements IFileDialogService {
 
     protected async pickFolderAndOpenSimplified(schema: string, options: IPickAndOpenOptions): Promise<void> {
         const title = nls.localize('openFolder.title', 'Open Folder');
-        const availableFileSystems = this.addFileSchemaIfNeeded(schema, true);
+        const availableFileSystems = [schema];
 
         const uris = await this.pickResource({
             canSelectFiles: false,
@@ -410,7 +382,7 @@ export abstract class AbstractFileDialogService implements IFileDialogService {
         const filters: FileFilter[] = [
             { name: nls.localize('filterName.workspace', 'Workspace'), extensions: [WORKSPACE_EXTENSION] }
         ];
-        const availableFileSystems = this.addFileSchemaIfNeeded(schema, true);
+        const availableFileSystems = [schema];
 
         const uris = await this.pickResource({
             canSelectFiles: true,
@@ -431,9 +403,7 @@ export abstract class AbstractFileDialogService implements IFileDialogService {
     }
 
     protected async pickFileToSaveSimplified(schema: string, options: ISaveDialogOptions): Promise<URI | undefined> {
-        if (!options.availableFileSystems) {
-            options.availableFileSystems = this.addFileSchemaIfNeeded(schema);
-        }
+        options.availableFileSystems = [schema];
 
         options.title = nls.localize('saveFileAs.title', 'Save As');
         const uri = await this.saveRemoteResource(options);
@@ -446,17 +416,13 @@ export abstract class AbstractFileDialogService implements IFileDialogService {
     }
 
     protected async showSaveDialogSimplified(schema: string, options: ISaveDialogOptions): Promise<URI | undefined> {
-        if (!options.availableFileSystems) {
-            options.availableFileSystems = this.addFileSchemaIfNeeded(schema);
-        }
+        options.availableFileSystems = [schema];
 
         return this.saveRemoteResource(options);
     }
 
     protected async showOpenDialogSimplified(schema: string, options: IOpenDialogOptions): Promise<URI[] | undefined> {
-        if (!options.availableFileSystems) {
-            options.availableFileSystems = this.addFileSchemaIfNeeded(schema, options.canSelectFolders);
-        }
+        options.availableFileSystems = [schema];
 
         return this.pickResource(options);
     }
@@ -473,30 +439,6 @@ export abstract class AbstractFileDialogService implements IFileDialogService {
         return this.getSimpleFileDialog().showSaveDialog(options);
     }
 
-    /**
-     * Checks whether the given resource is a remote user data file
-     * that should not be used as a default file dialog path candidate.
-     * This covers remote user data files such as settings.json, keybindings.json, etc.
-     */
-    private async isRemoteUserData(resource: URI): Promise<boolean> {
-        if (!this.environmentService.remoteAuthority) {
-            return false;
-        }
-
-        const remoteEnv = await this.remoteAgentService.getEnvironment();
-        if (remoteEnv) {
-            const remoteDataHome = resources.dirname(resources.dirname(remoteEnv.settingsPath));
-            if (
-                !resources.isEqual(remoteDataHome, remoteDataHome.with({ path: '/' })) &&
-                resources.isEqualOrParent(resource, remoteDataHome)
-            ) {
-                return true;
-            }
-        }
-
-        return false;
-    }
-
     private getSchemeFilterForWindow(defaultUriScheme?: string): string {
         return defaultUriScheme ?? this.pathService.defaultUriScheme;
     }
@@ -506,23 +448,14 @@ export abstract class AbstractFileDialogService implements IFileDialogService {
     }
 
     protected getFileSystemSchema(options: { availableFileSystems?: readonly string[]; defaultUri?: URI }): string {
-        return options.availableFileSystems?.[0] || this.getSchemeFilterForWindow(options.defaultUri?.scheme);
+        const scheme = options.availableFileSystems?.[0] || this.getSchemeFilterForWindow(options.defaultUri?.scheme);
+        return scheme === Schemas.file || scheme === Schemas.untitled ? this.pathService.defaultUriScheme : scheme;
     }
 
     abstract pickFileFolderAndOpen(options: IPickAndOpenOptions): Promise<void>;
     abstract pickFileAndOpen(options: IPickAndOpenOptions): Promise<void>;
     abstract pickFolderAndOpen(options: IPickAndOpenOptions): Promise<void>;
     abstract pickWorkspaceAndOpen(options: IPickAndOpenOptions): Promise<void>;
-    protected getWorkspaceAvailableFileSystems(options: IPickAndOpenOptions): string[] {
-        if (options.availableFileSystems && options.availableFileSystems.length > 0) {
-            return options.availableFileSystems;
-        }
-        const availableFileSystems = [Schemas.file];
-        if (this.environmentService.remoteAuthority) {
-            availableFileSystems.unshift(Schemas.vscodeRemote);
-        }
-        return availableFileSystems;
-    }
     abstract showSaveDialog(options: ISaveDialogOptions): Promise<URI | undefined>;
     abstract showOpenDialog(options: IOpenDialogOptions): Promise<URI[] | undefined>;
 

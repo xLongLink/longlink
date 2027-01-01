@@ -7,7 +7,7 @@
 
 import '@/vs/editor/editor.all.js';
 
-import '@/vs/workbench/api/browser/extensionHost.contribution.js';
+import '@/vs/workbench/api/browser/extensionPoints.contribution.js';
 import '@/vs/workbench/browser/workbench.contribution.js';
 import '@/vs/workbench/browser/workbench.zenMode.contribution.js';
 
@@ -26,6 +26,14 @@ import '@/vs/workbench/browser/actions/workspaceActions.js';
 import '@/vs/workbench/browser/actions/workspaceCommands.js';
 import '@/vs/workbench/browser/actions/quickAccessActions.js';
 import '@/vs/workbench/browser/actions/widgetNavigationCommands.js';
+import '@/vs/workbench/browser/parts/activitybar/activitybarActions.js';
+import '@/vs/workbench/browser/parts/editor/breadcrumbsActions.js';
+import '@/vs/workbench/browser/parts/views/viewPaneContainerActions.js';
+import '@/vs/workbench/contrib/files/browser/explorerViewActions.js';
+import '@/vs/workbench/contrib/files/browser/openEditorsViewActions.js';
+import '@/vs/workbench/contrib/notebook/browser/notebookKernelAction.js';
+import '@/vs/workbench/contrib/notebook/browser/notebookViewZoneAction.js';
+import '@/vs/workbench/services/userDataProfile/browser/iconSelectBoxCommands.js';
 
 //#endregion
 
@@ -79,14 +87,12 @@ import '@/vs/workbench/services/commands/common/commandService.js';
 import '@/vs/workbench/services/themes/browser/workbenchThemeService.js';
 import '@/vs/workbench/services/label/common/labelService.js';
 import '@/vs/workbench/services/extensions/common/extensionManifestPropertiesService.js';
-import '@/vs/workbench/services/extensionManagement/common/extensionGalleryService.js';
 import '@/vs/workbench/services/extensionManagement/browser/extensionEnablementService.js';
 import '@/vs/workbench/services/extensionManagement/browser/builtinExtensionsScannerService.js';
 import '@/vs/workbench/services/extensionManagement/common/extensionFeaturesManagemetService.js';
 import '@/vs/workbench/services/notification/common/notificationService.js';
 import '@/vs/workbench/services/userDataProfile/browser/userDataProfileImportExportService.js';
 import '@/vs/workbench/services/userDataProfile/browser/userDataProfileManagement.js';
-import '@/vs/workbench/services/userDataProfile/common/remoteUserDataProfiles.js';
 import '@/vs/workbench/services/terminal/common/embedderTerminalService.js';
 import '@/vs/workbench/services/workingCopy/common/workingCopyService.js';
 import '@/vs/workbench/services/workingCopy/common/workingCopyFileService.js';
@@ -95,12 +101,6 @@ import '@/vs/workbench/services/filesConfiguration/common/filesConfigurationServ
 import '@/vs/workbench/services/views/browser/viewDescriptorService.js';
 import '@/vs/workbench/services/views/browser/viewsService.js';
 import '@/vs/workbench/services/quickinput/browser/quickInputService.js';
-import '@/vs/workbench/services/authentication/browser/authenticationService.js';
-import '@/vs/workbench/services/authentication/browser/authenticationExtensionsService.js';
-import '@/vs/workbench/services/authentication/browser/authenticationUsageService.js';
-import '@/vs/workbench/services/authentication/browser/authenticationAccessService.js';
-import '@/vs/workbench/services/authentication/browser/dynamicAuthenticationProviderStorageService.js';
-import '@/vs/workbench/services/authentication/browser/authenticationQueryService.js';
 import '@/vs/platform/hover/browser/hoverService.js';
 import '@/vs/platform/userInteraction/browser/userInteractionServiceImpl.js';
 import '@/vs/workbench/services/outline/browser/outlineService.js';
@@ -213,7 +213,7 @@ import '@/vs/workbench/contrib/quickaccess/browser/quickAccess.contribution.js';
 import '@/vs/workbench/contrib/chats/browser/chats.contribution.js';
 
 // Explorer
-import '@/ui/features/files/explorerViewlet.js';
+import '@/vs/workbench/contrib/files/browser/explorerViewlet.contribution.js';
 import '@/vs/workbench/contrib/files/browser/fileActions.contribution.js';
 import '@/vs/workbench/contrib/files/browser/files.contribution.js';
 
@@ -247,9 +247,6 @@ import '@/vs/workbench/contrib/scm/browser/scm.service.contribution.js';
 // Markers
 import '@/vs/workbench/contrib/markers/browser/markers.contribution.js';
 
-// Process Explorer
-import '@/vs/workbench/contrib/processExplorer/browser/processExplorer.contribution.js';
-
 // Merge Editor
 import '@/vs/workbench/contrib/mergeEditor/browser/mergeEditor.contribution.js';
 import '@/vs/workbench/contrib/mergeEditor/browser/mergeMarkers/conflictActions.js';
@@ -262,9 +259,6 @@ import '@/vs/workbench/contrib/namedLayouts/browser/namedLayouts.contribution.js
 
 // Commands
 import '@/vs/workbench/contrib/commands/common/commands.contribution.js';
-
-// Comments
-import '@/vs/workbench/contrib/comments/browser/comments.contribution.js';
 
 // URL Support
 import '@/vs/workbench/contrib/url/browser/url.contribution.js';
@@ -350,9 +344,6 @@ import '@/vs/workbench/contrib/languageDetection/browser/languageDetection.contr
 // Language Status
 import '@/vs/workbench/contrib/languageStatus/browser/languageStatus.contribution.js';
 
-// Authentication
-import '@/vs/workbench/contrib/authentication/browser/authentication.contribution.js';
-
 // Code Actions
 import '@/vs/workbench/contrib/codeActions/browser/codeActions.contribution.js';
 
@@ -377,9 +368,6 @@ import '@/vs/workbench/contrib/accessibility/browser/accessibility.contribution.
 
 // Metered Connection
 import '@/vs/workbench/contrib/meteredConnection/browser/meteredConnection.contribution.js';
-
-// Share
-import '@/vs/workbench/contrib/share/browser/share.contribution.js';
 
 // Synchronized Scrolling
 import '@/vs/workbench/contrib/scrollLocking/browser/scrollLocking.contribution.js';

@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { isStandalone } from '@/vs/base/browser/browser.js';
-import { isLinux, isMacintosh, isNative, isWeb, isWindows } from '@/vs/base/common/platform.js';
+import { isLinux, isMacintosh, isWeb, isWindows } from '@/vs/base/common/platform.js';
 import { localize } from '@/vs/nls.js';
 import {
     ConfigurationScope,
@@ -26,7 +26,7 @@ import {
 } from '@/vs/workbench/common/configuration.js';
 import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
 import { NotificationsPosition, NotificationsSettings } from '@/vs/workbench/common/notifications.js';
-import { ACCOUNTS_AVATAR_SETTING } from '@/vs/workbench/services/authentication/common/authentication.js';
+import { ACCOUNTS_AVATAR_SETTING } from '@/vs/workbench/common/activity.js';
 import { CustomEditorLabelService } from '@/vs/workbench/services/editor/common/customEditorLabelService.js';
 import { MOUSE_BACK_FORWARD_NAVIGATION_SETTING } from '@/vs/workbench/services/history/common/history.js';
 import {
@@ -36,7 +36,6 @@ import {
     LayoutSettings,
     ModernUIDensity,
     ModernUIEditorTabStyle,
-    ModernUIFrostedGlassOpacity
 } from '@/vs/workbench/services/layout/browser/layoutService.js';
 import { AppearanceCustomizationSettings } from '@/vs/workbench/browser/appearanceCustomization/appearanceCustomizationModel.js';
 import { NEW_TAB_BUTTON_SETTING } from '@/ui/workbench/parts/editor/newTabButton.js';
@@ -66,15 +65,6 @@ const registry = Registry.as<IConfigurationRegistry>(ConfigurationExtensions.Con
                     'workbench.startupEditor',
                     'Controls which editor is shown at startup, if none are restored from the previous session.'
                 )
-            },
-            'workbench.externalBrowser': {
-                type: 'string',
-                markdownDescription: localize(
-                    'browser',
-                    "Configure the browser to use for opening http or https links externally. This can either be the name of the browser (`edge`, `chrome`, `firefox`) or an absolute path to the browser's executable. Will use the system default if not set."
-                ),
-                included: isNative,
-                restricted: true
             },
             'workbench.editor.titleScrollbarSizing': {
                 type: 'string',
@@ -1495,31 +1485,6 @@ const registry = Registry.as<IConfigurationRegistry>(ConfigurationExtensions.Con
                     },
                     'Controls whether view headers, side bar titles, and panel tabs use uppercase text when {0} is enabled.',
                     '`#workbench.experimental.modernUI#`'
-                )
-            },
-            [LayoutSettings.MODERN_UI_FROSTED_GLASS]: {
-                type: 'boolean',
-                default: true,
-                scope: ConfigurationScope.APPLICATION,
-                included: isNative,
-                markdownDescription: localize(
-                    { key: 'modernUIFrostedGlass', comment: ['{0} and {1} are placeholders for setting identifiers.'] },
-                    "Adds a softly blurred background to menus, the Command Palette, and other pop-ups when {0} is enabled. Always respects reduced transparency in your operating system's accessibility settings, as well as {1}. Uses solid backgrounds in high contrast themes or when the effect isn't supported. Turn this off if you notice display or performance issues. Your operating system's own menus and dialogs are unchanged.",
-                    '`#workbench.experimental.modernUI#`',
-                    '`#workbench.reduceTransparency#`'
-                )
-            },
-            [LayoutSettings.MODERN_UI_FROSTED_GLASS_OPACITY]: {
-                type: 'number',
-                default: ModernUIFrostedGlassOpacity.Default,
-                minimum: ModernUIFrostedGlassOpacity.Minimum,
-                maximum: ModernUIFrostedGlassOpacity.Maximum,
-                scope: ConfigurationScope.APPLICATION,
-                included: isNative,
-                markdownDescription: localize(
-                    { key: 'modernUIFrostedGlassOpacity', comment: ['{0} is a placeholder for a setting identifier.'] },
-                    'Controls how see-through frosted glass backgrounds are, from 50% to 100%. Lower values reveal more of the blurred content behind them; higher values make the background more solid. Text and controls stay unchanged. Requires {0} and does not override reduced transparency settings in your operating system or VS Code.',
-                    '`#workbench.modernUIFrostedGlass#`'
                 )
             },
             [LayoutSettings.MODERN_UI_EDITOR_TAB_STYLE]: {

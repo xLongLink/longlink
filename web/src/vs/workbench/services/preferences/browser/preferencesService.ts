@@ -54,7 +54,6 @@ import {
 } from '@/vs/workbench/services/editor/common/editorService.js';
 import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
 import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
-import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
 import { ITextEditorService } from '@/vs/workbench/services/textfile/common/textEditorService.js';
 import { ITextFileService } from '@/vs/workbench/services/textfile/common/textfiles.js';
 import { IUserDataProfileService } from '@/vs/workbench/services/userDataProfile/common/userDataProfile.js';
@@ -136,8 +135,6 @@ export class PreferencesService extends Disposable implements IPreferencesServic
         @IJSONEditingService
         private readonly jsonEditingService: IJSONEditingService,
         @ILabelService private readonly labelService: ILabelService,
-        @IRemoteAgentService
-        private readonly remoteAgentService: IRemoteAgentService,
         @ITextEditorService private readonly textEditorService: ITextEditorService,
         @IURLService urlService: IURLService,
         @IExtensionService private readonly extensionService: IExtensionService,
@@ -274,12 +271,6 @@ export class PreferencesService extends Disposable implements IPreferencesServic
             }
         }
 
-        const remoteEnvironment = await this.remoteAgentService.getEnvironment();
-        const remoteSettingsUri = remoteEnvironment ? remoteEnvironment.settingsPath : null;
-        if (remoteSettingsUri && remoteSettingsUri.toString() === uri.toString()) {
-            return this.createEditableSettingsEditorModel(ConfigurationTarget.USER_REMOTE, uri);
-        }
-
         if (isEqual(this.configurationService.layoutSettings?.resource, uri)) {
             return this.createEditableSettingsEditorModel(ConfigurationTarget.LAYOUT, uri);
         }
@@ -369,16 +360,6 @@ export class PreferencesService extends Disposable implements IPreferencesServic
     openUserSettings(options: IOpenSettingsOptions = {}): Promise<IEditorPane | undefined> {
         options = { ...options, target: ConfigurationTarget.USER_LOCAL };
         return this.open(this.userSettingsResource, options);
-    }
-
-    async openRemoteSettings(options: IOpenSettingsOptions = {}): Promise<IEditorPane | undefined> {
-        const environment = await this.remoteAgentService.getEnvironment();
-        if (environment) {
-            options = { ...options, target: ConfigurationTarget.USER_REMOTE };
-
-            this.open(environment.settingsPath, options)?.catch(onUnexpectedError);
-        }
-        return undefined;
     }
 
     openWorkspaceSettings(options: IOpenSettingsOptions = {}): Promise<IEditorPane | undefined> {
@@ -686,8 +667,7 @@ export class PreferencesService extends Disposable implements IPreferencesServic
             case ConfigurationTarget.USER_LOCAL:
                 return this.userSettingsResource;
             case ConfigurationTarget.USER_REMOTE: {
-                const remoteEnvironment = await this.remoteAgentService.getEnvironment();
-                return remoteEnvironment ? remoteEnvironment.settingsPath : null;
+                return null;
             }
             case ConfigurationTarget.WORKSPACE:
                 return this.workspaceSettingsResource;

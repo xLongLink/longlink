@@ -22,29 +22,25 @@ import { IDisposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
 import { isMacintosh } from '@/vs/base/common/platform.js';
 import { ThemeIcon } from '@/vs/base/common/themables.js';
 import * as nls from '@/vs/nls.js';
-import { CONTEXT_FIND_WIDGET_NOT_VISIBLE } from '@/vs/editor/contrib/find/browser/findModel.js';
 import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
 import { IClipboardService } from '@/vs/platform/clipboard/common/clipboardService.js';
 import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { ContextKeyExpr, IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
 import { IContextMenuService, IContextViewService } from '@/vs/platform/contextview/browser/contextView.js';
 import { ContextScopedReplaceInput } from '@/ui/base/history/contextScopedHistoryWidget.js';
 import { showHistoryKeybindingHint } from '@/ui/base/history/historyWidgetKeybindingHint.js';
 import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
 import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { KeybindingsRegistry, KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
 import { defaultInputBoxStyles, defaultToggleStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
 
 import { GroupModelChangeKind } from '@/vs/workbench/common/editor.js';
 import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import { ISearchConfigurationProperties } from '@/vs/workbench/services/search/common/search.js';
-import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
 import { NotebookFindFilters } from '@/vs/workbench/contrib/notebook/browser/contrib/find/findFilters.js';
 import { NotebookFindScopeType } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
 import { NotebookEditorInput } from '@/vs/workbench/contrib/notebook/common/notebookEditorInput.js';
 import { ToggleSearchEditorContextLinesCommandId } from '@/vs/workbench/contrib/searchEditor/browser/constants.js';
 import * as Constants from '@/vs/workbench/contrib/search/common/constants.js';
-import { getSearchView, isSearchViewFocused } from '@/vs/workbench/contrib/search/browser/searchActionsBase.js';
 import { SearchFindInput } from '@/vs/workbench/contrib/search/browser/searchFindInput.js';
 import {
     searchHideReplaceIcon,
@@ -79,7 +75,7 @@ interface NotebookToggleState {
     isInNotebookCellOutput: boolean;
 }
 
-class ReplaceAllAction extends Action {
+export class ReplaceAllAction extends Action {
     static readonly ID: string = 'search.action.replaceAll';
 
     constructor(private _searchWidget: SearchWidget) {
@@ -957,26 +953,4 @@ export class SearchWidget extends Widget {
     private get searchConfiguration(): ISearchConfigurationProperties {
         return this.configurationService.getValue<ISearchConfigurationProperties>('search');
     }
-}
-
-export function registerContributions() {
-    KeybindingsRegistry.registerCommandAndKeybindingRule({
-        id: ReplaceAllAction.ID,
-        weight: KeybindingWeight.WorkbenchContrib,
-        when: ContextKeyExpr.and(
-            Constants.SearchContext.SearchViewVisibleKey,
-            Constants.SearchContext.ReplaceActiveKey,
-            CONTEXT_FIND_WIDGET_NOT_VISIBLE
-        ),
-        primary: KeyMod.Alt | KeyMod.CtrlCmd | KeyCode.Enter,
-        handler: (accessor) => {
-            const viewsService = accessor.get(IViewsService);
-            if (isSearchViewFocused(viewsService)) {
-                const searchView = getSearchView(viewsService);
-                if (searchView) {
-                    new ReplaceAllAction(searchView.searchAndReplaceWidget).run()?.catch(onUnexpectedError);
-                }
-            }
-        }
-    });
 }

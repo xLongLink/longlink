@@ -16,7 +16,6 @@ const knownEditorIds: ReadonlySet<string> = new Set([
     'workbench.editor.browser',
     'workbench.editor.chatSession',
     'workbench.editor.chatDebug',
-    'workbench.editor.processExplorer',
     'workbench.editor.agentSessions.emptyFile',
     'workbench.editor.agentSessions.sessionChanges',
     'workbench.editorinputs.searchEditorInput',

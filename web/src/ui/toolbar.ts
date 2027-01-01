@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 
 import { html, LitElement } from '@/ui/base/lit.js';
-import { navigationIndex } from '@/ui/navigation.js';
+import { navigationButton } from '@/ui/navigation.js';
 import '@/ui/styles.css';
 
 export class Toolbar extends LitElement {
@@ -16,11 +16,8 @@ export class Toolbar extends LitElement {
     }
 
     private moveFocus(event: KeyboardEvent) {
-        const buttons = Array.from(this.querySelectorAll<HTMLButtonElement>(':scope > button:enabled:not([hidden])'));
-        const index = buttons.findIndex((button) => button === event.target);
-        if (index < 0) return;
-        const next = navigationIndex(event, index, buttons.length, 'horizontal');
-        if (next !== undefined) buttons[next].focus();
+        const buttons = this.querySelectorAll<HTMLButtonElement>(':scope > button:enabled:not([hidden])');
+        navigationButton(event, buttons, 'horizontal')?.focus();
     }
 }
 

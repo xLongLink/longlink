@@ -7,7 +7,7 @@ import { VSBuffer } from '@/vs/base/common/buffer.js';
 import { IStringDictionary } from '@/vs/base/common/collections.js';
 import { AGENTS_AUTHORITY } from '@/vs/base/common/network.js';
 import { PerformanceMark } from '@/vs/base/common/performance.js';
-import { isMacintosh, isNative, isTahoeOrNewer, isWeb } from '@/vs/base/common/platform.js';
+import { isMacintosh, isTahoeOrNewer, isWeb } from '@/vs/base/common/platform.js';
 import { URI, UriComponents, UriDto } from '@/vs/base/common/uri.js';
 import { ISandboxConfiguration } from '@/vs/base/parts/sandbox/common/sandboxTypes.js';
 
@@ -375,8 +375,7 @@ export function getMenuBarVisibility(configurationService: IConfigurationService
 
     if (
         menuBarVisibility === 'default' ||
-        (menuBarVisibility === 'compact' && hasNativeMenu(configurationService)) ||
-        (isMacintosh && isNative)
+        (menuBarVisibility === 'compact' && hasNativeMenu(configurationService))
     ) {
         return 'classic';
     } else {

@@ -486,7 +486,8 @@ export class UserDataProfilesWorkbenchContribution extends Disposable implements
                             id,
                             title: localize2('export profile', 'Export Profile...'),
                             category: PROFILES_CATEGORY,
-                            f1: true
+                            f1: true,
+                            menu: { id: MenuId.MenubarFileMenu, group: '45_export', when: IsSessionsWindowContext.negate() }
                         });
                     }
 
@@ -496,18 +497,6 @@ export class UserDataProfilesWorkbenchContribution extends Disposable implements
                     }
                 }
             )
-        );
-        disposables.add(
-            MenuRegistry.appendMenuItem(MenuId.MenubarShare, {
-                command: {
-                    id,
-                    title: localize2(
-                        'export profile in share',
-                        'Export Profile ({0})...',
-                        userDataProfileService.currentProfile.name
-                    )
-                }
-            })
         );
         return disposables;
     }

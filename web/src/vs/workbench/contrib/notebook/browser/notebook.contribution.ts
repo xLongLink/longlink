@@ -108,7 +108,8 @@ import '@/vs/workbench/contrib/notebook/browser/contrib/saveParticipants/savePar
 import '@/vs/workbench/contrib/notebook/browser/contrib/layout/layoutActions.js';
 import '@/vs/workbench/contrib/notebook/browser/contrib/marker/markerProvider.js';
 import '@/vs/workbench/contrib/notebook/browser/contrib/navigation/arrow.js';
-import '@/ui/features/notebook/contrib/outline/notebookOutline.js';
+import '@/vs/workbench/contrib/notebook/browser/contrib/outline/notebookOutline.contribution.js';
+import '@/vs/workbench/contrib/notebook/browser/outputEditor/notebookOutputEditor.contribution.js';
 import '@/vs/workbench/contrib/notebook/browser/contrib/profile/notebookProfile.js';
 import '@/vs/workbench/contrib/notebook/browser/contrib/cellStatusBar/statusBarProviders.js';
 import '@/vs/workbench/contrib/notebook/browser/contrib/cellStatusBar/contributedStatusBarItemController.js';
@@ -127,7 +128,6 @@ import '@/vs/workbench/contrib/notebook/browser/contrib/notebookVariables/notebo
 // Diff Editor Contribution
 import '@/vs/workbench/contrib/notebook/browser/diff/notebookDiffActions.js';
 
-import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
 // Services
 import { editorOptionsRegistry } from '@/vs/editor/common/config/editorOptions.js';
 import { NotebookInfo } from '@/vs/editor/common/languageFeatureRegistry.js';
@@ -136,7 +136,6 @@ import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFe
 import { AccessibleViewRegistry } from '@/vs/platform/accessibility/browser/accessibleViewRegistry.js';
 import product from '@/vs/platform/product/common/product.js';
 
-import { COMMENTEDITOR_DECORATION_KEY } from '@/ui/features/comments/commentReply.js';
 import { DefaultFormatter } from '@/vs/workbench/contrib/format/browser/formatActionsMultiple.js';
 import { getFormattedMetadataJSON } from '@/vs/workbench/contrib/notebook/common/model/notebookCellTextModel.js';
 import { getFormattedNotebookMetadataJSON } from '@/vs/workbench/contrib/notebook/common/model/notebookMetadataTextModel.js';
@@ -347,7 +346,6 @@ export class NotebookContribution extends Disposable implements IWorkbenchContri
     constructor(
         @IUndoRedoService undoRedoService: IUndoRedoService,
         @IConfigurationService configurationService: IConfigurationService,
-        @ICodeEditorService private readonly codeEditorService: ICodeEditorService
     ) {
         super();
 
@@ -360,11 +358,6 @@ export class NotebookContribution extends Disposable implements IWorkbenchContri
                     this.updateCellUndoRedoComparisonKey(configurationService, undoRedoService);
                 }
             })
-        );
-
-        // register comment decoration
-        this._register(
-            this.codeEditorService.registerDecorationType('comment-controller', COMMENTEDITOR_DECORATION_KEY, {})
         );
     }
 

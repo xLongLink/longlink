@@ -15,9 +15,9 @@ import { Disposable, DisposableStore, IDisposable, MutableDisposable } from '@/v
 import { Schemas } from '@/vs/base/common/network.js';
 import * as objects from '@/vs/base/common/objects.js';
 import { win32 } from '@/vs/base/common/path.js';
-import { isWindows, OperatingSystem } from '@/vs/base/common/platform.js';
+import { isWindows } from '@/vs/base/common/platform.js';
 import * as resources from '@/vs/base/common/resources.js';
-import { equalsIgnoreCase, format, startsWithIgnoreCase } from '@/vs/base/common/strings.js';
+import { equalsIgnoreCase, startsWithIgnoreCase } from '@/vs/base/common/strings.js';
 import { ThemeIcon } from '@/vs/base/common/themables.js';
 import { URI } from '@/vs/base/common/uri.js';
 import * as nls from '@/vs/nls.js';
@@ -25,7 +25,6 @@ import { ILanguageService } from '@/vs/editor/common/languages/language.js';
 import { getIconClasses } from '@/vs/editor/common/services/getIconClasses.js';
 import { IModelService } from '@/vs/editor/common/services/model.js';
 import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
-import { ICommandHandler } from '@/vs/platform/commands/common/commands.js';
 import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import { IContextKey, IContextKeyService, RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
 import { IFileDialogService, IOpenDialogOptions, ISaveDialogOptions } from '@/vs/platform/dialogs/common/dialogs.js';
@@ -37,7 +36,6 @@ import {
     IFileStatWithPartialMetadata,
     toFileSystemProviderErrorCode
 } from '@/vs/platform/files/common/files.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
 import { ILabelService } from '@/vs/platform/label/common/label.js';
 import { INotificationService } from '@/vs/platform/notification/common/notification.js';
 import {
@@ -46,67 +44,11 @@ import {
     IQuickPickItem,
     ItemActivation
 } from '@/vs/platform/quickinput/common/quickInput.js';
-import { IRemoteAgentEnvironment } from '@/vs/platform/remote/common/remoteAgentEnvironment.js';
 import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
 import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
 
-import { SaveReason } from '@/vs/workbench/common/editor.js';
-import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
 import { IPathService } from '@/vs/workbench/services/path/common/pathService.js';
-import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
-
-export const OpenLocalFileCommand = {
-    ID: 'workbench.action.files.openLocalFile',
-    LABEL: nls.localize('openLocalFile', 'Open Local File...'),
-    handler(): ICommandHandler {
-        return (accessor) => {
-            const dialogService = accessor.get(IFileDialogService);
-            return dialogService.pickFileAndOpen({ forceNewWindow: false, availableFileSystems: [Schemas.file] });
-        };
-    }
-};
-
-export const SaveLocalFileCommand = {
-    ID: 'workbench.action.files.saveLocalFile',
-    LABEL: nls.localize('saveLocalFile', 'Save Local File...'),
-    handler(): ICommandHandler {
-        return (accessor) => {
-            const editorService = accessor.get(IEditorService);
-            const activeEditorPane = editorService.activeEditorPane;
-            if (activeEditorPane) {
-                return editorService.save(
-                    { groupId: activeEditorPane.group.id, editor: activeEditorPane.input },
-                    { saveAs: true, availableFileSystems: [Schemas.file], reason: SaveReason.EXPLICIT }
-                );
-            }
-
-            return Promise.resolve(undefined);
-        };
-    }
-};
-
-export const OpenLocalFolderCommand = {
-    ID: 'workbench.action.files.openLocalFolder',
-    LABEL: nls.localize('openLocalFolder', 'Open Local Folder...'),
-    handler(): ICommandHandler {
-        return (accessor) => {
-            const dialogService = accessor.get(IFileDialogService);
-            return dialogService.pickFolderAndOpen({ forceNewWindow: false, availableFileSystems: [Schemas.file] });
-        };
-    }
-};
-
-export const OpenLocalFileFolderCommand = {
-    ID: 'workbench.action.files.openLocalFileFolder',
-    LABEL: nls.localize('openLocalFileFolder', 'Open Local...'),
-    handler(): ICommandHandler {
-        return (accessor) => {
-            const dialogService = accessor.get(IFileDialogService);
-            return dialogService.pickFileFolderAndOpen({ forceNewWindow: false, availableFileSystems: [Schemas.file] });
-        };
-    }
-};
 
 interface FileQuickPickItem extends IQuickPickItem {
     uri: URI;
@@ -147,7 +89,6 @@ export class SimpleFileDialog extends Disposable implements ISimpleFileDialog {
     private trueHome!: URI;
     private isWindows: boolean = false;
     private badPath: string | undefined;
-    private remoteAgentEnvironment: IRemoteAgentEnvironment | null | undefined;
     private separator: string = '/';
 
     /**
@@ -175,10 +116,7 @@ export class SimpleFileDialog extends Disposable implements ISimpleFileDialog {
         @ILanguageService private readonly languageService: ILanguageService,
         @IWorkbenchEnvironmentService
         protected readonly environmentService: IWorkbenchEnvironmentService,
-        @IRemoteAgentService
-        private readonly remoteAgentService: IRemoteAgentService,
         @IPathService protected readonly pathService: IPathService,
-        @IKeybindingService private readonly keybindingService: IKeybindingService,
         @IContextKeyService contextKeyService: IContextKeyService,
         @IAccessibilityService
         private readonly accessibilityService: IAccessibilityService,
@@ -350,7 +288,7 @@ export class SimpleFileDialog extends Disposable implements ISimpleFileDialog {
         } else if (defaultUri) {
             return defaultUri.scheme;
         }
-        return Schemas.file;
+        return this.pathService.defaultUriScheme;
     }
 
     /**
@@ -378,13 +316,6 @@ export class SimpleFileDialog extends Disposable implements ISimpleFileDialog {
             'files.simpleDialog.selectInitialPath'
         );
         return setting === 'on' || (setting !== 'off' && this.accessibilityService.isScreenReaderOptimized());
-    }
-
-    private async getRemoteAgentEnvironment(): Promise<IRemoteAgentEnvironment | null> {
-        if (this.remoteAgentEnvironment === undefined) {
-            this.remoteAgentEnvironment = await this.remoteAgentService.getEnvironment();
-        }
-        return this.remoteAgentEnvironment;
     }
 
     protected getUserHome(trueHome = false): Promise<URI> {
@@ -445,35 +376,6 @@ export class SimpleFileDialog extends Disposable implements ISimpleFileDialog {
                 typeof this.options.openLabel === 'string'
                     ? this.options.openLabel
                     : this.options.openLabel?.withoutMnemonic;
-            if (
-                this.scheme !== Schemas.file &&
-                this.options &&
-                this.options.availableFileSystems &&
-                this.options.availableFileSystems.length > 1 &&
-                this.options.availableFileSystems.indexOf(Schemas.file) > -1
-            ) {
-                this.filePickBox.customButton = true;
-                this.filePickBox.customLabel = nls.localize('remoteFileDialog.local', 'Show Local');
-                this.filePickBox.customButtonSecondary = true;
-                let action;
-                if (isSave) {
-                    action = SaveLocalFileCommand;
-                } else {
-                    action = this.allowFileSelection
-                        ? this.allowFolderSelection
-                            ? OpenLocalFileFolderCommand
-                            : OpenLocalFileCommand
-                        : OpenLocalFolderCommand;
-                }
-                const keybinding = this.keybindingService.lookupKeybinding(action.ID);
-                if (keybinding) {
-                    const label = keybinding.getLabel();
-                    if (label) {
-                        this.filePickBox.customHover = format('{0} ({1})', action.LABEL, label);
-                    }
-                }
-            }
-
             this.setButtons();
             this._register(
                 this.filePickBox.onDidTriggerButton((_e) => {
@@ -503,30 +405,6 @@ export class SimpleFileDialog extends Disposable implements ISimpleFileDialog {
                 this.contextKey.set(false);
                 this.dispose();
             };
-
-            this._register(
-                this.filePickBox.onDidCustom(() => {
-                    if (isAcceptHandled || this.busy) {
-                        return;
-                    }
-
-                    isAcceptHandled = true;
-                    isResolving++;
-                    if (this.options.availableFileSystems && this.options.availableFileSystems.length > 1) {
-                        this.options.availableFileSystems = this.options.availableFileSystems.slice(1);
-                    }
-                    this.filePickBox.hide();
-                    if (isSave) {
-                        return this.fileDialogService.showSaveDialog(this.options).then((result) => {
-                            doResolve(result);
-                        });
-                    } else {
-                        return this.fileDialogService.showOpenDialog(this.options).then((result) => {
-                            doResolve(result);
-                        });
-                    }
-                })
-            );
 
             const busyDisposable = this._register(new MutableDisposable());
             const handleAccept = () => {
@@ -1387,7 +1265,7 @@ export class SimpleFileDialog extends Disposable implements ISimpleFileDialog {
         }
 
         this.separator = this.labelService.getSeparator(this.scheme, this.remoteAuthority);
-        this.isWindows = await this.checkIsWindowsOS();
+        this.isWindows = isWindows;
     }
 
     private pathFromUri(uri: URI, endWithSeparator: boolean = false): string {
@@ -1419,15 +1297,6 @@ export class SimpleFileDialog extends Disposable implements ISimpleFileDialog {
         } else {
             return this.pathFromUri(resources.joinPath(uri, additional));
         }
-    }
-
-    private async checkIsWindowsOS(): Promise<boolean> {
-        let isWindowsOS = isWindows;
-        const env = await this.getRemoteAgentEnvironment();
-        if (env) {
-            isWindowsOS = env.os === OperatingSystem.Windows;
-        }
-        return isWindowsOS;
     }
 
     private endsWithSlash(s: string) {

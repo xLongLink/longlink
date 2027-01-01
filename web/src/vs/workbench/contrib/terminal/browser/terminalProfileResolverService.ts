@@ -28,7 +28,6 @@ import { IWorkspaceContextService, IWorkspaceFolder } from '@/vs/platform/worksp
 
 import { IConfigurationResolverService } from '@/vs/workbench/services/configurationResolver/common/configurationResolver.js';
 import { IHistoryService } from '@/vs/workbench/services/history/common/history.js';
-import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
 import {
     IShellLaunchConfigResolveOptions,
     ITerminalProfileResolverService,
@@ -50,7 +49,6 @@ const generatedProfileName = 'Generated';
 export abstract class BaseTerminalProfileResolverService extends Disposable implements ITerminalProfileResolverService {
     declare _serviceBrand: undefined;
 
-    private _primaryBackendOs: OperatingSystem | undefined;
 
     private readonly _iconRegistry: IIconRegistry = getIconRegistry();
 
@@ -67,18 +65,9 @@ export abstract class BaseTerminalProfileResolverService extends Disposable impl
         private readonly _logService: ITerminalLogService,
         private readonly _terminalProfileService: ITerminalProfileService,
         private readonly _workspaceContextService: IWorkspaceContextService,
-        private readonly _remoteAgentService: IRemoteAgentService
     ) {
         super();
 
-        if (this._remoteAgentService.getConnection()) {
-            this._remoteAgentService
-                .getEnvironment()
-                .then((env) => (this._primaryBackendOs = env?.os || OS))
-                .catch(onUnexpectedError);
-        } else {
-            this._primaryBackendOs = OS;
-        }
         this._register(
             this._configurationService.onDidChangeConfiguration((e) => {
                 if (
@@ -97,14 +86,7 @@ export abstract class BaseTerminalProfileResolverService extends Disposable impl
 
     @debounce(200)
     private async _refreshDefaultProfileName() {
-        if (this._primaryBackendOs) {
-            this._defaultProfileName = (
-                await this.getDefaultProfile({
-                    remoteAuthority: this._remoteAgentService.getConnection()?.remoteAuthority,
-                    os: this._primaryBackendOs
-                })
-            )?.profileName;
-        }
+        this._defaultProfileName = (await this.getDefaultProfile({ remoteAuthority: undefined, os: OS }))?.profileName;
     }
 
     resolveIcon(shellLaunchConfig: IShellLaunchConfig, os: OperatingSystem): void {
@@ -427,7 +409,6 @@ export class BrowserTerminalProfileResolverService extends BaseTerminalProfileRe
         @ITerminalInstanceService terminalInstanceService: ITerminalInstanceService,
         @ITerminalProfileService terminalProfileService: ITerminalProfileService,
         @IWorkspaceContextService workspaceContextService: IWorkspaceContextService,
-        @IRemoteAgentService remoteAgentService: IRemoteAgentService
     ) {
         super(
             {
@@ -453,7 +434,6 @@ export class BrowserTerminalProfileResolverService extends BaseTerminalProfileRe
             logService,
             terminalProfileService,
             workspaceContextService,
-            remoteAgentService
         );
     }
 }

@@ -62,7 +62,7 @@ import { TextFileEditor } from '@/ui/features/files/editors/textFileEditor.js';
 import { TextFileEditorTracker } from '@/vs/workbench/contrib/files/browser/editors/textFileEditorTracker.js';
 import { TextFileSaveErrorHandler } from '@/vs/workbench/contrib/files/browser/editors/textFileSaveErrorHandler.js';
 import { ExplorerService, UNDO_REDO_SOURCE } from '@/vs/workbench/contrib/files/browser/explorerService.js';
-import { ExplorerViewletViewsContribution } from '@/ui/features/files/explorerViewlet.js';
+import { ExplorerViewletViewsContribution } from '@/vs/workbench/contrib/files/browser/explorerViewlet.contribution.js';
 import { IExplorerService } from '@/vs/workbench/contrib/files/browser/files.js';
 import { UntitledDocumentTelemetry } from '@/vs/workbench/contrib/files/browser/untitledDocumentTelemetry.js';
 import { WorkspaceWatcher } from '@/vs/workbench/contrib/files/browser/workspaceWatcher.js';

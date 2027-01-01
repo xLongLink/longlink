@@ -23,15 +23,9 @@ export interface Session {
     projects: () => void;
     close: () => void;
     connected: (value: boolean) => void;
-    onReady?: (editor: {
-        hasDirty(): boolean;
-        readDraft(): string | undefined;
-        openDraft(contents: string): Promise<void>;
-    }) => void;
+    onReady?: (editor: { hasDirty(): boolean }) => void;
 }
 
-export type UntitledSession = Pick<Session, 'account' | 'projects' | 'onReady'>;
-
 export interface WorkspaceWindow extends Window {
-    startWorkspace?: (session: Session | UntitledSession) => Promise<void>;
+    startWorkspace?: (session: Session) => Promise<void>;
 }

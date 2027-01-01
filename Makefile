@@ -55,7 +55,7 @@ ide: ide-deps
 contract: ide-deps web-deps
 	bun run --cwd ide contract
 	cp ide/src/protocol.d.ts web/src/protocol.d.ts
-	bun web/editor/build/validators.ts
+	bun web/scripts/validators.ts
 
 test-contract: contract
 	git diff --exit-code -- ide/src/protocol.d.ts web/src/protocol.d.ts web/src/validators.js
@@ -72,7 +72,7 @@ test-editor: web-deps
 test-browser: ide-deps web-deps
 	bun run --cwd ide build
 	bun run --cwd web build:editor
-	bash web/editor/tests/browser.sh
+	bash web/tests/editor/browser.sh
 
 sdk-deps:
 	cd sdk && bun install --frozen-lockfile

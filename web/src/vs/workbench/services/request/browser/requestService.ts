@@ -18,17 +18,13 @@ import {
     Credentials,
     IRequestService
 } from '@/vs/platform/request/common/request.js';
-import { RequestChannelClient } from '@/vs/platform/request/common/requestIpc.js';
 
 import { windowLogGroup } from '@/vs/workbench/services/log/common/logConstants.js';
-import { IRemoteAgentConnection, IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
 
 export class BrowserRequestService extends AbstractRequestService implements IRequestService {
     declare readonly _serviceBrand: undefined;
 
     constructor(
-        @IRemoteAgentService
-        private readonly remoteAgentService: IRemoteAgentService,
         @IConfigurationService
         private readonly configurationService: IConfigurationService,
         @ILoggerService loggerService: ILoggerService
@@ -44,25 +40,11 @@ export class BrowserRequestService extends AbstractRequestService implements IRe
     }
 
     async request(options: IRequestOptions, token: CancellationToken): Promise<IRequestContext> {
-        try {
-            if (!options.proxyAuthorization) {
-                options.proxyAuthorization =
-                    this.configurationService.inspect<string>('http.proxyAuthorization').userLocalValue;
-            }
-            const context = await this.logAndRequest(options, () => request(options, token, () => navigator.onLine));
-
-            const connection = this.remoteAgentService.getConnection();
-            if (connection && context.res.statusCode === 405) {
-                return this._makeRemoteRequest(connection, options, token);
-            }
-            return context;
-        } catch (error) {
-            const connection = this.remoteAgentService.getConnection();
-            if (connection) {
-                return this._makeRemoteRequest(connection, options, token);
-            }
-            throw error;
+        if (!options.proxyAuthorization) {
+            options.proxyAuthorization =
+                this.configurationService.inspect<string>('http.proxyAuthorization').userLocalValue;
         }
+        return this.logAndRequest(options, () => request(options, token, () => navigator.onLine));
     }
 
     resolveProxy(_url: string): Promise<string | undefined> {
@@ -79,16 +61,6 @@ export class BrowserRequestService extends AbstractRequestService implements IRe
 
     loadCertificates(): Promise<string[]> {
         return Promise.resolve([]); // not implemented in the web
-    }
-
-    private _makeRemoteRequest(
-        connection: IRemoteAgentConnection,
-        options: IRequestOptions,
-        token: CancellationToken
-    ): Promise<IRequestContext> {
-        return connection.withChannel('request', (channel) =>
-            new RequestChannelClient(channel).request(options, token)
-        );
     }
 }
 

@@ -9,7 +9,6 @@ import { asPromise } from '@/vs/base/common/async.js';
 import { Codicon } from '@/vs/base/common/codicons.js';
 import { onUnexpectedError, toError } from '@/vs/base/common/errors.js';
 import { KeyChord, KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
-import { isLinux, isNative, isWindows } from '@/vs/base/common/platform.js';
 import { ThemeIcon } from '@/vs/base/common/themables.js';
 import { localize, localize2 } from '@/vs/nls.js';
 import { ICommandActionTitle } from '@/vs/platform/action/common/action.js';
@@ -728,7 +727,6 @@ abstract class AbstractCloseAllAction extends Action2 {
 
         const dirtyEditorsWithDefaultConfirm = new Set<IEditorIdentifier>();
         const dirtyAutoSaveOnFocusChangeEditors = new Set<IEditorIdentifier>();
-        const dirtyAutoSaveOnWindowChangeEditors = new Set<IEditorIdentifier>();
         const editorsWithCustomConfirm = new Map<string /* typeId */, Set<IEditorIdentifier>>();
 
         for (const { editor, groupId } of editorService.getEditors(EditorsOrder.SEQUENTIAL, {
@@ -775,18 +773,6 @@ abstract class AbstractCloseAllAction extends Action2 {
                 filesConfigurationService.getAutoSaveMode(editor).mode === AutoSaveMode.ON_FOCUS_CHANGE
             ) {
                 dirtyAutoSaveOnFocusChangeEditors.add({ editor, groupId });
-            }
-
-            // Windows, Linux: editor will be saved on window change
-            // when a native dialog appears, so just track that separate
-            // (see https://github.com/microsoft/vscode/issues/134250)
-            else if (
-                isNative &&
-                (isWindows || isLinux) &&
-                !editor.hasCapability(EditorInputCapabilities.Untitled) &&
-                filesConfigurationService.getAutoSaveMode(editor).mode === AutoSaveMode.ON_WINDOW_CHANGE
-            ) {
-                dirtyAutoSaveOnWindowChangeEditors.add({ editor, groupId });
             }
 
             // Editor will show in generic file based dialog
@@ -851,14 +837,7 @@ abstract class AbstractCloseAllAction extends Action2 {
             await editorService.save(editors, { reason: SaveReason.FOCUS_CHANGE });
         }
 
-        // 4.) Save autosaveable editors (window change)
-        if (dirtyAutoSaveOnWindowChangeEditors.size > 0) {
-            const editors = Array.from(dirtyAutoSaveOnWindowChangeEditors.values());
-
-            await editorService.save(editors, { reason: SaveReason.WINDOW_CHANGE });
-        }
-
-        // 5.) Finally close all editors: even if an editor failed to
+        // 4.) Finally close all editors: even if an editor failed to
         // save or revert and still reports dirty, the editor part makes
         // sure to bring up another confirm dialog for those editors
         // specifically.

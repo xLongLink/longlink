@@ -11,14 +11,12 @@ import { ILogService } from '@/vs/platform/log/common/log.js';
 import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
 
 import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
-import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
 import { IWorkingCopyHistoryService } from '@/vs/workbench/services/workingCopy/common/workingCopyHistory.js';
 import { IWorkingCopyHistoryModelOptions, WorkingCopyHistoryService } from '@/vs/workbench/services/workingCopy/common/workingCopyHistoryService.js';
 
 export class BrowserWorkingCopyHistoryService extends WorkingCopyHistoryService {
     constructor(
         @IFileService fileService: IFileService,
-        @IRemoteAgentService remoteAgentService: IRemoteAgentService,
         @IWorkbenchEnvironmentService
         environmentService: IWorkbenchEnvironmentService,
         @IUriIdentityService uriIdentityService: IUriIdentityService,
@@ -28,7 +26,6 @@ export class BrowserWorkingCopyHistoryService extends WorkingCopyHistoryService 
     ) {
         super(
             fileService,
-            remoteAgentService,
             environmentService,
             uriIdentityService,
             labelService,

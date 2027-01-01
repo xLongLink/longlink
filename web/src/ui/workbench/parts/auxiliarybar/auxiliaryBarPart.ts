@@ -55,7 +55,7 @@ import {
     Position
 } from '@/vs/workbench/services/layout/browser/layoutService.js';
 import { ToggleSidebarPositionAction } from '@/vs/workbench/browser/actions/layoutActions.js';
-import { Extensions } from '@/ui/workbench/panecomposite.js';
+import { Extensions } from '@/vs/workbench/browser/paneCompositeRegistry.js';
 import { IPaneCompositeBarOptions } from '@/ui/workbench/parts/paneCompositeBar.js';
 import { AbstractPaneCompositePart, CompositeBarPosition } from '@/ui/workbench/parts/paneCompositePart.js';
 import { VisibleViewContainersTracker } from '@/vs/workbench/browser/parts/visibleViewContainersTracker.js';

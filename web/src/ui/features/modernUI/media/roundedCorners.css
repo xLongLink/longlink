@@ -141,8 +141,7 @@
  * should stay rounded on all corners like every other scrollbar. The
  * `modified-in-monaco-diff-editor` class lives on the `.monaco-editor` root, so
  * target the slider of the editor's own scrollable element through its
- * overflow guard, rather than those of the widgets that the editor shows, such
- * as floating comments.
+ * overflow guard, rather than those of the widgets that the editor shows.
  */
 .modern-ui .monaco-diff-editor.has-diff-overview .modified-in-monaco-diff-editor > .overflow-guard > .editor-scrollable > .scrollbar.vertical > .slider {
 	border-radius: var(--vscode-cornerRadius-small) 0 0 var(--vscode-cornerRadius-small);

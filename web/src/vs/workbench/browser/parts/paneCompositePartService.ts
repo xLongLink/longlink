@@ -16,8 +16,8 @@ import { SINGLE_WINDOW_PARTS } from '@/vs/workbench/services/layout/browser/layo
 import {
     IPaneCompositePartService,
     IPinnedViewContainerState
-} from '@/ui/workbench/services/panecomposite/panecomposite.js';
-import { PaneCompositeDescriptor } from '@/ui/workbench/panecomposite.js';
+} from '@/vs/workbench/services/panecomposite/browser/panecomposite.js';
+import { PaneCompositeDescriptor } from '@/vs/workbench/browser/paneCompositeRegistry.js';
 import { AuxiliaryBarPart } from '@/ui/workbench/parts/auxiliarybar/auxiliaryBarPart.js';
 import { IPaneCompositePart } from '@/ui/workbench/parts/paneCompositePart.js';
 import { PanelPart } from '@/ui/workbench/parts/panel/panelPart.js';

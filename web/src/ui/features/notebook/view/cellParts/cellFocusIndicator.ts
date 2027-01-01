@@ -113,10 +113,7 @@ export class CellFocusIndicator extends CellContentPart {
             const bottomToolbarDimensions = this.notebookEditor.notebookOptions.computeBottomToolbarDimensions(
                 this.notebookEditor.textModel?.viewType
             );
-            const indicatorHeight =
-                cell.layoutInfo.codeIndicatorHeight +
-                cell.layoutInfo.outputIndicatorHeight +
-                cell.layoutInfo.commentHeight;
+            const indicatorHeight = cell.layoutInfo.codeIndicatorHeight + cell.layoutInfo.outputIndicatorHeight;
             this.left.setHeight(indicatorHeight);
             this.right.setHeight(indicatorHeight);
             this.codeFocusIndicator.setHeight(cell.layoutInfo.codeIndicatorHeight);

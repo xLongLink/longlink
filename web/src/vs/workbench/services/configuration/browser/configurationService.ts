@@ -111,7 +111,6 @@ import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environmen
 import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
 import { ILifecycleService, LifecyclePhase } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
 import { fixSettingLinks } from '@/vs/workbench/services/preferences/common/preferencesModels.js';
-import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
 import {
     DidChangeUserDataProfileEvent,
     IUserDataProfileService
@@ -129,8 +128,6 @@ import {
     isLayoutOverridableSetting,
     IWorkbenchConfigurationService,
     layoutSettingsSchemaId,
-    LOCAL_MACHINE_PROFILE_SCOPES,
-    LOCAL_MACHINE_SCOPES,
     machineSettingsSchemaId,
     PROFILE_SCOPES,
     profileSettingsSchemaId,
@@ -146,20 +143,12 @@ import {
     DefaultConfiguration,
     FolderConfiguration,
     LayoutConfiguration,
-    RemoteUserConfiguration,
     UserConfiguration,
     WorkspaceConfiguration
 } from '@/vs/workbench/services/configuration/browser/configuration.js';
 
-function getLocalUserConfigurationScopes(
-    userDataProfile: IUserDataProfile,
-    hasRemote: boolean
-): ConfigurationScope[] | undefined {
-    const isDefaultProfile = userDataProfile.isDefault || userDataProfile.useDefaultFlags?.settings;
-    if (isDefaultProfile) {
-        return hasRemote ? LOCAL_MACHINE_SCOPES : undefined;
-    }
-    return hasRemote ? LOCAL_MACHINE_PROFILE_SCOPES : PROFILE_SCOPES;
+function getLocalUserConfigurationScopes(profile: IUserDataProfile): ConfigurationScope[] | undefined {
+    return profile.isDefault || profile.useDefaultFlags?.settings ? undefined : PROFILE_SCOPES;
 }
 
 class Workspace extends BaseWorkspace {
@@ -174,7 +163,6 @@ export class WorkspaceService
 
     private workspace!: Workspace;
     private workbenchScope: { readonly uri: URI | undefined } | undefined;
-    private initRemoteUserConfigurationBarrier: Barrier;
     private completeWorkspaceBarrier: Barrier;
     private readonly configurationCache: IConfigurationCache;
     private _configuration: Configuration;
@@ -184,7 +172,6 @@ export class WorkspaceService
     private applicationConfiguration: ApplicationConfiguration | null = null;
     private readonly applicationConfigurationDisposables: DisposableStore;
     private readonly localUserConfiguration: UserConfiguration;
-    private readonly remoteUserConfiguration: RemoteUserConfiguration | null = null;
     private readonly workspaceConfiguration: WorkspaceConfiguration;
     private cachedFolderConfigs: DisposableMap<URI, FolderConfiguration> = this._register(
         new DisposableMap(new ResourceMap())
@@ -236,7 +223,7 @@ export class WorkspaceService
     private readonly configurationRegistry: IConfigurationRegistry;
 
     private instantiationService: IInstantiationService | undefined;
-    private configurationEditing: Promise<ConfigurationEditing> | undefined;
+    private configurationEditing: ConfigurationEditing | undefined;
 
     private _layoutSettings: ILayoutSettings | undefined;
     private layoutConfiguration: LayoutConfiguration | undefined;
@@ -245,12 +232,11 @@ export class WorkspaceService
     readonly onDidChangeLayoutSettings: Event<void> = this._onDidChangeLayoutSettings.event;
 
     constructor(
-        { remoteAuthority, configurationCache }: { remoteAuthority?: string; configurationCache: IConfigurationCache },
+        { configurationCache }: { configurationCache: IConfigurationCache },
         private readonly environmentService: IBrowserWorkbenchEnvironmentService,
         private readonly userDataProfileService: IUserDataProfileService,
         private readonly userDataProfilesService: IUserDataProfilesService,
         private readonly fileService: IFileService,
-        private readonly remoteAgentService: IRemoteAgentService,
         private readonly uriIdentityService: IUriIdentityService,
         private readonly logService: ILogService,
         policyService: IPolicyService
@@ -259,7 +245,6 @@ export class WorkspaceService
 
         this.configurationRegistry = Registry.as<IConfigurationRegistry>(Extensions.Configuration);
 
-        this.initRemoteUserConfigurationBarrier = new Barrier();
         this.completeWorkspaceBarrier = new Barrier();
         this.defaultConfiguration = this._register(
             new DefaultConfiguration(
@@ -293,7 +278,7 @@ export class WorkspaceService
             new UserConfiguration(
                 userDataProfileService.currentProfile.settingsResource,
                 userDataProfileService.currentProfile.mcpResource,
-                { scopes: getLocalUserConfigurationScopes(userDataProfileService.currentProfile, !!remoteAuthority) },
+                { scopes: getLocalUserConfigurationScopes(userDataProfileService.currentProfile) },
                 fileService,
                 uriIdentityService,
                 logService
@@ -304,32 +289,6 @@ export class WorkspaceService
                 this.onLocalUserConfigurationChanged(userConfiguration)
             )
         );
-        if (remoteAuthority) {
-            const remoteUserConfiguration = (this.remoteUserConfiguration = this._register(
-                new RemoteUserConfiguration(
-                    remoteAuthority,
-                    configurationCache,
-                    fileService,
-                    uriIdentityService,
-                    remoteAgentService,
-                    logService
-                )
-            ));
-            this._register(
-                remoteUserConfiguration.onDidInitialize((remoteUserConfigurationModel) => {
-                    this._register(
-                        remoteUserConfiguration.onDidChangeConfiguration((remoteUserConfigurationModel) =>
-                            this.onRemoteUserConfigurationChanged(remoteUserConfigurationModel)
-                        )
-                    );
-                    this.onRemoteUserConfigurationChanged(remoteUserConfigurationModel);
-                    this.initRemoteUserConfigurationBarrier.open();
-                })
-            );
-        } else {
-            this.initRemoteUserConfigurationBarrier.open();
-        }
-
         this.workspaceConfiguration = this._register(
             new WorkspaceConfiguration(configurationCache, fileService, uriIdentityService, logService)
         );
@@ -779,9 +738,9 @@ export class WorkspaceService
         if (target === undefined) {
             this.reloadDefaultConfiguration();
             const application = await this.reloadApplicationConfiguration(true);
-            const { local, remote } = await this.reloadUserConfiguration();
+            const local = await this.reloadLocalUserConfiguration(true);
             await this.reloadWorkspaceConfiguration();
-            await this.loadConfiguration(application, local, remote, true);
+            await this.loadConfiguration(application, local, true);
             await this.reloadLayoutConfiguration();
             return;
         }
@@ -797,8 +756,8 @@ export class WorkspaceService
                 return;
 
             case ConfigurationTarget.USER: {
-                const { local, remote } = await this.reloadUserConfiguration();
-                await this.loadConfiguration(this._configuration.applicationConfiguration, local, remote, true);
+                const local = await this.reloadLocalUserConfiguration(true);
+                await this.loadConfiguration(this._configuration.applicationConfiguration, local, true);
                 return;
             }
             case ConfigurationTarget.USER_LOCAL:
@@ -806,7 +765,6 @@ export class WorkspaceService
                 return;
 
             case ConfigurationTarget.USER_REMOTE:
-                await this.reloadRemoteUserConfiguration();
                 return;
 
             case ConfigurationTarget.WORKSPACE:
@@ -830,10 +788,6 @@ export class WorkspaceService
 
     keys(): { default: string[]; policy: string[]; user: string[]; workspace: string[]; workspaceFolder: string[] } {
         return this._configuration.keys();
-    }
-
-    public async whenRemoteConfigurationLoaded(): Promise<void> {
-        await this.initRemoteUserConfigurationBarrier.wait();
     }
 
     /**
@@ -931,9 +885,6 @@ export class WorkspaceService
 
             if (this.restrictedSettings.userLocal) {
                 keys.push(...this.restrictedSettings.userLocal);
-            }
-            if (this.restrictedSettings.userRemote) {
-                keys.push(...this.restrictedSettings.userRemote);
             }
             if (this.restrictedSettings.workspace) {
                 keys.push(...this.restrictedSettings.workspace);
@@ -1229,15 +1180,10 @@ export class WorkspaceService
             : Promise.resolve(ConfigurationModel.createEmptyModel(this.logService));
         const initUserConfiguration = async () => {
             mark('code/willInitUserConfiguration');
-            const result = await Promise.all([
-                this.localUserConfiguration.initialize(),
-                this.remoteUserConfiguration
-                    ? this.remoteUserConfiguration.initialize()
-                    : Promise.resolve(ConfigurationModel.createEmptyModel(this.logService))
-            ]);
+            let result = await this.localUserConfiguration.initialize();
             if (this.applicationConfiguration) {
                 const applicationConfigurationModel = await initApplicationConfigurationPromise;
-                result[0] = this.localUserConfiguration.reparse({
+                result = this.localUserConfiguration.reparse({
                     exclude: applicationConfigurationModel.getValue(APPLY_ALL_PROFILES_SETTING)
                 });
             }
@@ -1245,14 +1191,14 @@ export class WorkspaceService
             return result;
         };
 
-        const [, application, [local, remote]] = await Promise.all([
+        const [, application, local] = await Promise.all([
             initPolicyConfigurationPromise,
             initApplicationConfigurationPromise,
             initUserConfiguration()
         ]);
 
         mark('code/willInitWorkspaceConfiguration');
-        await this.loadConfiguration(application, local, remote, trigger, preserveMemory, previousWorkspace);
+        await this.loadConfiguration(application, local, trigger, preserveMemory, previousWorkspace);
         mark('code/didInitWorkspaceConfiguration');
     }
 
@@ -1271,14 +1217,6 @@ export class WorkspaceService
         return model;
     }
 
-    private async reloadUserConfiguration(): Promise<{ local: ConfigurationModel; remote: ConfigurationModel }> {
-        const [local, remote] = await Promise.all([
-            this.reloadLocalUserConfiguration(true),
-            this.reloadRemoteUserConfiguration(true)
-        ]);
-        return { local, remote };
-    }
-
     async reloadLocalUserConfiguration(
         donotTrigger?: boolean,
         settingsConfiguration?: ConfigurationModel
@@ -1288,17 +1226,6 @@ export class WorkspaceService
             this.onLocalUserConfigurationChanged(model);
         }
         return model;
-    }
-
-    private async reloadRemoteUserConfiguration(donotTrigger?: boolean): Promise<ConfigurationModel> {
-        if (this.remoteUserConfiguration) {
-            const model = await this.remoteUserConfiguration.reload();
-            if (!donotTrigger) {
-                this.onRemoteUserConfigurationChanged(model);
-            }
-            return model;
-        }
-        return ConfigurationModel.createEmptyModel(this.logService);
     }
 
     /**
@@ -1326,7 +1253,6 @@ export class WorkspaceService
     private async loadConfiguration(
         applicationConfigurationModel: ConfigurationModel,
         userConfigurationModel: ConfigurationModel,
-        remoteUserConfigurationModel: ConfigurationModel,
         trigger: boolean,
         preserveMemory: boolean = false,
         previousWorkspace?: Workspace
@@ -1355,7 +1281,7 @@ export class WorkspaceService
             this.policyConfiguration.configurationModel,
             applicationConfigurationModel,
             userConfigurationModel,
-            remoteUserConfigurationModel,
+            ConfigurationModel.createEmptyModel(this.logService),
             workspaceConfiguration,
             folderConfigurationModels,
             memoryConfiguration,
@@ -1398,7 +1324,7 @@ export class WorkspaceService
                     this.localUserConfiguration.reset(
                         e.profile.settingsResource,
                         e.profile.mcpResource,
-                        { scopes: getLocalUserConfigurationScopes(e.profile, !!this.remoteUserConfiguration) }
+                        { scopes: getLocalUserConfigurationScopes(e.profile) }
                     )
                 );
                 if (
@@ -1417,7 +1343,7 @@ export class WorkspaceService
                         exclude: application.getValue(APPLY_ALL_PROFILES_SETTING)
                     });
                 }
-                await this.loadConfiguration(application, localUser, this._configuration.remoteUserConfiguration, true);
+                await this.loadConfiguration(application, localUser, true);
             })()
         );
     }
@@ -1428,10 +1354,6 @@ export class WorkspaceService
             const change = this._configuration.compareAndUpdateDefaultConfiguration(configurationModel, properties);
             if (this.applicationConfiguration) {
                 this._configuration.updateApplicationConfiguration(this.applicationConfiguration.reparse());
-            }
-            if (this.remoteUserConfiguration) {
-                this._configuration.updateLocalUserConfiguration(this.localUserConfiguration.reparse());
-                this._configuration.updateRemoteUserConfiguration(this.remoteUserConfiguration.reparse());
             }
             if (this.getWorkbenchState() === WorkbenchState.FOLDER) {
                 const folderConfiguration = this.cachedFolderConfigs.get(this.workspace.folders[0].uri);
@@ -1519,12 +1441,6 @@ export class WorkspaceService
         this.triggerConfigurationChange(change, previous, ConfigurationTarget.USER);
     }
 
-    private onRemoteUserConfigurationChanged(userConfiguration: ConfigurationModel): void {
-        const previous = { data: this._configuration.toData(), workspace: this.workspace };
-        const change = this._configuration.compareAndUpdateRemoteUserConfiguration(userConfiguration);
-        this.triggerConfigurationChange(change, previous, ConfigurationTarget.USER);
-    }
-
     private async onWorkspaceConfigurationChanged(fromCache: boolean): Promise<void> {
         if (this.workspace && this.workspace.configuration) {
             let newFolders = toWorkspaceFolders(
@@ -1579,14 +1495,6 @@ export class WorkspaceService
         const userLocalDelta = delta(userLocal, this._restrictedSettings.userLocal || [], (a, b) => a.localeCompare(b));
         changed.push(...userLocalDelta.added, ...userLocalDelta.removed);
 
-        const userRemote = (this.remoteUserConfiguration?.getRestrictedSettings() || []).sort((a, b) =>
-            a.localeCompare(b)
-        );
-        const userRemoteDelta = delta(userRemote, this._restrictedSettings.userRemote || [], (a, b) =>
-            a.localeCompare(b)
-        );
-        changed.push(...userRemoteDelta.added, ...userRemoteDelta.removed);
-
         const workspaceFolderMap = new ResourceMap<ReadonlyArray<string>>();
         for (const workspaceFolder of this.workspace.folders) {
             const cachedFolderConfig = this.cachedFolderConfigs.get(workspaceFolder.uri);
@@ -1615,7 +1523,6 @@ export class WorkspaceService
                 default: defaultRestrictedSettings,
                 application: application.length ? application : undefined,
                 userLocal: userLocal.length ? userLocal : undefined,
-                userRemote: userRemote.length ? userRemote : undefined,
                 workspace: workspace.length ? workspace : undefined,
                 workspaceFolder: workspaceFolderMap.size ? workspaceFolderMap : undefined
             };
@@ -1815,12 +1722,8 @@ export class WorkspaceService
             return;
         }
 
-        const editableConfigurationTarget = this.toEditableConfigurationTarget(target, key);
+        const editableConfigurationTarget = this.toEditableConfigurationTarget(target);
         if (!editableConfigurationTarget) {
-            throw new Error('Invalid configuration target');
-        }
-
-        if (editableConfigurationTarget === EditableConfigurationTarget.USER_REMOTE && !this.remoteUserConfiguration) {
             throw new Error('Invalid configuration target');
         }
 
@@ -1841,11 +1744,11 @@ export class WorkspaceService
         }
 
         // Use same instance of ConfigurationEditing to make sure all writes go through the same queue
-        this.configurationEditing =
-            this.configurationEditing ?? this.createConfigurationEditingService(this.instantiationService);
-        await (
-            await this.configurationEditing
-        ).writeConfiguration(editableConfigurationTarget, { key, value }, { scopes: overrides, ...options });
+        this.configurationEditing ??= this.instantiationService.createInstance(ConfigurationEditing);
+        await this.configurationEditing.writeConfiguration(editableConfigurationTarget, { key, value }, {
+            scopes: overrides,
+            ...options
+        });
         switch (editableConfigurationTarget) {
             case EditableConfigurationTarget.USER_LOCAL:
                 if (this.applicationConfiguration && this.isSettingAppliedForAllProfiles(key)) {
@@ -1854,8 +1757,6 @@ export class WorkspaceService
                     await this.reloadLocalUserConfiguration();
                 }
                 return;
-            case EditableConfigurationTarget.USER_REMOTE:
-                return this.reloadRemoteUserConfiguration().then(() => undefined);
             case EditableConfigurationTarget.WORKSPACE:
                 return this.reloadWorkspaceConfiguration();
             case EditableConfigurationTarget.WORKSPACE_FOLDER: {
@@ -1871,13 +1772,6 @@ export class WorkspaceService
         }
     }
 
-    private async createConfigurationEditingService(
-        instantiationService: IInstantiationService
-    ): Promise<ConfigurationEditing> {
-        const remoteSettingsResource = (await this.remoteAgentService.getEnvironment())?.settingsPath ?? null;
-        return instantiationService.createInstance(ConfigurationEditing, remoteSettingsResource);
-    }
-
     private getConfigurationModelForEditableConfigurationTarget(
         target: EditableConfigurationTarget,
         resource?: URI | null
@@ -1885,8 +1779,6 @@ export class WorkspaceService
         switch (target) {
             case EditableConfigurationTarget.USER_LOCAL:
                 return this._configuration.localUserConfiguration;
-            case EditableConfigurationTarget.USER_REMOTE:
-                return this._configuration.remoteUserConfiguration;
             case EditableConfigurationTarget.WORKSPACE:
                 return this._configuration.workspaceConfiguration;
             case EditableConfigurationTarget.WORKSPACE_FOLDER:
@@ -1935,9 +1827,6 @@ export class WorkspaceService
         if (inspect.workspaceValue !== undefined) {
             definedTargets.push(ConfigurationTarget.WORKSPACE);
         }
-        if (inspect.userRemoteValue !== undefined) {
-            definedTargets.push(ConfigurationTarget.USER_REMOTE);
-        }
         if (inspect.userLocalValue !== undefined) {
             definedTargets.push(ConfigurationTarget.USER_LOCAL);
         }
@@ -1977,34 +1866,13 @@ export class WorkspaceService
         }
     }
 
-    private toEditableConfigurationTarget(
-        target: ConfigurationTarget,
-        key: string
-    ): EditableConfigurationTarget | null {
-        if (target === ConfigurationTarget.APPLICATION) {
+    private toEditableConfigurationTarget(target: ConfigurationTarget): EditableConfigurationTarget | null {
+        if (
+            target === ConfigurationTarget.APPLICATION ||
+            target === ConfigurationTarget.USER ||
+            target === ConfigurationTarget.USER_LOCAL
+        ) {
             return EditableConfigurationTarget.USER_LOCAL;
-        }
-        if (target === ConfigurationTarget.USER) {
-            if (this.remoteUserConfiguration) {
-                const scope = this.configurationRegistry.getConfigurationProperties()[key]?.scope;
-                if (
-                    scope === ConfigurationScope.MACHINE ||
-                    scope === ConfigurationScope.MACHINE_OVERRIDABLE ||
-                    scope === ConfigurationScope.APPLICATION_MACHINE
-                ) {
-                    return EditableConfigurationTarget.USER_REMOTE;
-                }
-                if (this.inspect(key).userRemoteValue !== undefined) {
-                    return EditableConfigurationTarget.USER_REMOTE;
-                }
-            }
-            return EditableConfigurationTarget.USER_LOCAL;
-        }
-        if (target === ConfigurationTarget.USER_LOCAL) {
-            return EditableConfigurationTarget.USER_LOCAL;
-        }
-        if (target === ConfigurationTarget.USER_REMOTE) {
-            return EditableConfigurationTarget.USER_REMOTE;
         }
         if (target === ConfigurationTarget.WORKSPACE) {
             return EditableConfigurationTarget.WORKSPACE;

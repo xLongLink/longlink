@@ -36,7 +36,6 @@ import {
     LifecyclePhase,
     StartupKindToString
 } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
-import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
 import { ITextFileService } from '@/vs/workbench/services/textfile/common/textfiles.js';
 import { ITimerService } from '@/vs/workbench/services/timer/browser/timerService.js';
 import { writeTransientState } from '@/vs/workbench/contrib/codeEditor/browser/toggleWordWrap.js';
@@ -126,8 +125,6 @@ export class PerfModelContentProvider implements ITextModelContentProvider {
         @ITimerService private readonly _timerService: ITimerService,
         @IExtensionService private readonly _extensionService: IExtensionService,
         @IProductService private readonly _productService: IProductService,
-        @IRemoteAgentService
-        private readonly _remoteAgentService: IRemoteAgentService,
         @ITerminalService private readonly _terminalService: ITerminalService
     ) {}
 
@@ -159,9 +156,7 @@ export class PerfModelContentProvider implements ITextModelContentProvider {
             this._lifecycleService.when(LifecyclePhase.Eventually),
             this._extensionService.whenInstalledExtensionsRegistered(),
             // The terminal service never connects to the pty host on the web
-            isWeb && !this._remoteAgentService.getConnection()?.remoteAuthority
-                ? Promise.resolve()
-                : this._terminalService.whenConnected
+            isWeb ? Promise.resolve() : this._terminalService.whenConnected
         ])
             .then(() => {
                 if (this._model && !this._model.isDisposed()) {

@@ -55,10 +55,11 @@ import {
     Parts,
     SINGLE_WINDOW_PARTS
 } from '@/vs/workbench/services/layout/browser/layoutService.js';
-import { IPinnedViewContainerState } from '@/ui/workbench/services/panecomposite/panecomposite.js';
+import { IPinnedViewContainerState } from '@/vs/workbench/services/panecomposite/browser/panecomposite.js';
 import { Composite } from '@/ui/workbench/composite.js';
 import { CompositeDragAndDropObserver, toggleDropEffect } from '@/vs/workbench/browser/dnd.js';
-import { PaneComposite, PaneCompositeDescriptor, PaneCompositeRegistry } from '@/ui/workbench/panecomposite.js';
+import { PaneComposite } from '@/ui/workbench/panecomposite.js';
+import { PaneCompositeDescriptor, PaneCompositeRegistry } from '@/vs/workbench/browser/paneCompositeRegistry.js';
 import { CompositePart, ICompositePartOptions, ICompositeTitleLabel } from '@/ui/workbench/parts/compositePart.js';
 import {
     getPinnedViewContainers,
@@ -67,7 +68,7 @@ import {
     PaneCompositeBar,
     setWindowPinnedViewContainers
 } from '@/ui/workbench/parts/paneCompositeBar.js';
-import { ViewsSubMenu } from '@/ui/workbench/parts/views/viewPaneContainer.js';
+import { ViewsSubMenu } from '@/vs/workbench/browser/parts/views/viewMenuActions.js';
 import { ViewTitleBadgeWidget } from '@/ui/workbench/parts/views/viewTitleBadge.js';
 
 export enum CompositeBarPosition {

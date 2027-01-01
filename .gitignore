@@ -68,12 +68,8 @@ TEMP
 /web/node_modules/
 /web/*.local
 /dev/bin/
-!/web/editor/**/build/
-!/web/editor/build/
-!/web/editor/tests/editor/monaco/dist/
+!/web/tests/editor/build/
 /ide/node_modules/
-/web/editor/**/node_modules/
-/web/editor/.build/
 /web/src/ui/base/codicons/codicon/codicon.ttf
 /web/src/vs/base/browser/dompurify/dompurify.js
 /web/src/ui/base/lit.js
@@ -82,5 +78,6 @@ TEMP
 /web/src/vs/base/common/semver/semver.js
 /web/src/vs/base/common/jsonc-parser.js
 /web/src/vs/base/common/monacoCore.js
+/web/src/ui/base/floating.js
 /web/src/vs/base/common/webLanguages.js
 /web/src/vs/base/common/zod.js

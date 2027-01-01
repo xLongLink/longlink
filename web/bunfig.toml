@@ -1,7 +1,8 @@
 [fmt]
 ignorePatterns = [
     "build/",
-    "editor/",
+    "scripts/editor/",
+    "tests/editor/",
     "src/vs/",
     "src/ui/base/",
     "src/ui/editor/",
@@ -22,8 +23,7 @@ trailingComma = "none"
 [lint]
 ignorePatterns = [
     "/build/",
-    "editor/dist/",
-    "editor/tests/editor/node/diffing/fixtures/",
+    "tests/editor/editor/node/diffing/fixtures/",
     "src/protocol.d.ts",
     "src/validators.js",
     "src/lib/generated/"

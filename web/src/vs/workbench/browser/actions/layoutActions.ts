@@ -9,7 +9,7 @@ import { Codicon } from '@/vs/base/common/codicons.js';
 import { CancellationError, onUnexpectedError } from '@/vs/base/common/errors.js';
 import { KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
 import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { isLinux, isMacintosh, isNative, isWeb, isWindows } from '@/vs/base/common/platform.js';
+import { isLinux, isWeb, isWindows } from '@/vs/base/common/platform.js';
 import { ThemeIcon } from '@/vs/base/common/themables.js';
 import { ILocalizedString, localize, localize2 } from '@/vs/nls.js';
 import { ICommandActionTitle } from '@/vs/platform/action/common/action.js';
@@ -73,7 +73,7 @@ import {
     positionToString,
     ZenModeSettings
 } from '@/vs/workbench/services/layout/browser/layoutService.js';
-import { IPaneCompositePartService } from '@/ui/workbench/services/panecomposite/panecomposite.js';
+import { IPaneCompositePartService } from '@/vs/workbench/services/panecomposite/browser/panecomposite.js';
 import { IPreferencesService } from '@/vs/workbench/services/preferences/common/preferences.js';
 import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
 import { ToggleAuxiliaryBarAction } from '@/vs/workbench/browser/parts/auxiliarybar/auxiliaryBarActions.js';
@@ -1746,59 +1746,51 @@ const CreateOptionLayoutItem = (
     };
 };
 
-const ToggleVisibilityActions: CustomizeLayoutItem[] = [];
-if (!isMacintosh || !isNative) {
-    ToggleVisibilityActions.push(
-        CreateToggleLayoutItem(
-            'workbench.action.toggleMenuBar',
-            CustomMenuBarVisibleContext,
-            localize('menuBar', 'Menu Bar'),
-            menubarIcon
-        )
-    );
-}
-
-ToggleVisibilityActions.push(
-    ...[
-        CreateToggleLayoutItem(
-            ToggleActivityBarVisibilityActionId,
-            ContextKeyExpr.notEquals('config.workbench.activityBar.location', 'hidden'),
-            localize('activityBar', 'Activity Bar'),
-            {
-                whenA: ContextKeyExpr.equals('config.workbench.sideBar.location', 'left'),
-                iconA: activityBarLeftIcon,
-                iconB: activityBarRightIcon
-            }
-        ),
-        CreateToggleLayoutItem(
-            ToggleSidebarVisibilityAction.ID,
-            SideBarVisibleContext,
-            localize('sideBar', 'Primary Side Bar'),
-            {
-                whenA: ContextKeyExpr.equals('config.workbench.sideBar.location', 'left'),
-                iconA: panelLeftIcon,
-                iconB: panelRightIcon
-            }
-        ),
-        CreateToggleLayoutItem(
-            ToggleAuxiliaryBarAction.ID,
-            AuxiliaryBarVisibleContext,
-            localize('secondarySideBar', 'Secondary Side Bar'),
-            {
-                whenA: ContextKeyExpr.equals('config.workbench.sideBar.location', 'left'),
-                iconA: panelRightIcon,
-                iconB: panelLeftIcon
-            }
-        ),
-        CreateToggleLayoutItem(TogglePanelAction.ID, PanelVisibleContext, localize('panel', 'Panel'), panelIcon),
-        CreateToggleLayoutItem(
-            ToggleStatusbarVisibilityAction.ID,
-            ContextKeyExpr.equals('config.workbench.statusBar.visible', true),
-            localize('statusBar', 'Status Bar'),
-            statusBarIcon
-        )
-    ]
-);
+const ToggleVisibilityActions: CustomizeLayoutItem[] = [
+    CreateToggleLayoutItem(
+        'workbench.action.toggleMenuBar',
+        CustomMenuBarVisibleContext,
+        localize('menuBar', 'Menu Bar'),
+        menubarIcon
+    ),
+    CreateToggleLayoutItem(
+        ToggleActivityBarVisibilityActionId,
+        ContextKeyExpr.notEquals('config.workbench.activityBar.location', 'hidden'),
+        localize('activityBar', 'Activity Bar'),
+        {
+            whenA: ContextKeyExpr.equals('config.workbench.sideBar.location', 'left'),
+            iconA: activityBarLeftIcon,
+            iconB: activityBarRightIcon
+        }
+    ),
+    CreateToggleLayoutItem(
+        ToggleSidebarVisibilityAction.ID,
+        SideBarVisibleContext,
+        localize('sideBar', 'Primary Side Bar'),
+        {
+            whenA: ContextKeyExpr.equals('config.workbench.sideBar.location', 'left'),
+            iconA: panelLeftIcon,
+            iconB: panelRightIcon
+        }
+    ),
+    CreateToggleLayoutItem(
+        ToggleAuxiliaryBarAction.ID,
+        AuxiliaryBarVisibleContext,
+        localize('secondarySideBar', 'Secondary Side Bar'),
+        {
+            whenA: ContextKeyExpr.equals('config.workbench.sideBar.location', 'left'),
+            iconA: panelRightIcon,
+            iconB: panelLeftIcon
+        }
+    ),
+    CreateToggleLayoutItem(TogglePanelAction.ID, PanelVisibleContext, localize('panel', 'Panel'), panelIcon),
+    CreateToggleLayoutItem(
+        ToggleStatusbarVisibilityAction.ID,
+        ContextKeyExpr.equals('config.workbench.statusBar.visible', true),
+        localize('statusBar', 'Status Bar'),
+        statusBarIcon
+    )
+];
 
 const MoveSideBarActions: CustomizeLayoutItem[] = [
     CreateOptionLayoutItem(
@@ -2119,9 +2111,7 @@ registerAction2(
                         resetSetting('workbench.panel.defaultLocation');
                         resetSetting(LayoutSettings.MODERN_UI_DENSITY);
 
-                        if (!isMacintosh || !isNative) {
-                            resetSetting('window.menuBarVisibility');
-                        }
+                        resetSetting('window.menuBarVisibility');
 
                         commandService.executeCommand('workbench.action.alignPanelCenter')?.catch(onUnexpectedError);
                         commandService.executeCommand('workbench.action.alignQuickInputTop')?.catch(onUnexpectedError);

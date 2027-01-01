@@ -4,7 +4,6 @@ interface EditorEntry {
     origin: string;
     name: string;
     online?: boolean;
-    copy?: () => Promise<void>;
 }
 
 export interface LauncherModel {
@@ -24,7 +23,7 @@ class WorkspaceLauncher extends LitElement {
         return this;
     }
 
-    private editor({ origin, name, online, copy }: EditorEntry) {
+    private editor({ origin, name, online }: EditorEntry) {
         return html`
             <div class="flex flex-wrap items-center gap-2 border-b">
                 <button
@@ -37,7 +36,6 @@ class WorkspaceLauncher extends LitElement {
                         ${new URL(origin).host} · ${online ? 'Connected' : 'Offline'}
                     </span>
                 </button>
-                ${copy ? html`<button class="cursor-pointer p-3 text-primary hover:bg-muted" @click=${copy}>Copy draft to project</button>` : null}
             </div>
         `;
     }

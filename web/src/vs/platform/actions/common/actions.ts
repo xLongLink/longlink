@@ -107,7 +107,6 @@ export class MenuId {
     static readonly EditorLineNumberContext = new MenuId('EditorLineNumberContext');
     static readonly EditorContextCopy = new MenuId('EditorContextCopy');
     static readonly EditorContextPeek = new MenuId('EditorContextPeek');
-    static readonly EditorContextShare = new MenuId('EditorContextShare');
     static readonly EditorTitle = new MenuId('EditorTitle');
     static readonly EditorTitleLayout = new MenuId('EditorTitleLayout');
     static readonly ModalEditorTitle = new MenuId('ModalEditorTitle');
@@ -116,7 +115,6 @@ export class MenuId {
     static readonly CompactWindowEditorTitle = new MenuId('CompactWindowEditorTitle');
     static readonly EditorTitleRun = new MenuId('EditorTitleRun');
     static readonly EditorTitleContext = new MenuId('EditorTitleContext');
-    static readonly EditorTitleContextShare = new MenuId('EditorTitleContextShare');
     static readonly EmptyEditorGroup = new MenuId('EmptyEditorGroup');
     static readonly EmptyEditorGroupContext = new MenuId('EmptyEditorGroupContext');
     static readonly EditorGroupWatermarkToolbar = new MenuId('EditorGroupWatermarkToolbar');
@@ -129,7 +127,6 @@ export class MenuId {
     static readonly EditorRenderWhitespaceSubmenu = new MenuId('EditorRenderWhitespaceSubmenu');
     static readonly EditorSplitMoveSubmenu = new MenuId('EditorSplitMoveSubmenu');
     static readonly ExplorerContext = new MenuId('ExplorerContext');
-    static readonly ExplorerContextShare = new MenuId('ExplorerContextShare');
     static readonly ExtensionContext = new MenuId('ExtensionContext');
     static readonly ExtensionEditorContextMenu = new MenuId('ExtensionEditorContextMenu');
     static readonly GlobalActivity = new MenuId('GlobalActivity');
@@ -153,7 +150,6 @@ export class MenuId {
     static readonly MenubarPreferencesMenu = new MenuId('MenubarPreferencesMenu');
     static readonly MenubarRecentMenu = new MenuId('MenubarRecentMenu');
     static readonly MenubarSelectionMenu = new MenuId('MenubarSelectionMenu');
-    static readonly MenubarShare = new MenuId('MenubarShare');
     static readonly MenubarSwitchEditorMenu = new MenuId('MenubarSwitchEditorMenu');
     static readonly MenubarSwitchGroupMenu = new MenuId('MenubarSwitchGroupMenu');
     static readonly MenubarTerminalMenu = new MenuId('MenubarTerminalMenu');
@@ -161,12 +157,10 @@ export class MenuId {
     static readonly MenubarViewMenu = new MenuId('MenubarViewMenu');
     static readonly MenubarHomeMenu = new MenuId('MenubarHomeMenu');
     static readonly OpenEditorsContext = new MenuId('OpenEditorsContext');
-    static readonly OpenEditorsContextShare = new MenuId('OpenEditorsContextShare');
     static readonly ProblemsPanelContext = new MenuId('ProblemsPanelContext');
     static readonly SCMInputBox = new MenuId('SCMInputBox');
     static readonly SCMChangeContext = new MenuId('SCMChangeContext');
     static readonly SCMResourceContext = new MenuId('SCMResourceContext');
-    static readonly SCMResourceContextShare = new MenuId('SCMResourceContextShare');
     static readonly SCMResourceFolderContext = new MenuId('SCMResourceFolderContext');
     static readonly SCMResourceGroupContext = new MenuId('SCMResourceGroupContext');
     static readonly SCMSourceControl = new MenuId('SCMSourceControl');
@@ -205,16 +199,6 @@ export class MenuId {
     static readonly ViewContainerTitleContext = new MenuId('ViewContainerTitleContext');
     static readonly ViewTitle = new MenuId('ViewTitle');
     static readonly ViewTitleContext = new MenuId('ViewTitleContext');
-    static readonly CommentEditorActions = new MenuId('CommentEditorActions');
-    static readonly CommentThreadTitle = new MenuId('CommentThreadTitle');
-    static readonly CommentThreadActions = new MenuId('CommentThreadActions');
-    static readonly CommentThreadAdditionalActions = new MenuId('CommentThreadAdditionalActions');
-    static readonly CommentThreadTitleContext = new MenuId('CommentThreadTitleContext');
-    static readonly CommentThreadCommentContext = new MenuId('CommentThreadCommentContext');
-    static readonly CommentTitle = new MenuId('CommentTitle');
-    static readonly CommentActions = new MenuId('CommentActions');
-    static readonly CommentsViewThreadActions = new MenuId('CommentsViewThreadActions');
-    static readonly CommentGlyphContext = new MenuId('CommentGlyphContext');
     static readonly InteractiveToolbar = new MenuId('InteractiveToolbar');
     static readonly InteractiveCellTitle = new MenuId('InteractiveCellTitle');
     static readonly InteractiveCellDelete = new MenuId('InteractiveCellDelete');
@@ -248,7 +232,6 @@ export class MenuId {
     static readonly TimelineTitle = new MenuId('TimelineTitle');
     static readonly TimelineTitleContext = new MenuId('TimelineTitleContext');
     static readonly TimelineFilterSubMenu = new MenuId('TimelineFilterSubMenu');
-    static readonly AccountsContext = new MenuId('AccountsContext');
     static readonly SidebarTitle = new MenuId('SidebarTitle');
     static readonly PanelTitle = new MenuId('PanelTitle');
     static readonly AuxiliaryBarTitle = new MenuId('AuxiliaryBarTitle');

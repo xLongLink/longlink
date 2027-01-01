@@ -39,7 +39,7 @@ import {
 import { IViewDescriptorService, ViewContainerLocation } from '@/vs/workbench/common/views.js';
 import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
 import { IWorkbenchLayoutService, Parts, Position } from '@/vs/workbench/services/layout/browser/layoutService.js';
-import { Extensions } from '@/ui/workbench/panecomposite.js';
+import { Extensions } from '@/vs/workbench/browser/paneCompositeRegistry.js';
 import { IPaneCompositeBarOptions } from '@/ui/workbench/parts/paneCompositeBar.js';
 import { AbstractPaneCompositePart, CompositeBarPosition } from '@/ui/workbench/parts/paneCompositePart.js';
 import { TogglePanelAction } from '@/vs/workbench/browser/parts/panel/panelActions.js';

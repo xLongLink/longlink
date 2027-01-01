@@ -14,7 +14,7 @@ import { onUnexpectedError, toError } from '@/vs/base/common/errors.js';
 import { KeyChord, KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
 import { dispose, IDisposable } from '@/vs/base/common/lifecycle.js';
 import { Schemas } from '@/vs/base/common/network.js';
-import { basename, extname, isAbsolute } from '@/vs/base/common/path.js';
+import { basename, extname } from '@/vs/base/common/path.js';
 import { isWindows, OperatingSystem, OS } from '@/vs/base/common/platform.js';
 import * as resources from '@/vs/base/common/resources.js';
 import { rtrim, trim } from '@/vs/base/common/strings.js';
@@ -35,7 +35,6 @@ import { CommandsRegistry, ICommandService } from '@/vs/platform/commands/common
 import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import { ContextKeyExpr, RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
 import { getFileNamesMessage, IConfirmationResult, IDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
-import { getPathForFile } from '@/vs/platform/dnd/browser/dnd.js';
 import { IFileService } from '@/vs/platform/files/common/files.js';
 import { IInstantiationService, ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
 import { KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
@@ -55,9 +54,8 @@ import { ViewContainerLocation } from '@/vs/workbench/common/views.js';
 import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import { IFilesConfigurationService } from '@/vs/workbench/services/filesConfiguration/common/filesConfigurationService.js';
 import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
-import { IPaneCompositePartService } from '@/ui/workbench/services/panecomposite/panecomposite.js';
+import { IPaneCompositePartService } from '@/vs/workbench/services/panecomposite/browser/panecomposite.js';
 import { IPathService } from '@/vs/workbench/services/path/common/pathService.js';
-import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
 import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
 import { IWorkingCopy } from '@/vs/workbench/services/workingCopy/common/workingCopy.js';
 import { IWorkingCopyFileService } from '@/vs/workbench/services/workingCopy/common/workingCopyFileService.js';
@@ -1135,7 +1133,6 @@ async function openExplorerAndCreate(accessor: ServicesAccessor, isFolder: boole
     const editorService = accessor.get(IEditorService);
     const viewsService = accessor.get(IViewsService);
     const notificationService = accessor.get(INotificationService);
-    const remoteAgentService = accessor.get(IRemoteAgentService);
     const commandService = accessor.get(ICommandService);
     const pathService = accessor.get(IPathService);
 
@@ -1199,7 +1196,7 @@ async function openExplorerAndCreate(accessor: ServicesAccessor, isFolder: boole
         }
     };
 
-    const os = (await remoteAgentService.getEnvironment())?.os ?? OS;
+    const os = OS;
 
     await explorerService.setEditable(newStat, {
         validationMessage: (value) => validateFileName(pathService, newStat, value, os),
@@ -1233,7 +1230,6 @@ CommandsRegistry.registerCommand({
 export const renameHandler = async (accessor: ServicesAccessor) => {
     const explorerService = accessor.get(IExplorerService);
     const notificationService = accessor.get(INotificationService);
-    const remoteAgentService = accessor.get(IRemoteAgentService);
     const pathService = accessor.get(IPathService);
     const configurationService = accessor.get(IConfigurationService);
 
@@ -1243,7 +1239,7 @@ export const renameHandler = async (accessor: ServicesAccessor) => {
         return;
     }
 
-    const os = (await remoteAgentService.getEnvironment())?.os ?? OS;
+    const os = OS;
 
     await explorerService.setEditable(stat, {
         validationMessage: (value) => validateFileName(pathService, stat, value, os),
@@ -1404,13 +1400,6 @@ export const pasteFileHandler = async (accessor: ServicesAccessor, fileList?: Fi
                       toPaste.files.map((item) => {
                           if (URI.isUri(item)) {
                               return item.fsPath;
-                          }
-
-                          if (toPaste.type === 'paths') {
-                              const path = getPathForFile(item);
-                              if (path) {
-                                  return path;
-                              }
                           }
 
                           return item.name;
@@ -1675,17 +1664,7 @@ async function getFilesToPaste(
     _hostService: IHostService
 ): Promise<FilesToPaste> {
     if (fileList && fileList.length > 0) {
-        // with a `fileList` we support natively pasting file from disk from clipboard
-        const resources = [...fileList]
-            .map((file) => getPathForFile(file))
-            .filter((filePath) => !!filePath && isAbsolute(filePath))
-            .map((filePath) => URI.file(filePath!));
-        if (resources.length) {
-            return { type: 'paths', files: resources };
-        }
-
-        // Support pasting files that we can't read from disk
-        return { type: 'data', files: [...fileList].filter((file) => !getPathForFile(file)) };
+        return { type: 'data', files: [...fileList] };
     } else {
         // otherwise we fallback to reading resources from our clipboard service
         return {

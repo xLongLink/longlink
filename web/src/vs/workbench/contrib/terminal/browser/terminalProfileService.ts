@@ -28,7 +28,6 @@ import { terminalIconsEqual, terminalProfileArgsMatch } from '@/vs/platform/term
 
 import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
 import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
-import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
 import {
     IRegisterContributedProfileArgs,
     ITerminalProfileProvider,
@@ -47,8 +46,8 @@ export class TerminalProfileService extends Disposable implements ITerminalProfi
     declare _serviceBrand: undefined;
 
     private _webExtensionContributedProfileContextKey: IContextKey<boolean>;
-    private _profilesReadyBarrier: AutoOpenBarrier | undefined;
-    private _profilesReadyPromise: Promise<void>;
+    private readonly _profilesReadyBarrier = new AutoOpenBarrier(20000);
+    readonly profilesReady = this._profilesReadyBarrier.wait().then(() => {});
     private _availableProfiles: ITerminalProfile[] | undefined;
     private _automationProfile: unknown;
     private _contributedProfiles: IExtensionTerminalProfile[] = [];
@@ -65,9 +64,6 @@ export class TerminalProfileService extends Disposable implements ITerminalProfi
         return this._onDidChangeAvailableProfiles.event;
     }
 
-    get profilesReady(): Promise<void> {
-        return this._profilesReadyPromise;
-    }
     get availableProfiles(): ITerminalProfile[] {
         if (!this._platformConfigJustRefreshed) {
             this.refreshAvailableProfiles();
@@ -87,7 +83,6 @@ export class TerminalProfileService extends Disposable implements ITerminalProfi
         @ITerminalContributionService
         private readonly _terminalContributionService: ITerminalContributionService,
         @IExtensionService private readonly _extensionService: IExtensionService,
-        @IRemoteAgentService private _remoteAgentService: IRemoteAgentService,
         @IWorkbenchEnvironmentService
         private readonly _environmentService: IWorkbenchEnvironmentService,
         @ITerminalInstanceService
@@ -103,13 +98,6 @@ export class TerminalProfileService extends Disposable implements ITerminalProfi
             this._contextKeyService
         );
         this._updateWebContextKey();
-        this._profilesReadyPromise = this._remoteAgentService.getEnvironment().then(() => {
-            // Wait up to 20 seconds for profiles to be ready so it's assured that we know the actual
-            // default terminal before launching the first terminal. This isn't expected to ever take
-            // this long.
-            this._profilesReadyBarrier = new AutoOpenBarrier(20000);
-            return this._profilesReadyBarrier.wait().then(() => {});
-        });
         this.refreshAvailableProfiles();
         this._setupConfigListener()?.catch(onUnexpectedError);
     }
@@ -196,9 +184,9 @@ export class TerminalProfileService extends Disposable implements ITerminalProfi
             this._availableProfiles = profiles;
             this._automationProfile = automationProfile;
             this._onDidChangeAvailableProfiles.fire(this._availableProfiles);
-            this._profilesReadyBarrier!.open();
+            this._profilesReadyBarrier.open();
             this._updateWebContextKey();
-            await this._refreshPlatformConfig(this._availableProfiles);
+            this._refreshPlatformConfig(this._availableProfiles);
         }
     }
 
@@ -261,21 +249,12 @@ export class TerminalProfileService extends Disposable implements ITerminalProfi
         this._webExtensionContributedProfileContextKey.set(isWeb && this._contributedProfiles.length > 0);
     }
 
-    private async _refreshPlatformConfig(profiles: ITerminalProfile[]) {
-        const env = await this._remoteAgentService.getEnvironment();
-        registerTerminalDefaultProfileConfiguration({ os: env?.os || OS, profiles }, this._contributedProfiles);
+    private _refreshPlatformConfig(profiles: ITerminalProfile[]) {
+        registerTerminalDefaultProfileConfiguration({ os: OS, profiles }, this._contributedProfiles);
         this._refreshTerminalActionsDisposable.value = refreshTerminalActions(profiles);
     }
 
     async getPlatformKey(): Promise<string> {
-        const env = await this._remoteAgentService.getEnvironment();
-        if (env) {
-            return env.os === OperatingSystem.Windows
-                ? 'windows'
-                : env.os === OperatingSystem.Macintosh
-                  ? 'osx'
-                  : 'linux';
-        }
         return isWindows ? 'windows' : isMacintosh ? 'osx' : 'linux';
     }
 
@@ -353,7 +332,6 @@ export class TerminalProfileService extends Disposable implements ITerminalProfi
         // and defers to the provided launch config when an executable is provided
         if (
             shellLaunchConfig &&
-            !shellLaunchConfig.extHostTerminalId &&
             !hasKey(shellLaunchConfig, { executable: true })
         ) {
             // Programmatic override takes priority over configuration

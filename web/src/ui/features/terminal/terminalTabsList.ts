@@ -44,8 +44,7 @@ import { IInstantiationService } from '@/vs/platform/instantiation/common/instan
 import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
 import { IListService, WorkbenchList } from '@/vs/platform/list/browser/listService.js';
 import { IStorageService, StorageScope } from '@/vs/platform/storage/common/storage.js';
-import { ITerminalBackend, TerminalLocation, TerminalSettingId } from '@/vs/platform/terminal/common/terminal.js';
-import { IProcessDetails } from '@/vs/platform/terminal/common/terminalProcess.js';
+import { TerminalLocation, TerminalSettingId } from '@/vs/platform/terminal/common/terminal.js';
 import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import { DEFAULT_LABELS_CONTAINER, IResourceLabel, ResourceLabels } from '@/ui/workbench/labels.js';
@@ -73,7 +72,7 @@ import { TerminalContextActionRunner } from '@/vs/workbench/contrib/terminal/bro
 import { getColorClass, getIconId, getUriClasses } from '@/vs/workbench/contrib/terminal/browser/terminalIcon.js';
 import { getColorForSeverity } from '@/vs/workbench/contrib/terminal/browser/terminalStatusList.js';
 import { getInstanceHoverInfo } from '@/vs/workbench/contrib/terminal/browser/terminalTooltip.js';
-import { getDroppedResource, getTerminalResourcesFromDragEvent, parseTerminalUri } from '@/vs/workbench/contrib/terminal/browser/terminalUri.js';
+import { getDroppedResource, getTerminalResourcesFromDragEvent } from '@/vs/workbench/contrib/terminal/browser/terminalUri.js';
 
 const $ = DOM.$;
 
@@ -673,7 +672,6 @@ export class TerminalTabsAccessibilityProvider implements IListAccessibilityProv
 class TerminalTabsDragAndDrop extends Disposable implements IListDragAndDrop<ITerminalInstance> {
     private _autoFocusInstance: ITerminalInstance | undefined;
     private _autoFocusDisposable: IDisposable = Disposable.None;
-    private _primaryBackend: ITerminalBackend | undefined;
 
     constructor(
         @ITerminalService private readonly _terminalService: ITerminalService,
@@ -684,7 +682,6 @@ class TerminalTabsDragAndDrop extends Disposable implements IListDragAndDrop<ITe
         @IListService private readonly _listService: IListService
     ) {
         super();
-        this._primaryBackend = this._terminalService.getPrimaryBackend();
     }
 
     getDragURI(instance: ITerminalInstance): string | null {
@@ -783,7 +780,6 @@ class TerminalTabsDragAndDrop extends Disposable implements IListDragAndDrop<ITe
         this._autoFocusInstance = undefined;
 
         let sourceInstances: ITerminalInstance[] | undefined;
-        const promises: Promise<IProcessDetails | undefined>[] = [];
         const resources = getTerminalResourcesFromDragEvent(originalEvent);
         if (resources) {
             for (const uri of resources) {
@@ -795,31 +791,8 @@ class TerminalTabsDragAndDrop extends Disposable implements IListDragAndDrop<ITe
                         sourceInstances = [instance];
                     }
                     this._terminalService.moveToTerminalView(instance)?.catch(onUnexpectedError);
-                } else if (this._primaryBackend) {
-                    const terminalIdentifier = parseTerminalUri(uri);
-                    if (terminalIdentifier.instanceId) {
-                        promises.push(
-                            this._primaryBackend.requestDetachInstance(
-                                terminalIdentifier.workspaceId,
-                                terminalIdentifier.instanceId
-                            )
-                        );
-                    }
                 }
             }
-        }
-
-        if (promises.length) {
-            let processes = await Promise.all(promises);
-            processes = processes.filter((p) => p !== undefined);
-            let lastInstance: ITerminalInstance | undefined;
-            for (const attachPersistentProcess of processes) {
-                lastInstance = await this._terminalService.createTerminal({ config: { attachPersistentProcess } });
-            }
-            if (lastInstance) {
-                this._terminalService.setActiveInstance(lastInstance);
-            }
-            return;
         }
 
         if (sourceInstances === undefined) {

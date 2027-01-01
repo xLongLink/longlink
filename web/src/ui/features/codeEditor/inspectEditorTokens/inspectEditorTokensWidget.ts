@@ -10,7 +10,7 @@ import { toError } from '@/vs/base/common/errors.js';
 import * as dom from '@/vs/base/browser/dom.js';
 import { CancellationTokenSource } from '@/vs/base/common/cancellation.js';
 import { CharCode } from '@/vs/base/common/charCode.js';
-import { Color } from '@/vs/base/common/color.js';
+import { Color, getContrastRatio } from '@/vs/base/common/color.js';
 import { Disposable } from '@/vs/base/common/lifecycle.js';
 import * as nls from '@/vs/nls.js';
 import { ContentWidgetPositionPreference, IActiveCodeEditor, IContentWidget, IContentWidgetPosition } from '@/vs/editor/browser/editorBrowser.js';
@@ -493,7 +493,7 @@ export class InspectEditorTokensWidget extends Disposable implements IContentWid
                         $(
                             'td.tiw-metadata-value',
                             undefined,
-                            backgroundColor.getContrastRatio(foregroundColor.makeOpaque(backgroundColor)).toFixed(2)
+                            getContrastRatio(backgroundColor, foregroundColor.makeOpaque(backgroundColor)).toFixed(2)
                         )
                     )
                 );

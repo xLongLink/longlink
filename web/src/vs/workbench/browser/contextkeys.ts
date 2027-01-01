@@ -7,7 +7,6 @@ import { isFullscreen, onDidChangeFullscreen } from '@/vs/base/browser/browser.j
 import { mainWindow } from '@/vs/base/browser/window.js';
 import { onUnexpectedError } from '@/vs/base/common/errors.js';
 import { Disposable } from '@/vs/base/common/lifecycle.js';
-import { isNative } from '@/vs/base/common/platform.js';
 import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import {
     IContextKey,
@@ -236,29 +235,21 @@ export class WorkbenchContextKeysHandler extends Disposable {
         // to a remote.
         this.openFolderWorkspaceSupportContext = OpenFolderWorkspaceSupportContext.bindTo(this.contextKeyService);
         this.openFolderWorkspaceSupportContext.set(
-            isNative || typeof this.environmentService.remoteAuthority === 'string'
+            typeof this.environmentService.remoteAuthority === 'string'
         );
 
-        // Empty workspace support: empty workspaces require built-in file system
-        // providers to be available that allow to enter a workspace or open loose
-        // files. This condition is met:
-        // - desktop: always
-        // -     web: only when connected to a remote
         this.emptyWorkspaceSupportContext = EmptyWorkspaceSupportContext.bindTo(this.contextKeyService);
-        this.emptyWorkspaceSupportContext.set(isNative || typeof this.environmentService.remoteAuthority === 'string');
+        this.emptyWorkspaceSupportContext.set(typeof this.environmentService.remoteAuthority === 'string');
 
         // Entering a multi root workspace support: support for entering a multi-root
         // workspace (e.g. "Open Workspace from File...", "Duplicate Workspace", "Save Workspace")
         // is driven by the ability to resolve a workspace configuration file (*.code-workspace)
         // with a built-in file system provider.
-        // This condition is met:
-        // - desktop: always
-        // -     web: only when connected to a remote
         this.enterMultiRootWorkspaceSupportContext = EnterMultiRootWorkspaceSupportContext.bindTo(
             this.contextKeyService
         );
         this.enterMultiRootWorkspaceSupportContext.set(
-            isNative || typeof this.environmentService.remoteAuthority === 'string'
+            typeof this.environmentService.remoteAuthority === 'string'
         );
 
         // Editor Layout

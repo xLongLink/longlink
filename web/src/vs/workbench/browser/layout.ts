@@ -4,7 +4,6 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { isFullscreen, isWCOEnabled, onDidChangeFullscreen } from '@/vs/base/browser/browser.js';
-import { Schemas } from '@/vs/base/common/network.js';
 import {
     addDisposableListener,
     computeScreenAwareSize,
@@ -137,7 +136,7 @@ import {
     ZenModeSettings
 } from '@/vs/workbench/services/layout/browser/layoutService.js';
 import { ILifecycleService, StartupKind } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
-import { IPaneCompositePartService } from '@/ui/workbench/services/panecomposite/panecomposite.js';
+import { IPaneCompositePartService } from '@/vs/workbench/services/panecomposite/browser/panecomposite.js';
 import { IStatusbarService } from '@/vs/workbench/services/statusbar/browser/statusbar.js';
 import { ITitleService } from '@/vs/workbench/services/title/browser/titleService.js';
 import { Part, relayoutWorkbenchParts, updateSashEndpoints } from '@/ui/workbench/part.js';
@@ -212,12 +211,12 @@ interface IInitialEditorsState {
     readonly layout?: EditorGroupLayout;
 }
 
-const COMMAND_CENTER_SETTINGS = ['workbench.navigationControl.enabled', 'workbench.experimental.share.enabled'];
+const NAVIGATION_CONTROL = 'workbench.navigationControl.enabled';
 
 export const TITLE_BAR_SETTINGS = [
     LayoutSettings.ACTIVITY_BAR_LOCATION,
     LayoutSettings.COMMAND_CENTER,
-    ...COMMAND_CENTER_SETTINGS,
+    NAVIGATION_CONTROL,
     LayoutSettings.EDITOR_ACTIONS_LOCATION,
     LayoutSettings.LAYOUT_ACTIONS,
     MenuSettings.MenuBarVisibility,
@@ -542,11 +541,8 @@ export abstract class Layout extends Disposable implements IWorkbenchLayoutServi
                     ].some((setting) => e.affectsConfiguration(setting))
                 ) {
                     // Show Command Center if command center actions enabled
-                    const enabledCommandCenterAction = COMMAND_CENTER_SETTINGS.some(
-                        (setting) =>
-                            e.affectsConfiguration(setting) &&
-                            this.configurationService.getValue<boolean>(setting) === true
-                    );
+                    const enabledCommandCenterAction = e.affectsConfiguration(NAVIGATION_CONTROL) &&
+                        this.configurationService.getValue<boolean>(NAVIGATION_CONTROL) === true;
 
                     if (enabledCommandCenterAction) {
                         if (this.configurationService.getValue<boolean>(LayoutSettings.COMMAND_CENTER) === false) {
@@ -1215,8 +1211,7 @@ export abstract class Layout extends Disposable implements IWorkbenchLayoutServi
 
         // Empty workbench configured to open untitled file if empty
         else if (
-            (this.contextService.getWorkbenchState() === WorkbenchState.EMPTY ||
-                this.contextService.getWorkspace().folders[0]?.uri.scheme === Schemas.tmp) &&
+            this.contextService.getWorkbenchState() === WorkbenchState.EMPTY &&
             this.configurationService.getValue('workbench.startupEditor') === 'newUntitledFile'
         ) {
             if (this.editorGroupService.hasRestorableState) {
