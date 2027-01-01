@@ -4,7 +4,6 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { compareBy, numberComparator } from '@/vs/base/common/arrays.js';
-import { groupBy } from '@/vs/base/common/collections.js';
 import { BugIndicatingError, onUnexpectedError, toError } from '@/vs/base/common/errors.js';
 import { createSingleCallFunction } from '@/vs/base/common/functional.js';
 import { Iterable } from '@/vs/base/common/iterator.js';
@@ -215,7 +214,7 @@ export class DisposableTracker implements IDisposableTracker {
                 line = `(shared with ${starts.size}/${uncoveredLeakingObjs.length} leaks) at ${line}`;
 
                 const prevStarts = stackTraceStarts.get(stackTracePath.slice(0, i).join('\n'));
-                const continuations = groupBy(
+                const continuations = Object.groupBy(
                     [...prevStarts].map((d) => getStackTracePath(d)[i]),
                     (v) => v
                 );
@@ -442,6 +441,10 @@ export class DisposableStore implements IDisposable {
 
     constructor() {
         trackDisposable(this);
+    }
+
+    [Symbol.dispose](): void {
+        this.dispose();
     }
 
     /**
@@ -760,12 +763,8 @@ export class ImmortalReference<T> implements IReference<T> {
 }
 
 export function disposeOnReturn(fn: (store: DisposableStore) => void): void {
-    const store = new DisposableStore();
-    try {
-        fn(store);
-    } finally {
-        store.dispose();
-    }
+    using store = new DisposableStore();
+    fn(store);
 }
 
 /**
@@ -973,22 +972,6 @@ export function thenIfNotDisposed<T>(promise: Promise<T>, then: (result: T) => v
         .catch(onUnexpectedError);
     return toDisposable(() => {
         disposed = true;
-    });
-}
-
-/**
- * Call `then` on a promise that resolves to a {@link IDisposable}, then either register the
- * disposable or register it to the {@link DisposableStore}, depending on whether the store is
- * disposed or not.
- */
-export function thenRegisterOrDispose<T extends IDisposable>(promise: Promise<T>, store: DisposableStore): Promise<T> {
-    return promise.then((disposable) => {
-        if (store.isDisposed) {
-            disposable.dispose();
-        } else {
-            store.add(disposable);
-        }
-        return disposable;
     });
 }
 

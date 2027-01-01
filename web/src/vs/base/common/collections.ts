@@ -15,40 +15,6 @@ export type IStringDictionary<V> = Record<string, V>;
  */
 export type INumberDictionary<V> = Record<number, V>;
 
-/**
- * Groups the collection into a dictionary based on the provided
- * group function.
- */
-export function groupBy<K extends string | number | symbol, V>(
-    data: readonly V[],
-    groupFn: (element: V) => K
-): Partial<Record<K, V[]>> {
-    const result = Object.create(null) as Partial<Record<K, V[]>>;
-    for (const element of data) {
-        const key = groupFn(element);
-        let target = result[key];
-        if (!target) {
-            target = result[key] = [];
-        }
-        target.push(element);
-    }
-    return result;
-}
-
-export function groupByMap<K, V>(data: V[], groupFn: (element: V) => K): Map<K, V[]> {
-    const result = new Map<K, V[]>();
-    for (const element of data) {
-        const key = groupFn(element);
-        let target = result.get(key);
-        if (!target) {
-            target = [];
-            result.set(key, target);
-        }
-        target.push(element);
-    }
-    return result;
-}
-
 export function diffSets<T>(before: ReadonlySet<T>, after: ReadonlySet<T>): { removed: T[]; added: T[] } {
     const removed: T[] = [];
     const added: T[] = [];
@@ -63,28 +29,6 @@ export function diffSets<T>(before: ReadonlySet<T>, after: ReadonlySet<T>): { re
         }
     }
     return { removed, added };
-}
-
-/**
- * Checks whether two sets contain exactly the same elements.
- *
- * @param a - The first set.
- * @param b - The second set.
- * @returns `true` if both sets have the same size and every element of `a` is also in `b`.
- */
-export function equalSets<T>(a: ReadonlySet<T>, b: ReadonlySet<T>): boolean {
-    if (a === b) {
-        return true;
-    }
-    if (a.size !== b.size) {
-        return false;
-    }
-    for (const element of a) {
-        if (!b.has(element)) {
-            return false;
-        }
-    }
-    return true;
 }
 
 export function diffMaps<K, V>(before: Map<K, V>, after: Map<K, V>): { removed: V[]; added: V[] } {

@@ -5,7 +5,6 @@
 
 import * as arrays from '@/vs/base/common/arrays.js';
 import { CachedFunction } from '@/vs/base/common/cache.js';
-import * as collections from '@/vs/base/common/collections.js';
 import * as glob from '@/vs/base/common/glob.js';
 import { untildify } from '@/vs/base/common/labels.js';
 import { ResourceMap } from '@/vs/base/common/map.js';
@@ -431,7 +430,7 @@ export class QueryBuilder {
 
             return segment;
         });
-        const groups = collections.groupBy(segments, (segment) =>
+        const groups = Object.groupBy(segments, (segment) =>
             isSearchPath(segment) ? 'searchPaths' : 'exprSegments'
         );
 

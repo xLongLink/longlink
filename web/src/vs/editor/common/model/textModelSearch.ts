@@ -720,7 +720,7 @@ export class Searcher {
                 if (matchLength === 0) {
                     // the search result is an empty string and won't advance `regex.lastIndex`, so `regex.exec` will stuck here
                     // we attempt to recover from that by advancing by two if surrogate pair found and by one otherwise
-                    if (strings.getNextCodePoint(text, textLength, this._searchRegex.lastIndex) > 0xffff) {
+                    if (text.codePointAt(this._searchRegex.lastIndex)! > 0xffff) {
                         this._searchRegex.lastIndex += 2;
                     } else {
                         this._searchRegex.lastIndex += 1;

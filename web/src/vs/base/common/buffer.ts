@@ -14,8 +14,6 @@ interface NodeBuffer {
     allocUnsafe(size: number): Uint8Array;
     isBuffer(obj: unknown): obj is NativeBuffer;
     from(arrayBuffer: ArrayBufferLike, byteOffset?: number, length?: number): Uint8Array;
-    from(data: string): Uint8Array;
-    byteLength(string: string): number;
 }
 
 declare const Buffer: NodeBuffer;
@@ -23,11 +21,8 @@ declare const Buffer: NodeBuffer;
 const hasBuffer = typeof Buffer !== 'undefined';
 const indexOfTable = new Lazy(() => new Uint8Array(256));
 
-let textEncoder: {
-    encode: (input: string) => Uint8Array;
-    encodeInto?: (source: string, destination: Uint8Array) => { read: number; written: number };
-} | null;
-let textDecoder: { decode: (input: Uint8Array) => string } | null;
+const textEncoder = new TextEncoder();
+const textDecoder = new TextDecoder('utf-8', { ignoreBOM: true });
 
 export class VSBuffer {
     /**
@@ -56,38 +51,8 @@ export class VSBuffer {
         return new VSBuffer(actual);
     }
 
-    /**
-     * When running in a nodejs context, the backing store for the returned `VSBuffer` instance
-     * might use a nodejs Buffer allocated from node's Buffer pool, which is not transferrable.
-     */
-    static fromString(source: string, options?: { dontUseNodeBuffer?: boolean }): VSBuffer {
-        const dontUseNodeBuffer = options?.dontUseNodeBuffer || false;
-        if (!dontUseNodeBuffer && hasBuffer) {
-            return new VSBuffer(Buffer.from(source));
-        } else {
-            if (!textEncoder) {
-                textEncoder = new TextEncoder();
-            }
-            if (source.length > 65536 && typeof textEncoder.encodeInto === 'function') {
-                const dst = new Uint8Array(VSBuffer.byteLength(source));
-                let offset = 0;
-                let i = 0;
-                while (i < source.length) {
-                    let end = Math.min(i + 65536, source.length);
-                    if (end < source.length) {
-                        const last = source.charCodeAt(end - 1);
-                        if (last >= 0xd800 && last <= 0xdbff) {
-                            end--;
-                        }
-                    }
-                    const { written } = textEncoder.encodeInto(source.slice(i, end), dst.subarray(offset));
-                    offset += written;
-                    i = end;
-                }
-                return new VSBuffer(offset === dst.byteLength ? dst : dst.subarray(0, offset));
-            }
-            return new VSBuffer(textEncoder.encode(source));
-        }
+    static fromString(source: string): VSBuffer {
+        return VSBuffer.wrap(textEncoder.encode(source));
     }
 
     /**
@@ -95,11 +60,7 @@ export class VSBuffer {
      * might use a nodejs Buffer allocated from node's Buffer pool, which is not transferrable.
      */
     static fromByteArray(source: number[]): VSBuffer {
-        const result = VSBuffer.alloc(source.length);
-        for (let i = 0, len = source.length; i < len; i++) {
-            result.buffer[i] = source[i];
-        }
-        return result;
+        return VSBuffer.wrap(new Uint8Array(source));
     }
 
     /**
@@ -129,35 +90,6 @@ export class VSBuffer {
         return hasBuffer && Buffer.isBuffer(buffer);
     }
 
-    /**
-     * Computes the UTF-8 byte length of `source` without allocating a backing buffer.
-     */
-    static byteLength(source: string): number {
-        if (hasBuffer) {
-            return Buffer.byteLength(source);
-        }
-        let bytes = 0;
-        for (let i = 0, len = source.length; i < len; i++) {
-            const code = source.charCodeAt(i);
-            if (code < 0x80) {
-                bytes += 1;
-            } else if (code < 0x800) {
-                bytes += 2;
-            } else if (code >= 0xd800 && code <= 0xdbff && i + 1 < len) {
-                const next = source.charCodeAt(i + 1);
-                if (next >= 0xdc00 && next <= 0xdfff) {
-                    bytes += 4;
-                    i++;
-                } else {
-                    bytes += 3;
-                }
-            } else {
-                bytes += 3;
-            }
-        }
-        return bytes;
-    }
-
     readonly buffer: Uint8Array;
     readonly byteLength: number;
 
@@ -177,14 +109,7 @@ export class VSBuffer {
     }
 
     toString(): string {
-        if (hasBuffer) {
-            return this.buffer.toString();
-        } else {
-            if (!textDecoder) {
-                textDecoder = new TextDecoder(undefined, { ignoreBOM: true });
-            }
-            return textDecoder.decode(this.buffer);
-        }
+        return textDecoder.decode(this.buffer);
     }
 
     slice(start?: number, end?: number): VSBuffer {

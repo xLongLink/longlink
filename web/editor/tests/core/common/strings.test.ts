@@ -351,7 +351,7 @@ suite('Strings', () => {
     });
 
     test('issue #115221: isEmojiImprecise misses ⭐', () => {
-        const codePoint = strings.getNextCodePoint('⭐', '⭐'.length, 0);
+        const codePoint = '⭐'.codePointAt(0)!;
         assert.strictEqual(strings.isEmojiImprecise(codePoint), true);
     });
 
@@ -535,8 +535,22 @@ suite('Strings', () => {
         assert.strictEqual(strings.getNLines('foo', 0), '');
     });
 
-    test('getGraphemeBreakType', () => {
-        assert.strictEqual(strings.getGraphemeBreakType(0xbc1), strings.GraphemeBreakType.SpacingMark);
+    test('cursor movement respects combining marks, joined emoji and adjacent flags', () => {
+        const parts = ['a', 'கு', 'e\u0301', '👩🏽‍💻', '🇮🇹', '🇫🇷', '\r\n', 'b'];
+        const text = parts.join('');
+
+        assert.deepStrictEqual([...strings.graphemes(text)], parts);
+        let offset = 0;
+        for (const part of parts) {
+            const end = offset + part.length;
+            assert.strictEqual(strings.nextCharLength(text, offset), part.length);
+            assert.strictEqual(strings.prevCharLength(text, end), part.length);
+            for (let i = offset; i < end; i++) {
+                assert.deepStrictEqual(strings.getCharContainingOffset(text, i), [offset, end]);
+            }
+            offset = end;
+        }
+        assert.deepStrictEqual(strings.getCharContainingOffset(text, offset), [offset, offset]);
     });
 
     test('truncate', () => {
@@ -850,8 +864,7 @@ suite('Strings', () => {
     });
 
     test('multibyteAwareBtoa', () => {
-        assert.ok(strings.multibyteAwareBtoa('hello world').length > 0);
-        assert.ok(strings.multibyteAwareBtoa('平仮名').length > 0);
+        assert.strictEqual(strings.multibyteAwareBtoa('A🚀'), 'QQA92IDe');
         assert.ok(strings.multibyteAwareBtoa(new Array(100000).fill('vs').join('')).length > 0); // https://github.com/microsoft/vscode/issues/112013
     });
 

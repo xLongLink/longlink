@@ -6,6 +6,7 @@
 import { bufferToStream, VSBuffer } from '@/vs/base/common/buffer.js';
 import { CancellationToken } from '@/vs/base/common/cancellation.js';
 import { canceled } from '@/vs/base/common/errors.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
 import { clearMarks, mark } from '@/vs/base/common/performance.js';
 import { StopWatch } from '@/vs/base/common/stopwatch.js';
 import { IHeaders, IRequestContext, IRequestOptions, OfflineError } from '@/vs/base/parts/request/common/request.js';
@@ -16,15 +17,12 @@ export async function request(
     isOnline?: () => boolean,
     fetcher: typeof fetch = fetch
 ): Promise<IRequestContext> {
-    if (token.isCancellationRequested) {
-        throw canceled();
-    }
-
-    const cancellation = new AbortController();
-    const disposable = token.onCancellationRequested(() => cancellation.abort());
+    CancellationToken.throwIfCanceled(token);
+    using lifetime = new DisposableStore();
+    const cancellation = CancellationToken.toAbortSignal(token, lifetime);
     const signal = options.timeout
-        ? AbortSignal.any([cancellation.signal, AbortSignal.timeout(options.timeout)])
-        : cancellation.signal;
+        ? AbortSignal.any([cancellation, AbortSignal.timeout(options.timeout)])
+        : cancellation;
     const watch = options.diagnosticId ? StopWatch.create(false) : undefined;
     const marks: string[] = [];
     let phase = 'headers';
@@ -90,7 +88,6 @@ export async function request(
         }
         throw err;
     } finally {
-        disposable.dispose();
         for (const name of marks) {
             clearMarks(name);
         }

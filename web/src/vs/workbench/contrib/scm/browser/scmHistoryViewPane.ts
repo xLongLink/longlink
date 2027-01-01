@@ -35,7 +35,6 @@ import { delta, groupBy } from '@/vs/base/common/arrays.js';
 import { Sequencer, Throttler } from '@/vs/base/common/async.js';
 import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
 import { Codicon } from '@/vs/base/common/codicons.js';
-import { groupBy as groupBy2 } from '@/vs/base/common/collections.js';
 import { compareFileNames, comparePaths } from '@/vs/base/common/comparers.js';
 import { handleAsync, onUnexpectedError } from '@/vs/base/common/errors.js';
 import { Event } from '@/vs/base/common/event.js';
@@ -787,7 +786,7 @@ class HistoryItemRenderer implements ICompressibleTreeRenderer<
                 }
 
                 // Group history item references by color
-                const historyItemRefsByColor = groupBy2(references, (ref) => (ref.color ? ref.color : ''));
+                const historyItemRefsByColor = Object.groupBy(references, (ref) => ref.color || '');
 
                 for (const [key, historyItemRefs] of Object.entries(historyItemRefsByColor)) {
                     // If needed skip badges without a color
@@ -800,7 +799,7 @@ class HistoryItemRenderer implements ICompressibleTreeRenderer<
                     }
 
                     // Group history item references by icon
-                    const historyItemRefByIconId = groupBy2(historyItemRefs, (ref) =>
+                    const historyItemRefByIconId = Object.groupBy(historyItemRefs, (ref) =>
                         ThemeIcon.isThemeIcon(ref.icon) ? ref.icon.id : ''
                     );
                     for (const [key, historyItemRefs] of Object.entries(historyItemRefByIconId)) {

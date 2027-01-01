@@ -9,58 +9,18 @@ export function isUUID(value: string): boolean {
     return _UUIDPattern.test(value);
 }
 
-export const generateUuid = (function (): () => string {
-    // use `randomUUID` if possible
+export function generateUuid(): string {
     if (typeof crypto.randomUUID === 'function') {
-        // see https://developer.mozilla.org/en-US/docs/Web/API/Window/crypto
-        // > Although crypto is available on all windows, the returned Crypto object only has one
-        // > usable feature in insecure contexts: the getRandomValues() method.
-        // > In general, you should use this API only in secure contexts.
-
-        return crypto.randomUUID.bind(crypto);
+        return crypto.randomUUID();
     }
 
-    // prep-work
-    const _data = new Uint8Array(16);
-    const _hex: string[] = [];
-    for (let i = 0; i < 256; i++) {
-        _hex.push(i.toString(16).padStart(2, '0'));
-    }
-
-    return function generateUuid(): string {
-        // get data
-        crypto.getRandomValues(_data);
-
-        // set version bits
-        _data[6] = (_data[6] & 0x0f) | 0x40;
-        _data[8] = (_data[8] & 0x3f) | 0x80;
-
-        // print as string
-        let i = 0;
-        let result = '';
-        result += _hex[_data[i++]];
-        result += _hex[_data[i++]];
-        result += _hex[_data[i++]];
-        result += _hex[_data[i++]];
-        result += '-';
-        result += _hex[_data[i++]];
-        result += _hex[_data[i++]];
-        result += '-';
-        result += _hex[_data[i++]];
-        result += _hex[_data[i++]];
-        result += '-';
-        result += _hex[_data[i++]];
-        result += _hex[_data[i++]];
-        result += '-';
-        result += _hex[_data[i++]];
-        result += _hex[_data[i++]];
-        result += _hex[_data[i++]];
-        result += _hex[_data[i++]];
-        result += _hex[_data[i++]];
-        result += _hex[_data[i]];
-        return result;
-    };
-})();
+    // HTTP workspaces only expose getRandomValues. Set the UUID v4 version and variant bits.
+    const bytes = crypto.getRandomValues(new Uint8Array(16));
+    bytes[6] = (bytes[6] & 0x0f) | 0x40;
+    bytes[8] = (bytes[8] & 0x3f) | 0x80;
+    const hex = bytes.toHex();
+    return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+}
 
 /** Namespace should be 3 letters, e.g. `abc-<uuid>`. */
 export function prefixedUuid(namespace: string): string {

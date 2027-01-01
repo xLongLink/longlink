@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { safeIntl } from '@/vs/base/common/date.js';
+import { graphemeSegmenter } from '@/vs/base/common/strings.js';
 
 import type { ViewLineRenderingData } from '@/vs/editor/common/viewModel.js';
 import type { ViewLineOptions } from '@/vs/editor/browser/viewParts/viewLines/viewLineOptions.js';
@@ -42,35 +42,12 @@ class AsciiContentSegmenter implements IContentSegmenter {
     }
 }
 
-/**
- * This is a more modern version of {@link GraphemeIterator}, relying on browser APIs instead of a
- * manual table approach.
- */
 class GraphemeContentSegmenter implements IContentSegmenter {
     private readonly _segments: (Intl.SegmentData | undefined)[] = [];
 
     constructor(lineData: ViewLineRenderingData) {
-        const content = lineData.content;
-        const segmenter = safeIntl.Segmenter(undefined, { granularity: 'grapheme' }).value;
-        const segmentedContent = Array.from(segmenter.segment(content));
-        let segmenterIndex = 0;
-
-        for (let x = 0; x < content.length; x++) {
-            const segment = segmentedContent[segmenterIndex];
-
-            // No more segments in the string (eg. an emoji is the last segment)
-            if (!segment) {
-                break;
-            }
-
-            // The segment isn't renderable (eg. the tail end of an emoji)
-            if (segment.index !== x) {
-                this._segments.push(undefined);
-                continue;
-            }
-
-            segmenterIndex++;
-            this._segments.push(segment);
+        for (const segment of graphemeSegmenter.segment(lineData.content)) {
+            this._segments[segment.index] = segment;
         }
     }
 

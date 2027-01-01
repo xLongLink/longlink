@@ -3,7 +3,6 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { groupBy } from '@/vs/base/common/collections.js';
 import { onUnexpectedError } from '@/vs/base/common/errors.js';
 import { Emitter, Event } from '@/vs/base/common/event.js';
 import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
@@ -895,7 +894,7 @@ export class NotebookViewModel extends Disposable implements EditorFoldingStateD
     }
 
     deltaCellStatusBarItems(oldItems: string[], newItems: INotebookDeltaCellStatusBarItems[]): string[] {
-        const deletesByHandle = groupBy(oldItems, (id) => this._statusBarItemIdToCellMap.get(id) ?? -1);
+        const deletesByHandle = Object.groupBy(oldItems, (id) => this._statusBarItemIdToCellMap.get(id) ?? -1);
 
         const result: string[] = [];
         newItems.forEach((itemDelta) => {
