@@ -64,7 +64,7 @@ import { SerializableObjectWithBuffers } from '@/vs/workbench/services/extension
 import { IFilesConfigurationService } from '@/vs/workbench/services/filesConfiguration/common/filesConfigurationService.js';
 import { LabelService } from '@/vs/workbench/services/label/common/labelService.js';
 import { ILifecycleService } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
-import { IPaneCompositePartService } from '@/vs/workbench/services/panecomposite/browser/panecomposite.js';
+import { IPaneCompositePartService } from '@/ui/workbench/services/panecomposite/panecomposite.js';
 import { ITextFileService } from '@/vs/workbench/services/textfile/common/textfiles.js';
 import {
     ICopyOperation,

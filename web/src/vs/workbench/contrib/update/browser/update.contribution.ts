@@ -17,7 +17,7 @@ import { IUpdateService, StateType } from '@/vs/platform/update/common/update.js
 
 import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
 import { CONTEXT_UPDATE_STATE, UpdateContribution } from '@/vs/workbench/contrib/update/browser/update.js';
-import { UpdateTitleBarContribution } from '@/vs/workbench/contrib/update/browser/updateTitleBarEntry.js';
+import { UpdateTitleBarContribution } from '@/ui/features/update/updateTitleBarEntry.js';
 
 registerWorkbenchContribution2(UpdateContribution.ID, UpdateContribution, WorkbenchPhase.AfterRestored);
 registerWorkbenchContribution2(UpdateTitleBarContribution.ID, UpdateTitleBarContribution, WorkbenchPhase.AfterRestored);

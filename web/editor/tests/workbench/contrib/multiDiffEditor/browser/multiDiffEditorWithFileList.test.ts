@@ -73,12 +73,12 @@ import { IVisibleEditorPane } from '@/vs/workbench/common/editor.js';
 import { AccessibilityVerbositySettingId } from '@/vs/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
 import { AccessibilityCommandId } from '@/vs/workbench/contrib/accessibility/common/accessibilityCommands.js';
 import { FocusFileListAction } from '@/vs/workbench/contrib/multiDiffEditor/browser/actions.js';
-import { MultiDiffEditor } from '@/vs/workbench/contrib/multiDiffEditor/browser/multiDiffEditor.js';
+import { MultiDiffEditor } from '@/ui/features/multiDiffEditor/multiDiffEditor.js';
 import {
     MultiDiffEditorInput,
     MultiDiffEditorSerializer
 } from '@/vs/workbench/contrib/multiDiffEditor/browser/multiDiffEditorInput.js';
-import { MultiDiffEditorWithFileListWidget } from '@/vs/workbench/contrib/multiDiffEditor/browser/multiDiffEditorWithFileListWidget.js';
+import { MultiDiffEditorWithFileListWidget } from '@/ui/features/multiDiffEditor/multiDiffEditorWithFileListWidget.js';
 import {
     IMultiDiffSourceResolverService,
     MultiDiffEditorItem

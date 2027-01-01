@@ -29,7 +29,7 @@ import {
     OutlineConfigKeys,
     OutlineTarget
 } from '@/vs/workbench/services/outline/browser/outline.js';
-import { DocumentSymbolFilter } from '@/vs/workbench/contrib/codeEditor/browser/outline/documentSymbolsTree.js';
+import { DocumentSymbolFilter } from '@/ui/features/codeEditor/outline/documentSymbolsTree.js';
 import { ICustomEditorOutlineSymbol } from '@/vs/workbench/contrib/customEditor/common/customEditor.js';
 import { CustomEditorInput } from '@/vs/workbench/contrib/customEditor/browser/customEditorInput.js';
 

@@ -22,7 +22,7 @@ import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorServi
 import { Position } from '@/vs/editor/common/core/position.js';
 import { Range } from '@/vs/editor/common/core/range.js';
 import { IEditorContribution } from '@/vs/editor/common/editorCommon.js';
-import { PeekContext } from '@/vs/editor/contrib/peekView/browser/peekView.js';
+import { PeekContext } from '@/vs/editor/contrib/peekView/browser/peekViewService.js';
 import { MenuId, registerAction2 } from '@/vs/platform/actions/common/actions.js';
 import {
     ContextKeyExpr,
@@ -35,7 +35,7 @@ import { KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsReg
 import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
 
 import { TypeHierarchyDirection, TypeHierarchyModel, TypeHierarchyProviderRegistry } from '@/vs/workbench/contrib/typeHierarchy/common/typeHierarchy.js';
-import { TypeHierarchyTreePeekWidget } from '@/vs/workbench/contrib/typeHierarchy/browser/typeHierarchyPeek.js';
+import { TypeHierarchyTreePeekWidget } from '@/ui/features/typeHierarchy/typeHierarchyPeek.js';
 
 const _ctxHasTypeHierarchyProvider = new RawContextKey<boolean>(
     'editorHasTypeHierarchyProvider',

@@ -41,9 +41,9 @@ import { LineContext } from '@/vs/workbench/services/suggest/browser/simpleCompl
 import {
     ISimpleSelectedSuggestion,
     SimpleSuggestWidget
-} from '@/vs/workbench/services/suggest/browser/simpleSuggestWidget.js';
-import { SimpleSuggestDetailsPlacement } from '@/vs/workbench/services/suggest/browser/simpleSuggestWidgetDetails.js';
-import { ISimpleSuggestWidgetFontInfo } from '@/vs/workbench/services/suggest/browser/simpleSuggestWidgetRenderer.js';
+} from '@/ui/workbench/services/suggest/simpleSuggestWidget.js';
+import { SimpleSuggestDetailsPlacement } from '@/ui/workbench/services/suggest/simpleSuggestWidgetDetails.js';
+import { ISimpleSuggestWidgetFontInfo } from '@/ui/workbench/services/suggest/simpleSuggestWidgetRenderer.js';
 import { ITerminalConfigurationService } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
 import { TerminalStorageKeys } from '@/vs/workbench/contrib/terminal/common/terminalStorageKeys.js';
 import {

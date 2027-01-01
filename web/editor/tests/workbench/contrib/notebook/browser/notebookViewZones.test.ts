@@ -12,7 +12,7 @@ import { IConfigurationService } from '@/vs/platform/configuration/common/config
 import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
 import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
 
-import { NotebookCellsLayout } from '@/vs/workbench/contrib/notebook/browser/view/notebookCellListView.js';
+import { NotebookCellsLayout } from '@/ui/features/notebook/view/notebookCellListView.js';
 import { FoldingModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/foldingModel.js';
 import { CellEditType, CellKind } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
 import { createNotebookCellList, setupInstantiationService, withTestNotebook } from '@web/editor/tests/workbench/contrib/notebook/browser/testNotebookEditor.js';

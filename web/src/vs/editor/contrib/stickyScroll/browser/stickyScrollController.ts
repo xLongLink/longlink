@@ -37,7 +37,7 @@ import { ClickLinkGesture, ClickLinkMouseEvent } from '@/vs/editor/contrib/gotoS
 import { goToDefinitionWithLocation } from '@/vs/editor/contrib/inlayHints/browser/inlayHintsLocations.js';
 import { StickyRange } from '@/vs/editor/contrib/stickyScroll/browser/stickyScrollElement.js';
 import { IStickyLineCandidateProvider, StickyLineCandidateProvider } from '@/vs/editor/contrib/stickyScroll/browser/stickyScrollProvider.js';
-import { StickyScrollWidget, StickyScrollWidgetState } from '@/vs/editor/contrib/stickyScroll/browser/stickyScrollWidget.js';
+import { StickyScrollWidget, StickyScrollWidgetState } from '@/ui/editor/stickyScroll/stickyScrollWidget.js';
 
 export interface IStickyScrollController {
     get stickyScrollCandidateProvider(): IStickyLineCandidateProvider;

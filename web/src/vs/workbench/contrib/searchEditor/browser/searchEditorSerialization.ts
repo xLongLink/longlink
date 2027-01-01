@@ -5,7 +5,7 @@
 
 import { coalesce } from '@/vs/base/common/arrays.js';
 import { URI } from '@/vs/base/common/uri.js';
-import '@/vs/workbench/contrib/searchEditor/browser/media/searchEditor.css';
+import '@/ui/features/searchEditor/media/searchEditor.css';
 import { localize } from '@/vs/nls.js';
 import { ServicesAccessor } from '@/vs/editor/browser/editorExtensions.js';
 import { Range } from '@/vs/editor/common/core/range.js';

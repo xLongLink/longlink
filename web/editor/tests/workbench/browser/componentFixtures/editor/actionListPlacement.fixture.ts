@@ -11,14 +11,14 @@ import { Event } from '@/vs/base/common/event.js';
 import { AnchorPosition } from '@/vs/base/common/layout.js';
 import { ThemeIcon } from '@/vs/base/common/themables.js';
 import { mock } from '@web/editor/tests/core/common/mock.js';
-import { ActionListItemKind, IActionListItem } from '@/vs/platform/actionWidget/browser/actionList.js';
+import { ActionListItemKind, IActionListItem } from '@/ui/base/actionWidget/actionList.js';
 import { ActionWidgetService } from '@/vs/platform/actionWidget/browser/actionWidget.js';
 import { IContextViewService } from '@/vs/platform/contextview/browser/contextView.js';
 import { ContextViewService } from '@/vs/platform/contextview/browser/contextViewService.js';
 import { ILayoutService } from '@/vs/platform/layout/browser/layoutService.js';
 import { defaultButtonStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
 
-import { createPullRequestResourceHover } from '@/vs/workbench/contrib/github/browser/githubResourceHover.js';
+import { createPullRequestResourceHover } from '@/ui/features/github/githubResourceHover.js';
 import { createEditorServices, defineComponentFixture, defineThemedFixtureGroup } from '@web/editor/tests/workbench/browser/componentFixtures/fixtureUtils.js';
 
 function collectionFixture(

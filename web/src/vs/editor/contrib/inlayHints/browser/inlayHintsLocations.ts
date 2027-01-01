@@ -25,7 +25,7 @@ import {
     SymbolNavigationAnchor
 } from '@/vs/editor/contrib/gotoSymbol/browser/goToCommands.js';
 import { ClickLinkMouseEvent } from '@/vs/editor/contrib/gotoSymbol/browser/link/clickLinkGesture.js';
-import { PeekContext } from '@/vs/editor/contrib/peekView/browser/peekView.js';
+import { PeekContext } from '@/vs/editor/contrib/peekView/browser/peekViewService.js';
 import { RenderedInlayHintLabelPart } from '@/vs/editor/contrib/inlayHints/browser/inlayHintsController.js';
 
 export async function showGoToContextMenu(

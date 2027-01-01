@@ -28,7 +28,7 @@ import {
 import { TestClipboardService } from '@web/editor/tests/platform/clipboard/common/testClipboardService.js';
 import { IWebWorkerService } from '@/vs/platform/webWorker/browser/webWorkerService.js';
 
-import { ImagePreviewEditor } from '@/vs/workbench/contrib/mediaPreview/browser/imagePreviewEditor.js';
+import { ImagePreviewEditor } from '@/ui/features/mediaPreview/imagePreviewEditor.js';
 import { ImagePreviewEditorInput } from '@/vs/workbench/contrib/mediaPreview/browser/imagePreviewEditorInput.js';
 import { TestEditorGroupView, workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 import { TestFileService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';

@@ -13,11 +13,11 @@ import { ConfigurationTarget, IConfigurationService } from '@/vs/platform/config
 import { Severity } from '@/vs/platform/notification/common/notification.js';
 import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
 
-import { NotificationsToasts } from '@/vs/workbench/browser/parts/notifications/notificationsToasts.js';
+import { NotificationsToasts } from '@/ui/workbench/parts/notifications/notificationsToasts.js';
 import {
     DEFAULT_NOTIFICATION_ROW_HEIGHT,
     setNotificationRowHeight
-} from '@/vs/workbench/browser/parts/notifications/notificationsViewer.js';
+} from '@/ui/workbench/parts/notifications/notificationsViewer.js';
 import { NotificationsModel, NotificationsPosition, NotificationsSettings } from '@/vs/workbench/common/notifications.js';
 import { workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 

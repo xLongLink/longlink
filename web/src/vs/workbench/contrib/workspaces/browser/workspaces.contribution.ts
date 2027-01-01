@@ -45,7 +45,7 @@ import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
 import { TEXT_FILE_EDITOR_ID } from '@/vs/workbench/contrib/files/common/files.js';
 import '@/vs/workbench/contrib/workspaces/browser/recentRemoteFolderPruner.js';
 import { FolderLocationStatusBarContribution } from '@/vs/workbench/contrib/workspaces/browser/folderLocationStatusBar.js';
-import { FolderLocationTitleBadgeContribution } from '@/vs/workbench/contrib/workspaces/browser/folderLocationTitleBadge.js';
+import { FolderLocationTitleBadgeContribution } from '@/ui/features/workspaces/folderLocationTitleBadge.js';
 
 /**
  * A workbench contribution that will look for `.code-workspace` files in the root of the

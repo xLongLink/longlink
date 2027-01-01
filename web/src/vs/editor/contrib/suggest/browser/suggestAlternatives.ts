@@ -8,7 +8,7 @@ import { IContextKey, IContextKeyService, RawContextKey } from '@/vs/platform/co
 
 import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import { CompletionModel } from '@/vs/editor/contrib/suggest/browser/completionModel.js';
-import { ISelectedSuggestion } from '@/vs/editor/contrib/suggest/browser/suggestWidget.js';
+import { ISelectedSuggestion } from '@/ui/editor/suggest/suggestWidget.js';
 
 export class SuggestAlternatives {
     static readonly OtherSuggestions = new RawContextKey<boolean>('hasOtherSuggestions', false);

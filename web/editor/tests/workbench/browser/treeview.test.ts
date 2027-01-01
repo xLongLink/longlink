@@ -12,7 +12,7 @@ import { toDisposable } from '@/vs/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
 
-import { TreeView } from '@/vs/workbench/browser/parts/views/treeView.js';
+import { TreeView } from '@/ui/workbench/parts/views/treeView.js';
 import {
     ITreeItem,
     ITreeViewDataProvider,

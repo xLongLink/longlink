@@ -5,7 +5,7 @@
 
 import { URI } from '@/vs/base/common/uri.js';
 import { IEditorConstructionOptions } from '@/vs/editor/browser/config/editorConfiguration.js';
-import { CodeEditorWidget } from '@/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
+import { CodeEditorWidget } from '@/ui/editor/widget/codeEditor/codeEditorWidget.js';
 import { Range } from '@/vs/editor/common/core/range.js';
 
 import {

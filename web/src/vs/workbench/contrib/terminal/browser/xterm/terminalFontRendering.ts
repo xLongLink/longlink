@@ -7,7 +7,7 @@ import { isMacintosh } from '@/vs/base/common/platform.js';
 import type { Terminal } from '@xterm/xterm';
 
 import type { ITerminalConfiguration } from '@/vs/workbench/contrib/terminal/common/terminal.js';
-import '@/vs/workbench/contrib/terminal/browser/xterm/terminalFontRendering.css';
+import '@/ui/features/terminal/xterm/terminalFontRendering.css';
 
 const enum CssClasses {
     Grayscale = 'terminal-font-rendering-grayscale'

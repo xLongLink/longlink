@@ -21,7 +21,7 @@ import { spy, stub } from 'sinon';
 
 import { IDiffEditorHeightCalculatorService } from '@/vs/workbench/contrib/notebook/browser/diff/editorHeightCalculator.js';
 import { NotebookDiffEditorEventDispatcher } from '@/vs/workbench/contrib/notebook/browser/diff/eventDispatcher.js';
-import { NotebookTextDiffEditor } from '@/vs/workbench/contrib/notebook/browser/diff/notebookDiffEditor.js';
+import { NotebookTextDiffEditor } from '@/ui/features/notebook/diff/notebookDiffEditor.js';
 import { NotebookDiffViewModel } from '@/vs/workbench/contrib/notebook/browser/diff/notebookDiffViewModel.js';
 import {
     CellKind,

@@ -15,8 +15,8 @@ import { toDisposable } from '@/vs/base/common/lifecycle.js';
 import { ScrollbarVisibility } from '@/vs/base/common/scrollable.js';
 import { mock } from '@web/editor/tests/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
-import { CodeEditorWidget } from '@/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
-import { DiffEditorWidget } from '@/vs/editor/browser/widget/diffEditor/diffEditorWidget.js';
+import { CodeEditorWidget } from '@/ui/editor/widget/codeEditor/codeEditorWidget.js';
+import { DiffEditorWidget } from '@/ui/editor/widget/diffEditor/diffEditorWidget.js';
 import { IDiffProviderFactoryService } from '@/vs/editor/browser/widget/diffEditor/diffProviderFactoryService.js';
 import { RefCounted } from '@/vs/editor/browser/widget/diffEditor/utils.js';
 import { TestDiffProviderFactoryService } from '@web/editor/tests/editor/browser/diff/testDiffProviderFactoryService.js';
@@ -30,8 +30,8 @@ import * as sinon from 'sinon';
 
 import { registerEdgeScrollbar } from '@/vs/workbench/contrib/modernUI/browser/edgeScrollbar.js';
 import { INotebookTextDiffEditor } from '@/vs/workbench/contrib/notebook/browser/diff/notebookDiffEditorBrowser.js';
-import { NotebookDiffOverviewRuler } from '@/vs/workbench/contrib/notebook/browser/diff/notebookDiffOverviewRuler.js';
-import '@/vs/workbench/browser/media/part.css';
+import { NotebookDiffOverviewRuler } from '@/ui/features/notebook/diff/notebookDiffOverviewRuler.js';
+import '@/ui/workbench/media/part.css';
 
 suite('Floating panel edge scrollbar', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

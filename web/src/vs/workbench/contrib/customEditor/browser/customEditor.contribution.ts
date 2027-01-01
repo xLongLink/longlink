@@ -10,7 +10,7 @@ import { Registry } from '@/vs/platform/registry/common/platform.js';
 import { EditorPaneDescriptor, IEditorPaneRegistry } from '@/vs/workbench/browser/editor.js';
 import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
 import { EditorExtensions, IEditorFactoryRegistry } from '@/vs/workbench/common/editor.js';
-import { WebviewEditor } from '@/vs/workbench/contrib/webviewPanel/browser/webviewEditor.js';
+import { WebviewEditor } from '@/ui/features/webviewPanel/webviewEditor.js';
 import { ICustomEditorService } from '@/vs/workbench/contrib/customEditor/common/customEditor.js';
 import { CustomEditorDiffInput, CustomEditorSideBySideDiffInput } from '@/vs/workbench/contrib/customEditor/browser/customEditorDiffInput.js';
 import { CustomEditorInput } from '@/vs/workbench/contrib/customEditor/browser/customEditorInput.js';

@@ -25,9 +25,9 @@ import {
 import { isFunction } from '@/vs/base/common/types.js';
 import { URI } from '@/vs/base/common/uri.js';
 import { z } from 'zod';
-import '@/vs/workbench/browser/media/style.css';
+import '@/ui/workbench/media/style.css';
 // Fixtures inside `.part.auxiliarybar` rely on these rules for inline editor backgrounds.
-import '@/vs/workbench/browser/parts/auxiliarybar/media/auxiliaryBarPart.css';
+import '@/ui/workbench/parts/auxiliarybar/media/auxiliaryBarPart.css';
 
 // Test service implementations
 import { Emitter, Event } from '@/vs/base/common/event.js';

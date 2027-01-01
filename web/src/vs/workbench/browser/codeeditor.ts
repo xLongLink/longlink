@@ -3,31 +3,24 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
+import { FloatingEditorClickWidget } from '@/ui/workbench/floatingEditorClickWidget.js';
 import { IAction } from '@/vs/base/common/actions.js';
 import { Emitter } from '@/vs/base/common/event.js';
 import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
 import { isEqual } from '@/vs/base/common/resources.js';
 import { URI } from '@/vs/base/common/uri.js';
-import {
-    ICodeEditor,
-    IOverlayWidget,
-    IOverlayWidgetPosition,
-    isCodeEditor,
-    isCompositeEditor,
-    OverlayWidgetPositionPreference
-} from '@/vs/editor/browser/editorBrowser.js';
-import { EmbeddedCodeEditorWidget } from '@/vs/editor/browser/widget/codeEditor/embeddedCodeEditorWidget.js';
+import { ICodeEditor, isCodeEditor, isCompositeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { EmbeddedCodeEditorWidget } from '@/ui/editor/widget/codeEditor/embeddedCodeEditorWidget.js';
 import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
 import { IRange } from '@/vs/editor/common/core/range.js';
 import { CursorChangeReason, ICursorPositionChangedEvent } from '@/vs/editor/common/cursorEvents.js';
 import { IEditorContribution } from '@/vs/editor/common/editorCommon.js';
 import { IModelDecorationsChangeAccessor, TrackedRangeStickiness } from '@/vs/editor/common/model.js';
 import { ModelDecorationOptions } from '@/vs/editor/common/model/textModel.js';
-import { AbstractFloatingClickMenu, FloatingClickWidget } from '@/vs/platform/actions/browser/floatingMenu.js';
+import { AbstractFloatingClickMenu, FloatingClickWidget } from '@/ui/base/actions/floatingMenu.js';
 import { IMenuService, MenuId } from '@/vs/platform/actions/common/actions.js';
 import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
 import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
 
 import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 
@@ -152,35 +145,6 @@ export class RangeHighlightDecorations extends Disposable {
             this.removeHighlightRange();
             this.editor = null;
         }
-    }
-}
-
-export class FloatingEditorClickWidget extends FloatingClickWidget implements IOverlayWidget {
-    constructor(
-        private editor: ICodeEditor,
-        label: string,
-        keyBindingAction: string | null,
-        @IKeybindingService keybindingService: IKeybindingService
-    ) {
-        super(keybindingService.appendKeybinding(label, keyBindingAction));
-    }
-
-    getId(): string {
-        return 'editor.overlayWidget.floatingClickWidget';
-    }
-
-    getPosition(): IOverlayWidgetPosition {
-        return { preference: OverlayWidgetPositionPreference.BOTTOM_RIGHT_CORNER };
-    }
-
-    override render() {
-        super.render();
-        this.editor.addOverlayWidget(this);
-    }
-
-    override dispose(): void {
-        this.editor.removeOverlayWidget(this);
-        super.dispose();
     }
 }
 

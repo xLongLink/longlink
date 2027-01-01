@@ -52,7 +52,7 @@ import {
     ILanguageFeatureDebounceService
 } from '@/vs/editor/common/services/languageFeatureDebounce.js';
 import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
-import '@/vs/editor/contrib/linkedEditing/browser/linkedEditing.css';
+import '@/ui/editor/linkedEditing/linkedEditing.css';
 
 export const CONTEXT_ONTYPE_RENAME_INPUT_VISIBLE = new RawContextKey<boolean>('LinkedEditingInputVisible', false);
 

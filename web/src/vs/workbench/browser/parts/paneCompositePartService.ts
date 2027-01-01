@@ -16,12 +16,12 @@ import { SINGLE_WINDOW_PARTS } from '@/vs/workbench/services/layout/browser/layo
 import {
     IPaneCompositePartService,
     IPinnedViewContainerState
-} from '@/vs/workbench/services/panecomposite/browser/panecomposite.js';
-import { PaneCompositeDescriptor } from '@/vs/workbench/browser/panecomposite.js';
-import { AuxiliaryBarPart } from '@/vs/workbench/browser/parts/auxiliarybar/auxiliaryBarPart.js';
-import { IPaneCompositePart } from '@/vs/workbench/browser/parts/paneCompositePart.js';
-import { PanelPart } from '@/vs/workbench/browser/parts/panel/panelPart.js';
-import { SidebarPart } from '@/vs/workbench/browser/parts/sidebar/sidebarPart.js';
+} from '@/ui/workbench/services/panecomposite/panecomposite.js';
+import { PaneCompositeDescriptor } from '@/ui/workbench/panecomposite.js';
+import { AuxiliaryBarPart } from '@/ui/workbench/parts/auxiliarybar/auxiliaryBarPart.js';
+import { IPaneCompositePart } from '@/ui/workbench/parts/paneCompositePart.js';
+import { PanelPart } from '@/ui/workbench/parts/panel/panelPart.js';
+import { SidebarPart } from '@/ui/workbench/parts/sidebar/sidebarPart.js';
 
 export class PaneCompositePartService extends Disposable implements IPaneCompositePartService {
     declare readonly _serviceBrand: undefined;

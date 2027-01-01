@@ -76,7 +76,7 @@ TEMP
 /web/editor/.build/
 /web/src/ui/base/codicons/codicon/codicon.ttf
 /web/src/vs/base/browser/dompurify/dompurify.js
-/web/src/vs/base/browser/lit.js
+/web/src/ui/base/lit.js
 /web/src/vs/base/common/yaml-parser.js
 /web/src/vs/base/common/marked/marked.js
 /web/src/vs/base/common/semver/semver.js

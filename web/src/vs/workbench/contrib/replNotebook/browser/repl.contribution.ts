@@ -49,7 +49,7 @@ import { ResourceNotebookCellEdit } from '@/vs/workbench/contrib/bulkEdit/browse
 import { IInteractiveHistoryService } from '@/vs/workbench/contrib/interactive/browser/interactiveHistoryService.js';
 import { NOTEBOOK_EDITOR_WIDGET_ACTION_WEIGHT } from '@/vs/workbench/contrib/notebook/browser/controller/coreActions.js';
 import { INotebookEditorOptions } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
-import { NotebookEditorWidget } from '@/vs/workbench/contrib/notebook/browser/notebookEditorWidget.js';
+import { NotebookEditorWidget } from '@/ui/features/notebook/notebookEditorWidget.js';
 import * as icons from '@/vs/workbench/contrib/notebook/browser/notebookIcons.js';
 import { ReplEditorAccessibleView } from '@/vs/workbench/contrib/notebook/browser/replEditorAccessibleView.js';
 import { INotebookEditorService } from '@/vs/workbench/contrib/notebook/browser/services/notebookEditorService.js';
@@ -69,7 +69,7 @@ import {
 import { NotebookEditorInputOptions } from '@/vs/workbench/contrib/notebook/common/notebookEditorInput.js';
 import { INotebookEditorModelResolverService } from '@/vs/workbench/contrib/notebook/common/notebookEditorModelResolverService.js';
 import { INotebookService } from '@/vs/workbench/contrib/notebook/common/notebookService.js';
-import { isReplEditorControl, ReplEditor, ReplEditorControl } from '@/vs/workbench/contrib/replNotebook/browser/replEditor.js';
+import { isReplEditorControl, ReplEditor, ReplEditorControl } from '@/ui/features/replNotebook/replEditor.js';
 import { ReplEditorHistoryAccessibilityHelp, ReplEditorInputAccessibilityHelp } from '@/vs/workbench/contrib/replNotebook/browser/replEditorAccessibilityHelp.js';
 import { ReplEditorInput } from '@/vs/workbench/contrib/replNotebook/browser/replEditorInput.js';
 

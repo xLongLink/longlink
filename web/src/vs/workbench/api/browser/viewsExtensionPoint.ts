@@ -23,9 +23,9 @@ import { IInstantiationService } from '@/vs/platform/instantiation/common/instan
 import { ILogService } from '@/vs/platform/log/common/log.js';
 import { Registry } from '@/vs/platform/registry/common/platform.js';
 
-import { Extensions as ViewletExtensions, PaneCompositeRegistry } from '@/vs/workbench/browser/panecomposite.js';
-import { CustomTreeView, TreeViewPane } from '@/vs/workbench/browser/parts/views/treeView.js';
-import { ViewPaneContainer } from '@/vs/workbench/browser/parts/views/viewPaneContainer.js';
+import { Extensions as ViewletExtensions, PaneCompositeRegistry } from '@/ui/workbench/panecomposite.js';
+import { CustomTreeView, TreeViewPane } from '@/ui/workbench/parts/views/treeView.js';
+import { ViewPaneContainer } from '@/ui/workbench/parts/views/viewPaneContainer.js';
 import { IWorkbenchContribution, registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
 import {
     Extensions as ViewContainerExtensions,
@@ -38,7 +38,7 @@ import {
 } from '@/vs/workbench/common/views.js';
 import { VIEWLET_ID as EXPLORER } from '@/vs/workbench/contrib/files/common/files.js';
 import { VIEWLET_ID as SCM } from '@/vs/workbench/contrib/scm/common/scm.js';
-import { WebviewViewPane } from '@/vs/workbench/contrib/webviewView/browser/webviewViewPane.js';
+import { WebviewViewPane } from '@/ui/features/webviewView/webviewViewPane.js';
 import {
     Extensions as ExtensionFeaturesRegistryExtensions,
     IExtensionFeaturesRegistry,

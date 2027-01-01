@@ -24,7 +24,7 @@ import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.j
 import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
 import { MockKeybindingService } from '@web/editor/tests/platform/keybinding/common/mockKeybindingService.js';
 
-import { AuxiliaryBarPart } from '@/vs/workbench/browser/parts/auxiliarybar/auxiliaryBarPart.js';
+import { AuxiliaryBarPart } from '@/ui/workbench/parts/auxiliarybar/auxiliaryBarPart.js';
 import { IComposite } from '@/vs/workbench/common/composite.js';
 import { IViewDescriptorService } from '@/vs/workbench/common/views.js';
 import { ViewDescriptorService } from '@/vs/workbench/services/views/browser/viewDescriptorService.js';

@@ -64,9 +64,9 @@ import {
     QuickWidget,
     Visibilities,
     Writeable
-} from '@/vs/platform/quickinput/browser/quickInput.js';
-import { QuickInputBox } from '@/vs/platform/quickinput/browser/quickInputBox.js';
-import { QuickInputList } from '@/vs/platform/quickinput/browser/quickInputList.js';
+} from '@/ui/base/quickinput/quickInput.js';
+import { QuickInputBox } from '@/ui/base/quickinput/quickInputBox.js';
+import { QuickInputList } from '@/ui/base/quickinput/quickInputList.js';
 import '@/vs/platform/quickinput/browser/quickInputActions.js';
 import { getZoomFactor } from '@/vs/base/browser/browser.js';
 import { StandardMouseEvent } from '@/vs/base/browser/mouseEvent.js';
@@ -80,8 +80,8 @@ import { IConfigurationService } from '@/vs/platform/configuration/common/config
 import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
 import { defaultCheckboxStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
 import { getWindowControlsStyle, WindowControlsStyle } from '@/vs/platform/window/common/window.js';
-import { QuickInputTreeController } from '@/vs/platform/quickinput/browser/tree/quickInputTreeController.js';
-import { QuickTree } from '@/vs/platform/quickinput/browser/tree/quickTree.js';
+import { QuickInputTreeController } from '@/ui/base/quickinput/tree/quickInputTreeController.js';
+import { QuickTree } from '@/ui/base/quickinput/tree/quickTree.js';
 
 const $ = dom.$;
 

@@ -26,7 +26,7 @@ import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
 import * as languages from '@/vs/editor/common/languages.js';
 import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
 import { ParameterHintsModel, TriggerContext } from '@/vs/editor/contrib/parameterHints/browser/parameterHintsModel.js';
-import { ParameterHintsWidget } from '@/vs/editor/contrib/parameterHints/browser/parameterHintsWidget.js';
+import { ParameterHintsWidget } from '@/ui/editor/parameterHints/parameterHintsWidget.js';
 import { Context } from '@/vs/editor/contrib/parameterHints/browser/provideSignatureHelp.js';
 
 export class ParameterHintsController extends Disposable implements IEditorContribution {

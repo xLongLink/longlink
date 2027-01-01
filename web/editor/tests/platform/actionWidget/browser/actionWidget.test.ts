@@ -15,17 +15,17 @@ import { mock, upcastPartial } from '@web/editor/tests/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 import sinon from 'sinon';
 
-import { ActionListItemKind, IActionListItem } from '@/vs/platform/actionWidget/browser/actionList.js';
+import { ActionListItemKind, IActionListItem } from '@/ui/base/actionWidget/actionList.js';
 import { ActionWidgetService, IActionWidgetService } from '@/vs/platform/actionWidget/browser/actionWidget.js';
 import {
     actionWidgetDropdownCloseAnimation,
     withActionWidgetDropdownMotion
-} from '@/vs/platform/actionWidget/browser/actionWidgetDropdown.js';
+} from '@/ui/base/actionWidget/actionWidgetDropdown.js';
 import {
     ACTION_WIDGET_ANIMATED_CLASS,
     ACTION_WIDGET_DROPDOWN_MOTION_CLASS,
     ACTION_WIDGET_DROPDOWN_MOTION_CLOSING_CLASS
-} from '@/vs/platform/actionWidget/browser/actionWidgetMotion.js';
+} from '@/ui/base/actionWidget/actionWidgetMotion.js';
 import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
 import { IContextViewService } from '@/vs/platform/contextview/browser/contextView.js';
 import { ContextViewService } from '@/vs/platform/contextview/browser/contextViewService.js';

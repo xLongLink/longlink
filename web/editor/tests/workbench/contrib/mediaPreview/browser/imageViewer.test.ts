@@ -27,7 +27,7 @@ import {
     ImageViewer,
     ImageViewerContextMenuId,
     ImageViewerScale
-} from '@/vs/workbench/contrib/mediaPreview/browser/imageViewer.js';
+} from '@/ui/features/mediaPreview/imageViewer.js';
 
 function createImageDataUrl(width: number, height: number, type = 'image/png'): string {
     const canvas = $<HTMLCanvasElement>('canvas');

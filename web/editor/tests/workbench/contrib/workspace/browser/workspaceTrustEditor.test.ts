@@ -28,7 +28,7 @@ import {
 import {
     WorkspaceTrustEditor,
     WorkspaceTrustedUrisTable
-} from '@/vs/workbench/contrib/workspace/browser/workspaceTrustEditor.js';
+} from '@/ui/features/workspace/workspaceTrustEditor.js';
 import { IWorkbenchConfigurationService } from '@/vs/workbench/services/configuration/common/configuration.js';
 import { WorkspaceTrustEditorInput } from '@/vs/workbench/services/workspaces/browser/workspaceTrustEditorInput.js';
 import {

@@ -21,17 +21,17 @@ import {
 import { defaultInputBoxStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
 import { getIconRegistry, IconContribution } from '@/vs/platform/theme/common/iconRegistry.js';
 
-import { TerminalIconPicker } from '@/vs/workbench/contrib/terminal/browser/terminalIconPicker.js';
+import { TerminalIconPicker } from '@/ui/features/terminal/terminalIconPicker.js';
 import { ProductIconThemeData } from '@/vs/workbench/services/themes/browser/productIconThemeData.js';
 import {
     getPickableIcons,
     IconPicker,
     resolvePickableIcon
-} from '@/vs/workbench/services/userDataProfile/browser/iconPicker.js';
-import { WorkbenchIconSelectBox } from '@/vs/workbench/services/userDataProfile/browser/iconSelectBox.js';
+} from '@/ui/workbench/services/userDataProfile/iconPicker.js';
+import { WorkbenchIconSelectBox } from '@/ui/workbench/services/userDataProfile/iconSelectBox.js';
 import { DEFAULT_ICON } from '@/vs/workbench/services/userDataProfile/common/userDataProfileIcons.js';
 import { workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
-import '@/vs/platform/quickinput/browser/media/quickInput.css';
+import '@/ui/base/quickinput/media/quickInput.css';
 
 suite('Shared IconPicker', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

@@ -9,8 +9,8 @@ import { derived, IObservable } from '@/vs/base/common/observable.js';
 import { IModelDeltaDecoration } from '@/vs/editor/common/model.js';
 import { DiffEditorOptions } from '@/vs/editor/browser/widget/diffEditor/diffEditorOptions.js';
 import { DiffEditorViewModel } from '@/vs/editor/browser/widget/diffEditor/diffEditorViewModel.js';
-import { DiffEditorWidget } from '@/vs/editor/browser/widget/diffEditor/diffEditorWidget.js';
-import { MovedBlocksLinesFeature } from '@/vs/editor/browser/widget/diffEditor/features/movedBlocksLinesFeature.js';
+import { DiffEditorWidget } from '@/ui/editor/widget/diffEditor/diffEditorWidget.js';
+import { MovedBlocksLinesFeature } from '@/ui/editor/widget/diffEditor/features/movedBlocksLinesFeature.js';
 import {
     diffAddDecoration,
     diffAddDecorationEmpty,
@@ -24,8 +24,8 @@ import {
     diffWholeLineDeleteDecoration
 } from '@/vs/editor/browser/widget/diffEditor/registrations.contribution.js';
 import { applyObservableDecorations } from '@/vs/editor/browser/widget/diffEditor/utils.js';
-import { DiffEditorEditors } from '@/vs/editor/browser/widget/diffEditor/components/diffEditorEditors.js';
-import { allowsTrueInlineDiffRendering } from '@/vs/editor/browser/widget/diffEditor/components/diffEditorViewZones/diffEditorViewZones.js';
+import { DiffEditorEditors } from '@/ui/editor/widget/diffEditor/components/diffEditorEditors.js';
+import { allowsTrueInlineDiffRendering } from '@/ui/editor/widget/diffEditor/components/diffEditorViewZones/diffEditorViewZones.js';
 
 export class DiffEditorDecorations extends Disposable {
     constructor(

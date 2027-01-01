@@ -5,7 +5,7 @@
 
 import { asPromise } from '@/vs/base/common/async.js';
 import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import '@/vs/workbench/contrib/searchEditor/browser/media/searchEditor.css';
+import '@/ui/features/searchEditor/media/searchEditor.css';
 import { bufferToReadable, VSBuffer } from '@/vs/base/common/buffer.js';
 import { CancellationToken } from '@/vs/base/common/cancellation.js';
 import { Codicon } from '@/vs/base/common/codicons.js';

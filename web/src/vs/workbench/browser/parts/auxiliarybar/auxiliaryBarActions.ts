@@ -29,8 +29,8 @@ import {
     LayoutSettings,
     Parts
 } from '@/vs/workbench/services/layout/browser/layoutService.js';
-import { IPaneCompositePartService } from '@/vs/workbench/services/panecomposite/browser/panecomposite.js';
-import { SwitchCompositeViewAction } from '@/vs/workbench/browser/parts/compositeBarActions.js';
+import { IPaneCompositePartService } from '@/ui/workbench/services/panecomposite/panecomposite.js';
+import { SwitchCompositeViewAction } from '@/ui/workbench/parts/compositeBarActions.js';
 
 const maximizeIcon = registerIcon(
     'auxiliarybar-maximize',

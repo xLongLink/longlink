@@ -6,7 +6,7 @@
 import { Dimension } from '@/vs/base/browser/dom.js';
 import { toDisposable } from '@/vs/base/common/lifecycle.js';
 import { URI } from '@/vs/base/common/uri.js';
-import { DiffEditorWidget } from '@/vs/editor/browser/widget/diffEditor/diffEditorWidget.js';
+import { DiffEditorWidget } from '@/ui/editor/widget/diffEditor/diffEditorWidget.js';
 import { IDiffProviderFactoryService } from '@/vs/editor/browser/widget/diffEditor/diffProviderFactoryService.js';
 import { RefCounted } from '@/vs/editor/browser/widget/diffEditor/utils.js';
 import { IDiffEditorOptions } from '@/vs/editor/common/config/editorOptions.js';

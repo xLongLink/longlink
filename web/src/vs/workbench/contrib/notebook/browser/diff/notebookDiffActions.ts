@@ -42,7 +42,7 @@ import {
     NotebookDocumentMetadataViewModel,
     SideBySideDiffElementViewModel
 } from '@/vs/workbench/contrib/notebook/browser/diff/diffElementViewModel.js';
-import { NotebookTextDiffEditor } from '@/vs/workbench/contrib/notebook/browser/diff/notebookDiffEditor.js';
+import { NotebookTextDiffEditor } from '@/ui/features/notebook/diff/notebookDiffEditor.js';
 import {
     INotebookTextDiffEditor,
     NOTEBOOK_DIFF_CELL_IGNORE_WHITESPACE_KEY,
@@ -55,7 +55,7 @@ import {
     NOTEBOOK_DIFF_METADATA,
     NOTEBOOK_DIFF_UNCHANGED_CELLS_HIDDEN
 } from '@/vs/workbench/contrib/notebook/browser/diff/notebookDiffEditorBrowser.js';
-import { NotebookMultiTextDiffEditor } from '@/vs/workbench/contrib/notebook/browser/diff/notebookMultiDiffEditor.js';
+import { NotebookMultiTextDiffEditor } from '@/ui/features/notebook/diff/notebookMultiDiffEditor.js';
 
 // ActiveEditorContext.isEqualTo(SearchEditorConstants.SearchEditorID)
 

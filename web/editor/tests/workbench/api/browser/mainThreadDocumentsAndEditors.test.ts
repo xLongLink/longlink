@@ -38,7 +38,7 @@ import { MainThreadDocumentsAndEditors } from '@/vs/workbench/api/browser/mainTh
 import { IDocumentsAndEditorsDelta } from '@/vs/workbench/api/common/extHost.protocol.js';
 import { IQuickDiffModelService } from '@/vs/workbench/contrib/scm/browser/quickDiffModel.js';
 import { IFilesConfigurationService } from '@/vs/workbench/services/filesConfiguration/common/filesConfigurationService.js';
-import { IPaneCompositePartService } from '@/vs/workbench/services/panecomposite/browser/panecomposite.js';
+import { IPaneCompositePartService } from '@/ui/workbench/services/panecomposite/panecomposite.js';
 import { ITextFileService } from '@/vs/workbench/services/textfile/common/textfiles.js';
 import {
     TestEditorGroupsService,

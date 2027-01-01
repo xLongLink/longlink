@@ -6,7 +6,7 @@
 import { registerThemingParticipant } from '@/vs/platform/theme/common/themeService.js';
 
 import { getModernSideBarBackground, MODERN_SIDE_BAR_BORDER } from '@/vs/workbench/common/theme.js';
-import '@/vs/workbench/contrib/modernUI/browser/media/sidebarColors.css';
+import '@/ui/features/modernUI/media/sidebarColors.css';
 
 registerThemingParticipant((theme, collector) => {
     const background = getModernSideBarBackground(theme);

@@ -60,7 +60,7 @@ import { SuggestAlternatives } from '@/vs/editor/contrib/suggest/browser/suggest
 import { CommitCharacterController } from '@/vs/editor/contrib/suggest/browser/suggestCommitCharacters.js';
 import { ISuggestMemoryService } from '@/vs/editor/contrib/suggest/browser/suggestMemory.js';
 import { State, SuggestModel } from '@/vs/editor/contrib/suggest/browser/suggestModel.js';
-import { ISelectedSuggestion, SuggestWidget } from '@/vs/editor/contrib/suggest/browser/suggestWidget.js';
+import { ISelectedSuggestion, SuggestWidget } from '@/ui/editor/suggest/suggestWidget.js';
 import { WordContextKey } from '@/vs/editor/contrib/suggest/browser/wordContextKey.js';
 
 // sticky suggest widget which doesn't disappear on focus out and such

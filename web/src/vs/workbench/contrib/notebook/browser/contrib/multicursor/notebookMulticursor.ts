@@ -14,7 +14,7 @@ import { EditorConfiguration } from '@/vs/editor/browser/config/editorConfigurat
 import { CoreEditingCommands } from '@/vs/editor/browser/coreCommands.js';
 import { ICodeEditor, PastePayload } from '@/vs/editor/browser/editorBrowser.js';
 import { RedoCommand, UndoCommand } from '@/vs/editor/browser/editorExtensions.js';
-import { CodeEditorWidget } from '@/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
+import { CodeEditorWidget } from '@/ui/editor/widget/codeEditor/codeEditorWidget.js';
 import { IEditorConfiguration } from '@/vs/editor/common/config/editorConfiguration.js';
 import {
     cursorBlinkingStyleFromString,
@@ -74,7 +74,7 @@ import {
 } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
 import { registerNotebookContribution } from '@/vs/workbench/contrib/notebook/browser/notebookEditorExtensions.js';
 import { CellEditorOptions } from '@/vs/workbench/contrib/notebook/browser/view/cellParts/cellEditorOptions.js';
-import { NotebookFindContrib } from '@/vs/workbench/contrib/notebook/browser/contrib/find/notebookFindWidget.js';
+import { NotebookFindContrib } from '@/ui/features/notebook/contrib/find/notebookFindWidget.js';
 
 const NOTEBOOK_ADD_FIND_MATCH_TO_SELECTION_ID = 'notebook.addFindMatchToSelection';
 const NOTEBOOK_SELECT_ALL_FIND_MATCHES_ID = 'notebook.selectAllFindMatches';

@@ -22,10 +22,10 @@ import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiati
 import { KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
 import { Registry } from '@/vs/platform/registry/common/platform.js';
 
-import { ViewPaneContainer } from '@/vs/workbench/browser/parts/views/viewPaneContainer.js';
+import { ViewPaneContainer } from '@/ui/workbench/parts/views/viewPaneContainer.js';
 import { Extensions, IViewContainersRegistry, IViewsRegistry, ViewContainerLocation } from '@/vs/workbench/common/views.js';
 import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
-import { active, hasResult, mode, ReferencesView } from '@/vs/workbench/contrib/references/browser/referencesView.js';
+import { active, hasResult, mode, ReferencesView } from '@/ui/features/references/referencesView.js';
 import { Query } from '@/vs/workbench/contrib/references/browser/search.js';
 
 const id = 'references-view';

@@ -7,7 +7,7 @@ import { MarkdownString } from '@/vs/base/common/htmlContent.js';
 import { ThemeIcon } from '@/vs/base/common/themables.js';
 import { URI } from '@/vs/base/common/uri.js';
 import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
-import { ILinkDescriptor } from '@/vs/platform/opener/browser/link.js';
+import { ILinkDescriptor } from '@/ui/base/link/link.js';
 
 export interface IBannerItem {
     readonly id: string;

@@ -19,7 +19,7 @@ import { ResourceMap } from '@/vs/base/common/map.js';
 import { ISplice } from '@/vs/base/common/sequence.js';
 import { URI } from '@/vs/base/common/uri.js';
 import { DiffState } from '@/vs/editor/browser/widget/diffEditor/diffEditorViewModel.js';
-import { toLineChanges } from '@/vs/editor/browser/widget/diffEditor/diffEditorWidget.js';
+import { toLineChanges } from '@/ui/editor/widget/diffEditor/diffEditorWidget.js';
 import { IChange } from '@/vs/editor/common/diff/legacyLinesDiffComputer.js';
 import { LineRangeMapping } from '@/vs/editor/common/diff/rangeMapping.js';
 import { IDiffEditorModel } from '@/vs/editor/common/editorCommon.js';

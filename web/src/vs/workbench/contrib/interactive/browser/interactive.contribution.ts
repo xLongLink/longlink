@@ -20,7 +20,7 @@ import { PLAINTEXT_LANGUAGE_ID } from '@/vs/editor/common/languages/modesRegistr
 import { ITextModel } from '@/vs/editor/common/model.js';
 import { IModelService } from '@/vs/editor/common/services/model.js';
 import { ITextModelContentProvider, ITextModelService } from '@/vs/editor/common/services/resolverService.js';
-import { peekViewBorder } from '@/vs/editor/contrib/peekView/browser/peekView.js';
+import { peekViewBorder } from '@/ui/editor/peekView/peekView.js';
 import { Context as SuggestContext } from '@/vs/editor/contrib/suggest/browser/suggest.js';
 import { ILocalizedString } from '@/vs/platform/action/common/action.js';
 import { Action2, MenuId, registerAction2 } from '@/vs/platform/actions/common/actions.js';
@@ -94,10 +94,10 @@ import {
 } from '@/vs/workbench/contrib/notebook/common/notebookContextKeys.js';
 import { INotebookKernelService } from '@/vs/workbench/contrib/notebook/common/notebookKernelService.js';
 import { INotebookService } from '@/vs/workbench/contrib/notebook/common/notebookService.js';
-import { isReplEditorControl, ReplEditorControl } from '@/vs/workbench/contrib/replNotebook/browser/replEditor.js';
+import { isReplEditorControl, ReplEditorControl } from '@/ui/features/replNotebook/replEditor.js';
 import { INTERACTIVE_INPUT_CURSOR_BOUNDARY, ReplEditorSettings } from '@/vs/workbench/contrib/interactive/browser/interactiveCommon.js';
 import { IInteractiveDocumentService, InteractiveDocumentService } from '@/vs/workbench/contrib/interactive/browser/interactiveDocumentService.js';
-import { InteractiveEditor } from '@/vs/workbench/contrib/interactive/browser/interactiveEditor.js';
+import { InteractiveEditor } from '@/ui/features/interactive/interactiveEditor.js';
 import { InteractiveEditorInput } from '@/vs/workbench/contrib/interactive/browser/interactiveEditorInput.js';
 import { IInteractiveHistoryService, InteractiveHistoryService } from '@/vs/workbench/contrib/interactive/browser/interactiveHistoryService.js';
 

@@ -26,7 +26,7 @@ import {
     updateColorPresentations,
     updateEditorModel
 } from '@/vs/editor/contrib/colorPicker/browser/colorPickerParticipantUtils.js';
-import { ColorPickerWidget } from '@/vs/editor/contrib/colorPicker/browser/colorPickerWidget.js';
+import { ColorPickerWidget } from '@/ui/editor/colorPicker/colorPickerWidget.js';
 
 export class StandaloneColorPickerHover implements BaseColor {
     constructor(

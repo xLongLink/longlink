@@ -11,7 +11,7 @@ import { TestClipboardService } from '@web/editor/tests/platform/clipboard/commo
 import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
 import { defaultInputBoxStyles, defaultToggleStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
 
-import { SearchWidget } from '@/vs/workbench/contrib/search/browser/searchWidget.js';
+import { SearchWidget } from '@/ui/features/search/searchWidget.js';
 import { workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 
 suite('SearchWidget', () => {

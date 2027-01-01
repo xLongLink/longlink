@@ -17,7 +17,7 @@ import { MarkerService } from '@/vs/platform/markers/common/markerService.js';
 import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
 import { spy } from 'sinon';
 
-import { ResourceLabels } from '@/vs/workbench/browser/labels.js';
+import { ResourceLabels } from '@/ui/workbench/labels.js';
 import {
     IViewContainerModel,
     IViewDescriptorService,
@@ -25,8 +25,8 @@ import {
     ViewContainerLocation
 } from '@/vs/workbench/common/views.js';
 import { Marker } from '@/vs/workbench/contrib/markers/browser/markersModel.js';
-import { ResourceMarkersRenderer } from '@/vs/workbench/contrib/markers/browser/markersTreeViewer.js';
-import { MarkersView } from '@/vs/workbench/contrib/markers/browser/markersView.js';
+import { ResourceMarkersRenderer } from '@/ui/features/markers/markersTreeViewer.js';
+import { MarkersView } from '@/ui/features/markers/markersView.js';
 import { Markers, MarkersViewMode } from '@/vs/workbench/contrib/markers/common/markers.js';
 import { workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 

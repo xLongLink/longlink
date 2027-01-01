@@ -26,7 +26,7 @@ import {
 import {
     TerminalEditor,
     TerminalEditorDropdownWithPrimaryActionViewItem
-} from '@/vs/workbench/contrib/terminal/browser/terminalEditor.js';
+} from '@/ui/features/terminal/terminalEditor.js';
 import { TerminalEditorInput } from '@/vs/workbench/contrib/terminal/browser/terminalEditorInput.js';
 import {
     ITerminalProfileResolverService,

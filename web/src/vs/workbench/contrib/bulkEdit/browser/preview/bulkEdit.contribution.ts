@@ -25,7 +25,7 @@ import { WorkbenchListFocusContextKey } from '@/vs/platform/list/browser/listSer
 import { Registry } from '@/vs/platform/registry/common/platform.js';
 import { registerIcon } from '@/vs/platform/theme/common/iconRegistry.js';
 
-import { ViewPaneContainer } from '@/vs/workbench/browser/parts/views/viewPaneContainer.js';
+import { ViewPaneContainer } from '@/ui/workbench/parts/views/viewPaneContainer.js';
 import { FocusedViewContext } from '@/vs/workbench/common/contextkeys.js';
 import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
 import { EditorResourceAccessor, SideBySideEditor } from '@/vs/workbench/common/editor.js';
@@ -37,9 +37,9 @@ import {
     ViewContainerLocation
 } from '@/vs/workbench/common/views.js';
 import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IPaneCompositePartService } from '@/vs/workbench/services/panecomposite/browser/panecomposite.js';
+import { IPaneCompositePartService } from '@/ui/workbench/services/panecomposite/panecomposite.js';
 import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
-import { BulkEditPane } from '@/vs/workbench/contrib/bulkEdit/browser/preview/bulkEditPane.js';
+import { BulkEditPane } from '@/ui/features/bulkEdit/preview/bulkEditPane.js';
 
 async function getBulkEditPane(viewsService: IViewsService): Promise<BulkEditPane | undefined> {
     const view = await viewsService.openView(BulkEditPane.ID, true);

@@ -19,7 +19,7 @@ import { IInstantiationService, ServicesAccessor } from '@/vs/platform/instantia
 import { AccessibilityVerbositySettingId } from '@/vs/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
 import { CommentCommandId } from '@/vs/workbench/contrib/comments/common/commentCommandIds.js';
 import { CommentContextKeys } from '@/vs/workbench/contrib/comments/common/commentContextKeys.js';
-import { ctxCommentEditorFocused } from '@/vs/workbench/contrib/comments/browser/simpleCommentEditor.js';
+import { ctxCommentEditorFocused } from '@/ui/features/comments/simpleCommentEditor.js';
 
 export const CommentAccessibilityHelpNLS = {
     intro: nls.localize('intro', 'The editor contains commentable range(s). Some useful commands include:'),

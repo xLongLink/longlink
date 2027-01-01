@@ -82,7 +82,7 @@ import {
     AppearanceCustomizationSettings
 } from '@/vs/workbench/browser/appearanceCustomization/appearanceCustomizationModel.js';
 import { logAppearanceCustomizationClosed } from '@/vs/workbench/browser/appearanceCustomization/appearanceCustomizationTelemetry.js';
-import { AppearanceEditorInput } from '@/vs/workbench/browser/appearanceCustomization/appearanceEditor.js';
+import { AppearanceEditorInput } from '@/ui/workbench/appearanceCustomization/appearanceEditor.js';
 import { CLOSE_EDITOR_COMMAND_ID } from '@/vs/workbench/browser/parts/editor/editorCommands.js';
 import {
     IEditorTabContextMenuActions,
@@ -141,7 +141,7 @@ import { TerminalEditorInput } from '@/vs/workbench/contrib/terminal/browser/ter
 import { getColorClass, getIconId, getUriClasses } from '@/vs/workbench/contrib/terminal/browser/terminalIcon.js';
 import { killTerminalIcon, newTerminalIcon } from '@/vs/workbench/contrib/terminal/browser/terminalIcons.js';
 import { ITerminalQuickPickItem } from '@/vs/workbench/contrib/terminal/browser/terminalProfileQuickpick.js';
-import { TerminalTabList } from '@/vs/workbench/contrib/terminal/browser/terminalTabsList.js';
+import { TerminalTabList } from '@/ui/features/terminal/terminalTabsList.js';
 
 const appearanceCustomizationMenuModality: { entryPoint: 'pointerContext' | 'keyboardContext' } = {
     entryPoint: 'pointerContext'

@@ -15,7 +15,7 @@ import {
     SearchEditorModel,
     searchEditorModelFactory
 } from '@/vs/workbench/contrib/searchEditor/browser/searchEditorModel.js';
-import '@/vs/workbench/contrib/searchEditor/browser/media/searchEditor.css';
+import '@/ui/features/searchEditor/media/searchEditor.css';
 
 suite('SearchEditorModel', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

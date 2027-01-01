@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 
+import { html } from '@/ui/base/lit.js';
 import { EditorElement } from '@/ui/element.js';
-import { html } from '@/vs/base/browser/lit.js';
 import { ThemeIcon } from '@/vs/base/common/themables.js';
 
 export class Icon extends EditorElement {

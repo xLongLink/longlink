@@ -34,7 +34,7 @@ import {
     INotebookViewModel
 } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
 import { registerNotebookContribution } from '@/vs/workbench/contrib/notebook/browser/notebookEditorExtensions.js';
-import { cellStatusIconError, cellStatusIconSuccess } from '@/vs/workbench/contrib/notebook/browser/notebookEditorWidget.js';
+import { cellStatusIconError, cellStatusIconSuccess } from '@/ui/features/notebook/notebookEditorWidget.js';
 import { errorStateIcon, executingStateIcon, pendingStateIcon, successStateIcon } from '@/vs/workbench/contrib/notebook/browser/notebookIcons.js';
 import { ICellVisibilityChangeEvent, NotebookVisibleCellObserver } from '@/vs/workbench/contrib/notebook/browser/contrib/cellStatusBar/notebookVisibleCellObserver.js';
 

@@ -1,9 +1,9 @@
 /* SPDX-License-Identifier: MIT */
 
+import { html } from '@/ui/base/lit.js';
 import { ObjectTree } from '@/ui/base/tree/objectTree.js';
 import type { IObjectTreeElement, ITreeRenderer } from '@/ui/base/tree/tree.js';
 import { EditorElement } from '@/ui/element.js';
-import { html } from '@/vs/base/browser/lit.js';
 import { defaultListStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
 
 export interface TreeItem {

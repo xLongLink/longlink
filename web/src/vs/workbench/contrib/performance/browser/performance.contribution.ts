@@ -22,7 +22,7 @@ import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/c
 import { EditorExtensions, IEditorFactoryRegistry, IEditorSerializer } from '@/vs/workbench/common/editor.js';
 import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import { InputLatencyContrib } from '@/vs/workbench/contrib/performance/browser/inputLatencyContrib.js';
-import { PerfviewContrib, PerfviewInput } from '@/vs/workbench/contrib/performance/browser/perfviewEditor.js';
+import { PerfviewContrib, PerfviewInput } from '@/ui/features/performance/perfviewEditor.js';
 
 // -- startup performance view
 

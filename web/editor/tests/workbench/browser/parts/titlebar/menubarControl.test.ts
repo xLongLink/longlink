@@ -22,7 +22,7 @@ import { IStorageService } from '@/vs/platform/storage/common/storage.js';
 import { IUpdateService, State } from '@/vs/platform/update/common/update.js';
 import { IRecentlyOpened, IWorkspacesService } from '@/vs/platform/workspaces/common/workspaces.js';
 
-import { IOpenRecentAction, MenubarControl } from '@/vs/workbench/browser/parts/titlebar/menubarControl.js';
+import { IOpenRecentAction, MenubarControl } from '@/ui/workbench/parts/titlebar/menubarControl.js';
 import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
 import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
 import { IPreferencesService } from '@/vs/workbench/services/preferences/common/preferences.js';

@@ -31,7 +31,7 @@ import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentit
 import sinon from 'sinon';
 
 import { IsSessionsWindowContext } from '@/vs/workbench/common/contextkeys.js';
-import { CommentGlyphWidget } from '@/vs/workbench/contrib/comments/browser/commentGlyphWidget.js';
+import { CommentGlyphWidget } from '@/ui/features/comments/commentGlyphWidget.js';
 import {
     CommentController,
     isContextMenuMouseEvent
@@ -41,8 +41,8 @@ import {
     ICommentInfo,
     ICommentService
 } from '@/vs/workbench/contrib/comments/browser/commentService.js';
-import { ReviewFloatingWidget } from '@/vs/workbench/contrib/comments/browser/commentThreadFloatingWidget.js';
-import { ReviewZoneWidget } from '@/vs/workbench/contrib/comments/browser/commentThreadZoneWidget.js';
+import { ReviewFloatingWidget } from '@/ui/features/comments/commentThreadFloatingWidget.js';
+import { ReviewZoneWidget } from '@/ui/features/comments/commentThreadZoneWidget.js';
 import { ICommentThreadChangedEvent } from '@/vs/workbench/contrib/comments/common/commentModel.js';
 import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';

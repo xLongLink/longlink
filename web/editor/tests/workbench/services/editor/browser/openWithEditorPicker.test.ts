@@ -25,7 +25,7 @@ import {
 } from '@/vs/platform/quickinput/common/quickInput.js';
 import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
 
-import { EditorPart } from '@/vs/workbench/browser/parts/editor/editorPart.js';
+import { EditorPart } from '@/ui/workbench/parts/editor/editorPart.js';
 import { DEFAULT_EDITOR_ASSOCIATION, IUntypedEditorInput } from '@/vs/workbench/common/editor.js';
 import { EditorResolverService } from '@/vs/workbench/services/editor/browser/editorResolverService.js';
 import {

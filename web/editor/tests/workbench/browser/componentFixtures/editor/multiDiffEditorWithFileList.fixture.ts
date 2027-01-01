@@ -23,7 +23,7 @@ import { ITextModel } from '@/vs/editor/common/model.js';
 import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
 import { TestDiffProviderFactoryService } from '@web/editor/tests/editor/browser/diff/testDiffProviderFactoryService.js';
 
-import { MultiDiffEditorWithFileListWidget } from '@/vs/workbench/contrib/multiDiffEditor/browser/multiDiffEditorWithFileListWidget.js';
+import { MultiDiffEditorWithFileListWidget } from '@/ui/features/multiDiffEditor/multiDiffEditorWithFileListWidget.js';
 import {
     MultiDiffEditorFileListPosition,
     MultiDiffEditorFileListViewMode

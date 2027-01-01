@@ -8,11 +8,11 @@ import assert from 'assert';
 import { mainWindow } from '@/vs/base/browser/window.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
-import { EditorViewDecorationResolver } from '@/vs/editor/browser/viewParts/editorViewGpu/editorViewDecorations.js';
+import { EditorViewDecorationResolver } from '@/ui/editor/viewParts/editorViewGpu/editorViewDecorations.js';
 import {
     editorViewFontSmoothing,
     inlineDecorationMouseCursors
-} from '@/vs/editor/browser/viewParts/editorViewGpu/editorViewGpu.js';
+} from '@/ui/editor/viewParts/editorViewGpu/editorViewGpu.js';
 import { Range } from '@/vs/editor/common/core/range.js';
 import { InlineDecoration, InlineDecorationType } from '@/vs/editor/common/viewModel/inlineDecorations.js';
 

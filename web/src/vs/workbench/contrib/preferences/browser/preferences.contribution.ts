@@ -105,12 +105,12 @@ import {
     SETTINGS_EDITOR_COMMAND_SHOW_CONTEXT_MENU
 } from '@/vs/workbench/contrib/preferences/common/preferences.js';
 import { PreferencesContribution } from '@/vs/workbench/contrib/preferences/common/preferencesContribution.js';
-import { KeybindingsEditor } from '@/vs/workbench/contrib/preferences/browser/keybindingsEditor.js';
+import { KeybindingsEditor } from '@/ui/features/preferences/keybindingsEditor.js';
 import { ConfigureLanguageBasedSettingsAction } from '@/vs/workbench/contrib/preferences/browser/preferencesActions.js';
-import { PreferencesEditor } from '@/vs/workbench/contrib/preferences/browser/preferencesEditor.js';
+import { PreferencesEditor } from '@/ui/features/preferences/preferencesEditor.js';
 import { preferencesOpenSettingsIcon } from '@/vs/workbench/contrib/preferences/browser/preferencesIcons.js';
-import { IPreferencesRenderer, UserSettingsRenderer, WorkspaceSettingsRenderer } from '@/vs/workbench/contrib/preferences/browser/preferencesRenderers.js';
-import { SettingsEditor2, SettingsFocusContext } from '@/vs/workbench/contrib/preferences/browser/settingsEditor2.js';
+import { IPreferencesRenderer, UserSettingsRenderer, WorkspaceSettingsRenderer } from '@/ui/features/preferences/preferencesRenderers.js';
+import { SettingsEditor2, SettingsFocusContext } from '@/ui/features/preferences/settingsEditor2.js';
 import { WorkspaceSettingsAvailabilityContribution } from '@/vs/workbench/contrib/preferences/browser/workspaceSettingsAvailability.js';
 
 const SETTINGS_EDITOR_COMMAND_SEARCH = 'settings.action.search';

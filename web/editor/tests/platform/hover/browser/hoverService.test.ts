@@ -22,7 +22,7 @@ import { IConfigurationService } from '@/vs/platform/configuration/common/config
 import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
 import { IHoverService, WorkbenchHoverDelegate } from '@/vs/platform/hover/browser/hover.js';
 import { HoverService } from '@/vs/platform/hover/browser/hoverService.js';
-import { HoverWidget } from '@/vs/platform/hover/browser/hoverWidget.js';
+import { HoverWidget } from '@/ui/base/hover/workbenchHoverWidget.js';
 import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
 import { NoMatchingKb } from '@/vs/platform/keybinding/common/keybindingResolver.js';
 import { ILayoutService } from '@/vs/platform/layout/browser/layoutService.js';
@@ -30,7 +30,7 @@ import { IMarkdownRendererService } from '@/vs/platform/markdown/browser/markdow
 import { TestAccessibilityService } from '@web/editor/tests/platform/accessibility/common/testAccessibilityService.js';
 import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
 import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
-import '@/vs/platform/hover/browser/hover.css';
+import '@/ui/base/hover/hover.css';
 
 suite('HoverService', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

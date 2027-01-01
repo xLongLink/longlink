@@ -35,7 +35,7 @@ import {
 import { HoverParticipantRegistry } from '@/vs/editor/contrib/hover/browser/hoverTypes.js';
 import { MarkdownHoverParticipant } from '@/vs/editor/contrib/hover/browser/markdownHoverParticipant.js';
 import { MarkerHoverParticipant } from '@/vs/editor/contrib/hover/browser/markerHoverParticipant.js';
-import '@/vs/editor/contrib/hover/browser/hover.css';
+import '@/ui/editor/hover/hover.css';
 import { AccessibleViewRegistry } from '@/vs/platform/accessibility/browser/accessibleViewRegistry.js';
 
 import { ExtHoverAccessibleView, HoverAccessibilityHelp, HoverAccessibleView } from '@/vs/editor/contrib/hover/browser/hoverAccessibleViews.js';

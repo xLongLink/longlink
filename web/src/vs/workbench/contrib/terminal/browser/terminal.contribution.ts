@@ -19,9 +19,9 @@ import { ITerminalLogService } from '@/vs/platform/terminal/common/terminal.js';
 import { TerminalLogService } from '@/vs/platform/terminal/common/terminalLogService.js';
 import { registerTerminalPlatformConfiguration } from '@/vs/platform/terminal/common/terminalPlatformConfiguration.js';
 
-import { AppearanceEditor, AppearanceEditorInput } from '@/vs/workbench/browser/appearanceCustomization/appearanceEditor.js';
+import { AppearanceEditor, AppearanceEditorInput } from '@/ui/workbench/appearanceCustomization/appearanceEditor.js';
 import { EditorPaneDescriptor, IEditorPaneRegistry } from '@/vs/workbench/browser/editor.js';
-import { ViewPaneContainer } from '@/vs/workbench/browser/parts/views/viewPaneContainer.js';
+import { ViewPaneContainer } from '@/ui/workbench/parts/views/viewPaneContainer.js';
 import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
 import { EditorExtensions, IEditorFactoryRegistry } from '@/vs/workbench/common/editor.js';
 import {
@@ -37,9 +37,9 @@ import { registerTerminalConfiguration } from '@/vs/workbench/contrib/terminal/c
 import { terminalStrings } from '@/vs/workbench/contrib/terminal/common/terminalStrings.js';
 import { TerminalEditingService } from '@/vs/workbench/contrib/terminal/browser/terminalEditingService.js';
 import { parseDroppedStrings } from '@/vs/workbench/contrib/terminal/browser/terminalUri.js';
-import '@/vs/workbench/contrib/terminal/browser/media/terminal.css';
-import '@/vs/workbench/contrib/terminal/browser/media/widgets.css';
-import '@/vs/workbench/contrib/terminal/browser/media/xterm.css';
+import '@/ui/features/terminal/media/terminal.css';
+import '@/ui/features/terminal/media/widgets.css';
+import '@/ui/features/terminal/media/xterm.css';
 import {
     ITerminalConfigurationService,
     ITerminalEditingService,
@@ -58,7 +58,7 @@ import {
 } from '@/vs/workbench/contrib/terminal/browser/terminalActions.js';
 import { setupTerminalCommands } from '@/vs/workbench/contrib/terminal/browser/terminalCommands.js';
 import { TerminalConfigurationService } from '@/vs/workbench/contrib/terminal/browser/terminalConfigurationService.js';
-import { TerminalEditor } from '@/vs/workbench/contrib/terminal/browser/terminalEditor.js';
+import { TerminalEditor } from '@/ui/features/terminal/terminalEditor.js';
 import { TerminalEditorInput } from '@/vs/workbench/contrib/terminal/browser/terminalEditorInput.js';
 import { TerminalInputSerializer } from '@/vs/workbench/contrib/terminal/browser/terminalEditorSerializer.js';
 import { TerminalEditorService } from '@/vs/workbench/contrib/terminal/browser/terminalEditorService.js';
@@ -69,7 +69,7 @@ import { TerminalMainContribution } from '@/vs/workbench/contrib/terminal/browse
 import { setupTerminalMenus } from '@/vs/workbench/contrib/terminal/browser/terminalMenus.js';
 import { TerminalProfileService } from '@/vs/workbench/contrib/terminal/browser/terminalProfileService.js';
 import { TerminalService } from '@/vs/workbench/contrib/terminal/browser/terminalService.js';
-import { TerminalViewPane } from '@/vs/workbench/contrib/terminal/browser/terminalView.js';
+import { TerminalViewPane } from '@/ui/features/terminal/terminalView.js';
 
 // Register services
 registerSingleton(ITerminalLogService, TerminalLogService, InstantiationType.Delayed);

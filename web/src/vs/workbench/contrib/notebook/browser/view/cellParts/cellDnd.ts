@@ -14,7 +14,7 @@ import { CellEditType, ICellMoveEdit, SelectionStateType } from '@/vs/workbench/
 import { cellRangesToIndexes, ICellRange } from '@/vs/workbench/contrib/notebook/common/notebookRange.js';
 import { expandCellRangesWithHiddenCells, ICellViewModel, INotebookEditorDelegate } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
 import { CellViewModelStateChangeEvent } from '@/vs/workbench/contrib/notebook/browser/notebookViewEvents.js';
-import { CellContentPart } from '@/vs/workbench/contrib/notebook/browser/view/cellPart.js';
+import { CellContentPart } from '@/ui/features/notebook/view/cellPart.js';
 import { BaseCellRenderTemplate, INotebookCellList } from '@/vs/workbench/contrib/notebook/browser/view/notebookRenderingCommon.js';
 
 const $ = DOM.$;

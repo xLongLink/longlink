@@ -25,7 +25,7 @@ import {
 import {
     CompressedVirtualizedScrollView,
     ICompressedVirtualizedScrollViewContext
-} from '@/vs/editor/browser/widget/multiDiffEditor/compressedVirtualizedScrollView.js';
+} from '@/ui/editor/widget/multiDiffEditor/compressedVirtualizedScrollView.js';
 import { IMultiDiffEditorModel } from '@/vs/editor/browser/widget/multiDiffEditor/model.js';
 import {
     IVirtualizedItemBindingContext,

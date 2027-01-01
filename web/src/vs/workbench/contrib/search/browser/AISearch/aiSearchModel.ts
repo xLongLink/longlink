@@ -22,7 +22,7 @@ import {
     ITextSearchPreviewOptions,
     resultIsMatch
 } from '@/vs/workbench/services/search/common/search.js';
-import { NotebookEditorWidget } from '@/vs/workbench/contrib/notebook/browser/notebookEditorWidget.js';
+import { NotebookEditorWidget } from '@/ui/features/notebook/notebookEditorWidget.js';
 import { IReplaceService } from '@/vs/workbench/contrib/search/browser/replace.js';
 import { FileMatchImpl } from '@/vs/workbench/contrib/search/browser/searchTreeModel/fileMatch.js';
 import { textSearchResultToMatches } from '@/vs/workbench/contrib/search/browser/searchTreeModel/match.js';

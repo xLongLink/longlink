@@ -41,10 +41,10 @@ import {
     EditorPagePosition,
     PageCoordinates
 } from '@/vs/editor/browser/editorDom.js';
-import { HorizontalPosition } from '@/vs/editor/browser/view/renderingContext.js';
-import { PartFingerprint, PartFingerprints } from '@/vs/editor/browser/view/viewPart.js';
-import { IViewCursorRenderData } from '@/vs/editor/browser/viewParts/viewCursors/viewCursor.js';
-import { ViewLine } from '@/vs/editor/browser/viewParts/viewLines/viewLine.js';
+import { HorizontalPosition } from '@/ui/editor/view/renderingContext.js';
+import { PartFingerprint, PartFingerprints } from '@/ui/editor/view/viewPart.js';
+import { IViewCursorRenderData } from '@/ui/editor/viewParts/viewCursors/viewCursor.js';
+import { ViewLine } from '@/ui/editor/viewParts/viewLines/viewLine.js';
 import { IPointerHandlerHelper, type IViewLineHitTestProvider } from '@/vs/editor/browser/controller/mouseHandler.js';
 
 const enum HitTestResultType {

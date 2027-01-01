@@ -32,7 +32,7 @@ import {
 import { IBaseCellEditorOptions, ICellViewModel } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
 import { NotebookOptions } from '@/vs/workbench/contrib/notebook/browser/notebookOptions.js';
 import { CellViewModelStateChangeEvent } from '@/vs/workbench/contrib/notebook/browser/notebookViewEvents.js';
-import { CellContentPart } from '@/vs/workbench/contrib/notebook/browser/view/cellPart.js';
+import { CellContentPart } from '@/ui/features/notebook/view/cellPart.js';
 
 /**
  * The colors `notebook.css` paints a cell editor's content and gutter in, for

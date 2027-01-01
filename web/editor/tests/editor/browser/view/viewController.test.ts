@@ -11,8 +11,8 @@ import { TestInstantiationService } from '@web/editor/tests/platform/instantiati
 import { TestThemeService } from '@web/editor/tests/platform/theme/common/testThemeService.js';
 
 import { NavigationCommandRevealType } from '@/vs/editor/browser/coreCommands.js';
-import { ViewController } from '@/vs/editor/browser/view/viewController.js';
-import { ViewUserInputEvents } from '@/vs/editor/browser/view/viewUserInputEvents.js';
+import { ViewController } from '@/ui/editor/view/viewController.js';
+import { ViewUserInputEvents } from '@/ui/editor/view/viewUserInputEvents.js';
 import { Position } from '@/vs/editor/common/core/position.js';
 import { MetadataConsts, StandardTokenType } from '@/vs/editor/common/encodedTokenAttributes.js';
 import {

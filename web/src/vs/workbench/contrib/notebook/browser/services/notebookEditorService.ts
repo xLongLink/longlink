@@ -11,7 +11,7 @@ import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import { createDecorator, ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import { INotebookEditor, INotebookEditorCreationOptions } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
-import { NotebookEditorWidget } from '@/vs/workbench/contrib/notebook/browser/notebookEditorWidget.js';
+import { NotebookEditorWidget } from '@/ui/features/notebook/notebookEditorWidget.js';
 
 export const INotebookEditorService = createDecorator<INotebookEditorService>('INotebookEditorWidgetService');
 

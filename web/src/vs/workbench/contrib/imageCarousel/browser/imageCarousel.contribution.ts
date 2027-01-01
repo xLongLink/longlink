@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import '@/vs/workbench/contrib/imageCarousel/browser/media/imageCarousel.css';
+import '@/ui/features/imageCarousel/media/imageCarousel.css';
 import '@/vs/workbench/contrib/imageCarousel/common/imageCarouselConfiguration.js';
 import { KeyCode } from '@/vs/base/common/keyCodes.js';
 import { ResourceSet } from '@/vs/base/common/map.js';
@@ -29,7 +29,7 @@ import { IEditorService } from '@/vs/workbench/services/editor/common/editorServ
 import { IExplorerService } from '@/vs/workbench/contrib/files/browser/files.js';
 import { ExplorerFolderContext } from '@/vs/workbench/contrib/files/common/files.js';
 import { OPEN_IMAGE_CAROUSEL_COMMAND_ID, toImageCarouselCollectionArgs } from '@/vs/workbench/contrib/imageCarousel/browser/imageCarouselCommand.js';
-import { ImageCarouselEditor, ImageCarouselMarkingUpContext } from '@/vs/workbench/contrib/imageCarousel/browser/imageCarouselEditor.js';
+import { ImageCarouselEditor, ImageCarouselMarkingUpContext } from '@/ui/features/imageCarousel/imageCarouselEditor.js';
 import { ImageCarouselEditorInput } from '@/vs/workbench/contrib/imageCarousel/browser/imageCarouselEditorInput.js';
 import { ICarouselImage, IImageCarouselCollection } from '@/vs/workbench/contrib/imageCarousel/browser/imageCarouselTypes.js';
 

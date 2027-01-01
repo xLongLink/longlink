@@ -262,8 +262,8 @@ import {
     Extensions as PaneCompositeExtensions,
     PaneComposite,
     PaneCompositeDescriptor
-} from '@/vs/workbench/browser/panecomposite.js';
-import { Part } from '@/vs/workbench/browser/part.js';
+} from '@/ui/workbench/panecomposite.js';
+import { Part } from '@/ui/workbench/part.js';
 import {
     DEFAULT_EDITOR_PART_OPTIONS,
     EditorServiceImpl,
@@ -272,13 +272,13 @@ import {
     IEditorGroupTitleHeight,
     IEditorGroupView
 } from '@/vs/workbench/browser/parts/editor/editor.js';
-import { EditorPane } from '@/vs/workbench/browser/parts/editor/editorPane.js';
-import { MainEditorPart } from '@/vs/workbench/browser/parts/editor/editorPart.js';
+import { EditorPane } from '@/ui/workbench/parts/editor/editorPane.js';
+import { MainEditorPart } from '@/ui/workbench/parts/editor/editorPart.js';
 import { EditorParts } from '@/vs/workbench/browser/parts/editor/editorParts.js';
-import { SideBySideEditor } from '@/vs/workbench/browser/parts/editor/sideBySideEditor.js';
-import { TextEditorPaneSelection } from '@/vs/workbench/browser/parts/editor/textEditor.js';
-import { TextResourceEditor } from '@/vs/workbench/browser/parts/editor/textResourceEditor.js';
-import { IPaneCompositePart } from '@/vs/workbench/browser/parts/paneCompositePart.js';
+import { SideBySideEditor } from '@/ui/workbench/parts/editor/sideBySideEditor.js';
+import { TextEditorPaneSelection } from '@/ui/workbench/parts/editor/textEditor.js';
+import { TextResourceEditor } from '@/ui/workbench/parts/editor/textResourceEditor.js';
+import { IPaneCompositePart } from '@/ui/workbench/parts/paneCompositePart.js';
 import {
     EditorExtensions,
     EditorExtensions as Extensions,
@@ -316,7 +316,7 @@ import { TextResourceEditorInput } from '@/vs/workbench/common/editor/textResour
 import { IPaneComposite } from '@/vs/workbench/common/panecomposite.js';
 import { IView, IViewDescriptor, ViewContainer, ViewContainerLocation } from '@/vs/workbench/common/views.js';
 import { FileEditorInput } from '@/vs/workbench/contrib/files/browser/editors/fileEditorInput.js';
-import { TextFileEditor } from '@/vs/workbench/contrib/files/browser/editors/textFileEditor.js';
+import { TextFileEditor } from '@/ui/features/files/editors/textFileEditor.js';
 import { FILE_EDITOR_INPUT_ID } from '@/vs/workbench/contrib/files/common/files.js';
 import {
     ICreateTerminalOptions,
@@ -432,7 +432,7 @@ import {
 import {
     IPaneCompositePartService,
     IPinnedViewContainerState
-} from '@/vs/workbench/services/panecomposite/browser/panecomposite.js';
+} from '@/ui/workbench/services/panecomposite/panecomposite.js';
 import { IPathService } from '@/vs/workbench/services/path/common/pathService.js';
 import {
     AccountPolicyGateState,

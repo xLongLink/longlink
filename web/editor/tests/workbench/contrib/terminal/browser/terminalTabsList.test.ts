@@ -26,7 +26,7 @@ import { TestInstantiationService } from '@web/editor/tests/platform/instantiati
 import { TestColorTheme } from '@web/editor/tests/platform/theme/common/testThemeService.js';
 import { spy } from 'sinon';
 
-import { ResourceLabels } from '@/vs/workbench/browser/labels.js';
+import { ResourceLabels } from '@/ui/workbench/labels.js';
 import {
     ITerminalConfigurationService,
     ITerminalEditingService,
@@ -41,14 +41,14 @@ import {
     getColorStyleContent,
     getStandardColors
 } from '@/vs/workbench/contrib/terminal/browser/terminalIcon.js';
-import { TerminalTabbedView } from '@/vs/workbench/contrib/terminal/browser/terminalTabbedView.js';
+import { TerminalTabbedView } from '@/ui/features/terminal/terminalTabbedView.js';
 import {
     TerminalTabList,
     TerminalTabsAccessibilityProvider
-} from '@/vs/workbench/contrib/terminal/browser/terminalTabsList.js';
+} from '@/ui/features/terminal/terminalTabsList.js';
 import { ITerminalConfiguration } from '@/vs/workbench/contrib/terminal/common/terminal.js';
 import { TestTerminalGroupService, workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
-import '@/vs/workbench/contrib/terminal/browser/media/terminal.css';
+import '@/ui/features/terminal/media/terminal.css';
 
 function createInstance(instanceId: number, title: string, hostLabel?: string): ITerminalInstance {
     return new (class extends mock<ITerminalInstance>() {

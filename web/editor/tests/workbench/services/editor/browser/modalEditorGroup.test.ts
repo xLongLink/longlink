@@ -38,7 +38,7 @@ import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 import { EditorPaneDescriptor, IEditorPaneRegistry } from '@/vs/workbench/browser/editor.js';
 import { IEditorGroupView } from '@/vs/workbench/browser/parts/editor/editor.js';
 import { CLOSE_MODAL_EDITOR_COMMAND_ID } from '@/vs/workbench/browser/parts/editor/editorCommands.js';
-import { EditorPane } from '@/vs/workbench/browser/parts/editor/editorPane.js';
+import { EditorPane } from '@/ui/workbench/parts/editor/editorPane.js';
 import {
     EditorPartModalCanMaximizeContext,
     EditorPartModalVisibleContext

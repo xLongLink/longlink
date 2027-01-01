@@ -13,7 +13,7 @@ import { mock } from '@web/editor/tests/core/common/mock.js';
 import { IDiffProviderFactoryService } from '@/vs/editor/browser/widget/diffEditor/diffProviderFactoryService.js';
 import { RefCounted } from '@/vs/editor/browser/widget/diffEditor/utils.js';
 import { DiffItemSource, IDocumentDiffItem } from '@/vs/editor/browser/widget/multiDiffEditor/model.js';
-import { MultiDiffEditorWidget } from '@/vs/editor/browser/widget/multiDiffEditor/multiDiffEditorWidget.js';
+import { MultiDiffEditorWidget } from '@/ui/editor/widget/multiDiffEditor/multiDiffEditorWidget.js';
 import {
     IResourceLabel as IMultiDiffResourceLabel,
     IWorkbenchUIElementFactory
@@ -33,7 +33,7 @@ import { testIWorkspace } from '@web/editor/tests/platform/workspace/common/test
 import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
 import { IWorkspace, IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
 
-import { ResourceLabel } from '@/vs/workbench/browser/labels.js';
+import { ResourceLabel } from '@/ui/workbench/labels.js';
 import { ISCMViewService } from '@/vs/workbench/contrib/scm/common/scm.js';
 import { IDecorationsService } from '@/vs/workbench/services/decorations/common/decorations.js';
 import { INotebookDocumentService } from '@/vs/workbench/services/notebook/common/notebookDocumentService.js';

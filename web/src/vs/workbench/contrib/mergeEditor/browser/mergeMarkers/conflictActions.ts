@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 
-import '@/vs/workbench/contrib/mergeEditor/browser/mergeMarkers/conflicts.css';
+import '@/ui/features/mergeEditor/mergeMarkers/conflicts.css';
 import { RunOnceScheduler } from '@/vs/base/common/async.js';
 import { Codicon } from '@/vs/base/common/codicons.js';
 import { CancellationError, onUnexpectedError } from '@/vs/base/common/errors.js';

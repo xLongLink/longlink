@@ -13,7 +13,7 @@ import { ThemeIcon } from '@/vs/base/common/themables.js';
 import { mock } from '@web/editor/tests/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
-import { type IButtonConfigProvider, WorkbenchButtonBar } from '@/vs/platform/actions/browser/buttonbar.js';
+import { type IButtonConfigProvider, WorkbenchButtonBar } from '@/ui/base/actions/buttonbar.js';
 import { MenuItemAction } from '@/vs/platform/actions/common/actions.js';
 import { ICommandService } from '@/vs/platform/commands/common/commands.js';
 import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';

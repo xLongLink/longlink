@@ -25,10 +25,10 @@ test('hover link colors preserve interaction fallbacks and apply overrides', asy
 	`);
     for (const css of [
         'ui/base/hover/hoverWidget.css',
-        'vs/editor/contrib/hover/browser/hover.css',
-        'vs/editor/contrib/parameterHints/browser/parameterHints.css',
-        'vs/editor/contrib/message/browser/messageController.css',
-        'vs/platform/hover/browser/hover.css'
+        'ui/editor/hover/hover.css',
+        'ui/editor/parameterHints/parameterHints.css',
+        'ui/editor/message/messageController.css',
+        'ui/base/hover/hover.css'
     ]) {
         await page.addStyleTag({ path: fileURLToPath(new URL(`../../../../../../src/${css}`, import.meta.url)) });
     }

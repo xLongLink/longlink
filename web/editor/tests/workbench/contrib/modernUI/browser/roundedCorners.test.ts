@@ -19,11 +19,11 @@ import {
     defaultDialogStyles,
     defaultInputBoxStyles
 } from '@/vs/platform/theme/browser/defaultStyles.js';
-import '@/vs/editor/contrib/suggest/browser/media/suggest.css';
-import '@/vs/workbench/services/suggest/browser/media/suggest.css';
-import '@/vs/workbench/contrib/modernUI/browser/media/roundedCorners.css';
-import '@/vs/workbench/contrib/modernUI/browser/media/frostedGlass.css';
-import '@/vs/workbench/contrib/modernUI/browser/media/suggestWidget.css';
+import '@/ui/editor/suggest/media/suggest.css';
+import '@/ui/workbench/services/suggest/media/suggest.css';
+import '@/ui/features/modernUI/media/roundedCorners.css';
+import '@/ui/features/modernUI/media/frostedGlass.css';
+import '@/ui/features/modernUI/media/suggestWidget.css';
 
 suite('Dialog corners', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

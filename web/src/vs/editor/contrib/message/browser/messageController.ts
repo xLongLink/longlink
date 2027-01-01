@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
+import { MessageWidget } from '@/ui/editor/message/messageWidget.js';
 import { renderMarkdown } from '@/vs/base/browser/markdownRenderer.js';
 import { alert } from '@/ui/base/aria/aria.js';
 import { onUnexpectedError } from '@/vs/base/common/errors.js';
 import { Event } from '@/vs/base/common/event.js';
 import { IMarkdownString, isMarkdownString } from '@/vs/base/common/htmlContent.js';
 import { KeyCode } from '@/vs/base/common/keyCodes.js';
-import { DisposableStore, IDisposable, MutableDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
-import '@/vs/editor/contrib/message/browser/messageController.css';
+import { DisposableStore, MutableDisposable } from '@/vs/base/common/lifecycle.js';
 import * as dom from '@/vs/base/browser/dom.js';
 import * as nls from '@/vs/nls.js';
 import { IContextKey, IContextKeyService, RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
@@ -18,12 +18,7 @@ import { KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsReg
 import { openLinkFromMarkdown } from '@/vs/platform/markdown/browser/markdownRenderer.js';
 import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
 
-import {
-    ContentWidgetPositionPreference,
-    ICodeEditor,
-    IContentWidget,
-    IContentWidgetPosition
-} from '@/vs/editor/browser/editorBrowser.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import {
     EditorCommand,
     EditorContributionInstantiation,
@@ -33,8 +28,7 @@ import {
 import { getEditorMarkdownSanitizerConfig } from '@/vs/editor/browser/editorMarkdownSanitizer.js';
 import { IPosition } from '@/vs/editor/common/core/position.js';
 import { Range } from '@/vs/editor/common/core/range.js';
-import { IEditorContribution, ScrollType } from '@/vs/editor/common/editorCommon.js';
-import { PositionAffinity } from '@/vs/editor/common/model.js';
+import { IEditorContribution } from '@/vs/editor/common/editorCommon.js';
 
 export class MessageController implements IEditorContribution {
     public static readonly ID = 'editor.contrib.messageController';
@@ -178,82 +172,5 @@ registerEditorCommand(
         kbOpts: { weight: KeybindingWeight.EditorContrib + 30, primary: KeyCode.Escape }
     })
 );
-
-class MessageWidget implements IContentWidget {
-    // Editor.IContentWidget.allowEditorOverflow
-    readonly allowEditorOverflow = true;
-    readonly suppressMouseDown = false;
-
-    private readonly _editor: ICodeEditor;
-    private readonly _position: IPosition;
-    private readonly _domNode: HTMLDivElement;
-
-    static fadeOut(messageWidget: MessageWidget): IDisposable {
-        // Everything that references the widget lives in the store, which is emptied once the
-        // fade out completes, so holding on to the returned disposable doesn't keep it alive
-        const store = new DisposableStore();
-        store.add(toDisposable(() => messageWidget.dispose()));
-        store.add(dom.addDisposableListener(messageWidget.getDomNode(), 'animationend', () => store.dispose()));
-        const handle = setTimeout(() => store.dispose(), 110);
-        store.add(toDisposable(() => clearTimeout(handle)));
-        messageWidget.getDomNode().classList.add('fadeOut');
-        return store;
-    }
-
-    constructor(editor: ICodeEditor, { lineNumber, column }: IPosition, text: HTMLElement | string) {
-        this._editor = editor;
-        this._editor.revealLinesInCenterIfOutsideViewport(lineNumber, lineNumber, ScrollType.Smooth);
-        this._position = { lineNumber, column };
-
-        this._domNode = document.createElement('div');
-        this._domNode.classList.add('monaco-editor-overlaymessage');
-        this._domNode.style.marginLeft = '-6px';
-
-        const anchorTop = document.createElement('div');
-        anchorTop.classList.add('anchor', 'top');
-        this._domNode.appendChild(anchorTop);
-
-        const message = document.createElement('div');
-        if (typeof text === 'string') {
-            message.classList.add('message');
-            message.textContent = text;
-        } else {
-            text.classList.add('message');
-            message.appendChild(text);
-        }
-        this._domNode.appendChild(message);
-
-        const anchorBottom = document.createElement('div');
-        anchorBottom.classList.add('anchor', 'below');
-        this._domNode.appendChild(anchorBottom);
-
-        this._editor.addContentWidget(this);
-        this._domNode.classList.add('fadeIn');
-    }
-
-    dispose() {
-        this._editor.removeContentWidget(this);
-    }
-
-    getId(): string {
-        return 'messageoverlay';
-    }
-
-    getDomNode(): HTMLElement {
-        return this._domNode;
-    }
-
-    getPosition(): IContentWidgetPosition {
-        return {
-            position: this._position,
-            preference: [ContentWidgetPositionPreference.ABOVE, ContentWidgetPositionPreference.BELOW],
-            positionAffinity: PositionAffinity.Right
-        };
-    }
-
-    afterRender(position: ContentWidgetPositionPreference | null): void {
-        this._domNode.classList.toggle('below', position === ContentWidgetPositionPreference.BELOW);
-    }
-}
 
 registerEditorContribution(MessageController.ID, MessageController, EditorContributionInstantiation.Lazy);

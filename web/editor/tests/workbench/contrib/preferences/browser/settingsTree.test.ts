@@ -41,12 +41,12 @@ import { Registry } from '@/vs/platform/registry/common/platform.js';
 import { AgentSandboxSettingId } from '@/vs/platform/sandbox/common/settings.js';
 import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
 
-import { SettingsTarget } from '@/vs/workbench/contrib/preferences/browser/preferencesWidgets.js';
+import { SettingsTarget } from '@/ui/features/preferences/preferencesWidgets.js';
 import {
     AbstractSettingRenderer,
     ISettingChangeEvent,
     SettingTreeRenderers
-} from '@/vs/workbench/contrib/preferences/browser/settingsTree.js';
+} from '@/ui/features/preferences/settingsTree.js';
 import {
     SettingsTreeElement,
     SettingsTreeGroupElement,

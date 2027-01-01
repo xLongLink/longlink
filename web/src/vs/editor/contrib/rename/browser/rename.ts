@@ -58,7 +58,7 @@ import { ITextResourceConfigurationService } from '@/vs/editor/common/services/t
 import { EditSources } from '@/vs/editor/common/textModelEditSource.js';
 import { CodeEditorStateFlag, EditorStateCancellationTokenSource } from '@/vs/editor/contrib/editorState/browser/editorState.js';
 import { MessageController } from '@/vs/editor/contrib/message/browser/messageController.js';
-import { CONTEXT_RENAME_INPUT_VISIBLE, RenameWidget } from '@/vs/editor/contrib/rename/browser/renameWidget.js';
+import { CONTEXT_RENAME_INPUT_VISIBLE, RenameWidget } from '@/ui/editor/rename/renameWidget.js';
 
 class RenameSkeleton {
     private readonly _providers: RenameProvider[];

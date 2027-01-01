@@ -13,7 +13,7 @@ import {
     MODERN_EDITOR_TAB_HOVER_BACKGROUND
 } from '@/vs/workbench/common/theme.js';
 import { ColorThemeData } from '@/vs/workbench/services/themes/common/colorThemeData.js';
-import '@/vs/workbench/contrib/modernUI/browser/media/connectedEditorTabs.css';
+import '@/ui/features/modernUI/media/connectedEditorTabs.css';
 
 const connectedTabsSelector = `.monaco-workbench.modern-ui-tabs${CONNECTED_EDITOR_TABS_SELECTOR}`;
 const connectedEditorTabsSelector = `${connectedTabsSelector}.modern-ui`;

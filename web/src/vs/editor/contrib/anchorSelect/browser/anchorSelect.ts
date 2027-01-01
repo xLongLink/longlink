@@ -7,7 +7,7 @@ import { alert } from '@/ui/base/aria/aria.js';
 import { MarkdownString } from '@/vs/base/common/htmlContent.js';
 import { KeyChord, KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
 import { IDisposable } from '@/vs/base/common/lifecycle.js';
-import '@/vs/editor/contrib/anchorSelect/browser/anchorSelect.css';
+import '@/ui/editor/anchorSelect/anchorSelect.css';
 import { localize, localize2 } from '@/vs/nls.js';
 import { IContextKey, IContextKeyService, RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
 import { KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';

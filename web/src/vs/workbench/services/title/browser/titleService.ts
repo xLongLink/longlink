@@ -5,7 +5,7 @@
 
 import { createDecorator, IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
 
-import { IAuxiliaryTitlebarPart, ITitlebarPart } from '@/vs/workbench/browser/parts/titlebar/titlebarPart.js';
+import { IAuxiliaryTitlebarPart, ITitlebarPart } from '@/ui/workbench/parts/titlebar/titlebarPart.js';
 import { WindowTitle } from '@/vs/workbench/browser/parts/titlebar/windowTitle.js';
 import { IEditorGroupsContainer } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
 

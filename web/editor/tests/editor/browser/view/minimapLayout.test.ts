@@ -7,7 +7,7 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
-import { MinimapLayout } from '@/vs/editor/browser/viewParts/minimap/minimap.js';
+import { MinimapLayout } from '@/ui/editor/viewParts/minimap/minimap.js';
 import { CustomLineHeightData } from '@/vs/editor/common/viewLayout/lineHeights.js';
 import { LinesLayout } from '@/vs/editor/common/viewLayout/linesLayout.js';
 

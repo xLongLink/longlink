@@ -11,7 +11,7 @@ import { extUri } from '@/vs/base/common/resources.js';
 import { URI } from '@/vs/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
-import { SCMRevealQueue } from '@/vs/workbench/contrib/scm/browser/scmViewPane.js';
+import { SCMRevealQueue } from '@/ui/features/scm/scmViewPane.js';
 
 suite('SCM reveal queue', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

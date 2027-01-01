@@ -31,7 +31,7 @@ import { TestNotificationService } from '@web/editor/tests/platform/notification
 import { getIconRegistry } from '@/vs/platform/theme/common/iconRegistry.js';
 import { IWorkspaceContextService, WorkbenchState } from '@/vs/platform/workspace/common/workspace.js';
 
-import { EditorGroupWatermark } from '@/vs/workbench/browser/parts/editor/editorGroupWatermark.js';
+import { EditorGroupWatermark } from '@/ui/workbench/parts/editor/editorGroupWatermark.js';
 import { TestContextService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
 import { workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 

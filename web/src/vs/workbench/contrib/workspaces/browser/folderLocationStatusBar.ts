@@ -16,7 +16,7 @@ import { ThemeIcon } from '@/vs/base/common/themables.js';
 import { URI } from '@/vs/base/common/uri.js';
 import { localize, localize2 } from '@/vs/nls.js';
 import { Action2, registerAction2 } from '@/vs/platform/actions/common/actions.js';
-import { ActionListItemKind, IActionListItem } from '@/vs/platform/actionWidget/browser/actionList.js';
+import { ActionListItemKind, IActionListItem } from '@/ui/base/actionWidget/actionList.js';
 import { IActionWidgetService } from '@/vs/platform/actionWidget/browser/actionWidget.js';
 import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
 import { ILabelService } from '@/vs/platform/label/common/label.js';

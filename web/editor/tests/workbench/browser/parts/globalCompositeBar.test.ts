@@ -11,7 +11,7 @@ import { DisposableStore } from '@/vs/base/common/lifecycle.js';
 import { URI } from '@/vs/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
-import { AccountsActivityActionViewItem } from '@/vs/workbench/browser/parts/globalCompositeBar.js';
+import { AccountsActivityActionViewItem } from '@/ui/workbench/parts/globalCompositeBar.js';
 import { ACCOUNTS_SHARED_SIGN_IN_GROUP } from '@/vs/workbench/common/activity.js';
 import {
     AuthenticationSession,

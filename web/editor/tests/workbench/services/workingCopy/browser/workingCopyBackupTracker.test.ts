@@ -16,7 +16,7 @@ import { ensureNoDisposablesAreLeakedInTestSuite, toResource } from '@web/editor
 import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
 import { ILogService } from '@/vs/platform/log/common/log.js';
 
-import { EditorPart } from '@/vs/workbench/browser/parts/editor/editorPart.js';
+import { EditorPart } from '@/ui/workbench/parts/editor/editorPart.js';
 import { IUntitledTextResourceEditorInput } from '@/vs/workbench/common/editor.js';
 import { EditorService } from '@/vs/workbench/services/editor/browser/editorService.js';
 import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';

@@ -6,7 +6,7 @@
 import { RunOnceScheduler } from '@/vs/base/common/async.js';
 import { KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
 import { Disposable } from '@/vs/base/common/lifecycle.js';
-import '@/vs/editor/contrib/bracketMatching/browser/bracketMatching.css';
+import '@/ui/editor/bracketMatching/bracketMatching.css';
 import * as nls from '@/vs/nls.js';
 import { MenuId, MenuRegistry } from '@/vs/platform/actions/common/actions.js';
 import { KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';

@@ -26,7 +26,7 @@ import { IDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
 import { IInstantiationService, ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
 import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
 import { KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
-import { QuickInputAlignmentContextKey } from '@/vs/platform/quickinput/browser/quickInput.js';
+import { QuickInputAlignmentContextKey } from '@/ui/base/quickinput/quickInput.js';
 import {
     IQuickInputService,
     IQuickPick,
@@ -73,7 +73,7 @@ import {
     positionToString,
     ZenModeSettings
 } from '@/vs/workbench/services/layout/browser/layoutService.js';
-import { IPaneCompositePartService } from '@/vs/workbench/services/panecomposite/browser/panecomposite.js';
+import { IPaneCompositePartService } from '@/ui/workbench/services/panecomposite/panecomposite.js';
 import { IPreferencesService } from '@/vs/workbench/services/preferences/common/preferences.js';
 import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
 import { ToggleAuxiliaryBarAction } from '@/vs/workbench/browser/parts/auxiliarybar/auxiliaryBarActions.js';

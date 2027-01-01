@@ -6,7 +6,7 @@
 import { graphemeSegmenter } from '@/vs/base/common/strings.js';
 
 import type { ViewLineRenderingData } from '@/vs/editor/common/viewModel.js';
-import type { ViewLineOptions } from '@/vs/editor/browser/viewParts/viewLines/viewLineOptions.js';
+import type { ViewLineOptions } from '@/ui/editor/viewParts/viewLines/viewLineOptions.js';
 
 export interface IContentSegmenter {
     /**

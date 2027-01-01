@@ -44,7 +44,7 @@ import {
     TOGGLE_MULTI_DIFF_EDITOR_FILE_LIST_COMMAND_ID,
     toggleMultiDiffEditorFileList
 } from '@/vs/workbench/contrib/multiDiffEditor/common/multiDiffEditor.js';
-import { MultiDiffEditor } from '@/vs/workbench/contrib/multiDiffEditor/browser/multiDiffEditor.js';
+import { MultiDiffEditor } from '@/ui/features/multiDiffEditor/multiDiffEditor.js';
 import { MultiDiffEditorInput } from '@/vs/workbench/contrib/multiDiffEditor/browser/multiDiffEditorInput.js';
 import {
     createMultiDiffEditorLayoutDebugModel,

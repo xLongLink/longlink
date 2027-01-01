@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import '@/vs/workbench/services/userDataProfile/browser/media/userDataProfileView.css';
+import '@/ui/workbench/services/userDataProfile/media/userDataProfileView.css';
 import { asPromise, CancelablePromise, createCancelablePromise } from '@/vs/base/common/async.js';
 import { VSBuffer } from '@/vs/base/common/buffer.js';
 import { CancellationToken } from '@/vs/base/common/cancellation.js';

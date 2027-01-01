@@ -3,20 +3,19 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { $, h, isInShadowDOM, reset } from '@/vs/base/browser/dom.js';
+import { ActionsContentWidget } from '@/ui/features/mergeEditor/view/actionsContentWidget.js';
+import { isInShadowDOM } from '@/vs/base/browser/dom.js';
 import { createStyleSheet } from '@/vs/base/browser/domStylesheets.js';
-import { renderLabelWithIcons } from '@/ui/base/iconLabel/iconLabels.js';
 import { asPromise } from '@/vs/base/common/async.js';
 import { hash } from '@/vs/base/common/hash.js';
 import { Disposable, IDisposable } from '@/vs/base/common/lifecycle.js';
-import { autorun, derived, IObservable, transaction } from '@/vs/base/common/observable.js';
+import { derived, IObservable, transaction } from '@/vs/base/common/observable.js';
 import { localize } from '@/vs/nls.js';
 import { ICodeEditor, IViewZoneChangeAccessor } from '@/vs/editor/browser/editorBrowser.js';
 import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
 import { EDITOR_FONT_DEFAULTS } from '@/vs/editor/common/config/fontInfo.js';
 
 import { ModifiedBaseRange, ModifiedBaseRangeState, ModifiedBaseRangeStateKind } from '@/vs/workbench/contrib/mergeEditor/browser/model/modifiedBaseRange.js';
-import { FixedZoneWidget } from '@/vs/workbench/contrib/mergeEditor/browser/view/fixedZoneWidget.js';
 import { MergeEditorViewModel } from '@/vs/workbench/contrib/mergeEditor/browser/view/viewModel.js';
 
 export class ConflictActionsFactory extends Disposable {
@@ -368,54 +367,4 @@ export interface IContentWidgetAction {
     text: string;
     tooltip?: string;
     action?: () => Promise<void>;
-}
-
-class ActionsContentWidget extends FixedZoneWidget {
-    private readonly _domNode = h('div.merge-editor-conflict-actions').root;
-
-    constructor(
-        editor: ICodeEditor,
-        viewZoneAccessor: IViewZoneChangeAccessor,
-        afterLineNumber: number,
-        height: number,
-
-        className: string,
-        items: IObservable<IContentWidgetAction[]>,
-        viewZoneIdsToCleanUp: string[]
-    ) {
-        super(editor, viewZoneAccessor, afterLineNumber, height, viewZoneIdsToCleanUp);
-
-        this.widgetDomNode.appendChild(this._domNode);
-
-        this._domNode.classList.add(className);
-
-        this._register(
-            autorun((reader) => {
-                /** @description update commands */
-                const i = items.read(reader);
-                this.setState(i);
-            })
-        );
-    }
-
-    private setState(items: IContentWidgetAction[]) {
-        const children: HTMLElement[] = [];
-        let isFirst = true;
-        for (const item of items) {
-            if (isFirst) {
-                isFirst = false;
-            } else {
-                children.push($('span', undefined, '\u00a0|\u00a0'));
-            }
-            const title = renderLabelWithIcons(item.text);
-
-            if (item.action) {
-                children.push($('a', { title: item.tooltip, role: 'button', onclick: () => item.action!() }, ...title));
-            } else {
-                children.push($('span', { title: item.tooltip }, ...title));
-            }
-        }
-
-        reset(this._domNode, ...children);
-    }
 }

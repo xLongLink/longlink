@@ -64,7 +64,7 @@ import {
     MultiFileOutputChannelModel
 } from '@/vs/workbench/contrib/output/common/outputChannelModel.js';
 import { OutputLinkProvider } from '@/vs/workbench/contrib/output/browser/outputLinkProvider.js';
-import { OutputViewPane } from '@/vs/workbench/contrib/output/browser/outputView.js';
+import { OutputViewPane } from '@/ui/features/output/outputView.js';
 
 const OUTPUT_ACTIVE_CHANNEL_KEY = 'output.activechannel';
 

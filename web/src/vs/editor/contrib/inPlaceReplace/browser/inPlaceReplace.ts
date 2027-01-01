@@ -26,7 +26,7 @@ import { ModelDecorationOptions } from '@/vs/editor/common/model/textModel.js';
 import { IEditorWorkerService } from '@/vs/editor/common/services/editorWorker.js';
 import { CodeEditorStateFlag, EditorState } from '@/vs/editor/contrib/editorState/browser/editorState.js';
 import { InPlaceReplaceCommand } from '@/vs/editor/contrib/inPlaceReplace/browser/inPlaceReplaceCommand.js';
-import '@/vs/editor/contrib/inPlaceReplace/browser/inPlaceReplace.css';
+import '@/ui/editor/inPlaceReplace/inPlaceReplace.css';
 
 class InPlaceReplaceController implements IEditorContribution {
     public static readonly ID = 'editor.contrib.inPlaceReplaceController';

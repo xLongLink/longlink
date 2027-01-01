@@ -49,7 +49,7 @@ import {
     IAppearanceCustomizationDelegate,
     IAppearanceEmojiPicker,
     IAppearancePanelState
-} from '@/vs/workbench/browser/appearanceCustomization/appearanceCustomizationWidget.js';
+} from '@/ui/workbench/appearanceCustomization/appearanceCustomizationWidget.js';
 
 export { mixedAppearanceValue } from '@/vs/workbench/browser/appearanceCustomization/appearanceCustomizationModel.js';
 export type {

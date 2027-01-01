@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import '@/vs/workbench/contrib/notebook/browser/contrib/find/media/notebookFind.css';
+import '@/ui/features/notebook/contrib/find/media/notebookFind.css';
 import { KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
 import { Schemas } from '@/vs/base/common/network.js';
 import { isEqual } from '@/vs/base/common/resources.js';
@@ -40,7 +40,7 @@ import {
 import { INotebookCommandContext, NotebookMultiCellAction } from '@/vs/workbench/contrib/notebook/browser/controller/coreActions.js';
 import { getNotebookEditorFromEditorPane, INotebookEditor } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
 import { registerNotebookContribution } from '@/vs/workbench/contrib/notebook/browser/notebookEditorExtensions.js';
-import { IShowNotebookFindWidgetOptions, NotebookFindContrib } from '@/vs/workbench/contrib/notebook/browser/contrib/find/notebookFindWidget.js';
+import { IShowNotebookFindWidgetOptions, NotebookFindContrib } from '@/ui/features/notebook/contrib/find/notebookFindWidget.js';
 
 registerNotebookContribution(NotebookFindContrib.id, NotebookFindContrib);
 

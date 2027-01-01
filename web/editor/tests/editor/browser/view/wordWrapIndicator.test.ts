@@ -10,8 +10,8 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/
 import { TestColorTheme } from '@web/editor/tests/platform/theme/common/testThemeService.js';
 import sinon from 'sinon';
 
-import { IViewLines, RenderingContext } from '@/vs/editor/browser/view/renderingContext.js';
-import { WordWrapIndicatorOverlay } from '@/vs/editor/browser/viewParts/wordWrapIndicator/wordWrapIndicator.js';
+import { IViewLines, RenderingContext } from '@/ui/editor/view/renderingContext.js';
+import { WordWrapIndicatorOverlay } from '@/ui/editor/viewParts/wordWrapIndicator/wordWrapIndicator.js';
 import { IEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
 import { Range } from '@/vs/editor/common/core/range.js';
 import { Selection } from '@/vs/editor/common/core/selection.js';

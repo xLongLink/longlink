@@ -25,7 +25,7 @@ import {
     ITextQuery,
     QueryType
 } from '@/vs/workbench/services/search/common/search.js';
-import { NotebookEditorWidget } from '@/vs/workbench/contrib/notebook/browser/notebookEditorWidget.js';
+import { NotebookEditorWidget } from '@/ui/features/notebook/notebookEditorWidget.js';
 import { INotebookEditorService } from '@/vs/workbench/contrib/notebook/browser/services/notebookEditorService.js';
 import { INotebookService } from '@/vs/workbench/contrib/notebook/common/notebookService.js';
 import { INotebookSearchService } from '@/vs/workbench/contrib/search/common/notebookSearch.js';

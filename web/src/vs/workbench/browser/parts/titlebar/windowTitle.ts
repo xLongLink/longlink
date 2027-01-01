@@ -44,7 +44,7 @@ import { IEditorService } from '@/vs/workbench/services/editor/common/editorServ
 import { IBrowserWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/browser/environmentService.js';
 import { IUserDataProfileService } from '@/vs/workbench/services/userDataProfile/common/userDataProfile.js';
 import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
-import { ITitleProperties, ITitleVariable } from '@/vs/workbench/browser/parts/titlebar/titlebarPart.js';
+import { ITitleProperties, ITitleVariable } from '@/ui/workbench/parts/titlebar/titlebarPart.js';
 
 const enum WindowSettingNames {
     titleSeparator = 'window.titleSeparator',

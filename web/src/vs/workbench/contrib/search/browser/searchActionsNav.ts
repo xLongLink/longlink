@@ -29,7 +29,7 @@ import { IsSessionsWindowContext } from '@/vs/workbench/common/contextkeys.js';
 import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
 import * as SearchEditorConstants from '@/vs/workbench/contrib/searchEditor/browser/constants.js';
-import { SearchEditor } from '@/vs/workbench/contrib/searchEditor/browser/searchEditor.js';
+import { SearchEditor } from '@/ui/features/searchEditor/searchEditor.js';
 import { SearchEditorInput } from '@/vs/workbench/contrib/searchEditor/browser/searchEditorInput.js';
 import * as Constants from '@/vs/workbench/contrib/search/common/constants.js';
 import { category, getSearchView, openSearchView } from '@/vs/workbench/contrib/search/browser/searchActionsBase.js';

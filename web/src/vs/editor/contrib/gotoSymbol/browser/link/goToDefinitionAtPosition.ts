@@ -9,7 +9,7 @@ import { CancellationToken } from '@/vs/base/common/cancellation.js';
 import { onUnexpectedError } from '@/vs/base/common/errors.js';
 import { MarkdownString } from '@/vs/base/common/htmlContent.js';
 import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import '@/vs/editor/contrib/gotoSymbol/browser/link/goToDefinitionAtPosition.css';
+import '@/ui/editor/gotoSymbol/link/goToDefinitionAtPosition.css';
 import * as nls from '@/vs/nls.js';
 import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
 import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
@@ -28,7 +28,7 @@ import { ModelDecorationInjectedTextOptions } from '@/vs/editor/common/model/tex
 import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
 import { ITextModelService } from '@/vs/editor/common/services/resolverService.js';
 import { CodeEditorStateFlag, EditorState } from '@/vs/editor/contrib/editorState/browser/editorState.js';
-import { PeekContext } from '@/vs/editor/contrib/peekView/browser/peekView.js';
+import { PeekContext } from '@/vs/editor/contrib/peekView/browser/peekViewService.js';
 import { DefinitionAction } from '@/vs/editor/contrib/gotoSymbol/browser/goToCommands.js';
 import { getDefinitionsAtPosition } from '@/vs/editor/contrib/gotoSymbol/browser/goToSymbol.js';
 import { ClickLinkGesture, ClickLinkKeyboardEvent, ClickLinkMouseEvent } from '@/vs/editor/contrib/gotoSymbol/browser/link/clickLinkGesture.js';

@@ -35,7 +35,7 @@ import {
 import sinon from 'sinon';
 
 import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
-import { DiffEditorWidget } from '@/vs/editor/browser/widget/diffEditor/diffEditorWidget.js';
+import { DiffEditorWidget } from '@/ui/editor/widget/diffEditor/diffEditorWidget.js';
 import { IDiffProviderFactoryService } from '@/vs/editor/browser/widget/diffEditor/diffProviderFactoryService.js';
 import { RefCounted } from '@/vs/editor/browser/widget/diffEditor/utils.js';
 import {
@@ -47,7 +47,7 @@ import {
     getMultiDiffEditorVariantConfiguration,
     multiDiffEditorVariants
 } from '@/vs/editor/browser/widget/multiDiffEditor/multiDiffEditorOptions.js';
-import { MultiDiffEditorWidget } from '@/vs/editor/browser/widget/multiDiffEditor/multiDiffEditorWidget.js';
+import { MultiDiffEditorWidget } from '@/ui/editor/widget/multiDiffEditor/multiDiffEditorWidget.js';
 import { IWorkbenchUIElementFactory } from '@/vs/editor/browser/widget/multiDiffEditor/workbenchUIElementFactory.js';
 import { EditorOption, IDiffEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
 import { Position } from '@/vs/editor/common/core/position.js';

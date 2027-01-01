@@ -23,9 +23,9 @@ import { IMarkerService, MarkerStatistics } from '@/vs/platform/markers/common/m
 import { Registry } from '@/vs/platform/registry/common/platform.js';
 import { registerIcon } from '@/vs/platform/theme/common/iconRegistry.js';
 
-import { viewFilterSubmenu } from '@/vs/workbench/browser/parts/views/viewFilter.js';
-import { ViewAction } from '@/vs/workbench/browser/parts/views/viewPane.js';
-import { ViewPaneContainer } from '@/vs/workbench/browser/parts/views/viewPaneContainer.js';
+import { viewFilterSubmenu } from '@/ui/workbench/parts/views/viewFilter.js';
+import { ViewAction } from '@/ui/workbench/parts/views/viewPane.js';
+import { ViewPaneContainer } from '@/ui/workbench/parts/views/viewPaneContainer.js';
 import { problemsConfigurationNodeBase } from '@/vs/workbench/common/configuration.js';
 import { FocusedViewContext, getVisbileViewContextKey } from '@/vs/workbench/common/contextkeys.js';
 import {
@@ -53,7 +53,7 @@ import { Markers, MarkersContextKeys, MarkersViewMode } from '@/vs/workbench/con
 import { IMarkersView } from '@/vs/workbench/contrib/markers/browser/markers.js';
 import { ProblemsAccessibilityHelp } from '@/vs/workbench/contrib/markers/browser/markersAccessibilityHelp.js';
 import { Marker, RelatedInformation, ResourceMarkers } from '@/vs/workbench/contrib/markers/browser/markersModel.js';
-import { MarkersView } from '@/vs/workbench/contrib/markers/browser/markersView.js';
+import { MarkersView } from '@/ui/features/markers/markersView.js';
 import Messages from '@/vs/workbench/contrib/markers/browser/messages.js';
 
 KeybindingsRegistry.registerCommandAndKeybindingRule({

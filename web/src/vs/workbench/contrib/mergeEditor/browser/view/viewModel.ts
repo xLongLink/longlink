@@ -24,10 +24,10 @@ import { observableConfigValue } from '@/vs/platform/observable/common/platformO
 import { MergeEditorLineRange } from '@/vs/workbench/contrib/mergeEditor/browser/model/lineRange.js';
 import { MergeEditorModel } from '@/vs/workbench/contrib/mergeEditor/browser/model/mergeEditorModel.js';
 import { InputNumber, ModifiedBaseRange, ModifiedBaseRangeState } from '@/vs/workbench/contrib/mergeEditor/browser/model/modifiedBaseRange.js';
-import { BaseCodeEditorView } from '@/vs/workbench/contrib/mergeEditor/browser/view/editors/baseCodeEditorView.js';
-import { CodeEditorView } from '@/vs/workbench/contrib/mergeEditor/browser/view/editors/codeEditorView.js';
-import { InputCodeEditorView } from '@/vs/workbench/contrib/mergeEditor/browser/view/editors/inputCodeEditorView.js';
-import { ResultCodeEditorView } from '@/vs/workbench/contrib/mergeEditor/browser/view/editors/resultCodeEditorView.js';
+import { BaseCodeEditorView } from '@/ui/features/mergeEditor/view/editors/baseCodeEditorView.js';
+import { CodeEditorView } from '@/ui/features/mergeEditor/view/editors/codeEditorView.js';
+import { InputCodeEditorView } from '@/ui/features/mergeEditor/view/editors/inputCodeEditorView.js';
+import { ResultCodeEditorView } from '@/ui/features/mergeEditor/view/editors/resultCodeEditorView.js';
 
 export class MergeEditorViewModel extends Disposable {
     private readonly manuallySetActiveModifiedBaseRange;

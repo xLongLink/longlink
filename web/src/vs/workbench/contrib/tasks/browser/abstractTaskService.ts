@@ -82,7 +82,7 @@ import { IExtensionService } from '@/vs/workbench/services/extensions/common/ext
 import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
 import { ILifecycleService, ShutdownReason, StartupKind } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
 import { IOutputChannel, IOutputService } from '@/vs/workbench/services/output/common/output.js';
-import { IPaneCompositePartService } from '@/vs/workbench/services/panecomposite/browser/panecomposite.js';
+import { IPaneCompositePartService } from '@/ui/workbench/services/panecomposite/panecomposite.js';
 import { IPathService } from '@/vs/workbench/services/path/common/pathService.js';
 import { IPreferencesService } from '@/vs/workbench/services/preferences/common/preferences.js';
 import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';

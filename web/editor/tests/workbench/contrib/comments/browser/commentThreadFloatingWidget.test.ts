@@ -17,12 +17,12 @@ import { URI } from '@/vs/base/common/uri.js';
 import { mock } from '@web/editor/tests/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
-import { CodeEditorWidget } from '@/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
+import { CodeEditorWidget } from '@/ui/editor/widget/codeEditor/codeEditorWidget.js';
 import { IDiffProviderFactoryService } from '@/vs/editor/browser/widget/diffEditor/diffProviderFactoryService.js';
 import { RefCounted } from '@/vs/editor/browser/widget/diffEditor/utils.js';
-import { CompressedVirtualizedScrollView } from '@/vs/editor/browser/widget/multiDiffEditor/compressedVirtualizedScrollView.js';
+import { CompressedVirtualizedScrollView } from '@/ui/editor/widget/multiDiffEditor/compressedVirtualizedScrollView.js';
 import { DiffItemSource, IDocumentDiffItem } from '@/vs/editor/browser/widget/multiDiffEditor/model.js';
-import { MultiDiffEditorWidget } from '@/vs/editor/browser/widget/multiDiffEditor/multiDiffEditorWidget.js';
+import { MultiDiffEditorWidget } from '@/ui/editor/widget/multiDiffEditor/multiDiffEditorWidget.js';
 import { IWorkbenchUIElementFactory } from '@/vs/editor/browser/widget/multiDiffEditor/workbenchUIElementFactory.js';
 import { IRange, Range } from '@/vs/editor/common/core/range.js';
 import { Comment, CommentThread, CommentThreadCollapsibleState } from '@/vs/editor/common/languages.js';
@@ -45,11 +45,11 @@ import { defaultMenuStyles } from '@/vs/platform/theme/browser/defaultStyles.js'
 
 import { CommentMenus } from '@/vs/workbench/contrib/comments/browser/commentMenus.js';
 import { ICommentService } from '@/vs/workbench/contrib/comments/browser/commentService.js';
-import { CommentThreadConnector } from '@/vs/workbench/contrib/comments/browser/commentThreadConnector.js';
+import { CommentThreadConnector } from '@/ui/features/comments/commentThreadConnector.js';
 import {
     ICommentThreadFloatingWidgetHost,
     ReviewFloatingWidget
-} from '@/vs/workbench/contrib/comments/browser/commentThreadFloatingWidget.js';
+} from '@/ui/features/comments/commentThreadFloatingWidget.js';
 import {
     computeFloatingWidgetPlacement,
     FloatingWidgetSizeModel,
@@ -66,15 +66,15 @@ import {
     IRect,
     isInTheWayOf,
     shouldDockFloatingWidgets
-} from '@/vs/workbench/contrib/comments/browser/commentThreadFloatingWidgetLayout.js';
+} from '@/ui/features/comments/commentThreadFloatingWidgetLayout.js';
 import {
     FloatingWidgetDockZone,
     FloatingWidgetRoom
-} from '@/vs/workbench/contrib/comments/browser/commentThreadFloatingWidgetRoom.js';
-import { SimpleCommentEditor } from '@/vs/workbench/contrib/comments/browser/simpleCommentEditor.js';
+} from '@/ui/features/comments/commentThreadFloatingWidgetRoom.js';
+import { SimpleCommentEditor } from '@/ui/features/comments/simpleCommentEditor.js';
 import { TestMenuService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
-import '@/vs/workbench/contrib/comments/browser/media/review.css';
-import '@/vs/workbench/browser/media/style.css';
+import '@/ui/features/comments/media/review.css';
+import '@/ui/workbench/media/style.css';
 
 suite('Comment thread floating widget', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

@@ -61,7 +61,7 @@ import {
     RenderableMatch,
     SearchModelLocation
 } from '@/vs/workbench/contrib/search/browser/searchTreeModel/searchTreeCommon.js';
-import { getEditorSelectionFromMatch, SearchView } from '@/vs/workbench/contrib/search/browser/searchView.js';
+import { getEditorSelectionFromMatch, SearchView } from '@/ui/features/search/searchView.js';
 
 export const TEXT_SEARCH_QUICK_ACCESS_PREFIX = '%';
 

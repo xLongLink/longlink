@@ -43,8 +43,8 @@ import '@/vs/workbench/browser/parts/editor/editor.contribution.js';
 import '@/vs/workbench/browser/parts/editor/diffEditor.workbench.contribution.js';
 import '@/vs/workbench/browser/parts/editor/editorParts.js';
 import '@/vs/workbench/browser/parts/paneCompositePartService.js';
-import '@/vs/workbench/browser/parts/banner/bannerPart.js';
-import '@/vs/workbench/browser/parts/statusbar/statusbarPart.js';
+import '@/vs/workbench/browser/parts/banner/banner.contribution.js';
+import '@/vs/workbench/services/statusbar/browser/statusbarService.js';
 import '@/vs/workbench/browser/parts/titlebar/menubar.contribution.js';
 
 //#endregion
@@ -213,7 +213,7 @@ import '@/vs/workbench/contrib/quickaccess/browser/quickAccess.contribution.js';
 import '@/vs/workbench/contrib/chats/browser/chats.contribution.js';
 
 // Explorer
-import '@/vs/workbench/contrib/files/browser/explorerViewlet.js';
+import '@/ui/features/files/explorerViewlet.js';
 import '@/vs/workbench/contrib/files/browser/fileActions.contribution.js';
 import '@/vs/workbench/contrib/files/browser/files.contribution.js';
 
@@ -226,7 +226,7 @@ import '@/vs/workbench/contrib/inlineCompletions/browser/renameSymbolTrackerServ
 
 // Search
 import '@/vs/workbench/contrib/search/browser/search.contribution.js';
-import '@/vs/workbench/contrib/search/browser/searchView.js';
+import '@/ui/features/search/searchView.js';
 
 // Search Editor
 import '@/vs/workbench/contrib/searchEditor/browser/searchEditor.contribution.js';
@@ -286,7 +286,7 @@ import '@/vs/workbench/contrib/extensions/browser/extensions.contribution.js';
 
 // Output View
 import '@/vs/workbench/contrib/output/browser/output.contribution.js';
-import '@/vs/workbench/contrib/output/browser/outputView.js';
+import '@/ui/features/output/outputView.js';
 
 // Terminal
 import '@/vs/workbench/contrib/terminal/terminal.all.js';

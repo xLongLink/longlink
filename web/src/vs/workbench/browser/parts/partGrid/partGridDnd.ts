@@ -26,8 +26,8 @@ import { LocalSelectionTransfer } from '@/vs/platform/dnd/browser/dnd.js';
 
 import { EditorInputCapabilities, IEditorIdentifier } from '@/vs/workbench/common/editor.js';
 import { DraggedEditorIdentifier } from '@/vs/workbench/browser/dnd.js';
-import { disposeEditorDropOverlays } from '@/vs/workbench/browser/parts/editor/editorDropTarget.js';
-import type { IPartGridRect, PartGridLocation } from '@/vs/workbench/browser/parts/partGrid/partGrid.js';
+import { disposeEditorDropOverlays } from '@/ui/workbench/parts/editor/editorDropTarget.js';
+import type { IPartGridRect, PartGridLocation } from '@/ui/workbench/parts/partGrid/partGrid.js';
 import { IPartGridReflowCell, PART_GRID_REFLOW_DURATION, PartGridReflow } from '@/vs/workbench/browser/parts/partGrid/partGridReflow.js';
 
 /**

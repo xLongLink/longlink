@@ -15,16 +15,16 @@ import { mock } from '@web/editor/tests/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
 
-import { ActivitybarPart } from '@/vs/workbench/browser/parts/activitybar/activitybarPart.js';
-import { CompositeBar, ICompositeBarOptions } from '@/vs/workbench/browser/parts/compositeBar.js';
-import { CompositeBarAction } from '@/vs/workbench/browser/parts/compositeBarActions.js';
+import { ActivitybarPart } from '@/ui/workbench/parts/activitybar/activitybarPart.js';
+import { CompositeBar, ICompositeBarOptions } from '@/ui/workbench/parts/compositeBar.js';
+import { CompositeBarAction } from '@/ui/workbench/parts/compositeBarActions.js';
 import { IViewDescriptorService } from '@/vs/workbench/common/views.js';
 import { workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 import '@/ui/base/codicons/codiconStyles.js';
-import '@/vs/workbench/browser/media/floatingPanels.css';
-import '@/vs/workbench/browser/parts/activitybar/media/activityaction.css';
-import '@/vs/workbench/browser/parts/activitybar/media/activitybarpart.css';
-import '@/vs/workbench/browser/parts/media/paneCompositePart.css';
+import '@/ui/workbench/media/floatingPanels.css';
+import '@/ui/workbench/parts/activitybar/media/activityaction.css';
+import '@/ui/workbench/parts/activitybar/media/activitybarpart.css';
+import '@/ui/workbench/parts/media/paneCompositePart.css';
 
 interface ICompositeBarInternals {
     readonly compositeOverflowAction: { readonly value: IAction | undefined };

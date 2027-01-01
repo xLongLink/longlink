@@ -17,7 +17,7 @@ import { ICellViewModel, INotebookEditorDelegate } from '@/vs/workbench/contrib/
 import { executingStateIcon } from '@/vs/workbench/contrib/notebook/browser/notebookIcons.js';
 import { CellViewModelStateChangeEvent } from '@/vs/workbench/contrib/notebook/browser/notebookViewEvents.js';
 import { CodeCellViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/codeCellViewModel.js';
-import { CellContentPart } from '@/vs/workbench/contrib/notebook/browser/view/cellPart.js';
+import { CellContentPart } from '@/ui/features/notebook/view/cellPart.js';
 
 const UPDATE_EXECUTION_ORDER_GRACE_PERIOD = 200;
 

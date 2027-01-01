@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import '@/vs/workbench/browser/parts/notifications/media/notificationsActions.css';
+import '@/ui/workbench/parts/notifications/media/notificationsActions.css';
 import { Action } from '@/vs/base/common/actions.js';
 import { Codicon } from '@/vs/base/common/codicons.js';
 import { ThemeIcon } from '@/vs/base/common/themables.js';

@@ -8,7 +8,7 @@ import { hash } from '@/vs/base/common/hash.js';
 import { Disposable } from '@/vs/base/common/lifecycle.js';
 import { Schemas } from '@/vs/base/common/network.js';
 import { URI } from '@/vs/base/common/uri.js';
-import { DiffEditorWidget } from '@/vs/editor/browser/widget/diffEditor/diffEditorWidget.js';
+import { DiffEditorWidget } from '@/ui/editor/widget/diffEditor/diffEditorWidget.js';
 import { FontInfo } from '@/vs/editor/common/config/fontInfo.js';
 import * as editorCommon from '@/vs/editor/common/editorCommon.js';
 import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
@@ -33,7 +33,7 @@ import {
 
 const PropertyHeaderHeight = 25;
 
-// From `.monaco-editor .diff-hidden-lines .center` in src/vs/editor/browser/widget/diffEditor/style.css
+// From `.monaco-editor .diff-hidden-lines .center` in src/ui/editor/widget/diffEditor/style.css
 export const HeightOfHiddenLinesRegionInDiffEditor = 24;
 
 export const DefaultLineHeight = 17;

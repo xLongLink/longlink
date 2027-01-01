@@ -6,7 +6,7 @@
 import * as dom from '@/vs/base/browser/dom.js';
 import { nativeHoverDelegate } from '@/vs/platform/hover/browser/hover.js';
 
-import { StatusbarEntryItem } from '@/vs/workbench/browser/parts/statusbar/statusbarItem.js';
+import { StatusbarEntryItem } from '@/ui/workbench/parts/statusbar/statusbarItem.js';
 import { IStatusbarEntry } from '@/vs/workbench/services/statusbar/browser/statusbar.js';
 import {
     ComponentFixtureContext,
@@ -15,9 +15,9 @@ import {
     defineThemedFixtureGroup
 } from '@web/editor/tests/workbench/browser/componentFixtures/fixtureUtils.js';
 
-import '@/vs/workbench/browser/media/floatingPanels.css';
-import '@/vs/workbench/browser/parts/statusbar/media/statusbarpart.css';
-import '@/vs/workbench/contrib/modernUI/browser/media/statusBar.css';
+import '@/ui/workbench/media/floatingPanels.css';
+import '@/ui/workbench/parts/statusbar/media/statusbarpart.css';
+import '@/ui/features/modernUI/media/statusBar.css';
 
 interface IFixtureStatusbarEntry {
     readonly entry: IStatusbarEntry;

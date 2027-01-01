@@ -22,7 +22,7 @@ import { IEditorPaneSelectionChangeEvent } from '@/vs/workbench/common/editor.js
 import {
     NotebookCellOutline,
     NotebookOutlineCreator
-} from '@/vs/workbench/contrib/notebook/browser/contrib/outline/notebookOutline.js';
+} from '@/ui/features/notebook/contrib/outline/notebookOutline.js';
 import {
     IActiveNotebookEditor,
     INotebookEditorPane

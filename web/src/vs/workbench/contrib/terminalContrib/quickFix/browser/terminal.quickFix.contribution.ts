@@ -18,7 +18,7 @@ import {
     registerTerminalContribution
 } from '@/vs/workbench/contrib/terminal/browser/terminalExtensions.js';
 import { TerminalContextKeys } from '@/vs/workbench/contrib/terminal/common/terminalContextKey.js';
-import '@/vs/workbench/contrib/terminalContrib/quickFix/browser/media/terminalQuickFix.css';
+import '@/ui/features/terminalContrib/quickFix/media/terminalQuickFix.css';
 import { ITerminalQuickFixService } from '@/vs/workbench/contrib/terminalContrib/quickFix/browser/quickFix.js';
 import { TerminalQuickFixAddon } from '@/vs/workbench/contrib/terminalContrib/quickFix/browser/quickFixAddon.js';
 import {

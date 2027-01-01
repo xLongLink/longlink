@@ -50,7 +50,7 @@ import {
     VIDEO_PREVIEW_LOOP_SETTING
 } from '@/vs/workbench/contrib/mediaPreview/common/mediaPreview.js';
 import { ActiveImagePreviewContextKeyContribution } from '@/vs/workbench/contrib/mediaPreview/browser/activeMediaPreview.js';
-import { ImagePreviewEditor } from '@/vs/workbench/contrib/mediaPreview/browser/imagePreviewEditor.js';
+import { ImagePreviewEditor } from '@/ui/features/mediaPreview/imagePreviewEditor.js';
 import { ImagePreviewEditorInput } from '@/vs/workbench/contrib/mediaPreview/browser/imagePreviewEditorInput.js';
 import { isMediaPlayerKind, MediaPlayerEditorInput, MediaPlayerKind } from '@/vs/workbench/contrib/mediaPreview/browser/mediaPlayerEditorInput.js';
 import {

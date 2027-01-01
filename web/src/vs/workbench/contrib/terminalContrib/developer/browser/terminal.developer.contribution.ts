@@ -49,7 +49,7 @@ import {
 } from '@/vs/workbench/contrib/terminal/browser/terminalExtensions.js';
 import { TerminalContextKeys } from '@/vs/workbench/contrib/terminal/common/terminalContextKey.js';
 import { TerminalDeveloperCommandId } from '@/vs/workbench/contrib/terminalContrib/developer/common/terminal.developer.js';
-import '@/vs/workbench/contrib/terminalContrib/developer/browser/media/developer.css';
+import '@/ui/features/terminalContrib/developer/media/developer.css';
 
 registerTerminalAction({
     id: TerminalDeveloperCommandId.ShowTextureAtlas,

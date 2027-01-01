@@ -9,10 +9,10 @@ import { Event } from '@/vs/base/common/event.js';
 import { DisposableStore, IDisposable } from '@/vs/base/common/lifecycle.js';
 import { IObservable } from '@/vs/base/common/observable.js';
 import { localize } from '@/vs/nls.js';
-import { CodeEditorWidget } from '@/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
-import { DiffEditorWidget } from '@/vs/editor/browser/widget/diffEditor/diffEditorWidget.js';
+import { CodeEditorWidget } from '@/ui/editor/widget/codeEditor/codeEditorWidget.js';
+import { DiffEditorWidget } from '@/ui/editor/widget/diffEditor/diffEditorWidget.js';
 import { BareFontInfo } from '@/vs/editor/common/config/fontInfo.js';
-import { WorkbenchToolBar } from '@/vs/platform/actions/browser/toolbar.js';
+import { WorkbenchToolBar } from '@/ui/base/actions/toolbar.js';
 import { RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
 
 import { NotebookTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';

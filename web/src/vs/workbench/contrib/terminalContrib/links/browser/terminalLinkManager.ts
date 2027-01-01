@@ -32,8 +32,8 @@ import {
     ITerminalExternalLinkProvider,
     TerminalLinkQuickPickEvent
 } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
-import { ILinkHoverTargetOptions, TerminalHover } from '@/vs/workbench/contrib/terminal/browser/widgets/terminalHoverWidget.js';
-import { TerminalWidgetManager } from '@/vs/workbench/contrib/terminal/browser/widgets/widgetManager.js';
+import { ILinkHoverTargetOptions, TerminalHover } from '@/ui/features/terminal/widgets/terminalHoverWidget.js';
+import { TerminalWidgetManager } from '@/ui/features/terminal/widgets/widgetManager.js';
 import {
     isTerminalProcessManager,
     ITerminalConfiguration,

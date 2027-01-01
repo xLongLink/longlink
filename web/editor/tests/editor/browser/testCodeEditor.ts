@@ -59,7 +59,7 @@ import {
     InlineCompletionsService
 } from '@/vs/editor/browser/services/inlineCompletionsService.js';
 import { View } from '@/vs/editor/browser/view.js';
-import { CodeEditorWidget, ICodeEditorWidgetOptions } from '@/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
+import { CodeEditorWidget, ICodeEditorWidgetOptions } from '@/ui/editor/widget/codeEditor/codeEditorWidget.js';
 import * as editorOptions from '@/vs/editor/common/config/editorOptions.js';
 import { IEditorContribution } from '@/vs/editor/common/editorCommon.js';
 import { ILanguageService } from '@/vs/editor/common/languages/language.js';

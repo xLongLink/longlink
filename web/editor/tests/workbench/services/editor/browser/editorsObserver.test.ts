@@ -15,7 +15,7 @@ import { IInstantiationService } from '@/vs/platform/instantiation/common/instan
 import { Registry } from '@/vs/platform/registry/common/platform.js';
 import { WillSaveStateReason } from '@/vs/platform/storage/common/storage.js';
 
-import { EditorPart } from '@/vs/workbench/browser/parts/editor/editorPart.js';
+import { EditorPart } from '@/ui/workbench/parts/editor/editorPart.js';
 import { EditorsObserver } from '@/vs/workbench/browser/parts/editor/editorsObserver.js';
 import { EditorExtensions, EditorInputCapabilities, IEditorFactoryRegistry } from '@/vs/workbench/common/editor.js';
 import { SideBySideEditorInput } from '@/vs/workbench/common/editor/sideBySideEditorInput.js';

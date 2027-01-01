@@ -14,7 +14,7 @@ import type {
     ViewTokensChangedEvent
 } from '@/vs/editor/common/viewEvents.js';
 import type { ViewportData } from '@/vs/editor/common/viewLayout/viewLinesViewportData.js';
-import type { ViewLineOptions } from '@/vs/editor/browser/viewParts/viewLines/viewLineOptions.js';
+import type { ViewLineOptions } from '@/ui/editor/viewParts/viewLines/viewLineOptions.js';
 import type { IGlyphRasterizer } from '@/vs/editor/browser/gpu/raster/raster.js';
 
 export const enum BindingId {

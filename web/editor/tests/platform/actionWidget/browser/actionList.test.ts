@@ -29,7 +29,7 @@ import {
     ActionListWidget,
     IActionListItem,
     IActionListOptions
-} from '@/vs/platform/actionWidget/browser/actionList.js';
+} from '@/ui/base/actionWidget/actionList.js';
 import { IContextViewService } from '@/vs/platform/contextview/browser/contextView.js';
 import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
 import { IKeybindingService, IKeyboardEvent } from '@/vs/platform/keybinding/common/keybinding.js';

@@ -21,13 +21,13 @@ import { EditorOption, type IEditorOptions } from '@/vs/editor/common/config/edi
 import type { ViewportData } from '@/vs/editor/common/viewLayout/viewLinesViewportData.js';
 import { InlineDecorationType } from '@/vs/editor/common/viewModel/inlineDecorations.js';
 import type { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
-import type { ViewLineOptions } from '@/vs/editor/browser/viewParts/viewLines/viewLineOptions.js';
+import type { ViewLineOptions } from '@/ui/editor/viewParts/viewLines/viewLineOptions.js';
 import { TextureAtlas } from '@/vs/editor/browser/gpu/atlas/textureAtlas.js';
 import { DecorationCssRuleExtractor } from '@/vs/editor/browser/gpu/css/decorationCssRuleExtractor.js';
 import { DecorationStyleCache } from '@/vs/editor/browser/gpu/css/decorationStyleCache.js';
 import { GPULifecycle } from '@/vs/editor/browser/gpu/gpuDisposable.js';
 import { ensureNonNullable, observeDevicePixelDimensions } from '@/vs/editor/browser/gpu/gpuUtils.js';
-import { RectangleRenderer } from '@/vs/editor/browser/gpu/rectangleRenderer.js';
+import { RectangleRenderer } from '@/ui/editor/gpu/rectangleRenderer.js';
 
 export class ViewGpuContext extends Disposable {
     /**

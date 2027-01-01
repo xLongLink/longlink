@@ -10,7 +10,7 @@ import { KeyChord, KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
 import { Disposable, DisposableStore, IDisposable } from '@/vs/base/common/lifecycle.js';
 import { escapeRegExpCharacters } from '@/vs/base/common/strings.js';
 import * as types from '@/vs/base/common/types.js';
-import '@/vs/editor/contrib/folding/browser/folding.css';
+import '@/ui/editor/folding/folding.css';
 import { Emitter, Event } from '@/vs/base/common/event.js';
 import { StopWatch } from '@/vs/base/common/stopwatch.js';
 import { URI } from '@/vs/base/common/uri.js';

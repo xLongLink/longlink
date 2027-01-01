@@ -63,7 +63,7 @@ import {
     ITerminalService
 } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
 import { TerminalConfigurationService } from '@/vs/workbench/contrib/terminal/browser/terminalConfigurationService.js';
-import { TerminalIconPicker } from '@/vs/workbench/contrib/terminal/browser/terminalIconPicker.js';
+import { TerminalIconPicker } from '@/ui/features/terminal/terminalIconPicker.js';
 import {
     parseExitResult,
     TerminalInstance,

@@ -15,10 +15,10 @@ import { ThemeIcon } from '@/vs/base/common/themables.js';
 import { URI } from '@/vs/base/common/uri.js';
 import { localize, localize2 } from '@/vs/nls.js';
 import { mock } from '@web/editor/tests/core/common/mock.js';
-import { CodeEditorWidget } from '@/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
+import { CodeEditorWidget } from '@/ui/editor/widget/codeEditor/codeEditorWidget.js';
 import { TreeViewsDnDService } from '@/vs/editor/common/services/treeViewsDnd.js';
 import { ITreeViewsDnDService } from '@/vs/editor/common/services/treeViewsDndService.js';
-import { getActionBarActions } from '@/vs/platform/actions/browser/menuEntryActionViewItem.js';
+import { getActionBarActions } from '@/ui/base/actions/menuEntryActionViewItem.js';
 import { IMenuService, MenuId, MenuRegistry } from '@/vs/platform/actions/common/actions.js';
 import { MenuService } from '@/vs/platform/actions/common/menuService.js';
 import { ContextKeyService } from '@/vs/platform/contextkey/browser/contextKeyService.js';
@@ -38,7 +38,7 @@ import {
     IEditorGroupView,
     IEditorPartsView
 } from '@/vs/workbench/browser/parts/editor/editor.js';
-import { EditorTitleControl } from '@/vs/workbench/browser/parts/editor/editorTitleControl.js';
+import { EditorTitleControl } from '@/ui/workbench/parts/editor/editorTitleControl.js';
 import {
     EditorInputCapabilities,
     EditorsOrder,
@@ -75,8 +75,8 @@ import {
     defineThemedFixtureGroup,
     waitForFixtureCondition
 } from '@web/editor/tests/workbench/browser/componentFixtures/fixtureUtils.js';
-import '@/vs/workbench/contrib/modernUI/browser/media/tabs.css';
-import '@/vs/workbench/contrib/modernUI/browser/media/editorBorder.css';
+import '@/ui/features/modernUI/media/tabs.css';
+import '@/ui/features/modernUI/media/editorBorder.css';
 import '@/vs/workbench/contrib/modernUI/browser/connectedEditorTabs.js';
 
 // ============================================================================

@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import '@/vs/workbench/contrib/terminalContrib/suggest/browser/media/terminalSymbolIcons.css';
+import '@/ui/features/terminalContrib/suggest/media/terminalSymbolIcons.css';
 import { Codicon } from '@/vs/base/common/codicons.js';
 import { localize } from '@/vs/nls.js';
 import {

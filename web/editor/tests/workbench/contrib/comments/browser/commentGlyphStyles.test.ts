@@ -9,7 +9,7 @@ import * as dom from '@/vs/base/browser/dom.js';
 import { mainWindow } from '@/vs/base/browser/window.js';
 import { toDisposable } from '@/vs/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
-import '@/vs/workbench/contrib/comments/browser/media/review.css';
+import '@/ui/features/comments/media/review.css';
 
 suite('Comment Glyph Styles', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

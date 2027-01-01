@@ -16,7 +16,7 @@ import { IInstantiationService } from '@/vs/platform/instantiation/common/instan
 import { ILabelService } from '@/vs/platform/label/common/label.js';
 import { NullLogService } from '@/vs/platform/log/common/log.js';
 
-import { CustomTreeViewDragAndDrop } from '@/vs/workbench/browser/parts/views/treeView.js';
+import { CustomTreeViewDragAndDrop } from '@/ui/workbench/parts/views/treeView.js';
 import { ITreeItem, TreeItemCollapsibleState } from '@/vs/workbench/common/views.js';
 
 suite('CustomTreeViewDragAndDrop', () => {

@@ -14,7 +14,7 @@ import { mock } from '@web/editor/tests/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { IOverlayWebview } from '@/vs/workbench/contrib/webview/browser/webview.js';
-import { WebviewEditor } from '@/vs/workbench/contrib/webviewPanel/browser/webviewEditor.js';
+import { WebviewEditor } from '@/ui/features/webviewPanel/webviewEditor.js';
 import { WebviewInput } from '@/vs/workbench/contrib/webviewPanel/browser/webviewEditorInput.js';
 import { TestEditorGroupView, workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 

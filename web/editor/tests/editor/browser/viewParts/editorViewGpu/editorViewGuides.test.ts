@@ -11,7 +11,7 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/
 import {
     EditorViewBracketGuideColors,
     toEditorViewBracketGuide
-} from '@/vs/editor/browser/viewParts/editorViewGpu/editorViewGuides.js';
+} from '@/ui/editor/viewParts/editorViewGpu/editorViewGuides.js';
 import { BracketPairGuidesClassNames } from '@/vs/editor/common/model/guidesTextModelPart.js';
 import { IndentGuide, IndentGuideHorizontalLine } from '@/vs/editor/common/textModelGuides.js';
 

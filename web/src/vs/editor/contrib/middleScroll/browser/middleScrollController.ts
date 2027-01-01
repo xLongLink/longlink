@@ -20,7 +20,7 @@ import { appendRemoveOnDispose } from '@/vs/editor/browser/widget/diffEditor/uti
 import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
 import { Point } from '@/vs/editor/common/core/2d/point.js';
 import { IEditorContribution, INewScrollPosition } from '@/vs/editor/common/editorCommon.js';
-import '@/vs/editor/contrib/middleScroll/browser/middleScroll.css';
+import '@/ui/editor/middleScroll/middleScroll.css';
 
 export class MiddleScrollController extends Disposable implements IEditorContribution {
     public static readonly ID = 'editor.contrib.middleScroll';

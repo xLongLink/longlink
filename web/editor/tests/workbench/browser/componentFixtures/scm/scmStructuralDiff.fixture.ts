@@ -12,7 +12,7 @@ import { Range } from '@/vs/editor/common/core/range.js';
 import { StructuralDiffClassification, StructuralDiffNode, SymbolKind } from '@/vs/editor/common/languages.js';
 import { getListStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
 
-import { SCMStructuralDiffRenderer } from '@/vs/workbench/contrib/scm/browser/scmStructuralDiffRenderer.js';
+import { SCMStructuralDiffRenderer } from '@/ui/features/scm/scmStructuralDiffRenderer.js';
 import { ISCMResource } from '@/vs/workbench/contrib/scm/common/scm.js';
 import {
     getSCMStructuralDiffAriaLabel,
@@ -21,8 +21,8 @@ import {
     SCMStructuralDiffNode,
     SCMStructuralDiffStatus
 } from '@/vs/workbench/contrib/scm/common/scmStructuralDiff.js';
-import '@/vs/workbench/browser/parts/views/media/views.css';
-import '@/vs/workbench/contrib/scm/browser/media/scm.css';
+import '@/ui/workbench/parts/views/media/views.css';
+import '@/ui/features/scm/media/scm.css';
 import {
     ComponentFixtureContext,
     createEditorServices,

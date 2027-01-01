@@ -7,7 +7,7 @@ import * as DOM from '@/vs/base/browser/dom.js';
 import { CancelablePromise, createCancelablePromise } from '@/vs/base/common/async.js';
 import { onUnexpectedError } from '@/vs/base/common/errors.js';
 import { Disposable, DisposableStore, MutableDisposable } from '@/vs/base/common/lifecycle.js';
-import { CodeEditorWidget } from '@/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
+import { CodeEditorWidget } from '@/ui/editor/widget/codeEditor/codeEditorWidget.js';
 import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
 import { ITextModelService } from '@/vs/editor/common/services/resolverService.js';
 import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';

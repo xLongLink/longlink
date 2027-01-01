@@ -58,13 +58,13 @@ import {
 import { ITextModel } from '@/vs/editor/common/model.js';
 import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
 import { CodeEditorStateFlag, EditorStateCancellationTokenSource } from '@/vs/editor/contrib/editorState/browser/editorState.js';
-import { InlineProgressManager } from '@/vs/editor/contrib/inlineProgress/browser/inlineProgress.js';
+import { InlineProgressManager } from '@/ui/editor/inlineProgress/inlineProgress.js';
 import { MessageController } from '@/vs/editor/contrib/message/browser/messageController.js';
 import { PreferredPasteConfiguration } from '@/vs/editor/contrib/dropOrPasteInto/browser/copyPasteContribution.js';
 import { DefaultTextPasteOrDropEditProvider } from '@/vs/editor/contrib/dropOrPasteInto/browser/defaultProviders.js';
 import { createCombinedWorkspaceEdit, sortEditsByYieldTo } from '@/vs/editor/contrib/dropOrPasteInto/browser/edit.js';
 import { PasteEditSession } from '@/vs/editor/contrib/dropOrPasteInto/browser/pasteEditSession.js';
-import { PostEditWidgetManager } from '@/vs/editor/contrib/dropOrPasteInto/browser/postEditWidget.js';
+import { PostEditWidgetManager } from '@/ui/editor/dropOrPasteInto/postEditWidget.js';
 
 export const changePasteTypeCommandId = 'editor.changePasteType';
 

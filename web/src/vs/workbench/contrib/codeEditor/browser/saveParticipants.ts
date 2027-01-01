@@ -37,7 +37,7 @@ import { IInstantiationService } from '@/vs/platform/instantiation/common/instan
 import { IProgress, IProgressStep, Progress } from '@/vs/platform/progress/common/progress.js';
 import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
 
-import { SideBySideEditor } from '@/vs/workbench/browser/parts/editor/sideBySideEditor.js';
+import { SideBySideEditor } from '@/ui/workbench/parts/editor/sideBySideEditor.js';
 import {
     IWorkbenchContribution,
     registerWorkbenchContribution2,

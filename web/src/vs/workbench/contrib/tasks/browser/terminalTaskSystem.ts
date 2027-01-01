@@ -44,7 +44,7 @@ import { IViewDescriptorService, ViewContainerLocation } from '@/vs/workbench/co
 import { IConfigurationResolverService } from '@/vs/workbench/services/configurationResolver/common/configurationResolver.js';
 import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
 import { IOutputService } from '@/vs/workbench/services/output/common/output.js';
-import { IPaneCompositePartService } from '@/vs/workbench/services/panecomposite/browser/panecomposite.js';
+import { IPaneCompositePartService } from '@/ui/workbench/services/panecomposite/panecomposite.js';
 import { IPathService } from '@/vs/workbench/services/path/common/pathService.js';
 import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
 import { Markers } from '@/vs/workbench/contrib/markers/common/markers.js';

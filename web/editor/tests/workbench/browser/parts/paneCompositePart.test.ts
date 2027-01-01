@@ -24,10 +24,10 @@ import {
 import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
 import sinon from 'sinon';
 
-import { PaneComposite } from '@/vs/workbench/browser/panecomposite.js';
-import { CompositeBar } from '@/vs/workbench/browser/parts/compositeBar.js';
-import { CompositeBarAction } from '@/vs/workbench/browser/parts/compositeBarActions.js';
-import { PanelPart } from '@/vs/workbench/browser/parts/panel/panelPart.js';
+import { PaneComposite } from '@/ui/workbench/panecomposite.js';
+import { CompositeBar } from '@/ui/workbench/parts/compositeBar.js';
+import { CompositeBarAction } from '@/ui/workbench/parts/compositeBarActions.js';
+import { PanelPart } from '@/ui/workbench/parts/panel/panelPart.js';
 import { IViewDescriptorService, ViewContainerLocation } from '@/vs/workbench/common/views.js';
 import { ActivityService } from '@/vs/workbench/services/activity/browser/activityService.js';
 import { IActivityService } from '@/vs/workbench/services/activity/common/activity.js';

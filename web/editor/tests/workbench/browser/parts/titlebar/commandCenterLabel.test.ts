@@ -14,7 +14,7 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/
 import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
 import { IResolvedFolderLocation } from '@/vs/platform/workspace/common/folderLocations.js';
 
-import { CommandCenterLabel } from '@/vs/workbench/browser/parts/titlebar/commandCenterLabel.js';
+import { CommandCenterLabel } from '@/ui/workbench/parts/titlebar/commandCenterLabel.js';
 
 suite('CommandCenterLabel', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

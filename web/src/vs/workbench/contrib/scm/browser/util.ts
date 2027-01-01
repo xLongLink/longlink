@@ -3,10 +3,6 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { reset } from '@/vs/base/browser/dom.js';
-import { IActionViewItemProvider } from '@/ui/base/actionbar/actionbar.js';
-import { ActionViewItem, IBaseActionViewItemOptions } from '@/ui/base/actionbar/actionViewItems.js';
-import { renderLabelWithIcons } from '@/ui/base/iconLabel/iconLabels.js';
 import { Action, IAction } from '@/vs/base/common/actions.js';
 import { equals } from '@/vs/base/common/arrays.js';
 import { Codicon } from '@/vs/base/common/codicons.js';
@@ -15,13 +11,11 @@ import { IResourceNode, ResourceTree } from '@/vs/base/common/resourceTree.js';
 import { ThemeIcon } from '@/vs/base/common/themables.js';
 import { Command } from '@/vs/editor/common/languages.js';
 import {
-    createActionViewItem,
     getActionBarActions,
     getContextMenuActions
-} from '@/vs/platform/actions/browser/menuEntryActionViewItem.js';
+} from '@/ui/base/actions/menuEntryActionViewItem.js';
 import { IMenu, MenuItemAction } from '@/vs/platform/actions/common/actions.js';
 import { ICommandService } from '@/vs/platform/commands/common/commands.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import { SCMArtifactGroupTreeElement, SCMArtifactTreeElement } from '@/vs/workbench/contrib/scm/common/artifact.js';
 import {
@@ -170,47 +164,6 @@ export class StatusBarAction extends Action {
     override run(): Promise<void> {
         return this.commandService.executeCommand(this.command.id, ...(this.command.arguments || []));
     }
-}
-
-class StatusBarActionViewItem extends ActionViewItem {
-    private readonly _commandTitle: string | undefined;
-
-    constructor(action: StatusBarAction, options: IBaseActionViewItemOptions) {
-        super(null, action, { ...options, icon: false, label: true });
-        this._commandTitle = action.commandTitle;
-    }
-
-    override render(container: HTMLElement): void {
-        container.classList.add('scm-status-bar-action');
-        super.render(container);
-    }
-
-    protected override updateLabel(): void {
-        if (this.options.label && this.label) {
-            // Convert text nodes to span elements to enable
-            // text overflow on the left hand side of the label
-            const elements = renderLabelWithIcons(this._commandTitle ?? this.action.label).map((element) => {
-                if (typeof element === 'string') {
-                    const span = document.createElement('span');
-                    span.textContent = element;
-                    return span;
-                }
-                return element;
-            });
-
-            reset(this.label, ...elements);
-        }
-    }
-}
-
-export function getActionViewItemProvider(instaService: IInstantiationService): IActionViewItemProvider {
-    return (action, options) => {
-        if (action instanceof StatusBarAction) {
-            return new StatusBarActionViewItem(action, options);
-        }
-
-        return createActionViewItem(instaService, action, options);
-    };
 }
 
 export function getProviderKey(provider: ISCMProvider): string {

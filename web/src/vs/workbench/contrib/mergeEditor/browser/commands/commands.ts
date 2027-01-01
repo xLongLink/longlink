@@ -33,7 +33,7 @@ import {
 import { MergeEditorInput, MergeEditorInputData } from '@/vs/workbench/contrib/mergeEditor/browser/mergeEditorInput.js';
 import { IMergeEditorInputModel } from '@/vs/workbench/contrib/mergeEditor/browser/mergeEditorInputModel.js';
 import { ModifiedBaseRangeStateKind } from '@/vs/workbench/contrib/mergeEditor/browser/model/modifiedBaseRange.js';
-import { MergeEditor } from '@/vs/workbench/contrib/mergeEditor/browser/view/mergeEditor.js';
+import { MergeEditor } from '@/ui/features/mergeEditor/view/mergeEditor.js';
 import { MergeEditorViewModel } from '@/vs/workbench/contrib/mergeEditor/browser/view/viewModel.js';
 
 abstract class MergeEditorAction extends Action2 {

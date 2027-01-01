@@ -27,7 +27,7 @@ import { UriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity
 import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
 
 import { IExplorerService } from '@/vs/workbench/contrib/files/browser/files.js';
-import { FilesFilter } from '@/vs/workbench/contrib/files/browser/views/explorerViewer.js';
+import { FilesFilter } from '@/ui/features/files/views/explorerViewer.js';
 import { ExplorerItem } from '@/vs/workbench/contrib/files/common/explorerModel.js';
 import { workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 import { NullFilesConfigurationService, TestFileService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';

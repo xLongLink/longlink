@@ -36,7 +36,7 @@ import {
 } from '@/vs/platform/userInteraction/browser/userInteractionService.js';
 import { spy } from 'sinon';
 
-import { AccessibleView } from '@/vs/workbench/contrib/accessibility/browser/accessibleView.js';
+import { AccessibleView } from '@/ui/features/accessibility/accessibleView.js';
 import { workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 
 suite('AccessibleView', () => {

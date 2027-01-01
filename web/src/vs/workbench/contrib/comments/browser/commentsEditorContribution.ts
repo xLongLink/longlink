@@ -5,7 +5,7 @@
 
 import { onUnexpectedError } from '@/vs/base/common/errors.js';
 import { KeyChord, KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
-import '@/vs/workbench/contrib/comments/browser/media/review.css';
+import '@/ui/features/comments/media/review.css';
 import * as nls from '@/vs/nls.js';
 import { IActiveCodeEditor, isCodeEditor, isDiffEditor } from '@/vs/editor/browser/editorBrowser.js';
 import {
@@ -36,8 +36,8 @@ import { CommentContextKeys } from '@/vs/workbench/contrib/comments/common/comme
 import { CommentController, ID } from '@/vs/workbench/contrib/comments/browser/commentsController.js';
 import { ICommentService } from '@/vs/workbench/contrib/comments/browser/commentService.js';
 import { CommentsInputContentProvider } from '@/vs/workbench/contrib/comments/browser/commentsInputContentProvider.js';
-import { CommentWidgetFocus } from '@/vs/workbench/contrib/comments/browser/commentThreadEditorWidget.js';
-import { ctxCommentEditorFocused, SimpleCommentEditor } from '@/vs/workbench/contrib/comments/browser/simpleCommentEditor.js';
+import { CommentWidgetFocus } from '@/ui/features/comments/commentThreadEditorWidget.js';
+import { ctxCommentEditorFocused, SimpleCommentEditor } from '@/ui/features/comments/simpleCommentEditor.js';
 
 registerEditorContribution(ID, CommentController, EditorContributionInstantiation.AfterFirstRender);
 registerWorkbenchContribution2(

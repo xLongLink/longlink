@@ -28,8 +28,8 @@ import { CommentContextKeys } from '@/vs/workbench/contrib/comments/common/comme
 import { CommentNode } from '@/vs/workbench/contrib/comments/common/commentModel.js';
 import { moveToNextCommentInThread as findNextCommentInThread, revealCommentThread } from '@/vs/workbench/contrib/comments/browser/commentsController.js';
 import { ICommentService } from '@/vs/workbench/contrib/comments/browser/commentService.js';
-import { COMMENTS_VIEW_ID, CommentsMenus } from '@/vs/workbench/contrib/comments/browser/commentsTreeViewer.js';
-import { CommentsPanel, CONTEXT_KEY_COMMENT_FOCUSED } from '@/vs/workbench/contrib/comments/browser/commentsView.js';
+import { COMMENTS_VIEW_ID, CommentsMenus } from '@/ui/features/comments/commentsTreeViewer.js';
+import { CommentsPanel, CONTEXT_KEY_COMMENT_FOCUSED } from '@/ui/features/comments/commentsView.js';
 
 export class CommentsAccessibleView extends Disposable implements IAccessibleViewImplementation {
     readonly priority = 90;

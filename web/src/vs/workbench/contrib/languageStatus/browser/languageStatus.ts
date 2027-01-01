@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import '@/vs/workbench/contrib/languageStatus/browser/media/languageStatus.css';
+import '@/ui/features/languageStatus/media/languageStatus.css';
 import * as dom from '@/vs/base/browser/dom.js';
 import { ActionBar } from '@/ui/base/actionbar/actionbar.js';
 import { renderLabelWithIcons } from '@/ui/base/iconLabel/iconLabels.js';
@@ -24,7 +24,7 @@ import { Categories } from '@/vs/platform/action/common/actionCommonCategories.j
 import { Action2 } from '@/vs/platform/actions/common/actions.js';
 import { IHoverService, nativeHoverDelegate } from '@/vs/platform/hover/browser/hover.js';
 import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
-import { Link } from '@/vs/platform/opener/browser/link.js';
+import { Link } from '@/ui/base/link/link.js';
 import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
 import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
 

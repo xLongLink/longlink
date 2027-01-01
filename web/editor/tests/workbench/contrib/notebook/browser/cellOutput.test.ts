@@ -14,7 +14,7 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/
 import { IMenu, IMenuService } from '@/vs/platform/actions/common/actions.js';
 import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
 
-import { CellOutputContainer } from '@/vs/workbench/contrib/notebook/browser/view/cellParts/cellOutput.js';
+import { CellOutputContainer } from '@/ui/features/notebook/view/cellParts/cellOutput.js';
 import { CodeCellRenderTemplate } from '@/vs/workbench/contrib/notebook/browser/view/notebookRenderingCommon.js';
 import { getAllOutputsText } from '@/vs/workbench/contrib/notebook/browser/viewModel/cellOutputTextHelper.js';
 import { CodeCellViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/codeCellViewModel.js';

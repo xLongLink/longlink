@@ -17,8 +17,8 @@ const uiResources = [
     'vs/editor/common/languages/highlights/*.scm',
     'vs/editor/common/languages/injections/*.scm',
 
-    'vs/workbench/browser/media/code-icon.svg',
-    'vs/workbench/browser/parts/editor/media/letterpress*.svg',
+    'ui/workbench/media/code-icon.svg',
+    'ui/workbench/parts/editor/media/letterpress*.svg',
     'vs/workbench/contrib/webview/browser/pre/*.html',
     'vs/workbench/contrib/webview/browser/pre/*.js',
     'vs/platform/accessibilitySignal/browser/media/*.mp3',

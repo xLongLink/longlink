@@ -10,7 +10,7 @@ import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
 import { CharacterSet } from '@/vs/editor/common/core/characterClassifier.js';
 import { State, SuggestModel } from '@/vs/editor/contrib/suggest/browser/suggestModel.js';
-import { ISelectedSuggestion, SuggestWidget } from '@/vs/editor/contrib/suggest/browser/suggestWidget.js';
+import { ISelectedSuggestion, SuggestWidget } from '@/ui/editor/suggest/suggestWidget.js';
 
 export class CommitCharacterController {
     private readonly _disposables = new DisposableStore();

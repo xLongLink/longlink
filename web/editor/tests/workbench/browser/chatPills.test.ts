@@ -24,7 +24,7 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/
 import { IFileContent, IFileService } from '@/vs/platform/files/common/files.js';
 import sinon from 'sinon';
 
-import { createChatImageHoverContent } from '@/vs/workbench/browser/chatImagePreview.js';
+import { createChatImageHoverContent } from '@/ui/workbench/chatImagePreview.js';
 import {
     type ChatPillsCompactMode,
     ChatPillsRow,
@@ -36,9 +36,9 @@ import {
     type IChatPill,
     type IChatPillEntry,
     withChatPillHoverLabel
-} from '@/vs/workbench/browser/chatPills.js';
-import { ChatResourcePillActionViewItem } from '@/vs/workbench/browser/chatResourcePill.js';
-import { DEFAULT_LABELS_CONTAINER, ResourceLabels } from '@/vs/workbench/browser/labels.js';
+} from '@/ui/workbench/chatPills.js';
+import { ChatResourcePillActionViewItem } from '@/ui/workbench/chatResourcePill.js';
+import { DEFAULT_LABELS_CONTAINER, ResourceLabels } from '@/ui/workbench/labels.js';
 import { workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 
 const getResourcePillHoverOptions = Reflect.get(ChatResourcePillActionViewItem.prototype, 'getHoverOptions') as (

@@ -1,0 +1,269 @@
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+import '@/ui/workbench/parts/banner/media/bannerpart.css';
+import { asCSSUrl } from '@/vs/base/browser/cssValue.js';
+import { $, addDisposableListener, append, clearNode, EventType, isHTMLElement } from '@/vs/base/browser/dom.js';
+import { ActionBar } from '@/ui/base/actionbar/actionbar.js';
+import { Action } from '@/vs/base/common/actions.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { MarkdownString } from '@/vs/base/common/htmlContent.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { localize } from '@/vs/nls.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IMarkdownRendererService } from '@/vs/platform/markdown/browser/markdownRenderer.js';
+import { Link } from '@/ui/base/link/link.js';
+import { IStorageService } from '@/vs/platform/storage/common/storage.js';
+import { widgetClose } from '@/vs/platform/theme/common/iconRegistry.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+
+import { BannerFocused } from '@/vs/workbench/common/contextkeys.js';
+import { IBannerItem, IBannerService } from '@/vs/workbench/services/banner/browser/bannerService.js';
+import { IWorkbenchLayoutService, Parts } from '@/vs/workbench/services/layout/browser/layoutService.js';
+import { Part } from '@/ui/workbench/part.js';
+
+// Banner Part
+
+export class BannerPart extends Part implements IBannerService {
+    declare readonly _serviceBrand: undefined;
+
+    // #region IView
+
+    readonly height: number = 26;
+    readonly minimumWidth: number = 0;
+    readonly maximumWidth: number = Number.POSITIVE_INFINITY;
+
+    get minimumHeight(): number {
+        return this.visible ? this.height : 0;
+    }
+
+    get maximumHeight(): number {
+        return this.visible ? this.height : 0;
+    }
+
+    private _onDidChangeSize = this._register(new Emitter<{ width: number; height: number } | undefined>());
+    override get onDidChange() {
+        return this._onDidChangeSize.event;
+    }
+
+    //#endregion
+
+    private item: IBannerItem | undefined;
+    private readonly items = new Map<string, IBannerItem>();
+    private readonly itemDisposables = this._register(new DisposableStore());
+    private visible = false;
+
+    private actionBar: ActionBar | undefined;
+    private messageActionsContainer: HTMLElement | undefined;
+    private focusedActionIndex: number = -1;
+
+    constructor(
+        @IThemeService themeService: IThemeService,
+        @IWorkbenchLayoutService layoutService: IWorkbenchLayoutService,
+        @IStorageService storageService: IStorageService,
+        @IContextKeyService private readonly contextKeyService: IContextKeyService,
+        @IInstantiationService
+        private readonly instantiationService: IInstantiationService,
+        @IMarkdownRendererService
+        private readonly markdownRendererService: IMarkdownRendererService
+    ) {
+        super(Parts.BANNER_PART, { hasTitle: false }, themeService, storageService, layoutService);
+    }
+
+    protected override createContentArea(parent: HTMLElement): HTMLElement {
+        this.element = parent;
+        this.element.tabIndex = 0;
+
+        // Restore focused action if needed
+        this._register(
+            addDisposableListener(this.element, EventType.FOCUS, () => {
+                if (this.focusedActionIndex !== -1) {
+                    this.focusActionLink();
+                }
+            })
+        );
+
+        // Track focus
+        const scopedContextKeyService = this._register(this.contextKeyService.createScoped(this.element));
+        BannerFocused.bindTo(scopedContextKeyService).set(true);
+
+        return this.element;
+    }
+
+    private close(item: IBannerItem): void {
+        this.hide(item.id);
+
+        // Remember choice
+        if (typeof item.onClose === 'function') {
+            item.onClose();
+        }
+    }
+
+    private focusActionLink(): void {
+        const length = this.item?.actions?.length ?? 0;
+
+        if (this.focusedActionIndex < length) {
+            const actionLink = this.messageActionsContainer?.children[this.focusedActionIndex];
+            if (isHTMLElement(actionLink)) {
+                this.actionBar?.setFocusable(false);
+                actionLink.focus();
+            }
+        } else {
+            this.actionBar?.focus(0);
+        }
+    }
+
+    private getAriaLabel(item: IBannerItem): string | undefined {
+        if (item.ariaLabel) {
+            return item.ariaLabel;
+        }
+        if (typeof item.message === 'string') {
+            return item.message;
+        }
+
+        return undefined;
+    }
+
+    private getBannerMessage(message: MarkdownString | string): HTMLElement {
+        if (typeof message === 'string') {
+            const element = $('span');
+            element.textContent = message;
+            return element;
+        }
+
+        return this.itemDisposables.add(this.markdownRendererService.render(message)).element;
+    }
+
+    private setVisibility(visible: boolean): void {
+        if (visible !== this.visible) {
+            this.visible = visible;
+            this.focusedActionIndex = -1;
+
+            this.layoutService.setPartHidden(!visible, Parts.BANNER_PART);
+            this._onDidChangeSize.fire(undefined);
+        }
+    }
+
+    focus(): void {
+        this.focusedActionIndex = -1;
+        this.element.focus();
+    }
+
+    focusNextAction(): void {
+        const length = this.item?.actions?.length ?? 0;
+        this.focusedActionIndex = this.focusedActionIndex < length ? this.focusedActionIndex + 1 : 0;
+
+        this.focusActionLink();
+    }
+
+    focusPreviousAction(): void {
+        const length = this.item?.actions?.length ?? 0;
+        this.focusedActionIndex = this.focusedActionIndex > 0 ? this.focusedActionIndex - 1 : length;
+
+        this.focusActionLink();
+    }
+
+    hide(id: string): void {
+        this.items.delete(id);
+        this.renderActiveItem();
+    }
+
+    show(item: IBannerItem): void {
+        this.items.delete(item.id);
+        this.items.set(item.id, item);
+        this.renderActiveItem();
+    }
+
+    private renderActiveItem(): void {
+        let item: IBannerItem | undefined;
+        for (const candidate of this.items.values()) {
+            if (!item || (candidate.priority ?? 0) >= (item.priority ?? 0)) {
+                item = candidate;
+            }
+        }
+        if (item === this.item) {
+            return;
+        }
+
+        const hadFocus = this.element.contains(this.element.ownerDocument.activeElement);
+        this.itemDisposables.clear();
+        clearNode(this.element);
+        this.item = item;
+        this.actionBar = undefined;
+        this.messageActionsContainer = undefined;
+        this.focusedActionIndex = -1;
+        if (!item) {
+            this.element.removeAttribute('aria-label');
+            this.setVisibility(false);
+            return;
+        }
+        this.element.classList.toggle('neutral', !!item.neutral);
+
+        // Banner aria label
+        const ariaLabel = this.getAriaLabel(item);
+        if (ariaLabel) {
+            this.element.setAttribute('aria-label', ariaLabel);
+        } else {
+            this.element.removeAttribute('aria-label');
+        }
+
+        // Icon
+        const iconContainer = append(this.element, $('div.icon-container'));
+        iconContainer.setAttribute('aria-hidden', 'true');
+
+        if (ThemeIcon.isThemeIcon(item.icon)) {
+            iconContainer.appendChild($(`div${ThemeIcon.asCSSSelector(item.icon)}`));
+        } else {
+            iconContainer.classList.add('custom-icon');
+
+            if (URI.isUri(item.icon)) {
+                iconContainer.style.backgroundImage = asCSSUrl(item.icon);
+            }
+        }
+
+        // Message
+        const messageContainer = append(this.element, $('div.message-container'));
+        messageContainer.setAttribute('aria-hidden', 'true');
+        messageContainer.appendChild(this.getBannerMessage(item.message));
+
+        // Message Actions
+        this.messageActionsContainer = append(this.element, $('div.message-actions-container'));
+        if (item.actions) {
+            for (const action of item.actions) {
+                this.itemDisposables.add(
+                    this.instantiationService.createInstance(
+                        Link,
+                        this.messageActionsContainer,
+                        { ...action, tabIndex: -1 },
+                        {}
+                    )
+                );
+            }
+        }
+
+        // Action
+        const actionBarContainer = append(this.element, $('div.action-container'));
+        this.actionBar = this.itemDisposables.add(new ActionBar(actionBarContainer));
+        const label = item.closeLabel ?? localize('closeBanner', 'Close Banner');
+        const activeItem = item;
+        const closeAction = this.itemDisposables.add(
+            new Action('banner.close', label, ThemeIcon.asClassName(widgetClose), true, () => this.close(activeItem))
+        );
+        this.actionBar.push(closeAction, { icon: true, label: false });
+        this.actionBar.setFocusable(false);
+
+        this.setVisibility(true);
+        if (hadFocus) {
+            this.focus();
+        }
+    }
+
+    toJSON(): object {
+        return { type: Parts.BANNER_PART };
+    }
+}

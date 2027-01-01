@@ -27,7 +27,7 @@ import {
     ViewFileListAsListAction,
     ViewFileListAsTreeAction
 } from '@/vs/workbench/contrib/multiDiffEditor/browser/actions.js';
-import { MultiDiffEditor } from '@/vs/workbench/contrib/multiDiffEditor/browser/multiDiffEditor.js';
+import { MultiDiffEditor } from '@/ui/features/multiDiffEditor/multiDiffEditor.js';
 import {
     MultiDiffEditorInput,
     MultiDiffEditorResolverContribution,

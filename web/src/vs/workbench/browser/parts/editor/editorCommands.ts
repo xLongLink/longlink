@@ -39,7 +39,7 @@ import {
     WorkbenchTreeStickyScrollFocused
 } from '@/vs/platform/list/browser/listService.js';
 import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
-import { inQuickInputContext } from '@/vs/platform/quickinput/browser/quickInput.js';
+import { inQuickInputContext } from '@/ui/base/quickinput/quickInput.js';
 import { IQuickInputService } from '@/vs/platform/quickinput/common/quickInput.js';
 import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
 
@@ -107,8 +107,8 @@ import {
     showEditorTransferVeto,
     transferToNewWindow
 } from '@/vs/workbench/browser/parts/editor/editorTransferVeto.js';
-import { SideBySideEditor } from '@/vs/workbench/browser/parts/editor/sideBySideEditor.js';
-import { TextDiffEditor } from '@/vs/workbench/browser/parts/editor/textDiffEditor.js';
+import { SideBySideEditor } from '@/ui/workbench/parts/editor/sideBySideEditor.js';
+import { TextDiffEditor } from '@/ui/workbench/parts/editor/textDiffEditor.js';
 
 export const CLOSE_SAVED_EDITORS_COMMAND_ID = 'workbench.action.closeUnmodifiedEditors';
 export const CLOSE_EDITORS_IN_GROUP_COMMAND_ID = 'workbench.action.closeEditorsInGroup';

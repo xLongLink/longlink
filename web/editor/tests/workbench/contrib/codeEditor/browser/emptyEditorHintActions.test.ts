@@ -23,10 +23,10 @@ import { TestConfigurationService } from '@web/editor/tests/platform/configurati
 
 import { IVisibleEditorPane } from '@/vs/workbench/common/editor.js';
 import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
-import { EmptyEditorHintActionsWidget } from '@/vs/workbench/contrib/codeEditor/browser/emptyTextEditorHint/emptyEditorHintActions.js';
+import { EmptyTextEditorHintContentWidget } from '@/ui/features/codeEditor/emptyTextEditorHint/emptyTextEditorHintContentWidget.js';
+import { EmptyEditorHintActionsWidget } from '@/ui/features/codeEditor/emptyTextEditorHint/emptyEditorHintActions.js';
 import {
     emptyEditorHintOpenInMarkdownEditorSetting,
-    EmptyTextEditorHintContentWidget,
     EmptyTextEditorHintContribution
 } from '@/vs/workbench/contrib/codeEditor/browser/emptyTextEditorHint/emptyTextEditorHintController.js';
 import { IEditorGroup } from '@/vs/workbench/services/editor/common/editorGroupsService.js';

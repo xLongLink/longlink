@@ -28,8 +28,8 @@ import { InEditorZenModeContext } from '@/vs/workbench/common/contextkeys.js';
 import {
     getAdditionalUpdateTitleBarMenuWhen,
     UpdateTitleBarEntry
-} from '@/vs/workbench/contrib/update/browser/updateTitleBarEntry.js';
-import { UpdateTooltip } from '@/vs/workbench/contrib/update/browser/updateTooltip.js';
+} from '@/ui/features/update/updateTitleBarEntry.js';
+import { UpdateTooltip } from '@/ui/features/update/updateTooltip.js';
 import {
     UpdateGlobalActivityBadgeVisibleContext,
     UpdateTitleBarChatInProgressContext,

@@ -35,8 +35,8 @@ import {
     Workspace
 } from '@/vs/platform/workspace/common/workspace.js';
 
-import { EditorPane } from '@/vs/workbench/browser/parts/editor/editorPane.js';
-import { EditorPart } from '@/vs/workbench/browser/parts/editor/editorPart.js';
+import { EditorPane } from '@/ui/workbench/parts/editor/editorPane.js';
+import { EditorPart } from '@/ui/workbench/parts/editor/editorPart.js';
 import {
     EditorCloseContext,
     EditorPaneSelectionChangeReason,

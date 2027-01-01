@@ -38,7 +38,7 @@ import {
 } from '@/vs/workbench/contrib/notebook/common/notebookKernelService.js';
 import { SELECT_KERNEL_ID } from '@/vs/workbench/contrib/notebook/browser/controller/coreActions.js';
 import { IActiveNotebookEditor, JUPYTER_EXTENSION_ID } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
-import { NotebookEditorWidget } from '@/vs/workbench/contrib/notebook/browser/notebookEditorWidget.js';
+import { NotebookEditorWidget } from '@/ui/features/notebook/notebookEditorWidget.js';
 import { executingStateIcon, selectKernelIcon } from '@/vs/workbench/contrib/notebook/browser/notebookIcons.js';
 
 type KernelPick = IQuickPickItem & { kernel: INotebookKernel };

@@ -29,7 +29,7 @@ import {
     SourceAction
 } from '@/vs/editor/contrib/codeAction/browser/codeActionCommands.js';
 import { CodeActionController } from '@/vs/editor/contrib/codeAction/browser/codeActionController.js';
-import { LightBulbWidget } from '@/vs/editor/contrib/codeAction/browser/lightBulbWidget.js';
+import { LightBulbWidget } from '@/ui/editor/codeAction/lightBulbWidget.js';
 
 registerEditorContribution(CodeActionController.ID, CodeActionController, EditorContributionInstantiation.Eventually);
 registerEditorContribution(LightBulbWidget.ID, LightBulbWidget, EditorContributionInstantiation.Lazy);

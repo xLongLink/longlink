@@ -10,7 +10,7 @@ import { EditorExtensionsRegistry } from '@/vs/editor/browser/editorExtensions.j
 import {
     CodeEditorWidget,
     ICodeEditorWidgetOptions
-} from '@/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
+} from '@/ui/editor/widget/codeEditor/codeEditorWidget.js';
 import { IEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
 import { Range } from '@/vs/editor/common/core/range.js';
 import { InlineCompletionsController } from '@/vs/editor/contrib/inlineCompletions/browser/controller/inlineCompletionsController.js';

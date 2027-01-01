@@ -24,7 +24,7 @@ import { INotebookService } from '@/vs/workbench/contrib/notebook/common/noteboo
 import { getNotebookEditorFromEditorPane } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
 import { variablesViewIcon } from '@/vs/workbench/contrib/notebook/browser/notebookIcons.js';
 import { NOTEBOOK_VARIABLE_VIEW_ENABLED } from '@/vs/workbench/contrib/notebook/browser/contrib/notebookVariables/notebookVariableContextKeys.js';
-import { NotebookVariablesView } from '@/vs/workbench/contrib/notebook/browser/contrib/notebookVariables/notebookVariablesView.js';
+import { NotebookVariablesView } from '@/ui/features/notebook/contrib/notebookVariables/notebookVariablesView.js';
 
 export class NotebookVariables extends Disposable implements IWorkbenchContribution {
     static readonly ID = 'workbench.contrib.notebookVariables';

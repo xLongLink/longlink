@@ -22,11 +22,11 @@ import {
     MockUserInteractionService
 } from '@/vs/platform/userInteraction/browser/userInteractionService.js';
 
-import { SCMInputWidget } from '@/vs/workbench/contrib/scm/browser/scmInput.js';
+import { SCMInputWidget } from '@/ui/features/scm/scmInput.js';
 import { ISCMInput, ISCMProvider, ISCMRepository, ISCMViewService } from '@/vs/workbench/contrib/scm/common/scm.js';
 import { workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
-import '@/vs/workbench/browser/parts/views/media/views.css';
-import '@/vs/workbench/contrib/modernUI/browser/media/padding.css';
+import '@/ui/workbench/parts/views/media/views.css';
+import '@/ui/features/modernUI/media/padding.css';
 
 suite('SCM input layout', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

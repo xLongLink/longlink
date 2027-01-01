@@ -6,7 +6,7 @@
 import { ViewEventHandler } from '@/vs/editor/common/viewEventHandler.js';
 import type { ViewportData } from '@/vs/editor/common/viewLayout/viewLinesViewportData.js';
 import type { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
-import type { ViewLineOptions } from '@/vs/editor/browser/viewParts/viewLines/viewLineOptions.js';
+import type { ViewLineOptions } from '@/ui/editor/viewParts/viewLines/viewLineOptions.js';
 import type { IGpuRenderStrategy } from '@/vs/editor/browser/gpu/gpu.js';
 import { GlyphRasterizer } from '@/vs/editor/browser/gpu/raster/glyphRasterizer.js';
 import type { ViewGpuContext } from '@/vs/editor/browser/gpu/viewGpuContext.js';

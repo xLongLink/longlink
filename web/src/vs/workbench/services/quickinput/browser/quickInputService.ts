@@ -10,7 +10,7 @@ import { IInstantiationService } from '@/vs/platform/instantiation/common/instan
 import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
 import { ILayoutService } from '@/vs/platform/layout/browser/layoutService.js';
 import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
-import { IQuickInputOptions } from '@/vs/platform/quickinput/browser/quickInput.js';
+import { IQuickInputOptions } from '@/ui/base/quickinput/quickInput.js';
 import {
     IQuickInputControllerHost,
     QuickInputController

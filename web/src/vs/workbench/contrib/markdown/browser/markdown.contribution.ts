@@ -4,4 +4,4 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@/vs/workbench/contrib/markdown/common/markdownColors.js';
-import '@/vs/workbench/contrib/markdown/browser/media/markdown.css';
+import '@/ui/features/markdown/media/markdown.css';

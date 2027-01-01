@@ -7,7 +7,7 @@ import { URI } from '@/vs/base/common/uri.js';
 import {
     CodeEditorWidget,
     ICodeEditorWidgetOptions
-} from '@/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
+} from '@/ui/editor/widget/codeEditor/codeEditorWidget.js';
 
 import {
     ComponentFixtureContext,

@@ -16,7 +16,7 @@ import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspa
 
 import { REVEAL_IN_EXPLORER_COMMAND_ID } from '@/vs/workbench/contrib/files/browser/fileConstants.js';
 import { IExplorerService } from '@/vs/workbench/contrib/files/browser/files.js';
-import { ExplorerView } from '@/vs/workbench/contrib/files/browser/views/explorerView.js';
+import { ExplorerView } from '@/ui/features/files/views/explorerView.js';
 import { SESSIONS_FILES_VIEW_ID, VIEW_ID } from '@/vs/workbench/contrib/files/common/files.js';
 import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';

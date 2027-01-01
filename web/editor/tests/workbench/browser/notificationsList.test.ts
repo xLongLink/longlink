@@ -22,17 +22,17 @@ import { TestConfigurationService } from '@web/editor/tests/platform/configurati
 import { MockKeybindingService } from '@web/editor/tests/platform/keybinding/common/mockKeybindingService.js';
 
 import { ConfigureNotificationsPositionAction } from '@/vs/workbench/browser/parts/notifications/notificationsActions.js';
-import { NotificationsCenter } from '@/vs/workbench/browser/parts/notifications/notificationsCenter.js';
+import { NotificationsCenter } from '@/ui/workbench/parts/notifications/notificationsCenter.js';
 import {
     NotificationAccessibilityProvider,
     NotificationsList
-} from '@/vs/workbench/browser/parts/notifications/notificationsList.js';
+} from '@/ui/workbench/parts/notifications/notificationsList.js';
 import {
     DEFAULT_NOTIFICATION_ROW_HEIGHT,
     NotificationRenderer,
     onDidChangeNotificationRowHeight,
     setNotificationRowHeight
-} from '@/vs/workbench/browser/parts/notifications/notificationsViewer.js';
+} from '@/ui/workbench/parts/notifications/notificationsViewer.js';
 import {
     INotificationsFilter,
     INotificationViewItem,

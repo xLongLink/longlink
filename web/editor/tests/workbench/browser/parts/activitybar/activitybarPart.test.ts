@@ -32,19 +32,19 @@ import { editorBackground } from '@/vs/platform/theme/common/colorRegistry.js';
 import { IUpdateService, StateType } from '@/vs/platform/update/common/update.js';
 import { getMenuBarVisibility, hasNativeMenu, hasNativeTitlebar } from '@/vs/platform/window/common/window.js';
 
-import { Extensions, PaneCompositeDescriptor } from '@/vs/workbench/browser/panecomposite.js';
-import { ActivityBarCompositeBar, ActivitybarPart } from '@/vs/workbench/browser/parts/activitybar/activitybarPart.js';
-import { GlobalCompositeBar } from '@/vs/workbench/browser/parts/globalCompositeBar.js';
+import { Extensions, PaneCompositeDescriptor } from '@/ui/workbench/panecomposite.js';
+import { ActivityBarCompositeBar, ActivitybarPart } from '@/ui/workbench/parts/activitybar/activitybarPart.js';
+import { GlobalCompositeBar } from '@/ui/workbench/parts/globalCompositeBar.js';
 import {
     getPinnedViewContainers,
     IPaneCompositeBarOptions,
     onDidChangePinnedViewContainers,
     PaneCompositeBar,
     setWindowPinnedViewContainers
-} from '@/vs/workbench/browser/parts/paneCompositeBar.js';
-import { IPaneCompositePart } from '@/vs/workbench/browser/parts/paneCompositePart.js';
-import { CustomMenubarControl } from '@/vs/workbench/browser/parts/titlebar/menubarControl.js';
-import { ViewPaneContainer } from '@/vs/workbench/browser/parts/views/viewPaneContainer.js';
+} from '@/ui/workbench/parts/paneCompositeBar.js';
+import { IPaneCompositePart } from '@/ui/workbench/parts/paneCompositePart.js';
+import { CustomMenubarControl } from '@/ui/workbench/parts/titlebar/menubarControl.js';
+import { ViewPaneContainer } from '@/ui/workbench/parts/views/viewPaneContainer.js';
 import { IPaneComposite } from '@/vs/workbench/common/panecomposite.js';
 import {
     ACTIVITY_BAR_BACKGROUND,

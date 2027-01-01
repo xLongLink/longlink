@@ -28,7 +28,7 @@ import { Registry } from '@/vs/platform/registry/common/platform.js';
 import { registerIcon } from '@/vs/platform/theme/common/iconRegistry.js';
 import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
 
-import { ViewPaneContainer } from '@/vs/workbench/browser/parts/views/viewPaneContainer.js';
+import { ViewPaneContainer } from '@/ui/workbench/parts/views/viewPaneContainer.js';
 import { MarshalledCommentThread } from '@/vs/workbench/common/comments.js';
 import {
     Extensions as ViewExtensions,
@@ -44,8 +44,8 @@ import {
     COMMENTS_VIEW_ID,
     COMMENTS_VIEW_STORAGE_ID,
     COMMENTS_VIEW_TITLE
-} from '@/vs/workbench/contrib/comments/browser/commentsTreeViewer.js';
-import { CommentsPanel } from '@/vs/workbench/contrib/comments/browser/commentsView.js';
+} from '@/ui/features/comments/commentsTreeViewer.js';
+import { CommentsPanel } from '@/ui/features/comments/commentsView.js';
 import { ICellRange } from '@/vs/workbench/contrib/notebook/common/notebookRange.js';
 import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';

@@ -8,7 +8,7 @@ import { localize2 } from '@/vs/nls.js';
 import { IEditorOptions } from '@/vs/platform/editor/common/editor.js';
 import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
 
-import { NewTabButtonEntryAction } from '@/vs/workbench/browser/parts/editor/newTabButton.js';
+import { NewTabButtonEntryAction } from '@/ui/workbench/parts/editor/newTabButton.js';
 import { DEFAULT_EDITOR_ASSOCIATION } from '@/vs/workbench/common/editor.js';
 import { IEditorGroup } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
 import { IEditorResolverService } from '@/vs/workbench/services/editor/common/editorResolverService.js';

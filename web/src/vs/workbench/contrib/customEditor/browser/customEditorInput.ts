@@ -28,7 +28,7 @@ import { ILabelService } from '@/vs/platform/label/common/label.js';
 import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 import { IUndoRedoService } from '@/vs/platform/undoRedo/common/undoRedo.js';
 
-import { TextEditorPaneSelection } from '@/vs/workbench/browser/parts/editor/textEditor.js';
+import { TextEditorPaneSelection } from '@/ui/workbench/parts/editor/textEditor.js';
 import {
     createEditorOpenError,
     EditorInputCapabilities,

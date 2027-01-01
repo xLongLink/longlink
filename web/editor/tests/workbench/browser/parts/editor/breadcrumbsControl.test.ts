@@ -30,8 +30,8 @@ import {
     BreadcrumbsControl,
     BreadcrumbsControlFactory,
     IBreadcrumbsControlOptions
-} from '@/vs/workbench/browser/parts/editor/breadcrumbsControl.js';
-import { BreadcrumbsPicker } from '@/vs/workbench/browser/parts/editor/breadcrumbsPicker.js';
+} from '@/ui/workbench/parts/editor/breadcrumbsControl.js';
+import { BreadcrumbsPicker } from '@/ui/workbench/parts/editor/breadcrumbsPicker.js';
 import { IEditorGroupsView, IEditorGroupView } from '@/vs/workbench/browser/parts/editor/editor.js';
 import { IEditorPartOptions, IVisibleEditorPane } from '@/vs/workbench/common/editor.js';
 import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';

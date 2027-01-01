@@ -7,7 +7,7 @@ import { ArrayQueue, CompareResult } from '@/vs/base/common/arrays.js';
 import { onUnexpectedError } from '@/vs/base/common/errors.js';
 import { DisposableStore, IDisposable } from '@/vs/base/common/lifecycle.js';
 import { autorunOpts, IObservable } from '@/vs/base/common/observable.js';
-import { CodeEditorWidget } from '@/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
+import { CodeEditorWidget } from '@/ui/editor/widget/codeEditor/codeEditorWidget.js';
 import { IModelDeltaDecoration } from '@/vs/editor/common/model.js';
 import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
 

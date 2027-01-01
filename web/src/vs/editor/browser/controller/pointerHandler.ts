@@ -14,7 +14,7 @@ import { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
 import { NavigationCommandRevealType } from '@/vs/editor/browser/coreCommands.js';
 import { IMouseTarget, MouseTargetType } from '@/vs/editor/browser/editorBrowser.js';
 import { EditorMouseEvent, EditorPointerEventFactory } from '@/vs/editor/browser/editorDom.js';
-import { ViewController } from '@/vs/editor/browser/view/viewController.js';
+import { ViewController } from '@/ui/editor/view/viewController.js';
 import { TextAreaSyntethicEvents } from '@/vs/editor/browser/controller/editContext/textArea/textAreaEditContextInput.js';
 import { IPointerHandlerHelper, MouseHandler } from '@/vs/editor/browser/controller/mouseHandler.js';
 

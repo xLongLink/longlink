@@ -31,7 +31,7 @@ import {
     isSearchTreeMatch,
     RenderableMatch
 } from '@/vs/workbench/contrib/search/browser/searchTreeModel/searchTreeCommon.js';
-import { SearchView } from '@/vs/workbench/contrib/search/browser/searchView.js';
+import { SearchView } from '@/ui/features/search/searchView.js';
 
 export const category = nls.localize2('search', 'Search');
 

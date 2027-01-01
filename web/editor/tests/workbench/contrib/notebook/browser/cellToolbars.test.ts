@@ -29,7 +29,7 @@ import {
     ICellViewModel,
     INotebookEditorDelegate
 } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
-import { CellTitleToolbarPart } from '@/vs/workbench/contrib/notebook/browser/view/cellParts/cellToolbars.js';
+import { CellTitleToolbarPart } from '@/ui/features/notebook/view/cellParts/cellToolbars.js';
 import { setupInstantiationService } from '@web/editor/tests/workbench/contrib/notebook/browser/testNotebookEditor.js';
 
 suite('Notebook cell toolbars', () => {

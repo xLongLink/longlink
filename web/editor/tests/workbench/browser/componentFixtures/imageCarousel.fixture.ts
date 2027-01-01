@@ -9,7 +9,7 @@ import { VSBuffer } from '@/vs/base/common/buffer.js';
 import { CancellationToken } from '@/vs/base/common/cancellation.js';
 import { mock } from '@web/editor/tests/core/common/mock.js';
 
-import { ImageCarouselEditor } from '@/vs/workbench/contrib/imageCarousel/browser/imageCarouselEditor.js';
+import { ImageCarouselEditor } from '@/ui/features/imageCarousel/imageCarouselEditor.js';
 import { ImageCarouselEditorInput } from '@/vs/workbench/contrib/imageCarousel/browser/imageCarouselEditorInput.js';
 import {
     ICarouselImage,
@@ -23,7 +23,7 @@ import {
     defineThemedFixtureGroup,
     registerWorkbenchServices
 } from '@web/editor/tests/workbench/browser/componentFixtures/fixtureUtils.js';
-import '@/vs/workbench/contrib/imageCarousel/browser/media/imageCarousel.css';
+import '@/ui/features/imageCarousel/media/imageCarousel.css';
 import { Schemas } from '@/vs/base/common/network.js';
 import { IFileDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
 import { IFileService } from '@/vs/platform/files/common/files.js';

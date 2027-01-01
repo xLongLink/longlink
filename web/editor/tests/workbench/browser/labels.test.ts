@@ -16,7 +16,7 @@ import { TestThemeService } from '@web/editor/tests/platform/theme/common/testTh
 import { UnthemedProductIconTheme } from '@/vs/platform/theme/browser/iconsStyleSheet.js';
 import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
-import { DEFAULT_LABELS_CONTAINER, ResourceLabels } from '@/vs/workbench/browser/labels.js';
+import { DEFAULT_LABELS_CONTAINER, ResourceLabels } from '@/ui/workbench/labels.js';
 import { DecorationsService } from '@/vs/workbench/services/decorations/browser/decorationsService.js';
 import { IDecorationData, IDecorationsService } from '@/vs/workbench/services/decorations/common/decorations.js';
 import { workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';

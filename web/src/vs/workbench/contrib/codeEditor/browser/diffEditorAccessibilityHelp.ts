@@ -9,7 +9,7 @@ import {
     AccessibleDiffViewerNext,
     AccessibleDiffViewerPrev
 } from '@/vs/editor/browser/widget/diffEditor/commands.js';
-import { DiffEditorWidget } from '@/vs/editor/browser/widget/diffEditor/diffEditorWidget.js';
+import { DiffEditorWidget } from '@/ui/editor/widget/diffEditor/diffEditorWidget.js';
 import {
     AccessibleContentProvider,
     AccessibleViewProviderId,

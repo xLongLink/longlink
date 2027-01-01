@@ -21,7 +21,7 @@ import {
     ITextSearchPreviewOptions,
     resultIsMatch
 } from '@/vs/workbench/services/search/common/search.js';
-import { NotebookEditorWidget } from '@/vs/workbench/contrib/notebook/browser/notebookEditorWidget.js';
+import { NotebookEditorWidget } from '@/ui/features/notebook/notebookEditorWidget.js';
 import { isINotebookFileMatchNoModel } from '@/vs/workbench/contrib/search/common/searchNotebookHelpers.js';
 import { NotebookCompatibleFileMatch } from '@/vs/workbench/contrib/search/browser/notebookSearch/notebookSearchModel.js';
 import { isNotebookFileMatch } from '@/vs/workbench/contrib/search/browser/notebookSearch/notebookSearchModelBase.js';

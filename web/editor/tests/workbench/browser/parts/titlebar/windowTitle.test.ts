@@ -8,8 +8,8 @@ import assert from 'assert';
 import { mainWindow } from '@/vs/base/browser/window.js';
 import { Emitter, Event } from '@/vs/base/common/event.js';
 
-import '@/vs/workbench/browser/media/style.css';
-import '@/vs/workbench/browser/parts/titlebar/media/titlebarpart.css';
+import '@/ui/workbench/media/style.css';
+import '@/ui/workbench/parts/titlebar/media/titlebarpart.css';
 import { Codicon } from '@/vs/base/common/codicons.js';
 import { URI } from '@/vs/base/common/uri.js';
 import { mock } from '@web/editor/tests/core/common/mock.js';

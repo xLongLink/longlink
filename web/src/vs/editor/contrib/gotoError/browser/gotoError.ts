@@ -33,7 +33,7 @@ import { Position } from '@/vs/editor/common/core/position.js';
 import { Range } from '@/vs/editor/common/core/range.js';
 import { IEditorContribution } from '@/vs/editor/common/editorCommon.js';
 import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
-import { MarkerNavigationWidget } from '@/vs/editor/contrib/gotoError/browser/gotoErrorWidget.js';
+import { MarkerNavigationWidget } from '@/ui/editor/gotoError/gotoErrorWidget.js';
 import { IMarkerNavigationService, MarkerList } from '@/vs/editor/contrib/gotoError/browser/markerNavigationService.js';
 
 export class MarkerController implements IEditorContribution {

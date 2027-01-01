@@ -15,7 +15,7 @@ import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspa
 import { IDecorationData, IDecorationsProvider } from '@/vs/workbench/services/decorations/common/decorations.js';
 import { ExplorerItem } from '@/vs/workbench/contrib/files/common/explorerModel.js';
 import { IExplorerService } from '@/vs/workbench/contrib/files/browser/files.js';
-import { explorerRootErrorEmitter } from '@/vs/workbench/contrib/files/browser/views/explorerViewer.js';
+import { explorerRootErrorEmitter } from '@/ui/features/files/views/explorerViewer.js';
 
 export function provideDecorations(fileStat: ExplorerItem): IDecorationData | undefined {
     if (fileStat.isRoot && fileStat.error) {

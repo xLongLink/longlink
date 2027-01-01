@@ -15,7 +15,7 @@ import { LanguageFeaturesService } from '@/vs/editor/common/services/languageFea
 import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
 
 import { IEditorPaneSelectionChangeEvent } from '@/vs/workbench/common/editor.js';
-import { NotebookCellOutline } from '@/vs/workbench/contrib/notebook/browser/contrib/outline/notebookOutline.js';
+import { NotebookCellOutline } from '@/ui/features/notebook/contrib/outline/notebookOutline.js';
 import {
     IActiveNotebookEditor,
     INotebookEditor,
@@ -26,7 +26,7 @@ import { OutlineEntry } from '@/vs/workbench/contrib/notebook/browser/viewModel/
 import {
     computeContent,
     NotebookStickyLine
-} from '@/vs/workbench/contrib/notebook/browser/viewParts/notebookEditorStickyScroll.js';
+} from '@/ui/features/notebook/viewParts/notebookEditorStickyScroll.js';
 import { CellKind } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
 import { OutlineTarget } from '@/vs/workbench/services/outline/browser/outline.js';
 import { createNotebookCellList, setupInstantiationService, withTestNotebook } from '@web/editor/tests/workbench/contrib/notebook/browser/testNotebookEditor.js';

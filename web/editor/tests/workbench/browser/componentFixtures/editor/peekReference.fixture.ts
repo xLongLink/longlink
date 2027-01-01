@@ -3,6 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
+import { IPeekViewService } from '@/vs/editor/contrib/peekView/browser/peekViewService.js';
 import { asPromise } from '@/vs/base/common/async.js';
 import { onUnexpectedError } from '@/vs/base/common/errors.js';
 import { Emitter } from '@/vs/base/common/event.js';
@@ -13,12 +14,12 @@ import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import {
     CodeEditorWidget,
     ICodeEditorWidgetOptions
-} from '@/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
+} from '@/ui/editor/widget/codeEditor/codeEditorWidget.js';
 import { ITextModel } from '@/vs/editor/common/model.js';
 import { IResolvedTextEditorModel, ITextModelService } from '@/vs/editor/common/services/resolverService.js';
-import { LayoutData, ReferenceWidget } from '@/vs/editor/contrib/gotoSymbol/browser/peek/referencesWidget.js';
+import { LayoutData, ReferenceWidget } from '@/ui/editor/gotoSymbol/peek/referencesWidget.js';
 import { ReferencesModel } from '@/vs/editor/contrib/gotoSymbol/browser/referencesModel.js';
-import * as peekView from '@/vs/editor/contrib/peekView/browser/peekView.js';
+import * as peekView from '@/ui/editor/peekView/peekView.js';
 import { IListService, ListService } from '@/vs/platform/list/browser/listService.js';
 
 import {
@@ -30,8 +31,8 @@ import {
     registerWorkbenchServices
 } from '@web/editor/tests/workbench/browser/componentFixtures/fixtureUtils.js';
 
-import '@/vs/editor/contrib/peekView/browser/media/peekViewWidget.css';
-import '@/vs/editor/contrib/gotoSymbol/browser/peek/referencesWidget.css';
+import '@/ui/editor/peekView/media/peekViewWidget.css';
+import '@/ui/editor/gotoSymbol/peek/referencesWidget.css';
 import '@/ui/base/codicons/codiconStyles.js';
 
 const SAMPLE_CODE = `import { readFile, writeFile } from 'fs';
@@ -73,8 +74,8 @@ function renderPeekReference({ container, disposableStore, theme, focus }: Compo
             registerWorkbenchServices(reg);
             reg.define(IListService, ListService);
             reg.defineInstance(
-                peekView.IPeekViewService,
-                new (class extends mock<peekView.IPeekViewService>() {
+                IPeekViewService,
+                new (class extends mock<IPeekViewService>() {
                     declare readonly _serviceBrand: undefined;
                     override addExclusiveWidget(_editor: ICodeEditor, _widget: peekView.PeekViewWidget) {}
                 })()

@@ -12,7 +12,7 @@ import { Comment, CommentThread } from '@/vs/editor/common/languages.js';
 import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
 
-import { CommentNodeRenderer, CommentsMenus } from '@/vs/workbench/contrib/comments/browser/commentsTreeViewer.js';
+import { CommentNodeRenderer, CommentsMenus } from '@/ui/features/comments/commentsTreeViewer.js';
 import { CommentNode } from '@/vs/workbench/contrib/comments/common/commentModel.js';
 import { COMMENTS_SECTION } from '@/vs/workbench/contrib/comments/common/commentsConfiguration.js';
 import {
@@ -23,7 +23,7 @@ import {
     registerWorkbenchServices
 } from '@web/editor/tests/workbench/browser/componentFixtures/fixtureUtils.js';
 
-import '@/vs/workbench/contrib/comments/browser/media/panel.css';
+import '@/ui/features/comments/media/panel.css';
 
 function wrapAsTreeNode(element: CommentNode): ITreeNode<CommentNode> {
     return {

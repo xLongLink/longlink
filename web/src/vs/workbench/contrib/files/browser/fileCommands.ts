@@ -15,7 +15,7 @@ import { basename, isEqual, joinPath } from '@/vs/base/common/resources.js';
 import { URI } from '@/vs/base/common/uri.js';
 import * as nls from '@/vs/nls.js';
 import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
-import { EmbeddedCodeEditorWidget } from '@/vs/editor/browser/widget/codeEditor/embeddedCodeEditorWidget.js';
+import { EmbeddedCodeEditorWidget } from '@/ui/editor/widget/codeEditor/embeddedCodeEditorWidget.js';
 import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
 import { ITextModelService } from '@/vs/editor/common/services/resolverService.js';
 import { IClipboardService } from '@/vs/platform/clipboard/common/clipboardService.js';
@@ -62,7 +62,7 @@ import {
 } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
 import { IEditorService, ISaveEditorsOptions, SIDE_GROUP } from '@/vs/workbench/services/editor/common/editorService.js';
 import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
-import { IPaneCompositePartService } from '@/vs/workbench/services/panecomposite/browser/panecomposite.js';
+import { IPaneCompositePartService } from '@/ui/workbench/services/panecomposite/panecomposite.js';
 import { ITextFileService } from '@/vs/workbench/services/textfile/common/textfiles.js';
 import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
 import { IWorkspaceEditingService } from '@/vs/workbench/services/workspaces/common/workspaceEditing.js';
@@ -76,7 +76,7 @@ import {
     TextFileContentProvider,
     VIEWLET_ID
 } from '@/vs/workbench/contrib/files/common/files.js';
-import { ExplorerViewPaneContainer } from '@/vs/workbench/contrib/files/browser/explorerViewlet.js';
+import { ExplorerViewPaneContainer } from '@/ui/features/files/explorerViewlet.js';
 import {
     COMPARE_RESOURCE_COMMAND_ID,
     COMPARE_SELECTED_COMMAND_ID,
@@ -110,8 +110,8 @@ import {
     getResourceForCommand,
     IExplorerService
 } from '@/vs/workbench/contrib/files/browser/files.js';
-import { ExplorerView } from '@/vs/workbench/contrib/files/browser/views/explorerView.js';
-import { OpenEditorsView } from '@/vs/workbench/contrib/files/browser/views/openEditorsView.js';
+import { ExplorerView } from '@/ui/features/files/views/explorerView.js';
+import { OpenEditorsView } from '@/ui/features/files/views/openEditorsView.js';
 
 export const openWindowCommand = (
     accessor: ServicesAccessor,

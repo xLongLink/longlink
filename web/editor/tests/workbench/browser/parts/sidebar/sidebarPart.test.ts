@@ -10,7 +10,7 @@ import { Event } from '@/vs/base/common/event.js';
 import { mock } from '@web/editor/tests/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
-import { SidebarPart } from '@/vs/workbench/browser/parts/sidebar/sidebarPart.js';
+import { SidebarPart } from '@/ui/workbench/parts/sidebar/sidebarPart.js';
 import { IViewDescriptorService, ViewContainerLocation } from '@/vs/workbench/common/views.js';
 import { IWorkbenchLayoutService, Position } from '@/vs/workbench/services/layout/browser/layoutService.js';
 import { TestLayoutService, workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';

@@ -14,7 +14,7 @@ import { toDisposable } from '@/vs/base/common/lifecycle.js';
 import { mock } from '@web/editor/tests/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
-import { CodeEditorWidget } from '@/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
+import { CodeEditorWidget } from '@/ui/editor/widget/codeEditor/codeEditorWidget.js';
 import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
 import { Position } from '@/vs/editor/common/core/position.js';
 import { IRange } from '@/vs/editor/common/core/range.js';
@@ -29,12 +29,12 @@ import { IContextMenuService } from '@/vs/platform/contextview/browser/contextVi
 import sinon from 'sinon';
 
 import { CommentMenus } from '@/vs/workbench/contrib/comments/browser/commentMenus.js';
-import { CommentReply } from '@/vs/workbench/contrib/comments/browser/commentReply.js';
+import { CommentReply } from '@/ui/features/comments/commentReply.js';
 import { ICommentController, ICommentService } from '@/vs/workbench/contrib/comments/browser/commentService.js';
 import {
     calculateEditorHeight,
     SimpleCommentEditor
-} from '@/vs/workbench/contrib/comments/browser/simpleCommentEditor.js';
+} from '@/ui/features/comments/simpleCommentEditor.js';
 import { TestMenuService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 
 suite('CommentReply', () => {

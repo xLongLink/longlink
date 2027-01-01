@@ -12,7 +12,7 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/
 
 import { IViewBadge, IViewDescriptorService, ViewContainerLocation } from '@/vs/workbench/common/views.js';
 import { IWebviewService } from '@/vs/workbench/contrib/webview/browser/webview.js';
-import { WebviewViewPane } from '@/vs/workbench/contrib/webviewView/browser/webviewViewPane.js';
+import { WebviewViewPane } from '@/ui/features/webviewView/webviewViewPane.js';
 import { IWebviewViewService } from '@/vs/workbench/contrib/webviewView/browser/webviewViewService.js';
 import { IActivityService } from '@/vs/workbench/services/activity/common/activity.js';
 import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';

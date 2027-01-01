@@ -82,7 +82,7 @@ import {
     NullWebContentExtractorService
 } from '@/vs/platform/webContentExtractor/common/webContentExtractor.js';
 
-import { BrowserTitleService } from '@/vs/workbench/browser/parts/titlebar/titlebarPart.js';
+import { BrowserTitleService } from '@/vs/workbench/services/title/browser/browserTitleService.js';
 import { IProfileAwareExtensionManagementService } from '@/vs/workbench/services/extensionManagement/common/extensionManagement.js';
 import { WebExtensionManagementService } from '@/vs/workbench/services/extensionManagement/common/webExtensionManagementService.js';
 import { ITimerService, TimerService } from '@/vs/workbench/services/timer/browser/timerService.js';
@@ -148,6 +148,6 @@ import '@/vs/workbench/contrib/processExplorer/browser/processExplorer.web.contr
 
 // Browser View
 import '@/vs/workbench/contrib/browserView/browser/browserView.contribution.js';
-import '@/vs/workbench/contrib/browserView/browser/simpleBrowser.js';
+import '@/ui/features/browserView/simpleBrowser.js';
 
 //#endregion

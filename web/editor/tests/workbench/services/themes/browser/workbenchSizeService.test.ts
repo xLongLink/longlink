@@ -34,7 +34,7 @@ import {
 } from '@/vs/platform/theme/common/sizeRegistry.js';
 import { SIZE_CUSTOMIZATIONS_SETTING } from '@/vs/platform/theme/common/sizeService.js';
 
-import { PartOverlayCorners } from '@/vs/workbench/browser/part.js';
+import { PartOverlayCorners } from '@/ui/workbench/part.js';
 import {
     getFloatingEditorVerticalMargins,
     getFloatingPaneCompositeHorizontalMargins,
@@ -46,12 +46,12 @@ import { generateColorThemeCSS } from '@/vs/workbench/services/themes/browser/co
 import { WorkbenchSizeService } from '@/vs/workbench/services/themes/browser/workbenchSizeService.js';
 import { TestLayoutService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 import '@/vs/workbench/services/themes/common/themeConfiguration.js';
-import '@/vs/workbench/browser/media/floatingPanels.css';
-import '@/vs/workbench/browser/media/part.css';
-import '@/vs/workbench/contrib/modernUI/browser/media/editorBorder.css';
-import '@/vs/workbench/contrib/modernUI/browser/media/roundedCorners.css';
+import '@/ui/workbench/media/floatingPanels.css';
+import '@/ui/workbench/media/part.css';
+import '@/ui/features/modernUI/media/editorBorder.css';
+import '@/ui/features/modernUI/media/roundedCorners.css';
 import '@/ui/base/dialog/dialog.css';
-import '@/vs/platform/quickinput/browser/media/quickInput.css';
+import '@/ui/base/quickinput/media/quickInput.css';
 import { registerTestIframe } from '@web/editor/tests/core/browser/testWindow.js';
 
 suite('WorkbenchSizeService', () => {

@@ -11,7 +11,7 @@ import { EditorExtensionsRegistry } from '@/vs/editor/browser/editorExtensions.j
 import {
     CodeEditorWidget,
     ICodeEditorWidgetOptions
-} from '@/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
+} from '@/ui/editor/widget/codeEditor/codeEditorWidget.js';
 import { EditorOption, IEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
 import { CompletionItemKind, CompletionList } from '@/vs/editor/common/languages.js';
 import { CompletionModel, LineContext } from '@/vs/editor/contrib/suggest/browser/completionModel.js';
@@ -36,7 +36,7 @@ import {
 } from '@web/editor/tests/workbench/browser/componentFixtures/fixtureUtils.js';
 
 // CSS imports for the suggest widget
-import '@/vs/editor/contrib/suggest/browser/media/suggest.css';
+import '@/ui/editor/suggest/media/suggest.css';
 import '@/vs/editor/contrib/symbolIcons/browser/symbolIcons.js';
 import '@/ui/base/codicons/codiconStyles.js';
 

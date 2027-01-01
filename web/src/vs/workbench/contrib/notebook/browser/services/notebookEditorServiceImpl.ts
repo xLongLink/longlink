@@ -27,7 +27,7 @@ import {
     NotebookEditorInput
 } from '@/vs/workbench/contrib/notebook/common/notebookEditorInput.js';
 import { INotebookEditor, INotebookEditorCreationOptions } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
-import { getDefaultNotebookCreationOptions, NotebookEditorWidget } from '@/vs/workbench/contrib/notebook/browser/notebookEditorWidget.js';
+import { getDefaultNotebookCreationOptions, NotebookEditorWidget } from '@/ui/features/notebook/notebookEditorWidget.js';
 import { IBorrowValue, INotebookEditorService } from '@/vs/workbench/contrib/notebook/browser/services/notebookEditorService.js';
 
 export class NotebookEditorWidgetService implements INotebookEditorService {

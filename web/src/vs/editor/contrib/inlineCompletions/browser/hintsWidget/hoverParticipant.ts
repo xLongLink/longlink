@@ -30,8 +30,8 @@ import {
     RenderedHoverParts
 } from '@/vs/editor/contrib/hover/browser/hoverTypes.js';
 import { InlineCompletionsController } from '@/vs/editor/contrib/inlineCompletions/browser/controller/inlineCompletionsController.js';
-import { GhostTextView } from '@/vs/editor/contrib/inlineCompletions/browser/view/ghostText/ghostTextView.js';
-import { InlineSuggestionHintsContentWidget } from '@/vs/editor/contrib/inlineCompletions/browser/hintsWidget/inlineCompletionsHintsWidget.js';
+import { GhostTextView } from '@/ui/editor/inlineCompletions/view/ghostText/ghostTextView.js';
+import { InlineSuggestionHintsContentWidget } from '@/ui/editor/inlineCompletions/hintsWidget/inlineCompletionsHintsWidget.js';
 
 export class InlineCompletionsHover implements IHoverPart {
     constructor(

@@ -9,7 +9,7 @@ import { IAction, Separator } from '@/vs/base/common/actions.js';
 import { Emitter } from '@/vs/base/common/event.js';
 import { Disposable } from '@/vs/base/common/lifecycle.js';
 
-import { getFlatContextMenuActions } from '@/vs/platform/actions/browser/menuEntryActionViewItem.js';
+import { getFlatContextMenuActions } from '@/ui/base/actions/menuEntryActionViewItem.js';
 import { IMenuService, MenuId } from '@/vs/platform/actions/common/actions.js';
 import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
 import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';

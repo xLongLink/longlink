@@ -14,7 +14,7 @@ import { ITextModel } from '@/vs/editor/common/model.js';
 import { IModelService } from '@/vs/editor/common/services/model.js';
 import { IProductService } from '@/vs/platform/product/common/productService.js';
 
-import { PerfModelContentProvider } from '@/vs/workbench/contrib/performance/browser/perfviewEditor.js';
+import { PerfModelContentProvider } from '@/ui/features/performance/perfviewEditor.js';
 import { ITerminalService } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
 import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
 import { ILifecycleService } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';

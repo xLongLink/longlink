@@ -43,23 +43,23 @@ import { AgentSandboxSettingId } from '@/vs/platform/sandbox/common/settings.js'
 import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
 import * as sinon from 'sinon';
 
-import { SuggestEnabledInputWithHistory } from '@/vs/workbench/contrib/codeEditor/browser/suggestEnabledInput/suggestEnabledInput.js';
+import { SuggestEnabledInputWithHistory } from '@/ui/features/codeEditor/suggestEnabledInput/suggestEnabledInput.js';
 import {
     SettingsTarget,
     SettingsTargetsWidget
-} from '@/vs/workbench/contrib/preferences/browser/preferencesWidgets.js';
+} from '@/ui/features/preferences/preferencesWidgets.js';
 import {
     isSettingsSearchUpToDate,
     SettingsEditor2
-} from '@/vs/workbench/contrib/preferences/browser/settingsEditor2.js';
-import { SettingsTree, SettingTreeRenderers } from '@/vs/workbench/contrib/preferences/browser/settingsTree.js';
+} from '@/ui/features/preferences/settingsEditor2.js';
+import { SettingsTree, SettingTreeRenderers } from '@/ui/features/preferences/settingsTree.js';
 import {
     parseQuery,
     SettingsTreeElement,
     SettingsTreeModel,
     SettingsTreeSettingElement
 } from '@/vs/workbench/contrib/preferences/browser/settingsTreeModels.js';
-import { TOCTree, TOCTreeModel } from '@/vs/workbench/contrib/preferences/browser/tocTree.js';
+import { TOCTree, TOCTreeModel } from '@/ui/features/preferences/tocTree.js';
 import { IPreferencesSearchService } from '@/vs/workbench/contrib/preferences/common/preferences.js';
 import { ILayoutSettings } from '@/vs/workbench/services/configuration/common/configuration.js';
 import {

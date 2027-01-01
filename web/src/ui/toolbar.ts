@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 
+import { html, LitElement } from '@/ui/base/lit.js';
 import { navigationIndex } from '@/ui/navigation.js';
-import { html, LitElement } from '@/vs/base/browser/lit.js';
 import '@/ui/styles.css';
 
 export class Toolbar extends LitElement {

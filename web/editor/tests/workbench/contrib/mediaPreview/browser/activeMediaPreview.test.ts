@@ -10,13 +10,13 @@ import { upcastPartial } from '@web/editor/tests/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 import { MockContextKeyService } from '@web/editor/tests/platform/keybinding/common/mockKeybindingService.js';
 
-import { SideBySideEditor } from '@/vs/workbench/browser/parts/editor/sideBySideEditor.js';
+import { SideBySideEditor } from '@/ui/workbench/parts/editor/sideBySideEditor.js';
 import { IEditorPane, IVisibleEditorPane } from '@/vs/workbench/common/editor.js';
 import {
     ActiveImagePreviewContext,
     ActiveImagePreviewContextKeyContribution
 } from '@/vs/workbench/contrib/mediaPreview/browser/activeMediaPreview.js';
-import { ImagePreviewEditor } from '@/vs/workbench/contrib/mediaPreview/browser/imagePreviewEditor.js';
+import { ImagePreviewEditor } from '@/ui/features/mediaPreview/imagePreviewEditor.js';
 import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 
 suite('Media Preview - ActiveImagePreviewContext', () => {

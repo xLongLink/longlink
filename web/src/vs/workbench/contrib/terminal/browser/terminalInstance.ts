@@ -150,12 +150,12 @@ import { openContextMenu } from '@/vs/workbench/contrib/terminal/browser/termina
 import { TerminalEditorInput } from '@/vs/workbench/contrib/terminal/browser/terminalEditorInput.js';
 import { TerminalExtensionsRegistry } from '@/vs/workbench/contrib/terminal/browser/terminalExtensions.js';
 import { createColorStyleElement, getColorClass, getStandardColors } from '@/vs/workbench/contrib/terminal/browser/terminalIcon.js';
-import { TerminalIconPicker } from '@/vs/workbench/contrib/terminal/browser/terminalIconPicker.js';
+import { TerminalIconPicker } from '@/ui/features/terminal/terminalIconPicker.js';
 import { TerminalProcessManager } from '@/vs/workbench/contrib/terminal/browser/terminalProcessManager.js';
 import { TerminalResizeDebouncer } from '@/vs/workbench/contrib/terminal/browser/terminalResizeDebouncer.js';
 import { ITerminalStatusList, TerminalStatus, TerminalStatusList } from '@/vs/workbench/contrib/terminal/browser/terminalStatusList.js';
 import { getDroppedResource, getTerminalResourcesFromDragEvent, getTerminalUri } from '@/vs/workbench/contrib/terminal/browser/terminalUri.js';
-import { TerminalWidgetManager } from '@/vs/workbench/contrib/terminal/browser/widgets/widgetManager.js';
+import { TerminalWidgetManager } from '@/ui/features/terminal/widgets/widgetManager.js';
 import { LineDataEventAddon } from '@/vs/workbench/contrib/terminal/browser/xterm/lineDataEventAddon.js';
 import { getXtermScaledDimensions, XtermTerminal } from '@/vs/workbench/contrib/terminal/browser/xterm/xtermTerminal.js';
 

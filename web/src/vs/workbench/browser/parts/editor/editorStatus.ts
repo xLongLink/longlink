@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { handleAsync, onUnexpectedError } from '@/vs/base/common/errors.js';
-import '@/vs/workbench/browser/parts/editor/media/editorstatus.css';
+import '@/ui/workbench/parts/editor/media/editorstatus.css';
 import { getWindowById, runAtThisOrScheduleAtNextAnimationFrame } from '@/vs/base/browser/dom.js';
 import { Promises, timeout } from '@/vs/base/common/async.js';
 import { Emitter, Event } from '@/vs/base/common/event.js';
@@ -78,8 +78,8 @@ import {
     ITextFileService
 } from '@/vs/workbench/services/textfile/common/textfiles.js';
 import { UntitledTextEditorInput } from '@/vs/workbench/services/untitled/common/untitledTextEditorInput.js';
-import { BinaryResourceDiffEditor } from '@/vs/workbench/browser/parts/editor/binaryDiffEditor.js';
-import { BaseBinaryResourceEditor } from '@/vs/workbench/browser/parts/editor/binaryEditor.js';
+import { BinaryResourceDiffEditor } from '@/ui/workbench/parts/editor/binaryDiffEditor.js';
+import { BaseBinaryResourceEditor } from '@/ui/workbench/parts/editor/binaryEditor.js';
 
 class SideBySideEditorEncodingSupport implements IEncodingSupport {
     constructor(

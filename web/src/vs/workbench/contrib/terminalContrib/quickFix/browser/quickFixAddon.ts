@@ -22,7 +22,7 @@ import {
     AccessibilitySignal,
     IAccessibilitySignalService
 } from '@/vs/platform/accessibilitySignal/browser/accessibilitySignalService.js';
-import { ActionListItemKind, IActionListItem } from '@/vs/platform/actionWidget/browser/actionList.js';
+import { ActionListItemKind, IActionListItem } from '@/ui/base/actionWidget/actionList.js';
 import { IActionWidgetService } from '@/vs/platform/actionWidget/browser/actionWidget.js';
 import { ActionSet } from '@/vs/platform/actionWidget/common/actionWidget.js';
 import { ICommandService } from '@/vs/platform/commands/common/commands.js';

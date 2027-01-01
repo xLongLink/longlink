@@ -19,7 +19,7 @@ import { TestNotificationService } from '@web/editor/tests/platform/notification
 
 import { TabFocus } from '@/vs/editor/browser/config/tabFocus.js';
 import { ContentWidgetPositionPreference, MouseTargetType } from '@/vs/editor/browser/editorBrowser.js';
-import { CodeEditorWidget } from '@/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
+import { CodeEditorWidget } from '@/ui/editor/widget/codeEditor/codeEditorWidget.js';
 import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
 import { Position } from '@/vs/editor/common/core/position.js';
 import { Range } from '@/vs/editor/common/core/range.js';

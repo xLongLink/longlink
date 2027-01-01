@@ -16,14 +16,14 @@ import { Emitter, IValueWithChangeEvent } from '@/vs/base/common/event.js';
 import { mock } from '@web/editor/tests/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
-import { ActionWidgetDropdownActionViewItem } from '@/vs/platform/actions/browser/actionWidgetDropdownActionViewItem.js';
+import { ActionWidgetDropdownActionViewItem } from '@/ui/base/actions/actionWidgetDropdownActionViewItem.js';
 import {
     IActionListCloseAnimation,
     IActionListDelegate,
     IActionListItem,
     IActionListOptions,
     IActionListUpdateOptions
-} from '@/vs/platform/actionWidget/browser/actionList.js';
+} from '@/ui/base/actionWidget/actionList.js';
 import { IActionWidgetService } from '@/vs/platform/actionWidget/browser/actionWidget.js';
 import {
     ACTION_WIDGET_DROPDOWN_MOTION_CLASS,
@@ -31,7 +31,7 @@ import {
     actionWidgetDropdownCloseAnimation,
     IActionWidgetDropdownAction,
     withActionWidgetDropdownMotion
-} from '@/vs/platform/actionWidget/browser/actionWidgetDropdown.js';
+} from '@/ui/base/actionWidget/actionWidgetDropdown.js';
 import { NullTelemetryService } from '@/vs/platform/telemetry/common/telemetryUtils.js';
 import { MockContextKeyService, MockKeybindingService } from '@web/editor/tests/platform/keybinding/common/mockKeybindingService.js';
 
