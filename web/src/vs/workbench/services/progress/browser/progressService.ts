@@ -49,7 +49,7 @@ import { createWorkbenchDialogOptions } from '@/vs/workbench/browser/parts/dialo
 import { IViewDescriptorService, ViewContainerLocation } from '@/vs/workbench/common/views.js';
 import { IActivityService, ProgressBadge } from '@/vs/workbench/services/activity/common/activity.js';
 import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
-import { IPaneCompositePartService } from '@/ui/workbench/services/panecomposite/panecomposite.js';
+import { IPaneCompositePartService } from '@/vs/workbench/services/panecomposite/browser/panecomposite.js';
 import {
     IStatusbarEntry,
     IStatusbarEntryAccessor,

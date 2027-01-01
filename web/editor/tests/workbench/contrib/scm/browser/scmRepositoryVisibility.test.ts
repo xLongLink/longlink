@@ -11,7 +11,7 @@ import { ContextKeyService } from '@/vs/platform/contextkey/browser/contextKeySe
 import { RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
 import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
 
-import { ContextKeys } from '@/ui/features/scm/scmViewPane.js';
+import { ContextKeys } from '@/vs/workbench/contrib/scm/browser/scmViewActions.js';
 import { ISCMProvider, ISCMRepository } from '@/vs/workbench/contrib/scm/common/scm.js';
 
 suite('SCM repository visibility context keys', () => {

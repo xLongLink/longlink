@@ -42,7 +42,7 @@ import {
     Position,
     positionToString
 } from '@/vs/workbench/services/layout/browser/layoutService.js';
-import { IPaneCompositePartService } from '@/ui/workbench/services/panecomposite/panecomposite.js';
+import { IPaneCompositePartService } from '@/vs/workbench/services/panecomposite/browser/panecomposite.js';
 import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
 import { SwitchCompositeViewAction } from '@/ui/workbench/parts/compositeBarActions.js';
 

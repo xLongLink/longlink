@@ -16,7 +16,6 @@ import { KeyCode } from '@/vs/base/common/keyCodes.js';
 import { toDisposable } from '@/vs/base/common/lifecycle.js';
 import { ThemeIcon } from '@/vs/base/common/themables.js';
 import { localize } from '@/vs/nls.js';
-import { CommandsRegistry } from '@/vs/platform/commands/common/commands.js';
 import { IContextKey, IContextKeyService, RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
 import { getIconRegistry } from '@/vs/platform/theme/common/iconRegistry.js';
 import '@/ui/workbench/services/userDataProfile/iconSelectBox.css';
@@ -152,29 +151,4 @@ export class WorkbenchIconSelectBox extends IconSelectBox {
             this.domNode.style.height = 'auto';
         }
     }
-}
-
-for (const [id, handler] of [
-    ['iconSelectBox.focusUp', (box: WorkbenchIconSelectBox) => box.focusPreviousRow()],
-    ['iconSelectBox.focusDown', (box: WorkbenchIconSelectBox) => box.focusNextRow()],
-    ['iconSelectBox.focusNext', (box: WorkbenchIconSelectBox) => box.focusNext()],
-    ['iconSelectBox.focusPrevious', (box: WorkbenchIconSelectBox) => box.focusPrevious()],
-    ['iconSelectBox.focusFirst', (box: WorkbenchIconSelectBox) => box.focusFirst()],
-    ['iconSelectBox.focusLast', (box: WorkbenchIconSelectBox) => box.focusLast()],
-    [
-        'iconSelectBox.selectFocused',
-        (box: WorkbenchIconSelectBox) => {
-            const index = box.getFocus()[0];
-            if (index !== undefined) {
-                box.setSelection(index);
-            }
-        }
-    ]
-] as const) {
-    CommandsRegistry.registerCommand(id, () => {
-        const box = WorkbenchIconSelectBox.getFocusedWidget();
-        if (box) {
-            handler(box);
-        }
-    });
 }

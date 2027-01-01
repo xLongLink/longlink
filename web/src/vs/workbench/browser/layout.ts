@@ -137,7 +137,7 @@ import {
     ZenModeSettings
 } from '@/vs/workbench/services/layout/browser/layoutService.js';
 import { ILifecycleService, StartupKind } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
-import { IPaneCompositePartService } from '@/ui/workbench/services/panecomposite/panecomposite.js';
+import { IPaneCompositePartService } from '@/vs/workbench/services/panecomposite/browser/panecomposite.js';
 import { IStatusbarService } from '@/vs/workbench/services/statusbar/browser/statusbar.js';
 import { ITitleService } from '@/vs/workbench/services/title/browser/titleService.js';
 import { Part, relayoutWorkbenchParts, updateSashEndpoints } from '@/ui/workbench/part.js';

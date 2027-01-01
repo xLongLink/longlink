@@ -39,7 +39,8 @@ import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 import { IComposite } from '@/vs/workbench/common/composite.js';
 import { IWorkbenchLayoutService } from '@/vs/workbench/services/layout/browser/layoutService.js';
 import { AbstractProgressScope, ScopedProgressIndicator } from '@/vs/workbench/services/progress/browser/progressIndicator.js';
-import { Composite, CompositeRegistry } from '@/ui/workbench/composite.js';
+import { Composite } from '@/ui/workbench/composite.js';
+import { CompositeRegistry } from '@/vs/workbench/browser/compositeRegistry.js';
 import { IPartOptions, Part } from '@/ui/workbench/part.js';
 
 export interface ICompositeTitleLabel {

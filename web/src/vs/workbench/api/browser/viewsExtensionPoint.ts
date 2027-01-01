@@ -23,7 +23,7 @@ import { IInstantiationService } from '@/vs/platform/instantiation/common/instan
 import { ILogService } from '@/vs/platform/log/common/log.js';
 import { Registry } from '@/vs/platform/registry/common/platform.js';
 
-import { Extensions as ViewletExtensions, PaneCompositeRegistry } from '@/ui/workbench/panecomposite.js';
+import { Extensions as ViewletExtensions, PaneCompositeRegistry } from '@/vs/workbench/browser/paneCompositeRegistry.js';
 import { CustomTreeView, TreeViewPane } from '@/ui/workbench/parts/views/treeView.js';
 import { ViewPaneContainer } from '@/ui/workbench/parts/views/viewPaneContainer.js';
 import { IWorkbenchContribution, registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';

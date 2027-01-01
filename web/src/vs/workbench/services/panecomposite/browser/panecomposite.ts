@@ -7,7 +7,7 @@ import { Event } from '@/vs/base/common/event.js';
 import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 import { IProgressIndicator } from '@/vs/platform/progress/common/progress.js';
 
-import { PaneCompositeDescriptor } from '@/ui/workbench/panecomposite.js';
+import { PaneCompositeDescriptor } from '@/vs/workbench/browser/paneCompositeRegistry.js';
 import { IPaneComposite } from '@/vs/workbench/common/panecomposite.js';
 import { ViewContainerLocation } from '@/vs/workbench/common/views.js';
 import { SINGLE_WINDOW_PARTS } from '@/vs/workbench/services/layout/browser/layoutService.js';

@@ -51,8 +51,8 @@ import {
     openSCMStructuralDiff,
     SCMStructuralDiffRenderer
 } from '@/ui/features/scm/scmStructuralDiffRenderer.js';
+import { ContextKeys } from '@/vs/workbench/contrib/scm/browser/scmViewActions.js';
 import {
-    ContextKeys,
     getSCMTreeTwistieCssClass,
     isSCMTreeElementCollapsedByDefault,
     SCMAccessibilityProvider,
@@ -62,6 +62,7 @@ import {
     SCMViewPane,
     shouldAlignSCMTreeIconsAndTwisties
 } from '@/ui/features/scm/scmViewPane.js';
+
 import {
     ISCMProvider,
     ISCMResource,

@@ -2,13 +2,13 @@
  *  Copyright (c) Microsoft Corporation. All rights reserved.
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
+import { renderActionWidget } from '@/ui/base/actionWidget/actionWidget.js';
 import * as dom from '@/vs/base/browser/dom.js';
-import { ActionBar } from '@/ui/base/actionbar/actionbar.js';
 import { hasRequiredAncestorClasses, IAnchor } from '@/ui/base/contextview/contextview.js';
 import { IAction } from '@/vs/base/common/actions.js';
 import { disposableTimeout } from '@/vs/base/common/async.js';
 import { KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
-import { Disposable, DisposableStore, IDisposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import { Disposable, IDisposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
 import { StandardMouseEvent } from '@/vs/base/browser/mouseEvent.js';
 import { IListAccessibilityProvider } from '@/ui/base/list/listWidget.js';
 import { localize, localize2 } from '@/vs/nls.js';
@@ -29,11 +29,7 @@ import {
     IActionListUpdateOptions,
     previewSelectedActionCommand
 } from '@/ui/base/actionWidget/actionList.js';
-import {
-    ACTION_WIDGET_ANIMATED_CLASS,
-    ACTION_WIDGET_DROPDOWN_MOTION_CLASS,
-    finishActionWidgetOpeningAnimation
-} from '@/ui/base/actionWidget/actionWidgetMotion.js';
+import { ACTION_WIDGET_ANIMATED_CLASS, finishActionWidgetOpeningAnimation } from '@/ui/base/actionWidget/actionWidgetMotion.js';
 
 registerColor(
     'actionBar.toggledBackground',
@@ -167,7 +163,17 @@ export class ActionWidgetService extends Disposable implements IActionWidgetServ
                 render: (container: HTMLElement) => {
                     visibleContext.set(true);
                     this._widgetUser = user;
-                    return this._renderWidget(container, list, actionBarActions ?? [], listOptions);
+                    this._list.value = list;
+                    const { widget, renderDisposables } = renderActionWidget(
+                        container,
+                        ActionWidgetContextKeys.FilterFocused.bindTo(this._contextKeyService),
+                        () => this.hide(true),
+                        list,
+                        actionBarActions ?? [],
+                        listOptions
+                    );
+                    this._widgetElement = widget;
+                    return renderDisposables;
                 },
                 onHide: (didCancel?: boolean) => {
                     visibleContext.reset();
@@ -280,144 +286,6 @@ export class ActionWidgetService extends Disposable implements IActionWidgetServ
         this._widgetElement = undefined;
         this._widgetUser = undefined;
         this._list.clear();
-    }
-
-    private _renderWidget(
-        element: HTMLElement,
-        list: ActionList<unknown>,
-        actionBarActions: readonly IAction[],
-        listOptions: IActionListOptions | undefined
-    ): IDisposable {
-        const widget = document.createElement('div');
-        widget.classList.add('action-widget');
-        const widgetClassNames = list.widgetClassName?.split(/\s+/).filter(Boolean);
-        if (widgetClassNames?.length) {
-            widget.classList.add(
-                ...widgetClassNames.filter((className) => className !== ACTION_WIDGET_DROPDOWN_MOTION_CLASS)
-            );
-        }
-        element.appendChild(widget);
-        this._widgetElement = widget;
-
-        this._list.value = list;
-        if (this._list.value) {
-            if (this._list.value.headerContainer) {
-                widget.appendChild(this._list.value.headerContainer);
-            }
-            if (this._list.value.filterContainer) {
-                widget.appendChild(this._list.value.filterContainer);
-            }
-            widget.appendChild(this._list.value.domNode);
-            if (this._list.value.footerContainer) {
-                widget.appendChild(this._list.value.footerContainer);
-            }
-        } else {
-            throw new Error('List has no value');
-        }
-        const renderDisposables = new DisposableStore();
-        if (listOptions?.filterAsCombobox) {
-            renderDisposables.add(
-                dom.addStandardDisposableListener(widget, 'keydown', (e) => {
-                    if (e.keyCode === KeyCode.Escape && !e.browserEvent.isComposing) {
-                        dom.EventHelper.stop(e, true);
-                        this.hide(true);
-                    }
-                })
-            );
-        }
-
-        // Clicking the header banner must not move focus out of the list, which
-        // would blur the widget and dismiss it.
-        const headerContainer = this._list.value.headerContainer;
-        if (headerContainer) {
-            renderDisposables.add(
-                dom.addDisposableGenericMouseDownListener(headerContainer, (e) => e.preventDefault())
-            );
-        }
-        let suppressBlurHideUntil = 0;
-        renderDisposables.add(
-            dom.addDisposableGenericMouseDownListener(widget, () => {
-                suppressBlurHideUntil = Date.now() + 1000;
-            })
-        );
-
-        // Invisible div to block mouse interaction in the rest of the UI
-        const menuBlock = document.createElement('div');
-        const block = element.appendChild(menuBlock);
-        block.classList.add('context-view-block');
-        renderDisposables.add(dom.addDisposableGenericMouseDownListener(block, (e) => e.stopPropagation()));
-
-        // Action bar
-        let actionBarWidth = 0;
-        if (actionBarActions.length) {
-            const actionBar = this._createActionBar('.action-widget-action-bar', actionBarActions);
-            if (actionBar) {
-                widget.appendChild(actionBar.getContainer().parentElement!);
-                renderDisposables.add(actionBar);
-                actionBarWidth = actionBar.getContainer().offsetWidth;
-            }
-        }
-
-        const width = this._list.value?.layout(actionBarWidth);
-        widget.style.width = `${width}px`;
-
-        // Track filter input focus state
-        const filterFocusedContext = ActionWidgetContextKeys.FilterFocused.bindTo(this._contextKeyService);
-        renderDisposables.add({ dispose: () => filterFocusedContext.reset() });
-        if (this._list.value?.filterInput) {
-            const filterInput = this._list.value.filterInput;
-            renderDisposables.add(
-                dom.addDisposableListener(filterInput, 'focus', () => filterFocusedContext.set(true))
-            );
-            renderDisposables.add(
-                dom.addDisposableListener(filterInput, 'blur', () => filterFocusedContext.set(false))
-            );
-        }
-
-        const focusTracker = renderDisposables.add(dom.trackFocus(element));
-        const pendingBlurHide = renderDisposables.add(new MutableDisposable<IDisposable>());
-        renderDisposables.add(focusTracker.onDidFocus(() => pendingBlurHide.clear()));
-        renderDisposables.add(
-            focusTracker.onDidBlur(() => {
-                const runBlurHide = () => {
-                    const remainingSuppression = suppressBlurHideUntil - Date.now();
-                    if (remainingSuppression > 0) {
-                        pendingBlurHide.value = disposableTimeout(runBlurHide, remainingSuppression);
-                        return;
-                    }
-                    // Don't hide if focus moved to a hover or submenu that belongs to this action widget
-                    const activeElement = dom.getActiveElement();
-                    if (
-                        activeElement &&
-                        (element.contains(activeElement) ||
-                            activeElement.closest('.action-widget-hover') ||
-                            activeElement.closest('.action-list-submenu-panel'))
-                    ) {
-                        return;
-                    }
-                    this.hide(true);
-                };
-                pendingBlurHide.value = disposableTimeout(runBlurHide, 75);
-            })
-        );
-
-        // Measure the popup before applying its entrance transform.
-        if (widgetClassNames?.length) {
-            widget.classList.add(...widgetClassNames);
-        }
-        widget.classList.add(ACTION_WIDGET_ANIMATED_CLASS);
-        return renderDisposables;
-    }
-
-    private _createActionBar(className: string, actions: readonly IAction[]): ActionBar | undefined {
-        if (!actions.length) {
-            return undefined;
-        }
-
-        const container = dom.$(className);
-        const actionBar = new ActionBar(container);
-        actionBar.push(actions, { icon: false, label: true });
-        return actionBar;
     }
 
     private _onWidgetClosed(didCancel?: boolean): void {

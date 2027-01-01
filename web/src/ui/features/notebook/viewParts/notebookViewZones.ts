@@ -6,19 +6,8 @@
 import { createFastDomNode, FastDomNode } from '@/vs/base/browser/fastDomNode.js';
 import { onUnexpectedError } from '@/vs/base/common/errors.js';
 import { Disposable } from '@/vs/base/common/lifecycle.js';
-import { localize2 } from '@/vs/nls.js';
-import { ServicesAccessor } from '@/vs/editor/browser/editorExtensions.js';
-import { Categories } from '@/vs/platform/action/common/actionCommonCategories.js';
-import { Action2, registerAction2 } from '@/vs/platform/actions/common/actions.js';
-import { IsDevelopmentContext } from '@/vs/platform/contextkey/common/contextkeys.js';
 
-import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
-import {
-    getNotebookEditorFromEditorPane,
-    INotebookViewCellsUpdateEvent,
-    INotebookViewZone,
-    INotebookViewZoneChangeAccessor
-} from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { INotebookViewCellsUpdateEvent, INotebookViewZone, INotebookViewZoneChangeAccessor } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
 import { NotebookCellListView } from '@/ui/features/notebook/view/notebookCellListView.js';
 import { ICoordinatesConverter } from '@/vs/workbench/contrib/notebook/browser/view/notebookRenderingCommon.js';
 import { CellViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/notebookViewModelImpl.js';
@@ -223,54 +212,9 @@ function safeInvoke1Arg<T>(func: (arg: T) => void, arg1: T): void {
     }
 }
 
-class ToggleNotebookViewZoneDeveloperAction extends Action2 {
-    static viewZoneIds: string[] = [];
-    constructor() {
-        super({
-            id: 'notebook.developer.addViewZones',
-            title: localize2('workbench.notebook.developer.addViewZones', 'Toggle Notebook View Zones'),
-            category: Categories.Developer,
-            precondition: IsDevelopmentContext,
-            f1: true
-        });
-    }
-
-    run(accessor: ServicesAccessor): void {
-        const editorService = accessor.get(IEditorService);
-        const editor = getNotebookEditorFromEditorPane(editorService.activeEditorPane);
-
-        if (!editor) {
-            return;
-        }
-
-        if (ToggleNotebookViewZoneDeveloperAction.viewZoneIds.length > 0) {
-            // remove all view zones
-            editor.changeViewZones((accessor) => {
-                // remove all view zones in reverse order, to follow how we handle this in the prod code
-                ToggleNotebookViewZoneDeveloperAction.viewZoneIds.reverse().forEach((id) => {
-                    accessor.removeZone(id);
-                });
-                ToggleNotebookViewZoneDeveloperAction.viewZoneIds = [];
-            });
-        } else {
-            editor.changeViewZones((accessor) => {
-                const cells = editor.getCellsInRange();
-                if (cells.length === 0) {
-                    return;
-                }
-
-                const viewZoneIds: string[] = [];
-                for (let i = 0; i < cells.length; i++) {
-                    const domNode = document.createElement('div');
-                    domNode.innerText = `View Zone ${i}`;
-                    domNode.style.backgroundColor = 'rgba(0, 255, 0, 0.5)';
-                    const viewZoneId = accessor.addZone({ afterModelPosition: i, heightInPx: 200, domNode: domNode });
-                    viewZoneIds.push(viewZoneId);
-                }
-                ToggleNotebookViewZoneDeveloperAction.viewZoneIds = viewZoneIds;
-            });
-        }
-    }
+export function createDebugViewZone(index: number): INotebookViewZone {
+    const domNode = document.createElement('div');
+    domNode.innerText = `View Zone ${index}`;
+    domNode.style.backgroundColor = 'rgba(0, 255, 0, 0.5)';
+    return { afterModelPosition: index, heightInPx: 200, domNode };
 }
-
-registerAction2(ToggleNotebookViewZoneDeveloperAction);

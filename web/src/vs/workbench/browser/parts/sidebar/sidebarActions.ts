@@ -15,7 +15,7 @@ import { KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsReg
 import { SideBarVisibleContext } from '@/vs/workbench/common/contextkeys.js';
 import { ViewContainerLocation } from '@/vs/workbench/common/views.js';
 import { IWorkbenchLayoutService, Parts } from '@/vs/workbench/services/layout/browser/layoutService.js';
-import { IPaneCompositePartService } from '@/ui/workbench/services/panecomposite/panecomposite.js';
+import { IPaneCompositePartService } from '@/vs/workbench/services/panecomposite/browser/panecomposite.js';
 
 registerAction2(
     class extends Action2 {

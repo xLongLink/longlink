@@ -256,11 +256,8 @@ import {
 } from '@/vs/platform/workspaces/common/workspaces.js';
 
 import { EditorPaneDescriptor, IEditorPaneRegistry } from '@/vs/workbench/browser/editor.js';
-import {
-    Extensions as PaneCompositeExtensions,
-    PaneComposite,
-    PaneCompositeDescriptor
-} from '@/ui/workbench/panecomposite.js';
+import { PaneComposite } from '@/ui/workbench/panecomposite.js';
+import { Extensions as PaneCompositeExtensions, PaneCompositeDescriptor } from '@/vs/workbench/browser/paneCompositeRegistry.js';
 import { Part } from '@/ui/workbench/part.js';
 import {
     DEFAULT_EDITOR_PART_OPTIONS,
@@ -430,7 +427,7 @@ import {
 import {
     IPaneCompositePartService,
     IPinnedViewContainerState
-} from '@/ui/workbench/services/panecomposite/panecomposite.js';
+} from '@/vs/workbench/services/panecomposite/browser/panecomposite.js';
 import { IPathService } from '@/vs/workbench/services/path/common/pathService.js';
 import {
     AccountPolicyGateState,
