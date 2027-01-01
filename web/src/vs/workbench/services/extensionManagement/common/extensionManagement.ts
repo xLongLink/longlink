@@ -4,22 +4,8 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { Event } from '@/vs/base/common/event.js';
-import { IMarkdownString } from '@/vs/base/common/htmlContent.js';
-import { URI } from '@/vs/base/common/uri.js';
-import {
-    DidUninstallExtensionEvent,
-    DidUpdateExtensionMetadata,
-    IExtensionManagementService,
-    IGalleryExtension,
-    ILocalExtension,
-    InstallExtensionEvent,
-    InstallExtensionInfo,
-    InstallExtensionResult,
-    InstallOptions,
-    Metadata,
-    UninstallExtensionEvent
-} from '@/vs/platform/extensionManagement/common/extensionManagement.js';
-import { IExtension, IExtensionIdentifier, IExtensionManifest } from '@/vs/platform/extensions/common/extensions.js';
+import { DidUninstallExtensionEvent, DidUpdateExtensionMetadata, IExtensionManagementService, ILocalExtension, InstallExtensionResult, Metadata } from '@/vs/platform/extensionManagement/common/extensionManagement.js';
+import { IExtension } from '@/vs/platform/extensions/common/extensions.js';
 import { createDecorator, refineServiceDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 
 export type DidChangeProfileEvent = { readonly added: ILocalExtension[]; readonly removed: ILocalExtension[] };
@@ -57,73 +43,6 @@ export interface IExtensionManagementServerService {
     readonly webExtensionManagementServer: IExtensionManagementServer | null;
     getExtensionManagementServer(extension: IExtension): IExtensionManagementServer | null;
     getExtensionInstallLocation(extension: IExtension): ExtensionInstallLocation | null;
-}
-
-export interface IResourceExtension {
-    readonly type: 'resource';
-    readonly identifier: IExtensionIdentifier;
-    readonly location: URI;
-    readonly manifest: IExtensionManifest;
-    readonly readmeUri?: URI;
-    readonly changelogUri?: URI;
-}
-
-export type InstallExtensionOnServerEvent = InstallExtensionEvent & { server: IExtensionManagementServer };
-export type UninstallExtensionOnServerEvent = UninstallExtensionEvent & { server: IExtensionManagementServer };
-export type DidUninstallExtensionOnServerEvent = DidUninstallExtensionEvent & { server: IExtensionManagementServer };
-export type DidChangeProfileForServerEvent = DidChangeProfileEvent & { server: IExtensionManagementServer };
-
-export interface IPublisherInfo {
-    readonly publisher: string;
-    readonly publisherDisplayName: string;
-}
-
-export const IWorkbenchExtensionManagementService = refineServiceDecorator<
-    IProfileAwareExtensionManagementService,
-    IWorkbenchExtensionManagementService
->(IProfileAwareExtensionManagementService);
-export interface IWorkbenchExtensionManagementService extends IProfileAwareExtensionManagementService {
-    readonly _serviceBrand: undefined;
-
-    readonly onInstallExtension: Event<InstallExtensionOnServerEvent>;
-    readonly onDidInstallExtensions: Event<readonly InstallExtensionResult[]>;
-    readonly onUninstallExtension: Event<UninstallExtensionOnServerEvent>;
-    readonly onDidUninstallExtension: Event<DidUninstallExtensionOnServerEvent>;
-    readonly onDidChangeProfile: Event<DidChangeProfileForServerEvent>;
-    readonly onDidEnableExtensions: Event<IExtension[]>;
-
-    readonly onProfileAwareDidInstallExtensions: Event<readonly InstallExtensionResult[]>;
-    readonly onProfileAwareDidUninstallExtension: Event<DidUninstallExtensionOnServerEvent>;
-    readonly onProfileAwareDidUpdateExtensionMetadata: Event<DidUpdateExtensionMetadata>;
-
-    getExtensions(locations: URI[]): Promise<IResourceExtension[]>;
-    getInstalledWorkspaceExtensionLocations(): URI[];
-    getInstalledWorkspaceExtensions(includeInvalid: boolean): Promise<ILocalExtension[]>;
-
-    canInstall(extension: IGalleryExtension | IResourceExtension): Promise<true | IMarkdownString>;
-
-    getInstallableServers(extension: IGalleryExtension): Promise<IExtensionManagementServer[]>;
-    installVSIX(location: URI, manifest: IExtensionManifest, installOptions?: InstallOptions): Promise<ILocalExtension>;
-    installFromGallery(
-        gallery: IGalleryExtension,
-        installOptions?: InstallOptions,
-        servers?: IExtensionManagementServer[]
-    ): Promise<ILocalExtension>;
-    installFromLocation(location: URI): Promise<ILocalExtension>;
-    installResourceExtension(extension: IResourceExtension, installOptions: InstallOptions): Promise<ILocalExtension>;
-
-    updateFromGallery(
-        gallery: IGalleryExtension,
-        extension: ILocalExtension,
-        installOptions?: InstallOptions
-    ): Promise<ILocalExtension>;
-    updateMetadata(local: ILocalExtension, metadata: Partial<Metadata>): Promise<ILocalExtension>;
-
-    requestPublisherTrust(extensions: InstallExtensionInfo[]): Promise<void>;
-    isPublisherTrusted(extension: IGalleryExtension): boolean;
-    getTrustedPublishers(): IPublisherInfo[];
-    trustPublishers(...publishers: IPublisherInfo[]): void;
-    untrustPublishers(...publishers: string[]): void;
 }
 
 export const enum EnablementState {

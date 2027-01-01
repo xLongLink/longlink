@@ -7,27 +7,18 @@ import * as DOM from '@/vs/base/browser/dom.js';
 import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
 import { ActionBar } from '@/ui/base/actionbar/actionbar.js';
 import * as aria from '@/ui/base/aria/aria.js';
-import { Button } from '@/ui/base/button/button.js';
 import { getFocusedContextView } from '@/ui/base/contextview/contextview.js';
 import { Orientation, Sizing, SplitView } from '@/ui/base/splitview/splitview.js';
 import { ITreeElement } from '@/ui/base/tree/tree.js';
-import { CodeWindow } from '@/vs/base/browser/window.js';
 import { Action } from '@/vs/base/common/actions.js';
 import { Delayer } from '@/vs/base/common/async.js';
 import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
 import { Color } from '@/vs/base/common/color.js';
-import { fromNow } from '@/vs/base/common/date.js';
 import { isCancellationError, onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Event } from '@/vs/base/common/event.js';
 import { Iterable } from '@/vs/base/common/iterator.js';
 import { KeyCode } from '@/vs/base/common/keyCodes.js';
-import {
-    Disposable,
-    DisposableStore,
-    dispose,
-    type IDisposable,
-    MutableDisposable
-} from '@/vs/base/common/lifecycle.js';
+import { DisposableStore, dispose, type IDisposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
 import * as platform from '@/vs/base/common/platform.js';
 import { isEqual } from '@/vs/base/common/resources.js';
 import { StopWatch } from '@/vs/base/common/stopwatch.js';
@@ -36,7 +27,6 @@ import { URI } from '@/vs/base/common/uri.js';
 import { localize } from '@/vs/nls.js';
 import { ILanguageService } from '@/vs/editor/common/languages/language.js';
 import { ITextResourceConfigurationService } from '@/vs/editor/common/services/textResourceConfiguration.js';
-import { ICommandService } from '@/vs/platform/commands/common/commands.js';
 import {
     ConfigurationTarget,
     IConfigurationUpdateOverrides
@@ -53,14 +43,8 @@ import { IEditorProgressService, IProgressRunner } from '@/vs/platform/progress/
 import { Registry } from '@/vs/platform/registry/common/platform.js';
 import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
 import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
-import { defaultButtonStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
 import { asCssVariable, editorForeground } from '@/vs/platform/theme/common/colorRegistry.js';
 import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
-import {
-    IUserDataSyncEnablementService,
-    IUserDataSyncService,
-    SyncStatus
-} from '@/vs/platform/userDataSync/common/userDataSync.js';
 import { IWorkspaceTrustManagementService } from '@/vs/platform/workspace/common/workspaceTrust.js';
 
 import { registerNavigableContainer } from '@/vs/workbench/browser/actions/widgetNavigationCommands.js';
@@ -88,7 +72,6 @@ import {
 import { SettingsEditor2Input } from '@/vs/workbench/services/preferences/common/preferencesEditorInput.js';
 import { Settings2EditorModel } from '@/vs/workbench/services/preferences/common/preferencesModels.js';
 import { IUserDataProfileService } from '@/vs/workbench/services/userDataProfile/common/userDataProfile.js';
-import { IUserDataSyncWorkbenchService } from '@/vs/workbench/services/userDataSync/common/userDataSync.js';
 import { SuggestEnabledInputWithHistory } from '@/vs/workbench/contrib/codeEditor/browser/suggestEnabledInput/suggestEnabledInput.js';
 import {
     ADVANCED_SETTING_TAG,
@@ -210,7 +193,6 @@ export class SettingsEditor2 extends EditorPane {
         '@tag:notebookOutputLayout',
         `@tag:${REQUIRE_TRUSTED_WORKSPACE_SETTING_TAG}`,
         `@tag:${WORKSPACE_TRUST_SETTING_TAG}`,
-        '@tag:sync',
         '@tag:usesOnlineServices',
         '@tag:telemetry',
         '@tag:accessibility',
@@ -296,7 +278,6 @@ export class SettingsEditor2 extends EditorPane {
     private readonly viewState: ISettingsEditorViewState;
     private readonly _searchResultModel = this._register(new MutableDisposable<SearchResultModel>());
     private searchResultLabel: string | null = null;
-    private lastSyncedLabel: string | null = null;
     private settingsOrderByTocIndex: Map<string, number> | null = null;
 
     private tocRowFocused: IContextKey<boolean>;
@@ -344,10 +325,6 @@ export class SettingsEditor2 extends EditorPane {
         @IContextKeyService contextKeyService: IContextKeyService,
         @IStorageService private readonly storageService: IStorageService,
         @IEditorGroupsService protected editorGroupService: IEditorGroupsService,
-        @IUserDataSyncWorkbenchService
-        private readonly userDataSyncWorkbenchService: IUserDataSyncWorkbenchService,
-        @IUserDataSyncEnablementService
-        private readonly userDataSyncEnablementService: IUserDataSyncEnablementService,
         @IWorkspaceTrustManagementService
         private readonly workspaceTrustManagementService: IWorkspaceTrustManagementService,
         @IExtensionService private readonly extensionService: IExtensionService,
@@ -824,10 +801,6 @@ export class SettingsEditor2 extends EditorPane {
             label += `. ${this.searchResultLabel}`;
         }
 
-        if (this.lastSyncedLabel) {
-            label += `. ${this.lastSyncedLabel}`;
-        }
-
         this.searchWidget.updateAriaLabel(label);
     }
 
@@ -930,18 +903,6 @@ export class SettingsEditor2 extends EditorPane {
                 }
             })
         );
-
-        if (this.userDataSyncWorkbenchService.enabled && this.userDataSyncEnablementService.canToggleEnablement()) {
-            const syncControls = this._register(
-                this.instantiationService.createInstance(SyncControls, this.window, headerControlsContainer)
-            );
-            this._register(
-                syncControls.onDidChangeLastSyncedLabel((lastSyncedLabel) => {
-                    this.lastSyncedLabel = lastSyncedLabel;
-                    this.updateInputAriaLabel();
-                })
-            );
-        }
 
         this.controlsElement = DOM.append(this.searchContainer, DOM.$('.search-container-widgets'));
 
@@ -2379,96 +2340,6 @@ export class SettingsEditor2 extends EditorPane {
         }
 
         super.saveState();
-    }
-}
-
-class SyncControls extends Disposable {
-    private readonly lastSyncedLabel!: HTMLElement;
-    private readonly turnOnSyncButton!: Button;
-
-    private readonly _onDidChangeLastSyncedLabel = this._register(new Emitter<string>());
-    public readonly onDidChangeLastSyncedLabel = this._onDidChangeLastSyncedLabel.event;
-
-    constructor(
-        window: CodeWindow,
-        container: HTMLElement,
-        @ICommandService private readonly commandService: ICommandService,
-        @IUserDataSyncService
-        private readonly userDataSyncService: IUserDataSyncService,
-        @IUserDataSyncEnablementService
-        private readonly userDataSyncEnablementService: IUserDataSyncEnablementService,
-        @ITelemetryService _telemetryService: ITelemetryService
-    ) {
-        super();
-
-        const headerRightControlsContainer = DOM.append(container, $('.settings-right-controls'));
-        const turnOnSyncButtonContainer = DOM.append(headerRightControlsContainer, $('.turn-on-sync'));
-        this.turnOnSyncButton = this._register(
-            new Button(turnOnSyncButtonContainer, { title: true, ...defaultButtonStyles })
-        );
-        this.lastSyncedLabel = DOM.append(headerRightControlsContainer, $('.last-synced-label'));
-        DOM.hide(this.lastSyncedLabel);
-
-        this.turnOnSyncButton.enabled = true;
-        this.turnOnSyncButton.label = localize('turnOnSyncButton', 'Backup and Sync Settings');
-        DOM.hide(this.turnOnSyncButton.element);
-
-        this._register(
-            this.turnOnSyncButton.onDidClick(async () => {
-                await this.commandService.executeCommand('workbench.userDataSync.actions.turnOn');
-            })
-        );
-
-        this.updateLastSyncedTime();
-        this._register(
-            this.userDataSyncService.onDidChangeLastSyncTime(() => {
-                this.updateLastSyncedTime();
-            })
-        );
-
-        const updateLastSyncedTimer = this._register(new DOM.WindowIntervalTimer());
-        updateLastSyncedTimer.cancelAndSet(() => this.updateLastSyncedTime(), 60 * 1000, window);
-
-        this.update();
-        this._register(
-            this.userDataSyncService.onDidChangeStatus(() => {
-                this.update();
-            })
-        );
-
-        this._register(
-            this.userDataSyncEnablementService.onDidChangeEnablement(() => {
-                this.update();
-            })
-        );
-    }
-
-    private updateLastSyncedTime(): void {
-        const last = this.userDataSyncService.lastSyncTime;
-        let label: string;
-        if (typeof last === 'number') {
-            const d = fromNow(last, true, undefined, true);
-            label = localize('lastSyncedLabel', 'Last synced: {0}', d);
-        } else {
-            label = '';
-        }
-
-        this.lastSyncedLabel.textContent = label;
-        this._onDidChangeLastSyncedLabel.fire(label);
-    }
-
-    private update(): void {
-        if (this.userDataSyncService.status === SyncStatus.Uninitialized) {
-            return;
-        }
-
-        if (this.userDataSyncEnablementService.isEnabled() || this.userDataSyncService.status !== SyncStatus.Idle) {
-            DOM.show(this.lastSyncedLabel);
-            DOM.hide(this.turnOnSyncButton.element);
-        } else {
-            DOM.hide(this.lastSyncedLabel);
-            DOM.show(this.turnOnSyncButton.element);
-        }
     }
 }
 

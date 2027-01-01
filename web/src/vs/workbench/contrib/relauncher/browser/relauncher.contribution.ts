@@ -17,11 +17,6 @@ import {
 import { IDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
 import { IProductService } from '@/vs/platform/product/common/productService.js';
 import {
-    IUserDataSyncEnablementService,
-    IUserDataSyncService,
-    SyncStatus
-} from '@/vs/platform/userDataSync/common/userDataSync.js';
-import {
     IWorkspaceContextService,
     WorkbenchMode,
     WorkbenchState
@@ -34,7 +29,6 @@ import {
 } from '@/vs/workbench/common/contributions.js';
 import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
 import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
-import { IUserDataSyncWorkbenchService } from '@/vs/workbench/services/userDataSync/common/userDataSync.js';
 
 export class SettingsChangeRelauncher extends Disposable implements IWorkbenchContribution {
     static readonly ID = 'workbench.contrib.settingsChangeRelauncher';
@@ -45,12 +39,6 @@ export class SettingsChangeRelauncher extends Disposable implements IWorkbenchCo
         @IHostService private readonly hostService: IHostService,
         @IConfigurationService
         private readonly configurationService: IConfigurationService,
-        @IUserDataSyncService
-        private readonly userDataSyncService: IUserDataSyncService,
-        @IUserDataSyncEnablementService
-        private readonly userDataSyncEnablementService: IUserDataSyncEnablementService,
-        @IUserDataSyncWorkbenchService
-        userDataSyncWorkbenchService: IUserDataSyncWorkbenchService,
         @IProductService private readonly productService: IProductService,
         @IDialogService private readonly dialogService: IDialogService
     ) {
@@ -59,7 +47,6 @@ export class SettingsChangeRelauncher extends Disposable implements IWorkbenchCo
         if (productService.quality !== 'stable') this.settings.set('_extensionsGallery.enablePPE', undefined);
         this.update(false);
         this._register(this.configurationService.onDidChangeConfiguration((e) => this.onConfigurationChange(e)));
-        this._register(userDataSyncWorkbenchService.onDidTurnOnSync((_e) => this.update(true)));
     }
 
     private onConfigurationChange(e: IConfigurationChangeEvent): void {
@@ -67,18 +54,7 @@ export class SettingsChangeRelauncher extends Disposable implements IWorkbenchCo
             return;
         }
 
-        // Skip if turning on sync is in progress
-        if (this.isTurningOnSyncInProgress()) {
-            return;
-        }
-
         this.update(e.source !== ConfigurationTarget.DEFAULT /* do not ask to relaunch if defaults changed */);
-    }
-
-    private isTurningOnSyncInProgress(): boolean {
-        return (
-            !this.userDataSyncEnablementService.isEnabled() && this.userDataSyncService.status === SyncStatus.Syncing
-        );
     }
 
     private update(askToRelaunch: boolean): void {

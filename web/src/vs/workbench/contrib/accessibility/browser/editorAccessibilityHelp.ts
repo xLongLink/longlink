@@ -26,7 +26,6 @@ import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.j
 import { CommentAccessibilityHelpNLS } from '@/vs/workbench/contrib/comments/browser/commentsAccessibility.js';
 import { CommentContextKeys } from '@/vs/workbench/contrib/comments/common/commentContextKeys.js';
 import { NEW_UNTITLED_FILE_COMMAND_ID } from '@/vs/workbench/contrib/files/browser/fileConstants.js';
-import { HasSpeechProvider } from '@/vs/workbench/contrib/speech/common/speechService.js';
 import { AccessibilityVerbositySettingId } from '@/vs/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
 import { AccessibilityHelpAction } from '@/vs/workbench/contrib/accessibility/browser/accessibleViewActions.js';
 
@@ -140,10 +139,6 @@ class EditorAccessibilityHelpProvider extends Disposable implements IAccessibleV
                     '<keybinding:editor.action.hideEmptyEditorHint>'
                 )
             );
-            const dictationInfo = getDictationInfo(this._contextKeyService);
-            if (dictationInfo) {
-                content.push(dictationInfo);
-            }
         }
 
         if (options.get(EditorOption.stickyScroll).enabled) {
@@ -191,13 +186,6 @@ export function getCommentCommandInfo(
             CommentAccessibilityHelpNLS.nextRange,
             CommentAccessibilityHelpNLS.previousRange
         ].join('\n');
-    }
-    return undefined;
-}
-
-export function getDictationInfo(contextKeyService: IContextKeyService): string | undefined {
-    if (HasSpeechProvider.getValue(contextKeyService)) {
-        return AccessibilityHelpNLS.editorDictation;
     }
     return undefined;
 }

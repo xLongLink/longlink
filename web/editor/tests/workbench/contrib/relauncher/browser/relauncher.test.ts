@@ -6,7 +6,7 @@
 import assert from 'assert';
 
 import { asPromise, timeout } from '@/vs/base/common/async.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Emitter } from '@/vs/base/common/event.js';
 import { URI } from '@/vs/base/common/uri.js';
 import { runWithFakedTimers } from '@web/editor/tests/core/common/timeTravelScheduler.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
@@ -15,11 +15,6 @@ import { IDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
 import { IProductService } from '@/vs/platform/product/common/productService.js';
 import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
 import { testWorkspace } from '@web/editor/tests/platform/workspace/common/testWorkspace.js';
-import {
-    IUserDataSyncEnablementService,
-    IUserDataSyncService,
-    SyncStatus
-} from '@/vs/platform/userDataSync/common/userDataSync.js';
 import {
     IWorkspaceContextService,
     IWorkspaceFoldersChangeEvent,
@@ -33,7 +28,6 @@ import {
 } from '@/vs/workbench/contrib/relauncher/browser/relauncher.contribution.js';
 import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
 import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
-import { IUserDataSyncWorkbenchService } from '@/vs/workbench/services/userDataSync/common/userDataSync.js';
 
 suite('SettingsChangeRelauncher', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();
@@ -59,24 +53,12 @@ suite('SettingsChangeRelauncher', () => {
                     return { confirmed: confirmResult };
                 })
         } as Partial<IDialogService> as IDialogService;
-        const userDataSyncService = {
-            status: SyncStatus.Idle
-        } as Partial<IUserDataSyncService> as IUserDataSyncService;
-        const userDataSyncEnablementService = {
-            isEnabled: () => true
-        } as Partial<IUserDataSyncEnablementService> as IUserDataSyncEnablementService;
-        const userDataSyncWorkbenchService = {
-            onDidTurnOnSync: Event.None
-        } as Partial<IUserDataSyncWorkbenchService> as IUserDataSyncWorkbenchService;
         const productService = { nameLong: 'Test Product' } as Partial<IProductService> as IProductService;
 
         disposables.add(
             new SettingsChangeRelauncher(
                 hostService,
                 configurationService,
-                userDataSyncService,
-                userDataSyncEnablementService,
-                userDataSyncWorkbenchService,
                 productService,
                 dialogService
             )

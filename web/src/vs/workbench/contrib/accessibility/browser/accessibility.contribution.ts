@@ -13,9 +13,7 @@ import {
 } from '@/vs/workbench/services/accessibility/common/accessibleViewInformationService.js';
 import { DiffEditorActiveAnnouncementContribution } from '@/vs/workbench/contrib/accessibilitySignals/browser/openDiffEditorAnnouncement.js';
 import { SaveAccessibilitySignalContribution } from '@/vs/workbench/contrib/accessibilitySignals/browser/saveAccessibilitySignal.js';
-import { SpeechAccessibilitySignalContribution } from '@/vs/workbench/contrib/speech/browser/speechAccessibilitySignal.js';
 import {
-    DynamicSpeechAccessibilityConfiguration,
     registerAccessibilityConfiguration
 } from '@/vs/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
 import { AccessibilityStatus } from '@/vs/workbench/contrib/accessibility/browser/accessibilityStatus.js';
@@ -59,17 +57,7 @@ registerWorkbenchContribution2(
     WorkbenchPhase.AfterRestored
 );
 registerWorkbenchContribution2(
-    SpeechAccessibilitySignalContribution.ID,
-    SpeechAccessibilitySignalContribution,
-    WorkbenchPhase.AfterRestored
-);
-registerWorkbenchContribution2(
     DiffEditorActiveAnnouncementContribution.ID,
     DiffEditorActiveAnnouncementContribution,
-    WorkbenchPhase.AfterRestored
-);
-registerWorkbenchContribution2(
-    DynamicSpeechAccessibilityConfiguration.ID,
-    DynamicSpeechAccessibilityConfiguration,
     WorkbenchPhase.AfterRestored
 );

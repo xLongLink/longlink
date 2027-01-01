@@ -5,10 +5,14 @@
 
 import { Codicon } from '@/vs/base/common/codicons.js';
 import { themeColorFromId, ThemeIcon } from '@/vs/base/common/themables.js';
-import type { GitHubIssue } from '@/vs/platform/github/common/githubQueryService.js';
+
+interface IssueState {
+    readonly state: 'open' | 'closed';
+    readonly stateReason?: 'completed' | 'not_planned' | 'duplicate' | 'reopened';
+}
 
 /** Computes the shared issue glyph and state color used by chat/session pills. */
-export function computeIssueIcon(state: GitHubIssue['state'], stateReason: GitHubIssue['stateReason']): ThemeIcon {
+export function computeIssueIcon(state: IssueState['state'], stateReason: IssueState['stateReason']): ThemeIcon {
     if (state === 'open') {
         return { ...Codicon.issues, color: themeColorFromId('charts.green') };
     }
@@ -20,7 +24,7 @@ export function computeIssueIcon(state: GitHubIssue['state'], stateReason: GitHu
 
 /** Open or unresolved issues take priority over completed issues, then discarded issues. */
 export function computeAggregateIssueIcon(
-    issues: readonly (Pick<GitHubIssue, 'state' | 'stateReason'> | undefined)[]
+    issues: readonly (IssueState | undefined)[]
 ): ThemeIcon {
     if (issues.length === 0 || issues.some((issue) => !issue || issue.state === 'open')) {
         return computeIssueIcon('open', undefined);

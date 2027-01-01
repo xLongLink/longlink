@@ -3,8 +3,6 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Event } from '@/vs/base/common/event.js';
-import { Disposable } from '@/vs/base/common/lifecycle.js';
 import { isDefined } from '@/vs/base/common/types.js';
 import { localize } from '@/vs/nls.js';
 import { AccessibilitySignal } from '@/vs/platform/accessibilitySignal/browser/accessibilitySignalService.js';
@@ -25,8 +23,6 @@ import {
     IConfigurationMigrationRegistry,
     workbenchConfigurationNodeBase
 } from '@/vs/workbench/common/configuration.js';
-import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
-import { AccessibilityVoiceSettingId, ISpeechService, SPEECH_LANGUAGES } from '@/vs/workbench/contrib/speech/common/speechService.js';
 
 export const accessibilityHelpIsShown = new RawContextKey<boolean>('accessibilityHelpIsShown', false, true);
 export const accessibleViewIsShown = new RawContextKey<boolean>('accessibleViewIsShown', false, true);
@@ -1277,95 +1273,6 @@ export function registerAccessibilityConfiguration() {
     });
 }
 
-export { AccessibilityVoiceSettingId };
-
-export const SpeechTimeoutDefault = 0;
-
-export class DynamicSpeechAccessibilityConfiguration extends Disposable implements IWorkbenchContribution {
-    static readonly ID = 'workbench.contrib.dynamicSpeechAccessibilityConfiguration';
-
-    constructor(@ISpeechService private readonly speechService: ISpeechService) {
-        super();
-
-        this._register(
-            Event.runAndSubscribe(speechService.onDidChangeHasSpeechProvider, () => this.updateConfiguration())
-        );
-    }
-
-    private updateConfiguration(): void {
-        if (!this.speechService.hasSpeechProvider) {
-            return; // these settings require a speech provider
-        }
-
-        const languages = this.getLanguages();
-        const languagesSorted = Object.keys(languages).sort((langA, langB) => {
-            return languages[langA].name.localeCompare(languages[langB].name);
-        });
-
-        const registry = Registry.as<IConfigurationRegistry>(Extensions.Configuration);
-        registry.registerConfiguration({
-            ...accessibilityConfigurationNodeBase,
-            properties: {
-                [AccessibilityVoiceSettingId.SpeechTimeout]: {
-                    markdownDescription: localize(
-                        'voice.speechTimeout',
-                        'The duration in milliseconds that speech recognition remains active after you stop speaking. Set to `0` to disable the timeout.'
-                    ),
-                    type: 'number',
-                    default: SpeechTimeoutDefault,
-                    minimum: 0,
-                    tags: ['accessibility']
-                },
-                [AccessibilityVoiceSettingId.IgnoreCodeBlocks]: {
-                    markdownDescription: localize(
-                        'voice.ignoreCodeBlocks',
-                        'Whether to ignore code snippets in text-to-speech synthesis.'
-                    ),
-                    type: 'boolean',
-                    default: false,
-                    tags: ['accessibility']
-                },
-                [AccessibilityVoiceSettingId.SpeechLanguage]: {
-                    markdownDescription: localize(
-                        'voice.speechLanguage',
-                        'The language that text-to-speech and speech-to-text should use. Select `auto` to use the configured display language if possible. Note that not all display languages maybe supported by speech recognition and synthesizers.'
-                    ),
-                    type: 'string',
-                    enum: languagesSorted,
-                    default: 'auto',
-                    tags: ['accessibility'],
-                    enumDescriptions: languagesSorted.map((key) => languages[key].name),
-                    enumItemLabels: languagesSorted.map((key) => languages[key].name)
-                },
-                [AccessibilityVoiceSettingId.AutoSynthesize]: {
-                    type: 'string',
-                    enum: ['on', 'off'],
-                    enumDescriptions: [
-                        localize(
-                            'accessibility.voice.autoSynthesize.on',
-                            'Enable the feature. When a screen reader is enabled, note that this will disable aria updates.'
-                        ),
-                        localize('accessibility.voice.autoSynthesize.off', 'Disable the feature.')
-                    ],
-                    markdownDescription: localize(
-                        'autoSynthesize',
-                        'Whether to read responses aloud automatically when speech was used as input.'
-                    ),
-                    default: 'off',
-                    tags: ['accessibility']
-                }
-            }
-        });
-    }
-
-    private getLanguages(): { [locale: string]: { name: string } } {
-        return {
-            ['auto']: { name: localize('speechLanguage.auto', 'Auto (Use Display Language)') },
-            ...SPEECH_LANGUAGES
-        };
-    }
-}
-
 Registry.as<IConfigurationMigrationRegistry>(
     WorkbenchExtensions.ConfigurationMigration
 ).registerConfigurationMigrations([
@@ -1502,25 +1409,6 @@ function getDebouncePositionChangesFromConfig(accessor: SignalAccessor): boolean
         accessor('audioCues.debouncePositionChanges')
     );
 }
-
-Registry.as<IConfigurationMigrationRegistry>(
-    WorkbenchExtensions.ConfigurationMigration
-).registerConfigurationMigrations([
-    {
-        key: AccessibilityVoiceSettingId.AutoSynthesize,
-        migrateFn: (value: boolean) => {
-            let newValue: string | undefined;
-            if (value === true) {
-                newValue = 'on';
-            } else if (value === false) {
-                newValue = 'off';
-            } else {
-                return [];
-            }
-            return [[AccessibilityVoiceSettingId.AutoSynthesize, { value: newValue }]];
-        }
-    }
-]);
 
 Registry.as<IConfigurationMigrationRegistry>(
     WorkbenchExtensions.ConfigurationMigration

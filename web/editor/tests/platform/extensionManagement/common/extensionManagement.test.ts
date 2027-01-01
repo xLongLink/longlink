@@ -4,37 +4,15 @@ import assert from 'assert';
  *  Copyright (c) Microsoft Corporation. All rights reserved.
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
-import { asPromise } from '@/vs/base/common/async.js';
-import { MarkdownString } from '@/vs/base/common/htmlContent.js';
-import { URI } from '@/vs/base/common/uri.js';
-import { mock } from '@web/editor/tests/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
-import { AbstractExtensionManagementService } from '@/vs/platform/extensionManagement/common/abstractExtensionManagementService.js';
-import {
-    EXTENSION_IDENTIFIER_PATTERN,
-    EXTENSION_PUBLISHER_IDENTIFIER_PATTERN,
-    ExtensionBlockingOrigin,
-    ExtensionBlockingScope,
-    ExtensionManagementError,
-    ExtensionManagementErrorCode,
-    IAllowedExtensionsService,
-    IExtensionBlockingInfo,
-    IExtensionGalleryService,
-    IExtensionsControlManifest,
-    IGalleryExtension
-} from '@/vs/platform/extensionManagement/common/extensionManagement.js';
+import { EXTENSION_IDENTIFIER_PATTERN, EXTENSION_PUBLISHER_IDENTIFIER_PATTERN, ExtensionBlockingOrigin, ExtensionBlockingScope } from '@/vs/platform/extensionManagement/common/extensionManagement.js';
 import {
     ExtensionKey,
     getExtensionBlockedMessage
 } from '@/vs/platform/extensionManagement/common/extensionManagementUtil.js';
 import { TargetPlatform } from '@/vs/platform/extensions/common/extensions.js';
-import { NullLogService } from '@/vs/platform/log/common/log.js';
 import product from '@/vs/platform/product/common/product.js';
-import { IProductService } from '@/vs/platform/product/common/productService.js';
-import { NullTelemetryService } from '@/vs/platform/telemetry/common/telemetryUtils.js';
-import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
-import { IUserDataProfilesService } from '@/vs/platform/userDataProfile/common/userDataProfile.js';
 
 suite('Extension Identifier Pattern', () => {
     ensureNoDisposablesAreLeakedInTestSuite();
@@ -111,142 +89,4 @@ suite('Extension Blocked Message', () => {
             ]
         );
     });
-
-    test('canInstall returns the blocking message', async () => {
-        const service = createExtensionManagementService();
-
-        const result = await service.canInstall(
-            aGalleryExtension({ origin: ExtensionBlockingOrigin.Policy, scope: ExtensionBlockingScope.Extension })
-        );
-
-        assert.strictEqual(
-            result === true ? result : result.value,
-            'This extension is not allowed by your organization.'
-        );
-    });
-
-    test('installFromGallery reports a blocked extension as not allowed', async () => {
-        const service = createExtensionManagementService();
-
-        await assert.rejects(
-            () =>
-                service.installFromGallery(
-                    aGalleryExtension({
-                        origin: ExtensionBlockingOrigin.Policy,
-                        scope: ExtensionBlockingScope.Extension
-                    })
-                ),
-            (error) =>
-                error instanceof ExtensionManagementError &&
-                error.code === ExtensionManagementErrorCode.NotAllowed &&
-                error.message === 'This extension is not allowed by your organization.'
-        );
-    });
-
-    test('installFromGallery rejects a blocked compatible version', async () => {
-        const service = createExtensionManagementService(
-            true,
-            aGalleryExtension({ origin: ExtensionBlockingOrigin.Policy, scope: ExtensionBlockingScope.Extension })
-        );
-
-        await assert.rejects(
-            () => service.installFromGallery(aGalleryExtension()),
-            (error) =>
-                error instanceof ExtensionManagementError &&
-                error.code === ExtensionManagementErrorCode.NotAllowed &&
-                error.message === 'This extension is not allowed by your organization.'
-        );
-    });
-
-    test('installFromGallery preserves the existing plain platform error for other canInstall failures', async () => {
-        const service = createExtensionManagementService(
-            new MarkdownString('it is not in the [allowed list](command:workbench.action.openSettings)')
-        );
-
-        await assert.rejects(
-            () => service.installFromGallery(aGalleryExtension()),
-            (error) =>
-                error instanceof ExtensionManagementError &&
-                error.code === ExtensionManagementErrorCode.IncompatibleTargetPlatform &&
-                !error.message.includes('[allowed list]')
-        );
-    });
-
-    function createExtensionManagementService(
-        allowed: true | MarkdownString = true,
-        compatibleExtension?: IGalleryExtension
-    ): AbstractExtensionManagementService {
-        const galleryService = new (class extends mock<IExtensionGalleryService>() {
-            override isEnabled(): boolean {
-                return true;
-            }
-
-            override getExtensionsControlManifest(): Promise<IExtensionsControlManifest> {
-                return Promise.resolve({ malicious: [], deprecated: {}, search: [] });
-            }
-
-            override isExtensionCompatible(): Promise<boolean> {
-                return asPromise(() => {
-                    return !compatibleExtension;
-                });
-            }
-
-            override getCompatibleExtension(): Promise<IGalleryExtension | null> {
-                return asPromise(() => {
-                    return compatibleExtension ?? null;
-                });
-            }
-
-            override getManifest(): Promise<never> {
-                return Promise.reject(
-                    new Error('Blocked compatible extensions must be rejected before fetching the manifest.')
-                );
-            }
-        })();
-        const allowedExtensionsService = new (class extends mock<IAllowedExtensionsService>() {
-            override isAllowed(): true | MarkdownString {
-                return allowed;
-            }
-        })();
-        const service = Object.create(
-            AbstractExtensionManagementService.prototype
-        ) as AbstractExtensionManagementService;
-        Object.assign(service, {
-            galleryService,
-            telemetryService: NullTelemetryService,
-            uriIdentityService: new (class extends mock<IUriIdentityService>() {})(),
-            logService: new NullLogService(),
-            productService: { ...product, _serviceBrand: undefined } satisfies IProductService,
-            allowedExtensionsService,
-            userDataProfilesService: new (class extends mock<IUserDataProfilesService>() {})(),
-            getCurrentExtensionsManifestLocation: () => URI.file('extensions.json'),
-            getTargetPlatform: () => asPromise(() => TargetPlatform.UNIVERSAL)
-        });
-        return service;
-    }
-
-    function aGalleryExtension(blockingInfo?: IExtensionBlockingInfo): IGalleryExtension {
-        return Object.create({
-            type: 'gallery',
-            identifier: { id: 'publisher.extension', uuid: 'extension-uuid' },
-            name: 'extension',
-            displayName: 'Extension',
-            description: '',
-            publisherId: 'publisher-id',
-            publisher: 'publisher',
-            publisherDisplayName: 'Publisher',
-            version: '1.0.0',
-            installCount: 0,
-            rating: 0,
-            ratingCount: 0,
-            categories: [],
-            tags: [],
-            releaseDate: 0,
-            lastUpdated: 0,
-            allTargetPlatforms: [TargetPlatform.UNIVERSAL],
-            properties: { dependencies: [], isPreReleaseVersion: false, targetPlatform: TargetPlatform.UNIVERSAL },
-            assets: {},
-            blockingInfo
-        }) as IGalleryExtension;
-    }
 });

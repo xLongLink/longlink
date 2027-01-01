@@ -183,11 +183,6 @@ export const tocData: ITOCEntry<string> = {
                 { id: 'application/keyboard', label: localize('keyboard', 'Keyboard'), settings: ['keyboard.*'] },
                 { id: 'application/update', label: localize('update', 'Update'), settings: ['update.*'] },
                 { id: 'application/telemetry', label: localize('telemetry', 'Telemetry'), settings: ['telemetry.*'] },
-                {
-                    id: 'application/settingsSync',
-                    label: localize('settingsSync', 'Settings Sync'),
-                    settings: ['settingsSync.*']
-                },
                 { id: 'application/network', label: localize('network', 'Network'), settings: ['network.*'] },
                 {
                     id: 'application/experimental',

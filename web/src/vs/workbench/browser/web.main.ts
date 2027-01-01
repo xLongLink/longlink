@@ -77,8 +77,6 @@ import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentit
 import { UriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentityService.js';
 import { BrowserUserDataProfilesService } from '@/vs/platform/userDataProfile/browser/userDataProfile.js';
 import { IUserDataProfilesService } from '@/vs/platform/userDataProfile/common/userDataProfile.js';
-import { IUserDataSyncStoreManagementService } from '@/vs/platform/userDataSync/common/userDataSync.js';
-import { UserDataSyncStoreManagementService } from '@/vs/platform/userDataSync/common/userDataSyncStoreService.js';
 import { isFolderToOpen, isWorkspaceToOpen } from '@/vs/platform/window/common/window.js';
 import { ICanonicalUriService } from '@/vs/platform/workspace/common/canonicalUri.js';
 import {
@@ -127,12 +125,10 @@ import { IEmbedderTerminalService } from '@/vs/workbench/services/terminal/commo
 import { ITimerService } from '@/vs/workbench/services/timer/browser/timerService.js';
 import {
     IUserDataInitializationService,
-    IUserDataInitializer,
     UserDataInitializationService
 } from '@/vs/workbench/services/userData/browser/userDataInit.js';
 import { IUserDataProfileService } from '@/vs/workbench/services/userDataProfile/common/userDataProfile.js';
 import { UserDataProfileService } from '@/vs/workbench/services/userDataProfile/common/userDataProfileService.js';
-import { UserDataSyncInitializer } from '@/vs/workbench/services/userDataSync/browser/userDataSyncInit.js';
 import { IWorkingCopyService } from '@/vs/workbench/services/workingCopy/common/workingCopyService.js';
 import { CanonicalUriService } from '@/vs/workbench/services/workspaces/common/canonicalUriService.js';
 import {
@@ -610,14 +606,6 @@ export class BrowserMain extends Disposable {
         const requestService = new BrowserRequestService(remoteAgentService, configurationService, loggerService);
         serviceCollection.set(IRequestService, requestService);
 
-        // Userdata Sync Store Management Service
-        const userDataSyncStoreManagementService = new UserDataSyncStoreManagementService(
-            productService,
-            configurationService,
-            storageService
-        );
-        serviceCollection.set(IUserDataSyncStoreManagementService, userDataSyncStoreManagementService);
-
         // !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
         //
         // NOTE: Please do NOT register services here. Use `registerSingleton()`
@@ -638,22 +626,7 @@ export class BrowserMain extends Disposable {
         serviceCollection.set(ISecretStorageService, secretStorageService);
 
         // Userdata Initialize Service
-        const userDataInitializers: IUserDataInitializer[] = [];
-        userDataInitializers.push(
-            new UserDataSyncInitializer(
-                environmentService,
-                secretStorageService,
-                userDataSyncStoreManagementService,
-                fileService,
-                userDataProfilesService,
-                storageService,
-                productService,
-                requestService,
-                logService,
-                uriIdentityService
-            )
-        );
-        const userDataInitializationService = new UserDataInitializationService(userDataInitializers);
+        const userDataInitializationService = new UserDataInitializationService();
         serviceCollection.set(IUserDataInitializationService, userDataInitializationService);
 
         try {

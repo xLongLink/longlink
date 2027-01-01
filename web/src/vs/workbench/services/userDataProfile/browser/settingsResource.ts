@@ -3,6 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
+import { URI } from '@/vs/base/common/uri.js';
 import { VSBuffer } from '@/vs/base/common/buffer.js';
 import { localize } from '@/vs/nls.js';
 import {
@@ -17,7 +18,8 @@ import { Registry } from '@/vs/platform/registry/common/platform.js';
 import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
 import { IUserDataProfile, ProfileResourceType } from '@/vs/platform/userDataProfile/common/userDataProfile.js';
 import { updateIgnoredSettings } from '@/vs/platform/userDataSync/common/settingsMerge.js';
-import { IUserDataSyncUtilService } from '@/vs/platform/userDataSync/common/userDataSync.js';
+import { ITextModelService } from '@/vs/editor/common/services/resolverService.js';
+import { ITextResourceConfigurationService, ITextResourcePropertiesService } from '@/vs/editor/common/services/textResourceConfiguration.js';
 
 import { API_OPEN_EDITOR_COMMAND_ID } from '@/vs/workbench/browser/parts/editor/editorCommands.js';
 import { ITreeItemCheckboxState, TreeItemCollapsibleState } from '@/vs/workbench/common/views.js';
@@ -57,8 +59,9 @@ export class SettingsResourceInitializer implements IProfileResourceInitializer 
 export class SettingsResource implements IProfileResource {
     constructor(
         @IFileService private readonly fileService: IFileService,
-        @IUserDataSyncUtilService
-        private readonly userDataSyncUtilService: IUserDataSyncUtilService,
+        @ITextModelService private readonly textModelService: ITextModelService,
+        @ITextResourcePropertiesService private readonly properties: ITextResourcePropertiesService,
+        @ITextResourceConfigurationService private readonly configuration: ITextResourceConfigurationService,
         @ILogService private readonly logService: ILogService
     ) {}
 
@@ -73,9 +76,7 @@ export class SettingsResource implements IProfileResource {
             return { settings: null };
         } else {
             const ignoredSettings = this.getIgnoredSettings();
-            const formattingOptions = await this.userDataSyncUtilService.resolveFormattingOptions(
-                profile.settingsResource
-            );
+            const formattingOptions = await this.resolveFormattingOptions(profile.settingsResource);
             const settings = updateIgnoredSettings(localContent || '{}', '{}', ignoredSettings, formattingOptions);
             return { settings };
         }
@@ -88,7 +89,7 @@ export class SettingsResource implements IProfileResource {
             return;
         }
         const localSettingsContent = await this.getLocalFileContent(profile);
-        const formattingOptions = await this.userDataSyncUtilService.resolveFormattingOptions(profile.settingsResource);
+        const formattingOptions = await this.resolveFormattingOptions(profile.settingsResource);
         const contentToUpdate = updateIgnoredSettings(
             settingsContent.settings,
             localSettingsContent || '{}',
@@ -96,6 +97,25 @@ export class SettingsResource implements IProfileResource {
             formattingOptions
         );
         await this.fileService.writeFile(profile.settingsResource, VSBuffer.fromString(contentToUpdate));
+    }
+
+    private async resolveFormattingOptions(resource: URI) {
+        try {
+            const reference = await this.textModelService.createModelReference(resource);
+            try {
+                const model = reference.object.textEditorModel;
+                const { insertSpaces, tabSize } = model.getOptions();
+                return { eol: model.getEOL(), insertSpaces, tabSize };
+            } finally {
+                reference.dispose();
+            }
+        } catch {
+            return {
+                eol: this.properties.getEOL(resource),
+                insertSpaces: !!this.configuration.getValue(resource, 'editor.insertSpaces'),
+                tabSize: this.configuration.getValue<number>(resource, 'editor.tabSize')
+            };
+        }
     }
 
     private getIgnoredSettings(): string[] {

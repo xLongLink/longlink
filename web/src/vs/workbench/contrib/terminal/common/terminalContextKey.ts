@@ -41,7 +41,6 @@ export const enum TerminalContextKeyStrings {
     ShellType = 'terminalShellType',
     InTerminalRunCommandPicker = 'inTerminalRunCommandPicker',
     TerminalShellIntegrationEnabled = 'terminalShellIntegrationEnabled',
-    DictationInProgress = 'terminalDictationInProgress'
 }
 
 const focus = new RawContextKey<boolean>(
@@ -230,7 +229,6 @@ export const TerminalContextKeys = {
     ),
 
     /** Whether a speech to text (dictation) session is in progress. */
-    terminalDictationInProgress: new RawContextKey<boolean>(TerminalContextKeyStrings.DictationInProgress, false),
 
     shouldShowViewInlineActions: ContextKeyExpr.and(
         ContextKeyExpr.equals('view', TERMINAL_VIEW_ID),
