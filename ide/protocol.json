@@ -94,7 +94,6 @@
         "name": { "type": "string", "pattern": "^[^\\\\/\\u0000]+$" }, "terminal": { "type": "boolean" },
         "editor": { "type": "integer", "minimum": 1, "default": 17 },
         "chats": { "enum": ["storage", "opencode"] },
-        "importFormats": { "type": "array", "items": { "type": "string" } },
         "status": { "enum": ["running", "idle"] }
       }
     },
@@ -279,10 +278,6 @@
         {
           "type": "object", "additionalProperties": false, "required": ["packages"],
           "properties": { "packages": { "type": "object", "additionalProperties": { "type": "string" } } }
-        },
-        {
-          "type": "object", "additionalProperties": false, "required": ["clips"],
-          "properties": { "clips": { "type": "array", "items": { "type": "string", "pattern": "^[^/\\\\:\\u0000]+\\.[a-zA-Z0-9]+$" } } }
         },
         {
           "type": "object", "additionalProperties": false, "required": ["output"],

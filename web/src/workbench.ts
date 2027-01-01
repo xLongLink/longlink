@@ -133,18 +133,10 @@ export async function open(session: Session | UntitledSession) {
         },
         workspaceChats: workspaceChats(origin, secret, workspace.chats),
         workspaceGit: workspace.terminal ? workspaceGit(connection, files.relative) : undefined,
-        filmMedia: files.filmMedia,
         workspaceSearch: files.find,
         workspaceSymbols: files.symbols,
         workspacePackages: files.packages,
         workspaceLanguages: connection,
-        importDocument(resource: Resource, spreadsheet: boolean) {
-            const format = resource.path.slice(resource.path.lastIndexOf('.') + 1).toLowerCase();
-            if (workspace.importFormats?.includes(format)) return files.importDocument(resource);
-            if (spreadsheet)
-                throw new Error('Configure VSWORK_GRIDCRAFT on the workspace server to import spreadsheets.');
-            return undefined;
-        },
         workspaceTerminal: terminals?.create,
         workspaceProcesses: terminals?.manager,
         commands: [

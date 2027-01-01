@@ -1553,42 +1553,6 @@
 			"fontCharacter": "\\E0A9",
 			"fontColor": "#6d8086"
 		},
-		"_anicraft": {
-			"iconPath": "./artcraft/anicraft.png"
-		},
-		"_cadcraft": {
-			"iconPath": "./artcraft/cadcraft.png"
-		},
-		"_designcraft": {
-			"iconPath": "./artcraft/designcraft.png"
-		},
-		"_effectcraft": {
-			"iconPath": "./artcraft/effectcraft.png"
-		},
-		"_figcraft": {
-			"iconPath": "./artcraft/figcraft.png"
-		},
-		"_filmcraft": {
-			"iconPath": "./artcraft/filmcraft.png"
-		},
-		"_lightcraft": {
-			"iconPath": "./artcraft/lightcraft.png"
-		},
-		"_materialcraft": {
-			"iconPath": "./artcraft/materialcraft.png"
-		},
-		"_photocraft": {
-			"iconPath": "./artcraft/photocraft.png"
-		},
-		"_soundcraft": {
-			"iconPath": "./artcraft/soundcraft.png"
-		},
-		"_texturecraft": {
-			"iconPath": "./artcraft/texturecraft.png"
-		},
-		"_vectorcraft": {
-			"iconPath": "./artcraft/vectorcraft.png"
-		},
 		"_powerpoint": {
 			"iconPath": "./powerpoint.svg"
 		}
@@ -1833,19 +1797,6 @@
 		"crt": "_lock",
 		"pem": "_lock",
 		"ds_store": "_ignored",
-		"anicraft": "_anicraft",
-		"dxf": "_cadcraft",
-		"dwg": "_cadcraft",
-		"designcraft": "_designcraft",
-		"ecproj": "_effectcraft",
-		"figcraft": "_figcraft",
-		"fcproj": "_filmcraft",
-		"lightcraft": "_lightcraft",
-		"mcraft": "_materialcraft",
-		"pcraft": "_photocraft",
-		"scraft": "_soundcraft",
-		"tcraft": "_texturecraft",
-		"vectorcraft": "_vectorcraft",
 		"pptx": "_powerpoint"
 	},
 	"fileNames": {

@@ -74,7 +74,6 @@ TEMP
 /ide/node_modules/
 /web/editor/**/node_modules/
 /web/editor/.build/
-/web/editor/artcraft/target/
 /web/src/ui/base/codicons/codicon/codicon.ttf
 /web/src/vs/base/browser/dompurify/dompurify.js
 /web/src/vs/base/browser/lit.js

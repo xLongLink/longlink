@@ -8,7 +8,6 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 
 import { builtinLanguages } from '@/vs/workbench/services/language/common/builtinLanguages.ts';
-import { addVSWorkIcons, type Icon } from '@web/editor/build/workbench/seti/vswork-icons.mts';
 
 type Mapping = { extensions?: string[]; fileNames?: string[]; filenamePatterns?: string[] };
 type Associations = Record<string, string>;
@@ -229,6 +228,7 @@ for (const [lang, parent] of Object.entries(inheritIconFromLanguage)) {
     }
 }
 
+type Icon = { fontCharacter: string; fontColor?: string } | { iconPath: string };
 const iconDefinitions: Record<string, Icon> = {};
 for (const def of Object.keys(def2Content).sort()) {
     const fontCharacter = def2Content[def];
@@ -276,7 +276,8 @@ const res = {
     version: 'https://github.com/jesseweed/seti-ui/commit/' + sha
 };
 
-addVSWorkIcons(res);
+res.iconDefinitions._powerpoint = { iconPath: './powerpoint.svg' };
+res.fileExtensions.pptx = '_powerpoint';
 await fs.writeFile(path.join(root, 'icons/seti.woff'), font);
 await fs.writeFile(path.join(root, 'icons/vs-seti-icon-theme.json'), JSON.stringify(res, null, '\t'));
 console.log('Updated to jesseweed/seti-ui@' + sha.slice(0, 7));

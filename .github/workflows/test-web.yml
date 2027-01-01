@@ -24,7 +24,6 @@ jobs:
             frontend: ${{ steps.changes.outputs.frontend }}
             ide: ${{ steps.changes.outputs.ide }}
             editor: ${{ steps.changes.outputs.editor }}
-            artcraft: ${{ steps.changes.outputs.artcraft }}
 
         steps:
             - name: Detect changes
@@ -56,11 +55,6 @@ jobs:
                           - 'web/tsconfig.json'
                           - 'ide/protocol.json'
                           - 'LICENSE'
-                          - '.github/workflows/test-web.yml'
-                      artcraft:
-                          - 'web/editor/artcraft/**'
-                          - 'web/package.json'
-                          - 'web/bun.lock'
                           - '.github/workflows/test-web.yml'
 
     web-tests:
@@ -97,8 +91,6 @@ jobs:
         if: ${{ !cancelled() && (needs.changes.outputs.editor != 'false' || needs.changes.outputs.ide != 'false') }}
         runs-on: ubuntu-24.04
         timeout-minutes: 20
-        env:
-            ARTCRAFT_ARCHIVE: ${{ github.workspace }}/web/editor/.build/artcraft.tar.gz
         steps:
             - uses: actions/checkout@v7.0.1
             - uses: oven-sh/setup-bun@v2.2.0
@@ -117,9 +109,3 @@ jobs:
               run: bash ide/package.sh linux-x64-baseline
             - name: Verify installation and browser connections
               run: bash ide/tests/install.sh --browser
-            - run: bun run --cwd web artcraft:check
-              if: needs.changes.outputs.artcraft != 'false'
-            - run: bun run --cwd web artcraft:lint
-              if: needs.changes.outputs.artcraft != 'false'
-            - run: bun run --cwd web artcraft:test
-              if: needs.changes.outputs.artcraft != 'false'

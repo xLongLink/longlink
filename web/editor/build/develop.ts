@@ -1,7 +1,4 @@
-import { mkdir } from 'node:fs/promises';
-import { relative, resolve, sep } from 'node:path';
-
-import { $ } from 'bun';
+import { relative, resolve } from 'node:path';
 
 import { buildBrowserLibraries } from '@web/editor/build/core/browserLibraries';
 import { getGitCommitDate } from '@web/editor/build/core/date';
@@ -12,12 +9,6 @@ import { compileBrowser } from '@web/editor/build/workbench/standalone';
 
 const root = resolve(import.meta.dir, '..');
 const source = resolve(root, '../src');
-const artcraft = resolve(root, '.build/dev/out/vs/artcraft');
-
-async function installEditors() {
-    await mkdir(resolve(artcraft, '..'), { recursive: true });
-    await $`bash artcraft/build/install.sh .build/dev --dev`.cwd(root);
-}
 
 async function workspace() {
     const { outputs } = await Bun.build({
@@ -44,7 +35,6 @@ export async function develop() {
     await buildBrowserLibraries();
     let workspaceFiles: Awaited<ReturnType<typeof workspace>> | undefined;
     let bundles: Promise<Map<string, Blob>> | undefined;
-    let editors: Promise<void> | undefined;
     let resources = new Set(getResourcePaths(source));
 
     async function fetch(request: Request, server: Bun.Server<undefined>) {
@@ -73,15 +63,7 @@ export async function develop() {
         if (path === 'out/nls.messages.js') {
             return new Response('export {};', { headers: { 'Content-Type': 'text/javascript' } });
         }
-        if (path.startsWith('out/vs/artcraft/')) {
-            const target = resolve(root, '.build/dev', path);
-            if (!target.startsWith(artcraft + sep)) return new Response(null, { status: 404 });
-            await (editors ??= installEditors().catch((error) => {
-                editors = undefined;
-                throw error;
-            }));
-            file = Bun.file(target);
-        } else if (runtime.has(path)) {
+        if (runtime.has(path)) {
             file = Bun.file(runtime.get(path)!);
         } else if (path.startsWith('out/') && resources.has(path.slice(4))) {
             file = Bun.file(resolve(source, path.slice(4)));

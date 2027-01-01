@@ -277,7 +277,6 @@ import '@/vs/workbench/contrib/webview/browser/webview.contribution.js';
 import '@/vs/workbench/contrib/webviewPanel/browser/webviewPanel.contribution.js';
 import '@/vs/workbench/contrib/webviewView/browser/webviewView.contribution.js';
 import '@/vs/workbench/contrib/customEditor/browser/customEditor.contribution.js';
-import '@/vs/workbench/contrib/artcraft/browser/artcraft.contribution.js';
 
 // Media Preview
 import '@/vs/workbench/contrib/mediaPreview/browser/mediaPreview.contribution.js';

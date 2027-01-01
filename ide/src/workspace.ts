@@ -17,7 +17,6 @@ import {
 import { basename, dirname, join, relative, sep } from 'node:path';
 import { parse } from 'jsonc-parser';
 
-import { filmMedia, importDocument } from './artcraft';
 import { parseConflicts } from './conflicts';
 import { detect } from './detection';
 import { git } from './git';
@@ -121,23 +120,12 @@ export function createWorkspace(root: string, notify?: (change: FileChange) => v
         const fail = (status: number, error: string, code?: string) => Response.json({ error, code }, { status, headers });
         const path = params.get('path');
         if (!path) return fail(400, 'Missing file path.');
-        const media = params.has('filmMedia');
-        if (req.method !== 'GET' && req.method !== (media ? 'POST' : 'PUT')) return fail(405, 'Unsupported file operation.');
+        if (req.method !== 'GET' && req.method !== 'PUT') return fail(405, 'Unsupported file operation.');
         try {
             const data = req.method === 'GET' ? undefined : await req.bytes();
             const target = resolvePath(path);
             const stat = lstatSync(target, { throwIfNoEntry: false });
             if (stat && (!stat.isFile() || stat.size > binaryLimit)) return fail(413, 'Invalid or oversized file.', 'EFBIG');
-            if (media) {
-                if (!stat) return fail(404, 'File missing.', 'ENOENT');
-                const bytes = data ? Buffer.from(data.buffer, data.byteOffset, data.byteLength) : readFileSync(target);
-                const revision = req.headers.get('If-Match');
-                if (revision && revision !== `"${Bun.SHA256.hash(bytes, 'hex')}"`) {
-                    return fail(412, 'Film project changed. Reopen it.', 'ESTALE');
-                }
-                const result = filmMedia(dirname(target), bytes);
-                return Response.json(result, { status: 'error' in result ? 422 : 200, headers });
-            }
             if (data) {
                 const create = params.get('create');
                 const overwrite = params.get('overwrite');
@@ -155,12 +143,8 @@ export function createWorkspace(root: string, notify?: (change: FileChange) => v
             }
             if (!stat) return fail(404, 'File missing.', 'ENOENT');
             const source = readFileSync(target);
-            const result = params.has('import')
-                ? await importDocument(path, source, binaryLimit)
-                : { data: source };
-            if (result.data === undefined) return fail(422, result.error);
-            return new Response(result.data, {
-                headers: { ...headers, 'Content-Type': 'application/octet-stream', ETag: `"${Bun.SHA256.hash(result.data, 'hex')}"` }
+            return new Response(source, {
+                headers: { ...headers, 'Content-Type': 'application/octet-stream', ETag: `"${Bun.SHA256.hash(source, 'hex')}"` }
             });
         } catch (error) {
             const code = error instanceof Error && 'code' in error && typeof error.code === 'string' ? error.code : undefined;
