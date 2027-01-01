@@ -42,7 +42,8 @@ let accountLoaded = false;
 
 async function signIn() {
     const dialog = document.createElement('dialog');
-    dialog.className = 'settings';
+    dialog.className =
+        'group m-auto h-[min(900px,80dvh)] max-h-full w-[min(1400px,80vw)] max-w-full overflow-hidden rounded-lg border bg-background text-inherit shadow-xl open:flex open:flex-col data-maximized:h-[calc(100dvh-16px)] data-maximized:w-[calc(100vw-16px)]';
     dialog.setAttribute('aria-label', 'Sign in');
     const controller = new AbortController();
     const { signal } = controller;
@@ -50,6 +51,39 @@ async function signIn() {
         controller.abort();
         dialog.remove();
     };
+    render(
+        html`<header
+                class="flex h-[33px] shrink-0 items-center gap-2 bg-[light-dark(#e8e8e8,#505050)] pr-2 pl-4 text-xs font-semibold"
+            >
+                <span class="codicon codicon-account" aria-hidden="true"></span>
+                Account
+                <button
+                    class="ml-auto grid size-8 cursor-pointer place-items-center rounded hover:bg-current/10"
+                    aria-label="Maximize"
+                    @click=${(event: MouseEvent) => {
+                        const maximized = dialog.toggleAttribute('data-maximized');
+                        (event.currentTarget as HTMLButtonElement).ariaLabel = maximized ? 'Restore' : 'Maximize';
+                    }}
+                >
+                    <span class="codicon codicon-screen-full group-data-maximized:hidden!"></span>
+                    <span class="codicon codicon-screen-normal group-[:not([data-maximized])]:hidden!"></span>
+                </button>
+                <button
+                    class="grid size-8 cursor-pointer place-items-center rounded hover:bg-current/10"
+                    aria-label="Close"
+                    @click=${() => dialog.close()}
+                >
+                    <span class="codicon codicon-close"></span>
+                </button>
+            </header>
+            <div class="flex flex-1 overflow-auto p-6">
+                <div
+                    class="settings m-auto w-full max-w-[360px] [&_h1]:text-[26px] [&_input]:bg-[light-dark(#eee,#3c3c3c)]"
+                ></div>
+            </div>`,
+        dialog
+    );
+    const body = dialog.querySelector<HTMLElement>('.settings')!;
     document.body.append(dialog);
     dialog.showModal();
     const complete = async () => {
@@ -61,7 +95,8 @@ async function signIn() {
         const { auth } = await import('@/platform/routes/auth');
         const content = await auth('/login', signal, false, complete);
         if (signal.aborted) return;
-        render(html`${content}<button @click=${() => dialog.close()}>Cancel</button>`, dialog);
+        render(content, body);
+        body.querySelector('input')?.focus();
         window.addEventListener(
             'focus',
             async () => {
@@ -73,11 +108,7 @@ async function signIn() {
             { signal }
         );
     } catch {
-        render(
-            html`<p role="alert">Could not open sign in.</p>
-                <button @click=${() => dialog.close()}>Close</button>`,
-            dialog
-        );
+        render(html`<p role="alert">Could not open sign in.</p>`, body);
     }
 }
 
@@ -235,7 +266,8 @@ async function route(refresh = false) {
         shell();
         if (home) return;
         if (!user) {
-            render(html`<a href="/login">Sign in</a>`, target);
+            render(html`<button @click=${signIn}>Sign in</button>`, target);
+            await signIn();
             return;
         }
         const { settings } = await import('@/platform/routes/settings');
