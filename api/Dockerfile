@@ -6,8 +6,8 @@ COPY --chown=bun:bun web/package.json web/bun.lock web/bunfig.toml ./
 RUN bun install --frozen-lockfile
 COPY --chown=bun:bun web/ ./
 COPY --chown=bun:bun LICENSE /repo/LICENSE
-COPY --chown=bun:bun ide/install.sh /repo/ide/install.sh
-RUN bun run --bun tsc
+COPY --chown=bun:bun ide/install.sh ide/protocol.json /repo/ide/
+RUN bun run typecheck
 ARG VERSION=v0.0.0
 ENV VERSION=${VERSION}
 ARG SITE_URL=https://www.longlink.dev

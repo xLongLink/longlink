@@ -3,6 +3,7 @@
 !api/
 !api/**
 !ide/install.sh
+!ide/protocol.json
 !LICENSE
 !web/
 !web/**
