@@ -20,7 +20,7 @@ import {
 import { DEFAULT_PANE_HEADER_SIZE, Pane, setGlobalPaneHeaderSize } from '@/ui/base/splitview/paneview.js';
 import { Action, Separator } from '@/vs/base/common/actions.js';
 import { DeferredPromise } from '@/vs/base/common/async.js';
-import { Color } from '@/vs/base/common/color.js';
+import { Color, blend, getContrastRatio } from '@/vs/base/common/color.js';
 import { Emitter, Event } from '@/vs/base/common/event.js';
 import { combinedDisposable, DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
 import { joinPath } from '@/vs/base/common/resources.js';
@@ -7382,7 +7382,7 @@ suite('ModernUIContribution', () => {
                     return {
                         foreground: text.toString(),
                         background: background.toString(),
-                        readable: text.blend(background).getContrastRatio(background) >= 4.5
+                        readable: getContrastRatio(blend(text, background), background) >= 4.5
                     };
                 }),
                 Array.from({ length: 2 }, () => ({

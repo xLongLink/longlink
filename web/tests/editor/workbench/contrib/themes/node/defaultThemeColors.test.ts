@@ -6,7 +6,7 @@
 import assert from 'assert';
 import * as fs from 'fs';
 
-import { Color, RGBA } from '@/vs/base/common/color.js';
+import { Color, RGBA, getContrastRatio } from '@/vs/base/common/color.js';
 import { FileAccess } from '@/vs/base/common/network.js';
 import { URI } from '@/vs/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
@@ -88,8 +88,8 @@ suite('Default theme colors', () => {
 
         assert.deepStrictEqual(
             {
-                distinctFromIdle: focusedBackground.getContrastRatio(background) >= 3,
-                distinctFromHover: focusedBackground.getContrastRatio(hoveredBackground) >= 3,
+                distinctFromIdle: getContrastRatio(focusedBackground, background) >= 3,
+                distinctFromHover: getContrastRatio(focusedBackground, hoveredBackground) >= 3,
                 content: [
                     quickInputListFocusForeground,
                     quickInputListFocusIconForeground,
@@ -97,7 +97,7 @@ suite('Default theme colors', () => {
                 ].map((id) => ({
                     id,
                     readable:
-                        theme.getColor(id)!.makeOpaque(focusedBackground).getContrastRatio(focusedBackground) >= 4.5
+                        getContrastRatio(theme.getColor(id)!.makeOpaque(focusedBackground), focusedBackground) >= 4.5
                 }))
             },
             {
@@ -130,8 +130,8 @@ suite('Default theme colors', () => {
                         Math.abs(hoverBackground.hsla.h - background.hsla.h) <= 1 &&
                         Math.abs(hoverBackground.hsla.s - background.hsla.s) <= 0.02,
                     darkerHover: hoverBackground.getRelativeLuminance() < background.getRelativeLuminance(),
-                    readable: foreground.makeOpaque(background).getContrastRatio(background) >= 4.5,
-                    readableHover: hoverForeground.makeOpaque(hoverBackground).getContrastRatio(hoverBackground) >= 4.5
+                    readable: getContrastRatio(foreground.makeOpaque(background), background) >= 4.5,
+                    readableHover: getContrastRatio(hoverForeground.makeOpaque(hoverBackground), hoverBackground) >= 4.5
                 },
                 {
                     matchesBadge: true,
@@ -159,11 +159,11 @@ suite('Default theme colors', () => {
             assert.deepStrictEqual(
                 surfaces.map((surface) => {
                     const background = theme.getColor(surface)!;
-                    const contrast = placeholder.makeOpaque(background).getContrastRatio(background);
+                    const contrast = getContrastRatio(placeholder.makeOpaque(background), background);
                     return {
                         surface,
                         readable: contrast > 4.5,
-                        quieterThanEnteredText: contrast < foreground.getContrastRatio(background)
+                        quieterThanEnteredText: contrast < getContrastRatio(foreground, background)
                     };
                 }),
                 surfaces.map((surface) => ({ surface, readable: true, quieterThanEnteredText: true }))
@@ -194,7 +194,7 @@ suite('Default theme colors', () => {
                             return (
                                 color !== undefined &&
                                 background !== undefined &&
-                                color.getContrastRatio(background) >= 3
+                                getContrastRatio(color, background) >= 3
                             );
                         })
                     }))
@@ -221,12 +221,12 @@ suite('Default theme colors', () => {
             const renderedBackground = codeBackground.makeOpaque(background);
             return {
                 surface,
-                readable: codeForeground.makeOpaque(renderedBackground).getContrastRatio(renderedBackground) >= 4.5
+                readable: getContrastRatio(codeForeground.makeOpaque(renderedBackground), renderedBackground) >= 4.5
             };
         });
         const linkDistinction = ['textLink.foreground', 'textLink.activeForeground'].map((foreground) => ({
             foreground,
-            distinctFromText: theme.getColor(foreground)!.getContrastRatio(theme.getColor('foreground')!) >= 3
+            distinctFromText: getContrastRatio(theme.getColor(foreground)!, theme.getColor('foreground')!) >= 3
         }));
         const keywordForeground = getTokenForeground(theme, 'keyword');
         assert.ok(keywordForeground);
@@ -234,10 +234,10 @@ suite('Default theme colors', () => {
 
         assert.deepStrictEqual(
             {
-                distinctFromQuote: quoteCodeBackground.getContrastRatio(quoteBackground) >= 1.3,
+                distinctFromQuote: getContrastRatio(quoteCodeBackground, quoteBackground) >= 1.3,
                 textContrast,
                 linkDistinction,
-                readableCodeBlockKeyword: Color.fromHex(keywordForeground).getContrastRatio(codeBlockBackground) >= 4.5
+                readableCodeBlockKeyword: getContrastRatio(Color.fromHex(keywordForeground), codeBlockBackground) >= 4.5
             },
             {
                 distinctFromQuote: true,
@@ -255,7 +255,7 @@ suite('Default theme colors', () => {
         ]);
         const [contrast, referenceContrast] = themes.map((theme) => {
             const background = theme.getColor('editor.background')!;
-            return theme.getColor(editorRuler)!.makeOpaque(background).getContrastRatio(background);
+            return getContrastRatio(theme.getColor(editorRuler)!.makeOpaque(background), background);
         });
 
         assert.ok(
@@ -281,10 +281,10 @@ suite('Default theme colors', () => {
             {
                 lightStrip: strip.getRelativeLuminance() >= 0.85,
                 darkerDivider: divider.getRelativeLuminance() < strip.getRelativeLuminance(),
-                distinctDivider: divider.getContrastRatio(strip) >= 1.3,
-                distinctActiveSurfaces: activeSurfaces.map((id) => theme.getColor(id)!.getContrastRatio(strip) >= 1.08),
+                distinctDivider: getContrastRatio(divider, strip) >= 1.3,
+                distinctActiveSurfaces: activeSurfaces.map((id) => getContrastRatio(theme.getColor(id)!, strip) >= 1.08),
                 readableInactiveForegrounds: inactiveForegrounds.map(
-                    (id) => theme.getColor(id)!.makeOpaque(strip).getContrastRatio(strip) >= 4.5
+                    (id) => getContrastRatio(theme.getColor(id)!.makeOpaque(strip), strip) >= 4.5
                 )
             },
             {
@@ -346,7 +346,7 @@ suite('Default theme colors', () => {
                         marker.rgba.g === ruler.rgba.g &&
                         marker.rgba.b === ruler.rgba.b,
                     opacity: marker.rgba.a,
-                    visibleFullLine: marker.transparent(0.5).makeOpaque(background).getContrastRatio(background) >= 1.5
+                    visibleFullLine: getContrastRatio(marker.transparent(0.5).makeOpaque(background), background) >= 1.5
                 };
             }),
             themes.map(() => ({ matchesRuler: true, opacity: 0.8, visibleFullLine: true }))
@@ -370,34 +370,34 @@ suite('Default theme colors', () => {
 
             assert.deepStrictEqual(
                 {
-                    currentVisible: current !== undefined && current.getContrastRatio(background) >= 3,
+                    currentVisible: current !== undefined && getContrastRatio(current, background) >= 3,
                     otherVisible:
                         other !== undefined &&
-                        other.getContrastRatio(background) >= 1.5 &&
-                        border.getContrastRatio(other) >= 3,
+                        getContrastRatio(other, background) >= 1.5 &&
+                        getContrastRatio(border, other) >= 3,
                     currentStandsOut:
                         current !== undefined &&
                         other !== undefined &&
-                        current.getContrastRatio(background) > other.getContrastRatio(background),
+                        getContrastRatio(current, background) > getContrastRatio(other, background),
                     syntaxTextReadable: syntaxForegrounds.every(
                         (tokenForeground) =>
                             tokenForeground !== undefined &&
                             current !== undefined &&
                             other !== undefined &&
-                            (currentForeground ?? Color.fromHex(tokenForeground)).getContrastRatio(current) >= 4.5 &&
-                            (otherForeground ?? Color.fromHex(tokenForeground)).getContrastRatio(other) >= 4.5
+                            getContrastRatio((currentForeground ?? Color.fromHex(tokenForeground)), current) >= 4.5 &&
+                            getContrastRatio((otherForeground ?? Color.fromHex(tokenForeground)), other) >= 4.5
                     ),
                     matchTextReadable:
                         current !== undefined &&
                         other !== undefined &&
                         currentForeground !== undefined &&
                         otherForeground !== undefined &&
-                        currentForeground.getContrastRatio(current) >= 4.5 &&
-                        otherForeground.getContrastRatio(other) >= 4.5,
+                        getContrastRatio(currentForeground, current) >= 4.5 &&
+                        getContrastRatio(otherForeground, other) >= 4.5,
                     overlappingMatchTextReadable:
                         stackedCurrent !== undefined &&
                         currentForeground !== undefined &&
-                        currentForeground.getContrastRatio(stackedCurrent) >= 4.5
+                        getContrastRatio(currentForeground, stackedCurrent) >= 4.5
                 },
                 {
                     currentVisible: true,
@@ -450,8 +450,8 @@ suite('Default theme colors', () => {
 
         assert.deepStrictEqual(
             {
-                readableTextAndLinks: foreground.makeOpaque(background).getContrastRatio(background) >= 4.5,
-                distinctIcon: icon.makeOpaque(background).getContrastRatio(background) >= 3
+                readableTextAndLinks: getContrastRatio(foreground.makeOpaque(background), background) >= 4.5,
+                distinctIcon: getContrastRatio(icon.makeOpaque(background), background) >= 3
             },
             { readableTextAndLinks: true, distinctIcon: true }
         );
@@ -468,10 +468,10 @@ suite('Default theme colors', () => {
         assert.deepStrictEqual(
             {
                 hoverHue: hoverBackground.hsla.h,
-                distinctHover: background.getContrastRatio(hoverBackground) >= 1.2,
+                distinctHover: getContrastRatio(background, hoverBackground) >= 1.2,
                 hoverForeground: hoverForeground.toString(),
-                readableHover: hoverForeground.getContrastRatio(hoverBackground) >= 4.5,
-                readableCompactHover: hoverForeground.getContrastRatio(compactBackground) >= 4.5
+                readableHover: getContrastRatio(hoverForeground, hoverBackground) >= 4.5,
+                readableCompactHover: getContrastRatio(hoverForeground, compactBackground) >= 4.5
             },
             {
                 hoverHue: background.hsla.h,

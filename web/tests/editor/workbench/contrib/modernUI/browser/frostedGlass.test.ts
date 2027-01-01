@@ -16,7 +16,7 @@ import {
 } from '@/ui/base/contextview/contextview.js';
 import { Menu } from '@/ui/base/menu/menu.js';
 import { Action, SubmenuAction } from '@/vs/base/common/actions.js';
-import { Color, RGBA } from '@/vs/base/common/color.js';
+import { Color, RGBA, getContrastRatio } from '@/vs/base/common/color.js';
 import { toDisposable } from '@/vs/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import { defaultMenuStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
@@ -699,7 +699,7 @@ suite('Frosted glass styles', () => {
                         tintIsReadable:
                             !supported ||
                             (color.rgba.a >= 0.9 &&
-                                Color.fromHex(foreground).getContrastRatio(color.makeOpaque(backdrop)) >= 4.5)
+                                getContrastRatio(Color.fromHex(foreground), color.makeOpaque(backdrop)) >= 4.5)
                     };
                 }),
                 overlays.surfaces.map(() => ({

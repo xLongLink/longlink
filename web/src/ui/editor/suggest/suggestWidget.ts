@@ -464,7 +464,6 @@ export class SuggestWidget implements IDisposable {
     }
 
     dispose(): void {
-        this._details.widget.dispose();
         this._details.dispose();
         this._list.dispose();
         this._status.dispose();

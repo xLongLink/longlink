@@ -3,6 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
+import { blend } from '@/vs/base/common/color.js';
 import * as dom from '@/vs/base/browser/dom.js';
 import { IMouseWheelEvent, StandardWheelEvent } from '@/vs/base/browser/mouseEvent.js';
 import { MouseWheelClassifier } from '@/ui/base/scrollbar/scrollableElement.js';
@@ -813,8 +814,8 @@ export class XtermTerminal
             activeMatchBorder: findMatchBorder?.toString() || 'transparent',
             activeMatchColorOverviewRuler: findMatchOverviewRuler?.toString() || 'transparent',
             // decoration bgs don't support the alpha channel so blend it with the regular bg
-            matchBackground: terminalBackground
-                ? findMatchHighlightBackground?.blend(terminalBackground).toString()
+            matchBackground: terminalBackground && findMatchHighlightBackground
+                ? blend(findMatchHighlightBackground, terminalBackground).toString()
                 : undefined,
             matchBorder: findMatchHighlightBorder?.toString() || 'transparent',
             matchOverviewRuler: findMatchHighlightOverviewRuler?.toString() || 'transparent'

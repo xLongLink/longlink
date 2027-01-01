@@ -30,7 +30,7 @@ import { applyDragImage } from '@/ui/base/dnd/dnd.js';
 import { ScrollableElement } from '@/ui/base/scrollbar/scrollableElement.js';
 import { coalesce, insert } from '@/vs/base/common/arrays.js';
 import { RunOnceScheduler } from '@/vs/base/common/async.js';
-import { Color } from '@/vs/base/common/color.js';
+import { Color, flatten } from '@/vs/base/common/color.js';
 import { BugIndicatingError, handleAsync, onUnexpectedError } from '@/vs/base/common/errors.js';
 import { KeyCode } from '@/vs/base/common/keyCodes.js';
 import { shorten } from '@/vs/base/common/labels.js';
@@ -3693,7 +3693,7 @@ registerThemingParticipant((theme, collector) => {
 
         let adjustedTabBackground: Color | undefined;
         if (editorGroupHeaderTabsBackground && editorBackgroundColor) {
-            adjustedTabBackground = editorGroupHeaderTabsBackground.flatten(
+            adjustedTabBackground = flatten(editorGroupHeaderTabsBackground,
                 editorBackgroundColor,
                 editorBackgroundColor,
                 workbenchBackground
@@ -3707,7 +3707,7 @@ registerThemingParticipant((theme, collector) => {
             editorDragAndDropBackground &&
             editorBackgroundColor
         ) {
-            adjustedTabDragBackground = editorGroupHeaderTabsBackground.flatten(
+            adjustedTabDragBackground = flatten(editorGroupHeaderTabsBackground,
                 editorBackgroundColor,
                 editorDragAndDropBackground,
                 editorBackgroundColor,
@@ -3730,21 +3730,21 @@ registerThemingParticipant((theme, collector) => {
 
         // Adjust gradient for (focused) hover background
         if (tabHoverBackground && adjustedTabBackground && adjustedTabDragBackground) {
-            const adjustedColor = tabHoverBackground.flatten(adjustedTabBackground);
-            const adjustedColorDrag = tabHoverBackground.flatten(adjustedTabDragBackground);
+            const adjustedColor = flatten(tabHoverBackground, adjustedTabBackground);
+            const adjustedColorDrag = flatten(tabHoverBackground, adjustedTabDragBackground);
             collector.addRule(makeTabHoverBackgroundRule(adjustedColor, adjustedColorDrag, true));
         }
 
         // Adjust gradient for unfocused hover background
         if (tabUnfocusedHoverBackground && adjustedTabBackground && adjustedTabDragBackground) {
-            const adjustedColor = tabUnfocusedHoverBackground.flatten(adjustedTabBackground);
-            const adjustedColorDrag = tabUnfocusedHoverBackground.flatten(adjustedTabDragBackground);
+            const adjustedColor = flatten(tabUnfocusedHoverBackground, adjustedTabBackground);
+            const adjustedColorDrag = flatten(tabUnfocusedHoverBackground, adjustedTabDragBackground);
             collector.addRule(makeTabHoverBackgroundRule(adjustedColor, adjustedColorDrag));
         }
 
         // Adjust gradient for drag and drop background
         if (editorDragAndDropBackground && adjustedTabDragBackground) {
-            const adjustedColorDrag = editorDragAndDropBackground.flatten(adjustedTabDragBackground);
+            const adjustedColorDrag = flatten(editorDragAndDropBackground, adjustedTabDragBackground);
             collector.addRule(`
 				.monaco-workbench .part.editor > .content.dragged-over .editor-group-container.active > .title .tabs-container > .tab.sizing-shrink.dragged-over:not(.active):not(.dragged):not(.sticky-compact) > .tab-label > .monaco-icon-label-container::after,
 				.monaco-workbench .part.editor > .content.dragged-over .editor-group-container:not(.active) > .title .tabs-container > .tab.sizing-shrink.dragged-over:not(.dragged):not(.sticky-compact) > .tab-label > .monaco-icon-label-container::after,
@@ -3770,32 +3770,32 @@ registerThemingParticipant((theme, collector) => {
         // Adjust gradient for focused active tab background
         const tabActiveBackground = theme.getColor(TAB_ACTIVE_BACKGROUND);
         if (tabActiveBackground && adjustedTabBackground && adjustedTabDragBackground) {
-            const adjustedColor = tabActiveBackground.flatten(adjustedTabBackground);
-            const adjustedColorDrag = tabActiveBackground.flatten(adjustedTabDragBackground);
+            const adjustedColor = flatten(tabActiveBackground, adjustedTabBackground);
+            const adjustedColorDrag = flatten(tabActiveBackground, adjustedTabDragBackground);
             collector.addRule(makeTabBackgroundRule(adjustedColor, adjustedColorDrag, true, true));
         }
 
         // Adjust gradient for unfocused active tab background
         const tabUnfocusedActiveBackground = theme.getColor(TAB_UNFOCUSED_ACTIVE_BACKGROUND);
         if (tabUnfocusedActiveBackground && adjustedTabBackground && adjustedTabDragBackground) {
-            const adjustedColor = tabUnfocusedActiveBackground.flatten(adjustedTabBackground);
-            const adjustedColorDrag = tabUnfocusedActiveBackground.flatten(adjustedTabDragBackground);
+            const adjustedColor = flatten(tabUnfocusedActiveBackground, adjustedTabBackground);
+            const adjustedColorDrag = flatten(tabUnfocusedActiveBackground, adjustedTabDragBackground);
             collector.addRule(makeTabBackgroundRule(adjustedColor, adjustedColorDrag, false, true));
         }
 
         // Adjust gradient for focused inactive tab background
         const tabInactiveBackground = theme.getColor(TAB_INACTIVE_BACKGROUND);
         if (tabInactiveBackground && adjustedTabBackground && adjustedTabDragBackground) {
-            const adjustedColor = tabInactiveBackground.flatten(adjustedTabBackground);
-            const adjustedColorDrag = tabInactiveBackground.flatten(adjustedTabDragBackground);
+            const adjustedColor = flatten(tabInactiveBackground, adjustedTabBackground);
+            const adjustedColorDrag = flatten(tabInactiveBackground, adjustedTabDragBackground);
             collector.addRule(makeTabBackgroundRule(adjustedColor, adjustedColorDrag, true, false));
         }
 
         // Adjust gradient for unfocused inactive tab background
         const tabUnfocusedInactiveBackground = theme.getColor(TAB_UNFOCUSED_INACTIVE_BACKGROUND);
         if (tabUnfocusedInactiveBackground && adjustedTabBackground && adjustedTabDragBackground) {
-            const adjustedColor = tabUnfocusedInactiveBackground.flatten(adjustedTabBackground);
-            const adjustedColorDrag = tabUnfocusedInactiveBackground.flatten(adjustedTabDragBackground);
+            const adjustedColor = flatten(tabUnfocusedInactiveBackground, adjustedTabBackground);
+            const adjustedColorDrag = flatten(tabUnfocusedInactiveBackground, adjustedTabDragBackground);
             collector.addRule(makeTabBackgroundRule(adjustedColor, adjustedColorDrag, false, false));
         }
     }

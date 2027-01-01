@@ -8,7 +8,7 @@ import assert from 'assert';
 import { $, append } from '@/vs/base/browser/dom.js';
 import { renderMarkdown } from '@/vs/base/browser/markdownRenderer.js';
 import { mainWindow } from '@/vs/base/browser/window.js';
-import { Color } from '@/vs/base/common/color.js';
+import { Color, getContrastRatio } from '@/vs/base/common/color.js';
 import { MarkdownString } from '@/vs/base/common/htmlContent.js';
 import { toDisposable } from '@/vs/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
@@ -58,7 +58,7 @@ suite('Workbench focus styles', () => {
                     outlineWidth: style.outlineWidth,
                     outlineColor: outlineColor.toString(),
                     outlineOffset: style.outlineOffset,
-                    sufficientContrast: outlineColor.getContrastRatio(backgroundColor) >= 3
+                    sufficientContrast: getContrastRatio(outlineColor, backgroundColor) >= 3
                 },
                 {
                     focused: true,

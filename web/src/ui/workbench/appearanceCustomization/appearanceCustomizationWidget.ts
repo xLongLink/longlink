@@ -13,7 +13,7 @@ import { IconSelectBox, IIconSelectBoxOptions } from '@/ui/base/icons/iconSelect
 import { InputBox } from '@/ui/base/inputbox/inputBox.js';
 import { IMenuContent, IMenuContentDelegate } from '@/ui/base/menu/menu.js';
 import { Codicon } from '@/vs/base/common/codicons.js';
-import { Color, HSVA } from '@/vs/base/common/color.js';
+import { Color, HSVA, getContrastRatio } from '@/vs/base/common/color.js';
 import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
 import { ThemeIcon } from '@/vs/base/common/themables.js';
 import { generateUuid } from '@/vs/base/common/uuid.js';
@@ -664,7 +664,7 @@ class AppearanceColorEditor extends Disposable {
         // Dark text on light colors and light text on dark ones, whichever contrasts more with the color
         this.header.classList.toggle(
             'light',
-            !!color && color.getContrastRatio(Color.black) > color.getContrastRatio(Color.white)
+            !!color && getContrastRatio(color, Color.black) > getContrastRatio(color, Color.white)
         );
         this.header.style.backgroundColor = hex ?? '';
         this.headerValue.textContent =
