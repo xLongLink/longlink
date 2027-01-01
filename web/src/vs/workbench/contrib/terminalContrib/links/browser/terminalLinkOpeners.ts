@@ -10,7 +10,6 @@ import { isWindows, OperatingSystem } from '@/vs/base/common/platform.js';
 import { toLocalResource } from '@/vs/base/common/resources.js';
 import { URI } from '@/vs/base/common/uri.js';
 import { ICommandService } from '@/vs/platform/commands/common/commands.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import { ITextEditorSelection } from '@/vs/platform/editor/common/editor.js';
 import { IFileService } from '@/vs/platform/files/common/files.js';
 import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
@@ -341,14 +340,12 @@ export class TerminalUrlLinkOpener implements ITerminalLinkOpener {
     private readonly _fileRemoteAuthority: string | undefined;
 
     constructor(
-        private readonly _remoteAuthority: string | undefined,
+        _remoteAuthority: string | undefined,
         shellLaunchConfig: IShellLaunchConfig | undefined,
         private readonly _localFileOpener: TerminalLocalFileLinkOpener,
         private readonly _localFolderInWorkspaceOpener: TerminalLocalFolderInWorkspaceLinkOpener,
         private readonly _localFolderOutsideWorkspaceOpener: TerminalLocalFolderOutsideWorkspaceLinkOpener,
         @IOpenerService private readonly _openerService: IOpenerService,
-        @IConfigurationService
-        private readonly _configurationService: IConfigurationService,
         @IFileService private readonly _fileService: IFileService,
         @IUriIdentityService
         private readonly _uriIdentityService: IUriIdentityService,
@@ -397,7 +394,6 @@ export class TerminalUrlLinkOpener implements ITerminalLinkOpener {
         // It's important to use the raw string value here to avoid converting pre-encoded values
         // from the URL like `%2B` -> `+`.
         await this._openerService.open(link.text, {
-            allowTunneling: !!this._remoteAuthority && this._configurationService.getValue('remote.forwardOnOpen'),
             allowContributedOpeners: true,
             openExternal: true
         });

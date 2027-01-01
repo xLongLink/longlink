@@ -28,9 +28,7 @@ import { ExtHostExtensionLocks } from '@/vs/workbench/api/common/extHostExtensio
 import { AbstractExtHostExtensionService, IHostUtils } from '@/vs/workbench/api/common/extHostExtensionService.js';
 import { IExtHostInitDataService } from '@/vs/workbench/api/common/extHostInitDataService.js';
 import { IExtHostLocalizationService } from '@/vs/workbench/api/common/extHostLocalizationService.js';
-import { IExtHostManagedSockets } from '@/vs/workbench/api/common/extHostManagedSockets.js';
 import { IExtHostTerminalService } from '@/vs/workbench/api/common/extHostTerminalService.js';
-import { IExtHostTunnelService } from '@/vs/workbench/api/common/extHostTunnelService.js';
 import { ExtensionRuntime } from '@/vs/workbench/api/common/extHostTypes.js';
 import { IExtHostWorkspace } from '@/vs/workbench/api/common/extHostWorkspace.js';
 import { extensionHostTerminationBudgetMs } from '@/vs/workbench/services/extensions/common/extensionHostProtocol.js';
@@ -59,7 +57,6 @@ class TestExtHostExtensionService extends AbstractExtHostExtensionService {
         throw new Error('not supported');
     }
 
-    async $setRemoteEnvironment(): Promise<void> {}
 
     override dispose(): void {
         super.dispose();
@@ -150,7 +147,7 @@ suite('ExtHostExtensionService - extension locks on termination', () => {
                         myExtensions: [extension.identifier],
                         activationEvents: { [extension.identifier.value]: ['*'] }
                     };
-                    override readonly remote = { isRemote: false, authority: undefined, connectionData: null };
+                    override readonly remote = { isRemote: false, authority: undefined };
                     override readonly autoStart = true;
                 })(),
                 {
@@ -160,12 +157,10 @@ suite('ExtHostExtensionService - extension locks on termination', () => {
                     globalValue: () => URI.file('/globalStorage'),
                     onWillDeactivateAll: () => {}
                 },
-                new (class extends mock<IExtHostTunnelService>() {})(),
                 new (class extends mock<IExtHostTerminalService>() {
                     override dispose() {}
                 })(),
                 new (class extends mock<IExtHostLocalizationService>() {})(),
-                new (class extends mock<IExtHostManagedSockets>() {})(),
                 new ExtHostExtensionLocks(rpcProtocol, hostUtils)
             )
         );

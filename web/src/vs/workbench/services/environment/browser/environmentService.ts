@@ -60,12 +60,12 @@ export class BrowserWorkbenchEnvironmentService implements IBrowserWorkbenchEnvi
 
     @memoize
     get remoteAuthority(): string | undefined {
-        return this.options.remoteAuthority;
+        return undefined;
     }
 
     @memoize
     get expectsResolverExtension(): boolean {
-        return !!this.options.remoteAuthority?.includes('+') && !this.options.webSocketFactory;
+        return false;
     }
 
     @memoize

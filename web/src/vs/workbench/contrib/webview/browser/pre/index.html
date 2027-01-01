@@ -475,7 +475,6 @@
 
 			for (const channel of [
 				'did-load-resource-end',
-				'did-load-localhost',
 			]) {
 				hostMessaging.onMessage(channel, (_event, data) => {
 					assertIsDefined(navigator.serviceWorker.controller).postMessage({ channel, data });
@@ -489,7 +488,6 @@
 			navigator.serviceWorker.addEventListener('message', event => {
 				switch (event.data.channel) {
 					case 'load-resource':
-					case 'load-localhost':
 						hostMessaging.postMessage(event.data.channel, event.data);
 						return;
 				}

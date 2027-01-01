@@ -17,7 +17,6 @@ import { IContextKeyService, RawContextKey } from '@/vs/platform/contextkey/comm
 import { ExtensionIdentifier } from '@/vs/platform/extensions/common/extensions.js';
 import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
-import { IWebviewPortMapping } from '@/vs/platform/webview/common/webviewPortMapping.js';
 
 import { Memento } from '@/vs/workbench/common/memento.js';
 
@@ -160,11 +159,6 @@ export interface WebviewContentOptions {
     readonly localResourceRoots?: readonly URI[];
 
     /**
-     * Set of localhost port mappings to apply inside the webview.
-     */
-    readonly portMapping?: readonly IWebviewPortMapping[];
-
-    /**
      * Are command uris enabled in the webview? Defaults to false.
      *
      * TODO: This is only supported by mainThreadWebviews and should be removed from here.
@@ -182,11 +176,6 @@ export function areWebviewContentOptionsEqual(a: WebviewContentOptions, b: Webvi
         a.allowForms === b.allowForms &&
         a.forwardUntrustedKeypressEvents === b.forwardUntrustedKeypressEvents &&
         equals(a.localResourceRoots, b.localResourceRoots, isEqual) &&
-        equals(
-            a.portMapping,
-            b.portMapping,
-            (a, b) => a.extensionHostPort === b.extensionHostPort && a.webviewPort === b.webviewPort
-        ) &&
         areEnableCommandUrisEqual(a, b)
     );
 }

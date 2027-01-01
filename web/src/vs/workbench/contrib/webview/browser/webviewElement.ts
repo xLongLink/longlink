@@ -36,9 +36,6 @@ import { ExtensionIdentifier } from '@/vs/platform/extensions/common/extensions.
 import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
 import { ILogService } from '@/vs/platform/log/common/log.js';
 import { INotificationService } from '@/vs/platform/notification/common/notification.js';
-import { IRemoteAuthorityResolverService } from '@/vs/platform/remote/common/remoteAuthorityResolver.js';
-import { ITunnelService } from '@/vs/platform/tunnel/common/tunnel.js';
-import { WebviewPortMappingManager } from '@/vs/platform/webview/common/webviewPortMapping.js';
 
 import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
 import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
@@ -168,7 +165,6 @@ export class WebviewElement extends Disposable implements IWebviewElement, Webvi
 
     private _content: WebviewContent;
 
-    private readonly _portMappingManager: WebviewPortMappingManager;
 
     private readonly _resourceLoadingDisposables = this._register(new DisposableStore());
 
@@ -211,9 +207,6 @@ export class WebviewElement extends Disposable implements IWebviewElement, Webvi
         @IWorkbenchEnvironmentService
         private readonly _environmentService: IWorkbenchEnvironmentService,
         @ILogService private readonly _logService: ILogService,
-        @IRemoteAuthorityResolverService
-        private readonly _remoteAuthorityResolverService: IRemoteAuthorityResolverService,
-        @ITunnelService private readonly _tunnelService: ITunnelService,
         @IAccessibilityService
         private readonly _accessibilityService: IAccessibilityService,
         @IInstantiationService
@@ -230,14 +223,6 @@ export class WebviewElement extends Disposable implements IWebviewElement, Webvi
         this.extension = initInfo.extension;
 
         this._content = { html: '', title: initInfo.title, options: initInfo.contentOptions, state: undefined };
-
-        this._portMappingManager = this._register(
-            new WebviewPortMappingManager(
-                () => this.extension?.location,
-                () => this._content.options.portMapping || [],
-                this._tunnelService
-            )
-        );
 
         this._element = this._createElement(initInfo.options, initInfo.contentOptions);
 
@@ -387,12 +372,6 @@ export class WebviewElement extends Disposable implements IWebviewElement, Webvi
                         onUnexpectedError
                     );
                 }
-            })
-        );
-
-        this._register(
-            this.on('load-localhost', (entry) => {
-                this.localLocalhost(entry.id, entry.origin)?.catch(onUnexpectedError);
             })
         );
 
@@ -1191,17 +1170,6 @@ export class WebviewElement extends Disposable implements IWebviewElement, Webvi
         }
 
         return this._send('did-load-resource', { id, status: 404, path: uri.path });
-    }
-
-    private async localLocalhost(id: string, origin: string) {
-        const authority = this._environmentService.remoteAuthority;
-        const resolveAuthority = authority
-            ? await this._remoteAuthorityResolverService.resolveAuthority(authority)
-            : undefined;
-        const redirect = resolveAuthority
-            ? await this._portMappingManager.getRedirect(resolveAuthority.authority, origin)
-            : undefined;
-        return this._send('did-load-localhost', { id, origin, location: redirect });
     }
 
     public focus(): void {

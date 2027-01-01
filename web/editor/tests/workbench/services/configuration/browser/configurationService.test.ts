@@ -40,10 +40,7 @@ import { NullLogService } from '@/vs/platform/log/common/log.js';
 import { FilePolicyService } from '@/vs/platform/policy/common/filePolicyService.js';
 import { NullPolicyService } from '@/vs/platform/policy/common/policy.js';
 import { Registry } from '@/vs/platform/registry/common/platform.js';
-import { RemoteAuthorityResolverService } from '@/vs/platform/remote/browser/remoteAuthorityResolverService.js';
 import { IRemoteAgentEnvironment } from '@/vs/platform/remote/common/remoteAgentEnvironment.js';
-import { RemoteSocketFactoryService } from '@/vs/platform/remote/common/remoteSocketFactoryService.js';
-import { SignService } from '@/vs/platform/sign/browser/signService.js';
 import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
 import { UriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentityService.js';
 import { FileUserDataProvider } from '@/vs/platform/userData/common/fileUserDataProvider.js';
@@ -81,8 +78,7 @@ import {
     IKeybindingEditingService,
     KeybindingsEditingService
 } from '@/vs/workbench/services/keybinding/common/keybindingEditing.js';
-import { RemoteAgentService } from '@/vs/workbench/services/remote/browser/remoteAgentService.js';
-import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
+import { IRemoteAgentService, nullRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
 import { ITextFileService } from '@/vs/workbench/services/textfile/common/textfiles.js';
 import { TextModelResolverService } from '@/vs/workbench/services/textmodelResolver/common/textModelResolverService.js';
 import { IUserDataProfileService } from '@/vs/workbench/services/userDataProfile/common/userDataProfile.js';
@@ -93,7 +89,6 @@ import {
     TestTextFileService,
     workbenchInstantiationService
 } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
-import { TestProductService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
 
 function convertToWorkspacePayload(folder: URI): ISingleFolderWorkspaceIdentifier {
     return { id: hash(folder.toString()).toString(16), uri: folder };
@@ -187,26 +182,7 @@ suite('WorkspaceContextService - Folder', () => {
                 userDataProfileService,
                 userDataProfilesService,
                 fileService,
-                disposables.add(
-                    new RemoteAgentService(
-                        new RemoteSocketFactoryService(),
-                        userDataProfileService,
-                        environmentService,
-                        TestProductService,
-                        disposables.add(
-                            new RemoteAuthorityResolverService(
-                                false,
-                                undefined,
-                                undefined,
-                                undefined,
-                                TestProductService,
-                                logService
-                            )
-                        ),
-                        new SignService(TestProductService),
-                        new NullLogService()
-                    )
-                ),
+                    nullRemoteAgentService,
                 uriIdentityService,
                 new NullLogService(),
                 new NullPolicyService()
@@ -277,26 +253,7 @@ suite('WorkspaceContextService - Folder', () => {
                     userDataProfileService,
                     userDataProfilesService,
                     fileService,
-                    disposables.add(
-                        new RemoteAgentService(
-                            new RemoteSocketFactoryService(),
-                            userDataProfileService,
-                            environmentService,
-                            TestProductService,
-                            disposables.add(
-                                new RemoteAuthorityResolverService(
-                                    false,
-                                    undefined,
-                                    undefined,
-                                    undefined,
-                                    TestProductService,
-                                    logService
-                                )
-                            ),
-                            new SignService(TestProductService),
-                            new NullLogService()
-                        )
-                    ),
+                    nullRemoteAgentService,
                     uriIdentityService,
                     new NullLogService(),
                     new NullPolicyService()
@@ -349,26 +306,7 @@ suite('WorkspaceContextService - Folder', () => {
                     userDataProfileService,
                     userDataProfilesService,
                     fileService,
-                    disposables.add(
-                        new RemoteAgentService(
-                            new RemoteSocketFactoryService(),
-                            userDataProfileService,
-                            environmentService,
-                            TestProductService,
-                            disposables.add(
-                                new RemoteAuthorityResolverService(
-                                    false,
-                                    undefined,
-                                    undefined,
-                                    undefined,
-                                    TestProductService,
-                                    logService
-                                )
-                            ),
-                            new SignService(TestProductService),
-                            new NullLogService()
-                        )
-                    ),
+                    nullRemoteAgentService,
                     uriIdentityService,
                     new NullLogService(),
                     new NullPolicyService()
@@ -431,26 +369,7 @@ suite('WorkspaceContextService - Folder', () => {
                     userDataProfileService,
                     userDataProfilesService,
                     fileService,
-                    disposables.add(
-                        new RemoteAgentService(
-                            new RemoteSocketFactoryService(),
-                            userDataProfileService,
-                            environmentService,
-                            TestProductService,
-                            disposables.add(
-                                new RemoteAuthorityResolverService(
-                                    false,
-                                    undefined,
-                                    undefined,
-                                    undefined,
-                                    TestProductService,
-                                    logService
-                                )
-                            ),
-                            new SignService(TestProductService),
-                            new NullLogService()
-                        )
-                    ),
+                    nullRemoteAgentService,
                     uriIdentityService,
                     new NullLogService(),
                     new NullPolicyService()
@@ -1025,10 +944,7 @@ suite('WorkspaceContextService - Workspace', () => {
 
         const instantiationService = workbenchInstantiationService(undefined, disposables);
         const environmentService = TestEnvironmentService;
-        const remoteAgentService = disposables.add(
-            disposables.add(instantiationService.createInstance(RemoteAgentService))
-        );
-        instantiationService.stub(IRemoteAgentService, remoteAgentService);
+        const remoteAgentService = instantiationService.get(IRemoteAgentService);
         const uriIdentityService = disposables.add(new UriIdentityService(fileService));
         const userDataProfilesService = instantiationService.stub(
             IUserDataProfilesService,
@@ -1114,8 +1030,7 @@ suite('WorkspaceContextService - Workspace Editing', () => {
 
         const instantiationService = workbenchInstantiationService(undefined, disposables);
         const environmentService = TestEnvironmentService;
-        const remoteAgentService = disposables.add(instantiationService.createInstance(RemoteAgentService));
-        instantiationService.stub(IRemoteAgentService, remoteAgentService);
+        const remoteAgentService = instantiationService.get(IRemoteAgentService);
         const uriIdentityService = disposables.add(new UriIdentityService(fileService));
         const userDataProfilesService = instantiationService.stub(
             IUserDataProfilesService,
@@ -1465,8 +1380,7 @@ suite('WorkspaceService - Initialization', () => {
 
         const instantiationService = workbenchInstantiationService(undefined, disposables);
         environmentService = TestEnvironmentService;
-        const remoteAgentService = disposables.add(instantiationService.createInstance(RemoteAgentService));
-        instantiationService.stub(IRemoteAgentService, remoteAgentService);
+        const remoteAgentService = instantiationService.get(IRemoteAgentService);
         const uriIdentityService = disposables.add(new UriIdentityService(fileService));
         const userDataProfilesService = instantiationService.stub(
             IUserDataProfilesService,
@@ -1907,8 +1821,7 @@ suite('WorkspaceConfigurationService - Folder', () => {
         instantiationService = workbenchInstantiationService(undefined, disposables);
         environmentService = TestEnvironmentService;
         environmentService.policyFile = joinPath(folder, 'policies.json');
-        const remoteAgentService = disposables.add(instantiationService.createInstance(RemoteAgentService));
-        instantiationService.stub(IRemoteAgentService, remoteAgentService);
+        const remoteAgentService = instantiationService.get(IRemoteAgentService);
         const uriIdentityService = disposables.add(new UriIdentityService(fileService));
         const userDataProfilesService = instantiationService.stub(
             IUserDataProfilesService,
@@ -3626,8 +3539,7 @@ suite('WorkspaceConfigurationService - Profiles', () => {
         instantiationService = workbenchInstantiationService(undefined, disposables);
         environmentService = TestEnvironmentService;
         environmentService.policyFile = joinPath(folder, 'policies.json');
-        const remoteAgentService = disposables.add(instantiationService.createInstance(RemoteAgentService));
-        instantiationService.stub(IRemoteAgentService, remoteAgentService);
+        const remoteAgentService = instantiationService.get(IRemoteAgentService);
         const uriIdentityService = disposables.add(new UriIdentityService(fileService));
         const userDataProfilesService = instantiationService.stub(
             IUserDataProfilesService,
@@ -4300,8 +4212,7 @@ suite('WorkspaceConfigurationService-Multiroot', () => {
 
         const instantiationService = workbenchInstantiationService(undefined, disposables);
         environmentService = TestEnvironmentService;
-        const remoteAgentService = disposables.add(instantiationService.createInstance(RemoteAgentService));
-        instantiationService.stub(IRemoteAgentService, remoteAgentService);
+        const remoteAgentService = instantiationService.get(IRemoteAgentService);
         const uriIdentityService = disposables.add(new UriIdentityService(fileService));
         const userDataProfilesService = instantiationService.stub(
             IUserDataProfilesService,

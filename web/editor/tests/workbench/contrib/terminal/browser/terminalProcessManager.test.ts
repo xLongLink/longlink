@@ -13,7 +13,7 @@ import { getCaseInsensitive } from '@/vs/base/common/objects.js';
 import { type IProcessEnvironment, isWindows, OperatingSystem } from '@/vs/base/common/platform.js';
 import { hasKey } from '@/vs/base/common/types.js';
 import { URI } from '@/vs/base/common/uri.js';
-import { mock, upcastPartial } from '@web/editor/tests/core/common/mock.js';
+import { upcastPartial } from '@web/editor/tests/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 import {
     type IConfigurationChangeEvent,
@@ -37,11 +37,9 @@ import {
 import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
 import { IWorkspaceTrustManagementService } from '@/vs/platform/workspace/common/workspaceTrust.js';
 
-import { RemotePty } from '@/vs/workbench/contrib/terminal/browser/remotePty.js';
 import { ITerminalInstanceService, ITerminalService } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
 import { TerminalProcessManager } from '@/vs/workbench/contrib/terminal/browser/terminalProcessManager.js';
 import { IEnvironmentVariableService } from '@/vs/workbench/contrib/terminal/common/environmentVariable.js';
-import { RemoteTerminalChannelClient } from '@/vs/workbench/contrib/terminal/common/remote/remoteTerminalChannel.js';
 import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
 import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
 import { workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
@@ -279,142 +277,102 @@ suite('Workbench - TerminalProcessManager', () => {
         );
     });
 
-    for (const remote of [false, true]) {
-        for (const attachment of ['new', 'live', 'live with revival lookup', 'revived', 'unstarted'] as const) {
-            for (const cancellation of ['trust', 'disposal'] as const) {
-                test(`releases a ${remote ? 'remote' : 'local'} ${attachment} process safely after ${cancellation}`, async () => {
-                    const trust = instantiationService.get(IWorkspaceTrustManagementService);
-                    const entered = new DeferredPromise<void>();
-                    const pending = new DeferredPromise<void>();
-                    const calls: string[] = [];
-                    const allocations = new Set([1]);
-                    const isLiveAttachment = attachment === 'live' || attachment === 'live with revival lookup';
-                    const channel = new (class extends mock<RemoteTerminalChannelClient>() {
-                        override start() {
-                            return asPromise(() => {
-                                calls.push('start');
-                                return undefined;
-                            });
-                        }
-                        override shutdown(id: number, immediate: boolean) {
-                            return asPromise(() => {
-                                calls.push(`shutdown ${immediate}`);
-                                allocations.delete(id);
-                            });
-                        }
-                        override detachFromProcess() {
-                            return asPromise(() => {
-                                calls.push('detach');
-                            });
-                        }
-                    })();
-                    const child = remote
-                        ? store.add(instantiationService.createInstance(RemotePty, 1, true, channel))
-                        : Object.assign(new TestTerminalChildProcess(true), {
-                              isRevived: attachment === 'revived',
-                              detach() {
-                                  return asPromise(() => {
-                                      calls.push('detach');
-                                  });
-                              },
-                              shutdown(immediate: boolean) {
-                                  calls.push(`shutdown ${immediate}`);
-                                  allocations.delete(1);
-                              },
-                              start() {
-                                  return asPromise(() => {
-                                      calls.push('start');
-                                      return undefined;
-                                  });
-                              }
-                          });
-                    const backend = await terminalInstanceService.getBackend();
-                    const attach = async () => {
-                        await entered.complete();
-                        await pending.p;
-                        return child;
-                    };
-                    backend.attachToProcess = attach;
-                    backend.attachToRevivedProcess = attach;
-                    backend.createProcess = attach;
-                    instantiationService.stub(ITerminalInstanceService, { getBackend: () => Promise.resolve(backend) });
-                    if (remote) {
-                        instantiationService.stub(IRemoteAgentService, {
-                            getEnvironment: () =>
-                                asPromise(() =>
-                                    upcastPartial<IRemoteAgentEnvironment>({
-                                        os: OperatingSystem.Linux,
-                                        userHome: URI.file('/home/test')
-                                    })
-                                )
+    for (const attachment of ['new', 'live', 'live with revival lookup', 'revived', 'unstarted'] as const) {
+        for (const cancellation of ['trust', 'disposal'] as const) {
+            test(`releases a local ${attachment} process safely after ${cancellation}`, async () => {
+                const trust = instantiationService.get(IWorkspaceTrustManagementService);
+                const entered = new DeferredPromise<void>();
+                const pending = new DeferredPromise<void>();
+                const calls: string[] = [];
+                const allocations = new Set([1]);
+                const isLiveAttachment = attachment === 'live' || attachment === 'live with revival lookup';
+                const child = Object.assign(new TestTerminalChildProcess(true), {
+                    isRevived: attachment === 'revived',
+                    detach() {
+                        return asPromise(() => {
+                            calls.push('detach');
+                        });
+                    },
+                    shutdown(immediate: boolean) {
+                        calls.push(`shutdown ${immediate}`);
+                        allocations.delete(1);
+                    },
+                    start() {
+                        return asPromise(() => {
+                            calls.push('start');
+                            return undefined;
                         });
                     }
-                    const taskManager = store.add(
-                        instantiationService.createInstance(
-                            TerminalProcessManager,
-                            2,
-                            remote
-                                ? URI.from({
-                                      scheme: Schemas.vscodeRemote,
-                                      authority: 'test-remote',
-                                      path: '/workspace'
-                                  })
-                                : undefined,
-                            undefined,
-                            undefined
-                        )
-                    );
-                    const execution = taskManager.createProcess(
-                        {
-                            type: 'Task',
-                            attachPersistentProcess:
-                                attachment === 'new'
-                                    ? undefined
-                                    : {
-                                          id: 1,
-                                          pid:
-                                              attachment === 'unstarted' || (remote && attachment === 'revived')
-                                                  ? -1
-                                                  : 123,
-                                          findRevivedId:
-                                              attachment === 'revived' || attachment === 'live with revival lookup',
-                                          title: 'task',
-                                          titleSource: TitleEventSource.Process,
-                                          cwd: '',
-                                          shellIntegrationNonce: ''
-                                      }
-                        },
-                        80,
-                        24,
-                        false
-                    );
-                    await entered.p;
-                    if (cancellation === 'trust') {
-                        await trust.setWorkspaceTrust(false);
-                    } else {
-                        taskManager.dispose();
-                    }
-                    await pending.complete();
-                    const result = await execution;
-                    taskManager.dispose();
-                    deepStrictEqual(
-                        {
-                            cancelled: !!(
-                                result &&
-                                hasKey(result, { message: true }) &&
-                                result.message.includes('workspace is no longer trusted')
-                            ),
-                            calls,
-                            allocations: [...allocations]
-                        },
-                        {
-                            cancelled: cancellation === 'trust',
-                            calls: [isLiveAttachment ? 'detach' : `shutdown ${remote}`],
-                            allocations: isLiveAttachment ? [1] : []
-                        }
-                    );
                 });
-            }
+                const backend = await terminalInstanceService.getBackend();
+                const attach = async () => {
+                    await entered.complete();
+                    await pending.p;
+                    return child;
+                };
+                backend.attachToProcess = attach;
+                backend.attachToRevivedProcess = attach;
+                backend.createProcess = attach;
+                instantiationService.stub(ITerminalInstanceService, { getBackend: () => Promise.resolve(backend) });
+                const taskManager = store.add(
+                    instantiationService.createInstance(
+                        TerminalProcessManager,
+                        2,
+                        undefined,
+                        undefined,
+                        undefined
+                    )
+                );
+                const execution = taskManager.createProcess(
+                    {
+                        type: 'Task',
+                        attachPersistentProcess:
+                            attachment === 'new'
+                                ? undefined
+                                : {
+                                      id: 1,
+                                      pid:
+                                          attachment === 'unstarted' || (remote && attachment === 'revived')
+                                              ? -1
+                                              : 123,
+                                      findRevivedId:
+                                          attachment === 'revived' || attachment === 'live with revival lookup',
+                                      title: 'task',
+                                      titleSource: TitleEventSource.Process,
+                                      cwd: '',
+                                      shellIntegrationNonce: ''
+                                  }
+                    },
+                    80,
+                    24,
+                    false
+                );
+                await entered.p;
+                if (cancellation === 'trust') {
+                    await trust.setWorkspaceTrust(false);
+                } else {
+                    taskManager.dispose();
+                }
+                await pending.complete();
+                const result = await execution;
+                taskManager.dispose();
+                deepStrictEqual(
+                    {
+                        cancelled: !!(
+                            result &&
+                            hasKey(result, { message: true }) &&
+                            result.message.includes('workspace is no longer trusted')
+                        ),
+                        calls,
+                        allocations: [...allocations]
+                    },
+                    {
+                        cancelled: cancellation === 'trust',
+                        calls: [isLiveAttachment ? 'detach' : 'shutdown false'],
+                        allocations: isLiveAttachment ? [1] : []
+                    }
+                );
+            });
         }
     }
 

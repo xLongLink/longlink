@@ -65,7 +65,6 @@ import {
     KeybindingsEditingService
 } from '@/vs/workbench/services/keybinding/common/keybindingEditing.js';
 import { IPreferencesService } from '@/vs/workbench/services/preferences/common/preferences.js';
-import { RemoteAgentService } from '@/vs/workbench/services/remote/browser/remoteAgentService.js';
 import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
 import { ITextFileService } from '@/vs/workbench/services/textfile/common/textfiles.js';
 import { TextModelResolverService } from '@/vs/workbench/services/textmodelResolver/common/textModelResolverService.js';
@@ -164,7 +163,7 @@ suite('ConfigurationEditing', () => {
         );
         userDataProfileService = disposables.add(new UserDataProfileService(userDataProfilesService.defaultProfile));
         instantiationService.stub(IUserDataProfileService, userDataProfileService);
-        const remoteAgentService = disposables.add(instantiationService.createInstance(RemoteAgentService));
+        const remoteAgentService = instantiationService.get(IRemoteAgentService);
         disposables.add(
             fileService.registerProvider(
                 Schemas.vscodeUserData,
@@ -181,7 +180,6 @@ suite('ConfigurationEditing', () => {
             )
         );
         instantiationService.stub(IFileService, fileService);
-        instantiationService.stub(IRemoteAgentService, remoteAgentService);
         workspaceService = disposables.add(
             new WorkspaceService(
                 { configurationCache: new ConfigurationCache() },
