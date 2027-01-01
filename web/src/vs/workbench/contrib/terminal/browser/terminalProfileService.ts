@@ -332,7 +332,6 @@ export class TerminalProfileService extends Disposable implements ITerminalProfi
         // and defers to the provided launch config when an executable is provided
         if (
             shellLaunchConfig &&
-            !shellLaunchConfig.extHostTerminalId &&
             !hasKey(shellLaunchConfig, { executable: true })
         ) {
             // Programmatic override takes priority over configuration

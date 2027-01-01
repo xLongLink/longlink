@@ -52,7 +52,6 @@ import {
     IRawTerminalTabLayoutInfo,
     IShellLaunchConfig,
     ITerminalBackend,
-    ITerminalLaunchError,
     ITerminalLogService,
     ITerminalsLayoutInfo,
     ITerminalsLayoutInfoById,
@@ -90,8 +89,6 @@ import { embedderProcess, workspaceTerminal } from '@/vs/workbench/services/term
 import { ITimerService } from '@/vs/workbench/services/timer/browser/timerService.js';
 import {
     IRemoteTerminalAttachTarget,
-    IStartExtensionTerminalRequest,
-    ITerminalProcessExtHostProxy,
     ITerminalProfileService
 } from '@/vs/workbench/contrib/terminal/common/terminal.js';
 import { TerminalContextKeys } from '@/vs/workbench/contrib/terminal/common/terminalContextKey.js';
@@ -227,12 +224,6 @@ export class TerminalService extends Disposable implements ITerminalService {
     private readonly _onDidChangeConnectionState = this._register(new Emitter<void>());
     get onDidChangeConnectionState(): Event<void> {
         return this._onDidChangeConnectionState.event;
-    }
-    private readonly _onDidRequestStartExtensionTerminal = this._register(
-        new Emitter<IStartExtensionTerminalRequest>()
-    );
-    get onDidRequestStartExtensionTerminal(): Event<IStartExtensionTerminalRequest> {
-        return this._onDidRequestStartExtensionTerminal.event;
     }
 
     // ITerminalInstanceHost events
@@ -796,17 +787,6 @@ export class TerminalService extends Disposable implements ITerminalService {
             return;
         }
         await this.revealTerminal(instance, preserveFocus);
-    }
-
-    requestStartExtensionTerminal(
-        proxy: ITerminalProcessExtHostProxy,
-        cols: number,
-        rows: number
-    ): Promise<ITerminalLaunchError | undefined> {
-        // The initial request came from the extension host, no need to wait for it
-        return new Promise<ITerminalLaunchError | undefined>((callback) => {
-            this._onDidRequestStartExtensionTerminal.fire({ proxy, cols, rows, callback });
-        });
     }
 
     private _onBeforeShutdown(reason: ShutdownReason): MaybePromise<boolean> {
@@ -1518,7 +1498,6 @@ export class TerminalService extends Disposable implements ITerminalService {
             } else if (
                 useDefaultCwd &&
                 !shellLaunchConfig.hideFromUser &&
-                !shellLaunchConfig.extHostTerminalId &&
                 ((await this.resolveLocation(options?.location)) ??
                     this._terminalConfigurationService.defaultLocation) === TerminalLocation.Panel
             ) {

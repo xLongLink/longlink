@@ -926,14 +926,6 @@ MenuRegistry.appendMenuItem(MenuId.EditorTitleContext, {
     group: '7_new_window',
     order: 20
 });
-MenuRegistry.appendMenuItem(MenuId.EditorTitleContext, {
-    submenu: MenuId.EditorTitleContextShare,
-    title: localize('share', 'Share'),
-    group: '11_share',
-    order: -1,
-    when: MultipleEditorsSelectedInGroupContext.negate()
-});
-
 // Editor Title Context Menu: Split & Move Editor Submenu
 MenuRegistry.appendMenuItem(MenuId.EditorSplitMoveSubmenu, {
     command: { id: SPLIT_EDITOR_UP, title: localize('splitUp', 'Split Up') },
@@ -1435,14 +1427,6 @@ MenuRegistry.appendMenuItem(MenuId.MenubarRecentMenu, {
         title: localize({ key: 'miClearRecentOpen', comment: ['&& denotes a mnemonic'] }, '&&Clear Recently Opened...')
     },
     order: 1
-});
-
-MenuRegistry.appendMenuItem(MenuId.MenubarFileMenu, {
-    title: localize('miShare', 'Share'),
-    submenu: MenuId.MenubarShare,
-    group: '45_share',
-    order: 1,
-    when: IsSessionsWindowContext.negate()
 });
 
 // Layout menu

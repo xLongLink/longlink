@@ -473,8 +473,6 @@ export class TerminalInstance extends Disposable implements ITerminalInstance {
     readonly onData = this._onData.event;
     private readonly _onBinary = this._register(new Emitter<string>());
     readonly onBinary = this._onBinary.event;
-    private readonly _onRequestExtHostProcess = this._register(new Emitter<ITerminalInstance>());
-    readonly onRequestExtHostProcess = this._onRequestExtHostProcess.event;
     private readonly _onDimensionsChanged = this._register(new Emitter<void>());
     readonly onDimensionsChanged = this._onDimensionsChanged.event;
     private readonly _onMaximumDimensionsChanged = this._register(new Emitter<void>());

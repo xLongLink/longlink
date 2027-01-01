@@ -117,7 +117,6 @@ suite('Workbench - TerminalService', () => {
         const explicitCwd = URI.file('/explicit');
         const hidden: IShellLaunchConfig = { hideFromUser: true };
         const contributed: IShellLaunchConfig = {};
-        const extension: IShellLaunchConfig = { extHostTerminalId: 'extension-terminal' };
 
         await resolveCwd.call(terminalService, local, false, panel, true);
         await resolveCwd.call(terminalService, implicitPanel, false, undefined, true);
@@ -125,7 +124,6 @@ suite('Workbench - TerminalService', () => {
         await resolveCwd.call(terminalService, explicit, false, { cwd: explicitCwd }, true);
         await resolveCwd.call(terminalService, hidden, false, panel, true);
         await resolveCwd.call(terminalService, contributed, false, panel, false);
-        await resolveCwd.call(terminalService, extension, false, panel, true);
 
         deepStrictEqual(
             {
@@ -134,8 +132,7 @@ suite('Workbench - TerminalService', () => {
                 editor: editor.cwd,
                 explicit: explicit.cwd,
                 hidden: hidden.cwd,
-                contributed: contributed.cwd,
-                extension: extension.cwd
+                contributed: contributed.cwd
             },
             {
                 local: home,
@@ -143,8 +140,7 @@ suite('Workbench - TerminalService', () => {
                 editor: undefined,
                 explicit: explicitCwd,
                 hidden: undefined,
-                contributed: undefined,
-                extension: undefined
+                contributed: undefined
             }
         );
     });

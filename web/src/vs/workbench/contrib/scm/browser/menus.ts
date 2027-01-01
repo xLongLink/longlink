@@ -8,9 +8,8 @@ import { equals } from '@/vs/base/common/arrays.js';
 import { Emitter } from '@/vs/base/common/event.js';
 import { DisposableStore, dispose, IDisposable } from '@/vs/base/common/lifecycle.js';
 import '@/ui/features/scm/media/scm.css';
-import { localize } from '@/vs/nls.js';
 import { getActionBarActions } from '@/ui/base/actions/menuEntryActionViewItem.js';
-import { IMenu, IMenuService, MenuId, MenuRegistry } from '@/vs/platform/actions/common/actions.js';
+import { IMenu, IMenuService, MenuId } from '@/vs/platform/actions/common/actions.js';
 import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
 import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
 import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
@@ -443,10 +442,3 @@ export class SCMMenus implements ISCMMenus, IDisposable {
         this.disposables.dispose();
     }
 }
-
-MenuRegistry.appendMenuItem(MenuId.SCMResourceContext, {
-    title: localize('miShare', 'Share'),
-    submenu: MenuId.SCMResourceContextShare,
-    group: '45_share',
-    order: 3
-});
