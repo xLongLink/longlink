@@ -239,6 +239,49 @@ test('signing out in one workspace updates the other without closing either edit
     expect(await page.locator('iframe[data-workspace]').count()).toBe(2);
 });
 
+test('a failed workspace load can be retried from recent servers', async () => {
+    // Arrange
+    await page.route('**/editor/workspace.html', route => route.fulfill({ contentType: 'text/html', body: '' }), { times: 1 });
+    await page.getByRole('button', { name: 'Connect to Server' }).click();
+    await page.getByLabel('API address').fill(`http://127.0.0.1:${port}`);
+    await page.getByLabel('Access token').fill(token);
+
+    // Act
+    await page.getByRole('button', { name: 'Connect', exact: true }).click();
+    await page.getByRole('alert').filter({ hasText: 'Could not load the workspace' }).waitFor();
+    await page.getByRole('button', { name: new RegExp(`${port}.*Sign in`) }).click();
+    expect(await page.getByLabel('Access token').inputValue()).toBe('');
+    await page.getByLabel('Access token').fill(token);
+    await page.getByRole('button', { name: 'Connect', exact: true }).click();
+
+    // Assert
+    await page.frameLocator('iframe[data-workspace]').getByRole('tab', { name: /^Explorer/ }).waitFor();
+    expect(await page.locator('iframe[data-workspace]').count()).toBe(1);
+});
+
+test('canceling discovery discards the pending connection and clears the token', async () => {
+    // Arrange
+    const address = `http://127.0.0.1:${port}`;
+    const discovery = `${address}/v1/workspace?chats`;
+    const pending = page.waitForRequest(discovery);
+    await page.route(discovery, () => {});
+    await page.getByRole('link', { name: 'New connection' }).click();
+    await page.getByLabel('API address').fill(address);
+    await page.getByLabel('Access token').fill('temporary');
+
+    // Act
+    await page.getByRole('button', { name: 'Connect', exact: true }).click();
+    const request = await pending;
+    const aborted = page.waitForEvent('requestfailed', (failed) => failed === request);
+    await page.getByRole('button', { name: 'Cancel', exact: true }).click();
+    await aborted;
+    await page.getByRole('button', { name: 'Connect to Server' }).click();
+
+    // Assert
+    expect(await page.getByLabel('Access token').inputValue()).toBe('');
+    expect(await page.locator('iframe[data-workspace]').count()).toBe(0);
+});
+
 test('anonymous users can retry a rejected connection without reloading the app', async () => {
     // Arrange
     await page.route('**/api/v1/me', (route) => route.fulfill({ status: 401 }));

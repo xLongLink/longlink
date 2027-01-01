@@ -157,7 +157,10 @@ export function registerSolutions(accessor: ServicesAccessor, host: SolutionHost
                         );
                         if (!choice || store.isDisposed) return;
                         if (!choice.solution) {
-                            host.create?.((id) => void restore([id], true).catch(report));
+                            host.create?.((id) => {
+                                void restore([id], true).catch(report);
+                                host.install(id);
+                            });
                             return;
                         }
                         await show(choice.solution, true);

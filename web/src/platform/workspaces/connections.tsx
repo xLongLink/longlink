@@ -1,15 +1,27 @@
-import { Button, Empty, Heading, Stack, Text } from '@xlonglink/core/ui';
-import { Fragment, useState } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
+import { useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 
-import { discover } from '@/discovery';
-import type { Project } from '@/session';
+import { zOrganizationSolutionSummary } from '@/lib/generated/platform-api-v1/zod.gen';
+import { useApiInvalidation } from '@/lib/hooks/use-api-invalidation';
+import { useNotification } from '@/lib/notifications';
+import { apiQueryOptions } from '@/lib/react-query';
+import { useCurrentUser } from '@/platform/hooks/use-user';
+import { canMaintain } from '@/platform/permissions';
+import CreateSolution from '@/platform/routes/orgs/dialogs/create-solution';
 
 import { useWorkspaceAccount } from './account';
-import ConnectionForm from './connection-form';
-import { useRecentServers } from './recent-servers';
-import { type Membership, WorkspaceSolutions } from './solutions';
-import Workspace from './workspace';
+import type { Membership } from './solutions';
+import './workspaces';
+import type { WorkspaceHost } from './workspaces';
+
+declare module 'react' {
+    namespace JSX {
+        interface IntrinsicElements {
+            'x-workspaces': { host: WorkspaceHost };
+        }
+    }
+}
 
 interface ConnectionProps {
     home: boolean;
@@ -17,153 +29,78 @@ interface ConnectionProps {
     organizations: string[];
 }
 
-type Editor = { project: Project; organization: string; online?: boolean };
+interface Creation {
+    workspace: string;
+    created: (id: string) => void;
+    user: string;
+    organization: string;
+}
+
+function CreationDialog({ creation, close }: { creation: Creation; close: () => void }) {
+    const notify = useNotification();
+    const invalidate = useApiInvalidation(`/api/v1/organizations/${creation.organization}/solutions`);
+    async function saved(id?: string) {
+        await invalidate();
+        if (id) {
+            try {
+                creation.created(id);
+                notify(`Solution created. Find it under ${creation.workspace} in Connected editors.`);
+                return;
+            } catch {
+                // Creation succeeded even if the browser denied local storage.
+            }
+        }
+        notify('Solution created, but the workspace shortcut could not be saved.');
+    }
+    return (
+        <CreateSolution
+            workspace={creation.workspace}
+            organizationId={creation.organization}
+            onSaved={saved}
+            onClose={close}
+        />
+    );
+}
 
 export default function Connections({ home, membership, organizations }: ConnectionProps) {
-    const organization = membership?.organization.id ?? '';
+    const { data: user } = useCurrentUser();
     const account = useWorkspaceAccount();
     const { hash, search, state } = useLocation();
     const navigate = useNavigate();
-    const [editors, setEditors] = useState<Editor[]>([]);
-    const [active, setActive] = useState<string>();
-    const { recent, remember, forget } = useRecentServers();
-    const [error, setError] = useState('');
-    const visible = editors.filter(
-        (item) => (organizations.includes(item.organization) ? item.organization : '') === organization
-    );
-    const current = home && hash !== '#connect' && visible.find((item) => item.project.origin === active);
-    const available = recent.filter((origin) => !editors.some((item) => item.project.origin === origin));
-
-    function showForm(origin?: string) {
-        setError('');
-        void navigate({ search, hash: '#connect' }, { state: origin });
-    }
-
-    async function connect(origin: string, secret: string, signal: AbortSignal) {
-        const existing = editors.find((item) => item.project.origin === origin);
-        if (existing && !visible.includes(existing)) {
-            throw new Error(
-                'This server is already open in another organization. Switch organizations to return to it.'
-            );
+    const client = useQueryClient();
+    const organization = membership?.organization.id;
+    const path = `/api/v1/organizations/${organization}/solutions`;
+    const [creation, setCreation] = useState<Creation>();
+    const host: WorkspaceHost = {
+        home,
+        membership,
+        organizations,
+        account,
+        navigate,
+        user: user?.id ?? '',
+        connecting: hash === '#connect',
+        address: typeof state === 'string' ? state : undefined,
+        dismiss: () => void navigate({ search, hash: '' }, { replace: true }),
+        showForm: (origin) => void navigate({ search, hash: '#connect' }, { state: origin }),
+        create(workspace, created) {
+            if (organization && user && membership && canMaintain(membership.role))
+                setCreation({ workspace, created, user: user.id, organization });
+        },
+        async solutions() {
+            return await client.fetchQuery(apiQueryOptions(path, zOrganizationSolutionSummary.array()));
         }
-        if (!existing) {
-            const workspace = await discover(origin, secret, signal);
-            if (signal.aborted) return;
-            const project = { origin, secret, workspace };
-            setEditors((items) => [...items, { project, organization }]);
-            remember(origin);
-        }
-        setError('');
-        setActive(origin);
-        void navigate({ search, hash: '' }, { replace: true });
-    }
-
-    function close(project: Project, message?: string) {
-        setEditors((items) => items.filter((item) => item.project !== project));
-        setActive((value) => (value === project.origin ? undefined : value));
-        if (message) setError(message);
-    }
-
+    };
     return (
         <>
-            {home && !current && (
-                <main data-editor-settings="">
-                    <title>Connected editors | LongLink</title>
-                    {hash === '#connect' ? (
-                        <ConnectionForm
-                            key={organization}
-                            address={typeof state === 'string' ? state : undefined}
-                            onConnect={connect}
-                            onCancel={() => void navigate({ search, hash: '' }, { replace: true })}
-                        />
-                    ) : (
-                        <Stack gap={4}>
-                            <Stack direction="horizontal" align="center" justify="between" wrap="wrap" gap={3}>
-                                <Heading level={1}>Connected editors</Heading>
-                                <Button size="sm" onClick={() => showForm()}>
-                                    <i aria-hidden className="codicon codicon-add" />
-                                    Connect to Server
-                                </Button>
-                            </Stack>
-                            <div className="grid border-t">
-                                {!visible.length && <Empty title="No connected editors" />}
-                                {visible.map(({ project, online }) => (
-                                    <Fragment key={project.origin}>
-                                        <button
-                                            className="flex cursor-pointer items-center gap-3 border-b p-3 text-left hover:bg-muted"
-                                            onClick={() => setActive(project.origin)}
-                                        >
-                                            <i aria-hidden className="codicon codicon-folder" />
-                                            <span className="min-w-0 flex-1 truncate">{project.workspace.name}</span>
-                                            <Text size="xs" tone="muted">
-                                                {new URL(project.origin).host} · {online ? 'Connected' : 'Offline'}
-                                            </Text>
-                                        </button>
-                                        {membership && <WorkspaceSolutions project={project} membership={membership} />}
-                                    </Fragment>
-                                ))}
-                            </div>
-                            {!!available.length && (
-                                <Stack gap={1}>
-                                    <Heading level={3}>Recent servers on this device</Heading>
-                                    {available.map((origin) => {
-                                        const host = new URL(origin).host;
-                                        return (
-                                            <div key={origin} className="flex items-center gap-1">
-                                                <button
-                                                    title={origin}
-                                                    className="flex min-w-0 flex-1 cursor-pointer items-center gap-3 p-3 hover:bg-muted"
-                                                    onClick={() => showForm(origin)}
-                                                >
-                                                    <i aria-hidden className="codicon codicon-server" />
-                                                    <span className="flex-1 truncate text-left">{host}</span>
-                                                    <Text size="xs" tone="muted">
-                                                        Sign in
-                                                    </Text>
-                                                </button>
-                                                <Button
-                                                    size="icon-sm"
-                                                    variant="ghost"
-                                                    aria-label={`Forget ${host}`}
-                                                    onClick={() => forget(origin)}
-                                                >
-                                                    <i aria-hidden className="codicon codicon-close" />
-                                                </Button>
-                                            </div>
-                                        );
-                                    })}
-                                </Stack>
-                            )}
-                            {error && (
-                                <Text role="alert" tone="destructive">
-                                    {error}
-                                </Text>
-                            )}
-                        </Stack>
-                    )}
-                </main>
-            )}
-            {current && current.online === undefined && (
-                <main data-editor-settings="" role="status">
-                    Opening…
-                </main>
-            )}
-            {editors.map(({ project }) => (
-                <Workspace
-                    key={project.origin}
-                    account={account}
-                    membership={membership}
-                    project={project}
-                    active={!!current && current.project === project}
-                    onSwitch={() => setActive(undefined)}
-                    onClose={(message) => close(project, message)}
-                    onConnection={(online) =>
-                        setEditors((items) =>
-                            items.map((item) => (item.project === project ? { ...item, online } : item))
-                        )
-                    }
-                />
-            ))}
+            <x-workspaces host={host} />
+            {home &&
+                creation &&
+                user?.id === creation.user &&
+                membership &&
+                organization === creation.organization &&
+                canMaintain(membership.role) && (
+                    <CreationDialog creation={creation} close={() => setCreation(undefined)} />
+                )}
         </>
     );
 }

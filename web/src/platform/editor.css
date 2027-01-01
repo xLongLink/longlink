@@ -68,7 +68,10 @@
         background: var(--background);
         border-radius: 8px;
         container-type: inline-size;
-        > iframe[data-workspace] {
+        > x-workspaces {
+            display: contents;
+        }
+        > x-workspaces > iframe[data-workspace] {
             width: 100%;
             height: 100%;
             border: none;
@@ -76,7 +79,8 @@
             inset: 0;
             z-index: 10;
         }
-        > main {
+        > main,
+        > x-workspaces > main {
             min-height: 100%;
         }
     }
