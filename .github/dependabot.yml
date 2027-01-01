@@ -65,7 +65,6 @@ updates:
     - package-ecosystem: 'bun'
       directories:
           - '/web'
-          - '/web/editor'
           - '/ide'
           - '/sdk'
       schedule:

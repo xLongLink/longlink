@@ -1,5 +1,0 @@
-{
-    "extends": "../../../../build/tsconfig.json",
-    "compilerOptions": { "module": "nodenext", "types": ["node"], "allowImportingTsExtensions": true, "noEmit": true },
-    "include": ["*.mts"]
-}

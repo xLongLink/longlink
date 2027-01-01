@@ -1,0 +1,162 @@
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+import { DisposableStore, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { mock } from '@web/tests/editor/core/common/mock.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
+import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILogService, NullLogService } from '@/vs/platform/log/common/log.js';
+import { INotificationService } from '@/vs/platform/notification/common/notification.js';
+import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
+import { TestDialogService } from '@web/tests/editor/platform/dialogs/common/testDialogService.js';
+import {
+    createServices,
+    ServiceIdCtorPair,
+    TestInstantiationService
+} from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
+import { TestNotificationService } from '@web/tests/editor/platform/notification/common/testNotificationService.js';
+import { TestThemeService } from '@web/tests/editor/platform/theme/common/testThemeService.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { IUndoRedoService } from '@/vs/platform/undoRedo/common/undoRedo.js';
+import { UndoRedoService } from '@/vs/platform/undoRedo/common/undoRedoService.js';
+
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { ILanguageConfigurationService } from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
+import { PLAINTEXT_LANGUAGE_ID } from '@/vs/editor/common/languages/modesRegistry.js';
+import {
+    BracketPairColorizationOptions,
+    DefaultEndOfLine,
+    ITextBufferFactory,
+    ITextModelCreationOptions
+} from '@/vs/editor/common/model.js';
+import { TextModel } from '@/vs/editor/common/model/textModel.js';
+import {
+    ILanguageFeatureDebounceService,
+    LanguageFeatureDebounceService
+} from '@/vs/editor/common/services/languageFeatureDebounce.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+import { LanguageFeaturesService } from '@/vs/editor/common/services/languageFeaturesService.js';
+import { LanguageService } from '@/vs/editor/common/services/languageService.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { ModelService } from '@/vs/editor/common/services/modelService.js';
+import { ITextResourcePropertiesService } from '@/vs/editor/common/services/textResourceConfiguration.js';
+import { ITreeSitterLibraryService } from '@/vs/editor/common/services/treeSitter/treeSitterLibraryService.js';
+import { TestLanguageConfigurationService } from '@web/tests/editor/editor/common/modes/testLanguageConfigurationService.js';
+import { TestTextResourcePropertiesService } from '@web/tests/editor/editor/common/services/testTextResourcePropertiesService.js';
+import { TestTreeSitterLibraryService } from '@web/tests/editor/editor/common/services/testTreeSitterLibraryService.js';
+
+class TestTextModel extends TextModel {
+    public registerDisposable(disposable: IDisposable): void {
+        this._register(disposable);
+    }
+}
+
+export function withEditorModel(text: string[], callback: (model: TextModel) => void): void {
+    const model = createTextModel(text.join('\n'));
+    callback(model);
+    model.dispose();
+}
+
+export interface IRelaxedTextModelCreationOptions {
+    tabSize?: number;
+    indentSize?: number | 'tabSize';
+    insertSpaces?: boolean;
+    detectIndentation?: boolean;
+    trimAutoWhitespace?: boolean;
+    defaultEOL?: DefaultEndOfLine;
+    isForSimpleWidget?: boolean;
+    largeFileOptimizations?: boolean;
+    bracketColorizationOptions?: BracketPairColorizationOptions;
+}
+
+function resolveOptions(_options: IRelaxedTextModelCreationOptions): ITextModelCreationOptions {
+    const defaultOptions = TextModel.DEFAULT_CREATION_OPTIONS;
+    return {
+        tabSize: typeof _options.tabSize === 'undefined' ? defaultOptions.tabSize : _options.tabSize,
+        indentSize: typeof _options.indentSize === 'undefined' ? defaultOptions.indentSize : _options.indentSize,
+        insertSpaces:
+            typeof _options.insertSpaces === 'undefined' ? defaultOptions.insertSpaces : _options.insertSpaces,
+        detectIndentation:
+            typeof _options.detectIndentation === 'undefined'
+                ? defaultOptions.detectIndentation
+                : _options.detectIndentation,
+        trimAutoWhitespace:
+            typeof _options.trimAutoWhitespace === 'undefined'
+                ? defaultOptions.trimAutoWhitespace
+                : _options.trimAutoWhitespace,
+        defaultEOL: typeof _options.defaultEOL === 'undefined' ? defaultOptions.defaultEOL : _options.defaultEOL,
+        isForSimpleWidget:
+            typeof _options.isForSimpleWidget === 'undefined'
+                ? defaultOptions.isForSimpleWidget
+                : _options.isForSimpleWidget,
+        largeFileOptimizations:
+            typeof _options.largeFileOptimizations === 'undefined'
+                ? defaultOptions.largeFileOptimizations
+                : _options.largeFileOptimizations,
+        bracketPairColorizationOptions:
+            typeof _options.bracketColorizationOptions === 'undefined'
+                ? defaultOptions.bracketPairColorizationOptions
+                : _options.bracketColorizationOptions
+    };
+}
+
+export function createTextModel(
+    text: string | ITextBufferFactory,
+    languageId: string | null = null,
+    options: IRelaxedTextModelCreationOptions = TextModel.DEFAULT_CREATION_OPTIONS,
+    uri: URI | null = null
+): TextModel {
+    const disposables = new DisposableStore();
+    const instantiationService = createModelServices(disposables);
+    const model = instantiateTextModel(instantiationService, text, languageId, options, uri);
+    model.registerDisposable(disposables);
+    return model;
+}
+
+export function instantiateTextModel(
+    instantiationService: IInstantiationService,
+    text: string | ITextBufferFactory,
+    languageId: string | null = null,
+    _options: IRelaxedTextModelCreationOptions = TextModel.DEFAULT_CREATION_OPTIONS,
+    uri: URI | null = null
+): TestTextModel {
+    const options = resolveOptions(_options);
+    return instantiationService.createInstance(TestTextModel, text, languageId || PLAINTEXT_LANGUAGE_ID, options, uri);
+}
+
+export function createModelServices(
+    disposables: DisposableStore,
+    services: ServiceIdCtorPair<unknown>[] = []
+): TestInstantiationService {
+    return createServices(
+        disposables,
+        services.concat([
+            [INotificationService, TestNotificationService],
+            [IDialogService, TestDialogService],
+            [IUndoRedoService, UndoRedoService],
+            [ILanguageService, LanguageService],
+            [ILanguageConfigurationService, TestLanguageConfigurationService],
+            [IConfigurationService, TestConfigurationService],
+            [ITextResourcePropertiesService, TestTextResourcePropertiesService],
+            [IThemeService, TestThemeService],
+            [ILogService, NullLogService],
+            [
+                IEnvironmentService,
+                new (class extends mock<IEnvironmentService>() {
+                    override isBuilt: boolean = true;
+                    override isExtensionDevelopment: boolean = false;
+                })()
+            ],
+            [ILanguageFeatureDebounceService, LanguageFeatureDebounceService],
+            [ILanguageFeaturesService, LanguageFeaturesService],
+            [IModelService, ModelService],
+            [IModelService, ModelService],
+            [ITreeSitterLibraryService, TestTreeSitterLibraryService]
+        ])
+    );
+}

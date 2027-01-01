@@ -50,11 +50,7 @@ web/tests
 **/dist
 **/logs
 **/node_modules
-!web/editor/build/
-!web/editor/build/**
 !web/src/vs/workbench/contrib/logs/**
-web/editor/tests
-web/editor/.build
 
 # LongLink generated workspaces and bundles
 api/src/.static/web
