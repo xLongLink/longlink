@@ -101,10 +101,7 @@ async def get_oauth_availability() -> dict[str, bool]:
 
 
 @router.get("/auth/oauth/{provider}", include_in_schema=False)
-async def start_oauth_login(
-    provider: oauth.OAuthProvider,
-    return_to: Annotated[str | None, Query(max_length=8192)] = None,
-) -> RedirectResponse:
+async def start_oauth_login(provider: oauth.OAuthProvider) -> RedirectResponse:
     """Start one provider sign-in flow with browser-bound state and PKCE proof.
 
     Returns:
@@ -119,7 +116,7 @@ async def start_oauth_login(
         raise HTTPException(status_code=404, detail="OAuth provider is not configured")
     state = secrets.token_urlsafe(32)
     verifier = secrets.token_urlsafe(64)
-    credential = token.create_oauth_state_token(provider, state, verifier, oauth.login_destination(return_to))
+    credential = token.create_oauth_state_token(provider, state, verifier)
     response = RedirectResponse(oauth.authorization_url(provider, state, verifier), status_code=302)
 
     # Store callback proof outside browser-readable storage and restrict it to OAuth endpoints.
@@ -143,7 +140,7 @@ async def complete_oauth_login(
     """
     # Validate the provider callback before processing a provider-declared cancellation or failure.
     try:
-        expected_state, verifier, _ = token.oauth_state_claims(oauth_state or "", provider)
+        expected_state, verifier = token.oauth_state_claims(oauth_state or "", provider)
     except jwt.PyJWTError:
         return oauth_failure_response()
     if (
@@ -165,12 +162,11 @@ async def complete_oauth_login(
         return oauth_failure_response()
 
     # Recheck callback proof expiry after provider I/O before publishing browser authentication.
-    _, _, return_to = token.oauth_state_claims(oauth_state or "", provider)
-    destination = oauth.login_destination(return_to)
-    response = RedirectResponse(f"{env.PUBLIC_URL}{destination}", status_code=302)
+    response = RedirectResponse(f"{env.PUBLIC_URL}/", status_code=302)
     try:
+        token.oauth_state_claims(oauth_state or "", provider)
         await set_auth_session(session, response, user)
-    except IntegrityError:
+    except (jwt.PyJWTError, IntegrityError):
         return oauth_failure_response()
 
     # Remove callback proof after the browser session is published.

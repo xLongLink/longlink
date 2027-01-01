@@ -21,7 +21,6 @@ const server = Bun.serve({
         '/editor/': platform,
         '/editor/*': editor,
         '/login': platform,
-        '/mcp/authorize': platform,
         '/auth/*': platform,
         '/admin/*': platform,
         '/user/*': platform,

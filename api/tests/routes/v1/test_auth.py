@@ -201,7 +201,7 @@ async def test_oauth_login_redirects_with_browser_bound_state_and_pkce(
     assert "Path=/api/v1/auth/oauth" in response.headers["set-cookie"]
     credential = client.cookies.get("longlink_oauth")
     assert credential is not None
-    state, verifier, _ = token.oauth_state_claims(credential, provider)
+    state, verifier = token.oauth_state_claims(credential, provider)
     redirect = urlparse(response.headers["location"])
 
     # Inspect the provider redirect rather than recreating authorization URL logic.
@@ -394,29 +394,17 @@ async def test_oauth_callback_rejects_token_shaped_http_error_without_profile_fe
     }
 
 
-# Redirect destinations remain local even when supplied through OAuth state.
 @pytest.mark.parametrize("provider", OAUTH_PROVIDERS)
-@pytest.mark.parametrize(
-    ("return_to", "destination"),
-    [
-        ("/", "/"),
-        ("/mcp/authorize?state=client-state", "/mcp/authorize?state=client-state"),
-        ("https://attacker.example", "/"),
-        ("//attacker.example/mcp/authorize", "/"),
-    ],
-)
 @pytest.mark.usefixtures("oauth_responses")
 async def test_oauth_callback_links_existing_email_and_authenticates_browser(
     client: AsyncClient,
     users: tuple[User, User, User],
     provider: oauth.OAuthProvider,
-    return_to: str,
-    destination: str,
 ) -> None:
     """Link a verified provider identity to its existing canonical account."""
     # Arrange
     user = users[1]
-    credential = token.create_oauth_state_token(provider, "expected-state", "pkce-verifier", return_to)
+    credential = token.create_oauth_state_token(provider, "expected-state", "pkce-verifier")
     client.cookies.set("longlink_oauth", credential, domain="testserver.local", path="/api/v1/auth/oauth")
 
     # Act
@@ -430,7 +418,7 @@ async def test_oauth_callback_links_existing_email_and_authenticates_browser(
     # Assert
     assert response.status_code == HTTPStatus.FOUND
     assert response.content == b""
-    assert response.headers["location"] == f"{env.PUBLIC_URL}{destination}"
+    assert response.headers["location"] == f"{env.PUBLIC_URL}/"
     assert response.headers["cache-control"] == "no-store"
     assert client.cookies.get("longlink_oauth") is None
     assert client.cookies.get("longlink_auth") is not None
@@ -1384,7 +1372,7 @@ async def test_oauth_rejects_previous_administrator_identity(
         assert administrator is not None
         setattr(administrator, f"{provider}_id", "12345")
         await session.commit()
-    credential = token.create_oauth_state_token(provider, "expected-state", "pkce-verifier", "/")
+    credential = token.create_oauth_state_token(provider, "expected-state", "pkce-verifier")
     client.cookies.set("longlink_oauth", credential, domain="testserver.local", path="/api/v1/auth/oauth")
 
     # Act

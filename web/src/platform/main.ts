@@ -213,7 +213,7 @@ async function route(refresh = false) {
         render(html`<p role="status">Loading…</p>`, target);
     try {
         if (home && accountLoaded && !refresh) return;
-        if (editor || path === '/login' || path === '/mcp/authorize') {
+        if (editor || path === '/login') {
             accountLoaded = false;
             await loadAccount(signal);
             signal.throwIfAborted();
