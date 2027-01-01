@@ -8,13 +8,13 @@ import { createFastDomNode, FastDomNode } from '@vswork/core/browser/fastDomNode
 import { MOUSE_CURSOR_TEXT_CSS_CLASS_NAME } from '@vswork/ui/base/mouseCursor/mouseCursor.js';
 import * as strings from '@vswork/core/common/strings.js';
 
-import { EditorOption, TextEditorCursorStyle } from '../../../common/config/editorOptions.js';
-import { Position } from '../../../common/core/position.js';
-import { Range } from '../../../common/core/range.js';
-import * as viewEvents from '../../../common/viewEvents.js';
-import { ViewContext } from '../../../common/viewModel/viewContext.js';
-import { applyFontInfo } from '../../config/domFontInfo.js';
-import { RenderingContext, RestrictedRenderingContext } from '../../view/renderingContext.js';
+import { EditorOption, TextEditorCursorStyle } from '@/vs/editor/common/config/editorOptions.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import * as viewEvents from '@/vs/editor/common/viewEvents.js';
+import { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
+import { applyFontInfo } from '@/vs/editor/browser/config/domFontInfo.js';
+import { RenderingContext, RestrictedRenderingContext } from '@/vs/editor/browser/view/renderingContext.js';
 
 export interface IViewCursorRenderData {
     domNode: HTMLElement;

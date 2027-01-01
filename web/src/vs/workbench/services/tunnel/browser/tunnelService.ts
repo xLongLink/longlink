@@ -16,7 +16,7 @@ import {
     RemoteTunnel
 } from '@vswork/platform/tunnel/common/tunnel.js';
 
-import { IWorkbenchEnvironmentService } from '../../environment/common/environmentService.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
 
 export class TunnelService extends AbstractTunnelService {
     constructor(

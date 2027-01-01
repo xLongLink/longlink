@@ -7,15 +7,15 @@ import { localize } from '@vswork/core/nls.js';
 import { Action2, registerAction2 } from '@vswork/platform/actions/common/actions.js';
 import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { registerWorkbenchContribution2, WorkbenchPhase } from '../../../common/contributions.js';
-import { TUNNEL_VIEW_ID } from '../../../services/remote/common/remoteExplorerService.js';
-import { IViewsService } from '../../../services/views/common/viewsService.js';
-import { RemoteAgentConnectionStatusListener, RemoteMarkers } from './remote.js';
-import { InitialRemoteConnectionHealthContribution } from './remoteConnectionHealth.js';
-import { AutomaticPortForwarding, ForwardedPortsView, PortRestore, TOGGLE_VIEW_ACTION_ID } from './remoteExplorer.js';
-import { RemoteStatusIndicator } from './remoteIndicator.js';
-import { ShowCandidateContribution } from './showCandidate.js';
-import { TunnelFactoryContribution } from './tunnelFactory.js';
+import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
+import { TUNNEL_VIEW_ID } from '@/vs/workbench/services/remote/common/remoteExplorerService.js';
+import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
+import { RemoteAgentConnectionStatusListener, RemoteMarkers } from '@/vs/workbench/contrib/remote/browser/remote.js';
+import { InitialRemoteConnectionHealthContribution } from '@/vs/workbench/contrib/remote/browser/remoteConnectionHealth.js';
+import { AutomaticPortForwarding, ForwardedPortsView, PortRestore, TOGGLE_VIEW_ACTION_ID } from '@/vs/workbench/contrib/remote/browser/remoteExplorer.js';
+import { RemoteStatusIndicator } from '@/vs/workbench/contrib/remote/browser/remoteIndicator.js';
+import { ShowCandidateContribution } from '@/vs/workbench/contrib/remote/browser/showCandidate.js';
+import { TunnelFactoryContribution } from '@/vs/workbench/contrib/remote/browser/tunnelFactory.js';
 
 registerAction2(
     class extends Action2 {

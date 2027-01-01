@@ -15,12 +15,12 @@ import { URI } from '@vswork/core/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { UntitledFileWorkingCopy } from '../../../../../../src/vs/workbench/services/workingCopy/common/untitledFileWorkingCopy.js';
-import { TestServiceAccessor, workbenchInstantiationService } from '../../../browser/workbenchTestServices.js';
+import { UntitledFileWorkingCopy } from '@/vs/workbench/services/workingCopy/common/untitledFileWorkingCopy.js';
+import { TestServiceAccessor, workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 import {
     TestUntitledFileWorkingCopyModel,
     TestUntitledFileWorkingCopyModelFactory
-} from './untitledFileWorkingCopy.test.js';
+} from '@web/editor/tests/workbench/services/workingCopy/browser/untitledFileWorkingCopy.test.js';
 
 suite('UntitledScratchpadWorkingCopy', () => {
     const factory = new TestUntitledFileWorkingCopyModelFactory();

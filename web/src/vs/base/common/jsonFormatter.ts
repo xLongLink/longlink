@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import type * as jsonc from './jsonc-parser.js';
+import type * as jsonc from '@/vs/base/common/jsonc-parser.js';
 
-export { format, type Edit, type Range } from './jsonc-parser.js';
+export { format, type Edit, type Range } from '@/vs/base/common/jsonc-parser.js';
 export type FormattingOptions = Pick<jsonc.FormattingOptions, 'tabSize' | 'insertSpaces' | 'eol'>;
 
 export function toFormattedString(obj: unknown, options: FormattingOptions) {

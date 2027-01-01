@@ -9,14 +9,14 @@ import { URI, UriComponents } from '@vswork/core/common/uri.js';
 import { type IMarker, IMarkerData, IMarkerService } from '@vswork/platform/markers/common/markers.js';
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 
-import { extHostNamedCustomer, IExtHostContext } from '../../services/extensions/common/extHostCustomers.js';
+import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
 import {
     ExtHostContext,
     ExtHostDiagnosticsShape,
     IMarkerChange,
     MainContext,
     MainThreadDiagnosticsShape
-} from '../common/extHost.protocol.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
 
 @extHostNamedCustomer(MainContext.MainThreadDiagnostics)
 export class MainThreadDiagnostics implements MainThreadDiagnosticsShape {

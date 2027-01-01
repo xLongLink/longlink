@@ -5,9 +5,9 @@
 
 import { Event } from '@vswork/core/common/event.js';
 
-import { createDecorator } from '../../instantiation/common/instantiation.js';
-import { SizeIdentifier, SizeValue } from './sizeUtils.js';
-import { IColorTheme } from './themeService.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { SizeIdentifier, SizeValue } from '@/vs/platform/theme/common/sizeUtils.js';
+import { IColorTheme } from '@/vs/platform/theme/common/themeService.js';
 
 export const ISizeService = createDecorator<ISizeService>('sizeService');
 export const SIZE_CUSTOMIZATIONS_SETTING = 'workbench.sizeCustomizations';

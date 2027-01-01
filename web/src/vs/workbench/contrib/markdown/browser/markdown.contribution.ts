@@ -3,5 +3,5 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import '../common/markdownColors.js';
-import './media/markdown.css';
+import '@/vs/workbench/contrib/markdown/common/markdownColors.js';
+import '@/vs/workbench/contrib/markdown/browser/media/markdown.css';

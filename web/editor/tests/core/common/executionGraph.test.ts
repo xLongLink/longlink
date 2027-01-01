@@ -5,8 +5,8 @@
 
 import assert from 'assert';
 
-import { ExecutionEvent, ExecutionHistory, ExecutionRoot, renderLaneGraph, renderSwimlanes } from './executionGraph.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from './utils.js';
+import { ExecutionEvent, ExecutionHistory, ExecutionRoot, renderLaneGraph, renderSwimlanes } from '@web/editor/tests/core/common/executionGraph.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 /**
  * Fluent builder for hand-crafting `ExecutionHistory` literals in tests.

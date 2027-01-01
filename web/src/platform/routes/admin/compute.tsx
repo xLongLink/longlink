@@ -1,9 +1,8 @@
 import { Stack, Text } from '@xlonglink/core/ui';
 
 import { zPageComputeRegistryResponse } from '@/lib/generated/platform-api-v1/zod.gen';
-
-import { ComputeRegistration } from './dialogs/compute-registration';
-import { Listing, type ListingColumns } from './listing';
+import { ComputeRegistration } from '@/platform/routes/admin/dialogs/compute-registration';
+import { Listing, type ListingColumns } from '@/platform/routes/admin/listing';
 
 type ComputeRow = ReturnType<typeof zPageComputeRegistryResponse.parse>['items'][number];
 

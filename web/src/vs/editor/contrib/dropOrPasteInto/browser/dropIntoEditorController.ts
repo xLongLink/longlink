@@ -17,22 +17,22 @@ import { RawContextKey } from '@vswork/platform/contextkey/common/contextkey.js'
 import { LocalSelectionTransfer } from '@vswork/platform/dnd/browser/dnd.js';
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { toExternalVSDataTransfer } from '../../../browser/dataTransfer.js';
-import { ICodeEditor } from '../../../browser/editorBrowser.js';
-import { EditorOption } from '../../../common/config/editorOptions.js';
-import { IPosition } from '../../../common/core/position.js';
-import { Range } from '../../../common/core/range.js';
-import { IEditorContribution } from '../../../common/editorCommon.js';
-import { DocumentDropEdit, DocumentDropEditProvider } from '../../../common/languages.js';
-import { ITextModel } from '../../../common/model.js';
-import { ILanguageFeaturesService } from '../../../common/services/languageFeatures.js';
-import { DraggedTreeItemsIdentifier } from '../../../common/services/treeViewsDnd.js';
-import { ITreeViewsDnDService } from '../../../common/services/treeViewsDndService.js';
-import { CodeEditorStateFlag, EditorStateCancellationTokenSource } from '../../editorState/browser/editorState.js';
-import { InlineProgressManager } from '../../inlineProgress/browser/inlineProgress.js';
-import { PreferredDropConfiguration } from './dropIntoEditorContribution.js';
-import { sortEditsByYieldTo } from './edit.js';
-import { PostEditWidgetManager } from './postEditWidget.js';
+import { toExternalVSDataTransfer } from '@/vs/editor/browser/dataTransfer.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { IPosition } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { IEditorContribution } from '@/vs/editor/common/editorCommon.js';
+import { DocumentDropEdit, DocumentDropEditProvider } from '@/vs/editor/common/languages.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+import { DraggedTreeItemsIdentifier } from '@/vs/editor/common/services/treeViewsDnd.js';
+import { ITreeViewsDnDService } from '@/vs/editor/common/services/treeViewsDndService.js';
+import { CodeEditorStateFlag, EditorStateCancellationTokenSource } from '@/vs/editor/contrib/editorState/browser/editorState.js';
+import { InlineProgressManager } from '@/vs/editor/contrib/inlineProgress/browser/inlineProgress.js';
+import { PreferredDropConfiguration } from '@/vs/editor/contrib/dropOrPasteInto/browser/dropIntoEditorContribution.js';
+import { sortEditsByYieldTo } from '@/vs/editor/contrib/dropOrPasteInto/browser/edit.js';
+import { PostEditWidgetManager } from '@/vs/editor/contrib/dropOrPasteInto/browser/postEditWidget.js';
 
 export const dropAsPreferenceConfig = 'editor.dropIntoEditor.preferences';
 

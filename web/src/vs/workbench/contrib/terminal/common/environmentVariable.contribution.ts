@@ -5,7 +5,7 @@
 
 import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
 
-import { IEnvironmentVariableService } from './environmentVariable.js';
-import { EnvironmentVariableService } from './environmentVariableService.js';
+import { IEnvironmentVariableService } from '@/vs/workbench/contrib/terminal/common/environmentVariable.js';
+import { EnvironmentVariableService } from '@/vs/workbench/contrib/terminal/common/environmentVariableService.js';
 
 registerSingleton(IEnvironmentVariableService, EnvironmentVariableService, InstantiationType.Delayed);

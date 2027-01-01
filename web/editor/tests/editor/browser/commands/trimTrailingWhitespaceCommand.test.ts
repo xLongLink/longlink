@@ -11,21 +11,21 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/comm
 import {
     trimTrailingWhitespace,
     TrimTrailingWhitespaceCommand
-} from '../../../../../src/vs/editor/common/commands/trimTrailingWhitespaceCommand.js';
-import { ISingleEditOperation } from '../../../../../src/vs/editor/common/core/editOperation.js';
-import { Position } from '../../../../../src/vs/editor/common/core/position.js';
-import { Range } from '../../../../../src/vs/editor/common/core/range.js';
-import { Selection } from '../../../../../src/vs/editor/common/core/selection.js';
-import { MetadataConsts, StandardTokenType } from '../../../../../src/vs/editor/common/encodedTokenAttributes.js';
+} from '@/vs/editor/common/commands/trimTrailingWhitespaceCommand.js';
+import { ISingleEditOperation } from '@/vs/editor/common/core/editOperation.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { MetadataConsts, StandardTokenType } from '@/vs/editor/common/encodedTokenAttributes.js';
 import {
     EncodedTokenizationResult,
     ITokenizationSupport,
     TokenizationRegistry
-} from '../../../../../src/vs/editor/common/languages.js';
-import { ILanguageService } from '../../../../../src/vs/editor/common/languages/language.js';
-import { NullState } from '../../../../../src/vs/editor/common/languages/nullTokenize.js';
-import { createModelServices, instantiateTextModel, withEditorModel } from '../../common/testTextModel.js';
-import { getEditOperation } from '../testCommand.js';
+} from '@/vs/editor/common/languages.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { NullState } from '@/vs/editor/common/languages/nullTokenize.js';
+import { createModelServices, instantiateTextModel, withEditorModel } from '@web/editor/tests/editor/common/testTextModel.js';
+import { getEditOperation } from '@web/editor/tests/editor/browser/testCommand.js';
 
 /**
  * Create single edit operation

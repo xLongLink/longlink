@@ -17,8 +17,8 @@ import { ServicesAccessor } from '@vswork/platform/instantiation/common/instanti
 import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
 import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
 
-import { isEditorCommandsContext } from '../../../../common/editor.js';
-import { IEditorService } from '../../../../services/editor/common/editorService.js';
+import { isEditorCommandsContext } from '@/vs/workbench/common/editor.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import {
     INTERACTIVE_WINDOW_IS_ACTIVE_EDITOR,
     NOTEBOOK_EDITOR_EDITABLE,
@@ -27,16 +27,16 @@ import {
     NOTEBOOK_KERNEL_COUNT,
     NOTEBOOK_KERNEL_SOURCE_COUNT,
     REPL_NOTEBOOK_IS_ACTIVE_EDITOR
-} from '../../common/notebookContextKeys.js';
-import { ICellRange, isICellRange } from '../../common/notebookRange.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookContextKeys.js';
+import { ICellRange, isICellRange } from '@/vs/workbench/contrib/notebook/common/notebookRange.js';
 import {
     cellRangeToViewCells,
     getNotebookEditorFromEditorPane,
     IActiveNotebookEditor,
     ICellOutputViewModel,
     ICellViewModel
-} from '../notebookBrowser.js';
-import { INotebookEditorService } from '../services/notebookEditorService.js';
+} from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { INotebookEditorService } from '@/vs/workbench/contrib/notebook/browser/services/notebookEditorService.js';
 
 // Kernel Command
 export const SELECT_KERNEL_ID = '_notebook.selectKernel';

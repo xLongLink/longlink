@@ -10,8 +10,8 @@ import type {
     IHoverWidget,
     IManagedHoverContentOrFactory,
     IManagedHoverOptions
-} from './hover.js';
-import { HoverPosition } from './hoverWidget.js';
+} from '@/ui/base/hover/hover.js';
+import { HoverPosition } from '@/ui/base/hover/hoverWidget.js';
 
 export interface IHoverDelegateTarget extends IDisposable {
     readonly targetElements: readonly HTMLElement[];

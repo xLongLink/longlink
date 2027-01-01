@@ -6,8 +6,8 @@
 import { DeferredPromise, SequencerByKey } from '@vswork/core/common/async.js';
 import { Disposable, DisposableMap, toDisposable } from '@vswork/core/common/lifecycle.js';
 
-import { createDecorator } from '../../instantiation/common/instantiation.js';
-import { ExtensionIdentifier } from './extensions.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ExtensionIdentifier } from '@/vs/platform/extensions/common/extensions.js';
 
 export const IExtensionLockService = createDecorator<IExtensionLockService>('extensionLockService');
 

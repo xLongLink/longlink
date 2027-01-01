@@ -14,8 +14,8 @@ import { IInstantiationService, ServicesAccessor } from '@vswork/platform/instan
 import { ILogService } from '@vswork/platform/log/common/log.js';
 import { toWorkspaceFolder } from '@vswork/platform/workspace/common/workspace.js';
 
-import { QueryBuilder } from '../../search/common/queryBuilder.js';
-import { ISearchService } from '../../search/common/search.js';
+import { QueryBuilder } from '@/vs/workbench/services/search/common/queryBuilder.js';
+import { ISearchService } from '@/vs/workbench/services/search/common/search.js';
 
 const WORKSPACE_CONTAINS_TIMEOUT = 7000;
 

@@ -18,14 +18,14 @@ import { ServicesAccessor } from '@vswork/platform/instantiation/common/instanti
 import { KeybindingsRegistry, KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
 import { WorkbenchListDoubleSelection } from '@vswork/platform/list/browser/listService.js';
 
-import { ADD_ROOT_FOLDER_COMMAND_ID, ADD_ROOT_FOLDER_LABEL } from '../../../browser/actions/workspaceCommands.js';
+import { ADD_ROOT_FOLDER_COMMAND_ID, ADD_ROOT_FOLDER_LABEL } from '@/vs/workbench/browser/actions/workspaceCommands.js';
 import {
     CLOSE_EDITOR_COMMAND_ID,
     CLOSE_EDITORS_IN_GROUP_COMMAND_ID,
     CLOSE_OTHER_EDITORS_IN_GROUP_COMMAND_ID,
     CLOSE_SAVED_EDITORS_COMMAND_ID,
     REOPEN_WITH_COMMAND_ID
-} from '../../../browser/parts/editor/editorCommands.js';
+} from '@/vs/workbench/browser/parts/editor/editorCommands.js';
 import {
     ActiveEditorAvailableEditorIdsContext,
     ActiveEditorCanRevertContext,
@@ -43,8 +43,8 @@ import {
     WorkbenchModeContext,
     WorkbenchStateContext,
     WorkspaceFolderCountContext
-} from '../../../common/contextkeys.js';
-import { AutoSaveAfterShortDelayContext } from '../../../services/filesConfiguration/common/filesConfigurationService.js';
+} from '@/vs/workbench/common/contextkeys.js';
+import { AutoSaveAfterShortDelayContext } from '@/vs/workbench/services/filesConfiguration/common/filesConfigurationService.js';
 import {
     ExplorerFolderContext,
     ExplorerResourceAvailableEditorIdsContext,
@@ -54,12 +54,12 @@ import {
     ExplorerRootContext,
     FilesExplorerFocusCondition,
     FoldersViewVisibleContext
-} from '../common/files.js';
+} from '@/vs/workbench/contrib/files/common/files.js';
 import {
     acceptLocalChangesCommand,
     CONFLICT_RESOLUTION_CONTEXT,
     revertLocalChangesCommand
-} from './editors/textFileSaveErrorHandler.js';
+} from '@/vs/workbench/contrib/files/browser/editors/textFileSaveErrorHandler.js';
 import {
     CompareNewUntitledTextFilesAction,
     CompareWithClipboardAction,
@@ -92,8 +92,8 @@ import {
     TRIGGER_RENAME_LABEL,
     UPLOAD_COMMAND_ID,
     UPLOAD_LABEL
-} from './fileActions.js';
-import { newWindowCommand, openWindowCommand } from './fileCommands.js';
+} from '@/vs/workbench/contrib/files/browser/fileActions.js';
+import { newWindowCommand, openWindowCommand } from '@/vs/workbench/contrib/files/browser/fileCommands.js';
 import {
     COMPARE_RESOURCE_COMMAND_ID,
     COMPARE_SELECTED_COMMAND_ID,
@@ -123,12 +123,12 @@ import {
     SAVE_FILE_WITHOUT_FORMATTING_LABEL,
     SAVE_FILES_COMMAND_ID,
     SELECT_FOR_COMPARE_COMMAND_ID
-} from './fileConstants.js';
-import { IExplorerService } from './files.js';
+} from '@/vs/workbench/contrib/files/browser/fileConstants.js';
+import { IExplorerService } from '@/vs/workbench/contrib/files/browser/files.js';
 import {
     NewMarkdownDocumentFromNewTabButtonAction,
     NewUntitledFileFromNewTabButtonAction
-} from './newTabButtonActions.js';
+} from '@/vs/workbench/contrib/files/browser/newTabButtonActions.js';
 
 // Contribute Global Actions
 

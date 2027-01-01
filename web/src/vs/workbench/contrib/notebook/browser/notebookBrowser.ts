@@ -31,10 +31,10 @@ import { IContextKeyService } from '@vswork/platform/contextkey/common/contextke
 import { ITextEditorOptions, ITextResourceEditorInput } from '@vswork/platform/editor/common/editor.js';
 import { IConstructorSignature } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { IEditorPane, IEditorPaneWithSelection } from '../../../common/editor.js';
-import { IWebviewElement } from '../../webview/browser/webview.js';
-import { NotebookCellTextModel } from '../common/model/notebookCellTextModel.js';
-import { NotebookTextModel } from '../common/model/notebookTextModel.js';
+import { IEditorPane, IEditorPaneWithSelection } from '@/vs/workbench/common/editor.js';
+import { IWebviewElement } from '@/vs/workbench/contrib/webview/browser/webview.js';
+import { NotebookCellTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookCellTextModel.js';
+import { NotebookTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
 import {
     CellKind,
     ICellOutput,
@@ -46,17 +46,17 @@ import {
     NOTEBOOK_EDITOR_ID,
     NotebookCellInternalMetadata,
     NotebookCellMetadata
-} from '../common/notebookCommon.js';
-import { isCompositeNotebookEditorInput } from '../common/notebookEditorInput.js';
-import { INotebookKernel } from '../common/notebookKernelService.js';
-import { cellRangesToIndexes, ICellRange, reduceCellRanges } from '../common/notebookRange.js';
-import { INotebookTextDiffEditor } from './diff/notebookDiffEditorBrowser.js';
-import { NotebookOptions } from './notebookOptions.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { isCompositeNotebookEditorInput } from '@/vs/workbench/contrib/notebook/common/notebookEditorInput.js';
+import { INotebookKernel } from '@/vs/workbench/contrib/notebook/common/notebookKernelService.js';
+import { cellRangesToIndexes, ICellRange, reduceCellRanges } from '@/vs/workbench/contrib/notebook/common/notebookRange.js';
+import { INotebookTextDiffEditor } from '@/vs/workbench/contrib/notebook/browser/diff/notebookDiffEditorBrowser.js';
+import { NotebookOptions } from '@/vs/workbench/contrib/notebook/browser/notebookOptions.js';
 import {
     CellViewModelStateChangeEvent,
     NotebookCellStateChangedEvent,
     NotebookLayoutInfo
-} from './notebookViewEvents.js';
+} from '@/vs/workbench/contrib/notebook/browser/notebookViewEvents.js';
 
 //#region Shared commands
 export const EXPAND_CELL_INPUT_COMMAND_ID = 'notebook.cell.expandCellInput';

@@ -14,8 +14,8 @@ import { IEditorWorkerService } from '@vswork/editor/common/services/editorWorke
 import { IModelService } from '@vswork/editor/common/services/model.js';
 import { createTextModel } from '@vswork/editor/tests/common/testTextModel.js';
 
-import { MainThreadDocumentContentProviders } from '../../../../../src/vs/workbench/api/browser/mainThreadDocumentContentProviders.js';
-import { TestRPCProtocol } from '../common/testRPCProtocol.js';
+import { MainThreadDocumentContentProviders } from '@/vs/workbench/api/browser/mainThreadDocumentContentProviders.js';
+import { TestRPCProtocol } from '@web/editor/tests/workbench/api/common/testRPCProtocol.js';
 
 suite('MainThreadDocumentContentProviders', function () {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

@@ -11,11 +11,11 @@ import {
 } from '@vswork/core/common/defaultAccount.js';
 import { Event } from '@vswork/core/common/event.js';
 
-import { createDecorator } from '../../instantiation/common/instantiation.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 import {
     IManagedSettingsFreshness,
     MANAGED_SETTINGS_FRESHNESS_NOT_REQUIRED
-} from '../../policy/common/managedSettingsFreshness.js';
+} from '@/vs/platform/policy/common/managedSettingsFreshness.js';
 
 /**
  * Well-known GitHub URL paths used with {@link IDefaultAccountService.resolveGitHubUrl}.

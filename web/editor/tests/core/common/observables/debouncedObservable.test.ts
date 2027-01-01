@@ -5,9 +5,9 @@
 
 import assert from 'assert';
 
-import { autorun, debouncedObservable, observableValue } from '../../../../../src/vs/base/common/observable.js';
-import { runWithFakedTimers } from '../timeTravelScheduler.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '../utils.js';
+import { autorun, debouncedObservable, observableValue } from '@/vs/base/common/observable.js';
+import { runWithFakedTimers } from '@web/editor/tests/core/common/timeTravelScheduler.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 suite('debouncedObservable', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

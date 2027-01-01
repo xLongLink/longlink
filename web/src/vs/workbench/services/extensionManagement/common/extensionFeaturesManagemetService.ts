@@ -18,13 +18,13 @@ import { InstantiationType, registerSingleton } from '@vswork/platform/instantia
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
 
-import { IExtensionService } from '../../extensions/common/extensions.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
 import {
     Extensions,
     IExtensionFeatureAccessData,
     IExtensionFeaturesManagementService,
     IExtensionFeaturesRegistry
-} from './extensionFeatures.js';
+} from '@/vs/workbench/services/extensionManagement/common/extensionFeatures.js';
 
 interface IExtensionFeatureState {
     disabled?: boolean;

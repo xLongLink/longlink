@@ -5,14 +5,14 @@
 
 import assert from 'assert';
 
-import { toErrorMessage } from '../../../../src/vs/base/common/errorMessage.js';
+import { toErrorMessage } from '@/vs/base/common/errorMessage.js';
 import {
     getErrorCode,
     transformErrorForSerialization,
     transformErrorFromSerialization
-} from '../../../../src/vs/base/common/errors.js';
-import { assertType } from '../../../../src/vs/base/common/types.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from './utils.js';
+} from '@/vs/base/common/errors.js';
+import { assertType } from '@/vs/base/common/types.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 suite('Errors', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

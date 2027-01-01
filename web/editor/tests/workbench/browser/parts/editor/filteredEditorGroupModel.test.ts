@@ -17,16 +17,16 @@ import { TestConfigurationService } from '@vswork/platform/tests/configuration/c
 import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
 import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
 
-import { EditorsOrder, GroupModelChangeKind } from '../../../../../../src/vs/workbench/common/editor.js';
-import { EditorGroupModel } from '../../../../../../src/vs/workbench/common/editor/editorGroupModel.js';
-import { EditorInput } from '../../../../../../src/vs/workbench/common/editor/editorInput.js';
+import { EditorsOrder, GroupModelChangeKind } from '@/vs/workbench/common/editor.js';
+import { EditorGroupModel } from '@/vs/workbench/common/editor/editorGroupModel.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
 import {
     StickyEditorGroupModel,
     UnstickyEditorGroupModel
-} from '../../../../../../src/vs/workbench/common/editor/filteredEditorGroupModel.js';
-import { ILifecycleService } from '../../../../../../src/vs/workbench/services/lifecycle/common/lifecycle.js';
-import { TestContextService, TestStorageService } from '../../../common/workbenchTestServices.js';
-import { TestLifecycleService } from '../../workbenchTestServices.js';
+} from '@/vs/workbench/common/editor/filteredEditorGroupModel.js';
+import { ILifecycleService } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
+import { TestContextService, TestStorageService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
+import { TestLifecycleService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 
 suite('FilteredEditorGroupModel', () => {
     let testInstService: TestInstantiationService | undefined;

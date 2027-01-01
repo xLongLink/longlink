@@ -57,10 +57,10 @@ import type {
     Terminal as RawXtermTerminal
 } from '@xterm/xterm';
 
-import { GroupIdentifier } from '../../../common/editor.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
-import { IEditableData } from '../../../common/views.js';
-import {} from '../../../services/editor/common/editorService.js';
+import { GroupIdentifier } from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { IEditableData } from '@/vs/workbench/common/views.js';
+import {} from '@/vs/workbench/services/editor/common/editorService.js';
 import {
     IRegisterContributedProfileArgs,
     IRemoteTerminalAttachTarget,
@@ -69,12 +69,12 @@ import {
     ITerminalFont,
     ITerminalProcessExtHostProxy,
     ITerminalProcessInfo
-} from '../common/terminal.js';
-import type { TerminalEditorInput } from './terminalEditorInput.js';
-import { ITerminalStatusList } from './terminalStatusList.js';
-import type { IBufferSet, IXtermCore } from './xterm-private.js';
-import { ScrollPosition } from './xterm/markNavigationAddon.js';
-import { XtermTerminal } from './xterm/xtermTerminal.js';
+} from '@/vs/workbench/contrib/terminal/common/terminal.js';
+import type { TerminalEditorInput } from '@/vs/workbench/contrib/terminal/browser/terminalEditorInput.js';
+import { ITerminalStatusList } from '@/vs/workbench/contrib/terminal/browser/terminalStatusList.js';
+import type { IBufferSet, IXtermCore } from '@/vs/workbench/contrib/terminal/browser/xterm-private.js';
+import { ScrollPosition } from '@/vs/workbench/contrib/terminal/browser/xterm/markNavigationAddon.js';
+import { XtermTerminal } from '@/vs/workbench/contrib/terminal/browser/xterm/xtermTerminal.js';
 
 export const ITerminalService = createDecorator<ITerminalService>('terminalService');
 export const ITerminalConfigurationService =

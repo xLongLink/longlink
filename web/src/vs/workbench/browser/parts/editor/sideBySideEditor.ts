@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import './media/sidebysideeditor.css';
+import '@/vs/workbench/browser/parts/editor/media/sidebysideeditor.css';
 import { $, clearNode, Dimension } from '@vswork/core/browser/dom.js';
 import { IBoundarySashes } from '@vswork/ui/base/sash/sash.js';
 import { Orientation, Sizing, SplitView } from '@vswork/ui/base/splitview/splitview.js';
@@ -39,16 +39,16 @@ import {
     isEditorPaneWithSelection,
     SIDE_BY_SIDE_EDITOR_ID,
     SideBySideEditor as Side
-} from '../../../common/editor.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
-import { SideBySideEditorInput } from '../../../common/editor/sideBySideEditorInput.js';
-import { SIDE_BY_SIDE_EDITOR_HORIZONTAL_BORDER, SIDE_BY_SIDE_EDITOR_VERTICAL_BORDER } from '../../../common/theme.js';
-import { IEditorGroup, IEditorGroupsService } from '../../../services/editor/common/editorGroupsService.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { IEditorPaneRegistry } from '../../editor.js';
-import { DEFAULT_EDITOR_MIN_DIMENSIONS } from './editor.js';
-import { EditorPane } from './editorPane.js';
-import { AbstractEditorWithViewState } from './editorWithViewState.js';
+} from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { SideBySideEditorInput } from '@/vs/workbench/common/editor/sideBySideEditorInput.js';
+import { SIDE_BY_SIDE_EDITOR_HORIZONTAL_BORDER, SIDE_BY_SIDE_EDITOR_VERTICAL_BORDER } from '@/vs/workbench/common/theme.js';
+import { IEditorGroup, IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IEditorPaneRegistry } from '@/vs/workbench/browser/editor.js';
+import { DEFAULT_EDITOR_MIN_DIMENSIONS } from '@/vs/workbench/browser/parts/editor/editor.js';
+import { EditorPane } from '@/vs/workbench/browser/parts/editor/editorPane.js';
+import { AbstractEditorWithViewState } from '@/vs/workbench/browser/parts/editor/editorWithViewState.js';
 
 interface ISideBySideEditorViewState {
     primary: object;

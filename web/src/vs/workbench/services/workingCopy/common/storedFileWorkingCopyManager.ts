@@ -28,12 +28,12 @@ import { INotificationService } from '@vswork/platform/notification/common/notif
 import { IProgressService } from '@vswork/platform/progress/common/progress.js';
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 
-import { IEditorService } from '../../editor/common/editorService.js';
-import { IElevatedFileService } from '../../files/common/elevatedFileService.js';
-import { IFilesConfigurationService } from '../../filesConfiguration/common/filesConfigurationService.js';
-import { ILifecycleService } from '../../lifecycle/common/lifecycle.js';
-import { BaseFileWorkingCopyManager, IBaseFileWorkingCopyManager } from './abstractFileWorkingCopyManager.js';
-import { SnapshotContext } from './fileWorkingCopy.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IElevatedFileService } from '@/vs/workbench/services/files/common/elevatedFileService.js';
+import { IFilesConfigurationService } from '@/vs/workbench/services/filesConfiguration/common/filesConfigurationService.js';
+import { ILifecycleService } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
+import { BaseFileWorkingCopyManager, IBaseFileWorkingCopyManager } from '@/vs/workbench/services/workingCopy/common/abstractFileWorkingCopyManager.js';
+import { SnapshotContext } from '@/vs/workbench/services/workingCopy/common/fileWorkingCopy.js';
 import {
     IStoredFileWorkingCopy,
     IStoredFileWorkingCopyModel,
@@ -42,11 +42,11 @@ import {
     IStoredFileWorkingCopySaveEvent as IBaseStoredFileWorkingCopySaveEvent,
     StoredFileWorkingCopy,
     StoredFileWorkingCopyState
-} from './storedFileWorkingCopy.js';
-import { IWorkingCopyBackupService } from './workingCopyBackup.js';
-import { IWorkingCopyEditorService } from './workingCopyEditorService.js';
-import { IWorkingCopyFileService, WorkingCopyFileEvent } from './workingCopyFileService.js';
-import { IWorkingCopyService } from './workingCopyService.js';
+} from '@/vs/workbench/services/workingCopy/common/storedFileWorkingCopy.js';
+import { IWorkingCopyBackupService } from '@/vs/workbench/services/workingCopy/common/workingCopyBackup.js';
+import { IWorkingCopyEditorService } from '@/vs/workbench/services/workingCopy/common/workingCopyEditorService.js';
+import { IWorkingCopyFileService, WorkingCopyFileEvent } from '@/vs/workbench/services/workingCopy/common/workingCopyFileService.js';
+import { IWorkingCopyService } from '@/vs/workbench/services/workingCopy/common/workingCopyService.js';
 
 /**
  * The only one that should be dealing with `IStoredFileWorkingCopy` and handle all

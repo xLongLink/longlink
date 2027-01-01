@@ -10,11 +10,11 @@ import { ThemeColor } from '@vswork/core/common/themables.js';
 import { URI, UriComponents } from '@vswork/core/common/uri.js';
 import { ICommandMetadata } from '@vswork/platform/commands/common/commands.js';
 
-import { IEditorOptions } from './config/editorOptions.js';
-import { IDimension } from './core/2d/dimension.js';
-import { IPosition, Position } from './core/position.js';
-import { IRange, Range } from './core/range.js';
-import { ISelection, Selection } from './core/selection.js';
+import { IEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
+import { IDimension } from '@/vs/editor/common/core/2d/dimension.js';
+import { IPosition, Position } from '@/vs/editor/common/core/position.js';
+import { IRange, Range } from '@/vs/editor/common/core/range.js';
+import { ISelection, Selection } from '@/vs/editor/common/core/selection.js';
 import {
     IModelDecoration,
     IModelDecorationsChangeAccessor,
@@ -23,8 +23,8 @@ import {
     IValidEditOperation,
     OverviewRulerLane,
     TrackedRangeStickiness
-} from './model.js';
-import { IModelDecorationsChangedEvent } from './textModelEvents.js';
+} from '@/vs/editor/common/model.js';
+import { IModelDecorationsChangedEvent } from '@/vs/editor/common/textModelEvents.js';
 
 /**
  * A builder and helper for edit operations for a command.

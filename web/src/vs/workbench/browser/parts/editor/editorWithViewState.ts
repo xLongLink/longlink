@@ -19,11 +19,11 @@ import {
     IEditorMemento,
     IEditorOpenContext,
     SideBySideEditor
-} from '../../../common/editor.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
-import { IEditorGroup, IEditorGroupsService } from '../../../services/editor/common/editorGroupsService.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { EditorPane } from './editorPane.js';
+} from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { IEditorGroup, IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { EditorPane } from '@/vs/workbench/browser/parts/editor/editorPane.js';
 
 /**
  * Base class of editors that want to store and restore view state.

@@ -11,20 +11,20 @@ import { URI } from '@vswork/core/common/uri.js';
 import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
 import * as vscode from 'vscode';
 
-import { IConfigurationResolverService } from '../../services/configurationResolver/common/configurationResolver.js';
-import { AbstractVariableResolverService } from '../../services/configurationResolver/common/variableResolver.js';
-import { ExtHostConfigProvider, IExtHostConfiguration } from './extHostConfiguration.js';
-import { IExtHostDocumentsAndEditors } from './extHostDocumentsAndEditors.js';
-import { IExtHostEditorTabs } from './extHostEditorTabs.js';
-import { IExtHostExtensionService } from './extHostExtensionService.js';
+import { IConfigurationResolverService } from '@/vs/workbench/services/configurationResolver/common/configurationResolver.js';
+import { AbstractVariableResolverService } from '@/vs/workbench/services/configurationResolver/common/variableResolver.js';
+import { ExtHostConfigProvider, IExtHostConfiguration } from '@/vs/workbench/api/common/extHostConfiguration.js';
+import { IExtHostDocumentsAndEditors } from '@/vs/workbench/api/common/extHostDocumentsAndEditors.js';
+import { IExtHostEditorTabs } from '@/vs/workbench/api/common/extHostEditorTabs.js';
+import { IExtHostExtensionService } from '@/vs/workbench/api/common/extHostExtensionService.js';
 import {
     CustomEditorTabInput,
     NotebookDiffEditorTabInput,
     NotebookEditorTabInput,
     TextDiffTabInput,
     TextTabInput
-} from './extHostTypes.js';
-import { IExtHostWorkspace } from './extHostWorkspace.js';
+} from '@/vs/workbench/api/common/extHostTypes.js';
+import { IExtHostWorkspace } from '@/vs/workbench/api/common/extHostWorkspace.js';
 
 export interface IExtHostVariableResolverProvider {
     readonly _serviceBrand: undefined;

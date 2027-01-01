@@ -7,13 +7,13 @@ import { KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
 import * as nls from '@vswork/core/nls.js';
 import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
 
-import { ICodeEditor } from '../../../browser/editorBrowser.js';
-import { EditorAction, registerEditorAction, ServicesAccessor } from '../../../browser/editorExtensions.js';
-import { ReplaceCommand } from '../../../common/commands/replaceCommand.js';
-import { Range } from '../../../common/core/range.js';
-import { MoveOperations } from '../../../common/cursor/cursorMoveOperations.js';
-import { ICommand } from '../../../common/editorCommon.js';
-import { EditorContextKeys } from '../../../common/editorContextKeys.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { EditorAction, registerEditorAction, ServicesAccessor } from '@/vs/editor/browser/editorExtensions.js';
+import { ReplaceCommand } from '@/vs/editor/common/commands/replaceCommand.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { MoveOperations } from '@/vs/editor/common/cursor/cursorMoveOperations.js';
+import { ICommand } from '@/vs/editor/common/editorCommon.js';
+import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
 
 class TransposeLettersAction extends EditorAction {
     constructor() {

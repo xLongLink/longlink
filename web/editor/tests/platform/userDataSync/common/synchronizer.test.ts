@@ -15,16 +15,16 @@ import { URI } from '@vswork/core/common/uri.js';
 import { runWithFakedTimers } from '@vswork/core/tests/common/timeTravelScheduler.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { IFileService } from '../../../../../src/vs/platform/files/common/files.js';
-import { IStorageService, StorageScope } from '../../../../../src/vs/platform/storage/common/storage.js';
-import { IUserDataProfilesService } from '../../../../../src/vs/platform/userDataProfile/common/userDataProfile.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { IStorageService, StorageScope } from '@/vs/platform/storage/common/storage.js';
+import { IUserDataProfilesService } from '@/vs/platform/userDataProfile/common/userDataProfile.js';
 import {
     AbstractSynchroniser,
     IAcceptResult,
     IMergeResult,
     IResourcePreview,
     SyncStrategy
-} from '../../../../../src/vs/platform/userDataSync/common/abstractSynchronizer.js';
+} from '@/vs/platform/userDataSync/common/abstractSynchronizer.js';
 import {
     Change,
     IRemoteUserData,
@@ -36,8 +36,8 @@ import {
     SyncResource,
     SyncStatus,
     USER_DATA_SYNC_SCHEME
-} from '../../../../../src/vs/platform/userDataSync/common/userDataSync.js';
-import { UserDataSyncClient, UserDataSyncTestServer } from './userDataSyncClient.js';
+} from '@/vs/platform/userDataSync/common/userDataSync.js';
+import { UserDataSyncClient, UserDataSyncTestServer } from '@web/editor/tests/platform/userDataSync/common/userDataSyncClient.js';
 
 interface ITestResourcePreview extends IResourcePreview {
     ref: string;

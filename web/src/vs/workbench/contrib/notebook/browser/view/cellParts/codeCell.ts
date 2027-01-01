@@ -26,16 +26,16 @@ import { IConfigurationService } from '@vswork/platform/configuration/common/con
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
 
-import { INotebookExecutionStateService } from '../../../common/notebookExecutionStateService.js';
-import { INotebookLoggingService } from '../../../common/notebookLoggingService.js';
-import { CellFocusMode, EXPAND_CELL_INPUT_COMMAND_ID, IActiveNotebookEditorDelegate } from '../../notebookBrowser.js';
-import { CodeCellViewModel, outputDisplayLimit } from '../../viewModel/codeCellViewModel.js';
-import { CellPartsCollection } from '../cellPart.js';
-import { NotebookCellEditorPool } from '../notebookCellEditorPool.js';
-import { CodeCellRenderTemplate, collapsedCellTTPolicy } from '../notebookRenderingCommon.js';
-import { CellEditorOptions } from './cellEditorOptions.js';
-import { CellOutputContainer } from './cellOutput.js';
-import { CollapsedCodeCellExecutionIcon } from './codeCellExecutionIcon.js';
+import { INotebookExecutionStateService } from '@/vs/workbench/contrib/notebook/common/notebookExecutionStateService.js';
+import { INotebookLoggingService } from '@/vs/workbench/contrib/notebook/common/notebookLoggingService.js';
+import { CellFocusMode, EXPAND_CELL_INPUT_COMMAND_ID, IActiveNotebookEditorDelegate } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { CodeCellViewModel, outputDisplayLimit } from '@/vs/workbench/contrib/notebook/browser/viewModel/codeCellViewModel.js';
+import { CellPartsCollection } from '@/vs/workbench/contrib/notebook/browser/view/cellPart.js';
+import { NotebookCellEditorPool } from '@/vs/workbench/contrib/notebook/browser/view/notebookCellEditorPool.js';
+import { CodeCellRenderTemplate, collapsedCellTTPolicy } from '@/vs/workbench/contrib/notebook/browser/view/notebookRenderingCommon.js';
+import { CellEditorOptions } from '@/vs/workbench/contrib/notebook/browser/view/cellParts/cellEditorOptions.js';
+import { CellOutputContainer } from '@/vs/workbench/contrib/notebook/browser/view/cellParts/cellOutput.js';
+import { CollapsedCodeCellExecutionIcon } from '@/vs/workbench/contrib/notebook/browser/view/cellParts/codeCellExecutionIcon.js';
 
 export class CodeCell extends Disposable {
     private _outputContainerRenderer: CellOutputContainer;

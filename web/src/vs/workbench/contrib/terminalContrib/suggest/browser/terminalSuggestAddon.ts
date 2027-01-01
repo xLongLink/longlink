@@ -37,31 +37,31 @@ import {
 } from '@vswork/platform/terminal/common/terminal.js';
 import type { ITerminalAddon, Terminal } from '@xterm/xterm';
 
-import { LineContext } from '../../../../services/suggest/browser/simpleCompletionModel.js';
+import { LineContext } from '@/vs/workbench/services/suggest/browser/simpleCompletionModel.js';
 import {
     ISimpleSelectedSuggestion,
     SimpleSuggestWidget
-} from '../../../../services/suggest/browser/simpleSuggestWidget.js';
-import { SimpleSuggestDetailsPlacement } from '../../../../services/suggest/browser/simpleSuggestWidgetDetails.js';
-import { ISimpleSuggestWidgetFontInfo } from '../../../../services/suggest/browser/simpleSuggestWidgetRenderer.js';
-import { ITerminalConfigurationService } from '../../../terminal/browser/terminal.js';
-import type { IXtermCore } from '../../../terminal/browser/xterm-private.js';
-import { TerminalStorageKeys } from '../../../terminal/common/terminalStorageKeys.js';
+} from '@/vs/workbench/services/suggest/browser/simpleSuggestWidget.js';
+import { SimpleSuggestDetailsPlacement } from '@/vs/workbench/services/suggest/browser/simpleSuggestWidgetDetails.js';
+import { ISimpleSuggestWidgetFontInfo } from '@/vs/workbench/services/suggest/browser/simpleSuggestWidgetRenderer.js';
+import { ITerminalConfigurationService } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
+import type { IXtermCore } from '@/vs/workbench/contrib/terminal/browser/xterm-private.js';
+import { TerminalStorageKeys } from '@/vs/workbench/contrib/terminal/common/terminalStorageKeys.js';
 import {
     type ITerminalSuggestConfiguration,
     normalizeQuickSuggestionsConfig,
     terminalSuggestConfigSection,
     TerminalSuggestSettingId
-} from '../common/terminalSuggestConfiguration.js';
+} from '@/vs/workbench/contrib/terminalContrib/suggest/common/terminalSuggestConfiguration.js';
 import {
     type ITerminalCompletion,
     TerminalCompletionItem,
     TerminalCompletionItemKind
-} from './terminalCompletionItem.js';
-import { TerminalCompletionModel } from './terminalCompletionModel.js';
-import { ITerminalCompletionService } from './terminalCompletionService.js';
-import { TerminalSuggestShownTracker } from './terminalSuggestShownTracker.js';
-import { TerminalSuggestTelemetry } from './terminalSuggestTelemetry.js';
+} from '@/vs/workbench/contrib/terminalContrib/suggest/browser/terminalCompletionItem.js';
+import { TerminalCompletionModel } from '@/vs/workbench/contrib/terminalContrib/suggest/browser/terminalCompletionModel.js';
+import { ITerminalCompletionService } from '@/vs/workbench/contrib/terminalContrib/suggest/browser/terminalCompletionService.js';
+import { TerminalSuggestShownTracker } from '@/vs/workbench/contrib/terminalContrib/suggest/browser/terminalSuggestShownTracker.js';
+import { TerminalSuggestTelemetry } from '@/vs/workbench/contrib/terminalContrib/suggest/browser/terminalSuggestTelemetry.js';
 import {
     terminalSymbolAliasIcon,
     terminalSymbolArgumentIcon,
@@ -82,7 +82,7 @@ import {
     terminalSymbolSymbolicLinkFolderIcon,
     terminalSymbolSymbolTextIcon,
     terminalSymbolTagIcon
-} from './terminalSymbolIcons.js';
+} from '@/vs/workbench/contrib/terminalContrib/suggest/browser/terminalSymbolIcons.js';
 
 const RIGHT_ARROW_RE = new RegExp(String.raw`^\x1b[[O]?C$`);
 const VERTICAL_ARROW_RE = new RegExp(String.raw`^\x1b[[O]?[A-B]$`);

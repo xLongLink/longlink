@@ -20,16 +20,16 @@ import {
     IDiffEditorOptions,
     IEditorOptions,
     OverviewRulerPosition
-} from '../common/config/editorOptions.js';
-import { IDimension } from '../common/core/2d/dimension.js';
-import { TextEdit } from '../common/core/edits/textEdit.js';
-import { IPosition, Position } from '../common/core/position.js';
-import { IRange, Range } from '../common/core/range.js';
-import { Selection } from '../common/core/selection.js';
-import { IWordAtPosition } from '../common/core/wordHelper.js';
-import { ICursorPositionChangedEvent, ICursorSelectionChangedEvent } from '../common/cursorEvents.js';
-import { IDiffComputationResult, ILineChange } from '../common/diff/legacyLinesDiffComputer.js';
-import * as editorCommon from '../common/editorCommon.js';
+} from '@/vs/editor/common/config/editorOptions.js';
+import { IDimension } from '@/vs/editor/common/core/2d/dimension.js';
+import { TextEdit } from '@/vs/editor/common/core/edits/textEdit.js';
+import { IPosition, Position } from '@/vs/editor/common/core/position.js';
+import { IRange, Range } from '@/vs/editor/common/core/range.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { IWordAtPosition } from '@/vs/editor/common/core/wordHelper.js';
+import { ICursorPositionChangedEvent, ICursorSelectionChangedEvent } from '@/vs/editor/common/cursorEvents.js';
+import { IDiffComputationResult, ILineChange } from '@/vs/editor/common/diff/legacyLinesDiffComputer.js';
+import * as editorCommon from '@/vs/editor/common/editorCommon.js';
 import {
     GlyphMarginLane,
     ICursorStateComputer,
@@ -39,9 +39,9 @@ import {
     IModelDeltaDecoration,
     ITextModel,
     PositionAffinity
-} from '../common/model.js';
-import { InjectedText } from '../common/modelLineProjectionData.js';
-import { TextModelEditSource } from '../common/textModelEditSource.js';
+} from '@/vs/editor/common/model.js';
+import { InjectedText } from '@/vs/editor/common/modelLineProjectionData.js';
+import { TextModelEditSource } from '@/vs/editor/common/textModelEditSource.js';
 import {
     IModelContentChangedEvent,
     IModelDecorationsChangedEvent,
@@ -51,11 +51,11 @@ import {
     IModelTokensChangedEvent,
     ModelFontChangedEvent,
     ModelLineHeightChangedEvent
-} from '../common/textModelEvents.js';
-import { IEditorWhitespace, IViewModel } from '../common/viewModel.js';
-import { OverviewRulerZone } from '../common/viewModel/overviewZoneManager.js';
-import { IEditorConstructionOptions } from './config/editorConfiguration.js';
-import { IClipboardCopyEvent, IClipboardPasteEvent } from './controller/editContext/clipboardUtils.js';
+} from '@/vs/editor/common/textModelEvents.js';
+import { IEditorWhitespace, IViewModel } from '@/vs/editor/common/viewModel.js';
+import { OverviewRulerZone } from '@/vs/editor/common/viewModel/overviewZoneManager.js';
+import { IEditorConstructionOptions } from '@/vs/editor/browser/config/editorConfiguration.js';
+import { IClipboardCopyEvent, IClipboardPasteEvent } from '@/vs/editor/browser/controller/editContext/clipboardUtils.js';
 
 /**
  * A view zone is a full horizontal rectangle that 'pushes' text down.

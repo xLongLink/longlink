@@ -35,10 +35,10 @@ import {
 import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
 import { ResolvedKeybindingItem } from '@vswork/platform/keybinding/common/resolvedKeybindingItem.js';
 
-import { EditorModel } from '../../../common/editor/editorModel.js';
-import { IExtensionService } from '../../extensions/common/extensions.js';
-import { getAllUnboundCommands } from '../../keybinding/browser/unboundCommands.js';
-import { IKeybindingItem, IKeybindingItemEntry, KeybindingMatch, KeybindingMatches } from '../common/preferences.js';
+import { EditorModel } from '@/vs/workbench/common/editor/editorModel.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { getAllUnboundCommands } from '@/vs/workbench/services/keybinding/browser/unboundCommands.js';
+import { IKeybindingItem, IKeybindingItemEntry, KeybindingMatch, KeybindingMatches } from '@/vs/workbench/services/preferences/common/preferences.js';
 
 export const KEYBINDING_ENTRY_TEMPLATE_ID = 'keybinding.entry.template';
 

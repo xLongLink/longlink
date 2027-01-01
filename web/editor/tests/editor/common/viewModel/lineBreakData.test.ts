@@ -7,9 +7,9 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { PositionAffinity } from '../../../../../src/vs/editor/common/model.js';
-import { ModelDecorationInjectedTextOptions } from '../../../../../src/vs/editor/common/model/textModel.js';
-import { ModelLineProjectionData } from '../../../../../src/vs/editor/common/modelLineProjectionData.js';
+import { PositionAffinity } from '@/vs/editor/common/model.js';
+import { ModelDecorationInjectedTextOptions } from '@/vs/editor/common/model/textModel.js';
+import { ModelLineProjectionData } from '@/vs/editor/common/modelLineProjectionData.js';
 
 suite('Editor ViewModel - LineBreakData', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

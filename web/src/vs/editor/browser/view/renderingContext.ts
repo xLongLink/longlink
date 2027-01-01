@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Position } from '../../common/core/position.js';
-import { Range } from '../../common/core/range.js';
-import { ViewportData } from '../../common/viewLayout/viewLinesViewportData.js';
-import { IViewLayout } from '../../common/viewModel.js';
-import { ViewModelDecoration } from '../../common/viewModel/viewModelDecoration.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { ViewportData } from '@/vs/editor/common/viewLayout/viewLinesViewportData.js';
+import { IViewLayout } from '@/vs/editor/common/viewModel.js';
+import { ViewModelDecoration } from '@/vs/editor/common/viewModel/viewModelDecoration.js';
 
 export interface IViewLines {
     linesVisibleRangesForRange(range: Range, includeNewLines: boolean): LineVisibleRanges[] | null;

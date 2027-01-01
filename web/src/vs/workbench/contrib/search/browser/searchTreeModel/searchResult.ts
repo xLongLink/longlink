@@ -18,11 +18,11 @@ import {
     ISearchComplete,
     ITextQuery,
     QueryType
-} from '../../../../services/search/common/search.js';
-import { NotebookEditorWidget } from '../../../notebook/browser/notebookEditorWidget.js';
-import { INotebookEditorService } from '../../../notebook/browser/services/notebookEditorService.js';
-import { AITextSearchHeadingImpl } from '../AISearch/aiSearchModel.js';
-import { RangeHighlightDecorations } from './rangeDecorations.js';
+} from '@/vs/workbench/services/search/common/search.js';
+import { NotebookEditorWidget } from '@/vs/workbench/contrib/notebook/browser/notebookEditorWidget.js';
+import { INotebookEditorService } from '@/vs/workbench/contrib/notebook/browser/services/notebookEditorService.js';
+import { AITextSearchHeadingImpl } from '@/vs/workbench/contrib/search/browser/AISearch/aiSearchModel.js';
+import { RangeHighlightDecorations } from '@/vs/workbench/contrib/search/browser/searchTreeModel/rangeDecorations.js';
 import {
     arrayContainsElementOrParent,
     IChangeEvent,
@@ -41,8 +41,8 @@ import {
     mergeSearchResultEvents,
     RenderableMatch,
     SEARCH_RESULT_PREFIX
-} from './searchTreeCommon.js';
-import { PlainTextSearchHeadingImpl } from './textSearchHeading.js';
+} from '@/vs/workbench/contrib/search/browser/searchTreeModel/searchTreeCommon.js';
+import { PlainTextSearchHeadingImpl } from '@/vs/workbench/contrib/search/browser/searchTreeModel/textSearchHeading.js';
 
 export class SearchResultImpl extends Disposable implements ISearchResult {
     private _onChange = this._register(new PauseableEmitter<IChangeEvent>({ merge: mergeSearchResultEvents }));

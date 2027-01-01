@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { hasDriveLetter, toSlashes } from './extpath.js';
-import { posix, sep, win32 } from './path.js';
-import { isMacintosh, isWindows, OperatingSystem, OS } from './platform.js';
-import { extUri, extUriIgnorePathCase } from './resources.js';
-import { rtrim, startsWithIgnoreCase } from './strings.js';
-import { URI } from './uri.js';
+import { hasDriveLetter, toSlashes } from '@/vs/base/common/extpath.js';
+import { posix, sep, win32 } from '@/vs/base/common/path.js';
+import { isMacintosh, isWindows, OperatingSystem, OS } from '@/vs/base/common/platform.js';
+import { extUri, extUriIgnorePathCase } from '@/vs/base/common/resources.js';
+import { rtrim, startsWithIgnoreCase } from '@/vs/base/common/strings.js';
+import { URI } from '@/vs/base/common/uri.js';
 
 export interface IPathLabelFormatting {
     /**

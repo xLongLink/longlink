@@ -27,8 +27,8 @@ import {
     WorkbenchState
 } from '@vswork/platform/workspace/common/workspace.js';
 
-import { IEditorGroupsService } from '../../editor/common/editorGroupsService.js';
-import { IPathService } from '../../path/common/pathService.js';
+import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IPathService } from '@/vs/workbench/services/path/common/pathService.js';
 import {
     createQueryResourceFilter,
     ExcludeGlobPattern,
@@ -42,7 +42,7 @@ import {
     ITextQuery,
     ITextSearchPreviewOptions,
     QueryType
-} from './search.js';
+} from '@/vs/workbench/services/search/common/search.js';
 
 /**
  * One folder to search and a glob expression that should be applied.

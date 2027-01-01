@@ -5,8 +5,8 @@
 
 import * as arrays from '@vswork/core/common/arrays.js';
 
-import { Position } from '../core/position.js';
-import { IRange } from '../core/range.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { IRange } from '@/vs/editor/common/core/range.js';
 import {
     ColorId,
     FontStyle,
@@ -14,12 +14,12 @@ import {
     MetadataConsts,
     StandardTokenType,
     TokenMetadata
-} from '../encodedTokenAttributes.js';
-import { ILanguageIdCodec } from '../languages.js';
-import { ITextModel } from '../model.js';
-import { ContiguousMultilineTokens } from './contiguousMultilineTokens.js';
-import { ContiguousTokensEditing, EMPTY_LINE_TOKENS, toUint32Array } from './contiguousTokensEditing.js';
-import { LineTokens } from './lineTokens.js';
+} from '@/vs/editor/common/encodedTokenAttributes.js';
+import { ILanguageIdCodec } from '@/vs/editor/common/languages.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { ContiguousMultilineTokens } from '@/vs/editor/common/tokens/contiguousMultilineTokens.js';
+import { ContiguousTokensEditing, EMPTY_LINE_TOKENS, toUint32Array } from '@/vs/editor/common/tokens/contiguousTokensEditing.js';
+import { LineTokens } from '@/vs/editor/common/tokens/lineTokens.js';
 
 /**
  * Represents contiguous tokens in a text model.

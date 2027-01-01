@@ -44,13 +44,13 @@ import { NullHoverService } from '@vswork/platform/tests/hover/browser/nullHover
 import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
 import { getCountBadgeStyle } from '@vswork/platform/theme/browser/defaultStyles.js';
 
-import { DEFAULT_LABELS_CONTAINER, ResourceLabels } from '../../../../../../src/vs/workbench/browser/labels.js';
-import { DEFAULT_EDITOR_ASSOCIATION, ITextDiffEditorPane, IUntypedEditorInput } from '../../../../../../src/vs/workbench/common/editor.js';
-import { SCMAccessibilityHelp } from '../../../../../../src/vs/workbench/contrib/scm/browser/scmAccessibilityHelp.js';
+import { DEFAULT_LABELS_CONTAINER, ResourceLabels } from '@/vs/workbench/browser/labels.js';
+import { DEFAULT_EDITOR_ASSOCIATION, ITextDiffEditorPane, IUntypedEditorInput } from '@/vs/workbench/common/editor.js';
+import { SCMAccessibilityHelp } from '@/vs/workbench/contrib/scm/browser/scmAccessibilityHelp.js';
 import {
     openSCMStructuralDiff,
     SCMStructuralDiffRenderer
-} from '../../../../../../src/vs/workbench/contrib/scm/browser/scmStructuralDiffRenderer.js';
+} from '@/vs/workbench/contrib/scm/browser/scmStructuralDiffRenderer.js';
 import {
     ContextKeys,
     getSCMTreeTwistieCssClass,
@@ -61,26 +61,26 @@ import {
     SCMTreeSorter,
     SCMViewPane,
     shouldAlignSCMTreeIconsAndTwisties
-} from '../../../../../../src/vs/workbench/contrib/scm/browser/scmViewPane.js';
+} from '@/vs/workbench/contrib/scm/browser/scmViewPane.js';
 import {
     ISCMProvider,
     ISCMResource,
     ISCMResourceGroup,
     ISCMViewService,
     ViewMode
-} from '../../../../../../src/vs/workbench/contrib/scm/common/scm.js';
+} from '@/vs/workbench/contrib/scm/common/scm.js';
 import {
     SCMStructuralDiffElement,
     SCMStructuralDiffModel,
     SCMStructuralDiffNode
-} from '../../../../../../src/vs/workbench/contrib/scm/common/scmStructuralDiff.js';
-import { DecorationsService } from '../../../../../../src/vs/workbench/services/decorations/browser/decorationsService.js';
-import { IDecorationsService } from '../../../../../../src/vs/workbench/services/decorations/common/decorations.js';
-import { IEditorService, PreferredGroup, SIDE_GROUP } from '../../../../../../src/vs/workbench/services/editor/common/editorService.js';
-import { IViewsService } from '../../../../../../src/vs/workbench/services/views/common/viewsService.js';
-import { workbenchInstantiationService } from '../../../browser/workbenchTestServices.js';
-import '../../../../../../src/vs/workbench/contrib/modernUI/browser/media/fontRamp.css';
-import '../../../../../../src/vs/workbench/contrib/modernUI/browser/media/padding.css';
+} from '@/vs/workbench/contrib/scm/common/scmStructuralDiff.js';
+import { DecorationsService } from '@/vs/workbench/services/decorations/browser/decorationsService.js';
+import { IDecorationsService } from '@/vs/workbench/services/decorations/common/decorations.js';
+import { IEditorService, PreferredGroup, SIDE_GROUP } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
+import { workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
+import '@/vs/workbench/contrib/modernUI/browser/media/fontRamp.css';
+import '@/vs/workbench/contrib/modernUI/browser/media/padding.css';
 
 class TestCodeEditor extends mock<ICodeEditor>() {
     readonly selections: IRange[] = [];

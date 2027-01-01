@@ -15,7 +15,7 @@ import { BareFontInfo } from '@vswork/editor/common/config/fontInfo.js';
 import { WorkbenchToolBar } from '@vswork/platform/actions/browser/toolbar.js';
 import { RawContextKey } from '@vswork/platform/contextkey/common/contextkey.js';
 
-import { NotebookTextModel } from '../../common/model/notebookTextModel.js';
+import { NotebookTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
 import {
     CellLayoutState,
     ICellOutputViewModel,
@@ -23,10 +23,10 @@ import {
     IGenericCellViewModel,
     IInsetRenderOutput,
     INotebookEditor
-} from '../notebookBrowser.js';
-import { NotebookOptions } from '../notebookOptions.js';
-import { NotebookLayoutInfo } from '../notebookViewEvents.js';
-import { DiffElementCellViewModelBase, IDiffElementViewModelBase } from './diffElementViewModel.js';
+} from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { NotebookOptions } from '@/vs/workbench/contrib/notebook/browser/notebookOptions.js';
+import { NotebookLayoutInfo } from '@/vs/workbench/contrib/notebook/browser/notebookViewEvents.js';
+import { DiffElementCellViewModelBase, IDiffElementViewModelBase } from '@/vs/workbench/contrib/notebook/browser/diff/diffElementViewModel.js';
 
 export enum DiffSide {
     Original = 0,

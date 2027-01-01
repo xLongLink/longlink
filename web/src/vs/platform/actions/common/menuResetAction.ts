@@ -5,10 +5,10 @@
 
 import { localize2 } from '@vswork/core/nls.js';
 
-import { Categories } from '../../action/common/actionCommonCategories.js';
-import { ServicesAccessor } from '../../instantiation/common/instantiation.js';
-import { ILogService } from '../../log/common/log.js';
-import { Action2, IMenuService } from './actions.js';
+import { Categories } from '@/vs/platform/action/common/actionCommonCategories.js';
+import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { Action2, IMenuService } from '@/vs/platform/actions/common/actions.js';
 
 export class MenuHiddenStatesReset extends Action2 {
     constructor() {

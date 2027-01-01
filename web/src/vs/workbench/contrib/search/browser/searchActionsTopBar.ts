@@ -17,12 +17,12 @@ import {
     WorkbenchListFocusContextKey
 } from '@vswork/platform/list/browser/listService.js';
 
-import { VIEW_ID } from '../../../services/search/common/search.js';
-import { IViewsService } from '../../../services/views/common/viewsService.js';
-import * as Constants from '../common/constants.js';
-import { SearchStateKey, SearchUIState } from '../common/search.js';
-import { ISearchHistoryService } from '../common/searchHistoryService.js';
-import { category, getSearchView } from './searchActionsBase.js';
+import { VIEW_ID } from '@/vs/workbench/services/search/common/search.js';
+import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
+import * as Constants from '@/vs/workbench/contrib/search/common/constants.js';
+import { SearchStateKey, SearchUIState } from '@/vs/workbench/contrib/search/common/search.js';
+import { ISearchHistoryService } from '@/vs/workbench/contrib/search/common/searchHistoryService.js';
+import { category, getSearchView } from '@/vs/workbench/contrib/search/browser/searchActionsBase.js';
 import {
     searchClearIcon,
     searchCollapseAllIcon,
@@ -31,7 +31,7 @@ import {
     searchShowAsList,
     searchShowAsTree,
     searchStopIcon
-} from './searchIcons.js';
+} from '@/vs/workbench/contrib/search/browser/searchIcons.js';
 import {
     ISearchResult,
     isSearchResult,
@@ -42,7 +42,7 @@ import {
     isSearchTreeMatch,
     isTextSearchHeading,
     RenderableMatch
-} from './searchTreeModel/searchTreeCommon.js';
+} from '@/vs/workbench/contrib/search/browser/searchTreeModel/searchTreeCommon.js';
 
 //#region Actions
 registerAction2(

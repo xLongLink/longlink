@@ -73,21 +73,21 @@ import {
     APPLICATION_SCOPES,
     APPLY_ALL_PROFILES_SETTING,
     IWorkbenchConfigurationService
-} from '../../../services/configuration/common/configuration.js';
-import { IWorkbenchEnvironmentService } from '../../../services/environment/common/environmentService.js';
-import { IExtensionService } from '../../../services/extensions/common/extensions.js';
+} from '@/vs/workbench/services/configuration/common/configuration.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
 import {
     ISetting,
     ISettingsGroup,
     SETTINGS_AUTHORITY,
     SettingValueType
-} from '../../../services/preferences/common/preferences.js';
-import { getInvalidTypeError } from '../../../services/preferences/common/preferencesValidation.js';
+} from '@/vs/workbench/services/preferences/common/preferences.js';
+import { getInvalidTypeError } from '@/vs/workbench/services/preferences/common/preferencesValidation.js';
 import {
     compareTwoNullableNumbers,
     LANGUAGE_SETTING_TAG,
     SETTINGS_EDITOR_COMMAND_SHOW_CONTEXT_MENU
-} from '../common/preferences.js';
+} from '@/vs/workbench/contrib/preferences/common/preferences.js';
 import {
     settingsNumberInputBackground,
     settingsNumberInputBorder,
@@ -99,15 +99,15 @@ import {
     settingsTextInputBackground,
     settingsTextInputBorder,
     settingsTextInputForeground
-} from '../common/settingsEditorColorRegistry.js';
-import { settingsMoreActionIcon } from './preferencesIcons.js';
-import { SettingsTarget } from './preferencesWidgets.js';
+} from '@/vs/workbench/contrib/preferences/common/settingsEditorColorRegistry.js';
+import { settingsMoreActionIcon } from '@/vs/workbench/contrib/preferences/browser/preferencesIcons.js';
+import { SettingsTarget } from '@/vs/workbench/contrib/preferences/browser/preferencesWidgets.js';
 import {
     getIndicatorsLabelAriaLabel,
     ISettingOverrideClickEvent,
     SettingsTreeIndicatorsLabel
-} from './settingsEditorSettingIndicators.js';
-import { ITOCEntry, ITOCFilter } from './settingsLayout.js';
+} from '@/vs/workbench/contrib/preferences/browser/settingsEditorSettingIndicators.js';
+import { ITOCEntry, ITOCFilter } from '@/vs/workbench/contrib/preferences/browser/settingsLayout.js';
 import {
     inspectSetting,
     ISettingsEditorViewState,
@@ -117,7 +117,7 @@ import {
     SettingsTreeGroupChild,
     SettingsTreeGroupElement,
     SettingsTreeSettingElement
-} from './settingsTreeModels.js';
+} from '@/vs/workbench/contrib/preferences/browser/settingsTreeModels.js';
 import {
     ExcludeSettingWidget,
     IBoolObjectDataItem,
@@ -133,7 +133,7 @@ import {
     ObjectSettingDropdownWidget,
     ObjectValue,
     SettingListEvent
-} from './settingsWidgets.js';
+} from '@/vs/workbench/contrib/preferences/browser/settingsWidgets.js';
 
 const $ = DOM.$;
 

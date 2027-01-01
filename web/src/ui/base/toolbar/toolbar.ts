@@ -12,14 +12,14 @@ import { Disposable, DisposableMap, toDisposable } from '@vswork/core/common/lif
 import { ThemeIcon } from '@vswork/core/common/themables.js';
 import { IContextMenuProvider } from '@vswork/core/browser/contextmenu.js';
 import * as DOM from '@vswork/core/browser/dom.js';
-import { ActionBar, ActionsOrientation, IActionViewItem, IActionViewItemProvider } from '../actionbar/actionbar.js';
-import { BaseActionViewItem } from '../actionbar/actionViewItems.js';
-import { AnchorAlignment, IContextViewCloseAnimation } from '../contextview/contextview.js';
-import { DropdownMenuActionViewItem } from '../dropdown/dropdownActionViewItem.js';
-import './toolbar.css';
+import { ActionBar, ActionsOrientation, IActionViewItem, IActionViewItemProvider } from '@/ui/base/actionbar/actionbar.js';
+import { BaseActionViewItem } from '@/ui/base/actionbar/actionViewItems.js';
+import { AnchorAlignment, IContextViewCloseAnimation } from '@/ui/base/contextview/contextview.js';
+import { DropdownMenuActionViewItem } from '@/ui/base/dropdown/dropdownActionViewItem.js';
+import '@/ui/base/toolbar/toolbar.css';
 import * as nls from '@vswork/core/nls.js';
-import { IHoverDelegate } from '../hover/hoverDelegate.js';
-import { createInstantHoverDelegate } from '../hover/hoverDelegateFactory.js';
+import { IHoverDelegate } from '@/ui/base/hover/hoverDelegate.js';
+import { createInstantHoverDelegate } from '@/ui/base/hover/hoverDelegateFactory.js';
 
 const ACTION_MIN_WIDTH = 20; /* 20px codicon */
 const ACTION_PADDING = 4; /* 4px padding */

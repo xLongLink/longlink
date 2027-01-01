@@ -9,8 +9,8 @@ import { CancellationTokenSource } from '@vswork/core/common/cancellation.js';
 import { isCancellationError } from '@vswork/core/common/errors.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { schedulerDelay } from '../../../../../src/vs/platform/github/common/scheduler.js';
-import { FakeScheduler } from './fakeScheduler.js';
+import { schedulerDelay } from '@/vs/platform/github/common/scheduler.js';
+import { FakeScheduler } from '@web/editor/tests/platform/github/node/fakeScheduler.js';
 
 suite('FakeScheduler', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

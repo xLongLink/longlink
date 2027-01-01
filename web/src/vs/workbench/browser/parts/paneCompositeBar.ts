@@ -37,15 +37,15 @@ import {
     IViewDescriptorService,
     ViewContainer,
     ViewContainerLocation
-} from '../../common/views.js';
-import { IActivityService } from '../../services/activity/common/activity.js';
-import { IWorkbenchEnvironmentService } from '../../services/environment/common/environmentService.js';
-import { IExtensionService } from '../../services/extensions/common/extensions.js';
-import { IWorkbenchLayoutService, LayoutSettings, Parts } from '../../services/layout/browser/layoutService.js';
-import { IPinnedViewContainerState } from '../../services/panecomposite/browser/panecomposite.js';
-import { IViewsService } from '../../services/views/common/viewsService.js';
-import { Before2D, ICompositeDragAndDrop } from '../dnd.js';
-import { CompositeBar, CompositeDragAndDrop, ICompositeBarItem } from './compositeBar.js';
+} from '@/vs/workbench/common/views.js';
+import { IActivityService } from '@/vs/workbench/services/activity/common/activity.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { IWorkbenchLayoutService, LayoutSettings, Parts } from '@/vs/workbench/services/layout/browser/layoutService.js';
+import { IPinnedViewContainerState } from '@/vs/workbench/services/panecomposite/browser/panecomposite.js';
+import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
+import { Before2D, ICompositeDragAndDrop } from '@/vs/workbench/browser/dnd.js';
+import { CompositeBar, CompositeDragAndDrop, ICompositeBarItem } from '@/vs/workbench/browser/parts/compositeBar.js';
 import {
     CompositeBarAction,
     IActivityHoverOptions,
@@ -54,8 +54,8 @@ import {
     ICompositeBarColors,
     ToggleCompositeBadgeAction,
     ToggleCompositePinnedAction
-} from './compositeBarActions.js';
-import { IPaneCompositePart } from './paneCompositePart.js';
+} from '@/vs/workbench/browser/parts/compositeBarActions.js';
+import { IPaneCompositePart } from '@/vs/workbench/browser/parts/paneCompositePart.js';
 
 interface IPlaceholderViewContainer {
     readonly id: string;

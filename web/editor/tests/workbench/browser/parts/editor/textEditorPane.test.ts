@@ -11,24 +11,24 @@ import { ensureNoDisposablesAreLeakedInTestSuite, toResource } from '@vswork/cor
 import { Selection } from '@vswork/editor/common/core/selection.js';
 import { IEditorOptions } from '@vswork/platform/editor/common/editor.js';
 
-import { TextEditorPaneSelection } from '../../../../../../src/vs/workbench/browser/parts/editor/textEditor.js';
+import { TextEditorPaneSelection } from '@/vs/workbench/browser/parts/editor/textEditor.js';
 import {
     EditorPaneSelectionChangeReason,
     EditorPaneSelectionCompareResult,
     IEditorPaneSelectionChangeEvent,
     isEditorPaneWithSelection
-} from '../../../../../../src/vs/workbench/common/editor.js';
-import { EditorService } from '../../../../../../src/vs/workbench/services/editor/browser/editorService.js';
-import { IEditorGroupsService } from '../../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IEditorService } from '../../../../../../src/vs/workbench/services/editor/common/editorService.js';
-import { IResolvedTextFileEditorModel } from '../../../../../../src/vs/workbench/services/textfile/common/textfiles.js';
+} from '@/vs/workbench/common/editor.js';
+import { EditorService } from '@/vs/workbench/services/editor/browser/editorService.js';
+import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IResolvedTextFileEditorModel } from '@/vs/workbench/services/textfile/common/textfiles.js';
 import {
     createEditorPart,
     registerTestFileEditor,
     TestServiceAccessor,
     TestTextFileEditor,
     workbenchInstantiationService
-} from '../../workbenchTestServices.js';
+} from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 
 suite('TextEditorPane', () => {
     const disposables = new DisposableStore();

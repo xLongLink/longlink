@@ -2,6 +2,9 @@
 // @vitest-environment-options {"url":"http://localhost"}
 import { QueryCache, QueryClient } from '@tanstack/react-query';
 import userEvent from '@testing-library/user-event';
+import { mockFetch } from '@web/tests/http';
+import { renderPlatform } from '@web/tests/platform/render';
+import { waitForRender, withMounted } from '@web/tests/render';
 import { act } from 'react';
 import { expect, it, vi } from 'vitest';
 
@@ -9,10 +12,6 @@ import { ApiBoundary } from '@/components/api';
 import { ApiErrorContext } from '@/lib/errors';
 import { zRegistryResponse } from '@/lib/generated/platform-api-v1/zod.gen';
 import Registries from '@/platform/routes/orgs/registries';
-
-import { mockFetch } from '../../../http';
-import { waitForRender, withMounted } from '../../../render';
-import { renderPlatform } from '../../render';
 
 const connection = zRegistryResponse.parse({
     id: '00000000-0000-4000-8000-000000000003',

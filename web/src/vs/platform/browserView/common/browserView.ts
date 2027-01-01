@@ -10,17 +10,17 @@ import { extUri, extUriBiasedIgnorePathCase, extUriIgnorePathCase, IExtUri } fro
 import { URI, UriComponents } from '@vswork/core/common/uri.js';
 import { localize } from '@vswork/core/nls.js';
 
-import { AGENT_HOST_SCHEME, fromAgentHostUri, toAgentHostUri } from '../../agentHost/common/agentHostUri.js';
-import { ISandboxNetworkRestrictions } from '../../sandbox/common/sandboxSettingsResolutionHelper.js';
-import { ITunnelProxyInfo } from '../../tunnel/common/tunnelProxy.js';
+import { AGENT_HOST_SCHEME, fromAgentHostUri, toAgentHostUri } from '@/vs/platform/agentHost/common/agentHostUri.js';
+import { ISandboxNetworkRestrictions } from '@/vs/platform/sandbox/common/sandboxSettingsResolutionHelper.js';
+import { ITunnelProxyInfo } from '@/vs/platform/tunnel/common/tunnelProxy.js';
 import {
     BrowserDeviceType,
     IBrowserDeviceCandidate,
     IPermissionCategoryState,
     ISerializedBrowserPermissionsSnapshot,
     PermissionCategory
-} from './browserPermissions.js';
-import type { IntegratedBrowserOpenSource } from './browserViewTelemetry.js';
+} from '@/vs/platform/browserView/common/browserPermissions.js';
+import type { IntegratedBrowserOpenSource } from '@/vs/platform/browserView/common/browserViewTelemetry.js';
 
 const commandPrefix = 'workbench.action.browser';
 export const BrowserViewCommandId = {

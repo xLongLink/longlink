@@ -5,10 +5,10 @@
 
 import { FastDomNode } from '@vswork/core/browser/fastDomNode.js';
 
-import { ViewEventHandler } from '../../common/viewEventHandler.js';
-import { ViewportData } from '../../common/viewLayout/viewLinesViewportData.js';
-import { ViewContext } from '../../common/viewModel/viewContext.js';
-import { RenderingContext, RestrictedRenderingContext } from './renderingContext.js';
+import { ViewEventHandler } from '@/vs/editor/common/viewEventHandler.js';
+import { ViewportData } from '@/vs/editor/common/viewLayout/viewLinesViewportData.js';
+import { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
+import { RenderingContext, RestrictedRenderingContext } from '@/vs/editor/browser/view/renderingContext.js';
 
 export abstract class ViewPart extends ViewEventHandler {
     _context: ViewContext;

@@ -6,16 +6,16 @@
 import { Emitter } from '@vswork/core/common/event.js';
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 
-import { Position } from '../../core/position.js';
-import { Range } from '../../core/range.js';
-import { OffsetRange } from '../../core/ranges/offsetRange.js';
-import { classNameForFontTokenDecorations } from '../../languages/supports/tokenization.js';
-import { IModelDecoration, ITextModel } from '../../model.js';
-import { IFontTokenOption, IModelContentChangedEvent } from '../../textModelEvents.js';
-import { DecorationProvider, LineFontChangingDecoration, LineHeightChangingDecoration } from '../decorationProvider.js';
-import { offsetEditFromContentChanges } from '../textModelStringEdit.js';
-import { AnnotatedString, AnnotationsUpdate, IAnnotatedString, IAnnotationUpdate } from './annotations.js';
-import { TokenizationTextModelPart } from './tokenizationTextModelPart.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
+import { classNameForFontTokenDecorations } from '@/vs/editor/common/languages/supports/tokenization.js';
+import { IModelDecoration, ITextModel } from '@/vs/editor/common/model.js';
+import { IFontTokenOption, IModelContentChangedEvent } from '@/vs/editor/common/textModelEvents.js';
+import { DecorationProvider, LineFontChangingDecoration, LineHeightChangingDecoration } from '@/vs/editor/common/model/decorationProvider.js';
+import { offsetEditFromContentChanges } from '@/vs/editor/common/model/textModelStringEdit.js';
+import { AnnotatedString, AnnotationsUpdate, IAnnotatedString, IAnnotationUpdate } from '@/vs/editor/common/model/tokens/annotations.js';
+import { TokenizationTextModelPart } from '@/vs/editor/common/model/tokens/tokenizationTextModelPart.js';
 
 export interface IFontTokenAnnotation {
     decorationId: string;

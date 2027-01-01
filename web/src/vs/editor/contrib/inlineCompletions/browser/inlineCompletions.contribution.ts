@@ -11,12 +11,12 @@ import {
     EditorContributionInstantiation,
     registerEditorAction,
     registerEditorContribution
-} from '../../../browser/editorExtensions.js';
+} from '@/vs/editor/browser/editorExtensions.js';
 import {
     CancelSnoozeInlineCompletion,
     SnoozeInlineCompletion
-} from '../../../browser/services/inlineCompletionsService.js';
-import { HoverParticipantRegistry } from '../../hover/browser/hoverTypes.js';
+} from '@/vs/editor/browser/services/inlineCompletionsService.js';
+import { HoverParticipantRegistry } from '@/vs/editor/contrib/hover/browser/hoverTypes.js';
 import {
     AcceptInlineCompletion,
     AcceptInlineCompletionAlternativeAction,
@@ -30,10 +30,10 @@ import {
     ToggleAlwaysShowInlineSuggestionToolbar,
     ToggleInlineCompletionShowCollapsed,
     TriggerInlineSuggestionAction
-} from './controller/commands.js';
-import { InlineCompletionsController } from './controller/inlineCompletionsController.js';
-import { InlineCompletionsHoverParticipant } from './hintsWidget/hoverParticipant.js';
-import { InlineCompletionsAccessibleView } from './inlineCompletionsAccessibleView.js';
+} from '@/vs/editor/contrib/inlineCompletions/browser/controller/commands.js';
+import { InlineCompletionsController } from '@/vs/editor/contrib/inlineCompletions/browser/controller/inlineCompletionsController.js';
+import { InlineCompletionsHoverParticipant } from '@/vs/editor/contrib/inlineCompletions/browser/hintsWidget/hoverParticipant.js';
+import { InlineCompletionsAccessibleView } from '@/vs/editor/contrib/inlineCompletions/browser/inlineCompletionsAccessibleView.js';
 
 registerEditorContribution(
     InlineCompletionsController.ID,

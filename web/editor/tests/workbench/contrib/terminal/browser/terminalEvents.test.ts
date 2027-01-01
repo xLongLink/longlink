@@ -14,8 +14,8 @@ import {
 } from '@vswork/platform/terminal/common/capabilities/capabilities.js';
 import { TerminalCapabilityStore } from '@vswork/platform/terminal/common/capabilities/terminalCapabilityStore.js';
 
-import { ITerminalInstance } from '../../../../../../src/vs/workbench/contrib/terminal/browser/terminal.js';
-import { createInstanceCapabilityEventMultiplexer } from '../../../../../../src/vs/workbench/contrib/terminal/browser/terminalEvents.js';
+import { ITerminalInstance } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
+import { createInstanceCapabilityEventMultiplexer } from '@/vs/workbench/contrib/terminal/browser/terminalEvents.js';
 
 // Mock implementations for testing
 class MockCwdDetectionCapability implements ICwdDetectionCapability {

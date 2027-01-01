@@ -23,15 +23,15 @@ import { IUndoRedoService } from '@vswork/platform/undoRedo/common/undoRedo.js';
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
 
-import { IWorkbenchContribution } from '../../../common/contributions.js';
-import { SaveSource, SaveSourceRegistry } from '../../../common/editor.js';
-import { ResourceGlobMatcher } from '../../../common/resources.js';
-import { IPathService } from '../../path/common/pathService.js';
-import { isStoredFileWorkingCopySaveEvent, IStoredFileWorkingCopyModel } from './storedFileWorkingCopy.js';
-import { IStoredFileWorkingCopySaveEvent } from './storedFileWorkingCopyManager.js';
-import { IWorkingCopy } from './workingCopy.js';
-import { IWorkingCopyHistoryService, MAX_PARALLEL_HISTORY_IO_OPS } from './workingCopyHistory.js';
-import { IWorkingCopySaveEvent, IWorkingCopyService } from './workingCopyService.js';
+import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
+import { SaveSource, SaveSourceRegistry } from '@/vs/workbench/common/editor.js';
+import { ResourceGlobMatcher } from '@/vs/workbench/common/resources.js';
+import { IPathService } from '@/vs/workbench/services/path/common/pathService.js';
+import { isStoredFileWorkingCopySaveEvent, IStoredFileWorkingCopyModel } from '@/vs/workbench/services/workingCopy/common/storedFileWorkingCopy.js';
+import { IStoredFileWorkingCopySaveEvent } from '@/vs/workbench/services/workingCopy/common/storedFileWorkingCopyManager.js';
+import { IWorkingCopy } from '@/vs/workbench/services/workingCopy/common/workingCopy.js';
+import { IWorkingCopyHistoryService, MAX_PARALLEL_HISTORY_IO_OPS } from '@/vs/workbench/services/workingCopy/common/workingCopyHistory.js';
+import { IWorkingCopySaveEvent, IWorkingCopyService } from '@/vs/workbench/services/workingCopy/common/workingCopyService.js';
 
 export class WorkingCopyHistoryTracker extends Disposable implements IWorkbenchContribution {
     static readonly ID = 'workbench.contrib.workingCopyHistoryTracker';

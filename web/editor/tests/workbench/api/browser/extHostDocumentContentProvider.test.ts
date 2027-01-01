@@ -13,10 +13,10 @@ import { runWithFakedTimers } from '@vswork/core/tests/common/timeTravelSchedule
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 import { NullLogService } from '@vswork/platform/log/common/log.js';
 
-import { MainThreadDocumentContentProvidersShape } from '../../../../../src/vs/workbench/api/common/extHost.protocol.js';
-import { ExtHostDocumentContentProvider } from '../../../../../src/vs/workbench/api/common/extHostDocumentContentProviders.js';
-import { ExtHostDocumentsAndEditors } from '../../../../../src/vs/workbench/api/common/extHostDocumentsAndEditors.js';
-import { SingleProxyRPCProtocol } from '../common/testRPCProtocol.js';
+import { MainThreadDocumentContentProvidersShape } from '@/vs/workbench/api/common/extHost.protocol.js';
+import { ExtHostDocumentContentProvider } from '@/vs/workbench/api/common/extHostDocumentContentProviders.js';
+import { ExtHostDocumentsAndEditors } from '@/vs/workbench/api/common/extHostDocumentsAndEditors.js';
+import { SingleProxyRPCProtocol } from '@web/editor/tests/workbench/api/common/testRPCProtocol.js';
 
 suite('ExtHostDocumentContentProvider', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

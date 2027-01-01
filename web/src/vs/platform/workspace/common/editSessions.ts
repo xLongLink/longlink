@@ -6,8 +6,8 @@
 import { CancellationToken } from '@vswork/core/common/cancellation.js';
 import { IDisposable } from '@vswork/core/common/lifecycle.js';
 
-import { createDecorator } from '../../instantiation/common/instantiation.js';
-import { IWorkspaceFolder } from './workspace.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IWorkspaceFolder } from '@/vs/platform/workspace/common/workspace.js';
 
 export interface IEditSessionIdentityProvider {
     readonly scheme: string;

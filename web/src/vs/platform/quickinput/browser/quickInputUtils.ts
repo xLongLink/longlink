@@ -16,12 +16,12 @@ import { IdGenerator } from '@vswork/core/common/idGenerator.js';
 import { KeyCode } from '@vswork/core/common/keyCodes.js';
 import { parseLinkedText } from '@vswork/core/common/linkedText.js';
 import { URI } from '@vswork/core/common/uri.js';
-import './media/quickInput.css';
+import '@/vs/platform/quickinput/browser/media/quickInput.css';
 import { IAction } from '@vswork/core/common/actions.js';
 import { DisposableStore } from '@vswork/core/common/lifecycle.js';
 import { localize } from '@vswork/core/nls.js';
 
-import { IQuickInputButton } from '../common/quickInput.js';
+import { IQuickInputButton } from '@/vs/platform/quickinput/common/quickInput.js';
 
 const iconPathToClass: Record<string, string> = {};
 const iconClassGenerator = new IdGenerator('quick-input-button-icon-');

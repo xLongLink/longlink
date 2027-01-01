@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { scheduleAtNextAnimationFrame } from '../../../../src/vs/base/browser/dom.js';
-import { mainWindow } from '../../../../src/vs/base/browser/window.js';
+import { scheduleAtNextAnimationFrame } from '@/vs/base/browser/dom.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
 
 /**
  * Finds global state that a top-level suite leaves behind for the suites that run after it in the same page.

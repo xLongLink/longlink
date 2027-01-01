@@ -19,9 +19,9 @@ import {
     IMainContext,
     MainContext,
     MainThreadDocumentContentProvidersShape
-} from './extHost.protocol.js';
-import { ExtHostDocumentsAndEditors } from './extHostDocumentsAndEditors.js';
-import { Disposable } from './extHostTypes.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
+import { ExtHostDocumentsAndEditors } from '@/vs/workbench/api/common/extHostDocumentsAndEditors.js';
+import { Disposable } from '@/vs/workbench/api/common/extHostTypes.js';
 
 export class ExtHostDocumentContentProvider implements ExtHostDocumentContentProvidersShape {
     private static _handlePool = 0;

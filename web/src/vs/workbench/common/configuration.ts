@@ -31,8 +31,8 @@ import {
     WorkbenchState
 } from '@vswork/platform/workspace/common/workspace.js';
 
-import { IRemoteAgentService } from '../services/remote/common/remoteAgentService.js';
-import { IWorkbenchContribution } from './contributions.js';
+import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
+import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
 
 export const applicationConfigurationNodeBase = Object.freeze<IConfigurationNode>({
     id: 'application',

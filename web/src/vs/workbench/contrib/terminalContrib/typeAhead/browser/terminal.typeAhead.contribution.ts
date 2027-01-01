@@ -8,17 +8,17 @@ import { IConfigurationService } from '@vswork/platform/configuration/common/con
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 import type { Terminal as RawXtermTerminal } from '@xterm/xterm';
 
-import { ITerminalContribution, ITerminalInstance, IXtermTerminal } from '../../../terminal/browser/terminal.js';
+import { ITerminalContribution, ITerminalInstance, IXtermTerminal } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
 import {
     type ITerminalContributionContext,
     registerTerminalContribution
-} from '../../../terminal/browser/terminalExtensions.js';
-import { TERMINAL_CONFIG_SECTION } from '../../../terminal/common/terminal.js';
+} from '@/vs/workbench/contrib/terminal/browser/terminalExtensions.js';
+import { TERMINAL_CONFIG_SECTION } from '@/vs/workbench/contrib/terminal/common/terminal.js';
 import {
     type ITerminalTypeAheadConfiguration,
     TerminalTypeAheadSettingId
-} from '../common/terminalTypeAheadConfiguration.js';
-import { TypeAheadAddon } from './terminalTypeAheadAddon.js';
+} from '@/vs/workbench/contrib/terminalContrib/typeAhead/common/terminalTypeAheadConfiguration.js';
+import { TypeAheadAddon } from '@/vs/workbench/contrib/terminalContrib/typeAhead/browser/terminalTypeAheadAddon.js';
 
 class TerminalTypeAheadContribution extends DisposableStore implements ITerminalContribution {
     static readonly ID = 'terminal.typeAhead';

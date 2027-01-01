@@ -9,10 +9,10 @@ import {
     IWorkbenchContribution,
     registerWorkbenchContribution2,
     WorkbenchPhase
-} from '../../../../../common/contributions.js';
-import { IExtensionService } from '../../../../../services/extensions/common/extensions.js';
-import { INotebookKernelService } from '../../../common/notebookKernelService.js';
-import { INotebookLoggingService } from '../../../common/notebookLoggingService.js';
+} from '@/vs/workbench/common/contributions.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { INotebookKernelService } from '@/vs/workbench/contrib/notebook/common/notebookKernelService.js';
+import { INotebookLoggingService } from '@/vs/workbench/contrib/notebook/common/notebookLoggingService.js';
 
 class NotebookKernelDetection extends Disposable implements IWorkbenchContribution {
     static readonly ID = 'workbench.contrib.notebookKernelDetection';

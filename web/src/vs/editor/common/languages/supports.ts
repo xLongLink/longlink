@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { getWordAtText, IWordAtPosition } from '../core/wordHelper.js';
-import { StandardTokenType } from '../encodedTokenAttributes.js';
-import { ILanguageIdCodec } from '../languages.js';
-import { IViewLineTokens, LineTokens } from '../tokens/lineTokens.js';
-import type { ILanguageConfigurationService } from './languageConfigurationRegistry.js';
+import { getWordAtText, IWordAtPosition } from '@/vs/editor/common/core/wordHelper.js';
+import { StandardTokenType } from '@/vs/editor/common/encodedTokenAttributes.js';
+import { ILanguageIdCodec } from '@/vs/editor/common/languages.js';
+import { IViewLineTokens, LineTokens } from '@/vs/editor/common/tokens/lineTokens.js';
+import type { ILanguageConfigurationService } from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
 
 export interface ILineWordScope {
     readonly offset: number;

@@ -22,14 +22,14 @@ import {
     TerminalLocation
 } from '@vswork/platform/terminal/common/terminal.js';
 
-import type { IWorkbenchContribution } from '../../../../common/contributions.js';
-import { ILifecycleService } from '../../../../services/lifecycle/common/lifecycle.js';
+import type { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
+import { ILifecycleService } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
 import {
     ITerminalEditorService,
     type ITerminalInstance,
     ITerminalService
-} from '../../../terminal/browser/terminal.js';
-import { TerminalProfileConfigurationTelemetry } from './terminalProfileConfigurationTelemetry.js';
+} from '@/vs/workbench/contrib/terminal/browser/terminal.js';
+import { TerminalProfileConfigurationTelemetry } from '@/vs/workbench/contrib/terminalContrib/telemetry/browser/terminalProfileConfigurationTelemetry.js';
 
 export class TerminalTelemetryContribution extends Disposable implements IWorkbenchContribution {
     static ID = 'terminalTelemetry';

@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IObservable } from '../base.js';
-import { DebugLocation } from '../debugLocation.js';
-import { AutorunObserver } from '../reactions/autorunImpl.js';
-import { TransactionImpl } from '../transaction.js';
+import { IObservable } from '@/vs/base/common/observableInternal/base.js';
+import { DebugLocation } from '@/vs/base/common/observableInternal/debugLocation.js';
+import { AutorunObserver } from '@/vs/base/common/observableInternal/reactions/autorunImpl.js';
+import { TransactionImpl } from '@/vs/base/common/observableInternal/transaction.js';
 
 export type LoggedAutorun = Pick<AutorunObserver<never>, 'debugName' | '_debugNameData' | '_runFn'>;
 let globalObservableLogger: IObservableLogger | undefined;

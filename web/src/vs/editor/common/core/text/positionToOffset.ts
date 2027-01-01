@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { StringEdit, StringReplacement } from '../edits/stringEdit.js';
-import { TextEdit, TextReplacement } from '../edits/textEdit.js';
-import { _setPositionOffsetTransformerDependencies } from './positionToOffsetImpl.js';
-import { TextLength } from './textLength.js';
+import { StringEdit, StringReplacement } from '@/vs/editor/common/core/edits/stringEdit.js';
+import { TextEdit, TextReplacement } from '@/vs/editor/common/core/edits/textEdit.js';
+import { _setPositionOffsetTransformerDependencies } from '@/vs/editor/common/core/text/positionToOffsetImpl.js';
+import { TextLength } from '@/vs/editor/common/core/text/textLength.js';
 
-export { PositionOffsetTransformerBase, PositionOffsetTransformer } from './positionToOffsetImpl.js';
+export { PositionOffsetTransformerBase, PositionOffsetTransformer } from '@/vs/editor/common/core/text/positionToOffsetImpl.js';
 
 _setPositionOffsetTransformerDependencies({
     StringEdit: StringEdit,

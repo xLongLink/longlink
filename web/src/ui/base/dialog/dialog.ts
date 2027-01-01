@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import './dialog.css';
+import '@/ui/base/dialog/dialog.css';
 import { Action, toAction } from '@vswork/core/common/actions.js';
 import { Codicon } from '@vswork/core/common/codicons.js';
 import { KeyCode, KeyCodeUtils, KeyMod } from '@vswork/core/common/keyCodes.js';
@@ -28,7 +28,7 @@ import {
     show
 } from '@vswork/core/browser/dom.js';
 import { StandardKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
-import { ActionBar } from '../actionbar/actionbar.js';
+import { ActionBar } from '@/ui/base/actionbar/actionbar.js';
 import {
     ButtonBar,
     ButtonBarAlignment,
@@ -37,10 +37,10 @@ import {
     IButton,
     IButtonStyles,
     IButtonWithDropdownOptions
-} from '../button/button.js';
-import { isActionProvider } from '../dropdown/dropdown.js';
-import { IInputBoxStyles, InputBox } from '../inputbox/inputBox.js';
-import { Checkbox, ICheckboxStyles } from '../toggle/toggle.js';
+} from '@/ui/base/button/button.js';
+import { isActionProvider } from '@/ui/base/dropdown/dropdown.js';
+import { IInputBoxStyles, InputBox } from '@/ui/base/inputbox/inputBox.js';
+import { Checkbox, ICheckboxStyles } from '@/ui/base/toggle/toggle.js';
 
 export interface IDialogInputOptions {
     readonly placeholder?: string;

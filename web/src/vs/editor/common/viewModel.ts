@@ -7,10 +7,10 @@ import * as arrays from '@vswork/core/common/arrays.js';
 import { IScrollPosition, Scrollable } from '@vswork/core/common/scrollable.js';
 import * as strings from '@vswork/core/common/strings.js';
 
-import { EditorOption, FindComputedEditorOptionValueById } from './config/editorOptions.js';
-import { ICoordinatesConverter } from './coordinatesConverter.js';
-import { IPosition, Position } from './core/position.js';
-import { Range } from './core/range.js';
+import { EditorOption, FindComputedEditorOptionValueById } from '@/vs/editor/common/config/editorOptions.js';
+import { ICoordinatesConverter } from '@/vs/editor/common/coordinatesConverter.js';
+import { IPosition, Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
 import {
     CursorConfiguration,
     CursorState,
@@ -18,25 +18,25 @@ import {
     IColumnSelectData,
     ICursorSimpleModel,
     PartialCursorState
-} from './cursorCommon.js';
-import { CursorChangeReason } from './cursorEvents.js';
-import { INewScrollPosition, ScrollType } from './editorCommon.js';
-import { EditorTheme } from './editorTheme.js';
+} from '@/vs/editor/common/cursorCommon.js';
+import { CursorChangeReason } from '@/vs/editor/common/cursorEvents.js';
+import { INewScrollPosition, ScrollType } from '@/vs/editor/common/editorCommon.js';
+import { EditorTheme } from '@/vs/editor/common/editorTheme.js';
 import {
     EndOfLinePreference,
     IGlyphMarginLanesModel,
     IModelDecorationOptions,
     ITextModel,
     TextDirection
-} from './model.js';
-import { ILineBreaksComputer, ILineBreaksComputerContext, InjectedText } from './modelLineProjectionData.js';
-import { InternalModelContentChangeEvent, ModelInjectedTextChangedEvent } from './textModelEvents.js';
-import { BracketGuideOptions, IActiveIndentGuideInfo, IndentGuide } from './textModelGuides.js';
-import { IViewLineTokens } from './tokens/lineTokens.js';
-import { ViewEventHandler } from './viewEventHandler.js';
-import { VerticalRevealType } from './viewEvents.js';
-import { InlineDecoration } from './viewModel/inlineDecorations.js';
-import { ISimpleModel } from './viewModel/screenReaderSimpleModel.js';
+} from '@/vs/editor/common/model.js';
+import { ILineBreaksComputer, ILineBreaksComputerContext, InjectedText } from '@/vs/editor/common/modelLineProjectionData.js';
+import { InternalModelContentChangeEvent, ModelInjectedTextChangedEvent } from '@/vs/editor/common/textModelEvents.js';
+import { BracketGuideOptions, IActiveIndentGuideInfo, IndentGuide } from '@/vs/editor/common/textModelGuides.js';
+import { IViewLineTokens } from '@/vs/editor/common/tokens/lineTokens.js';
+import { ViewEventHandler } from '@/vs/editor/common/viewEventHandler.js';
+import { VerticalRevealType } from '@/vs/editor/common/viewEvents.js';
+import { InlineDecoration } from '@/vs/editor/common/viewModel/inlineDecorations.js';
+import { ISimpleModel } from '@/vs/editor/common/viewModel/screenReaderSimpleModel.js';
 
 export interface IViewModel extends ICursorSimpleModel, ISimpleModel {
     readonly model: ITextModel;

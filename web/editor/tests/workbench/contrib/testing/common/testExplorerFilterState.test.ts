@@ -11,7 +11,7 @@ import { InMemoryStorageService } from '@vswork/platform/storage/common/storage.
 import {
     TestExplorerFilterState,
     TestFilterTerm
-} from '../../../../../../src/vs/workbench/contrib/testing/common/testExplorerFilterState.js';
+} from '@/vs/workbench/contrib/testing/common/testExplorerFilterState.js';
 
 suite('TestExplorerFilterState', () => {
     let t: TestExplorerFilterState;

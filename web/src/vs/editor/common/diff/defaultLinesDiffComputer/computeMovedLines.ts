@@ -7,13 +7,13 @@ import { compareBy, numberComparator, pushMany, reverseOrder } from '@vswork/cor
 import { findLastMonotonous, MonotonousArray } from '@vswork/core/common/arraysFind.js';
 import { SetMap } from '@vswork/core/common/map.js';
 
-import { Range } from '../../core/range.js';
-import { LineRange, LineRangeSet } from '../../core/ranges/lineRange.js';
-import { DetailedLineRangeMapping, LineRangeMapping } from '../rangeMapping.js';
-import { ITimeout, SequenceDiff } from './algorithms/diffAlgorithm.js';
-import { MyersDiffAlgorithm } from './algorithms/myersDiffAlgorithm.js';
-import { LinesSliceCharSequence } from './linesSliceCharSequence.js';
-import { isSpace, LineRangeFragment } from './utils.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { LineRange, LineRangeSet } from '@/vs/editor/common/core/ranges/lineRange.js';
+import { DetailedLineRangeMapping, LineRangeMapping } from '@/vs/editor/common/diff/rangeMapping.js';
+import { ITimeout, SequenceDiff } from '@/vs/editor/common/diff/defaultLinesDiffComputer/algorithms/diffAlgorithm.js';
+import { MyersDiffAlgorithm } from '@/vs/editor/common/diff/defaultLinesDiffComputer/algorithms/myersDiffAlgorithm.js';
+import { LinesSliceCharSequence } from '@/vs/editor/common/diff/defaultLinesDiffComputer/linesSliceCharSequence.js';
+import { isSpace, LineRangeFragment } from '@/vs/editor/common/diff/defaultLinesDiffComputer/utils.js';
 
 export function computeMovedLines(
     changes: DetailedLineRangeMapping[],

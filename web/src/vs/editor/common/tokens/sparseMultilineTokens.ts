@@ -5,11 +5,11 @@
 
 import { CharCode } from '@vswork/core/common/charCode.js';
 
-import { countEOL } from '../core/misc/eolCounter.js';
-import { Position } from '../core/position.js';
-import { IRange, Range } from '../core/range.js';
-import { ITextModel } from '../model.js';
-import { RateLimiter } from './common.js';
+import { countEOL } from '@/vs/editor/common/core/misc/eolCounter.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { IRange, Range } from '@/vs/editor/common/core/range.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { RateLimiter } from '@/vs/editor/common/tokens/common.js';
 
 /**
  * Represents sparse tokens over a contiguous range of lines.

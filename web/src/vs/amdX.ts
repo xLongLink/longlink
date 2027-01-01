@@ -9,9 +9,9 @@ import {
     nodeModulesPath,
     Schemas,
     VSCODE_AUTHORITY
-} from './base/common/network.js';
-import { URI } from './base/common/uri.js';
-import { generateUuid } from './base/common/uuid.js';
+} from '@/vs/base/common/network.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { generateUuid } from '@/vs/base/common/uuid.js';
 
 type Define = (id: unknown, dependencies?: unknown, callback?: unknown) => void;
 const runtime: typeof globalThis & {

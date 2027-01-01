@@ -44,9 +44,9 @@ import {
 import { TerminalDataBufferer } from '@vswork/platform/terminal/common/terminalDataBuffering.js';
 import type * as vscode from 'vscode';
 
-import { ISerializedTerminalInstanceContext } from '../../contrib/terminal/common/terminal.js';
-import { EditorGroupColumn } from '../../services/editor/common/editorGroupColumn.js';
-import { isProposedApiEnabled } from '../../services/extensions/common/extensions.js';
+import { ISerializedTerminalInstanceContext } from '@/vs/workbench/contrib/terminal/common/terminal.js';
+import { EditorGroupColumn } from '@/vs/workbench/services/editor/common/editorGroupColumn.js';
+import { isProposedApiEnabled } from '@/vs/workbench/services/extensions/common/extensions.js';
 import {
     ExtHostTerminalIdentifier,
     ExtHostTerminalServiceShape,
@@ -61,17 +61,17 @@ import {
     MainThreadTerminalServiceShape,
     TerminalCommandMatchResultDto,
     TerminalCompletionListDto
-} from './extHost.protocol.js';
-import { IExtHostCommands, isMarshalledArgument } from './extHostCommands.js';
-import { IExtHostInitDataService } from './extHostInitDataService.js';
-import { IExtHostRpcService } from './extHostRpcService.js';
-import { TerminalCompletionList, TerminalQuickFix, ViewColumn } from './extHostTypeConverters.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
+import { IExtHostCommands, isMarshalledArgument } from '@/vs/workbench/api/common/extHostCommands.js';
+import { IExtHostInitDataService } from '@/vs/workbench/api/common/extHostInitDataService.js';
+import { IExtHostRpcService } from '@/vs/workbench/api/common/extHostRpcService.js';
+import { TerminalCompletionList, TerminalQuickFix, ViewColumn } from '@/vs/workbench/api/common/extHostTypeConverters.js';
 import {
     Disposable as VSCodeDisposable,
     EnvironmentVariableMutatorType,
     TerminalCompletionItem,
     TerminalExitReason
-} from './extHostTypes.js';
+} from '@/vs/workbench/api/common/extHostTypes.js';
 
 export interface IExtHostTerminalService extends ExtHostTerminalServiceShape, IDisposable {
     readonly _serviceBrand: undefined;

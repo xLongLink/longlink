@@ -22,8 +22,8 @@ import {
     SCMHistoryTreeDataSource,
     SCMHistoryTreeIdentityProvider,
     SCMHistoryTreeSorter
-} from '../../../../../../src/vs/workbench/contrib/scm/browser/scmHistoryViewPane.js';
-import { isSCMHistoryItemChangeViewModelTreeElement } from '../../../../../../src/vs/workbench/contrib/scm/browser/util.js';
+} from '@/vs/workbench/contrib/scm/browser/scmHistoryViewPane.js';
+import { isSCMHistoryItemChangeViewModelTreeElement } from '@/vs/workbench/contrib/scm/browser/util.js';
 import {
     ISCMHistoryItemChange,
     ISCMHistoryItemViewModel,
@@ -31,14 +31,14 @@ import {
     SCMHistoryItemChangeViewModelTreeElement,
     SCMHistoryItemLoadMoreTreeElement,
     SCMHistoryItemViewModelTreeElement
-} from '../../../../../../src/vs/workbench/contrib/scm/common/history.js';
-import { ISCMProvider, ISCMRepository, ViewMode } from '../../../../../../src/vs/workbench/contrib/scm/common/scm.js';
+} from '@/vs/workbench/contrib/scm/common/history.js';
+import { ISCMProvider, ISCMRepository, ViewMode } from '@/vs/workbench/contrib/scm/common/scm.js';
 import {
     isSCMStructuralDiffElement,
     SCMStructuralDiffElement,
     SCMStructuralDiffNode,
     StructuralDiffModel
-} from '../../../../../../src/vs/workbench/contrib/scm/common/scmStructuralDiff.js';
+} from '@/vs/workbench/contrib/scm/common/scmStructuralDiff.js';
 
 type TreeElement =
     | SCMHistoryItemViewModelTreeElement

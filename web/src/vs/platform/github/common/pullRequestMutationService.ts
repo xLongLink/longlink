@@ -9,8 +9,8 @@ import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
 import { escapeRegExpCharacters } from '@vswork/core/common/strings.js';
 import { generateUuid } from '@vswork/core/common/uuid.js';
 
-import { ILogService } from '../../log/common/log.js';
-import { GitHubCredential, GitHubCredentialInvalidation, IGitHubCredentials } from './githubCredentialService.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { GitHubCredential, GitHubCredentialInvalidation, IGitHubCredentials } from '@/vs/platform/github/common/githubCredentialService.js';
 import {
     GitHubWorkflowLog,
     GitHubWorkflowRerunOptions,
@@ -25,7 +25,7 @@ import {
     PullRequestReplyAndResolveOptions,
     PullRequestReplyAndResolveResult,
     PullRequestReplyResult
-} from './githubPullRequestMutationService.js';
+} from '@/vs/platform/github/common/githubPullRequestMutationService.js';
 import {
     GitHubFragmentError,
     PullRequestInlineComment,
@@ -33,8 +33,8 @@ import {
     PullRequestResource,
     PullRequestSnapshot,
     PullRequestSubscription
-} from './githubPullRequestService.js';
-import { GitHubRepositoryRef } from './githubQueryService.js';
+} from '@/vs/platform/github/common/githubPullRequestService.js';
+import { GitHubRepositoryRef } from '@/vs/platform/github/common/githubQueryService.js';
 import {
     asObject,
     booleanProperty,
@@ -47,12 +47,12 @@ import {
     requiredId,
     requiredString,
     stringProperty
-} from './githubResponse.js';
-import { GitHubGraphQLError, GitHubRequestError, IGitHubTransport } from './githubTransport.js';
-import { GitHubRequestTimeoutError, IGitHubEndpointProvider } from './githubTypes.js';
-import { IPullRequestResources } from './pullRequestResourceService.js';
-import { PullRequestScheduler } from './pullRequestScheduler.js';
-import { IRequestScheduler, systemRequestScheduler } from './scheduler.js';
+} from '@/vs/platform/github/common/githubResponse.js';
+import { GitHubGraphQLError, GitHubRequestError, IGitHubTransport } from '@/vs/platform/github/common/githubTransport.js';
+import { GitHubRequestTimeoutError, IGitHubEndpointProvider } from '@/vs/platform/github/common/githubTypes.js';
+import { IPullRequestResources } from '@/vs/platform/github/common/pullRequestResourceService.js';
+import { PullRequestScheduler } from '@/vs/platform/github/common/pullRequestScheduler.js';
+import { IRequestScheduler, systemRequestScheduler } from '@/vs/platform/github/common/scheduler.js';
 
 interface IPreparationState {
     readonly value: PullRequestMergePreparation;

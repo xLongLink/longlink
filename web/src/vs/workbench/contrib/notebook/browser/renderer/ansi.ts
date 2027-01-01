@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { formatRGB, RGBA } from './color';
-import { ansiColorIdentifiers } from './colorMap';
-import { linkify, LinkOptions } from './linkify';
+import { formatRGB, RGBA } from '@/vs/workbench/contrib/notebook/browser/renderer/color';
+import { ansiColorIdentifiers } from '@/vs/workbench/contrib/notebook/browser/renderer/colorMap';
+import { linkify, LinkOptions } from '@/vs/workbench/contrib/notebook/browser/renderer/linkify';
 
 export function handleANSIOutput(text: string, linkOptions: LinkOptions): HTMLSpanElement {
     const root: HTMLSpanElement = document.createElement('span');

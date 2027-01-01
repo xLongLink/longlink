@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import './media/paneCompositePart.css';
+import '@/vs/workbench/browser/parts/media/paneCompositePart.css';
 import {
     $,
     addDisposableListener,
@@ -41,11 +41,11 @@ import { Registry } from '@vswork/platform/registry/common/platform.js';
 import { IStorageService } from '@vswork/platform/storage/common/storage.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { IComposite } from '../../common/composite.js';
-import { IPaneComposite } from '../../common/panecomposite.js';
-import { EDITOR_DRAG_AND_DROP_BACKGROUND } from '../../common/theme.js';
-import { IViewDescriptorService, ViewContainerLocation } from '../../common/views.js';
-import { IExtensionService } from '../../services/extensions/common/extensions.js';
+import { IComposite } from '@/vs/workbench/common/composite.js';
+import { IPaneComposite } from '@/vs/workbench/common/panecomposite.js';
+import { EDITOR_DRAG_AND_DROP_BACKGROUND } from '@/vs/workbench/common/theme.js';
+import { IViewDescriptorService, ViewContainerLocation } from '@/vs/workbench/common/views.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
 import {
     getFloatingOuterGutterEdges,
     getFloatingPaneCompositeHorizontalMargins,
@@ -54,21 +54,21 @@ import {
     IWorkbenchLayoutService,
     Parts,
     SINGLE_WINDOW_PARTS
-} from '../../services/layout/browser/layoutService.js';
-import { IPinnedViewContainerState } from '../../services/panecomposite/browser/panecomposite.js';
-import { Composite } from '../composite.js';
-import { CompositeDragAndDropObserver, toggleDropEffect } from '../dnd.js';
-import { PaneComposite, PaneCompositeDescriptor, PaneCompositeRegistry } from '../panecomposite.js';
-import { CompositePart, ICompositePartOptions, ICompositeTitleLabel } from './compositePart.js';
+} from '@/vs/workbench/services/layout/browser/layoutService.js';
+import { IPinnedViewContainerState } from '@/vs/workbench/services/panecomposite/browser/panecomposite.js';
+import { Composite } from '@/vs/workbench/browser/composite.js';
+import { CompositeDragAndDropObserver, toggleDropEffect } from '@/vs/workbench/browser/dnd.js';
+import { PaneComposite, PaneCompositeDescriptor, PaneCompositeRegistry } from '@/vs/workbench/browser/panecomposite.js';
+import { CompositePart, ICompositePartOptions, ICompositeTitleLabel } from '@/vs/workbench/browser/parts/compositePart.js';
 import {
     getPinnedViewContainers,
     IPaneCompositeBarOptions,
     onDidChangePinnedViewContainers,
     PaneCompositeBar,
     setWindowPinnedViewContainers
-} from './paneCompositeBar.js';
-import { ViewsSubMenu } from './views/viewPaneContainer.js';
-import { ViewTitleBadgeWidget } from './views/viewTitleBadge.js';
+} from '@/vs/workbench/browser/parts/paneCompositeBar.js';
+import { ViewsSubMenu } from '@/vs/workbench/browser/parts/views/viewPaneContainer.js';
+import { ViewTitleBadgeWidget } from '@/vs/workbench/browser/parts/views/viewTitleBadge.js';
 
 export enum CompositeBarPosition {
     TOP,

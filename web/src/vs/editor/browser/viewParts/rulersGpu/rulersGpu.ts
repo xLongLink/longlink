@@ -6,15 +6,15 @@
 import { Color } from '@vswork/core/common/color.js';
 import { autorun, type IReader } from '@vswork/core/common/observable.js';
 
-import { EditorOption } from '../../../common/config/editorOptions.js';
-import { editorRuler } from '../../../common/core/editorColorRegistry.js';
-import * as viewEvents from '../../../common/viewEvents.js';
-import { ViewContext } from '../../../common/viewModel/viewContext.js';
-import type { IObjectCollectionBufferEntry } from '../../gpu/objectCollectionBuffer.js';
-import type { RectangleRenderer, RectangleRendererEntrySpec } from '../../gpu/rectangleRenderer.js';
-import type { ViewGpuContext } from '../../gpu/viewGpuContext.js';
-import { RenderingContext, RestrictedRenderingContext } from '../../view/renderingContext.js';
-import { ViewPart } from '../../view/viewPart.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { editorRuler } from '@/vs/editor/common/core/editorColorRegistry.js';
+import * as viewEvents from '@/vs/editor/common/viewEvents.js';
+import { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
+import type { IObjectCollectionBufferEntry } from '@/vs/editor/browser/gpu/objectCollectionBuffer.js';
+import type { RectangleRenderer, RectangleRendererEntrySpec } from '@/vs/editor/browser/gpu/rectangleRenderer.js';
+import type { ViewGpuContext } from '@/vs/editor/browser/gpu/viewGpuContext.js';
+import { RenderingContext, RestrictedRenderingContext } from '@/vs/editor/browser/view/renderingContext.js';
+import { ViewPart } from '@/vs/editor/browser/view/viewPart.js';
 
 /**
  * Rulers are vertical lines that appear at certain columns in the editor. There can be >= 0 rulers

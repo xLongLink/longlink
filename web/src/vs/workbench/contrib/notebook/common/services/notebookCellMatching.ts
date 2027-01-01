@@ -5,7 +5,7 @@
 
 import { computeLevenshteinDistance } from '@vswork/core/common/diff/diff.js';
 
-import { CellKind } from '../notebookCommon.js';
+import { CellKind } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
 
 type EditCount = number;
 type OriginalIndex = number;

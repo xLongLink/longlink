@@ -10,7 +10,7 @@ import { IConfigurationService } from '@vswork/platform/configuration/common/con
 import { observableConfigValue } from '@vswork/platform/observable/common/platformObservableUtils.js';
 import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
 
-import { IWorkbenchContribution } from '../../../common/contributions.js';
+import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
 
 export class InputLatencyContrib extends Disposable implements IWorkbenchContribution {
     static readonly ID = 'workbench.contrib.inputLatencyContrib';

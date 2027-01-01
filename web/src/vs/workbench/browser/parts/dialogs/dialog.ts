@@ -20,7 +20,7 @@ import {
     defaultInputBoxStyles
 } from '@vswork/platform/theme/browser/defaultStyles.js';
 
-import { IHostService } from '../../../services/host/browser/host.js';
+import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
 
 const defaultDialogAllowableCommands = new Set([
     'workbench.action.quit',

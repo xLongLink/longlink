@@ -6,7 +6,7 @@
 import { forEachAdjacent } from '@vswork/core/common/arrays.js';
 import { BugIndicatingError } from '@vswork/core/common/errors.js';
 
-import { OffsetRange } from '../../../core/ranges/offsetRange.js';
+import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
 
 /**
  * Represents a synchronous diff algorithm. Should be executed in a worker.

@@ -9,9 +9,9 @@ import { Disposable } from '@vswork/core/common/lifecycle.js';
 import { isStringArray } from '@vswork/core/common/types.js';
 import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
 
-import { MutableObservableValue } from './observableValue.js';
-import { StoredValue } from './storedValue.js';
-import { InternalTestItem } from './testTypes.js';
+import { MutableObservableValue } from '@/vs/workbench/contrib/testing/common/observableValue.js';
+import { StoredValue } from '@/vs/workbench/contrib/testing/common/storedValue.js';
+import { InternalTestItem } from '@/vs/workbench/contrib/testing/common/testTypes.js';
 
 export class TestExclusions extends Disposable {
     private readonly excluded: MutableObservableValue<ReadonlySet<string>>;

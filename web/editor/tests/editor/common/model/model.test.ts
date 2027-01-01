@@ -9,15 +9,15 @@ import { Disposable, DisposableStore, dispose } from '@vswork/core/common/lifecy
 import { mock } from '@vswork/core/tests/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { EditOperation } from '../../../../../src/vs/editor/common/core/editOperation.js';
-import { Position } from '../../../../../src/vs/editor/common/core/position.js';
-import { Range } from '../../../../../src/vs/editor/common/core/range.js';
-import { MetadataConsts } from '../../../../../src/vs/editor/common/encodedTokenAttributes.js';
-import { EncodedTokenizationResult, IState, TokenizationRegistry } from '../../../../../src/vs/editor/common/languages.js';
-import { ILanguageService } from '../../../../../src/vs/editor/common/languages/language.js';
-import { ILanguageConfigurationService } from '../../../../../src/vs/editor/common/languages/languageConfigurationRegistry.js';
-import { NullState } from '../../../../../src/vs/editor/common/languages/nullTokenize.js';
-import { TextModel } from '../../../../../src/vs/editor/common/model/textModel.js';
+import { EditOperation } from '@/vs/editor/common/core/editOperation.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { MetadataConsts } from '@/vs/editor/common/encodedTokenAttributes.js';
+import { EncodedTokenizationResult, IState, TokenizationRegistry } from '@/vs/editor/common/languages.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { ILanguageConfigurationService } from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
+import { NullState } from '@/vs/editor/common/languages/nullTokenize.js';
+import { TextModel } from '@/vs/editor/common/model/textModel.js';
 import {
     InternalModelContentChangeEvent,
     ModelInjectedTextChangedEvent,
@@ -26,9 +26,9 @@ import {
     ModelRawLineChanged,
     ModelRawLinesDeleted,
     ModelRawLinesInserted
-} from '../../../../../src/vs/editor/common/textModelEvents.js';
-import { IViewModel } from '../../../../../src/vs/editor/common/viewModel.js';
-import { createModelServices, createTextModel, instantiateTextModel } from '../testTextModel.js';
+} from '@/vs/editor/common/textModelEvents.js';
+import { IViewModel } from '@/vs/editor/common/viewModel.js';
+import { createModelServices, createTextModel, instantiateTextModel } from '@web/editor/tests/editor/common/testTextModel.js';
 
 // --------- utils
 

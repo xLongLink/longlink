@@ -24,7 +24,7 @@ import { IQuickInputService } from '@vswork/platform/quickinput/common/quickInpu
 import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
 import { themeColorFromId } from '@vswork/platform/theme/common/themeService.js';
 
-import { ICodeEditor } from '../../../browser/editorBrowser.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import {
     EditorAction,
     EditorCommand,
@@ -35,14 +35,14 @@ import {
     registerEditorContribution,
     registerMultiEditorAction,
     ServicesAccessor
-} from '../../../browser/editorExtensions.js';
-import { EditorOption } from '../../../common/config/editorOptions.js';
-import { overviewRulerRangeHighlight } from '../../../common/core/editorColorRegistry.js';
-import { IRange } from '../../../common/core/range.js';
-import { Selection } from '../../../common/core/selection.js';
-import { IEditorContribution } from '../../../common/editorCommon.js';
-import { EditorContextKeys } from '../../../common/editorContextKeys.js';
-import { OverviewRulerLane } from '../../../common/model.js';
+} from '@/vs/editor/browser/editorExtensions.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { overviewRulerRangeHighlight } from '@/vs/editor/common/core/editorColorRegistry.js';
+import { IRange } from '@/vs/editor/common/core/range.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { IEditorContribution } from '@/vs/editor/common/editorCommon.js';
+import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
+import { OverviewRulerLane } from '@/vs/editor/common/model.js';
 import {
     CONTEXT_FIND_INPUT_FOCUSED,
     CONTEXT_FIND_WIDGET_VISIBLE,
@@ -54,12 +54,12 @@ import {
     ToggleRegexKeybinding,
     ToggleSearchScopeKeybinding,
     ToggleWholeWordKeybinding
-} from './findModel.js';
-import { FindOptionsWidget } from './findOptionsWidget.js';
-import { FindReplaceState, FindReplaceStateChangedEvent, INewFindReplaceState } from './findState.js';
-import { FindWidget, IFindController, NLS_NO_RESULTS } from './findWidget.js';
-import { FindWidgetSearchHistory } from './findWidgetSearchHistory.js';
-import { ReplaceWidgetHistory } from './replaceWidgetHistory.js';
+} from '@/vs/editor/contrib/find/browser/findModel.js';
+import { FindOptionsWidget } from '@/vs/editor/contrib/find/browser/findOptionsWidget.js';
+import { FindReplaceState, FindReplaceStateChangedEvent, INewFindReplaceState } from '@/vs/editor/contrib/find/browser/findState.js';
+import { FindWidget, IFindController, NLS_NO_RESULTS } from '@/vs/editor/contrib/find/browser/findWidget.js';
+import { FindWidgetSearchHistory } from '@/vs/editor/contrib/find/browser/findWidgetSearchHistory.js';
+import { ReplaceWidgetHistory } from '@/vs/editor/contrib/find/browser/replaceWidgetHistory.js';
 
 const SEARCH_STRING_MAX_LENGTH = 524288;
 

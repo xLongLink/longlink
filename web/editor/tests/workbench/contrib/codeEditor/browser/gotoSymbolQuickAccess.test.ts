@@ -23,17 +23,17 @@ import {
 import { IKeyMods, IQuickPick, IQuickPickSeparator } from '@vswork/platform/quickinput/common/quickInput.js';
 import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
 
-import { IVisibleEditorPane } from '../../../../../../src/vs/workbench/common/editor.js';
-import { EditorInput } from '../../../../../../src/vs/workbench/common/editor/editorInput.js';
-import { GotoSymbolQuickAccessProvider } from '../../../../../../src/vs/workbench/contrib/codeEditor/browser/quickaccess/gotoSymbolQuickAccess.js';
-import { IEditorGroupsService } from '../../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IEditorService, PreferredGroup, SIDE_GROUP } from '../../../../../../src/vs/workbench/services/editor/common/editorService.js';
+import { IVisibleEditorPane } from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { GotoSymbolQuickAccessProvider } from '@/vs/workbench/contrib/codeEditor/browser/quickaccess/gotoSymbolQuickAccess.js';
+import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService, PreferredGroup, SIDE_GROUP } from '@/vs/workbench/services/editor/common/editorService.js';
 import {
     IOutline,
     IOutlineListConfig,
     IOutlineService,
     OutlineChangeEvent
-} from '../../../../../../src/vs/workbench/services/outline/browser/outline.js';
+} from '@/vs/workbench/services/outline/browser/outline.js';
 
 class TestGotoSymbolQuickAccessProvider extends GotoSymbolQuickAccessProvider {
     get openSideBySideDirection(): IGotoSymbolQuickAccessProviderOptions['openSideBySideDirection'] {

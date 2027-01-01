@@ -13,11 +13,11 @@ import { toDisposable } from '@vswork/core/common/lifecycle.js';
 import { mock } from '@vswork/core/tests/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { Layout } from '../../../../src/vs/workbench/browser/layout.js';
-import { Part, updateSashEndpoints } from '../../../../src/vs/workbench/browser/part.js';
-import { PanelAlignment, Parts, Position } from '../../../../src/vs/workbench/services/layout/browser/layoutService.js';
-import '../../../../src/vs/workbench/browser/media/floatingPanels.css';
-import '../../../../src/vs/workbench/browser/parts/panel/media/panelpart.css';
+import { Layout } from '@/vs/workbench/browser/layout.js';
+import { Part, updateSashEndpoints } from '@/vs/workbench/browser/part.js';
+import { PanelAlignment, Parts, Position } from '@/vs/workbench/services/layout/browser/layoutService.js';
+import '@/vs/workbench/browser/media/floatingPanels.css';
+import '@/vs/workbench/browser/parts/panel/media/panelpart.css';
 
 suite('Workbench layout sash endpoints', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

@@ -3,17 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import './colorPicker.css';
+import '@/vs/editor/contrib/colorPicker/browser/colorPicker.css';
 import * as dom from '@vswork/core/browser/dom.js';
 import { PixelRatio } from '@vswork/core/browser/pixelRatio.js';
 import { Widget } from '@vswork/ui/base/widget.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { IEditorHoverColorPickerWidget } from '../../hover/browser/hoverTypes.js';
-import { ColorPickerModel } from './colorPickerModel.js';
-import { ColorPickerWidgetType } from './colorPickerParticipantUtils.js';
-import { ColorPickerBody } from './colorPickerParts/colorPickerBody.js';
-import { ColorPickerHeader } from './colorPickerParts/colorPickerHeader.js';
+import { IEditorHoverColorPickerWidget } from '@/vs/editor/contrib/hover/browser/hoverTypes.js';
+import { ColorPickerModel } from '@/vs/editor/contrib/colorPicker/browser/colorPickerModel.js';
+import { ColorPickerWidgetType } from '@/vs/editor/contrib/colorPicker/browser/colorPickerParticipantUtils.js';
+import { ColorPickerBody } from '@/vs/editor/contrib/colorPicker/browser/colorPickerParts/colorPickerBody.js';
+import { ColorPickerHeader } from '@/vs/editor/contrib/colorPicker/browser/colorPickerParts/colorPickerHeader.js';
 
 const $ = dom.$;
 

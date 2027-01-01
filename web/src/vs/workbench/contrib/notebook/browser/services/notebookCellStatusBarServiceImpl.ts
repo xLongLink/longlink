@@ -9,8 +9,8 @@ import { Emitter, Event } from '@vswork/core/common/event.js';
 import { Disposable, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
 import { URI } from '@vswork/core/common/uri.js';
 
-import { INotebookCellStatusBarService } from '../../common/notebookCellStatusBarService.js';
-import { INotebookCellStatusBarItemList, INotebookCellStatusBarItemProvider } from '../../common/notebookCommon.js';
+import { INotebookCellStatusBarService } from '@/vs/workbench/contrib/notebook/common/notebookCellStatusBarService.js';
+import { INotebookCellStatusBarItemList, INotebookCellStatusBarItemProvider } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
 
 export class NotebookCellStatusBarService extends Disposable implements INotebookCellStatusBarService {
     readonly _serviceBrand: undefined;

@@ -5,7 +5,7 @@
 
 import type { ActivationFunction, OutputItem, RendererContext } from 'vscode-notebook-renderer';
 
-import { setHtml, ttPolicy } from './htmlHelper';
+import { setHtml, ttPolicy } from '@/vs/workbench/contrib/notebook/browser/renderer/htmlHelper';
 import {
     HtmlRenderingHook,
     IDisposable,
@@ -13,9 +13,9 @@ import {
     JavaScriptRenderingHook,
     OutputWithAppend,
     RenderOptions
-} from './rendererTypes';
-import { formatStackTrace } from './stackTraceHelper';
-import { appendOutput, createOutputContent, scrollableClass } from './textHelper';
+} from '@/vs/workbench/contrib/notebook/browser/renderer/rendererTypes';
+import { formatStackTrace } from '@/vs/workbench/contrib/notebook/browser/renderer/stackTraceHelper';
+import { appendOutput, createOutputContent, scrollableClass } from '@/vs/workbench/contrib/notebook/browser/renderer/textHelper';
 
 function clearContainer(container: HTMLElement) {
     while (container.firstChild) {

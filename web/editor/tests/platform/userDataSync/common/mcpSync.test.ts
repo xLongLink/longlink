@@ -9,18 +9,18 @@ import { VSBuffer } from '@vswork/core/common/buffer.js';
 import { runWithFakedTimers } from '@vswork/core/tests/common/timeTravelScheduler.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { IFileService } from '../../../../../src/vs/platform/files/common/files.js';
-import { ILogService } from '../../../../../src/vs/platform/log/common/log.js';
-import { IUserDataProfilesService } from '../../../../../src/vs/platform/userDataProfile/common/userDataProfile.js';
-import { getMcpContentFromSyncContent, McpSynchroniser } from '../../../../../src/vs/platform/userDataSync/common/mcpSync.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { IUserDataProfilesService } from '@/vs/platform/userDataProfile/common/userDataProfile.js';
+import { getMcpContentFromSyncContent, McpSynchroniser } from '@/vs/platform/userDataSync/common/mcpSync.js';
 import {
     Change,
     IUserDataSyncStoreService,
     MergeState,
     SyncResource,
     SyncStatus
-} from '../../../../../src/vs/platform/userDataSync/common/userDataSync.js';
-import { UserDataSyncClient, UserDataSyncTestServer } from './userDataSyncClient.js';
+} from '@/vs/platform/userDataSync/common/userDataSync.js';
+import { UserDataSyncClient, UserDataSyncTestServer } from '@web/editor/tests/platform/userDataSync/common/userDataSyncClient.js';
 
 suite('McpSync', () => {
     const server = new UserDataSyncTestServer();

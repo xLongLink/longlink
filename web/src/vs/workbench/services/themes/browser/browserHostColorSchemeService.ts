@@ -9,7 +9,7 @@ import { Emitter, Event } from '@vswork/core/common/event.js';
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
 
-import { IHostColorSchemeService } from '../common/hostColorSchemeService.js';
+import { IHostColorSchemeService } from '@/vs/workbench/services/themes/common/hostColorSchemeService.js';
 
 export class BrowserHostColorSchemeService extends Disposable implements IHostColorSchemeService {
     declare readonly _serviceBrand: undefined;

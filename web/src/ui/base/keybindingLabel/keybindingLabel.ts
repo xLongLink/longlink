@@ -10,10 +10,10 @@ import { Disposable } from '@vswork/core/common/lifecycle.js';
 import { equals } from '@vswork/core/common/objects.js';
 import { OperatingSystem } from '@vswork/core/common/platform.js';
 import * as dom from '@vswork/core/browser/dom.js';
-import type { IManagedHover } from '../hover/hover.js';
-import { getBaseLayerHoverDelegate } from '../hover/hoverDelegate2.js';
-import { getDefaultHoverDelegate } from '../hover/hoverDelegateFactory.js';
-import './keybindingLabel.css';
+import type { IManagedHover } from '@/ui/base/hover/hover.js';
+import { getBaseLayerHoverDelegate } from '@/ui/base/hover/hoverDelegate2.js';
+import { getDefaultHoverDelegate } from '@/ui/base/hover/hoverDelegateFactory.js';
+import '@/ui/base/keybindingLabel/keybindingLabel.css';
 import { localize } from '@vswork/core/nls.js';
 
 const $ = dom.$;

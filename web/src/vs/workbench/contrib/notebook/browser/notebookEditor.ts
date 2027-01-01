@@ -39,7 +39,7 @@ import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/s
 import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { EditorPane } from '../../../browser/parts/editor/editorPane.js';
+import { EditorPane } from '@/vs/workbench/browser/parts/editor/editorPane.js';
 import {
     createEditorOpenError,
     createTooLargeFileError,
@@ -55,26 +55,26 @@ import {
     IEditorPaneSelectionChangeEvent,
     IEditorPaneWithScrolling,
     isEditorOpenError
-} from '../../../common/editor.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
+} from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
 import {
     GroupsOrder,
     IEditorGroup,
     IEditorGroupsService
-} from '../../../services/editor/common/editorGroupsService.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { IWorkbenchEnvironmentService } from '../../../services/environment/common/environmentService.js';
-import { IPreferencesService } from '../../../services/preferences/common/preferences.js';
-import { IWorkingCopyBackupService } from '../../../services/workingCopy/common/workingCopyBackup.js';
-import { NotebookTextModel } from '../common/model/notebookTextModel.js';
-import { CellKind, NOTEBOOK_EDITOR_ID, NotebookWorkingCopyTypeIdentifier } from '../common/notebookCommon.js';
-import { NotebookEditorInput } from '../common/notebookEditorInput.js';
-import { NotebookPerfMarks } from '../common/notebookPerformance.js';
-import { SELECT_KERNEL_ID } from './controller/coreActions.js';
-import { INotebookEditorOptions, INotebookEditorPane, INotebookEditorViewState } from './notebookBrowser.js';
-import { NotebookEditorWidget } from './notebookEditorWidget.js';
-import { IBorrowValue, INotebookEditorService } from './services/notebookEditorService.js';
-import { NotebooKernelActionViewItem } from './viewParts/notebookKernelView.js';
+} from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { IPreferencesService } from '@/vs/workbench/services/preferences/common/preferences.js';
+import { IWorkingCopyBackupService } from '@/vs/workbench/services/workingCopy/common/workingCopyBackup.js';
+import { NotebookTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
+import { CellKind, NOTEBOOK_EDITOR_ID, NotebookWorkingCopyTypeIdentifier } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { NotebookEditorInput } from '@/vs/workbench/contrib/notebook/common/notebookEditorInput.js';
+import { NotebookPerfMarks } from '@/vs/workbench/contrib/notebook/common/notebookPerformance.js';
+import { SELECT_KERNEL_ID } from '@/vs/workbench/contrib/notebook/browser/controller/coreActions.js';
+import { INotebookEditorOptions, INotebookEditorPane, INotebookEditorViewState } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { NotebookEditorWidget } from '@/vs/workbench/contrib/notebook/browser/notebookEditorWidget.js';
+import { IBorrowValue, INotebookEditorService } from '@/vs/workbench/contrib/notebook/browser/services/notebookEditorService.js';
+import { NotebooKernelActionViewItem } from '@/vs/workbench/contrib/notebook/browser/viewParts/notebookKernelView.js';
 
 const NOTEBOOK_EDITOR_VIEW_STATE_PREFERENCE_KEY = 'NotebookEditorViewState';
 const NOTEBOOK_WEB_HOST_OPEN_CONFIRMED_KEY = 'notebook.webHost.openConfirmed';

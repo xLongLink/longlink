@@ -17,11 +17,11 @@ import {
     TestExplorerTreeElement,
     TestItemTreeElement,
     TestTreeErrorMessage
-} from '../../../../../../src/vs/workbench/contrib/testing/browser/explorerProjections/index.js';
-import { MainThreadTestCollection } from '../../../../../../src/vs/workbench/contrib/testing/common/mainThreadTestCollection.js';
-import { ITestService } from '../../../../../../src/vs/workbench/contrib/testing/common/testService.js';
-import { TestsDiff, TestsDiffOp } from '../../../../../../src/vs/workbench/contrib/testing/common/testTypes.js';
-import { testStubs } from '../common/testStubs.js';
+} from '@/vs/workbench/contrib/testing/browser/explorerProjections/index.js';
+import { MainThreadTestCollection } from '@/vs/workbench/contrib/testing/common/mainThreadTestCollection.js';
+import { ITestService } from '@/vs/workbench/contrib/testing/common/testService.js';
+import { TestsDiff, TestsDiffOp } from '@/vs/workbench/contrib/testing/common/testTypes.js';
+import { testStubs } from '@web/editor/tests/workbench/contrib/testing/common/testStubs.js';
 
 type SerializedTree = { e: string; children?: SerializedTree[]; data?: string };
 

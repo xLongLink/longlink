@@ -28,7 +28,7 @@ import {
     IWorkspaceFoldersChangeEvent
 } from '@vswork/platform/workspace/common/workspace.js';
 
-import { IHostService } from '../../../services/host/browser/host.js';
+import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
 
 export class WorkspaceWatcher extends Disposable {
     static readonly ID = 'workbench.contrib.workspaceWatcher';

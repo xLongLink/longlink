@@ -8,17 +8,17 @@ import { IObservable, ITransaction, observableSignal, observableValue } from '@v
 import { commonPrefixLength, commonSuffixLength, splitLines } from '@vswork/core/common/strings.js';
 import { ICommandService } from '@vswork/platform/commands/common/commands.js';
 
-import { ISingleEditOperation } from '../../../../common/core/editOperation.js';
-import { applyEditsToRanges, StringEdit, StringReplacement } from '../../../../common/core/edits/stringEdit.js';
-import { TextEdit, TextReplacement } from '../../../../common/core/edits/textEdit.js';
-import { Position } from '../../../../common/core/position.js';
-import { Range } from '../../../../common/core/range.js';
-import { OffsetRange } from '../../../../common/core/ranges/offsetRange.js';
-import { StringText } from '../../../../common/core/text/abstractText.js';
-import { getPositionOffsetTransformerFromTextModel } from '../../../../common/core/text/getPositionOffsetTransformerFromTextModel.js';
-import { PositionOffsetTransformerBase } from '../../../../common/core/text/positionToOffset.js';
-import { TextLength } from '../../../../common/core/text/textLength.js';
-import { linesDiffComputers } from '../../../../common/diff/linesDiffComputers.js';
+import { ISingleEditOperation } from '@/vs/editor/common/core/editOperation.js';
+import { applyEditsToRanges, StringEdit, StringReplacement } from '@/vs/editor/common/core/edits/stringEdit.js';
+import { TextEdit, TextReplacement } from '@/vs/editor/common/core/edits/textEdit.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
+import { StringText } from '@/vs/editor/common/core/text/abstractText.js';
+import { getPositionOffsetTransformerFromTextModel } from '@/vs/editor/common/core/text/getPositionOffsetTransformerFromTextModel.js';
+import { PositionOffsetTransformerBase } from '@/vs/editor/common/core/text/positionToOffset.js';
+import { TextLength } from '@/vs/editor/common/core/text/textLength.js';
+import { linesDiffComputers } from '@/vs/editor/common/diff/linesDiffComputers.js';
 import {
     Command,
     IInlineCompletionHint,
@@ -28,13 +28,13 @@ import {
     InlineCompletionTriggerKind,
     InlineCompletionWarning,
     PartialAcceptInfo
-} from '../../../../common/languages.js';
-import { ITextModel } from '../../../../common/model.js';
-import { TextModelText } from '../../../../common/model/textModelText.js';
-import { InlineCompletionViewData, InlineCompletionViewKind } from '../view/inlineEdits/inlineEditsViewInterface.js';
-import { computeEditKind, InlineSuggestionEditKind } from './editKind.js';
-import { inlineCompletionIsVisible } from './inlineCompletionIsVisible.js';
-import { InlineSuggestAlternativeAction } from './InlineSuggestAlternativeAction.js';
+} from '@/vs/editor/common/languages.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { TextModelText } from '@/vs/editor/common/model/textModelText.js';
+import { InlineCompletionViewData, InlineCompletionViewKind } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsViewInterface.js';
+import { computeEditKind, InlineSuggestionEditKind } from '@/vs/editor/contrib/inlineCompletions/browser/model/editKind.js';
+import { inlineCompletionIsVisible } from '@/vs/editor/contrib/inlineCompletions/browser/model/inlineCompletionIsVisible.js';
+import { InlineSuggestAlternativeAction } from '@/vs/editor/contrib/inlineCompletions/browser/model/InlineSuggestAlternativeAction.js';
 import {
     IInlineSuggestDataAction,
     IInlineSuggestDataActionEdit,
@@ -42,8 +42,8 @@ import {
     InlineSuggestionList,
     PartialAcceptance,
     RenameInfo
-} from './provideInlineCompletions.js';
-import { TextModelValueReference } from './textModelValueReference.js';
+} from '@/vs/editor/contrib/inlineCompletions/browser/model/provideInlineCompletions.js';
+import { TextModelValueReference } from '@/vs/editor/contrib/inlineCompletions/browser/model/textModelValueReference.js';
 
 export type InlineSuggestionItem = InlineEditItem | InlineCompletionItem;
 

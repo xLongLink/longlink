@@ -21,14 +21,14 @@ import {
 } from '@vswork/platform/files/common/files.js';
 import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
 
-import { IRevertOptions, ISaveOptions, IUntypedEditorInput } from '../../../common/editor.js';
-import { EditorModel } from '../../../common/editor/editorModel.js';
-import { IFilesConfigurationService } from '../../../services/filesConfiguration/common/filesConfigurationService.js';
+import { IRevertOptions, ISaveOptions, IUntypedEditorInput } from '@/vs/workbench/common/editor.js';
+import { EditorModel } from '@/vs/workbench/common/editor/editorModel.js';
+import { IFilesConfigurationService } from '@/vs/workbench/services/filesConfiguration/common/filesConfigurationService.js';
 import {
     IFileWorkingCopyModelConfiguration,
     SnapshotContext
-} from '../../../services/workingCopy/common/fileWorkingCopy.js';
-import { IFileWorkingCopyManager } from '../../../services/workingCopy/common/fileWorkingCopyManager.js';
+} from '@/vs/workbench/services/workingCopy/common/fileWorkingCopy.js';
+import { IFileWorkingCopyManager } from '@/vs/workbench/services/workingCopy/common/fileWorkingCopyManager.js';
 import {
     IStoredFileWorkingCopy,
     IStoredFileWorkingCopyModel,
@@ -36,24 +36,24 @@ import {
     IStoredFileWorkingCopyModelFactory,
     IStoredFileWorkingCopySaveEvent,
     StoredFileWorkingCopyState
-} from '../../../services/workingCopy/common/storedFileWorkingCopy.js';
+} from '@/vs/workbench/services/workingCopy/common/storedFileWorkingCopy.js';
 import {
     IUntitledFileWorkingCopy,
     IUntitledFileWorkingCopyModel,
     IUntitledFileWorkingCopyModelContentChangedEvent,
     IUntitledFileWorkingCopyModelFactory
-} from '../../../services/workingCopy/common/untitledFileWorkingCopy.js';
-import { WorkingCopyCapabilities } from '../../../services/workingCopy/common/workingCopy.js';
-import { NotebookTextModel } from './model/notebookTextModel.js';
+} from '@/vs/workbench/services/workingCopy/common/untitledFileWorkingCopy.js';
+import { WorkingCopyCapabilities } from '@/vs/workbench/services/workingCopy/common/workingCopy.js';
+import { NotebookTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
 import {
     INotebookEditorModel,
     INotebookLoadOptions,
     IResolvedNotebookEditorModel,
     NotebookCellsChangeType,
     NotebookSetting
-} from './notebookCommon.js';
-import { INotebookLoggingService } from './notebookLoggingService.js';
-import { INotebookSerializer, INotebookService, SimpleNotebookProviderInfo } from './notebookService.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { INotebookLoggingService } from '@/vs/workbench/contrib/notebook/common/notebookLoggingService.js';
+import { INotebookSerializer, INotebookService, SimpleNotebookProviderInfo } from '@/vs/workbench/contrib/notebook/common/notebookService.js';
 
 //#region --- simple content provider
 

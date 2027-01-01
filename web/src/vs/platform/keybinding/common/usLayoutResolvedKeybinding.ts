@@ -7,8 +7,8 @@ import { Chord, Keybinding, KeyCodeChord, SingleModifierChord } from '@vswork/co
 import { IMMUTABLE_CODE_TO_KEY_CODE, KeyCode, KeyCodeUtils, ScanCode } from '@vswork/core/common/keyCodes.js';
 import { OperatingSystem } from '@vswork/core/common/platform.js';
 
-import { BaseResolvedKeybinding } from './baseResolvedKeybinding.js';
-import { toEmptyArrayIfContainsNull } from './resolvedKeybindingItem.js';
+import { BaseResolvedKeybinding } from '@/vs/platform/keybinding/common/baseResolvedKeybinding.js';
+import { toEmptyArrayIfContainsNull } from '@/vs/platform/keybinding/common/resolvedKeybindingItem.js';
 
 /**
  * Do not instantiate. Use KeybindingService to get a ResolvedKeybinding seeded with information about the current kb layout.

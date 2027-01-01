@@ -20,33 +20,33 @@ import { INotificationService, Severity } from '@vswork/platform/notification/co
 import * as colors from '@vswork/platform/theme/common/colorRegistry.js';
 import { themeColorFromId } from '@vswork/platform/theme/common/themeService.js';
 
-import { IActiveCodeEditor, ICodeEditor, IEditorMouseEvent, MouseTargetType } from '../../../browser/editorBrowser.js';
-import { ClassNameReference, CssProperties, DynamicCssRules } from '../../../browser/editorDom.js';
-import { StableEditorScrollState } from '../../../browser/stableEditorScroll.js';
-import { EditorOption } from '../../../common/config/editorOptions.js';
-import { EDITOR_FONT_DEFAULTS } from '../../../common/config/fontInfo.js';
-import { EditOperation } from '../../../common/core/editOperation.js';
-import { Position } from '../../../common/core/position.js';
-import { Range } from '../../../common/core/range.js';
-import { IEditorContribution } from '../../../common/editorCommon.js';
-import * as languages from '../../../common/languages.js';
+import { IActiveCodeEditor, ICodeEditor, IEditorMouseEvent, MouseTargetType } from '@/vs/editor/browser/editorBrowser.js';
+import { ClassNameReference, CssProperties, DynamicCssRules } from '@/vs/editor/browser/editorDom.js';
+import { StableEditorScrollState } from '@/vs/editor/browser/stableEditorScroll.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { EDITOR_FONT_DEFAULTS } from '@/vs/editor/common/config/fontInfo.js';
+import { EditOperation } from '@/vs/editor/common/core/editOperation.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { IEditorContribution } from '@/vs/editor/common/editorCommon.js';
+import * as languages from '@/vs/editor/common/languages.js';
 import {
     IModelDeltaDecoration,
     InjectedTextCursorStops,
     InjectedTextOptions,
     ITextModel,
     TrackedRangeStickiness
-} from '../../../common/model.js';
-import { ModelDecorationInjectedTextOptions } from '../../../common/model/textModel.js';
+} from '@/vs/editor/common/model.js';
+import { ModelDecorationInjectedTextOptions } from '@/vs/editor/common/model/textModel.js';
 import {
     IFeatureDebounceInformation,
     ILanguageFeatureDebounceService
-} from '../../../common/services/languageFeatureDebounce.js';
-import { ILanguageFeaturesService } from '../../../common/services/languageFeatures.js';
-import { ITextModelService } from '../../../common/services/resolverService.js';
-import { ClickLinkGesture, ClickLinkMouseEvent } from '../../gotoSymbol/browser/link/clickLinkGesture.js';
-import { InlayHintAnchor, InlayHintItem, InlayHintsFragments } from './inlayHints.js';
-import { goToDefinitionWithLocation, showGoToContextMenu } from './inlayHintsLocations.js';
+} from '@/vs/editor/common/services/languageFeatureDebounce.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+import { ITextModelService } from '@/vs/editor/common/services/resolverService.js';
+import { ClickLinkGesture, ClickLinkMouseEvent } from '@/vs/editor/contrib/gotoSymbol/browser/link/clickLinkGesture.js';
+import { InlayHintAnchor, InlayHintItem, InlayHintsFragments } from '@/vs/editor/contrib/inlayHints/browser/inlayHints.js';
+import { goToDefinitionWithLocation, showGoToContextMenu } from '@/vs/editor/contrib/inlayHints/browser/inlayHintsLocations.js';
 
 // --- hint caching service (per session)
 

@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import '../colorPicker.css';
+import '@/vs/editor/contrib/colorPicker/browser/colorPicker.css';
 import * as dom from '@vswork/core/browser/dom.js';
 import { Emitter } from '@vswork/core/common/event.js';
 import { Disposable, MutableDisposable } from '@vswork/core/common/lifecycle.js';
@@ -18,23 +18,23 @@ import {
     ICodeEditor,
     IContentWidget,
     IContentWidgetPosition
-} from '../../../../browser/editorBrowser.js';
-import { EditorOption } from '../../../../common/config/editorOptions.js';
-import { Position } from '../../../../common/core/position.js';
-import { IRange } from '../../../../common/core/range.js';
-import { IColorInformation } from '../../../../common/languages.js';
-import { PositionAffinity } from '../../../../common/model.js';
-import { IEditorWorkerService } from '../../../../common/services/editorWorker.js';
-import { ILanguageFeaturesService } from '../../../../common/services/languageFeatures.js';
-import { EditorHoverStatusBar } from '../../../hover/browser/contentHoverStatusBar.js';
-import { IEditorHoverRenderContext } from '../../../hover/browser/hoverTypes.js';
-import { InsertButton } from '../colorPickerParts/colorPickerInsertButton.js';
-import { DefaultDocumentColorProvider } from '../defaultDocumentColorProvider.js';
+} from '@/vs/editor/browser/editorBrowser.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { IRange } from '@/vs/editor/common/core/range.js';
+import { IColorInformation } from '@/vs/editor/common/languages.js';
+import { PositionAffinity } from '@/vs/editor/common/model.js';
+import { IEditorWorkerService } from '@/vs/editor/common/services/editorWorker.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+import { EditorHoverStatusBar } from '@/vs/editor/contrib/hover/browser/contentHoverStatusBar.js';
+import { IEditorHoverRenderContext } from '@/vs/editor/contrib/hover/browser/hoverTypes.js';
+import { InsertButton } from '@/vs/editor/contrib/colorPicker/browser/colorPickerParts/colorPickerInsertButton.js';
+import { DefaultDocumentColorProvider } from '@/vs/editor/contrib/colorPicker/browser/defaultDocumentColorProvider.js';
 import {
     StandaloneColorPickerHover,
     StandaloneColorPickerParticipant,
     StandaloneColorPickerRenderedParts
-} from './standaloneColorPickerParticipant.js';
+} from '@/vs/editor/contrib/colorPicker/browser/standaloneColorPicker/standaloneColorPickerParticipant.js';
 
 class StandaloneColorPickerResult {
     // The color picker result consists of: an array of color results and a boolean indicating if the color was found in the editor

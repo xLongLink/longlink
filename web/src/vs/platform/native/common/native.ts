@@ -16,12 +16,12 @@ import {
     SaveDialogReturnValue
 } from '@vswork/core/parts/sandbox/common/electronTypes.js';
 
-import { ISerializableCommandAction } from '../../action/common/action.js';
-import { INativeOpenDialogOptions } from '../../dialogs/common/dialogs.js';
-import { createDecorator } from '../../instantiation/common/instantiation.js';
-import { IV8Profile } from '../../profiling/common/profiling.js';
-import { AuthInfo, Credentials } from '../../request/common/request.js';
-import { IPartsSplash } from '../../theme/common/themeService.js';
+import { ISerializableCommandAction } from '@/vs/platform/action/common/action.js';
+import { INativeOpenDialogOptions } from '@/vs/platform/dialogs/common/dialogs.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IV8Profile } from '@/vs/platform/profiling/common/profiling.js';
+import { AuthInfo, Credentials } from '@/vs/platform/request/common/request.js';
+import { IPartsSplash } from '@/vs/platform/theme/common/themeService.js';
 import {
     IColorScheme,
     IOpenedAuxiliaryWindow,
@@ -32,7 +32,7 @@ import {
     IRectangle,
     IWindowFolderLocation,
     IWindowOpenable
-} from '../../window/common/window.js';
+} from '@/vs/platform/window/common/window.js';
 
 export interface IToastOptions {
     readonly id: string;

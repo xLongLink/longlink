@@ -16,10 +16,10 @@ import {
     ActiveEditorGroupEmptyContext,
     EditorPartInPartGridContext,
     IsSessionsWindowContext
-} from '../../../common/contextkeys.js';
-import { IEditorGroupsService } from '../../../services/editor/common/editorGroupsService.js';
-import { getPartName } from '../editor/editorPartActions.js';
-import { PartGrid } from './partGrid.js';
+} from '@/vs/workbench/common/contextkeys.js';
+import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { getPartName } from '@/vs/workbench/browser/parts/editor/editorPartActions.js';
+import { PartGrid } from '@/vs/workbench/browser/parts/partGrid/partGrid.js';
 
 abstract class MovePartAction extends Action2 {
     constructor(

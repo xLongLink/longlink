@@ -23,8 +23,8 @@ import { ColorScheme } from '@vswork/platform/theme/common/theme.js';
 import { tokenStylingSchemaId } from '@vswork/platform/theme/common/tokenClassificationRegistry.js';
 import { IColorScheme } from '@vswork/platform/window/common/window.js';
 
-import { textmateColorGroupSchemaId, textmateColorsSchemaId } from './colorThemeSchema.js';
-import { IHostColorSchemeService } from './hostColorSchemeService.js';
+import { textmateColorGroupSchemaId, textmateColorsSchemaId } from '@/vs/workbench/services/themes/common/colorThemeSchema.js';
+import { IHostColorSchemeService } from '@/vs/workbench/services/themes/common/hostColorSchemeService.js';
 import {
     IColorCustomizations,
     ISemanticTokenColorCustomizations,
@@ -35,7 +35,7 @@ import {
     ThemeSettingDefaults,
     ThemeSettings,
     ThemeSettingTarget
-} from './workbenchThemeService.js';
+} from '@/vs/workbench/services/themes/common/workbenchThemeService.js';
 
 // Configuration: Themes
 const configurationRegistry = Registry.as<IConfigurationRegistry>(ConfigurationExtensions.Configuration);

@@ -11,8 +11,8 @@ import {
 } from '@vswork/core/common/arraysFind.js';
 import { BugIndicatingError } from '@vswork/core/common/errors.js';
 
-import { IRange, Range } from '../range.js';
-import { OffsetRange } from './offsetRange.js';
+import { IRange, Range } from '@/vs/editor/common/core/range.js';
+import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
 
 /**
  * A range of lines (1-based).

@@ -12,18 +12,18 @@ import { Comment, CommentThread } from '@vswork/editor/common/languages.js';
 import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
 import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
 
-import { CommentNodeRenderer, CommentsMenus } from '../../../../../../src/vs/workbench/contrib/comments/browser/commentsTreeViewer.js';
-import { CommentNode } from '../../../../../../src/vs/workbench/contrib/comments/common/commentModel.js';
-import { COMMENTS_SECTION } from '../../../../../../src/vs/workbench/contrib/comments/common/commentsConfiguration.js';
+import { CommentNodeRenderer, CommentsMenus } from '@/vs/workbench/contrib/comments/browser/commentsTreeViewer.js';
+import { CommentNode } from '@/vs/workbench/contrib/comments/common/commentModel.js';
+import { COMMENTS_SECTION } from '@/vs/workbench/contrib/comments/common/commentsConfiguration.js';
 import {
     ComponentFixtureContext,
     createEditorServices,
     defineComponentFixture,
     defineThemedFixtureGroup,
     registerWorkbenchServices
-} from '../fixtureUtils.js';
+} from '@web/editor/tests/workbench/browser/componentFixtures/fixtureUtils.js';
 
-import '../../../../../../src/vs/workbench/contrib/comments/browser/media/panel.css';
+import '@/vs/workbench/contrib/comments/browser/media/panel.css';
 
 function wrapAsTreeNode(element: CommentNode): ITreeNode<CommentNode> {
     return {

@@ -28,19 +28,19 @@ import { IFileService } from '@vswork/platform/files/common/files.js';
 import { ILabelService } from '@vswork/platform/label/common/label.js';
 import { IQuickInputService, IQuickPickItem } from '@vswork/platform/quickinput/common/quickInput.js';
 
-import { API_OPEN_DIFF_EDITOR_COMMAND_ID } from '../../../browser/parts/editor/editorCommands.js';
-import { ActiveEditorContext, ResourceContextKey } from '../../../common/contextkeys.js';
-import { EditorResourceAccessor, SaveSourceRegistry, SideBySideEditor } from '../../../common/editor.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { IHistoryService } from '../../../services/history/common/history.js';
-import { IPathService } from '../../../services/path/common/pathService.js';
+import { API_OPEN_DIFF_EDITOR_COMMAND_ID } from '@/vs/workbench/browser/parts/editor/editorCommands.js';
+import { ActiveEditorContext, ResourceContextKey } from '@/vs/workbench/common/contextkeys.js';
+import { EditorResourceAccessor, SaveSourceRegistry, SideBySideEditor } from '@/vs/workbench/common/editor.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IHistoryService } from '@/vs/workbench/services/history/common/history.js';
+import { IPathService } from '@/vs/workbench/services/path/common/pathService.js';
 import {
     IWorkingCopyHistoryEntry,
     IWorkingCopyHistoryService
-} from '../../../services/workingCopy/common/workingCopyHistory.js';
-import { IWorkingCopyService } from '../../../services/workingCopy/common/workingCopyService.js';
-import { getLocalHistoryDateFormatter, LOCAL_HISTORY_ICON_RESTORE } from './localHistory.js';
-import { LocalHistoryFileSystemProvider } from './localHistoryFileSystemProvider.js';
+} from '@/vs/workbench/services/workingCopy/common/workingCopyHistory.js';
+import { IWorkingCopyService } from '@/vs/workbench/services/workingCopy/common/workingCopyService.js';
+import { getLocalHistoryDateFormatter, LOCAL_HISTORY_ICON_RESTORE } from '@/vs/workbench/contrib/localHistory/browser/localHistory.js';
+import { LocalHistoryFileSystemProvider } from '@/vs/workbench/contrib/localHistory/browser/localHistoryFileSystemProvider.js';
 
 const LOCAL_HISTORY_CATEGORY = localize2('localHistory.category', 'Local History');
 const CTX_LOCAL_HISTORY_ENABLED = ContextKeyExpr.has('config.workbench.localHistory.enabled');

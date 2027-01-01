@@ -7,7 +7,7 @@ import assert from 'assert';
 import { suite, test } from 'node:test';
 import * as path from 'path';
 
-import { rewriteSourceMappingURL } from '../../build/workbench/source-map-url.ts';
+import { rewriteSourceMappingURL } from '@web/editor/build/workbench/source-map-url.ts';
 
 suite('rewriteSourceMappingURL', () => {
     const sourceMapBaseUrl = 'https://main.vscode-cdn.net/sourcemaps/commit/core';

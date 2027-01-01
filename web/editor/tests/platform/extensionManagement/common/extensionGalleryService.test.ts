@@ -18,15 +18,15 @@ import { IRequestContext, IRequestOptions } from '@vswork/core/parts/request/com
 import { mock, upcastPartial } from '@vswork/core/tests/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { IConfigurationService } from '../../../../../src/vs/platform/configuration/common/configuration.js';
-import { IEnvironmentService } from '../../../../../src/vs/platform/environment/common/environment.js';
-import { AllowedExtensionsService } from '../../../../../src/vs/platform/extensionManagement/common/allowedExtensionsService.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
+import { AllowedExtensionsService } from '@/vs/platform/extensionManagement/common/allowedExtensionsService.js';
 import {
     ExtensionGalleryManifestStatus,
     ExtensionGalleryResourceType,
     IExtensionGalleryManifest,
     IExtensionGalleryManifestService
-} from '../../../../../src/vs/platform/extensionManagement/common/extensionGalleryManifest.js';
+} from '@/vs/platform/extensionManagement/common/extensionGalleryManifest.js';
 import {
     ExtensionGalleryServiceWithNoStorageService,
     filterLatestExtensionVersionsForTargetPlatform,
@@ -35,7 +35,7 @@ import {
     IRawGalleryExtensionBlocking,
     IRawGalleryExtensionVersion,
     sortExtensionVersions
-} from '../../../../../src/vs/platform/extensionManagement/common/extensionGalleryService.js';
+} from '@/vs/platform/extensionManagement/common/extensionGalleryService.js';
 import {
     ExtensionBlockingOrigin,
     ExtensionBlockingScope,
@@ -43,19 +43,19 @@ import {
     InstallOperation,
     StatisticType,
     WEB_EXTENSION_TAG
-} from '../../../../../src/vs/platform/extensionManagement/common/extensionManagement.js';
-import { TargetPlatform } from '../../../../../src/vs/platform/extensions/common/extensions.js';
-import { resolveMarketplaceHeaders } from '../../../../../src/vs/platform/externalServices/common/marketplace.js';
-import { IFileService } from '../../../../../src/vs/platform/files/common/files.js';
-import { NullLogService } from '../../../../../src/vs/platform/log/common/log.js';
-import product from '../../../../../src/vs/platform/product/common/product.js';
-import { IProductService } from '../../../../../src/vs/platform/product/common/productService.js';
-import { AuthInfo, Credentials, IRequestService } from '../../../../../src/vs/platform/request/common/request.js';
-import { InMemoryStorageService, IStorageService } from '../../../../../src/vs/platform/storage/common/storage.js';
-import { TELEMETRY_SETTING_ID, TelemetryConfiguration } from '../../../../../src/vs/platform/telemetry/common/telemetry.js';
-import { NullTelemetryService } from '../../../../../src/vs/platform/telemetry/common/telemetryUtils.js';
-import { TestConfigurationService } from '../../configuration/common/testConfigurationService.js';
-import { createInMemoryFileService } from '../../files/common/inMemoryFileService.js';
+} from '@/vs/platform/extensionManagement/common/extensionManagement.js';
+import { TargetPlatform } from '@/vs/platform/extensions/common/extensions.js';
+import { resolveMarketplaceHeaders } from '@/vs/platform/externalServices/common/marketplace.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { NullLogService } from '@/vs/platform/log/common/log.js';
+import product from '@/vs/platform/product/common/product.js';
+import { IProductService } from '@/vs/platform/product/common/productService.js';
+import { AuthInfo, Credentials, IRequestService } from '@/vs/platform/request/common/request.js';
+import { InMemoryStorageService, IStorageService } from '@/vs/platform/storage/common/storage.js';
+import { TELEMETRY_SETTING_ID, TelemetryConfiguration } from '@/vs/platform/telemetry/common/telemetry.js';
+import { NullTelemetryService } from '@/vs/platform/telemetry/common/telemetryUtils.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
+import { createInMemoryFileService } from '@web/editor/tests/platform/files/common/inMemoryFileService.js';
 
 class EnvironmentServiceMock extends mock<IEnvironmentService>() {
     override readonly serviceMachineIdResource: URI;

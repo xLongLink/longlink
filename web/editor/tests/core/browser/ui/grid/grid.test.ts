@@ -19,12 +19,12 @@ import {
     sanitizeGridNodeDescriptor,
     SerializableGrid,
     Sizing
-} from '../../../../../../src/ui/base/grid/grid.js';
-import { Event } from '../../../../../../src/vs/base/common/event.js';
-import { DisposableStore } from '../../../../../../src/vs/base/common/lifecycle.js';
-import { deepClone } from '../../../../../../src/vs/base/common/objects.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../common/utils.js';
-import { nodesToArrays, TestView } from './util.js';
+} from '@/ui/base/grid/grid.js';
+import { Event } from '@/vs/base/common/event.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { deepClone } from '@/vs/base/common/objects.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { nodesToArrays, TestView } from '@web/editor/tests/core/browser/ui/grid/util.js';
 
 // Simple example:
 //

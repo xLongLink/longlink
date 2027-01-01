@@ -28,20 +28,20 @@ import { splitLines } from '@vswork/core/common/strings.js';
 import { URI } from '@vswork/core/common/uri.js';
 import { MenuEntryActionViewItem } from '@vswork/platform/actions/browser/menuEntryActionViewItem.js';
 
-import { ICodeEditor } from '../../../../../../browser/editorBrowser.js';
-import { ObservableCodeEditor, observableCodeEditor } from '../../../../../../browser/observableCodeEditor.js';
-import { EditorOption } from '../../../../../../common/config/editorOptions.js';
-import { Point } from '../../../../../../common/core/2d/point.js';
-import { Rect } from '../../../../../../common/core/2d/rect.js';
-import { Size2D } from '../../../../../../common/core/2d/size.js';
-import { TextEdit, TextReplacement } from '../../../../../../common/core/edits/textEdit.js';
-import { Position } from '../../../../../../common/core/position.js';
-import { Range } from '../../../../../../common/core/range.js';
-import { LineRange } from '../../../../../../common/core/ranges/lineRange.js';
-import { OffsetRange } from '../../../../../../common/core/ranges/offsetRange.js';
-import { RangeMapping } from '../../../../../../common/diff/rangeMapping.js';
-import { ITextModel } from '../../../../../../common/model.js';
-import { indentOfLine } from '../../../../../../common/model/textModel.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { ObservableCodeEditor, observableCodeEditor } from '@/vs/editor/browser/observableCodeEditor.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { Point } from '@/vs/editor/common/core/2d/point.js';
+import { Rect } from '@/vs/editor/common/core/2d/rect.js';
+import { Size2D } from '@/vs/editor/common/core/2d/size.js';
+import { TextEdit, TextReplacement } from '@/vs/editor/common/core/edits/textEdit.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { LineRange } from '@/vs/editor/common/core/ranges/lineRange.js';
+import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
+import { RangeMapping } from '@/vs/editor/common/diff/rangeMapping.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { indentOfLine } from '@/vs/editor/common/model/textModel.js';
 
 /**
  * Warning: might return 0.

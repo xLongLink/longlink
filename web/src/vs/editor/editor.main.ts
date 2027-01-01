@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import './editor.all.js';
-import './standalone/browser/iPadShowKeyboard/iPadShowKeyboard.js';
-import './standalone/browser/inspectTokens/inspectTokens.js';
-import './standalone/browser/quickAccess/standaloneHelpQuickAccess.js';
-import './standalone/browser/quickAccess/standaloneGotoLineQuickAccess.js';
-import './standalone/browser/quickAccess/standaloneGotoSymbolQuickAccess.js';
-import './standalone/browser/quickAccess/standaloneCommandsQuickAccess.js';
-import './standalone/browser/referenceSearch/standaloneReferenceSearch.js';
-import './standalone/browser/toggleHighContrast/toggleHighContrast.js';
+import '@/vs/editor/editor.all.js';
+import '@/vs/editor/standalone/browser/iPadShowKeyboard/iPadShowKeyboard.js';
+import '@/vs/editor/standalone/browser/inspectTokens/inspectTokens.js';
+import '@/vs/editor/standalone/browser/quickAccess/standaloneHelpQuickAccess.js';
+import '@/vs/editor/standalone/browser/quickAccess/standaloneGotoLineQuickAccess.js';
+import '@/vs/editor/standalone/browser/quickAccess/standaloneGotoSymbolQuickAccess.js';
+import '@/vs/editor/standalone/browser/quickAccess/standaloneCommandsQuickAccess.js';
+import '@/vs/editor/standalone/browser/referenceSearch/standaloneReferenceSearch.js';
+import '@/vs/editor/standalone/browser/toggleHighContrast/toggleHighContrast.js';
 
-export * from './editor.api.js';
+export * from '@/vs/editor/editor.api.js';

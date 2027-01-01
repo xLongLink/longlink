@@ -27,17 +27,17 @@ import {
     IWorkbenchContribution,
     registerWorkbenchContribution2,
     WorkbenchPhase
-} from '../../../common/contributions.js';
-import { IDefaultLogLevelsService } from '../../../services/log/common/defaultLogLevels.js';
-import { showWindowLogActionId, windowLogId } from '../../../services/log/common/logConstants.js';
+} from '@/vs/workbench/common/contributions.js';
+import { IDefaultLogLevelsService } from '@/vs/workbench/services/log/common/defaultLogLevels.js';
+import { showWindowLogActionId, windowLogId } from '@/vs/workbench/services/log/common/logConstants.js';
 import {
     Extensions,
     IOutputChannelRegistry,
     IOutputService,
     isMultiSourceOutputChannelDescriptor,
     isSingleSourceOutputChannelDescriptor
-} from '../../../services/output/common/output.js';
-import { SetLogLevelAction } from './logsActions.js';
+} from '@/vs/workbench/services/output/common/output.js';
+import { SetLogLevelAction } from '@/vs/workbench/contrib/logs/common/logsActions.js';
 
 registerAction2(
     class extends Action2 {

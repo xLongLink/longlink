@@ -42,9 +42,9 @@ import {
     AuthenticationSession,
     IAuthenticationExtensionsService,
     IAuthenticationService
-} from '../../authentication/common/authentication.js';
-import { IWorkbenchGitHubService, toGitHubAuthorizationContext } from '../common/githubService.js';
-import { WorkbenchGitHubCredentialProvider } from './githubCredentialProvider.js';
+} from '@/vs/workbench/services/authentication/common/authentication.js';
+import { IWorkbenchGitHubService, toGitHubAuthorizationContext } from '@/vs/workbench/services/github/common/githubService.js';
+import { WorkbenchGitHubCredentialProvider } from '@/vs/workbench/services/github/browser/githubCredentialProvider.js';
 
 export class WorkbenchGitHubService extends GitHubService implements IWorkbenchGitHubService {
     readonly onDidChangeDefaultClient: Event<void>;

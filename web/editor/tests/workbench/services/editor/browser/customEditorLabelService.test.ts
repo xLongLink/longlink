@@ -11,12 +11,12 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/comm
 import { ConfigurationTarget, IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
 import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
 
-import { CustomEditorLabelService } from '../../../../../../src/vs/workbench/services/editor/common/customEditorLabelService.js';
+import { CustomEditorLabelService } from '@/vs/workbench/services/editor/common/customEditorLabelService.js';
 import {
     ITestInstantiationService,
     TestServiceAccessor,
     workbenchInstantiationService
-} from '../../../browser/workbenchTestServices.js';
+} from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 
 suite('Custom Editor Label Service', () => {
     const disposables = new DisposableStore();

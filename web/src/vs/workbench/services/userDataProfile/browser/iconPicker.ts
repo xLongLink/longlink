@@ -15,8 +15,8 @@ import { defaultInputBoxStyles } from '@vswork/platform/theme/browser/defaultSty
 import { getIconRegistry, IconContribution, IconDefinition } from '@vswork/platform/theme/common/iconRegistry.js';
 import { IProductIconTheme } from '@vswork/platform/theme/common/themeService.js';
 
-import { WorkbenchIconSelectBox } from './iconSelectBox.js';
-import './iconPicker.css';
+import { WorkbenchIconSelectBox } from '@/vs/workbench/services/userDataProfile/browser/iconSelectBox.js';
+import '@/vs/workbench/services/userDataProfile/browser/iconPicker.css';
 
 /** Marks the container whose quick input shows the icon picker. */
 const ICON_PICKER_VISIBLE_CLASS = 'icon-picker-visible';

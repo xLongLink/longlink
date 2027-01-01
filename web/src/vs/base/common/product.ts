@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IStringDictionary } from './collections.js';
-import { PlatformName } from './platform.js';
-import { IExtensionConfigurationPolicyReference, IPolicy } from './policy.js';
+import { IStringDictionary } from '@/vs/base/common/collections.js';
+import { PlatformName } from '@/vs/base/common/platform.js';
+import { IExtensionConfigurationPolicyReference, IPolicy } from '@/vs/base/common/policy.js';
 
 export interface IProductWalkthrough {
     id: string;

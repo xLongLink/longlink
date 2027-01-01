@@ -23,21 +23,21 @@ import {
     UTF8_with_bom,
     UTF16be,
     UTF16le
-} from '../../../../../../src/vs/workbench/services/textfile/common/encoding.js';
-import { TextFileEditorModelManager } from '../../../../../../src/vs/workbench/services/textfile/common/textFileEditorModelManager.js';
-import { ITextFileService } from '../../../../../../src/vs/workbench/services/textfile/common/textfiles.js';
+} from '@/vs/workbench/services/textfile/common/encoding.js';
+import { TextFileEditorModelManager } from '@/vs/workbench/services/textfile/common/textFileEditorModelManager.js';
+import { ITextFileService } from '@/vs/workbench/services/textfile/common/textfiles.js';
 import {
     IWorkingCopyFileService,
     WorkingCopyFileService
-} from '../../../../../../src/vs/workbench/services/workingCopy/common/workingCopyFileService.js';
-import { WorkingCopyService } from '../../../../../../src/vs/workbench/services/workingCopy/common/workingCopyService.js';
+} from '@/vs/workbench/services/workingCopy/common/workingCopyFileService.js';
+import { WorkingCopyService } from '@/vs/workbench/services/workingCopy/common/workingCopyService.js';
 import {
     TestBrowserTextFileServiceWithEncodingOverrides,
     TestInMemoryFileSystemProvider,
     workbenchInstantiationService
-} from '../../../browser/workbenchTestServices.js';
-import files from '../common/fixtures/files.js';
-import createSuite from '../common/textFileService.io.test.js';
+} from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
+import files from '@web/editor/tests/workbench/services/textfile/common/fixtures/files.js';
+import createSuite from '@web/editor/tests/workbench/services/textfile/common/textFileService.io.test.js';
 
 // optimization: we don't need to run this suite in native environment,
 // because we have nativeTextFileService.io.test.ts for it,

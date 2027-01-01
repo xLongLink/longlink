@@ -40,24 +40,24 @@ import { IURLService } from '@vswork/platform/url/common/url.js';
 import { IUserDataProfilesService } from '@vswork/platform/userDataProfile/common/userDataProfile.js';
 import { IWorkspaceContextService, WorkbenchState } from '@vswork/platform/workspace/common/workspace.js';
 
-import { DEFAULT_EDITOR_ASSOCIATION, IEditorPane } from '../../../common/editor.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
-import { IWorkbenchConfigurationService } from '../../configuration/common/configuration.js';
-import { IJSONEditingService } from '../../configuration/common/jsonEditing.js';
-import { GroupDirection, IEditorGroupsService } from '../../editor/common/editorGroupsService.js';
+import { DEFAULT_EDITOR_ASSOCIATION, IEditorPane } from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { IWorkbenchConfigurationService } from '@/vs/workbench/services/configuration/common/configuration.js';
+import { IJSONEditingService } from '@/vs/workbench/services/configuration/common/jsonEditing.js';
+import { GroupDirection, IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
 import {
     ACTIVE_GROUP,
     IEditorService,
     MODAL_GROUP,
     PreferredGroup,
     SIDE_GROUP
-} from '../../editor/common/editorService.js';
-import { IWorkbenchEnvironmentService } from '../../environment/common/environmentService.js';
-import { IExtensionService } from '../../extensions/common/extensions.js';
-import { IRemoteAgentService } from '../../remote/common/remoteAgentService.js';
-import { ITextEditorService } from '../../textfile/common/textEditorService.js';
-import { ITextFileService } from '../../textfile/common/textfiles.js';
-import { IUserDataProfileService } from '../../userDataProfile/common/userDataProfile.js';
+} from '@/vs/workbench/services/editor/common/editorService.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
+import { ITextEditorService } from '@/vs/workbench/services/textfile/common/textEditorService.js';
+import { ITextFileService } from '@/vs/workbench/services/textfile/common/textfiles.js';
+import { IUserDataProfileService } from '@/vs/workbench/services/userDataProfile/common/userDataProfile.js';
 import {
     DEFAULT_SETTINGS_EDITOR_SETTING,
     FOLDER_SETTINGS_PATH,
@@ -73,12 +73,12 @@ import {
     SETTINGS_AUTHORITY,
     USE_SPLIT_JSON_SETTING,
     validateSettingsEditorOptions
-} from '../common/preferences.js';
+} from '@/vs/workbench/services/preferences/common/preferences.js';
 import {
     PreferencesEditorInput,
     SettingsEditor2Input,
     SplitSettingsEditorInput
-} from '../common/preferencesEditorInput.js';
+} from '@/vs/workbench/services/preferences/common/preferencesEditorInput.js';
 import {
     defaultKeybindingsContents,
     DefaultKeybindingsEditorModel,
@@ -88,8 +88,8 @@ import {
     Settings2EditorModel,
     SettingsEditorModel,
     WorkspaceConfigurationEditorModel
-} from '../common/preferencesModels.js';
-import { KeybindingsEditorInput } from './keybindingsEditorInput.js';
+} from '@/vs/workbench/services/preferences/common/preferencesModels.js';
+import { KeybindingsEditorInput } from '@/vs/workbench/services/preferences/browser/keybindingsEditorInput.js';
 
 const emptyEditableSettingsContent = '{\n}';
 

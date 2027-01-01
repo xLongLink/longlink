@@ -16,9 +16,9 @@ import {
     IWorkbenchContribution,
     registerWorkbenchContribution2,
     WorkbenchPhase
-} from '../../../common/contributions.js';
-import { IAuthenticationUsageService } from '../../../services/authentication/browser/authenticationUsageService.js';
-import { IBrowserWorkbenchEnvironmentService } from '../../../services/environment/browser/environmentService.js';
+} from '@/vs/workbench/common/contributions.js';
+import { IAuthenticationUsageService } from '@/vs/workbench/services/authentication/browser/authenticationUsageService.js';
+import { IBrowserWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/browser/environmentService.js';
 import {
     Extensions,
     IExtensionFeaturesRegistry,
@@ -26,12 +26,12 @@ import {
     IRenderedData,
     IRowData,
     ITableData
-} from '../../../services/extensionManagement/common/extensionFeatures.js';
-import { ManageAccountPreferencesForExtensionAction } from './actions/manageAccountPreferencesForExtensionAction.js';
-import { ManageAccountsAction } from './actions/manageAccountsAction.js';
-import { RemoveDynamicAuthenticationProvidersAction } from './actions/manageDynamicAuthenticationProvidersAction.js';
-import { ManageTrustedExtensionsForAccountAction } from './actions/manageTrustedExtensionsForAccountAction.js';
-import { SignOutOfAccountAction } from './actions/signOutOfAccountAction.js';
+} from '@/vs/workbench/services/extensionManagement/common/extensionFeatures.js';
+import { ManageAccountPreferencesForExtensionAction } from '@/vs/workbench/contrib/authentication/browser/actions/manageAccountPreferencesForExtensionAction.js';
+import { ManageAccountsAction } from '@/vs/workbench/contrib/authentication/browser/actions/manageAccountsAction.js';
+import { RemoveDynamicAuthenticationProvidersAction } from '@/vs/workbench/contrib/authentication/browser/actions/manageDynamicAuthenticationProvidersAction.js';
+import { ManageTrustedExtensionsForAccountAction } from '@/vs/workbench/contrib/authentication/browser/actions/manageTrustedExtensionsForAccountAction.js';
+import { SignOutOfAccountAction } from '@/vs/workbench/contrib/authentication/browser/actions/signOutOfAccountAction.js';
 
 const codeExchangeProxyCommand = CommandsRegistry.registerCommand(
     'workbench.getCodeExchangeProxyEndpoints',

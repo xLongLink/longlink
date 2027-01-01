@@ -43,17 +43,17 @@ import { ExtensionIdentifier } from '@vswork/platform/extensions/common/extensio
 import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 
-import { IEditorControl } from '../../common/editor.js';
-import { IQuickDiffModelService } from '../../contrib/scm/browser/quickDiffModel.js';
+import { IEditorControl } from '@/vs/workbench/common/editor.js';
+import { IQuickDiffModelService } from '@/vs/workbench/contrib/scm/browser/quickDiffModel.js';
 import {
     columnToEditorGroup,
     EditorGroupColumn,
     editorGroupToColumn
-} from '../../services/editor/common/editorGroupColumn.js';
-import { IEditorGroupsService } from '../../services/editor/common/editorGroupsService.js';
-import { IEditorService } from '../../services/editor/common/editorService.js';
-import { IExtHostContext } from '../../services/extensions/common/extHostCustomers.js';
-import { IWorkingCopyService } from '../../services/workingCopy/common/workingCopyService.js';
+} from '@/vs/workbench/services/editor/common/editorGroupColumn.js';
+import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
+import { IWorkingCopyService } from '@/vs/workbench/services/workingCopy/common/workingCopyService.js';
 import {
     ExtHostContext,
     ExtHostEditorsShape,
@@ -63,8 +63,8 @@ import {
     ITextEditorPositionData,
     MainThreadTextEditorsShape,
     TextEditorRevealType
-} from '../common/extHost.protocol.js';
-import { MainThreadTextEditor } from './mainThreadEditor.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
+import { MainThreadTextEditor } from '@/vs/workbench/api/browser/mainThreadEditor.js';
 
 export interface IMainThreadEditorLocator {
     getEditor(id: string): MainThreadTextEditor | undefined;

@@ -22,32 +22,32 @@ import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
 import { IQuickInputService } from '@vswork/platform/quickinput/common/quickInput.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { IViewPaneOptions, ViewPane } from '../../../../../browser/parts/views/viewPane.js';
-import { IEditorCloseEvent, IEditorPane } from '../../../../../common/editor.js';
-import { IViewDescriptorService } from '../../../../../common/views.js';
-import { IEditorService } from '../../../../../services/editor/common/editorService.js';
-import { NotebookTextModel } from '../../../common/model/notebookTextModel.js';
-import { isCompositeNotebookEditorInput } from '../../../common/notebookEditorInput.js';
+import { IViewPaneOptions, ViewPane } from '@/vs/workbench/browser/parts/views/viewPane.js';
+import { IEditorCloseEvent, IEditorPane } from '@/vs/workbench/common/editor.js';
+import { IViewDescriptorService } from '@/vs/workbench/common/views.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { NotebookTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
+import { isCompositeNotebookEditorInput } from '@/vs/workbench/contrib/notebook/common/notebookEditorInput.js';
 import {
     ICellExecutionStateChangedEvent,
     IExecutionStateChangedEvent,
     INotebookExecutionStateService
-} from '../../../common/notebookExecutionStateService.js';
-import { INotebookKernelService } from '../../../common/notebookKernelService.js';
-import { getNotebookEditorFromEditorPane } from '../../notebookBrowser.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookExecutionStateService.js';
+import { INotebookKernelService } from '@/vs/workbench/contrib/notebook/common/notebookKernelService.js';
+import { getNotebookEditorFromEditorPane } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
 import {
     IEmptyScope,
     INotebookScope,
     INotebookVariableElement,
     NotebookVariableDataSource
-} from './notebookVariablesDataSource.js';
+} from '@/vs/workbench/contrib/notebook/browser/contrib/notebookVariables/notebookVariablesDataSource.js';
 import {
     NOTEBOOK_TITLE,
     NotebookVariableAccessibilityProvider,
     NotebookVariableRenderer,
     NotebookVariablesDelegate,
     REPL_TITLE
-} from './notebookVariablesTree.js';
+} from '@/vs/workbench/contrib/notebook/browser/contrib/notebookVariables/notebookVariablesTree.js';
 
 export type contextMenuArg = {
     source: string;

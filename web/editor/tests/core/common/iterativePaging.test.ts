@@ -5,10 +5,10 @@
 
 import assert from 'assert';
 
-import { asPromise } from '../../../../src/vs/base/common/async.js';
-import { CancellationToken, CancellationTokenSource } from '../../../../src/vs/base/common/cancellation.js';
-import { IIterativePage, IIterativePager, IterativePagedModel } from '../../../../src/vs/base/common/paging.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from './utils.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { IIterativePage, IIterativePager, IterativePagedModel } from '@/vs/base/common/paging.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 function createTestPager(pageSize: number, maxPages: number): IIterativePager<number> {
     let currentPage = 0;

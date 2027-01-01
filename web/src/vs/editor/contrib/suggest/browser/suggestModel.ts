@@ -18,32 +18,32 @@ import { IEnvironmentService } from '@vswork/platform/environment/common/environ
 import { ILogService } from '@vswork/platform/log/common/log.js';
 import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
 
-import { ICodeEditor } from '../../../browser/editorBrowser.js';
-import { EditorOption } from '../../../common/config/editorOptions.js';
-import { IPosition, Position } from '../../../common/core/position.js';
-import { Selection } from '../../../common/core/selection.js';
-import { IWordAtPosition } from '../../../common/core/wordHelper.js';
-import { CursorChangeReason, ICursorSelectionChangedEvent } from '../../../common/cursorEvents.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { IPosition, Position } from '@/vs/editor/common/core/position.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { IWordAtPosition } from '@/vs/editor/common/core/wordHelper.js';
+import { CursorChangeReason, ICursorSelectionChangedEvent } from '@/vs/editor/common/cursorEvents.js';
 import {
     CompletionContext,
     CompletionItemKind,
     CompletionItemProvider,
     CompletionTriggerKind
-} from '../../../common/languages.js';
-import { ITextModel } from '../../../common/model.js';
-import { IEditorWorkerService } from '../../../common/services/editorWorker.js';
-import { ILanguageFeaturesService } from '../../../common/services/languageFeatures.js';
-import { getInlineCompletionsController } from '../../inlineCompletions/browser/controller/common.js';
-import { InlineCompletionContextKeys } from '../../inlineCompletions/browser/controller/inlineCompletionContextKeys.js';
-import { CompletionModel } from './completionModel.js';
+} from '@/vs/editor/common/languages.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { IEditorWorkerService } from '@/vs/editor/common/services/editorWorker.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+import { getInlineCompletionsController } from '@/vs/editor/contrib/inlineCompletions/browser/controller/common.js';
+import { InlineCompletionContextKeys } from '@/vs/editor/contrib/inlineCompletions/browser/controller/inlineCompletionContextKeys.js';
+import { CompletionModel } from '@/vs/editor/contrib/suggest/browser/completionModel.js';
 import {
     CompletionDurations,
     CompletionItem,
     CompletionOptions,
     provideSuggestionItems,
     QuickSuggestionsOptions
-} from './suggest.js';
-import { WordDistance } from './wordDistance.js';
+} from '@/vs/editor/contrib/suggest/browser/suggest.js';
+import { WordDistance } from '@/vs/editor/contrib/suggest/browser/wordDistance.js';
 
 export interface ICancelEvent {
     readonly retrigger: boolean;

@@ -8,9 +8,9 @@ import { Codicon } from '@vswork/core/common/codicons.js';
 import { ResolvedKeybinding } from '@vswork/core/common/keybindings.js';
 import { ThemeIcon } from '@vswork/core/common/themables.js';
 
-import { CodeAction } from '../../../common/languages.js';
-import { CodeActionItem, CodeActionKind } from '../common/types.js';
-import '../../symbolIcons/browser/symbolIcons.js'; // The codicon symbol colors are defined here and must be loaded to get colors
+import { CodeAction } from '@/vs/editor/common/languages.js';
+import { CodeActionItem, CodeActionKind } from '@/vs/editor/contrib/codeAction/common/types.js';
+import '@/vs/editor/contrib/symbolIcons/browser/symbolIcons.js'; // The codicon symbol colors are defined here and must be loaded to get colors
 import { HierarchicalKind } from '@vswork/core/common/hierarchicalKind.js';
 import { localize } from '@vswork/core/nls.js';
 import { ActionListItemKind, IActionListItem } from '@vswork/platform/actionWidget/browser/actionList.js';

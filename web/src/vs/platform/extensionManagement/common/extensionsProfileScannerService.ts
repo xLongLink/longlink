@@ -12,14 +12,14 @@ import { ResourceMap } from '@vswork/core/common/map.js';
 import { isObject, isString, isUndefined, Mutable } from '@vswork/core/common/types.js';
 import { URI, UriComponents } from '@vswork/core/common/uri.js';
 
-import { IExtension, IExtensionIdentifier } from '../../extensions/common/extensions.js';
-import { FileOperationResult, IFileService, toFileOperationResult } from '../../files/common/files.js';
-import { createDecorator } from '../../instantiation/common/instantiation.js';
-import { ILogService } from '../../log/common/log.js';
-import { IUriIdentityService } from '../../uriIdentity/common/uriIdentity.js';
-import { IUserDataProfilesService } from '../../userDataProfile/common/userDataProfile.js';
-import { isIExtensionIdentifier, Metadata } from './extensionManagement.js';
-import { areSameExtensions, asExtensionError } from './extensionManagementUtil.js';
+import { IExtension, IExtensionIdentifier } from '@/vs/platform/extensions/common/extensions.js';
+import { FileOperationResult, IFileService, toFileOperationResult } from '@/vs/platform/files/common/files.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
+import { IUserDataProfilesService } from '@/vs/platform/userDataProfile/common/userDataProfile.js';
+import { isIExtensionIdentifier, Metadata } from '@/vs/platform/extensionManagement/common/extensionManagement.js';
+import { areSameExtensions, asExtensionError } from '@/vs/platform/extensionManagement/common/extensionManagementUtil.js';
 
 interface IStoredProfileExtension {
     identifier: IExtensionIdentifier;

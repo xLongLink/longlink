@@ -5,7 +5,7 @@
 
 import { range } from '@vswork/core/common/arrays.js';
 import { VSBuffer } from '@vswork/core/common/buffer.js';
-import { UTF8_BOM } from '../../../../../../src/vs/workbench/services/textfile/common/encoding.js';
+import { UTF8_BOM } from '@web/editor/src/vs/workbench/services/textfile/common/encoding.js';
 
 const fixtures: { [filename: string]: Uint8Array } = {};
 

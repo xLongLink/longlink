@@ -5,10 +5,10 @@
 
 import assert from 'assert';
 
-import { $ } from '../../../../src/vs/base/browser/dom.js';
-import { renderFormattedText, renderText } from '../../../../src/vs/base/browser/formattedTextRenderer.js';
-import { DisposableStore } from '../../../../src/vs/base/common/lifecycle.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '../common/utils.js';
+import { $ } from '@/vs/base/browser/dom.js';
+import { renderFormattedText, renderText } from '@/vs/base/browser/formattedTextRenderer.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 suite('FormattedTextRenderer', () => {
     const store = new DisposableStore();

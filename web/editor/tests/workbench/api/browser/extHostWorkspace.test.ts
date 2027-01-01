@@ -18,7 +18,7 @@ import { ILogService, NullLogService } from '@vswork/platform/log/common/log.js'
 import { IWorkspaceFolderData, WorkbenchMode } from '@vswork/platform/workspace/common/workspace.js';
 import type * as vscode from 'vscode';
 
-import { MainThreadWorkspace } from '../../../../../src/vs/workbench/api/browser/mainThreadWorkspace.js';
+import { MainThreadWorkspace } from '@/vs/workbench/api/browser/mainThreadWorkspace.js';
 import {
     IMainContext,
     ITextSearchComplete,
@@ -26,21 +26,21 @@ import {
     MainContext,
     MainThreadTelemetryShape,
     MainThreadWorkspaceShape
-} from '../../../../../src/vs/workbench/api/common/extHost.protocol.js';
-import { IExtHostFileSystemInfo } from '../../../../../src/vs/workbench/api/common/extHostFileSystemInfo.js';
-import { IExtHostInitDataService } from '../../../../../src/vs/workbench/api/common/extHostInitDataService.js';
-import { ExtHostRpcService } from '../../../../../src/vs/workbench/api/common/extHostRpcService.js';
-import { RelativePattern } from '../../../../../src/vs/workbench/api/common/extHostTypes.js';
-import { IURITransformerService } from '../../../../../src/vs/workbench/api/common/extHostUriTransformerService.js';
-import { ExtHostWorkspace } from '../../../../../src/vs/workbench/api/common/extHostWorkspace.js';
-import { nullExtensionDescription as extensionDescriptor } from '../../../../../src/vs/workbench/services/extensions/common/extensions.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
+import { IExtHostFileSystemInfo } from '@/vs/workbench/api/common/extHostFileSystemInfo.js';
+import { IExtHostInitDataService } from '@/vs/workbench/api/common/extHostInitDataService.js';
+import { ExtHostRpcService } from '@/vs/workbench/api/common/extHostRpcService.js';
+import { RelativePattern } from '@/vs/workbench/api/common/extHostTypes.js';
+import { IURITransformerService } from '@/vs/workbench/api/common/extHostUriTransformerService.js';
+import { ExtHostWorkspace } from '@/vs/workbench/api/common/extHostWorkspace.js';
+import { nullExtensionDescription as extensionDescriptor } from '@/vs/workbench/services/extensions/common/extensions.js';
 import {
     IFileQueryBuilderOptions,
     ITextQueryBuilderOptions
-} from '../../../../../src/vs/workbench/services/search/common/queryBuilder.js';
-import { IPatternInfo } from '../../../../../src/vs/workbench/services/search/common/search.js';
-import { ExcludeSettingOptions } from '../../../../../src/vs/workbench/services/search/common/searchExtTypes.js';
-import { TestRPCProtocol } from '../common/testRPCProtocol.js';
+} from '@/vs/workbench/services/search/common/queryBuilder.js';
+import { IPatternInfo } from '@/vs/workbench/services/search/common/search.js';
+import { ExcludeSettingOptions } from '@/vs/workbench/services/search/common/searchExtTypes.js';
+import { TestRPCProtocol } from '@web/editor/tests/workbench/api/common/testRPCProtocol.js';
 
 function createExtHostWorkspace(
     mainContext: IMainContext,

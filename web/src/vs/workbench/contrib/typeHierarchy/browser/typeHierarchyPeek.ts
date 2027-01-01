@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import './media/typeHierarchy.css';
+import '@/vs/workbench/contrib/typeHierarchy/browser/media/typeHierarchy.css';
 import { Dimension, isKeyboardEvent } from '@vswork/core/browser/dom.js';
 import { Orientation, Sizing, SplitView } from '@vswork/ui/base/splitview/splitview.js';
 import { IAsyncDataTreeViewState } from '@vswork/ui/base/tree/asyncDataTree.js';
@@ -37,9 +37,9 @@ import { IWorkbenchAsyncDataTreeOptions, WorkbenchAsyncDataTree } from '@vswork/
 import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
 import { IColorTheme, IThemeService, themeColorFromId } from '@vswork/platform/theme/common/themeService.js';
 
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { TypeHierarchyDirection, TypeHierarchyModel } from '../common/typeHierarchy.js';
-import * as typeHTree from './typeHierarchyTree.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { TypeHierarchyDirection, TypeHierarchyModel } from '@/vs/workbench/contrib/typeHierarchy/common/typeHierarchy.js';
+import * as typeHTree from '@/vs/workbench/contrib/typeHierarchy/browser/typeHierarchyTree.js';
 
 // Todo: copied from call hierarchy, to extract
 const enum State {

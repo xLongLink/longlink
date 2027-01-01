@@ -12,7 +12,7 @@ import { getIconClasses, getIconClassesForLanguageId } from '@vswork/editor/comm
 import { IModelService } from '@vswork/editor/common/services/model.js';
 import { FileKind } from '@vswork/platform/files/common/files.js';
 
-import { ComponentFixtureContext, defineComponentFixture, defineThemedFixtureGroup } from '../fixtureUtils.js';
+import { ComponentFixtureContext, defineComponentFixture, defineThemedFixtureGroup } from '@web/editor/tests/workbench/browser/componentFixtures/fixtureUtils.js';
 
 interface FileIconThemeDocument {
     readonly iconDefinitions: Record<string, { readonly iconPath?: string; readonly iconMaskPath?: string }>;

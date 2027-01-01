@@ -26,7 +26,7 @@ import { ILogService } from '@vswork/platform/log/common/log.js';
 import { Workspace } from '@vswork/platform/workspace/common/workspace.js';
 import { IStoredWorkspaceFolder } from '@vswork/platform/workspaces/common/workspaces.js';
 
-import { isLayoutOverridableSetting } from './configuration.js';
+import { isLayoutOverridableSetting } from '@/vs/workbench/services/configuration/common/configuration.js';
 
 export class WorkspaceConfigurationModelParser extends ConfigurationModelParser {
     private _folders: IStoredWorkspaceFolder[] = [];

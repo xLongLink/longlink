@@ -8,11 +8,11 @@ import { Disposable } from '@vswork/core/common/lifecycle.js';
 import { generateUuid } from '@vswork/core/common/uuid.js';
 import { PrefixSumComputer } from '@vswork/editor/common/model/prefixSumComputer.js';
 
-import { NotebookCellTextModel } from '../../common/model/notebookCellTextModel.js';
-import { INotebookService } from '../../common/notebookService.js';
-import { ICellOutputViewModel, IGenericCellViewModel } from '../notebookBrowser.js';
-import { CellViewModelStateChangeEvent } from '../notebookViewEvents.js';
-import { CellOutputViewModel } from '../viewModel/cellOutputViewModel.js';
+import { NotebookCellTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookCellTextModel.js';
+import { INotebookService } from '@/vs/workbench/contrib/notebook/common/notebookService.js';
+import { ICellOutputViewModel, IGenericCellViewModel } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { CellViewModelStateChangeEvent } from '@/vs/workbench/contrib/notebook/browser/notebookViewEvents.js';
+import { CellOutputViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/cellOutputViewModel.js';
 
 export class DiffNestedCellViewModel extends Disposable implements IGenericCellViewModel {
     private _id: string;

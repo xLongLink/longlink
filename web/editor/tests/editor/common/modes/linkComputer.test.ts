@@ -6,8 +6,8 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { ILink } from '../../../../../src/vs/editor/common/languages.js';
-import { computeLinks, ILinkComputerTarget } from '../../../../../src/vs/editor/common/languages/linkComputer.js';
+import { ILink } from '@/vs/editor/common/languages.js';
+import { computeLinks, ILinkComputerTarget } from '@/vs/editor/common/languages/linkComputer.js';
 
 class SimpleLinkComputerTarget implements ILinkComputerTarget {
     constructor(private _lines: string[]) {

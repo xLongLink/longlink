@@ -61,25 +61,25 @@ import { formatMessageForTerminal } from '@vswork/platform/terminal/common/termi
 import { IWorkspaceContextService, IWorkspaceFolder } from '@vswork/platform/workspace/common/workspace.js';
 import { IWorkspaceTrustManagementService } from '@vswork/platform/workspace/common/workspaceTrust.js';
 
-import { IConfigurationResolverService } from '../../../services/configurationResolver/common/configurationResolver.js';
-import { IWorkbenchEnvironmentService } from '../../../services/environment/common/environmentService.js';
-import { IHistoryService } from '../../../services/history/common/history.js';
-import { IHostService } from '../../../services/host/browser/host.js';
-import { IPathService } from '../../../services/path/common/pathService.js';
-import { IRemoteAgentService } from '../../../services/remote/common/remoteAgentService.js';
-import { TaskSettingId } from '../../tasks/common/tasks.js';
-import { assertTaskWorkspaceTrust, TaskWorkspaceTrustError } from '../../tasks/common/taskSystem.js';
-import { IEnvironmentVariableInfo, IEnvironmentVariableService } from '../common/environmentVariable.js';
+import { IConfigurationResolverService } from '@/vs/workbench/services/configurationResolver/common/configurationResolver.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { IHistoryService } from '@/vs/workbench/services/history/common/history.js';
+import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
+import { IPathService } from '@/vs/workbench/services/path/common/pathService.js';
+import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
+import { TaskSettingId } from '@/vs/workbench/contrib/tasks/common/tasks.js';
+import { assertTaskWorkspaceTrust, TaskWorkspaceTrustError } from '@/vs/workbench/contrib/tasks/common/taskSystem.js';
+import { IEnvironmentVariableInfo, IEnvironmentVariableService } from '@/vs/workbench/contrib/terminal/common/environmentVariable.js';
 import {
     IBeforeProcessDataEvent,
     ITerminalProcessManager,
     ITerminalProfileResolverService,
     ProcessState
-} from '../common/terminal.js';
-import * as terminalEnvironment from '../common/terminalEnvironment.js';
-import { TerminalContribSettingId } from '../terminalContribExports.js';
-import { EnvironmentVariableInfoChangesActive, EnvironmentVariableInfoStale } from './environmentVariableInfo.js';
-import { ITerminalConfigurationService, ITerminalInstanceService, ITerminalService } from './terminal.js';
+} from '@/vs/workbench/contrib/terminal/common/terminal.js';
+import * as terminalEnvironment from '@/vs/workbench/contrib/terminal/common/terminalEnvironment.js';
+import { TerminalContribSettingId } from '@/vs/workbench/contrib/terminal/terminalContribExports.js';
+import { EnvironmentVariableInfoChangesActive, EnvironmentVariableInfoStale } from '@/vs/workbench/contrib/terminal/browser/environmentVariableInfo.js';
+import { ITerminalConfigurationService, ITerminalInstanceService, ITerminalService } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
 
 const enum ProcessConstants {
     /**

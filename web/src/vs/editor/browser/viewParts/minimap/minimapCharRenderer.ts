@@ -5,8 +5,8 @@
 
 import { toUint8 } from '@vswork/core/common/uint.js';
 
-import { RGBA8 } from '../../../common/core/misc/rgba.js';
-import { Constants, getCharIndex } from './minimapCharSheet.js';
+import { RGBA8 } from '@/vs/editor/common/core/misc/rgba.js';
+import { Constants, getCharIndex } from '@/vs/editor/browser/viewParts/minimap/minimapCharSheet.js';
 
 export class MinimapCharRenderer {
     _minimapCharRendererBrand: void = undefined;

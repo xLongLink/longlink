@@ -22,22 +22,22 @@ import { IKeybindingService } from '@vswork/platform/keybinding/common/keybindin
 import { IMarkdownRendererService } from '@vswork/platform/markdown/browser/markdownRenderer.js';
 import { registerIcon } from '@vswork/platform/theme/common/iconRegistry.js';
 
-import { ICodeEditor } from '../../../browser/editorBrowser.js';
-import { getEditorMarkdownSanitizerConfig } from '../../../browser/editorMarkdownSanitizer.js';
-import { EditorOption } from '../../../common/config/editorOptions.js';
-import { Position } from '../../../common/core/position.js';
-import { Range } from '../../../common/core/range.js';
-import { LanguageFeatureRegistry } from '../../../common/languageFeatureRegistry.js';
-import { Hover, HoverContext, HoverProvider, HoverVerbosityAction } from '../../../common/languages.js';
-import { IModelDecoration, ITextModel } from '../../../common/model.js';
-import { ILanguageFeaturesService } from '../../../common/services/languageFeatures.js';
-import { getHoverProviderResultsAsAsyncIterable } from './getHover.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { getEditorMarkdownSanitizerConfig } from '@/vs/editor/browser/editorMarkdownSanitizer.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { LanguageFeatureRegistry } from '@/vs/editor/common/languageFeatureRegistry.js';
+import { Hover, HoverContext, HoverProvider, HoverVerbosityAction } from '@/vs/editor/common/languages.js';
+import { IModelDecoration, ITextModel } from '@/vs/editor/common/model.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+import { getHoverProviderResultsAsAsyncIterable } from '@/vs/editor/contrib/hover/browser/getHover.js';
 import {
     DECREASE_HOVER_VERBOSITY_ACTION_ID,
     HIDE_LONG_LINE_WARNING_HOVER_ACTION_ID,
     INCREASE_HOVER_VERBOSITY_ACTION_ID
-} from './hoverActionIds.js';
-import { HoverStartSource } from './hoverOperation.js';
+} from '@/vs/editor/contrib/hover/browser/hoverActionIds.js';
+import { HoverStartSource } from '@/vs/editor/contrib/hover/browser/hoverOperation.js';
 import {
     HoverAnchor,
     HoverAnchorType,
@@ -48,7 +48,7 @@ import {
     IRenderedHoverPart,
     IRenderedHoverParts,
     RenderedHoverParts
-} from './hoverTypes.js';
+} from '@/vs/editor/contrib/hover/browser/hoverTypes.js';
 
 const $ = dom.$;
 const increaseHoverVerbosityIcon = registerIcon(

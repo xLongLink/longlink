@@ -8,12 +8,12 @@ import { CancellationToken, CancellationTokenSource } from '@vswork/core/common/
 import { CancellationError } from '@vswork/core/common/errors.js';
 import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
 
-import { ILogService } from '../../log/common/log.js';
-import { backoffDelay, BackoffPolicy } from './backoff.js';
-import { GitHubCredential } from './githubCredentialService.js';
-import { GitHubGraphQLError, IGitHubTransport } from './githubTransport.js';
-import { GitHubHostCapabilities, IGitHubEndpointProvider } from './githubTypes.js';
-import { IRequestScheduler, systemRequestScheduler } from './scheduler.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { backoffDelay, BackoffPolicy } from '@/vs/platform/github/common/backoff.js';
+import { GitHubCredential } from '@/vs/platform/github/common/githubCredentialService.js';
+import { GitHubGraphQLError, IGitHubTransport } from '@/vs/platform/github/common/githubTransport.js';
+import { GitHubHostCapabilities, IGitHubEndpointProvider } from '@/vs/platform/github/common/githubTypes.js';
+import { IRequestScheduler, systemRequestScheduler } from '@/vs/platform/github/common/scheduler.js';
 
 const unavailableCapabilities: GitHubHostCapabilities = {
     graphql: false,

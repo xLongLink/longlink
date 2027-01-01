@@ -17,18 +17,18 @@ import { ContextKeyExpression, IContextKeyService } from '@vswork/platform/conte
 import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
 import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
 
-import { IComposite } from '../../common/composite.js';
-import { IPaneComposite } from '../../common/panecomposite.js';
-import { ViewContainerLocation } from '../../common/views.js';
+import { IComposite } from '@/vs/workbench/common/composite.js';
+import { IPaneComposite } from '@/vs/workbench/common/panecomposite.js';
+import { ViewContainerLocation } from '@/vs/workbench/common/views.js';
 import {
     GroupDirection,
     GroupLocation,
     IEditorGroupsService,
     IFindGroupScope
-} from '../../services/editor/common/editorGroupsService.js';
-import { IEditorService } from '../../services/editor/common/editorService.js';
-import { IWorkbenchLayoutService, Parts } from '../../services/layout/browser/layoutService.js';
-import { IPaneCompositePartService } from '../../services/panecomposite/browser/panecomposite.js';
+} from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IWorkbenchLayoutService, Parts } from '@/vs/workbench/services/layout/browser/layoutService.js';
+import { IPaneCompositePartService } from '@/vs/workbench/services/panecomposite/browser/panecomposite.js';
 
 export const NAVIGATE_VIEW_COMMANDS = {
     left: 'workbench.action.navigateLeft',

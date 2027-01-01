@@ -13,7 +13,7 @@ import {
     FuzzyScorer
 } from '@vswork/core/common/filters.js';
 
-import { SimpleCompletionItem } from './simpleCompletionItem.js';
+import { SimpleCompletionItem } from '@/vs/workbench/services/suggest/browser/simpleCompletionItem.js';
 
 export interface ISimpleCompletionStats {
     pLabelLen: number;

@@ -9,9 +9,9 @@ import { IExtensionDescription } from '@vswork/platform/extensions/common/extens
 import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
 import { ILogService } from '@vswork/platform/log/common/log.js';
 
-import { IEnvironment, IStaticWorkspaceData } from '../../services/extensions/common/extensionHostProtocol.js';
-import { IExtHostConsumerFileSystem } from './extHostFileSystemConsumer.js';
-import { IExtHostInitDataService } from './extHostInitDataService.js';
+import { IEnvironment, IStaticWorkspaceData } from '@/vs/workbench/services/extensions/common/extensionHostProtocol.js';
+import { IExtHostConsumerFileSystem } from '@/vs/workbench/api/common/extHostFileSystemConsumer.js';
+import { IExtHostInitDataService } from '@/vs/workbench/api/common/extHostInitDataService.js';
 
 export const IExtensionStoragePaths = createDecorator<IExtensionStoragePaths>('IExtensionStoragePaths');
 

@@ -8,8 +8,8 @@ import { IJSONSchema } from '@vswork/core/common/jsonSchema.js';
 import * as Objects from '@vswork/core/common/objects.js';
 import * as nls from '@vswork/core/nls.js';
 
-import commonSchema from './jsonSchemaCommon.js';
-import { ProblemMatcherRegistry } from './problemMatcher.js';
+import commonSchema from '@/vs/workbench/contrib/tasks/common/jsonSchemaCommon.js';
+import { ProblemMatcherRegistry } from '@/vs/workbench/contrib/tasks/common/problemMatcher.js';
 
 const schema: IJSONSchema = {
     oneOf: [

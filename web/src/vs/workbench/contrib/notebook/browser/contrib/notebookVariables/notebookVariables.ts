@@ -14,17 +14,17 @@ import { IContextKey, IContextKeyService } from '@vswork/platform/contextkey/com
 import { SyncDescriptor } from '@vswork/platform/instantiation/common/descriptors.js';
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 
-import { IWorkbenchContribution } from '../../../../../common/contributions.js';
-import { Extensions, IViewDescriptorService, IViewsRegistry } from '../../../../../common/views.js';
-import { IEditorService } from '../../../../../services/editor/common/editorService.js';
-import { NotebookSetting } from '../../../common/notebookCommon.js';
-import { INotebookExecutionStateService } from '../../../common/notebookExecutionStateService.js';
-import { INotebookKernelService } from '../../../common/notebookKernelService.js';
-import { INotebookService } from '../../../common/notebookService.js';
-import { getNotebookEditorFromEditorPane } from '../../notebookBrowser.js';
-import { variablesViewIcon } from '../../notebookIcons.js';
-import { NOTEBOOK_VARIABLE_VIEW_ENABLED } from './notebookVariableContextKeys.js';
-import { NotebookVariablesView } from './notebookVariablesView.js';
+import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
+import { Extensions, IViewDescriptorService, IViewsRegistry } from '@/vs/workbench/common/views.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { NotebookSetting } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { INotebookExecutionStateService } from '@/vs/workbench/contrib/notebook/common/notebookExecutionStateService.js';
+import { INotebookKernelService } from '@/vs/workbench/contrib/notebook/common/notebookKernelService.js';
+import { INotebookService } from '@/vs/workbench/contrib/notebook/common/notebookService.js';
+import { getNotebookEditorFromEditorPane } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { variablesViewIcon } from '@/vs/workbench/contrib/notebook/browser/notebookIcons.js';
+import { NOTEBOOK_VARIABLE_VIEW_ENABLED } from '@/vs/workbench/contrib/notebook/browser/contrib/notebookVariables/notebookVariableContextKeys.js';
+import { NotebookVariablesView } from '@/vs/workbench/contrib/notebook/browser/contrib/notebookVariables/notebookVariablesView.js';
 
 export class NotebookVariables extends Disposable implements IWorkbenchContribution {
     static readonly ID = 'workbench.contrib.notebookVariables';

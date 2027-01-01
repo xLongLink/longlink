@@ -10,9 +10,9 @@ import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
 import { equals } from '@vswork/core/common/objects.js';
 import { IChannel, IServerChannel } from '@vswork/core/parts/ipc/common/ipc.js';
 
-import { ILogService } from '../../log/common/log.js';
-import { INativeManagedSettingsService, ManagedSettingsData } from './copilotManagedSettings.js';
-import { PolicyDefinition } from './policy.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { INativeManagedSettingsService, ManagedSettingsData } from '@/vs/platform/policy/common/copilotManagedSettings.js';
+import { PolicyDefinition } from '@/vs/platform/policy/common/policy.js';
 
 export class NativeManagedSettingsChannel implements IServerChannel {
     private readonly disposables = new DisposableStore();

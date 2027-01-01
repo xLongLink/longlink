@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { emptyMatches, IMatch, matchesFuzzy } from './filters.js';
-import { ltrim } from './strings.js';
-import { ThemeIcon } from './themables.js';
+import { emptyMatches, IMatch, matchesFuzzy } from '@/vs/base/common/filters.js';
+import { ltrim } from '@/vs/base/common/strings.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
 
 const iconStartMarker = '$(';
 

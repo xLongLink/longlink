@@ -1,6 +1,8 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
 import { QueryClient } from '@tanstack/react-query';
+import { TestAccountProvider, user } from '@web/tests/platform/render';
+import { withMounted } from '@web/tests/render';
 import { act, useEffect } from 'react';
 import { Route, Routes } from 'react-router';
 import { expect, it, vi } from 'vitest';
@@ -9,9 +11,6 @@ import { ApiBoundary } from '@/components/api';
 import { ApiErrorContext } from '@/lib/errors';
 import AdminAccess from '@/platform/layouts/admin-access';
 import Editor from '@/platform/layouts/editor';
-
-import { withMounted } from '../../render';
-import { TestAccountProvider, user } from '../render';
 
 function ProtectedAdmin({ onMount }: { onMount: () => void }) {
     useEffect(onMount, [onMount]);

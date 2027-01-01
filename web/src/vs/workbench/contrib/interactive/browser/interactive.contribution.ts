@@ -45,12 +45,12 @@ import {
     registerColor
 } from '@vswork/platform/theme/common/colorRegistry.js';
 
-import { EditorPaneDescriptor, IEditorPaneRegistry } from '../../../browser/editor.js';
+import { EditorPaneDescriptor, IEditorPaneRegistry } from '@/vs/workbench/browser/editor.js';
 import {
     IWorkbenchContribution,
     registerWorkbenchContribution2,
     WorkbenchPhase
-} from '../../../common/contributions.js';
+} from '@/vs/workbench/common/contributions.js';
 import {
     EditorExtensions,
     EditorsOrder,
@@ -58,27 +58,27 @@ import {
     IEditorFactoryRegistry,
     IEditorSerializer,
     IUntypedEditorInput
-} from '../../../common/editor.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
-import { PANEL_BORDER } from '../../../common/theme.js';
-import { columnToEditorGroup } from '../../../services/editor/common/editorGroupColumn.js';
-import { IEditorGroupsService } from '../../../services/editor/common/editorGroupsService.js';
+} from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { PANEL_BORDER } from '@/vs/workbench/common/theme.js';
+import { columnToEditorGroup } from '@/vs/workbench/services/editor/common/editorGroupColumn.js';
+import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
 import {
     IEditorResolverService,
     RegisteredEditorPriority
-} from '../../../services/editor/common/editorResolverService.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { IExtensionService } from '../../../services/extensions/common/extensions.js';
-import { IWorkingCopyIdentifier } from '../../../services/workingCopy/common/workingCopy.js';
+} from '@/vs/workbench/services/editor/common/editorResolverService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { IWorkingCopyIdentifier } from '@/vs/workbench/services/workingCopy/common/workingCopy.js';
 import {
     IWorkingCopyEditorHandler,
     IWorkingCopyEditorService
-} from '../../../services/workingCopy/common/workingCopyEditorService.js';
-import { ResourceNotebookCellEdit } from '../../bulkEdit/browser/bulkCellEdits.js';
-import { NOTEBOOK_EDITOR_WIDGET_ACTION_WEIGHT } from '../../notebook/browser/controller/coreActions.js';
-import { INotebookEditorOptions } from '../../notebook/browser/notebookBrowser.js';
-import * as icons from '../../notebook/browser/notebookIcons.js';
-import { INotebookEditorService } from '../../notebook/browser/services/notebookEditorService.js';
+} from '@/vs/workbench/services/workingCopy/common/workingCopyEditorService.js';
+import { ResourceNotebookCellEdit } from '@/vs/workbench/contrib/bulkEdit/browser/bulkCellEdits.js';
+import { NOTEBOOK_EDITOR_WIDGET_ACTION_WEIGHT } from '@/vs/workbench/contrib/notebook/browser/controller/coreActions.js';
+import { INotebookEditorOptions } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import * as icons from '@/vs/workbench/contrib/notebook/browser/notebookIcons.js';
+import { INotebookEditorService } from '@/vs/workbench/contrib/notebook/browser/services/notebookEditorService.js';
 import {
     CellEditType,
     CellKind,
@@ -86,20 +86,20 @@ import {
     INTERACTIVE_WINDOW_EDITOR_ID,
     NotebookSetting,
     NotebookWorkingCopyTypeIdentifier
-} from '../../notebook/common/notebookCommon.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
 import {
     InteractiveWindowOpen,
     IS_COMPOSITE_NOTEBOOK,
     NOTEBOOK_EDITOR_FOCUSED
-} from '../../notebook/common/notebookContextKeys.js';
-import { INotebookKernelService } from '../../notebook/common/notebookKernelService.js';
-import { INotebookService } from '../../notebook/common/notebookService.js';
-import { isReplEditorControl, ReplEditorControl } from '../../replNotebook/browser/replEditor.js';
-import { INTERACTIVE_INPUT_CURSOR_BOUNDARY, ReplEditorSettings } from './interactiveCommon.js';
-import { IInteractiveDocumentService, InteractiveDocumentService } from './interactiveDocumentService.js';
-import { InteractiveEditor } from './interactiveEditor.js';
-import { InteractiveEditorInput } from './interactiveEditorInput.js';
-import { IInteractiveHistoryService, InteractiveHistoryService } from './interactiveHistoryService.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookContextKeys.js';
+import { INotebookKernelService } from '@/vs/workbench/contrib/notebook/common/notebookKernelService.js';
+import { INotebookService } from '@/vs/workbench/contrib/notebook/common/notebookService.js';
+import { isReplEditorControl, ReplEditorControl } from '@/vs/workbench/contrib/replNotebook/browser/replEditor.js';
+import { INTERACTIVE_INPUT_CURSOR_BOUNDARY, ReplEditorSettings } from '@/vs/workbench/contrib/interactive/browser/interactiveCommon.js';
+import { IInteractiveDocumentService, InteractiveDocumentService } from '@/vs/workbench/contrib/interactive/browser/interactiveDocumentService.js';
+import { InteractiveEditor } from '@/vs/workbench/contrib/interactive/browser/interactiveEditor.js';
+import { InteractiveEditorInput } from '@/vs/workbench/contrib/interactive/browser/interactiveEditorInput.js';
+import { IInteractiveHistoryService, InteractiveHistoryService } from '@/vs/workbench/contrib/interactive/browser/interactiveHistoryService.js';
 
 const interactiveWindowCategory: ILocalizedString = localize2('interactiveWindow', 'Interactive Window');
 

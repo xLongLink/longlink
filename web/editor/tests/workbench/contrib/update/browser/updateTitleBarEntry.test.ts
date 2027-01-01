@@ -24,18 +24,18 @@ import { TestConfigurationService } from '@vswork/platform/tests/configuration/c
 import { MockContextKeyService } from '@vswork/platform/tests/keybinding/common/mockKeybindingService.js';
 import { IUpdateService, State } from '@vswork/platform/update/common/update.js';
 
-import { InEditorZenModeContext } from '../../../../../../src/vs/workbench/common/contextkeys.js';
+import { InEditorZenModeContext } from '@/vs/workbench/common/contextkeys.js';
 import {
     getAdditionalUpdateTitleBarMenuWhen,
     UpdateTitleBarEntry
-} from '../../../../../../src/vs/workbench/contrib/update/browser/updateTitleBarEntry.js';
-import { UpdateTooltip } from '../../../../../../src/vs/workbench/contrib/update/browser/updateTooltip.js';
+} from '@/vs/workbench/contrib/update/browser/updateTitleBarEntry.js';
+import { UpdateTooltip } from '@/vs/workbench/contrib/update/browser/updateTooltip.js';
 import {
     UpdateGlobalActivityBadgeVisibleContext,
     UpdateTitleBarChatInProgressContext,
     UpdateTitleBarContext,
     UpdateTitleBarEditorVisibleContext
-} from '../../../../../../src/vs/workbench/contrib/update/common/update.js';
+} from '@/vs/workbench/contrib/update/common/update.js';
 
 class TestCommandService extends mock<ICommandService>() {
     private readonly _onDidExecuteCommand = new Emitter<ICommandEvent>();

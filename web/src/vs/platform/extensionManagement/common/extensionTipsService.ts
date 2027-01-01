@@ -21,20 +21,20 @@ import {
     IExtensionRecommendationNotificationService,
     RecommendationsNotificationResult,
     RecommendationSource
-} from '../../extensionRecommendations/common/extensionRecommendations.js';
-import { ExtensionType } from '../../extensions/common/extensions.js';
-import { IFileService } from '../../files/common/files.js';
-import { IProductService } from '../../product/common/productService.js';
-import { IStorageService, StorageScope, StorageTarget } from '../../storage/common/storage.js';
-import { ITelemetryService } from '../../telemetry/common/telemetry.js';
+} from '@/vs/platform/extensionRecommendations/common/extensionRecommendations.js';
+import { ExtensionType } from '@/vs/platform/extensions/common/extensions.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { IProductService } from '@/vs/platform/product/common/productService.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
 import {
     IConfigBasedExtensionTip,
     IExecutableBasedExtensionTip,
     IExtensionManagementService,
     IExtensionTipsService,
     ILocalExtension
-} from './extensionManagement.js';
-import { areSameExtensions, isRecord } from './extensionManagementUtil.js';
+} from '@/vs/platform/extensionManagement/common/extensionManagement.js';
+import { areSameExtensions, isRecord } from '@/vs/platform/extensionManagement/common/extensionManagementUtil.js';
 
 //#region Base Extension Tips Service
 

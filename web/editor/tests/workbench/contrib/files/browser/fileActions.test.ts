@@ -19,19 +19,19 @@ import { INotificationService } from '@vswork/platform/notification/common/notif
 import { TestClipboardService } from '@vswork/platform/tests/clipboard/common/testClipboardService.js';
 import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
 
-import { ExplorerService } from '../../../../../../src/vs/workbench/contrib/files/browser/explorerService.js';
+import { ExplorerService } from '@/vs/workbench/contrib/files/browser/explorerService.js';
 import {
     cutFileHandler,
     incrementFileName,
     NEW_FILE_COMMAND_ID,
     pasteFileHandler
-} from '../../../../../../src/vs/workbench/contrib/files/browser/fileActions.js';
-import { IExplorerService, IExplorerView } from '../../../../../../src/vs/workbench/contrib/files/browser/files.js';
-import { ExplorerItem } from '../../../../../../src/vs/workbench/contrib/files/common/explorerModel.js';
-import { IHostService } from '../../../../../../src/vs/workbench/services/host/browser/host.js';
-import { IViewsService } from '../../../../../../src/vs/workbench/services/views/common/viewsService.js';
-import { workbenchInstantiationService } from '../../../browser/workbenchTestServices.js';
-import { NullFilesConfigurationService } from '../../../common/workbenchTestServices.js';
+} from '@/vs/workbench/contrib/files/browser/fileActions.js';
+import { IExplorerService, IExplorerView } from '@/vs/workbench/contrib/files/browser/files.js';
+import { ExplorerItem } from '@/vs/workbench/contrib/files/common/explorerModel.js';
+import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
+import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
+import { workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
+import { NullFilesConfigurationService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
 
 suite('Files - Paste', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

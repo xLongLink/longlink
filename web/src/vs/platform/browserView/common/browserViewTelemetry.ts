@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { ITelemetryService } from '../../telemetry/common/telemetry.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
 
 /** Source of an Integrated Browser open event. */
 export type IntegratedBrowserOpenSource =

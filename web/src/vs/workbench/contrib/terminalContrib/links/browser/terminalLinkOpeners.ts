@@ -29,16 +29,16 @@ import {
     getWindowMainPart,
     IEditorGroup,
     IEditorGroupsService
-} from '../../../../services/editor/common/editorGroupsService.js';
-import { IEditorService } from '../../../../services/editor/common/editorService.js';
-import { IWorkbenchEnvironmentService } from '../../../../services/environment/common/environmentService.js';
-import { IHostService } from '../../../../services/host/browser/host.js';
-import { QueryBuilder } from '../../../../services/search/common/queryBuilder.js';
-import { ISearchService } from '../../../../services/search/common/search.js';
-import { ITerminalLinkOpener, ITerminalSimpleLink, TerminalBuiltinLinkType } from './links.js';
-import { osPathModule, updateLinkWithRelativeCwd } from './terminalLinkHelpers.js';
-import { detectLinks, getLinkSuffix, ILinkSuffix } from './terminalLinkParsing.js';
-import { getTerminalLinkType } from './terminalLocalLinkDetector.js';
+} from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
+import { QueryBuilder } from '@/vs/workbench/services/search/common/queryBuilder.js';
+import { ISearchService } from '@/vs/workbench/services/search/common/search.js';
+import { ITerminalLinkOpener, ITerminalSimpleLink, TerminalBuiltinLinkType } from '@/vs/workbench/contrib/terminalContrib/links/browser/links.js';
+import { osPathModule, updateLinkWithRelativeCwd } from '@/vs/workbench/contrib/terminalContrib/links/browser/terminalLinkHelpers.js';
+import { detectLinks, getLinkSuffix, ILinkSuffix } from '@/vs/workbench/contrib/terminalContrib/links/browser/terminalLinkParsing.js';
+import { getTerminalLinkType } from '@/vs/workbench/contrib/terminalContrib/links/browser/terminalLocalLinkDetector.js';
 
 function getSuffixSelection(suffix: ILinkSuffix | null | undefined): ITextEditorSelection | undefined {
     return suffix?.row === undefined

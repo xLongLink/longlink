@@ -9,10 +9,10 @@ import { DisposableStore } from '@vswork/core/common/lifecycle.js';
 import { IExtensionDescription } from '@vswork/platform/extensions/common/extensions.js';
 import type * as vscode from 'vscode';
 
-import { asWebviewUri, webviewGenericCspSource, WebviewRemoteInfo } from '../../contrib/webview/common/webview.js';
-import { ExtHostEditorInsetsShape, MainThreadEditorInsetsShape } from './extHost.protocol.js';
-import { ExtHostTextEditor } from './extHostTextEditor.js';
-import { ExtHostEditors } from './extHostTextEditors.js';
+import { asWebviewUri, webviewGenericCspSource, WebviewRemoteInfo } from '@/vs/workbench/contrib/webview/common/webview.js';
+import { ExtHostEditorInsetsShape, MainThreadEditorInsetsShape } from '@/vs/workbench/api/common/extHost.protocol.js';
+import { ExtHostTextEditor } from '@/vs/workbench/api/common/extHostTextEditor.js';
+import { ExtHostEditors } from '@/vs/workbench/api/common/extHostTextEditors.js';
 
 export class ExtHostEditorInsets implements ExtHostEditorInsetsShape {
     private _handlePool = 0;

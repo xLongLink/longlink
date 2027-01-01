@@ -25,16 +25,16 @@ import {
 } from '@vswork/platform/quickinput/common/quickInput.js';
 import type { ILink } from '@xterm/xterm';
 
-import { PickerEditorState } from '../../../../browser/quickaccess.js';
+import { PickerEditorState } from '@/vs/workbench/browser/quickaccess.js';
 import {
     type IDetachedTerminalInstance,
     type ITerminalInstance,
     TerminalLinkQuickPickEvent
-} from '../../../terminal/browser/terminal.js';
-import { TerminalBuiltinLinkType } from './links.js';
-import type { TerminalLink } from './terminalLink.js';
-import { IDetectedLinks } from './terminalLinkManager.js';
-import { getLinkSuffix } from './terminalLinkParsing.js';
+} from '@/vs/workbench/contrib/terminal/browser/terminal.js';
+import { TerminalBuiltinLinkType } from '@/vs/workbench/contrib/terminalContrib/links/browser/links.js';
+import type { TerminalLink } from '@/vs/workbench/contrib/terminalContrib/links/browser/terminalLink.js';
+import { IDetectedLinks } from '@/vs/workbench/contrib/terminalContrib/links/browser/terminalLinkManager.js';
+import { getLinkSuffix } from '@/vs/workbench/contrib/terminalContrib/links/browser/terminalLinkParsing.js';
 
 export class TerminalLinkQuickpick extends DisposableStore {
     private readonly _editorSequencer = new Sequencer();

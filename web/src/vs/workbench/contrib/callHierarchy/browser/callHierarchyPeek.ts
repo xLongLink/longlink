@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import './media/callHierarchy.css';
+import '@/vs/workbench/contrib/callHierarchy/browser/media/callHierarchy.css';
 import { Dimension, isKeyboardEvent } from '@vswork/core/browser/dom.js';
 import { Orientation, Sizing, SplitView } from '@vswork/ui/base/splitview/splitview.js';
 import { IAsyncDataTreeViewState } from '@vswork/ui/base/tree/asyncDataTree.js';
@@ -37,9 +37,9 @@ import { IWorkbenchAsyncDataTreeOptions, WorkbenchAsyncDataTree } from '@vswork/
 import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
 import { IColorTheme, IThemeService, themeColorFromId } from '@vswork/platform/theme/common/themeService.js';
 
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { CallHierarchyDirection, CallHierarchyModel } from '../common/callHierarchy.js';
-import * as callHTree from './callHierarchyTree.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { CallHierarchyDirection, CallHierarchyModel } from '@/vs/workbench/contrib/callHierarchy/common/callHierarchy.js';
+import * as callHTree from '@/vs/workbench/contrib/callHierarchy/browser/callHierarchyTree.js';
 
 const enum State {
     Loading = 'loading',

@@ -59,20 +59,20 @@ import {
 } from '@vswork/platform/quickinput/common/quickInput.js';
 import { themeColorFromId } from '@vswork/platform/theme/common/themeService.js';
 
-import { ActiveEditorContext } from '../../../common/contextkeys.js';
-import { TEXT_FILE_EDITOR_ID } from '../../files/common/files.js';
-import { getTestingConfiguration, TestingConfigKeys } from '../common/configuration.js';
-import { TestCommandId, Testing } from '../common/constants.js';
-import { FileCoverage } from '../common/testCoverage.js';
-import { ITestCoverageService } from '../common/testCoverageService.js';
-import { TestId } from '../common/testId.js';
-import { TestingContextKeys } from '../common/testingContextKeys.js';
-import { ITestService } from '../common/testService.js';
-import { CoverageDetails, DetailType, IDeclarationCoverage, IStatementCoverage } from '../common/testTypes.js';
-import * as coverUtils from './codeCoverageDisplayUtils.js';
-import { testingCoverageMissingBranch, testingCoverageReport, testingFilterIcon, testingRerunIcon } from './icons.js';
-import { ManagedTestCoverageBars } from './testCoverageBars.js';
-import { testingCoveredMinimapBackground, testingUncoveredMinimapBackground } from './theme.js';
+import { ActiveEditorContext } from '@/vs/workbench/common/contextkeys.js';
+import { TEXT_FILE_EDITOR_ID } from '@/vs/workbench/contrib/files/common/files.js';
+import { getTestingConfiguration, TestingConfigKeys } from '@/vs/workbench/contrib/testing/common/configuration.js';
+import { TestCommandId, Testing } from '@/vs/workbench/contrib/testing/common/constants.js';
+import { FileCoverage } from '@/vs/workbench/contrib/testing/common/testCoverage.js';
+import { ITestCoverageService } from '@/vs/workbench/contrib/testing/common/testCoverageService.js';
+import { TestId } from '@/vs/workbench/contrib/testing/common/testId.js';
+import { TestingContextKeys } from '@/vs/workbench/contrib/testing/common/testingContextKeys.js';
+import { ITestService } from '@/vs/workbench/contrib/testing/common/testService.js';
+import { CoverageDetails, DetailType, IDeclarationCoverage, IStatementCoverage } from '@/vs/workbench/contrib/testing/common/testTypes.js';
+import * as coverUtils from '@/vs/workbench/contrib/testing/browser/codeCoverageDisplayUtils.js';
+import { testingCoverageMissingBranch, testingCoverageReport, testingFilterIcon, testingRerunIcon } from '@/vs/workbench/contrib/testing/browser/icons.js';
+import { ManagedTestCoverageBars } from '@/vs/workbench/contrib/testing/browser/testCoverageBars.js';
+import { testingCoveredMinimapBackground, testingUncoveredMinimapBackground } from '@/vs/workbench/contrib/testing/browser/theme.js';
 
 const CLASS_HIT = 'coverage-deco-hit';
 const CLASS_MISS = 'coverage-deco-miss';

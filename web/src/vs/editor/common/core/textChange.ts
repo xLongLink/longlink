@@ -5,7 +5,7 @@
 
 import * as buffer from '@vswork/core/common/buffer.js';
 
-import { decodeUTF16LE } from './stringBuilder.js';
+import { decodeUTF16LE } from '@/vs/editor/common/core/stringBuilder.js';
 
 function escapeNewLine(str: string): string {
     return str.replace(/\n/g, '\\n').replace(/\r/g, '\\r');

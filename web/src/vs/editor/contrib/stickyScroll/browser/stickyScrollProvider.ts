@@ -10,15 +10,15 @@ import { onUnexpectedError } from '@vswork/core/common/errors.js';
 import { Emitter, Event } from '@vswork/core/common/event.js';
 import { Disposable, DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
 
-import { ICodeEditor } from '../../../browser/editorBrowser.js';
-import { EditorOption } from '../../../common/config/editorOptions.js';
-import { Position } from '../../../common/core/position.js';
-import { Range } from '../../../common/core/range.js';
-import { ILanguageConfigurationService } from '../../../common/languages/languageConfigurationRegistry.js';
-import { ILanguageFeaturesService } from '../../../common/services/languageFeatures.js';
-import { IOutlineModelService } from '../../documentSymbols/browser/outlineModel.js';
-import { StickyElement, StickyModel, StickyRange } from './stickyScrollElement.js';
-import { IStickyModelProvider, StickyModelProvider } from './stickyScrollModelProvider.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { ILanguageConfigurationService } from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+import { IOutlineModelService } from '@/vs/editor/contrib/documentSymbols/browser/outlineModel.js';
+import { StickyElement, StickyModel, StickyRange } from '@/vs/editor/contrib/stickyScroll/browser/stickyScrollElement.js';
+import { IStickyModelProvider, StickyModelProvider } from '@/vs/editor/contrib/stickyScroll/browser/stickyScrollModelProvider.js';
 
 export class StickyLineCandidate {
     constructor(

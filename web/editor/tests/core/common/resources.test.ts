@@ -4,10 +4,10 @@
  *--------------------------------------------------------------------------------------------*/
 import assert from 'assert';
 
-import { toSlashes } from '../../../../src/vs/base/common/extpath.js';
-import { Schemas } from '../../../../src/vs/base/common/network.js';
-import { posix, win32 } from '../../../../src/vs/base/common/path.js';
-import { isWindows } from '../../../../src/vs/base/common/platform.js';
+import { toSlashes } from '@/vs/base/common/extpath.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { posix, win32 } from '@/vs/base/common/path.js';
+import { isWindows } from '@/vs/base/common/platform.js';
 import {
     addTrailingPathSeparator,
     basename,
@@ -22,9 +22,9 @@ import {
     relativePath,
     removeTrailingPathSeparator,
     resolvePath
-} from '../../../../src/vs/base/common/resources.js';
-import { URI } from '../../../../src/vs/base/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from './utils.js';
+} from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 suite('Resources', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

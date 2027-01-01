@@ -5,8 +5,8 @@
 
 import { Emitter } from '@vswork/core/common/event.js';
 
-import { ITerminalChildProcess } from '../terminal.js';
-import { INaiveCwdDetectionCapability, TerminalCapability } from './capabilities.js';
+import { ITerminalChildProcess } from '@/vs/platform/terminal/common/terminal.js';
+import { INaiveCwdDetectionCapability, TerminalCapability } from '@/vs/platform/terminal/common/capabilities/capabilities.js';
 
 export class NaiveCwdDetectionCapability implements INaiveCwdDetectionCapability {
     constructor(private readonly _process: ITerminalChildProcess) {}

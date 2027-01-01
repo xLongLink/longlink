@@ -7,25 +7,25 @@ import assert from 'assert';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 import { ServiceCollection } from '@vswork/platform/instantiation/common/serviceCollection.js';
 
-import { Range } from '../../../../../../src/vs/editor/common/core/range.js';
-import { StandardTokenType } from '../../../../../../src/vs/editor/common/encodedTokenAttributes.js';
-import { ILanguageService } from '../../../../../../src/vs/editor/common/languages/language.js';
-import { ILanguageConfigurationService } from '../../../../../../src/vs/editor/common/languages/languageConfigurationRegistry.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { StandardTokenType } from '@/vs/editor/common/encodedTokenAttributes.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { ILanguageConfigurationService } from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
 import {
     IndentationContextProcessor,
     ProcessedIndentRulesSupport
-} from '../../../../../../src/vs/editor/common/languages/supports/indentationLineProcessor.js';
-import { LanguageService } from '../../../../../../src/vs/editor/common/services/languageService.js';
-import { withTestCodeEditor } from '../../../browser/testCodeEditor.js';
-import { TestLanguageConfigurationService } from '../../../common/modes/testLanguageConfigurationService.js';
-import { createTextModel } from '../../../common/testTextModel.js';
+} from '@/vs/editor/common/languages/supports/indentationLineProcessor.js';
+import { LanguageService } from '@/vs/editor/common/services/languageService.js';
+import { withTestCodeEditor } from '@web/editor/tests/editor/browser/testCodeEditor.js';
+import { TestLanguageConfigurationService } from '@web/editor/tests/editor/common/modes/testLanguageConfigurationService.js';
+import { createTextModel } from '@web/editor/tests/editor/common/testTextModel.js';
 import {
     Language,
     registerLanguage,
     registerLanguageConfiguration,
     registerTokenizationSupport,
     StandardTokenTypeData
-} from './indentation.test.js';
+} from '@web/editor/tests/editor/contrib/indentation/browser/indentation.test.js';
 
 suite('Indentation Context Processor - TypeScript/JavaScript', () => {
     const languageId = Language.TypeScript;

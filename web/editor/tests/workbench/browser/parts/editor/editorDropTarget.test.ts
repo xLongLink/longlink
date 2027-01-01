@@ -27,17 +27,17 @@ import {
     DraggedEditorIdentifier,
     registerContentDropTarget,
     registerInputDropTarget
-} from '../../../../../../src/vs/workbench/browser/dnd.js';
+} from '@/vs/workbench/browser/dnd.js';
 import {
     DEFAULT_EDITOR_MIN_DIMENSIONS,
     DEFAULT_EDITOR_PART_OPTIONS,
     GroupTransferKind,
     IEditorGroupsView,
     IEditorGroupView
-} from '../../../../../../src/vs/workbench/browser/parts/editor/editor.js';
-import { EditorDropTarget } from '../../../../../../src/vs/workbench/browser/parts/editor/editorDropTarget.js';
-import { EditorInputCapabilities, EditorInputWithOptions, GroupIdentifier } from '../../../../../../src/vs/workbench/common/editor.js';
-import { EditorInput } from '../../../../../../src/vs/workbench/common/editor/editorInput.js';
+} from '@/vs/workbench/browser/parts/editor/editor.js';
+import { EditorDropTarget } from '@/vs/workbench/browser/parts/editor/editorDropTarget.js';
+import { EditorInputCapabilities, EditorInputWithOptions, GroupIdentifier } from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
 import {
     GroupDirection,
     IEditorGroup,
@@ -45,8 +45,8 @@ import {
     IEditorPart,
     IMergeGroupOptions,
     MergeGroupMode
-} from '../../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IEditorService } from '../../../../../../src/vs/workbench/services/editor/common/editorService.js';
+} from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 
 suite('EditorDropTarget', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

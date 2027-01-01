@@ -10,7 +10,7 @@ import { localize } from '@vswork/core/nls.js';
 import { IModelService } from '@vswork/editor/common/services/model.js';
 import { ICommandService } from '@vswork/platform/commands/common/commands.js';
 
-import { canSwitchUntitledEditor } from '../../../common/contextkeys.js';
+import { canSwitchUntitledEditor } from '@/vs/workbench/common/contextkeys.js';
 import {
     DEFAULT_EDITOR_ASSOCIATION,
     EditorInputCapabilities,
@@ -18,17 +18,17 @@ import {
     isDiffEditorInput,
     isEditorInputWithDiffResources,
     SideBySideEditor
-} from '../../../common/editor.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
+} from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
 import {
     EditorMatches,
     IEditorResolverService,
     isUnconfiguredUniversalOptionalEditorMatch,
     RegisteredEditorInfo
-} from '../../../services/editor/common/editorResolverService.js';
-import { IEditorService, SIDE_GROUP } from '../../../services/editor/common/editorService.js';
-import { fillActiveEditorSelection, IEditorGroupView } from './editor.js';
-import { REOPEN_ACTIVE_EDITOR_WITH_COMMAND_ID } from './editorCommands.js';
+} from '@/vs/workbench/services/editor/common/editorResolverService.js';
+import { IEditorService, SIDE_GROUP } from '@/vs/workbench/services/editor/common/editorService.js';
+import { fillActiveEditorSelection, IEditorGroupView } from '@/vs/workbench/browser/parts/editor/editor.js';
+import { REOPEN_ACTIVE_EDITOR_WITH_COMMAND_ID } from '@/vs/workbench/browser/parts/editor/editorCommands.js';
 
 /**
  * Describes the editors available for the active editor's resource, i.e. the different editor types

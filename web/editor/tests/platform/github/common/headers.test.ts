@@ -7,7 +7,7 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { parseHeaderNumber, parseRetryAfter } from '../../../../../src/vs/platform/github/common/client/headers.js';
+import { parseHeaderNumber, parseRetryAfter } from '@/vs/platform/github/common/client/headers.js';
 
 suite('HTTP header readers', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

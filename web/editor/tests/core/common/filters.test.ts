@@ -23,8 +23,8 @@ import {
     matchesSubString,
     matchesWords,
     or
-} from '../../../../src/vs/base/common/filters.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from './utils.js';
+} from '@/vs/base/common/filters.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 function filterOk(
     filter: IFilter,

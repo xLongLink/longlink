@@ -7,10 +7,10 @@ import { URI, UriComponents } from '@vswork/core/common/uri.js';
 import { ILogService } from '@vswork/platform/log/common/log.js';
 import { NotebookEditor } from 'vscode';
 
-import { ExtHostInteractiveShape, IMainContext } from './extHost.protocol.js';
-import { ApiCommand, ApiCommandArgument, ApiCommandResult, ExtHostCommands } from './extHostCommands.js';
-import { ExtHostDocumentsAndEditors } from './extHostDocumentsAndEditors.js';
-import { ExtHostNotebookController } from './extHostNotebook.js';
+import { ExtHostInteractiveShape, IMainContext } from '@/vs/workbench/api/common/extHost.protocol.js';
+import { ApiCommand, ApiCommandArgument, ApiCommandResult, ExtHostCommands } from '@/vs/workbench/api/common/extHostCommands.js';
+import { ExtHostDocumentsAndEditors } from '@/vs/workbench/api/common/extHostDocumentsAndEditors.js';
+import { ExtHostNotebookController } from '@/vs/workbench/api/common/extHostNotebook.js';
 
 export class ExtHostInteractive implements ExtHostInteractiveShape {
     constructor(

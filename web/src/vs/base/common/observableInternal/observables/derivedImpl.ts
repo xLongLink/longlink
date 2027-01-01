@@ -10,19 +10,19 @@ import {
     IReaderWithStore,
     ISettableObservable,
     ITransaction
-} from '../base.js';
-import { createChangeContext, IChangeTracker } from '../changeTracker.js';
+} from '@/vs/base/common/observableInternal/base.js';
+import { createChangeContext, IChangeTracker } from '@/vs/base/common/observableInternal/changeTracker.js';
 import {
     assertFn,
     BugIndicatingError,
     DisposableStore,
     EqualityComparer,
     onBugIndicatingError
-} from '../commonFacade/deps.js';
-import { DebugLocation } from '../debugLocation.js';
-import { DebugNameData } from '../debugName.js';
-import { getLogger } from '../logging/logging.js';
-import { BaseObservable } from './baseObservable.js';
+} from '@/vs/base/common/observableInternal/commonFacade/deps.js';
+import { DebugLocation } from '@/vs/base/common/observableInternal/debugLocation.js';
+import { DebugNameData } from '@/vs/base/common/observableInternal/debugName.js';
+import { getLogger } from '@/vs/base/common/observableInternal/logging/logging.js';
+import { BaseObservable } from '@/vs/base/common/observableInternal/observables/baseObservable.js';
 
 export interface IDerivedReader<TChange = void> extends IReaderWithStore {
     /**

@@ -3,21 +3,21 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import './overlayWidgets.css';
+import '@/vs/editor/browser/viewParts/overlayWidgets/overlayWidgets.css';
 import * as dom from '@vswork/core/browser/dom.js';
 import { createFastDomNode, FastDomNode } from '@vswork/core/browser/fastDomNode.js';
 
-import { EditorOption } from '../../../common/config/editorOptions.js';
-import * as viewEvents from '../../../common/viewEvents.js';
-import { ViewContext } from '../../../common/viewModel/viewContext.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import * as viewEvents from '@/vs/editor/common/viewEvents.js';
+import { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
 import {
     IOverlayWidget,
     IOverlayWidgetPosition,
     IOverlayWidgetPositionCoordinates,
     OverlayWidgetPositionPreference
-} from '../../editorBrowser.js';
-import { RenderingContext, RestrictedRenderingContext } from '../../view/renderingContext.js';
-import { PartFingerprint, PartFingerprints, ViewPart } from '../../view/viewPart.js';
+} from '@/vs/editor/browser/editorBrowser.js';
+import { RenderingContext, RestrictedRenderingContext } from '@/vs/editor/browser/view/renderingContext.js';
+import { PartFingerprint, PartFingerprints, ViewPart } from '@/vs/editor/browser/view/viewPart.js';
 
 interface IWidgetData {
     widget: IOverlayWidget;

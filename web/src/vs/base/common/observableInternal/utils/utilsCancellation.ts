@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IObservable, IReader } from '../base.js';
-import { CancellationError, CancellationToken, CancellationTokenSource } from '../commonFacade/cancellation.js';
-import { IDisposable, strictEquals } from '../commonFacade/deps.js';
-import { DebugLocation } from '../debugLocation.js';
-import { DebugNameData } from '../debugName.js';
-import { Derived } from '../observables/derivedImpl.js';
-import { autorun } from '../reactions/autorun.js';
+import { IObservable, IReader } from '@/vs/base/common/observableInternal/base.js';
+import { CancellationError, CancellationToken, CancellationTokenSource } from '@/vs/base/common/observableInternal/commonFacade/cancellation.js';
+import { IDisposable, strictEquals } from '@/vs/base/common/observableInternal/commonFacade/deps.js';
+import { DebugLocation } from '@/vs/base/common/observableInternal/debugLocation.js';
+import { DebugNameData } from '@/vs/base/common/observableInternal/debugName.js';
+import { Derived } from '@/vs/base/common/observableInternal/observables/derivedImpl.js';
+import { autorun } from '@/vs/base/common/observableInternal/reactions/autorun.js';
 
 /**
  * Resolves the promise when the observables state matches the predicate.

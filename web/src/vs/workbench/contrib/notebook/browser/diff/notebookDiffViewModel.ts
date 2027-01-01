@@ -14,12 +14,12 @@ import { FontInfo } from '@vswork/editor/common/config/fontInfo.js';
 import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
 import type { ContextKeyValue } from '@vswork/platform/contextkey/common/contextkey.js';
 
-import { MultiDiffEditorItem } from '../../../multiDiffEditor/browser/multiDiffSourceResolverService.js';
-import { NotebookTextModel } from '../../common/model/notebookTextModel.js';
-import { CellUri, INotebookDiffEditorModel } from '../../common/notebookCommon.js';
-import { computeDiff } from '../../common/notebookDiff.js';
-import { INotebookService } from '../../common/notebookService.js';
-import { INotebookEditorWorkerService } from '../../common/services/notebookWorkerService.js';
+import { MultiDiffEditorItem } from '@/vs/workbench/contrib/multiDiffEditor/browser/multiDiffSourceResolverService.js';
+import { NotebookTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
+import { CellUri, INotebookDiffEditorModel } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { computeDiff } from '@/vs/workbench/contrib/notebook/common/notebookDiff.js';
+import { INotebookService } from '@/vs/workbench/contrib/notebook/common/notebookService.js';
+import { INotebookEditorWorkerService } from '@/vs/workbench/contrib/notebook/common/services/notebookWorkerService.js';
 import {
     DiffElementCellViewModelBase,
     DiffElementPlaceholderViewModel,
@@ -27,15 +27,15 @@ import {
     NotebookDocumentMetadataViewModel,
     SideBySideDiffElementViewModel,
     SingleSideDiffElementViewModel
-} from './diffElementViewModel.js';
-import { IDiffEditorHeightCalculatorService } from './editorHeightCalculator.js';
-import { NotebookDiffEditorEventDispatcher } from './eventDispatcher.js';
+} from '@/vs/workbench/contrib/notebook/browser/diff/diffElementViewModel.js';
+import { IDiffEditorHeightCalculatorService } from '@/vs/workbench/contrib/notebook/browser/diff/editorHeightCalculator.js';
+import { NotebookDiffEditorEventDispatcher } from '@/vs/workbench/contrib/notebook/browser/diff/eventDispatcher.js';
 import {
     INotebookDiffViewModel,
     INotebookDiffViewModelUpdateEvent,
     NOTEBOOK_DIFF_ITEM_DIFF_STATE,
     NOTEBOOK_DIFF_ITEM_KIND
-} from './notebookDiffEditorBrowser.js';
+} from '@/vs/workbench/contrib/notebook/browser/diff/notebookDiffEditorBrowser.js';
 
 export class NotebookDiffViewModel
     extends Disposable

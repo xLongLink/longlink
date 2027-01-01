@@ -15,7 +15,7 @@ import { localize } from '@vswork/core/nls.js';
 import { Range } from '@vswork/editor/common/core/range.js';
 import { Location, SymbolKinds, SymbolTag } from '@vswork/editor/common/languages.js';
 
-import { CallHierarchyDirection, CallHierarchyItem, CallHierarchyModel } from '../common/callHierarchy.js';
+import { CallHierarchyDirection, CallHierarchyItem, CallHierarchyModel } from '@/vs/workbench/contrib/callHierarchy/common/callHierarchy.js';
 
 export class Call {
     constructor(

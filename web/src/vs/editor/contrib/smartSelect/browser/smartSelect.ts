@@ -15,7 +15,7 @@ import { MenuId } from '@vswork/platform/actions/common/actions.js';
 import { CommandsRegistry } from '@vswork/platform/commands/common/commands.js';
 import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
 
-import { ICodeEditor } from '../../../browser/editorBrowser.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import {
     EditorAction,
     EditorContributionInstantiation,
@@ -23,20 +23,20 @@ import {
     registerEditorAction,
     registerEditorContribution,
     ServicesAccessor
-} from '../../../browser/editorExtensions.js';
-import { EditorOption } from '../../../common/config/editorOptions.js';
-import { Position } from '../../../common/core/position.js';
-import { Range } from '../../../common/core/range.js';
-import { Selection } from '../../../common/core/selection.js';
-import { IEditorContribution } from '../../../common/editorCommon.js';
-import { EditorContextKeys } from '../../../common/editorContextKeys.js';
-import { LanguageFeatureRegistry } from '../../../common/languageFeatureRegistry.js';
-import * as languages from '../../../common/languages.js';
-import { ITextModel } from '../../../common/model.js';
-import { ILanguageFeaturesService } from '../../../common/services/languageFeatures.js';
-import { ITextModelService } from '../../../common/services/resolverService.js';
-import { BracketSelectionRangeProvider } from './bracketSelections.js';
-import { WordSelectionRangeProvider } from './wordSelections.js';
+} from '@/vs/editor/browser/editorExtensions.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { IEditorContribution } from '@/vs/editor/common/editorCommon.js';
+import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
+import { LanguageFeatureRegistry } from '@/vs/editor/common/languageFeatureRegistry.js';
+import * as languages from '@/vs/editor/common/languages.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+import { ITextModelService } from '@/vs/editor/common/services/resolverService.js';
+import { BracketSelectionRangeProvider } from '@/vs/editor/contrib/smartSelect/browser/bracketSelections.js';
+import { WordSelectionRangeProvider } from '@/vs/editor/contrib/smartSelect/browser/wordSelections.js';
 
 class SelectionRanges {
     constructor(

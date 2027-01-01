@@ -10,8 +10,8 @@ import { URI } from '@vswork/core/common/uri.js';
 import { mock } from '@vswork/core/tests/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { ICustomEditorModel } from '../../../../../../src/vs/workbench/contrib/customEditor/common/customEditor.js';
-import { CustomEditorModelManager } from '../../../../../../src/vs/workbench/contrib/customEditor/common/customEditorModelManager.js';
+import { ICustomEditorModel } from '@/vs/workbench/contrib/customEditor/common/customEditor.js';
+import { CustomEditorModelManager } from '@/vs/workbench/contrib/customEditor/common/customEditorModelManager.js';
 
 class TestCustomEditorModel extends mock<ICustomEditorModel>() {
     disposeCount = 0;

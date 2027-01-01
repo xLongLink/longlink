@@ -15,7 +15,7 @@ import { TestConfiguration } from '@vswork/editor/tests/browser/config/testConfi
 import { withTestCodeEditor } from '@vswork/editor/tests/browser/testCodeEditor.js';
 import { TestColorTheme } from '@vswork/platform/tests/theme/common/testThemeService.js';
 
-import { CommentGlyphWidget } from '../../../../../../src/vs/workbench/contrib/comments/browser/commentGlyphWidget.js';
+import { CommentGlyphWidget } from '@/vs/workbench/contrib/comments/browser/commentGlyphWidget.js';
 
 suite('CommentGlyphWidget', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

@@ -1,8 +1,8 @@
 import { expect, test } from 'bun:test';
 
-import { type FileRequest, WorkspaceError } from '../../src/connection';
-import { type Resource, workspaceFiles } from '../../src/files';
-import type { Operation, Reply } from '../../src/protocol';
+import { type FileRequest, WorkspaceError } from '@/connection';
+import { type Resource, workspaceFiles } from '@/files';
+import type { Operation, Reply } from '@/protocol';
 
 function uri(path: string): Resource {
     return { authority: 'server', path, with: (change) => uri(change.path) };

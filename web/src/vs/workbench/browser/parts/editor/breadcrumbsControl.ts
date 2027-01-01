@@ -66,33 +66,33 @@ import { IQuickInputService } from '@vswork/platform/quickinput/common/quickInpu
 import { defaultBreadcrumbsWidgetStyles } from '@vswork/platform/theme/browser/defaultStyles.js';
 import { registerIcon } from '@vswork/platform/theme/common/iconRegistry.js';
 
-import { EditorResourceAccessor, IEditorPartOptions, SideBySideEditor } from '../../../common/editor.js';
-import { IEditorGroupsService } from '../../../services/editor/common/editorGroupsService.js';
+import { EditorResourceAccessor, IEditorPartOptions, SideBySideEditor } from '@/vs/workbench/common/editor.js';
+import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
 import {
     hiddenEditorTypesSettingId,
     IEditorResolverService
-} from '../../../services/editor/common/editorResolverService.js';
+} from '@/vs/workbench/services/editor/common/editorResolverService.js';
 import {
     ACTIVE_GROUP,
     ACTIVE_GROUP_TYPE,
     IEditorService,
     SIDE_GROUP,
     SIDE_GROUP_TYPE
-} from '../../../services/editor/common/editorService.js';
-import { IOutline, IOutlineService, OutlineTarget } from '../../../services/outline/browser/outline.js';
-import { DraggedEditorIdentifier, fillEditorsDragData } from '../../dnd.js';
-import { DEFAULT_LABELS_CONTAINER, ResourceLabels } from '../../labels.js';
-import { BreadcrumbsConfig, IBreadcrumbsService } from './breadcrumbs.js';
-import { BreadcrumbsModel, FileElement, OutlineElement2 } from './breadcrumbsModel.js';
-import { BreadcrumbsFilePicker, BreadcrumbsOutlinePicker } from './breadcrumbsPicker.js';
-import { IEditorGroupView } from './editor.js';
+} from '@/vs/workbench/services/editor/common/editorService.js';
+import { IOutline, IOutlineService, OutlineTarget } from '@/vs/workbench/services/outline/browser/outline.js';
+import { DraggedEditorIdentifier, fillEditorsDragData } from '@/vs/workbench/browser/dnd.js';
+import { DEFAULT_LABELS_CONTAINER, ResourceLabels } from '@/vs/workbench/browser/labels.js';
+import { BreadcrumbsConfig, IBreadcrumbsService } from '@/vs/workbench/browser/parts/editor/breadcrumbs.js';
+import { BreadcrumbsModel, FileElement, OutlineElement2 } from '@/vs/workbench/browser/parts/editor/breadcrumbsModel.js';
+import { BreadcrumbsFilePicker, BreadcrumbsOutlinePicker } from '@/vs/workbench/browser/parts/editor/breadcrumbsPicker.js';
+import { IEditorGroupView } from '@/vs/workbench/browser/parts/editor/editor.js';
 import {
     createEditorTypeActions,
     editorTypeDisplayLabel,
     getAvailableEditorTypes,
     IAvailableEditorTypes
-} from './editorTypePicker.js';
-import './media/breadcrumbscontrol.css';
+} from '@/vs/workbench/browser/parts/editor/editorTypePicker.js';
+import '@/vs/workbench/browser/parts/editor/media/breadcrumbscontrol.css';
 import { CancellationToken } from '@vswork/core/common/cancellation.js';
 import { ScrollbarVisibility } from '@vswork/core/common/scrollable.js';
 

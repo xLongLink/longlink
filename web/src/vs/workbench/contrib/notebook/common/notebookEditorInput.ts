@@ -30,21 +30,21 @@ import {
     isResourceEditorInput,
     IUntypedEditorInput,
     Verbosity
-} from '../../../common/editor.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
-import { AbstractResourceEditorInput } from '../../../common/editor/resourceEditorInput.js';
-import { ICustomEditorLabelService } from '../../../services/editor/common/customEditorLabelService.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { IWorkbenchEnvironmentService } from '../../../services/environment/common/environmentService.js';
-import { IExtensionService } from '../../../services/extensions/common/extensions.js';
-import { IFilesConfigurationService } from '../../../services/filesConfiguration/common/filesConfigurationService.js';
-import { IPathService } from '../../../services/path/common/pathService.js';
-import { IWorkingCopyIdentifier } from '../../../services/workingCopy/common/workingCopy.js';
-import { CellEditType, CellUri, IResolvedNotebookEditorModel } from './notebookCommon.js';
-import { INotebookEditorModelResolverService } from './notebookEditorModelResolverService.js';
-import { NotebookPerfMarks } from './notebookPerformance.js';
-import { NotebookProviderInfo } from './notebookProvider.js';
-import { INotebookService, SimpleNotebookProviderInfo } from './notebookService.js';
+} from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { AbstractResourceEditorInput } from '@/vs/workbench/common/editor/resourceEditorInput.js';
+import { ICustomEditorLabelService } from '@/vs/workbench/services/editor/common/customEditorLabelService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { IFilesConfigurationService } from '@/vs/workbench/services/filesConfiguration/common/filesConfigurationService.js';
+import { IPathService } from '@/vs/workbench/services/path/common/pathService.js';
+import { IWorkingCopyIdentifier } from '@/vs/workbench/services/workingCopy/common/workingCopy.js';
+import { CellEditType, CellUri, IResolvedNotebookEditorModel } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { INotebookEditorModelResolverService } from '@/vs/workbench/contrib/notebook/common/notebookEditorModelResolverService.js';
+import { NotebookPerfMarks } from '@/vs/workbench/contrib/notebook/common/notebookPerformance.js';
+import { NotebookProviderInfo } from '@/vs/workbench/contrib/notebook/common/notebookProvider.js';
+import { INotebookService, SimpleNotebookProviderInfo } from '@/vs/workbench/contrib/notebook/common/notebookService.js';
 
 export interface NotebookEditorInputOptions {
     startDirty?: boolean;

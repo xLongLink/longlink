@@ -2,12 +2,12 @@
  *  Copyright (c) Microsoft Corporation. All rights reserved.
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
-import { DisposableStore } from '../../lifecycle.js';
-import { IObservable, ISettableObservable } from '../base.js';
-import { derived } from '../observables/derived.js';
-import { observableValue } from '../observables/observableValue.js';
-import { autorun } from '../reactions/autorun.js';
-import { transaction } from '../transaction.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { IObservable, ISettableObservable } from '@/vs/base/common/observableInternal/base.js';
+import { derived } from '@/vs/base/common/observableInternal/observables/derived.js';
+import { observableValue } from '@/vs/base/common/observableInternal/observables/observableValue.js';
+import { autorun } from '@/vs/base/common/observableInternal/reactions/autorun.js';
+import { transaction } from '@/vs/base/common/observableInternal/transaction.js';
 
 export class ObservableLazy<T> {
     private readonly _value = observableValue<T | undefined>(this, undefined);

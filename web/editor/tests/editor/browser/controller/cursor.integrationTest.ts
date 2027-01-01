@@ -5,8 +5,8 @@
 
 import assert from 'assert';
 
-import { Selection } from '../../../../../src/vs/editor/common/core/selection.js';
-import { withTestCodeEditor } from '../testCodeEditor.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { withTestCodeEditor } from '@web/editor/tests/editor/browser/testCodeEditor.js';
 
 suite('Editor Controller', () => {
     test('issue #23913: Greater than 1000+ multi cursor typing replacement text appears inverted, lines begin to drop off selection', function () {

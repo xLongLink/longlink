@@ -17,15 +17,15 @@ import {
 } from '@vswork/platform/terminal/common/terminal.js';
 import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
 
-import { IConfigurationResolverService } from '../../../services/configurationResolver/common/configurationResolver.js';
-import { IHistoryService } from '../../../services/history/common/history.js';
+import { IConfigurationResolverService } from '@/vs/workbench/services/configurationResolver/common/configurationResolver.js';
+import { IHistoryService } from '@/vs/workbench/services/history/common/history.js';
 import {
     IStatusbarEntry,
     IStatusbarEntryAccessor,
     IStatusbarService,
     StatusbarAlignment
-} from '../../../services/statusbar/browser/statusbar.js';
-import { TerminalContribCommandId } from '../terminalContribExports.js';
+} from '@/vs/workbench/services/statusbar/browser/statusbar.js';
+import { TerminalContribCommandId } from '@/vs/workbench/contrib/terminal/terminalContribExports.js';
 
 export abstract class BaseTerminalBackend extends Disposable {
     private _isPtyHostUnresponsive: boolean = false;

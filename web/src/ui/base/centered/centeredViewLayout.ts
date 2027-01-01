@@ -7,15 +7,15 @@ import { Color } from '@vswork/core/common/color.js';
 import { Event } from '@vswork/core/common/event.js';
 import { DisposableStore, IDisposable } from '@vswork/core/common/lifecycle.js';
 import { $, IDomNodePagePosition } from '@vswork/core/browser/dom.js';
-import { IView, IViewSize } from '../grid/grid.js';
-import { IBoundarySashes } from '../sash/sash.js';
+import { IView, IViewSize } from '@/ui/base/grid/grid.js';
+import { IBoundarySashes } from '@/ui/base/sash/sash.js';
 import {
     DistributeSizing,
     ISplitViewStyles,
     IView as ISplitViewView,
     Orientation,
     SplitView
-} from '../splitview/splitview.js';
+} from '@/ui/base/splitview/splitview.js';
 
 export interface CenteredViewState {
     // width of the fixed centered layout

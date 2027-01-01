@@ -16,8 +16,8 @@ import { IInstantiationService } from '@vswork/platform/instantiation/common/ins
 import { ILabelService } from '@vswork/platform/label/common/label.js';
 import { NullLogService } from '@vswork/platform/log/common/log.js';
 
-import { CustomTreeViewDragAndDrop } from '../../../../src/vs/workbench/browser/parts/views/treeView.js';
-import { ITreeItem, TreeItemCollapsibleState } from '../../../../src/vs/workbench/common/views.js';
+import { CustomTreeViewDragAndDrop } from '@/vs/workbench/browser/parts/views/treeView.js';
+import { ITreeItem, TreeItemCollapsibleState } from '@/vs/workbench/common/views.js';
 
 suite('CustomTreeViewDragAndDrop', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

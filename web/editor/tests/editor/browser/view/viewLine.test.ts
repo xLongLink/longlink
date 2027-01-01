@@ -9,15 +9,15 @@ import { mainWindow } from '@vswork/core/browser/window.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 import { ColorScheme } from '@vswork/platform/theme/common/theme.js';
 
-import { DomReadingContext } from '../../../../../src/vs/editor/browser/viewParts/viewLines/domReadingContext.js';
-import { ViewLine } from '../../../../../src/vs/editor/browser/viewParts/viewLines/viewLine.js';
-import { ViewLineOptions } from '../../../../../src/vs/editor/browser/viewParts/viewLines/viewLineOptions.js';
-import { EditorOption } from '../../../../../src/vs/editor/common/config/editorOptions.js';
-import { Range } from '../../../../../src/vs/editor/common/core/range.js';
-import { StringBuilder } from '../../../../../src/vs/editor/common/core/stringBuilder.js';
-import { IModelDeltaDecoration } from '../../../../../src/vs/editor/common/model.js';
-import { ViewportData } from '../../../../../src/vs/editor/common/viewLayout/viewLinesViewportData.js';
-import { testViewModel } from '../viewModel/testViewModel.js';
+import { DomReadingContext } from '@/vs/editor/browser/viewParts/viewLines/domReadingContext.js';
+import { ViewLine } from '@/vs/editor/browser/viewParts/viewLines/viewLine.js';
+import { ViewLineOptions } from '@/vs/editor/browser/viewParts/viewLines/viewLineOptions.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { StringBuilder } from '@/vs/editor/common/core/stringBuilder.js';
+import { IModelDeltaDecoration } from '@/vs/editor/common/model.js';
+import { ViewportData } from '@/vs/editor/common/viewLayout/viewLinesViewportData.js';
+import { testViewModel } from '@web/editor/tests/editor/browser/viewModel/testViewModel.js';
 
 suite('ViewLine', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

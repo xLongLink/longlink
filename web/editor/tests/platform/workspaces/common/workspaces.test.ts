@@ -18,9 +18,9 @@ import {
     isWorkspaceIdentifier,
     reviveIdentifier,
     toWorkspaceIdentifier
-} from '../../../../../src/vs/platform/workspace/common/workspace.js';
-import { isStoredWorkspaceFolder } from '../../../../../src/vs/platform/workspaces/common/workspaces.js';
-import { testIWorkspace } from '../../workspace/common/testWorkspace.js';
+} from '@/vs/platform/workspace/common/workspace.js';
+import { isStoredWorkspaceFolder } from '@/vs/platform/workspaces/common/workspaces.js';
+import { testIWorkspace } from '@web/editor/tests/platform/workspace/common/testWorkspace.js';
 
 suite('Workspaces', () => {
     test('reviveIdentifier', () => {

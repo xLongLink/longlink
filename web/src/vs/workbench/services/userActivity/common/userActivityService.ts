@@ -9,7 +9,7 @@ import { Disposable, DisposableStore, IDisposable, toDisposable } from '@vswork/
 import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
 import { createDecorator, IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { userActivityRegistry } from './userActivityRegistry.js';
+import { userActivityRegistry } from '@/vs/workbench/services/userActivity/common/userActivityRegistry.js';
 
 export interface IMarkActiveOptions {
     whenHeldFor?: number;

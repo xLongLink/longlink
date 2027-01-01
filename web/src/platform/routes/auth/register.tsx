@@ -6,9 +6,8 @@ import { useSearchParams } from 'react-router';
 import { api } from '@/lib/api';
 import { useFormSubmit } from '@/lib/hooks/use-submit';
 import { useNotification } from '@/lib/notifications';
-
-import { AuthLayout } from './auth-layout';
-import { emailPayloadSchema, emailSearch } from './validation';
+import { AuthLayout } from '@/platform/routes/auth/auth-layout';
+import { emailPayloadSchema, emailSearch } from '@/platform/routes/auth/validation';
 
 /** Starts stateless account registration with an email verification link. */
 export default function Register() {

@@ -6,9 +6,9 @@
 import { splitLines } from '@vswork/core/common/strings.js';
 import { URI } from '@vswork/core/common/uri.js';
 
-import { Position } from '../core/position.js';
-import { IRange } from '../core/range.js';
-import { PrefixSumComputer } from './prefixSumComputer.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { IRange } from '@/vs/editor/common/core/range.js';
+import { PrefixSumComputer } from '@/vs/editor/common/model/prefixSumComputer.js';
 
 export interface IModelContentChange {
     /**

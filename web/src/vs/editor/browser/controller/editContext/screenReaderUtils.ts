@@ -7,12 +7,12 @@ import * as nls from '@vswork/core/nls.js';
 import { AccessibilitySupport } from '@vswork/platform/accessibility/common/accessibility.js';
 import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
 
-import { EditorOption, IComputedEditorOptions } from '../../../common/config/editorOptions.js';
-import { Position } from '../../../common/core/position.js';
-import { Range } from '../../../common/core/range.js';
-import { Selection, SelectionDirection } from '../../../common/core/selection.js';
-import { EndOfLinePreference } from '../../../common/model.js';
-import { ISimpleModel } from '../../../common/viewModel/screenReaderSimpleModel.js';
+import { EditorOption, IComputedEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { Selection, SelectionDirection } from '@/vs/editor/common/core/selection.js';
+import { EndOfLinePreference } from '@/vs/editor/common/model.js';
+import { ISimpleModel } from '@/vs/editor/common/viewModel/screenReaderSimpleModel.js';
 
 export interface IPagedScreenReaderStrategy<T> {
     fromEditorSelection(model: ISimpleModel, selection: Selection, linesPerPage: number, trimLongText: boolean): T;

@@ -25,39 +25,39 @@ import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
 import { IProgressService } from '@vswork/platform/progress/common/progress.js';
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 
-import { ViewPaneContainer } from '../../../browser/parts/views/viewPaneContainer.js';
-import { registerWorkbenchContribution2, WorkbenchPhase } from '../../../common/contributions.js';
+import { ViewPaneContainer } from '@/vs/workbench/browser/parts/views/viewPaneContainer.js';
+import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
 import {
     Extensions as ViewContainerExtensions,
     IViewContainersRegistry,
     IViewsRegistry,
     ViewContainerLocation
-} from '../../../common/views.js';
-import { IViewsService } from '../../../services/views/common/viewsService.js';
-import { REVEAL_IN_EXPLORER_COMMAND_ID } from '../../files/browser/fileConstants.js';
-import { testingConfiguration } from '../common/configuration.js';
-import { TestCommandId, Testing } from '../common/constants.js';
-import { ITestCoverageService, TestCoverageService } from '../common/testCoverageService.js';
-import { ITestExplorerFilterState, TestExplorerFilterState } from '../common/testExplorerFilterState.js';
-import { TestId, TestPosition } from '../common/testId.js';
-import { TestingContentProvider } from '../common/testingContentProvider.js';
-import { TestingContextKeys } from '../common/testingContextKeys.js';
-import { ITestingContinuousRunService, TestingContinuousRunService } from '../common/testingContinuousRunService.js';
-import { ITestingDecorationsService } from '../common/testingDecorations.js';
-import { ITestingPeekOpener } from '../common/testingPeekOpener.js';
-import { canUseProfileWithTest, ITestProfileService, TestProfileService } from '../common/testProfileService.js';
-import { ITestResultService, TestResultService } from '../common/testResultService.js';
-import { ITestResultStorage, TestResultStorage } from '../common/testResultStorage.js';
-import { ITestService } from '../common/testService.js';
-import { TestService } from '../common/testServiceImpl.js';
-import { ITestItem, ITestRunProfileReference, TestRunProfileBitset } from '../common/testTypes.js';
-import { CodeCoverageDecorations } from './codeCoverageDecorations.js';
-import { testingResultsIcon, testingViewIcon } from './icons.js';
-import { TestCoverageView } from './testCoverageView.js';
-import { allTestActions, discoverAndRunTests } from './testExplorerActions.js';
-import './testingConfigurationUi.js';
-import { TestingDecorations, TestingDecorationService } from './testingDecorations.js';
-import { TestingExplorerView } from './testingExplorerView.js';
+} from '@/vs/workbench/common/views.js';
+import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
+import { REVEAL_IN_EXPLORER_COMMAND_ID } from '@/vs/workbench/contrib/files/browser/fileConstants.js';
+import { testingConfiguration } from '@/vs/workbench/contrib/testing/common/configuration.js';
+import { TestCommandId, Testing } from '@/vs/workbench/contrib/testing/common/constants.js';
+import { ITestCoverageService, TestCoverageService } from '@/vs/workbench/contrib/testing/common/testCoverageService.js';
+import { ITestExplorerFilterState, TestExplorerFilterState } from '@/vs/workbench/contrib/testing/common/testExplorerFilterState.js';
+import { TestId, TestPosition } from '@/vs/workbench/contrib/testing/common/testId.js';
+import { TestingContentProvider } from '@/vs/workbench/contrib/testing/common/testingContentProvider.js';
+import { TestingContextKeys } from '@/vs/workbench/contrib/testing/common/testingContextKeys.js';
+import { ITestingContinuousRunService, TestingContinuousRunService } from '@/vs/workbench/contrib/testing/common/testingContinuousRunService.js';
+import { ITestingDecorationsService } from '@/vs/workbench/contrib/testing/common/testingDecorations.js';
+import { ITestingPeekOpener } from '@/vs/workbench/contrib/testing/common/testingPeekOpener.js';
+import { canUseProfileWithTest, ITestProfileService, TestProfileService } from '@/vs/workbench/contrib/testing/common/testProfileService.js';
+import { ITestResultService, TestResultService } from '@/vs/workbench/contrib/testing/common/testResultService.js';
+import { ITestResultStorage, TestResultStorage } from '@/vs/workbench/contrib/testing/common/testResultStorage.js';
+import { ITestService } from '@/vs/workbench/contrib/testing/common/testService.js';
+import { TestService } from '@/vs/workbench/contrib/testing/common/testServiceImpl.js';
+import { ITestItem, ITestRunProfileReference, TestRunProfileBitset } from '@/vs/workbench/contrib/testing/common/testTypes.js';
+import { CodeCoverageDecorations } from '@/vs/workbench/contrib/testing/browser/codeCoverageDecorations.js';
+import { testingResultsIcon, testingViewIcon } from '@/vs/workbench/contrib/testing/browser/icons.js';
+import { TestCoverageView } from '@/vs/workbench/contrib/testing/browser/testCoverageView.js';
+import { allTestActions, discoverAndRunTests } from '@/vs/workbench/contrib/testing/browser/testExplorerActions.js';
+import '@/vs/workbench/contrib/testing/browser/testingConfigurationUi.js';
+import { TestingDecorations, TestingDecorationService } from '@/vs/workbench/contrib/testing/browser/testingDecorations.js';
+import { TestingExplorerView } from '@/vs/workbench/contrib/testing/browser/testingExplorerView.js';
 import {
     CloseTestPeek,
     CollapsePeekStack,
@@ -68,9 +68,9 @@ import {
     TestingPeekOpener,
     TestResultsView,
     ToggleTestingPeekHistory
-} from './testingOutputPeek.js';
-import { TestingProgressTrigger } from './testingProgressUiService.js';
-import { TestingViewPaneContainer } from './testingViewPaneContainer.js';
+} from '@/vs/workbench/contrib/testing/browser/testingOutputPeek.js';
+import { TestingProgressTrigger } from '@/vs/workbench/contrib/testing/browser/testingProgressUiService.js';
+import { TestingViewPaneContainer } from '@/vs/workbench/contrib/testing/browser/testingViewPaneContainer.js';
 
 registerSingleton(ITestService, TestService, InstantiationType.Delayed);
 registerSingleton(ITestResultStorage, TestResultStorage, InstantiationType.Delayed);

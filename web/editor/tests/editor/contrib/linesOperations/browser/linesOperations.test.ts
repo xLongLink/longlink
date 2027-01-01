@@ -7,14 +7,14 @@ import assert from 'assert';
 import { onUnexpectedError } from '@vswork/core/common/errors.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { CoreEditingCommands } from '../../../../../../src/vs/editor/browser/coreCommands.js';
-import type { ICodeEditor } from '../../../../../../src/vs/editor/browser/editorBrowser.js';
-import { EditorAction } from '../../../../../../src/vs/editor/browser/editorExtensions.js';
-import { Position } from '../../../../../../src/vs/editor/common/core/position.js';
-import { Selection } from '../../../../../../src/vs/editor/common/core/selection.js';
-import { Handler } from '../../../../../../src/vs/editor/common/editorCommon.js';
-import { ITextModel } from '../../../../../../src/vs/editor/common/model.js';
-import { ViewModel } from '../../../../../../src/vs/editor/common/viewModel/viewModelImpl.js';
+import { CoreEditingCommands } from '@/vs/editor/browser/coreCommands.js';
+import type { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { EditorAction } from '@/vs/editor/browser/editorExtensions.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { Handler } from '@/vs/editor/common/editorCommon.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { ViewModel } from '@/vs/editor/common/viewModel/viewModelImpl.js';
 import {
     CamelCaseAction,
     DeleteAllLeftAction,
@@ -35,9 +35,9 @@ import {
     TitleCaseAction,
     TransposeAction,
     UpperCaseAction
-} from '../../../../../../src/vs/editor/contrib/linesOperations/browser/linesOperations.js';
-import { withTestCodeEditor } from '../../../browser/testCodeEditor.js';
-import { createTextModel } from '../../../common/testTextModel.js';
+} from '@/vs/editor/contrib/linesOperations/browser/linesOperations.js';
+import { withTestCodeEditor } from '@web/editor/tests/editor/browser/testCodeEditor.js';
+import { createTextModel } from '@web/editor/tests/editor/common/testTextModel.js';
 
 function assertSelection(editor: ICodeEditor, expected: Selection | Selection[]): void {
     if (!Array.isArray(expected)) {

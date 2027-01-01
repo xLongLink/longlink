@@ -15,7 +15,7 @@ import { ILanguageFeaturesService } from '@vswork/editor/common/services/languag
 import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
 import { ConfigurationScope, Extensions, IConfigurationRegistry } from '@vswork/platform/configuration/common/configurationRegistry.js';
 import { Registry } from '@vswork/platform/registry/common/platform.js';
-import type { IWorkbenchConstructionOptions } from '../../../browser/web.api.js';
+import type { IWorkbenchConstructionOptions } from '@/vs/workbench/browser/web.api.js';
 
 const sections = new Set(['dependencies', 'devDependencies', 'optionalDependencies', 'peerDependencies', 'catalog']);
 const setting = 'npm.fetchOnlinePackageInfo';

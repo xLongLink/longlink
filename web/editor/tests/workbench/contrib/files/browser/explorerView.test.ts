@@ -36,23 +36,23 @@ import {
     WorkbenchState
 } from '@vswork/platform/workspace/common/workspace.js';
 
-import { DEFAULT_LABELS_CONTAINER, IResourceLabel, ResourceLabels } from '../../../../../../src/vs/workbench/browser/labels.js';
+import { DEFAULT_LABELS_CONTAINER, IResourceLabel, ResourceLabels } from '@/vs/workbench/browser/labels.js';
 import {
     IViewContainerModel,
     IViewDescriptorService,
     ViewContainer,
     ViewContainerLocation
-} from '../../../../../../src/vs/workbench/common/views.js';
-import { IExplorerService } from '../../../../../../src/vs/workbench/contrib/files/browser/files.js';
+} from '@/vs/workbench/common/views.js';
+import { IExplorerService } from '@/vs/workbench/contrib/files/browser/files.js';
 import {
     ExplorerDecorationsProvider,
     provideDecorations
-} from '../../../../../../src/vs/workbench/contrib/files/browser/views/explorerDecorationsProvider.js';
+} from '@/vs/workbench/contrib/files/browser/views/explorerDecorationsProvider.js';
 import {
     ExplorerView,
     getContext,
     shouldPreserveWorkspaceNameCase
-} from '../../../../../../src/vs/workbench/contrib/files/browser/views/explorerView.js';
+} from '@/vs/workbench/contrib/files/browser/views/explorerView.js';
 import {
     CompressedNavigationController,
     ExplorerDataSource,
@@ -62,17 +62,17 @@ import {
     FileSorter,
     FilesRenderer,
     ICompressedNavigationController
-} from '../../../../../../src/vs/workbench/contrib/files/browser/views/explorerViewer.js';
-import { ExplorerItem } from '../../../../../../src/vs/workbench/contrib/files/common/explorerModel.js';
-import { IEditorResolverService } from '../../../../../../src/vs/workbench/services/editor/common/editorResolverService.js';
-import { LabelService } from '../../../../../../src/vs/workbench/services/label/common/labelService.js';
-import { TestEnvironmentService, workbenchInstantiationService } from '../../../browser/workbenchTestServices.js';
+} from '@/vs/workbench/contrib/files/browser/views/explorerViewer.js';
+import { ExplorerItem } from '@/vs/workbench/contrib/files/common/explorerModel.js';
+import { IEditorResolverService } from '@/vs/workbench/services/editor/common/editorResolverService.js';
+import { LabelService } from '@/vs/workbench/services/label/common/labelService.js';
+import { TestEnvironmentService, workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 import {
     NullFilesConfigurationService,
     TestContextService,
     TestFileService
-} from '../../../common/workbenchTestServices.js';
-import '../../../../../../src/vs/workbench/contrib/files/browser/media/explorerviewlet.css';
+} from '@web/editor/tests/workbench/common/workbenchTestServices.js';
+import '@/vs/workbench/contrib/files/browser/media/explorerviewlet.css';
 
 class TestExplorerView extends ExplorerView {
     lastTreeInput: Promise<void> | undefined;

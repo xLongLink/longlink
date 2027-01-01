@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as extpath from './extpath.js';
-import { Schemas } from './network.js';
-import * as paths from './path.js';
-import { isLinux, isWindows } from './platform.js';
-import { compare as strCompare, equalsIgnoreCase } from './strings.js';
-import { URI, uriToFsPath } from './uri.js';
+import * as extpath from '@/vs/base/common/extpath.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import * as paths from '@/vs/base/common/path.js';
+import { isLinux, isWindows } from '@/vs/base/common/platform.js';
+import { compare as strCompare, equalsIgnoreCase } from '@/vs/base/common/strings.js';
+import { URI, uriToFsPath } from '@/vs/base/common/uri.js';
 
 export function originalFSPath(uri: URI): string {
     return uriToFsPath(uri, true);

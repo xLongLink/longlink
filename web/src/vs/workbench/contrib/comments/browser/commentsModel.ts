@@ -10,7 +10,7 @@ import { URI } from '@vswork/core/common/uri.js';
 import { localize } from '@vswork/core/nls.js';
 import { CommentThread } from '@vswork/editor/common/languages.js';
 
-import { ICommentThreadChangedEvent, ResourceWithCommentThreads } from '../common/commentModel.js';
+import { ICommentThreadChangedEvent, ResourceWithCommentThreads } from '@/vs/workbench/contrib/comments/common/commentModel.js';
 
 export function threadHasMeaningfulComments(thread: CommentThread): boolean {
     return (

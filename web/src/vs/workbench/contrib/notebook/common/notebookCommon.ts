@@ -26,21 +26,21 @@ import { ExtensionIdentifier } from '@vswork/platform/extensions/common/extensio
 import { IFileReadLimits } from '@vswork/platform/files/common/files.js';
 import { UndoRedoGroup } from '@vswork/platform/undoRedo/common/undoRedo.js';
 
-import { IRevertOptions, ISaveOptions, IUntypedEditorInput } from '../../../common/editor.js';
-import { RegisteredEditorPriority } from '../../../services/editor/common/editorResolverService.js';
+import { IRevertOptions, ISaveOptions, IUntypedEditorInput } from '@/vs/workbench/common/editor.js';
+import { RegisteredEditorPriority } from '@/vs/workbench/services/editor/common/editorResolverService.js';
 import {
     extractCellOutputDetails,
     generate as generateUri,
     generateMetadataUri,
     parse as parseUri,
     parseMetadataUri
-} from '../../../services/notebook/common/notebookDocumentService.js';
-import { SnapshotContext } from '../../../services/workingCopy/common/fileWorkingCopy.js';
-import { IWorkingCopySaveEvent } from '../../../services/workingCopy/common/workingCopy.js';
-import { NotebookTextModel } from './model/notebookTextModel.js';
-import { ICellExecutionError } from './notebookExecutionStateService.js';
-import { INotebookTextModelLike } from './notebookKernelService.js';
-import { ICellRange } from './notebookRange.js';
+} from '@/vs/workbench/services/notebook/common/notebookDocumentService.js';
+import { SnapshotContext } from '@/vs/workbench/services/workingCopy/common/fileWorkingCopy.js';
+import { IWorkingCopySaveEvent } from '@/vs/workbench/services/workingCopy/common/workingCopy.js';
+import { NotebookTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
+import { ICellExecutionError } from '@/vs/workbench/contrib/notebook/common/notebookExecutionStateService.js';
+import { INotebookTextModelLike } from '@/vs/workbench/contrib/notebook/common/notebookKernelService.js';
+import { ICellRange } from '@/vs/workbench/contrib/notebook/common/notebookRange.js';
 
 export const NOTEBOOK_EDITOR_ID = 'workbench.editor.notebook';
 export const NOTEBOOK_DIFF_EDITOR_ID = 'workbench.editor.notebookTextDiffEditor';

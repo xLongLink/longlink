@@ -20,12 +20,12 @@ import { Registry } from '@vswork/platform/registry/common/platform.js';
 import { getColorRegistry, workbenchColorsSchemaId } from '@vswork/platform/theme/common/colorUtils.js';
 import { getIconRegistry, iconsSchemaId } from '@vswork/platform/theme/common/iconRegistry.js';
 
-import { workspaceConfigSchemaId } from '../../../../../src/vs/workbench/api/common/configurationExtensionPoint.js';
-import { nullExtensionDescription } from '../../../../../src/vs/workbench/services/extensions/common/extensions.js';
+import { workspaceConfigSchemaId } from '@/vs/workbench/api/common/configurationExtensionPoint.js';
+import { nullExtensionDescription } from '@/vs/workbench/services/extensions/common/extensions.js';
 import {
     ExtensionMessageCollector,
     ExtensionsRegistry
-} from '../../../../../src/vs/workbench/services/extensions/common/extensionsRegistry.js';
+} from '@/vs/workbench/services/extensions/common/extensionsRegistry.js';
 
 suite('Configuration extension point', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

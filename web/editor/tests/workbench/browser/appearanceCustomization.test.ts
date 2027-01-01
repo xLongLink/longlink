@@ -43,7 +43,7 @@ import { TestColorTheme, TestThemeService } from '@vswork/platform/tests/theme/c
 import { ColorScheme } from '@vswork/platform/theme/common/theme.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { AppearanceCustomization } from '../../../../src/vs/workbench/browser/appearanceCustomization/appearanceCustomization.js';
+import { AppearanceCustomization } from '@/vs/workbench/browser/appearanceCustomization/appearanceCustomization.js';
 import {
     AppearanceCustomizationModel,
     AppearanceCustomizationProperty,
@@ -51,15 +51,15 @@ import {
     IAppearanceCustomizationSummary,
     IAppearanceMenuOptions,
     mixedAppearanceValue
-} from '../../../../src/vs/workbench/browser/appearanceCustomization/appearanceCustomizationModel.js';
+} from '@/vs/workbench/browser/appearanceCustomization/appearanceCustomizationModel.js';
 import {
     AppearanceCombinedPanel,
     IAppearanceEmojiPicker
-} from '../../../../src/vs/workbench/browser/appearanceCustomization/appearanceCustomizationWidget.js';
-import { AppearanceEditor, AppearanceEditorInput } from '../../../../src/vs/workbench/browser/appearanceCustomization/appearanceEditor.js';
-import { IEditorGroup } from '../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
-import { getPickableIcons } from '../../../../src/vs/workbench/services/userDataProfile/browser/iconPicker.js';
-import '../../../../src/vs/workbench/browser/media/style.css';
+} from '@/vs/workbench/browser/appearanceCustomization/appearanceCustomizationWidget.js';
+import { AppearanceEditor, AppearanceEditorInput } from '@/vs/workbench/browser/appearanceCustomization/appearanceEditor.js';
+import { IEditorGroup } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { getPickableIcons } from '@/vs/workbench/services/userDataProfile/browser/iconPicker.js';
+import '@/vs/workbench/browser/media/style.css';
 
 /** A menu that disposes its items when it is disposed. */
 class OwningMenu extends Menu {

@@ -6,8 +6,8 @@
 import { Emitter } from '@vswork/core/common/event.js';
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 
-import { NotebookLayoutChangeEvent, NotebookLayoutInfo } from '../notebookViewEvents.js';
-import { IDiffElementLayoutInfo } from './notebookDiffEditorBrowser.js';
+import { NotebookLayoutChangeEvent, NotebookLayoutInfo } from '@/vs/workbench/contrib/notebook/browser/notebookViewEvents.js';
+import { IDiffElementLayoutInfo } from '@/vs/workbench/contrib/notebook/browser/diff/notebookDiffEditorBrowser.js';
 
 export enum NotebookDiffViewEventType {
     LayoutChanged = 1,

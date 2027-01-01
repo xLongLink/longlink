@@ -15,9 +15,9 @@ import { IConfigurationService } from '@vswork/platform/configuration/common/con
 import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js';
 import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { IEditorGroupsService } from '../../../../services/editor/common/editorGroupsService.js';
-import { IEditorService } from '../../../../services/editor/common/editorService.js';
-import { CellKind, NotebookSetting } from '../../common/notebookCommon.js';
+import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { CellKind, NotebookSetting } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
 import {
     NOTEBOOK_CELL_EXECUTING,
     NOTEBOOK_CELL_EXECUTION_STATE,
@@ -31,9 +31,9 @@ import {
     NOTEBOOK_KERNEL_SOURCE_COUNT,
     NOTEBOOK_LAST_CELL_FAILED,
     NOTEBOOK_MISSING_KERNEL_EXTENSION
-} from '../../common/notebookContextKeys.js';
-import { NotebookEditorInput } from '../../common/notebookEditorInput.js';
-import { INotebookExecutionStateService } from '../../common/notebookExecutionStateService.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookContextKeys.js';
+import { NotebookEditorInput } from '@/vs/workbench/contrib/notebook/common/notebookEditorInput.js';
+import { INotebookExecutionStateService } from '@/vs/workbench/contrib/notebook/common/notebookExecutionStateService.js';
 import {
     CellEditState,
     CellFocusMode,
@@ -42,10 +42,10 @@ import {
     ICellViewModel,
     IFocusNotebookCellOptions,
     ScrollToRevealBehavior
-} from '../notebookBrowser.js';
-import * as icons from '../notebookIcons.js';
-import { CodeCellViewModel } from '../viewModel/codeCellViewModel.js';
-import { insertCell } from './cellOperations.js';
+} from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import * as icons from '@/vs/workbench/contrib/notebook/browser/notebookIcons.js';
+import { CodeCellViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/codeCellViewModel.js';
+import { insertCell } from '@/vs/workbench/contrib/notebook/browser/controller/cellOperations.js';
 import {
     CELL_TITLE_CELL_GROUP_ID,
     cellExecutionArgs,
@@ -61,7 +61,7 @@ import {
     NotebookCellAction,
     NotebookMultiCellAction,
     parseMultiCellExecutionArgs
-} from './coreActions.js';
+} from '@/vs/workbench/contrib/notebook/browser/controller/coreActions.js';
 
 const EXECUTE_NOTEBOOK_COMMAND_ID = 'notebook.execute';
 const CANCEL_NOTEBOOK_COMMAND_ID = 'notebook.cancelExecution';

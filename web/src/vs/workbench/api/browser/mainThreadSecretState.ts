@@ -9,14 +9,14 @@ import { Disposable } from '@vswork/core/common/lifecycle.js';
 import { ILogService } from '@vswork/platform/log/common/log.js';
 import { ISecretStorageService } from '@vswork/platform/secrets/common/secrets.js';
 
-import { IBrowserWorkbenchEnvironmentService } from '../../services/environment/browser/environmentService.js';
-import { extHostNamedCustomer, IExtHostContext } from '../../services/extensions/common/extHostCustomers.js';
+import { IBrowserWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/browser/environmentService.js';
+import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
 import {
     ExtHostContext,
     ExtHostSecretStateShape,
     MainContext,
     MainThreadSecretStateShape
-} from '../common/extHost.protocol.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
 
 @extHostNamedCustomer(MainContext.MainThreadSecretState)
 export class MainThreadSecretState extends Disposable implements MainThreadSecretStateShape {

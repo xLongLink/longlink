@@ -25,14 +25,14 @@ import { URI } from '@vswork/core/common/uri.js';
 import { ContextKeyValue } from '@vswork/platform/contextkey/common/contextkey.js';
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { IDiffEditorOptions } from '../../../common/config/editorOptions.js';
-import { Selection } from '../../../common/core/selection.js';
-import { ITextModel } from '../../../common/model.js';
-import { ITextModelService } from '../../../common/services/resolverService.js';
-import { DiffEditorOptions } from '../diffEditor/diffEditorOptions.js';
-import { DiffEditorViewModel } from '../diffEditor/diffEditorViewModel.js';
-import { RefCounted } from '../diffEditor/utils.js';
-import { IDocumentDiffItem, IMultiDiffEditorModel } from './model.js';
+import { IDiffEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { ITextModelService } from '@/vs/editor/common/services/resolverService.js';
+import { DiffEditorOptions } from '@/vs/editor/browser/widget/diffEditor/diffEditorOptions.js';
+import { DiffEditorViewModel } from '@/vs/editor/browser/widget/diffEditor/diffEditorViewModel.js';
+import { RefCounted } from '@/vs/editor/browser/widget/diffEditor/utils.js';
+import { IDocumentDiffItem, IMultiDiffEditorModel } from '@/vs/editor/browser/widget/multiDiffEditor/model.js';
 
 export class MultiDiffEditorViewModel extends Disposable {
     private readonly _documents: IObservable<readonly RefCounted<IDocumentDiffItem>[] | 'loading'>;

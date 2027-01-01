@@ -11,8 +11,8 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/comm
 import { WorkspaceFolder } from '@vswork/platform/workspace/common/workspace.js';
 import * as sinon from 'sinon';
 
-import { AbstractTaskService } from '../../../../../../src/vs/workbench/contrib/tasks/browser/abstractTaskService.js';
-import { ProblemMatcherRegistry } from '../../../../../../src/vs/workbench/contrib/tasks/common/problemMatcher.js';
+import { AbstractTaskService } from '@/vs/workbench/contrib/tasks/browser/abstractTaskService.js';
+import { ProblemMatcherRegistry } from '@/vs/workbench/contrib/tasks/common/problemMatcher.js';
 import {
     ContributedTask,
     ITaskSet,
@@ -21,10 +21,10 @@ import {
     TaskRunSource,
     TaskScope,
     TaskSourceKind
-} from '../../../../../../src/vs/workbench/contrib/tasks/common/tasks.js';
-import { ITaskProvider, IWorkspaceFolderTaskResult } from '../../../../../../src/vs/workbench/contrib/tasks/common/taskService.js';
-import { ITaskSummary, TaskExecuteKind } from '../../../../../../src/vs/workbench/contrib/tasks/common/taskSystem.js';
-import { TestWorkspaceTrustManagementService } from '../../../common/workbenchTestServices.js';
+} from '@/vs/workbench/contrib/tasks/common/tasks.js';
+import { ITaskProvider, IWorkspaceFolderTaskResult } from '@/vs/workbench/contrib/tasks/common/taskService.js';
+import { ITaskSummary, TaskExecuteKind } from '@/vs/workbench/contrib/tasks/common/taskSystem.js';
+import { TestWorkspaceTrustManagementService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
 
 suite('AbstractTaskService', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

@@ -61,13 +61,13 @@ import { Progress } from '@vswork/platform/progress/common/progress.js';
 import { defaultCountBadgeStyles } from '@vswork/platform/theme/browser/defaultStyles.js';
 import { registerIcon } from '@vswork/platform/theme/common/iconRegistry.js';
 
-import { IResourceLabel, ResourceLabels } from '../../../browser/labels.js';
-import { ACTIVE_GROUP, IEditorService } from '../../../services/editor/common/editorService.js';
-import { MarkersContextKeys, MarkersViewMode } from '../common/markers.js';
-import { FilterOptions } from './markersFilterOptions.js';
-import { Marker, MarkerElement, MarkerTableItem, RelatedInformation, ResourceMarkers } from './markersModel.js';
-import { QuickFixAction, QuickFixActionViewItem } from './markersViewActions.js';
-import Messages from './messages.js';
+import { IResourceLabel, ResourceLabels } from '@/vs/workbench/browser/labels.js';
+import { ACTIVE_GROUP, IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { MarkersContextKeys, MarkersViewMode } from '@/vs/workbench/contrib/markers/common/markers.js';
+import { FilterOptions } from '@/vs/workbench/contrib/markers/browser/markersFilterOptions.js';
+import { Marker, MarkerElement, MarkerTableItem, RelatedInformation, ResourceMarkers } from '@/vs/workbench/contrib/markers/browser/markersModel.js';
+import { QuickFixAction, QuickFixActionViewItem } from '@/vs/workbench/contrib/markers/browser/markersViewActions.js';
+import Messages from '@/vs/workbench/contrib/markers/browser/messages.js';
 
 interface IResourceMarkersTemplateData {
     readonly resourceLabel: IResourceLabel;

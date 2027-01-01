@@ -24,9 +24,9 @@ import { observableConfigValue } from '@vswork/platform/observable/common/platfo
 import {
     DEFAULT_EDITOR_MAX_DIMENSIONS,
     DEFAULT_EDITOR_MIN_DIMENSIONS
-} from '../../../../../browser/parts/editor/editor.js';
-import { setStyle } from '../../utils.js';
-import { MergeEditorViewModel } from '../viewModel.js';
+} from '@/vs/workbench/browser/parts/editor/editor.js';
+import { setStyle } from '@/vs/workbench/contrib/mergeEditor/browser/utils.js';
+import { MergeEditorViewModel } from '@/vs/workbench/contrib/mergeEditor/browser/view/viewModel.js';
 
 export abstract class CodeEditorView extends Disposable {
     readonly model;

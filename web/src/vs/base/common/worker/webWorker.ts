@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError, SerializedError, toError, transformErrorForSerialization } from '../errors.js';
-import { Emitter, Event } from '../event.js';
-import { Disposable, IDisposable } from '../lifecycle.js';
-import { isWeb } from '../platform.js';
-import * as strings from '../strings.js';
+import { onUnexpectedError, SerializedError, toError, transformErrorForSerialization } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { isWeb } from '@/vs/base/common/platform.js';
+import * as strings from '@/vs/base/common/strings.js';
 
 const DEFAULT_CHANNEL = 'default';
 const INITIALIZE = '$initialize';

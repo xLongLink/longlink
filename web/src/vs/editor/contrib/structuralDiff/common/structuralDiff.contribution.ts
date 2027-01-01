@@ -9,11 +9,11 @@ import { assertType } from '@vswork/core/common/types.js';
 import { URI } from '@vswork/core/common/uri.js';
 import { CommandsRegistry } from '@vswork/platform/commands/common/commands.js';
 
-import { IEditorWorkerService } from '../../../common/services/editorWorker.js';
-import { ILanguageFeaturesService } from '../../../common/services/languageFeatures.js';
-import { ITextModelService } from '../../../common/services/resolverService.js';
-import { ITextResourceConfigurationService } from '../../../common/services/textResourceConfiguration.js';
-import { StructuralDiffs } from './structuralDiff.js';
+import { IEditorWorkerService } from '@/vs/editor/common/services/editorWorker.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+import { ITextModelService } from '@/vs/editor/common/services/resolverService.js';
+import { ITextResourceConfigurationService } from '@/vs/editor/common/services/textResourceConfiguration.js';
+import { StructuralDiffs } from '@/vs/editor/contrib/structuralDiff/common/structuralDiff.js';
 
 CommandsRegistry.registerCommand(
     '_executeStructuralDiffProvider',

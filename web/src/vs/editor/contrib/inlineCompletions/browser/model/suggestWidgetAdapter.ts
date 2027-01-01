@@ -9,16 +9,16 @@ import { Emitter, Event } from '@vswork/core/common/event.js';
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 import { observableFromEvent } from '@vswork/core/common/observable.js';
 
-import { ICodeEditor } from '../../../../browser/editorBrowser.js';
-import { ObservableCodeEditor } from '../../../../browser/observableCodeEditor.js';
-import { TextReplacement } from '../../../../common/core/edits/textEdit.js';
-import { Position } from '../../../../common/core/position.js';
-import { Range } from '../../../../common/core/range.js';
-import { CompletionItemKind, SelectedSuggestionInfo } from '../../../../common/languages.js';
-import { ITextModel } from '../../../../common/model.js';
-import { CompletionItem } from '../../../suggest/browser/suggest.js';
-import { SuggestController } from '../../../suggest/browser/suggestController.js';
-import { singleTextEditAugments, singleTextRemoveCommonPrefix } from './singleTextEditHelpers.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { ObservableCodeEditor } from '@/vs/editor/browser/observableCodeEditor.js';
+import { TextReplacement } from '@/vs/editor/common/core/edits/textEdit.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { CompletionItemKind, SelectedSuggestionInfo } from '@/vs/editor/common/languages.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { CompletionItem } from '@/vs/editor/contrib/suggest/browser/suggest.js';
+import { SuggestController } from '@/vs/editor/contrib/suggest/browser/suggestController.js';
+import { singleTextEditAugments, singleTextRemoveCommonPrefix } from '@/vs/editor/contrib/inlineCompletions/browser/model/singleTextEditHelpers.js';
 
 export class SuggestWidgetAdaptor extends Disposable {
     private isSuggestWidgetVisible: boolean = false;

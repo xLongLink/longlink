@@ -8,8 +8,8 @@ import { Emitter } from '@vswork/core/common/event.js';
 import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
 import { isDefined } from '@vswork/core/common/types.js';
 
-import { cellRangesToIndexes } from '../../../common/notebookRange.js';
-import { ICellViewModel, INotebookEditor } from '../../notebookBrowser.js';
+import { cellRangesToIndexes } from '@/vs/workbench/contrib/notebook/common/notebookRange.js';
+import { ICellViewModel, INotebookEditor } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
 
 export interface ICellVisibilityChangeEvent {
     added: ICellViewModel[];

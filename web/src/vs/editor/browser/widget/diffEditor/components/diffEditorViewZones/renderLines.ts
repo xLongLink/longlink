@@ -9,25 +9,25 @@ import {
     EditorFontLigatures,
     EditorOption,
     FindComputedEditorOptionValueById
-} from '../../../../../common/config/editorOptions.js';
-import { FontInfo } from '../../../../../common/config/fontInfo.js';
-import { Position } from '../../../../../common/core/position.js';
-import { StringBuilder } from '../../../../../common/core/stringBuilder.js';
-import { ModelLineProjectionData } from '../../../../../common/modelLineProjectionData.js';
-import { IViewLineTokens, LineTokens } from '../../../../../common/tokens/lineTokens.js';
-import { LineDecoration } from '../../../../../common/viewLayout/lineDecorations.js';
+} from '@/vs/editor/common/config/editorOptions.js';
+import { FontInfo } from '@/vs/editor/common/config/fontInfo.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { StringBuilder } from '@/vs/editor/common/core/stringBuilder.js';
+import { ModelLineProjectionData } from '@/vs/editor/common/modelLineProjectionData.js';
+import { IViewLineTokens, LineTokens } from '@/vs/editor/common/tokens/lineTokens.js';
+import { LineDecoration } from '@/vs/editor/common/viewLayout/lineDecorations.js';
 import {
     CharacterMapping,
     ForeignElementType,
     RenderLineInput,
     RenderLineOutput,
     renderViewLine
-} from '../../../../../common/viewLayout/viewLineRenderer.js';
-import { ViewLineRenderingData } from '../../../../../common/viewModel.js';
-import { InlineDecoration } from '../../../../../common/viewModel/inlineDecorations.js';
-import { applyFontInfo } from '../../../../config/domFontInfo.js';
-import { ICodeEditor } from '../../../../editorBrowser.js';
-import { getColumnOfNodeOffset } from '../../../../viewParts/viewLines/viewLine.js';
+} from '@/vs/editor/common/viewLayout/viewLineRenderer.js';
+import { ViewLineRenderingData } from '@/vs/editor/common/viewModel.js';
+import { InlineDecoration } from '@/vs/editor/common/viewModel/inlineDecorations.js';
+import { applyFontInfo } from '@/vs/editor/browser/config/domFontInfo.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { getColumnOfNodeOffset } from '@/vs/editor/browser/viewParts/viewLines/viewLine.js';
 
 const ttPolicy = createTrustedTypesPolicy('diffEditorWidget', { createHTML: (value) => value });
 

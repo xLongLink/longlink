@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import './notebookDiff.css';
+import '@/vs/workbench/contrib/notebook/browser/diff/notebookDiff.css';
 import * as DOM from '@vswork/core/browser/dom.js';
 import * as domStylesheets from '@vswork/core/browser/domStylesheets.js';
 import { IMouseWheelEvent } from '@vswork/core/browser/mouseEvent.js';
@@ -37,8 +37,8 @@ import { IListService, IWorkbenchListOptions, WorkbenchList } from '@vswork/plat
 import { INotificationService } from '@vswork/platform/notification/common/notification.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { CodiconActionViewItem } from '../view/cellParts/cellActionView.js';
-import { fixedDiffEditorOptions, fixedEditorOptions } from './diffCellEditorOptions.js';
+import { CodiconActionViewItem } from '@/vs/workbench/contrib/notebook/browser/view/cellParts/cellActionView.js';
+import { fixedDiffEditorOptions, fixedEditorOptions } from '@/vs/workbench/contrib/notebook/browser/diff/diffCellEditorOptions.js';
 import {
     CellDiffPlaceholderElement,
     CollapsedCellOverlayWidget,
@@ -48,14 +48,14 @@ import {
     ModifiedElement,
     NotebookDocumentMetadataElement,
     UnchangedCellOverlayWidget
-} from './diffComponents.js';
+} from '@/vs/workbench/contrib/notebook/browser/diff/diffComponents.js';
 import {
     DiffElementPlaceholderViewModel,
     IDiffElementViewModelBase,
     NotebookDocumentMetadataViewModel,
     SideBySideDiffElementViewModel,
     SingleSideDiffElementViewModel
-} from './diffElementViewModel.js';
+} from '@/vs/workbench/contrib/notebook/browser/diff/diffElementViewModel.js';
 import {
     CellDiffPlaceholderRenderTemplate,
     CellDiffSideBySideRenderTemplate,
@@ -63,7 +63,7 @@ import {
     DIFF_CELL_MARGIN,
     INotebookTextDiffEditor,
     NotebookDocumentDiffElementRenderTemplate
-} from './notebookDiffEditorBrowser.js';
+} from '@/vs/workbench/contrib/notebook/browser/diff/notebookDiffEditorBrowser.js';
 
 export class NotebookCellTextDiffListDelegate implements IListVirtualDelegate<IDiffElementViewModelBase> {
     private readonly lineHeight: number;

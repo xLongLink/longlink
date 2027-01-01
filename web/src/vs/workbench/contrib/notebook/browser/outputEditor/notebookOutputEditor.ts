@@ -25,20 +25,20 @@ import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.j
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 
-import { EditorPane } from '../../../../browser/parts/editor/editorPane.js';
+import { EditorPane } from '@/vs/workbench/browser/parts/editor/editorPane.js';
 import {
     IWorkbenchContribution,
     registerWorkbenchContribution2,
     WorkbenchPhase
-} from '../../../../common/contributions.js';
-import { IEditorOpenContext } from '../../../../common/editor.js';
-import { IEditorGroup } from '../../../../services/editor/common/editorGroupsService.js';
+} from '@/vs/workbench/common/contributions.js';
+import { IEditorOpenContext } from '@/vs/workbench/common/editor.js';
+import { IEditorGroup } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
 import {
     IEditorResolverService,
     RegisteredEditorPriority
-} from '../../../../services/editor/common/editorResolverService.js';
-import { CellUri, NOTEBOOK_OUTPUT_EDITOR_ID } from '../../common/notebookCommon.js';
-import { INotebookService } from '../../common/notebookService.js';
+} from '@/vs/workbench/services/editor/common/editorResolverService.js';
+import { CellUri, NOTEBOOK_OUTPUT_EDITOR_ID } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { INotebookService } from '@/vs/workbench/contrib/notebook/common/notebookService.js';
 import {
     CellEditState,
     IBaseCellEditorOptions,
@@ -49,14 +49,14 @@ import {
     INotebookEditorCreationOptions,
     renderMissingOutput,
     RenderOutputType
-} from '../notebookBrowser.js';
-import { getDefaultNotebookCreationOptions } from '../notebookEditorWidget.js';
-import { NotebookOptions } from '../notebookOptions.js';
-import { BackLayerWebView, INotebookDelegateForWebview } from '../view/renderers/backLayerWebView.js';
-import { NotebookEventDispatcher } from '../viewModel/eventDispatcher.js';
-import { NotebookViewModel } from '../viewModel/notebookViewModelImpl.js';
-import { ViewContext } from '../viewModel/viewContext.js';
-import { NotebookOutputEditorInput } from './notebookOutputEditorInput.js';
+} from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { getDefaultNotebookCreationOptions } from '@/vs/workbench/contrib/notebook/browser/notebookEditorWidget.js';
+import { NotebookOptions } from '@/vs/workbench/contrib/notebook/browser/notebookOptions.js';
+import { BackLayerWebView, INotebookDelegateForWebview } from '@/vs/workbench/contrib/notebook/browser/view/renderers/backLayerWebView.js';
+import { NotebookEventDispatcher } from '@/vs/workbench/contrib/notebook/browser/viewModel/eventDispatcher.js';
+import { NotebookViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/notebookViewModelImpl.js';
+import { ViewContext } from '@/vs/workbench/contrib/notebook/browser/viewModel/viewContext.js';
+import { NotebookOutputEditorInput } from '@/vs/workbench/contrib/notebook/browser/outputEditor/notebookOutputEditorInput.js';
 
 export class NoopCellEditorOptions extends Disposable implements IBaseCellEditorOptions {
     private static fixedEditorOptions: ICodeEditorOptions = {

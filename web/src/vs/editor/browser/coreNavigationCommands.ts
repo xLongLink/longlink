@@ -12,27 +12,27 @@ import { TextEditorSelectionSource } from '@vswork/platform/editor/common/editor
 import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
 import { KeybindingsRegistry } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
 
-import { IPosition, Position } from '../common/core/position.js';
-import { Range } from '../common/core/range.js';
-import { ISelection } from '../common/core/selection.js';
-import { ColumnSelection, IColumnSelectResult } from '../common/cursor/cursorColumnSelection.js';
-import { CursorMove as CursorMove_, CursorMoveCommands } from '../common/cursor/cursorMoveCommands.js';
-import { CursorState, IColumnSelectData, PartialCursorState } from '../common/cursorCommon.js';
-import { CursorChangeReason } from '../common/cursorEvents.js';
-import { ScrollType } from '../common/editorCommon.js';
-import { EditorContextKeys } from '../common/editorContextKeys.js';
-import { VerticalRevealType } from '../common/viewEvents.js';
-import { IViewModel } from '../common/viewModel.js';
+import { IPosition, Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { ISelection } from '@/vs/editor/common/core/selection.js';
+import { ColumnSelection, IColumnSelectResult } from '@/vs/editor/common/cursor/cursorColumnSelection.js';
+import { CursorMove as CursorMove_, CursorMoveCommands } from '@/vs/editor/common/cursor/cursorMoveCommands.js';
+import { CursorState, IColumnSelectData, PartialCursorState } from '@/vs/editor/common/cursorCommon.js';
+import { CursorChangeReason } from '@/vs/editor/common/cursorEvents.js';
+import { ScrollType } from '@/vs/editor/common/editorCommon.js';
+import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
+import { VerticalRevealType } from '@/vs/editor/common/viewEvents.js';
+import { IViewModel } from '@/vs/editor/common/viewModel.js';
 import {
     CORE_WEIGHT,
     CoreEditorCommand,
     EditorOrNativeTextInputCommand,
     NavigationCommandRevealType
-} from './coreCommandBase.js';
-import { ICodeEditor } from './editorBrowser.js';
-import { ICommandOptions, registerEditorCommand, SelectAllCommand } from './editorExtensions.js';
-import * as EditorScroll_ from './editorScroll.js';
-import * as RevealLine_ from './revealLine.js';
+} from '@/vs/editor/browser/coreCommandBase.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { ICommandOptions, registerEditorCommand, SelectAllCommand } from '@/vs/editor/browser/editorExtensions.js';
+import * as EditorScroll_ from '@/vs/editor/browser/editorScroll.js';
+import * as RevealLine_ from '@/vs/editor/browser/revealLine.js';
 export interface BaseCommandOptions {
     source?: string;
 }

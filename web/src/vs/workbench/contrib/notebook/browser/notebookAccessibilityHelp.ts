@@ -14,10 +14,10 @@ import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js
  *--------------------------------------------------------------------------------------------*/
 import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { IVisibleEditorPane } from '../../../common/editor.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { AccessibilityVerbositySettingId } from '../../accessibility/browser/accessibilityConfiguration.js';
-import { IS_COMPOSITE_NOTEBOOK, NOTEBOOK_EDITOR_FOCUSED } from '../common/notebookContextKeys.js';
+import { IVisibleEditorPane } from '@/vs/workbench/common/editor.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { AccessibilityVerbositySettingId } from '@/vs/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
+import { IS_COMPOSITE_NOTEBOOK, NOTEBOOK_EDITOR_FOCUSED } from '@/vs/workbench/contrib/notebook/common/notebookContextKeys.js';
 
 export class NotebookAccessibilityHelp implements IAccessibleViewImplementation {
     readonly priority = 105;

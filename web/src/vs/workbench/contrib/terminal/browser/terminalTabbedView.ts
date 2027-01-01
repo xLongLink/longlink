@@ -22,8 +22,8 @@ import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/s
 import { TerminalSettingId } from '@vswork/platform/terminal/common/terminal.js';
 import type { IProcessDetails } from '@vswork/platform/terminal/common/terminalProcess.js';
 
-import { TerminalContextKeys } from '../common/terminalContextKey.js';
-import { TerminalStorageKeys } from '../common/terminalStorageKeys.js';
+import { TerminalContextKeys } from '@/vs/workbench/contrib/terminal/common/terminalContextKey.js';
+import { TerminalStorageKeys } from '@/vs/workbench/contrib/terminal/common/terminalStorageKeys.js';
 import {
     ITerminalConfigurationService,
     ITerminalGroupService,
@@ -31,12 +31,12 @@ import {
     ITerminalService,
     TerminalConnectionState,
     TerminalDataTransfers
-} from './terminal.js';
-import { ITerminalAppearanceCustomization } from './terminalActions.js';
-import { openContextMenu } from './terminalContextMenu.js';
-import { TerminalTabList, TerminalTabsListSizes } from './terminalTabsList.js';
-import { getInstanceHoverInfo } from './terminalTooltip.js';
-import { getTerminalResourcesFromDragEvent, parseTerminalUri } from './terminalUri.js';
+} from '@/vs/workbench/contrib/terminal/browser/terminal.js';
+import { ITerminalAppearanceCustomization } from '@/vs/workbench/contrib/terminal/browser/terminalActions.js';
+import { openContextMenu } from '@/vs/workbench/contrib/terminal/browser/terminalContextMenu.js';
+import { TerminalTabList, TerminalTabsListSizes } from '@/vs/workbench/contrib/terminal/browser/terminalTabsList.js';
+import { getInstanceHoverInfo } from '@/vs/workbench/contrib/terminal/browser/terminalTooltip.js';
+import { getTerminalResourcesFromDragEvent, parseTerminalUri } from '@/vs/workbench/contrib/terminal/browser/terminalUri.js';
 
 const $ = dom.$;
 

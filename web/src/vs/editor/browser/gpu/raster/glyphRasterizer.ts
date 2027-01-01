@@ -7,11 +7,11 @@ import { memoize } from '@vswork/core/common/decorators.js';
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 import { isMacintosh } from '@vswork/core/common/platform.js';
 
-import { StringBuilder } from '../../../common/core/stringBuilder.js';
-import { ColorId, FontStyle, TokenMetadata } from '../../../common/encodedTokenAttributes.js';
-import type { DecorationStyleCache } from '../css/decorationStyleCache.js';
-import { ensureNonNullable } from '../gpuUtils.js';
-import { type IBoundingBox, type IGlyphRasterizer, type IRasterizedGlyph } from './raster.js';
+import { StringBuilder } from '@/vs/editor/common/core/stringBuilder.js';
+import { ColorId, FontStyle, TokenMetadata } from '@/vs/editor/common/encodedTokenAttributes.js';
+import type { DecorationStyleCache } from '@/vs/editor/browser/gpu/css/decorationStyleCache.js';
+import { ensureNonNullable } from '@/vs/editor/browser/gpu/gpuUtils.js';
+import { type IBoundingBox, type IGlyphRasterizer, type IRasterizedGlyph } from '@/vs/editor/browser/gpu/raster/raster.js';
 
 let nextId = 0;
 

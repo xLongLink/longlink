@@ -1,4 +1,4 @@
-import { CardSketch } from './card';
+import { CardSketch } from '@/components/svg/card';
 
 export function LicenseSketch(props: { animate?: boolean }) {
     return (

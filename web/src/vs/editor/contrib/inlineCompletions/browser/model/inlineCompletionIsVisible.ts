@@ -4,11 +4,11 @@
  *--------------------------------------------------------------------------------------------*/
 import { matchesSubString } from '@vswork/core/common/filters.js';
 
-import { TextReplacement } from '../../../../common/core/edits/textEdit.js';
-import { Position } from '../../../../common/core/position.js';
-import { Range } from '../../../../common/core/range.js';
-import { EndOfLinePreference, ITextModel } from '../../../../common/model.js';
-import { singleTextRemoveCommonPrefix } from './singleTextEditHelpers.js';
+import { TextReplacement } from '@/vs/editor/common/core/edits/textEdit.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { EndOfLinePreference, ITextModel } from '@/vs/editor/common/model.js';
+import { singleTextRemoveCommonPrefix } from '@/vs/editor/contrib/inlineCompletions/browser/model/singleTextEditHelpers.js';
 
 export function inlineCompletionIsVisible(
     singleTextEdit: TextReplacement,

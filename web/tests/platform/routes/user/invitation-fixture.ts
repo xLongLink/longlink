@@ -1,7 +1,6 @@
+import { waitForRender } from '@web/tests/render';
 import { act } from 'react';
 import { expect } from 'vitest';
-
-import { waitForRender } from '../../../render';
 
 export const invitation = {
     id: '00000000-0000-4000-8000-000000000003',

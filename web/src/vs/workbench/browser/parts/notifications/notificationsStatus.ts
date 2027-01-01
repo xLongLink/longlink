@@ -20,14 +20,14 @@ import {
     NotificationsPosition,
     NotificationsSettings,
     StatusMessageChangeType
-} from '../../../common/notifications.js';
+} from '@/vs/workbench/common/notifications.js';
 import {
     IStatusbarEntry,
     IStatusbarEntryAccessor,
     IStatusbarService,
     StatusbarAlignment
-} from '../../../services/statusbar/browser/statusbar.js';
-import { HIDE_NOTIFICATIONS_CENTER, SHOW_NOTIFICATIONS_CENTER } from './notificationsCommands.js';
+} from '@/vs/workbench/services/statusbar/browser/statusbar.js';
+import { HIDE_NOTIFICATIONS_CENTER, SHOW_NOTIFICATIONS_CENTER } from '@/vs/workbench/browser/parts/notifications/notificationsCommands.js';
 
 export class NotificationsStatus extends Disposable {
     private notificationsCenterStatusItem: IStatusbarEntryAccessor | undefined;

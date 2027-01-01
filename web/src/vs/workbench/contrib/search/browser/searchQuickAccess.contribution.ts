@@ -11,11 +11,11 @@ import {
 } from '@vswork/platform/quickinput/common/quickAccess.js';
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 
-import { defaultQuickAccessContextKeyValue } from '../../../browser/quickaccess.js';
-import { GotoSymbolQuickAccessProvider } from '../../codeEditor/browser/quickaccess/gotoSymbolQuickAccess.js';
-import { AnythingQuickAccessProvider } from './anythingQuickAccess.js';
-import { SymbolsQuickAccessProvider } from './symbolsQuickAccess.js';
-import './searchActionsSymbol.js';
+import { defaultQuickAccessContextKeyValue } from '@/vs/workbench/browser/quickaccess.js';
+import { GotoSymbolQuickAccessProvider } from '@/vs/workbench/contrib/codeEditor/browser/quickaccess/gotoSymbolQuickAccess.js';
+import { AnythingQuickAccessProvider } from '@/vs/workbench/contrib/search/browser/anythingQuickAccess.js';
+import { SymbolsQuickAccessProvider } from '@/vs/workbench/contrib/search/browser/symbolsQuickAccess.js';
+import '@/vs/workbench/contrib/search/browser/searchActionsSymbol.js';
 
 const quickAccessRegistry = Registry.as<IQuickAccessRegistry>(QuickAccessExtensions.Quickaccess);
 

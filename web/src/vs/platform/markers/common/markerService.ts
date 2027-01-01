@@ -21,7 +21,7 @@ import {
     IResourceMarker,
     MarkerSeverity,
     MarkerStatistics
-} from './markers.js';
+} from '@/vs/platform/markers/common/markers.js';
 
 export const unsupportedSchemas = new Set([
     Schemas.inMemory,

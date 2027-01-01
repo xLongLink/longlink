@@ -16,7 +16,7 @@ import {
     defineComponentFixture,
     defineThemedFixtureGroup,
     registerWorkbenchServices
-} from './fixtureUtils.js';
+} from '@web/editor/tests/workbench/browser/componentFixtures/fixtureUtils.js';
 
 export default defineThemedFixtureGroup(
     { path: 'platform/' },

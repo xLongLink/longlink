@@ -20,12 +20,12 @@ import { TestConfigurationService } from '@vswork/platform/tests/configuration/c
 import { MockScopableContextKeyService } from '@vswork/platform/tests/keybinding/common/mockKeybindingService.js';
 import { WorkspaceTrustUriResponse } from '@vswork/platform/workspace/common/workspaceTrust.js';
 
-import { EditorPart } from '../../../../../../src/vs/workbench/browser/parts/editor/editorPart.js';
-import { ErrorPlaceholderEditor } from '../../../../../../src/vs/workbench/browser/parts/editor/editorPlaceholder.js';
+import { EditorPart } from '@/vs/workbench/browser/parts/editor/editorPart.js';
+import { ErrorPlaceholderEditor } from '@/vs/workbench/browser/parts/editor/editorPlaceholder.js';
 import {
     createEditorTypeActions,
     getAvailableEditorTypes
-} from '../../../../../../src/vs/workbench/browser/parts/editor/editorTypePicker.js';
+} from '@/vs/workbench/browser/parts/editor/editorTypePicker.js';
 import {
     DEFAULT_EDITOR_ASSOCIATION,
     EditorCloseContext,
@@ -40,26 +40,26 @@ import {
     IUntitledTextResourceEditorInput,
     IUntypedEditorInput,
     SideBySideEditor
-} from '../../../../../../src/vs/workbench/common/editor.js';
-import { EditorInput } from '../../../../../../src/vs/workbench/common/editor/editorInput.js';
-import { SideBySideEditorInput } from '../../../../../../src/vs/workbench/common/editor/sideBySideEditorInput.js';
-import { FileEditorInput } from '../../../../../../src/vs/workbench/contrib/files/browser/editors/fileEditorInput.js';
-import { EditorService } from '../../../../../../src/vs/workbench/services/editor/browser/editorService.js';
+} from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { SideBySideEditorInput } from '@/vs/workbench/common/editor/sideBySideEditorInput.js';
+import { FileEditorInput } from '@/vs/workbench/contrib/files/browser/editors/fileEditorInput.js';
+import { EditorService } from '@/vs/workbench/services/editor/browser/editorService.js';
 import {
     GroupDirection,
     GroupsArrangement,
     IEditorGroup,
     IEditorGroupsService
-} from '../../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IEditorPaneService } from '../../../../../../src/vs/workbench/services/editor/common/editorPaneService.js';
-import { RegisteredEditorPriority } from '../../../../../../src/vs/workbench/services/editor/common/editorResolverService.js';
+} from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorPaneService } from '@/vs/workbench/services/editor/common/editorPaneService.js';
+import { RegisteredEditorPriority } from '@/vs/workbench/services/editor/common/editorResolverService.js';
 import {
     ACTIVE_GROUP,
     IBaseSaveRevertAllEditorOptions,
     IEditorService,
     PreferredGroup,
     SIDE_GROUP
-} from '../../../../../../src/vs/workbench/services/editor/common/editorService.js';
+} from '@/vs/workbench/services/editor/common/editorService.js';
 import {
     createEditorPart,
     ITestInstantiationService,
@@ -73,7 +73,7 @@ import {
     TestTextFileEditor,
     workbenchInstantiationService,
     workbenchTeardown
-} from '../../../browser/workbenchTestServices.js';
+} from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 
 suite('EditorService', () => {
     const TEST_EDITOR_ID = 'MyTestEditorForEditorService';

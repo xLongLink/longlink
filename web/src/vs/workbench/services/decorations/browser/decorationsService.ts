@@ -38,7 +38,7 @@ import {
     IDecorationsProvider,
     IDecorationsService,
     IResourceDecorationChangeEvent
-} from '../common/decorations.js';
+} from '@/vs/workbench/services/decorations/common/decorations.js';
 
 class DecorationRule {
     static keyOf(data: IDecorationData | IDecorationData[]): string {

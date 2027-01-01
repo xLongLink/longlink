@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IEditorContribution } from '../../common/editorCommon.js';
-import { IMarkerDecorationsService } from '../../common/services/markerDecorations.js';
-import { ICodeEditor } from '../editorBrowser.js';
+import { IEditorContribution } from '@/vs/editor/common/editorCommon.js';
+import { IMarkerDecorationsService } from '@/vs/editor/common/services/markerDecorations.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 
 export class MarkerDecorationsContribution implements IEditorContribution {
     public static readonly ID: string = 'editor.contrib.markerDecorations';

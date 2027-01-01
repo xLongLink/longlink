@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { LogEntryLike } from '../executionGraph.js';
-import { Trace, TraceContext } from './trace.js';
+import { LogEntryLike } from '@web/editor/tests/core/common/executionGraph.js';
+import { Trace, TraceContext } from '@web/editor/tests/core/common/virtualScheduling/trace.js';
 
 /**
  * A minimal logger for tests that captures the active {@link Trace} at log

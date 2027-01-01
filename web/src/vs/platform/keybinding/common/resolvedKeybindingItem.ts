@@ -5,7 +5,7 @@
 
 import { ResolvedKeybinding } from '@vswork/core/common/keybindings.js';
 
-import { ContextKeyExpression } from '../../contextkey/common/contextkey.js';
+import { ContextKeyExpression } from '@/vs/platform/contextkey/common/contextkey.js';
 
 export class ResolvedKeybindingItem {
     _resolvedKeybindingItemBrand: void = undefined;

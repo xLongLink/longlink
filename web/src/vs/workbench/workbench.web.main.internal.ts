@@ -11,7 +11,7 @@
 //
 // !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
-import './workbench.web.main.js';
+import '@/vs/workbench/workbench.web.main.js';
 import { Emitter, Event } from '@vswork/core/common/event.js';
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 import { URI } from '@vswork/core/common/uri.js';
@@ -28,9 +28,9 @@ import {
     RemoteAuthorityResolverErrorCode
 } from '@vswork/platform/remote/common/remoteAuthorityResolver.js';
 
-import { Menu } from './browser/web.api.js';
-import { commands, create, env, logger, window, workspace } from './browser/web.factory.js';
-import { GroupOrientation } from './services/editor/common/editorGroupsService.js';
+import { Menu } from '@/vs/workbench/browser/web.api.js';
+import { commands, create, env, logger, window, workspace } from '@/vs/workbench/browser/web.factory.js';
+import { GroupOrientation } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
 
 export const files = {
     createError: createFileSystemProviderError,

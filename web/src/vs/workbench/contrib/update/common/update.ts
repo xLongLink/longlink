@@ -5,7 +5,7 @@
 
 import { ContextKeyExpr, RawContextKey } from '@vswork/platform/contextkey/common/contextkey.js';
 
-import { InEditorZenModeContext, MenuBarVisibleContext } from '../../../common/contextkeys.js';
+import { InEditorZenModeContext, MenuBarVisibleContext } from '@/vs/workbench/common/contextkeys.js';
 
 export const UpdateTitleBarContext = new RawContextKey<boolean>('updateTitleBar', false);
 export const UpdateTitleBarChatInProgressContext = new RawContextKey<boolean>(

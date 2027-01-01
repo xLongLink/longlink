@@ -9,11 +9,11 @@ import { ResourceMap } from '@vswork/core/common/map.js';
 import { URI, UriComponents } from '@vswork/core/common/uri.js';
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 
-import { NotebookTextModel } from '../../contrib/notebook/common/model/notebookTextModel.js';
-import { NotebookCellsChangeType } from '../../contrib/notebook/common/notebookCommon.js';
-import { INotebookEditorModelResolverService } from '../../contrib/notebook/common/notebookEditorModelResolverService.js';
-import { IExtHostContext } from '../../services/extensions/common/extHostCustomers.js';
-import { SerializableObjectWithBuffers } from '../../services/extensions/common/proxyIdentifier.js';
+import { NotebookTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
+import { NotebookCellsChangeType } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { INotebookEditorModelResolverService } from '@/vs/workbench/contrib/notebook/common/notebookEditorModelResolverService.js';
+import { IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
+import { SerializableObjectWithBuffers } from '@/vs/workbench/services/extensions/common/proxyIdentifier.js';
 import {
     ExtHostContext,
     ExtHostNotebookDocumentsShape,
@@ -21,9 +21,9 @@ import {
     NotebookCellDto,
     NotebookCellsChangedEventDto,
     NotebookDataDto
-} from '../common/extHost.protocol.js';
-import { BoundModelReferenceCollection } from './mainThreadDocuments.js';
-import { NotebookDto } from './mainThreadNotebookDto.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
+import { BoundModelReferenceCollection } from '@/vs/workbench/api/browser/mainThreadDocuments.js';
+import { NotebookDto } from '@/vs/workbench/api/browser/mainThreadNotebookDto.js';
 
 export class MainThreadNotebookDocuments implements MainThreadNotebookDocumentsShape {
     private readonly _disposables = new DisposableStore();

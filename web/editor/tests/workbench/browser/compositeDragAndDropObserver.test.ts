@@ -9,7 +9,7 @@ import { timeout } from '@vswork/core/common/async.js';
 import { IDisposable } from '@vswork/core/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { CompositeDragAndDropObserver } from '../../../../src/vs/workbench/browser/dnd.js';
+import { CompositeDragAndDropObserver } from '@/vs/workbench/browser/dnd.js';
 
 suite('CompositeDragAndDropObserver', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

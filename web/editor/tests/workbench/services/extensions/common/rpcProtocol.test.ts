@@ -16,8 +16,8 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/comm
 import {
     ProxyIdentifier,
     SerializableObjectWithBuffers
-} from '../../../../../../src/vs/workbench/services/extensions/common/proxyIdentifier.js';
-import { RPCProtocol } from '../../../../../../src/vs/workbench/services/extensions/common/rpcProtocol.js';
+} from '@/vs/workbench/services/extensions/common/proxyIdentifier.js';
+import { RPCProtocol } from '@/vs/workbench/services/extensions/common/rpcProtocol.js';
 
 suite('RPCProtocol', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

@@ -5,7 +5,7 @@
 
 import { IDisposable } from '@vswork/core/common/lifecycle.js';
 
-import { ITerminalWidget } from './widgets.js';
+import { ITerminalWidget } from '@/vs/workbench/contrib/terminal/browser/widgets/widgets.js';
 
 export class TerminalWidgetManager implements IDisposable {
     private _container: HTMLElement | undefined;

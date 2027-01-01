@@ -15,16 +15,16 @@ import {
     ITerminalContribution,
     ITerminalInstance,
     IXtermTerminal
-} from '../../../terminal/browser/terminal.js';
+} from '@/vs/workbench/contrib/terminal/browser/terminal.js';
 import {
     IDetachedCompatibleTerminalContributionContext,
     ITerminalContributionContext
-} from '../../../terminal/browser/terminalExtensions.js';
-import { isTerminalProcessManager } from '../../../terminal/common/terminal.js';
-import { ITerminalLinkProviderService } from './links.js';
-import { IDetectedLinks, TerminalLinkManager } from './terminalLinkManager.js';
-import { TerminalLinkQuickpick } from './terminalLinkQuickpick.js';
-import { TerminalLinkResolver } from './terminalLinkResolver.js';
+} from '@/vs/workbench/contrib/terminal/browser/terminalExtensions.js';
+import { isTerminalProcessManager } from '@/vs/workbench/contrib/terminal/common/terminal.js';
+import { ITerminalLinkProviderService } from '@/vs/workbench/contrib/terminalContrib/links/browser/links.js';
+import { IDetectedLinks, TerminalLinkManager } from '@/vs/workbench/contrib/terminalContrib/links/browser/terminalLinkManager.js';
+import { TerminalLinkQuickpick } from '@/vs/workbench/contrib/terminalContrib/links/browser/terminalLinkQuickpick.js';
+import { TerminalLinkResolver } from '@/vs/workbench/contrib/terminalContrib/links/browser/terminalLinkResolver.js';
 
 export class TerminalLinkContribution extends DisposableStore implements ITerminalContribution {
     static readonly ID = 'terminal.link';

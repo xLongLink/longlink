@@ -15,7 +15,7 @@ import {
 } from '@vswork/core/common/oauth.js';
 import type * as vscode from 'vscode';
 
-import { DynamicAuthProvider } from './extHostAuthentication.js';
+import { DynamicAuthProvider } from '@/vs/workbench/api/common/extHostAuthentication.js';
 
 /**
  * Scopes used when bootstrapping the IdP session for an XAA flow.

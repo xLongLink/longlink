@@ -47,7 +47,7 @@ import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.j
 import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 
-import { ISCMProvider, ISCMResource, ISCMResourceGroup } from '../../../../../../src/vs/workbench/contrib/scm/common/scm.js';
+import { ISCMProvider, ISCMResource, ISCMResourceGroup } from '@/vs/workbench/contrib/scm/common/scm.js';
 import {
     getSCMStructuralDiffAriaLabel,
     getSCMStructuralDiffChange,
@@ -58,7 +58,7 @@ import {
     SCMStructuralDiffElement,
     SCMStructuralDiffModel,
     SCMStructuralDiffNode
-} from '../../../../../../src/vs/workbench/contrib/scm/common/scmStructuralDiff.js';
+} from '@/vs/workbench/contrib/scm/common/scmStructuralDiff.js';
 
 class TestResource extends mock<ISCMResource>() {
     constructor(

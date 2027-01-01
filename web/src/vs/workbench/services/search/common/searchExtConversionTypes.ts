@@ -8,7 +8,7 @@ import { CancellationToken } from '@vswork/core/common/cancellation.js';
 import { URI } from '@vswork/core/common/uri.js';
 import { IProgress } from '@vswork/platform/progress/common/progress.js';
 
-import { DEFAULT_TEXT_SEARCH_PREVIEW_OPTIONS } from './search.js';
+import { DEFAULT_TEXT_SEARCH_PREVIEW_OPTIONS } from '@/vs/workbench/services/search/common/search.js';
 import {
     FileSearchProvider2,
     FileSearchProviderOptions,
@@ -22,7 +22,7 @@ import {
     TextSearchProviderOptions,
     TextSearchQuery2,
     TextSearchResult2
-} from './searchExtTypes.js';
+} from '@/vs/workbench/services/search/common/searchExtTypes.js';
 
 // old types that are retained for backward compatibility
 // TODO: delete this when search apis are adopted by all first-party extensions

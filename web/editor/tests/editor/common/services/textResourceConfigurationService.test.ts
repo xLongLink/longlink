@@ -15,9 +15,9 @@ import {
 import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
 import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
 
-import { ILanguageService } from '../../../../../src/vs/editor/common/languages/language.js';
-import { IModelService } from '../../../../../src/vs/editor/common/services/model.js';
-import { TextResourceConfigurationService } from '../../../../../src/vs/editor/common/services/textResourceConfigurationService.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { TextResourceConfigurationService } from '@/vs/editor/common/services/textResourceConfigurationService.js';
 
 suite('TextResourceConfigurationService - Update', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

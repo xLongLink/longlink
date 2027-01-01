@@ -3,5 +3,5 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-export { SchemaError } from './parsers.js';
-export * as parse from './parsers.js';
+export { SchemaError } from '@/vs/platform/github/common/client/parsers.js';
+export * as parse from '@/vs/platform/github/common/client/parsers.js';

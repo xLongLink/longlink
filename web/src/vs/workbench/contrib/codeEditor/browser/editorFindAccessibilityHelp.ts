@@ -21,7 +21,7 @@ import {
 } from '@vswork/platform/accessibility/browser/accessibleViewRegistry.js';
 import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { AccessibilityVerbositySettingId } from '../../accessibility/browser/accessibilityConfiguration.js';
+import { AccessibilityVerbositySettingId } from '@/vs/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
 
 /**
  * Accessible view implementation for Find and Replace help in the code editor.

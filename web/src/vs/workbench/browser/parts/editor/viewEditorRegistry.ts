@@ -8,8 +8,8 @@ import { IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 
-import type { IEditorPaneTitleMenu } from './editor.js';
-import type { ViewEditorInput } from './viewEditorInput.js';
+import type { IEditorPaneTitleMenu } from '@/vs/workbench/browser/parts/editor/editor.js';
+import type { ViewEditorInput } from '@/vs/workbench/browser/parts/editor/viewEditorInput.js';
 
 /**
  * A view that shows as an editor through a {@link ViewEditorInput}.

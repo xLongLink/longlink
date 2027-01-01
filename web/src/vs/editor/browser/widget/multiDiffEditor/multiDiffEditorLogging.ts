@@ -9,7 +9,7 @@ import { basename } from '@vswork/core/common/resources.js';
 import { URI } from '@vswork/core/common/uri.js';
 import { ILogService, LogLevel } from '@vswork/platform/log/common/log.js';
 
-import { MultiDiffEditorViewModel } from './multiDiffEditorViewModel.js';
+import { MultiDiffEditorViewModel } from '@/vs/editor/browser/widget/multiDiffEditor/multiDiffEditorViewModel.js';
 
 /** A diff item of the multi diff editor, as far as logging is concerned. */
 export interface ILoggedDiffItem {

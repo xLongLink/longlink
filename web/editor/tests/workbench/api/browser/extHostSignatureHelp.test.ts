@@ -14,17 +14,17 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/comm
 import { NullLogService } from '@vswork/platform/log/common/log.js';
 import type * as vscode from 'vscode';
 
-import { ISignatureHelpContextDto, MainThreadLanguageFeaturesShape } from '../../../../../src/vs/workbench/api/common/extHost.protocol.js';
-import { NullApiDeprecationService } from '../../../../../src/vs/workbench/api/common/extHostApiDeprecationService.js';
-import { ExtHostCommands } from '../../../../../src/vs/workbench/api/common/extHostCommands.js';
-import { ExtHostDiagnostics } from '../../../../../src/vs/workbench/api/common/extHostDiagnostics.js';
-import { ExtHostDocuments } from '../../../../../src/vs/workbench/api/common/extHostDocuments.js';
-import { ExtHostLanguageFeatures } from '../../../../../src/vs/workbench/api/common/extHostLanguageFeatures.js';
-import { IExtHostTelemetry } from '../../../../../src/vs/workbench/api/common/extHostTelemetry.js';
-import { SignatureHelp, SignatureHelpTriggerKind } from '../../../../../src/vs/workbench/api/common/extHostTypes.js';
-import { URITransformerService } from '../../../../../src/vs/workbench/api/common/extHostUriTransformerService.js';
-import { nullExtensionDescription } from '../../../../../src/vs/workbench/services/extensions/common/extensions.js';
-import { SingleProxyRPCProtocol } from '../common/testRPCProtocol.js';
+import { ISignatureHelpContextDto, MainThreadLanguageFeaturesShape } from '@/vs/workbench/api/common/extHost.protocol.js';
+import { NullApiDeprecationService } from '@/vs/workbench/api/common/extHostApiDeprecationService.js';
+import { ExtHostCommands } from '@/vs/workbench/api/common/extHostCommands.js';
+import { ExtHostDiagnostics } from '@/vs/workbench/api/common/extHostDiagnostics.js';
+import { ExtHostDocuments } from '@/vs/workbench/api/common/extHostDocuments.js';
+import { ExtHostLanguageFeatures } from '@/vs/workbench/api/common/extHostLanguageFeatures.js';
+import { IExtHostTelemetry } from '@/vs/workbench/api/common/extHostTelemetry.js';
+import { SignatureHelp, SignatureHelpTriggerKind } from '@/vs/workbench/api/common/extHostTypes.js';
+import { URITransformerService } from '@/vs/workbench/api/common/extHostUriTransformerService.js';
+import { nullExtensionDescription } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { SingleProxyRPCProtocol } from '@web/editor/tests/workbench/api/common/testRPCProtocol.js';
 
 suite('Extension host signature help cache', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

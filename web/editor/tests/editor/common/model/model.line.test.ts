@@ -7,8 +7,8 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { Range } from '../../../../../src/vs/editor/common/core/range.js';
-import { MetadataConsts } from '../../../../../src/vs/editor/common/encodedTokenAttributes.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { MetadataConsts } from '@/vs/editor/common/encodedTokenAttributes.js';
 import {
     EncodedTokenizationResult,
     IBackgroundTokenizationStore,
@@ -17,13 +17,13 @@ import {
     ITokenizationSupport,
     TokenizationRegistry,
     TokenizationResult
-} from '../../../../../src/vs/editor/common/languages.js';
-import { ITextModel } from '../../../../../src/vs/editor/common/model.js';
-import { computeIndentLevel } from '../../../../../src/vs/editor/common/model/utils.js';
-import { ContiguousMultilineTokensBuilder } from '../../../../../src/vs/editor/common/tokens/contiguousMultilineTokensBuilder.js';
-import { LineTokens } from '../../../../../src/vs/editor/common/tokens/lineTokens.js';
-import { TestLineToken, TestLineTokenFactory } from '../core/testLineToken.js';
-import { createTextModel } from '../testTextModel.js';
+} from '@/vs/editor/common/languages.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { computeIndentLevel } from '@/vs/editor/common/model/utils.js';
+import { ContiguousMultilineTokensBuilder } from '@/vs/editor/common/tokens/contiguousMultilineTokensBuilder.js';
+import { LineTokens } from '@/vs/editor/common/tokens/lineTokens.js';
+import { TestLineToken, TestLineTokenFactory } from '@web/editor/tests/editor/common/core/testLineToken.js';
+import { createTextModel } from '@web/editor/tests/editor/common/testTextModel.js';
 
 interface ILineEdit {
     startColumn: number;

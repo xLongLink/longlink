@@ -5,16 +5,16 @@
 
 import { VSBuffer } from '@vswork/core/common/buffer.js';
 
-import { IConfigurationService } from '../../configuration/common/configuration.js';
-import { IEnvironmentService } from '../../environment/common/environment.js';
-import { IFileService } from '../../files/common/files.js';
-import { ILogService } from '../../log/common/log.js';
-import { IStorageService } from '../../storage/common/storage.js';
-import { ITelemetryService } from '../../telemetry/common/telemetry.js';
-import { IUriIdentityService } from '../../uriIdentity/common/uriIdentity.js';
-import { IUserDataProfile, IUserDataProfilesService } from '../../userDataProfile/common/userDataProfile.js';
-import { AbstractJsonSynchronizer } from './abstractJsonSynchronizer.js';
-import { AbstractInitializer } from './abstractSynchronizer.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { IStorageService } from '@/vs/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
+import { IUserDataProfile, IUserDataProfilesService } from '@/vs/platform/userDataProfile/common/userDataProfile.js';
+import { AbstractJsonSynchronizer } from '@/vs/platform/userDataSync/common/abstractJsonSynchronizer.js';
+import { AbstractInitializer } from '@/vs/platform/userDataSync/common/abstractSynchronizer.js';
 import {
     getSyncErrorForLog,
     IRemoteUserData,
@@ -24,7 +24,7 @@ import {
     IUserDataSyncLogService,
     IUserDataSyncStoreService,
     SyncResource
-} from './userDataSync.js';
+} from '@/vs/platform/userDataSync/common/userDataSync.js';
 
 interface ITasksSyncContent {
     tasks?: string;

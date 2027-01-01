@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { toError } from './errors.js';
+import { toError } from '@/vs/base/common/errors.js';
 enum LazyValueState {
     Uninitialized,
     Running,

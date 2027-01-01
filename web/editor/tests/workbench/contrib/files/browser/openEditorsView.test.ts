@@ -10,9 +10,9 @@ import { List } from '@vswork/ui/base/list/listWidget.js';
 import { URI } from '@vswork/core/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { findFirstDirtyEditor } from '../../../../../../src/vs/workbench/contrib/files/browser/views/openEditorsView.js';
-import { OpenEditor } from '../../../../../../src/vs/workbench/contrib/files/common/files.js';
-import { TestEditorGroupView, TestEditorInput } from '../../../browser/workbenchTestServices.js';
+import { findFirstDirtyEditor } from '@/vs/workbench/contrib/files/browser/views/openEditorsView.js';
+import { OpenEditor } from '@/vs/workbench/contrib/files/common/files.js';
+import { TestEditorGroupView, TestEditorInput } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 
 suite('Files - OpenEditorsView', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

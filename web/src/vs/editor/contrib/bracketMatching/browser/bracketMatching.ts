@@ -6,30 +6,30 @@
 import { RunOnceScheduler } from '@vswork/core/common/async.js';
 import { KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
 import { Disposable } from '@vswork/core/common/lifecycle.js';
-import './bracketMatching.css';
+import '@/vs/editor/contrib/bracketMatching/browser/bracketMatching.css';
 import * as nls from '@vswork/core/nls.js';
 import { MenuId, MenuRegistry } from '@vswork/platform/actions/common/actions.js';
 import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
 import { registerColor } from '@vswork/platform/theme/common/colorRegistry.js';
 import { registerThemingParticipant, themeColorFromId } from '@vswork/platform/theme/common/themeService.js';
 
-import { ICodeEditor } from '../../../browser/editorBrowser.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import {
     EditorAction,
     EditorContributionInstantiation,
     registerEditorAction,
     registerEditorContribution,
     ServicesAccessor
-} from '../../../browser/editorExtensions.js';
-import { EditorOption } from '../../../common/config/editorOptions.js';
-import { editorBracketMatchForeground } from '../../../common/core/editorColorRegistry.js';
-import { Position } from '../../../common/core/position.js';
-import { Range } from '../../../common/core/range.js';
-import { Selection } from '../../../common/core/selection.js';
-import { IEditorContribution, IEditorDecorationsCollection } from '../../../common/editorCommon.js';
-import { EditorContextKeys } from '../../../common/editorContextKeys.js';
-import { IModelDeltaDecoration, OverviewRulerLane, TrackedRangeStickiness } from '../../../common/model.js';
-import { ModelDecorationOptions } from '../../../common/model/textModel.js';
+} from '@/vs/editor/browser/editorExtensions.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { editorBracketMatchForeground } from '@/vs/editor/common/core/editorColorRegistry.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { IEditorContribution, IEditorDecorationsCollection } from '@/vs/editor/common/editorCommon.js';
+import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
+import { IModelDeltaDecoration, OverviewRulerLane, TrackedRangeStickiness } from '@/vs/editor/common/model.js';
+import { ModelDecorationOptions } from '@/vs/editor/common/model/textModel.js';
 
 const overviewRulerBracketMatchForeground = registerColor(
     'editorOverviewRuler.bracketMatchForeground',

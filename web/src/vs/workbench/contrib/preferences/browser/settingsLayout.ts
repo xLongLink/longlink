@@ -6,7 +6,7 @@
 import { isWindows } from '@vswork/core/common/platform.js';
 import { localize } from '@vswork/core/nls.js';
 
-import { ISetting, ISettingsGroup } from '../../../services/preferences/common/preferences.js';
+import { ISetting, ISettingsGroup } from '@/vs/workbench/services/preferences/common/preferences.js';
 
 export interface ITOCFilter {
     include?: { keyPatterns?: string[]; tags?: string[] };

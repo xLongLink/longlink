@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { observableValue } from '../common/observable.js';
+import { observableValue } from '@/vs/base/common/observable.js';
 
 export declare namespace inputLatency {
     export interface IInputLatencyMeasurements {

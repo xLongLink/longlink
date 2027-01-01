@@ -9,11 +9,11 @@ import { MenuId, registerAction2 } from '@vswork/platform/actions/common/actions
 import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js';
 import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { IViewsService } from '../../../../services/views/common/viewsService.js';
-import { KERNEL_HAS_VARIABLE_PROVIDER } from '../../common/notebookContextKeys.js';
-import { NOTEBOOK_VARIABLE_VIEW_ENABLED } from '../contrib/notebookVariables/notebookVariableContextKeys.js';
-import * as icons from '../notebookIcons.js';
-import { INotebookActionContext, NotebookAction } from './coreActions.js';
+import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
+import { KERNEL_HAS_VARIABLE_PROVIDER } from '@/vs/workbench/contrib/notebook/common/notebookContextKeys.js';
+import { NOTEBOOK_VARIABLE_VIEW_ENABLED } from '@/vs/workbench/contrib/notebook/browser/contrib/notebookVariables/notebookVariableContextKeys.js';
+import * as icons from '@/vs/workbench/contrib/notebook/browser/notebookIcons.js';
+import { INotebookActionContext, NotebookAction } from '@/vs/workbench/contrib/notebook/browser/controller/coreActions.js';
 
 const OPEN_VARIABLES_VIEW_COMMAND_ID = 'notebook.openVariablesView';
 

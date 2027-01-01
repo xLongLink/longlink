@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IObservable, IObservableWithChange, ISettableObservable } from '../base.js';
-import { IChangeTracker } from '../changeTracker.js';
-import { BugIndicatingError, EqualityComparer, strictEquals } from '../commonFacade/deps.js';
-import { DebugLocation } from '../debugLocation.js';
-import { DebugNameData, DebugOwner } from '../debugName.js';
-import { DerivedWithSetter, IDerivedReader } from '../observables/derivedImpl.js';
-import { subtransaction } from '../transaction.js';
+import { IObservable, IObservableWithChange, ISettableObservable } from '@/vs/base/common/observableInternal/base.js';
+import { IChangeTracker } from '@/vs/base/common/observableInternal/changeTracker.js';
+import { BugIndicatingError, EqualityComparer, strictEquals } from '@/vs/base/common/observableInternal/commonFacade/deps.js';
+import { DebugLocation } from '@/vs/base/common/observableInternal/debugLocation.js';
+import { DebugNameData, DebugOwner } from '@/vs/base/common/observableInternal/debugName.js';
+import { DerivedWithSetter, IDerivedReader } from '@/vs/base/common/observableInternal/observables/derivedImpl.js';
+import { subtransaction } from '@/vs/base/common/observableInternal/transaction.js';
 
 export interface IReducerOptions<T, TChangeSummary = void, TOutChange = void> {
     /**

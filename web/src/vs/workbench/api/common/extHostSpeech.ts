@@ -9,7 +9,7 @@ import { DisposableStore, IDisposable, toDisposable } from '@vswork/core/common/
 import { ExtensionIdentifier } from '@vswork/platform/extensions/common/extensions.js';
 import type * as vscode from 'vscode';
 
-import { ExtHostSpeechShape, IMainContext, MainContext, MainThreadSpeechShape } from './extHost.protocol.js';
+import { ExtHostSpeechShape, IMainContext, MainContext, MainThreadSpeechShape } from '@/vs/workbench/api/common/extHost.protocol.js';
 
 export class ExtHostSpeech implements ExtHostSpeechShape {
     private static ID_POOL = 1;

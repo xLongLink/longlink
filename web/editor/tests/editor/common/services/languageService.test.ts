@@ -9,11 +9,11 @@ import { DisposableStore, MutableDisposable } from '@vswork/core/common/lifecycl
 import { URI } from '@vswork/core/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { ILanguageExtensionPoint, ILanguageService } from '../../../../../src/vs/editor/common/languages/language.js';
-import { PLAINTEXT_LANGUAGE_ID } from '../../../../../src/vs/editor/common/languages/modesRegistry.js';
-import { LanguageService } from '../../../../../src/vs/editor/common/services/languageService.js';
-import { IModelService } from '../../../../../src/vs/editor/common/services/model.js';
-import { createModelServices } from '../testTextModel.js';
+import { ILanguageExtensionPoint, ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { PLAINTEXT_LANGUAGE_ID } from '@/vs/editor/common/languages/modesRegistry.js';
+import { LanguageService } from '@/vs/editor/common/services/languageService.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { createModelServices } from '@web/editor/tests/editor/common/testTextModel.js';
 
 class TestLanguageService extends LanguageService {
     setLanguages(languages: ILanguageExtensionPoint[]): void {

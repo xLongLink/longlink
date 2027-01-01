@@ -10,9 +10,9 @@ import { Position } from '@vswork/editor/common/core/position.js';
 import { Range } from '@vswork/editor/common/core/range.js';
 import { TextLength } from '@vswork/editor/common/core/text/textLength.js';
 
-import { RangeMapping } from '../model/mapping.js';
-import { ModifiedBaseRange } from '../model/modifiedBaseRange.js';
-import { addLength, lengthBetweenPositions, lengthOfRange } from '../model/rangeUtils.js';
+import { RangeMapping } from '@/vs/workbench/contrib/mergeEditor/browser/model/mapping.js';
+import { ModifiedBaseRange } from '@/vs/workbench/contrib/mergeEditor/browser/model/modifiedBaseRange.js';
+import { addLength, lengthBetweenPositions, lengthOfRange } from '@/vs/workbench/contrib/mergeEditor/browser/model/rangeUtils.js';
 
 export type LineAlignment = [
     input1LineNumber: number | undefined,

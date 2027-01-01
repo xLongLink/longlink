@@ -22,7 +22,7 @@ import {
     IFileWriteOptions,
     IStat,
     IWatchOptions
-} from '../../../../../src/vs/platform/files/common/files.js';
+} from '@/vs/platform/files/common/files.js';
 
 export class NullFileSystemProvider implements IFileSystemProvider {
     capabilities: FileSystemProviderCapabilities = FileSystemProviderCapabilities.Readonly;

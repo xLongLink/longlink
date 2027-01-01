@@ -14,14 +14,14 @@ import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIden
 import { IWorkspaceFolderLocationService } from '@vswork/platform/workspace/common/folderLocations.js';
 import { IWorkspaceContextService, IWorkspaceFolder } from '@vswork/platform/workspace/common/workspace.js';
 
-import { IWorkbenchContribution } from '../../../common/contributions.js';
-import { GroupModelChangeKind } from '../../../common/editor.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
-import { SideBySideEditorInput } from '../../../common/editor/sideBySideEditorInput.js';
-import { IEditorGroupsService, IEditorWorkingSet } from '../../../services/editor/common/editorGroupsService.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { IWorkingCopyBackupService } from '../../../services/workingCopy/common/workingCopyBackup.js';
-import { IWorkingCopyService } from '../../../services/workingCopy/common/workingCopyService.js';
+import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
+import { GroupModelChangeKind } from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { SideBySideEditorInput } from '@/vs/workbench/common/editor/sideBySideEditorInput.js';
+import { IEditorGroupsService, IEditorWorkingSet } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IWorkingCopyBackupService } from '@/vs/workbench/services/workingCopy/common/workingCopyBackup.js';
+import { IWorkingCopyService } from '@/vs/workbench/services/workingCopy/common/workingCopyService.js';
 
 export const FOLDER_LOCATION_WORKING_SETS_STORAGE_KEY = 'folderLocation.workingSets';
 export const FOLDER_LOCATION_MAX_WORKING_SETS = 20;

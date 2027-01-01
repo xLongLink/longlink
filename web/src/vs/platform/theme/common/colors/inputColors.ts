@@ -7,11 +7,11 @@
 import { Color, RGBA } from '@vswork/core/common/color.js';
 import * as nls from '@vswork/core/nls.js';
 
-import { ColorTransformType, darken, lighten, registerColor, transparent } from '../colorUtils.js';
+import { ColorTransformType, darken, lighten, registerColor, transparent } from '@/vs/platform/theme/common/colorUtils.js';
 // Import the colors we need
-import { contrastBorder, focusBorder, foreground, iconForeground } from './baseColors.js';
-import { editorWidgetBackground } from './editorColors.js';
-import { listHoverBackground } from './listColors.js';
+import { contrastBorder, focusBorder, foreground, iconForeground } from '@/vs/platform/theme/common/colors/baseColors.js';
+import { editorWidgetBackground } from '@/vs/platform/theme/common/colors/editorColors.js';
+import { listHoverBackground } from '@/vs/platform/theme/common/colors/listColors.js';
 
 // ----- input
 

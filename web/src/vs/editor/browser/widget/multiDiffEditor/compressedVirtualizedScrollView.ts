@@ -32,8 +32,8 @@ import {
     ScrollbarVisibility
 } from '@vswork/core/common/scrollable.js';
 
-import { OffsetRange } from '../../../common/core/ranges/offsetRange.js';
-import { ObservableElementSizeObserver } from '../diffEditor/utils.js';
+import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
+import { ObservableElementSizeObserver } from '@/vs/editor/browser/widget/diffEditor/utils.js';
 import {
     asLayoutRevision,
     computeCompressedVirtualizedScrollHeight,
@@ -45,7 +45,7 @@ import {
     ISizeEdit,
     LayoutRevision,
     mapLogicalPosition
-} from './compressedVirtualizedScrollLayout.js';
+} from '@/vs/editor/browser/widget/multiDiffEditor/compressedVirtualizedScrollLayout.js';
 
 const scrollDirectionRetentionDurationMs = 100;
 

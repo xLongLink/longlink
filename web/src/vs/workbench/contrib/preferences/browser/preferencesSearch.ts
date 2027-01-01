@@ -31,8 +31,8 @@ import {
     ISettingsGroup,
     SettingKeyMatchTypes,
     SettingMatchType
-} from '../../../services/preferences/common/preferences.js';
-import { nullRange } from '../../../services/preferences/common/preferencesModels.js';
+} from '@/vs/workbench/services/preferences/common/preferences.js';
+import { nullRange } from '@/vs/workbench/services/preferences/common/preferencesModels.js';
 import {
     IPreferencesSearchService,
     IRemoteSearchProvider,
@@ -40,7 +40,7 @@ import {
     IWorkbenchSettingsConfiguration,
     STRING_MATCH_SEARCH_PROVIDER_NAME,
     TF_IDF_SEARCH_PROVIDER_NAME
-} from '../common/preferences.js';
+} from '@/vs/workbench/contrib/preferences/common/preferences.js';
 
 export interface IEndpointDetails {
     urlBase?: string;

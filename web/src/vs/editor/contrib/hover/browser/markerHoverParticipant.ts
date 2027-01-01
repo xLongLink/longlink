@@ -20,22 +20,22 @@ import { IMarker, IMarkerData, MarkerSeverity } from '@vswork/platform/markers/c
 import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
 import { Progress } from '@vswork/platform/progress/common/progress.js';
 
-import { ICodeEditor } from '../../../browser/editorBrowser.js';
-import { EditorOption } from '../../../common/config/editorOptions.js';
-import { Range } from '../../../common/core/range.js';
-import { CodeActionTriggerType } from '../../../common/languages.js';
-import { IModelDecoration } from '../../../common/model.js';
-import { ILanguageFeaturesService } from '../../../common/services/languageFeatures.js';
-import { IMarkerDecorationsService } from '../../../common/services/markerDecorations.js';
-import { ApplyCodeActionReason, getCodeActions, quickFixCommandId } from '../../codeAction/browser/codeAction.js';
-import { CodeActionController } from '../../codeAction/browser/codeActionController.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { CodeActionTriggerType } from '@/vs/editor/common/languages.js';
+import { IModelDecoration } from '@/vs/editor/common/model.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+import { IMarkerDecorationsService } from '@/vs/editor/common/services/markerDecorations.js';
+import { ApplyCodeActionReason, getCodeActions, quickFixCommandId } from '@/vs/editor/contrib/codeAction/browser/codeAction.js';
+import { CodeActionController } from '@/vs/editor/contrib/codeAction/browser/codeActionController.js';
 import {
     CodeActionKind,
     CodeActionSet,
     CodeActionTrigger,
     CodeActionTriggerSource
-} from '../../codeAction/common/types.js';
-import { MarkerController, NextMarkerAction } from '../../gotoError/browser/gotoError.js';
+} from '@/vs/editor/contrib/codeAction/common/types.js';
+import { MarkerController, NextMarkerAction } from '@/vs/editor/contrib/gotoError/browser/gotoError.js';
 import {
     HoverAnchor,
     HoverAnchorType,
@@ -45,7 +45,7 @@ import {
     IRenderedHoverPart,
     IRenderedHoverParts,
     RenderedHoverParts
-} from './hoverTypes.js';
+} from '@/vs/editor/contrib/hover/browser/hoverTypes.js';
 
 const $ = dom.$;
 

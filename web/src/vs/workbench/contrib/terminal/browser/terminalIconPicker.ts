@@ -3,4 +3,4 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-export { IconPicker as TerminalIconPicker } from '../../../services/userDataProfile/browser/iconPicker.js';
+export { IconPicker as TerminalIconPicker } from '@/vs/workbench/services/userDataProfile/browser/iconPicker.js';

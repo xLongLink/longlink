@@ -7,9 +7,9 @@ import { IDisposable } from '@vswork/core/common/lifecycle.js';
 import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
 import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { NotebookCellTextModel } from './model/notebookCellTextModel.js';
-import { INotebookTextModel, IOutputDto, IOutputItemDto } from './notebookCommon.js';
-import { INotebookCellExecution } from './notebookExecutionStateService.js';
+import { NotebookCellTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookCellTextModel.js';
+import { INotebookTextModel, IOutputDto, IOutputItemDto } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { INotebookCellExecution } from '@/vs/workbench/contrib/notebook/common/notebookExecutionStateService.js';
 
 export enum CellExecutionUpdateType {
     Output = 1,

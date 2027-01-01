@@ -8,9 +8,9 @@ import { IRange } from '@vswork/editor/common/core/range.js';
 import { SymbolKind, SymbolKinds } from '@vswork/editor/common/languages.js';
 import { IMarkerService, MarkerSeverity } from '@vswork/platform/markers/common/markers.js';
 
-import { CellKind } from '../../common/notebookCommon.js';
-import { ICellViewModel } from '../notebookBrowser.js';
-import { executingStateIcon } from '../notebookIcons.js';
+import { CellKind } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { ICellViewModel } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { executingStateIcon } from '@/vs/workbench/contrib/notebook/browser/notebookIcons.js';
 
 export interface IOutlineMarkerInfo {
     readonly count: number;

@@ -12,12 +12,12 @@ import { ITextResourceEditorInput } from '@vswork/platform/editor/common/editor.
 import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { ICodeEditor } from '../../browser/editorBrowser.js';
-import { AbstractCodeEditorService } from '../../browser/services/abstractCodeEditorService.js';
-import { ICodeEditorService } from '../../browser/services/codeEditorService.js';
-import { IRange } from '../../common/core/range.js';
-import { ScrollType } from '../../common/editorCommon.js';
-import { ITextModel } from '../../common/model.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { AbstractCodeEditorService } from '@/vs/editor/browser/services/abstractCodeEditorService.js';
+import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
+import { IRange } from '@/vs/editor/common/core/range.js';
+import { ScrollType } from '@/vs/editor/common/editorCommon.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
 
 export class StandaloneCodeEditorService extends AbstractCodeEditorService {
     private readonly _editorIsOpen: IContextKey<boolean>;

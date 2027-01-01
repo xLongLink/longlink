@@ -1,5 +1,3 @@
-@import './theme.css';
-
 @keyframes examples {
     to {
         transform: translateX(-100%);

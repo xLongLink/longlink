@@ -23,11 +23,11 @@ import {
     NOTEBOOK_CELL_LIST_FOCUSED,
     NOTEBOOK_CELL_TYPE,
     NOTEBOOK_EDITOR_FOCUSED
-} from '../../../common/notebookContextKeys.js';
-import { INotebookCellActionContext } from '../../controller/coreActions.js';
-import { ICellViewModel, INotebookEditorDelegate } from '../../notebookBrowser.js';
-import { CellContentPart } from '../cellPart.js';
-import { registerCellToolbarStickyScroll } from './cellToolbarStickyScroll.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookContextKeys.js';
+import { INotebookCellActionContext } from '@/vs/workbench/contrib/notebook/browser/controller/coreActions.js';
+import { ICellViewModel, INotebookEditorDelegate } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { CellContentPart } from '@/vs/workbench/contrib/notebook/browser/view/cellPart.js';
+import { registerCellToolbarStickyScroll } from '@/vs/workbench/contrib/notebook/browser/view/cellParts/cellToolbarStickyScroll.js';
 
 export class RunToolbar extends CellContentPart {
     private toolbar!: ToolBar;

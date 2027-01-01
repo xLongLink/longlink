@@ -5,7 +5,7 @@
 
 import { URI } from '@vswork/core/common/uri.js';
 
-import { IWorkspaceIdentifier } from '../../workspace/common/workspace.js';
+import { IWorkspaceIdentifier } from '@/vs/platform/workspace/common/workspace.js';
 
 export const WORKING_COPY_BACKUP_TEMP_FILE_SUFFIX = '.vsctmp';
 

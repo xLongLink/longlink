@@ -5,10 +5,10 @@
 
 import assert from 'assert';
 
-import { IIdentityProvider, IListVirtualDelegate } from '../../../../../../src/ui/base/list/list.js';
-import { DataTree } from '../../../../../../src/ui/base/tree/dataTree.js';
-import { IDataSource, ITreeNode, ITreeRenderer } from '../../../../../../src/ui/base/tree/tree.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../common/utils.js';
+import { IIdentityProvider, IListVirtualDelegate } from '@/ui/base/list/list.js';
+import { DataTree } from '@/ui/base/tree/dataTree.js';
+import { IDataSource, ITreeNode, ITreeRenderer } from '@/ui/base/tree/tree.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 interface E {
     value: number;

@@ -10,7 +10,7 @@ import { Emitter } from '@vswork/core/common/event.js';
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { CDPBrowserProxy } from '../../../../../../src/vs/platform/browserView/common/cdp/proxy.js';
+import { CDPBrowserProxy } from '@/vs/platform/browserView/common/cdp/proxy.js';
 import {
     CDPBrowserVersion,
     CDPEvent,
@@ -20,7 +20,7 @@ import {
     ICDPConnection,
     ICDPSessionCreatedEvent,
     ICDPTarget
-} from '../../../../../../src/vs/platform/browserView/common/cdp/types.js';
+} from '@/vs/platform/browserView/common/cdp/types.js';
 
 class TestConnection extends Disposable implements ICDPConnection {
     private readonly _onEvent = this._register(new Emitter<CDPEvent>());

@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { GitHubActor, PullRequestReview } from './githubPullRequestService.js';
+import { GitHubActor, PullRequestReview } from '@/vs/platform/github/common/githubPullRequestService.js';
 
 const maintainerAssociations = new Set(['OWNER', 'MEMBER', 'COLLABORATOR']);
 const copilotReviewerLogins = new Set(['copilot', 'copilot-pull-request-reviewer']);

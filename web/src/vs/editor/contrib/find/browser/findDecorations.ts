@@ -7,9 +7,9 @@ import { IDisposable } from '@vswork/core/common/lifecycle.js';
 import { minimapFindMatch, overviewRulerFindMatchForeground } from '@vswork/platform/theme/common/colorRegistry.js';
 import { themeColorFromId } from '@vswork/platform/theme/common/themeService.js';
 
-import { IActiveCodeEditor } from '../../../browser/editorBrowser.js';
-import { Position } from '../../../common/core/position.js';
-import { Range } from '../../../common/core/range.js';
+import { IActiveCodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
 import {
     FindMatch,
     IModelDecorationsChangeAccessor,
@@ -17,8 +17,8 @@ import {
     MinimapPosition,
     OverviewRulerLane,
     TrackedRangeStickiness
-} from '../../../common/model.js';
-import { ModelDecorationOptions } from '../../../common/model/textModel.js';
+} from '@/vs/editor/common/model.js';
+import { ModelDecorationOptions } from '@/vs/editor/common/model/textModel.js';
 
 export class FindDecorations implements IDisposable {
     private readonly _editor: IActiveCodeEditor;

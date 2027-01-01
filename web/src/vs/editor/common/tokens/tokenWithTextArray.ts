@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { OffsetRange } from '../core/ranges/offsetRange.js';
-import { ILanguageIdCodec } from '../languages.js';
-import { LineTokens } from './lineTokens.js';
+import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
+import { ILanguageIdCodec } from '@/vs/editor/common/languages.js';
+import { LineTokens } from '@/vs/editor/common/tokens/lineTokens.js';
 
 /**
  * This class represents a sequence of tokens.

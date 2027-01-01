@@ -8,7 +8,7 @@ import { IWebWorkerClient, IWebWorkerServer } from '@vswork/core/common/worker/w
 import { ISerializedAnnotation } from '@vswork/editor/common/model/tokens/annotations.js';
 import { IFontTokenOption } from '@vswork/editor/common/textModelEvents.js';
 
-import { StateDeltas } from './textMateTokenizationWorker.worker.js';
+import { StateDeltas } from '@/vs/workbench/services/textMate/browser/backgroundTokenization/worker/textMateTokenizationWorker.worker.js';
 
 export abstract class TextMateWorkerHost {
     public static CHANNEL_NAME = 'textMateWorkerHost';

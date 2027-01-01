@@ -8,7 +8,7 @@ import assert from 'assert';
 import { URI } from '@vswork/core/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { extractSelection, withSelection } from '../../../../../src/vs/platform/opener/common/opener.js';
+import { extractSelection, withSelection } from '@/vs/platform/opener/common/opener.js';
 
 suite('extractSelection', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

@@ -23,11 +23,11 @@ import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindings
 import { IListService } from '@vswork/platform/list/browser/listService.js';
 import { IStorageService } from '@vswork/platform/storage/common/storage.js';
 
-import { resolveCommandsContext } from '../../../browser/parts/editor/editorCommandsContext.js';
-import { ActiveEditorContext, IsSessionsWindowContext } from '../../../common/contextkeys.js';
-import { IEditorGroupsService } from '../../../services/editor/common/editorGroupsService.js';
-import { AUX_WINDOW_GROUP, IEditorService, SIDE_GROUP } from '../../../services/editor/common/editorService.js';
-import { IWorkbenchEnvironmentService } from '../../../services/environment/common/environmentService.js';
+import { resolveCommandsContext } from '@/vs/workbench/browser/parts/editor/editorCommandsContext.js';
+import { ActiveEditorContext, IsSessionsWindowContext } from '@/vs/workbench/common/contextkeys.js';
+import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { AUX_WINDOW_GROUP, IEditorService, SIDE_GROUP } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
 import {
     ActiveMultiDiffEditorHasFileListContext,
     isMultiDiffEditorFileListHost,
@@ -43,13 +43,13 @@ import {
     setMultiDiffEditorFileListViewMode,
     TOGGLE_MULTI_DIFF_EDITOR_FILE_LIST_COMMAND_ID,
     toggleMultiDiffEditorFileList
-} from '../common/multiDiffEditor.js';
-import { MultiDiffEditor } from './multiDiffEditor.js';
-import { MultiDiffEditorInput } from './multiDiffEditorInput.js';
+} from '@/vs/workbench/contrib/multiDiffEditor/common/multiDiffEditor.js';
+import { MultiDiffEditor } from '@/vs/workbench/contrib/multiDiffEditor/browser/multiDiffEditor.js';
+import { MultiDiffEditorInput } from '@/vs/workbench/contrib/multiDiffEditor/browser/multiDiffEditorInput.js';
 import {
     createMultiDiffEditorLayoutDebugModel,
     isMultiDiffEditorLayoutDebugStateProvider
-} from './multiDiffEditorLayoutDebug.js';
+} from '@/vs/workbench/contrib/multiDiffEditor/browser/multiDiffEditorLayoutDebug.js';
 
 MenuRegistry.appendMenuItem(MenuId.EditorTitle, {
     submenu: MenuId.DiffEditorViewSubmenu,

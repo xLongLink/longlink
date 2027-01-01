@@ -6,7 +6,7 @@
 import { URI } from '@vswork/core/common/uri.js';
 import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { INotebookDiffResult } from '../notebookCommon.js';
+import { INotebookDiffResult } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
 
 export const ID_NOTEBOOK_EDITOR_WORKER_SERVICE = 'notebookEditorWorkerService';
 export const INotebookEditorWorkerService = createDecorator<INotebookEditorWorkerService>(

@@ -6,7 +6,7 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { Scanner, Token, TokenType } from '../../../../../src/vs/platform/contextkey/common/scanner.js';
+import { Scanner, Token, TokenType } from '@/vs/platform/contextkey/common/scanner.js';
 
 suite('Context Key Scanner', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

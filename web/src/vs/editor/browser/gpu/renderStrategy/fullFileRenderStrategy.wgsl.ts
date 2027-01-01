@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { TextureAtlas } from '../atlas/textureAtlas.js';
-import { TextureAtlasPage } from '../atlas/textureAtlasPage.js';
-import { BindingId } from '../gpu.js';
+import { TextureAtlas } from '@/vs/editor/browser/gpu/atlas/textureAtlas.js';
+import { TextureAtlasPage } from '@/vs/editor/browser/gpu/atlas/textureAtlasPage.js';
+import { BindingId } from '@/vs/editor/browser/gpu/gpu.js';
 
 export const fullFileRenderStrategyWgsl = /*wgsl*/ `
 struct GlyphInfo {

@@ -51,15 +51,15 @@ import {
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 import { registerIcon } from '@vswork/platform/theme/common/iconRegistry.js';
 
-import { viewFilterSubmenu } from '../../../browser/parts/views/viewFilter.js';
-import { ViewAction } from '../../../browser/parts/views/viewPane.js';
-import { ViewPaneContainer } from '../../../browser/parts/views/viewPaneContainer.js';
-import { FocusedViewContext } from '../../../common/contextkeys.js';
+import { viewFilterSubmenu } from '@/vs/workbench/browser/parts/views/viewFilter.js';
+import { ViewAction } from '@/vs/workbench/browser/parts/views/viewPane.js';
+import { ViewPaneContainer } from '@/vs/workbench/browser/parts/views/viewPaneContainer.js';
+import { FocusedViewContext } from '@/vs/workbench/common/contextkeys.js';
 import {
     IWorkbenchContribution,
     registerWorkbenchContribution2,
     WorkbenchPhase
-} from '../../../common/contributions.js';
+} from '@/vs/workbench/common/contributions.js';
 import {
     Extensions as ViewContainerExtensions,
     IViewContainersRegistry,
@@ -67,13 +67,13 @@ import {
     ViewContainer,
     ViewContainerLocation,
     WindowEnablement
-} from '../../../common/views.js';
+} from '@/vs/workbench/common/views.js';
 import {
     AUX_WINDOW_GROUP,
     AUX_WINDOW_GROUP_TYPE,
     IEditorService
-} from '../../../services/editor/common/editorService.js';
-import { IDefaultLogLevelsService } from '../../../services/log/common/defaultLogLevels.js';
+} from '@/vs/workbench/services/editor/common/editorService.js';
+import { IDefaultLogLevelsService } from '@/vs/workbench/services/log/common/defaultLogLevels.js';
 import {
     ACTIVE_OUTPUT_CHANNEL_CONTEXT,
     CONTEXT_ACTIVE_LOG_FILE_OUTPUT,
@@ -98,11 +98,11 @@ import {
     SHOW_INFO_FILTER_CONTEXT,
     SHOW_TRACE_FILTER_CONTEXT,
     SHOW_WARNING_FILTER_CONTEXT
-} from '../../../services/output/common/output.js';
-import { IViewsService } from '../../../services/views/common/viewsService.js';
-import { OutputAccessibilityHelp } from './outputAccessibilityHelp.js';
-import { OutputService } from './outputServices.js';
-import { OutputViewPane } from './outputView.js';
+} from '@/vs/workbench/services/output/common/output.js';
+import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
+import { OutputAccessibilityHelp } from '@/vs/workbench/contrib/output/browser/outputAccessibilityHelp.js';
+import { OutputService } from '@/vs/workbench/contrib/output/browser/outputServices.js';
+import { OutputViewPane } from '@/vs/workbench/contrib/output/browser/outputView.js';
 
 const IMPORTED_LOG_ID_PREFIX = 'importedLog.';
 

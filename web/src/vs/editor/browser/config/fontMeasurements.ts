@@ -8,9 +8,9 @@ import { PixelRatio } from '@vswork/core/browser/pixelRatio.js';
 import { Emitter } from '@vswork/core/common/event.js';
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 
-import { EditorFontLigatures } from '../../common/config/editorOptions.js';
-import { BareFontInfo, FontInfo, SERIALIZED_FONT_INFO_VERSION } from '../../common/config/fontInfo.js';
-import { CharWidthRequest, CharWidthRequestType, readCharWidths } from './charWidthReader.js';
+import { EditorFontLigatures } from '@/vs/editor/common/config/editorOptions.js';
+import { BareFontInfo, FontInfo, SERIALIZED_FONT_INFO_VERSION } from '@/vs/editor/common/config/fontInfo.js';
+import { CharWidthRequest, CharWidthRequestType, readCharWidths } from '@/vs/editor/browser/config/charWidthReader.js';
 
 /**
  * Serializable font information.

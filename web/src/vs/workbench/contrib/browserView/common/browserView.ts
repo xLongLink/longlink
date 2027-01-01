@@ -72,9 +72,9 @@ import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.j
 import { ITunnelProxyInfo } from '@vswork/platform/tunnel/common/tunnelProxy.js';
 import { isLocalhostAuthority } from '@vswork/platform/url/common/trustedDomains.js';
 
-import type { PreferredGroup } from '../../../services/editor/common/editorService.js';
-import type { BrowserEditorInput, IBrowserEditorInputData } from './browserEditorInput.js';
-import { IBrowserZoomService } from './browserZoomService.js';
+import type { PreferredGroup } from '@/vs/workbench/services/editor/common/editorService.js';
+import type { BrowserEditorInput, IBrowserEditorInputData } from '@/vs/workbench/contrib/browserView/common/browserEditorInput.js';
+import { IBrowserZoomService } from '@/vs/workbench/contrib/browserView/common/browserZoomService.js';
 
 export function displayOrigin(origin: string): string {
     try {

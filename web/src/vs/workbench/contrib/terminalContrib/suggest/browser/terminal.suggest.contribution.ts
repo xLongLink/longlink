@@ -27,40 +27,40 @@ import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindings
 import { TerminalLocation } from '@vswork/platform/terminal/common/terminal.js';
 import type { Terminal as RawXtermTerminal } from '@xterm/xterm';
 
-import { IPreferencesService } from '../../../../services/preferences/common/preferences.js';
-import { SimpleSuggestContext } from '../../../../services/suggest/browser/simpleSuggestWidget.js';
-import { SuggestDetailsClassName } from '../../../../services/suggest/browser/simpleSuggestWidgetDetails.js';
-import { ITerminalContribution, ITerminalInstance, IXtermTerminal } from '../../../terminal/browser/terminal.js';
-import { registerActiveInstanceAction, registerTerminalAction } from '../../../terminal/browser/terminalActions.js';
+import { IPreferencesService } from '@/vs/workbench/services/preferences/common/preferences.js';
+import { SimpleSuggestContext } from '@/vs/workbench/services/suggest/browser/simpleSuggestWidget.js';
+import { SuggestDetailsClassName } from '@/vs/workbench/services/suggest/browser/simpleSuggestWidgetDetails.js';
+import { ITerminalContribution, ITerminalInstance, IXtermTerminal } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
+import { registerActiveInstanceAction, registerTerminalAction } from '@/vs/workbench/contrib/terminal/browser/terminalActions.js';
 import {
     type ITerminalContributionContext,
     registerTerminalContribution
-} from '../../../terminal/browser/terminalExtensions.js';
-import { TerminalContextKeys } from '../../../terminal/common/terminalContextKey.js';
-import { ITerminalContributionService } from '../../../terminal/common/terminalExtensionPoints.js';
-import { TerminalClipboardContribution } from '../../clipboard/browser/terminal.clipboard.contribution.js';
-import { TerminalSuggestCommandId } from '../common/terminal.suggest.js';
+} from '@/vs/workbench/contrib/terminal/browser/terminalExtensions.js';
+import { TerminalContextKeys } from '@/vs/workbench/contrib/terminal/common/terminalContextKey.js';
+import { ITerminalContributionService } from '@/vs/workbench/contrib/terminal/common/terminalExtensionPoints.js';
+import { TerminalClipboardContribution } from '@/vs/workbench/contrib/terminalContrib/clipboard/browser/terminal.clipboard.contribution.js';
+import { TerminalSuggestCommandId } from '@/vs/workbench/contrib/terminalContrib/suggest/common/terminal.suggest.js';
 import {
     type ITerminalSuggestConfiguration,
     type ITerminalSuggestProviderInfo,
     registerTerminalSuggestProvidersConfiguration,
     terminalSuggestConfigSection,
     TerminalSuggestSettingId
-} from '../common/terminalSuggestConfiguration.js';
-import { ITerminalCompletionService, TerminalCompletionService } from './terminalCompletionService.js';
-import { SuggestAddon } from './terminalSuggestAddon.js';
-import './terminalSymbolIcons.js';
+} from '@/vs/workbench/contrib/terminalContrib/suggest/common/terminalSuggestConfiguration.js';
+import { ITerminalCompletionService, TerminalCompletionService } from '@/vs/workbench/contrib/terminalContrib/suggest/browser/terminalCompletionService.js';
+import { SuggestAddon } from '@/vs/workbench/contrib/terminalContrib/suggest/browser/terminalSuggestAddon.js';
+import '@/vs/workbench/contrib/terminalContrib/suggest/browser/terminalSymbolIcons.js';
 import { Codicon } from '@vswork/core/common/codicons.js';
 import { ILanguageFeaturesService } from '@vswork/editor/common/services/languageFeatures.js';
 import { ITextModelService } from '@vswork/editor/common/services/resolverService.js';
 import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
 
-import { LspCompletionProviderAddon } from './lspCompletionProviderAddon.js';
+import { LspCompletionProviderAddon } from '@/vs/workbench/contrib/terminalContrib/suggest/browser/lspCompletionProviderAddon.js';
 import {
     createTerminalLanguageVirtualUri,
     LspTerminalModelContentProvider
-} from './lspTerminalModelContentProvider.js';
-import { getTerminalLspSupportedLanguageObj } from './lspTerminalUtil.js';
+} from '@/vs/workbench/contrib/terminalContrib/suggest/browser/lspTerminalModelContentProvider.js';
+import { getTerminalLspSupportedLanguageObj } from '@/vs/workbench/contrib/terminalContrib/suggest/browser/lspTerminalUtil.js';
 
 registerSingleton(ITerminalCompletionService, TerminalCompletionService, InstantiationType.Delayed);
 

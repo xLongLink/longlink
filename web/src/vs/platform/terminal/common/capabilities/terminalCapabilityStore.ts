@@ -14,7 +14,7 @@ import {
     ITerminalCapabilityImplMap,
     ITerminalCapabilityStore,
     TerminalCapability
-} from './capabilities.js';
+} from '@/vs/platform/terminal/common/capabilities/capabilities.js';
 
 export class TerminalCapabilityStore extends Disposable implements ITerminalCapabilityStore {
     private _map: Map<TerminalCapability, ITerminalCapabilityImplMap[TerminalCapability]> = new Map();

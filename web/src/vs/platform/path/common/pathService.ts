@@ -8,7 +8,7 @@ import type { IPath } from '@vswork/core/common/path.js';
 import type { OperatingSystem } from '@vswork/core/common/platform.js';
 import type { URI } from '@vswork/core/common/uri.js';
 
-import { createDecorator } from '../../instantiation/common/instantiation.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 
 export const IPathService = createDecorator<IPathService>('pathService');
 

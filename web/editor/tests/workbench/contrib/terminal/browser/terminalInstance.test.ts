@@ -55,37 +55,37 @@ import { IWorkspaceContextService, IWorkspaceFolder } from '@vswork/platform/wor
 import { IWorkspaceTrustRequestService } from '@vswork/platform/workspace/common/workspaceTrust.js';
 import { createSandbox } from 'sinon';
 
-import { IViewDescriptorService } from '../../../../../../src/vs/workbench/common/views.js';
+import { IViewDescriptorService } from '@/vs/workbench/common/views.js';
 import {
     ITerminalConfigurationService,
     ITerminalInstance,
     ITerminalInstanceService,
     ITerminalService
-} from '../../../../../../src/vs/workbench/contrib/terminal/browser/terminal.js';
-import { TerminalConfigurationService } from '../../../../../../src/vs/workbench/contrib/terminal/browser/terminalConfigurationService.js';
-import { TerminalIconPicker } from '../../../../../../src/vs/workbench/contrib/terminal/browser/terminalIconPicker.js';
+} from '@/vs/workbench/contrib/terminal/browser/terminal.js';
+import { TerminalConfigurationService } from '@/vs/workbench/contrib/terminal/browser/terminalConfigurationService.js';
+import { TerminalIconPicker } from '@/vs/workbench/contrib/terminal/browser/terminalIconPicker.js';
 import {
     parseExitResult,
     TerminalInstance,
     TerminalLabelComputer
-} from '../../../../../../src/vs/workbench/contrib/terminal/browser/terminalInstance.js';
-import { writeP } from '../../../../../../src/vs/workbench/contrib/terminal/browser/terminalTestHelpers.js';
-import { IEnvironmentVariableService } from '../../../../../../src/vs/workbench/contrib/terminal/common/environmentVariable.js';
-import { EnvironmentVariableService } from '../../../../../../src/vs/workbench/contrib/terminal/common/environmentVariableService.js';
+} from '@/vs/workbench/contrib/terminal/browser/terminalInstance.js';
+import { writeP } from '@/vs/workbench/contrib/terminal/browser/terminalTestHelpers.js';
+import { IEnvironmentVariableService } from '@/vs/workbench/contrib/terminal/common/environmentVariable.js';
+import { EnvironmentVariableService } from '@/vs/workbench/contrib/terminal/common/environmentVariableService.js';
 import {
     DEFAULT_COMMANDS_TO_SKIP_SHELL,
     ITerminalProfileResolverService,
     ProcessState
-} from '../../../../../../src/vs/workbench/contrib/terminal/common/terminal.js';
-import { IViewsService } from '../../../../../../src/vs/workbench/services/views/common/viewsService.js';
+} from '@/vs/workbench/contrib/terminal/common/terminal.js';
+import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
 import {
     TestTerminalProfileResolverService,
     TestViewsService,
     workbenchInstantiationService
-} from '../../../browser/workbenchTestServices.js';
-import { TestContextService } from '../../../common/workbenchTestServices.js';
-import { fixPath } from '../../../services/search/browser/queryBuilder.test.js';
-import { TestViewDescriptorService } from './xterm/xtermTestUtils.js';
+} from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
+import { TestContextService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
+import { fixPath } from '@web/editor/tests/workbench/services/search/browser/queryBuilder.test.js';
+import { TestViewDescriptorService } from '@web/editor/tests/workbench/contrib/terminal/browser/xterm/xtermTestUtils.js';
 
 const root1 = '/foo/root1';
 const ROOT_1 = fixPath(root1);

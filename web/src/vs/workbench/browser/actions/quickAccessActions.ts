@@ -25,7 +25,7 @@ import {
     QuickInputHideReason
 } from '@vswork/platform/quickinput/common/quickInput.js';
 
-import { defaultQuickAccessContext, getQuickNavigateHandler, inQuickPickContext } from '../quickaccess.js';
+import { defaultQuickAccessContext, getQuickNavigateHandler, inQuickPickContext } from '@/vs/workbench/browser/quickaccess.js';
 
 //#region Quick access management commands and keys
 

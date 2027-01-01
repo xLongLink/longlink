@@ -9,16 +9,16 @@ import { URI } from '@vswork/core/common/uri.js';
 import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
 import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
 
-import { IWorkbenchContribution } from '../../../common/contributions.js';
-import { DEFAULT_EDITOR_ASSOCIATION } from '../../../common/editor.js';
+import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
+import { DEFAULT_EDITOR_ASSOCIATION } from '@/vs/workbench/common/editor.js';
 import {
     DefaultEditorChangeSource,
     diffEditorsAssociationsSettingId,
     editorsAssociationsSettingId,
     IEditorResolverService
-} from '../../../services/editor/common/editorResolverService.js';
-import { IExtensionService } from '../../../services/extensions/common/extensions.js';
-import { IHostService } from '../../../services/host/browser/host.js';
+} from '@/vs/workbench/services/editor/common/editorResolverService.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
 
 /**
  * File types whose default editor changes are reported, by file extension, each with a file name to

@@ -23,12 +23,12 @@ import { IContextKeyService } from '@vswork/platform/contextkey/common/contextke
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
 
-import { CommentAccessibilityHelpNLS } from '../../comments/browser/commentsAccessibility.js';
-import { CommentContextKeys } from '../../comments/common/commentContextKeys.js';
-import { NEW_UNTITLED_FILE_COMMAND_ID } from '../../files/browser/fileConstants.js';
-import { HasSpeechProvider } from '../../speech/common/speechService.js';
-import { AccessibilityVerbositySettingId } from './accessibilityConfiguration.js';
-import { AccessibilityHelpAction } from './accessibleViewActions.js';
+import { CommentAccessibilityHelpNLS } from '@/vs/workbench/contrib/comments/browser/commentsAccessibility.js';
+import { CommentContextKeys } from '@/vs/workbench/contrib/comments/common/commentContextKeys.js';
+import { NEW_UNTITLED_FILE_COMMAND_ID } from '@/vs/workbench/contrib/files/browser/fileConstants.js';
+import { HasSpeechProvider } from '@/vs/workbench/contrib/speech/common/speechService.js';
+import { AccessibilityVerbositySettingId } from '@/vs/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
+import { AccessibilityHelpAction } from '@/vs/workbench/contrib/accessibility/browser/accessibleViewActions.js';
 
 export class EditorAccessibilityHelpContribution extends Disposable {
     static readonly ID = 'workbench.contrib.editorAccessibilityHelp';

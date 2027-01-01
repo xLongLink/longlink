@@ -8,13 +8,13 @@ import assert from 'assert';
 import { IDisposable } from '@vswork/core/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { ISingleEditOperation } from '../../../../../src/vs/editor/common/core/editOperation.js';
-import { Range } from '../../../../../src/vs/editor/common/core/range.js';
-import { EndOfLinePreference, EndOfLineSequence } from '../../../../../src/vs/editor/common/model.js';
-import { MirrorTextModel } from '../../../../../src/vs/editor/common/model/mirrorTextModel.js';
-import { IModelContentChangedEvent } from '../../../../../src/vs/editor/common/textModelEvents.js';
-import { createTextModel } from '../testTextModel.js';
-import { assertSyncedModels, testApplyEditsWithSyncedModels } from './editableTextModelTestUtils.js';
+import { ISingleEditOperation } from '@/vs/editor/common/core/editOperation.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { EndOfLinePreference, EndOfLineSequence } from '@/vs/editor/common/model.js';
+import { MirrorTextModel } from '@/vs/editor/common/model/mirrorTextModel.js';
+import { IModelContentChangedEvent } from '@/vs/editor/common/textModelEvents.js';
+import { createTextModel } from '@web/editor/tests/editor/common/testTextModel.js';
+import { assertSyncedModels, testApplyEditsWithSyncedModels } from '@web/editor/tests/editor/common/model/editableTextModelTestUtils.js';
 
 suite('EditorModel - EditableTextModel.applyEdits updates mightContainRTL', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

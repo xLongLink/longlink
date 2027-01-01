@@ -17,12 +17,12 @@ import {
     CONTEXT_VIEW_MENU_MOTION_CLASS,
     contextViewMenuCloseAnimation,
     IContextViewCloseAnimation
-} from '../contextview/contextview.js';
-import type { IManagedHover } from '../hover/hover.js';
-import { getBaseLayerHoverDelegate } from '../hover/hoverDelegate2.js';
-import { getDefaultHoverDelegate } from '../hover/hoverDelegateFactory.js';
-import { IMenuOptions } from '../menu/menu.js';
-import './dropdown.css';
+} from '@/ui/base/contextview/contextview.js';
+import type { IManagedHover } from '@/ui/base/hover/hover.js';
+import { getBaseLayerHoverDelegate } from '@/ui/base/hover/hoverDelegate2.js';
+import { getDefaultHoverDelegate } from '@/ui/base/hover/hoverDelegateFactory.js';
+import { IMenuOptions } from '@/ui/base/menu/menu.js';
+import '@/ui/base/dropdown/dropdown.css';
 
 export interface ILabelRenderer {
     (container: HTMLElement): IDisposable | null;

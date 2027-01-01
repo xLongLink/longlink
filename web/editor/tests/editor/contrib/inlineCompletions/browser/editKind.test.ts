@@ -7,16 +7,16 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { StringEdit } from '../../../../../../src/vs/editor/common/core/edits/stringEdit.js';
-import { Position } from '../../../../../../src/vs/editor/common/core/position.js';
-import { OffsetRange } from '../../../../../../src/vs/editor/common/core/ranges/offsetRange.js';
+import { StringEdit } from '@/vs/editor/common/core/edits/stringEdit.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
 import {
     computeEditKind,
     DeleteProperties,
     InsertProperties,
     ReplaceProperties
-} from '../../../../../../src/vs/editor/contrib/inlineCompletions/browser/model/editKind.js';
-import { createTextModel } from '../../../common/testTextModel.js';
+} from '@/vs/editor/contrib/inlineCompletions/browser/model/editKind.js';
+import { createTextModel } from '@web/editor/tests/editor/common/testTextModel.js';
 
 suite('computeEditKind', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

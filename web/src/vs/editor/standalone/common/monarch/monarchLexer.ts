@@ -12,13 +12,13 @@ import { onUnexpectedError } from '@vswork/core/common/errors.js';
 import { Disposable, IDisposable } from '@vswork/core/common/lifecycle.js';
 import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
 
-import { LanguageId, MetadataConsts } from '../../../common/encodedTokenAttributes.js';
-import * as languages from '../../../common/languages.js';
-import { ILanguageService } from '../../../common/languages/language.js';
-import { NullState, nullTokenize, nullTokenizeEncoded } from '../../../common/languages/nullTokenize.js';
-import { TokenTheme } from '../../../common/languages/supports/tokenization.js';
-import { IStandaloneThemeService } from '../standaloneTheme.js';
-import * as monarchCommon from './monarchCommon.js';
+import { LanguageId, MetadataConsts } from '@/vs/editor/common/encodedTokenAttributes.js';
+import * as languages from '@/vs/editor/common/languages.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { NullState, nullTokenize, nullTokenizeEncoded } from '@/vs/editor/common/languages/nullTokenize.js';
+import { TokenTheme } from '@/vs/editor/common/languages/supports/tokenization.js';
+import { IStandaloneThemeService } from '@/vs/editor/standalone/common/standaloneTheme.js';
+import * as monarchCommon from '@/vs/editor/standalone/common/monarch/monarchCommon.js';
 
 const CACHE_STACK_DEPTH = 5;
 

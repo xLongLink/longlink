@@ -19,9 +19,9 @@ import {
 } from '@vswork/platform/telemetry/common/telemetryUtils.js';
 import type * as vscode from 'vscode';
 
-import { UIKind } from '../../services/extensions/common/extensionHostProtocol.js';
-import { ExtHostTelemetryShape } from './extHost.protocol.js';
-import { IExtHostInitDataService } from './extHostInitDataService.js';
+import { UIKind } from '@/vs/workbench/services/extensions/common/extensionHostProtocol.js';
+import { ExtHostTelemetryShape } from '@/vs/workbench/api/common/extHost.protocol.js';
+import { IExtHostInitDataService } from '@/vs/workbench/api/common/extHostInitDataService.js';
 
 type ExtHostTelemetryEventData = Record<string, unknown> & {
     properties?: Record<string, unknown>;

@@ -5,8 +5,8 @@
 
 import * as DOM from '@vswork/core/browser/dom.js';
 
-import { INotebookEditor } from '../../notebookBrowser.js';
-import { CellContentPart } from '../cellPart.js';
+import { INotebookEditor } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { CellContentPart } from '@/vs/workbench/contrib/notebook/browser/view/cellPart.js';
 
 export class CollapsedCellInput extends CellContentPart {
     constructor(

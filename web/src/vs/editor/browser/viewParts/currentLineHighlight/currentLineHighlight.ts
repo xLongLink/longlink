@@ -3,23 +3,23 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import './currentLineHighlight.css';
+import '@/vs/editor/browser/viewParts/currentLineHighlight/currentLineHighlight.css';
 import * as arrays from '@vswork/core/common/arrays.js';
 import { isHighContrast } from '@vswork/platform/theme/common/theme.js';
 import { registerThemingParticipant } from '@vswork/platform/theme/common/themeService.js';
 
-import { EditorOption } from '../../../common/config/editorOptions.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
 import {
     editorInactiveLineHighlight,
     editorLineHighlight,
     editorLineHighlightBorder
-} from '../../../common/core/editorColorRegistry.js';
-import { Position } from '../../../common/core/position.js';
-import { Selection } from '../../../common/core/selection.js';
-import * as viewEvents from '../../../common/viewEvents.js';
-import { ViewContext } from '../../../common/viewModel/viewContext.js';
-import { DynamicViewOverlay } from '../../view/dynamicViewOverlay.js';
-import { RenderingContext } from '../../view/renderingContext.js';
+} from '@/vs/editor/common/core/editorColorRegistry.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import * as viewEvents from '@/vs/editor/common/viewEvents.js';
+import { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
+import { DynamicViewOverlay } from '@/vs/editor/browser/view/dynamicViewOverlay.js';
+import { RenderingContext } from '@/vs/editor/browser/view/renderingContext.js';
 
 export abstract class AbstractLineHighlightOverlay extends DynamicViewOverlay {
     private readonly _context: ViewContext;

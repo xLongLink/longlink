@@ -34,10 +34,10 @@ import { UserDataSyncStoreClient } from '@vswork/platform/userDataSync/common/us
 import {
     AuthenticationSessionInfo,
     getCurrentAuthenticationSessionInfo
-} from '../../authentication/browser/authenticationService.js';
-import { IBrowserWorkbenchEnvironmentService } from '../../environment/browser/environmentService.js';
-import { IUserDataInitializer } from '../../userData/browser/userDataInit.js';
-import { getSyncAreaLabel } from '../common/userDataSync.js';
+} from '@/vs/workbench/services/authentication/browser/authenticationService.js';
+import { IBrowserWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/browser/environmentService.js';
+import { IUserDataInitializer } from '@/vs/workbench/services/userData/browser/userDataInit.js';
+import { getSyncAreaLabel } from '@/vs/workbench/services/userDataSync/common/userDataSync.js';
 
 export class UserDataSyncInitializer implements IUserDataInitializer {
     _serviceBrand: undefined;

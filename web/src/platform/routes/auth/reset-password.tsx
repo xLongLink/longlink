@@ -7,9 +7,8 @@ import { z } from 'zod';
 import { api, ApiError } from '@/lib/api';
 import { useFormSubmit } from '@/lib/hooks/use-submit';
 import { useVerification } from '@/lib/hooks/use-verification';
-
-import { AuthLayout, PasswordConfirmation } from './auth-layout';
-import { passwordSchema } from './validation';
+import { AuthLayout, PasswordConfirmation } from '@/platform/routes/auth/auth-layout';
+import { passwordSchema } from '@/platform/routes/auth/validation';
 
 const PASSWORD_RESET_TOKEN_KEY = 'longlink.password-reset.token';
 

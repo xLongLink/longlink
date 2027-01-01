@@ -19,9 +19,9 @@ import { IStorageService } from '@vswork/platform/storage/common/storage.js';
 import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { EditorPaneDescriptor, IEditorPaneRegistry } from '../../../browser/editor.js';
-import { EditorPane } from '../../../browser/parts/editor/editorPane.js';
-import { registerWorkbenchContribution2, WorkbenchPhase } from '../../../common/contributions.js';
+import { EditorPaneDescriptor, IEditorPaneRegistry } from '@/vs/workbench/browser/editor.js';
+import { EditorPane } from '@/vs/workbench/browser/parts/editor/editorPane.js';
+import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
 import {
     EditorExtensions,
     EditorInputCapabilities,
@@ -29,20 +29,20 @@ import {
     IEditorOpenContext,
     IEditorSerializer,
     IUntypedEditorInput
-} from '../../../common/editor.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
-import { IEditorGroup } from '../../../services/editor/common/editorGroupsService.js';
+} from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { IEditorGroup } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
 import {
     IEditorResolverService,
     RegisteredEditorPriority
-} from '../../../services/editor/common/editorResolverService.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { IBrowserWorkbenchEnvironmentService } from '../../../services/environment/browser/environmentService.js';
-import { IWorkingCopySaveEvent, WorkingCopyCapabilities } from '../../../services/workingCopy/common/workingCopy.js';
-import { IWorkingCopyBackupService } from '../../../services/workingCopy/common/workingCopyBackup.js';
-import { IWorkingCopyService } from '../../../services/workingCopy/common/workingCopyService.js';
-import { AppId, appIds, apps, writable } from './registry.js';
-import { acquire, asset, release, setVisible } from './runtime.js';
+} from '@/vs/workbench/services/editor/common/editorResolverService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IBrowserWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/browser/environmentService.js';
+import { IWorkingCopySaveEvent, WorkingCopyCapabilities } from '@/vs/workbench/services/workingCopy/common/workingCopy.js';
+import { IWorkingCopyBackupService } from '@/vs/workbench/services/workingCopy/common/workingCopyBackup.js';
+import { IWorkingCopyService } from '@/vs/workbench/services/workingCopy/common/workingCopyService.js';
+import { AppId, appIds, apps, writable } from '@/vs/workbench/contrib/artcraft/browser/registry.js';
+import { acquire, asset, release, setVisible } from '@/vs/workbench/contrib/artcraft/browser/runtime.js';
 
 class CraftInput extends EditorInput {
     static readonly ID = 'workbench.input.artcraft';

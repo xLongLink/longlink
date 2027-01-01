@@ -46,9 +46,9 @@ import {
     IEditorWillOpenEvent,
     IWorkbenchEditorConfiguration,
     SideBySideEditor
-} from '../../../common/editor.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
-import { IAuxiliaryWindowOpenOptions } from '../../../services/auxiliaryWindow/browser/auxiliaryWindowService.js';
+} from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { IAuxiliaryWindowOpenOptions } from '@/vs/workbench/services/auxiliaryWindow/browser/auxiliaryWindowService.js';
 import {
     GroupActivationReason,
     GroupDirection,
@@ -60,9 +60,9 @@ import {
     IEditorPart,
     IMergeGroupOptions,
     IModalEditorPart
-} from '../../../services/editor/common/editorGroupsService.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import type { IEditorTransferVeto } from './editorTransferVeto.js';
+} from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import type { IEditorTransferVeto } from '@/vs/workbench/browser/parts/editor/editorTransferVeto.js';
 
 export interface IEditorPartCreationOptions {
     readonly restorePreviousState: boolean;

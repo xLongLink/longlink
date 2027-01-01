@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as nls from '../../nls.js';
-import { Modifiers } from './keybindings.js';
-import { OperatingSystem } from './platform.js';
+import * as nls from '@/vs/nls.js';
+import { Modifiers } from '@/vs/base/common/keybindings.js';
+import { OperatingSystem } from '@/vs/base/common/platform.js';
 
 export interface ModifierLabels {
     readonly ctrlKey: string;

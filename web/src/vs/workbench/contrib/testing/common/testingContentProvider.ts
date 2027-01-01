@@ -14,10 +14,10 @@ import { ITextModel } from '@vswork/editor/common/model.js';
 import { IModelService } from '@vswork/editor/common/services/model.js';
 import { ITextModelContentProvider, ITextModelService } from '@vswork/editor/common/services/resolverService.js';
 
-import { IWorkbenchContribution } from '../../../common/contributions.js';
-import { parseTestUri, TEST_DATA_SCHEME, TestUriType } from './testingUri.js';
-import { ITestResultService } from './testResultService.js';
-import { TestMessageType } from './testTypes.js';
+import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
+import { parseTestUri, TEST_DATA_SCHEME, TestUriType } from '@/vs/workbench/contrib/testing/common/testingUri.js';
+import { ITestResultService } from '@/vs/workbench/contrib/testing/common/testResultService.js';
+import { TestMessageType } from '@/vs/workbench/contrib/testing/common/testTypes.js';
 
 /**
  * A content provider that returns various outputs for tests. This is used

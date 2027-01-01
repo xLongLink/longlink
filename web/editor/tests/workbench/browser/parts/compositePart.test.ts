@@ -22,10 +22,10 @@ import { TestNotificationService } from '@vswork/platform/tests/notification/com
 import { TestThemeService } from '@vswork/platform/tests/theme/common/testThemeService.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { Composite, CompositeDescriptor, CompositeRegistry } from '../../../../../src/vs/workbench/browser/composite.js';
-import { CompositePart } from '../../../../../src/vs/workbench/browser/parts/compositePart.js';
-import { TestStorageService } from '../../common/workbenchTestServices.js';
-import { TestLayoutService } from '../workbenchTestServices.js';
+import { Composite, CompositeDescriptor, CompositeRegistry } from '@/vs/workbench/browser/composite.js';
+import { CompositePart } from '@/vs/workbench/browser/parts/compositePart.js';
+import { TestStorageService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
+import { TestLayoutService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 
 class TestComposite extends Composite {
     static readonly ID = 'testComposite';

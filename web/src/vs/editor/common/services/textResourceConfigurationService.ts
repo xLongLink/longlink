@@ -13,13 +13,13 @@ import {
     IConfigurationValue
 } from '@vswork/platform/configuration/common/configuration.js';
 
-import { IPosition, Position } from '../core/position.js';
-import { ILanguageService } from '../languages/language.js';
-import { IModelService } from './model.js';
+import { IPosition, Position } from '@/vs/editor/common/core/position.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
 import {
     ITextResourceConfigurationChangeEvent,
     ITextResourceConfigurationService
-} from './textResourceConfiguration.js';
+} from '@/vs/editor/common/services/textResourceConfiguration.js';
 
 export class TextResourceConfigurationService extends Disposable implements ITextResourceConfigurationService {
     public _serviceBrand: undefined;

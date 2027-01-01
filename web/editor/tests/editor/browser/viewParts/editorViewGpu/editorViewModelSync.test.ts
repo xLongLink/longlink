@@ -7,7 +7,7 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { EditorViewModelSync } from '../../../../../../src/vs/editor/browser/viewParts/editorViewGpu/editorViewModelSync.js';
+import { EditorViewModelSync } from '@/vs/editor/browser/viewParts/editorViewGpu/editorViewModelSync.js';
 
 /**
  * Cross-checks {@link EditorViewModelSync} against a plain reference model.

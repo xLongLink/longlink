@@ -34,12 +34,12 @@ import { Registry } from '@vswork/platform/registry/common/platform.js';
 import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
 import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
 
-import { PickerEditorState } from '../../../../src/vs/workbench/browser/quickaccess.js';
-import { EditorsOrder } from '../../../../src/vs/workbench/common/editor.js';
-import { EditorService } from '../../../../src/vs/workbench/services/editor/browser/editorService.js';
-import { IEditorGroupsService } from '../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IEditorService } from '../../../../src/vs/workbench/services/editor/common/editorService.js';
-import { createEditorPart, TestServiceAccessor, workbenchInstantiationService } from './workbenchTestServices.js';
+import { PickerEditorState } from '@/vs/workbench/browser/quickaccess.js';
+import { EditorsOrder } from '@/vs/workbench/common/editor.js';
+import { EditorService } from '@/vs/workbench/services/editor/browser/editorService.js';
+import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { createEditorPart, TestServiceAccessor, workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 
 interface TestQuickAccessRegistry extends IQuickAccessRegistry {
     clear(): () => void;

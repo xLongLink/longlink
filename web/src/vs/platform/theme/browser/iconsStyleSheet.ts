@@ -8,8 +8,8 @@ import { Emitter, Event } from '@vswork/core/common/event.js';
 import { DisposableStore, IDisposable } from '@vswork/core/common/lifecycle.js';
 import { ThemeIcon } from '@vswork/core/common/themables.js';
 
-import { getIconRegistry, IconContribution, IconFontDefinition } from '../common/iconRegistry.js';
-import { IProductIconTheme, IThemeService } from '../common/themeService.js';
+import { getIconRegistry, IconContribution, IconFontDefinition } from '@/vs/platform/theme/common/iconRegistry.js';
+import { IProductIconTheme, IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 export interface IIconsStyleSheet extends IDisposable {
     getCSS(): css.CssFragment;

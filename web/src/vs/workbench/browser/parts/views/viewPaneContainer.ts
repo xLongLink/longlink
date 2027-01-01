@@ -24,7 +24,7 @@ import { Emitter, Event } from '@vswork/core/common/event.js';
 import { KeyChord, KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
 import { combinedDisposable, DisposableStore, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
 import { assertReturnsDefined } from '@vswork/core/common/types.js';
-import './media/paneviewlet.css';
+import '@/vs/workbench/browser/parts/views/media/paneviewlet.css';
 import { IBaseActionViewItemOptions } from '@vswork/ui/base/actionbar/actionViewItems.js';
 import * as nls from '@vswork/core/nls.js';
 import { createActionViewItem } from '@vswork/platform/actions/browser/menuEntryActionViewItem.js';
@@ -48,8 +48,8 @@ import { activeContrastBorder, asCssVariable } from '@vswork/platform/theme/comm
 import { IThemeService, Themable } from '@vswork/platform/theme/common/themeService.js';
 import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
 
-import { Component } from '../../../common/component.js';
-import { FocusedViewContext } from '../../../common/contextkeys.js';
+import { Component } from '@/vs/workbench/common/component.js';
+import { FocusedViewContext } from '@/vs/workbench/common/contextkeys.js';
 import {
     PANEL_SECTION_BORDER,
     PANEL_SECTION_DRAG_AND_DROP_BACKGROUND,
@@ -60,7 +60,7 @@ import {
     SIDE_BAR_SECTION_HEADER_BACKGROUND,
     SIDE_BAR_SECTION_HEADER_BORDER,
     SIDE_BAR_SECTION_HEADER_FOREGROUND
-} from '../../../common/theme.js';
+} from '@/vs/workbench/common/theme.js';
 import {
     IAddedViewDescriptorRef,
     ICustomViewDescriptor,
@@ -73,8 +73,8 @@ import {
     ViewContainer,
     ViewContainerLocation,
     ViewVisibilityState
-} from '../../../common/views.js';
-import { IExtensionService } from '../../../services/extensions/common/extensions.js';
+} from '@/vs/workbench/common/views.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
 import {
     COMPACT_FLOATING_PANEL_MARGIN,
     FLOATING_PANEL_MARGIN,
@@ -82,12 +82,12 @@ import {
     IWorkbenchLayoutService,
     LayoutSettings,
     Position
-} from '../../../services/layout/browser/layoutService.js';
-import { IViewsService } from '../../../services/views/common/viewsService.js';
-import { CompositeDragAndDropObserver, toggleDropEffect } from '../../dnd.js';
-import { ViewContainerMenuActions } from './viewMenuActions.js';
-import { ViewPane } from './viewPane.js';
-import { IViewletViewOptions } from './viewsViewlet.js';
+} from '@/vs/workbench/services/layout/browser/layoutService.js';
+import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
+import { CompositeDragAndDropObserver, toggleDropEffect } from '@/vs/workbench/browser/dnd.js';
+import { ViewContainerMenuActions } from '@/vs/workbench/browser/parts/views/viewMenuActions.js';
+import { ViewPane } from '@/vs/workbench/browser/parts/views/viewPane.js';
+import { IViewletViewOptions } from '@/vs/workbench/browser/parts/views/viewsViewlet.js';
 
 export const ViewsSubMenu = new MenuId('Views');
 MenuRegistry.appendMenuItem(MenuId.ViewContainerTitle, {

@@ -12,7 +12,7 @@ import { $, addDisposableListener, append, EventHelper, EventLike, getWindow, is
 import { createStyleSheet } from '@vswork/core/browser/domStylesheets.js';
 import { DomEmitter } from '@vswork/core/browser/event.js';
 import { EventType, Gesture } from '@vswork/core/browser/touch.js';
-import './sash.css';
+import '@/ui/base/sash/sash.css';
 
 /**
  * Allow the sashes to be visible at runtime.

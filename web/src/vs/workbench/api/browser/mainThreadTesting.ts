@@ -20,12 +20,12 @@ import { URI, UriComponents } from '@vswork/core/common/uri.js';
 import { Range } from '@vswork/editor/common/core/range.js';
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 
-import { TestCoverage } from '../../contrib/testing/common/testCoverage.js';
-import { TestId } from '../../contrib/testing/common/testId.js';
-import { ITestProfileService } from '../../contrib/testing/common/testProfileService.js';
-import { LiveTestResult } from '../../contrib/testing/common/testResult.js';
-import { ITestResultService } from '../../contrib/testing/common/testResultService.js';
-import { IMainThreadTestController, ITestService } from '../../contrib/testing/common/testService.js';
+import { TestCoverage } from '@/vs/workbench/contrib/testing/common/testCoverage.js';
+import { TestId } from '@/vs/workbench/contrib/testing/common/testId.js';
+import { ITestProfileService } from '@/vs/workbench/contrib/testing/common/testProfileService.js';
+import { LiveTestResult } from '@/vs/workbench/contrib/testing/common/testResult.js';
+import { ITestResultService } from '@/vs/workbench/contrib/testing/common/testResultService.js';
+import { IMainThreadTestController, ITestService } from '@/vs/workbench/contrib/testing/common/testService.js';
 import {
     CoverageDetails,
     ExtensionRunTestsRequest,
@@ -39,9 +39,9 @@ import {
     TestResultState,
     TestRunProfileBitset,
     TestsDiffOp
-} from '../../contrib/testing/common/testTypes.js';
-import { extHostNamedCustomer, IExtHostContext } from '../../services/extensions/common/extHostCustomers.js';
-import { SerializableObjectWithBuffers } from '../../services/extensions/common/proxyIdentifier.js';
+} from '@/vs/workbench/contrib/testing/common/testTypes.js';
+import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
+import { SerializableObjectWithBuffers } from '@/vs/workbench/services/extensions/common/proxyIdentifier.js';
 import {
     ExtHostContext,
     ExtHostTestingShape,
@@ -50,7 +50,7 @@ import {
     MainContext,
     MainThreadTestingShape,
     TestRunUpdate
-} from '../common/extHost.protocol.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
 
 @extHostNamedCustomer(MainContext.MainThreadTesting)
 export class MainThreadTesting extends Disposable implements MainThreadTestingShape {

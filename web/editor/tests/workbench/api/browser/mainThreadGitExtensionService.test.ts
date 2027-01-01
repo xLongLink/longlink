@@ -11,15 +11,15 @@ import { URI, type UriComponents } from '@vswork/core/common/uri.js';
 import { mock } from '@vswork/core/tests/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { MainThreadGitExtensionService } from '../../../../../src/vs/workbench/api/browser/mainThreadGitExtensionService.js';
+import { MainThreadGitExtensionService } from '@/vs/workbench/api/browser/mainThreadGitExtensionService.js';
 import {
     type ExtHostGitExtensionShape,
     type GitCommitOptionsDto,
     GitRefTypeDto,
     type GitRepositoryStateDto
-} from '../../../../../src/vs/workbench/api/common/extHost.protocol.js';
-import { GitRefType, type IGitService } from '../../../../../src/vs/workbench/contrib/git/common/gitService.js';
-import { SingleProxyRPCProtocol } from '../common/testRPCProtocol.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
+import { GitRefType, type IGitService } from '@/vs/workbench/contrib/git/common/gitService.js';
+import { SingleProxyRPCProtocol } from '@web/editor/tests/workbench/api/common/testRPCProtocol.js';
 
 suite('MainThreadGitExtensionService', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

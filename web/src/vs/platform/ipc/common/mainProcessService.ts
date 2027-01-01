@@ -5,8 +5,8 @@
 
 import { IChannel, IPCServer, IServerChannel, StaticRouter } from '@vswork/core/parts/ipc/common/ipc.js';
 
-import { createDecorator } from '../../instantiation/common/instantiation.js';
-import { IRemoteService } from './services.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IRemoteService } from '@/vs/platform/ipc/common/services.js';
 
 export const IMainProcessService = createDecorator<IMainProcessService>('mainProcessService');
 

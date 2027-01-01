@@ -5,10 +5,10 @@
 
 import assert from 'assert';
 
-import { autorun, derived, observableValue } from '../../../../../src/vs/base/common/observable.js';
-import { formatValue } from '../../../../../src/vs/base/common/observableInternal/logging/consoleObservableLogger.js';
-import { debugGetObservableGraph } from '../../../../../src/vs/base/common/observableInternal/logging/debugGetDependencyGraph.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '../utils.js';
+import { autorun, derived, observableValue } from '@/vs/base/common/observable.js';
+import { formatValue } from '@/vs/base/common/observableInternal/logging/consoleObservableLogger.js';
+import { debugGetObservableGraph } from '@/vs/base/common/observableInternal/logging/debugGetDependencyGraph.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 suite('debug', () => {
     const ds = ensureNoDisposablesAreLeakedInTestSuite();

@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import './media/style.css';
+import '@/vs/workbench/browser/media/style.css';
 import { isSafari, isStandalone } from '@vswork/core/browser/browser.js';
 import { createMetaElement } from '@vswork/core/browser/dom.js';
 import { mainWindow } from '@vswork/core/browser/window.js';
@@ -11,7 +11,7 @@ import { isIOS, isWeb } from '@vswork/core/common/platform.js';
 import { selectionBackground } from '@vswork/platform/theme/common/colorRegistry.js';
 import { registerThemingParticipant } from '@vswork/platform/theme/common/themeService.js';
 
-import { TITLE_BAR_ACTIVE_BACKGROUND, WORKBENCH_BACKGROUND } from '../common/theme.js';
+import { TITLE_BAR_ACTIVE_BACKGROUND, WORKBENCH_BACKGROUND } from '@/vs/workbench/common/theme.js';
 
 registerThemingParticipant((theme, collector) => {
     // Background (helps for subpixel-antialiasing on Windows)

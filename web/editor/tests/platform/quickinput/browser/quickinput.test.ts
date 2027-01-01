@@ -23,28 +23,28 @@ import { DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js'
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 import sinon from 'sinon';
 
-import { IAccessibilityService } from '../../../../../src/vs/platform/accessibility/common/accessibility.js';
-import { IConfigurationService } from '../../../../../src/vs/platform/configuration/common/configuration.js';
-import { ContextKeyService } from '../../../../../src/vs/platform/contextkey/browser/contextKeyService.js';
-import { IContextKeyService } from '../../../../../src/vs/platform/contextkey/common/contextkey.js';
-import { IContextMenuService, IContextViewService } from '../../../../../src/vs/platform/contextview/browser/contextView.js';
-import { ContextViewService } from '../../../../../src/vs/platform/contextview/browser/contextViewService.js';
-import { IHoverService } from '../../../../../src/vs/platform/hover/browser/hover.js';
-import { HoverService } from '../../../../../src/vs/platform/hover/browser/hoverService.js';
-import { IKeybindingService } from '../../../../../src/vs/platform/keybinding/common/keybinding.js';
-import { NoMatchingKb } from '../../../../../src/vs/platform/keybinding/common/keybindingResolver.js';
-import { ILayoutService } from '../../../../../src/vs/platform/layout/browser/layoutService.js';
-import { IListService, ListService, WorkbenchListWidget } from '../../../../../src/vs/platform/list/browser/listService.js';
-import { IMarkdownRendererService } from '../../../../../src/vs/platform/markdown/browser/markdownRenderer.js';
-import { IOpenerService } from '../../../../../src/vs/platform/opener/common/opener.js';
+import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { ContextKeyService } from '@/vs/platform/contextkey/browser/contextKeyService.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IContextMenuService, IContextViewService } from '@/vs/platform/contextview/browser/contextView.js';
+import { ContextViewService } from '@/vs/platform/contextview/browser/contextViewService.js';
+import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
+import { HoverService } from '@/vs/platform/hover/browser/hoverService.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { NoMatchingKb } from '@/vs/platform/keybinding/common/keybindingResolver.js';
+import { ILayoutService } from '@/vs/platform/layout/browser/layoutService.js';
+import { IListService, ListService, WorkbenchListWidget } from '@/vs/platform/list/browser/listService.js';
+import { IMarkdownRendererService } from '@/vs/platform/markdown/browser/markdownRenderer.js';
+import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
 import {
     backButton,
     IQuickInputOptions,
     IQuickInputStyles,
     QuickPick
-} from '../../../../../src/vs/platform/quickinput/browser/quickInput.js';
-import { QuickInputController } from '../../../../../src/vs/platform/quickinput/browser/quickInputController.js';
-import { QuickInputService } from '../../../../../src/vs/platform/quickinput/browser/quickInputService.js';
+} from '@/vs/platform/quickinput/browser/quickInput.js';
+import { QuickInputController } from '@/vs/platform/quickinput/browser/quickInputController.js';
+import { QuickInputService } from '@/vs/platform/quickinput/browser/quickInputService.js';
 import {
     IQuickPick,
     IQuickPickItem,
@@ -53,19 +53,19 @@ import {
     NO_KEY_MODS,
     QuickInputType,
     QuickPickFocus
-} from '../../../../../src/vs/platform/quickinput/common/quickInput.js';
-import { getListStyles } from '../../../../../src/vs/platform/theme/browser/defaultStyles.js';
+} from '@/vs/platform/quickinput/common/quickInput.js';
+import { getListStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
 import {
     quickInputListFocusBackground,
     quickInputListFocusForeground,
     quickInputListFocusIconForeground
-} from '../../../../../src/vs/platform/theme/common/colorRegistry.js';
-import { IThemeService } from '../../../../../src/vs/platform/theme/common/themeService.js';
-import { TestAccessibilityService } from '../../accessibility/common/testAccessibilityService.js';
-import { TestConfigurationService } from '../../configuration/common/testConfigurationService.js';
-import { NullHoverService } from '../../hover/browser/nullHoverService.js';
-import { TestInstantiationService } from '../../instantiation/common/instantiationServiceMock.js';
-import { TestThemeService } from '../../theme/common/testThemeService.js';
+} from '@/vs/platform/theme/common/colorRegistry.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { TestAccessibilityService } from '@web/editor/tests/platform/accessibility/common/testAccessibilityService.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
+import { NullHoverService } from '@web/editor/tests/platform/hover/browser/nullHoverService.js';
+import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
+import { TestThemeService } from '@web/editor/tests/platform/theme/common/testThemeService.js';
 
 // Sets up an `onShow` listener to allow us to wait until the quick pick is shown (useful when triggering an `accept()` right after launching a quick pick)
 // kick this off before you launch the picker and then await the promise returned after you launch the picker.

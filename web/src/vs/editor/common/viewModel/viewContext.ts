@@ -5,10 +5,10 @@
 
 import { IColorTheme } from '@vswork/platform/theme/common/themeService.js';
 
-import { IEditorConfiguration } from '../config/editorConfiguration.js';
-import { EditorTheme } from '../editorTheme.js';
-import { ViewEventHandler } from '../viewEventHandler.js';
-import { IViewLayout, IViewModel } from '../viewModel.js';
+import { IEditorConfiguration } from '@/vs/editor/common/config/editorConfiguration.js';
+import { EditorTheme } from '@/vs/editor/common/editorTheme.js';
+import { ViewEventHandler } from '@/vs/editor/common/viewEventHandler.js';
+import { IViewLayout, IViewModel } from '@/vs/editor/common/viewModel.js';
 
 export class ViewContext {
     public readonly configuration: IEditorConfiguration;

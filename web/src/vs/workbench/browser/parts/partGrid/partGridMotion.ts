@@ -13,7 +13,7 @@ import {
     toDisposable
 } from '@vswork/core/common/lifecycle.js';
 
-import type { IPartGridRect } from './partGrid.js';
+import type { IPartGridRect } from '@/vs/workbench/browser/parts/partGrid/partGrid.js';
 
 /**
  * The class of the plain cards that move in place of cards with native

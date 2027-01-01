@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test';
 import { InMemoryStorageService } from '@vswork/platform/storage/common/storage.js';
-import { Chats, title } from '../../../../../src/vs/workbench/contrib/chats/browser/chats.js';
-import type { WorkspaceChat } from '../../../../../src/protocol';
+import { Chats, title } from '@/vs/workbench/contrib/chats/browser/chats.js';
+import type { WorkspaceChat } from '@/protocol';
 
 test('an existing local chat sends only new prompts to OpenCode and preserves its private history', async () => {
     const storage = new InMemoryStorageService();

@@ -8,17 +8,17 @@ import { Disposable } from '@vswork/core/common/lifecycle.js';
 import * as nls from '@vswork/core/nls.js';
 import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
 
-import { ICodeEditor } from '../../../browser/editorBrowser.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import {
     EditorAction,
     EditorContributionInstantiation,
     registerEditorAction,
     registerEditorContribution,
     ServicesAccessor
-} from '../../../browser/editorExtensions.js';
-import { Selection } from '../../../common/core/selection.js';
-import { IEditorContribution } from '../../../common/editorCommon.js';
-import { EditorContextKeys } from '../../../common/editorContextKeys.js';
+} from '@/vs/editor/browser/editorExtensions.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { IEditorContribution } from '@/vs/editor/common/editorCommon.js';
+import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
 
 class CursorState {
     readonly selections: readonly Selection[];

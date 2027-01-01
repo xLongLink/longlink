@@ -31,10 +31,10 @@ import {
     IViewsRegistry,
     ViewContainer,
     ViewContainerLocation
-} from '../../../../../../src/vs/workbench/common/views.js';
-import { ViewDescriptorService } from '../../../../../../src/vs/workbench/services/views/browser/viewDescriptorService.js';
-import { getViewsStateStorageId } from '../../../../../../src/vs/workbench/services/views/common/viewContainerModel.js';
-import { workbenchInstantiationService } from '../../../browser/workbenchTestServices.js';
+} from '@/vs/workbench/common/views.js';
+import { ViewDescriptorService } from '@/vs/workbench/services/views/browser/viewDescriptorService.js';
+import { getViewsStateStorageId } from '@/vs/workbench/services/views/common/viewContainerModel.js';
+import { workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 
 const ViewContainerRegistry = Registry.as<IViewContainersRegistry>(ViewContainerExtensions.ViewContainersRegistry);
 const ViewsRegistry = Registry.as<IViewsRegistry>(ViewContainerExtensions.ViewsRegistry);

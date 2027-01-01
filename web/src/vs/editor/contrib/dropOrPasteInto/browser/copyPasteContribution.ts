@@ -9,7 +9,7 @@ import { KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
 import * as nls from '@vswork/core/nls.js';
 import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
 
-import { ICodeEditor } from '../../../browser/editorBrowser.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import {
     EditorAction,
     EditorCommand,
@@ -18,16 +18,16 @@ import {
     registerEditorCommand,
     registerEditorContribution,
     ServicesAccessor
-} from '../../../browser/editorExtensions.js';
-import { EditorContextKeys } from '../../../common/editorContextKeys.js';
-import { registerEditorFeature } from '../../../common/editorFeatures.js';
+} from '@/vs/editor/browser/editorExtensions.js';
+import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
+import { registerEditorFeature } from '@/vs/editor/common/editorFeatures.js';
 import {
     changePasteTypeCommandId,
     CopyPasteController,
     PastePreference,
     pasteWidgetVisibleCtx
-} from './copyPasteController.js';
-import { DefaultPasteProvidersFeature, DefaultTextPasteOrDropEditProvider } from './defaultProviders.js';
+} from '@/vs/editor/contrib/dropOrPasteInto/browser/copyPasteController.js';
+import { DefaultPasteProvidersFeature, DefaultTextPasteOrDropEditProvider } from '@/vs/editor/contrib/dropOrPasteInto/browser/defaultProviders.js';
 
 export const pasteAsCommandId = 'editor.action.pasteAs';
 

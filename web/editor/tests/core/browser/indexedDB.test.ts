@@ -4,9 +4,9 @@
  *--------------------------------------------------------------------------------------------*/
 import assert from 'assert';
 
-import { IndexedDB } from '../../../../src/vs/base/browser/indexedDB.js';
-import { flakySuite } from '../common/testUtils.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '../common/utils.js';
+import { IndexedDB } from '@/vs/base/browser/indexedDB.js';
+import { flakySuite } from '@web/editor/tests/core/common/testUtils.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 flakySuite('IndexedDB', () => {
     let indexedDB: IndexedDB;

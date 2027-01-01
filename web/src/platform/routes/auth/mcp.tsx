@@ -7,9 +7,8 @@ import { api } from '@/lib/api';
 import { zAuthorizationRedirect, zConsent } from '@/lib/generated/platform-api-v1/zod.gen';
 import { useSubmit } from '@/lib/hooks/use-submit';
 import { useCurrentUser } from '@/platform/hooks/use-user';
-
-import { AuthLayout } from './auth-layout';
-import { SolutionChoices } from './solution-choices';
+import { AuthLayout } from '@/platform/routes/auth/auth-layout';
+import { SolutionChoices } from '@/platform/routes/auth/solution-choices';
 
 type Consent = ReturnType<typeof zConsent.parse>;
 

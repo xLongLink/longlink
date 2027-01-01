@@ -28,19 +28,19 @@ import { ILabelService } from '@vswork/platform/label/common/label.js';
 import { ILogService } from '@vswork/platform/log/common/log.js';
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 
-import { registerWorkbenchContribution2, WorkbenchPhase } from '../../../common/contributions.js';
-import { SaveSource, SaveSourceRegistry } from '../../../common/editor.js';
-import { IWorkbenchEnvironmentService } from '../../environment/common/environmentService.js';
-import { ILifecycleService, WillShutdownEvent } from '../../lifecycle/common/lifecycle.js';
-import { IRemoteAgentService } from '../../remote/common/remoteAgentService.js';
+import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
+import { SaveSource, SaveSourceRegistry } from '@/vs/workbench/common/editor.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { ILifecycleService, WillShutdownEvent } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
+import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
 import {
     IWorkingCopyHistoryEntry,
     IWorkingCopyHistoryEntryDescriptor,
     IWorkingCopyHistoryEvent,
     IWorkingCopyHistoryService,
     MAX_PARALLEL_HISTORY_IO_OPS
-} from './workingCopyHistory.js';
-import { WorkingCopyHistoryTracker } from './workingCopyHistoryTracker.js';
+} from '@/vs/workbench/services/workingCopy/common/workingCopyHistory.js';
+import { WorkingCopyHistoryTracker } from '@/vs/workbench/services/workingCopy/common/workingCopyHistoryTracker.js';
 
 interface ISerializedWorkingCopyHistoryModel {
     readonly version: number;

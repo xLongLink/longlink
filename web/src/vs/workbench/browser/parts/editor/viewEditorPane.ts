@@ -30,18 +30,18 @@ import { IStorageService } from '@vswork/platform/storage/common/storage.js';
 import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { GroupModelChangeKind, IEditorOpenContext } from '../../../common/editor.js';
+import { GroupModelChangeKind, IEditorOpenContext } from '@/vs/workbench/common/editor.js';
 import {
     getWindowMainPart,
     IEditorGroup,
     IEditorGroupsService
-} from '../../../services/editor/common/editorGroupsService.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { DraggedEditorIdentifier, fillEditorsDragData } from '../../dnd.js';
-import { DEFAULT_EDITOR_MAX_DIMENSIONS, DEFAULT_EDITOR_MIN_DIMENSIONS, IEditorPaneTitleMenu } from './editor.js';
-import { EditorPane } from './editorPane.js';
-import { ViewEditorInput } from './viewEditorInput.js';
-import { IViewEditorRegistry, IViewEditorView, ViewEditorExtensions } from './viewEditorRegistry.js';
+} from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { DraggedEditorIdentifier, fillEditorsDragData } from '@/vs/workbench/browser/dnd.js';
+import { DEFAULT_EDITOR_MAX_DIMENSIONS, DEFAULT_EDITOR_MIN_DIMENSIONS, IEditorPaneTitleMenu } from '@/vs/workbench/browser/parts/editor/editor.js';
+import { EditorPane } from '@/vs/workbench/browser/parts/editor/editorPane.js';
+import { ViewEditorInput } from '@/vs/workbench/browser/parts/editor/viewEditorInput.js';
+import { IViewEditorRegistry, IViewEditorView, ViewEditorExtensions } from '@/vs/workbench/browser/parts/editor/viewEditorRegistry.js';
 
 /**
  * A view of a {@link ViewEditorPane} kept alive, out of the DOM, while its editor

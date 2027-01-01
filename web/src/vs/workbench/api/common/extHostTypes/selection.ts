@@ -5,9 +5,9 @@
 
 import type * as vscode from 'vscode';
 
-import { es5ClassCompat } from './es5ClassCompat.js';
-import { Position } from './position.js';
-import { getDebugDescriptionOfRange, Range } from './range.js';
+import { es5ClassCompat } from '@/vs/workbench/api/common/extHostTypes/es5ClassCompat.js';
+import { Position } from '@/vs/workbench/api/common/extHostTypes/position.js';
+import { getDebugDescriptionOfRange, Range } from '@/vs/workbench/api/common/extHostTypes/range.js';
 
 @es5ClassCompat
 export class Selection extends Range {

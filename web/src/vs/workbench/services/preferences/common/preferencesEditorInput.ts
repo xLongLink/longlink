@@ -11,11 +11,11 @@ import { URI } from '@vswork/core/common/uri.js';
 import * as nls from '@vswork/core/nls.js';
 import { registerIcon } from '@vswork/platform/theme/common/iconRegistry.js';
 
-import { isResourceEditorInput, IUntypedEditorInput } from '../../../common/editor.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
-import { SideBySideEditorInput } from '../../../common/editor/sideBySideEditorInput.js';
-import { getDefaultSettingsResource, IPreferencesService, ISettingsEditorOptions } from './preferences.js';
-import { Settings2EditorModel } from './preferencesModels.js';
+import { isResourceEditorInput, IUntypedEditorInput } from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { SideBySideEditorInput } from '@/vs/workbench/common/editor/sideBySideEditorInput.js';
+import { getDefaultSettingsResource, IPreferencesService, ISettingsEditorOptions } from '@/vs/workbench/services/preferences/common/preferences.js';
+import { Settings2EditorModel } from '@/vs/workbench/services/preferences/common/preferencesModels.js';
 
 const SettingsEditorIcon = registerIcon(
     'settings-editor-label-icon',

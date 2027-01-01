@@ -10,8 +10,8 @@ import { URI } from '@vswork/core/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 import { TestColorTheme, TestThemeService } from '@vswork/platform/tests/theme/common/testThemeService.js';
 
-import { IDecorationRenderOptions } from '../../../../../src/vs/editor/common/editorCommon.js';
-import { TestCodeEditorService, TestGlobalStyleSheet } from '../editorTestServices.js';
+import { IDecorationRenderOptions } from '@/vs/editor/common/editorCommon.js';
+import { TestCodeEditorService, TestGlobalStyleSheet } from '@web/editor/tests/editor/browser/editorTestServices.js';
 
 suite('Decoration Render Options', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

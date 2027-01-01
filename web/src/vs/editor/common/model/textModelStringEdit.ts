@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { EditOperation } from '../core/editOperation.js';
-import { LengthEdit } from '../core/edits/lengthEdit.js';
-import { StringEdit, StringReplacement } from '../core/edits/stringEdit.js';
-import { countEOL } from '../core/misc/eolCounter.js';
-import { Range } from '../core/range.js';
-import { OffsetRange } from '../core/ranges/offsetRange.js';
-import { DetailedLineRangeMapping } from '../diff/rangeMapping.js';
-import { IIdentifiedSingleEditOperation, ITextModel } from '../model.js';
-import { IModelContentChange } from './mirrorTextModel.js';
+import { EditOperation } from '@/vs/editor/common/core/editOperation.js';
+import { LengthEdit } from '@/vs/editor/common/core/edits/lengthEdit.js';
+import { StringEdit, StringReplacement } from '@/vs/editor/common/core/edits/stringEdit.js';
+import { countEOL } from '@/vs/editor/common/core/misc/eolCounter.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
+import { DetailedLineRangeMapping } from '@/vs/editor/common/diff/rangeMapping.js';
+import { IIdentifiedSingleEditOperation, ITextModel } from '@/vs/editor/common/model.js';
+import { IModelContentChange } from '@/vs/editor/common/model/mirrorTextModel.js';
 
 export function offsetEditToEditOperations(offsetEdit: StringEdit, doc: ITextModel): IIdentifiedSingleEditOperation[] {
     const edits: IIdentifiedSingleEditOperation[] = [];

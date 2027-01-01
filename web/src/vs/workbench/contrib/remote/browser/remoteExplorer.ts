@@ -35,21 +35,21 @@ import {
     TunnelPrivacyId
 } from '@vswork/platform/tunnel/common/tunnel.js';
 
-import { ViewPaneContainer } from '../../../browser/parts/views/viewPaneContainer.js';
-import { IWorkbenchContribution } from '../../../common/contributions.js';
+import { ViewPaneContainer } from '@/vs/workbench/browser/parts/views/viewPaneContainer.js';
+import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
 import {
     Extensions,
     IViewContainersRegistry,
     IViewsRegistry,
     ViewContainer,
     ViewContainerLocation
-} from '../../../common/views.js';
-import { IActivityService, NumberBadge } from '../../../services/activity/common/activity.js';
-import { IWorkbenchConfigurationService } from '../../../services/configuration/common/configuration.js';
-import { IWorkbenchEnvironmentService } from '../../../services/environment/common/environmentService.js';
-import { IHostService } from '../../../services/host/browser/host.js';
-import { IPreferencesService } from '../../../services/preferences/common/preferences.js';
-import { IRemoteAgentService } from '../../../services/remote/common/remoteAgentService.js';
+} from '@/vs/workbench/common/views.js';
+import { IActivityService, NumberBadge } from '@/vs/workbench/services/activity/common/activity.js';
+import { IWorkbenchConfigurationService } from '@/vs/workbench/services/configuration/common/configuration.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
+import { IPreferencesService } from '@/vs/workbench/services/preferences/common/preferences.js';
+import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
 import {
     IRemoteExplorerService,
     PORT_AUTO_FALLBACK_SETTING,
@@ -61,7 +61,7 @@ import {
     PortsEnablement,
     TUNNEL_VIEW_CONTAINER_ID,
     TUNNEL_VIEW_ID
-} from '../../../services/remote/common/remoteExplorerService.js';
+} from '@/vs/workbench/services/remote/common/remoteExplorerService.js';
 import {
     Attributes,
     AutoTunnelSource,
@@ -74,16 +74,16 @@ import {
     Tunnel,
     TunnelCloseReason,
     TunnelSource
-} from '../../../services/remote/common/tunnelModel.js';
+} from '@/vs/workbench/services/remote/common/tunnelModel.js';
 import {
     IStatusbarEntry,
     IStatusbarEntryAccessor,
     IStatusbarService,
     StatusbarAlignment
-} from '../../../services/statusbar/browser/statusbar.js';
-import { IExternalUriOpenerService } from '../../externalUriOpener/common/externalUriOpenerService.js';
-import { ITerminalService } from '../../terminal/browser/terminal.js';
-import { portsViewIcon } from './remoteIcons.js';
+} from '@/vs/workbench/services/statusbar/browser/statusbar.js';
+import { IExternalUriOpenerService } from '@/vs/workbench/contrib/externalUriOpener/common/externalUriOpenerService.js';
+import { ITerminalService } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
+import { portsViewIcon } from '@/vs/workbench/contrib/remote/browser/remoteIcons.js';
 import {
     ForwardPortAction,
     OpenPortInBrowserAction,
@@ -92,8 +92,8 @@ import {
     TunnelPanel,
     TunnelPanelDescriptor,
     TunnelViewModel
-} from './tunnelView.js';
-import { UrlFinder } from './urlFinder.js';
+} from '@/vs/workbench/contrib/remote/browser/tunnelView.js';
+import { UrlFinder } from '@/vs/workbench/contrib/remote/browser/urlFinder.js';
 
 export const VIEWLET_ID = 'workbench.view.remote';
 export const TOGGLE_VIEW_ACTION_ID = 'remoteExplorer.toggleForwardedPortsView';

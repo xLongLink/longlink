@@ -14,8 +14,8 @@ import {
     DropIntoEditorController
 } from '@vswork/editor/contrib/dropOrPasteInto/browser/dropIntoEditorController.js';
 
-import { IWorkbenchContribution } from '../../../common/contributions.js';
-import { IPreferencesService } from '../../../services/preferences/common/preferences.js';
+import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
+import { IPreferencesService } from '@/vs/workbench/services/preferences/common/preferences.js';
 
 export class DropOrPasteIntoCommands implements IWorkbenchContribution {
     public static ID = 'workbench.contrib.dropOrPasteInto';

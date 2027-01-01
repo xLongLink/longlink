@@ -11,9 +11,9 @@ import { Action2, registerAction2 } from '@vswork/platform/actions/common/action
 import { IClipboardService } from '@vswork/platform/clipboard/common/clipboardService.js';
 import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { INotebookKernelService, VariablesResult } from '../../../common/notebookKernelService.js';
-import { INotebookService } from '../../../common/notebookService.js';
-import { contextMenuArg } from './notebookVariablesView.js';
+import { INotebookKernelService, VariablesResult } from '@/vs/workbench/contrib/notebook/common/notebookKernelService.js';
+import { INotebookService } from '@/vs/workbench/contrib/notebook/common/notebookService.js';
+import { contextMenuArg } from '@/vs/workbench/contrib/notebook/browser/contrib/notebookVariables/notebookVariablesView.js';
 
 export const COPY_NOTEBOOK_VARIABLE_VALUE_ID = 'workbench.debug.viewlet.action.copyWorkspaceVariableValue';
 export const COPY_NOTEBOOK_VARIABLE_VALUE_LABEL = localize('copyWorkspaceVariableValue', 'Copy Value');

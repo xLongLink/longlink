@@ -5,13 +5,13 @@
 
 import { CancellationToken } from '@vswork/core/common/cancellation.js';
 
-import { mergeArrayPages } from '../client/pagination.js';
-import { ApiPaginationOptions, ApiRequestOptions } from '../client/request.js';
-import { pathSegment, withQuery } from '../client/routing.js';
-import { parse } from '../client/schema.js';
-import { PageOptions } from '../client/types.js';
-import { accountSchema, CoreClient } from './coreClient.js';
-import { IUsersClient, User, UserEmail } from './users.js';
+import { mergeArrayPages } from '@/vs/platform/github/common/client/pagination.js';
+import { ApiPaginationOptions, ApiRequestOptions } from '@/vs/platform/github/common/client/request.js';
+import { pathSegment, withQuery } from '@/vs/platform/github/common/client/routing.js';
+import { parse } from '@/vs/platform/github/common/client/schema.js';
+import { PageOptions } from '@/vs/platform/github/common/client/types.js';
+import { accountSchema, CoreClient } from '@/vs/platform/github/common/core/coreClient.js';
+import { IUsersClient, User, UserEmail } from '@/vs/platform/github/common/core/users.js';
 
 export class UsersClient implements IUsersClient {
     constructor(private readonly _client: CoreClient) {}

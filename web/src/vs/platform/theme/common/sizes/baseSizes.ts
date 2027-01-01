@@ -5,7 +5,7 @@
 
 import * as nls from '@vswork/core/nls.js';
 
-import { registerSize, sizeForAllThemes } from '../sizeUtils.js';
+import { registerSize, sizeForAllThemes } from '@/vs/platform/theme/common/sizeUtils.js';
 
 // ------ Font Sizes
 

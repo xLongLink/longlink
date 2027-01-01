@@ -38,13 +38,13 @@ import {
     WorkbenchState
 } from '@vswork/platform/workspace/common/workspace.js';
 
-import { EditorResourceAccessor, SideBySideEditor, Verbosity } from '../../../common/editor.js';
-import { IDecorationsService } from '../../../services/decorations/common/decorations.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { IBrowserWorkbenchEnvironmentService } from '../../../services/environment/browser/environmentService.js';
-import { IUserDataProfileService } from '../../../services/userDataProfile/common/userDataProfile.js';
-import { IViewsService } from '../../../services/views/common/viewsService.js';
-import { ITitleProperties, ITitleVariable } from './titlebarPart.js';
+import { EditorResourceAccessor, SideBySideEditor, Verbosity } from '@/vs/workbench/common/editor.js';
+import { IDecorationsService } from '@/vs/workbench/services/decorations/common/decorations.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IBrowserWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/browser/environmentService.js';
+import { IUserDataProfileService } from '@/vs/workbench/services/userDataProfile/common/userDataProfile.js';
+import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
+import { ITitleProperties, ITitleVariable } from '@/vs/workbench/browser/parts/titlebar/titlebarPart.js';
 
 const enum WindowSettingNames {
     titleSeparator = 'window.titleSeparator',

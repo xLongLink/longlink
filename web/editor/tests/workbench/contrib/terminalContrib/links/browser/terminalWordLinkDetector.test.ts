@@ -15,10 +15,10 @@ import type { Terminal } from '@xterm/xterm';
 import {
     ITerminalSimpleLink,
     TerminalBuiltinLinkType
-} from '../../../../../../../src/vs/workbench/contrib/terminalContrib/links/browser/links.js';
-import { TerminalWordLinkDetector } from '../../../../../../../src/vs/workbench/contrib/terminalContrib/links/browser/terminalWordLinkDetector.js';
-import { TestProductService } from '../../../../common/workbenchTestServices.js';
-import { assertLinkHelper } from './linkTestUtils.js';
+} from '@/vs/workbench/contrib/terminalContrib/links/browser/links.js';
+import { TerminalWordLinkDetector } from '@/vs/workbench/contrib/terminalContrib/links/browser/terminalWordLinkDetector.js';
+import { TestProductService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
+import { assertLinkHelper } from '@web/editor/tests/workbench/contrib/terminalContrib/links/browser/linkTestUtils.js';
 
 suite('Workbench - TerminalWordLinkDetector', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

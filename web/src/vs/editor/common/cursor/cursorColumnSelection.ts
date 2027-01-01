@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Position } from '../core/position.js';
-import { Range } from '../core/range.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
 import {
     CursorConfiguration,
     IColumnSelectData,
     ICursorSimpleModel,
     SelectionStartKind,
     SingleCursorState
-} from '../cursorCommon.js';
+} from '@/vs/editor/common/cursorCommon.js';
 
 export class ColumnSelection {
     public static columnSelect(

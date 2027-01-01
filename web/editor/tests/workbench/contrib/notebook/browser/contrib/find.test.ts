@@ -15,16 +15,16 @@ import { FindReplaceState } from '@vswork/editor/contrib/find/browser/findState.
 import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
 import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
 
-import { NotebookFindFilters } from '../../../../../../../src/vs/workbench/contrib/notebook/browser/contrib/find/findFilters.js';
-import { CellFindMatchModel, FindModel } from '../../../../../../../src/vs/workbench/contrib/notebook/browser/contrib/find/findModel.js';
+import { NotebookFindFilters } from '@/vs/workbench/contrib/notebook/browser/contrib/find/findFilters.js';
+import { CellFindMatchModel, FindModel } from '@/vs/workbench/contrib/notebook/browser/contrib/find/findModel.js';
 import {
     IActiveNotebookEditor,
     ICellModelDecorations,
     ICellModelDeltaDecorations
-} from '../../../../../../../src/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
-import { NotebookViewModel } from '../../../../../../../src/vs/workbench/contrib/notebook/browser/viewModel/notebookViewModelImpl.js';
-import { CellEditType, CellKind } from '../../../../../../../src/vs/workbench/contrib/notebook/common/notebookCommon.js';
-import { TestCell, withTestNotebook } from '../testNotebookEditor.js';
+} from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { NotebookViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/notebookViewModelImpl.js';
+import { CellEditType, CellKind } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { TestCell, withTestNotebook } from '@web/editor/tests/workbench/contrib/notebook/browser/testNotebookEditor.js';
 
 suite('Notebook Find', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

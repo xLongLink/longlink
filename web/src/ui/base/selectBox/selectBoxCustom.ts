@@ -17,21 +17,21 @@ import * as domStylesheetsJs from '@vswork/core/browser/domStylesheets.js';
 import { DomEmitter } from '@vswork/core/browser/event.js';
 import { StandardKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
 import { IRenderedMarkdown, MarkdownActionHandler, renderMarkdown } from '@vswork/core/browser/markdownRenderer.js';
-import { AnchorPosition, IContextViewProvider } from '../contextview/contextview.js';
-import type { IHoverWidget, IManagedHover } from '../hover/hover.js';
-import { getBaseLayerHoverDelegate } from '../hover/hoverDelegate2.js';
-import { getDefaultHoverDelegate } from '../hover/hoverDelegateFactory.js';
-import { HoverPosition } from '../hover/hoverWidget.js';
-import { IListEvent, IListRenderer, IListVirtualDelegate } from '../list/list.js';
-import { List } from '../list/listWidget.js';
+import { AnchorPosition, IContextViewProvider } from '@/ui/base/contextview/contextview.js';
+import type { IHoverWidget, IManagedHover } from '@/ui/base/hover/hover.js';
+import { getBaseLayerHoverDelegate } from '@/ui/base/hover/hoverDelegate2.js';
+import { getDefaultHoverDelegate } from '@/ui/base/hover/hoverDelegateFactory.js';
+import { HoverPosition } from '@/ui/base/hover/hoverWidget.js';
+import { IListEvent, IListRenderer, IListVirtualDelegate } from '@/ui/base/list/list.js';
+import { List } from '@/ui/base/list/listWidget.js';
 import {
     ISelectBoxDelegate,
     ISelectBoxOptions,
     ISelectBoxStyles,
     ISelectData,
     ISelectOptionItem
-} from './selectBox.js';
-import './selectBoxCustom.css';
+} from '@/ui/base/selectBox/selectBox.js';
+import '@/ui/base/selectBox/selectBoxCustom.css';
 
 const $ = dom.$;
 

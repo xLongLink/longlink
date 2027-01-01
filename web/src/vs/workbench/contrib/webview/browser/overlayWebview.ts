@@ -21,8 +21,8 @@ import { ExtensionIdentifier } from '@vswork/platform/extensions/common/extensio
 import { ISizeService } from '@vswork/platform/theme/common/sizeService.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { PartOverlayCorners } from '../../../browser/part.js';
-import { IWorkbenchLayoutService } from '../../../services/layout/browser/layoutService.js';
+import { PartOverlayCorners } from '@/vs/workbench/browser/part.js';
+import { IWorkbenchLayoutService } from '@/vs/workbench/services/layout/browser/layoutService.js';
 import {
     IOverlayWebview,
     IWebview,
@@ -35,7 +35,7 @@ import {
     WebviewInitInfo,
     WebviewMessageReceivedEvent,
     WebviewOptions
-} from './webview.js';
+} from '@/vs/workbench/contrib/webview/browser/webview.js';
 
 /**
  * Webview that is absolutely positioned over another element and that can

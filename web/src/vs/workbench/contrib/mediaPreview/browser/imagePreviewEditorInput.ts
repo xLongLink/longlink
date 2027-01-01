@@ -19,15 +19,15 @@ import {
     IMoveResult,
     ISaveOptions,
     IUntypedEditorInput
-} from '../../../common/editor.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
-import { AbstractResourceEditorInput } from '../../../common/editor/resourceEditorInput.js';
-import { ICustomEditorLabelService } from '../../../services/editor/common/customEditorLabelService.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { IFilesConfigurationService } from '../../../services/filesConfiguration/common/filesConfigurationService.js';
-import { ICustomEditorCompatibleInput } from '../../customEditor/common/customEditor.js';
-import { IMAGE_PREVIEW_EDITOR_ID } from '../common/mediaPreview.js';
-import { saveMediaFileAs } from './mediaPreviewSaveAs.js';
+} from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { AbstractResourceEditorInput } from '@/vs/workbench/common/editor/resourceEditorInput.js';
+import { ICustomEditorLabelService } from '@/vs/workbench/services/editor/common/customEditorLabelService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IFilesConfigurationService } from '@/vs/workbench/services/filesConfiguration/common/filesConfigurationService.js';
+import { ICustomEditorCompatibleInput } from '@/vs/workbench/contrib/customEditor/common/customEditor.js';
+import { IMAGE_PREVIEW_EDITOR_ID } from '@/vs/workbench/contrib/mediaPreview/common/mediaPreview.js';
+import { saveMediaFileAs } from '@/vs/workbench/contrib/mediaPreview/browser/mediaPreviewSaveAs.js';
 
 /**
  * Editor input for previewing an image file.

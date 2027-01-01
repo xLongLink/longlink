@@ -13,10 +13,10 @@ import {
 } from '@vswork/platform/configuration/common/configurationRegistry.js';
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 
-import { EDITOR_MODEL_DEFAULTS } from '../core/misc/textModelDefaults.js';
-import { MULTI_DIFF_EDITOR_SYNC_SPLIT_VIEW_SETTING } from '../multiDiffEditor.js';
-import { diffEditorDefaultOptions } from './diffEditor.js';
-import { editorOptionsRegistry } from './editorOptions.js';
+import { EDITOR_MODEL_DEFAULTS } from '@/vs/editor/common/core/misc/textModelDefaults.js';
+import { MULTI_DIFF_EDITOR_SYNC_SPLIT_VIEW_SETTING } from '@/vs/editor/common/multiDiffEditor.js';
+import { diffEditorDefaultOptions } from '@/vs/editor/common/config/diffEditor.js';
+import { editorOptionsRegistry } from '@/vs/editor/common/config/editorOptions.js';
 
 export const editorConfigurationBaseNode = Object.freeze<IConfigurationNode>({
     id: 'editor',

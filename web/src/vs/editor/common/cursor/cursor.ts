@@ -7,10 +7,10 @@ import { onUnexpectedError } from '@vswork/core/common/errors.js';
 import { Disposable, dispose } from '@vswork/core/common/lifecycle.js';
 import * as strings from '@vswork/core/common/strings.js';
 
-import { ICoordinatesConverter } from '../coordinatesConverter.js';
-import { Position } from '../core/position.js';
-import { IRange, Range } from '../core/range.js';
-import { ISelection, Selection, SelectionDirection } from '../core/selection.js';
+import { ICoordinatesConverter } from '@/vs/editor/common/coordinatesConverter.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { IRange, Range } from '@/vs/editor/common/core/range.js';
+import { ISelection, Selection, SelectionDirection } from '@/vs/editor/common/core/selection.js';
 import {
     CursorConfiguration,
     CursorState,
@@ -19,9 +19,9 @@ import {
     IColumnSelectData,
     ICursorSimpleModel,
     PartialCursorState
-} from '../cursorCommon.js';
-import { CursorChangeReason } from '../cursorEvents.js';
-import * as editorCommon from '../editorCommon.js';
+} from '@/vs/editor/common/cursorCommon.js';
+import { CursorChangeReason } from '@/vs/editor/common/cursorEvents.js';
+import * as editorCommon from '@/vs/editor/common/editorCommon.js';
 import {
     ICursorStateComputer,
     IIdentifiedSingleEditOperation,
@@ -29,20 +29,20 @@ import {
     ITextModel,
     IValidEditOperation,
     TrackedRangeStickiness
-} from '../model.js';
-import { EditSources, TextModelEditSource } from '../textModelEditSource.js';
+} from '@/vs/editor/common/model.js';
+import { EditSources, TextModelEditSource } from '@/vs/editor/common/textModelEditSource.js';
 import {
     InternalModelContentChangeEvent,
     ModelInjectedTextChangedEvent,
     RawContentChangedType
-} from '../textModelEvents.js';
-import { VerticalRevealType, ViewCursorStateChangedEvent, ViewRevealRangeRequestEvent } from '../viewEvents.js';
-import { CursorStateChangedEvent, ViewModelEventsCollector } from '../viewModelEventDispatcher.js';
-import { CursorCollection } from './cursorCollection.js';
-import { CursorContext } from './cursorContext.js';
-import { DeleteOperations } from './cursorDeleteOperations.js';
-import { BaseTypeWithAutoClosingCommand } from './cursorTypeEditOperations.js';
-import { CompositionOutcome, TypeOperations } from './cursorTypeOperations.js';
+} from '@/vs/editor/common/textModelEvents.js';
+import { VerticalRevealType, ViewCursorStateChangedEvent, ViewRevealRangeRequestEvent } from '@/vs/editor/common/viewEvents.js';
+import { CursorStateChangedEvent, ViewModelEventsCollector } from '@/vs/editor/common/viewModelEventDispatcher.js';
+import { CursorCollection } from '@/vs/editor/common/cursor/cursorCollection.js';
+import { CursorContext } from '@/vs/editor/common/cursor/cursorContext.js';
+import { DeleteOperations } from '@/vs/editor/common/cursor/cursorDeleteOperations.js';
+import { BaseTypeWithAutoClosingCommand } from '@/vs/editor/common/cursor/cursorTypeEditOperations.js';
+import { CompositionOutcome, TypeOperations } from '@/vs/editor/common/cursor/cursorTypeOperations.js';
 
 export class CursorsController extends Disposable {
     private readonly _model: ITextModel;

@@ -20,23 +20,23 @@ import {
     NotebookCellExecutionState,
     NotebookCellInternalMetadata,
     NotebookSetting
-} from '../../../common/notebookCommon.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
 import {
     INotebookCellExecution,
     INotebookExecutionStateService,
     NotebookExecutionType
-} from '../../../common/notebookExecutionStateService.js';
-import { INotebookService } from '../../../common/notebookService.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookExecutionStateService.js';
+import { INotebookService } from '@/vs/workbench/contrib/notebook/common/notebookService.js';
 import {
     ICellViewModel,
     INotebookEditor,
     INotebookEditorContribution,
     INotebookViewModel
-} from '../../notebookBrowser.js';
-import { registerNotebookContribution } from '../../notebookEditorExtensions.js';
-import { cellStatusIconError, cellStatusIconSuccess } from '../../notebookEditorWidget.js';
-import { errorStateIcon, executingStateIcon, pendingStateIcon, successStateIcon } from '../../notebookIcons.js';
-import { ICellVisibilityChangeEvent, NotebookVisibleCellObserver } from './notebookVisibleCellObserver.js';
+} from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { registerNotebookContribution } from '@/vs/workbench/contrib/notebook/browser/notebookEditorExtensions.js';
+import { cellStatusIconError, cellStatusIconSuccess } from '@/vs/workbench/contrib/notebook/browser/notebookEditorWidget.js';
+import { errorStateIcon, executingStateIcon, pendingStateIcon, successStateIcon } from '@/vs/workbench/contrib/notebook/browser/notebookIcons.js';
+import { ICellVisibilityChangeEvent, NotebookVisibleCellObserver } from '@/vs/workbench/contrib/notebook/browser/contrib/cellStatusBar/notebookVisibleCellObserver.js';
 
 export function formatCellDuration(duration: number, showMilliseconds: boolean = true): string {
     if (showMilliseconds && duration < 1000) {

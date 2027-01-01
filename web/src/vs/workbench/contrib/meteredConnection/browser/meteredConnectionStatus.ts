@@ -7,13 +7,13 @@ import { Disposable, MutableDisposable } from '@vswork/core/common/lifecycle.js'
 import { localize } from '@vswork/core/nls.js';
 import { IMeteredConnectionService } from '@vswork/platform/meteredConnection/common/meteredConnection.js';
 
-import { IWorkbenchContribution } from '../../../common/contributions.js';
+import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
 import {
     IStatusbarEntry,
     IStatusbarEntryAccessor,
     IStatusbarService,
     StatusbarAlignment
-} from '../../../services/statusbar/browser/statusbar.js';
+} from '@/vs/workbench/services/statusbar/browser/statusbar.js';
 
 export class MeteredConnectionStatusContribution extends Disposable implements IWorkbenchContribution {
     static readonly ID = 'workbench.contrib.meteredConnectionStatus';

@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import './media/panelpart.css';
+import '@/vs/workbench/browser/parts/panel/media/panelpart.css';
 import { Dimension } from '@vswork/core/browser/dom.js';
 import { ActionsOrientation } from '@vswork/ui/base/actionbar/actionbar.js';
 import { HoverPosition } from '@vswork/ui/base/hover/hoverWidget.js';
@@ -24,7 +24,7 @@ import { IStorageService } from '@vswork/platform/storage/common/storage.js';
 import { contrastBorder } from '@vswork/platform/theme/common/colorRegistry.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { ActivePanelContext, PanelFocusContext } from '../../../common/contextkeys.js';
+import { ActivePanelContext, PanelFocusContext } from '@/vs/workbench/common/contextkeys.js';
 import {
     PANEL_ACTIVE_TITLE_BORDER,
     PANEL_ACTIVE_TITLE_FOREGROUND,
@@ -35,14 +35,14 @@ import {
     PANEL_TITLE_BADGE_BACKGROUND,
     PANEL_TITLE_BADGE_FOREGROUND,
     PANEL_TITLE_BORDER
-} from '../../../common/theme.js';
-import { IViewDescriptorService, ViewContainerLocation } from '../../../common/views.js';
-import { IExtensionService } from '../../../services/extensions/common/extensions.js';
-import { IWorkbenchLayoutService, Parts, Position } from '../../../services/layout/browser/layoutService.js';
-import { Extensions } from '../../panecomposite.js';
-import { IPaneCompositeBarOptions } from '../paneCompositeBar.js';
-import { AbstractPaneCompositePart, CompositeBarPosition } from '../paneCompositePart.js';
-import { TogglePanelAction } from './panelActions.js';
+} from '@/vs/workbench/common/theme.js';
+import { IViewDescriptorService, ViewContainerLocation } from '@/vs/workbench/common/views.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { IWorkbenchLayoutService, Parts, Position } from '@/vs/workbench/services/layout/browser/layoutService.js';
+import { Extensions } from '@/vs/workbench/browser/panecomposite.js';
+import { IPaneCompositeBarOptions } from '@/vs/workbench/browser/parts/paneCompositeBar.js';
+import { AbstractPaneCompositePart, CompositeBarPosition } from '@/vs/workbench/browser/parts/paneCompositePart.js';
+import { TogglePanelAction } from '@/vs/workbench/browser/parts/panel/panelActions.js';
 
 export class PanelPart extends AbstractPaneCompositePart {
     //#region IView

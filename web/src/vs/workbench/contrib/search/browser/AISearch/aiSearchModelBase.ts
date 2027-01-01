@@ -5,7 +5,7 @@
 
 import { Range } from '@vswork/editor/common/core/range.js';
 
-import { hasSearchMethod, ISearchTreeFileMatch } from '../searchTreeModel/searchTreeCommon.js';
+import { hasSearchMethod, ISearchTreeFileMatch } from '@/vs/workbench/contrib/search/browser/searchTreeModel/searchTreeCommon.js';
 
 export interface ISearchTreeAIFileMatch extends ISearchTreeFileMatch {
     getFullRange(): Range | undefined;

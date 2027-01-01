@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { handleAsync, onUnexpectedError } from '@vswork/core/common/errors.js';
-import './media/progressService.css';
+import '@/vs/workbench/services/progress/browser/media/progressService.css';
 import { Dialog } from '@vswork/ui/base/dialog/dialog.js';
 import { Action } from '@vswork/core/common/actions.js';
 import { asPromise, DeferredPromise, RunOnceScheduler, timeout } from '@vswork/core/common/async.js';
@@ -45,19 +45,19 @@ import {
     ProgressLocation
 } from '@vswork/platform/progress/common/progress.js';
 
-import { createWorkbenchDialogOptions } from '../../../browser/parts/dialogs/dialog.js';
-import { IViewDescriptorService, ViewContainerLocation } from '../../../common/views.js';
-import { IActivityService, ProgressBadge } from '../../activity/common/activity.js';
-import { IHostService } from '../../host/browser/host.js';
-import { IPaneCompositePartService } from '../../panecomposite/browser/panecomposite.js';
+import { createWorkbenchDialogOptions } from '@/vs/workbench/browser/parts/dialogs/dialog.js';
+import { IViewDescriptorService, ViewContainerLocation } from '@/vs/workbench/common/views.js';
+import { IActivityService, ProgressBadge } from '@/vs/workbench/services/activity/common/activity.js';
+import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
+import { IPaneCompositePartService } from '@/vs/workbench/services/panecomposite/browser/panecomposite.js';
 import {
     IStatusbarEntry,
     IStatusbarEntryAccessor,
     IStatusbarService,
     StatusbarAlignment
-} from '../../statusbar/browser/statusbar.js';
-import { IUserActivityService } from '../../userActivity/common/userActivityService.js';
-import { IViewsService } from '../../views/common/viewsService.js';
+} from '@/vs/workbench/services/statusbar/browser/statusbar.js';
+import { IUserActivityService } from '@/vs/workbench/services/userActivity/common/userActivityService.js';
+import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
 
 export class ProgressService extends Disposable implements IProgressService {
     declare readonly _serviceBrand: undefined;

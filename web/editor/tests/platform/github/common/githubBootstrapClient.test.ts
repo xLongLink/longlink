@@ -11,12 +11,12 @@ import { Event } from '@vswork/core/common/event.js';
 import { runWithFakedTimers } from '@vswork/core/tests/common/timeTravelScheduler.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { GitHubService } from '../../../../../src/vs/platform/github/common/githubService.js';
-import { RequestFetch } from '../../../../../src/vs/platform/github/common/types.js';
-import { NullLogService } from '../../../../../src/vs/platform/log/common/log.js';
-import { NullTelemetryService } from '../../../../../src/vs/platform/telemetry/common/telemetryUtils.js';
-import { requestUrl } from './fetchRequest.js';
-import { getGitHubClientInternals } from './githubClientTestUtils.js';
+import { GitHubService } from '@/vs/platform/github/common/githubService.js';
+import { RequestFetch } from '@/vs/platform/github/common/types.js';
+import { NullLogService } from '@/vs/platform/log/common/log.js';
+import { NullTelemetryService } from '@/vs/platform/telemetry/common/telemetryUtils.js';
+import { requestUrl } from '@web/editor/tests/platform/github/common/fetchRequest.js';
+import { getGitHubClientInternals } from '@web/editor/tests/platform/github/common/githubClientTestUtils.js';
 
 suite('GitHub bootstrap clients', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

@@ -7,14 +7,14 @@ import { CancellationToken } from '@vswork/core/common/cancellation.js';
 import { Event } from '@vswork/core/common/event.js';
 import { toDisposable } from '@vswork/core/common/lifecycle.js';
 
-import { IDiffProviderFactoryService } from '../../../../../src/vs/editor/browser/widget/diffEditor/diffProviderFactoryService.js';
+import { IDiffProviderFactoryService } from '@/vs/editor/browser/widget/diffEditor/diffProviderFactoryService.js';
 import {
     IDocumentDiff,
     IDocumentDiffProvider,
     IDocumentDiffProviderOptions
-} from '../../../../../src/vs/editor/common/diff/documentDiffProvider.js';
-import { linesDiffComputers } from '../../../../../src/vs/editor/common/diff/linesDiffComputers.js';
-import { ITextModel } from '../../../../../src/vs/editor/common/model.js';
+} from '@/vs/editor/common/diff/documentDiffProvider.js';
+import { linesDiffComputers } from '@/vs/editor/common/diff/linesDiffComputers.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
 
 export class TestDiffProviderFactoryService implements IDiffProviderFactoryService {
     declare readonly _serviceBrand: undefined;

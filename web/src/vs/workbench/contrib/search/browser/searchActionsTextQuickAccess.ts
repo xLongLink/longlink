@@ -10,12 +10,12 @@ import { IConfigurationService } from '@vswork/platform/configuration/common/con
 import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
 import { IQuickInputService } from '@vswork/platform/quickinput/common/quickInput.js';
 
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import * as Constants from '../common/constants.js';
-import { TEXT_SEARCH_QUICK_ACCESS_PREFIX } from './quickTextSearch/textSearchQuickAccess.js';
-import { category } from './searchActionsBase.js';
-import { RenderableMatch } from './searchTreeModel/searchTreeCommon.js';
-import { getSelectionTextFromEditor } from './searchView.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import * as Constants from '@/vs/workbench/contrib/search/common/constants.js';
+import { TEXT_SEARCH_QUICK_ACCESS_PREFIX } from '@/vs/workbench/contrib/search/browser/quickTextSearch/textSearchQuickAccess.js';
+import { category } from '@/vs/workbench/contrib/search/browser/searchActionsBase.js';
+import { RenderableMatch } from '@/vs/workbench/contrib/search/browser/searchTreeModel/searchTreeCommon.js';
+import { getSelectionTextFromEditor } from '@/vs/workbench/contrib/search/browser/searchView.js';
 
 registerAction2(
     class TextSearchQuickAccessAction extends Action2 {

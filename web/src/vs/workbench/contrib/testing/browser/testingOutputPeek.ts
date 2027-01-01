@@ -57,28 +57,28 @@ import { editorBackground } from '@vswork/platform/theme/common/colorRegistry.js
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 
-import { IViewPaneOptions, ViewPane } from '../../../browser/parts/views/viewPane.js';
-import { IViewDescriptorService } from '../../../common/views.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { IViewsService } from '../../../services/views/common/viewsService.js';
-import { AutoOpenPeekViewWhen, getTestingConfiguration, TestingConfigKeys } from '../common/configuration.js';
-import { Testing } from '../common/constants.js';
-import { MutableObservableValue, staticObservableValue } from '../common/observableValue.js';
-import { StoredValue } from '../common/storedValue.js';
-import { TestingContextKeys } from '../common/testingContextKeys.js';
-import { IShowResultOptions, ITestingPeekOpener } from '../common/testingPeekOpener.js';
-import { isFailedState } from '../common/testingStates.js';
-import { buildTestUri, ParsedTestUri, parseTestUri, TestUriType } from '../common/testingUri.js';
+import { IViewPaneOptions, ViewPane } from '@/vs/workbench/browser/parts/views/viewPane.js';
+import { IViewDescriptorService } from '@/vs/workbench/common/views.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
+import { AutoOpenPeekViewWhen, getTestingConfiguration, TestingConfigKeys } from '@/vs/workbench/contrib/testing/common/configuration.js';
+import { Testing } from '@/vs/workbench/contrib/testing/common/constants.js';
+import { MutableObservableValue, staticObservableValue } from '@/vs/workbench/contrib/testing/common/observableValue.js';
+import { StoredValue } from '@/vs/workbench/contrib/testing/common/storedValue.js';
+import { TestingContextKeys } from '@/vs/workbench/contrib/testing/common/testingContextKeys.js';
+import { IShowResultOptions, ITestingPeekOpener } from '@/vs/workbench/contrib/testing/common/testingPeekOpener.js';
+import { isFailedState } from '@/vs/workbench/contrib/testing/common/testingStates.js';
+import { buildTestUri, ParsedTestUri, parseTestUri, TestUriType } from '@/vs/workbench/contrib/testing/common/testingUri.js';
 import {
     ITestResult,
     resultItemParents,
     TestResultItemChange,
     TestResultItemChangeReason
-} from '../common/testResult.js';
-import { ITestResultService, ResultChangeEvent } from '../common/testResultService.js';
-import { ITestService } from '../common/testService.js';
-import { IRichLocation, ITestMessage, TestMessageType, TestResultItem } from '../common/testTypes.js';
-import { renderTestMessageAsText } from './testMessageColorizer.js';
+} from '@/vs/workbench/contrib/testing/common/testResult.js';
+import { ITestResultService, ResultChangeEvent } from '@/vs/workbench/contrib/testing/common/testResultService.js';
+import { ITestService } from '@/vs/workbench/contrib/testing/common/testService.js';
+import { IRichLocation, ITestMessage, TestMessageType, TestResultItem } from '@/vs/workbench/contrib/testing/common/testTypes.js';
+import { renderTestMessageAsText } from '@/vs/workbench/contrib/testing/browser/testMessageColorizer.js';
 import {
     InspectSubject,
     inspectSubjectHasStack,
@@ -86,14 +86,14 @@ import {
     MessageSubject,
     TaskSubject,
     TestOutputSubject
-} from './testResultsView/testResultsSubject.js';
-import { TestResultsViewContent } from './testResultsView/testResultsViewContent.js';
+} from '@/vs/workbench/contrib/testing/browser/testResultsView/testResultsSubject.js';
+import { TestResultsViewContent } from '@/vs/workbench/contrib/testing/browser/testResultsView/testResultsViewContent.js';
 import {
     testingMessagePeekBorder,
     testingPeekBorder,
     testingPeekHeaderBackground,
     testingPeekMessageHeaderBackground
-} from './theme.js';
+} from '@/vs/workbench/contrib/testing/browser/theme.js';
 
 /** Iterates through every message in every result */
 function* allMessages([result]: readonly ITestResult[]) {

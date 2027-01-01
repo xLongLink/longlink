@@ -20,18 +20,18 @@ import { IStorageService } from '@vswork/platform/storage/common/storage.js';
 import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { IEditorOpenContext, isTextEditorViewState } from '../../../common/editor.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
-import { applyTextEditorOptions } from '../../../common/editor/editorOptions.js';
-import { BaseTextEditorModel } from '../../../common/editor/textEditorModel.js';
+import { IEditorOpenContext, isTextEditorViewState } from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { applyTextEditorOptions } from '@/vs/workbench/common/editor/editorOptions.js';
+import { BaseTextEditorModel } from '@/vs/workbench/common/editor/textEditorModel.js';
 import {
     AbstractTextResourceEditorInput,
     TextResourceEditorInput
-} from '../../../common/editor/textResourceEditorInput.js';
-import { IEditorGroup, IEditorGroupsService } from '../../../services/editor/common/editorGroupsService.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { UntitledTextEditorInput } from '../../../services/untitled/common/untitledTextEditorInput.js';
-import { AbstractTextCodeEditor } from './textCodeEditor.js';
+} from '@/vs/workbench/common/editor/textResourceEditorInput.js';
+import { IEditorGroup, IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { UntitledTextEditorInput } from '@/vs/workbench/services/untitled/common/untitledTextEditorInput.js';
+import { AbstractTextCodeEditor } from '@/vs/workbench/browser/parts/editor/textCodeEditor.js';
 
 /**
  * An editor implementation that is capable of showing the contents of resource inputs. Uses

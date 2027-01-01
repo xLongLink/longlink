@@ -13,18 +13,18 @@ import { ContextKeyExpr, IContextKeyService } from '@vswork/platform/contextkey/
 import { ExtensionIdentifier } from '@vswork/platform/extensions/common/extensions.js';
 import { IInstantiationService, ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { IEditorService } from '../../../../services/editor/common/editorService.js';
-import { NotebookTextModel } from '../../common/model/notebookTextModel.js';
-import { NOTEBOOK_IS_ACTIVE_EDITOR, NOTEBOOK_KERNEL_COUNT } from '../../common/notebookContextKeys.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { NotebookTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
+import { NOTEBOOK_IS_ACTIVE_EDITOR, NOTEBOOK_KERNEL_COUNT } from '@/vs/workbench/contrib/notebook/common/notebookContextKeys.js';
 import {
     INotebookKernel,
     INotebookKernelHistoryService,
     INotebookKernelService
-} from '../../common/notebookKernelService.js';
-import { NOTEBOOK_ACTIONS_CATEGORY, SELECT_KERNEL_ID } from '../controller/coreActions.js';
-import { getNotebookEditorFromEditorPane, INotebookEditor } from '../notebookBrowser.js';
-import { selectKernelIcon } from '../notebookIcons.js';
-import { KernelPickerMRUStrategy, KernelQuickPickContext } from './notebookKernelQuickPickStrategy.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookKernelService.js';
+import { NOTEBOOK_ACTIONS_CATEGORY, SELECT_KERNEL_ID } from '@/vs/workbench/contrib/notebook/browser/controller/coreActions.js';
+import { getNotebookEditorFromEditorPane, INotebookEditor } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { selectKernelIcon } from '@/vs/workbench/contrib/notebook/browser/notebookIcons.js';
+import { KernelPickerMRUStrategy, KernelQuickPickContext } from '@/vs/workbench/contrib/notebook/browser/viewParts/notebookKernelQuickPickStrategy.js';
 
 function getEditorFromContext(
     editorService: IEditorService,

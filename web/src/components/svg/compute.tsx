@@ -1,8 +1,8 @@
 import { amber } from '@xlonglink/core/brand';
 import { Cloud, Server } from 'lucide-react';
 
-import { Servers } from './servers';
-import { Sketch } from './sketch';
+import { Servers } from '@/components/svg/servers';
+import { Sketch } from '@/components/svg/sketch';
 
 export function ComputeSketch() {
     return (

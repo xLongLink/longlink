@@ -9,14 +9,14 @@ import { Disposable } from '@vswork/core/common/lifecycle.js';
 import { ThemeIcon } from '@vswork/core/common/themables.js';
 import { localize } from '@vswork/core/nls.js';
 
-import { NotebookCellExecutionState, NotebookCellInternalMetadata } from '../../../common/notebookCommon.js';
+import { NotebookCellExecutionState, NotebookCellInternalMetadata } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
 import {
     INotebookCellExecution,
     INotebookExecutionStateService,
     NotebookExecutionType
-} from '../../../common/notebookExecutionStateService.js';
-import { ICellViewModel, INotebookEditorDelegate } from '../../notebookBrowser.js';
-import { errorStateIcon, executingStateIcon, pendingStateIcon, successStateIcon } from '../../notebookIcons.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookExecutionStateService.js';
+import { ICellViewModel, INotebookEditorDelegate } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { errorStateIcon, executingStateIcon, pendingStateIcon, successStateIcon } from '@/vs/workbench/contrib/notebook/browser/notebookIcons.js';
 
 interface IExecutionItem {
     text: string;

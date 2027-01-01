@@ -1,15 +1,14 @@
 // @vitest-environment happy-dom
 import { useQueryClient } from '@tanstack/react-query';
 import userEvent from '@testing-library/user-event';
+import { mockFetch } from '@web/tests/http';
+import { membership, TestAccountProvider, user } from '@web/tests/platform/render';
+import { withMounted } from '@web/tests/render';
 import { act } from 'react';
 import { expect, it, vi } from 'vitest';
 
 import { ApiBoundary, ApiProvider } from '@/components/api';
 import Organizations from '@/platform/routes/admin/organizations';
-
-import { mockFetch } from '../../../http';
-import { withMounted } from '../../../render';
-import { membership, TestAccountProvider, user } from '../../render';
 
 const { organization } = membership;
 function Refresh() {

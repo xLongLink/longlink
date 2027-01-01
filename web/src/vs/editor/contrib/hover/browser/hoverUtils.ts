@@ -5,7 +5,7 @@
 
 import * as dom from '@vswork/core/browser/dom.js';
 
-import { IEditorMouseEvent } from '../../../browser/editorBrowser.js';
+import { IEditorMouseEvent } from '@/vs/editor/browser/editorBrowser.js';
 
 const enum PADDING {
     VALUE = 3

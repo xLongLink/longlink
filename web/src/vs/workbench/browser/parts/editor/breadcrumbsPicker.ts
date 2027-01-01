@@ -12,7 +12,7 @@ import { Disposable, DisposableStore, IDisposable, MutableDisposable } from '@vs
 import { posix, relative } from '@vswork/core/common/path.js';
 import { basename, dirname, isEqual } from '@vswork/core/common/resources.js';
 import { URI } from '@vswork/core/common/uri.js';
-import './media/breadcrumbscontrol.css';
+import '@/vs/workbench/browser/parts/editor/media/breadcrumbscontrol.css';
 import {
     IIdentityProvider,
     IKeyboardNavigationLabelProvider,
@@ -49,11 +49,11 @@ import {
     IWorkspaceFolder
 } from '@vswork/platform/workspace/common/workspace.js';
 
-import { IEditorService, SIDE_GROUP } from '../../../services/editor/common/editorService.js';
-import { IOutline, IOutlineComparator } from '../../../services/outline/browser/outline.js';
-import { DEFAULT_LABELS_CONTAINER, IResourceLabel, ResourceLabels } from '../../labels.js';
-import { BreadcrumbsConfig } from './breadcrumbs.js';
-import { FileElement, OutlineElement2 } from './breadcrumbsModel.js';
+import { IEditorService, SIDE_GROUP } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IOutline, IOutlineComparator } from '@/vs/workbench/services/outline/browser/outline.js';
+import { DEFAULT_LABELS_CONTAINER, IResourceLabel, ResourceLabels } from '@/vs/workbench/browser/labels.js';
+import { BreadcrumbsConfig } from '@/vs/workbench/browser/parts/editor/breadcrumbs.js';
+import { FileElement, OutlineElement2 } from '@/vs/workbench/browser/parts/editor/breadcrumbsModel.js';
 
 interface ILayoutInfo {
     maxHeight: number;

@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Range } from '../range.js';
-import { ColumnRange } from './columnRange.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { ColumnRange } from '@/vs/editor/common/core/ranges/columnRange.js';
 
 /**
  * Represents a column range in a single line.

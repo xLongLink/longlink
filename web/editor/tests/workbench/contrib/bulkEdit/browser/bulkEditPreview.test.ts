@@ -16,8 +16,8 @@ import { IInstantiationService } from '@vswork/platform/instantiation/common/ins
 import { InstantiationService } from '@vswork/platform/instantiation/common/instantiationService.js';
 import { ServiceCollection } from '@vswork/platform/instantiation/common/serviceCollection.js';
 
-import { BulkFileOperations } from '../../../../../../src/vs/workbench/contrib/bulkEdit/browser/preview/bulkEditPreview.js';
-import { mock } from '../../../common/workbenchTestServices.js';
+import { BulkFileOperations } from '@/vs/workbench/contrib/bulkEdit/browser/preview/bulkEditPreview.js';
+import { mock } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
 
 suite('BulkEditPreview', function () {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

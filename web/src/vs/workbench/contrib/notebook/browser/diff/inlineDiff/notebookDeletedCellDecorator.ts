@@ -18,12 +18,12 @@ import { IContextKeyService } from '@vswork/platform/contextkey/common/contextke
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 import { ServiceCollection } from '@vswork/platform/instantiation/common/serviceCollection.js';
 
-import { overviewRulerDeletedForeground } from '../../../../scm/common/quickDiff.js';
-import { NotebookCellTextModel } from '../../../common/model/notebookCellTextModel.js';
-import { NotebookTextModel } from '../../../common/model/notebookTextModel.js';
-import { INotebookEditor, NotebookOverviewRulerLane } from '../../notebookBrowser.js';
-import { DefaultLineHeight } from '../diffElementViewModel.js';
-import { CellDiffInfo } from '../notebookDiffViewModel.js';
+import { overviewRulerDeletedForeground } from '@/vs/workbench/contrib/scm/common/quickDiff.js';
+import { NotebookCellTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookCellTextModel.js';
+import { NotebookTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
+import { INotebookEditor, NotebookOverviewRulerLane } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { DefaultLineHeight } from '@/vs/workbench/contrib/notebook/browser/diff/diffElementViewModel.js';
+import { CellDiffInfo } from '@/vs/workbench/contrib/notebook/browser/diff/notebookDiffViewModel.js';
 
 const ttPolicy = createTrustedTypesPolicy('notebookRenderer', { createHTML: (value) => value });
 

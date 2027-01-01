@@ -32,10 +32,10 @@ import { IInstantiationService } from '@vswork/platform/instantiation/common/ins
 import { IUndoRedoService } from '@vswork/platform/undoRedo/common/undoRedo.js';
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 
-import { TextResourceEditorModel } from '../../../common/editor/textResourceEditorModel.js';
-import { TextFileEditorModel } from '../../textfile/common/textFileEditorModel.js';
-import { ITextFileService, TextFileResolveReason } from '../../textfile/common/textfiles.js';
-import { UntitledTextEditorModel } from '../../untitled/common/untitledTextEditorModel.js';
+import { TextResourceEditorModel } from '@/vs/workbench/common/editor/textResourceEditorModel.js';
+import { TextFileEditorModel } from '@/vs/workbench/services/textfile/common/textFileEditorModel.js';
+import { ITextFileService, TextFileResolveReason } from '@/vs/workbench/services/textfile/common/textfiles.js';
+import { UntitledTextEditorModel } from '@/vs/workbench/services/untitled/common/untitledTextEditorModel.js';
 
 class ResourceModelCollection extends ReferenceCollection<Promise<IResolvedTextEditorModel>> {
     private readonly providers = new Map<string, ITextModelContentProvider[]>();

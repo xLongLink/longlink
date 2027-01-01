@@ -22,7 +22,7 @@ import { observableConfigValue } from '@vswork/platform/observable/common/platfo
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
 
-import { ActiveEditorContext } from '../../../common/contextkeys.js';
+import { ActiveEditorContext } from '@/vs/workbench/common/contextkeys.js';
 
 /** The editor pane identifier of the multi diff editor. */
 export const MULTI_DIFF_EDITOR_ID = 'multiDiffEditor';

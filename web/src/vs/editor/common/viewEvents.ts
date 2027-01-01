@@ -6,12 +6,12 @@
 import { ScrollEvent } from '@vswork/core/common/scrollable.js';
 import { IColorTheme } from '@vswork/platform/theme/common/themeService.js';
 
-import { ConfigurationChangedEvent, EditorOption } from './config/editorOptions.js';
-import { Range } from './core/range.js';
-import { Selection } from './core/selection.js';
-import { CursorChangeReason } from './cursorEvents.js';
-import { ScrollType } from './editorCommon.js';
-import { IModelDecorationsChangedEvent } from './textModelEvents.js';
+import { ConfigurationChangedEvent, EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { CursorChangeReason } from '@/vs/editor/common/cursorEvents.js';
+import { ScrollType } from '@/vs/editor/common/editorCommon.js';
+import { IModelDecorationsChangedEvent } from '@/vs/editor/common/textModelEvents.js';
 
 export const enum ViewEventType {
     ViewCompositionStart,

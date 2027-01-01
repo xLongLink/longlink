@@ -17,11 +17,11 @@ import { TestInstantiationService } from '@vswork/platform/tests/instantiation/c
 import { TestXtermLogger } from '@vswork/platform/tests/terminal/common/terminalTestHelpers.js';
 import type { Terminal } from '@xterm/xterm';
 
-import { TerminalBuiltinLinkType } from '../../../../../../../src/vs/workbench/contrib/terminalContrib/links/browser/links.js';
-import { TerminalLinkResolver } from '../../../../../../../src/vs/workbench/contrib/terminalContrib/links/browser/terminalLinkResolver.js';
-import { TerminalUriLinkDetector } from '../../../../../../../src/vs/workbench/contrib/terminalContrib/links/browser/terminalUriLinkDetector.js';
-import { createFileStat } from '../../../../common/workbenchTestServices.js';
-import { assertLinkHelper } from './linkTestUtils.js';
+import { TerminalBuiltinLinkType } from '@/vs/workbench/contrib/terminalContrib/links/browser/links.js';
+import { TerminalLinkResolver } from '@/vs/workbench/contrib/terminalContrib/links/browser/terminalLinkResolver.js';
+import { TerminalUriLinkDetector } from '@/vs/workbench/contrib/terminalContrib/links/browser/terminalUriLinkDetector.js';
+import { createFileStat } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
+import { assertLinkHelper } from '@web/editor/tests/workbench/contrib/terminalContrib/links/browser/linkTestUtils.js';
 
 suite('Workbench - TerminalUriLinkDetector', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

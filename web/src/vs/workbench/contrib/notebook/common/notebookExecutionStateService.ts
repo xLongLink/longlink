@@ -9,12 +9,12 @@ import { URI, UriComponents } from '@vswork/core/common/uri.js';
 import { IRange } from '@vswork/editor/common/core/range.js';
 import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { NotebookCellExecutionState, NotebookExecutionState } from './notebookCommon.js';
+import { NotebookCellExecutionState, NotebookExecutionState } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
 import {
     CellExecutionUpdateType,
     ICellExecuteOutputEdit,
     ICellExecuteOutputItemEdit
-} from './notebookExecutionService.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookExecutionService.js';
 
 export type ICellExecuteUpdate = ICellExecuteOutputEdit | ICellExecuteOutputItemEdit | ICellExecutionStateUpdate;
 

@@ -40,8 +40,8 @@ import {
 } from '@vswork/platform/window/common/window.js';
 import { IWorkspaceContextService, UNTITLED_WORKSPACE_NAME } from '@vswork/platform/workspace/common/workspace.js';
 
-import { RemoveRootFolderAction } from '../../../browser/actions/workspaceActions.js';
-import { resolveCommandsContext } from '../../../browser/parts/editor/editorCommandsContext.js';
+import { RemoveRootFolderAction } from '@/vs/workbench/browser/actions/workspaceActions.js';
+import { resolveCommandsContext } from '@/vs/workbench/browser/parts/editor/editorCommandsContext.js';
 import {
     EditorInputCapabilities,
     EditorResourceAccessor,
@@ -51,21 +51,21 @@ import {
     isEditorCommandsContext,
     SaveReason,
     SideBySideEditor
-} from '../../../common/editor.js';
-import { SideBySideEditorInput } from '../../../common/editor/sideBySideEditorInput.js';
-import { ViewContainerLocation } from '../../../common/views.js';
-import { OpenWithEditorPicker } from '../../../services/editor/browser/openWithEditorPicker.js';
+} from '@/vs/workbench/common/editor.js';
+import { SideBySideEditorInput } from '@/vs/workbench/common/editor/sideBySideEditorInput.js';
+import { ViewContainerLocation } from '@/vs/workbench/common/views.js';
+import { OpenWithEditorPicker } from '@/vs/workbench/services/editor/browser/openWithEditorPicker.js';
 import {
     GroupsOrder,
     IEditorGroup,
     IEditorGroupsService
-} from '../../../services/editor/common/editorGroupsService.js';
-import { IEditorService, ISaveEditorsOptions, SIDE_GROUP } from '../../../services/editor/common/editorService.js';
-import { IHostService } from '../../../services/host/browser/host.js';
-import { IPaneCompositePartService } from '../../../services/panecomposite/browser/panecomposite.js';
-import { ITextFileService } from '../../../services/textfile/common/textfiles.js';
-import { IViewsService } from '../../../services/views/common/viewsService.js';
-import { IWorkspaceEditingService } from '../../../services/workspaces/common/workspaceEditing.js';
+} from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService, ISaveEditorsOptions, SIDE_GROUP } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
+import { IPaneCompositePartService } from '@/vs/workbench/services/panecomposite/browser/panecomposite.js';
+import { ITextFileService } from '@/vs/workbench/services/textfile/common/textfiles.js';
+import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
+import { IWorkspaceEditingService } from '@/vs/workbench/services/workspaces/common/workspaceEditing.js';
 import {
     ExplorerCompressedFirstFocusContext,
     ExplorerCompressedFocusContext,
@@ -75,8 +75,8 @@ import {
     FilesExplorerFocusCondition,
     TextFileContentProvider,
     VIEWLET_ID
-} from '../common/files.js';
-import { ExplorerViewPaneContainer } from './explorerViewlet.js';
+} from '@/vs/workbench/contrib/files/common/files.js';
+import { ExplorerViewPaneContainer } from '@/vs/workbench/contrib/files/browser/explorerViewlet.js';
 import {
     COMPARE_RESOURCE_COMMAND_ID,
     COMPARE_SELECTED_COMMAND_ID,
@@ -103,15 +103,15 @@ import {
     SAVE_FILE_WITHOUT_FORMATTING_COMMAND_ID,
     SAVE_FILES_COMMAND_ID,
     SELECT_FOR_COMPARE_COMMAND_ID
-} from './fileConstants.js';
+} from '@/vs/workbench/contrib/files/browser/fileConstants.js';
 import {
     getMultiSelectedResources,
     getOpenEditorsViewMultiSelection,
     getResourceForCommand,
     IExplorerService
-} from './files.js';
-import { ExplorerView } from './views/explorerView.js';
-import { OpenEditorsView } from './views/openEditorsView.js';
+} from '@/vs/workbench/contrib/files/browser/files.js';
+import { ExplorerView } from '@/vs/workbench/contrib/files/browser/views/explorerView.js';
+import { OpenEditorsView } from '@/vs/workbench/contrib/files/browser/views/openEditorsView.js';
 
 export const openWindowCommand = (
     accessor: ServicesAccessor,

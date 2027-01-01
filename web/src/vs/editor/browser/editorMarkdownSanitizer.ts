@@ -5,8 +5,8 @@
 
 import { MarkdownSanitizerConfig } from '@vswork/core/browser/markdownRenderer.js';
 
-import { EditorOption, isMarkdownImageAllowed } from '../common/config/editorOptions.js';
-import { ICodeEditor } from './editorBrowser.js';
+import { EditorOption, isMarkdownImageAllowed } from '@/vs/editor/common/config/editorOptions.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 
 /**
  * Sanitizer options for Markdown that an editor renders, such as hovers, which apply the editor's `markdownImages` option.

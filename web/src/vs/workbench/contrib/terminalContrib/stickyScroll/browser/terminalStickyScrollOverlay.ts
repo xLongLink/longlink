@@ -20,7 +20,7 @@ import type {
     Terminal as RawXtermTerminal,
     Terminal as XTermTerminal
 } from '@xterm/xterm';
-import './media/stickyScroll.css';
+import '@/vs/workbench/contrib/terminalContrib/stickyScroll/browser/media/stickyScroll.css';
 import { localize } from '@vswork/core/nls.js';
 import { IMenu, IMenuService, MenuId } from '@vswork/platform/actions/common/actions.js';
 import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
@@ -42,18 +42,18 @@ import {
     ITerminalInstance,
     IXtermColorProvider,
     IXtermTerminal
-} from '../../../terminal/browser/terminal.js';
-import { openContextMenu } from '../../../terminal/browser/terminalContextMenu.js';
-import { IXtermCore } from '../../../terminal/browser/xterm-private.js';
-import { updateTerminalFontRendering } from '../../../terminal/browser/xterm/terminalFontRendering.js';
-import { XtermAddonImporter } from '../../../terminal/browser/xterm/xtermAddonImporter.js';
-import { TERMINAL_CONFIG_SECTION, TerminalCommandId } from '../../../terminal/common/terminal.js';
-import { terminalStrings } from '../../../terminal/common/terminalStrings.js';
-import { TerminalStickyScrollSettingId } from '../common/terminalStickyScrollConfiguration.js';
+} from '@/vs/workbench/contrib/terminal/browser/terminal.js';
+import { openContextMenu } from '@/vs/workbench/contrib/terminal/browser/terminalContextMenu.js';
+import { IXtermCore } from '@/vs/workbench/contrib/terminal/browser/xterm-private.js';
+import { updateTerminalFontRendering } from '@/vs/workbench/contrib/terminal/browser/xterm/terminalFontRendering.js';
+import { XtermAddonImporter } from '@/vs/workbench/contrib/terminal/browser/xterm/xtermAddonImporter.js';
+import { TERMINAL_CONFIG_SECTION, TerminalCommandId } from '@/vs/workbench/contrib/terminal/common/terminal.js';
+import { terminalStrings } from '@/vs/workbench/contrib/terminal/common/terminalStrings.js';
+import { TerminalStickyScrollSettingId } from '@/vs/workbench/contrib/terminalContrib/stickyScroll/common/terminalStickyScrollConfiguration.js';
 import {
     terminalStickyScrollBackground,
     terminalStickyScrollHoverBackground
-} from './terminalStickyScrollColorRegistry.js';
+} from '@/vs/workbench/contrib/terminalContrib/stickyScroll/browser/terminalStickyScrollColorRegistry.js';
 
 const enum OverlayState {
     /** Initial state/disabled by the alt buffer. */

@@ -14,14 +14,14 @@ import { IInstantiationService } from '@vswork/platform/instantiation/common/ins
 import { ILogService } from '@vswork/platform/log/common/log.js';
 import { IStorageService, StorageScope } from '@vswork/platform/storage/common/storage.js';
 
-import { migrateExtensionStorage } from '../../services/extensions/common/extensionStorageMigration.js';
-import { extHostNamedCustomer, IExtHostContext } from '../../services/extensions/common/extHostCustomers.js';
+import { migrateExtensionStorage } from '@/vs/workbench/services/extensions/common/extensionStorageMigration.js';
+import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
 import {
     ExtHostContext,
     ExtHostStorageShape,
     MainContext,
     MainThreadStorageShape
-} from '../common/extHost.protocol.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
 
 @extHostNamedCustomer(MainContext.MainThreadStorage)
 export class MainThreadStorage implements MainThreadStorageShape {

@@ -31,21 +31,21 @@ import {
     ITextSearchPreviewOptions,
     ITextSearchResult,
     resultIsMatch
-} from '../../../../services/search/common/search.js';
+} from '@/vs/workbench/services/search/common/search.js';
 import {
     editorMatchesToTextSearchResults,
     getTextSearchMatchWithModelContext
-} from '../../../../services/search/common/searchHelpers.js';
-import { FindMatchDecorationModel } from '../../../notebook/browser/contrib/find/findMatchDecorationModel.js';
-import { IReplaceService } from '../replace.js';
-import { textSearchResultToMatches } from './match.js';
+} from '@/vs/workbench/services/search/common/searchHelpers.js';
+import { FindMatchDecorationModel } from '@/vs/workbench/contrib/notebook/browser/contrib/find/findMatchDecorationModel.js';
+import { IReplaceService } from '@/vs/workbench/contrib/search/browser/replace.js';
+import { textSearchResultToMatches } from '@/vs/workbench/contrib/search/browser/searchTreeModel/match.js';
 import {
     FILE_MATCH_PREFIX,
     ISearchTreeFileMatch,
     ISearchTreeFolderMatch,
     ISearchTreeFolderMatchWorkspaceRoot,
     ISearchTreeMatch
-} from './searchTreeCommon.js';
+} from '@/vs/workbench/contrib/search/browser/searchTreeModel/searchTreeCommon.js';
 
 export class FileMatchImpl extends Disposable implements ISearchTreeFileMatch {
     private static readonly _CURRENT_FIND_MATCH = ModelDecorationOptions.register({

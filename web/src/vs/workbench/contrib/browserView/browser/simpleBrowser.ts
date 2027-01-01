@@ -21,22 +21,22 @@ import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.j
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 import { BrowserToolbar } from '@vswork/ui/index.js';
 
-import { EditorPaneDescriptor, IEditorPaneRegistry } from '../../../browser/editor.js';
-import { EditorPane } from '../../../browser/parts/editor/editorPane.js';
-import { registerWorkbenchContribution2, WorkbenchPhase } from '../../../common/contributions.js';
+import { EditorPaneDescriptor, IEditorPaneRegistry } from '@/vs/workbench/browser/editor.js';
+import { EditorPane } from '@/vs/workbench/browser/parts/editor/editorPane.js';
+import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
 import {
     EditorExtensions,
     EditorInputCapabilities,
     IEditorFactoryRegistry,
     IEditorOpenContext
-} from '../../../common/editor.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
-import { columnToEditorGroup } from '../../../services/editor/common/editorGroupColumn.js';
-import { IEditorGroup, IEditorGroupsService } from '../../../services/editor/common/editorGroupsService.js';
-import { IEditorService, SIDE_GROUP } from '../../../services/editor/common/editorService.js';
-import { IExternalUriOpenerService } from '../../externalUriOpener/common/externalUriOpenerService.js';
-import { BrowserHistory, browserUrl, invalidUrl, isLocalBrowserUrl } from '../common/simpleBrowser.js';
-import './media/simpleBrowser.css';
+} from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { columnToEditorGroup } from '@/vs/workbench/services/editor/common/editorGroupColumn.js';
+import { IEditorGroup, IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService, SIDE_GROUP } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IExternalUriOpenerService } from '@/vs/workbench/contrib/externalUriOpener/common/externalUriOpenerService.js';
+import { BrowserHistory, browserUrl, invalidUrl, isLocalBrowserUrl } from '@/vs/workbench/contrib/browserView/common/simpleBrowser.js';
+import '@/vs/workbench/contrib/browserView/browser/media/simpleBrowser.css';
 
 const title = localize('browser', 'Simple Browser');
 const focusSetting = 'simpleBrowser.focusLockIndicator.enabled';

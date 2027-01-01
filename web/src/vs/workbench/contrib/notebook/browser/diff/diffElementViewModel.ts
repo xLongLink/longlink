@@ -13,23 +13,23 @@ import { FontInfo } from '@vswork/editor/common/config/fontInfo.js';
 import * as editorCommon from '@vswork/editor/common/editorCommon.js';
 import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
 
-import { getFormattedMetadataJSON, NotebookCellTextModel } from '../../common/model/notebookCellTextModel.js';
-import { NotebookDocumentMetadataTextModel } from '../../common/model/notebookMetadataTextModel.js';
-import { NotebookTextModel } from '../../common/model/notebookTextModel.js';
-import { CellUri, ICellOutput, INotebookTextModel, IOutputDto, IOutputItemDto } from '../../common/notebookCommon.js';
-import { INotebookService } from '../../common/notebookService.js';
-import { CellLayoutState, IGenericCellViewModel } from '../notebookBrowser.js';
-import { NotebookLayoutInfo } from '../notebookViewEvents.js';
-import { getEditorPadding } from './diffCellEditorOptions.js';
-import { DiffNestedCellViewModel } from './diffNestedCellViewModel.js';
-import { IDiffEditorHeightCalculatorService } from './editorHeightCalculator.js';
-import { NotebookDiffEditorEventDispatcher, NotebookDiffViewEventType } from './eventDispatcher.js';
+import { getFormattedMetadataJSON, NotebookCellTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookCellTextModel.js';
+import { NotebookDocumentMetadataTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookMetadataTextModel.js';
+import { NotebookTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
+import { CellUri, ICellOutput, INotebookTextModel, IOutputDto, IOutputItemDto } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { INotebookService } from '@/vs/workbench/contrib/notebook/common/notebookService.js';
+import { CellLayoutState, IGenericCellViewModel } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { NotebookLayoutInfo } from '@/vs/workbench/contrib/notebook/browser/notebookViewEvents.js';
+import { getEditorPadding } from '@/vs/workbench/contrib/notebook/browser/diff/diffCellEditorOptions.js';
+import { DiffNestedCellViewModel } from '@/vs/workbench/contrib/notebook/browser/diff/diffNestedCellViewModel.js';
+import { IDiffEditorHeightCalculatorService } from '@/vs/workbench/contrib/notebook/browser/diff/editorHeightCalculator.js';
+import { NotebookDiffEditorEventDispatcher, NotebookDiffViewEventType } from '@/vs/workbench/contrib/notebook/browser/diff/eventDispatcher.js';
 import {
     CellDiffViewModelLayoutChangeEvent,
     DIFF_CELL_MARGIN,
     DiffSide,
     IDiffElementLayoutInfo
-} from './notebookDiffEditorBrowser.js';
+} from '@/vs/workbench/contrib/notebook/browser/diff/notebookDiffEditorBrowser.js';
 
 const PropertyHeaderHeight = 25;
 

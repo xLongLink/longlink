@@ -106,15 +106,15 @@ import {
 } from '@vswork/platform/workspace/common/workspace.js';
 import { IWorkspaceFolderCreationData } from '@vswork/platform/workspaces/common/workspaces.js';
 
-import { fillEditorsDragData } from '../../../../browser/dnd.js';
-import { IFileLabelOptions, IResourceLabel, ResourceLabels } from '../../../../browser/labels.js';
-import { InlineEditInputBox } from '../../../../browser/parts/views/inlineEditInputBox.js';
-import { EditorInput } from '../../../../common/editor/editorInput.js';
-import { IEditableData } from '../../../../common/views.js';
-import { IEditorService } from '../../../../services/editor/common/editorService.js';
-import { IFilesConfigurationService } from '../../../../services/filesConfiguration/common/filesConfigurationService.js';
-import { IWorkbenchLayoutService } from '../../../../services/layout/browser/layoutService.js';
-import { IgnoreFile } from '../../../../services/search/common/ignoreFile.js';
+import { fillEditorsDragData } from '@/vs/workbench/browser/dnd.js';
+import { IFileLabelOptions, IResourceLabel, ResourceLabels } from '@/vs/workbench/browser/labels.js';
+import { InlineEditInputBox } from '@/vs/workbench/browser/parts/views/inlineEditInputBox.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { IEditableData } from '@/vs/workbench/common/views.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IFilesConfigurationService } from '@/vs/workbench/services/filesConfiguration/common/filesConfigurationService.js';
+import { IWorkbenchLayoutService } from '@/vs/workbench/services/layout/browser/layoutService.js';
+import { IgnoreFile } from '@/vs/workbench/services/search/common/ignoreFile.js';
 import {
     getExcludes,
     IFileQuery,
@@ -122,18 +122,18 @@ import {
     ISearchConfiguration,
     ISearchService,
     QueryType
-} from '../../../../services/search/common/search.js';
-import { IWorkspaceEditingService } from '../../../../services/workspaces/common/workspaceEditing.js';
-import { ExplorerItem, NewExplorerItem } from '../../common/explorerModel.js';
+} from '@/vs/workbench/services/search/common/search.js';
+import { IWorkspaceEditingService } from '@/vs/workbench/services/workspaces/common/workspaceEditing.js';
+import { ExplorerItem, NewExplorerItem } from '@/vs/workbench/contrib/files/common/explorerModel.js';
 import {
     ExplorerFindProviderActive,
     IFilesConfiguration,
     LexicographicOptions,
     SortOrder,
     UndoConfirmLevel
-} from '../../common/files.js';
-import { explorerFileContribRegistry, IExplorerFileContribution } from '../explorerFileContrib.js';
-import { findValidPasteFileTarget } from '../fileActions.js';
+} from '@/vs/workbench/contrib/files/common/files.js';
+import { explorerFileContribRegistry, IExplorerFileContribution } from '@/vs/workbench/contrib/files/browser/explorerFileContrib.js';
+import { findValidPasteFileTarget } from '@/vs/workbench/contrib/files/browser/fileActions.js';
 import {
     BrowserFileUpload,
     canMergeFolders,
@@ -142,8 +142,8 @@ import {
     FolderConflictChoice,
     getMergeFileEdits,
     getMultipleFilesOverwriteConfirm
-} from '../fileImportExport.js';
-import { IExplorerService } from '../files.js';
+} from '@/vs/workbench/contrib/files/browser/fileImportExport.js';
+import { IExplorerService } from '@/vs/workbench/contrib/files/browser/files.js';
 
 export class ExplorerDelegate implements IListVirtualDelegate<ExplorerItem> {
     static readonly ITEM_HEIGHT = 22;

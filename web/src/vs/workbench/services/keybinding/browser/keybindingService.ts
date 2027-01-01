@@ -79,14 +79,14 @@ import { Registry } from '@vswork/platform/registry/common/platform.js';
 import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 
-import { commandsExtensionPoint } from '../../actions/common/menusExtensionPoint.js';
-import { IExtensionService } from '../../extensions/common/extensions.js';
-import { ExtensionMessageCollector, ExtensionsRegistry } from '../../extensions/common/extensionsRegistry.js';
-import { IHostService } from '../../host/browser/host.js';
-import { IUserDataProfileService } from '../../userDataProfile/common/userDataProfile.js';
-import { IUserKeybindingItem, KeybindingIO, OutputBuilder } from '../common/keybindingIO.js';
-import { IKeyboard, INavigatorWithKeyboard } from './navigatorKeyboard.js';
-import { getAllUnboundCommands } from './unboundCommands.js';
+import { commandsExtensionPoint } from '@/vs/workbench/services/actions/common/menusExtensionPoint.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { ExtensionMessageCollector, ExtensionsRegistry } from '@/vs/workbench/services/extensions/common/extensionsRegistry.js';
+import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
+import { IUserDataProfileService } from '@/vs/workbench/services/userDataProfile/common/userDataProfile.js';
+import { IUserKeybindingItem, KeybindingIO, OutputBuilder } from '@/vs/workbench/services/keybinding/common/keybindingIO.js';
+import { IKeyboard, INavigatorWithKeyboard } from '@/vs/workbench/services/keybinding/browser/navigatorKeyboard.js';
+import { getAllUnboundCommands } from '@/vs/workbench/services/keybinding/browser/unboundCommands.js';
 
 function isValidContributedKeyBinding(keyBinding: ContributedKeyBinding, rejects: string[]): boolean {
     if (!keyBinding) {

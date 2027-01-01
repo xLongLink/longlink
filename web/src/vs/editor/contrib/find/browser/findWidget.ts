@@ -21,7 +21,7 @@ import { KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
 import { IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
 import * as platform from '@vswork/core/common/platform.js';
 import * as strings from '@vswork/core/common/strings.js';
-import './findWidget.css';
+import '@/vs/editor/contrib/find/browser/findWidget.css';
 import { HoverStyle, type IHoverLifecycleOptions } from '@vswork/ui/base/hover/hover.js';
 import { IHistory } from '@vswork/core/common/history.js';
 import { ThemeIcon } from '@vswork/core/common/themables.js';
@@ -59,18 +59,18 @@ import {
     IOverlayWidgetPosition,
     IViewZone,
     OverlayWidgetPositionPreference
-} from '../../../browser/editorBrowser.js';
-import { ConfigurationChangedEvent, EditorOption } from '../../../common/config/editorOptions.js';
-import { Range } from '../../../common/core/range.js';
-import { Selection } from '../../../common/core/selection.js';
+} from '@/vs/editor/browser/editorBrowser.js';
+import { ConfigurationChangedEvent, EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
 import {
     CONTEXT_FIND_INPUT_FOCUSED,
     CONTEXT_FIND_WIDGET_FOCUSED,
     CONTEXT_REPLACE_INPUT_FOCUSED,
     FIND_IDS,
     MATCHES_LIMIT
-} from './findModel.js';
-import { FindReplaceState, FindReplaceStateChangedEvent } from './findState.js';
+} from '@/vs/editor/contrib/find/browser/findModel.js';
+import { FindReplaceState, FindReplaceStateChangedEvent } from '@/vs/editor/contrib/find/browser/findState.js';
 
 const findCollapsedIcon = registerIcon(
     'find-collapsed',

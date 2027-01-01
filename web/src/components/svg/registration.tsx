@@ -1,5 +1,5 @@
-import { CardSketch } from './card';
-import { Servers } from './servers';
+import { CardSketch } from '@/components/svg/card';
+import { Servers } from '@/components/svg/servers';
 
 export function RegistrationSketch() {
     return (

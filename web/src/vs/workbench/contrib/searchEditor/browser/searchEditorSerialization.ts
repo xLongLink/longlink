@@ -5,23 +5,23 @@
 
 import { coalesce } from '@vswork/core/common/arrays.js';
 import { URI } from '@vswork/core/common/uri.js';
-import './media/searchEditor.css';
+import '@/vs/workbench/contrib/searchEditor/browser/media/searchEditor.css';
 import { localize } from '@vswork/core/nls.js';
 import { ServicesAccessor } from '@vswork/editor/browser/editorExtensions.js';
 import { Range } from '@vswork/editor/common/core/range.js';
 import type { ITextModel } from '@vswork/editor/common/model.js';
 
-import { ITextQuery, SearchSortOrder } from '../../../services/search/common/search.js';
-import { ITextFileService } from '../../../services/textfile/common/textfiles.js';
-import { ICellMatch, isNotebookFileMatch } from '../../search/browser/notebookSearch/notebookSearchModelBase.js';
-import { searchMatchComparer } from '../../search/browser/searchCompare.js';
+import { ITextQuery, SearchSortOrder } from '@/vs/workbench/services/search/common/search.js';
+import { ITextFileService } from '@/vs/workbench/services/textfile/common/textfiles.js';
+import { ICellMatch, isNotebookFileMatch } from '@/vs/workbench/contrib/search/browser/notebookSearch/notebookSearchModelBase.js';
+import { searchMatchComparer } from '@/vs/workbench/contrib/search/browser/searchCompare.js';
 import {
     ISearchResult,
     ISearchTreeFileMatch,
     ISearchTreeFolderMatch,
     ISearchTreeMatch
-} from '../../search/browser/searchTreeModel/searchTreeCommon.js';
-import type { SearchConfiguration } from './constants.js';
+} from '@/vs/workbench/contrib/search/browser/searchTreeModel/searchTreeCommon.js';
+import type { SearchConfiguration } from '@/vs/workbench/contrib/searchEditor/browser/constants.js';
 
 // Using \r\n on Windows inserts an extra newline between results.
 const lineDelimiter = '\n';

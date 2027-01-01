@@ -15,29 +15,29 @@ import { IContextKey, IContextKeyService } from '@vswork/platform/contextkey/com
 import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { ICodeEditor, MouseTargetType } from '../../../browser/editorBrowser.js';
+import { ICodeEditor, MouseTargetType } from '@/vs/editor/browser/editorBrowser.js';
 import {
     ConfigurationChangedEvent,
     EditorOption,
     RenderLineNumbersType
-} from '../../../common/config/editorOptions.js';
-import { IPosition, Position } from '../../../common/core/position.js';
-import { IRange, Range } from '../../../common/core/range.js';
-import { IEditorContribution, ScrollType } from '../../../common/editorCommon.js';
-import { EditorContextKeys } from '../../../common/editorContextKeys.js';
-import { ILanguageConfigurationService } from '../../../common/languages/languageConfigurationRegistry.js';
-import { ILanguageFeatureDebounceService } from '../../../common/services/languageFeatureDebounce.js';
-import { ILanguageFeaturesService } from '../../../common/services/languageFeatures.js';
-import { IModelTokensChangedEvent } from '../../../common/textModelEvents.js';
-import { IOutlineModelService } from '../../documentSymbols/browser/outlineModel.js';
-import { FoldingController } from '../../folding/browser/folding.js';
-import { FoldingModel, toggleCollapseState } from '../../folding/browser/foldingModel.js';
-import { getDefinitionsAtPosition } from '../../gotoSymbol/browser/goToSymbol.js';
-import { ClickLinkGesture, ClickLinkMouseEvent } from '../../gotoSymbol/browser/link/clickLinkGesture.js';
-import { goToDefinitionWithLocation } from '../../inlayHints/browser/inlayHintsLocations.js';
-import { StickyRange } from './stickyScrollElement.js';
-import { IStickyLineCandidateProvider, StickyLineCandidateProvider } from './stickyScrollProvider.js';
-import { StickyScrollWidget, StickyScrollWidgetState } from './stickyScrollWidget.js';
+} from '@/vs/editor/common/config/editorOptions.js';
+import { IPosition, Position } from '@/vs/editor/common/core/position.js';
+import { IRange, Range } from '@/vs/editor/common/core/range.js';
+import { IEditorContribution, ScrollType } from '@/vs/editor/common/editorCommon.js';
+import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
+import { ILanguageConfigurationService } from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
+import { ILanguageFeatureDebounceService } from '@/vs/editor/common/services/languageFeatureDebounce.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+import { IModelTokensChangedEvent } from '@/vs/editor/common/textModelEvents.js';
+import { IOutlineModelService } from '@/vs/editor/contrib/documentSymbols/browser/outlineModel.js';
+import { FoldingController } from '@/vs/editor/contrib/folding/browser/folding.js';
+import { FoldingModel, toggleCollapseState } from '@/vs/editor/contrib/folding/browser/foldingModel.js';
+import { getDefinitionsAtPosition } from '@/vs/editor/contrib/gotoSymbol/browser/goToSymbol.js';
+import { ClickLinkGesture, ClickLinkMouseEvent } from '@/vs/editor/contrib/gotoSymbol/browser/link/clickLinkGesture.js';
+import { goToDefinitionWithLocation } from '@/vs/editor/contrib/inlayHints/browser/inlayHintsLocations.js';
+import { StickyRange } from '@/vs/editor/contrib/stickyScroll/browser/stickyScrollElement.js';
+import { IStickyLineCandidateProvider, StickyLineCandidateProvider } from '@/vs/editor/contrib/stickyScroll/browser/stickyScrollProvider.js';
+import { StickyScrollWidget, StickyScrollWidgetState } from '@/vs/editor/contrib/stickyScroll/browser/stickyScrollWidget.js';
 
 export interface IStickyScrollController {
     get stickyScrollCandidateProvider(): IStickyLineCandidateProvider;

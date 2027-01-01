@@ -56,23 +56,23 @@ import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIden
 import * as sinon from 'sinon';
 import type * as vscode from 'vscode';
 
-import { MainThreadCommands } from '../../../../../src/vs/workbench/api/browser/mainThreadCommands.js';
-import { MainThreadLanguageFeatures } from '../../../../../src/vs/workbench/api/browser/mainThreadLanguageFeatures.js';
-import { Cache } from '../../../../../src/vs/workbench/api/common/cache.js';
-import { ExtHostContext, MainContext } from '../../../../../src/vs/workbench/api/common/extHost.protocol.js';
-import { NullApiDeprecationService } from '../../../../../src/vs/workbench/api/common/extHostApiDeprecationService.js';
-import { ExtHostCommands } from '../../../../../src/vs/workbench/api/common/extHostCommands.js';
-import { ExtHostDiagnostics } from '../../../../../src/vs/workbench/api/common/extHostDiagnostics.js';
-import { ExtHostDocuments } from '../../../../../src/vs/workbench/api/common/extHostDocuments.js';
-import { ExtHostDocumentsAndEditors } from '../../../../../src/vs/workbench/api/common/extHostDocumentsAndEditors.js';
-import { IExtHostFileSystemInfo } from '../../../../../src/vs/workbench/api/common/extHostFileSystemInfo.js';
-import { ExtHostLanguageFeatures } from '../../../../../src/vs/workbench/api/common/extHostLanguageFeatures.js';
-import { IExtHostTelemetry } from '../../../../../src/vs/workbench/api/common/extHostTelemetry.js';
-import * as types from '../../../../../src/vs/workbench/api/common/extHostTypes.js';
-import { URITransformerService } from '../../../../../src/vs/workbench/api/common/extHostUriTransformerService.js';
-import { getWorkspaceSymbols } from '../../../../../src/vs/workbench/contrib/search/common/search.js';
-import { nullExtensionDescription as defaultExtension } from '../../../../../src/vs/workbench/services/extensions/common/extensions.js';
-import { TestRPCProtocol } from '../common/testRPCProtocol.js';
+import { MainThreadCommands } from '@/vs/workbench/api/browser/mainThreadCommands.js';
+import { MainThreadLanguageFeatures } from '@/vs/workbench/api/browser/mainThreadLanguageFeatures.js';
+import { Cache } from '@/vs/workbench/api/common/cache.js';
+import { ExtHostContext, MainContext } from '@/vs/workbench/api/common/extHost.protocol.js';
+import { NullApiDeprecationService } from '@/vs/workbench/api/common/extHostApiDeprecationService.js';
+import { ExtHostCommands } from '@/vs/workbench/api/common/extHostCommands.js';
+import { ExtHostDiagnostics } from '@/vs/workbench/api/common/extHostDiagnostics.js';
+import { ExtHostDocuments } from '@/vs/workbench/api/common/extHostDocuments.js';
+import { ExtHostDocumentsAndEditors } from '@/vs/workbench/api/common/extHostDocumentsAndEditors.js';
+import { IExtHostFileSystemInfo } from '@/vs/workbench/api/common/extHostFileSystemInfo.js';
+import { ExtHostLanguageFeatures } from '@/vs/workbench/api/common/extHostLanguageFeatures.js';
+import { IExtHostTelemetry } from '@/vs/workbench/api/common/extHostTelemetry.js';
+import * as types from '@/vs/workbench/api/common/extHostTypes.js';
+import { URITransformerService } from '@/vs/workbench/api/common/extHostUriTransformerService.js';
+import { getWorkspaceSymbols } from '@/vs/workbench/contrib/search/common/search.js';
+import { nullExtensionDescription as defaultExtension } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { TestRPCProtocol } from '@web/editor/tests/workbench/api/common/testRPCProtocol.js';
 
 suite('ExtHostLanguageFeatures', function () {
     const defaultSelector = { scheme: 'far' };

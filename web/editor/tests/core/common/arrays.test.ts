@@ -4,9 +4,9 @@
  *--------------------------------------------------------------------------------------------*/
 import assert from 'assert';
 
-import * as arrays from '../../../../src/vs/base/common/arrays.js';
-import * as arraysFind from '../../../../src/vs/base/common/arraysFind.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from './utils.js';
+import * as arrays from '@/vs/base/common/arrays.js';
+import * as arraysFind from '@/vs/base/common/arraysFind.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 suite('Arrays', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

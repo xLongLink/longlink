@@ -32,7 +32,7 @@ import {
     IThemeExtensionPoint,
     IWorkbenchProductIconTheme,
     ThemeSettingDefaults
-} from '../common/workbenchThemeService.js';
+} from '@/vs/workbench/services/themes/common/workbenchThemeService.js';
 
 export const DEFAULT_PRODUCT_ICON_THEME_ID = ''; // TODO
 

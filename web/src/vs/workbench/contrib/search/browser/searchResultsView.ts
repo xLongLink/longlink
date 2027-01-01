@@ -30,11 +30,11 @@ import { ILabelService } from '@vswork/platform/label/common/label.js';
 import { defaultCountBadgeStyles } from '@vswork/platform/theme/browser/defaultStyles.js';
 import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
 
-import { IResourceLabel, ResourceLabels } from '../../../browser/labels.js';
-import { ISearchConfigurationProperties } from '../../../services/search/common/search.js';
-import { SearchContext } from '../common/constants.js';
-import { isSearchTreeAIFileMatch } from './AISearch/aiSearchModelBase.js';
-import { ISearchActionContext } from './searchActionsRemoveReplace.js';
+import { IResourceLabel, ResourceLabels } from '@/vs/workbench/browser/labels.js';
+import { ISearchConfigurationProperties } from '@/vs/workbench/services/search/common/search.js';
+import { SearchContext } from '@/vs/workbench/contrib/search/common/constants.js';
+import { isSearchTreeAIFileMatch } from '@/vs/workbench/contrib/search/browser/AISearch/aiSearchModelBase.js';
+import { ISearchActionContext } from '@/vs/workbench/contrib/search/browser/searchActionsRemoveReplace.js';
 import {
     ISearchModel,
     ISearchTreeFileMatch,
@@ -49,8 +49,8 @@ import {
     isTextSearchHeading,
     ITextSearchHeading,
     RenderableMatch
-} from './searchTreeModel/searchTreeCommon.js';
-import { SearchView } from './searchView.js';
+} from '@/vs/workbench/contrib/search/browser/searchTreeModel/searchTreeCommon.js';
+import { SearchView } from '@/vs/workbench/contrib/search/browser/searchView.js';
 
 interface IFolderMatchTemplate {
     label: IResourceLabel;

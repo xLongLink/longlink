@@ -8,8 +8,8 @@ import { Emitter, Event } from '@vswork/core/common/event.js';
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 import { emptyProgressRunner, IProgressIndicator, IProgressRunner } from '@vswork/platform/progress/common/progress.js';
 
-import { IEditorGroupView } from '../../../browser/parts/editor/editor.js';
-import { GroupModelChangeKind } from '../../../common/editor.js';
+import { IEditorGroupView } from '@/vs/workbench/browser/parts/editor/editor.js';
+import { GroupModelChangeKind } from '@/vs/workbench/common/editor.js';
 
 export class EditorProgressIndicator extends Disposable implements IProgressIndicator {
     /** The reporter that showed the progress last: only it hides the progress when done, not those it replaced. */

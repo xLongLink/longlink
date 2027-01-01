@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import './en.linux.js';
-import './es.linux.js';
-import './de.linux.js';
-import './fr.linux.js';
-import './ru.linux.js';
+import '@/vs/workbench/services/keybinding/browser/keyboardLayouts/en.linux.js';
+import '@/vs/workbench/services/keybinding/browser/keyboardLayouts/es.linux.js';
+import '@/vs/workbench/services/keybinding/browser/keyboardLayouts/de.linux.js';
+import '@/vs/workbench/services/keybinding/browser/keyboardLayouts/fr.linux.js';
+import '@/vs/workbench/services/keybinding/browser/keyboardLayouts/ru.linux.js';
 
-export { KeyboardLayoutContribution } from './_.contribution.js';
+export { KeyboardLayoutContribution } from '@/vs/workbench/services/keybinding/browser/keyboardLayouts/_.contribution.js';

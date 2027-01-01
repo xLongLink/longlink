@@ -32,13 +32,13 @@ import {
     IWorkspaceEditDto,
     MainContext,
     SourceTargetPair
-} from './extHost.protocol.js';
-import { ExtHostConfigProvider } from './extHostConfiguration.js';
-import { ExtHostDocumentsAndEditors } from './extHostDocumentsAndEditors.js';
-import { ExtHostFileSystemInfo } from './extHostFileSystemInfo.js';
-import * as typeConverter from './extHostTypeConverters.js';
-import { Disposable, WorkspaceEdit } from './extHostTypes.js';
-import { IExtHostWorkspace } from './extHostWorkspace.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
+import { ExtHostConfigProvider } from '@/vs/workbench/api/common/extHostConfiguration.js';
+import { ExtHostDocumentsAndEditors } from '@/vs/workbench/api/common/extHostDocumentsAndEditors.js';
+import { ExtHostFileSystemInfo } from '@/vs/workbench/api/common/extHostFileSystemInfo.js';
+import * as typeConverter from '@/vs/workbench/api/common/extHostTypeConverters.js';
+import { Disposable, WorkspaceEdit } from '@/vs/workbench/api/common/extHostTypes.js';
+import { IExtHostWorkspace } from '@/vs/workbench/api/common/extHostWorkspace.js';
 
 export interface FileSystemWatcherCreateOptions {
     readonly ignoreCreateEvents?: boolean;

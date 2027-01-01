@@ -9,9 +9,9 @@ import { IStorageService } from '@vswork/platform/storage/common/storage.js';
 import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { EditorPane } from '../../../browser/parts/editor/editorPane.js';
-import { IEditorGroup } from '../../../services/editor/common/editorGroupsService.js';
-import { BrowserProcessExplorerControl, ProcessExplorerControl } from './processExplorerControl.js';
+import { EditorPane } from '@/vs/workbench/browser/parts/editor/editorPane.js';
+import { IEditorGroup } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { BrowserProcessExplorerControl, ProcessExplorerControl } from '@/vs/workbench/contrib/processExplorer/browser/processExplorerControl.js';
 
 export class ProcessExplorerEditor extends EditorPane {
     static readonly ID: string = 'workbench.editor.processExplorer';

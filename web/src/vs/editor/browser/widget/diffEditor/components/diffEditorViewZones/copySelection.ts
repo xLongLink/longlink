@@ -8,10 +8,10 @@ import { onUnexpectedError } from '@vswork/core/common/errors.js';
 import { DisposableStore } from '@vswork/core/common/lifecycle.js';
 import { IClipboardService } from '@vswork/platform/clipboard/common/clipboardService.js';
 
-import { Range } from '../../../../../common/core/range.js';
-import { DetailedLineRangeMapping } from '../../../../../common/diff/rangeMapping.js';
-import { ITextModel } from '../../../../../common/model.js';
-import { RenderLinesResult } from './renderLines.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { DetailedLineRangeMapping } from '@/vs/editor/common/diff/rangeMapping.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { RenderLinesResult } from '@/vs/editor/browser/widget/diffEditor/components/diffEditorViewZones/renderLines.js';
 
 export interface IEnableViewZoneCopySelectionOptions {
     /** The view zone HTML element that contains the deleted codes. */

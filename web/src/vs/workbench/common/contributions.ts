@@ -18,8 +18,8 @@ import {
 import { ILogService } from '@vswork/platform/log/common/log.js';
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 
-import { IEditorPaneService } from '../services/editor/common/editorPaneService.js';
-import { ILifecycleService, LifecyclePhase } from '../services/lifecycle/common/lifecycle.js';
+import { IEditorPaneService } from '@/vs/workbench/services/editor/common/editorPaneService.js';
+import { ILifecycleService, LifecyclePhase } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
 
 /**
  * A workbench contribution that will be loaded when the workbench starts and disposed when the workbench shuts down.

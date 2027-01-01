@@ -11,14 +11,14 @@ import { ExtensionIdentifierMap } from '@vswork/platform/extensions/common/exten
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 import { ILogService } from '@vswork/platform/log/common/log.js';
 
-import { nullExtensionDescription } from '../../services/extensions/common/extensions.js';
-import { IExtensionApiFactory, IExtensionRegistries } from './extHost.api.impl.js';
-import { MainContext, MainThreadTelemetryShape } from './extHost.protocol.js';
-import { ExtHostConfigProvider, IExtHostConfiguration } from './extHostConfiguration.js';
-import { ExtensionPaths, IExtHostExtensionService } from './extHostExtensionService.js';
-import { ExtHostGitHub, InternalGitHubModuleFactory } from './extHostGitHub.js';
-import { IExtHostInitDataService } from './extHostInitDataService.js';
-import { IExtHostRpcService } from './extHostRpcService.js';
+import { nullExtensionDescription } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { IExtensionApiFactory, IExtensionRegistries } from '@/vs/workbench/api/common/extHost.api.impl.js';
+import { MainContext, MainThreadTelemetryShape } from '@/vs/workbench/api/common/extHost.protocol.js';
+import { ExtHostConfigProvider, IExtHostConfiguration } from '@/vs/workbench/api/common/extHostConfiguration.js';
+import { ExtensionPaths, IExtHostExtensionService } from '@/vs/workbench/api/common/extHostExtensionService.js';
+import { ExtHostGitHub, InternalGitHubModuleFactory } from '@/vs/workbench/api/common/extHostGitHub.js';
+import { IExtHostInitDataService } from '@/vs/workbench/api/common/extHostInitDataService.js';
+import { IExtHostRpcService } from '@/vs/workbench/api/common/extHostRpcService.js';
 
 interface LoadFunction {
     (request: string): unknown;

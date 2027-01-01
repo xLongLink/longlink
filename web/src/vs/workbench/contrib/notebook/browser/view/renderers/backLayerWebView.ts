@@ -41,24 +41,24 @@ import { IThemeService, Themable } from '@vswork/platform/theme/common/themeServ
 import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
 import { IWorkspaceTrustManagementService } from '@vswork/platform/workspace/common/workspaceTrust.js';
 
-import { EditorInput } from '../../../../../common/editor/editorInput.js';
-import { IEditorGroup, IEditorGroupsService } from '../../../../../services/editor/common/editorGroupsService.js';
-import { IEditorService } from '../../../../../services/editor/common/editorService.js';
-import { IWorkbenchEnvironmentService } from '../../../../../services/environment/common/environmentService.js';
-import { IPathService } from '../../../../../services/path/common/pathService.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { IEditorGroup, IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { IPathService } from '@/vs/workbench/services/path/common/pathService.js';
 import {
     IWebviewElement,
     IWebviewService,
     WebviewContentPurpose,
     WebviewOriginStore
-} from '../../../../webview/browser/webview.js';
-import { WebviewWindowDragMonitor } from '../../../../webview/browser/webviewWindowDragMonitor.js';
-import { asWebviewUri, webviewGenericCspSource } from '../../../../webview/common/webview.js';
-import { BUILTIN_OUTPUT_RENDERER, CellUri, ICellOutput, INotebookRendererInfo, RendererMessagingSpec } from '../../../common/notebookCommon.js';
-import { INotebookKernel } from '../../../common/notebookKernelService.js';
-import { INotebookLoggingService } from '../../../common/notebookLoggingService.js';
-import { IScopedRendererMessaging } from '../../../common/notebookRendererMessagingService.js';
-import { INotebookService } from '../../../common/notebookService.js';
+} from '@/vs/workbench/contrib/webview/browser/webview.js';
+import { WebviewWindowDragMonitor } from '@/vs/workbench/contrib/webview/browser/webviewWindowDragMonitor.js';
+import { asWebviewUri, webviewGenericCspSource } from '@/vs/workbench/contrib/webview/common/webview.js';
+import { BUILTIN_OUTPUT_RENDERER, CellUri, ICellOutput, INotebookRendererInfo, RendererMessagingSpec } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { INotebookKernel } from '@/vs/workbench/contrib/notebook/common/notebookKernelService.js';
+import { INotebookLoggingService } from '@/vs/workbench/contrib/notebook/common/notebookLoggingService.js';
+import { IScopedRendererMessaging } from '@/vs/workbench/contrib/notebook/common/notebookRendererMessagingService.js';
+import { INotebookService } from '@/vs/workbench/contrib/notebook/common/notebookService.js';
 import {
     CellEditState,
     ICellOutputViewModel,
@@ -72,10 +72,10 @@ import {
     INotebookEditorCreationOptions,
     INotebookWebviewMessage,
     RenderOutputType
-} from '../../notebookBrowser.js';
-import { getOutputStreamText, getOutputText, TEXT_BASED_MIMETYPES } from '../../viewModel/cellOutputTextHelper.js';
-import { MarkupCellViewModel } from '../../viewModel/markupCellViewModel.js';
-import { NOTEBOOK_WEBVIEW_BOUNDARY } from '../notebookCellList.js';
+} from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { getOutputStreamText, getOutputText, TEXT_BASED_MIMETYPES } from '@/vs/workbench/contrib/notebook/browser/viewModel/cellOutputTextHelper.js';
+import { MarkupCellViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/markupCellViewModel.js';
+import { NOTEBOOK_WEBVIEW_BOUNDARY } from '@/vs/workbench/contrib/notebook/browser/view/notebookCellList.js';
 import {
     FromWebviewMessage,
     IAckOutputHeight,
@@ -90,9 +90,9 @@ import {
     RendererMetadata,
     StaticPreloadMetadata,
     ToWebviewMessage
-} from './webviewMessages.js';
-import { preloadsScriptStr } from './webviewPreloads.js';
-import { transformWebviewThemeVars } from './webviewThemeMapping.js';
+} from '@/vs/workbench/contrib/notebook/browser/view/renderers/webviewMessages.js';
+import { preloadsScriptStr } from '@/vs/workbench/contrib/notebook/browser/view/renderers/webviewPreloads.js';
+import { transformWebviewThemeVars } from '@/vs/workbench/contrib/notebook/browser/view/renderers/webviewThemeMapping.js';
 
 const LINE_COLUMN_REGEX = /:([\d]+)(?::([\d]+))?$/;
 const LineQueryRegex = /line=(\d+)$/;

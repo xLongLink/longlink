@@ -6,8 +6,8 @@
 import { Color } from '@vswork/core/common/color.js';
 import { IFontTokenOptions } from '@vswork/platform/theme/common/themeService.js';
 
-import { sanitizeFontFamily } from '../../config/fontInfo.js';
-import { ColorId, FontStyle, LanguageId, MetadataConsts, StandardTokenType } from '../../encodedTokenAttributes.js';
+import { sanitizeFontFamily } from '@/vs/editor/common/config/fontInfo.js';
+import { ColorId, FontStyle, LanguageId, MetadataConsts, StandardTokenType } from '@/vs/editor/common/encodedTokenAttributes.js';
 
 export interface ITokenThemeRule {
     token: string;

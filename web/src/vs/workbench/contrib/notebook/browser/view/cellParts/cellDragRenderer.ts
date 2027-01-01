@@ -15,7 +15,7 @@ import * as languages from '@vswork/editor/common/languages.js';
 import { tokenizeLineToHTML } from '@vswork/editor/common/languages/textToHtmlTokenizer.js';
 import { ITextModel } from '@vswork/editor/common/model.js';
 
-import { BaseCellRenderTemplate } from '../notebookRenderingCommon.js';
+import { BaseCellRenderTemplate } from '@/vs/workbench/contrib/notebook/browser/view/notebookRenderingCommon.js';
 
 class EditorTextRenderer {
     private static _ttPolicy = createTrustedTypesPolicy('cellRendererEditorText', {

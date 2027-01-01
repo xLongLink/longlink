@@ -5,9 +5,9 @@
 
 import { distinct } from '@vswork/core/common/arrays.js';
 
-import { ConfigurationTarget, IConfigurationService } from '../../configuration/common/configuration.js';
-import { ILocalExtension } from '../../extensionManagement/common/extensionManagement.js';
-import { createDecorator } from '../../instantiation/common/instantiation.js';
+import { ConfigurationTarget, IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { ILocalExtension } from '@/vs/platform/extensionManagement/common/extensionManagement.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 
 export const IIgnoredExtensionsManagementService = createDecorator<IIgnoredExtensionsManagementService>(
     'IIgnoredExtensionsManagementService'

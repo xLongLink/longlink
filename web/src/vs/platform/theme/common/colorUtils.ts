@@ -14,9 +14,9 @@ import * as nls from '@vswork/core/nls.js';
 import {
     Extensions as JSONExtensions,
     IJSONContributionRegistry
-} from '../../jsonschemas/common/jsonContributionRegistry.js';
-import * as platform from '../../registry/common/platform.js';
-import { IColorTheme } from './themeService.js';
+} from '@/vs/platform/jsonschemas/common/jsonContributionRegistry.js';
+import * as platform from '@/vs/platform/registry/common/platform.js';
+import { IColorTheme } from '@/vs/platform/theme/common/themeService.js';
 
 //  ------ API types
 

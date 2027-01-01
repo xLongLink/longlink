@@ -5,10 +5,10 @@
 
 import { NotSupportedError } from '@vswork/core/common/errors.js';
 
-import { StandardTokenType, TokenMetadata } from '../../../encodedTokenAttributes.js';
-import { IViewLineTokens } from '../../../tokens/lineTokens.js';
-import { BracketAstNode, TextAstNode } from './ast.js';
-import { BracketTokens, LanguageAgnosticBracketTokens } from './brackets.js';
+import { StandardTokenType, TokenMetadata } from '@/vs/editor/common/encodedTokenAttributes.js';
+import { IViewLineTokens } from '@/vs/editor/common/tokens/lineTokens.js';
+import { BracketAstNode, TextAstNode } from '@/vs/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/ast.js';
+import { BracketTokens, LanguageAgnosticBracketTokens } from '@/vs/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/brackets.js';
 import {
     Length,
     lengthAdd,
@@ -17,8 +17,8 @@ import {
     lengthToObj,
     lengthZero,
     toLength
-} from './length.js';
-import { SmallImmutableSet } from './smallImmutableSet.js';
+} from '@/vs/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/length.js';
+import { SmallImmutableSet } from '@/vs/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/smallImmutableSet.js';
 
 export interface Tokenizer {
     readonly offset: Length;

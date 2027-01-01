@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import './style.js';
+import '@/vs/workbench/browser/style.js';
 import { isChrome, isFirefox, isSafari } from '@vswork/core/browser/browser.js';
 import { runWhenWindowIdle } from '@vswork/core/browser/dom.js';
 import { PixelRatio } from '@vswork/core/browser/pixelRatio.js';
@@ -44,25 +44,25 @@ import {
     WillSaveStateReason
 } from '@vswork/platform/storage/common/storage.js';
 
-import { Extensions as WorkbenchExtensions, IWorkbenchContributionsRegistry } from '../common/contributions.js';
-import { EditorExtensions, IEditorFactoryRegistry } from '../common/editor.js';
-import { IHostService } from '../services/host/browser/host.js';
+import { Extensions as WorkbenchExtensions, IWorkbenchContributionsRegistry } from '@/vs/workbench/common/contributions.js';
+import { EditorExtensions, IEditorFactoryRegistry } from '@/vs/workbench/common/editor.js';
+import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
 import {
     IWorkbenchLayoutService,
     Parts,
     Position,
     positionToString
-} from '../services/layout/browser/layoutService.js';
-import { ILifecycleService, LifecyclePhase, WillShutdownEvent } from '../services/lifecycle/common/lifecycle.js';
-import { NotificationService } from '../services/notification/common/notificationService.js';
-import { WorkbenchContextKeysHandler } from './contextkeys.js';
-import { Layout } from './layout.js';
-import { NotificationAccessibleView } from './parts/notifications/notificationAccessibleView.js';
-import { NotificationsAlerts } from './parts/notifications/notificationsAlerts.js';
-import { NotificationsCenter } from './parts/notifications/notificationsCenter.js';
-import { registerNotificationCommands } from './parts/notifications/notificationsCommands.js';
-import { NotificationsStatus } from './parts/notifications/notificationsStatus.js';
-import { NotificationsToasts } from './parts/notifications/notificationsToasts.js';
+} from '@/vs/workbench/services/layout/browser/layoutService.js';
+import { ILifecycleService, LifecyclePhase, WillShutdownEvent } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
+import { NotificationService } from '@/vs/workbench/services/notification/common/notificationService.js';
+import { WorkbenchContextKeysHandler } from '@/vs/workbench/browser/contextkeys.js';
+import { Layout } from '@/vs/workbench/browser/layout.js';
+import { NotificationAccessibleView } from '@/vs/workbench/browser/parts/notifications/notificationAccessibleView.js';
+import { NotificationsAlerts } from '@/vs/workbench/browser/parts/notifications/notificationsAlerts.js';
+import { NotificationsCenter } from '@/vs/workbench/browser/parts/notifications/notificationsCenter.js';
+import { registerNotificationCommands } from '@/vs/workbench/browser/parts/notifications/notificationsCommands.js';
+import { NotificationsStatus } from '@/vs/workbench/browser/parts/notifications/notificationsStatus.js';
+import { NotificationsToasts } from '@/vs/workbench/browser/parts/notifications/notificationsToasts.js';
 
 export interface IWorkbenchOptions {
     /**

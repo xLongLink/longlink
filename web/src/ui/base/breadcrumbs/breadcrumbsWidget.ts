@@ -11,8 +11,8 @@ import { ThemeIcon } from '@vswork/core/common/themables.js';
 import * as dom from '@vswork/core/browser/dom.js';
 import * as domStylesheetsJs from '@vswork/core/browser/domStylesheets.js';
 import { IMouseEvent } from '@vswork/core/browser/mouseEvent.js';
-import { DomScrollableElement } from '../scrollbar/scrollableElement.js';
-import './breadcrumbsWidget.css';
+import { DomScrollableElement } from '@/ui/base/scrollbar/scrollableElement.js';
+import '@/ui/base/breadcrumbs/breadcrumbsWidget.css';
 
 export abstract class BreadcrumbsItem {
     abstract dispose(): void;

@@ -5,11 +5,11 @@
 
 import { onUnexpectedError } from '@vswork/core/common/errors.js';
 
-import type { DiffAlgorithmName } from '../services/editorWorker.js';
-import { DiffFallbackReason } from './documentDiffProvider.js';
-import { ILinesDiffComputer, ILinesDiffComputerOptions, LinesDiff } from './linesDiffComputer.js';
-import { linesDiffComputers } from './linesDiffComputers.js';
-import { LinesDiffValidity, verifyLinesDiff } from './verifyLinesDiff.js';
+import type { DiffAlgorithmName } from '@/vs/editor/common/services/editorWorker.js';
+import { DiffFallbackReason } from '@/vs/editor/common/diff/documentDiffProvider.js';
+import { ILinesDiffComputer, ILinesDiffComputerOptions, LinesDiff } from '@/vs/editor/common/diff/linesDiffComputer.js';
+import { linesDiffComputers } from '@/vs/editor/common/diff/linesDiffComputers.js';
+import { LinesDiffValidity, verifyLinesDiff } from '@/vs/editor/common/diff/verifyLinesDiff.js';
 
 export interface ILinesDiffWithFallback {
     readonly result: LinesDiff;

@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { EditorAutoIndentStrategy } from '../config/editorOptions.js';
-import { Range } from '../core/range.js';
-import { ITextModel } from '../model.js';
-import { CompleteEnterAction, IndentAction } from './languageConfiguration.js';
-import { getIndentationAtPosition, ILanguageConfigurationService } from './languageConfigurationRegistry.js';
-import { IndentationContextProcessor } from './supports/indentationLineProcessor.js';
+import { EditorAutoIndentStrategy } from '@/vs/editor/common/config/editorOptions.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { CompleteEnterAction, IndentAction } from '@/vs/editor/common/languages/languageConfiguration.js';
+import { getIndentationAtPosition, ILanguageConfigurationService } from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
+import { IndentationContextProcessor } from '@/vs/editor/common/languages/supports/indentationLineProcessor.js';
 
 export function getEnterAction(
     autoIndent: EditorAutoIndentStrategy,

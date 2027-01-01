@@ -9,7 +9,7 @@ import { MenuId, MenuRegistry, registerAction2 } from '@vswork/platform/actions/
 import { CommandsRegistry } from '@vswork/platform/commands/common/commands.js';
 import { ContextKeyEqualsExpr, ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js';
 
-import { EditorContextKeys } from '../../../common/editorContextKeys.js';
+import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
 import {
     AccessibleDiffViewerNext,
     AccessibleDiffViewerPrev,
@@ -21,8 +21,8 @@ import {
     ToggleCollapseUnchangedRegions,
     ToggleShowMovedCodeBlocks,
     ToggleUseInlineViewWhenSpaceIsLimited
-} from './commands.js';
-import './registrations.contribution.js';
+} from '@/vs/editor/browser/widget/diffEditor/commands.js';
+import '@/vs/editor/browser/widget/diffEditor/registrations.contribution.js';
 
 registerAction2(ToggleCollapseUnchangedRegions);
 registerAction2(ToggleShowMovedCodeBlocks);

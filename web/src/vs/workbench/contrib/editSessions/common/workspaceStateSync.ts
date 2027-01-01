@@ -42,8 +42,8 @@ import {
     SyncResource
 } from '@vswork/platform/userDataSync/common/userDataSync.js';
 
-import { IWorkspaceIdentityService } from '../../../services/workspaces/common/workspaceIdentityService.js';
-import { EditSession, IEditSessionsStorageService } from './editSessions.js';
+import { IWorkspaceIdentityService } from '@/vs/workbench/services/workspaces/common/workspaceIdentityService.js';
+import { EditSession, IEditSessionsStorageService } from '@/vs/workbench/contrib/editSessions/common/editSessions.js';
 
 class NullBackupStoreService implements IUserDataSyncLocalStoreService {
     _serviceBrand: undefined;

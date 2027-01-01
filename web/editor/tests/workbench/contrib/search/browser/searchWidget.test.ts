@@ -11,8 +11,8 @@ import { TestClipboardService } from '@vswork/platform/tests/clipboard/common/te
 import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
 import { defaultInputBoxStyles, defaultToggleStyles } from '@vswork/platform/theme/browser/defaultStyles.js';
 
-import { SearchWidget } from '../../../../../../src/vs/workbench/contrib/search/browser/searchWidget.js';
-import { workbenchInstantiationService } from '../../../browser/workbenchTestServices.js';
+import { SearchWidget } from '@/vs/workbench/contrib/search/browser/searchWidget.js';
+import { workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 
 suite('SearchWidget', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

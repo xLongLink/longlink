@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { equals } from './arrays.js';
-import { isThenable } from './async.js';
-import { CharCode } from './charCode.js';
-import { isEqualOrParent } from './extpath.js';
-import { LRUCache } from './map.js';
-import { basename, extname, isAbsolute, posix, sep } from './path.js';
-import { isLinux } from './platform.js';
+import { equals } from '@/vs/base/common/arrays.js';
+import { isThenable } from '@/vs/base/common/async.js';
+import { CharCode } from '@/vs/base/common/charCode.js';
+import { isEqualOrParent } from '@/vs/base/common/extpath.js';
+import { LRUCache } from '@/vs/base/common/map.js';
+import { basename, extname, isAbsolute, posix, sep } from '@/vs/base/common/path.js';
+import { isLinux } from '@/vs/base/common/platform.js';
 import {
     endsWithIgnoreCase,
     equalsIgnoreCase,
@@ -17,7 +17,7 @@ import {
     isLowerAsciiLetter,
     ltrim,
     rtrim
-} from './strings.js';
+} from '@/vs/base/common/strings.js';
 
 export interface IRelativePattern {
     /**

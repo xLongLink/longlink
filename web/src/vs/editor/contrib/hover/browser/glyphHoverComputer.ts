@@ -6,9 +6,9 @@
 import { asArray } from '@vswork/core/common/arrays.js';
 import { IMarkdownString, isEmptyMarkdownString } from '@vswork/core/common/htmlContent.js';
 
-import { ICodeEditor } from '../../../browser/editorBrowser.js';
-import { GlyphMarginLane } from '../../../common/model.js';
-import { IHoverComputer } from './hoverOperation.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { GlyphMarginLane } from '@/vs/editor/common/model.js';
+import { IHoverComputer } from '@/vs/editor/contrib/hover/browser/hoverOperation.js';
 
 export type LaneOrLineNumber = GlyphMarginLane | 'lineNo';
 

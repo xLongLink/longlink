@@ -7,8 +7,8 @@ import { CancellationToken } from '@vswork/core/common/cancellation.js';
 import { IDisposable } from '@vswork/core/common/lifecycle.js';
 import { URI } from '@vswork/core/common/uri.js';
 
-import { IEditorOptions, ITextEditorSelection, ViewColumn } from '../../editor/common/editor.js';
-import { createDecorator } from '../../instantiation/common/instantiation.js';
+import { IEditorOptions, ITextEditorSelection, ViewColumn } from '@/vs/platform/editor/common/editor.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 
 export const IOpenerService = createDecorator<IOpenerService>('openerService');
 

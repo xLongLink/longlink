@@ -28,12 +28,12 @@ import { INotificationService } from '@vswork/platform/notification/common/notif
 import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { CellStatusbarAlignment, INotebookCellStatusBarItem } from '../../../common/notebookCommon.js';
-import { INotebookCellActionContext } from '../../controller/coreActions.js';
-import { CellFocusMode, ICellViewModel, INotebookEditorDelegate } from '../../notebookBrowser.js';
-import { CodeCellViewModel } from '../../viewModel/codeCellViewModel.js';
-import { CellContentPart } from '../cellPart.js';
-import { ClickTargetType, IClickTarget } from './cellWidgets.js';
+import { CellStatusbarAlignment, INotebookCellStatusBarItem } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { INotebookCellActionContext } from '@/vs/workbench/contrib/notebook/browser/controller/coreActions.js';
+import { CellFocusMode, ICellViewModel, INotebookEditorDelegate } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { CodeCellViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/codeCellViewModel.js';
+import { CellContentPart } from '@/vs/workbench/contrib/notebook/browser/view/cellPart.js';
+import { ClickTargetType, IClickTarget } from '@/vs/workbench/contrib/notebook/browser/view/cellParts/cellWidgets.js';
 
 const $ = DOM.$;
 

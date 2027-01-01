@@ -15,17 +15,17 @@ import { IContextKeyService } from '@vswork/platform/contextkey/common/contextke
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
 
-import { GroupIdentifier, IEditorCloseEvent, IEditorWillMoveEvent } from '../../../../../../src/vs/workbench/common/editor.js';
-import { NotebookEditorWidget } from '../../../../../../src/vs/workbench/contrib/notebook/browser/notebookEditorWidget.js';
-import { NotebookEditorWidgetService } from '../../../../../../src/vs/workbench/contrib/notebook/browser/services/notebookEditorServiceImpl.js';
-import { NotebookEditorInput } from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookEditorInput.js';
+import { GroupIdentifier, IEditorCloseEvent, IEditorWillMoveEvent } from '@/vs/workbench/common/editor.js';
+import { NotebookEditorWidget } from '@/vs/workbench/contrib/notebook/browser/notebookEditorWidget.js';
+import { NotebookEditorWidgetService } from '@/vs/workbench/contrib/notebook/browser/services/notebookEditorServiceImpl.js';
+import { NotebookEditorInput } from '@/vs/workbench/contrib/notebook/common/notebookEditorInput.js';
 import {
     IEditorGroup,
     IEditorGroupsService,
     IEditorPart
-} from '../../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IEditorService } from '../../../../../../src/vs/workbench/services/editor/common/editorService.js';
-import { setupInstantiationService } from './testNotebookEditor.js';
+} from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { setupInstantiationService } from '@web/editor/tests/workbench/contrib/notebook/browser/testNotebookEditor.js';
 
 class TestNotebookEditorWidgetService extends NotebookEditorWidgetService {
     constructor(

@@ -8,8 +8,8 @@ import { KeyCode } from '@vswork/core/common/keyCodes.js';
 import * as nls from '@vswork/core/nls.js';
 import * as dom from '@vswork/core/browser/dom.js';
 import { IKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
-import { type IHoverLifecycleOptions } from '../hover/hover.js';
-import { Toggle } from '../toggle/toggle.js';
+import { type IHoverLifecycleOptions } from '@/ui/base/hover/hover.js';
+import { Toggle } from '@/ui/base/toggle/toggle.js';
 
 export interface IFindInputToggleOpts {
     readonly appendTitle: string;

@@ -7,7 +7,7 @@ import { CancellationToken, CancellationTokenSource } from '@vswork/core/common/
 import { CancellationError } from '@vswork/core/common/errors.js';
 import { Disposable, DisposableStore, MutableDisposable } from '@vswork/core/common/lifecycle.js';
 
-import { IRequestScheduler, systemRequestScheduler } from './scheduler.js';
+import { IRequestScheduler, systemRequestScheduler } from '@/vs/platform/github/common/scheduler.js';
 import {
     compareRequestPriority,
     IRequestQueueTelemetry,
@@ -19,7 +19,7 @@ import {
     requestOutcome,
     RequestPriority,
     RequestTimeoutError
-} from './types.js';
+} from '@/vs/platform/github/common/types.js';
 
 /** Hard admission/concurrency limits and reserved capacity for interactive callers. */
 export interface RequestQueueOptions {

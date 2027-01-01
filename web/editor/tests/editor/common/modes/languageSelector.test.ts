@@ -8,7 +8,7 @@ import assert from 'assert';
 import { URI } from '@vswork/core/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { LanguageSelector, score, selectLanguageIds } from '../../../../../src/vs/editor/common/languageSelector.js';
+import { LanguageSelector, score, selectLanguageIds } from '@/vs/editor/common/languageSelector.js';
 
 suite('LanguageSelector', function () {
     ensureNoDisposablesAreLeakedInTestSuite();

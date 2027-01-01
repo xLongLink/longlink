@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { mapFilter } from './arrays.js';
-import { IJSONSchema } from './jsonSchema.js';
+import { mapFilter } from '@/vs/base/common/arrays.js';
+import { IJSONSchema } from '@/vs/base/common/jsonSchema.js';
 
 export interface IValidator<T> {
     validate(content: unknown): { content: T; error: undefined } | { content: undefined; error: ValidationError };

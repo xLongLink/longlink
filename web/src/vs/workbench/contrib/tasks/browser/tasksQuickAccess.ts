@@ -21,10 +21,10 @@ import { IQuickInputService, IQuickPickSeparator } from '@vswork/platform/quicki
 import { IStorageService } from '@vswork/platform/storage/common/storage.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { IExtensionService } from '../../../services/extensions/common/extensions.js';
-import { ConfiguringTask, ContributedTask, CustomTask } from '../common/tasks.js';
-import { ITaskService, Task } from '../common/taskService.js';
-import { ITaskTwoLevelQuickPickEntry, TaskQuickPick } from './taskQuickPick.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { ConfiguringTask, ContributedTask, CustomTask } from '@/vs/workbench/contrib/tasks/common/tasks.js';
+import { ITaskService, Task } from '@/vs/workbench/contrib/tasks/common/taskService.js';
+import { ITaskTwoLevelQuickPickEntry, TaskQuickPick } from '@/vs/workbench/contrib/tasks/browser/taskQuickPick.js';
 
 export class TasksQuickAccessProvider extends PickerQuickAccessProvider<IPickerQuickAccessItem> {
     static PREFIX = 'task ';

@@ -31,7 +31,7 @@ import {
     isFileOpenForWriteOptions,
     IStat,
     IWatchOptions
-} from './files.js';
+} from '@/vs/platform/files/common/files.js';
 
 class File implements IStat {
     readonly type: FileType.File;

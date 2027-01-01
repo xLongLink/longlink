@@ -5,11 +5,11 @@
 
 import assert from 'assert';
 
-import { CancellationToken } from '../../../../src/vs/base/common/cancellation.js';
-import { cancelPreviousCalls } from '../../../../src/vs/base/common/decorators/cancelPreviousCalls.js';
-import { onUnexpectedError } from '../../../../src/vs/base/common/errors.js';
-import { Disposable } from '../../../../src/vs/base/common/lifecycle.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from './utils.js';
+import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { cancelPreviousCalls } from '@/vs/base/common/decorators/cancelPreviousCalls.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 suite('cancelPreviousCalls decorator', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

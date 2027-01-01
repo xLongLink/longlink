@@ -9,28 +9,28 @@ import { CancellationToken } from '@vswork/core/common/cancellation.js';
 import { structuralEquals } from '@vswork/core/common/equals.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { GitHubCredential } from '../../../../../src/vs/platform/github/common/githubCredentialService.js';
-import { IGitHubCapabilities } from '../../../../../src/vs/platform/github/common/githubHostCapabilitiesService.js';
+import { GitHubCredential } from '@/vs/platform/github/common/githubCredentialService.js';
+import { IGitHubCapabilities } from '@/vs/platform/github/common/githubHostCapabilitiesService.js';
 import {
     PullRequestCore,
     PullRequestRef,
     PullRequestSubscriptionOptions
-} from '../../../../../src/vs/platform/github/common/githubPullRequestService.js';
-import { GitHubRequestError, GitHubTransport } from '../../../../../src/vs/platform/github/common/githubTransport.js';
-import { GitHubHostCapabilities } from '../../../../../src/vs/platform/github/common/githubTypes.js';
-import { PullRequestQueryService } from '../../../../../src/vs/platform/github/common/pullRequestQueryService.js';
+} from '@/vs/platform/github/common/githubPullRequestService.js';
+import { GitHubRequestError, GitHubTransport } from '@/vs/platform/github/common/githubTransport.js';
+import { GitHubHostCapabilities } from '@/vs/platform/github/common/githubTypes.js';
+import { PullRequestQueryService } from '@/vs/platform/github/common/pullRequestQueryService.js';
 import {
     classifyRequiredPullRequestChecks,
     getRequiredPullRequestChecksStatus
-} from '../../../../../src/vs/platform/github/common/pullRequestRequiredChecks.js';
-import { nodeFetch } from './nodeFetch.js';
+} from '@/vs/platform/github/common/pullRequestRequiredChecks.js';
+import { nodeFetch } from '@web/editor/tests/platform/github/node/nodeFetch.js';
 import {
     gitHubGraphQLResponse,
     gitHubGraphQLStep,
     gitHubJsonResponse,
     gitHubRestStep,
     ProgrammableGitHubServer
-} from './programmableGitHubServer.js';
+} from '@web/editor/tests/platform/github/node/programmableGitHubServer.js';
 
 const availableCapabilities: GitHubHostCapabilities = {
     graphql: true,

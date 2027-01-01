@@ -5,7 +5,7 @@
 
 import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { ISearchModel } from './searchTreeCommon.js';
+import { ISearchModel } from '@/vs/workbench/contrib/search/browser/searchTreeModel/searchTreeCommon.js';
 
 export const ISearchViewModelWorkbenchService = createDecorator<ISearchViewModelWorkbenchService>(
     'searchViewModelWorkbenchService'

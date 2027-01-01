@@ -5,8 +5,8 @@
 
 import { CharCode } from '@vswork/core/common/charCode.js';
 
-import { CharacterClassifier } from '../core/characterClassifier.js';
-import { ILink } from '../languages.js';
+import { CharacterClassifier } from '@/vs/editor/common/core/characterClassifier.js';
+import { ILink } from '@/vs/editor/common/languages.js';
 
 export interface ILinkComputerTarget {
     getLineCount(): number;

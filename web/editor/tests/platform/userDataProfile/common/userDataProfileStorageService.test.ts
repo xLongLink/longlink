@@ -23,12 +23,12 @@ import {
     loadKeyTargets,
     StorageTarget,
     TARGET_KEY
-} from '../../../../../src/vs/platform/storage/common/storage.js';
-import { IUserDataProfile, toUserDataProfile } from '../../../../../src/vs/platform/userDataProfile/common/userDataProfile.js';
+} from '@/vs/platform/storage/common/storage.js';
+import { IUserDataProfile, toUserDataProfile } from '@/vs/platform/userDataProfile/common/userDataProfile.js';
 import {
     AbstractUserDataProfileStorageService,
     IUserDataProfileStorageService
-} from '../../../../../src/vs/platform/userDataProfile/common/userDataProfileStorageService.js';
+} from '@/vs/platform/userDataProfile/common/userDataProfileStorageService.js';
 
 class TestStorageDatabase extends InMemoryStorageDatabase {
     private readonly _onDidChangeItemsExternal = new Emitter<IStorageItemsChangeEvent>();

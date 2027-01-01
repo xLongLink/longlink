@@ -22,8 +22,8 @@ import { IInstantiationService, ServicesAccessor } from '@vswork/platform/instan
 import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
 import { GeneralShellType, PosixShellType, TerminalShellType } from '@vswork/platform/terminal/common/terminal.js';
 
-import { IRemoteAgentService } from '../../../../services/remote/common/remoteAgentService.js';
-import { TerminalHistorySettingId } from './terminal.history.js';
+import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
+import { TerminalHistorySettingId } from '@/vs/workbench/contrib/terminalContrib/history/common/terminal.history.js';
 
 /**
  * Tracks a list of generic entries.

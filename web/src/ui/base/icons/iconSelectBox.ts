@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import './iconSelectBox.css';
+import '@/ui/base/icons/iconSelectBox.css';
 import { equals } from '@vswork/core/common/arrays.js';
 import { Emitter } from '@vswork/core/common/event.js';
 import { KeyCode } from '@vswork/core/common/keyCodes.js';
@@ -13,10 +13,10 @@ import { ThemeIcon } from '@vswork/core/common/themables.js';
 import { localize } from '@vswork/core/nls.js';
 import * as dom from '@vswork/core/browser/dom.js';
 import { StandardKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
-import { status } from '../aria/aria.js';
-import { HoverStyle, IHoverDelegate2, IHoverLifecycleOptions } from '../hover/hover.js';
-import { IInputBoxStyles, InputBox } from '../inputbox/inputBox.js';
-import { DomScrollableElement } from '../scrollbar/scrollableElement.js';
+import { status } from '@/ui/base/aria/aria.js';
+import { HoverStyle, IHoverDelegate2, IHoverLifecycleOptions } from '@/ui/base/hover/hover.js';
+import { IInputBoxStyles, InputBox } from '@/ui/base/inputbox/inputBox.js';
+import { DomScrollableElement } from '@/ui/base/scrollbar/scrollableElement.js';
 
 export interface IIconSelectBoxOptions {
     readonly icons: ThemeIcon[];

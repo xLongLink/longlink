@@ -14,8 +14,8 @@ import { IHoverService } from '@vswork/platform/hover/browser/hover.js';
 import {
     ISettingOverrideClickEvent,
     SettingsTreeIndicatorsLabel
-} from '../../../../../../src/vs/workbench/contrib/preferences/browser/settingsEditorSettingIndicators.js';
-import { SettingsTreeSettingElement } from '../../../../../../src/vs/workbench/contrib/preferences/browser/settingsTreeModels.js';
+} from '@/vs/workbench/contrib/preferences/browser/settingsEditorSettingIndicators.js';
+import { SettingsTreeSettingElement } from '@/vs/workbench/contrib/preferences/browser/settingsTreeModels.js';
 
 suite('SettingsTreeIndicatorsLabel', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

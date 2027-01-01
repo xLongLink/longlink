@@ -28,10 +28,10 @@ import { emptyProgressRunner, IEditorProgressService } from '@vswork/platform/pr
 import { TestThemeService } from '@vswork/platform/tests/theme/common/testThemeService.js';
 import * as sinon from 'sinon';
 
-import { registerEdgeScrollbar } from '../../../../../../src/vs/workbench/contrib/modernUI/browser/edgeScrollbar.js';
-import { INotebookTextDiffEditor } from '../../../../../../src/vs/workbench/contrib/notebook/browser/diff/notebookDiffEditorBrowser.js';
-import { NotebookDiffOverviewRuler } from '../../../../../../src/vs/workbench/contrib/notebook/browser/diff/notebookDiffOverviewRuler.js';
-import '../../../../../../src/vs/workbench/browser/media/part.css';
+import { registerEdgeScrollbar } from '@/vs/workbench/contrib/modernUI/browser/edgeScrollbar.js';
+import { INotebookTextDiffEditor } from '@/vs/workbench/contrib/notebook/browser/diff/notebookDiffEditorBrowser.js';
+import { NotebookDiffOverviewRuler } from '@/vs/workbench/contrib/notebook/browser/diff/notebookDiffOverviewRuler.js';
+import '@/vs/workbench/browser/media/part.css';
 
 suite('Floating panel edge scrollbar', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

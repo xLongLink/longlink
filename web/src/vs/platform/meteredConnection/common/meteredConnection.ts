@@ -6,8 +6,8 @@
 import { Emitter, Event } from '@vswork/core/common/event.js';
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 
-import { IConfigurationService } from '../../configuration/common/configuration.js';
-import { createDecorator } from '../../instantiation/common/instantiation.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 
 export const IMeteredConnectionService = createDecorator<IMeteredConnectionService>('meteredConnectionService');
 

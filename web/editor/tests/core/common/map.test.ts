@@ -15,10 +15,10 @@ import {
     ResourceMap,
     SetMap,
     Touch
-} from '../../../../src/vs/base/common/map.js';
-import { extUriIgnorePathCase } from '../../../../src/vs/base/common/resources.js';
-import { URI } from '../../../../src/vs/base/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from './utils.js';
+} from '@/vs/base/common/map.js';
+import { extUriIgnorePathCase } from '@/vs/base/common/resources.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 suite('Map', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

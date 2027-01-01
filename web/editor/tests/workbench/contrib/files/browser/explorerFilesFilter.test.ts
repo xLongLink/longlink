@@ -26,11 +26,11 @@ import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIden
 import { UriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentityService.js';
 import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
 
-import { IExplorerService } from '../../../../../../src/vs/workbench/contrib/files/browser/files.js';
-import { FilesFilter } from '../../../../../../src/vs/workbench/contrib/files/browser/views/explorerViewer.js';
-import { ExplorerItem } from '../../../../../../src/vs/workbench/contrib/files/common/explorerModel.js';
-import { workbenchInstantiationService } from '../../../browser/workbenchTestServices.js';
-import { NullFilesConfigurationService, TestFileService } from '../../../common/workbenchTestServices.js';
+import { IExplorerService } from '@/vs/workbench/contrib/files/browser/files.js';
+import { FilesFilter } from '@/vs/workbench/contrib/files/browser/views/explorerViewer.js';
+import { ExplorerItem } from '@/vs/workbench/contrib/files/common/explorerModel.js';
+import { workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
+import { NullFilesConfigurationService, TestFileService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
 
 suite('Files - FilesFilter', () => {
     const ds = ensureNoDisposablesAreLeakedInTestSuite();

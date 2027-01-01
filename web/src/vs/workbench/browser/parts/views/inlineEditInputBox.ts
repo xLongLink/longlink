@@ -16,7 +16,7 @@ import Severity from '@vswork/core/common/severity.js';
 import { IContextMenuService, IContextViewService } from '@vswork/platform/contextview/browser/contextView.js';
 import { defaultInputBoxStyles } from '@vswork/platform/theme/browser/defaultStyles.js';
 
-import { IEditableData } from '../../../common/views.js';
+import { IEditableData } from '@/vs/workbench/common/views.js';
 
 export interface IInlineEditInputBoxOptions {
     /**

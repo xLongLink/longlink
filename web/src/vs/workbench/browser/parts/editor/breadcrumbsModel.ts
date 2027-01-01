@@ -20,10 +20,10 @@ import {
     WorkbenchState
 } from '@vswork/platform/workspace/common/workspace.js';
 
-import { IEditorPane } from '../../../common/editor.js';
-import { IOutline, IOutlineService, OutlineTarget } from '../../../services/outline/browser/outline.js';
-import { IWorkspaceFolderLabelService } from '../../../services/workspaces/common/workspaceFolderLabelService.js';
-import { BreadcrumbsConfig } from './breadcrumbs.js';
+import { IEditorPane } from '@/vs/workbench/common/editor.js';
+import { IOutline, IOutlineService, OutlineTarget } from '@/vs/workbench/services/outline/browser/outline.js';
+import { IWorkspaceFolderLabelService } from '@/vs/workbench/services/workspaces/common/workspaceFolderLabelService.js';
+import { BreadcrumbsConfig } from '@/vs/workbench/browser/parts/editor/breadcrumbs.js';
 
 export class FileElement {
     constructor(

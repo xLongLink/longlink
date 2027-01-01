@@ -13,8 +13,8 @@ import {
     observableFromEventOpts
 } from '@vswork/core/common/observable.js';
 
-import { IConfigurationService } from '../../configuration/common/configuration.js';
-import { ContextKeyValue, IContextKeyService, RawContextKey } from '../../contextkey/common/contextkey.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { ContextKeyValue, IContextKeyService, RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
 
 /** Creates an observable update when a configuration key updates. */
 export function observableConfigValue<T>(

@@ -9,11 +9,11 @@ import { ScrollbarVisibility, ScrollEvent } from '@vswork/core/common/scrollable
 import { ISpliceable } from '@vswork/core/common/sequence.js';
 import { $, append, clearNode, getContentHeight, getContentWidth } from '@vswork/core/browser/dom.js';
 import { createStyleSheet } from '@vswork/core/browser/domStylesheets.js';
-import { getBaseLayerHoverDelegate } from '../hover/hoverDelegate2.js';
-import { getDefaultHoverDelegate } from '../hover/hoverDelegateFactory.js';
-import { IListElementRenderDetails, IListRenderer, IListVirtualDelegate } from '../list/list.js';
-import { IListOptions, IListOptionsUpdate, IListStyles, List, unthemedListStyles } from '../list/listWidget.js';
-import { ISplitViewDescriptor, IView, Orientation, SplitView } from '../splitview/splitview.js';
+import { getBaseLayerHoverDelegate } from '@/ui/base/hover/hoverDelegate2.js';
+import { getDefaultHoverDelegate } from '@/ui/base/hover/hoverDelegateFactory.js';
+import { IListElementRenderDetails, IListRenderer, IListVirtualDelegate } from '@/ui/base/list/list.js';
+import { IListOptions, IListOptionsUpdate, IListStyles, List, unthemedListStyles } from '@/ui/base/list/listWidget.js';
+import { ISplitViewDescriptor, IView, Orientation, SplitView } from '@/ui/base/splitview/splitview.js';
 import {
     ITableColumn,
     ITableContextMenuEvent,
@@ -23,8 +23,8 @@ import {
     ITableRenderer,
     ITableTouchEvent,
     ITableVirtualDelegate
-} from './table.js';
-import './table.css';
+} from '@/ui/base/table/table.js';
+import '@/ui/base/table/table.css';
 
 interface RowTemplateData {
     readonly container: HTMLElement;

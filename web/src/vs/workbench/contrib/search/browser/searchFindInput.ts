@@ -12,8 +12,8 @@ import { IContextMenuService } from '@vswork/platform/contextview/browser/contex
 import { ContextScopedFindInput } from '@vswork/platform/history/browser/contextScopedHistoryWidget.js';
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { NotebookFindFilters } from '../../notebook/browser/contrib/find/findFilters.js';
-import { NotebookFindInputFilterButton } from '../../notebook/browser/contrib/find/notebookFindReplaceWidget.js';
+import { NotebookFindFilters } from '@/vs/workbench/contrib/notebook/browser/contrib/find/findFilters.js';
+import { NotebookFindInputFilterButton } from '@/vs/workbench/contrib/notebook/browser/contrib/find/notebookFindReplaceWidget.js';
 
 export class SearchFindInput extends ContextScopedFindInput {
     private _findFilter: NotebookFindInputFilterButton;

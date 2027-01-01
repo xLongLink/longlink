@@ -11,21 +11,21 @@ import { EditorActivation } from '@vswork/platform/editor/common/editor.js';
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 import { IShellLaunchConfig, TerminalLocation } from '@vswork/platform/terminal/common/terminal.js';
 
-import { EditorCloseContext, IEditorPane } from '../../../common/editor.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
-import { IEditorGroupsService } from '../../../services/editor/common/editorGroupsService.js';
-import { ACTIVE_GROUP, IEditorService, SIDE_GROUP } from '../../../services/editor/common/editorService.js';
-import { ILifecycleService } from '../../../services/lifecycle/common/lifecycle.js';
-import { TerminalContextKeys } from '../common/terminalContextKey.js';
+import { EditorCloseContext, IEditorPane } from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { ACTIVE_GROUP, IEditorService, SIDE_GROUP } from '@/vs/workbench/services/editor/common/editorService.js';
+import { ILifecycleService } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
+import { TerminalContextKeys } from '@/vs/workbench/contrib/terminal/common/terminalContextKey.js';
 import {
     IDeserializedTerminalEditorInput,
     ITerminalEditorService,
     ITerminalInstance,
     ITerminalInstanceService,
     TerminalEditorLocation
-} from './terminal.js';
-import { TerminalEditorInput } from './terminalEditorInput.js';
-import { getInstanceFromResource } from './terminalUri.js';
+} from '@/vs/workbench/contrib/terminal/browser/terminal.js';
+import { TerminalEditorInput } from '@/vs/workbench/contrib/terminal/browser/terminalEditorInput.js';
+import { getInstanceFromResource } from '@/vs/workbench/contrib/terminal/browser/terminalUri.js';
 
 export class TerminalEditorService extends Disposable implements ITerminalEditorService {
     declare _serviceBrand: undefined;

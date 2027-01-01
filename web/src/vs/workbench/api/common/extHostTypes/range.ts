@@ -6,8 +6,8 @@
 import { illegalArgument } from '@vswork/core/common/errors.js';
 import type * as vscode from 'vscode';
 
-import { es5ClassCompat } from './es5ClassCompat.js';
-import { Position } from './position.js';
+import { es5ClassCompat } from '@/vs/workbench/api/common/extHostTypes/es5ClassCompat.js';
+import { Position } from '@/vs/workbench/api/common/extHostTypes/position.js';
 
 @es5ClassCompat
 export class Range {

@@ -7,7 +7,7 @@ import { IAction } from '@vswork/core/common/actions.js';
 import { equals } from '@vswork/core/common/arrays.js';
 import { Emitter } from '@vswork/core/common/event.js';
 import { DisposableStore, dispose, IDisposable } from '@vswork/core/common/lifecycle.js';
-import './media/scm.css';
+import '@/vs/workbench/contrib/scm/browser/media/scm.css';
 import { localize } from '@vswork/core/nls.js';
 import { getActionBarActions } from '@vswork/platform/actions/browser/menuEntryActionViewItem.js';
 import { IMenu, IMenuService, MenuId, MenuRegistry } from '@vswork/platform/actions/common/actions.js';
@@ -15,7 +15,7 @@ import { IContextKeyService } from '@vswork/platform/contextkey/common/contextke
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 import { ServiceCollection } from '@vswork/platform/instantiation/common/serviceCollection.js';
 
-import { ISCMArtifact, ISCMArtifactGroup } from '../common/artifact.js';
+import { ISCMArtifact, ISCMArtifactGroup } from '@/vs/workbench/contrib/scm/common/artifact.js';
 import {
     ISCMMenus,
     ISCMProvider,
@@ -24,7 +24,7 @@ import {
     ISCMResource,
     ISCMResourceGroup,
     ISCMService
-} from '../common/scm.js';
+} from '@/vs/workbench/contrib/scm/common/scm.js';
 
 function actionEquals(a: IAction, b: IAction): boolean {
     return a.id === b.id;

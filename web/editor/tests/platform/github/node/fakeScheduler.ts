@@ -5,7 +5,7 @@
 
 import { IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
 
-import type { IRequestScheduler } from '../../../../../src/vs/platform/github/common/scheduler.js';
+import type { IRequestScheduler } from '@/vs/platform/github/common/scheduler.js';
 
 /** Scheduled callback and cancellation state on the deterministic test clock. */
 interface IFakeSchedulerTask {

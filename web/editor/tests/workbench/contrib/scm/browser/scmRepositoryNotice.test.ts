@@ -11,7 +11,7 @@ import { mock } from '@vswork/core/tests/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
 
-import { SCMTreeDataSource, SCMTreeSorter } from '../../../../../../src/vs/workbench/contrib/scm/browser/scmViewPane.js';
+import { SCMTreeDataSource, SCMTreeSorter } from '@/vs/workbench/contrib/scm/browser/scmViewPane.js';
 import {
     ISCMActionButtonDescriptor,
     ISCMInput,
@@ -22,8 +22,8 @@ import {
     ISCMResourceGroup,
     ISCMViewService,
     ViewMode
-} from '../../../../../../src/vs/workbench/contrib/scm/common/scm.js';
-import { SCMStructuralDiffModel } from '../../../../../../src/vs/workbench/contrib/scm/common/scmStructuralDiff.js';
+} from '@/vs/workbench/contrib/scm/common/scm.js';
+import { SCMStructuralDiffModel } from '@/vs/workbench/contrib/scm/common/scmStructuralDiff.js';
 
 suite('SCM repository notice', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

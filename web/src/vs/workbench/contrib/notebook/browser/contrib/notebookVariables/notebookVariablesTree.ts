@@ -12,7 +12,7 @@ import { observableValue } from '@vswork/core/common/observable.js';
 import { ILocalizedString, localize, localize2 } from '@vswork/core/nls.js';
 import { WorkbenchObjectTree } from '@vswork/platform/list/browser/listService.js';
 
-import { INotebookVariableElement } from './notebookVariablesDataSource.js';
+import { INotebookVariableElement } from '@/vs/workbench/contrib/notebook/browser/contrib/notebookVariables/notebookVariablesDataSource.js';
 
 const $ = dom.$;
 const MAX_VALUE_RENDER_LENGTH_IN_VIEWLET = 1024;

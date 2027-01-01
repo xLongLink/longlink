@@ -26,15 +26,15 @@ import {
     IWorkbenchContribution,
     registerWorkbenchContribution2,
     WorkbenchPhase
-} from '../../../common/contributions.js';
-import { IEditorPane } from '../../../common/editor.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
+} from '@/vs/workbench/common/contributions.js';
+import { IEditorPane } from '@/vs/workbench/common/editor.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import {
     IStatusbarEntryAccessor,
     IStatusbarService,
     StatusbarAlignment
-} from '../../../services/statusbar/browser/statusbar.js';
-import { KEYBOARD_LAYOUT_OPEN_PICKER } from '../common/preferences.js';
+} from '@/vs/workbench/services/statusbar/browser/statusbar.js';
+import { KEYBOARD_LAYOUT_OPEN_PICKER } from '@/vs/workbench/contrib/preferences/common/preferences.js';
 
 export class KeyboardLayoutPickerContribution extends Disposable implements IWorkbenchContribution {
     static readonly ID = 'workbench.contrib.keyboardLayoutPicker';

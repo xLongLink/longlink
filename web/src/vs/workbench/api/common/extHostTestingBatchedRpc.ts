@@ -8,9 +8,9 @@ import { VSBuffer } from '@vswork/core/common/buffer.js';
 import { IMarkdownString } from '@vswork/core/common/htmlContent.js';
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 
-import { TestMessageType } from '../../contrib/testing/common/testTypes.js';
-import { SerializableObjectWithBuffers } from '../../services/extensions/common/proxyIdentifier.js';
-import { MainThreadTestingShape, TestRunUpdate } from './extHost.protocol.js';
+import { TestMessageType } from '@/vs/workbench/contrib/testing/common/testTypes.js';
+import { SerializableObjectWithBuffers } from '@/vs/workbench/services/extensions/common/proxyIdentifier.js';
+import { MainThreadTestingShape, TestRunUpdate } from '@/vs/workbench/api/common/extHost.protocol.js';
 
 /** Batches ordered test run updates, flushing when the run or controller changes. */
 export class BatchedTestRunRpc extends Disposable {

@@ -38,17 +38,17 @@ import {
     ITerminalContribution,
     ITerminalInstance,
     type IXtermTerminal
-} from '../../../terminal/browser/terminal.js';
-import { registerActiveInstanceAction, registerActiveXtermAction } from '../../../terminal/browser/terminalActions.js';
+} from '@/vs/workbench/contrib/terminal/browser/terminal.js';
+import { registerActiveInstanceAction, registerActiveXtermAction } from '@/vs/workbench/contrib/terminal/browser/terminalActions.js';
 import {
     type IDetachedCompatibleTerminalContributionContext,
     type ITerminalContributionContext,
     registerTerminalContribution
-} from '../../../terminal/browser/terminalExtensions.js';
-import { TerminalCommandId } from '../../../terminal/common/terminal.js';
-import { TerminalContextKeys } from '../../../terminal/common/terminalContextKey.js';
-import { terminalStrings } from '../../../terminal/common/terminalStrings.js';
-import { shouldPasteTerminalText } from './terminalClipboard.js';
+} from '@/vs/workbench/contrib/terminal/browser/terminalExtensions.js';
+import { TerminalCommandId } from '@/vs/workbench/contrib/terminal/common/terminal.js';
+import { TerminalContextKeys } from '@/vs/workbench/contrib/terminal/common/terminalContextKey.js';
+import { terminalStrings } from '@/vs/workbench/contrib/terminal/common/terminalStrings.js';
+import { shouldPasteTerminalText } from '@/vs/workbench/contrib/terminalContrib/clipboard/browser/terminalClipboard.js';
 
 // #region Terminal Contributions
 

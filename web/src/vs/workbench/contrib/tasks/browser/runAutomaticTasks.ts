@@ -19,7 +19,7 @@ import { IQuickInputService, IQuickPickItem } from '@vswork/platform/quickinput/
 import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
 import { IWorkspaceTrustManagementService } from '@vswork/platform/workspace/common/workspaceTrust.js';
 
-import { IWorkbenchContribution } from '../../../common/contributions.js';
+import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
 import {
     IWorkspaceTaskSource,
     RunOnOptions,
@@ -29,8 +29,8 @@ import {
     TaskSource,
     TaskSourceKind,
     WorkspaceFileTaskSource
-} from '../common/tasks.js';
-import { ITaskService, IWorkspaceFolderTaskResult } from '../common/taskService.js';
+} from '@/vs/workbench/contrib/tasks/common/tasks.js';
+import { ITaskService, IWorkspaceFolderTaskResult } from '@/vs/workbench/contrib/tasks/common/taskService.js';
 
 const HAS_PROMPTED_FOR_AUTOMATIC_TASKS = 'task.hasPromptedForAutomaticTasks.v2';
 const ALLOW_AUTOMATIC_TASKS = 'task.allowAutomaticTasks';

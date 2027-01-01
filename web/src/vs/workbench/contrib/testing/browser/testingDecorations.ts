@@ -68,22 +68,22 @@ import { IQuickInputService, IQuickPickItem } from '@vswork/platform/quickinput/
 import { themeColorFromId } from '@vswork/platform/theme/common/themeService.js';
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 
-import { EditorLineNumberContextMenu, GutterActionsRegistry } from '../../codeEditor/browser/editorLineNumberMenu.js';
-import { DefaultGutterClickAction, getTestingConfiguration, TestingConfigKeys } from '../common/configuration.js';
-import { labelForTestInState, TestCommandId, Testing } from '../common/constants.js';
-import { TestId } from '../common/testId.js';
+import { EditorLineNumberContextMenu, GutterActionsRegistry } from '@/vs/workbench/contrib/codeEditor/browser/editorLineNumberMenu.js';
+import { DefaultGutterClickAction, getTestingConfiguration, TestingConfigKeys } from '@/vs/workbench/contrib/testing/common/configuration.js';
+import { labelForTestInState, TestCommandId, Testing } from '@/vs/workbench/contrib/testing/common/constants.js';
+import { TestId } from '@/vs/workbench/contrib/testing/common/testId.js';
 import {
     ITestDecoration as IPublicTestDecoration,
     ITestingDecorationsService,
     TestDecorations
-} from '../common/testingDecorations.js';
-import { ITestingPeekOpener } from '../common/testingPeekOpener.js';
-import { isFailedState, maxPriority } from '../common/testingStates.js';
-import { buildTestUri, parseTestUri, TestUriType } from '../common/testingUri.js';
-import { ITestProfileService } from '../common/testProfileService.js';
-import { ITestResult, LiveTestResult, TestResultItemChangeReason } from '../common/testResult.js';
-import { ITestResultService } from '../common/testResultService.js';
-import { getContextForTestItem, ITestService, simplifyTestsToExecute, testsInFile } from '../common/testService.js';
+} from '@/vs/workbench/contrib/testing/common/testingDecorations.js';
+import { ITestingPeekOpener } from '@/vs/workbench/contrib/testing/common/testingPeekOpener.js';
+import { isFailedState, maxPriority } from '@/vs/workbench/contrib/testing/common/testingStates.js';
+import { buildTestUri, parseTestUri, TestUriType } from '@/vs/workbench/contrib/testing/common/testingUri.js';
+import { ITestProfileService } from '@/vs/workbench/contrib/testing/common/testProfileService.js';
+import { ITestResult, LiveTestResult, TestResultItemChangeReason } from '@/vs/workbench/contrib/testing/common/testResult.js';
+import { ITestResultService } from '@/vs/workbench/contrib/testing/common/testResultService.js';
+import { getContextForTestItem, ITestService, simplifyTestsToExecute, testsInFile } from '@/vs/workbench/contrib/testing/common/testService.js';
 import {
     IncrementalTestCollectionItem,
     InternalTestItem,
@@ -95,12 +95,12 @@ import {
     TestResultItem,
     TestResultState,
     TestRunProfileBitset
-} from '../common/testTypes.js';
-import { getTestItemContextOverlay } from './explorerProjections/testItemContextOverlay.js';
-import { testingRunAllIcon, testingRunIcon, testingStatesToIcons } from './icons.js';
-import { TestingOutputPeekController } from './testingOutputPeek.js';
-import { renderTestMessageAsText } from './testMessageColorizer.js';
-import { MessageSubject } from './testResultsView/testResultsSubject.js';
+} from '@/vs/workbench/contrib/testing/common/testTypes.js';
+import { getTestItemContextOverlay } from '@/vs/workbench/contrib/testing/browser/explorerProjections/testItemContextOverlay.js';
+import { testingRunAllIcon, testingRunIcon, testingStatesToIcons } from '@/vs/workbench/contrib/testing/browser/icons.js';
+import { TestingOutputPeekController } from '@/vs/workbench/contrib/testing/browser/testingOutputPeek.js';
+import { renderTestMessageAsText } from '@/vs/workbench/contrib/testing/browser/testMessageColorizer.js';
+import { MessageSubject } from '@/vs/workbench/contrib/testing/browser/testResultsView/testResultsSubject.js';
 
 const MAX_INLINE_MESSAGE_LENGTH = 128;
 const MAX_TESTS_IN_SUBMENU = 30;

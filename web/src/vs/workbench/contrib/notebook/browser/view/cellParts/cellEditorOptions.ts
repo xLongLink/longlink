@@ -20,19 +20,19 @@ import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js
 import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 
-import { ActiveEditorContext } from '../../../../../common/contextkeys.js';
-import { NOTEBOOK_EDITOR_ID, NotebookCellInternalMetadata } from '../../../common/notebookCommon.js';
-import { NOTEBOOK_CELL_LINE_NUMBERS, NOTEBOOK_EDITOR_FOCUSED } from '../../../common/notebookContextKeys.js';
+import { ActiveEditorContext } from '@/vs/workbench/common/contextkeys.js';
+import { NOTEBOOK_EDITOR_ID, NotebookCellInternalMetadata } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { NOTEBOOK_CELL_LINE_NUMBERS, NOTEBOOK_EDITOR_FOCUSED } from '@/vs/workbench/contrib/notebook/common/notebookContextKeys.js';
 import {
     INotebookCellToolbarActionContext,
     INotebookCommandContext,
     NOTEBOOK_ACTIONS_CATEGORY,
     NotebookMultiCellAction
-} from '../../controller/coreActions.js';
-import { IBaseCellEditorOptions, ICellViewModel } from '../../notebookBrowser.js';
-import { NotebookOptions } from '../../notebookOptions.js';
-import { CellViewModelStateChangeEvent } from '../../notebookViewEvents.js';
-import { CellContentPart } from '../cellPart.js';
+} from '@/vs/workbench/contrib/notebook/browser/controller/coreActions.js';
+import { IBaseCellEditorOptions, ICellViewModel } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { NotebookOptions } from '@/vs/workbench/contrib/notebook/browser/notebookOptions.js';
+import { CellViewModelStateChangeEvent } from '@/vs/workbench/contrib/notebook/browser/notebookViewEvents.js';
+import { CellContentPart } from '@/vs/workbench/contrib/notebook/browser/view/cellPart.js';
 
 /**
  * The colors `notebook.css` paints a cell editor's content and gutter in, for

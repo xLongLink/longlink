@@ -16,7 +16,7 @@ import {
 import { rot } from '@vswork/core/common/numbers.js';
 import { isUndefined } from '@vswork/core/common/types.js';
 import { $ } from '@vswork/core/browser/dom.js';
-import { IBoundarySashes, Orientation, Sash } from '../sash/sash.js';
+import { IBoundarySashes, Orientation, Sash } from '@/ui/base/sash/sash.js';
 import {
     AutoSizing,
     DistributeSizing,
@@ -25,11 +25,11 @@ import {
     LayoutPriority,
     Sizing,
     SplitView
-} from '../splitview/splitview.js';
-import './gridview.css';
+} from '@/ui/base/splitview/splitview.js';
+import '@/ui/base/grid/gridview.css';
 
-export { Orientation } from '../sash/sash.js';
-export { LayoutPriority, Sizing } from '../splitview/splitview.js';
+export { Orientation } from '@/ui/base/sash/sash.js';
+export { LayoutPriority, Sizing } from '@/ui/base/splitview/splitview.js';
 
 export type IGridViewStyles = ISplitViewStyles;
 

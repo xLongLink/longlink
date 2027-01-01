@@ -7,9 +7,9 @@ import { CharCode } from '@vswork/core/common/charCode.js';
 import { IDisposable } from '@vswork/core/common/lifecycle.js';
 import * as strings from '@vswork/core/common/strings.js';
 
-import { DefaultEndOfLine, ITextBuffer, ITextBufferBuilder, ITextBufferFactory } from '../../model.js';
-import { createLineStarts, createLineStartsFast, StringBuffer } from './pieceTreeBase.js';
-import { PieceTreeTextBuffer } from './pieceTreeTextBuffer.js';
+import { DefaultEndOfLine, ITextBuffer, ITextBufferBuilder, ITextBufferFactory } from '@/vs/editor/common/model.js';
+import { createLineStarts, createLineStartsFast, StringBuffer } from '@/vs/editor/common/model/pieceTreeTextBuffer/pieceTreeBase.js';
+import { PieceTreeTextBuffer } from '@/vs/editor/common/model/pieceTreeTextBuffer/pieceTreeTextBuffer.js';
 
 class PieceTreeTextBufferFactory implements ITextBufferFactory {
     constructor(

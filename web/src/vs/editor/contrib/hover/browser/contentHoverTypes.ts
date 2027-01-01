@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { ContentHoverComputerOptions } from './contentHoverComputer.js';
-import { HoverAnchor, IHoverPart } from './hoverTypes.js';
+import { ContentHoverComputerOptions } from '@/vs/editor/contrib/hover/browser/contentHoverComputer.js';
+import { HoverAnchor, IHoverPart } from '@/vs/editor/contrib/hover/browser/hoverTypes.js';
 
 export class ContentHoverResult {
     constructor(

@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { SyncDescriptor } from './descriptors.js';
-import { ServiceIdentifier } from './instantiation.js';
+import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
+import { ServiceIdentifier } from '@/vs/platform/instantiation/common/instantiation.js';
 
 export class ServiceCollection {
     private _entries = new Map<ServiceIdentifier<unknown>, unknown>();

@@ -20,11 +20,11 @@ import {
     IMarkerChange,
     MainContext,
     MainThreadDiagnosticsShape
-} from './extHost.protocol.js';
-import { ExtHostDocumentsAndEditors } from './extHostDocumentsAndEditors.js';
-import { IExtHostFileSystemInfo } from './extHostFileSystemInfo.js';
-import * as converter from './extHostTypeConverters.js';
-import { DiagnosticSeverity } from './extHostTypes.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
+import { ExtHostDocumentsAndEditors } from '@/vs/workbench/api/common/extHostDocumentsAndEditors.js';
+import { IExtHostFileSystemInfo } from '@/vs/workbench/api/common/extHostFileSystemInfo.js';
+import * as converter from '@/vs/workbench/api/common/extHostTypeConverters.js';
+import { DiagnosticSeverity } from '@/vs/workbench/api/common/extHostTypes.js';
 
 export class DiagnosticCollection implements vscode.DiagnosticCollection {
     readonly #proxy: MainThreadDiagnosticsShape | undefined;

@@ -13,7 +13,7 @@ import {
 } from '@vswork/platform/configuration/common/configurationRegistry.js';
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 
-import { ILanguageExtensionPoint } from './language.js';
+import { ILanguageExtensionPoint } from '@/vs/editor/common/languages/language.js';
 
 // Define extension point ids
 export const Extensions = { ModesRegistry: 'editor.modesRegistry' };

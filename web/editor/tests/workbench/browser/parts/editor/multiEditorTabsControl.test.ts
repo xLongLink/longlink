@@ -56,42 +56,42 @@ import {
     IEditorGroupsView,
     IEditorGroupView,
     IEditorPartsView
-} from '../../../../../../src/vs/workbench/browser/parts/editor/editor.js';
-import { EditorAddTabControl } from '../../../../../../src/vs/workbench/browser/parts/editor/editorAddTabControl.js';
+} from '@/vs/workbench/browser/parts/editor/editor.js';
+import { EditorAddTabControl } from '@/vs/workbench/browser/parts/editor/editorAddTabControl.js';
 import {
     IEditorTabContextMenuAdapter,
     IEditorTabContextMenuContext,
     registerEditorTabContextMenuAdapter
-} from '../../../../../../src/vs/workbench/browser/parts/editor/editorTabContextMenu.js';
-import { IEditorTransferVeto } from '../../../../../../src/vs/workbench/browser/parts/editor/editorTransferVeto.js';
-import { MultiEditorTabsControl } from '../../../../../../src/vs/workbench/browser/parts/editor/multiEditorTabsControl.js';
-import { MultiRowEditorControl } from '../../../../../../src/vs/workbench/browser/parts/editor/multiRowEditorTabsControl.js';
+} from '@/vs/workbench/browser/parts/editor/editorTabContextMenu.js';
+import { IEditorTransferVeto } from '@/vs/workbench/browser/parts/editor/editorTransferVeto.js';
+import { MultiEditorTabsControl } from '@/vs/workbench/browser/parts/editor/multiEditorTabsControl.js';
+import { MultiRowEditorControl } from '@/vs/workbench/browser/parts/editor/multiRowEditorTabsControl.js';
 import {
     EditorInputCapabilities,
     EditorsOrder,
     IEditorCommandsContext,
     IEditorPartOptions,
     Verbosity
-} from '../../../../../../src/vs/workbench/common/editor.js';
-import { EditorGroupModel } from '../../../../../../src/vs/workbench/common/editor/editorGroupModel.js';
-import { EditorInput } from '../../../../../../src/vs/workbench/common/editor/editorInput.js';
-import { DecorationsService } from '../../../../../../src/vs/workbench/services/decorations/browser/decorationsService.js';
-import { IDecorationsService } from '../../../../../../src/vs/workbench/services/decorations/common/decorations.js';
-import { IAuxiliaryEditorPart, IEditorGroup } from '../../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IHostService } from '../../../../../../src/vs/workbench/services/host/browser/host.js';
+} from '@/vs/workbench/common/editor.js';
+import { EditorGroupModel } from '@/vs/workbench/common/editor/editorGroupModel.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { DecorationsService } from '@/vs/workbench/services/decorations/browser/decorationsService.js';
+import { IDecorationsService } from '@/vs/workbench/services/decorations/common/decorations.js';
+import { IAuxiliaryEditorPart, IEditorGroup } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
 import {
     INotebookDocumentService,
     NotebookDocumentWorkbenchService
-} from '../../../../../../src/vs/workbench/services/notebook/common/notebookDocumentService.js';
+} from '@/vs/workbench/services/notebook/common/notebookDocumentService.js';
 import {
     createEditorPart,
     TestFileEditorInput,
     TestHostService,
     TestMenuService,
     workbenchInstantiationService
-} from '../../workbenchTestServices.js';
-import '../../../../../../src/vs/workbench/contrib/modernUI/browser/media/tabs.css';
-import '../../../../../../src/vs/workbench/contrib/modernUI/browser/connectedEditorTabs.js';
+} from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
+import '@/vs/workbench/contrib/modernUI/browser/media/tabs.css';
+import '@/vs/workbench/contrib/modernUI/browser/connectedEditorTabs.js';
 
 suite('MultiEditorTabsControl', () => {
     // WebKit mispositions RTL sticky Add controls: https://bugs.webkit.org/show_bug.cgi?id=203120

@@ -8,24 +8,24 @@ import { Disposable } from '@vswork/core/common/lifecycle.js';
 import { constObservable, derived, derivedObservableWithCache, IObservable } from '@vswork/core/common/observable.js';
 import { asCssVariable } from '@vswork/platform/theme/common/colorUtils.js';
 
-import { ICodeEditor } from '../../../../../../browser/editorBrowser.js';
-import { ObservableCodeEditor, observableCodeEditor } from '../../../../../../browser/observableCodeEditor.js';
-import { EditorOption } from '../../../../../../common/config/editorOptions.js';
-import { Rect } from '../../../../../../common/core/2d/rect.js';
-import { Position } from '../../../../../../common/core/position.js';
-import { Range } from '../../../../../../common/core/range.js';
-import { LineRange } from '../../../../../../common/core/ranges/lineRange.js';
-import { OffsetRange } from '../../../../../../common/core/ranges/offsetRange.js';
-import { InlineCompletionEditorType } from '../../../model/provideInlineCompletions.js';
-import { IInlineEditsView, InlineEditTabAction } from '../inlineEditsViewInterface.js';
-import { InlineEditWithChanges } from '../inlineEditWithChanges.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { ObservableCodeEditor, observableCodeEditor } from '@/vs/editor/browser/observableCodeEditor.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { Rect } from '@/vs/editor/common/core/2d/rect.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { LineRange } from '@/vs/editor/common/core/ranges/lineRange.js';
+import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
+import { InlineCompletionEditorType } from '@/vs/editor/contrib/inlineCompletions/browser/model/provideInlineCompletions.js';
+import { IInlineEditsView, InlineEditTabAction } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsViewInterface.js';
+import { InlineEditWithChanges } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditWithChanges.js';
 import {
     getEditorBackgroundColor,
     getOriginalBorderColor,
     INLINE_EDITS_BORDER_RADIUS,
     originalBackgroundColor
-} from '../theme.js';
-import { getPrefixTrim, mapOutFalsy, maxContentWidthInRange } from '../utils/utils.js';
+} from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/theme.js';
+import { getPrefixTrim, mapOutFalsy, maxContentWidthInRange } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/utils/utils.js';
 
 const HORIZONTAL_PADDING = 0;
 const VERTICAL_PADDING = 0;

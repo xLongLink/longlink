@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Emitter, Event } from '../common/event.js';
-import { Disposable, markAsSingleton, toDisposable } from '../common/lifecycle.js';
-import { getWindowId, onDidUnregisterWindow } from './dom.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Disposable, markAsSingleton, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { getWindowId, onDidUnregisterWindow } from '@/vs/base/browser/dom.js';
 
 type BackingStoreContext = CanvasRenderingContext2D & {
     webkitBackingStorePixelRatio?: number;

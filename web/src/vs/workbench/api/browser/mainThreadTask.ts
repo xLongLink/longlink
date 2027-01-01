@@ -39,13 +39,13 @@ import {
     TaskScope,
     TaskSource,
     TaskSourceKind
-} from '../../contrib/tasks/common/tasks.js';
-import { ITaskFilter, ITaskProvider, ITaskService } from '../../contrib/tasks/common/taskService.js';
-import { IResolvedVariables, IResolveSet } from '../../contrib/tasks/common/taskSystem.js';
-import { IConfigurationResolverService } from '../../services/configurationResolver/common/configurationResolver.js';
-import { ConfigurationResolverExpression } from '../../services/configurationResolver/common/configurationResolverExpression.js';
-import { extHostNamedCustomer, IExtHostContext } from '../../services/extensions/common/extHostCustomers.js';
-import { ExtHostContext, ExtHostTaskShape, MainContext, MainThreadTaskShape } from '../common/extHost.protocol.js';
+} from '@/vs/workbench/contrib/tasks/common/tasks.js';
+import { ITaskFilter, ITaskProvider, ITaskService } from '@/vs/workbench/contrib/tasks/common/taskService.js';
+import { IResolvedVariables, IResolveSet } from '@/vs/workbench/contrib/tasks/common/taskSystem.js';
+import { IConfigurationResolverService } from '@/vs/workbench/services/configurationResolver/common/configurationResolver.js';
+import { ConfigurationResolverExpression } from '@/vs/workbench/services/configurationResolver/common/configurationResolverExpression.js';
+import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
+import { ExtHostContext, ExtHostTaskShape, MainContext, MainThreadTaskShape } from '@/vs/workbench/api/common/extHost.protocol.js';
 import {
     ICustomExecutionDTO,
     IProcessExecutionDTO,
@@ -66,7 +66,7 @@ import {
     ITaskProcessStartedDTO,
     ITaskSourceDTO,
     ITaskSystemInfoDTO
-} from '../common/shared/tasks.js';
+} from '@/vs/workbench/api/common/shared/tasks.js';
 
 const TaskExecutionDTO = {
     from(value: ITaskExecution): ITaskExecutionDTO {

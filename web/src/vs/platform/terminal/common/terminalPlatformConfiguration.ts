@@ -13,10 +13,10 @@ import {
     Extensions,
     IConfigurationNode,
     IConfigurationRegistry
-} from '../../configuration/common/configurationRegistry.js';
-import { Registry } from '../../registry/common/platform.js';
-import { IExtensionTerminalProfile, ITerminalProfile, TerminalSettingId } from './terminal.js';
-import { createProfileSchemaEnums } from './terminalProfiles.js';
+} from '@/vs/platform/configuration/common/configurationRegistry.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { IExtensionTerminalProfile, ITerminalProfile, TerminalSettingId } from '@/vs/platform/terminal/common/terminal.js';
+import { createProfileSchemaEnums } from '@/vs/platform/terminal/common/terminalProfiles.js';
 
 export const terminalColorSchema: IJSONSchema = {
     type: ['string', 'null'],

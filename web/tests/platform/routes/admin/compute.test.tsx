@@ -1,16 +1,15 @@
 // @vitest-environment happy-dom
 import { QueryClient } from '@tanstack/react-query';
 import userEvent from '@testing-library/user-event';
+import { mockFetch } from '@web/tests/http';
+import { TestAccountProvider } from '@web/tests/platform/render';
+import { withMounted } from '@web/tests/render';
 import { act } from 'react';
 import { ErrorBoundary } from 'react-error-boundary';
 import { expect, it, vi } from 'vitest';
 
 import { ApiErrorContext } from '@/lib/errors';
 import Page from '@/platform/routes/admin/compute';
-
-import { mockFetch } from '../../../http';
-import { withMounted } from '../../../render';
-import { TestAccountProvider } from '../../render';
 
 type User = ReturnType<typeof userEvent.setup>;
 const yaml = 'apiVersion: v1\nusers:\n  - name: fixture\n    user:\n      token: test-only-token\n\n';

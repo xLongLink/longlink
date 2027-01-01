@@ -13,8 +13,8 @@ import {
 } from '@vswork/platform/meteredConnection/common/meteredConnection.js';
 import { IQuickInputService, IQuickPickItem } from '@vswork/platform/quickinput/common/quickInput.js';
 
-import { registerWorkbenchContribution2, WorkbenchPhase } from '../../../common/contributions.js';
-import { MeteredConnectionStatusContribution } from './meteredConnectionStatus.js';
+import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
+import { MeteredConnectionStatusContribution } from '@/vs/workbench/contrib/meteredConnection/browser/meteredConnectionStatus.js';
 
 import '@vswork/platform/meteredConnection/common/meteredConnection.config.contribution.js';
 

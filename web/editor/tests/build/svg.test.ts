@@ -9,9 +9,9 @@ import { suite, test, type TestContext } from 'node:test';
 import * as os from 'os';
 import * as path from 'path';
 
-import { copyFile } from '../../build/core/transpile.ts';
-import { compileWorkbench } from '../../build/workbench/standalone.ts';
-import { optimizeSvgFiles } from '../../build/workbench/svg.ts';
+import { copyFile } from '@web/editor/build/core/transpile.ts';
+import { compileWorkbench } from '@web/editor/build/workbench/standalone.ts';
+import { optimizeSvgFiles } from '@web/editor/build/workbench/svg.ts';
 
 const sourceSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
 	<rect x="0" y="0" width="16" height="16" fill="#ff0000"/>

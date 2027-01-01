@@ -5,17 +5,17 @@
 
 import { createFastDomNode, FastDomNode } from '@vswork/core/browser/fastDomNode.js';
 import { ArrayQueue } from '@vswork/core/common/arrays.js';
-import './glyphMargin.css';
-import { EditorOption } from '../../../common/config/editorOptions.js';
-import { Position } from '../../../common/core/position.js';
-import { Range } from '../../../common/core/range.js';
-import { GlyphMarginLane } from '../../../common/model.js';
-import * as viewEvents from '../../../common/viewEvents.js';
-import { ViewContext } from '../../../common/viewModel/viewContext.js';
-import { IGlyphMarginWidget, IGlyphMarginWidgetPosition } from '../../editorBrowser.js';
-import { DynamicViewOverlay } from '../../view/dynamicViewOverlay.js';
-import { RenderingContext, RestrictedRenderingContext } from '../../view/renderingContext.js';
-import { ViewPart } from '../../view/viewPart.js';
+import '@/vs/editor/browser/viewParts/glyphMargin/glyphMargin.css';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { GlyphMarginLane } from '@/vs/editor/common/model.js';
+import * as viewEvents from '@/vs/editor/common/viewEvents.js';
+import { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
+import { IGlyphMarginWidget, IGlyphMarginWidgetPosition } from '@/vs/editor/browser/editorBrowser.js';
+import { DynamicViewOverlay } from '@/vs/editor/browser/view/dynamicViewOverlay.js';
+import { RenderingContext, RestrictedRenderingContext } from '@/vs/editor/browser/view/renderingContext.js';
+import { ViewPart } from '@/vs/editor/browser/view/viewPart.js';
 
 /**
  * Represents a decoration that should be shown along the lines from `startLineNumber` to `endLineNumber`.

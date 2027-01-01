@@ -11,10 +11,10 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/comm
 import { CommandsRegistry } from '@vswork/platform/commands/common/commands.js';
 import { NullLogService } from '@vswork/platform/log/common/log.js';
 
-import { MainThreadCommandsShape } from '../../../../../src/vs/workbench/api/common/extHost.protocol.js';
-import { ExtHostCommands } from '../../../../../src/vs/workbench/api/common/extHostCommands.js';
-import { IExtHostTelemetry } from '../../../../../src/vs/workbench/api/common/extHostTelemetry.js';
-import { SingleProxyRPCProtocol } from '../common/testRPCProtocol.js';
+import { MainThreadCommandsShape } from '@/vs/workbench/api/common/extHost.protocol.js';
+import { ExtHostCommands } from '@/vs/workbench/api/common/extHostCommands.js';
+import { IExtHostTelemetry } from '@/vs/workbench/api/common/extHostTelemetry.js';
+import { SingleProxyRPCProtocol } from '@web/editor/tests/workbench/api/common/testRPCProtocol.js';
 
 suite('ExtHostCommands', function () {
     ensureNoDisposablesAreLeakedInTestSuite();

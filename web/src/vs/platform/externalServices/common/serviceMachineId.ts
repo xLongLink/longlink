@@ -6,9 +6,9 @@
 import { VSBuffer } from '@vswork/core/common/buffer.js';
 import { generateUuid, isUUID } from '@vswork/core/common/uuid.js';
 
-import { IEnvironmentService } from '../../environment/common/environment.js';
-import { IFileService } from '../../files/common/files.js';
-import { IStorageService, StorageScope, StorageTarget } from '../../storage/common/storage.js';
+import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
 
 export async function getServiceMachineId(
     environmentService: IEnvironmentService,

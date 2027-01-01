@@ -6,7 +6,7 @@
 import { Emitter } from '@vswork/core/common/event.js';
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 
-import { IMeteredConnectionService } from '../../../../../src/vs/platform/meteredConnection/common/meteredConnection.js';
+import { IMeteredConnectionService } from '@/vs/platform/meteredConnection/common/meteredConnection.js';
 
 export class TestMeteredConnectionService extends Disposable implements IMeteredConnectionService {
     declare readonly _serviceBrand: undefined;

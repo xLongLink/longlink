@@ -9,10 +9,10 @@ import { IContextKeyService } from '@vswork/platform/contextkey/common/contextke
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 import { IEditorProgressService } from '@vswork/platform/progress/common/progress.js';
 
-import { ConfigurationChangedEvent, IDiffEditorOptions, IEditorOptions } from '../../../common/config/editorOptions.js';
-import { ICodeEditor, IDiffEditorConstructionOptions } from '../../editorBrowser.js';
-import { ICodeEditorService } from '../../services/codeEditorService.js';
-import { DiffEditorWidget, IDiffCodeEditorWidgetOptions } from './diffEditorWidget.js';
+import { ConfigurationChangedEvent, IDiffEditorOptions, IEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
+import { ICodeEditor, IDiffEditorConstructionOptions } from '@/vs/editor/browser/editorBrowser.js';
+import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
+import { DiffEditorWidget, IDiffCodeEditorWidgetOptions } from '@/vs/editor/browser/widget/diffEditor/diffEditorWidget.js';
 export class EmbeddedDiffEditorWidget extends DiffEditorWidget {
     private readonly _parentEditor: ICodeEditor;
     private readonly _overwriteOptions: IDiffEditorOptions;

@@ -31,8 +31,8 @@ import {
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 import { IMarkerService, MarkerSeverity } from '@vswork/platform/markers/common/markers.js';
 
-import { IWorkbenchContribution } from '../../../common/contributions.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
+import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 
 export class EditorTextPropertySignalsContribution extends Disposable implements IWorkbenchContribution {
     private readonly _textProperties: TextProperty[];

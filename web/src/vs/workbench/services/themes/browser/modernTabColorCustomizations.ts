@@ -44,9 +44,9 @@ import {
     TAB_UNFOCUSED_HOVER_FOREGROUND,
     TAB_UNFOCUSED_INACTIVE_BACKGROUND,
     TAB_UNFOCUSED_INACTIVE_FOREGROUND
-} from '../../../common/theme.js';
-import { ColorThemeData } from '../common/colorThemeData.js';
-import { resolveTabDividerBorderCustomization } from '../common/tabDividerColor.js';
+} from '@/vs/workbench/common/theme.js';
+import { ColorThemeData } from '@/vs/workbench/services/themes/common/colorThemeData.js';
+import { resolveTabDividerBorderCustomization } from '@/vs/workbench/services/themes/common/tabDividerColor.js';
 
 /**
  * Resolves the tab color to emit as a Modern UI variable, or `undefined` to leave the CSS default in place.

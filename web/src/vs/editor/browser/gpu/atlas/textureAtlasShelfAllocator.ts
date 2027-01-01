@@ -5,9 +5,9 @@
 
 import { BugIndicatingError } from '@vswork/core/common/errors.js';
 
-import { ensureNonNullable } from '../gpuUtils.js';
-import type { IRasterizedGlyph } from '../raster/raster.js';
-import { type ITextureAtlasAllocator, type ITextureAtlasPageGlyph, UsagePreviewColors } from './atlas.js';
+import { ensureNonNullable } from '@/vs/editor/browser/gpu/gpuUtils.js';
+import type { IRasterizedGlyph } from '@/vs/editor/browser/gpu/raster/raster.js';
+import { type ITextureAtlasAllocator, type ITextureAtlasPageGlyph, UsagePreviewColors } from '@/vs/editor/browser/gpu/atlas/atlas.js';
 
 /**
  * The shelf allocator is a simple allocator that places glyphs in rows, starting a new row when the

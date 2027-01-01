@@ -9,16 +9,16 @@ import { DisposableStore } from '@vswork/core/common/lifecycle.js';
 import { URI, UriComponents } from '@vswork/core/common/uri.js';
 import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
 
-import { extHostNamedCustomer, IExtHostContext } from '../../services/extensions/common/extHostCustomers.js';
-import { IHostService } from '../../services/host/browser/host.js';
-import { IUserActivityService } from '../../services/userActivity/common/userActivityService.js';
+import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
+import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
+import { IUserActivityService } from '@/vs/workbench/services/userActivity/common/userActivityService.js';
 import {
     ExtHostContext,
     ExtHostWindowShape,
     IOpenUriOptions,
     MainContext,
     MainThreadWindowShape
-} from '../common/extHost.protocol.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
 
 @extHostNamedCustomer(MainContext.MainThreadWindow)
 export class MainThreadWindow implements MainThreadWindowShape {

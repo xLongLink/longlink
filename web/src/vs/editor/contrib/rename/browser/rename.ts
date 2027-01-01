@@ -27,7 +27,7 @@ import { INotificationService } from '@vswork/platform/notification/common/notif
 import { IEditorProgressService } from '@vswork/platform/progress/common/progress.js';
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 
-import { ICodeEditor } from '../../../browser/editorBrowser.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import {
     EditorAction,
     EditorCommand,
@@ -37,28 +37,28 @@ import {
     registerEditorContribution,
     registerModelAndPositionCommand,
     ServicesAccessor
-} from '../../../browser/editorExtensions.js';
-import { IBulkEditService } from '../../../browser/services/bulkEditService.js';
-import { ICodeEditorService } from '../../../browser/services/codeEditorService.js';
-import { IPosition, Position } from '../../../common/core/position.js';
-import { Range } from '../../../common/core/range.js';
-import { IEditorContribution } from '../../../common/editorCommon.js';
-import { EditorContextKeys } from '../../../common/editorContextKeys.js';
-import { LanguageFeatureRegistry } from '../../../common/languageFeatureRegistry.js';
+} from '@/vs/editor/browser/editorExtensions.js';
+import { IBulkEditService } from '@/vs/editor/browser/services/bulkEditService.js';
+import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
+import { IPosition, Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { IEditorContribution } from '@/vs/editor/common/editorCommon.js';
+import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
+import { LanguageFeatureRegistry } from '@/vs/editor/common/languageFeatureRegistry.js';
 import {
     NewSymbolNameTriggerKind,
     Rejection,
     RenameLocation,
     RenameProvider,
     WorkspaceEdit
-} from '../../../common/languages.js';
-import { ITextModel } from '../../../common/model.js';
-import { ILanguageFeaturesService } from '../../../common/services/languageFeatures.js';
-import { ITextResourceConfigurationService } from '../../../common/services/textResourceConfiguration.js';
-import { EditSources } from '../../../common/textModelEditSource.js';
-import { CodeEditorStateFlag, EditorStateCancellationTokenSource } from '../../editorState/browser/editorState.js';
-import { MessageController } from '../../message/browser/messageController.js';
-import { CONTEXT_RENAME_INPUT_VISIBLE, RenameWidget } from './renameWidget.js';
+} from '@/vs/editor/common/languages.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+import { ITextResourceConfigurationService } from '@/vs/editor/common/services/textResourceConfiguration.js';
+import { EditSources } from '@/vs/editor/common/textModelEditSource.js';
+import { CodeEditorStateFlag, EditorStateCancellationTokenSource } from '@/vs/editor/contrib/editorState/browser/editorState.js';
+import { MessageController } from '@/vs/editor/contrib/message/browser/messageController.js';
+import { CONTEXT_RENAME_INPUT_VISIBLE, RenameWidget } from '@/vs/editor/contrib/rename/browser/renameWidget.js';
 
 class RenameSkeleton {
     private readonly _providers: RenameProvider[];

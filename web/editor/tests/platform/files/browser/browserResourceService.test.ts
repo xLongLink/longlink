@@ -12,8 +12,8 @@ import { URI } from '@vswork/core/common/uri.js';
 import { mock } from '@vswork/core/tests/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { BrowserResourceService } from '../../../../../src/vs/platform/files/browser/browserResourceService.js';
-import { IFileContent, IFileService } from '../../../../../src/vs/platform/files/common/files.js';
+import { BrowserResourceService } from '@/vs/platform/files/browser/browserResourceService.js';
+import { IFileContent, IFileService } from '@/vs/platform/files/common/files.js';
 
 suite('BrowserResourceService', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

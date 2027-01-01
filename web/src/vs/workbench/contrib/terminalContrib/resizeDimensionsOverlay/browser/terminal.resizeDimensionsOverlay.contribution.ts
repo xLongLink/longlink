@@ -9,13 +9,13 @@ import { Disposable, type IDisposable, MutableDisposable } from '@vswork/core/co
 import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
 import type { Terminal as RawXtermTerminal } from '@xterm/xterm';
 
-import type { ITerminalContribution, IXtermTerminal } from '../../../terminal/browser/terminal.js';
+import type { ITerminalContribution, IXtermTerminal } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
 import {
     type ITerminalContributionContext,
     registerTerminalContribution
-} from '../../../terminal/browser/terminalExtensions.js';
-import { TerminalResizeDimensionsOverlaySettingId } from '../common/terminalResizeDimensionsOverlayConfiguration.js';
-import { TerminalResizeDimensionsOverlay } from './terminalResizeDimensionsOverlay.js';
+} from '@/vs/workbench/contrib/terminal/browser/terminalExtensions.js';
+import { TerminalResizeDimensionsOverlaySettingId } from '@/vs/workbench/contrib/terminalContrib/resizeDimensionsOverlay/common/terminalResizeDimensionsOverlayConfiguration.js';
+import { TerminalResizeDimensionsOverlay } from '@/vs/workbench/contrib/terminalContrib/resizeDimensionsOverlay/browser/terminalResizeDimensionsOverlay.js';
 
 class TerminalResizeDimensionsOverlayContribution extends Disposable implements ITerminalContribution {
     static readonly ID = 'terminal.resizeDimensionsOverlay';

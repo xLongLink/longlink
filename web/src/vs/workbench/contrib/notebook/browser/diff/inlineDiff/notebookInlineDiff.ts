@@ -10,25 +10,25 @@ import { autorun } from '@vswork/core/common/observable.js';
 import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { NotebookCellTextModel } from '../../../common/model/notebookCellTextModel.js';
-import { NotebookTextModel } from '../../../common/model/notebookTextModel.js';
-import { computeDiff } from '../../../common/notebookDiff.js';
-import { INotebookLoggingService } from '../../../common/notebookLoggingService.js';
-import { INotebookEditorWorkerService } from '../../../common/services/notebookWorkerService.js';
-import { INotebookEditor, INotebookEditorContribution } from '../../notebookBrowser.js';
-import { registerNotebookContribution } from '../../notebookEditorExtensions.js';
-import { CellDiffInfo } from '../notebookDiffViewModel.js';
-import { NotebookCellDiffDecorator } from './notebookCellDiffDecorator.js';
-import { NotebookDeletedCellDecorator } from './notebookDeletedCellDecorator.js';
-import { NotebookInsertedCellDecorator } from './notebookInsertedCellDecorator.js';
+import { NotebookCellTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookCellTextModel.js';
+import { NotebookTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
+import { computeDiff } from '@/vs/workbench/contrib/notebook/common/notebookDiff.js';
+import { INotebookLoggingService } from '@/vs/workbench/contrib/notebook/common/notebookLoggingService.js';
+import { INotebookEditorWorkerService } from '@/vs/workbench/contrib/notebook/common/services/notebookWorkerService.js';
+import { INotebookEditor, INotebookEditorContribution } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { registerNotebookContribution } from '@/vs/workbench/contrib/notebook/browser/notebookEditorExtensions.js';
+import { CellDiffInfo } from '@/vs/workbench/contrib/notebook/browser/diff/notebookDiffViewModel.js';
+import { NotebookCellDiffDecorator } from '@/vs/workbench/contrib/notebook/browser/diff/inlineDiff/notebookCellDiffDecorator.js';
+import { NotebookDeletedCellDecorator } from '@/vs/workbench/contrib/notebook/browser/diff/inlineDiff/notebookDeletedCellDecorator.js';
+import { NotebookInsertedCellDecorator } from '@/vs/workbench/contrib/notebook/browser/diff/inlineDiff/notebookInsertedCellDecorator.js';
 import {
     INotebookOriginalCellModelFactory,
     OriginalNotebookCellModelFactory
-} from './notebookOriginalCellModelFactory.js';
+} from '@/vs/workbench/contrib/notebook/browser/diff/inlineDiff/notebookOriginalCellModelFactory.js';
 import {
     INotebookOriginalModelReferenceFactory,
     NotebookOriginalModelReferenceFactory
-} from './notebookOriginalModelRefFactory.js';
+} from '@/vs/workbench/contrib/notebook/browser/diff/inlineDiff/notebookOriginalModelRefFactory.js';
 
 export class NotebookInlineDiffDecorationContribution extends Disposable implements INotebookEditorContribution {
     static ID: string = 'workbench.notebook.inlineDiffDecoration';

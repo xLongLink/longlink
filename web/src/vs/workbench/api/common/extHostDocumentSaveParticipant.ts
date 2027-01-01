@@ -11,16 +11,16 @@ import { IExtensionDescription } from '@vswork/platform/extensions/common/extens
 import { ILogService } from '@vswork/platform/log/common/log.js';
 import type * as vscode from 'vscode';
 
-import { SaveReason } from '../../common/editor.js';
-import { SerializableObjectWithBuffers } from '../../services/extensions/common/proxyIdentifier.js';
+import { SaveReason } from '@/vs/workbench/common/editor.js';
+import { SerializableObjectWithBuffers } from '@/vs/workbench/services/extensions/common/proxyIdentifier.js';
 import {
     ExtHostDocumentSaveParticipantShape,
     IWorkspaceEditDto,
     MainThreadBulkEditsShape
-} from './extHost.protocol.js';
-import { ExtHostDocuments } from './extHostDocuments.js';
-import { EndOfLine, Range, TextDocumentSaveReason } from './extHostTypeConverters.js';
-import { TextEdit } from './extHostTypes.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
+import { ExtHostDocuments } from '@/vs/workbench/api/common/extHostDocuments.js';
+import { EndOfLine, Range, TextDocumentSaveReason } from '@/vs/workbench/api/common/extHostTypeConverters.js';
+import { TextEdit } from '@/vs/workbench/api/common/extHostTypes.js';
 
 type SaveListener = (event: vscode.TextDocumentWillSaveEvent) => unknown;
 type Listener = [SaveListener, unknown, IExtensionDescription];

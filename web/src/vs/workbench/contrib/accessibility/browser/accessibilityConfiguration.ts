@@ -24,9 +24,9 @@ import {
     Extensions as WorkbenchExtensions,
     IConfigurationMigrationRegistry,
     workbenchConfigurationNodeBase
-} from '../../../common/configuration.js';
-import { IWorkbenchContribution } from '../../../common/contributions.js';
-import { AccessibilityVoiceSettingId, ISpeechService, SPEECH_LANGUAGES } from '../../speech/common/speechService.js';
+} from '@/vs/workbench/common/configuration.js';
+import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
+import { AccessibilityVoiceSettingId, ISpeechService, SPEECH_LANGUAGES } from '@/vs/workbench/contrib/speech/common/speechService.js';
 
 export const accessibilityHelpIsShown = new RawContextKey<boolean>('accessibilityHelpIsShown', false, true);
 export const accessibleViewIsShown = new RawContextKey<boolean>('accessibleViewIsShown', false, true);

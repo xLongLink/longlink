@@ -5,12 +5,12 @@
 
 import assert from 'assert';
 
-import { getWindow } from '../../../../../../src/vs/base/browser/dom.js';
-import { IRadioOptions, Radio } from '../../../../../../src/ui/base/radio/radio.js';
-import { mainWindow } from '../../../../../../src/vs/base/browser/window.js';
-import { timeout } from '../../../../../../src/vs/base/common/async.js';
-import { toDisposable } from '../../../../../../src/vs/base/common/lifecycle.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../common/utils.js';
+import { getWindow } from '@/vs/base/browser/dom.js';
+import { IRadioOptions, Radio } from '@/ui/base/radio/radio.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { timeout } from '@/vs/base/common/async.js';
+import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 suite('Radio', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

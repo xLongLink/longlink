@@ -7,14 +7,13 @@ import { ApiBoundary, ApiConfirmationProvider } from '@/components/api';
 import { api } from '@/lib/api';
 import type { OrganizationContext } from '@/platform/layouts/organization-access';
 import * as permissions from '@/platform/permissions';
-
-import InvitationsSection from './invitations';
-import Invoices from './invoices';
-import MembersSection from './members';
-import { type SettingsPanel, settingsPanel } from './navigation';
-import PaymentMethods from './payment-methods';
-import Registries from './registries';
-import Usage from './usage';
+import InvitationsSection from '@/platform/routes/orgs/invitations';
+import Invoices from '@/platform/routes/orgs/invoices';
+import MembersSection from '@/platform/routes/orgs/members';
+import { type SettingsPanel, settingsPanel } from '@/platform/routes/orgs/navigation';
+import PaymentMethods from '@/platform/routes/orgs/payment-methods';
+import Registries from '@/platform/routes/orgs/registries';
+import Usage from '@/platform/routes/orgs/usage';
 
 /** Shares organization identity and permissions while sections own resource lifetimes. */
 export default function OrganizationSettings() {

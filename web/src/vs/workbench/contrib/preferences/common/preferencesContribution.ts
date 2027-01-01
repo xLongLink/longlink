@@ -17,24 +17,24 @@ import { IInstantiationService } from '@vswork/platform/instantiation/common/ins
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 import { IWorkspaceContextService, WorkbenchState } from '@vswork/platform/workspace/common/workspace.js';
 
-import { workbenchConfigurationNodeBase } from '../../../common/configuration.js';
-import { IWorkbenchContribution } from '../../../common/contributions.js';
-import { EditorInputWithOptions } from '../../../common/editor.js';
+import { workbenchConfigurationNodeBase } from '@/vs/workbench/common/configuration.js';
+import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
+import { EditorInputWithOptions } from '@/vs/workbench/common/editor.js';
 import {
     IEditorResolverService,
     RegisteredEditorPriority
-} from '../../../services/editor/common/editorResolverService.js';
+} from '@/vs/workbench/services/editor/common/editorResolverService.js';
 import {
     DEFAULT_SETTINGS_EDITOR_SETTING,
     FOLDER_SETTINGS_PATH,
     IPreferencesService,
     ISettingsEditorOptions,
     USE_SPLIT_JSON_SETTING
-} from '../../../services/preferences/common/preferences.js';
-import { SplitSettingsEditorInput } from '../../../services/preferences/common/preferencesEditorInput.js';
-import { ITextEditorService } from '../../../services/textfile/common/textEditorService.js';
-import { IUserDataProfileService } from '../../../services/userDataProfile/common/userDataProfile.js';
-import { SettingsFileSystemProvider } from './settingsFilesystemProvider.js';
+} from '@/vs/workbench/services/preferences/common/preferences.js';
+import { SplitSettingsEditorInput } from '@/vs/workbench/services/preferences/common/preferencesEditorInput.js';
+import { ITextEditorService } from '@/vs/workbench/services/textfile/common/textEditorService.js';
+import { IUserDataProfileService } from '@/vs/workbench/services/userDataProfile/common/userDataProfile.js';
+import { SettingsFileSystemProvider } from '@/vs/workbench/contrib/preferences/common/settingsFilesystemProvider.js';
 
 export class PreferencesContribution extends Disposable implements IWorkbenchContribution {
     static readonly ID = 'workbench.contrib.preferences';

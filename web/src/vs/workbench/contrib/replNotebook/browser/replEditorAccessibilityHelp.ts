@@ -13,8 +13,8 @@ import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js
  *--------------------------------------------------------------------------------------------*/
 import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { AccessibilityVerbositySettingId } from '../../accessibility/browser/accessibilityConfiguration.js';
-import { IS_COMPOSITE_NOTEBOOK, NOTEBOOK_CELL_LIST_FOCUSED } from '../../notebook/common/notebookContextKeys.js';
+import { AccessibilityVerbositySettingId } from '@/vs/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
+import { IS_COMPOSITE_NOTEBOOK, NOTEBOOK_CELL_LIST_FOCUSED } from '@/vs/workbench/contrib/notebook/common/notebookContextKeys.js';
 
 export class ReplEditorInputAccessibilityHelp implements IAccessibleViewImplementation {
     readonly priority = 105;

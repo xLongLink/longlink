@@ -16,22 +16,22 @@ import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindings
 import { TerminalCapability } from '@vswork/platform/terminal/common/capabilities/capabilities.js';
 import { TerminalLocation } from '@vswork/platform/terminal/common/terminal.js';
 
-import { ResourceContextKey } from '../../../../common/contextkeys.js';
+import { ResourceContextKey } from '@/vs/workbench/common/contextkeys.js';
 import {
     accessibleViewCurrentProviderId,
     accessibleViewIsShown
-} from '../../../accessibility/browser/accessibilityConfiguration.js';
-import type { ITerminalContribution, ITerminalInstance } from '../../../terminal/browser/terminal.js';
-import { registerActiveInstanceAction, registerTerminalAction } from '../../../terminal/browser/terminalActions.js';
+} from '@/vs/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
+import type { ITerminalContribution, ITerminalInstance } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
+import { registerActiveInstanceAction, registerTerminalAction } from '@/vs/workbench/contrib/terminal/browser/terminalActions.js';
 import {
     type ITerminalContributionContext,
     registerTerminalContribution
-} from '../../../terminal/browser/terminalExtensions.js';
-import { TERMINAL_VIEW_ID } from '../../../terminal/common/terminal.js';
-import { TerminalContextKeys } from '../../../terminal/common/terminalContextKey.js';
-import { clearShellFileHistory, getCommandHistory, getDirectoryHistory } from '../common/history.js';
-import { TerminalHistoryCommandId } from '../common/terminal.history.js';
-import { showRunRecentQuickPick } from './terminalRunRecentQuickPick.js';
+} from '@/vs/workbench/contrib/terminal/browser/terminalExtensions.js';
+import { TERMINAL_VIEW_ID } from '@/vs/workbench/contrib/terminal/common/terminal.js';
+import { TerminalContextKeys } from '@/vs/workbench/contrib/terminal/common/terminalContextKey.js';
+import { clearShellFileHistory, getCommandHistory, getDirectoryHistory } from '@/vs/workbench/contrib/terminalContrib/history/common/history.js';
+import { TerminalHistoryCommandId } from '@/vs/workbench/contrib/terminalContrib/history/common/terminal.history.js';
+import { showRunRecentQuickPick } from '@/vs/workbench/contrib/terminalContrib/history/browser/terminalRunRecentQuickPick.js';
 
 // #region Terminal Contributions
 

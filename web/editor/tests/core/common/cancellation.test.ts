@@ -9,10 +9,10 @@ import {
     CancellationToken,
     CancellationTokenPool,
     CancellationTokenSource
-} from '../../../../src/vs/base/common/cancellation.js';
-import { CancellationError, isCancellationError } from '../../../../src/vs/base/common/errors.js';
-import { DisposableStore } from '../../../../src/vs/base/common/lifecycle.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from './utils.js';
+} from '@/vs/base/common/cancellation.js';
+import { CancellationError, isCancellationError } from '@/vs/base/common/errors.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 suite('CancellationToken', function () {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

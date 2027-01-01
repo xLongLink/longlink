@@ -14,11 +14,11 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/comm
 import { NullLogService } from '@vswork/platform/log/common/log.js';
 import { MockContextKeyService } from '@vswork/platform/tests/keybinding/common/mockKeybindingService.js';
 
-import { MainThreadTimeline } from '../../../../../src/vs/workbench/api/browser/mainThreadTimeline.js';
-import { ExtHostTimelineShape } from '../../../../../src/vs/workbench/api/common/extHost.protocol.js';
-import { TimelineTriggerKind } from '../../../../../src/vs/workbench/contrib/timeline/common/timeline.js';
-import { TimelineService } from '../../../../../src/vs/workbench/contrib/timeline/common/timelineService.js';
-import { SingleProxyRPCProtocol } from '../common/testRPCProtocol.js';
+import { MainThreadTimeline } from '@/vs/workbench/api/browser/mainThreadTimeline.js';
+import { ExtHostTimelineShape } from '@/vs/workbench/api/common/extHost.protocol.js';
+import { TimelineTriggerKind } from '@/vs/workbench/contrib/timeline/common/timeline.js';
+import { TimelineService } from '@/vs/workbench/contrib/timeline/common/timelineService.js';
+import { SingleProxyRPCProtocol } from '@web/editor/tests/workbench/api/common/testRPCProtocol.js';
 
 suite('MainThreadTimeline', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

@@ -32,24 +32,24 @@ import {
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 import { registerIcon } from '@vswork/platform/theme/common/iconRegistry.js';
 
-import { EditorFontLigatures, EditorOption, IComputedEditorOptions } from '../../../../common/config/editorOptions.js';
-import { Position } from '../../../../common/core/position.js';
-import { Range } from '../../../../common/core/range.js';
-import { LineRange } from '../../../../common/core/ranges/lineRange.js';
-import { OffsetRange } from '../../../../common/core/ranges/offsetRange.js';
-import { DetailedLineRangeMapping, LineRangeMapping } from '../../../../common/diff/rangeMapping.js';
-import { ILanguageIdCodec } from '../../../../common/languages.js';
-import { ILanguageService } from '../../../../common/languages/language.js';
-import { ITextModel, TextModelResolvedOptions } from '../../../../common/model.js';
-import { LineTokens } from '../../../../common/tokens/lineTokens.js';
-import { RenderLineInput, renderViewLine2 } from '../../../../common/viewLayout/viewLineRenderer.js';
-import { ViewLineRenderingData } from '../../../../common/viewModel.js';
-import { applyFontInfo } from '../../../config/domFontInfo.js';
-import { applyStyle } from '../utils.js';
-import './accessibleDiffViewer.css';
+import { EditorFontLigatures, EditorOption, IComputedEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { LineRange } from '@/vs/editor/common/core/ranges/lineRange.js';
+import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
+import { DetailedLineRangeMapping, LineRangeMapping } from '@/vs/editor/common/diff/rangeMapping.js';
+import { ILanguageIdCodec } from '@/vs/editor/common/languages.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { ITextModel, TextModelResolvedOptions } from '@/vs/editor/common/model.js';
+import { LineTokens } from '@/vs/editor/common/tokens/lineTokens.js';
+import { RenderLineInput, renderViewLine2 } from '@/vs/editor/common/viewLayout/viewLineRenderer.js';
+import { ViewLineRenderingData } from '@/vs/editor/common/viewModel.js';
+import { applyFontInfo } from '@/vs/editor/browser/config/domFontInfo.js';
+import { applyStyle } from '@/vs/editor/browser/widget/diffEditor/utils.js';
+import '@/vs/editor/browser/widget/diffEditor/components/accessibleDiffViewer.css';
 import { toAction } from '@vswork/core/common/actions.js';
 
-import { DiffEditorEditors } from './diffEditorEditors.js';
+import { DiffEditorEditors } from '@/vs/editor/browser/widget/diffEditor/components/diffEditorEditors.js';
 
 const accessibleDiffViewerInsertIcon = registerIcon(
     'diff-review-insert',

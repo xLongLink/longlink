@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import './media/singleeditortabscontrol.css';
+import '@/vs/workbench/browser/parts/editor/media/singleeditortabscontrol.css';
 import { Dimension } from '@vswork/core/browser/dom.js';
 
-import { IToolbarActions } from '../../../common/editor.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
-import { EditorTabsControl } from './editorTabsControl.js';
-import { IEditorTitleControlDimensions } from './editorTitleControl.js';
+import { IToolbarActions } from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { EditorTabsControl } from '@/vs/workbench/browser/parts/editor/editorTabsControl.js';
+import { IEditorTitleControlDimensions } from '@/vs/workbench/browser/parts/editor/editorTitleControl.js';
 
 export class NoEditorTabsControl extends EditorTabsControl {
     private activeEditor: EditorInput | null = null;

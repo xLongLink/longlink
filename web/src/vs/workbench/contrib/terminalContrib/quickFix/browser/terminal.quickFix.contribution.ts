@@ -11,16 +11,16 @@ import { IInstantiationService } from '@vswork/platform/instantiation/common/ins
 import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
 import type { Terminal as RawXtermTerminal } from '@xterm/xterm';
 
-import { ITerminalContribution, ITerminalInstance, IXtermTerminal } from '../../../terminal/browser/terminal.js';
-import { registerActiveInstanceAction } from '../../../terminal/browser/terminalActions.js';
+import { ITerminalContribution, ITerminalInstance, IXtermTerminal } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
+import { registerActiveInstanceAction } from '@/vs/workbench/contrib/terminal/browser/terminalActions.js';
 import {
     type ITerminalContributionContext,
     registerTerminalContribution
-} from '../../../terminal/browser/terminalExtensions.js';
-import { TerminalContextKeys } from '../../../terminal/common/terminalContextKey.js';
-import './media/terminalQuickFix.css';
-import { ITerminalQuickFixService } from './quickFix.js';
-import { TerminalQuickFixAddon } from './quickFixAddon.js';
+} from '@/vs/workbench/contrib/terminal/browser/terminalExtensions.js';
+import { TerminalContextKeys } from '@/vs/workbench/contrib/terminal/common/terminalContextKey.js';
+import '@/vs/workbench/contrib/terminalContrib/quickFix/browser/media/terminalQuickFix.css';
+import { ITerminalQuickFixService } from '@/vs/workbench/contrib/terminalContrib/quickFix/browser/quickFix.js';
+import { TerminalQuickFixAddon } from '@/vs/workbench/contrib/terminalContrib/quickFix/browser/quickFixAddon.js';
 import {
     freePort,
     gitCreatePr,
@@ -30,8 +30,8 @@ import {
     gitTwoDashes,
     pwshGeneralError,
     pwshUnixCommandNotFoundError
-} from './terminalQuickFixBuiltinActions.js';
-import { TerminalQuickFixService } from './terminalQuickFixService.js';
+} from '@/vs/workbench/contrib/terminalContrib/quickFix/browser/terminalQuickFixBuiltinActions.js';
+import { TerminalQuickFixService } from '@/vs/workbench/contrib/terminalContrib/quickFix/browser/terminalQuickFixService.js';
 
 // #region Services
 

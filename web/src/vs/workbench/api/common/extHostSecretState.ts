@@ -7,8 +7,8 @@ import { asPromise } from '@vswork/core/common/async.js';
 import { Emitter } from '@vswork/core/common/event.js';
 import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { ExtHostSecretStateShape, MainContext, MainThreadSecretStateShape } from './extHost.protocol.js';
-import { IExtHostRpcService } from './extHostRpcService.js';
+import { ExtHostSecretStateShape, MainContext, MainThreadSecretStateShape } from '@/vs/workbench/api/common/extHost.protocol.js';
+import { IExtHostRpcService } from '@/vs/workbench/api/common/extHostRpcService.js';
 
 export class ExtHostSecretState implements ExtHostSecretStateShape {
     private _proxy: MainThreadSecretStateShape;

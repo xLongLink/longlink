@@ -10,7 +10,7 @@ import { localize } from '@vswork/core/nls.js';
 import { IExtensionDescription } from '@vswork/platform/extensions/common/extensions.js';
 import type * as vscode from 'vscode';
 
-import { checkProposedApiEnabled } from '../../services/extensions/common/extensions.js';
+import { checkProposedApiEnabled } from '@/vs/workbench/services/extensions/common/extensions.js';
 import {
     ExtHostStatusBarShape,
     ICommandDto,
@@ -18,15 +18,15 @@ import {
     MainContext,
     MainThreadStatusBarShape,
     StatusBarItemDto
-} from './extHost.protocol.js';
-import { CommandsConverter } from './extHostCommands.js';
-import { MarkdownString } from './extHostTypeConverters.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
+import { CommandsConverter } from '@/vs/workbench/api/common/extHostCommands.js';
+import { MarkdownString } from '@/vs/workbench/api/common/extHostTypeConverters.js';
 import {
     asStatusBarItemIdentifier,
     Disposable,
     StatusBarAlignment as ExtHostStatusBarAlignment,
     ThemeColor
-} from './extHostTypes.js';
+} from '@/vs/workbench/api/common/extHostTypes.js';
 
 export class ExtHostStatusBarEntry implements vscode.StatusBarItem {
     private static ID_GEN = 0;

@@ -5,9 +5,9 @@
 
 import { illegalArgument } from '@vswork/core/common/errors.js';
 
-import { es5ClassCompat } from './es5ClassCompat.js';
-import { Position } from './position.js';
-import { Range } from './range.js';
+import { es5ClassCompat } from '@/vs/workbench/api/common/extHostTypes/es5ClassCompat.js';
+import { Position } from '@/vs/workbench/api/common/extHostTypes/position.js';
+import { Range } from '@/vs/workbench/api/common/extHostTypes/range.js';
 
 export enum EndOfLine {
     LF = 1,

@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { isObject, isTypedArray, isUndefinedOrNull } from './types.js';
+import { isObject, isTypedArray, isUndefinedOrNull } from '@/vs/base/common/types.js';
 
 export function deepClone<T>(obj: T): T;
 export function deepClone(obj: unknown): unknown {

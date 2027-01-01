@@ -14,20 +14,20 @@ import { ITextResourceConfigurationService } from '@vswork/editor/common/service
 import { IFileService } from '@vswork/platform/files/common/files.js';
 import { ILabelService } from '@vswork/platform/label/common/label.js';
 
-import { ICustomEditorLabelService } from '../../services/editor/common/customEditorLabelService.js';
-import { IEditorService } from '../../services/editor/common/editorService.js';
-import { IFilesConfigurationService } from '../../services/filesConfiguration/common/filesConfigurationService.js';
-import { ILanguageSupport, ITextFileSaveOptions, ITextFileService } from '../../services/textfile/common/textfiles.js';
+import { ICustomEditorLabelService } from '@/vs/workbench/services/editor/common/customEditorLabelService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IFilesConfigurationService } from '@/vs/workbench/services/filesConfiguration/common/filesConfigurationService.js';
+import { ILanguageSupport, ITextFileSaveOptions, ITextFileService } from '@/vs/workbench/services/textfile/common/textfiles.js';
 import {
     DEFAULT_EDITOR_ASSOCIATION,
     GroupIdentifier,
     IRevertOptions,
     isResourceEditorInput,
     IUntypedEditorInput
-} from '../editor.js';
-import { EditorInput } from './editorInput.js';
-import { AbstractResourceEditorInput } from './resourceEditorInput.js';
-import { TextResourceEditorModel } from './textResourceEditorModel.js';
+} from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { AbstractResourceEditorInput } from '@/vs/workbench/common/editor/resourceEditorInput.js';
+import { TextResourceEditorModel } from '@/vs/workbench/common/editor/textResourceEditorModel.js';
 
 /**
  * The base class for all editor inputs that open in text editors.

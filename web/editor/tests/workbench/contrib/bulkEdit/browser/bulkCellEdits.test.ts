@@ -12,15 +12,15 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/comm
 import { IProgress } from '@vswork/platform/progress/common/progress.js';
 import { UndoRedoGroup, UndoRedoSource } from '@vswork/platform/undoRedo/common/undoRedo.js';
 
-import { BulkCellEdits, ResourceNotebookCellEdit } from '../../../../../../src/vs/workbench/contrib/bulkEdit/browser/bulkCellEdits.js';
-import { NotebookTextModel } from '../../../../../../src/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
+import { BulkCellEdits, ResourceNotebookCellEdit } from '@/vs/workbench/contrib/bulkEdit/browser/bulkCellEdits.js';
+import { NotebookTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
 import {
     CellEditType,
     CellUri,
     IResolvedNotebookEditorModel
-} from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookCommon.js';
-import { INotebookEditorModelResolverService } from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookEditorModelResolverService.js';
-import { TestEditorService } from '../../../browser/workbenchTestServices.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { INotebookEditorModelResolverService } from '@/vs/workbench/contrib/notebook/common/notebookEditorModelResolverService.js';
+import { TestEditorService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 
 suite('BulkCellEdits', function () {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

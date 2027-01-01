@@ -28,16 +28,16 @@ import { IProductService } from '@vswork/platform/product/common/productService.
 import { IStorageService, StorageScope } from '@vswork/platform/storage/common/storage.js';
 import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
 
-import { IWorkbenchContribution } from '../../../common/contributions.js';
-import { DEFAULT_ACCOUNT_SIGN_IN_COMMAND } from '../../accounts/browser/defaultAccount.js';
+import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
+import { DEFAULT_ACCOUNT_SIGN_IN_COMMAND } from '@/vs/workbench/services/accounts/browser/defaultAccount.js';
 import {
     AccountPolicyGateState,
     AccountPolicyGateUnsatisfiedReason,
     ChatAccountPolicyGateActiveContext,
     IAccountPolicyGateInfo,
     IAccountPolicyGateService
-} from '../common/accountPolicyService.js';
-import { getOrganizationSupportActionLabel, openOrganizationSupport } from '../common/organizationSupport.js';
+} from '@/vs/workbench/services/policies/common/accountPolicyService.js';
+import { getOrganizationSupportActionLabel, openOrganizationSupport } from '@/vs/workbench/services/policies/common/organizationSupport.js';
 
 const NOTIFICATION_DISMISSED_KEY = 'accountPolicy.gateNotificationDismissed';
 

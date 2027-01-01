@@ -13,13 +13,13 @@ import { toDisposable } from '@vswork/core/common/lifecycle.js';
 import { upcastPartial } from '@vswork/core/tests/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { MenuItemAction } from '../../../../../src/vs/platform/actions/common/actions.js';
-import { ContextMenuHandler } from '../../../../../src/vs/platform/contextview/browser/contextMenuHandler.js';
-import { IContextViewDelegate, IContextViewService } from '../../../../../src/vs/platform/contextview/browser/contextView.js';
-import { NullTelemetryService } from '../../../../../src/vs/platform/telemetry/common/telemetryUtils.js';
-import { NullCommandService } from '../../commands/common/nullCommandService.js';
-import { MockContextKeyService, MockKeybindingService } from '../../keybinding/common/mockKeybindingService.js';
-import { TestNotificationService } from '../../notification/common/testNotificationService.js';
+import { MenuItemAction } from '@/vs/platform/actions/common/actions.js';
+import { ContextMenuHandler } from '@/vs/platform/contextview/browser/contextMenuHandler.js';
+import { IContextViewDelegate, IContextViewService } from '@/vs/platform/contextview/browser/contextView.js';
+import { NullTelemetryService } from '@/vs/platform/telemetry/common/telemetryUtils.js';
+import { NullCommandService } from '@web/editor/tests/platform/commands/common/nullCommandService.js';
+import { MockContextKeyService, MockKeybindingService } from '@web/editor/tests/platform/keybinding/common/mockKeybindingService.js';
+import { TestNotificationService } from '@web/editor/tests/platform/notification/common/testNotificationService.js';
 
 suite('ContextMenuHandler', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

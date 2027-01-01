@@ -15,17 +15,17 @@ import { isLinux, isMacintosh, isWindows } from '@vswork/core/common/platform.js
 import { IExtUri, isEqualAuthority } from '@vswork/core/common/resources.js';
 import { URI } from '@vswork/core/common/uri.js';
 
-import { IFolderBackupInfo, IWorkspaceBackupInfo } from '../../backup/common/backup.js';
-import { createDecorator } from '../../instantiation/common/instantiation.js';
-import { ILogService } from '../../log/common/log.js';
-import { getRemoteAuthority } from '../../remote/common/remoteHosts.js';
+import { IFolderBackupInfo, IWorkspaceBackupInfo } from '@/vs/platform/backup/common/backup.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { getRemoteAuthority } from '@/vs/platform/remote/common/remoteHosts.js';
 import {
     IBaseWorkspace,
     IRawFileWorkspaceFolder,
     IRawUriWorkspaceFolder,
     IWorkspaceIdentifier,
     WorkspaceFolder
-} from '../../workspace/common/workspace.js';
+} from '@/vs/platform/workspace/common/workspace.js';
 
 export const IWorkspacesService = createDecorator<IWorkspacesService>('workspacesService');
 

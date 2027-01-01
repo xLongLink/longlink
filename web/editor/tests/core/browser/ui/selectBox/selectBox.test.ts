@@ -5,11 +5,11 @@
 
 import assert from 'assert';
 
-import { AnchorPosition, IContextViewProvider, IDelegate } from '../../../../../../src/ui/base/contextview/contextview.js';
-import { ISelectOptionItem, unthemedSelectBoxStyles } from '../../../../../../src/ui/base/selectBox/selectBox.js';
-import { SelectBoxList } from '../../../../../../src/ui/base/selectBox/selectBoxCustom.js';
-import { Disposable, IDisposable, MutableDisposable, toDisposable } from '../../../../../../src/vs/base/common/lifecycle.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../common/utils.js';
+import { AnchorPosition, IContextViewProvider, IDelegate } from '@/ui/base/contextview/contextview.js';
+import { ISelectOptionItem, unthemedSelectBoxStyles } from '@/ui/base/selectBox/selectBox.js';
+import { SelectBoxList } from '@/ui/base/selectBox/selectBoxCustom.js';
+import { Disposable, IDisposable, MutableDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 class TestContextViewProvider extends Disposable implements IContextViewProvider {
     readonly container = document.createElement('div');

@@ -12,7 +12,7 @@ import {
     IMergedEnvironmentVariableCollection
 } from '@vswork/platform/terminal/common/environmentVariable.js';
 
-import { ITerminalStatus } from './terminal.js';
+import { ITerminalStatus } from '@/vs/workbench/contrib/terminal/common/terminal.js';
 
 export const IEnvironmentVariableService = createDecorator<IEnvironmentVariableService>('environmentVariableService');
 

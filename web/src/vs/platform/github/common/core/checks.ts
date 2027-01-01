@@ -5,9 +5,9 @@
 
 import { CancellationToken } from '@vswork/core/common/cancellation.js';
 
-import { ApiPaginationOptions, ApiRequestOptions } from '../client/request.js';
-import { PageOptions, RepositoryRef } from '../client/types.js';
-import { CheckConclusion, CheckStatus } from './core.js';
+import { ApiPaginationOptions, ApiRequestOptions } from '@/vs/platform/github/common/client/request.js';
+import { PageOptions, RepositoryRef } from '@/vs/platform/github/common/client/types.js';
+import { CheckConclusion, CheckStatus } from '@/vs/platform/github/common/core/core.js';
 
 /** Integration identity attached to a check run or suite. */
 export interface CheckApp {

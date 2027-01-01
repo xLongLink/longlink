@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Schemas } from '../common/network.js';
-import { reset } from './dom.js';
-import dompurify, * as DomPurifyTypes from './dompurify/dompurify.js';
-import { createTrustedTypesPolicy } from './trustedTypes.js';
+import { Schemas } from '@/vs/base/common/network.js';
+import { reset } from '@/vs/base/browser/dom.js';
+import dompurify, * as DomPurifyTypes from '@/vs/base/browser/dompurify/dompurify.js';
+import { createTrustedTypesPolicy } from '@/vs/base/browser/trustedTypes.js';
 
 /**
  * List of safe, non-input html tags.

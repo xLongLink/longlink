@@ -10,9 +10,9 @@ import { Extensions, IConfigurationRegistry } from '@vswork/platform/configurati
 import { SyncDescriptor } from '@vswork/platform/instantiation/common/descriptors.js';
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 
-import { EditorPaneDescriptor, IEditorPaneRegistry } from '../../../browser/editor.js';
-import { registerWorkbenchContribution2, WorkbenchPhase } from '../../../common/contributions.js';
-import { EditorExtensions, IEditorFactoryRegistry } from '../../../common/editor.js';
+import { EditorPaneDescriptor, IEditorPaneRegistry } from '@/vs/workbench/browser/editor.js';
+import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
+import { EditorExtensions, IEditorFactoryRegistry } from '@/vs/workbench/common/editor.js';
 import {
     AcceptAllCombination,
     AcceptAllInput1,
@@ -36,20 +36,20 @@ import {
     ToggleActiveConflictInput1,
     ToggleActiveConflictInput2,
     ToggleBetweenInputs
-} from './commands/commands.js';
+} from '@/vs/workbench/contrib/mergeEditor/browser/commands/commands.js';
 import {
     MergeEditorCopyContentsToJSON,
     MergeEditorLoadContentsFromFolder,
     MergeEditorSaveContentsToFolder
-} from './commands/devCommands.js';
-import { MergeEditorAccessibilityHelpProvider } from './mergeEditorAccessibilityHelp.js';
-import { MergeEditorInput } from './mergeEditorInput.js';
-import { MergeEditorSerializer } from './mergeEditorSerializer.js';
+} from '@/vs/workbench/contrib/mergeEditor/browser/commands/devCommands.js';
+import { MergeEditorAccessibilityHelpProvider } from '@/vs/workbench/contrib/mergeEditor/browser/mergeEditorAccessibilityHelp.js';
+import { MergeEditorInput } from '@/vs/workbench/contrib/mergeEditor/browser/mergeEditorInput.js';
+import { MergeEditorSerializer } from '@/vs/workbench/contrib/mergeEditor/browser/mergeEditorSerializer.js';
 import {
     MergeEditor,
     MergeEditorOpenHandlerContribution,
     MergeEditorResolverContribution
-} from './view/mergeEditor.js';
+} from '@/vs/workbench/contrib/mergeEditor/browser/view/mergeEditor.js';
 
 Registry.as<IEditorPaneRegistry>(EditorExtensions.EditorPane).registerEditorPane(
     EditorPaneDescriptor.create(MergeEditor, MergeEditor.ID, localize('name', 'Merge Editor')),

@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import './textAreaEditContext.css';
+import '@/vs/editor/browser/controller/editContext/textArea/textAreaEditContext.css';
 import * as browser from '@vswork/core/browser/browser.js';
 import { $ } from '@vswork/core/browser/dom.js';
 import { createFastDomNode, FastDomNode } from '@vswork/core/browser/fastDomNode.js';
@@ -23,45 +23,45 @@ import {
     EditorOptions,
     IComputedEditorOptions,
     RenderLineNumbersType
-} from '../../../../common/config/editorOptions.js';
-import { FontInfo } from '../../../../common/config/fontInfo.js';
-import { Position } from '../../../../common/core/position.js';
-import { Range } from '../../../../common/core/range.js';
-import { Selection } from '../../../../common/core/selection.js';
-import { getMapForWordSeparators, WordCharacterClass } from '../../../../common/core/wordCharacterClassifier.js';
-import { ScrollType } from '../../../../common/editorCommon.js';
-import { ColorId, ITokenPresentation } from '../../../../common/encodedTokenAttributes.js';
-import { TokenizationRegistry } from '../../../../common/languages.js';
-import { EndOfLinePreference } from '../../../../common/model.js';
-import * as viewEvents from '../../../../common/viewEvents.js';
-import { ViewContext } from '../../../../common/viewModel/viewContext.js';
-import { applyFontInfo } from '../../../config/domFontInfo.js';
-import { IEditorAriaOptions } from '../../../editorBrowser.js';
+} from '@/vs/editor/common/config/editorOptions.js';
+import { FontInfo } from '@/vs/editor/common/config/fontInfo.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { getMapForWordSeparators, WordCharacterClass } from '@/vs/editor/common/core/wordCharacterClassifier.js';
+import { ScrollType } from '@/vs/editor/common/editorCommon.js';
+import { ColorId, ITokenPresentation } from '@/vs/editor/common/encodedTokenAttributes.js';
+import { TokenizationRegistry } from '@/vs/editor/common/languages.js';
+import { EndOfLinePreference } from '@/vs/editor/common/model.js';
+import * as viewEvents from '@/vs/editor/common/viewEvents.js';
+import { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
+import { applyFontInfo } from '@/vs/editor/browser/config/domFontInfo.js';
+import { IEditorAriaOptions } from '@/vs/editor/browser/editorBrowser.js';
 import {
     HorizontalPosition,
     LineVisibleRanges,
     RenderingContext,
     RestrictedRenderingContext
-} from '../../../view/renderingContext.js';
-import { ViewController } from '../../../view/viewController.js';
-import { PartFingerprint, PartFingerprints } from '../../../view/viewPart.js';
-import { LineNumbersOverlay } from '../../../viewParts/lineNumbers/lineNumbers.js';
-import { Margin } from '../../../viewParts/margin/margin.js';
-import { AbstractEditContext } from '../editContext.js';
+} from '@/vs/editor/browser/view/renderingContext.js';
+import { ViewController } from '@/vs/editor/browser/view/viewController.js';
+import { PartFingerprint, PartFingerprints } from '@/vs/editor/browser/view/viewPart.js';
+import { LineNumbersOverlay } from '@/vs/editor/browser/viewParts/lineNumbers/lineNumbers.js';
+import { Margin } from '@/vs/editor/browser/viewParts/margin/margin.js';
+import { AbstractEditContext } from '@/vs/editor/browser/controller/editContext/editContext.js';
 import {
     ariaLabelForScreenReaderContent,
     newlinecount,
     SimplePagedScreenReaderStrategy
-} from '../screenReaderUtils.js';
+} from '@/vs/editor/browser/controller/editContext/screenReaderUtils.js';
 import {
     ICompositionData,
     IPasteData,
     ITextAreaInputHost,
     TextAreaInput,
     TextAreaWrapper
-} from './textAreaEditContextInput.js';
-import { TextAreaEditContextRegistry } from './textAreaEditContextRegistry.js';
-import { _debugComposition, ITypeData, TextAreaState } from './textAreaEditContextState.js';
+} from '@/vs/editor/browser/controller/editContext/textArea/textAreaEditContextInput.js';
+import { TextAreaEditContextRegistry } from '@/vs/editor/browser/controller/editContext/textArea/textAreaEditContextRegistry.js';
+import { _debugComposition, ITypeData, TextAreaState } from '@/vs/editor/browser/controller/editContext/textArea/textAreaEditContextState.js';
 
 export interface IVisibleRangeProvider {
     visibleRangeForPosition(position: Position): HorizontalPosition | null;

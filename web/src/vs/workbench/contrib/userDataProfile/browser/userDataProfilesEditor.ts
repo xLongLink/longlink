@@ -5,7 +5,7 @@
 
 import { asPromise } from '@vswork/core/common/async.js';
 import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import './media/userDataProfilesEditor.css';
+import '@/vs/workbench/contrib/userDataProfile/browser/media/userDataProfilesEditor.css';
 import {
     $,
     addDisposableListener,
@@ -98,28 +98,28 @@ import {
     ProfileResourceType
 } from '@vswork/platform/userDataProfile/common/userDataProfile.js';
 
-import { DEFAULT_LABELS_CONTAINER, IResourceLabel, ResourceLabels } from '../../../browser/labels.js';
-import { EditorPane } from '../../../browser/parts/editor/editorPane.js';
+import { DEFAULT_LABELS_CONTAINER, IResourceLabel, ResourceLabels } from '@/vs/workbench/browser/labels.js';
+import { EditorPane } from '@/vs/workbench/browser/parts/editor/editorPane.js';
 import {
     EditorInputCapabilities,
     IEditorOpenContext,
     IEditorSerializer,
     IUntypedEditorInput
-} from '../../../common/editor.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
-import { PANEL_BORDER } from '../../../common/theme.js';
-import { IEditorGroup } from '../../../services/editor/common/editorGroupsService.js';
-import { WorkbenchIconSelectBox } from '../../../services/userDataProfile/browser/iconSelectBox.js';
+} from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { PANEL_BORDER } from '@/vs/workbench/common/theme.js';
+import { IEditorGroup } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { WorkbenchIconSelectBox } from '@/vs/workbench/services/userDataProfile/browser/iconSelectBox.js';
 import {
     defaultUserDataProfileIcon,
     IProfileTemplateInfo,
     IUserDataProfileManagementService,
     IUserDataProfileService,
     PROFILE_FILTER
-} from '../../../services/userDataProfile/common/userDataProfile.js';
-import { DEFAULT_ICON, ICONS } from '../../../services/userDataProfile/common/userDataProfileIcons.js';
-import { settingsTextInputBorder } from '../../preferences/common/settingsEditorColorRegistry.js';
-import { IUserDataProfilesEditor } from '../common/userDataProfile.js';
+} from '@/vs/workbench/services/userDataProfile/common/userDataProfile.js';
+import { DEFAULT_ICON, ICONS } from '@/vs/workbench/services/userDataProfile/common/userDataProfileIcons.js';
+import { settingsTextInputBorder } from '@/vs/workbench/contrib/preferences/common/settingsEditorColorRegistry.js';
+import { IUserDataProfilesEditor } from '@/vs/workbench/contrib/userDataProfile/common/userDataProfile.js';
 import {
     AbstractUserDataProfileElement,
     IProfileChildElement,
@@ -130,7 +130,7 @@ import {
     NewProfileElement,
     UserDataProfileElement,
     UserDataProfilesEditorModel
-} from './userDataProfilesEditorModel.js';
+} from '@/vs/workbench/contrib/userDataProfile/browser/userDataProfilesEditorModel.js';
 
 const editIcon = registerIcon(
     'profiles-editor-edit-folder',

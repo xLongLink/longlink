@@ -5,12 +5,12 @@
 
 import { createFastDomNode, FastDomNode } from '@vswork/core/browser/fastDomNode.js';
 
-import { EditorOption, OverviewRulerPosition } from '../../../common/config/editorOptions.js';
-import { ViewEventHandler } from '../../../common/viewEventHandler.js';
-import * as viewEvents from '../../../common/viewEvents.js';
-import { ColorZone, OverviewRulerZone, OverviewZoneManager } from '../../../common/viewModel/overviewZoneManager.js';
-import { ViewContext } from '../../../common/viewModel/viewContext.js';
-import { IOverviewRuler } from '../../editorBrowser.js';
+import { EditorOption, OverviewRulerPosition } from '@/vs/editor/common/config/editorOptions.js';
+import { ViewEventHandler } from '@/vs/editor/common/viewEventHandler.js';
+import * as viewEvents from '@/vs/editor/common/viewEvents.js';
+import { ColorZone, OverviewRulerZone, OverviewZoneManager } from '@/vs/editor/common/viewModel/overviewZoneManager.js';
+import { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
+import { IOverviewRuler } from '@/vs/editor/browser/editorBrowser.js';
 
 /**
  * The overview ruler appears underneath the editor scroll bar and shows things

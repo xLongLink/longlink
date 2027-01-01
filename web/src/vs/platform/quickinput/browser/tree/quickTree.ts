@@ -15,9 +15,9 @@ import {
     IQuickTreeItemButtonEvent,
     QuickInputType,
     QuickPickFocus
-} from '../../common/quickInput.js';
-import { QuickInput, QuickInputUI, Visibilities } from '../quickInput.js';
-import { getParentNodeState } from './quickInputTree.js';
+} from '@/vs/platform/quickinput/common/quickInput.js';
+import { QuickInput, QuickInputUI, Visibilities } from '@/vs/platform/quickinput/browser/quickInput.js';
+import { getParentNodeState } from '@/vs/platform/quickinput/browser/tree/quickInputTree.js';
 
 // Contains the API
 

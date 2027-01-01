@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import './editorViewGpu.css';
+import '@/vs/editor/browser/viewParts/editorViewGpu/editorViewGpu.css';
 import { resolveAmdNodeModulePath } from '@vswork/core/amdX.js';
 import {
     addDisposableListener,
@@ -37,7 +37,7 @@ import {
     RenderLineNumbersType,
     TextEditorCursorBlinkingStyle,
     TextEditorCursorStyle
-} from '../../../common/config/editorOptions.js';
+} from '@/vs/editor/common/config/editorOptions.js';
 import {
     editorActiveIndentGuide1,
     editorActiveIndentGuide2,
@@ -66,22 +66,22 @@ import {
     editorMultiCursorSecondaryBackground,
     editorMultiCursorSecondaryForeground,
     editorWhitespaces
-} from '../../../common/core/editorColorRegistry.js';
-import { Position } from '../../../common/core/position.js';
-import { Range } from '../../../common/core/range.js';
-import { TokenizationRegistry } from '../../../common/languages.js';
-import { HorizontalGuidesState } from '../../../common/textModelGuides.js';
-import type { IViewLineTokens } from '../../../common/tokens/lineTokens.js';
-import type * as viewEvents from '../../../common/viewEvents.js';
-import { ViewEventType } from '../../../common/viewEvents.js';
-import { LineDecoration, LineDecorationsNormalizer } from '../../../common/viewLayout/lineDecorations.js';
-import type { ViewLineData, ViewLineRenderingData } from '../../../common/viewModel.js';
-import { InlineDecoration, InlineDecorationType } from '../../../common/viewModel/inlineDecorations.js';
-import type { ViewContext } from '../../../common/viewModel/viewContext.js';
-import type { ViewModelDecoration } from '../../../common/viewModel/viewModelDecoration.js';
-import type { IViewLineHitTestProvider } from '../../controller/mouseHandler.js';
-import { type CoordinatesRelativeToEditor, EditorMouseEvent } from '../../editorDom.js';
-import { observeDevicePixelDimensions } from '../../gpu/gpuUtils.js';
+} from '@/vs/editor/common/core/editorColorRegistry.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { TokenizationRegistry } from '@/vs/editor/common/languages.js';
+import { HorizontalGuidesState } from '@/vs/editor/common/textModelGuides.js';
+import type { IViewLineTokens } from '@/vs/editor/common/tokens/lineTokens.js';
+import type * as viewEvents from '@/vs/editor/common/viewEvents.js';
+import { ViewEventType } from '@/vs/editor/common/viewEvents.js';
+import { LineDecoration, LineDecorationsNormalizer } from '@/vs/editor/common/viewLayout/lineDecorations.js';
+import type { ViewLineData, ViewLineRenderingData } from '@/vs/editor/common/viewModel.js';
+import { InlineDecoration, InlineDecorationType } from '@/vs/editor/common/viewModel/inlineDecorations.js';
+import type { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
+import type { ViewModelDecoration } from '@/vs/editor/common/viewModel/viewModelDecoration.js';
+import type { IViewLineHitTestProvider } from '@/vs/editor/browser/controller/mouseHandler.js';
+import { type CoordinatesRelativeToEditor, EditorMouseEvent } from '@/vs/editor/browser/editorDom.js';
+import { observeDevicePixelDimensions } from '@/vs/editor/browser/gpu/gpuUtils.js';
 import {
     HorizontalPosition,
     HorizontalRange,
@@ -90,19 +90,19 @@ import {
     LineVisibleRanges,
     type RenderingContext,
     type RestrictedRenderingContext
-} from '../../view/renderingContext.js';
-import { ViewPart } from '../../view/viewPart.js';
-import type { IMinimapPainter } from '../minimap/minimap.js';
-import type { IOverviewRulerPainter } from '../overviewRuler/decorationsOverviewRuler.js';
-import type { IEditorViewLineWidthProvider } from '../viewLines/viewLines.js';
-import { EditorViewDecorationResolver, type IInlineTextStyle } from './editorViewDecorations.js';
-import { EditorViewBracketGuideColors, toEditorViewBracketGuide } from './editorViewGuides.js';
-import { EditorViewLineState } from './editorViewLineState.js';
-import { EditorViewMinimapPainter } from './editorViewMinimap.js';
-import { EditorViewModelSync } from './editorViewModelSync.js';
-import { EditorViewOverviewRulerPainter } from './editorViewOverviewRuler.js';
-import type { IEditorViewSurfaceHost } from './editorViewSurfaces.js';
-import { applyTextStyleRuns, type ITextStyleRun } from './editorViewTextStyles.js';
+} from '@/vs/editor/browser/view/renderingContext.js';
+import { ViewPart } from '@/vs/editor/browser/view/viewPart.js';
+import type { IMinimapPainter } from '@/vs/editor/browser/viewParts/minimap/minimap.js';
+import type { IOverviewRulerPainter } from '@/vs/editor/browser/viewParts/overviewRuler/decorationsOverviewRuler.js';
+import type { IEditorViewLineWidthProvider } from '@/vs/editor/browser/viewParts/viewLines/viewLines.js';
+import { EditorViewDecorationResolver, type IInlineTextStyle } from '@/vs/editor/browser/viewParts/editorViewGpu/editorViewDecorations.js';
+import { EditorViewBracketGuideColors, toEditorViewBracketGuide } from '@/vs/editor/browser/viewParts/editorViewGpu/editorViewGuides.js';
+import { EditorViewLineState } from '@/vs/editor/browser/viewParts/editorViewGpu/editorViewLineState.js';
+import { EditorViewMinimapPainter } from '@/vs/editor/browser/viewParts/editorViewGpu/editorViewMinimap.js';
+import { EditorViewModelSync } from '@/vs/editor/browser/viewParts/editorViewGpu/editorViewModelSync.js';
+import { EditorViewOverviewRulerPainter } from '@/vs/editor/browser/viewParts/editorViewGpu/editorViewOverviewRuler.js';
+import type { IEditorViewSurfaceHost } from '@/vs/editor/browser/viewParts/editorViewGpu/editorViewSurfaces.js';
+import { applyTextStyleRuns, type ITextStyleRun } from '@/vs/editor/browser/viewParts/editorViewGpu/editorViewTextStyles.js';
 import type {
     CursorInput,
     CursorStyle,
@@ -120,7 +120,7 @@ import type {
     ModelDeltaInput,
     SelectionInput,
     TokenInput
-} from './editorViewTypes.js';
+} from '@/vs/editor/browser/viewParts/editorViewGpu/editorViewTypes.js';
 
 /**
  * Which editor surfaces the `@vscode/editor-view` (Rust/WASM) renderer draws

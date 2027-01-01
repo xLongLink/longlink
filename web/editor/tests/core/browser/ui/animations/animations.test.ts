@@ -5,16 +5,16 @@
 
 import assert from 'assert';
 
-import { getWindow } from '../../../../../../src/vs/base/browser/dom.js';
+import { getWindow } from '@/vs/base/browser/dom.js';
 import {
     captureAnimationTarget,
     ClickAnimation,
     triggerClickAnimation,
     triggerConfettiAnimation
-} from '../../../../../../src/ui/base/animations/animations.js';
-import { Codicon } from '../../../../../../src/vs/base/common/codicons.js';
-import { toDisposable } from '../../../../../../src/vs/base/common/lifecycle.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../common/utils.js';
+} from '@/ui/base/animations/animations.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 suite('Animations', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

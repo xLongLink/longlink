@@ -6,8 +6,8 @@
 import { URI } from '@vswork/core/common/uri.js';
 import { IResourceUndoRedoElement, UndoRedoElementType } from '@vswork/platform/undoRedo/common/undoRedo.js';
 
-import { ISelectionState, NotebookCellMetadata } from '../notebookCommon.js';
-import { NotebookCellTextModel } from './notebookCellTextModel.js';
+import { ISelectionState, NotebookCellMetadata } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { NotebookCellTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookCellTextModel.js';
 
 /**
  * It should not modify Undo/Redo stack

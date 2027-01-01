@@ -8,8 +8,8 @@ import { IDisposable } from '@vswork/core/common/lifecycle.js';
 import { MenuId } from '@vswork/platform/actions/common/actions.js';
 import { ColorIdentifier } from '@vswork/platform/theme/common/colorUtils.js';
 
-import { IDimension } from '../core/2d/dimension.js';
-import { ConfigurationChangedEvent, IComputedEditorOptions, IEditorOptions } from './editorOptions.js';
+import { IDimension } from '@/vs/editor/common/core/2d/dimension.js';
+import { ConfigurationChangedEvent, IComputedEditorOptions, IEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
 
 /**
  * The theme colors of an editor's content and gutter backgrounds, for an

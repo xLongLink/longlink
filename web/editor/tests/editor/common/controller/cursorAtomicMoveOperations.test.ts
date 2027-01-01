@@ -7,7 +7,7 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { AtomicTabMoveOperations, Direction } from '../../../../../src/vs/editor/common/cursor/cursorAtomicMoveOperations.js';
+import { AtomicTabMoveOperations, Direction } from '@/vs/editor/common/cursor/cursorAtomicMoveOperations.js';
 
 suite('Cursor move command test', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

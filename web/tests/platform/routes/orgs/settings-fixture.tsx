@@ -1,4 +1,6 @@
 import { QueryClient } from '@tanstack/react-query';
+import { membership, TestAccountProvider, user } from '@web/tests/platform/render';
+import { withMounted } from '@web/tests/render';
 import { Route, Routes, useLocation } from 'react-router';
 import { expect } from 'vitest';
 import type { z } from 'zod';
@@ -10,9 +12,6 @@ import { useApi } from '@/lib/hooks/use-api';
 import Editor from '@/platform/layouts/editor';
 import OrganizationAccess from '@/platform/layouts/organization-access';
 import Settings from '@/platform/routes/orgs/settings';
-
-import { withMounted } from '../../../render';
-import { membership, TestAccountProvider, user } from '../../render';
 
 export type OrganizationMemberAccessResponse = z.output<typeof schemas.zOrganizationMemberAccessResponse>;
 

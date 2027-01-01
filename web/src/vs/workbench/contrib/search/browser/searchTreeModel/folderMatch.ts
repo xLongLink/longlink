@@ -20,15 +20,15 @@ import {
     ITextQuery,
     ITextSearchPreviewOptions,
     resultIsMatch
-} from '../../../../services/search/common/search.js';
-import { NotebookEditorWidget } from '../../../notebook/browser/notebookEditorWidget.js';
-import { isINotebookFileMatchNoModel } from '../../common/searchNotebookHelpers.js';
-import { NotebookCompatibleFileMatch } from '../notebookSearch/notebookSearchModel.js';
-import { isNotebookFileMatch } from '../notebookSearch/notebookSearchModelBase.js';
-import { getIDFromINotebookCellMatch, isINotebookFileMatchWithModel } from '../notebookSearch/searchNotebookHelpers.js';
-import { IReplaceService } from '../replace.js';
-import { FileMatchImpl } from './fileMatch.js';
-import { textSearchResultToMatches } from './match.js';
+} from '@/vs/workbench/services/search/common/search.js';
+import { NotebookEditorWidget } from '@/vs/workbench/contrib/notebook/browser/notebookEditorWidget.js';
+import { isINotebookFileMatchNoModel } from '@/vs/workbench/contrib/search/common/searchNotebookHelpers.js';
+import { NotebookCompatibleFileMatch } from '@/vs/workbench/contrib/search/browser/notebookSearch/notebookSearchModel.js';
+import { isNotebookFileMatch } from '@/vs/workbench/contrib/search/browser/notebookSearch/notebookSearchModelBase.js';
+import { getIDFromINotebookCellMatch, isINotebookFileMatchWithModel } from '@/vs/workbench/contrib/search/browser/notebookSearch/searchNotebookHelpers.js';
+import { IReplaceService } from '@/vs/workbench/contrib/search/browser/replace.js';
+import { FileMatchImpl } from '@/vs/workbench/contrib/search/browser/searchTreeModel/fileMatch.js';
+import { textSearchResultToMatches } from '@/vs/workbench/contrib/search/browser/searchTreeModel/match.js';
 import {
     FOLDER_MATCH_PREFIX,
     getFileMatches,
@@ -43,7 +43,7 @@ import {
     isSearchTreeFolderMatchNoRoot,
     isSearchTreeFolderMatchWorkspaceRoot,
     ITextSearchHeading
-} from './searchTreeCommon.js';
+} from '@/vs/workbench/contrib/search/browser/searchTreeModel/searchTreeCommon.js';
 
 export class FolderMatchImpl extends Disposable implements ISearchTreeFolderMatch {
     protected _onChange = this._register(new Emitter<IChangeEvent>());

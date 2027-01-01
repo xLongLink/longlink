@@ -19,16 +19,16 @@ import {
     IUntitledTextResourceEditorInput,
     IUntypedEditorInput,
     Verbosity
-} from '../../../common/editor.js';
-import { EditorInput, IUntypedEditorOptions } from '../../../common/editor/editorInput.js';
-import { AbstractTextResourceEditorInput } from '../../../common/editor/textResourceEditorInput.js';
-import { ICustomEditorLabelService } from '../../editor/common/customEditorLabelService.js';
-import { IEditorService } from '../../editor/common/editorService.js';
-import { IWorkbenchEnvironmentService } from '../../environment/common/environmentService.js';
-import { IFilesConfigurationService } from '../../filesConfiguration/common/filesConfigurationService.js';
-import { IPathService } from '../../path/common/pathService.js';
-import { EncodingMode, IEncodingSupport, ILanguageSupport, ITextFileService } from '../../textfile/common/textfiles.js';
-import { IUntitledTextEditorModel } from './untitledTextEditorModel.js';
+} from '@/vs/workbench/common/editor.js';
+import { EditorInput, IUntypedEditorOptions } from '@/vs/workbench/common/editor/editorInput.js';
+import { AbstractTextResourceEditorInput } from '@/vs/workbench/common/editor/textResourceEditorInput.js';
+import { ICustomEditorLabelService } from '@/vs/workbench/services/editor/common/customEditorLabelService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { IFilesConfigurationService } from '@/vs/workbench/services/filesConfiguration/common/filesConfigurationService.js';
+import { IPathService } from '@/vs/workbench/services/path/common/pathService.js';
+import { EncodingMode, IEncodingSupport, ILanguageSupport, ITextFileService } from '@/vs/workbench/services/textfile/common/textfiles.js';
+import { IUntitledTextEditorModel } from '@/vs/workbench/services/untitled/common/untitledTextEditorModel.js';
 
 /**
  * An editor input to be used for untitled text buffers.

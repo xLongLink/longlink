@@ -6,8 +6,8 @@
 import { Iterable } from '@vswork/core/common/iterator.js';
 import { isLinux, isMacintosh, isWindows } from '@vswork/core/common/platform.js';
 
-import { ConfiguredInput } from './configurationResolver.js';
-import { IConfigurationVariable, parseConfigurationVariable } from './configurationVariables.js';
+import { ConfiguredInput } from '@/vs/platform/configuration/common/configurationResolver.js';
+import { IConfigurationVariable, parseConfigurationVariable } from '@/vs/platform/configuration/common/configurationVariables.js';
 
 /** A replacement found in the object, as ${name} or ${name:arg} */
 export type Replacement = IConfigurationVariable;

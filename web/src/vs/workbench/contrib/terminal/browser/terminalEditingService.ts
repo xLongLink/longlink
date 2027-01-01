@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IEditableData } from '../../../common/views.js';
-import { IViewsService } from '../../../services/views/common/viewsService.js';
-import { TERMINAL_VIEW_ID } from '../common/terminal.js';
-import { ITerminalEditingService, ITerminalInstance } from './terminal.js';
-import { TerminalViewPane } from './terminalView.js';
+import { IEditableData } from '@/vs/workbench/common/views.js';
+import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
+import { TERMINAL_VIEW_ID } from '@/vs/workbench/contrib/terminal/common/terminal.js';
+import { ITerminalEditingService, ITerminalInstance } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
+import { TerminalViewPane } from '@/vs/workbench/contrib/terminal/browser/terminalView.js';
 
 export class TerminalEditingService implements ITerminalEditingService {
     readonly _serviceBrand: undefined;

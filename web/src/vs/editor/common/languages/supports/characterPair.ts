@@ -7,7 +7,7 @@ import {
     IAutoClosingPair,
     LanguageConfiguration,
     StandardAutoClosingPairConditional
-} from '../languageConfiguration.js';
+} from '@/vs/editor/common/languages/languageConfiguration.js';
 
 export class CharacterPairSupport {
     static readonly DEFAULT_AUTOCLOSE_BEFORE_LANGUAGE_DEFINED_QUOTES = ';:.,=}])> \n\t';

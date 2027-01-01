@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Range } from '../core/range.js';
-import { IModelDecoration } from '../model.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { IModelDecoration } from '@/vs/editor/common/model.js';
 
 export interface DecorationProvider {
     /**

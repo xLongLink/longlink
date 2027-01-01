@@ -9,11 +9,11 @@ import { IDialogService } from '@vswork/platform/dialogs/common/dialogs.js';
 import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
 import { IQuickInputService, IQuickPickItem } from '@vswork/platform/quickinput/common/quickInput.js';
 
-import { IAuthenticationService } from '../../../../services/authentication/common/authentication.js';
+import { IAuthenticationService } from '@/vs/workbench/services/authentication/common/authentication.js';
 import {
     DynamicAuthenticationProviderInfo,
     IDynamicAuthenticationProviderStorageService
-} from '../../../../services/authentication/common/dynamicAuthenticationProviderStorage.js';
+} from '@/vs/workbench/services/authentication/common/dynamicAuthenticationProviderStorage.js';
 
 interface IDynamicProviderQuickPickItem extends IQuickPickItem {
     provider: DynamicAuthenticationProviderInfo;

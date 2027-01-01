@@ -6,7 +6,7 @@
 import { Emitter, Event } from '@vswork/core/common/event.js';
 import { DisposableStore } from '@vswork/core/common/lifecycle.js';
 import { Dimension } from '@vswork/core/browser/dom.js';
-import { Orientation, OrthogonalEdge, Sash, SashState } from '../sash/sash.js';
+import { Orientation, OrthogonalEdge, Sash, SashState } from '@/ui/base/sash/sash.js';
 
 export interface IResizeEvent {
     dimension: Dimension;

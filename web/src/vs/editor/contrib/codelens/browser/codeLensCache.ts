@@ -17,10 +17,10 @@ import {
     WillSaveStateReason
 } from '@vswork/platform/storage/common/storage.js';
 
-import { Range } from '../../../common/core/range.js';
-import { CodeLens, CodeLensList, CodeLensProvider } from '../../../common/languages.js';
-import { ITextModel } from '../../../common/model.js';
-import { CodeLensModel } from './codelens.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { CodeLens, CodeLensList, CodeLensProvider } from '@/vs/editor/common/languages.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { CodeLensModel } from '@/vs/editor/contrib/codelens/browser/codelens.js';
 
 export const ICodeLensCache = createDecorator<ICodeLensCache>('ICodeLensCache');
 

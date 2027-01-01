@@ -5,9 +5,9 @@
 
 import { DisposableStore } from '@vswork/core/common/lifecycle.js';
 
-import * as descriptors from './descriptors.js';
-import * as _util from './instantiationUtil.js';
-import { ServiceCollection } from './serviceCollection.js';
+import * as descriptors from '@/vs/platform/instantiation/common/descriptors.js';
+import * as _util from '@/vs/platform/instantiation/common/instantiationUtil.js';
+import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
 
 export { _util };
 

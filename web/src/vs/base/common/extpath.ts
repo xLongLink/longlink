@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CharCode } from './charCode.js';
-import { isAbsolute, join, normalize, posix, sep } from './path.js';
-import { isWindows } from './platform.js';
-import { equalsIgnoreCase, rtrim, startsWithIgnoreCase } from './strings.js';
-import { isNumber } from './types.js';
+import { CharCode } from '@/vs/base/common/charCode.js';
+import { isAbsolute, join, normalize, posix, sep } from '@/vs/base/common/path.js';
+import { isWindows } from '@/vs/base/common/platform.js';
+import { equalsIgnoreCase, rtrim, startsWithIgnoreCase } from '@/vs/base/common/strings.js';
+import { isNumber } from '@/vs/base/common/types.js';
 
 export function isPathSeparator(code: CharCode) {
     return code === CharCode.Slash || code === CharCode.Backslash;

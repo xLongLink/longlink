@@ -10,10 +10,10 @@ import { IMenuService, MenuItemAction } from '@vswork/platform/actions/common/ac
 import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { INotebookActionContext } from '../controller/coreActions.js';
-import { INotebookEditorDelegate } from '../notebookBrowser.js';
-import { NotebookOptions } from '../notebookOptions.js';
-import { CodiconActionViewItem } from '../view/cellParts/cellActionView.js';
+import { INotebookActionContext } from '@/vs/workbench/contrib/notebook/browser/controller/coreActions.js';
+import { INotebookEditorDelegate } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { NotebookOptions } from '@/vs/workbench/contrib/notebook/browser/notebookOptions.js';
+import { CodiconActionViewItem } from '@/vs/workbench/contrib/notebook/browser/view/cellParts/cellActionView.js';
 
 export class ListTopCellToolbar extends Disposable {
     private readonly topCellToolbarContainer: HTMLElement;

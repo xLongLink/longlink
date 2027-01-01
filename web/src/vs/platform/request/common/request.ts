@@ -17,10 +17,10 @@ import {
     Extensions,
     IConfigurationNode,
     IConfigurationRegistry
-} from '../../configuration/common/configurationRegistry.js';
-import { createDecorator } from '../../instantiation/common/instantiation.js';
-import { ILogService } from '../../log/common/log.js';
-import { Registry } from '../../registry/common/platform.js';
+} from '@/vs/platform/configuration/common/configurationRegistry.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
 
 export const IRequestService = createDecorator<IRequestService>('requestService');
 

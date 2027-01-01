@@ -12,7 +12,7 @@ import {
     getMimeTypes,
     registerConfiguredLanguageAssociation,
     registerPlatformLanguageAssociation
-} from '../../../../../src/vs/editor/common/services/languagesAssociations.js';
+} from '@/vs/editor/common/services/languagesAssociations.js';
 
 suite('LanguagesAssociations', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

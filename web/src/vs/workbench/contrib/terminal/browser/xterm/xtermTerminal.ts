@@ -64,10 +64,10 @@ import type {
     Terminal as RawXtermTerminal
 } from '@xterm/xterm';
 
-import { PANEL_BACKGROUND } from '../../../../common/theme.js';
-import { LayoutSettings } from '../../../../services/layout/browser/layoutService.js';
-import { ILifecycleService } from '../../../../services/lifecycle/common/lifecycle.js';
-import { ITerminalConfiguration, ITerminalFont } from '../../common/terminal.js';
+import { PANEL_BACKGROUND } from '@/vs/workbench/common/theme.js';
+import { LayoutSettings } from '@/vs/workbench/services/layout/browser/layoutService.js';
+import { ILifecycleService } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
+import { ITerminalConfiguration, ITerminalFont } from '@/vs/workbench/contrib/terminal/common/terminal.js';
 import {
     ansiColorIdentifiers,
     TERMINAL_BACKGROUND_COLOR,
@@ -84,8 +84,8 @@ import {
     TERMINAL_OVERVIEW_RULER_FIND_MATCH_FOREGROUND_COLOR,
     TERMINAL_SELECTION_BACKGROUND_COLOR,
     TERMINAL_SELECTION_FOREGROUND_COLOR
-} from '../../common/terminalColorRegistry.js';
-import { TerminalContextKeys } from '../../common/terminalContextKey.js';
+} from '@/vs/workbench/contrib/terminal/common/terminalColorRegistry.js';
+import { TerminalContextKeys } from '@/vs/workbench/contrib/terminal/common/terminalContextKey.js';
 import {
     IDetachedXtermTerminal,
     IInternalXtermTerminal,
@@ -95,12 +95,12 @@ import {
     IXtermColorProvider,
     IXtermTerminal,
     XtermTerminalConstants
-} from '../terminal.js';
-import { IXtermCore } from '../xterm-private.js';
-import { DecorationAddon } from './decorationAddon.js';
-import { MarkNavigationAddon, ScrollPosition } from './markNavigationAddon.js';
-import { updateTerminalFontRendering } from './terminalFontRendering.js';
-import { XtermAddonImporter } from './xtermAddonImporter.js';
+} from '@/vs/workbench/contrib/terminal/browser/terminal.js';
+import { IXtermCore } from '@/vs/workbench/contrib/terminal/browser/xterm-private.js';
+import { DecorationAddon } from '@/vs/workbench/contrib/terminal/browser/xterm/decorationAddon.js';
+import { MarkNavigationAddon, ScrollPosition } from '@/vs/workbench/contrib/terminal/browser/xterm/markNavigationAddon.js';
+import { updateTerminalFontRendering } from '@/vs/workbench/contrib/terminal/browser/xterm/terminalFontRendering.js';
+import { XtermAddonImporter } from '@/vs/workbench/contrib/terminal/browser/xterm/xtermAddonImporter.js';
 
 const enum RenderConstants {
     SmoothScrollDuration = 125

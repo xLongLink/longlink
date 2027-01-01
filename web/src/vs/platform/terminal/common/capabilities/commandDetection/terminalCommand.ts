@@ -7,8 +7,8 @@ import { isString } from '@vswork/core/common/types.js';
 import { generateUuid } from '@vswork/core/common/uuid.js';
 import type { IBuffer, IBufferLine, IMarker, Terminal } from '@xterm/headless';
 
-import { ITerminalOutputMatch, ITerminalOutputMatcher } from '../../terminal.js';
-import { IMarkProperties, ISerializedTerminalCommand, ITerminalCommand } from '../capabilities.js';
+import { ITerminalOutputMatch, ITerminalOutputMatcher } from '@/vs/platform/terminal/common/terminal.js';
+import { IMarkProperties, ISerializedTerminalCommand, ITerminalCommand } from '@/vs/platform/terminal/common/capabilities/capabilities.js';
 
 export interface ITerminalCommandProperties {
     command: string;

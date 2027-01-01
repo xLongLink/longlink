@@ -7,15 +7,15 @@ import { Emitter, Event } from '@vswork/core/common/event.js';
 import { hash } from '@vswork/core/common/hash.js';
 import { IDisposable } from '@vswork/core/common/lifecycle.js';
 
-import { IRange, Range } from '../../../common/core/range.js';
+import { IRange, Range } from '@/vs/editor/common/core/range.js';
 import {
     IModelDecorationOptions,
     IModelDecorationsChangeAccessor,
     IModelDeltaDecoration,
     ITextModel
-} from '../../../common/model.js';
-import { SelectedLines } from './folding.js';
-import { FoldingRegion, FoldingRegions, FoldRange, FoldSource, ILineRange } from './foldingRanges.js';
+} from '@/vs/editor/common/model.js';
+import { SelectedLines } from '@/vs/editor/contrib/folding/browser/folding.js';
+import { FoldingRegion, FoldingRegions, FoldRange, FoldSource, ILineRange } from '@/vs/editor/contrib/folding/browser/foldingRanges.js';
 
 export interface IDecorationProvider {
     getDecorationOption(isCollapsed: boolean, isHidden: boolean, isManual: boolean): IModelDecorationOptions;

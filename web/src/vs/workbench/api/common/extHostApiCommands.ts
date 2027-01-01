@@ -15,8 +15,8 @@ import { validateWhenClauses } from '@vswork/platform/contextkey/common/contextk
 import { ITextEditorOptions } from '@vswork/platform/editor/common/editor.js';
 import type * as vscode from 'vscode';
 
-import { TransientCellMetadata, TransientDocumentMetadata } from '../../contrib/notebook/common/notebookCommon.js';
-import * as search from '../../contrib/search/common/search.js';
+import { TransientCellMetadata, TransientDocumentMetadata } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import * as search from '@/vs/workbench/contrib/search/common/search.js';
 import {
     ICallHierarchyItemDto,
     IIncomingCallDto,
@@ -25,11 +25,11 @@ import {
     IRawColorInfo,
     ITypeHierarchyItemDto,
     IWorkspaceEditDto
-} from './extHost.protocol.js';
-import { ApiCommand, ApiCommandArgument, ApiCommandResult, ExtHostCommands } from './extHostCommands.js';
-import { CustomCodeAction } from './extHostLanguageFeatures.js';
-import * as typeConverters from './extHostTypeConverters.js';
-import * as types from './extHostTypes.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
+import { ApiCommand, ApiCommandArgument, ApiCommandResult, ExtHostCommands } from '@/vs/workbench/api/common/extHostCommands.js';
+import { CustomCodeAction } from '@/vs/workbench/api/common/extHostLanguageFeatures.js';
+import * as typeConverters from '@/vs/workbench/api/common/extHostTypeConverters.js';
+import * as types from '@/vs/workbench/api/common/extHostTypes.js';
 
 //#region --- NEW world
 

@@ -27,31 +27,31 @@ import {
     IsAuxiliaryWindowContext,
     IsAuxiliaryWindowFocusedContext,
     IsCompactTitleBarContext
-} from '../../../common/contextkeys.js';
-import { EditorCloseContext } from '../../../common/editor.js';
+} from '@/vs/workbench/common/contextkeys.js';
+import { EditorCloseContext } from '@/vs/workbench/common/editor.js';
 import {
     IAuxiliaryWindowOpenOptions,
     IAuxiliaryWindowService
-} from '../../../services/auxiliaryWindow/browser/auxiliaryWindowService.js';
+} from '@/vs/workbench/services/auxiliaryWindow/browser/auxiliaryWindowService.js';
 import {
     GroupActivationReason,
     GroupsOrder,
     IAuxiliaryEditorPart
-} from '../../../services/editor/common/editorGroupsService.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { IHostService } from '../../../services/host/browser/host.js';
+} from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
 import {
     IWorkbenchLayoutService,
     Parts,
     shouldShowCustomTitleBar
-} from '../../../services/layout/browser/layoutService.js';
-import { ILifecycleService } from '../../../services/lifecycle/common/lifecycle.js';
-import { IStatusbarService } from '../../../services/statusbar/browser/statusbar.js';
-import { ITitleService } from '../../../services/title/browser/titleService.js';
-import { IAuxiliaryTitlebarPart } from '../titlebar/titlebarPart.js';
-import { WindowTitle } from '../titlebar/windowTitle.js';
-import { IEditorGroupView, IEditorPartsView } from './editor.js';
-import { EditorPart, IEditorPartUIState } from './editorPart.js';
+} from '@/vs/workbench/services/layout/browser/layoutService.js';
+import { ILifecycleService } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
+import { IStatusbarService } from '@/vs/workbench/services/statusbar/browser/statusbar.js';
+import { ITitleService } from '@/vs/workbench/services/title/browser/titleService.js';
+import { IAuxiliaryTitlebarPart } from '@/vs/workbench/browser/parts/titlebar/titlebarPart.js';
+import { WindowTitle } from '@/vs/workbench/browser/parts/titlebar/windowTitle.js';
+import { IEditorGroupView, IEditorPartsView } from '@/vs/workbench/browser/parts/editor/editor.js';
+import { EditorPart, IEditorPartUIState } from '@/vs/workbench/browser/parts/editor/editorPart.js';
 
 export interface IAuxiliaryEditorPartOpenOptions extends IAuxiliaryWindowOpenOptions {
     readonly state?: IEditorPartUIState;

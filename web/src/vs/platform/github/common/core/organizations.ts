@@ -5,9 +5,9 @@
 
 import { CancellationToken } from '@vswork/core/common/cancellation.js';
 
-import { ApiPaginationOptions, ApiRequestOptions } from '../client/request.js';
-import { PageOptions } from '../client/types.js';
-import { Account, Team } from './core.js';
+import { ApiPaginationOptions, ApiRequestOptions } from '@/vs/platform/github/common/client/request.js';
+import { PageOptions } from '@/vs/platform/github/common/client/types.js';
+import { Account, Team } from '@/vs/platform/github/common/core/core.js';
 
 /** An organization's identity and summary metadata. */
 export interface OrganizationSummary {

@@ -7,8 +7,8 @@ import type { CancellationToken } from '@vswork/core/common/cancellation.js';
 import type { IMarkdownString } from '@vswork/core/common/htmlContent.js';
 import type { AnchorAlignment } from '@vswork/core/common/layout.js';
 import type { IDisposable } from '@vswork/core/common/lifecycle.js';
-import type { IHoverDelegate } from './hoverDelegate.js';
-import type { HoverPosition } from './hoverWidget.js';
+import type { IHoverDelegate } from '@/ui/base/hover/hoverDelegate.js';
+import type { HoverPosition } from '@/ui/base/hover/hoverWidget.js';
 
 /**
  * Enables the convenient display of rich markdown-based hovers in the workbench.

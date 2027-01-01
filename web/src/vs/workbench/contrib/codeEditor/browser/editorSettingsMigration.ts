@@ -10,7 +10,7 @@ import {
     ConfigurationKeyValuePairs,
     Extensions,
     IConfigurationMigrationRegistry
-} from '../../../common/configuration.js';
+} from '@/vs/workbench/common/configuration.js';
 
 Registry.as<IConfigurationMigrationRegistry>(Extensions.ConfigurationMigration).registerConfigurationMigrations(
     EditorSettingMigration.items.map((item) => ({

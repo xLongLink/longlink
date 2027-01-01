@@ -11,10 +11,10 @@ import { Disposable } from '@vswork/core/common/lifecycle.js';
 import { joinPath } from '@vswork/core/common/resources.js';
 import { URI } from '@vswork/core/common/uri.js';
 
-import { IConfigurationService } from '../../configuration/common/configuration.js';
-import { IEnvironmentService } from '../../environment/common/environment.js';
-import { FileOperationResult, IFileService, IFileStat, toFileOperationResult } from '../../files/common/files.js';
-import { IUserDataProfilesService } from '../../userDataProfile/common/userDataProfile.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
+import { FileOperationResult, IFileService, IFileStat, toFileOperationResult } from '@/vs/platform/files/common/files.js';
+import { IUserDataProfilesService } from '@/vs/platform/userDataProfile/common/userDataProfile.js';
 import {
     ALL_SYNC_RESOURCES,
     getSyncErrorForLog,
@@ -22,7 +22,7 @@ import {
     IUserDataSyncLocalStoreService,
     IUserDataSyncLogService,
     SyncResource
-} from './userDataSync.js';
+} from '@/vs/platform/userDataSync/common/userDataSync.js';
 
 export class UserDataSyncLocalStoreService extends Disposable implements IUserDataSyncLocalStoreService {
     _serviceBrand: undefined;

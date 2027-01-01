@@ -21,11 +21,11 @@ import {
     IFileMatch,
     ITextSearchPreviewOptions,
     resultIsMatch
-} from '../../../../services/search/common/search.js';
-import { NotebookEditorWidget } from '../../../notebook/browser/notebookEditorWidget.js';
-import { IReplaceService } from '../replace.js';
-import { FileMatchImpl } from '../searchTreeModel/fileMatch.js';
-import { textSearchResultToMatches } from '../searchTreeModel/match.js';
+} from '@/vs/workbench/services/search/common/search.js';
+import { NotebookEditorWidget } from '@/vs/workbench/contrib/notebook/browser/notebookEditorWidget.js';
+import { IReplaceService } from '@/vs/workbench/contrib/search/browser/replace.js';
+import { FileMatchImpl } from '@/vs/workbench/contrib/search/browser/searchTreeModel/fileMatch.js';
+import { textSearchResultToMatches } from '@/vs/workbench/contrib/search/browser/searchTreeModel/match.js';
 import {
     AI_TEXT_SEARCH_RESULT_ID,
     FILE_MATCH_PREFIX,
@@ -40,9 +40,9 @@ import {
     ISearchTreeFolderMatchWorkspaceRoot,
     ITextSearchHeading,
     TEXT_SEARCH_HEADING_PREFIX
-} from '../searchTreeModel/searchTreeCommon.js';
-import { TextSearchHeadingImpl } from '../searchTreeModel/textSearchHeading.js';
-import { ISearchTreeAIFileMatch } from './aiSearchModelBase.js';
+} from '@/vs/workbench/contrib/search/browser/searchTreeModel/searchTreeCommon.js';
+import { TextSearchHeadingImpl } from '@/vs/workbench/contrib/search/browser/searchTreeModel/textSearchHeading.js';
+import { ISearchTreeAIFileMatch } from '@/vs/workbench/contrib/search/browser/AISearch/aiSearchModelBase.js';
 
 export class AITextSearchHeadingImpl extends TextSearchHeadingImpl<IAITextQuery> {
     public override hidden: boolean;

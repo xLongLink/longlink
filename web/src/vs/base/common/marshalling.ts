@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { VSBuffer } from './buffer.js';
-import { MarshalledId } from './marshallingIds.js';
-import { isUriComponents, URI, UriComponents } from './uri.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { MarshalledId } from '@/vs/base/common/marshallingIds.js';
+import { isUriComponents, URI, UriComponents } from '@/vs/base/common/uri.js';
 
 export function stringify(obj: unknown): string {
     return JSON.stringify(obj, replacer);

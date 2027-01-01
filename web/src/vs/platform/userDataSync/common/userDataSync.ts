@@ -25,24 +25,24 @@ import {
     IConfigurationRegistry,
     IRegisteredConfigurationPropertySchema,
     parseScope
-} from '../../configuration/common/configurationRegistry.js';
-import { IEnvironmentService } from '../../environment/common/environment.js';
+} from '@/vs/platform/configuration/common/configurationRegistry.js';
+import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
 import {
     EXTENSION_IDENTIFIER_PATTERN,
     IExtensionIdentifier
-} from '../../extensionManagement/common/extensionManagement.js';
-import { IExtensionManifest } from '../../extensions/common/extensions.js';
-import { createDecorator } from '../../instantiation/common/instantiation.js';
+} from '@/vs/platform/extensionManagement/common/extensionManagement.js';
+import { IExtensionManifest } from '@/vs/platform/extensions/common/extensions.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 import {
     Extensions as JSONExtensions,
     IJSONContributionRegistry
-} from '../../jsonschemas/common/jsonContributionRegistry.js';
-import { ILogService } from '../../log/common/log.js';
-import { Registry } from '../../registry/common/platform.js';
-import { StorageScope } from '../../storage/common/storage.js';
-import { IUserDataProfile, UseDefaultProfileFlags } from '../../userDataProfile/common/userDataProfile.js';
-import { isSyncObject } from './syncData.js';
-import { IUserDataSyncMachine } from './userDataSyncMachines.js';
+} from '@/vs/platform/jsonschemas/common/jsonContributionRegistry.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { StorageScope } from '@/vs/platform/storage/common/storage.js';
+import { IUserDataProfile, UseDefaultProfileFlags } from '@/vs/platform/userDataProfile/common/userDataProfile.js';
+import { isSyncObject } from '@/vs/platform/userDataSync/common/syncData.js';
+import { IUserDataSyncMachine } from '@/vs/platform/userDataSync/common/userDataSyncMachines.js';
 
 export function getDisallowedIgnoredSettings(): string[] {
     const allSettings = Registry.as<IConfigurationRegistry>(

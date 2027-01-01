@@ -12,14 +12,14 @@ import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js
 import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
 import { IQuickInputService, IQuickPickItem } from '@vswork/platform/quickinput/common/quickInput.js';
 
-import { ActiveEditorGroupEmptyContext, IsSessionsWindowContext } from '../../../common/contextkeys.js';
-import { EditorsOrder } from '../../../common/editor.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
+import { ActiveEditorGroupEmptyContext, IsSessionsWindowContext } from '@/vs/workbench/common/contextkeys.js';
+import { EditorsOrder } from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
 import {
     IEditorGroup,
     IEditorGroupsService,
     IEditorPart
-} from '../../../services/editor/common/editorGroupsService.js';
+} from '@/vs/workbench/services/editor/common/editorGroupsService.js';
 
 /**
  * The name of a part: the accessible name of its region, else the names of

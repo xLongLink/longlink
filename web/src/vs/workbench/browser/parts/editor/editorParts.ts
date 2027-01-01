@@ -44,11 +44,11 @@ import {
 } from '@vswork/platform/storage/common/storage.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { EditorPartModalVisibleContext } from '../../../common/contextkeys.js';
-import { EditorCloseContext, EditorsOrder, GroupIdentifier, IEditorPartOptions } from '../../../common/editor.js';
-import { EditorGroupModel, isSerializedEditorGroupModel } from '../../../common/editor/editorGroupModel.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
-import { IAuxiliaryWindowService } from '../../../services/auxiliaryWindow/browser/auxiliaryWindowService.js';
+import { EditorPartModalVisibleContext } from '@/vs/workbench/common/contextkeys.js';
+import { EditorCloseContext, EditorsOrder, GroupIdentifier, IEditorPartOptions } from '@/vs/workbench/common/editor.js';
+import { EditorGroupModel, isSerializedEditorGroupModel } from '@/vs/workbench/common/editor/editorGroupModel.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { IAuxiliaryWindowService } from '@/vs/workbench/services/auxiliaryWindow/browser/auxiliaryWindowService.js';
 import {
     EditorGroupLayout,
     getWindowMainPart,
@@ -73,22 +73,22 @@ import {
     IMergeGroupOptions,
     IModalEditorPart,
     IResolvedEditorWorkingSet
-} from '../../../services/editor/common/editorGroupsService.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { ILifecycleService } from '../../../services/lifecycle/common/lifecycle.js';
-import { IStatusbarService } from '../../../services/statusbar/browser/statusbar.js';
-import { MultiWindowParts } from '../../part.js';
+} from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { ILifecycleService } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
+import { IStatusbarService } from '@/vs/workbench/services/statusbar/browser/statusbar.js';
+import { MultiWindowParts } from '@/vs/workbench/browser/part.js';
 import {
     AuxiliaryEditorPart,
     AuxiliaryEditorPartImpl,
     IAuxiliaryEditorPartOpenOptions
-} from './auxiliaryEditorPart.js';
-import { ContentPart } from './contentPart.js';
-import { IEditorGroupView, IEditorPartsView } from './editor.js';
-import { EditorPart, IEditorPartUIState, MainEditorPart } from './editorPart.js';
-import { IEditorTransferVeto, showEditorTransferVeto } from './editorTransferVeto.js';
-import { ModalEditorPart } from './modalEditorPart.js';
-import { PART_GRID_CLASS } from './partGridClass.js';
+} from '@/vs/workbench/browser/parts/editor/auxiliaryEditorPart.js';
+import { ContentPart } from '@/vs/workbench/browser/parts/editor/contentPart.js';
+import { IEditorGroupView, IEditorPartsView } from '@/vs/workbench/browser/parts/editor/editor.js';
+import { EditorPart, IEditorPartUIState, MainEditorPart } from '@/vs/workbench/browser/parts/editor/editorPart.js';
+import { IEditorTransferVeto, showEditorTransferVeto } from '@/vs/workbench/browser/parts/editor/editorTransferVeto.js';
+import { ModalEditorPart } from '@/vs/workbench/browser/parts/editor/modalEditorPart.js';
+import { PART_GRID_CLASS } from '@/vs/workbench/browser/parts/editor/partGridClass.js';
 
 function isInPartGrid(element: Element | null): boolean {
     return !!element?.closest(`.${PART_GRID_CLASS}`);

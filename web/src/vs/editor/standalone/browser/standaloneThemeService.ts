@@ -30,20 +30,20 @@ import {
     ITokenStyle
 } from '@vswork/platform/theme/common/themeService.js';
 
-import { FontStyle, TokenMetadata } from '../../common/encodedTokenAttributes.js';
-import { TokenizationRegistry } from '../../common/languages.js';
+import { FontStyle, TokenMetadata } from '@/vs/editor/common/encodedTokenAttributes.js';
+import { TokenizationRegistry } from '@/vs/editor/common/languages.js';
 import {
     generateTokensCSSForColorMap,
     ITokenThemeRule,
     TokenTheme
-} from '../../common/languages/supports/tokenization.js';
+} from '@/vs/editor/common/languages/supports/tokenization.js';
 import {
     BuiltinTheme,
     IStandaloneTheme,
     IStandaloneThemeData,
     IStandaloneThemeService
-} from '../common/standaloneTheme.js';
-import { hc_black, hc_light, vs, vs_dark } from '../common/themes.js';
+} from '@/vs/editor/standalone/common/standaloneTheme.js';
+import { hc_black, hc_light, vs, vs_dark } from '@/vs/editor/standalone/common/themes.js';
 
 export const VS_LIGHT_THEME_NAME = 'vs';
 export const VS_DARK_THEME_NAME = 'vs-dark';

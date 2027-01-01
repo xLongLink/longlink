@@ -10,9 +10,9 @@ import { IDefaultAccountService } from '@vswork/platform/defaultAccount/common/d
 import { IDialogService } from '@vswork/platform/dialogs/common/dialogs.js';
 import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { IAuthenticationAccessService } from '../../../../services/authentication/browser/authenticationAccessService.js';
-import { IAuthenticationUsageService } from '../../../../services/authentication/browser/authenticationUsageService.js';
-import { IAuthenticationService } from '../../../../services/authentication/common/authentication.js';
+import { IAuthenticationAccessService } from '@/vs/workbench/services/authentication/browser/authenticationAccessService.js';
+import { IAuthenticationUsageService } from '@/vs/workbench/services/authentication/browser/authenticationUsageService.js';
+import { IAuthenticationService } from '@/vs/workbench/services/authentication/common/authentication.js';
 
 export class SignOutOfAccountAction extends Action2 {
     constructor() {

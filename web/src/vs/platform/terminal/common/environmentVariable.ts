@@ -5,7 +5,7 @@
 
 import { IProcessEnvironment } from '@vswork/core/common/platform.js';
 
-import { IWorkspaceFolderData } from '../../workspace/common/workspace.js';
+import { IWorkspaceFolderData } from '@/vs/platform/workspace/common/workspace.js';
 
 export enum EnvironmentVariableMutatorType {
     Replace = 1,

@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import './media/scm.css';
+import '@/vs/workbench/contrib/scm/browser/media/scm.css';
 import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
 import { IContextMenuService } from '@vswork/platform/contextview/browser/contextView.js';
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
@@ -13,11 +13,11 @@ import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.j
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
 
-import { ViewPaneContainer } from '../../../browser/parts/views/viewPaneContainer.js';
-import { IViewDescriptorService } from '../../../common/views.js';
-import { IExtensionService } from '../../../services/extensions/common/extensions.js';
-import { IWorkbenchLayoutService } from '../../../services/layout/browser/layoutService.js';
-import { VIEWLET_ID } from '../common/scm.js';
+import { ViewPaneContainer } from '@/vs/workbench/browser/parts/views/viewPaneContainer.js';
+import { IViewDescriptorService } from '@/vs/workbench/common/views.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { IWorkbenchLayoutService } from '@/vs/workbench/services/layout/browser/layoutService.js';
+import { VIEWLET_ID } from '@/vs/workbench/contrib/scm/common/scm.js';
 
 export class SCMViewPaneContainer extends ViewPaneContainer {
     constructor(

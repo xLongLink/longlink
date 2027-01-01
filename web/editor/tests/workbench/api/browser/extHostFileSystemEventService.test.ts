@@ -9,15 +9,15 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/comm
 import { FileSystemProviderCapabilities } from '@vswork/platform/files/common/files.js';
 import { NullLogService } from '@vswork/platform/log/common/log.js';
 
-import { IMainContext } from '../../../../../src/vs/workbench/api/common/extHost.protocol.js';
+import { IMainContext } from '@/vs/workbench/api/common/extHost.protocol.js';
 import {
     ExtHostFileSystemEventService,
     FileSystemEventDispatcher
-} from '../../../../../src/vs/workbench/api/common/extHostFileSystemEventService.js';
-import { ExtHostFileSystemInfo } from '../../../../../src/vs/workbench/api/common/extHostFileSystemInfo.js';
-import { RelativePattern } from '../../../../../src/vs/workbench/api/common/extHostTypes.js';
-import { IExtHostWorkspace } from '../../../../../src/vs/workbench/api/common/extHostWorkspace.js';
-import { nullExtensionDescription } from '../../../../../src/vs/workbench/services/extensions/common/extensions.js';
+} from '@/vs/workbench/api/common/extHostFileSystemEventService.js';
+import { ExtHostFileSystemInfo } from '@/vs/workbench/api/common/extHostFileSystemInfo.js';
+import { RelativePattern } from '@/vs/workbench/api/common/extHostTypes.js';
+import { IExtHostWorkspace } from '@/vs/workbench/api/common/extHostWorkspace.js';
+import { nullExtensionDescription } from '@/vs/workbench/services/extensions/common/extensions.js';
 
 suite('ExtHostFileSystemEventService', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

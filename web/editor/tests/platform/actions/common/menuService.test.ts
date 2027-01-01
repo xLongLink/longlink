@@ -19,12 +19,12 @@ import {
     MenuItemAction,
     MenuRegistry,
     SubmenuItemAction
-} from '../../../../../src/vs/platform/actions/common/actions.js';
-import { getEnabledMenuItems, MenuService } from '../../../../../src/vs/platform/actions/common/menuService.js';
-import { ContextKeyExpr, ContextKeyExpression } from '../../../../../src/vs/platform/contextkey/common/contextkey.js';
-import { InMemoryStorageService } from '../../../../../src/vs/platform/storage/common/storage.js';
-import { NullCommandService } from '../../commands/common/nullCommandService.js';
-import { MockContextKeyService, MockKeybindingService } from '../../keybinding/common/mockKeybindingService.js';
+} from '@/vs/platform/actions/common/actions.js';
+import { getEnabledMenuItems, MenuService } from '@/vs/platform/actions/common/menuService.js';
+import { ContextKeyExpr, ContextKeyExpression } from '@/vs/platform/contextkey/common/contextkey.js';
+import { InMemoryStorageService } from '@/vs/platform/storage/common/storage.js';
+import { NullCommandService } from '@web/editor/tests/platform/commands/common/nullCommandService.js';
+import { MockContextKeyService, MockKeybindingService } from '@web/editor/tests/platform/keybinding/common/mockKeybindingService.js';
 
 // --- service instances
 

@@ -5,7 +5,7 @@
 
 import { asPromise } from '@vswork/core/common/async.js';
 import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import './media/panelpart.css';
+import '@/vs/workbench/browser/parts/panel/media/panelpart.css';
 import { Codicon } from '@vswork/core/common/codicons.js';
 import { KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
 import { localize, localize2 } from '@vswork/core/nls.js';
@@ -31,8 +31,8 @@ import {
     PanelMaximizedContext,
     PanelPositionContext,
     PanelVisibleContext
-} from '../../../common/contextkeys.js';
-import { IViewDescriptorService, ViewContainerLocation } from '../../../common/views.js';
+} from '@/vs/workbench/common/contextkeys.js';
+import { IViewDescriptorService, ViewContainerLocation } from '@/vs/workbench/common/views.js';
 import {
     isHorizontal,
     IWorkbenchLayoutService,
@@ -41,10 +41,10 @@ import {
     Parts,
     Position,
     positionToString
-} from '../../../services/layout/browser/layoutService.js';
-import { IPaneCompositePartService } from '../../../services/panecomposite/browser/panecomposite.js';
-import { IViewsService } from '../../../services/views/common/viewsService.js';
-import { SwitchCompositeViewAction } from '../compositeBarActions.js';
+} from '@/vs/workbench/services/layout/browser/layoutService.js';
+import { IPaneCompositePartService } from '@/vs/workbench/services/panecomposite/browser/panecomposite.js';
+import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
+import { SwitchCompositeViewAction } from '@/vs/workbench/browser/parts/compositeBarActions.js';
 
 const maximizeIcon = registerIcon(
     'panel-maximize',

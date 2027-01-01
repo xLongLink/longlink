@@ -8,7 +8,7 @@ import { ServicesAccessor } from '@vswork/editor/browser/editorExtensions.js';
 import { Action2, registerAction2 } from '@vswork/platform/actions/common/actions.js';
 import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
 
-import { NotebookSetting } from '../../../common/notebookCommon.js';
+import { NotebookSetting } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
 
 export enum NotebookProfileType {
     default = 'default',

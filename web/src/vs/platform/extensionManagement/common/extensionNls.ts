@@ -7,10 +7,10 @@ import { getErrorMessage } from '@vswork/core/common/errors.js';
 import { isString } from '@vswork/core/common/types.js';
 import { localize } from '@vswork/core/nls.js';
 
-import { ILocalizedString } from '../../action/common/action.js';
-import { IExtensionManifest } from '../../extensions/common/extensions.js';
-import { ILogger } from '../../log/common/log.js';
-import { isRecord } from './extensionManagementUtil.js';
+import { ILocalizedString } from '@/vs/platform/action/common/action.js';
+import { IExtensionManifest } from '@/vs/platform/extensions/common/extensions.js';
+import { ILogger } from '@/vs/platform/log/common/log.js';
+import { isRecord } from '@/vs/platform/extensionManagement/common/extensionManagementUtil.js';
 
 export interface ITranslations {
     [key: string]: string | { message: string; comment: string[] } | undefined;

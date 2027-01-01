@@ -25,15 +25,15 @@ import {
     TransactionImpl
 } from '@vswork/core/common/observable.js';
 
-import { EditorOption, FindComputedEditorOptionValueById } from '../common/config/editorOptions.js';
-import { Point } from '../common/core/2d/point.js';
-import { Position } from '../common/core/position.js';
-import { LineRange } from '../common/core/ranges/lineRange.js';
-import { OffsetRange } from '../common/core/ranges/offsetRange.js';
-import { Selection } from '../common/core/selection.js';
-import { ICursorSelectionChangedEvent } from '../common/cursorEvents.js';
-import { IModelDeltaDecoration, ITextModel } from '../common/model.js';
-import { IModelContentChangedEvent } from '../common/textModelEvents.js';
+import { EditorOption, FindComputedEditorOptionValueById } from '@/vs/editor/common/config/editorOptions.js';
+import { Point } from '@/vs/editor/common/core/2d/point.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { LineRange } from '@/vs/editor/common/core/ranges/lineRange.js';
+import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { ICursorSelectionChangedEvent } from '@/vs/editor/common/cursorEvents.js';
+import { IModelDeltaDecoration, ITextModel } from '@/vs/editor/common/model.js';
+import { IModelContentChangedEvent } from '@/vs/editor/common/textModelEvents.js';
 import {
     ContentWidgetPositionPreference,
     ICodeEditor,
@@ -43,7 +43,7 @@ import {
     IOverlayWidget,
     IOverlayWidgetPosition,
     IPasteEvent
-} from './editorBrowser.js';
+} from '@/vs/editor/browser/editorBrowser.js';
 
 /**
  * Returns a facade for the code editor that provides observables for various states/events.

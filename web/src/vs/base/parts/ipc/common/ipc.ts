@@ -3,22 +3,22 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { getRandomElement } from '../../../common/arrays.js';
+import { getRandomElement } from '@/vs/base/common/arrays.js';
 import {
     asPromise,
     CancelablePromise,
     createCancelablePromise,
     DeferredPromise,
     timeout
-} from '../../../common/async.js';
-import { VSBuffer } from '../../../common/buffer.js';
-import { CancellationToken, CancellationTokenSource } from '../../../common/cancellation.js';
-import { memoize } from '../../../common/decorators.js';
-import { CancellationError, onUnexpectedError } from '../../../common/errors.js';
-import { Emitter, Event, EventMultiplexer, Relay } from '../../../common/event.js';
-import { createSingleCallFunction } from '../../../common/functional.js';
-import { DisposableStore, dispose, IDisposable, toDisposable } from '../../../common/lifecycle.js';
-import { isFunction, isStringArray } from '../../../common/types.js';
+} from '@/vs/base/common/async.js';
+import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { memoize } from '@/vs/base/common/decorators.js';
+import { CancellationError, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { Emitter, Event, EventMultiplexer, Relay } from '@/vs/base/common/event.js';
+import { createSingleCallFunction } from '@/vs/base/common/functional.js';
+import { DisposableStore, dispose, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { isFunction, isStringArray } from '@/vs/base/common/types.js';
 
 /**
  * An `IChannel` is an abstraction over a collection of commands.
@@ -1254,7 +1254,7 @@ export class StaticRouter<TContext = string> implements IClientRouter<TContext> 
  * - If a context is provided, you can use `AddFirstParameterToFunctions`
  *   utility to signal this in the receiving side type
  */
-export * as ProxyChannel from './proxyChannel.js';
+export * as ProxyChannel from '@/vs/base/parts/ipc/common/proxyChannel.js';
 
 const colorTables = [
     ['#2977B1', '#FC802D', '#34A13A', '#D3282F', '#9366BA'],

@@ -19,15 +19,15 @@ import {
 } from '@vswork/platform/list/browser/listService.js';
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { ISearchConfiguration, ISearchConfigurationProperties } from '../../../services/search/common/search.js';
-import { IViewsService } from '../../../services/views/common/viewsService.js';
-import * as Constants from '../common/constants.js';
-import { AITextSearchHeadingImpl } from './AISearch/aiSearchModel.js';
-import { MatchInNotebook } from './notebookSearch/notebookSearchModel.js';
-import { IReplaceService } from './replace.js';
-import { category, getElementsToOperateOn, getSearchView, shouldRefocus } from './searchActionsBase.js';
-import { searchRemoveIcon, searchReplaceIcon } from './searchIcons.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { ISearchConfiguration, ISearchConfigurationProperties } from '@/vs/workbench/services/search/common/search.js';
+import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
+import * as Constants from '@/vs/workbench/contrib/search/common/constants.js';
+import { AITextSearchHeadingImpl } from '@/vs/workbench/contrib/search/browser/AISearch/aiSearchModel.js';
+import { MatchInNotebook } from '@/vs/workbench/contrib/search/browser/notebookSearch/notebookSearchModel.js';
+import { IReplaceService } from '@/vs/workbench/contrib/search/browser/replace.js';
+import { category, getElementsToOperateOn, getSearchView, shouldRefocus } from '@/vs/workbench/contrib/search/browser/searchActionsBase.js';
+import { searchRemoveIcon, searchReplaceIcon } from '@/vs/workbench/contrib/search/browser/searchIcons.js';
 import {
     arrayContainsElementOrParent,
     ISearchResult,
@@ -37,8 +37,8 @@ import {
     isSearchTreeMatch,
     isTextSearchHeading,
     RenderableMatch
-} from './searchTreeModel/searchTreeCommon.js';
-import { SearchView } from './searchView.js';
+} from '@/vs/workbench/contrib/search/browser/searchTreeModel/searchTreeCommon.js';
+import { SearchView } from '@/vs/workbench/contrib/search/browser/searchView.js';
 
 //#region Interfaces
 export interface ISearchActionContext {

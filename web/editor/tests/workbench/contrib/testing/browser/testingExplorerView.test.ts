@@ -26,26 +26,26 @@ import {
     IViewDescriptorService,
     ViewContainer,
     ViewContainerLocation
-} from '../../../../../../src/vs/workbench/common/views.js';
-import { TreeProjection } from '../../../../../../src/vs/workbench/contrib/testing/browser/explorerProjections/treeProjection.js';
-import { TestingExplorerFilter } from '../../../../../../src/vs/workbench/contrib/testing/browser/testingExplorerFilter.js';
-import { TestingExplorerView } from '../../../../../../src/vs/workbench/contrib/testing/browser/testingExplorerView.js';
-import { Testing } from '../../../../../../src/vs/workbench/contrib/testing/common/constants.js';
-import { TestExclusions } from '../../../../../../src/vs/workbench/contrib/testing/common/testExclusions.js';
+} from '@/vs/workbench/common/views.js';
+import { TreeProjection } from '@/vs/workbench/contrib/testing/browser/explorerProjections/treeProjection.js';
+import { TestingExplorerFilter } from '@/vs/workbench/contrib/testing/browser/testingExplorerFilter.js';
+import { TestingExplorerView } from '@/vs/workbench/contrib/testing/browser/testingExplorerView.js';
+import { Testing } from '@/vs/workbench/contrib/testing/common/constants.js';
+import { TestExclusions } from '@/vs/workbench/contrib/testing/common/testExclusions.js';
 import {
     ITestExplorerFilterState,
     TestExplorerFilterState
-} from '../../../../../../src/vs/workbench/contrib/testing/common/testExplorerFilterState.js';
-import { ITestingContinuousRunService } from '../../../../../../src/vs/workbench/contrib/testing/common/testingContinuousRunService.js';
-import { ITestingPeekOpener } from '../../../../../../src/vs/workbench/contrib/testing/common/testingPeekOpener.js';
-import { ITestProfileService } from '../../../../../../src/vs/workbench/contrib/testing/common/testProfileService.js';
-import { TestResultItemChange, TestResultItemChangeReason } from '../../../../../../src/vs/workbench/contrib/testing/common/testResult.js';
-import { ITestResultService } from '../../../../../../src/vs/workbench/contrib/testing/common/testResultService.js';
-import { ITestService } from '../../../../../../src/vs/workbench/contrib/testing/common/testService.js';
-import { TestResultItem, TestResultState } from '../../../../../../src/vs/workbench/contrib/testing/common/testTypes.js';
-import { IActivityService } from '../../../../../../src/vs/workbench/services/activity/common/activity.js';
-import { workbenchInstantiationService } from '../../../browser/workbenchTestServices.js';
-import { getInitializedMainTestCollection } from '../common/testStubs.js';
+} from '@/vs/workbench/contrib/testing/common/testExplorerFilterState.js';
+import { ITestingContinuousRunService } from '@/vs/workbench/contrib/testing/common/testingContinuousRunService.js';
+import { ITestingPeekOpener } from '@/vs/workbench/contrib/testing/common/testingPeekOpener.js';
+import { ITestProfileService } from '@/vs/workbench/contrib/testing/common/testProfileService.js';
+import { TestResultItemChange, TestResultItemChangeReason } from '@/vs/workbench/contrib/testing/common/testResult.js';
+import { ITestResultService } from '@/vs/workbench/contrib/testing/common/testResultService.js';
+import { ITestService } from '@/vs/workbench/contrib/testing/common/testService.js';
+import { TestResultItem, TestResultState } from '@/vs/workbench/contrib/testing/common/testTypes.js';
+import { IActivityService } from '@/vs/workbench/services/activity/common/activity.js';
+import { workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
+import { getInitializedMainTestCollection } from '@web/editor/tests/workbench/contrib/testing/common/testStubs.js';
 
 suite('TestingExplorerView', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

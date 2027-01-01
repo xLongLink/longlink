@@ -56,10 +56,10 @@ import {
     IWorkspacesService
 } from '@vswork/platform/workspaces/common/workspaces.js';
 
-import { IsMainWindowFullscreenContext } from '../../common/contextkeys.js';
-import { IWorkbenchEnvironmentService } from '../../services/environment/common/environmentService.js';
-import { IHostService } from '../../services/host/browser/host.js';
-import { getQuickNavigateHandler, inQuickPickContext } from '../quickaccess.js';
+import { IsMainWindowFullscreenContext } from '@/vs/workbench/common/contextkeys.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
+import { getQuickNavigateHandler, inQuickPickContext } from '@/vs/workbench/browser/quickaccess.js';
 
 export const inRecentFilesPickerContextKey = 'inRecentFilesPicker';
 

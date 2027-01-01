@@ -32,17 +32,17 @@ import { asCssVariable } from '@vswork/platform/theme/common/colorUtils.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 import { IUserInteractionService } from '@vswork/platform/userInteraction/browser/userInteractionService.js';
 
-import { ObservableCodeEditor } from '../../../../../../browser/observableCodeEditor.js';
-import { EditorOption, RenderLineNumbersType } from '../../../../../../common/config/editorOptions.js';
-import { Rect } from '../../../../../../common/core/2d/rect.js';
-import { LineRange } from '../../../../../../common/core/ranges/lineRange.js';
-import { OffsetRange } from '../../../../../../common/core/ranges/offsetRange.js';
-import { Command, IInlineCompletionModelInfo, InlineCompletionCommand } from '../../../../../../common/languages.js';
-import { StickyScrollController } from '../../../../../stickyScroll/browser/stickyScrollController.js';
-import { InlineCompletionsModel } from '../../../model/inlineCompletionsModel.js';
-import { InlineSuggestAlternativeAction } from '../../../model/InlineSuggestAlternativeAction.js';
-import { InlineSuggestionItem } from '../../../model/inlineSuggestionItem.js';
-import { InlineEditTabAction } from '../inlineEditsViewInterface.js';
+import { ObservableCodeEditor } from '@/vs/editor/browser/observableCodeEditor.js';
+import { EditorOption, RenderLineNumbersType } from '@/vs/editor/common/config/editorOptions.js';
+import { Rect } from '@/vs/editor/common/core/2d/rect.js';
+import { LineRange } from '@/vs/editor/common/core/ranges/lineRange.js';
+import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
+import { Command, IInlineCompletionModelInfo, InlineCompletionCommand } from '@/vs/editor/common/languages.js';
+import { StickyScrollController } from '@/vs/editor/contrib/stickyScroll/browser/stickyScrollController.js';
+import { InlineCompletionsModel } from '@/vs/editor/contrib/inlineCompletions/browser/model/inlineCompletionsModel.js';
+import { InlineSuggestAlternativeAction } from '@/vs/editor/contrib/inlineCompletions/browser/model/InlineSuggestAlternativeAction.js';
+import { InlineSuggestionItem } from '@/vs/editor/contrib/inlineCompletions/browser/model/inlineSuggestionItem.js';
+import { InlineEditTabAction } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsViewInterface.js';
 import {
     getEditorBlendedColor,
     INLINE_EDITS_BORDER_RADIUS,
@@ -56,9 +56,9 @@ import {
     inlineEditIndicatorSuccessfulBackground,
     inlineEditIndicatorSuccessfulBorder,
     inlineEditIndicatorSuccessfulForeground
-} from '../theme.js';
-import { mapOutFalsy, rectToProps } from '../utils/utils.js';
-import { GutterIndicatorMenuContent } from './gutterIndicatorMenu.js';
+} from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/theme.js';
+import { mapOutFalsy, rectToProps } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/utils/utils.js';
+import { GutterIndicatorMenuContent } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/components/gutterIndicatorMenu.js';
 
 /**
  * Customization options for the gutter indicator appearance and behavior.

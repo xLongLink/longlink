@@ -33,10 +33,10 @@ import {
 import { createStyleSheet } from '@vswork/core/browser/domStylesheets.js';
 import { DomEmitter } from '@vswork/core/browser/event.js';
 import { StandardKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
-import { ActionBar } from '../actionbar/actionbar.js';
-import { IContextViewProvider } from '../contextview/contextview.js';
-import { FindInput } from '../findinput/findInput.js';
-import { IInputBoxStyles, IMessage, MessageType, unthemedInboxStyles } from '../inputbox/inputBox.js';
+import { ActionBar } from '@/ui/base/actionbar/actionbar.js';
+import { IContextViewProvider } from '@/ui/base/contextview/contextview.js';
+import { FindInput } from '@/ui/base/findinput/findInput.js';
+import { IInputBoxStyles, IMessage, MessageType, unthemedInboxStyles } from '@/ui/base/inputbox/inputBox.js';
 import {
     IIdentityProvider,
     IKeyboardNavigationLabelProvider,
@@ -49,8 +49,8 @@ import {
     IListTouchEvent,
     IListVirtualDelegate,
     NotSelectableGroupId
-} from '../list/list.js';
-import { ElementsDragAndDropData, ListViewTargetSector } from '../list/listView.js';
+} from '@/ui/base/list/list.js';
+import { ElementsDragAndDropData, ListViewTargetSector } from '@/ui/base/list/listView.js';
 import {
     IListAccessibilityProvider,
     IListOptions,
@@ -64,9 +64,9 @@ import {
     List,
     MouseController,
     TypeNavigationMode
-} from '../list/listWidget.js';
-import { IToggleStyles, Toggle, unthemedToggleStyles } from '../toggle/toggle.js';
-import { getVisibleState, isFilterResult } from './indexTreeModel.js';
+} from '@/ui/base/list/listWidget.js';
+import { IToggleStyles, Toggle, unthemedToggleStyles } from '@/ui/base/toggle/toggle.js';
+import { getVisibleState, isFilterResult } from '@/ui/base/tree/indexTreeModel.js';
 import {
     ICollapseStateChangeEvent,
     ITreeContextMenuEvent,
@@ -84,13 +84,13 @@ import {
     TreeFilterResult,
     TreeMouseEventTarget,
     TreeVisibility
-} from './tree.js';
-import './media/tree.css';
+} from '@/ui/base/tree/tree.js';
+import '@/ui/base/tree/media/tree.css';
 import { autorun, constObservable } from '@vswork/core/common/observable.js';
 import { localize } from '@vswork/core/nls.js';
 import { IMouseWheelEvent } from '@vswork/core/browser/mouseEvent.js';
-import { alert } from '../aria/aria.js';
-import { type IHoverLifecycleOptions } from '../hover/hover.js';
+import { alert } from '@/ui/base/aria/aria.js';
+import { type IHoverLifecycleOptions } from '@/ui/base/hover/hover.js';
 
 class TreeElementsDragAndDropData extends ElementsDragAndDropData<unknown, unknown> {
     override set context(context: unknown) {

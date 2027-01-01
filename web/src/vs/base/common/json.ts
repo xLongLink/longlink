@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as jsonc from './jsonc-parser.js';
+import * as jsonc from '@/vs/base/common/jsonc-parser.js';
 
 export {
     createScanner,
@@ -23,7 +23,7 @@ export {
     type ParseError,
     type ParseOptions,
     type Segment
-} from './jsonc-parser.js';
+} from '@/vs/base/common/jsonc-parser.js';
 
 const defaults = { allowTrailingComma: true };
 

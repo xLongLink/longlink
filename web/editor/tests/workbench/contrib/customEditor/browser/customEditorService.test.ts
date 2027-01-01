@@ -18,21 +18,21 @@ import { IFileService } from '@vswork/platform/files/common/files.js';
 import { ILogService, NullLogService } from '@vswork/platform/log/common/log.js';
 import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
 
-import { IVisibleEditorPane } from '../../../../../../src/vs/workbench/common/editor.js';
-import { EditorInput } from '../../../../../../src/vs/workbench/common/editor/editorInput.js';
-import { CustomEditorInput } from '../../../../../../src/vs/workbench/contrib/customEditor/browser/customEditorInput.js';
-import { CustomEditorService } from '../../../../../../src/vs/workbench/contrib/customEditor/browser/customEditors.js';
+import { IVisibleEditorPane } from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { CustomEditorInput } from '@/vs/workbench/contrib/customEditor/browser/customEditorInput.js';
+import { CustomEditorService } from '@/vs/workbench/contrib/customEditor/browser/customEditors.js';
 import {
     CONTEXT_ACTIVE_CUSTOM_EDITOR_ID,
     ICustomEditorCompatibleInput
-} from '../../../../../../src/vs/workbench/contrib/customEditor/common/customEditor.js';
+} from '@/vs/workbench/contrib/customEditor/common/customEditor.js';
 import {
     IEditorGroup,
     IEditorGroupContextKeyProvider,
     IEditorGroupsService
-} from '../../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IEditorService } from '../../../../../../src/vs/workbench/services/editor/common/editorService.js';
-import { TestEditorInput } from '../../../browser/workbenchTestServices.js';
+} from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { TestEditorInput } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 
 suite('CustomEditorService', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

@@ -12,7 +12,7 @@ import { URI } from '@vswork/core/common/uri.js';
 import { IExtensionDescription } from '@vswork/platform/extensions/common/extensions.js';
 import type * as vscode from 'vscode';
 
-import { GitHubErrorCodeDto, GitHubResultDto, IGitHubGistDto, MainThreadGitHubShape } from './extHost.protocol.js';
+import { GitHubErrorCodeDto, GitHubResultDto, IGitHubGistDto, MainThreadGitHubShape } from '@/vs/workbench/api/common/extHost.protocol.js';
 
 export class GitHubError extends Error {
     readonly code: GitHubErrorCodeDto;

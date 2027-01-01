@@ -27,14 +27,14 @@ import {
 } from '@vswork/platform/theme/common/colorRegistry.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { EditorLayoutInfo, EditorOption } from '../../../../common/config/editorOptions.js';
-import { Position } from '../../../../common/core/position.js';
-import { LineRange } from '../../../../common/core/ranges/lineRange.js';
-import { OverviewRulerZone } from '../../../../common/viewModel/overviewZoneManager.js';
-import { CodeEditorWidget } from '../../codeEditor/codeEditorWidget.js';
-import { DiffEditorEditors } from '../components/diffEditorEditors.js';
-import { DiffEditorViewModel } from '../diffEditorViewModel.js';
-import { appendRemoveOnDispose } from '../utils.js';
+import { EditorLayoutInfo, EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { LineRange } from '@/vs/editor/common/core/ranges/lineRange.js';
+import { OverviewRulerZone } from '@/vs/editor/common/viewModel/overviewZoneManager.js';
+import { CodeEditorWidget } from '@/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
+import { DiffEditorEditors } from '@/vs/editor/browser/widget/diffEditor/components/diffEditorEditors.js';
+import { DiffEditorViewModel } from '@/vs/editor/browser/widget/diffEditor/diffEditorViewModel.js';
+import { appendRemoveOnDispose } from '@/vs/editor/browser/widget/diffEditor/utils.js';
 
 export class OverviewRulerFeature extends Disposable {
     private static readonly ONE_OVERVIEW_WIDTH = 15;

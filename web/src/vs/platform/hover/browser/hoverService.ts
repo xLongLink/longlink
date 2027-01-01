@@ -36,20 +36,20 @@ import { KeyChord, KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
 import { Disposable, DisposableStore, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
 import { isNumber, isString } from '@vswork/core/common/types.js';
 
-import { IAccessibilityService } from '../../accessibility/common/accessibility.js';
-import { IConfigurationService } from '../../configuration/common/configuration.js';
-import { IContextMenuService } from '../../contextview/browser/contextView.js';
-import { InstantiationType, registerSingleton } from '../../instantiation/common/extensions.js';
-import { IInstantiationService } from '../../instantiation/common/instantiation.js';
-import { IKeybindingService } from '../../keybinding/common/keybinding.js';
-import { ResultKind } from '../../keybinding/common/keybindingResolver.js';
-import { KeybindingsRegistry, KeybindingWeight } from '../../keybinding/common/keybindingsRegistry.js';
-import { ILayoutService } from '../../layout/browser/layoutService.js';
-import { editorHoverBorder } from '../../theme/common/colorRegistry.js';
-import { registerThemingParticipant } from '../../theme/common/themeService.js';
-import { IHoverService } from './hover.js';
-import { HoverWidget } from './hoverWidget.js';
-import { ManagedHoverWidget } from './updatableHoverWidget.js';
+import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { ResultKind } from '@/vs/platform/keybinding/common/keybindingResolver.js';
+import { KeybindingsRegistry, KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
+import { ILayoutService } from '@/vs/platform/layout/browser/layoutService.js';
+import { editorHoverBorder } from '@/vs/platform/theme/common/colorRegistry.js';
+import { registerThemingParticipant } from '@/vs/platform/theme/common/themeService.js';
+import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
+import { HoverWidget } from '@/vs/platform/hover/browser/hoverWidget.js';
+import { ManagedHoverWidget } from '@/vs/platform/hover/browser/updatableHoverWidget.js';
 
 /**
  * Maximum nesting depth for hovers. This prevents runaway nesting.

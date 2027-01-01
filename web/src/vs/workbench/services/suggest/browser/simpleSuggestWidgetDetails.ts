@@ -15,8 +15,8 @@ import * as nls from '@vswork/core/nls.js';
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 import { IMarkdownRendererService } from '@vswork/platform/markdown/browser/markdownRenderer.js';
 
-import { SimpleCompletionItem } from './simpleCompletionItem.js';
-import { ISimpleSuggestWidgetFontInfo } from './simpleSuggestWidgetRenderer.js';
+import { SimpleCompletionItem } from '@/vs/workbench/services/suggest/browser/simpleCompletionItem.js';
+import { ISimpleSuggestWidgetFontInfo } from '@/vs/workbench/services/suggest/browser/simpleSuggestWidgetRenderer.js';
 
 export function canExpandCompletionItem(item: SimpleCompletionItem | undefined): boolean {
     return (

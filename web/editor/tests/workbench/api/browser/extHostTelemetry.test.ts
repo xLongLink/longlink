@@ -17,10 +17,10 @@ import { TelemetryLevel } from '@vswork/platform/telemetry/common/telemetry.js';
 import { TestTelemetryLoggerService } from '@vswork/platform/tests/telemetry/common/testTelemetryLoggerService.js';
 import type { TelemetryLogger, TelemetryLoggerOptions, TelemetrySender } from 'vscode';
 
-import { IExtHostInitDataService } from '../../../../../src/vs/workbench/api/common/extHostInitDataService.js';
-import { ExtHostTelemetry, ExtHostTelemetryLogger } from '../../../../../src/vs/workbench/api/common/extHostTelemetry.js';
-import { IEnvironment } from '../../../../../src/vs/workbench/services/extensions/common/extensionHostProtocol.js';
-import { mock } from '../../common/workbenchTestServices.js';
+import { IExtHostInitDataService } from '@/vs/workbench/api/common/extHostInitDataService.js';
+import { ExtHostTelemetry, ExtHostTelemetryLogger } from '@/vs/workbench/api/common/extHostTelemetry.js';
+import { IEnvironment } from '@/vs/workbench/services/extensions/common/extensionHostProtocol.js';
+import { mock } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
 
 interface TelemetryLoggerSpy {
     dataArr: { eventName: string; data: Record<string, unknown> }[];

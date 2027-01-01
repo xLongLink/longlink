@@ -13,11 +13,11 @@ import { MenuId } from '@vswork/platform/actions/common/actions.js';
 import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { applyObservableDecorations } from '../../utils.js';
-import { handledConflictMinimapOverViewRulerColor, unhandledConflictMinimapOverViewRulerColor } from '../colors.js';
-import { EditorGutter } from '../editorGutter.js';
-import { MergeEditorViewModel } from '../viewModel.js';
-import { CodeEditorView, createSelectionsAutorun, TitleMenu } from './codeEditorView.js';
+import { applyObservableDecorations } from '@/vs/workbench/contrib/mergeEditor/browser/utils.js';
+import { handledConflictMinimapOverViewRulerColor, unhandledConflictMinimapOverViewRulerColor } from '@/vs/workbench/contrib/mergeEditor/browser/view/colors.js';
+import { EditorGutter } from '@/vs/workbench/contrib/mergeEditor/browser/view/editorGutter.js';
+import { MergeEditorViewModel } from '@/vs/workbench/contrib/mergeEditor/browser/view/viewModel.js';
+import { CodeEditorView, createSelectionsAutorun, TitleMenu } from '@/vs/workbench/contrib/mergeEditor/browser/view/editors/codeEditorView.js';
 
 export class BaseCodeEditorView extends CodeEditorView {
     constructor(

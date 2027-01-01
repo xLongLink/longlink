@@ -7,8 +7,8 @@ import { CancellationToken } from '@vswork/core/common/cancellation.js';
 import { IDisposable } from '@vswork/core/common/lifecycle.js';
 import { IObservable } from '@vswork/core/common/observable.js';
 
-import { FragmentState, GitHubActor } from './githubPullRequestService.js';
-import { AccountHandle } from './types.js';
+import { FragmentState, GitHubActor } from '@/vs/platform/github/common/githubPullRequestService.js';
+import { AccountHandle } from '@/vs/platform/github/common/types.js';
 
 export interface GitHubRepositoryRef extends AccountHandle {
     readonly owner: string;

@@ -9,21 +9,21 @@ import { DisposableStore, disposeOnReturn } from '@vswork/core/common/lifecycle.
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 import * as sinon from 'sinon';
 
-import { IEditorOptions } from '../../../../../src/vs/editor/common/config/editorOptions.js';
-import { Position } from '../../../../../src/vs/editor/common/core/position.js';
-import { Range } from '../../../../../src/vs/editor/common/core/range.js';
-import { OffsetRange } from '../../../../../src/vs/editor/common/core/ranges/offsetRange.js';
-import { IBackgroundTokenizationStore, TokenizationRegistry } from '../../../../../src/vs/editor/common/languages.js';
-import { ILanguageService } from '../../../../../src/vs/editor/common/languages/language.js';
-import { ILanguageConfigurationService } from '../../../../../src/vs/editor/common/languages/languageConfigurationRegistry.js';
-import { NullState, nullTokenize, nullTokenizeEncoded } from '../../../../../src/vs/editor/common/languages/nullTokenize.js';
-import { IModelDeltaDecoration } from '../../../../../src/vs/editor/common/model.js';
-import { AnnotationsUpdate } from '../../../../../src/vs/editor/common/model/tokens/annotations.js';
-import { InlineDecoration, InlineDecorationType } from '../../../../../src/vs/editor/common/viewModel/inlineDecorations.js';
-import { ViewModel } from '../../../../../src/vs/editor/common/viewModel/viewModelImpl.js';
-import { Random } from '../../common/core/random.js';
-import { createModelServices, instantiateTextModel } from '../../common/testTextModel.js';
-import { testViewModel, testViewModelOfModel } from './testViewModel.js';
+import { IEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
+import { IBackgroundTokenizationStore, TokenizationRegistry } from '@/vs/editor/common/languages.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { ILanguageConfigurationService } from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
+import { NullState, nullTokenize, nullTokenizeEncoded } from '@/vs/editor/common/languages/nullTokenize.js';
+import { IModelDeltaDecoration } from '@/vs/editor/common/model.js';
+import { AnnotationsUpdate } from '@/vs/editor/common/model/tokens/annotations.js';
+import { InlineDecoration, InlineDecorationType } from '@/vs/editor/common/viewModel/inlineDecorations.js';
+import { ViewModel } from '@/vs/editor/common/viewModel/viewModelImpl.js';
+import { Random } from '@web/editor/tests/editor/common/core/random.js';
+import { createModelServices, instantiateTextModel } from '@web/editor/tests/editor/common/testTextModel.js';
+import { testViewModel, testViewModelOfModel } from '@web/editor/tests/editor/browser/viewModel/testViewModel.js';
 
 suite('ViewModelDecorations', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

@@ -17,7 +17,7 @@ import { IProductService } from '@vswork/platform/product/common/productService.
 import { IURLService } from '@vswork/platform/url/common/url.js';
 import { AbstractURLService } from '@vswork/platform/url/common/urlService.js';
 
-import { IBrowserWorkbenchEnvironmentService } from '../../environment/browser/environmentService.js';
+import { IBrowserWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/browser/environmentService.js';
 
 export interface IURLCallbackProvider {
     /**

@@ -7,11 +7,11 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { Position } from '../../../../../../src/vs/editor/common/core/position.js';
-import { Range } from '../../../../../../src/vs/editor/common/core/range.js';
-import { getSelectionSearchString } from '../../../../../../src/vs/editor/contrib/find/browser/findController.js';
-import { FindDecorations } from '../../../../../../src/vs/editor/contrib/find/browser/findDecorations.js';
-import { withTestCodeEditor } from '../../../browser/testCodeEditor.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { getSelectionSearchString } from '@/vs/editor/contrib/find/browser/findController.js';
+import { FindDecorations } from '@/vs/editor/contrib/find/browser/findDecorations.js';
+import { withTestCodeEditor } from '@web/editor/tests/editor/browser/testCodeEditor.js';
 
 suite('Find', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

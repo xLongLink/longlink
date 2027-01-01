@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test';
 
-import { Connection, openSocket } from '../../src/connection';
-import { discover, endpoint } from '../../src/discovery';
+import { Connection, openSocket } from '@/connection';
+import { discover, endpoint } from '@/discovery';
 
 const credentials = { workspace: 'project', token: 'test' };
 

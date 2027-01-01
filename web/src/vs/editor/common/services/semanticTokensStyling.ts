@@ -5,8 +5,8 @@
 
 import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { DocumentRangeSemanticTokensProvider, DocumentSemanticTokensProvider } from '../languages.js';
-import { SemanticTokensProviderStyling } from './semanticTokensProviderStyling.js';
+import { DocumentRangeSemanticTokensProvider, DocumentSemanticTokensProvider } from '@/vs/editor/common/languages.js';
+import { SemanticTokensProviderStyling } from '@/vs/editor/common/services/semanticTokensProviderStyling.js';
 
 export const ISemanticTokensStylingService =
     createDecorator<ISemanticTokensStylingService>('semanticTokensStylingService');

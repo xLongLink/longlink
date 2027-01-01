@@ -36,17 +36,17 @@ import {
     LOCAL_MACHINE_SCOPES,
     REMOTE_MACHINE_SCOPES,
     WORKSPACE_SCOPES
-} from '../../../services/configuration/common/configuration.js';
-import { IManagedSettingsPresentationService } from '../../../services/configuration/common/managedSettingsPresentation.js';
-import { IWorkbenchEnvironmentService } from '../../../services/environment/common/environmentService.js';
+} from '@/vs/workbench/services/configuration/common/configuration.js';
+import { IManagedSettingsPresentationService } from '@/vs/workbench/services/configuration/common/managedSettingsPresentation.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
 import {
     ISearchResult,
     ISetting,
     ISettingMatch,
     SettingMatchType,
     SettingValueType
-} from '../../../services/preferences/common/preferences.js';
-import { IUserDataProfileService } from '../../../services/userDataProfile/common/userDataProfile.js';
+} from '@/vs/workbench/services/preferences/common/preferences.js';
+import { IUserDataProfileService } from '@/vs/workbench/services/userDataProfile/common/userDataProfile.js';
 import {
     AGENTS_WINDOW_SETTING_TAG,
     compareTwoNullableNumbers,
@@ -55,9 +55,9 @@ import {
     POLICY_SETTING_TAG,
     REQUIRE_TRUSTED_WORKSPACE_SETTING_TAG,
     wordifyKey
-} from '../common/preferences.js';
-import { SettingsTarget } from './preferencesWidgets.js';
-import { ITOCEntry, tocData } from './settingsLayout.js';
+} from '@/vs/workbench/contrib/preferences/common/preferences.js';
+import { SettingsTarget } from '@/vs/workbench/contrib/preferences/browser/preferencesWidgets.js';
+import { ITOCEntry, tocData } from '@/vs/workbench/contrib/preferences/browser/settingsLayout.js';
 
 export const ONLINE_SERVICES_SETTING_TAG = 'usesOnlineServices';
 

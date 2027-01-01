@@ -1,6 +1,5 @@
 import { ApiBoundary } from '@/components/api';
-
-import OrganizationManagement from './organization-management';
+import OrganizationManagement from '@/platform/routes/user/organization-management';
 
 /** Lists the current user's organizations and creates new organizations. */
 export default function Organizations() {

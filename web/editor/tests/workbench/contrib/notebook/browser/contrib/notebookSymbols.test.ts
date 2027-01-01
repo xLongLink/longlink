@@ -14,10 +14,10 @@ import { ITextModel } from '@vswork/editor/common/model.js';
 import { IResolvedTextEditorModel, ITextModelService } from '@vswork/editor/common/services/resolverService.js';
 import { IOutlineModelService, OutlineModel } from '@vswork/editor/contrib/documentSymbols/browser/outlineModel.js';
 
-import { ICellViewModel } from '../../../../../../../src/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
-import { NotebookOutlineEntryFactory } from '../../../../../../../src/vs/workbench/contrib/notebook/browser/viewModel/notebookOutlineEntryFactory.js';
-import { INotebookExecutionStateService } from '../../../../../../../src/vs/workbench/contrib/notebook/common/notebookExecutionStateService.js';
-import { MockDocumentSymbol } from '../testNotebookEditor.js';
+import { ICellViewModel } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { NotebookOutlineEntryFactory } from '@/vs/workbench/contrib/notebook/browser/viewModel/notebookOutlineEntryFactory.js';
+import { INotebookExecutionStateService } from '@/vs/workbench/contrib/notebook/common/notebookExecutionStateService.js';
+import { MockDocumentSymbol } from '@web/editor/tests/workbench/contrib/notebook/browser/testNotebookEditor.js';
 
 suite('Notebook Symbols', function () {
     ensureNoDisposablesAreLeakedInTestSuite();

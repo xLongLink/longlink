@@ -7,7 +7,7 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { KeybindingEditorDecorationsRenderer } from '../../../../../../src/vs/workbench/contrib/preferences/browser/keybindingsEditorContribution.js';
+import { KeybindingEditorDecorationsRenderer } from '@/vs/workbench/contrib/preferences/browser/keybindingsEditorContribution.js';
 
 suite('KeybindingsEditorContribution', () => {
     function assertUserSettingsFuzzyEquals(a: string, b: string, expected: boolean): void {

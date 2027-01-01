@@ -43,10 +43,10 @@ import { createDecorator } from '@vswork/platform/instantiation/common/instantia
 import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
 import { DEFAULT_AUX_WINDOW_SIZE, IRectangle, WindowMinimumSize } from '@vswork/platform/window/common/window.js';
 
-import { BaseWindow } from '../../../browser/window.js';
-import { IWorkbenchEnvironmentService } from '../../environment/common/environmentService.js';
-import { IHostService } from '../../host/browser/host.js';
-import { IWorkbenchLayoutService } from '../../layout/browser/layoutService.js';
+import { BaseWindow } from '@/vs/workbench/browser/window.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
+import { IWorkbenchLayoutService } from '@/vs/workbench/services/layout/browser/layoutService.js';
 
 export const IAuxiliaryWindowService = createDecorator<IAuxiliaryWindowService>('auxiliaryWindowService');
 

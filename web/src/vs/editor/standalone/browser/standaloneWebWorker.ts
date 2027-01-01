@@ -6,8 +6,8 @@
 import { URI } from '@vswork/core/common/uri.js';
 import { IWebWorkerService } from '@vswork/platform/webWorker/browser/webWorkerService.js';
 
-import { EditorWorkerClient } from '../../browser/services/editorWorkerService.js';
-import { IModelService } from '../../common/services/model.js';
+import { EditorWorkerClient } from '@/vs/editor/browser/services/editorWorkerService.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
 
 /**
  * Create a new web worker that has model syncing capabilities built in.

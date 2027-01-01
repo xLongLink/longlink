@@ -27,11 +27,11 @@ import {
     isResourceSideBySideEditorInput,
     IUntypedEditorInput,
     SideBySideEditor
-} from '../../../common/editor.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
-import { IExtensionService } from '../../extensions/common/extensions.js';
-import { IEditorGroupsService } from '../common/editorGroupsService.js';
-import { IEditorResolverService, priorityToRank, RegisteredEditorInfo } from '../common/editorResolverService.js';
+} from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorResolverService, priorityToRank, RegisteredEditorInfo } from '@/vs/workbench/services/editor/common/editorResolverService.js';
 
 export interface IOpenWithEditorPickerOptions {
     /**

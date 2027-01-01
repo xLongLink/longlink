@@ -14,14 +14,14 @@ import { IResolvedTextEditorModel, ITextModelService } from '@vswork/editor/comm
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 import { ILabelService } from '@vswork/platform/label/common/label.js';
 
-import { IRevertOptions, ISaveOptions } from '../../../common/editor.js';
-import { IExtensionService } from '../../../services/extensions/common/extensions.js';
+import { IRevertOptions, ISaveOptions } from '@/vs/workbench/common/editor.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
 import {
     ITextFileEditorModel,
     ITextFileService,
     TextFileEditorModelState
-} from '../../../services/textfile/common/textfiles.js';
-import { ICustomEditorModel } from './customEditor.js';
+} from '@/vs/workbench/services/textfile/common/textfiles.js';
+import { ICustomEditorModel } from '@/vs/workbench/contrib/customEditor/common/customEditor.js';
 
 export class CustomTextEditorModel extends Disposable implements ICustomEditorModel {
     public static async create(

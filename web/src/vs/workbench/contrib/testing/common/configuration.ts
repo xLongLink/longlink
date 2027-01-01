@@ -13,7 +13,7 @@ import {
     ConfigurationKeyValuePairs,
     Extensions,
     IConfigurationMigrationRegistry
-} from '../../../common/configuration.js';
+} from '@/vs/workbench/common/configuration.js';
 
 export const enum TestingConfigKeys {
     AutoOpenPeekView = 'testing.automaticallyOpenPeekView',

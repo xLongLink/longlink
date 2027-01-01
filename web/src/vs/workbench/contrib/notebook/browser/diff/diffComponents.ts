@@ -39,15 +39,15 @@ import { INotificationService } from '@vswork/platform/notification/common/notif
 import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { AccessibilityVerbositySettingId } from '../../../accessibility/browser/accessibilityConfiguration.js';
-import { MenuPreventer } from '../../../codeEditor/browser/menuPreventer.js';
-import { SelectionClipboardContributionID } from '../../../codeEditor/browser/selectionClipboard.js';
-import { getFormattedMetadataJSON } from '../../common/model/notebookCellTextModel.js';
-import { CellEditType, CellUri, NotebookCellMetadata } from '../../common/notebookCommon.js';
-import { collapsedIcon, expandedIcon } from '../notebookIcons.js';
-import { CodiconActionViewItem } from '../view/cellParts/cellActionView.js';
-import { fixedDiffEditorOptions, fixedEditorOptions, getEditorPadding } from './diffCellEditorOptions.js';
-import { OutputContainer } from './diffElementOutputs.js';
+import { AccessibilityVerbositySettingId } from '@/vs/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
+import { MenuPreventer } from '@/vs/workbench/contrib/codeEditor/browser/menuPreventer.js';
+import { SelectionClipboardContributionID } from '@/vs/workbench/contrib/codeEditor/browser/selectionClipboard.js';
+import { getFormattedMetadataJSON } from '@/vs/workbench/contrib/notebook/common/model/notebookCellTextModel.js';
+import { CellEditType, CellUri, NotebookCellMetadata } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { collapsedIcon, expandedIcon } from '@/vs/workbench/contrib/notebook/browser/notebookIcons.js';
+import { CodiconActionViewItem } from '@/vs/workbench/contrib/notebook/browser/view/cellParts/cellActionView.js';
+import { fixedDiffEditorOptions, fixedEditorOptions, getEditorPadding } from '@/vs/workbench/contrib/notebook/browser/diff/diffCellEditorOptions.js';
+import { OutputContainer } from '@/vs/workbench/contrib/notebook/browser/diff/diffElementOutputs.js';
 import {
     DiffElementCellViewModelBase,
     DiffElementPlaceholderViewModel,
@@ -60,8 +60,8 @@ import {
     PropertyFoldingState,
     SideBySideDiffElementViewModel,
     SingleSideDiffElementViewModel
-} from './diffElementViewModel.js';
-import { DiffNestedCellViewModel } from './diffNestedCellViewModel.js';
+} from '@/vs/workbench/contrib/notebook/browser/diff/diffElementViewModel.js';
+import { DiffNestedCellViewModel } from '@/vs/workbench/contrib/notebook/browser/diff/diffNestedCellViewModel.js';
 import {
     CellDiffPlaceholderRenderTemplate,
     CellDiffSideBySideRenderTemplate,
@@ -76,8 +76,8 @@ import {
     NOTEBOOK_DIFF_CELL_PROPERTY_EXPANDED,
     NOTEBOOK_DIFF_METADATA,
     NotebookDocumentDiffElementRenderTemplate
-} from './notebookDiffEditorBrowser.js';
-import { getUnchangedRegionSettings } from './unchangedEditorRegions.js';
+} from '@/vs/workbench/contrib/notebook/browser/diff/notebookDiffEditorBrowser.js';
+import { getUnchangedRegionSettings } from '@/vs/workbench/contrib/notebook/browser/diff/unchangedEditorRegions.js';
 
 export function getOptimizedNestedCodeEditorWidgetOptions(): ICodeEditorWidgetOptions {
     return {

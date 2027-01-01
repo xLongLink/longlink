@@ -5,8 +5,8 @@
 
 import { CharCode } from '@vswork/core/common/charCode.js';
 
-import { StandardTokenType } from '../encodedTokenAttributes.js';
-import { ScopedLineTokens } from './supports.js';
+import { StandardTokenType } from '@/vs/editor/common/encodedTokenAttributes.js';
+import { ScopedLineTokens } from '@/vs/editor/common/languages/supports.js';
 
 /**
  * Configuration for line comments.

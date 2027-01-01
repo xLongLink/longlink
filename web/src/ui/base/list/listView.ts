@@ -38,10 +38,10 @@ import {
 import { DomEmitter } from '@vswork/core/browser/event.js';
 import { IMouseWheelEvent } from '@vswork/core/browser/mouseEvent.js';
 import { EventType as TouchEventType, Gesture, GestureEvent } from '@vswork/core/browser/touch.js';
-import { AriaRole } from '../aria/aria.js';
-import { applyDragImage } from '../dnd/dnd.js';
-import { SmoothScrollableElement } from '../scrollbar/scrollableElement.js';
-import { ScrollableElementChangeOptions } from '../scrollbar/scrollableElementOptions.js';
+import { AriaRole } from '@/ui/base/aria/aria.js';
+import { applyDragImage } from '@/ui/base/dnd/dnd.js';
+import { SmoothScrollableElement } from '@/ui/base/scrollbar/scrollableElement.js';
+import { ScrollableElementChangeOptions } from '@/ui/base/scrollbar/scrollableElementOptions.js';
 import {
     IListDragAndDrop,
     IListDragEvent,
@@ -52,9 +52,9 @@ import {
     IListVirtualDelegate,
     ListDragOverEffectPosition,
     ListDragOverEffectType
-} from './list.js';
-import { IRangeMap, RangeMap, shift } from './rangeMap.js';
-import { IRow, RowCache } from './rowCache.js';
+} from '@/ui/base/list/list.js';
+import { IRangeMap, RangeMap, shift } from '@/ui/base/list/rangeMap.js';
+import { IRow, RowCache } from '@/ui/base/list/rowCache.js';
 
 interface IItem<T> {
     readonly id: string;

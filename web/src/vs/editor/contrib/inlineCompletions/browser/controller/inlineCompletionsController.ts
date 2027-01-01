@@ -37,34 +37,34 @@ import { IInstantiationService, ServicesAccessor } from '@vswork/platform/instan
 import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
 import { hotClassGetOriginalInstance } from '@vswork/platform/observable/common/wrapInHotClass.js';
 
-import { CoreEditingCommands } from '../../../../browser/coreCommands.js';
-import { ICodeEditor } from '../../../../browser/editorBrowser.js';
-import { observableCodeEditor } from '../../../../browser/observableCodeEditor.js';
-import { TriggerInlineEditCommandsRegistry } from '../../../../browser/triggerInlineEditCommandsRegistry.js';
-import { getOuterEditor } from '../../../../browser/widget/codeEditor/embeddedCodeEditorWidget.js';
-import { EditorOption } from '../../../../common/config/editorOptions.js';
-import { Position } from '../../../../common/core/position.js';
-import { Range } from '../../../../common/core/range.js';
-import { CursorChangeReason } from '../../../../common/cursorEvents.js';
-import { ILanguageFeatureDebounceService } from '../../../../common/services/languageFeatureDebounce.js';
-import { ILanguageFeaturesService } from '../../../../common/services/languageFeatures.js';
-import { FIND_IDS } from '../../../find/browser/findModel.js';
+import { CoreEditingCommands } from '@/vs/editor/browser/coreCommands.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { observableCodeEditor } from '@/vs/editor/browser/observableCodeEditor.js';
+import { TriggerInlineEditCommandsRegistry } from '@/vs/editor/browser/triggerInlineEditCommandsRegistry.js';
+import { getOuterEditor } from '@/vs/editor/browser/widget/codeEditor/embeddedCodeEditorWidget.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { CursorChangeReason } from '@/vs/editor/common/cursorEvents.js';
+import { ILanguageFeatureDebounceService } from '@/vs/editor/common/services/languageFeatureDebounce.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+import { FIND_IDS } from '@/vs/editor/contrib/find/browser/findModel.js';
 import {
     NextMarkerAction,
     NextMarkerInFilesAction,
     PrevMarkerAction,
     PrevMarkerInFilesAction
-} from '../../../gotoError/browser/gotoError.js';
-import { InsertLineAfterAction, InsertLineBeforeAction } from '../../../linesOperations/browser/linesOperations.js';
-import { InlineSuggestionHintsContentWidget } from '../hintsWidget/inlineCompletionsHintsWidget.js';
-import { TextModelChangeRecorder } from '../model/changeRecorder.js';
-import { InlineCompletionsModel } from '../model/inlineCompletionsModel.js';
-import { ObservableSuggestWidgetAdapter } from '../model/suggestWidgetAdapter.js';
-import { ObservableContextKeyService } from '../utils.js';
-import { InlineSuggestionsView } from '../view/inlineSuggestionsView.js';
-import { inlineSuggestCommitId, jumpToNextInlineEditId } from './commandIds.js';
-import { setInlineCompletionsControllerGetter } from './common.js';
-import { InlineCompletionContextKeys } from './inlineCompletionContextKeys.js';
+} from '@/vs/editor/contrib/gotoError/browser/gotoError.js';
+import { InsertLineAfterAction, InsertLineBeforeAction } from '@/vs/editor/contrib/linesOperations/browser/linesOperations.js';
+import { InlineSuggestionHintsContentWidget } from '@/vs/editor/contrib/inlineCompletions/browser/hintsWidget/inlineCompletionsHintsWidget.js';
+import { TextModelChangeRecorder } from '@/vs/editor/contrib/inlineCompletions/browser/model/changeRecorder.js';
+import { InlineCompletionsModel } from '@/vs/editor/contrib/inlineCompletions/browser/model/inlineCompletionsModel.js';
+import { ObservableSuggestWidgetAdapter } from '@/vs/editor/contrib/inlineCompletions/browser/model/suggestWidgetAdapter.js';
+import { ObservableContextKeyService } from '@/vs/editor/contrib/inlineCompletions/browser/utils.js';
+import { InlineSuggestionsView } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineSuggestionsView.js';
+import { inlineSuggestCommitId, jumpToNextInlineEditId } from '@/vs/editor/contrib/inlineCompletions/browser/controller/commandIds.js';
+import { setInlineCompletionsControllerGetter } from '@/vs/editor/contrib/inlineCompletions/browser/controller/common.js';
+import { InlineCompletionContextKeys } from '@/vs/editor/contrib/inlineCompletions/browser/controller/inlineCompletionContextKeys.js';
 
 setInlineCompletionsControllerGetter((editor) => InlineCompletionsController.get(editor));
 

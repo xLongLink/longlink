@@ -6,12 +6,12 @@
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { extHostCustomer, IExtHostContext } from '../../services/extensions/common/extHostCustomers.js';
-import * as extHostProtocol from '../common/extHost.protocol.js';
-import { MainThreadCustomEditors } from './mainThreadCustomEditors.js';
-import { MainThreadWebviewPanels } from './mainThreadWebviewPanels.js';
-import { MainThreadWebviews } from './mainThreadWebviews.js';
-import { MainThreadWebviewsViews } from './mainThreadWebviewViews.js';
+import { extHostCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
+import * as extHostProtocol from '@/vs/workbench/api/common/extHost.protocol.js';
+import { MainThreadCustomEditors } from '@/vs/workbench/api/browser/mainThreadCustomEditors.js';
+import { MainThreadWebviewPanels } from '@/vs/workbench/api/browser/mainThreadWebviewPanels.js';
+import { MainThreadWebviews } from '@/vs/workbench/api/browser/mainThreadWebviews.js';
+import { MainThreadWebviewsViews } from '@/vs/workbench/api/browser/mainThreadWebviewViews.js';
 
 @extHostCustomer
 export class MainThreadWebviewManager extends Disposable {

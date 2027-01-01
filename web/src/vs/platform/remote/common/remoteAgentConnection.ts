@@ -31,12 +31,12 @@ import {
 } from '@vswork/core/parts/ipc/common/ipc.net.js';
 import type { Socket } from 'socket.io-client';
 
-import { ILogService } from '../../log/common/log.js';
-import { ISignService } from '../../sign/common/sign.js';
-import { ManagementEvents, ManagementProtocol } from './managementProtocol.js';
-import { RemoteAgentConnectionContext } from './remoteAgentEnvironment.js';
-import { RemoteAuthorityResolverError, RemoteConnection, RemoteConnectionType } from './remoteAuthorityResolver.js';
-import { IRemoteSocketFactoryService } from './remoteSocketFactoryService.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { ISignService } from '@/vs/platform/sign/common/sign.js';
+import { ManagementEvents, ManagementProtocol } from '@/vs/platform/remote/common/managementProtocol.js';
+import { RemoteAgentConnectionContext } from '@/vs/platform/remote/common/remoteAgentEnvironment.js';
+import { RemoteAuthorityResolverError, RemoteConnection, RemoteConnectionType } from '@/vs/platform/remote/common/remoteAuthorityResolver.js';
+import { IRemoteSocketFactoryService } from '@/vs/platform/remote/common/remoteSocketFactoryService.js';
 
 const RECONNECT_TIMEOUT = 30 * 1000; /* 30s */
 

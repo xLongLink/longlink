@@ -5,9 +5,9 @@
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { Selection } from '../../../../../../src/vs/editor/common/core/selection.js';
-import { MoveCaretCommand } from '../../../../../../src/vs/editor/contrib/caretOperations/browser/moveCaretCommand.js';
-import { testCommand } from '../../../browser/testCommand.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { MoveCaretCommand } from '@/vs/editor/contrib/caretOperations/browser/moveCaretCommand.js';
+import { testCommand } from '@web/editor/tests/editor/browser/testCommand.js';
 
 function testMoveCaretLeftCommand(
     lines: string[],

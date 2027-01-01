@@ -20,12 +20,12 @@ import {
     IWorkbenchContribution,
     registerWorkbenchContribution2,
     WorkbenchPhase
-} from '../../../common/contributions.js';
-import { IWorkbenchEnvironmentService } from '../../environment/common/environmentService.js';
-import { IHostService } from '../../host/browser/host.js';
-import { IUserDataProfileService } from '../../userDataProfile/common/userDataProfile.js';
-import { AbstractRemoteAgentService } from '../common/abstractRemoteAgentService.js';
-import { IRemoteAgentService } from '../common/remoteAgentService.js';
+} from '@/vs/workbench/common/contributions.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
+import { IUserDataProfileService } from '@/vs/workbench/services/userDataProfile/common/userDataProfile.js';
+import { AbstractRemoteAgentService } from '@/vs/workbench/services/remote/common/abstractRemoteAgentService.js';
+import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
 
 export class RemoteAgentService extends AbstractRemoteAgentService implements IRemoteAgentService {
     constructor(

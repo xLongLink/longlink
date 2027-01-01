@@ -15,12 +15,12 @@ import { ExtensionIdentifier, IExtensionDescription } from '@vswork/platform/ext
 import { ILogService } from '@vswork/platform/log/common/log.js';
 import * as vscode from 'vscode';
 
-import { INotebookKernelSourceAction } from '../../contrib/notebook/common/notebookCommon.js';
-import { CellExecutionUpdateType } from '../../contrib/notebook/common/notebookExecutionService.js';
-import { variablePageSize } from '../../contrib/notebook/common/notebookKernelService.js';
-import { asWebviewUri } from '../../contrib/webview/common/webview.js';
-import { checkProposedApiEnabled } from '../../services/extensions/common/extensions.js';
-import { SerializableObjectWithBuffers } from '../../services/extensions/common/proxyIdentifier.js';
+import { INotebookKernelSourceAction } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { CellExecutionUpdateType } from '@/vs/workbench/contrib/notebook/common/notebookExecutionService.js';
+import { variablePageSize } from '@/vs/workbench/contrib/notebook/common/notebookKernelService.js';
+import { asWebviewUri } from '@/vs/workbench/contrib/webview/common/webview.js';
+import { checkProposedApiEnabled } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { SerializableObjectWithBuffers } from '@/vs/workbench/services/extensions/common/proxyIdentifier.js';
 import {
     ExtHostNotebookKernelsShape,
     ICellExecuteUpdateDto,
@@ -30,13 +30,13 @@ import {
     MainThreadNotebookKernelsShape,
     NotebookOutputDto,
     VariablesResult
-} from './extHost.protocol.js';
-import { ApiCommand, ApiCommandArgument, ApiCommandResult, ExtHostCommands } from './extHostCommands.js';
-import { IExtHostInitDataService } from './extHostInitDataService.js';
-import { ExtHostNotebookController } from './extHostNotebook.js';
-import { ExtHostCell, ExtHostNotebookDocument } from './extHostNotebookDocument.js';
-import * as extHostTypeConverters from './extHostTypeConverters.js';
-import { NotebookCellOutput, NotebookControllerAffinity2, NotebookVariablesRequestKind } from './extHostTypes.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
+import { ApiCommand, ApiCommandArgument, ApiCommandResult, ExtHostCommands } from '@/vs/workbench/api/common/extHostCommands.js';
+import { IExtHostInitDataService } from '@/vs/workbench/api/common/extHostInitDataService.js';
+import { ExtHostNotebookController } from '@/vs/workbench/api/common/extHostNotebook.js';
+import { ExtHostCell, ExtHostNotebookDocument } from '@/vs/workbench/api/common/extHostNotebookDocument.js';
+import * as extHostTypeConverters from '@/vs/workbench/api/common/extHostTypeConverters.js';
+import { NotebookCellOutput, NotebookControllerAffinity2, NotebookVariablesRequestKind } from '@/vs/workbench/api/common/extHostTypes.js';
 
 interface IKernelData {
     extensionId: ExtensionIdentifier;

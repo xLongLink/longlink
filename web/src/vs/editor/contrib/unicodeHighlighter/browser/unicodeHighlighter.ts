@@ -11,7 +11,7 @@ import { createCommandUri, MarkdownString } from '@vswork/core/common/htmlConten
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 import * as platform from '@vswork/core/common/platform.js';
 import { InvisibleCharacters, isBasicASCII } from '@vswork/core/common/strings.js';
-import './unicodeHighlighter.css';
+import '@/vs/editor/contrib/unicodeHighlighter/browser/unicodeHighlighter.css';
 import { safeIntl } from '@vswork/core/common/date.js';
 import * as nls from '@vswork/core/nls.js';
 import { Action2, registerAction2 } from '@vswork/platform/actions/common/actions.js';
@@ -22,36 +22,36 @@ import { IQuickInputService, IQuickPickItem } from '@vswork/platform/quickinput/
 import { registerIcon } from '@vswork/platform/theme/common/iconRegistry.js';
 import { IWorkspaceTrustManagementService } from '@vswork/platform/workspace/common/workspaceTrust.js';
 
-import { IActiveCodeEditor, ICodeEditor } from '../../../browser/editorBrowser.js';
+import { IActiveCodeEditor, ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import {
     EditorAction,
     EditorContributionInstantiation,
     registerEditorContribution,
     ServicesAccessor
-} from '../../../browser/editorExtensions.js';
+} from '@/vs/editor/browser/editorExtensions.js';
 import {
     EditorOption,
     InternalUnicodeHighlightOptions,
     InUntrustedWorkspace,
     inUntrustedWorkspace,
     unicodeHighlightConfigKeys
-} from '../../../common/config/editorOptions.js';
-import { Range } from '../../../common/core/range.js';
-import { IEditorContribution } from '../../../common/editorCommon.js';
-import { IModelDecoration, IModelDeltaDecoration, ITextModel, TrackedRangeStickiness } from '../../../common/model.js';
-import { ModelDecorationOptions } from '../../../common/model/textModel.js';
-import { IEditorWorkerService, IUnicodeHighlightsResult } from '../../../common/services/editorWorker.js';
+} from '@/vs/editor/common/config/editorOptions.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { IEditorContribution } from '@/vs/editor/common/editorCommon.js';
+import { IModelDecoration, IModelDeltaDecoration, ITextModel, TrackedRangeStickiness } from '@/vs/editor/common/model.js';
+import { ModelDecorationOptions } from '@/vs/editor/common/model/textModel.js';
+import { IEditorWorkerService, IUnicodeHighlightsResult } from '@/vs/editor/common/services/editorWorker.js';
 import {
     UnicodeHighlighterOptions,
     UnicodeHighlighterReason,
     UnicodeHighlighterReasonKind,
     UnicodeTextModelHighlighter
-} from '../../../common/services/unicodeTextModelHighlighter.js';
+} from '@/vs/editor/common/services/unicodeTextModelHighlighter.js';
 import {
     isModelDecorationInComment,
     isModelDecorationInString,
     isModelDecorationVisible
-} from '../../../common/viewModel/viewModelDecoration.js';
+} from '@/vs/editor/common/viewModel/viewModelDecoration.js';
 import {
     HoverAnchor,
     HoverAnchorType,
@@ -60,9 +60,9 @@ import {
     IEditorHoverRenderContext,
     IHoverPart,
     IRenderedHoverParts
-} from '../../hover/browser/hoverTypes.js';
-import { MarkdownHover, renderMarkdownHovers } from '../../hover/browser/markdownHoverParticipant.js';
-import { BannerController } from './bannerController.js';
+} from '@/vs/editor/contrib/hover/browser/hoverTypes.js';
+import { MarkdownHover, renderMarkdownHovers } from '@/vs/editor/contrib/hover/browser/markdownHoverParticipant.js';
+import { BannerController } from '@/vs/editor/contrib/unicodeHighlighter/browser/bannerController.js';
 
 export const warningIcon = registerIcon(
     'extensions-warning-message',

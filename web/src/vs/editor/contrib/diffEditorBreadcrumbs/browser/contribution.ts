@@ -17,13 +17,13 @@ import {
 import {
     HideUnchangedRegionsFeature,
     IDiffEditorBreadcrumbsSource
-} from '../../../browser/widget/diffEditor/features/hideUnchangedRegionsFeature.js';
-import { DisposableCancellationTokenSource } from '../../../browser/widget/diffEditor/utils.js';
-import { LineRange } from '../../../common/core/ranges/lineRange.js';
-import { SymbolKind } from '../../../common/languages.js';
-import { ITextModel } from '../../../common/model.js';
-import { ILanguageFeaturesService } from '../../../common/services/languageFeatures.js';
-import { IOutlineModelService, OutlineModel } from '../../documentSymbols/browser/outlineModel.js';
+} from '@/vs/editor/browser/widget/diffEditor/features/hideUnchangedRegionsFeature.js';
+import { DisposableCancellationTokenSource } from '@/vs/editor/browser/widget/diffEditor/utils.js';
+import { LineRange } from '@/vs/editor/common/core/ranges/lineRange.js';
+import { SymbolKind } from '@/vs/editor/common/languages.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+import { IOutlineModelService, OutlineModel } from '@/vs/editor/contrib/documentSymbols/browser/outlineModel.js';
 
 class DiffEditorBreadcrumbsSource extends Disposable implements IDiffEditorBreadcrumbsSource {
     private readonly _currentModel = observableValue<OutlineModel | undefined>(this, undefined);

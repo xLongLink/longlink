@@ -35,8 +35,8 @@ import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindings
 import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
 import { registerIcon } from '@vswork/platform/theme/common/iconRegistry.js';
 
-import { CallHierarchyDirection, CallHierarchyModel, CallHierarchyProviderRegistry } from '../common/callHierarchy.js';
-import { CallHierarchyTreePeekWidget } from './callHierarchyPeek.js';
+import { CallHierarchyDirection, CallHierarchyModel, CallHierarchyProviderRegistry } from '@/vs/workbench/contrib/callHierarchy/common/callHierarchy.js';
+import { CallHierarchyTreePeekWidget } from '@/vs/workbench/contrib/callHierarchy/browser/callHierarchyPeek.js';
 
 const _ctxHasCallHierarchyProvider = new RawContextKey<boolean>(
     'editorHasCallHierarchyProvider',

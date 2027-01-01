@@ -23,15 +23,15 @@ import {
     WorkspaceFolder
 } from '@vswork/platform/workspace/common/workspace.js';
 
-import { Memento } from '../../../../../../src/vs/workbench/common/memento.js';
-import { LabelService } from '../../../../../../src/vs/workbench/services/label/common/labelService.js';
+import { Memento } from '@/vs/workbench/common/memento.js';
+import { LabelService } from '@/vs/workbench/services/label/common/labelService.js';
 import {
     TestEnvironmentService,
     TestLifecycleService,
     TestPathService,
     TestRemoteAgentService
-} from '../../../browser/workbenchTestServices.js';
-import { TestContextService, TestStorageService } from '../../../common/workbenchTestServices.js';
+} from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
+import { TestContextService, TestStorageService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
 
 const uriIdentityService = {
     _serviceBrand: undefined,

@@ -12,10 +12,10 @@ import { mock } from '@vswork/core/tests/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 import { NullLogService } from '@vswork/platform/log/common/log.js';
 
-import { MainThreadDecorationsShape } from '../../../../../src/vs/workbench/api/common/extHost.protocol.js';
-import { ExtHostDecorations } from '../../../../../src/vs/workbench/api/common/extHostDecorations.js';
-import { nullExtensionDescription } from '../../../../../src/vs/workbench/services/extensions/common/extensions.js';
-import { SingleProxyRPCProtocol } from '../common/testRPCProtocol.js';
+import { MainThreadDecorationsShape } from '@/vs/workbench/api/common/extHost.protocol.js';
+import { ExtHostDecorations } from '@/vs/workbench/api/common/extHostDecorations.js';
+import { nullExtensionDescription } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { SingleProxyRPCProtocol } from '@web/editor/tests/workbench/api/common/testRPCProtocol.js';
 
 suite('ExtHostDecorations', function () {
     let mainThreadShape: MainThreadDecorationsShape;

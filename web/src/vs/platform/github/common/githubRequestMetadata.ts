@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IProductService } from '../../product/common/productService.js';
-import { GitHubClientMetadata, GitHubRequestError, IGitHubEndpointProvider } from './githubTypes.js';
+import { IProductService } from '@/vs/platform/product/common/productService.js';
+import { GitHubClientMetadata, GitHubRequestError, IGitHubEndpointProvider } from '@/vs/platform/github/common/githubTypes.js';
 
 export type GitHubRequestFeature =
     'credentials' | 'capabilities' | 'query' | 'pullRequestQuery' | 'mutations' | 'other';

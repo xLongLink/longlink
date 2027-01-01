@@ -16,7 +16,7 @@ import {
     DynamicAuthenticationProviderInfo,
     DynamicAuthenticationProviderTokensChangeEvent,
     IDynamicAuthenticationProviderStorageService
-} from '../common/dynamicAuthenticationProviderStorage.js';
+} from '@/vs/workbench/services/authentication/common/dynamicAuthenticationProviderStorage.js';
 
 export class DynamicAuthenticationProviderStorageService
     extends Disposable

@@ -26,8 +26,8 @@ import { ILogService } from '@vswork/platform/log/common/log.js';
 import { TelemetryTrustedValue } from '@vswork/platform/telemetry/common/telemetryUtils.js';
 import type * as vscode from 'vscode';
 
-import type { MarshalledCommentThread } from '../../common/comments.js';
-import { SerializableObjectWithBuffers } from '../../services/extensions/common/proxyIdentifier.js';
+import type { MarshalledCommentThread } from '@/vs/workbench/common/comments.js';
+import { SerializableObjectWithBuffers } from '@/vs/workbench/services/extensions/common/proxyIdentifier.js';
 import {
     ExtHostCommandsShape,
     ICommandDto,
@@ -35,12 +35,12 @@ import {
     MainContext,
     MainThreadCommandsShape,
     MainThreadTelemetryShape
-} from './extHost.protocol.js';
-import { IExtHostRpcService } from './extHostRpcService.js';
-import { IExtHostTelemetry } from './extHostTelemetry.js';
-import { TestItemImpl } from './extHostTestItem.js';
-import * as extHostTypeConverter from './extHostTypeConverters.js';
-import * as extHostTypes from './extHostTypes.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
+import { IExtHostRpcService } from '@/vs/workbench/api/common/extHostRpcService.js';
+import { IExtHostTelemetry } from '@/vs/workbench/api/common/extHostTelemetry.js';
+import { TestItemImpl } from '@/vs/workbench/api/common/extHostTestItem.js';
+import * as extHostTypeConverter from '@/vs/workbench/api/common/extHostTypeConverters.js';
+import * as extHostTypes from '@/vs/workbench/api/common/extHostTypes.js';
 
 export function isMarshalledArgument<K extends keyof CommandArguments>(
     arg: unknown,
@@ -62,8 +62,8 @@ interface CommandArguments {
     [MarshalledId.NotebookActionContext]: { uri: URI };
     [MarshalledId.AgentSessionContext]: { session: { resource: URI } };
     [MarshalledId.TerminalContext]: { instanceId: number };
-    [MarshalledId.TestItemContext]: import('../../contrib/testing/common/testTypes.js').ITestItemContext;
-    [MarshalledId.TestMessageMenuArgs]: import('../../contrib/testing/common/testTypes.js').ITestMessageMenuArgs;
+    [MarshalledId.TestItemContext]: import('@/vs/workbench/contrib/testing/common/testTypes.js').ITestItemContext;
+    [MarshalledId.TestMessageMenuArgs]: import('@/vs/workbench/contrib/testing/common/testTypes.js').ITestMessageMenuArgs;
 }
 interface CommandHandler {
     callback(this: unknown, ...args: unknown[]): unknown;

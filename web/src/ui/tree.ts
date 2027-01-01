@@ -5,7 +5,7 @@ import { defaultListStyles } from '@vswork/platform/theme/browser/defaultStyles.
 import { ObjectTree } from '@vswork/ui/base/tree/objectTree.js';
 import type { IObjectTreeElement, ITreeRenderer } from '@vswork/ui/base/tree/tree.js';
 
-import { EditorElement } from './element.js';
+import { EditorElement } from '@/ui/element.js';
 
 export interface TreeItem {
     id: string;

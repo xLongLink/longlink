@@ -14,8 +14,8 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/comm
 import { ServiceCollection } from '@vswork/platform/instantiation/common/serviceCollection.js';
 import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
 
-import { Position } from '../../../../../../src/vs/editor/common/core/position.js';
-import { Range } from '../../../../../../src/vs/editor/common/core/range.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
 import {
     CompletionContext,
     CompletionItem,
@@ -25,18 +25,18 @@ import {
     InlineCompletionContext,
     InlineCompletionTriggerKind,
     ProviderResult
-} from '../../../../../../src/vs/editor/common/languages.js';
-import { ITextModel } from '../../../../../../src/vs/editor/common/model.js';
-import { TextModel } from '../../../../../../src/vs/editor/common/model/textModel.js';
-import { ILanguageFeaturesService } from '../../../../../../src/vs/editor/common/services/languageFeatures.js';
-import { SuggestInlineCompletions } from '../../../../../../src/vs/editor/contrib/suggest/browser/suggestInlineCompletions.js';
-import { ISuggestMemoryService } from '../../../../../../src/vs/editor/contrib/suggest/browser/suggestMemory.js';
+} from '@/vs/editor/common/languages.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { TextModel } from '@/vs/editor/common/model/textModel.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+import { SuggestInlineCompletions } from '@/vs/editor/contrib/suggest/browser/suggestInlineCompletions.js';
+import { ISuggestMemoryService } from '@/vs/editor/contrib/suggest/browser/suggestMemory.js';
 import {
     createCodeEditorServices,
     instantiateTestCodeEditor,
     ITestCodeEditor
-} from '../../../browser/testCodeEditor.js';
-import { createTextModel } from '../../../common/testTextModel.js';
+} from '@web/editor/tests/editor/browser/testCodeEditor.js';
+import { createTextModel } from '@web/editor/tests/editor/common/testTextModel.js';
 
 suite('Suggest Inline Completions', function () {
     const disposables = new DisposableStore();

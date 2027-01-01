@@ -6,7 +6,7 @@
 import { Color } from '@vswork/core/common/color.js';
 import type { Event } from '@vswork/core/common/event.js';
 
-import type { EditorView } from './editorViewTypes.js';
+import type { EditorView } from '@/vs/editor/browser/viewParts/editorViewGpu/editorViewTypes.js';
 
 /** What auxiliary-surface painters need from {@link EditorViewGpu}. */
 export interface IEditorViewSurfaceHost {

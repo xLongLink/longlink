@@ -9,8 +9,8 @@ import { Disposable, DisposableStore, toDisposable } from '@vswork/core/common/l
 import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
 import * as vscode from 'vscode';
 
-import { ExtHostManagedSocketsShape, MainContext, MainThreadManagedSocketsShape } from './extHost.protocol.js';
-import { IExtHostRpcService } from './extHostRpcService.js';
+import { ExtHostManagedSocketsShape, MainContext, MainThreadManagedSocketsShape } from '@/vs/workbench/api/common/extHost.protocol.js';
+import { IExtHostRpcService } from '@/vs/workbench/api/common/extHostRpcService.js';
 
 export interface IExtHostManagedSockets extends ExtHostManagedSocketsShape {
     setFactory(socketFactoryId: number, makeConnection: () => PromiseLike<vscode.ManagedMessagePassing>): void;

@@ -12,7 +12,7 @@ import { join } from '@vswork/core/common/path.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 import { runWithFakedTimers } from '@vswork/core/tests/common/virtualScheduling/index.js';
 
-import { runWebviewScript } from './webviewScript.js';
+import { runWebviewScript } from '@web/editor/tests/workbench/contrib/webview/node/webviewScript.js';
 
 suite('Webview service worker', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

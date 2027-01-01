@@ -1,4 +1,5 @@
 import { skipToken, useQuery } from '@tanstack/react-query';
+import { renderStatic } from '@web/tests/render';
 import type { ReactNode } from 'react';
 import { Outlet, Route, Routes } from 'react-router';
 import { vi } from 'vitest';
@@ -9,8 +10,6 @@ import { zCurrentUser, zUserOrganizationMembership } from '@/lib/generated/platf
 import { currentUserKey } from '@/lib/react-query';
 import { CurrentUserContext } from '@/platform/hooks/use-user';
 import type { OrganizationContext } from '@/platform/layouts/organization-access';
-
-import { renderStatic } from '../render';
 
 export const user = zCurrentUser.parse({
     id: '00000000-0000-4000-8000-000000000001',

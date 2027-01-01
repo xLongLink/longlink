@@ -30,14 +30,14 @@ import { NotificationText } from '@vswork/platform/notification/common/notificat
 import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
 import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
 
-import { NotificationFocusedContext } from '../../../common/contextkeys.js';
-import { INotificationViewItem, NotificationViewItemContentChangeKind } from '../../../common/notifications.js';
+import { NotificationFocusedContext } from '@/vs/workbench/common/contextkeys.js';
+import { INotificationViewItem, NotificationViewItemContentChangeKind } from '@/vs/workbench/common/notifications.js';
 import {
     logNotificationAction,
     logNotificationInteraction,
     logNotificationShown
-} from '../../../common/notificationTelemetry.js';
-import { getNotificationFromContext } from './notificationsCommands.js';
+} from '@/vs/workbench/common/notificationTelemetry.js';
+import { getNotificationFromContext } from '@/vs/workbench/browser/parts/notifications/notificationsCommands.js';
 
 export class NotificationAccessibleView implements IAccessibleViewImplementation {
     readonly priority = 90;

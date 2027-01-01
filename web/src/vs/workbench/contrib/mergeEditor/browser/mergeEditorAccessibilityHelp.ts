@@ -14,7 +14,7 @@ import { IAccessibleViewImplementation } from '@vswork/platform/accessibility/br
 import { ContextKeyEqualsExpr } from '@vswork/platform/contextkey/common/contextkey.js';
 import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { AccessibilityVerbositySettingId } from '../../accessibility/browser/accessibilityConfiguration.js';
+import { AccessibilityVerbositySettingId } from '@/vs/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
 
 export class MergeEditorAccessibilityHelpProvider implements IAccessibleViewImplementation {
     readonly name = 'mergeEditor';

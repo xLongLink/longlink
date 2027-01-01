@@ -7,10 +7,10 @@ import { CancellationTokenSource } from '@vswork/core/common/cancellation.js';
 import { toError } from '@vswork/core/common/errors.js';
 import { URI } from '@vswork/core/common/uri.js';
 
-import { IExtensionGalleryService } from '../../extensionManagement/common/extensionManagement.js';
-import { IExtensionResourceLoaderService } from '../../extensionResourceLoader/common/extensionResourceLoader.js';
-import { ILogService } from '../../log/common/log.js';
-import { ILanguagePackItem, LanguagePackBaseService } from '../common/languagePacks.js';
+import { IExtensionGalleryService } from '@/vs/platform/extensionManagement/common/extensionManagement.js';
+import { IExtensionResourceLoaderService } from '@/vs/platform/extensionResourceLoader/common/extensionResourceLoader.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { ILanguagePackItem, LanguagePackBaseService } from '@/vs/platform/languagePacks/common/languagePacks.js';
 
 export class WebLanguagePacksService extends LanguagePackBaseService {
     constructor(

@@ -21,7 +21,7 @@ import { toDisposable } from '@vswork/core/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 import { defaultMenuStyles } from '@vswork/platform/theme/browser/defaultStyles.js';
 
-import { append, createFrostedGlassOverlays, readColor, supportsGlass } from './frostedGlassTestUtils.js';
+import { append, createFrostedGlassOverlays, readColor, supportsGlass } from '@web/editor/tests/workbench/contrib/modernUI/browser/frostedGlassTestUtils.js';
 
 suite('Frosted glass styles', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

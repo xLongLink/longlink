@@ -5,9 +5,9 @@
 
 import assert from 'assert';
 
-import { isHTMLElement } from '../../../../src/vs/base/browser/dom.js';
-import { renderLabelWithIcons } from '../../../../src/ui/base/iconLabel/iconLabels.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '../common/utils.js';
+import { isHTMLElement } from '@/vs/base/browser/dom.js';
+import { renderLabelWithIcons } from '@/ui/base/iconLabel/iconLabels.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 suite('renderLabelWithIcons', () => {
     test('no icons', () => {

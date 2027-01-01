@@ -13,7 +13,7 @@ import { createDecorator } from '@vswork/platform/instantiation/common/instantia
 import { ILogService } from '@vswork/platform/log/common/log.js';
 import type * as vscode from 'vscode';
 
-import { checkProposedApiEnabled } from '../../services/extensions/common/extensions.js';
+import { checkProposedApiEnabled } from '@/vs/workbench/services/extensions/common/extensions.js';
 import {
     DecorationData,
     DecorationReply,
@@ -21,9 +21,9 @@ import {
     ExtHostDecorationsShape,
     MainContext,
     MainThreadDecorationsShape
-} from './extHost.protocol.js';
-import { IExtHostRpcService } from './extHostRpcService.js';
-import { Disposable, FileDecoration } from './extHostTypes.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
+import { IExtHostRpcService } from '@/vs/workbench/api/common/extHostRpcService.js';
+import { Disposable, FileDecoration } from '@/vs/workbench/api/common/extHostTypes.js';
 
 interface ProviderData {
     provider: vscode.FileDecorationProvider;

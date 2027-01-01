@@ -16,7 +16,7 @@ import { IShellLaunchConfig } from '@vswork/platform/terminal/common/terminal.js
 import { IWorkspaceFolder } from '@vswork/platform/workspace/common/workspace.js';
 import { IWorkspaceTrustManagementService } from '@vswork/platform/workspace/common/workspaceTrust.js';
 
-import { ITaskEvent, KeyedTaskIdentifier, Task } from './tasks.js';
+import { ITaskEvent, KeyedTaskIdentifier, Task } from '@/vs/workbench/contrib/tasks/common/tasks.js';
 
 export class TaskWorkspaceTrustError extends Error {
     constructor() {

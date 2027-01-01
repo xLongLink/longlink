@@ -29,7 +29,7 @@ import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindings
 import { ILogService } from '@vswork/platform/log/common/log.js';
 import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
 
-import { ICodeEditor } from '../../../browser/editorBrowser.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import {
     EditorAction,
     EditorCommand,
@@ -38,30 +38,30 @@ import {
     registerEditorCommand,
     registerEditorContribution,
     ServicesAccessor
-} from '../../../browser/editorExtensions.js';
-import { StableEditorScrollState } from '../../../browser/stableEditorScroll.js';
-import { EditorOption } from '../../../common/config/editorOptions.js';
-import { EditOperation } from '../../../common/core/editOperation.js';
-import { IPosition, Position } from '../../../common/core/position.js';
-import { Range } from '../../../common/core/range.js';
-import { IEditorContribution, ScrollType } from '../../../common/editorCommon.js';
-import { EditorContextKeys } from '../../../common/editorContextKeys.js';
-import { CompletionItemProvider, CompletionTriggerKind, ProviderId } from '../../../common/languages.js';
-import { ITextModel, TrackedRangeStickiness } from '../../../common/model.js';
-import { ModelDecorationOptions } from '../../../common/model/textModel.js';
-import { EditSources } from '../../../common/textModelEditSource.js';
+} from '@/vs/editor/browser/editorExtensions.js';
+import { StableEditorScrollState } from '@/vs/editor/browser/stableEditorScroll.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { EditOperation } from '@/vs/editor/common/core/editOperation.js';
+import { IPosition, Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { IEditorContribution, ScrollType } from '@/vs/editor/common/editorCommon.js';
+import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
+import { CompletionItemProvider, CompletionTriggerKind, ProviderId } from '@/vs/editor/common/languages.js';
+import { ITextModel, TrackedRangeStickiness } from '@/vs/editor/common/model.js';
+import { ModelDecorationOptions } from '@/vs/editor/common/model/textModel.js';
+import { EditSources } from '@/vs/editor/common/textModelEditSource.js';
 import {
     CompletionItem,
     Context as SuggestContext,
     ISuggestItemPreselector,
     suggestWidgetStatusbarMenu
-} from './suggest.js';
-import { SuggestAlternatives } from './suggestAlternatives.js';
-import { CommitCharacterController } from './suggestCommitCharacters.js';
-import { ISuggestMemoryService } from './suggestMemory.js';
-import { State, SuggestModel } from './suggestModel.js';
-import { ISelectedSuggestion, SuggestWidget } from './suggestWidget.js';
-import { WordContextKey } from './wordContextKey.js';
+} from '@/vs/editor/contrib/suggest/browser/suggest.js';
+import { SuggestAlternatives } from '@/vs/editor/contrib/suggest/browser/suggestAlternatives.js';
+import { CommitCharacterController } from '@/vs/editor/contrib/suggest/browser/suggestCommitCharacters.js';
+import { ISuggestMemoryService } from '@/vs/editor/contrib/suggest/browser/suggestMemory.js';
+import { State, SuggestModel } from '@/vs/editor/contrib/suggest/browser/suggestModel.js';
+import { ISelectedSuggestion, SuggestWidget } from '@/vs/editor/contrib/suggest/browser/suggestWidget.js';
+import { WordContextKey } from '@/vs/editor/contrib/suggest/browser/wordContextKey.js';
 
 // sticky suggest widget which doesn't disappear on focus out and such
 const _sticky = false;

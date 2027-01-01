@@ -15,9 +15,9 @@ import {
     ProcessPropertyType
 } from '@vswork/platform/terminal/common/terminal.js';
 
-import { IRemoteAgentService } from '../../../services/remote/common/remoteAgentService.js';
-import { BasePty } from '../common/basePty.js';
-import { RemoteTerminalChannelClient } from '../common/remote/remoteTerminalChannel.js';
+import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
+import { BasePty } from '@/vs/workbench/contrib/terminal/common/basePty.js';
+import { RemoteTerminalChannelClient } from '@/vs/workbench/contrib/terminal/common/remote/remoteTerminalChannel.js';
 
 export class RemotePty extends BasePty implements ITerminalChildProcess {
     private readonly _startBarrier: Barrier;

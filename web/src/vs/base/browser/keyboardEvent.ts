@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { KeyCodeChord } from '../common/keybindings.js';
-import { EVENT_KEY_CODE_MAP, isModifierKey, KeyCode, KeyCodeUtils, KeyMod } from '../common/keyCodes.js';
-import * as platform from '../common/platform.js';
-import * as browser from './browser.js';
+import { KeyCodeChord } from '@/vs/base/common/keybindings.js';
+import { EVENT_KEY_CODE_MAP, isModifierKey, KeyCode, KeyCodeUtils, KeyMod } from '@/vs/base/common/keyCodes.js';
+import * as platform from '@/vs/base/common/platform.js';
+import * as browser from '@/vs/base/browser/browser.js';
 
 function extractKeyCode(e: KeyboardEvent): KeyCode {
     if (e.charCode) {

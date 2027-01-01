@@ -34,20 +34,20 @@ import { IUndoRedoService } from '@vswork/platform/undoRedo/common/undoRedo.js';
 import { UndoRedoService } from '@vswork/platform/undoRedo/common/undoRedoService.js';
 import { UriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentityService.js';
 
-import { MainThreadDocumentsAndEditors } from '../../../../../src/vs/workbench/api/browser/mainThreadDocumentsAndEditors.js';
-import { IDocumentsAndEditorsDelta } from '../../../../../src/vs/workbench/api/common/extHost.protocol.js';
-import { IQuickDiffModelService } from '../../../../../src/vs/workbench/contrib/scm/browser/quickDiffModel.js';
-import { IFilesConfigurationService } from '../../../../../src/vs/workbench/services/filesConfiguration/common/filesConfigurationService.js';
-import { IPaneCompositePartService } from '../../../../../src/vs/workbench/services/panecomposite/browser/panecomposite.js';
-import { ITextFileService } from '../../../../../src/vs/workbench/services/textfile/common/textfiles.js';
+import { MainThreadDocumentsAndEditors } from '@/vs/workbench/api/browser/mainThreadDocumentsAndEditors.js';
+import { IDocumentsAndEditorsDelta } from '@/vs/workbench/api/common/extHost.protocol.js';
+import { IQuickDiffModelService } from '@/vs/workbench/contrib/scm/browser/quickDiffModel.js';
+import { IFilesConfigurationService } from '@/vs/workbench/services/filesConfiguration/common/filesConfigurationService.js';
+import { IPaneCompositePartService } from '@/vs/workbench/services/panecomposite/browser/panecomposite.js';
+import { ITextFileService } from '@/vs/workbench/services/textfile/common/textfiles.js';
 import {
     TestEditorGroupsService,
     TestEditorService,
     TestEnvironmentService,
     TestPathService
-} from '../../browser/workbenchTestServices.js';
-import { TestTextResourcePropertiesService, TestWorkingCopyFileService } from '../../common/workbenchTestServices.js';
-import { SingleProxyRPCProtocol } from '../common/testRPCProtocol.js';
+} from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
+import { TestTextResourcePropertiesService, TestWorkingCopyFileService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
+import { SingleProxyRPCProtocol } from '@web/editor/tests/workbench/api/common/testRPCProtocol.js';
 
 suite('MainThreadDocumentsAndEditors', () => {
     let disposables: DisposableStore;

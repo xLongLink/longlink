@@ -32,8 +32,8 @@ import {
     IResourceDiffEditorInput,
     IResourceSideBySideEditorInput,
     SideBySideEditor
-} from '../../../../../../src/vs/workbench/common/editor.js';
-import { DiffEditorInput } from '../../../../../../src/vs/workbench/common/editor/diffEditorInput.js';
+} from '@/vs/workbench/common/editor.js';
+import { DiffEditorInput } from '@/vs/workbench/common/editor/diffEditorInput.js';
 import {
     EditorGroupModel,
     IGroupEditorChangeEvent,
@@ -45,12 +45,12 @@ import {
     isGroupEditorCloseEvent,
     isGroupEditorMoveEvent,
     isGroupEditorOpenEvent
-} from '../../../../../../src/vs/workbench/common/editor/editorGroupModel.js';
-import { EditorInput } from '../../../../../../src/vs/workbench/common/editor/editorInput.js';
-import { SideBySideEditorInput } from '../../../../../../src/vs/workbench/common/editor/sideBySideEditorInput.js';
-import { ILifecycleService } from '../../../../../../src/vs/workbench/services/lifecycle/common/lifecycle.js';
-import { TestContextService, TestStorageService } from '../../../common/workbenchTestServices.js';
-import { TestLifecycleService, workbenchInstantiationService } from '../../workbenchTestServices.js';
+} from '@/vs/workbench/common/editor/editorGroupModel.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { SideBySideEditorInput } from '@/vs/workbench/common/editor/sideBySideEditorInput.js';
+import { ILifecycleService } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
+import { TestContextService, TestStorageService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
+import { TestLifecycleService, workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 
 suite('EditorGroupModel', () => {
     let testInstService: TestInstantiationService | undefined;

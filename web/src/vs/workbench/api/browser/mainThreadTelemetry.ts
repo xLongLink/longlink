@@ -22,13 +22,13 @@ import {
 } from '@vswork/platform/telemetry/common/telemetry.js';
 import { supportsTelemetry } from '@vswork/platform/telemetry/common/telemetryUtils.js';
 
-import { extHostNamedCustomer, IExtHostContext } from '../../services/extensions/common/extHostCustomers.js';
+import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
 import {
     ExtHostContext,
     ExtHostTelemetryShape,
     MainContext,
     MainThreadTelemetryShape
-} from '../common/extHost.protocol.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
 
 @extHostNamedCustomer(MainContext.MainThreadTelemetry)
 export class MainThreadTelemetry extends Disposable implements MainThreadTelemetryShape {

@@ -10,18 +10,18 @@ import { InstantiationType, registerSingleton } from '@vswork/platform/instantia
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 import { IProgressIndicator } from '@vswork/platform/progress/common/progress.js';
 
-import { IPaneComposite } from '../../common/panecomposite.js';
-import { ViewContainerLocation } from '../../common/views.js';
-import { SINGLE_WINDOW_PARTS } from '../../services/layout/browser/layoutService.js';
+import { IPaneComposite } from '@/vs/workbench/common/panecomposite.js';
+import { ViewContainerLocation } from '@/vs/workbench/common/views.js';
+import { SINGLE_WINDOW_PARTS } from '@/vs/workbench/services/layout/browser/layoutService.js';
 import {
     IPaneCompositePartService,
     IPinnedViewContainerState
-} from '../../services/panecomposite/browser/panecomposite.js';
-import { PaneCompositeDescriptor } from '../panecomposite.js';
-import { AuxiliaryBarPart } from './auxiliarybar/auxiliaryBarPart.js';
-import { IPaneCompositePart } from './paneCompositePart.js';
-import { PanelPart } from './panel/panelPart.js';
-import { SidebarPart } from './sidebar/sidebarPart.js';
+} from '@/vs/workbench/services/panecomposite/browser/panecomposite.js';
+import { PaneCompositeDescriptor } from '@/vs/workbench/browser/panecomposite.js';
+import { AuxiliaryBarPart } from '@/vs/workbench/browser/parts/auxiliarybar/auxiliaryBarPart.js';
+import { IPaneCompositePart } from '@/vs/workbench/browser/parts/paneCompositePart.js';
+import { PanelPart } from '@/vs/workbench/browser/parts/panel/panelPart.js';
+import { SidebarPart } from '@/vs/workbench/browser/parts/sidebar/sidebarPart.js';
 
 export class PaneCompositePartService extends Disposable implements IPaneCompositePartService {
     declare readonly _serviceBrand: undefined;

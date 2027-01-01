@@ -1,5 +1,7 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"settings":{"navigation":{"disableChildPageNavigation":true}}}
+import { user } from '@web/tests/platform/render';
+import { waitForRender, withMounted } from '@web/tests/render';
 import { act, use } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { Link, MemoryRouter, Route, Routes } from 'react-router';
@@ -7,9 +9,6 @@ import { expect, it, vi } from 'vitest';
 
 import PlatformRoot, { HydrateFallback } from '@/platform/root';
 import NotFoundPage from '@/platform/routes/not-found';
-
-import { waitForRender, withMounted } from '../render';
-import { user } from './render';
 
 it('opens documentation from the missing page in a separate tab', async () => {
     await withMounted(<NotFoundPage />, async (output) => {

@@ -55,17 +55,17 @@ import {
     isTextEditorViewState,
     ITextDiffEditorPane,
     TEXT_DIFF_EDITOR_ID
-} from '../../../common/editor.js';
-import { DiffEditorInput } from '../../../common/editor/diffEditorInput.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
-import { applyTextEditorOptions } from '../../../common/editor/editorOptions.js';
-import { TextDiffEditorModel } from '../../../common/editor/textDiffEditorModel.js';
-import { IEditorGroup, IEditorGroupsService } from '../../../services/editor/common/editorGroupsService.js';
-import { IEditorResolverService } from '../../../services/editor/common/editorResolverService.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { IPreferencesService } from '../../../services/preferences/common/preferences.js';
-import { TextFileOperationError, TextFileOperationResult } from '../../../services/textfile/common/textfiles.js';
-import { AbstractTextEditor, IEditorConfiguration } from './textEditor.js';
+} from '@/vs/workbench/common/editor.js';
+import { DiffEditorInput } from '@/vs/workbench/common/editor/diffEditorInput.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { applyTextEditorOptions } from '@/vs/workbench/common/editor/editorOptions.js';
+import { TextDiffEditorModel } from '@/vs/workbench/common/editor/textDiffEditorModel.js';
+import { IEditorGroup, IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorResolverService } from '@/vs/workbench/services/editor/common/editorResolverService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IPreferencesService } from '@/vs/workbench/services/preferences/common/preferences.js';
+import { TextFileOperationError, TextFileOperationResult } from '@/vs/workbench/services/textfile/common/textfiles.js';
+import { AbstractTextEditor, IEditorConfiguration } from '@/vs/workbench/browser/parts/editor/textEditor.js';
 
 /**
  * The text editor that leverages the diff text editor for the editing experience.

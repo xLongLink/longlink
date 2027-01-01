@@ -9,7 +9,7 @@ import * as nls from '@vswork/core/nls.js';
 import { Action2, registerAction2 } from '@vswork/platform/actions/common/actions.js';
 import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
 
-import { TabFocus } from '../../../browser/config/tabFocus.js';
+import { TabFocus } from '@/vs/editor/browser/config/tabFocus.js';
 
 export class ToggleTabFocusModeAction extends Action2 {
     public static readonly ID = 'editor.action.toggleTabFocusMode';

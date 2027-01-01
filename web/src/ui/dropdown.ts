@@ -2,9 +2,9 @@
 
 import { html } from '@vswork/core/browser/lit.js';
 
-import { EditorElement } from './element.js';
-import { navigationIndex } from './navigation.js';
-import './icon.js';
+import { EditorElement } from '@/ui/element.js';
+import { navigationIndex } from '@/ui/navigation.js';
+import '@/ui/icon.js';
 
 export interface DropdownAction {
     label: string;

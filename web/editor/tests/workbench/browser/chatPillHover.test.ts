@@ -14,8 +14,8 @@ import { CancellationToken } from '@vswork/core/common/cancellation.js';
 import { toDisposable } from '@vswork/core/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { ChatPillHoverCache, createChatPillHover, IChatPillHoverContent } from '../../../../src/vs/workbench/browser/chatPillHover.js';
-import { getChatPillLocationHover, IChatPillEntry } from '../../../../src/vs/workbench/browser/chatPills.js';
+import { ChatPillHoverCache, createChatPillHover, IChatPillHoverContent } from '@/vs/workbench/browser/chatPillHover.js';
+import { getChatPillLocationHover, IChatPillEntry } from '@/vs/workbench/browser/chatPills.js';
 
 suite('ChatPillHover', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

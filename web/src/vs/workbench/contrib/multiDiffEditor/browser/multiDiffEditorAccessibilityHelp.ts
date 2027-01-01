@@ -16,12 +16,12 @@ import {
 } from '@vswork/platform/accessibility/browser/accessibleViewRegistry.js';
 import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { IWorkbenchEnvironmentService } from '../../../services/environment/common/environmentService.js';
-import { AccessibilityVerbositySettingId } from '../../accessibility/browser/accessibilityConfiguration.js';
-import { ISCMViewService } from '../../scm/common/scm.js';
-import { hasSCMStructuralDiffProvider } from '../../scm/common/scmStructuralDiff.js';
-import { isMultiDiffEditorFileListHost, MultiDiffEditorFileListFocusedContext } from '../common/multiDiffEditor.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { AccessibilityVerbositySettingId } from '@/vs/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
+import { ISCMViewService } from '@/vs/workbench/contrib/scm/common/scm.js';
+import { hasSCMStructuralDiffProvider } from '@/vs/workbench/contrib/scm/common/scmStructuralDiff.js';
+import { isMultiDiffEditorFileListHost, MultiDiffEditorFileListFocusedContext } from '@/vs/workbench/contrib/multiDiffEditor/common/multiDiffEditor.js';
 
 class MultiDiffEditorFileListAccessibilityHelp implements IAccessibleViewImplementation {
     readonly priority = 105;

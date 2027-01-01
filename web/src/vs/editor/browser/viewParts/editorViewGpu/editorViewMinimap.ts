@@ -7,12 +7,12 @@ import { equals } from '@vswork/core/common/arrays.js';
 import { onUnexpectedError } from '@vswork/core/common/errors.js';
 import type { Event } from '@vswork/core/common/event.js';
 
-import type { RGBA8 } from '../../../common/core/misc/rgba.js';
-import { MinimapPosition } from '../../../common/model.js';
-import type { IMinimapPainter, IMinimapPainterFrame } from '../minimap/minimap.js';
-import type { MinimapCharRenderer } from '../minimap/minimapCharRenderer.js';
-import { EditorViewSurface, type IEditorViewSurfaceHost, packColor } from './editorViewSurfaces.js';
-import type { EditorView, MinimapConfig, MinimapDecorationInput } from './editorViewTypes.js';
+import type { RGBA8 } from '@/vs/editor/common/core/misc/rgba.js';
+import { MinimapPosition } from '@/vs/editor/common/model.js';
+import type { IMinimapPainter, IMinimapPainterFrame } from '@/vs/editor/browser/viewParts/minimap/minimap.js';
+import type { MinimapCharRenderer } from '@/vs/editor/browser/viewParts/minimap/minimapCharRenderer.js';
+import { EditorViewSurface, type IEditorViewSurfaceHost, packColor } from '@/vs/editor/browser/viewParts/editorViewGpu/editorViewSurfaces.js';
+import type { EditorView, MinimapConfig, MinimapDecorationInput } from '@/vs/editor/browser/viewParts/editorViewGpu/editorViewTypes.js';
 
 function packRGBA8(color: RGBA8): number {
     return ((color.r << 24) | (color.g << 16) | (color.b << 8) | color.a) >>> 0;

@@ -11,7 +11,7 @@ import { ILogService } from '@vswork/platform/log/common/log.js';
 import { IProductService } from '@vswork/platform/product/common/productService.js';
 import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
 
-import { IAuthenticationService } from '../common/authentication.js';
+import { IAuthenticationService } from '@/vs/workbench/services/authentication/common/authentication.js';
 
 export interface IAccountUsage {
     extensionId: string;

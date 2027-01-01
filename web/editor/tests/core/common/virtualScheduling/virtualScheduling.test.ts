@@ -5,11 +5,11 @@
 
 import assert from 'assert';
 
-import { asPromise } from '../../../../../src/vs/base/common/async.js';
-import { CancellationTokenSource } from '../../../../../src/vs/base/common/cancellation.js';
-import { handleAsync } from '../../../../../src/vs/base/common/errors.js';
-import { DisposableStore } from '../../../../../src/vs/base/common/lifecycle.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '../utils.js';
+import { asPromise } from '@/vs/base/common/async.js';
+import { CancellationTokenSource } from '@/vs/base/common/cancellation.js';
+import { handleAsync } from '@/vs/base/common/errors.js';
+import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 import {
     createRecordingRealTimeApi,
     createTraceRoot,
@@ -27,7 +27,7 @@ import {
     untilToken,
     VirtualClock,
     VirtualTimeProcessor
-} from './index.js';
+} from '@web/editor/tests/core/common/virtualScheduling/index.js';
 
 function traceInfo(t: Trace): { labels: string[]; rootLabel: string; depth: number } {
     const labels: string[] = [];

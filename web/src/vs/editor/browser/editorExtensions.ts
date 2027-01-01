@@ -32,14 +32,14 @@ import { ILogService } from '@vswork/platform/log/common/log.js';
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
 
-import { Position } from '../common/core/position.js';
-import { IDiffEditorContribution, IEditorContribution } from '../common/editorCommon.js';
-import { ITextModel } from '../common/model.js';
-import { IModelService } from '../common/services/model.js';
-import { ITextModelService } from '../common/services/resolverService.js';
-import { ICodeEditor, IDiffEditor } from './editorBrowser.js';
-import { ICodeEditorService } from './services/codeEditorService.js';
-import { TriggerInlineEditCommandsRegistry } from './triggerInlineEditCommandsRegistry.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { IDiffEditorContribution, IEditorContribution } from '@/vs/editor/common/editorCommon.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { ITextModelService } from '@/vs/editor/common/services/resolverService.js';
+import { ICodeEditor, IDiffEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
+import { TriggerInlineEditCommandsRegistry } from '@/vs/editor/browser/triggerInlineEditCommandsRegistry.js';
 
 export type ServicesAccessor = InstantiationServicesAccessor;
 export type EditorContributionCtor = IConstructorSignature<IEditorContribution, [ICodeEditor]>;

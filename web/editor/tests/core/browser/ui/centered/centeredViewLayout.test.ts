@@ -5,12 +5,12 @@
 
 import assert from 'assert';
 
-import { $ } from '../../../../../../src/vs/base/browser/dom.js';
-import { CenteredViewLayout } from '../../../../../../src/ui/base/centered/centeredViewLayout.js';
-import { IView } from '../../../../../../src/ui/base/grid/grid.js';
-import { GridView, Orientation } from '../../../../../../src/ui/base/grid/gridview.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../common/utils.js';
-import { TestView } from '../grid/util.js';
+import { $ } from '@/vs/base/browser/dom.js';
+import { CenteredViewLayout } from '@/ui/base/centered/centeredViewLayout.js';
+import { IView } from '@/ui/base/grid/grid.js';
+import { GridView, Orientation } from '@/ui/base/grid/gridview.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
+import { TestView } from '@web/editor/tests/core/browser/ui/grid/util.js';
 
 suite('CenteredViewLayout', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

@@ -3,18 +3,18 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import './lineNumbers.css';
+import '@/vs/editor/browser/viewParts/lineNumbers/lineNumbers.css';
 import * as platform from '@vswork/core/common/platform.js';
 import { registerThemingParticipant } from '@vswork/platform/theme/common/themeService.js';
 
-import { EditorOption, RenderLineNumbersType } from '../../../common/config/editorOptions.js';
-import { editorDimmedLineNumber, editorLineNumbers } from '../../../common/core/editorColorRegistry.js';
-import { Position } from '../../../common/core/position.js';
-import { Range } from '../../../common/core/range.js';
-import * as viewEvents from '../../../common/viewEvents.js';
-import { ViewContext } from '../../../common/viewModel/viewContext.js';
-import { DynamicViewOverlay } from '../../view/dynamicViewOverlay.js';
-import { RenderingContext } from '../../view/renderingContext.js';
+import { EditorOption, RenderLineNumbersType } from '@/vs/editor/common/config/editorOptions.js';
+import { editorDimmedLineNumber, editorLineNumbers } from '@/vs/editor/common/core/editorColorRegistry.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import * as viewEvents from '@/vs/editor/common/viewEvents.js';
+import { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
+import { DynamicViewOverlay } from '@/vs/editor/browser/view/dynamicViewOverlay.js';
+import { RenderingContext } from '@/vs/editor/browser/view/renderingContext.js';
 
 /**
  * Renders line numbers to the left of the main view lines content.

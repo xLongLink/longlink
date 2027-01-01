@@ -21,7 +21,7 @@ import { IProductService } from '@vswork/platform/product/common/productService.
 import { IQuickInputService } from '@vswork/platform/quickinput/common/quickInput.js';
 import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
 
-import { IActivityService, NumberBadge } from '../../activity/common/activity.js';
+import { IActivityService, NumberBadge } from '@/vs/workbench/services/activity/common/activity.js';
 import {
     AuthenticationSession,
     AuthenticationSessionAccount,
@@ -32,9 +32,9 @@ import {
     IAuthenticationService,
     IAuthenticationWwwAuthenticateRequest,
     isAuthenticationWwwAuthenticateRequest
-} from '../common/authentication.js';
-import { IAuthenticationAccessService } from './authenticationAccessService.js';
-import { IAuthenticationUsageService } from './authenticationUsageService.js';
+} from '@/vs/workbench/services/authentication/common/authentication.js';
+import { IAuthenticationAccessService } from '@/vs/workbench/services/authentication/browser/authenticationAccessService.js';
+import { IAuthenticationUsageService } from '@/vs/workbench/services/authentication/browser/authenticationUsageService.js';
 
 // OAuth2 spec prohibits space in a scope, so use that to join them.
 const SCOPESLIST_SEPARATOR = ' ';

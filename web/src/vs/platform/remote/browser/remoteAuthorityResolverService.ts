@@ -13,8 +13,8 @@ import * as performance from '@vswork/core/common/performance.js';
 import { StopWatch } from '@vswork/core/common/stopwatch.js';
 import { URI } from '@vswork/core/common/uri.js';
 
-import { ILogService } from '../../log/common/log.js';
-import { IProductService } from '../../product/common/productService.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { IProductService } from '@/vs/platform/product/common/productService.js';
 import {
     getRemoteAuthorityPrefix,
     IRemoteAuthorityResolverService,
@@ -24,8 +24,8 @@ import {
     ResolvedOptions,
     ResolverResult,
     WebSocketRemoteConnection
-} from '../common/remoteAuthorityResolver.js';
-import { parseAuthorityWithOptionalPort } from '../common/remoteHosts.js';
+} from '@/vs/platform/remote/common/remoteAuthorityResolver.js';
+import { parseAuthorityWithOptionalPort } from '@/vs/platform/remote/common/remoteHosts.js';
 
 export class RemoteAuthorityResolverService extends Disposable implements IRemoteAuthorityResolverService {
     declare readonly _serviceBrand: undefined;

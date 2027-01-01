@@ -16,13 +16,13 @@ import {
     MockUserInteractionService
 } from '@vswork/platform/userInteraction/browser/userInteractionService.js';
 
-import { TextResourceEditor } from '../../../../../../src/vs/workbench/browser/parts/editor/textResourceEditor.js';
-import { UntitledTextEditorInput } from '../../../../../../src/vs/workbench/services/untitled/common/untitledTextEditorInput.js';
+import { TextResourceEditor } from '@/vs/workbench/browser/parts/editor/textResourceEditor.js';
+import { UntitledTextEditorInput } from '@/vs/workbench/services/untitled/common/untitledTextEditorInput.js';
 import {
     TestEditorGroupView,
     TestServiceAccessor,
     workbenchInstantiationService
-} from '../../workbenchTestServices.js';
+} from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 
 suite('TextResourceEditor', () => {
     const disposables = new DisposableStore();

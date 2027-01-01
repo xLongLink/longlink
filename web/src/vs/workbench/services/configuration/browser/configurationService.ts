@@ -100,23 +100,23 @@ import {
     toWorkspaceFolders
 } from '@vswork/platform/workspaces/common/workspaces.js';
 
-import { workbenchConfigurationNodeBase } from '../../../common/configuration.js';
+import { workbenchConfigurationNodeBase } from '@/vs/workbench/common/configuration.js';
 import {
     IWorkbenchContribution,
     registerWorkbenchContribution2,
     WorkbenchPhase
-} from '../../../common/contributions.js';
-import { IBrowserWorkbenchEnvironmentService } from '../../environment/browser/environmentService.js';
-import { IWorkbenchEnvironmentService } from '../../environment/common/environmentService.js';
-import { IExtensionService } from '../../extensions/common/extensions.js';
-import { ILifecycleService, LifecyclePhase } from '../../lifecycle/common/lifecycle.js';
-import { fixSettingLinks } from '../../preferences/common/preferencesModels.js';
-import { IRemoteAgentService } from '../../remote/common/remoteAgentService.js';
+} from '@/vs/workbench/common/contributions.js';
+import { IBrowserWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/browser/environmentService.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { ILifecycleService, LifecyclePhase } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
+import { fixSettingLinks } from '@/vs/workbench/services/preferences/common/preferencesModels.js';
+import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
 import {
     DidChangeUserDataProfileEvent,
     IUserDataProfileService
-} from '../../userDataProfile/common/userDataProfile.js';
-import { IWorkbenchWorkspaceContextService } from '../../workspaces/common/workbenchWorkspaceContextService.js';
+} from '@/vs/workbench/services/userDataProfile/common/userDataProfile.js';
+import { IWorkbenchWorkspaceContextService } from '@/vs/workbench/services/workspaces/common/workbenchWorkspaceContextService.js';
 import {
     APPLICATION_SCOPES,
     APPLY_ALL_PROFILES_SETTING,
@@ -137,10 +137,10 @@ import {
     RestrictedSettings,
     userSettingsSchemaId,
     workspaceSettingsSchemaId
-} from '../common/configuration.js';
-import { ConfigurationEditing, EditableConfigurationTarget } from '../common/configurationEditing.js';
-import { Configuration, createLayoutConfigurationModel, toLayoutSettings } from '../common/configurationModels.js';
-import { IJSONEditingService } from '../common/jsonEditing.js';
+} from '@/vs/workbench/services/configuration/common/configuration.js';
+import { ConfigurationEditing, EditableConfigurationTarget } from '@/vs/workbench/services/configuration/common/configurationEditing.js';
+import { Configuration, createLayoutConfigurationModel, toLayoutSettings } from '@/vs/workbench/services/configuration/common/configurationModels.js';
+import { IJSONEditingService } from '@/vs/workbench/services/configuration/common/jsonEditing.js';
 import {
     ApplicationConfiguration,
     DefaultConfiguration,
@@ -149,7 +149,7 @@ import {
     RemoteUserConfiguration,
     UserConfiguration,
     WorkspaceConfiguration
-} from './configuration.js';
+} from '@/vs/workbench/services/configuration/browser/configuration.js';
 
 function getLocalUserConfigurationScopes(
     userDataProfile: IUserDataProfile,

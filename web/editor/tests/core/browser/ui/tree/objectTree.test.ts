@@ -5,24 +5,24 @@
 
 import assert from 'assert';
 
-import { addDisposableListener } from '../../../../../../src/vs/base/browser/dom.js';
-import { IIdentityProvider, IListVirtualDelegate } from '../../../../../../src/ui/base/list/list.js';
-import { RenderIndentGuides, TreeRenderer } from '../../../../../../src/ui/base/tree/abstractTree.js';
-import { ICompressedTreeNode } from '../../../../../../src/ui/base/tree/compressedObjectTreeModel.js';
+import { addDisposableListener } from '@/vs/base/browser/dom.js';
+import { IIdentityProvider, IListVirtualDelegate } from '@/ui/base/list/list.js';
+import { RenderIndentGuides, TreeRenderer } from '@/ui/base/tree/abstractTree.js';
+import { ICompressedTreeNode } from '@/ui/base/tree/compressedObjectTreeModel.js';
 import {
     CompressibleObjectTree,
     ICompressibleTreeRenderer,
     ObjectTree
-} from '../../../../../../src/ui/base/tree/objectTree.js';
-import { ObjectTreeModel } from '../../../../../../src/ui/base/tree/objectTreeModel.js';
-import { ITreeNode, ITreeRenderer } from '../../../../../../src/ui/base/tree/tree.js';
-import { mainWindow } from '../../../../../../src/vs/base/browser/window.js';
-import { timeout } from '../../../../../../src/vs/base/common/async.js';
-import { errorHandler, setUnexpectedErrorHandler } from '../../../../../../src/vs/base/common/errors.js';
-import { Emitter, Event } from '../../../../../../src/vs/base/common/event.js';
-import { SetMap } from '../../../../../../src/vs/base/common/map.js';
-import { runWithFakedTimers } from '../../../common/timeTravelScheduler.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../common/utils.js';
+} from '@/ui/base/tree/objectTree.js';
+import { ObjectTreeModel } from '@/ui/base/tree/objectTreeModel.js';
+import { ITreeNode, ITreeRenderer } from '@/ui/base/tree/tree.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { timeout } from '@/vs/base/common/async.js';
+import { errorHandler, setUnexpectedErrorHandler } from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { SetMap } from '@/vs/base/common/map.js';
+import { runWithFakedTimers } from '@web/editor/tests/core/common/timeTravelScheduler.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 function getRowsTextContent(container: HTMLElement): string[] {
     const rows = [...container.querySelectorAll('.monaco-list-row')];

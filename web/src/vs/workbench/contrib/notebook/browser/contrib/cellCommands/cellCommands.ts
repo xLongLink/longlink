@@ -16,8 +16,8 @@ import { ServicesAccessor } from '@vswork/platform/instantiation/common/instanti
 import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
 import { INotificationService } from '@vswork/platform/notification/common/notification.js';
 
-import { ResourceNotebookCellEdit } from '../../../../bulkEdit/browser/bulkCellEdits.js';
-import { CellEditType, CellKind, NotebookSetting } from '../../../common/notebookCommon.js';
+import { ResourceNotebookCellEdit } from '@/vs/workbench/contrib/bulkEdit/browser/bulkCellEdits.js';
+import { CellEditType, CellKind, NotebookSetting } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
 import {
     NOTEBOOK_CELL_EDITABLE,
     NOTEBOOK_CELL_HAS_OUTPUTS,
@@ -29,7 +29,7 @@ import {
     NOTEBOOK_EDITOR_FOCUSED,
     NOTEBOOK_IS_ACTIVE_EDITOR,
     NOTEBOOK_OUTPUT_FOCUSED
-} from '../../../common/notebookContextKeys.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookContextKeys.js';
 import {
     changeCellToKind,
     computeCellLinesContents,
@@ -37,7 +37,7 @@ import {
     joinCellsWithSurrounds,
     joinSelectedCells,
     moveCellRange
-} from '../../controller/cellOperations.js';
+} from '@/vs/workbench/contrib/notebook/browser/controller/cellOperations.js';
 import {
     CELL_TITLE_CELL_GROUP_ID,
     cellExecutionArgs,
@@ -49,7 +49,7 @@ import {
     NotebookCellAction,
     NotebookMultiCellAction,
     parseMultiCellExecutionArgs
-} from '../../controller/coreActions.js';
+} from '@/vs/workbench/contrib/notebook/browser/controller/coreActions.js';
 import {
     CellFocusMode,
     EXPAND_CELL_INPUT_COMMAND_ID,
@@ -57,8 +57,8 @@ import {
     ICellOutputViewModel,
     ICellViewModel,
     INotebookEditor
-} from '../../notebookBrowser.js';
-import * as icons from '../../notebookIcons.js';
+} from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import * as icons from '@/vs/workbench/contrib/notebook/browser/notebookIcons.js';
 
 //#region Move/Copy cells
 const MOVE_CELL_UP_COMMAND_ID = 'notebook.cell.moveUp';

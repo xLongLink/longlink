@@ -12,7 +12,7 @@ import { Disposable, toDisposable } from '@vswork/core/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 import { ContextViewService } from '@vswork/platform/contextview/browser/contextViewService.js';
 
-import { TestLayoutService } from './workbenchTestServices.js';
+import { TestLayoutService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 
 suite('ContextViewService', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

@@ -15,11 +15,11 @@ import { ICommandService } from '@vswork/platform/commands/common/commands.js';
 import { MANAGE_EXTENSION_COMMAND_ID } from '@vswork/platform/extensions/common/extensions.js';
 import { KeybindingsRegistry, KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
 
-import { StatusBarFocused } from '../../../common/contextkeys.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { IWorkbenchLayoutService, Parts } from '../../../services/layout/browser/layoutService.js';
-import { IStatusbarService } from '../../../services/statusbar/browser/statusbar.js';
-import { StatusbarViewModel } from './statusbarModel.js';
+import { StatusBarFocused } from '@/vs/workbench/common/contextkeys.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IWorkbenchLayoutService, Parts } from '@/vs/workbench/services/layout/browser/layoutService.js';
+import { IStatusbarService } from '@/vs/workbench/services/statusbar/browser/statusbar.js';
+import { StatusbarViewModel } from '@/vs/workbench/browser/parts/statusbar/statusbarModel.js';
 
 export class ToggleStatusbarEntryVisibilityAction extends Action {
     constructor(

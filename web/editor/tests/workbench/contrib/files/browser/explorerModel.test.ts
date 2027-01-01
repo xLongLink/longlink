@@ -11,10 +11,10 @@ import { URI } from '@vswork/core/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite, toResource } from '@vswork/core/tests/common/utils.js';
 import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
 
-import { validateFileName } from '../../../../../../src/vs/workbench/contrib/files/browser/fileActions.js';
-import { ExplorerItem } from '../../../../../../src/vs/workbench/contrib/files/common/explorerModel.js';
-import { TestPathService } from '../../../browser/workbenchTestServices.js';
-import { NullFilesConfigurationService, TestFileService } from '../../../common/workbenchTestServices.js';
+import { validateFileName } from '@/vs/workbench/contrib/files/browser/fileActions.js';
+import { ExplorerItem } from '@/vs/workbench/contrib/files/common/explorerModel.js';
+import { TestPathService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
+import { NullFilesConfigurationService, TestFileService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
 
 suite('Files - View Model', function () {
     const fileService = new TestFileService();

@@ -10,7 +10,7 @@ import {
     ISerializableEnvironmentDescriptionMap,
     ISerializableEnvironmentVariableCollection,
     ISerializableEnvironmentVariableCollections
-} from './environmentVariable.js';
+} from '@/vs/platform/terminal/common/environmentVariable.js';
 
 // This file is shared between the renderer and extension host
 

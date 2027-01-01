@@ -24,24 +24,24 @@ import {
     IRevertOptions,
     isResourceMergeEditorInput,
     IUntypedEditorInput
-} from '../../../common/editor.js';
-import { EditorInput, IEditorCloseHandler } from '../../../common/editor/editorInput.js';
-import { AbstractTextResourceEditorInput } from '../../../common/editor/textResourceEditorInput.js';
-import { ICustomEditorLabelService } from '../../../services/editor/common/customEditorLabelService.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { IFilesConfigurationService } from '../../../services/filesConfiguration/common/filesConfigurationService.js';
+} from '@/vs/workbench/common/editor.js';
+import { EditorInput, IEditorCloseHandler } from '@/vs/workbench/common/editor/editorInput.js';
+import { AbstractTextResourceEditorInput } from '@/vs/workbench/common/editor/textResourceEditorInput.js';
+import { ICustomEditorLabelService } from '@/vs/workbench/services/editor/common/customEditorLabelService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IFilesConfigurationService } from '@/vs/workbench/services/filesConfiguration/common/filesConfigurationService.js';
 import {
     ILanguageSupport,
     ITextFileSaveOptions,
     ITextFileService
-} from '../../../services/textfile/common/textfiles.js';
+} from '@/vs/workbench/services/textfile/common/textfiles.js';
 import {
     IMergeEditorInputModel,
     TempFileMergeEditorModeFactory,
     WorkspaceMergeEditorModeFactory
-} from './mergeEditorInputModel.js';
-import { MergeEditorTelemetry } from './telemetry.js';
-import { MergeEditorType } from './view/viewModel.js';
+} from '@/vs/workbench/contrib/mergeEditor/browser/mergeEditorInputModel.js';
+import { MergeEditorTelemetry } from '@/vs/workbench/contrib/mergeEditor/browser/telemetry.js';
+import { MergeEditorType } from '@/vs/workbench/contrib/mergeEditor/browser/view/viewModel.js';
 
 export class MergeEditorInputData {
     constructor(

@@ -7,8 +7,8 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { merge } from '../../../../../src/vs/platform/userDataSync/common/extensionsMerge.js';
-import { ILocalSyncExtension, ISyncExtension } from '../../../../../src/vs/platform/userDataSync/common/userDataSync.js';
+import { merge } from '@/vs/platform/userDataSync/common/extensionsMerge.js';
+import { ILocalSyncExtension, ISyncExtension } from '@/vs/platform/userDataSync/common/userDataSync.js';
 
 suite('ExtensionsMerge', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

@@ -9,9 +9,9 @@ import { IAction } from '@vswork/core/common/actions.js';
 import { Emitter, Event } from '@vswork/core/common/event.js';
 import { Disposable, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
 
-import { InstantiationType, registerSingleton } from '../../instantiation/common/extensions.js';
-import { createDecorator, IInstantiationService } from '../../instantiation/common/instantiation.js';
-import { MenuId } from '../common/actions.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { createDecorator, IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { MenuId } from '@/vs/platform/actions/common/actions.js';
 
 export const IActionViewItemService = createDecorator<IActionViewItemService>('IActionViewItemService');
 

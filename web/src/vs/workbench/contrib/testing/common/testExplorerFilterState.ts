@@ -9,9 +9,9 @@ import { ISettableObservable, observableValue } from '@vswork/core/common/observ
 import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
 import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
 
-import { IObservableValue, MutableObservableValue } from './observableValue.js';
-import { StoredValue } from './storedValue.js';
-import { namespaceTestTag } from './testTypes.js';
+import { IObservableValue, MutableObservableValue } from '@/vs/workbench/contrib/testing/common/observableValue.js';
+import { StoredValue } from '@/vs/workbench/contrib/testing/common/storedValue.js';
+import { namespaceTestTag } from '@/vs/workbench/contrib/testing/common/testTypes.js';
 
 export interface ITestExplorerFilterState {
     _serviceBrand: undefined;

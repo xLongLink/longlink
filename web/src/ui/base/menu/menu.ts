@@ -49,8 +49,8 @@ import { createStyleSheet } from '@vswork/core/browser/domStylesheets.js';
 import { StandardKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
 import { StandardMouseEvent } from '@vswork/core/browser/mouseEvent.js';
 import { EventType as TouchEventType, Gesture } from '@vswork/core/browser/touch.js';
-import { ActionBar, ActionsOrientation, IActionViewItemProvider } from '../actionbar/actionbar.js';
-import { ActionViewItem, BaseActionViewItem, IActionViewItemOptions } from '../actionbar/actionViewItems.js';
+import { ActionBar, ActionsOrientation, IActionViewItemProvider } from '@/ui/base/actionbar/actionbar.js';
+import { ActionViewItem, BaseActionViewItem, IActionViewItemOptions } from '@/ui/base/actionbar/actionViewItems.js';
 import {
     CONTEXT_VIEW_CLOSE_ANIMATION_DURATION_VARIABLE,
     CONTEXT_VIEW_MENU_MOTION_BACKDROP_OPACITY_VARIABLE,
@@ -60,9 +60,9 @@ import {
     CONTEXT_VIEW_MENU_MOTION_EASING,
     CONTEXT_VIEW_MENU_MOTION_OPEN_DURATION_MS,
     CONTEXT_VIEW_MENU_MOTION_SHADOW_VARIABLE
-} from '../contextview/contextview.js';
-import { avoidWindowControlsOverlay } from '../contextview/windowControlsOverlay.js';
-import { DomScrollableElement } from '../scrollbar/scrollableElement.js';
+} from '@/ui/base/contextview/contextview.js';
+import { avoidWindowControlsOverlay } from '@/ui/base/contextview/windowControlsOverlay.js';
+import { DomScrollableElement } from '@/ui/base/scrollbar/scrollableElement.js';
 
 export const MENU_MNEMONIC_REGEX = /\(&([^\s&])\)|(^|[^&])&([^\s&])/;
 export const MENU_ESCAPED_MNEMONIC_REGEX = /(&amp;)?(&amp;)([^\s&])/g;

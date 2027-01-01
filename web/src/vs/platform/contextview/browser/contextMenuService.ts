@@ -9,14 +9,14 @@ import { IAction, Separator } from '@vswork/core/common/actions.js';
 import { Emitter } from '@vswork/core/common/event.js';
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 
-import { getFlatContextMenuActions } from '../../actions/browser/menuEntryActionViewItem.js';
-import { IMenuService, MenuId } from '../../actions/common/actions.js';
-import { IContextKeyService } from '../../contextkey/common/contextkey.js';
-import { IKeybindingService } from '../../keybinding/common/keybinding.js';
-import { INotificationService } from '../../notification/common/notification.js';
-import { ITelemetryService } from '../../telemetry/common/telemetry.js';
-import { ContextMenuHandler, IContextMenuHandlerOptions } from './contextMenuHandler.js';
-import { IContextMenuMenuDelegate, IContextMenuService, IContextViewService } from './contextView.js';
+import { getFlatContextMenuActions } from '@/vs/platform/actions/browser/menuEntryActionViewItem.js';
+import { IMenuService, MenuId } from '@/vs/platform/actions/common/actions.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { INotificationService } from '@/vs/platform/notification/common/notification.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { ContextMenuHandler, IContextMenuHandlerOptions } from '@/vs/platform/contextview/browser/contextMenuHandler.js';
+import { IContextMenuMenuDelegate, IContextMenuService, IContextViewService } from '@/vs/platform/contextview/browser/contextView.js';
 
 export class ContextMenuService extends Disposable implements IContextMenuService {
     declare readonly _serviceBrand: undefined;

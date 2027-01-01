@@ -8,7 +8,7 @@ import { URI } from '@vswork/core/common/uri.js';
 import { IFileDialogService } from '@vswork/platform/dialogs/common/dialogs.js';
 import { IFileService } from '@vswork/platform/files/common/files.js';
 
-import { ISaveOptions } from '../../../common/editor.js';
+import { ISaveOptions } from '@/vs/workbench/common/editor.js';
 
 /**
  * Implements Save As for media previews, which can't modify the file: asks for a destination and

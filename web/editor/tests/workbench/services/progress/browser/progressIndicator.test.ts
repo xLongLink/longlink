@@ -11,14 +11,14 @@ import { Emitter, Event } from '@vswork/core/common/event.js';
 import { upcastPartial } from '@vswork/core/tests/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { IEditorGroupView } from '../../../../../../src/vs/workbench/browser/parts/editor/editor.js';
-import { GroupModelChangeKind } from '../../../../../../src/vs/workbench/common/editor.js';
-import { IGroupModelChangeEvent } from '../../../../../../src/vs/workbench/common/editor/editorGroupModel.js';
+import { IEditorGroupView } from '@/vs/workbench/browser/parts/editor/editor.js';
+import { GroupModelChangeKind } from '@/vs/workbench/common/editor.js';
+import { IGroupModelChangeEvent } from '@/vs/workbench/common/editor/editorGroupModel.js';
 import {
     AbstractProgressScope,
     EditorProgressIndicator,
     ScopedProgressIndicator
-} from '../../../../../../src/vs/workbench/services/progress/browser/progressIndicator.js';
+} from '@/vs/workbench/services/progress/browser/progressIndicator.js';
 
 class TestProgressBar extends ProgressBar {
     fTotal: number = 0;

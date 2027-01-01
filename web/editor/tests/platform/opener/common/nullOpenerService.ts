@@ -7,7 +7,7 @@ import { asPromise } from '@vswork/core/common/async.js';
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 import { URI } from '@vswork/core/common/uri.js';
 
-import { IOpenerService } from '../../../../../src/vs/platform/opener/common/opener.js';
+import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
 
 export const NullOpenerService = Object.freeze<IOpenerService>({
     _serviceBrand: undefined,

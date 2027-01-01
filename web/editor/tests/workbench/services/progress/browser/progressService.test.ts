@@ -28,22 +28,22 @@ import {
 } from '@vswork/platform/progress/common/progress.js';
 import { InMemoryStorageService } from '@vswork/platform/storage/common/storage.js';
 
-import { NotificationActionRunner } from '../../../../../../src/vs/workbench/browser/parts/notifications/notificationsCommands.js';
-import { logNotificationShown } from '../../../../../../src/vs/workbench/common/notificationTelemetry.js';
-import { IViewDescriptor, IViewDescriptorService } from '../../../../../../src/vs/workbench/common/views.js';
-import { IActivityService } from '../../../../../../src/vs/workbench/services/activity/common/activity.js';
-import { IHostService } from '../../../../../../src/vs/workbench/services/host/browser/host.js';
-import { NotificationService } from '../../../../../../src/vs/workbench/services/notification/common/notificationService.js';
-import { IPaneCompositePartService } from '../../../../../../src/vs/workbench/services/panecomposite/browser/panecomposite.js';
-import { ProgressService } from '../../../../../../src/vs/workbench/services/progress/browser/progressService.js';
+import { NotificationActionRunner } from '@/vs/workbench/browser/parts/notifications/notificationsCommands.js';
+import { logNotificationShown } from '@/vs/workbench/common/notificationTelemetry.js';
+import { IViewDescriptor, IViewDescriptorService } from '@/vs/workbench/common/views.js';
+import { IActivityService } from '@/vs/workbench/services/activity/common/activity.js';
+import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
+import { NotificationService } from '@/vs/workbench/services/notification/common/notificationService.js';
+import { IPaneCompositePartService } from '@/vs/workbench/services/panecomposite/browser/panecomposite.js';
+import { ProgressService } from '@/vs/workbench/services/progress/browser/progressService.js';
 import {
     IStatusbarEntry,
     IStatusbarEntryAccessor,
     IStatusbarService
-} from '../../../../../../src/vs/workbench/services/statusbar/browser/statusbar.js';
-import { IUserActivityService } from '../../../../../../src/vs/workbench/services/userActivity/common/userActivityService.js';
-import { IViewsService } from '../../../../../../src/vs/workbench/services/views/common/viewsService.js';
-import { TestNotificationTelemetryService } from '../../../common/testNotificationTelemetry.js';
+} from '@/vs/workbench/services/statusbar/browser/statusbar.js';
+import { IUserActivityService } from '@/vs/workbench/services/userActivity/common/userActivityService.js';
+import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
+import { TestNotificationTelemetryService } from '@web/editor/tests/workbench/common/testNotificationTelemetry.js';
 
 suite('ProgressService notification messages', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

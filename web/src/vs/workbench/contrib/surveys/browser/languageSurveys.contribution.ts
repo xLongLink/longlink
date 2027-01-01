@@ -26,9 +26,9 @@ import {
     IWorkbenchContribution,
     registerWorkbenchContribution2,
     WorkbenchPhase
-} from '../../../common/contributions.js';
-import { IExtensionService } from '../../../services/extensions/common/extensions.js';
-import { ITextFileEditorModel, ITextFileService } from '../../../services/textfile/common/textfiles.js';
+} from '@/vs/workbench/common/contributions.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { ITextFileEditorModel, ITextFileService } from '@/vs/workbench/services/textfile/common/textfiles.js';
 
 class LanguageSurvey extends Disposable {
     constructor(

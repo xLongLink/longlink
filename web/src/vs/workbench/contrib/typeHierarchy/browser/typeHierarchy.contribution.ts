@@ -34,8 +34,8 @@ import { IInstantiationService } from '@vswork/platform/instantiation/common/ins
 import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
 import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
 
-import { TypeHierarchyDirection, TypeHierarchyModel, TypeHierarchyProviderRegistry } from '../common/typeHierarchy.js';
-import { TypeHierarchyTreePeekWidget } from './typeHierarchyPeek.js';
+import { TypeHierarchyDirection, TypeHierarchyModel, TypeHierarchyProviderRegistry } from '@/vs/workbench/contrib/typeHierarchy/common/typeHierarchy.js';
+import { TypeHierarchyTreePeekWidget } from '@/vs/workbench/contrib/typeHierarchy/browser/typeHierarchyPeek.js';
 
 const _ctxHasTypeHierarchyProvider = new RawContextKey<boolean>(
     'editorHasTypeHierarchyProvider',

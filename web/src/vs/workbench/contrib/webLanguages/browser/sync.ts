@@ -3,8 +3,8 @@ import { DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js'
 import { isRecord, lsp } from '@vswork/core/common/webLanguages.js';
 import { ITextModel } from '@vswork/editor/common/model.js';
 import { IJSONContributionRegistry, normalizeId } from '@vswork/platform/jsonschemas/common/jsonContributionRegistry.js';
-import type { LanguageRequest } from '../../../../../protocol.js';
-import type { IWorkbenchConstructionOptions } from '../../../browser/web.api.js';
+import type { LanguageRequest } from '@/protocol.js';
+import type { IWorkbenchConstructionOptions } from '@/vs/workbench/browser/web.api.js';
 
 type Connect = NonNullable<IWorkbenchConstructionOptions['workspaceLanguages']>;
 type Query = Pick<LanguageRequest, 'action' | 'position' | 'range' | 'options' | 'color' | 'folder' | 'name'>;

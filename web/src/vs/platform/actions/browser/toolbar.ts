@@ -22,12 +22,12 @@ import { Iterable } from '@vswork/core/common/iterator.js';
 import { DisposableStore } from '@vswork/core/common/lifecycle.js';
 import { localize } from '@vswork/core/nls.js';
 
-import { ICommandService } from '../../commands/common/commands.js';
-import { IContextKeyService } from '../../contextkey/common/contextkey.js';
-import { IContextMenuService } from '../../contextview/browser/contextView.js';
-import { IInstantiationService } from '../../instantiation/common/instantiation.js';
-import { IKeybindingService } from '../../keybinding/common/keybinding.js';
-import { ITelemetryService } from '../../telemetry/common/telemetry.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
 import {
     IMenu,
     IMenuActionOptions,
@@ -35,10 +35,10 @@ import {
     MenuId,
     MenuItemAction,
     SubmenuItemAction
-} from '../common/actions.js';
-import { createConfigureKeybindingAction } from '../common/menuService.js';
-import { IActionViewItemService } from './actionViewItemService.js';
-import { createActionViewItem, getActionBarActions } from './menuEntryActionViewItem.js';
+} from '@/vs/platform/actions/common/actions.js';
+import { createConfigureKeybindingAction } from '@/vs/platform/actions/common/menuService.js';
+import { IActionViewItemService } from '@/vs/platform/actions/browser/actionViewItemService.js';
+import { createActionViewItem, getActionBarActions } from '@/vs/platform/actions/browser/menuEntryActionViewItem.js';
 
 export const enum HiddenItemStrategy {
     /** This toolbar doesn't support hiding*/

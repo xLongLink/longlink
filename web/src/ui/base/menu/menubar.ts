@@ -29,8 +29,8 @@ import {
     MENU_ESCAPED_MNEMONIC_REGEX,
     MENU_MNEMONIC_REGEX,
     VerticalDirection
-} from './menu.js';
-import './menubar.css';
+} from '@/ui/base/menu/menu.js';
+import '@/ui/base/menu/menubar.css';
 import * as nls from '@vswork/core/nls.js';
 import { mainWindow } from '@vswork/core/browser/window.js';
 

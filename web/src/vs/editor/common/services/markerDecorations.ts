@@ -9,8 +9,8 @@ import { URI } from '@vswork/core/common/uri.js';
 import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
 import { IMarker } from '@vswork/platform/markers/common/markers.js';
 
-import { Range } from '../core/range.js';
-import { IModelDecoration, ITextModel } from '../model.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { IModelDecoration, ITextModel } from '@/vs/editor/common/model.js';
 
 export const IMarkerDecorationsService = createDecorator<IMarkerDecorationsService>('markerDecorationsService');
 

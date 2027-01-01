@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import './media/compositepart.css';
+import '@/vs/workbench/browser/parts/media/compositepart.css';
 import { $, append, Dimension, hide, show } from '@vswork/core/browser/dom.js';
 import { ActionsOrientation, IActionViewItem, prepareActions } from '@vswork/ui/base/actionbar/actionbar.js';
 import { IBaseActionViewItemOptions } from '@vswork/ui/base/actionbar/actionViewItems.js';
@@ -36,11 +36,11 @@ import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/s
 import { defaultProgressBarStyles } from '@vswork/platform/theme/browser/defaultStyles.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { IComposite } from '../../common/composite.js';
-import { IWorkbenchLayoutService } from '../../services/layout/browser/layoutService.js';
-import { AbstractProgressScope, ScopedProgressIndicator } from '../../services/progress/browser/progressIndicator.js';
-import { Composite, CompositeRegistry } from '../composite.js';
-import { IPartOptions, Part } from '../part.js';
+import { IComposite } from '@/vs/workbench/common/composite.js';
+import { IWorkbenchLayoutService } from '@/vs/workbench/services/layout/browser/layoutService.js';
+import { AbstractProgressScope, ScopedProgressIndicator } from '@/vs/workbench/services/progress/browser/progressIndicator.js';
+import { Composite, CompositeRegistry } from '@/vs/workbench/browser/composite.js';
+import { IPartOptions, Part } from '@/vs/workbench/browser/part.js';
 
 export interface ICompositeTitleLabel {
     /**

@@ -21,16 +21,16 @@ import { getZoomFactor, isChrome } from '@vswork/core/browser/browser.js';
 import * as dom from '@vswork/core/browser/dom.js';
 import { createFastDomNode, FastDomNode } from '@vswork/core/browser/fastDomNode.js';
 import { IMouseEvent, IMouseWheelEvent, StandardWheelEvent } from '@vswork/core/browser/mouseEvent.js';
-import { Widget } from '../widget.js';
-import { ScrollbarHost } from './abstractScrollbar.js';
-import { HorizontalScrollbar } from './horizontalScrollbar.js';
+import { Widget } from '@/ui/base/widget.js';
+import { ScrollbarHost } from '@/ui/base/scrollbar/abstractScrollbar.js';
+import { HorizontalScrollbar } from '@/ui/base/scrollbar/horizontalScrollbar.js';
 import {
     ScrollableElementChangeOptions,
     ScrollableElementCreationOptions,
     ScrollableElementResolvedOptions
-} from './scrollableElementOptions.js';
-import { VerticalScrollbar } from './verticalScrollbar.js';
-import './media/scrollbars.css';
+} from '@/ui/base/scrollbar/scrollableElementOptions.js';
+import { VerticalScrollbar } from '@/ui/base/scrollbar/verticalScrollbar.js';
+import '@/ui/base/scrollbar/media/scrollbars.css';
 
 const HIDE_TIMEOUT = 500;
 const SCROLL_WHEEL_SENSITIVITY = 50;

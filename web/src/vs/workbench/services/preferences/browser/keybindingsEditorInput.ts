@@ -10,9 +10,9 @@ import * as nls from '@vswork/core/nls.js';
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 import { registerIcon } from '@vswork/platform/theme/common/iconRegistry.js';
 
-import { IUntypedEditorInput } from '../../../common/editor.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
-import { KeybindingsEditorModel } from './keybindingsEditorModel.js';
+import { IUntypedEditorInput } from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { KeybindingsEditorModel } from '@/vs/workbench/services/preferences/browser/keybindingsEditorModel.js';
 
 export interface IKeybindingsEditorSearchOptions {
     searchValue: string;

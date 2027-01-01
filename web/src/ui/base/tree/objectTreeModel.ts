@@ -5,8 +5,8 @@
 
 import { Event } from '@vswork/core/common/event.js';
 import { Iterable } from '@vswork/core/common/iterator.js';
-import { IIdentityProvider } from '../list/list.js';
-import { IIndexTreeModelOptions, IIndexTreeModelSpliceOptions, IndexTreeModel } from './indexTreeModel.js';
+import { IIdentityProvider } from '@/ui/base/list/list.js';
+import { IIndexTreeModelOptions, IIndexTreeModelSpliceOptions, IndexTreeModel } from '@/ui/base/tree/indexTreeModel.js';
 import {
     ICollapseStateChangeEvent,
     IObjectTreeElement,
@@ -18,7 +18,7 @@ import {
     ITreeSorter,
     ObjectTreeElementCollapseState,
     TreeError
-} from './tree.js';
+} from '@/ui/base/tree/tree.js';
 
 export type ITreeNodeCallback<T, TFilterData> = (node: ITreeNode<T, TFilterData>) => void;
 

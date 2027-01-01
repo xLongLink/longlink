@@ -12,9 +12,9 @@ import { ensureValidWordDefinition, getWordAtText } from '@vswork/editor/common/
 import { MirrorTextModel } from '@vswork/editor/common/model/mirrorTextModel.js';
 import type * as vscode from 'vscode';
 
-import { Position } from './extHostTypes/position.js';
-import { Range } from './extHostTypes/range.js';
-import { EndOfLine } from './extHostTypes/textEdit.js';
+import { Position } from '@/vs/workbench/api/common/extHostTypes/position.js';
+import { Range } from '@/vs/workbench/api/common/extHostTypes/range.js';
+import { EndOfLine } from '@/vs/workbench/api/common/extHostTypes/textEdit.js';
 
 const _languageId2WordDefinition = new Map<string, RegExp>();
 export function setWordDefinitionFor(languageId: string, wordDefinition: RegExp | undefined): void {

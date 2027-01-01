@@ -5,16 +5,16 @@
 
 import assert from 'assert';
 
-import { $ } from '../../../../../../src/vs/base/browser/dom.js';
-import '../../../../../../src/ui/base/codicons/codiconStyles.js';
-import { IconLabel } from '../../../../../../src/ui/base/iconLabel/iconLabel.js';
-import { pixelSpinnerIcon } from '../../../../../../src/ui/base/pixelSpinner/pixelSpinner.js';
-import { mainWindow } from '../../../../../../src/vs/base/browser/window.js';
-import { Codicon } from '../../../../../../src/vs/base/common/codicons.js';
-import { toDisposable } from '../../../../../../src/vs/base/common/lifecycle.js';
-import { ThemeIcon } from '../../../../../../src/vs/base/common/themables.js';
-import { URI } from '../../../../../../src/vs/base/common/uri.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../common/utils.js';
+import { $ } from '@/vs/base/browser/dom.js';
+import '@/ui/base/codicons/codiconStyles.js';
+import { IconLabel } from '@/ui/base/iconLabel/iconLabel.js';
+import { pixelSpinnerIcon } from '@/ui/base/pixelSpinner/pixelSpinner.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { URI } from '@/vs/base/common/uri.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 suite('IconLabel', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

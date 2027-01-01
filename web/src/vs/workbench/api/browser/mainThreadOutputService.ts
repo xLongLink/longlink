@@ -13,7 +13,7 @@ import { localize } from '@vswork/core/nls.js';
 import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 
-import { extHostNamedCustomer, IExtHostContext } from '../../services/extensions/common/extHostCustomers.js';
+import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
 import {
     Extensions,
     IOutputChannel,
@@ -21,20 +21,20 @@ import {
     IOutputService,
     OUTPUT_VIEW_ID,
     OutputChannelUpdateMode
-} from '../../services/output/common/output.js';
+} from '@/vs/workbench/services/output/common/output.js';
 import {
     IStatusbarEntry,
     IStatusbarEntryAccessor,
     IStatusbarService,
     StatusbarAlignment
-} from '../../services/statusbar/browser/statusbar.js';
-import { IViewsService } from '../../services/views/common/viewsService.js';
+} from '@/vs/workbench/services/statusbar/browser/statusbar.js';
+import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
 import {
     ExtHostContext,
     ExtHostOutputServiceShape,
     MainContext,
     MainThreadOutputServiceShape
-} from '../common/extHost.protocol.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
 
 @extHostNamedCustomer(MainContext.MainThreadOutputService)
 export class MainThreadOutputService extends Disposable implements MainThreadOutputServiceShape {

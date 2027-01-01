@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import './linesDecorations.css';
-import { EditorOption } from '../../../common/config/editorOptions.js';
-import * as viewEvents from '../../../common/viewEvents.js';
-import { ViewContext } from '../../../common/viewModel/viewContext.js';
-import { RenderingContext } from '../../view/renderingContext.js';
-import { DecorationToRender, DedupOverlay } from '../glyphMargin/glyphMargin.js';
+import '@/vs/editor/browser/viewParts/linesDecorations/linesDecorations.css';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import * as viewEvents from '@/vs/editor/common/viewEvents.js';
+import { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
+import { RenderingContext } from '@/vs/editor/browser/view/renderingContext.js';
+import { DecorationToRender, DedupOverlay } from '@/vs/editor/browser/viewParts/glyphMargin/glyphMargin.js';
 
 export class LinesDecorationsOverlay extends DedupOverlay {
     private readonly _context: ViewContext;

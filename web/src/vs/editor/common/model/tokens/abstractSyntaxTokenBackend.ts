@@ -16,18 +16,18 @@ import {
     observableValueOpts
 } from '@vswork/core/common/observable.js';
 
-import { LineRange } from '../../core/ranges/lineRange.js';
-import { StandardTokenType } from '../../encodedTokenAttributes.js';
-import { ILanguageIdCodec } from '../../languages.js';
-import { IAttachedView } from '../../model.js';
+import { LineRange } from '@/vs/editor/common/core/ranges/lineRange.js';
+import { StandardTokenType } from '@/vs/editor/common/encodedTokenAttributes.js';
+import { ILanguageIdCodec } from '@/vs/editor/common/languages.js';
+import { IAttachedView } from '@/vs/editor/common/model.js';
 import {
     IModelContentChangedEvent,
     IModelFontTokensChangedEvent,
     IModelTokensChangedEvent
-} from '../../textModelEvents.js';
-import { BackgroundTokenizationState } from '../../tokenizationTextModelPart.js';
-import { LineTokens } from '../../tokens/lineTokens.js';
-import { TextModel } from '../textModel.js';
+} from '@/vs/editor/common/textModelEvents.js';
+import { BackgroundTokenizationState } from '@/vs/editor/common/tokenizationTextModelPart.js';
+import { LineTokens } from '@/vs/editor/common/tokens/lineTokens.js';
+import { TextModel } from '@/vs/editor/common/model/textModel.js';
 
 /**
  * @internal

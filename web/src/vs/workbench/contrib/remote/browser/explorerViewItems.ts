@@ -18,13 +18,13 @@ import { IStorageService, StorageScope } from '@vswork/platform/storage/common/s
 import { getVirtualWorkspaceLocation } from '@vswork/platform/workspace/common/virtualWorkspace.js';
 import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
 
-import { IViewDescriptor } from '../../../common/views.js';
-import { IWorkbenchEnvironmentService } from '../../../services/environment/common/environmentService.js';
+import { IViewDescriptor } from '@/vs/workbench/common/views.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
 import {
     IRemoteExplorerService,
     REMOTE_EXPLORER_TYPE_KEY
-} from '../../../services/remote/common/remoteExplorerService.js';
-import { VIEWLET_ID } from './remoteExplorer.js';
+} from '@/vs/workbench/services/remote/common/remoteExplorerService.js';
+import { VIEWLET_ID } from '@/vs/workbench/contrib/remote/browser/remoteExplorer.js';
 
 interface IRemoteSelectItem extends ISelectOptionItem {
     authority: string[];

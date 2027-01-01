@@ -31,17 +31,17 @@ import {
 import { InMemoryStorageService } from '@vswork/platform/storage/common/storage.js';
 import { TestDialogService } from '@vswork/platform/tests/dialogs/common/testDialogService.js';
 
-import { MainThreadMessageService } from '../../../../../src/vs/workbench/api/browser/mainThreadMessageService.js';
-import { MainThreadMessageServiceShape } from '../../../../../src/vs/workbench/api/common/extHost.protocol.js';
-import { ExtHostMessageService } from '../../../../../src/vs/workbench/api/common/extHostMessageService.js';
-import { NotificationActionRunner } from '../../../../../src/vs/workbench/browser/parts/notifications/notificationsCommands.js';
-import { NotificationViewItem } from '../../../../../src/vs/workbench/common/notifications.js';
-import { logNotificationShown } from '../../../../../src/vs/workbench/common/notificationTelemetry.js';
-import { nullExtensionDescription } from '../../../../../src/vs/workbench/services/extensions/common/extensions.js';
-import { NotificationService } from '../../../../../src/vs/workbench/services/notification/common/notificationService.js';
-import { TestNotificationTelemetryService } from '../../common/testNotificationTelemetry.js';
-import { TestExtensionService } from '../../common/workbenchTestServices.js';
-import { SingleProxyRPCProtocol } from '../common/testRPCProtocol.js';
+import { MainThreadMessageService } from '@/vs/workbench/api/browser/mainThreadMessageService.js';
+import { MainThreadMessageServiceShape } from '@/vs/workbench/api/common/extHost.protocol.js';
+import { ExtHostMessageService } from '@/vs/workbench/api/common/extHostMessageService.js';
+import { NotificationActionRunner } from '@/vs/workbench/browser/parts/notifications/notificationsCommands.js';
+import { NotificationViewItem } from '@/vs/workbench/common/notifications.js';
+import { logNotificationShown } from '@/vs/workbench/common/notificationTelemetry.js';
+import { nullExtensionDescription } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { NotificationService } from '@/vs/workbench/services/notification/common/notificationService.js';
+import { TestNotificationTelemetryService } from '@web/editor/tests/workbench/common/testNotificationTelemetry.js';
+import { TestExtensionService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
+import { SingleProxyRPCProtocol } from '@web/editor/tests/workbench/api/common/testRPCProtocol.js';
 
 const emptyCommandService: ICommandService = {
     _serviceBrand: undefined,

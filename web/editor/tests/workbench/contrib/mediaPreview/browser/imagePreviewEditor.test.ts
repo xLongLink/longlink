@@ -28,10 +28,10 @@ import {
 import { TestClipboardService } from '@vswork/platform/tests/clipboard/common/testClipboardService.js';
 import { IWebWorkerService } from '@vswork/platform/webWorker/browser/webWorkerService.js';
 
-import { ImagePreviewEditor } from '../../../../../../src/vs/workbench/contrib/mediaPreview/browser/imagePreviewEditor.js';
-import { ImagePreviewEditorInput } from '../../../../../../src/vs/workbench/contrib/mediaPreview/browser/imagePreviewEditorInput.js';
-import { TestEditorGroupView, workbenchInstantiationService } from '../../../browser/workbenchTestServices.js';
-import { TestFileService } from '../../../common/workbenchTestServices.js';
+import { ImagePreviewEditor } from '@/vs/workbench/contrib/mediaPreview/browser/imagePreviewEditor.js';
+import { ImagePreviewEditorInput } from '@/vs/workbench/contrib/mediaPreview/browser/imagePreviewEditorInput.js';
+import { TestEditorGroupView, workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
+import { TestFileService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
 
 interface ImagePreviewEditorTestAccessor {
     _reloadImage(input: ImagePreviewEditorInput, initialViewState: undefined): Promise<void>;

@@ -9,8 +9,8 @@ import { isLinux, isMacintosh, isWindows } from '@vswork/core/common/platform.js
 import { URI } from '@vswork/core/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { OutputLinkComputer } from '../../../../../../src/vs/workbench/contrib/output/common/outputLinkComputer.js';
-import { TestContextService } from '../../../common/workbenchTestServices.js';
+import { OutputLinkComputer } from '@/vs/workbench/contrib/output/common/outputLinkComputer.js';
+import { TestContextService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
 
 suite('OutputLinkProvider', () => {
     function toOSPath(p: string): string {

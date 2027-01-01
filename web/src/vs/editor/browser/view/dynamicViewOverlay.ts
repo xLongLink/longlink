@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { ViewEventHandler } from '../../common/viewEventHandler.js';
-import { RenderingContext } from './renderingContext.js';
+import { ViewEventHandler } from '@/vs/editor/common/viewEventHandler.js';
+import { RenderingContext } from '@/vs/editor/browser/view/renderingContext.js';
 
 export abstract class DynamicViewOverlay extends ViewEventHandler {
     public abstract prepareRender(ctx: RenderingContext): void;

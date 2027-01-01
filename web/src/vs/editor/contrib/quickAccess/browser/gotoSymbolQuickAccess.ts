@@ -30,24 +30,24 @@ import {
     IQuickPickSeparator
 } from '@vswork/platform/quickinput/common/quickInput.js';
 
-import { Position } from '../../../common/core/position.js';
-import { IRange, Range } from '../../../common/core/range.js';
-import { ScrollType } from '../../../common/editorCommon.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { IRange, Range } from '@/vs/editor/common/core/range.js';
+import { ScrollType } from '@/vs/editor/common/editorCommon.js';
 import {
     DocumentSymbol,
     getAriaLabelForSymbol,
     SymbolKind,
     SymbolKinds,
     SymbolTag
-} from '../../../common/languages.js';
-import { ITextModel } from '../../../common/model.js';
-import { ILanguageFeaturesService } from '../../../common/services/languageFeatures.js';
-import { IOutlineModelService } from '../../documentSymbols/browser/outlineModel.js';
+} from '@/vs/editor/common/languages.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+import { IOutlineModelService } from '@/vs/editor/contrib/documentSymbols/browser/outlineModel.js';
 import {
     AbstractEditorNavigationQuickAccessProvider,
     IEditorNavigationQuickAccessOptions,
     IQuickAccessTextEditorContext
-} from './editorNavigationQuickAccess.js';
+} from '@/vs/editor/contrib/quickAccess/browser/editorNavigationQuickAccess.js';
 
 export interface IGotoSymbolQuickPickItem extends IQuickPickItem {
     kind: SymbolKind;

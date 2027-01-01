@@ -42,11 +42,11 @@ import { ExtensionIdentifier } from '@vswork/platform/extensions/common/extensio
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 
-import * as callh from '../../contrib/callHierarchy/common/callHierarchy.js';
-import * as search from '../../contrib/search/common/search.js';
-import * as typeh from '../../contrib/typeHierarchy/common/typeHierarchy.js';
-import { extHostNamedCustomer, IExtHostContext } from '../../services/extensions/common/extHostCustomers.js';
-import type { Proxied } from '../../services/extensions/common/proxyIdentifier.js';
+import * as callh from '@/vs/workbench/contrib/callHierarchy/common/callHierarchy.js';
+import * as search from '@/vs/workbench/contrib/search/common/search.js';
+import * as typeh from '@/vs/workbench/contrib/typeHierarchy/common/typeHierarchy.js';
+import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
+import type { Proxied } from '@/vs/workbench/services/extensions/common/proxyIdentifier.js';
 import {
     ExtHostContext,
     ExtHostLanguageFeaturesShape,
@@ -82,10 +82,10 @@ import {
     IWorkspaceSymbolDto,
     MainContext,
     MainThreadLanguageFeaturesShape
-} from '../common/extHost.protocol.js';
-import * as typeConvert from '../common/extHostTypeConverters.js';
-import { DataTransferFileCache } from '../common/shared/dataTransferCache.js';
-import { reviveWorkspaceEditDto } from './mainThreadBulkEdits.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
+import * as typeConvert from '@/vs/workbench/api/common/extHostTypeConverters.js';
+import { DataTransferFileCache } from '@/vs/workbench/api/common/shared/dataTransferCache.js';
+import { reviveWorkspaceEditDto } from '@/vs/workbench/api/browser/mainThreadBulkEdits.js';
 
 @extHostNamedCustomer(MainContext.MainThreadLanguageFeatures)
 export class MainThreadLanguageFeatures extends Disposable implements MainThreadLanguageFeaturesShape {

@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IPosition } from './core/position.js';
-import { IRange, Range } from './core/range.js';
-import { Selection } from './core/selection.js';
-import { IModelDecoration, InjectedTextOptions } from './model.js';
-import { IModelContentChange } from './model/mirrorTextModel.js';
-import { AnnotationsUpdate } from './model/tokens/annotations.js';
-import { TextModelEditSource } from './textModelEditSource.js';
+import { IPosition } from '@/vs/editor/common/core/position.js';
+import { IRange, Range } from '@/vs/editor/common/core/range.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { IModelDecoration, InjectedTextOptions } from '@/vs/editor/common/model.js';
+import { IModelContentChange } from '@/vs/editor/common/model/mirrorTextModel.js';
+import { AnnotationsUpdate } from '@/vs/editor/common/model/tokens/annotations.js';
+import { TextModelEditSource } from '@/vs/editor/common/textModelEditSource.js';
 
 /**
  * An event describing that the current language associated with a model has changed.

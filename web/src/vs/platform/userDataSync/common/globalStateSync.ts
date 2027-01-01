@@ -16,17 +16,17 @@ import { URI } from '@vswork/core/common/uri.js';
 import { generateUuid } from '@vswork/core/common/uuid.js';
 import { IHeaders } from '@vswork/core/parts/request/common/request.js';
 
-import { IConfigurationService } from '../../configuration/common/configuration.js';
-import { IEnvironmentService } from '../../environment/common/environment.js';
-import { getServiceMachineId } from '../../externalServices/common/serviceMachineId.js';
-import { IFileService } from '../../files/common/files.js';
-import { IInstantiationService } from '../../instantiation/common/instantiation.js';
-import { ILogService } from '../../log/common/log.js';
-import { IStorageEntry, IStorageService, StorageScope, StorageTarget } from '../../storage/common/storage.js';
-import { ITelemetryService } from '../../telemetry/common/telemetry.js';
-import { IUriIdentityService } from '../../uriIdentity/common/uriIdentity.js';
-import { IUserDataProfile, IUserDataProfilesService } from '../../userDataProfile/common/userDataProfile.js';
-import { IUserDataProfileStorageService } from '../../userDataProfile/common/userDataProfileStorageService.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
+import { getServiceMachineId } from '@/vs/platform/externalServices/common/serviceMachineId.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { IStorageEntry, IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
+import { IUserDataProfile, IUserDataProfilesService } from '@/vs/platform/userDataProfile/common/userDataProfile.js';
+import { IUserDataProfileStorageService } from '@/vs/platform/userDataProfile/common/userDataProfileStorageService.js';
 import {
     AbstractInitializer,
     AbstractSynchroniser,
@@ -35,10 +35,10 @@ import {
     IMergeResult,
     IResourcePreview,
     isSyncData
-} from './abstractSynchronizer.js';
-import { edit } from './content.js';
-import { merge } from './globalStateMerge.js';
-import { isDictionaryOf, isSyncObject } from './syncData.js';
+} from '@/vs/platform/userDataSync/common/abstractSynchronizer.js';
+import { edit } from '@/vs/platform/userDataSync/common/content.js';
+import { merge } from '@/vs/platform/userDataSync/common/globalStateMerge.js';
+import { isDictionaryOf, isSyncObject } from '@/vs/platform/userDataSync/common/syncData.js';
 import {
     ALL_SYNC_RESOURCES,
     Change,
@@ -60,8 +60,8 @@ import {
     UserDataSyncError,
     UserDataSyncErrorCode,
     UserDataSyncStoreType
-} from './userDataSync.js';
-import { UserDataSyncStoreClient } from './userDataSyncStoreService.js';
+} from '@/vs/platform/userDataSync/common/userDataSync.js';
+import { UserDataSyncStoreClient } from '@/vs/platform/userDataSync/common/userDataSyncStoreService.js';
 
 export function parseGlobalState(content: string): IGlobalState {
     const data: unknown = JSON.parse(content);

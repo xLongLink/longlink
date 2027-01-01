@@ -18,15 +18,15 @@ import { KeyCode } from '@vswork/core/common/keyCodes.js';
 import { Disposable, DisposableStore, MutableDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
 import { hasKey } from '@vswork/core/common/types.js';
 
-import type { IPartGridRect, PartGridLocation } from './partGrid.js';
-import { getPartGridDropAt } from './partGridDnd.js';
-import { PART_GRID_MOTION_CLASS } from './partGridMotion.js';
+import type { IPartGridRect, PartGridLocation } from '@/vs/workbench/browser/parts/partGrid/partGrid.js';
+import { getPartGridDropAt } from '@/vs/workbench/browser/parts/partGrid/partGridDnd.js';
+import { PART_GRID_MOTION_CLASS } from '@/vs/workbench/browser/parts/partGrid/partGridMotion.js';
 import {
     IPartGridReflowCell,
     IPartGridReflowCellState,
     PART_GRID_REFLOW_DURATION,
     PartGridReflow
-} from './partGridReflow.js';
+} from '@/vs/workbench/browser/parts/partGrid/partGridReflow.js';
 
 /**
  * How far, in pixels, the pointer moves before a card lifts, so that a

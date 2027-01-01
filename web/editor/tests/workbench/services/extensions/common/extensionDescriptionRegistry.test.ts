@@ -16,7 +16,7 @@ import {
 import {
     ExtensionDescriptionRegistry,
     IActivationEventsReader
-} from '../../../../../../src/vs/workbench/services/extensions/common/extensionDescriptionRegistry.js';
+} from '@/vs/workbench/services/extensions/common/extensionDescriptionRegistry.js';
 
 suite('ExtensionDescriptionRegistry', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

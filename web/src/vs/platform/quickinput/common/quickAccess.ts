@@ -7,8 +7,8 @@ import { coalesce } from '@vswork/core/common/arrays.js';
 import { CancellationToken } from '@vswork/core/common/cancellation.js';
 import { IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
 
-import { ContextKeyExpression, IContextKeyService } from '../../contextkey/common/contextkey.js';
-import { Registry } from '../../registry/common/platform.js';
+import { ContextKeyExpression, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
 import {
     IQuickNavigateConfiguration,
     IQuickPick,
@@ -16,7 +16,7 @@ import {
     IQuickPickSeparator,
     ItemActivation,
     QuickPickItem
-} from './quickInput.js';
+} from '@/vs/platform/quickinput/common/quickInput.js';
 
 /**
  * Provider specific options for this particular showing of the

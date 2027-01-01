@@ -42,25 +42,25 @@ import {
 } from '@vswork/platform/userDataProfile/common/userDataProfile.js';
 import { IWorkspaceContextService, WORKSPACE_SUFFIX } from '@vswork/platform/workspace/common/workspace.js';
 
-import { API_OPEN_EDITOR_COMMAND_ID } from '../../../browser/parts/editor/editorCommands.js';
-import { CONFIG_NEW_WINDOW_PROFILE } from '../../../common/configuration.js';
-import { EditorModel } from '../../../common/editor/editorModel.js';
-import { ITreeItemCheckboxState } from '../../../common/views.js';
-import { SIDE_GROUP } from '../../../services/editor/common/editorService.js';
-import { IHostService } from '../../../services/host/browser/host.js';
+import { API_OPEN_EDITOR_COMMAND_ID } from '@/vs/workbench/browser/parts/editor/editorCommands.js';
+import { CONFIG_NEW_WINDOW_PROFILE } from '@/vs/workbench/common/configuration.js';
+import { EditorModel } from '@/vs/workbench/common/editor/editorModel.js';
+import { ITreeItemCheckboxState } from '@/vs/workbench/common/views.js';
+import { SIDE_GROUP } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
 import {
     KeybindingsResource,
     KeybindingsResourceTreeItem
-} from '../../../services/userDataProfile/browser/keybindingsResource.js';
+} from '@/vs/workbench/services/userDataProfile/browser/keybindingsResource.js';
 import {
     McpProfileResource,
     McpResourceTreeItem
-} from '../../../services/userDataProfile/browser/mcpProfileResource.js';
+} from '@/vs/workbench/services/userDataProfile/browser/mcpProfileResource.js';
 import {
     SettingsResource,
     SettingsResourceTreeItem
-} from '../../../services/userDataProfile/browser/settingsResource.js';
-import { TasksResource, TasksResourceTreeItem } from '../../../services/userDataProfile/browser/tasksResource.js';
+} from '@/vs/workbench/services/userDataProfile/browser/settingsResource.js';
+import { TasksResource, TasksResourceTreeItem } from '@/vs/workbench/services/userDataProfile/browser/tasksResource.js';
 import {
     IProfileResourceChildTreeItem,
     IProfileTemplateInfo,
@@ -69,7 +69,7 @@ import {
     IUserDataProfileManagementService,
     IUserDataProfileService,
     IUserDataProfileTemplate
-} from '../../../services/userDataProfile/common/userDataProfile.js';
+} from '@/vs/workbench/services/userDataProfile/common/userDataProfile.js';
 
 export type ChangeEvent = {
     readonly name?: boolean;

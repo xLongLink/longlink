@@ -8,9 +8,9 @@ import { combinedDisposable, DisposableStore, IDisposable, toDisposable } from '
 import { LinkedList } from '@vswork/core/common/linkedList.js';
 import { OperatingSystem, OS } from '@vswork/core/common/platform.js';
 
-import { CommandsRegistry, ICommandHandler, ICommandMetadata } from '../../commands/common/commands.js';
-import { ContextKeyExpression } from '../../contextkey/common/contextkey.js';
-import { Registry } from '../../registry/common/platform.js';
+import { CommandsRegistry, ICommandHandler, ICommandMetadata } from '@/vs/platform/commands/common/commands.js';
+import { ContextKeyExpression } from '@/vs/platform/contextkey/common/contextkey.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
 
 export interface IKeybindingItem {
     keybinding: Keybinding | null;

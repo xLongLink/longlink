@@ -16,10 +16,10 @@ import {
     isResourceDiffEditorInput,
     isResourceSideBySideEditorInput,
     IUntypedEditorInput
-} from '../../../../../../src/vs/workbench/common/editor.js';
-import { DiffEditorInput } from '../../../../../../src/vs/workbench/common/editor/diffEditorInput.js';
-import { EditorInput } from '../../../../../../src/vs/workbench/common/editor/editorInput.js';
-import { workbenchInstantiationService } from '../../workbenchTestServices.js';
+} from '@/vs/workbench/common/editor.js';
+import { DiffEditorInput } from '@/vs/workbench/common/editor/diffEditorInput.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 
 suite('Diff editor input', () => {
     class MyEditorInput extends EditorInput {

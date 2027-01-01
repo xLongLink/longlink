@@ -17,7 +17,7 @@ import {
 import { Constants } from '@vswork/core/common/uint.js';
 import { IAccessibilityService } from '@vswork/platform/accessibility/common/accessibility.js';
 
-import { diffEditorDefaultOptions } from '../../../common/config/diffEditor.js';
+import { diffEditorDefaultOptions } from '@/vs/editor/common/config/diffEditor.js';
 import {
     boolean as validateBooleanOption,
     clampedFloat,
@@ -27,10 +27,10 @@ import {
     IEditorOptions,
     stringSet as validateStringSetOption,
     ValidDiffEditorBaseOptions
-} from '../../../common/config/editorOptions.js';
-import { LineRangeMapping } from '../../../common/diff/rangeMapping.js';
-import { allowsTrueInlineDiffRendering } from './components/diffEditorViewZones/diffEditorViewZones.js';
-import { DiffEditorViewModel, DiffState } from './diffEditorViewModel.js';
+} from '@/vs/editor/common/config/editorOptions.js';
+import { LineRangeMapping } from '@/vs/editor/common/diff/rangeMapping.js';
+import { allowsTrueInlineDiffRendering } from '@/vs/editor/browser/widget/diffEditor/components/diffEditorViewZones/diffEditorViewZones.js';
+import { DiffEditorViewModel, DiffState } from '@/vs/editor/browser/widget/diffEditor/diffEditorViewModel.js';
 
 export type DiffEditorVariant = 'default' | 'compact';
 

@@ -8,8 +8,8 @@ import * as path from 'path';
 import { build, type BuildConfig } from 'bun';
 import tailwind from 'bun-plugin-tailwind';
 import type { RawSourceMap } from 'source-map';
-import { getVersion } from '../core/getVersion.ts';
-import { webScripts, workbench } from './targets.ts';
+import { getVersion } from '@web/editor/build/core/getVersion.ts';
+import { webScripts, workbench } from '@web/editor/build/workbench/targets.ts';
 
 export function compileBrowser(root: string, outdir: string, minify: boolean, sourceMaps: boolean, date: string, plugins: Bun.BunPlugin[] = []) {
     const define = { VSWORK_BUILD: JSON.stringify({ commit: getVersion(root), date }) };

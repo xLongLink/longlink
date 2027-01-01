@@ -7,10 +7,10 @@ import { onUnexpectedError } from '@vswork/core/common/errors.js';
 import { Emitter, Event } from '@vswork/core/common/event.js';
 import { DisposableMap, MutableDisposable } from '@vswork/core/common/lifecycle.js';
 
-import { countEOL } from '../../core/misc/eolCounter.js';
-import { Position } from '../../core/position.js';
-import { LineRange } from '../../core/ranges/lineRange.js';
-import { StandardTokenType } from '../../encodedTokenAttributes.js';
+import { countEOL } from '@/vs/editor/common/core/misc/eolCounter.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { LineRange } from '@/vs/editor/common/core/ranges/lineRange.js';
+import { StandardTokenType } from '@/vs/editor/common/encodedTokenAttributes.js';
 import {
     IBackgroundTokenizationStore,
     IBackgroundTokenizer,
@@ -18,21 +18,21 @@ import {
     IState,
     ITokenizationSupport,
     TokenizationRegistry
-} from '../../languages.js';
-import { IAttachedView } from '../../model.js';
-import { FontTokensUpdate, IModelContentChangedEvent } from '../../textModelEvents.js';
-import { BackgroundTokenizationState } from '../../tokenizationTextModelPart.js';
-import { ContiguousMultilineTokens } from '../../tokens/contiguousMultilineTokens.js';
-import { ContiguousMultilineTokensBuilder } from '../../tokens/contiguousMultilineTokensBuilder.js';
-import { ContiguousTokensStore } from '../../tokens/contiguousTokensStore.js';
-import { LineTokens } from '../../tokens/lineTokens.js';
-import { TextModel } from '../textModel.js';
+} from '@/vs/editor/common/languages.js';
+import { IAttachedView } from '@/vs/editor/common/model.js';
+import { FontTokensUpdate, IModelContentChangedEvent } from '@/vs/editor/common/textModelEvents.js';
+import { BackgroundTokenizationState } from '@/vs/editor/common/tokenizationTextModelPart.js';
+import { ContiguousMultilineTokens } from '@/vs/editor/common/tokens/contiguousMultilineTokens.js';
+import { ContiguousMultilineTokensBuilder } from '@/vs/editor/common/tokens/contiguousMultilineTokensBuilder.js';
+import { ContiguousTokensStore } from '@/vs/editor/common/tokens/contiguousTokensStore.js';
+import { LineTokens } from '@/vs/editor/common/tokens/lineTokens.js';
+import { TextModel } from '@/vs/editor/common/model/textModel.js';
 import {
     DefaultBackgroundTokenizer,
     TokenizerWithStateStoreAndTextModel,
     TrackingTokenizationStateStore
-} from '../textModelTokens.js';
-import { AbstractSyntaxTokenBackend, AttachedViewHandler, AttachedViews } from './abstractSyntaxTokenBackend.js';
+} from '@/vs/editor/common/model/textModelTokens.js';
+import { AbstractSyntaxTokenBackend, AttachedViewHandler, AttachedViews } from '@/vs/editor/common/model/tokens/abstractSyntaxTokenBackend.js';
 
 /** For TextMate */
 export class TokenizerSyntaxTokenBackend extends AbstractSyntaxTokenBackend {

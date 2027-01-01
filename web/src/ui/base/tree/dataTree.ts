@@ -4,10 +4,10 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { Iterable } from '@vswork/core/common/iterator.js';
-import { IIdentityProvider, IListVirtualDelegate } from '../list/list.js';
-import { AbstractTree, AbstractTreeViewState, IAbstractTreeOptions } from './abstractTree.js';
-import { ObjectTreeModel } from './objectTreeModel.js';
-import { IDataSource, ITreeElement, ITreeModel, ITreeNode, ITreeRenderer, ITreeSorter, TreeError } from './tree.js';
+import { IIdentityProvider, IListVirtualDelegate } from '@/ui/base/list/list.js';
+import { AbstractTree, AbstractTreeViewState, IAbstractTreeOptions } from '@/ui/base/tree/abstractTree.js';
+import { ObjectTreeModel } from '@/ui/base/tree/objectTreeModel.js';
+import { IDataSource, ITreeElement, ITreeModel, ITreeNode, ITreeRenderer, ITreeSorter, TreeError } from '@/ui/base/tree/tree.js';
 
 export interface IDataTreeOptions<T, TFilterData = void> extends IAbstractTreeOptions<T, TFilterData> {
     readonly sorter?: ITreeSorter<T>;

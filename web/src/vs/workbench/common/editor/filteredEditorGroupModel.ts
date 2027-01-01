@@ -6,9 +6,9 @@
 import { Emitter } from '@vswork/core/common/event.js';
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 
-import { EditorsOrder, GroupIdentifier, IMatchEditorOptions, IUntypedEditorInput } from '../editor.js';
-import { IGroupModelChangeEvent, IReadonlyEditorGroupModel } from './editorGroupModel.js';
-import { EditorInput } from './editorInput.js';
+import { EditorsOrder, GroupIdentifier, IMatchEditorOptions, IUntypedEditorInput } from '@/vs/workbench/common/editor.js';
+import { IGroupModelChangeEvent, IReadonlyEditorGroupModel } from '@/vs/workbench/common/editor/editorGroupModel.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
 
 abstract class FilteredEditorGroupModel extends Disposable implements IReadonlyEditorGroupModel {
     private readonly _onDidModelChange = this._register(new Emitter<IGroupModelChangeEvent>());

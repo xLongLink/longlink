@@ -35,23 +35,23 @@ import {
     Workspace
 } from '@vswork/platform/workspace/common/workspace.js';
 
-import { EditorPane } from '../../../../../../src/vs/workbench/browser/parts/editor/editorPane.js';
-import { EditorPart } from '../../../../../../src/vs/workbench/browser/parts/editor/editorPart.js';
+import { EditorPane } from '@/vs/workbench/browser/parts/editor/editorPane.js';
+import { EditorPart } from '@/vs/workbench/browser/parts/editor/editorPart.js';
 import {
     EditorCloseContext,
     EditorPaneSelectionChangeReason,
     EditorsOrder,
     isResourceEditorInput,
     IUntypedEditorInput
-} from '../../../../../../src/vs/workbench/common/editor.js';
-import { EditorInput } from '../../../../../../src/vs/workbench/common/editor/editorInput.js';
-import { SideBySideEditorInput } from '../../../../../../src/vs/workbench/common/editor/sideBySideEditorInput.js';
-import { EditorService } from '../../../../../../src/vs/workbench/services/editor/browser/editorService.js';
-import { GroupDirection, IEditorGroupsService } from '../../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IEditorService, SIDE_GROUP } from '../../../../../../src/vs/workbench/services/editor/common/editorService.js';
-import { EditorNavigationStack, HistoryService } from '../../../../../../src/vs/workbench/services/history/browser/historyService.js';
-import { GoFilter, GoScope, IHistoryService } from '../../../../../../src/vs/workbench/services/history/common/history.js';
-import { IResolvedTextFileEditorModel, ITextFileService } from '../../../../../../src/vs/workbench/services/textfile/common/textfiles.js';
+} from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { SideBySideEditorInput } from '@/vs/workbench/common/editor/sideBySideEditorInput.js';
+import { EditorService } from '@/vs/workbench/services/editor/browser/editorService.js';
+import { GroupDirection, IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService, SIDE_GROUP } from '@/vs/workbench/services/editor/common/editorService.js';
+import { EditorNavigationStack, HistoryService } from '@/vs/workbench/services/history/browser/historyService.js';
+import { GoFilter, GoScope, IHistoryService } from '@/vs/workbench/services/history/common/history.js';
+import { IResolvedTextFileEditorModel, ITextFileService } from '@/vs/workbench/services/textfile/common/textfiles.js';
 import {
     createEditorPart,
     registerTestEditor,
@@ -62,8 +62,8 @@ import {
     TestTextFileEditor,
     workbenchInstantiationService,
     workbenchTeardown
-} from '../../../browser/workbenchTestServices.js';
-import { TestContextService, TestFileService } from '../../../common/workbenchTestServices.js';
+} from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
+import { TestContextService, TestFileService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
 
 suite('HistoryService', function () {
     const TEST_EDITOR_ID = 'MyTestEditorForEditorHistory';

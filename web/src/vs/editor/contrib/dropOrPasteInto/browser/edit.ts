@@ -7,9 +7,9 @@ import { HierarchicalKind } from '@vswork/core/common/hierarchicalKind.js';
 import { hasKey } from '@vswork/core/common/types.js';
 import { URI } from '@vswork/core/common/uri.js';
 
-import { ResourceTextEdit } from '../../../browser/services/bulkEditService.js';
-import { Range } from '../../../common/core/range.js';
-import { DocumentDropEdit, DocumentPasteEdit, DropYieldTo, WorkspaceEdit } from '../../../common/languages.js';
+import { ResourceTextEdit } from '@/vs/editor/browser/services/bulkEditService.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { DocumentDropEdit, DocumentPasteEdit, DropYieldTo, WorkspaceEdit } from '@/vs/editor/common/languages.js';
 
 /**
  * Given a {@link DropOrPasteEdit} and set of ranges, creates a {@link WorkspaceEdit} that applies the insert text from

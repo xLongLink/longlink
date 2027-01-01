@@ -5,15 +5,15 @@
 
 import assert from 'assert';
 
-import { $, append, getWindow } from '../../../../../../src/vs/base/browser/dom.js';
-import { Button, unthemedButtonStyles } from '../../../../../../src/ui/base/button/button.js';
-import { Dialog, IDialogOptions, IDialogResult, IDialogStyles } from '../../../../../../src/ui/base/dialog/dialog.js';
-import { unthemedInboxStyles } from '../../../../../../src/ui/base/inputbox/inputBox.js';
-import { ICheckboxStyles } from '../../../../../../src/ui/base/toggle/toggle.js';
-import { timeout } from '../../../../../../src/vs/base/common/async.js';
-import { toDisposable } from '../../../../../../src/vs/base/common/lifecycle.js';
-import { isMacintosh } from '../../../../../../src/vs/base/common/platform.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../common/utils.js';
+import { $, append, getWindow } from '@/vs/base/browser/dom.js';
+import { Button, unthemedButtonStyles } from '@/ui/base/button/button.js';
+import { Dialog, IDialogOptions, IDialogResult, IDialogStyles } from '@/ui/base/dialog/dialog.js';
+import { unthemedInboxStyles } from '@/ui/base/inputbox/inputBox.js';
+import { ICheckboxStyles } from '@/ui/base/toggle/toggle.js';
+import { timeout } from '@/vs/base/common/async.js';
+import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { isMacintosh } from '@/vs/base/common/platform.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 const unthemedDialogStyles: IDialogStyles = {
     dialogForeground: undefined,

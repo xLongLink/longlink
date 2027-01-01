@@ -9,15 +9,15 @@ import { Action2, MenuId, registerAction2 } from '@vswork/platform/actions/commo
 import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js';
 import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { OutlineTarget } from '../../../../services/outline/browser/outline.js';
-import { CellKind } from '../../common/notebookCommon.js';
-import { NotebookOutlineContext } from '../contrib/outline/notebookOutline.js';
-import { CellEditState, CellFoldingState, ICellViewModel, INotebookEditor } from '../notebookBrowser.js';
-import * as icons from '../notebookIcons.js';
-import { OutlineEntry } from '../viewModel/OutlineEntry.js';
-import { CELL_TITLE_CELL_GROUP_ID, CellToolbarOrder } from './coreActions.js';
-import { executeSectionCondition } from './executeActions.js';
-import { FoldingController } from './foldingController.js';
+import { OutlineTarget } from '@/vs/workbench/services/outline/browser/outline.js';
+import { CellKind } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { NotebookOutlineContext } from '@/vs/workbench/contrib/notebook/browser/contrib/outline/notebookOutline.js';
+import { CellEditState, CellFoldingState, ICellViewModel, INotebookEditor } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import * as icons from '@/vs/workbench/contrib/notebook/browser/notebookIcons.js';
+import { OutlineEntry } from '@/vs/workbench/contrib/notebook/browser/viewModel/OutlineEntry.js';
+import { CELL_TITLE_CELL_GROUP_ID, CellToolbarOrder } from '@/vs/workbench/contrib/notebook/browser/controller/coreActions.js';
+import { executeSectionCondition } from '@/vs/workbench/contrib/notebook/browser/controller/executeActions.js';
+import { FoldingController } from '@/vs/workbench/contrib/notebook/browser/controller/foldingController.js';
 
 export type NotebookOutlineEntryArgs = { notebookEditor: INotebookEditor; outlineEntry: OutlineEntry };
 

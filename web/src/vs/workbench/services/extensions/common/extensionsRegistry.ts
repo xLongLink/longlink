@@ -24,7 +24,7 @@ import { Extensions, IJSONContributionRegistry } from '@vswork/platform/jsonsche
 import { productSchemaId } from '@vswork/platform/product/common/productService.js';
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 
-import { IMessage } from './extensions.js';
+import { IMessage } from '@/vs/workbench/services/extensions/common/extensions.js';
 
 const schemaRegistry = Registry.as<IJSONContributionRegistry>(Extensions.JSONContribution);
 

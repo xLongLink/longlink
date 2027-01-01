@@ -17,28 +17,28 @@ import { FileSystemProviderErrorCode, markAsFileSystemProviderError } from '@vsw
 import { RemoteAuthorityResolverErrorCode } from '@vswork/platform/remote/common/remoteAuthorityResolver.js';
 import type * as vscode from 'vscode';
 
-import { IRelativePatternDto } from './extHost.protocol.js';
-import { CodeActionKind } from './extHostTypes/codeActionKind.js';
-import { Diagnostic } from './extHostTypes/diagnostic.js';
-import { es5ClassCompat } from './extHostTypes/es5ClassCompat.js';
-import { Location } from './extHostTypes/location.js';
-import { MarkdownString } from './extHostTypes/markdownString.js';
-import { Position } from './extHostTypes/position.js';
-import { Range } from './extHostTypes/range.js';
-import { SymbolKind, SymbolTag } from './extHostTypes/symbolInformation.js';
-import { TextEdit } from './extHostTypes/textEdit.js';
-import { WorkspaceEdit } from './extHostTypes/workspaceEdit.js';
+import { IRelativePatternDto } from '@/vs/workbench/api/common/extHost.protocol.js';
+import { CodeActionKind } from '@/vs/workbench/api/common/extHostTypes/codeActionKind.js';
+import { Diagnostic } from '@/vs/workbench/api/common/extHostTypes/diagnostic.js';
+import { es5ClassCompat } from '@/vs/workbench/api/common/extHostTypes/es5ClassCompat.js';
+import { Location } from '@/vs/workbench/api/common/extHostTypes/location.js';
+import { MarkdownString } from '@/vs/workbench/api/common/extHostTypes/markdownString.js';
+import { Position } from '@/vs/workbench/api/common/extHostTypes/position.js';
+import { Range } from '@/vs/workbench/api/common/extHostTypes/range.js';
+import { SymbolKind, SymbolTag } from '@/vs/workbench/api/common/extHostTypes/symbolInformation.js';
+import { TextEdit } from '@/vs/workbench/api/common/extHostTypes/textEdit.js';
+import { WorkspaceEdit } from '@/vs/workbench/api/common/extHostTypes/workspaceEdit.js';
 
-export { CodeActionKind } from './extHostTypes/codeActionKind.js';
+export { CodeActionKind } from '@/vs/workbench/api/common/extHostTypes/codeActionKind.js';
 export { ViewColumn } from '@vswork/platform/editor/common/editor.js';
 export {
     Diagnostic,
     DiagnosticRelatedInformation,
     DiagnosticSeverity,
     DiagnosticTag
-} from './extHostTypes/diagnostic.js';
-export { Location } from './extHostTypes/location.js';
-export { MarkdownString } from './extHostTypes/markdownString.js';
+} from '@/vs/workbench/api/common/extHostTypes/diagnostic.js';
+export { Location } from '@/vs/workbench/api/common/extHostTypes/location.js';
+export { MarkdownString } from '@/vs/workbench/api/common/extHostTypes/markdownString.js';
 export {
     NotebookCellData,
     NotebookCellKind,
@@ -47,13 +47,13 @@ export {
     NotebookData,
     NotebookEdit,
     NotebookRange
-} from './extHostTypes/notebooks.js';
-export { Position } from './extHostTypes/position.js';
-export { Range } from './extHostTypes/range.js';
-export { Selection } from './extHostTypes/selection.js';
-export { SymbolInformation, SymbolKind, SymbolTag } from './extHostTypes/symbolInformation.js';
-export { EndOfLine, TextEdit } from './extHostTypes/textEdit.js';
-export { FileEditType, WorkspaceEdit } from './extHostTypes/workspaceEdit.js';
+} from '@/vs/workbench/api/common/extHostTypes/notebooks.js';
+export { Position } from '@/vs/workbench/api/common/extHostTypes/position.js';
+export { Range } from '@/vs/workbench/api/common/extHostTypes/range.js';
+export { Selection } from '@/vs/workbench/api/common/extHostTypes/selection.js';
+export { SymbolInformation, SymbolKind, SymbolTag } from '@/vs/workbench/api/common/extHostTypes/symbolInformation.js';
+export { EndOfLine, TextEdit } from '@/vs/workbench/api/common/extHostTypes/textEdit.js';
+export { FileEditType, WorkspaceEdit } from '@/vs/workbench/api/common/extHostTypes/workspaceEdit.js';
 
 export enum TerminalOutputAnchor {
     Top = 0,

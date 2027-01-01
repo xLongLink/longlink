@@ -1,7 +1,7 @@
 import Ajv from 'ajv';
 import standaloneCode from 'ajv/dist/standalone';
 
-import protocol from '../../../ide/protocol.json';
+import protocol from '@ide/protocol.json';
 
 const ajv = new Ajv({ code: { source: true, esm: true, lines: true }, messages: false });
 const schemas = { isWorkspace: 'workspace', isReply: 'reply', isChange: 'change', isChat: 'chat', isDiff: 'diffResult' } as const;

@@ -10,10 +10,10 @@ import { FormattingOptions } from '@vswork/core/common/jsonFormatter.js';
 import * as objects from '@vswork/core/common/objects.js';
 import { isArrayOf } from '@vswork/core/common/types.js';
 
-import { ContextKeyExpr } from '../../contextkey/common/contextkey.js';
-import * as contentUtil from './content.js';
-import { isSyncObject } from './syncData.js';
-import { IUserDataSyncUtilService } from './userDataSync.js';
+import { ContextKeyExpr } from '@/vs/platform/contextkey/common/contextkey.js';
+import * as contentUtil from '@/vs/platform/userDataSync/common/content.js';
+import { isSyncObject } from '@/vs/platform/userDataSync/common/syncData.js';
+import { IUserDataSyncUtilService } from '@/vs/platform/userDataSync/common/userDataSync.js';
 
 type Command = string | undefined;
 interface SyncKeybinding {

@@ -24,8 +24,8 @@ import { ILogService } from '@vswork/platform/log/common/log.js';
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 import { getTokenClassificationRegistry } from '@vswork/platform/theme/common/tokenClassificationRegistry.js';
 
-import { IExtensionService } from '../../extensions/common/extensions.js';
-import { builtinLanguages } from './builtinLanguages.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { builtinLanguages } from '@/vs/workbench/services/language/common/builtinLanguages.js';
 
 Registry.as<IConfigurationRegistry>(ConfigurationExtensions.Configuration).registerDefaultConfigurations(
     builtinLanguages.flatMap(({ configurationDefaults }) =>

@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IDisposable, toDisposable } from '../common/lifecycle.js';
-import { generateUuid } from '../common/uuid.js';
-import { getComputedStyle, setParentFlowTo } from './dom.js';
+import { IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { generateUuid } from '@/vs/base/common/uuid.js';
+import { getComputedStyle, setParentFlowTo } from '@/vs/base/browser/dom.js';
 
 /**
  * What draws over an element rather than in it, such as an overlay positioned

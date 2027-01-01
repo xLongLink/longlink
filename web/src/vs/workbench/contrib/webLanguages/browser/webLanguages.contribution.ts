@@ -23,11 +23,11 @@ import { Extensions, IJSONContributionRegistry } from '@vswork/platform/jsonsche
 import { IMarkerService, MarkerSeverity } from '@vswork/platform/markers/common/markers.js';
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
-import { registerWorkbenchContribution2, WorkbenchPhase } from '../../../common/contributions.js';
-import { IBrowserWorkbenchEnvironmentService, usesBuiltinWorkspace } from '../../../services/environment/browser/environmentService.js';
-import { abbreviation, completion, document, languages, markdown, markup, position, range, stylesheets, symbol, textEdit } from './documents.js';
-import { documents, isCompletion } from './sync.js';
-import { registerPackageJson } from './packageJson.js';
+import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
+import { IBrowserWorkbenchEnvironmentService, usesBuiltinWorkspace } from '@/vs/workbench/services/environment/browser/environmentService.js';
+import { abbreviation, completion, document, languages, markdown, markup, position, range, stylesheets, symbol, textEdit } from '@/vs/workbench/contrib/webLanguages/browser/documents.js';
+import { documents, isCompletion } from '@/vs/workbench/contrib/webLanguages/browser/sync.js';
+import { registerPackageJson } from '@/vs/workbench/contrib/webLanguages/browser/packageJson.js';
 
 class WebLanguages extends Disposable {
     constructor(

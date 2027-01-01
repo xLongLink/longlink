@@ -39,20 +39,20 @@ import {
     NotificationFocusedContext,
     NotificationsCenterVisibleContext,
     NotificationsToastsVisibleContext
-} from '../../../common/contextkeys.js';
+} from '@/vs/workbench/common/contextkeys.js';
 import {
     INotificationViewItem,
     isNotificationViewItem,
     NotificationsModel,
     NotificationsPosition,
     NotificationsSettings
-} from '../../../common/notifications.js';
+} from '@/vs/workbench/common/notifications.js';
 import {
     logNotificationAction,
     logNotificationExpansion,
     logNotificationInteraction,
     NotificationTelemetrySurface
-} from '../../../common/notificationTelemetry.js';
+} from '@/vs/workbench/common/notificationTelemetry.js';
 
 // Center
 export const SHOW_NOTIFICATIONS_CENTER = 'notifications.showList';

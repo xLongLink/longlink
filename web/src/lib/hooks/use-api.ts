@@ -1,9 +1,8 @@
 import { useSuspenseQuery, type UseSuspenseQueryOptions } from '@tanstack/react-query';
 import type { StandardSchemaV1, StandardSchemaV1InferOutput } from 'ky';
 
+import { useApiInvalidation } from '@/lib/hooks/use-api-invalidation';
 import { apiQueryOptions } from '@/lib/react-query';
-
-import { useApiInvalidation } from './use-api-invalidation';
 
 /** Returns API-validated data and an awaitable invalidator scoped to the full request path. */
 export function useApi<Schema extends StandardSchemaV1>(

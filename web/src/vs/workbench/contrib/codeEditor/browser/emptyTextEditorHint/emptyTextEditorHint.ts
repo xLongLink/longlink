@@ -13,7 +13,7 @@ import { EditorContextKeys } from '@vswork/editor/common/editorContextKeys.js';
 import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js';
 import { KeybindingsRegistry, KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
 
-import { EmptyEditorHintVisible, EmptyTextEditorHintContribution } from './emptyTextEditorHintController.js';
+import { EmptyEditorHintVisible, EmptyTextEditorHintContribution } from '@/vs/workbench/contrib/codeEditor/browser/emptyTextEditorHint/emptyTextEditorHintController.js';
 
 registerEditorContribution(
     EmptyTextEditorHintContribution.ID,

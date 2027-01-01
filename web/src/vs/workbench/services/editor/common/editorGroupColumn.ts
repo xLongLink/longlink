@@ -5,14 +5,14 @@
 
 import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
 
-import { GroupIdentifier } from '../../../common/editor.js';
+import { GroupIdentifier } from '@/vs/workbench/common/editor.js';
 import {
     GroupsOrder,
     IEditorGroup,
     IEditorGroupsService,
     preferredSideBySideGroupDirection
-} from './editorGroupsService.js';
-import { ACTIVE_GROUP, AUX_WINDOW_GROUP, MODAL_GROUP, SIDE_GROUP } from './editorService.js';
+} from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { ACTIVE_GROUP, AUX_WINDOW_GROUP, MODAL_GROUP, SIDE_GROUP } from '@/vs/workbench/services/editor/common/editorService.js';
 
 /**
  * A way to address editor groups through a column based system

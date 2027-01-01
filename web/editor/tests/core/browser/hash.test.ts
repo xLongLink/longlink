@@ -5,8 +5,8 @@
 
 import assert from 'assert';
 
-import { hash, hashAsync, StringSHA1 } from '../../../../src/vs/base/common/hash.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '../common/utils.js';
+import { hash, hashAsync, StringSHA1 } from '@/vs/base/common/hash.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 suite('Hash', () => {
     test('string', () => {

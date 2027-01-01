@@ -17,12 +17,12 @@ import {
 import { ContextKeyValue, IContextKeyService, RawContextKey } from '@vswork/platform/contextkey/common/contextkey.js';
 import { bindContextKey } from '@vswork/platform/observable/common/platformObservableUtils.js';
 
-import { TextEdit, TextReplacement } from '../../../common/core/edits/textEdit.js';
-import { Position } from '../../../common/core/position.js';
-import { Range } from '../../../common/core/range.js';
-import { getPositionOffsetTransformerFromTextModel } from '../../../common/core/text/getPositionOffsetTransformerFromTextModel.js';
-import { PositionOffsetTransformer } from '../../../common/core/text/positionToOffset.js';
-import { ITextModel } from '../../../common/model.js';
+import { TextEdit, TextReplacement } from '@/vs/editor/common/core/edits/textEdit.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { getPositionOffsetTransformerFromTextModel } from '@/vs/editor/common/core/text/getPositionOffsetTransformerFromTextModel.js';
+import { PositionOffsetTransformer } from '@/vs/editor/common/core/text/positionToOffset.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
 
 const array: ReadonlyArray<never> = [];
 export function getReadonlyEmptyArray<T>(): readonly T[] {

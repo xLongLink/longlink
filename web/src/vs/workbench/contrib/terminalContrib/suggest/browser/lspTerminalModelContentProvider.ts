@@ -17,7 +17,7 @@ import {
 } from '@vswork/platform/terminal/common/capabilities/capabilities.js';
 import { TerminalShellType } from '@vswork/platform/terminal/common/terminal.js';
 
-import { VSCODE_LSP_TERMINAL_PROMPT_TRACKER } from './lspTerminalUtil.js';
+import { VSCODE_LSP_TERMINAL_PROMPT_TRACKER } from '@/vs/workbench/contrib/terminalContrib/suggest/browser/lspTerminalUtil.js';
 
 export interface ILspTerminalModelContentProvider extends ITextModelContentProvider {
     setContent(content: string): void;

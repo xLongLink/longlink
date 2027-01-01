@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { handleAsync, onUnexpectedError } from '@vswork/core/common/errors.js';
-import './media/scm.css';
+import '@/vs/workbench/contrib/scm/browser/media/scm.css';
 import { $, append } from '@vswork/core/browser/dom.js';
 import { IActionViewItemProvider } from '@vswork/ui/base/actionbar/actionbar.js';
 import { IconLabel } from '@vswork/ui/base/iconLabel/iconLabel.js';
@@ -54,12 +54,12 @@ import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/s
 import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { IViewPaneOptions, ViewPane } from '../../../browser/parts/views/viewPane.js';
-import { IViewDescriptorService } from '../../../common/views.js';
-import { SCMArtifactGroupTreeElement, SCMArtifactTreeElement } from '../common/artifact.js';
-import { ISCMRepository, ISCMRepositorySelectionMode, ISCMService, ISCMViewService } from '../common/scm.js';
-import { RepositoryActionRunner, RepositoryRenderer } from './scmRepositoryRenderer.js';
-import { SCMViewService } from './scmViewService.js';
+import { IViewPaneOptions, ViewPane } from '@/vs/workbench/browser/parts/views/viewPane.js';
+import { IViewDescriptorService } from '@/vs/workbench/common/views.js';
+import { SCMArtifactGroupTreeElement, SCMArtifactTreeElement } from '@/vs/workbench/contrib/scm/common/artifact.js';
+import { ISCMRepository, ISCMRepositorySelectionMode, ISCMService, ISCMViewService } from '@/vs/workbench/contrib/scm/common/scm.js';
+import { RepositoryActionRunner, RepositoryRenderer } from '@/vs/workbench/contrib/scm/browser/scmRepositoryRenderer.js';
+import { SCMViewService } from '@/vs/workbench/contrib/scm/browser/scmViewService.js';
 import {
     collectContextMenuActions,
     connectPrimaryMenu,
@@ -68,7 +68,7 @@ import {
     isSCMArtifactNode,
     isSCMArtifactTreeElement,
     isSCMRepository
-} from './util.js';
+} from '@/vs/workbench/contrib/scm/browser/util.js';
 
 type TreeElement =
     | ISCMRepository

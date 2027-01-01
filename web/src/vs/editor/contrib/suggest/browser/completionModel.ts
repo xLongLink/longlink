@@ -15,10 +15,10 @@ import {
 } from '@vswork/core/common/filters.js';
 import { compareIgnoreCase } from '@vswork/core/common/strings.js';
 
-import { InternalSuggestOptions } from '../../../common/config/editorOptions.js';
-import { CompletionItemProvider } from '../../../common/languages.js';
-import { CompletionItem } from './suggest.js';
-import { WordDistance } from './wordDistance.js';
+import { InternalSuggestOptions } from '@/vs/editor/common/config/editorOptions.js';
+import { CompletionItemProvider } from '@/vs/editor/common/languages.js';
+import { CompletionItem } from '@/vs/editor/contrib/suggest/browser/suggest.js';
+import { WordDistance } from '@/vs/editor/contrib/suggest/browser/wordDistance.js';
 
 type StrictCompletionItem = Required<CompletionItem>;
 

@@ -30,12 +30,12 @@ import { TestInstantiationService } from '@vswork/platform/tests/instantiation/c
 import {
     DiagnosticDecorationLimitReporter,
     LimitIndicatorContribution
-} from '../../../../../../src/vs/workbench/contrib/limitIndicator/browser/limitIndicator.contribution.js';
-import { IEditorService } from '../../../../../../src/vs/workbench/services/editor/common/editorService.js';
+} from '@/vs/workbench/contrib/limitIndicator/browser/limitIndicator.contribution.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import {
     ILanguageStatus,
     ILanguageStatusService
-} from '../../../../../../src/vs/workbench/services/languageStatus/common/languageStatusService.js';
+} from '@/vs/workbench/services/languageStatus/common/languageStatusService.js';
 
 suite('LimitIndicatorContribution', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

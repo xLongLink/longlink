@@ -5,13 +5,13 @@
 
 import assert from 'assert';
 
-import { getWindow } from '../../../../../../src/vs/base/browser/dom.js';
-import { Orientation, SashState } from '../../../../../../src/ui/base/sash/sash.js';
-import { IView, LayoutPriority, Sizing, SplitView } from '../../../../../../src/ui/base/splitview/splitview.js';
-import { Color } from '../../../../../../src/vs/base/common/color.js';
-import { Emitter } from '../../../../../../src/vs/base/common/event.js';
-import { toDisposable } from '../../../../../../src/vs/base/common/lifecycle.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../common/utils.js';
+import { getWindow } from '@/vs/base/browser/dom.js';
+import { Orientation, SashState } from '@/ui/base/sash/sash.js';
+import { IView, LayoutPriority, Sizing, SplitView } from '@/ui/base/splitview/splitview.js';
+import { Color } from '@/vs/base/common/color.js';
+import { Emitter } from '@/vs/base/common/event.js';
+import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 class TestView implements IView<number> {
     private readonly _onDidChange = new Emitter<number | undefined>();

@@ -7,7 +7,7 @@ import { ITreeNavigator } from '@vswork/ui/base/tree/tree.js';
 import { Emitter } from '@vswork/core/common/event.js';
 import { IDisposable } from '@vswork/core/common/lifecycle.js';
 
-import { RenderableMatch } from '../../../../../../src/vs/workbench/contrib/search/browser/searchTreeModel/searchTreeCommon.js';
+import { RenderableMatch } from '@/vs/workbench/contrib/search/browser/searchTreeModel/searchTreeCommon.js';
 
 const someEvent = new Emitter().event;
 

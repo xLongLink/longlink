@@ -15,10 +15,10 @@ import { isNumber, isString, Mutable } from '@vswork/core/common/types.js';
 import { URI } from '@vswork/core/common/uri.js';
 import * as nls from '@vswork/core/nls.js';
 
-import { ILocalizedString } from '../../action/common/action.js';
-import { RawContextKey } from '../../contextkey/common/contextkey.js';
-import { IEnvironmentService } from '../../environment/common/environment.js';
-import { createDecorator } from '../../instantiation/common/instantiation.js';
+import { ILocalizedString } from '@/vs/platform/action/common/action.js';
+import { RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 
 export const ILogService = createDecorator<ILogService>('logService');
 export const ILoggerService = createDecorator<ILoggerService>('loggerService');

@@ -23,24 +23,24 @@ import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/s
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 import { IWorkspaceTrustRequestService } from '@vswork/platform/workspace/common/workspaceTrust.js';
 
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { getTestingConfiguration, TestingConfigKeys } from './configuration.js';
-import { MainThreadTestCollection } from './mainThreadTestCollection.js';
-import { MutableObservableValue } from './observableValue.js';
-import { StoredValue } from './storedValue.js';
-import { TestExclusions } from './testExclusions.js';
-import { TestId } from './testId.js';
-import { TestingContextKeys } from './testingContextKeys.js';
-import { canUseProfileWithTest, ITestProfileService } from './testProfileService.js';
-import { ITestResult } from './testResult.js';
-import { ITestResultService } from './testResultService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { getTestingConfiguration, TestingConfigKeys } from '@/vs/workbench/contrib/testing/common/configuration.js';
+import { MainThreadTestCollection } from '@/vs/workbench/contrib/testing/common/mainThreadTestCollection.js';
+import { MutableObservableValue } from '@/vs/workbench/contrib/testing/common/observableValue.js';
+import { StoredValue } from '@/vs/workbench/contrib/testing/common/storedValue.js';
+import { TestExclusions } from '@/vs/workbench/contrib/testing/common/testExclusions.js';
+import { TestId } from '@/vs/workbench/contrib/testing/common/testId.js';
+import { TestingContextKeys } from '@/vs/workbench/contrib/testing/common/testingContextKeys.js';
+import { canUseProfileWithTest, ITestProfileService } from '@/vs/workbench/contrib/testing/common/testProfileService.js';
+import { ITestResult } from '@/vs/workbench/contrib/testing/common/testResult.js';
+import { ITestResultService } from '@/vs/workbench/contrib/testing/common/testResultService.js';
 import {
     AmbiguousRunTestsRequest,
     IMainThreadTestController,
     IMainThreadTestHostProxy,
     ITestFollowups,
     ITestService
-} from './testService.js';
+} from '@/vs/workbench/contrib/testing/common/testService.js';
 import {
     InternalTestItem,
     ITestRunProfile,
@@ -49,7 +49,7 @@ import {
     TestDiffOpType,
     TestMessageFollowupRequest,
     TestsDiff
-} from './testTypes.js';
+} from '@/vs/workbench/contrib/testing/common/testTypes.js';
 
 export class TestService extends Disposable implements ITestService {
     declare readonly _serviceBrand: undefined;

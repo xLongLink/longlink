@@ -7,8 +7,8 @@ import { Emitter } from '@vswork/core/common/event.js';
 import { IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
 import { URI } from '@vswork/core/common/uri.js';
 
-import { LanguageFilter, LanguageSelector, score, selectLanguageIds } from './languageSelector.js';
-import { ITextModel, shouldSynchronizeModel } from './model.js';
+import { LanguageFilter, LanguageSelector, score, selectLanguageIds } from '@/vs/editor/common/languageSelector.js';
+import { ITextModel, shouldSynchronizeModel } from '@/vs/editor/common/model.js';
 
 interface Entry<T> {
     readonly selector: LanguageSelector;

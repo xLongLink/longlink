@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CharCode } from './charCode.js';
-import { compareAnything } from './comparers.js';
-import { isPathSeparator } from './extpath.js';
-import { createMatches as createFuzzyMatches, fuzzyScore, IMatch, isUpper, matchesPrefix } from './filters.js';
-import { ARRAY_HASH_SEED, ConstantStringHash, doHash, numberHash, OBJECT_HASH_SEED, stringHash } from './hash.js';
-import { sep } from './path.js';
-import { isLinux, isWindows } from './platform.js';
-import { equalsIgnoreCase } from './strings.js';
+import { CharCode } from '@/vs/base/common/charCode.js';
+import { compareAnything } from '@/vs/base/common/comparers.js';
+import { isPathSeparator } from '@/vs/base/common/extpath.js';
+import { createMatches as createFuzzyMatches, fuzzyScore, IMatch, isUpper, matchesPrefix } from '@/vs/base/common/filters.js';
+import { ARRAY_HASH_SEED, ConstantStringHash, doHash, numberHash, OBJECT_HASH_SEED, stringHash } from '@/vs/base/common/hash.js';
+import { sep } from '@/vs/base/common/path.js';
+import { isLinux, isWindows } from '@/vs/base/common/platform.js';
+import { equalsIgnoreCase } from '@/vs/base/common/strings.js';
 
 //#region Fuzzy scorer
 

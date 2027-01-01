@@ -58,7 +58,7 @@ import {
     MultipleEditorGroupsContext,
     SideBySideEditorActiveContext,
     TextCompareEditorActiveContext
-} from '../../../common/contextkeys.js';
+} from '@/vs/workbench/common/contextkeys.js';
 import {
     CloseDirection,
     EditorInputCapabilities,
@@ -67,11 +67,11 @@ import {
     isDiffEditorInput,
     isEditorInputWithOptionsAndGroup,
     IUntitledTextResourceEditorInput
-} from '../../../common/editor.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
-import { SideBySideEditorInput } from '../../../common/editor/sideBySideEditorInput.js';
-import { OpenWithEditorPicker } from '../../../services/editor/browser/openWithEditorPicker.js';
-import { columnToEditorGroup, EditorGroupColumn } from '../../../services/editor/common/editorGroupColumn.js';
+} from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { SideBySideEditorInput } from '@/vs/workbench/common/editor/sideBySideEditorInput.js';
+import { OpenWithEditorPicker } from '@/vs/workbench/services/editor/browser/openWithEditorPicker.js';
+import { columnToEditorGroup, EditorGroupColumn } from '@/vs/workbench/services/editor/common/editorGroupColumn.js';
 import {
     EditorGroupLayout,
     GroupDirection,
@@ -82,33 +82,33 @@ import {
     IEditorReplacement,
     IModalEditorPart,
     preferredSideBySideGroupDirection
-} from '../../../services/editor/common/editorGroupsService.js';
-import { IEditorResolverService } from '../../../services/editor/common/editorResolverService.js';
-import { IEditorService, SIDE_GROUP } from '../../../services/editor/common/editorService.js';
-import { IPathService } from '../../../services/path/common/pathService.js';
-import { ITextFileService } from '../../../services/textfile/common/textfiles.js';
-import { IUntitledDocumentTelemetryService } from '../../../services/untitled/common/untitledDocumentTelemetry.js';
-import { IUntitledTextEditorService } from '../../../services/untitled/common/untitledTextEditorService.js';
-import { IWorkingCopyEditorService } from '../../../services/workingCopy/common/workingCopyEditorService.js';
-import { IWorkingCopyService } from '../../../services/workingCopy/common/workingCopyService.js';
+} from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorResolverService } from '@/vs/workbench/services/editor/common/editorResolverService.js';
+import { IEditorService, SIDE_GROUP } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IPathService } from '@/vs/workbench/services/path/common/pathService.js';
+import { ITextFileService } from '@/vs/workbench/services/textfile/common/textfiles.js';
+import { IUntitledDocumentTelemetryService } from '@/vs/workbench/services/untitled/common/untitledDocumentTelemetry.js';
+import { IUntitledTextEditorService } from '@/vs/workbench/services/untitled/common/untitledTextEditorService.js';
+import { IWorkingCopyEditorService } from '@/vs/workbench/services/workingCopy/common/workingCopyEditorService.js';
+import { IWorkingCopyService } from '@/vs/workbench/services/workingCopy/common/workingCopyService.js';
 import {
     DIFF_FOCUS_OTHER_SIDE,
     DIFF_FOCUS_PRIMARY_SIDE,
     DIFF_FOCUS_SECONDARY_SIDE,
     registerDiffEditorCommands
-} from './diffEditorCommands.js';
-import { fillActiveEditorSelection, prepareMoveCopyEditors } from './editor.js';
-import { IResolvedEditorCommandsContext, resolveCommandsContext } from './editorCommandsContext.js';
-import { ActiveGroupEditorsByMostRecentlyUsedQuickAccess } from './editorQuickAccess.js';
-import { getEditorTelemetryId } from './editorTelemetry.js';
+} from '@/vs/workbench/browser/parts/editor/diffEditorCommands.js';
+import { fillActiveEditorSelection, prepareMoveCopyEditors } from '@/vs/workbench/browser/parts/editor/editor.js';
+import { IResolvedEditorCommandsContext, resolveCommandsContext } from '@/vs/workbench/browser/parts/editor/editorCommandsContext.js';
+import { ActiveGroupEditorsByMostRecentlyUsedQuickAccess } from '@/vs/workbench/browser/parts/editor/editorQuickAccess.js';
+import { getEditorTelemetryId } from '@/vs/workbench/browser/parts/editor/editorTelemetry.js';
 import {
     getGroupTransferVeto,
     getModalToMainTransferVeto,
     showEditorTransferVeto,
     transferToNewWindow
-} from './editorTransferVeto.js';
-import { SideBySideEditor } from './sideBySideEditor.js';
-import { TextDiffEditor } from './textDiffEditor.js';
+} from '@/vs/workbench/browser/parts/editor/editorTransferVeto.js';
+import { SideBySideEditor } from '@/vs/workbench/browser/parts/editor/sideBySideEditor.js';
+import { TextDiffEditor } from '@/vs/workbench/browser/parts/editor/textDiffEditor.js';
 
 export const CLOSE_SAVED_EDITORS_COMMAND_ID = 'workbench.action.closeUnmodifiedEditors';
 export const CLOSE_EDITORS_IN_GROUP_COMMAND_ID = 'workbench.action.closeEditorsInGroup';

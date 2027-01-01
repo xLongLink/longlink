@@ -15,11 +15,11 @@ import {
 } from '@vswork/editor/contrib/documentSymbols/browser/outlineModel.js';
 import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { CellKind } from '../../common/notebookCommon.js';
-import { INotebookExecutionStateService } from '../../common/notebookExecutionStateService.js';
-import { ICellViewModel } from '../notebookBrowser.js';
-import { getMarkdownHeadersInCell } from './foldingModel.js';
-import { OutlineEntry } from './OutlineEntry.js';
+import { CellKind } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { INotebookExecutionStateService } from '@/vs/workbench/contrib/notebook/common/notebookExecutionStateService.js';
+import { ICellViewModel } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { getMarkdownHeadersInCell } from '@/vs/workbench/contrib/notebook/browser/viewModel/foldingModel.js';
+import { OutlineEntry } from '@/vs/workbench/contrib/notebook/browser/viewModel/OutlineEntry.js';
 
 export const NotebookOutlineConstants = { NonHeaderOutlineLevel: 7 } as const;
 

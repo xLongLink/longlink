@@ -41,27 +41,27 @@ import { listErrorForeground } from '@vswork/platform/theme/common/colorRegistry
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 import { IWorkspaceContextService, WORKSPACE_EXTENSION } from '@vswork/platform/workspace/common/workspace.js';
 
-import { IRevertOptions, SaveSourceRegistry } from '../../../common/editor.js';
-import { BaseTextEditorModel } from '../../../common/editor/textEditorModel.js';
-import { IDecorationData, IDecorationsProvider, IDecorationsService } from '../../decorations/common/decorations.js';
-import { IWorkbenchEnvironmentService } from '../../environment/common/environmentService.js';
-import { IElevatedFileService } from '../../files/common/elevatedFileService.js';
-import { IFilesConfigurationService } from '../../filesConfiguration/common/filesConfigurationService.js';
-import { ILifecycleService } from '../../lifecycle/common/lifecycle.js';
-import { IPathService } from '../../path/common/pathService.js';
+import { IRevertOptions, SaveSourceRegistry } from '@/vs/workbench/common/editor.js';
+import { BaseTextEditorModel } from '@/vs/workbench/common/editor/textEditorModel.js';
+import { IDecorationData, IDecorationsProvider, IDecorationsService } from '@/vs/workbench/services/decorations/common/decorations.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { IElevatedFileService } from '@/vs/workbench/services/files/common/elevatedFileService.js';
+import { IFilesConfigurationService } from '@/vs/workbench/services/filesConfiguration/common/filesConfigurationService.js';
+import { ILifecycleService } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
+import { IPathService } from '@/vs/workbench/services/path/common/pathService.js';
 import {
     IResolvedUntitledTextEditorModel,
     UntitledTextEditorModel
-} from '../../untitled/common/untitledTextEditorModel.js';
+} from '@/vs/workbench/services/untitled/common/untitledTextEditorModel.js';
 import {
     IUntitledTextEditorModelManager,
     IUntitledTextEditorService
-} from '../../untitled/common/untitledTextEditorService.js';
+} from '@/vs/workbench/services/untitled/common/untitledTextEditorService.js';
 import {
     ICreateFileOperation,
     IFileOperationUndoRedoInfo,
     IWorkingCopyFileService
-} from '../../workingCopy/common/workingCopyFileService.js';
+} from '@/vs/workbench/services/workingCopy/common/workingCopyFileService.js';
 import {
     DecodeStreamError,
     DecodeStreamErrorKind,
@@ -73,8 +73,8 @@ import {
     UTF8_with_bom,
     UTF16be,
     UTF16le
-} from '../common/encoding.js';
-import { TextFileEditorModelManager } from '../common/textFileEditorModelManager.js';
+} from '@/vs/workbench/services/textfile/common/encoding.js';
+import { TextFileEditorModelManager } from '@/vs/workbench/services/textfile/common/textFileEditorModelManager.js';
 import {
     IEncodingSupport,
     IReadTextFileEncodingOptions,
@@ -94,7 +94,7 @@ import {
     TextFileOperationError,
     TextFileOperationResult,
     toBufferOrReadable
-} from '../common/textfiles.js';
+} from '@/vs/workbench/services/textfile/common/textfiles.js';
 
 export abstract class AbstractTextFileService extends Disposable implements ITextFileService {
     declare readonly _serviceBrand: undefined;

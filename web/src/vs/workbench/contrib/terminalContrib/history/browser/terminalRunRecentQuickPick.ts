@@ -36,18 +36,18 @@ import { IStorageService } from '@vswork/platform/storage/common/storage.js';
 import { ITerminalCommand, TerminalCapability } from '@vswork/platform/terminal/common/capabilities/capabilities.js';
 import { collapseTildePath } from '@vswork/platform/terminal/common/terminalEnvironment.js';
 
-import { IEditorService } from '../../../../services/editor/common/editorService.js';
-import { IPathService } from '../../../../services/path/common/pathService.js';
-import { ITerminalInstance } from '../../../terminal/browser/terminal.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IPathService } from '@/vs/workbench/services/path/common/pathService.js';
+import { ITerminalInstance } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
 import {
     commandHistoryFuzzySearchIcon,
     commandHistoryOpenFileIcon,
     commandHistoryOutputIcon,
     commandHistoryRemoveIcon
-} from '../../../terminal/browser/terminalIcons.js';
-import { TerminalStorageKeys } from '../../../terminal/common/terminalStorageKeys.js';
-import { terminalStrings } from '../../../terminal/common/terminalStrings.js';
-import { getCommandHistory, getDirectoryHistory, getShellFileHistory } from '../common/history.js';
+} from '@/vs/workbench/contrib/terminal/browser/terminalIcons.js';
+import { TerminalStorageKeys } from '@/vs/workbench/contrib/terminal/common/terminalStorageKeys.js';
+import { terminalStrings } from '@/vs/workbench/contrib/terminal/common/terminalStrings.js';
+import { getCommandHistory, getDirectoryHistory, getShellFileHistory } from '@/vs/workbench/contrib/terminalContrib/history/common/history.js';
 
 export async function showRunRecentQuickPick(
     accessor: ServicesAccessor,

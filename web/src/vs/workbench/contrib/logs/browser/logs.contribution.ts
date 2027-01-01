@@ -12,9 +12,9 @@ import {
     IWorkbenchContribution,
     registerWorkbenchContribution2,
     WorkbenchPhase
-} from '../../../common/contributions.js';
-import { OpenWindowSessionLogFileAction } from '../common/logsActions.js';
-import { LogsDataCleaner } from '../common/logsDataCleaner.js';
+} from '@/vs/workbench/common/contributions.js';
+import { OpenWindowSessionLogFileAction } from '@/vs/workbench/contrib/logs/common/logsActions.js';
+import { LogsDataCleaner } from '@/vs/workbench/contrib/logs/common/logsDataCleaner.js';
 
 class WebLogOutputChannels extends Disposable implements IWorkbenchContribution {
     static readonly ID = 'workbench.contrib.webLogOutputChannels';

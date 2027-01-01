@@ -10,17 +10,17 @@ import * as nls from '@vswork/core/nls.js';
 import { IExtensionDescription } from '@vswork/platform/extensions/common/extensions.js';
 import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
 
-import { Memento } from '../../../common/memento.js';
-import { RegisteredEditorPriority } from '../../../services/editor/common/editorResolverService.js';
-import { isProposedApiEnabled } from '../../../services/extensions/common/extensions.js';
-import { IExtensionPointUser } from '../../../services/extensions/common/extensionsRegistry.js';
+import { Memento } from '@/vs/workbench/common/memento.js';
+import { RegisteredEditorPriority } from '@/vs/workbench/services/editor/common/editorResolverService.js';
+import { isProposedApiEnabled } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { IExtensionPointUser } from '@/vs/workbench/services/extensions/common/extensionsRegistry.js';
 import {
     CustomEditorDescriptor,
     CustomEditorInfo,
     CustomEditorPriority,
     CustomEditorPriorityInfo
-} from './customEditor.js';
-import { customEditorsExtensionPoint, ICustomEditorsExtensionPoint } from './extensionPoint.js';
+} from '@/vs/workbench/contrib/customEditor/common/customEditor.js';
+import { customEditorsExtensionPoint, ICustomEditorsExtensionPoint } from '@/vs/workbench/contrib/customEditor/common/extensionPoint.js';
 
 type StoredCustomEditorPriorityInfo = Omit<CustomEditorPriorityInfo, 'diff'> & {
     readonly diff?: RegisteredEditorPriority;

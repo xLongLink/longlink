@@ -22,13 +22,13 @@ import {
     NotebookCellOutline,
     NotebookOutlinePaneProvider,
     NotebookQuickPickProvider
-} from '../../../../../../../src/vs/workbench/contrib/notebook/browser/contrib/outline/notebookOutline.js';
-import { ICellViewModel } from '../../../../../../../src/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
-import { INotebookCellOutlineDataSource } from '../../../../../../../src/vs/workbench/contrib/notebook/browser/viewModel/notebookOutlineDataSource.js';
-import { NotebookOutlineEntryFactory } from '../../../../../../../src/vs/workbench/contrib/notebook/browser/viewModel/notebookOutlineEntryFactory.js';
-import { OutlineEntry } from '../../../../../../../src/vs/workbench/contrib/notebook/browser/viewModel/OutlineEntry.js';
-import { INotebookExecutionStateService } from '../../../../../../../src/vs/workbench/contrib/notebook/common/notebookExecutionStateService.js';
-import { MockDocumentSymbol } from '../testNotebookEditor.js';
+} from '@/vs/workbench/contrib/notebook/browser/contrib/outline/notebookOutline.js';
+import { ICellViewModel } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { INotebookCellOutlineDataSource } from '@/vs/workbench/contrib/notebook/browser/viewModel/notebookOutlineDataSource.js';
+import { NotebookOutlineEntryFactory } from '@/vs/workbench/contrib/notebook/browser/viewModel/notebookOutlineEntryFactory.js';
+import { OutlineEntry } from '@/vs/workbench/contrib/notebook/browser/viewModel/OutlineEntry.js';
+import { INotebookExecutionStateService } from '@/vs/workbench/contrib/notebook/common/notebookExecutionStateService.js';
+import { MockDocumentSymbol } from '@web/editor/tests/workbench/contrib/notebook/browser/testNotebookEditor.js';
 
 suite('Notebook Outline View Providers', function () {
     // #region Setup

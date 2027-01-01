@@ -21,15 +21,15 @@ import { IMenuService } from '@vswork/platform/actions/common/actions.js';
 import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { IViewsService } from '../../../services/views/common/viewsService.js';
-import { AccessibilityVerbositySettingId } from '../../accessibility/browser/accessibilityConfiguration.js';
-import { CommentContextKeys } from '../common/commentContextKeys.js';
-import { CommentNode } from '../common/commentModel.js';
-import { moveToNextCommentInThread as findNextCommentInThread, revealCommentThread } from './commentsController.js';
-import { ICommentService } from './commentService.js';
-import { COMMENTS_VIEW_ID, CommentsMenus } from './commentsTreeViewer.js';
-import { CommentsPanel, CONTEXT_KEY_COMMENT_FOCUSED } from './commentsView.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
+import { AccessibilityVerbositySettingId } from '@/vs/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
+import { CommentContextKeys } from '@/vs/workbench/contrib/comments/common/commentContextKeys.js';
+import { CommentNode } from '@/vs/workbench/contrib/comments/common/commentModel.js';
+import { moveToNextCommentInThread as findNextCommentInThread, revealCommentThread } from '@/vs/workbench/contrib/comments/browser/commentsController.js';
+import { ICommentService } from '@/vs/workbench/contrib/comments/browser/commentService.js';
+import { COMMENTS_VIEW_ID, CommentsMenus } from '@/vs/workbench/contrib/comments/browser/commentsTreeViewer.js';
+import { CommentsPanel, CONTEXT_KEY_COMMENT_FOCUSED } from '@/vs/workbench/contrib/comments/browser/commentsView.js';
 
 export class CommentsAccessibleView extends Disposable implements IAccessibleViewImplementation {
     readonly priority = 90;

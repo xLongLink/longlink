@@ -5,7 +5,7 @@
 
 import { SinonStub, stub } from 'sinon';
 
-import { DeepPartial } from '../../../../src/vs/base/common/types.js';
+import { DeepPartial } from '@/vs/base/common/types.js';
 
 export interface Ctor<T> {
     new (): T;

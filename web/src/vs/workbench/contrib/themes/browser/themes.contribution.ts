@@ -37,14 +37,14 @@ import { Registry } from '@vswork/platform/registry/common/platform.js';
 import { Extensions as ColorRegistryExtensions, IColorRegistry } from '@vswork/platform/theme/common/colorRegistry.js';
 import { ColorScheme, isHighContrast } from '@vswork/platform/theme/common/theme.js';
 
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { IPreferencesService } from '../../../services/preferences/common/preferences.js';
-import { FileIconThemeData } from '../../../services/themes/browser/fileIconThemeData.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IPreferencesService } from '@/vs/workbench/services/preferences/common/preferences.js';
+import { FileIconThemeData } from '@/vs/workbench/services/themes/browser/fileIconThemeData.js';
 import {
     DEFAULT_PRODUCT_ICON_THEME_ID,
     ProductIconThemeData
-} from '../../../services/themes/browser/productIconThemeData.js';
-import { colorThemeSchemaId } from '../../../services/themes/common/colorThemeSchema.js';
+} from '@/vs/workbench/services/themes/browser/productIconThemeData.js';
+import { colorThemeSchemaId } from '@/vs/workbench/services/themes/common/colorThemeSchema.js';
 import {
     IWorkbenchColorTheme,
     IWorkbenchFileIconTheme,
@@ -54,7 +54,7 @@ import {
     ThemeSettingDefaults,
     ThemeSettings,
     ThemeSettingTarget
-} from '../../../services/themes/common/workbenchThemeService.js';
+} from '@/vs/workbench/services/themes/common/workbenchThemeService.js';
 
 interface InstalledThemesPickerOptions {
     readonly placeholderMessage: string;

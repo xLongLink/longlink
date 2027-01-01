@@ -6,7 +6,7 @@
 import { escapeRegExpCharacters } from '@vswork/core/common/strings.js';
 import { parse, YamlMapNode, YamlNode } from '@vswork/core/common/yaml.js';
 
-import { PullRequestCheck, PullRequestChecks, PullRequestCheckSuite } from './githubPullRequestService.js';
+import { PullRequestCheck, PullRequestChecks, PullRequestCheckSuite } from '@/vs/platform/github/common/githubPullRequestService.js';
 
 /**
  * A job of a GitHub Actions workflow, reduced to what decides the names of the

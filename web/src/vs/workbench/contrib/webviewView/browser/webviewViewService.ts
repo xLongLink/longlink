@@ -9,8 +9,8 @@ import { Emitter, Event } from '@vswork/core/common/event.js';
 import { Disposable, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
 import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { IViewBadge } from '../../../common/views.js';
-import { IOverlayWebview } from '../../webview/browser/webview.js';
+import { IViewBadge } from '@/vs/workbench/common/views.js';
+import { IOverlayWebview } from '@/vs/workbench/contrib/webview/browser/webview.js';
 
 /**
  * A webview shown in a view pane.

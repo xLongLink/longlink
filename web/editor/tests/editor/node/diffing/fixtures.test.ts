@@ -12,15 +12,15 @@ import { join } from '@vswork/core/common/path.js';
 import { isElectron } from '@vswork/core/common/platform.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { TextEdit, TextReplacement } from '../../../../../src/vs/editor/common/core/edits/textEdit.js';
-import { Range } from '../../../../../src/vs/editor/common/core/range.js';
-import { AbstractText, ArrayText } from '../../../../../src/vs/editor/common/core/text/abstractText.js';
-import { DefaultLinesDiffComputer } from '../../../../../src/vs/editor/common/diff/defaultLinesDiffComputer/defaultLinesDiffComputer.js';
-import { createExternalLinesDiffComputer } from '../../../../../src/vs/editor/common/diff/externalLinesDiffComputer.js';
-import { LegacyLinesDiffComputer } from '../../../../../src/vs/editor/common/diff/legacyLinesDiffComputer.js';
-import { ILinesDiffComputer, LinesDiff } from '../../../../../src/vs/editor/common/diff/linesDiffComputer.js';
-import { DetailedLineRangeMapping, RangeMapping } from '../../../../../src/vs/editor/common/diff/rangeMapping.js';
-import { verifyLinesDiff } from '../../../../../src/vs/editor/common/diff/verifyLinesDiff.js';
+import { TextEdit, TextReplacement } from '@/vs/editor/common/core/edits/textEdit.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { AbstractText, ArrayText } from '@/vs/editor/common/core/text/abstractText.js';
+import { DefaultLinesDiffComputer } from '@/vs/editor/common/diff/defaultLinesDiffComputer/defaultLinesDiffComputer.js';
+import { createExternalLinesDiffComputer } from '@/vs/editor/common/diff/externalLinesDiffComputer.js';
+import { LegacyLinesDiffComputer } from '@/vs/editor/common/diff/legacyLinesDiffComputer.js';
+import { ILinesDiffComputer, LinesDiff } from '@/vs/editor/common/diff/linesDiffComputer.js';
+import { DetailedLineRangeMapping, RangeMapping } from '@/vs/editor/common/diff/rangeMapping.js';
+import { verifyLinesDiff } from '@/vs/editor/common/diff/verifyLinesDiff.js';
 
 suite('diffing fixtures', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

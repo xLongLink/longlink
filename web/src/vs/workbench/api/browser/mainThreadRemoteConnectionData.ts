@@ -7,9 +7,9 @@ import { onUnexpectedError } from '@vswork/core/common/errors.js';
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 import { IRemoteAuthorityResolverService } from '@vswork/platform/remote/common/remoteAuthorityResolver.js';
 
-import { IWorkbenchEnvironmentService } from '../../services/environment/common/environmentService.js';
-import { extHostCustomer, IExtHostContext } from '../../services/extensions/common/extHostCustomers.js';
-import { ExtHostContext, ExtHostExtensionServiceShape } from '../common/extHost.protocol.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { extHostCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
+import { ExtHostContext, ExtHostExtensionServiceShape } from '@/vs/workbench/api/common/extHost.protocol.js';
 
 @extHostCustomer
 export class MainThreadRemoteConnectionData extends Disposable {

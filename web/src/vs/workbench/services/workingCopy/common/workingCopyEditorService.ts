@@ -8,10 +8,10 @@ import { Disposable, IDisposable, toDisposable } from '@vswork/core/common/lifec
 import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
 import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { EditorsOrder, IEditorIdentifier } from '../../../common/editor.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
-import { IEditorService } from '../../editor/common/editorService.js';
-import { IWorkingCopy, IWorkingCopyIdentifier } from './workingCopy.js';
+import { EditorsOrder, IEditorIdentifier } from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IWorkingCopy, IWorkingCopyIdentifier } from '@/vs/workbench/services/workingCopy/common/workingCopy.js';
 
 export const IWorkingCopyEditorService = createDecorator<IWorkingCopyEditorService>('workingCopyEditorService');
 

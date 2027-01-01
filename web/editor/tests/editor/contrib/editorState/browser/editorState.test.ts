@@ -9,11 +9,11 @@ import { URI } from '@vswork/core/common/uri.js';
 import { mock } from '@vswork/core/tests/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { ICodeEditor } from '../../../../../../src/vs/editor/browser/editorBrowser.js';
-import { Position } from '../../../../../../src/vs/editor/common/core/position.js';
-import { Selection } from '../../../../../../src/vs/editor/common/core/selection.js';
-import { ITextModel } from '../../../../../../src/vs/editor/common/model.js';
-import { CodeEditorStateFlag, EditorState } from '../../../../../../src/vs/editor/contrib/editorState/browser/editorState.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { CodeEditorStateFlag, EditorState } from '@/vs/editor/contrib/editorState/browser/editorState.js';
 
 interface IStubEditorState {
     model?: { uri?: URI; version?: number };

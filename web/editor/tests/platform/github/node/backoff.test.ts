@@ -9,8 +9,8 @@ import { CancellationToken, CancellationTokenSource } from '@vswork/core/common/
 import { isCancellationError } from '@vswork/core/common/errors.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { BackoffGate, BackoffPolicy } from '../../../../../src/vs/platform/github/common/backoff.js';
-import { FakeScheduler } from './fakeScheduler.js';
+import { BackoffGate, BackoffPolicy } from '@/vs/platform/github/common/backoff.js';
+import { FakeScheduler } from '@web/editor/tests/platform/github/node/fakeScheduler.js';
 
 const policy: BackoffPolicy = { immediateRetries: 0, base: 10, maximum: 40, jitter: 0, decay: 100 };
 

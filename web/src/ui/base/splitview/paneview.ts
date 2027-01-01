@@ -24,11 +24,11 @@ import {
 import { DomEmitter } from '@vswork/core/browser/event.js';
 import { StandardKeyboardEvent } from '@vswork/core/browser/keyboardEvent.js';
 import { EventType as TouchEventType, Gesture } from '@vswork/core/browser/touch.js';
-import { IBoundarySashes, Orientation } from '../sash/sash.js';
-import './paneview.css';
+import { IBoundarySashes, Orientation } from '@/ui/base/sash/sash.js';
+import '@/ui/base/splitview/paneview.css';
 import { localize } from '@vswork/core/nls.js';
-import { applyDragImage } from '../dnd/dnd.js';
-import { IView, Sizing, SplitView } from './splitview.js';
+import { applyDragImage } from '@/ui/base/dnd/dnd.js';
+import { IView, Sizing, SplitView } from '@/ui/base/splitview/splitview.js';
 
 export interface IPaneOptions {
     minimumBodySize?: number;

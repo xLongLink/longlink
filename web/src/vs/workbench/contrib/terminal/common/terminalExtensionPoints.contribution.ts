@@ -5,6 +5,6 @@
 
 import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
 
-import { ITerminalContributionService, TerminalContributionService } from './terminalExtensionPoints.js';
+import { ITerminalContributionService, TerminalContributionService } from '@/vs/workbench/contrib/terminal/common/terminalExtensionPoints.js';
 
 registerSingleton(ITerminalContributionService, TerminalContributionService, InstantiationType.Delayed);

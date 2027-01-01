@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { TestId } from '../../common/testId.js';
-import { TestingContextKeys } from '../../common/testingContextKeys.js';
-import { capabilityContextKeys } from '../../common/testProfileService.js';
-import { InternalTestItem } from '../../common/testTypes.js';
+import { TestId } from '@/vs/workbench/contrib/testing/common/testId.js';
+import { TestingContextKeys } from '@/vs/workbench/contrib/testing/common/testingContextKeys.js';
+import { capabilityContextKeys } from '@/vs/workbench/contrib/testing/common/testProfileService.js';
+import { InternalTestItem } from '@/vs/workbench/contrib/testing/common/testTypes.js';
 
 export const getTestItemContextOverlay = (
     test: InternalTestItem | undefined,

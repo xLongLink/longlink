@@ -35,8 +35,8 @@ import { InstantiationType, registerSingleton } from '@vswork/platform/instantia
 import { ILogService } from '@vswork/platform/log/common/log.js';
 import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
 
-import { IExtensionService } from '../../extensions/common/extensions.js';
-import { ExtensionsRegistry } from '../../extensions/common/extensionsRegistry.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { ExtensionsRegistry } from '@/vs/workbench/services/extensions/common/extensionsRegistry.js';
 
 const cachedPresentationLimit = 100;
 const cachedPresentationStorageKey = 'linkPresentation.cache.v1';

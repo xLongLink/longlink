@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import './media/githubResourceHover.css';
+import '@/vs/workbench/contrib/github/browser/media/githubResourceHover.css';
 
 import { $, append } from '@vswork/core/browser/dom.js';
 import { renderAsPlaintext } from '@vswork/core/browser/markdownRenderer.js';
@@ -16,9 +16,9 @@ import { ThemeIcon } from '@vswork/core/common/themables.js';
 import { localize } from '@vswork/core/nls.js';
 import { asCssVariable } from '@vswork/platform/theme/common/colorUtils.js';
 
-import { createChatPillHoverElement, type IChatPillHoverContent } from '../../../browser/chatPillHover.js';
-import { computeIssueIcon } from '../../../common/chatIssue.js';
-import { computePullRequestIcon } from '../../../common/chatPullRequest.js';
+import { createChatPillHoverElement, type IChatPillHoverContent } from '@/vs/workbench/browser/chatPillHover.js';
+import { computeIssueIcon } from '@/vs/workbench/common/chatIssue.js';
+import { computePullRequestIcon } from '@/vs/workbench/common/chatPullRequest.js';
 
 const MAX_DESCRIPTION_LENGTH = 200;
 const MAX_TITLE_LENGTH = 80;

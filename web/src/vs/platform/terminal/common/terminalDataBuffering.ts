@@ -7,7 +7,7 @@ import { Event } from '@vswork/core/common/event.js';
 import { IDisposable } from '@vswork/core/common/lifecycle.js';
 import { isString } from '@vswork/core/common/types.js';
 
-import { IProcessDataEvent } from './terminal.js';
+import { IProcessDataEvent } from '@/vs/platform/terminal/common/terminal.js';
 
 interface TerminalDataBuffer extends IDisposable {
     data: string[];

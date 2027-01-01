@@ -11,58 +11,58 @@
 
 //#region --- workbench common
 
-import './workbench.common.main.js';
+import '@/vs/workbench/workbench.common.main.js';
 
 //#endregion
 
 //#region --- workbench parts
 
-import './browser/parts/dialogs/dialog.web.contribution.js';
+import '@/vs/workbench/browser/parts/dialogs/dialog.web.contribution.js';
 
 //#endregion
 
 //#region --- workbench (web main)
 
-import './browser/web.main.js';
+import '@/vs/workbench/browser/web.main.js';
 
 //#endregion
 
 //#region --- workbench services
 
-import './services/integrity/browser/integrityService.js';
-import './services/search/browser/searchService.js';
-import './services/textfile/browser/browserTextFileService.js';
-import './services/keybinding/browser/keyboardLayoutService.js';
-import './services/extensions/browser/extensionService.js';
-import './services/extensions/browser/extensionLockService.js';
-import './services/extensionManagement/browser/extensionsProfileScannerService.js';
-import './services/extensions/browser/extensionsScannerService.js';
-import './services/extensionManagement/common/extensionManagementServerService.js';
-import './services/url/browser/urlService.js';
-import './services/update/browser/updateService.js';
-import './services/workspaces/browser/workspacesService.js';
-import './services/workspaces/browser/workspaceEditingService.js';
-import './services/dialogs/browser/fileDialogService.js';
-import './services/host/browser/browserHostService.js';
+import '@/vs/workbench/services/integrity/browser/integrityService.js';
+import '@/vs/workbench/services/search/browser/searchService.js';
+import '@/vs/workbench/services/textfile/browser/browserTextFileService.js';
+import '@/vs/workbench/services/keybinding/browser/keyboardLayoutService.js';
+import '@/vs/workbench/services/extensions/browser/extensionService.js';
+import '@/vs/workbench/services/extensions/browser/extensionLockService.js';
+import '@/vs/workbench/services/extensionManagement/browser/extensionsProfileScannerService.js';
+import '@/vs/workbench/services/extensions/browser/extensionsScannerService.js';
+import '@/vs/workbench/services/extensionManagement/common/extensionManagementServerService.js';
+import '@/vs/workbench/services/url/browser/urlService.js';
+import '@/vs/workbench/services/update/browser/updateService.js';
+import '@/vs/workbench/services/workspaces/browser/workspacesService.js';
+import '@/vs/workbench/services/workspaces/browser/workspaceEditingService.js';
+import '@/vs/workbench/services/dialogs/browser/fileDialogService.js';
+import '@/vs/workbench/services/host/browser/browserHostService.js';
 import '@vswork/platform/meteredConnection/browser/meteredConnectionService.js';
-import './services/lifecycle/browser/lifecycleService.js';
-import './services/clipboard/browser/clipboardService.js';
-import './services/localization/browser/localeService.js';
-import './services/path/browser/pathService.js';
-import './services/themes/browser/browserHostColorSchemeService.js';
-import './services/encryption/browser/encryptionService.js';
-import './services/imageResize/browser/imageResizeService.js';
-import './services/secrets/browser/secretStorageService.js';
-import './services/workingCopy/browser/workingCopyBackupService.js';
-import './services/tunnel/browser/tunnelService.js';
-import './services/files/browser/elevatedFileService.js';
-import './services/workingCopy/browser/workingCopyHistoryService.js';
-import './services/userDataSync/browser/webUserDataSyncEnablementService.js';
-import './services/userDataProfile/browser/userDataProfileStorageService.js';
-import './services/configurationResolver/browser/configurationResolverService.js';
+import '@/vs/workbench/services/lifecycle/browser/lifecycleService.js';
+import '@/vs/workbench/services/clipboard/browser/clipboardService.js';
+import '@/vs/workbench/services/localization/browser/localeService.js';
+import '@/vs/workbench/services/path/browser/pathService.js';
+import '@/vs/workbench/services/themes/browser/browserHostColorSchemeService.js';
+import '@/vs/workbench/services/encryption/browser/encryptionService.js';
+import '@/vs/workbench/services/imageResize/browser/imageResizeService.js';
+import '@/vs/workbench/services/secrets/browser/secretStorageService.js';
+import '@/vs/workbench/services/workingCopy/browser/workingCopyBackupService.js';
+import '@/vs/workbench/services/tunnel/browser/tunnelService.js';
+import '@/vs/workbench/services/files/browser/elevatedFileService.js';
+import '@/vs/workbench/services/workingCopy/browser/workingCopyHistoryService.js';
+import '@/vs/workbench/services/userDataSync/browser/webUserDataSyncEnablementService.js';
+import '@/vs/workbench/services/userDataProfile/browser/userDataProfileStorageService.js';
+import '@/vs/workbench/services/configurationResolver/browser/configurationResolverService.js';
 import '@vswork/platform/extensionResourceLoader/browser/extensionResourceLoaderService.js';
-import './services/auxiliaryWindow/browser/auxiliaryWindowService.js';
-import './services/power/browser/powerService.js';
+import '@/vs/workbench/services/auxiliaryWindow/browser/auxiliaryWindowService.js';
+import '@/vs/workbench/services/power/browser/powerService.js';
 
 import { AccessibilityService } from '@vswork/platform/accessibility/browser/accessibilityService.js';
 import { IAccessibilityService } from '@vswork/platform/accessibility/common/accessibility.js';
@@ -106,11 +106,11 @@ import {
     NullWebContentExtractorService
 } from '@vswork/platform/webContentExtractor/common/webContentExtractor.js';
 
-import { BrowserTitleService } from './browser/parts/titlebar/titlebarPart.js';
-import { IWorkbenchExtensionManagementService } from './services/extensionManagement/common/extensionManagement.js';
-import { ExtensionManagementService } from './services/extensionManagement/common/extensionManagementService.js';
-import { ITimerService, TimerService } from './services/timer/browser/timerService.js';
-import { ITitleService } from './services/title/browser/titleService.js';
+import { BrowserTitleService } from '@/vs/workbench/browser/parts/titlebar/titlebarPart.js';
+import { IWorkbenchExtensionManagementService } from '@/vs/workbench/services/extensionManagement/common/extensionManagement.js';
+import { ExtensionManagementService } from '@/vs/workbench/services/extensionManagement/common/extensionManagementService.js';
+import { ITimerService, TimerService } from '@/vs/workbench/services/timer/browser/timerService.js';
+import { ITitleService } from '@/vs/workbench/services/title/browser/titleService.js';
 
 registerSingleton(IWorkbenchExtensionManagementService, ExtensionManagementService, InstantiationType.Delayed);
 registerSingleton(IAccessibilityService, AccessibilityService, InstantiationType.Delayed);
@@ -141,52 +141,52 @@ registerSingleton(ISharedWebContentExtractorService, NullSharedWebContentExtract
 //#region --- workbench contributions
 
 // Logs
-import './contrib/logs/browser/logs.contribution.js';
-import './contrib/git/browser/workspaceGit.js';
-import './contrib/terminal/browser/workspaceProcesses.js';
+import '@/vs/workbench/contrib/logs/browser/logs.contribution.js';
+import '@/vs/workbench/contrib/git/browser/workspaceGit.js';
+import '@/vs/workbench/contrib/terminal/browser/workspaceProcesses.js';
 
 // Localization
-import './contrib/localization/browser/localization.contribution.js';
+import '@/vs/workbench/contrib/localization/browser/localization.contribution.js';
 
 // Performance
-import './contrib/performance/browser/performance.web.contribution.js';
+import '@/vs/workbench/contrib/performance/browser/performance.web.contribution.js';
 
 // Preferences
-import './contrib/preferences/browser/keyboardLayoutPicker.js';
+import '@/vs/workbench/contrib/preferences/browser/keyboardLayoutPicker.js';
 
 // Debug
-import './contrib/debug/browser/extensionHostDebugService.js';
+import '@/vs/workbench/contrib/debug/browser/extensionHostDebugService.js';
 
 // Webview
-import './contrib/webview/browser/webview.web.contribution.js';
+import '@/vs/workbench/contrib/webview/browser/webview.web.contribution.js';
 
 // Terminal
-import './contrib/terminal/browser/terminal.web.contribution.js';
-import './contrib/externalTerminal/browser/externalTerminal.contribution.js';
-import './contrib/terminal/browser/terminalInstanceService.js';
+import '@/vs/workbench/contrib/terminal/browser/terminal.web.contribution.js';
+import '@/vs/workbench/contrib/externalTerminal/browser/externalTerminal.contribution.js';
+import '@/vs/workbench/contrib/terminal/browser/terminalInstanceService.js';
 
 // Tasks
-import './contrib/tasks/browser/taskService.js';
+import '@/vs/workbench/contrib/tasks/browser/taskService.js';
 
 // Tags
-import './contrib/tags/browser/workspaceTagsService.js';
+import '@/vs/workbench/contrib/tags/browser/workspaceTagsService.js';
 
 // Issues
-import './contrib/issue/browser/issue.contribution.js';
+import '@/vs/workbench/contrib/issue/browser/issue.contribution.js';
 
 // Surveys
 
 // Splash
-import './contrib/splash/browser/splash.contribution.js';
+import '@/vs/workbench/contrib/splash/browser/splash.contribution.js';
 
 // Remote Start Entry for the Web
-import './contrib/remote/browser/remoteStartEntry.contribution.js';
+import '@/vs/workbench/contrib/remote/browser/remoteStartEntry.contribution.js';
 
 // Process Explorer
-import './contrib/processExplorer/browser/processExplorer.web.contribution.js';
+import '@/vs/workbench/contrib/processExplorer/browser/processExplorer.web.contribution.js';
 
 // Browser View
-import './contrib/browserView/browser/browserView.contribution.js';
-import './contrib/browserView/browser/simpleBrowser.js';
+import '@/vs/workbench/contrib/browserView/browser/browserView.contribution.js';
+import '@/vs/workbench/contrib/browserView/browser/simpleBrowser.js';
 
 //#endregion

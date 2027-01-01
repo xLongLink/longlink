@@ -7,10 +7,10 @@ import { Emitter } from '@vswork/core/common/event.js';
 import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { OverlayWebview } from './overlayWebview.js';
-import { WebviewThemeDataProvider } from './themeing.js';
-import { IOverlayWebview, IWebview, IWebviewElement, IWebviewService, WebviewInitInfo } from './webview.js';
-import { WebviewElement } from './webviewElement.js';
+import { OverlayWebview } from '@/vs/workbench/contrib/webview/browser/overlayWebview.js';
+import { WebviewThemeDataProvider } from '@/vs/workbench/contrib/webview/browser/themeing.js';
+import { IOverlayWebview, IWebview, IWebviewElement, IWebviewService, WebviewInitInfo } from '@/vs/workbench/contrib/webview/browser/webview.js';
+import { WebviewElement } from '@/vs/workbench/contrib/webview/browser/webviewElement.js';
 
 export class WebviewService extends Disposable implements IWebviewService {
     declare readonly _serviceBrand: undefined;

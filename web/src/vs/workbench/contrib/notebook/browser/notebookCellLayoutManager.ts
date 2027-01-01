@@ -7,10 +7,10 @@ import * as DOM from '@vswork/core/browser/dom.js';
 import { DeferredPromise } from '@vswork/core/common/async.js';
 import { Disposable, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
 
-import { INotebookLoggingService } from '../common/notebookLoggingService.js';
-import { ICellViewModel } from './notebookBrowser.js';
-import { NotebookEditorWidget } from './notebookEditorWidget.js';
-import { INotebookCellList } from './view/notebookRenderingCommon.js';
+import { INotebookLoggingService } from '@/vs/workbench/contrib/notebook/common/notebookLoggingService.js';
+import { ICellViewModel } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { NotebookEditorWidget } from '@/vs/workbench/contrib/notebook/browser/notebookEditorWidget.js';
+import { INotebookCellList } from '@/vs/workbench/contrib/notebook/browser/view/notebookRenderingCommon.js';
 
 export class NotebookCellLayoutManager extends Disposable {
     private _pendingLayouts: WeakMap<ICellViewModel, IDisposable> | null = new WeakMap<ICellViewModel, IDisposable>();

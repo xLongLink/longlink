@@ -41,7 +41,7 @@ import {
     IsAuxiliaryWindowFocusedContext,
     MultipleEditorGroupsContext,
     SideBarVisibleContext
-} from '../../../common/contextkeys.js';
+} from '@/vs/workbench/common/contextkeys.js';
 import {
     CloseDirection,
     EditorInputCapabilities,
@@ -51,9 +51,9 @@ import {
     IEditorCommandsContext,
     IEditorIdentifier,
     SaveReason
-} from '../../../common/editor.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
-import { SideBySideEditorInput } from '../../../common/editor/sideBySideEditorInput.js';
+} from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { SideBySideEditorInput } from '@/vs/workbench/common/editor/sideBySideEditorInput.js';
 import {
     EditorGroupLayout,
     GroupDirection,
@@ -66,16 +66,16 @@ import {
     IFindGroupScope,
     MergeGroupMode,
     preferredSideBySideGroupDirection
-} from '../../../services/editor/common/editorGroupsService.js';
-import { IEditorResolverService } from '../../../services/editor/common/editorResolverService.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
+} from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorResolverService } from '@/vs/workbench/services/editor/common/editorResolverService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import {
     AutoSaveMode,
     IFilesConfigurationService
-} from '../../../services/filesConfiguration/common/filesConfigurationService.js';
-import { GoFilter, IHistoryService } from '../../../services/history/common/history.js';
-import { IWorkbenchLayoutService, Parts } from '../../../services/layout/browser/layoutService.js';
-import { prepareMoveCopyEditors } from './editor.js';
+} from '@/vs/workbench/services/filesConfiguration/common/filesConfigurationService.js';
+import { GoFilter, IHistoryService } from '@/vs/workbench/services/history/common/history.js';
+import { IWorkbenchLayoutService, Parts } from '@/vs/workbench/services/layout/browser/layoutService.js';
+import { prepareMoveCopyEditors } from '@/vs/workbench/browser/parts/editor/editor.js';
 import {
     CLOSE_EDITOR_COMMAND_ID,
     COPY_ACTIVE_EDITOR_COMMAND_ID,
@@ -100,19 +100,19 @@ import {
     splitEditor,
     TOGGLE_MAXIMIZE_EDITOR_GROUP,
     UNPIN_EDITOR_COMMAND_ID
-} from './editorCommands.js';
-import { resolveCommandsContext } from './editorCommandsContext.js';
+} from '@/vs/workbench/browser/parts/editor/editorCommands.js';
+import { resolveCommandsContext } from '@/vs/workbench/browser/parts/editor/editorCommandsContext.js';
 import {
     ActiveGroupEditorsByMostRecentlyUsedQuickAccess,
     AllEditorsByAppearanceQuickAccess,
     AllEditorsByMostRecentlyUsedQuickAccess
-} from './editorQuickAccess.js';
+} from '@/vs/workbench/browser/parts/editor/editorQuickAccess.js';
 import {
     getEditorsTransferVeto,
     getGroupTransferVeto,
     showEditorTransferVeto,
     transferToNewWindow
-} from './editorTransferVeto.js';
+} from '@/vs/workbench/browser/parts/editor/editorTransferVeto.js';
 
 class ExecuteCommandAction extends Action2 {
     constructor(

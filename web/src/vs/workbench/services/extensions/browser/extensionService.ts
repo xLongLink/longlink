@@ -13,9 +13,9 @@ import { ExtensionIdentifier } from '@vswork/platform/extensions/common/extensio
 import { IFileService } from '@vswork/platform/files/common/files.js';
 import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
 
-import { ILifecycleService, LifecyclePhase } from '../../lifecycle/common/lifecycle.js';
-import { ActivationKind, IExtensionService, NullExtensionService } from '../common/extensions.js';
-import { FetchFileSystemProvider } from './webWorkerFileSystemProvider.js';
+import { ILifecycleService, LifecyclePhase } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
+import { ActivationKind, IExtensionService, NullExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { FetchFileSystemProvider } from '@/vs/workbench/services/extensions/browser/webWorkerFileSystemProvider.js';
 
 export class ExtensionService extends NullExtensionService {
     private readonly store = new DisposableStore();

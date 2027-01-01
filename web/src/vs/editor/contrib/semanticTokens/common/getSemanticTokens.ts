@@ -11,19 +11,19 @@ import { assertType } from '@vswork/core/common/types.js';
 import { URI } from '@vswork/core/common/uri.js';
 import { CommandsRegistry, ICommandService } from '@vswork/platform/commands/common/commands.js';
 
-import { Range } from '../../../common/core/range.js';
-import { LanguageFeatureRegistry } from '../../../common/languageFeatureRegistry.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { LanguageFeatureRegistry } from '@/vs/editor/common/languageFeatureRegistry.js';
 import {
     DocumentRangeSemanticTokensProvider,
     DocumentSemanticTokensProvider,
     SemanticTokens,
     SemanticTokensEdits,
     SemanticTokensLegend
-} from '../../../common/languages.js';
-import { ITextModel } from '../../../common/model.js';
-import { ILanguageFeaturesService } from '../../../common/services/languageFeatures.js';
-import { IModelService } from '../../../common/services/model.js';
-import { encodeSemanticTokensDto } from '../../../common/services/semanticTokensDto.js';
+} from '@/vs/editor/common/languages.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { encodeSemanticTokensDto } from '@/vs/editor/common/services/semanticTokensDto.js';
 
 export function isSemanticTokens(v: SemanticTokens | SemanticTokensEdits): v is SemanticTokens {
     return v && !!(<SemanticTokens>v).data;

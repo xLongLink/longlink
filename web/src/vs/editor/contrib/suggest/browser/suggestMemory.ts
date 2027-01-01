@@ -17,10 +17,10 @@ import {
     WillSaveStateReason
 } from '@vswork/platform/storage/common/storage.js';
 
-import { IPosition } from '../../../common/core/position.js';
-import { CompletionItemKind, CompletionItemKinds } from '../../../common/languages.js';
-import { ITextModel } from '../../../common/model.js';
-import { CompletionItem } from './suggest.js';
+import { IPosition } from '@/vs/editor/common/core/position.js';
+import { CompletionItemKind, CompletionItemKinds } from '@/vs/editor/common/languages.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { CompletionItem } from '@/vs/editor/contrib/suggest/browser/suggest.js';
 
 export abstract class Memory {
     constructor(readonly name: MemMode) {}

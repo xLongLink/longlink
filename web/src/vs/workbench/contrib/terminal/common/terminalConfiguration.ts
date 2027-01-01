@@ -26,8 +26,8 @@ import {
     ConfigurationKeyValuePairs,
     Extensions as WorkbenchExtensions,
     IConfigurationMigrationRegistry
-} from '../../../common/configuration.js';
-import { terminalContribConfiguration, TerminalContribSettingId } from '../terminalContribExports.js';
+} from '@/vs/workbench/common/configuration.js';
+import { terminalContribConfiguration, TerminalContribSettingId } from '@/vs/workbench/contrib/terminal/terminalContribExports.js';
 import {
     DEFAULT_COMMANDS_TO_SKIP_SHELL,
     DEFAULT_LETTER_SPACING,
@@ -35,7 +35,7 @@ import {
     MAXIMUM_FONT_WEIGHT,
     MINIMUM_FONT_WEIGHT,
     SUGGESTIONS_FONT_WEIGHT
-} from './terminal.js';
+} from '@/vs/workbench/contrib/terminal/common/terminal.js';
 
 const terminalDescriptors =
     '\n- ' +

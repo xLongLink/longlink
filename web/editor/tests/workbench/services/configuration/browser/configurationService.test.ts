@@ -63,37 +63,37 @@ import {
 } from '@vswork/platform/workspace/common/workspace.js';
 import * as sinon from 'sinon';
 
-import { TasksSchemaProperties } from '../../../../../../src/vs/workbench/contrib/tasks/common/tasks.js';
-import { WorkspaceService } from '../../../../../../src/vs/workbench/services/configuration/browser/configurationService.js';
+import { TasksSchemaProperties } from '@/vs/workbench/contrib/tasks/common/tasks.js';
+import { WorkspaceService } from '@/vs/workbench/services/configuration/browser/configurationService.js';
 import {
     APPLY_ALL_PROFILES_SETTING,
     IConfigurationCache
-} from '../../../../../../src/vs/workbench/services/configuration/common/configuration.js';
-import { ConfigurationEditingErrorCode } from '../../../../../../src/vs/workbench/services/configuration/common/configurationEditing.js';
-import { IJSONEditingService } from '../../../../../../src/vs/workbench/services/configuration/common/jsonEditing.js';
-import { JSONEditingService } from '../../../../../../src/vs/workbench/services/configuration/common/jsonEditingService.js';
+} from '@/vs/workbench/services/configuration/common/configuration.js';
+import { ConfigurationEditingErrorCode } from '@/vs/workbench/services/configuration/common/configurationEditing.js';
+import { IJSONEditingService } from '@/vs/workbench/services/configuration/common/jsonEditing.js';
+import { JSONEditingService } from '@/vs/workbench/services/configuration/common/jsonEditingService.js';
 import {
     BrowserWorkbenchEnvironmentService,
     IBrowserWorkbenchEnvironmentService
-} from '../../../../../../src/vs/workbench/services/environment/browser/environmentService.js';
-import { IWorkbenchEnvironmentService } from '../../../../../../src/vs/workbench/services/environment/common/environmentService.js';
+} from '@/vs/workbench/services/environment/browser/environmentService.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
 import {
     IKeybindingEditingService,
     KeybindingsEditingService
-} from '../../../../../../src/vs/workbench/services/keybinding/common/keybindingEditing.js';
-import { RemoteAgentService } from '../../../../../../src/vs/workbench/services/remote/browser/remoteAgentService.js';
-import { IRemoteAgentService } from '../../../../../../src/vs/workbench/services/remote/common/remoteAgentService.js';
-import { ITextFileService } from '../../../../../../src/vs/workbench/services/textfile/common/textfiles.js';
-import { TextModelResolverService } from '../../../../../../src/vs/workbench/services/textmodelResolver/common/textModelResolverService.js';
-import { IUserDataProfileService } from '../../../../../../src/vs/workbench/services/userDataProfile/common/userDataProfile.js';
-import { UserDataProfileService } from '../../../../../../src/vs/workbench/services/userDataProfile/common/userDataProfileService.js';
+} from '@/vs/workbench/services/keybinding/common/keybindingEditing.js';
+import { RemoteAgentService } from '@/vs/workbench/services/remote/browser/remoteAgentService.js';
+import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
+import { ITextFileService } from '@/vs/workbench/services/textfile/common/textfiles.js';
+import { TextModelResolverService } from '@/vs/workbench/services/textmodelResolver/common/textModelResolverService.js';
+import { IUserDataProfileService } from '@/vs/workbench/services/userDataProfile/common/userDataProfile.js';
+import { UserDataProfileService } from '@/vs/workbench/services/userDataProfile/common/userDataProfileService.js';
 import {
     RemoteFileSystemProvider,
     TestEnvironmentService,
     TestTextFileService,
     workbenchInstantiationService
-} from '../../../browser/workbenchTestServices.js';
-import { TestProductService } from '../../../common/workbenchTestServices.js';
+} from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
+import { TestProductService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
 
 function convertToWorkspacePayload(folder: URI): ISingleFolderWorkspaceIdentifier {
     return { id: hash(folder.toString()).toString(16), uri: folder };

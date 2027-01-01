@@ -30,13 +30,13 @@ import {
     IRenderedData,
     IRowData,
     ITableData
-} from '../../extensionManagement/common/extensionFeatures.js';
-import { isProposedApiEnabled } from '../../extensions/common/extensions.js';
+} from '@/vs/workbench/services/extensionManagement/common/extensionFeatures.js';
+import { isProposedApiEnabled } from '@/vs/workbench/services/extensions/common/extensions.js';
 import {
     ExtensionMessageCollector,
     ExtensionsRegistry,
     IExtensionPointUser
-} from '../../extensions/common/extensionsRegistry.js';
+} from '@/vs/workbench/services/extensions/common/extensionsRegistry.js';
 
 interface IAPIMenu {
     readonly key: string;

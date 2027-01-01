@@ -5,7 +5,7 @@
 
 import * as vscode from 'vscode';
 
-import { ExtHostTestItemEvent, InvalidTestItemError } from '../../contrib/testing/common/testItemCollection.js';
+import { ExtHostTestItemEvent, InvalidTestItemError } from '@/vs/workbench/contrib/testing/common/testItemCollection.js';
 
 export interface IExtHostTestItemApi {
     controllerId: string;

@@ -9,13 +9,13 @@ import { Emitter, Event } from '@vswork/core/common/event.js';
 import { upcastPartial } from '@vswork/core/tests/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { ListProjection } from '../../../../../../../src/vs/workbench/contrib/testing/browser/explorerProjections/listProjection.js';
-import { TestId } from '../../../../../../../src/vs/workbench/contrib/testing/common/testId.js';
-import { TestResultItemChange } from '../../../../../../../src/vs/workbench/contrib/testing/common/testResult.js';
-import { ITestResultService } from '../../../../../../../src/vs/workbench/contrib/testing/common/testResultService.js';
-import { TestDiffOpType, TestItemExpandState } from '../../../../../../../src/vs/workbench/contrib/testing/common/testTypes.js';
-import { TestTestItem } from '../../common/testStubs.js';
-import { TestTreeTestHarness } from '../testObjectTree.js';
+import { ListProjection } from '@/vs/workbench/contrib/testing/browser/explorerProjections/listProjection.js';
+import { TestId } from '@/vs/workbench/contrib/testing/common/testId.js';
+import { TestResultItemChange } from '@/vs/workbench/contrib/testing/common/testResult.js';
+import { ITestResultService } from '@/vs/workbench/contrib/testing/common/testResultService.js';
+import { TestDiffOpType, TestItemExpandState } from '@/vs/workbench/contrib/testing/common/testTypes.js';
+import { TestTestItem } from '@web/editor/tests/workbench/contrib/testing/common/testStubs.js';
+import { TestTreeTestHarness } from '@web/editor/tests/workbench/contrib/testing/browser/testObjectTree.js';
 
 suite('Workbench - Testing Explorer Hierarchal by Name Projection', () => {
     let harness: TestTreeTestHarness<ListProjection>;

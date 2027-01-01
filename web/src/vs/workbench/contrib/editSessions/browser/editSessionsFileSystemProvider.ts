@@ -26,7 +26,7 @@ import {
     EDIT_SESSIONS_SCHEME,
     EditSession,
     IEditSessionsStorageService
-} from '../common/editSessions.js';
+} from '@/vs/workbench/contrib/editSessions/common/editSessions.js';
 
 export class EditSessionsFileSystemProvider implements IFileSystemProviderWithFileReadWriteCapability {
     static readonly SCHEMA = EDIT_SESSIONS_SCHEME;

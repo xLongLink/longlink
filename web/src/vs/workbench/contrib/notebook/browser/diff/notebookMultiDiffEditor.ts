@@ -35,25 +35,25 @@ import { IStorageService } from '@vswork/platform/storage/common/storage.js';
 import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { ResourceLabel } from '../../../../browser/labels.js';
-import { EditorPane } from '../../../../browser/parts/editor/editorPane.js';
-import { IEditorOpenContext } from '../../../../common/editor.js';
-import { IEditorGroup } from '../../../../services/editor/common/editorGroupsService.js';
-import { INotebookDocumentService } from '../../../../services/notebook/common/notebookDocumentService.js';
-import { CellUri, INotebookDiffEditorModel, NOTEBOOK_MULTI_DIFF_EDITOR_ID } from '../../common/notebookCommon.js';
-import { INotebookService } from '../../common/notebookService.js';
-import { INotebookEditorWorkerService } from '../../common/services/notebookWorkerService.js';
-import { NotebookOptions } from '../notebookOptions.js';
-import { type IDiffElementViewModelBase } from './diffElementViewModel.js';
-import { DiffEditorHeightCalculatorService } from './editorHeightCalculator.js';
-import { NotebookDiffEditorEventDispatcher } from './eventDispatcher.js';
+import { ResourceLabel } from '@/vs/workbench/browser/labels.js';
+import { EditorPane } from '@/vs/workbench/browser/parts/editor/editorPane.js';
+import { IEditorOpenContext } from '@/vs/workbench/common/editor.js';
+import { IEditorGroup } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { INotebookDocumentService } from '@/vs/workbench/services/notebook/common/notebookDocumentService.js';
+import { CellUri, INotebookDiffEditorModel, NOTEBOOK_MULTI_DIFF_EDITOR_ID } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { INotebookService } from '@/vs/workbench/contrib/notebook/common/notebookService.js';
+import { INotebookEditorWorkerService } from '@/vs/workbench/contrib/notebook/common/services/notebookWorkerService.js';
+import { NotebookOptions } from '@/vs/workbench/contrib/notebook/browser/notebookOptions.js';
+import { type IDiffElementViewModelBase } from '@/vs/workbench/contrib/notebook/browser/diff/diffElementViewModel.js';
+import { DiffEditorHeightCalculatorService } from '@/vs/workbench/contrib/notebook/browser/diff/editorHeightCalculator.js';
+import { NotebookDiffEditorEventDispatcher } from '@/vs/workbench/contrib/notebook/browser/diff/eventDispatcher.js';
 import {
     NOTEBOOK_DIFF_CELLS_COLLAPSED,
     NOTEBOOK_DIFF_HAS_UNCHANGED_CELLS,
     NOTEBOOK_DIFF_UNCHANGED_CELLS_HIDDEN
-} from './notebookDiffEditorBrowser.js';
-import { NotebookDiffViewModel } from './notebookDiffViewModel.js';
-import { NotebookMultiDiffEditorInput, NotebookMultiDiffEditorWidgetInput } from './notebookMultiDiffEditorInput.js';
+} from '@/vs/workbench/contrib/notebook/browser/diff/notebookDiffEditorBrowser.js';
+import { NotebookDiffViewModel } from '@/vs/workbench/contrib/notebook/browser/diff/notebookDiffViewModel.js';
+import { NotebookMultiDiffEditorInput, NotebookMultiDiffEditorWidgetInput } from '@/vs/workbench/contrib/notebook/browser/diff/notebookMultiDiffEditorInput.js';
 
 export class NotebookMultiTextDiffEditor extends EditorPane {
     private _multiDiffEditorWidget?: MultiDiffEditorWidget;

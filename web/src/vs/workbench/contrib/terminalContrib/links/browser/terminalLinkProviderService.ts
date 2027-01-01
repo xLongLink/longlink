@@ -6,8 +6,8 @@
 import { Emitter, Event } from '@vswork/core/common/event.js';
 import { IDisposable } from '@vswork/core/common/lifecycle.js';
 
-import { ITerminalExternalLinkProvider } from '../../../terminal/browser/terminal.js';
-import { ITerminalLinkProviderService } from './links.js';
+import { ITerminalExternalLinkProvider } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
+import { ITerminalLinkProviderService } from '@/vs/workbench/contrib/terminalContrib/links/browser/links.js';
 
 export class TerminalLinkProviderService implements ITerminalLinkProviderService {
     declare _serviceBrand: undefined;

@@ -3,22 +3,22 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import './media/notebook.css';
-import './media/notebookCellChat.css';
-import './media/notebookCellEditorHint.css';
-import './media/notebookCellInsertToolbar.css';
-import './media/notebookCellStatusBar.css';
-import './media/notebookCellTitleToolbar.css';
-import './media/notebookFocusIndicator.css';
-import './media/notebookToolbar.css';
-import './media/notebookDnd.css';
-import './media/notebookFolding.css';
-import './media/notebookCellOutput.css';
-import './media/notebookEditorStickyScroll.css';
-import './media/notebookKernelActionViewItem.css';
-import './media/notebookOutline.css';
-import './media/notebookChatEditController.css';
-import './media/notebookChatEditorOverlay.css';
+import '@/vs/workbench/contrib/notebook/browser/media/notebook.css';
+import '@/vs/workbench/contrib/notebook/browser/media/notebookCellChat.css';
+import '@/vs/workbench/contrib/notebook/browser/media/notebookCellEditorHint.css';
+import '@/vs/workbench/contrib/notebook/browser/media/notebookCellInsertToolbar.css';
+import '@/vs/workbench/contrib/notebook/browser/media/notebookCellStatusBar.css';
+import '@/vs/workbench/contrib/notebook/browser/media/notebookCellTitleToolbar.css';
+import '@/vs/workbench/contrib/notebook/browser/media/notebookFocusIndicator.css';
+import '@/vs/workbench/contrib/notebook/browser/media/notebookToolbar.css';
+import '@/vs/workbench/contrib/notebook/browser/media/notebookDnd.css';
+import '@/vs/workbench/contrib/notebook/browser/media/notebookFolding.css';
+import '@/vs/workbench/contrib/notebook/browser/media/notebookCellOutput.css';
+import '@/vs/workbench/contrib/notebook/browser/media/notebookEditorStickyScroll.css';
+import '@/vs/workbench/contrib/notebook/browser/media/notebookKernelActionViewItem.css';
+import '@/vs/workbench/contrib/notebook/browser/media/notebookOutline.css';
+import '@/vs/workbench/contrib/notebook/browser/media/notebookChatEditController.css';
+import '@/vs/workbench/contrib/notebook/browser/media/notebookChatEditorOverlay.css';
 import * as DOM from '@vswork/core/browser/dom.js';
 import * as domStylesheets from '@vswork/core/browser/domStylesheets.js';
 import { IMouseWheelEvent, StandardMouseEvent } from '@vswork/core/browser/mouseEvent.js';
@@ -82,15 +82,15 @@ import {
 import { ISizeService } from '@vswork/platform/theme/common/sizeService.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { FloatingEditorClickMenu } from '../../../browser/codeeditor.js';
-import { Part, PartOverlayCorners } from '../../../browser/part.js';
-import { runIconForeground } from '../../../common/runColor.js';
-import { EDITOR_PANE_BACKGROUND, PANEL_BORDER, SIDE_BAR_BACKGROUND } from '../../../common/theme.js';
-import { IEditorGroupsService } from '../../../services/editor/common/editorGroupsService.js';
-import { IWorkbenchLayoutService, Parts } from '../../../services/layout/browser/layoutService.js';
-import { PreventDefaultContextMenuItemsContextKeyName } from '../../webview/browser/webview.contribution.js';
-import { IWebviewElement } from '../../webview/browser/webview.js';
-import { NotebookTextModel } from '../common/model/notebookTextModel.js';
+import { FloatingEditorClickMenu } from '@/vs/workbench/browser/codeeditor.js';
+import { Part, PartOverlayCorners } from '@/vs/workbench/browser/part.js';
+import { runIconForeground } from '@/vs/workbench/common/runColor.js';
+import { EDITOR_PANE_BACKGROUND, PANEL_BORDER, SIDE_BAR_BACKGROUND } from '@/vs/workbench/common/theme.js';
+import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IWorkbenchLayoutService, Parts } from '@/vs/workbench/services/layout/browser/layoutService.js';
+import { PreventDefaultContextMenuItemsContextKeyName } from '@/vs/workbench/contrib/webview/browser/webview.contribution.js';
+import { IWebviewElement } from '@/vs/workbench/contrib/webview/browser/webview.js';
+import { NotebookTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
 import {
     CellEditType,
     CellKind,
@@ -98,23 +98,23 @@ import {
     NotebookFindScopeType,
     RENDERER_NOT_AVAILABLE,
     SelectionStateType
-} from '../common/notebookCommon.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
 import {
     NOTEBOOK_CURSOR_NAVIGATION_MODE,
     NOTEBOOK_EDITOR_EDITABLE,
     NOTEBOOK_EDITOR_FOCUSED,
     NOTEBOOK_OUTPUT_FOCUSED,
     NOTEBOOK_OUTPUT_INPUT_FOCUSED
-} from '../common/notebookContextKeys.js';
-import { INotebookExecutionService } from '../common/notebookExecutionService.js';
-import { INotebookKernelService } from '../common/notebookKernelService.js';
-import { INotebookLoggingService } from '../common/notebookLoggingService.js';
-import { NotebookPerfMarks } from '../common/notebookPerformance.js';
-import { cellRangesToIndexes, ICellRange } from '../common/notebookRange.js';
-import { INotebookRendererMessagingService } from '../common/notebookRendererMessagingService.js';
-import { INotebookService } from '../common/notebookService.js';
-import { CellFindMatchModel } from './contrib/find/findModel.js';
-import { NotebookAccessibilityProvider } from './notebookAccessibilityProvider.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookContextKeys.js';
+import { INotebookExecutionService } from '@/vs/workbench/contrib/notebook/common/notebookExecutionService.js';
+import { INotebookKernelService } from '@/vs/workbench/contrib/notebook/common/notebookKernelService.js';
+import { INotebookLoggingService } from '@/vs/workbench/contrib/notebook/common/notebookLoggingService.js';
+import { NotebookPerfMarks } from '@/vs/workbench/contrib/notebook/common/notebookPerformance.js';
+import { cellRangesToIndexes, ICellRange } from '@/vs/workbench/contrib/notebook/common/notebookRange.js';
+import { INotebookRendererMessagingService } from '@/vs/workbench/contrib/notebook/common/notebookRendererMessagingService.js';
+import { INotebookService } from '@/vs/workbench/contrib/notebook/common/notebookService.js';
+import { CellFindMatchModel } from '@/vs/workbench/contrib/notebook/browser/contrib/find/findModel.js';
+import { NotebookAccessibilityProvider } from '@/vs/workbench/contrib/notebook/browser/notebookAccessibilityProvider.js';
 import {
     CellEditState,
     CellFindMatchWithIndex,
@@ -146,33 +146,33 @@ import {
     INotebookWebviewMessage,
     RenderOutputType,
     ScrollToRevealBehavior
-} from './notebookBrowser.js';
-import { NotebookCellLayoutManager } from './notebookCellLayoutManager.js';
-import { NotebookEditorExtensionsRegistry } from './notebookEditorExtensions.js';
-import { notebookDebug } from './notebookLogger.js';
-import { NotebookOptions, OutputInnerContainerTopPadding } from './notebookOptions.js';
-import { NotebookCellStateChangedEvent, NotebookLayoutChangedEvent, NotebookLayoutInfo } from './notebookViewEvents.js';
-import { INotebookEditorService } from './services/notebookEditorService.js';
-import { CellContextKeyManager } from './view/cellParts/cellContextKeys.js';
-import { CellDragAndDropController } from './view/cellParts/cellDnd.js';
-import { NotebookCellEditorPool } from './view/notebookCellEditorPool.js';
-import { ListViewInfoAccessor, NOTEBOOK_WEBVIEW_BOUNDARY, NotebookCellList } from './view/notebookCellList.js';
-import { INotebookCellList } from './view/notebookRenderingCommon.js';
-import { BackLayerWebView } from './view/renderers/backLayerWebView.js';
-import { CodeCellRenderer, MarkupCellRenderer, NotebookCellListDelegate } from './view/renderers/cellRenderer.js';
-import { IAckOutputHeight, IMarkupCellInitialization } from './view/renderers/webviewMessages.js';
-import { BaseCellEditorOptions } from './viewModel/cellEditorOptions.js';
-import { CodeCellViewModel, outputDisplayLimit } from './viewModel/codeCellViewModel.js';
-import { NotebookEventDispatcher } from './viewModel/eventDispatcher.js';
-import { MarkupCellViewModel } from './viewModel/markupCellViewModel.js';
-import { CellViewModel, NotebookViewModel } from './viewModel/notebookViewModelImpl.js';
-import { ViewContext } from './viewModel/viewContext.js';
-import { NotebookStickyScroll } from './viewParts/notebookEditorStickyScroll.js';
-import { NotebookEditorWorkbenchToolbar } from './viewParts/notebookEditorToolbar.js';
-import { NotebookEditorContextKeys } from './viewParts/notebookEditorWidgetContextKeys.js';
-import { NotebookHorizontalTracker } from './viewParts/notebookHorizontalTracker.js';
-import { NotebookOverviewRuler } from './viewParts/notebookOverviewRuler.js';
-import { ListTopCellToolbar } from './viewParts/notebookTopCellToolbar.js';
+} from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { NotebookCellLayoutManager } from '@/vs/workbench/contrib/notebook/browser/notebookCellLayoutManager.js';
+import { NotebookEditorExtensionsRegistry } from '@/vs/workbench/contrib/notebook/browser/notebookEditorExtensions.js';
+import { notebookDebug } from '@/vs/workbench/contrib/notebook/browser/notebookLogger.js';
+import { NotebookOptions, OutputInnerContainerTopPadding } from '@/vs/workbench/contrib/notebook/browser/notebookOptions.js';
+import { NotebookCellStateChangedEvent, NotebookLayoutChangedEvent, NotebookLayoutInfo } from '@/vs/workbench/contrib/notebook/browser/notebookViewEvents.js';
+import { INotebookEditorService } from '@/vs/workbench/contrib/notebook/browser/services/notebookEditorService.js';
+import { CellContextKeyManager } from '@/vs/workbench/contrib/notebook/browser/view/cellParts/cellContextKeys.js';
+import { CellDragAndDropController } from '@/vs/workbench/contrib/notebook/browser/view/cellParts/cellDnd.js';
+import { NotebookCellEditorPool } from '@/vs/workbench/contrib/notebook/browser/view/notebookCellEditorPool.js';
+import { ListViewInfoAccessor, NOTEBOOK_WEBVIEW_BOUNDARY, NotebookCellList } from '@/vs/workbench/contrib/notebook/browser/view/notebookCellList.js';
+import { INotebookCellList } from '@/vs/workbench/contrib/notebook/browser/view/notebookRenderingCommon.js';
+import { BackLayerWebView } from '@/vs/workbench/contrib/notebook/browser/view/renderers/backLayerWebView.js';
+import { CodeCellRenderer, MarkupCellRenderer, NotebookCellListDelegate } from '@/vs/workbench/contrib/notebook/browser/view/renderers/cellRenderer.js';
+import { IAckOutputHeight, IMarkupCellInitialization } from '@/vs/workbench/contrib/notebook/browser/view/renderers/webviewMessages.js';
+import { BaseCellEditorOptions } from '@/vs/workbench/contrib/notebook/browser/viewModel/cellEditorOptions.js';
+import { CodeCellViewModel, outputDisplayLimit } from '@/vs/workbench/contrib/notebook/browser/viewModel/codeCellViewModel.js';
+import { NotebookEventDispatcher } from '@/vs/workbench/contrib/notebook/browser/viewModel/eventDispatcher.js';
+import { MarkupCellViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/markupCellViewModel.js';
+import { CellViewModel, NotebookViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/notebookViewModelImpl.js';
+import { ViewContext } from '@/vs/workbench/contrib/notebook/browser/viewModel/viewContext.js';
+import { NotebookStickyScroll } from '@/vs/workbench/contrib/notebook/browser/viewParts/notebookEditorStickyScroll.js';
+import { NotebookEditorWorkbenchToolbar } from '@/vs/workbench/contrib/notebook/browser/viewParts/notebookEditorToolbar.js';
+import { NotebookEditorContextKeys } from '@/vs/workbench/contrib/notebook/browser/viewParts/notebookEditorWidgetContextKeys.js';
+import { NotebookHorizontalTracker } from '@/vs/workbench/contrib/notebook/browser/viewParts/notebookHorizontalTracker.js';
+import { NotebookOverviewRuler } from '@/vs/workbench/contrib/notebook/browser/viewParts/notebookOverviewRuler.js';
+import { ListTopCellToolbar } from '@/vs/workbench/contrib/notebook/browser/viewParts/notebookTopCellToolbar.js';
 
 const $ = DOM.$;
 

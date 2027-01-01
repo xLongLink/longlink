@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { registerWorkbenchContribution2, WorkbenchPhase } from '../../../common/contributions.js';
-import { BrowserResourcePerformanceMarks, BrowserStartupTimings } from './startupTimings.js';
+import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
+import { BrowserResourcePerformanceMarks, BrowserStartupTimings } from '@/vs/workbench/contrib/performance/browser/startupTimings.js';
 
 // -- startup timings
 

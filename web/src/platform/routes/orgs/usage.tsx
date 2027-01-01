@@ -5,9 +5,8 @@ import { useState } from 'react';
 import { ApiBoundary } from '@/components/api';
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
 import { useApi } from '@/lib/hooks/use-api';
-
-import { type CapacitySection, type OrganizationUsage, sections } from './capacity';
-import { CapacityEditor } from './capacity-editor';
+import { type CapacitySection, type OrganizationUsage, sections } from '@/platform/routes/orgs/capacity';
+import { CapacityEditor } from '@/platform/routes/orgs/capacity-editor';
 
 const capacityFormatter = new Intl.NumberFormat(undefined, { maximumFractionDigits: 2 });
 

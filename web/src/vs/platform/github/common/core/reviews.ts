@@ -5,10 +5,10 @@
 
 import { CancellationToken } from '@vswork/core/common/cancellation.js';
 
-import { ApiPaginationOptions, ApiRequestOptions } from '../client/request.js';
-import { PageOptions, RepositoryRef } from '../client/types.js';
-import { Account, Actor, Connection, CursorOptions, NodeIdentity, Team } from './core.js';
-import { PullRequestSummary } from './pullRequests.js';
+import { ApiPaginationOptions, ApiRequestOptions } from '@/vs/platform/github/common/client/request.js';
+import { PageOptions, RepositoryRef } from '@/vs/platform/github/common/client/types.js';
+import { Account, Actor, Connection, CursorOptions, NodeIdentity, Team } from '@/vs/platform/github/common/core/core.js';
+import { PullRequestSummary } from '@/vs/platform/github/common/core/pullRequests.js';
 
 /** Side of a pull request diff. */
 export type DiffSide = 'LEFT' | 'RIGHT';

@@ -6,7 +6,7 @@
 import { combinedDisposable, IDisposable } from '@vswork/core/common/lifecycle.js';
 import { clamp } from '@vswork/core/common/numbers.js';
 
-import { ICellViewModel, INotebookEditor } from '../../notebookBrowser.js';
+import { ICellViewModel, INotebookEditor } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
 
 export function registerCellToolbarStickyScroll(
     notebookEditor: INotebookEditor,

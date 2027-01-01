@@ -1,6 +1,9 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
 import { onlineManager, QueryClient } from '@tanstack/react-query';
+import { mockFetch } from '@web/tests/http';
+import { base, usage } from '@web/tests/platform/routes/orgs/capacity-fixture';
+import { mountRoot, providers, waitForRender, withMounted } from '@web/tests/render';
 import { noop } from 'es-toolkit';
 import { act } from 'react';
 import { expect, it, vi } from 'vitest';
@@ -8,10 +11,6 @@ import { expect, it, vi } from 'vitest';
 import { ApiBoundary } from '@/components/api';
 import { ApiErrorContext } from '@/lib/errors';
 import PaymentMethods from '@/platform/routes/orgs/payment-methods';
-
-import { mockFetch } from '../../../http';
-import { mountRoot, providers, waitForRender, withMounted } from '../../../render';
-import { base, usage } from './capacity-fixture';
 
 const card = { id: 'pm_private', brand: 'visa', last4: '4242', exp_month: 12, exp_year: 2030, is_default: true };
 

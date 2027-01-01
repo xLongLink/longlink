@@ -8,10 +8,10 @@ import { CharCode } from '@vswork/core/common/charCode.js';
 import { IDiffChange, IDiffResult, ISequence, LcsDiff } from '@vswork/core/common/diff/diff.js';
 import * as strings from '@vswork/core/common/strings.js';
 
-import { Range } from '../core/range.js';
-import { LineRange } from '../core/ranges/lineRange.js';
-import { ILinesDiffComputer, ILinesDiffComputerOptions, LinesDiff } from './linesDiffComputer.js';
-import { DetailedLineRangeMapping, RangeMapping } from './rangeMapping.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { LineRange } from '@/vs/editor/common/core/ranges/lineRange.js';
+import { ILinesDiffComputer, ILinesDiffComputerOptions, LinesDiff } from '@/vs/editor/common/diff/linesDiffComputer.js';
+import { DetailedLineRangeMapping, RangeMapping } from '@/vs/editor/common/diff/rangeMapping.js';
 
 const MINIMUM_MATCHING_CHARACTER_LENGTH = 3;
 

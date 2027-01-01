@@ -8,9 +8,9 @@ import { IDialogService } from '@vswork/platform/dialogs/common/dialogs.js';
 import { IQuickInputService } from '@vswork/platform/quickinput/common/quickInput.js';
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 
-import { registerWorkbenchContribution2, WorkbenchPhase } from '../../../common/contributions.js';
-import { IBrowserWorkbenchEnvironmentService } from '../../../services/environment/browser/environmentService.js';
-import { Extensions, IOutputChannelRegistry, IOutputService } from '../../../services/output/common/output.js';
+import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
+import { IBrowserWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/browser/environmentService.js';
+import { Extensions, IOutputChannelRegistry, IOutputService } from '@/vs/workbench/services/output/common/output.js';
 
 class WorkspaceProcesses extends Disposable {
     constructor(

@@ -13,7 +13,7 @@ import {
     TargetPlatform
 } from '@vswork/platform/extensions/common/extensions.js';
 
-import { IProfileAwareExtensionManagementService } from './extensionManagement.js';
+import { IProfileAwareExtensionManagementService } from '@/vs/workbench/services/extensionManagement/common/extensionManagement.js';
 
 const readOnly = localize('builtinOnly', 'Only built-in features are available.');
 

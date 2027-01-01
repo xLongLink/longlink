@@ -9,13 +9,13 @@ import { URI, UriComponents } from '@vswork/core/common/uri.js';
 import { ExtensionIdentifier } from '@vswork/platform/extensions/common/extensions.js';
 import { IOpenURLOptions, IURLService } from '@vswork/platform/url/common/url.js';
 
-import { ITrustedDomainService } from '../../contrib/url/browser/trustedDomainService.js';
+import { ITrustedDomainService } from '@/vs/workbench/contrib/url/browser/trustedDomainService.js';
 import {
     IExtensionContributedURLHandler,
     IExtensionUrlHandler
-} from '../../services/extensions/browser/extensionUrlHandler.js';
-import { extHostNamedCustomer, IExtHostContext } from '../../services/extensions/common/extHostCustomers.js';
-import { ExtHostContext, ExtHostUrlsShape, MainContext, MainThreadUrlsShape } from '../common/extHost.protocol.js';
+} from '@/vs/workbench/services/extensions/browser/extensionUrlHandler.js';
+import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
+import { ExtHostContext, ExtHostUrlsShape, MainContext, MainThreadUrlsShape } from '@/vs/workbench/api/common/extHost.protocol.js';
 
 class ExtensionUrlHandler implements IExtensionContributedURLHandler {
     constructor(

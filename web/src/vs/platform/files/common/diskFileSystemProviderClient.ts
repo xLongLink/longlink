@@ -37,8 +37,8 @@ import {
     IFileWriteOptions,
     IStat,
     IWatchOptions
-} from './files.js';
-import { reviveFileChanges } from './watcher.js';
+} from '@/vs/platform/files/common/files.js';
+import { reviveFileChanges } from '@/vs/platform/files/common/watcher.js';
 
 export const LOCAL_FILE_SYSTEM_CHANNEL_NAME = 'localFilesystem';
 

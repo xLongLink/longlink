@@ -26,10 +26,10 @@ import { IContextMenuService } from '@vswork/platform/contextview/browser/contex
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 import { IColorTheme } from '@vswork/platform/theme/common/themeService.js';
 
-import { IComposite } from '../../common/composite.js';
-import { IPaneComposite } from '../../common/panecomposite.js';
-import { IViewDescriptorService, ViewContainerLocation } from '../../common/views.js';
-import { IActivity } from '../../services/activity/common/activity.js';
+import { IComposite } from '@/vs/workbench/common/composite.js';
+import { IPaneComposite } from '@/vs/workbench/common/panecomposite.js';
+import { IViewDescriptorService, ViewContainerLocation } from '@/vs/workbench/common/views.js';
+import { IActivity } from '@/vs/workbench/services/activity/common/activity.js';
 import {
     Before2D,
     CompositeDragAndDropData,
@@ -38,7 +38,7 @@ import {
     ICompositeDragAndDropObserverCallbacks,
     IDraggedCompositeData,
     toggleDropEffect
-} from '../dnd.js';
+} from '@/vs/workbench/browser/dnd.js';
 import {
     CompositeActionViewItem,
     CompositeBarAction,
@@ -47,7 +47,7 @@ import {
     IActivityHoverOptions,
     ICompositeBar,
     ICompositeBarColors
-} from './compositeBarActions.js';
+} from '@/vs/workbench/browser/parts/compositeBarActions.js';
 
 export interface ICompositeBarItem {
     readonly id: string;

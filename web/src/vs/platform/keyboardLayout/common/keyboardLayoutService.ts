@@ -5,7 +5,7 @@
 
 import { Event } from '@vswork/core/common/event.js';
 
-import { IKeyboardLayoutInfo, IKeyboardMapping } from './keyboardLayout.js';
+import { IKeyboardLayoutInfo, IKeyboardMapping } from '@/vs/platform/keyboardLayout/common/keyboardLayout.js';
 
 /**
  * The setting that controls whether the keyboard layout is read from the Wayland compositor on Linux.

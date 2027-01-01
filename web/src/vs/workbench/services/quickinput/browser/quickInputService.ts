@@ -19,7 +19,7 @@ import { QuickInputService as BaseQuickInputService } from '@vswork/platform/qui
 import { IQuickInputService } from '@vswork/platform/quickinput/common/quickInput.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { InQuickPickContextKey } from '../../../browser/quickaccess.js';
+import { InQuickPickContextKey } from '@/vs/workbench/browser/quickaccess.js';
 
 export class QuickInputService extends BaseQuickInputService {
     private readonly inQuickInputContext = InQuickPickContextKey.bindTo(this.contextKeyService);

@@ -1,9 +1,8 @@
 import { Outlet, useLocation } from 'react-router';
 
 import { Page } from '@/components/ui/page';
+import { Reader } from '@/platform/layouts/reader';
 import { legalPages } from '@/platform/publications';
-
-import { Reader } from './reader';
 
 export default function Legal() {
     const { pathname } = useLocation();

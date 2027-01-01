@@ -21,13 +21,13 @@ import { IConfigurationService } from '@vswork/platform/configuration/common/con
 import { INotificationService } from '@vswork/platform/notification/common/notification.js';
 import { observableConfigValue } from '@vswork/platform/observable/common/platformObservableUtils.js';
 
-import { MergeEditorLineRange } from '../model/lineRange.js';
-import { MergeEditorModel } from '../model/mergeEditorModel.js';
-import { InputNumber, ModifiedBaseRange, ModifiedBaseRangeState } from '../model/modifiedBaseRange.js';
-import { BaseCodeEditorView } from './editors/baseCodeEditorView.js';
-import { CodeEditorView } from './editors/codeEditorView.js';
-import { InputCodeEditorView } from './editors/inputCodeEditorView.js';
-import { ResultCodeEditorView } from './editors/resultCodeEditorView.js';
+import { MergeEditorLineRange } from '@/vs/workbench/contrib/mergeEditor/browser/model/lineRange.js';
+import { MergeEditorModel } from '@/vs/workbench/contrib/mergeEditor/browser/model/mergeEditorModel.js';
+import { InputNumber, ModifiedBaseRange, ModifiedBaseRangeState } from '@/vs/workbench/contrib/mergeEditor/browser/model/modifiedBaseRange.js';
+import { BaseCodeEditorView } from '@/vs/workbench/contrib/mergeEditor/browser/view/editors/baseCodeEditorView.js';
+import { CodeEditorView } from '@/vs/workbench/contrib/mergeEditor/browser/view/editors/codeEditorView.js';
+import { InputCodeEditorView } from '@/vs/workbench/contrib/mergeEditor/browser/view/editors/inputCodeEditorView.js';
+import { ResultCodeEditorView } from '@/vs/workbench/contrib/mergeEditor/browser/view/editors/resultCodeEditorView.js';
 
 export class MergeEditorViewModel extends Disposable {
     private readonly manuallySetActiveModifiedBaseRange;

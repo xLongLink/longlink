@@ -24,7 +24,7 @@ import {
     ShutdownReason,
     StartupKind,
     WillShutdownEvent
-} from './lifecycle.js';
+} from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
 
 export abstract class AbstractLifecycleService extends Disposable implements ILifecycleService {
     private static readonly LAST_SHUTDOWN_REASON_KEY = 'lifecyle.lastShutdownReason';

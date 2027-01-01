@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Position } from '../../../../../../src/vs/editor/common/core/position.js';
+import { Position } from '@/vs/editor/common/core/position.js';
 import {
     ITestCodeEditor,
     TestCodeEditorInstantiationOptions,
     withTestCodeEditor
-} from '../../../browser/testCodeEditor.js';
+} from '@web/editor/tests/editor/browser/testCodeEditor.js';
 
 export function deserializePipePositions(text: string): [string, Position[]] {
     let resultText = '';

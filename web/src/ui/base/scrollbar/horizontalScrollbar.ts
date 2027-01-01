@@ -6,10 +6,10 @@
 import { Codicon } from '@vswork/core/common/codicons.js';
 import { INewScrollPosition, Scrollable, ScrollbarVisibility, ScrollEvent } from '@vswork/core/common/scrollable.js';
 import { StandardWheelEvent } from '@vswork/core/browser/mouseEvent.js';
-import { AbstractScrollbar, ISimplifiedPointerEvent, ScrollbarHost } from './abstractScrollbar.js';
-import { ScrollableElementResolvedOptions } from './scrollableElementOptions.js';
-import { ARROW_IMG_SIZE } from './scrollbarArrow.js';
-import { ScrollbarState } from './scrollbarState.js';
+import { AbstractScrollbar, ISimplifiedPointerEvent, ScrollbarHost } from '@/ui/base/scrollbar/abstractScrollbar.js';
+import { ScrollableElementResolvedOptions } from '@/ui/base/scrollbar/scrollableElementOptions.js';
+import { ARROW_IMG_SIZE } from '@/ui/base/scrollbar/scrollbarArrow.js';
+import { ScrollbarState } from '@/ui/base/scrollbar/scrollbarState.js';
 
 export class HorizontalScrollbar extends AbstractScrollbar {
     constructor(scrollable: Scrollable, options: ScrollableElementResolvedOptions, host: ScrollbarHost) {

@@ -9,7 +9,7 @@ import { localize } from '@vswork/core/nls.js';
 import { registerColor } from '@vswork/platform/theme/common/colorRegistry.js';
 import { registerIcon } from '@vswork/platform/theme/common/iconRegistry.js';
 
-import { ModelDecorationOptions } from '../../../common/model/textModel.js';
+import { ModelDecorationOptions } from '@/vs/editor/common/model/textModel.js';
 
 export const diffMoveBorder = registerColor(
     'diffEditor.move.border',

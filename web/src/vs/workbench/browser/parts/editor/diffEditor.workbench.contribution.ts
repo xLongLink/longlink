@@ -5,7 +5,7 @@
 
 import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
 
-import { DiffEditorCommandsService, IDiffEditorCommandsService } from './diffEditorCommandsService.js';
+import { DiffEditorCommandsService, IDiffEditorCommandsService } from '@/vs/workbench/browser/parts/editor/diffEditorCommandsService.js';
 
 // Registered only in the main workbench window. The Agents window contributes its own
 // implementation (SessionsDiffEditorCommandsService) so it never imports this file.

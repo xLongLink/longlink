@@ -16,9 +16,9 @@ import * as nls from '@vswork/core/nls.js';
 import { AccessibilitySupport } from '@vswork/platform/accessibility/common/accessibility.js';
 import { IConfigurationPropertySchema } from '@vswork/platform/configuration/common/configurationRegistry.js';
 
-import { EDITOR_MODEL_DEFAULTS } from '../core/misc/textModelDefaults.js';
-import { USUAL_WORD_SEPARATORS } from '../core/wordHelper.js';
-import { EDITOR_FONT_DEFAULTS, FONT_VARIATION_OFF, FONT_VARIATION_TRANSLATE, FontInfo } from './fontInfo.js';
+import { EDITOR_MODEL_DEFAULTS } from '@/vs/editor/common/core/misc/textModelDefaults.js';
+import { USUAL_WORD_SEPARATORS } from '@/vs/editor/common/core/wordHelper.js';
+import { EDITOR_FONT_DEFAULTS, FONT_VARIATION_OFF, FONT_VARIATION_TRANSLATE, FontInfo } from '@/vs/editor/common/config/fontInfo.js';
 
 //#region typed options
 

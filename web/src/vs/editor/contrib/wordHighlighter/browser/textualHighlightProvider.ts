@@ -7,18 +7,18 @@ import { CancellationToken } from '@vswork/core/common/cancellation.js';
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 import { ResourceMap } from '@vswork/core/common/map.js';
 
-import { Position } from '../../../common/core/position.js';
-import { USUAL_WORD_SEPARATORS } from '../../../common/core/wordHelper.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { USUAL_WORD_SEPARATORS } from '@/vs/editor/common/core/wordHelper.js';
 import {
     DocumentHighlight,
     DocumentHighlightKind,
     DocumentHighlightProvider,
     MultiDocumentHighlightProvider,
     ProviderResult
-} from '../../../common/languages.js';
-import { LanguageFilter } from '../../../common/languageSelector.js';
-import { ITextModel } from '../../../common/model.js';
-import { ILanguageFeaturesService } from '../../../common/services/languageFeatures.js';
+} from '@/vs/editor/common/languages.js';
+import { LanguageFilter } from '@/vs/editor/common/languageSelector.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
 
 export class TextualDocumentHighlightProvider implements DocumentHighlightProvider, MultiDocumentHighlightProvider {
     selector: LanguageFilter = { language: '*' };

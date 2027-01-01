@@ -9,10 +9,10 @@ import { StandardMouseEvent } from '@vswork/core/browser/mouseEvent.js';
 import { handleAsync, onUnexpectedError } from '@vswork/core/common/errors.js';
 import { IMarkdownString, MarkdownStringTrustedOptions } from '@vswork/core/common/htmlContent.js';
 
-import { IConfigurationService } from '../../configuration/common/configuration.js';
-import { InstantiationType, registerSingleton } from '../../instantiation/common/extensions.js';
-import { createDecorator } from '../../instantiation/common/instantiation.js';
-import { IOpenerService, OPEN_LINKS_IN_MODAL_ON_MIDDLE_CLICK_SETTING } from '../../opener/common/opener.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { InstantiationType, registerSingleton } from '@/vs/platform/instantiation/common/extensions.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IOpenerService, OPEN_LINKS_IN_MODAL_ON_MIDDLE_CLICK_SETTING } from '@/vs/platform/opener/common/opener.js';
 
 /**
  * Renders markdown to HTML.

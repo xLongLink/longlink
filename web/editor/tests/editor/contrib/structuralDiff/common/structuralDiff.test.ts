@@ -19,9 +19,9 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/comm
 import { CommandsRegistry } from '@vswork/platform/commands/common/commands.js';
 import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
 
-import { Range } from '../../../../../../src/vs/editor/common/core/range.js';
-import { IDocumentDiff, IDocumentDiffProviderOptions } from '../../../../../../src/vs/editor/common/diff/documentDiffProvider.js';
-import { linesDiffComputers } from '../../../../../../src/vs/editor/common/diff/linesDiffComputers.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { IDocumentDiff, IDocumentDiffProviderOptions } from '@/vs/editor/common/diff/documentDiffProvider.js';
+import { linesDiffComputers } from '@/vs/editor/common/diff/linesDiffComputers.js';
 import {
     StructuralDiff,
     StructuralDiffClassification,
@@ -31,16 +31,16 @@ import {
     StructuralDiffResult,
     StructuralDiffTag,
     SymbolKind
-} from '../../../../../../src/vs/editor/common/languages.js';
-import { ITextModel } from '../../../../../../src/vs/editor/common/model.js';
-import { IEditorWorkerService } from '../../../../../../src/vs/editor/common/services/editorWorker.js';
-import { ILanguageFeaturesService } from '../../../../../../src/vs/editor/common/services/languageFeatures.js';
-import { LanguageFeaturesService } from '../../../../../../src/vs/editor/common/services/languageFeaturesService.js';
-import { IResolvedTextEditorModel, ITextModelService } from '../../../../../../src/vs/editor/common/services/resolverService.js';
-import { ITextResourceConfigurationService } from '../../../../../../src/vs/editor/common/services/textResourceConfiguration.js';
-import { StructuralDiffs } from '../../../../../../src/vs/editor/contrib/structuralDiff/common/structuralDiff.js';
-import { createTextModel } from '../../../common/testTextModel.js';
-import '../../../../../../src/vs/editor/contrib/structuralDiff/common/structuralDiff.contribution.js';
+} from '@/vs/editor/common/languages.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { IEditorWorkerService } from '@/vs/editor/common/services/editorWorker.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+import { LanguageFeaturesService } from '@/vs/editor/common/services/languageFeaturesService.js';
+import { IResolvedTextEditorModel, ITextModelService } from '@/vs/editor/common/services/resolverService.js';
+import { ITextResourceConfigurationService } from '@/vs/editor/common/services/textResourceConfiguration.js';
+import { StructuralDiffs } from '@/vs/editor/contrib/structuralDiff/common/structuralDiff.js';
+import { createTextModel } from '@web/editor/tests/editor/common/testTextModel.js';
+import '@/vs/editor/contrib/structuralDiff/common/structuralDiff.contribution.js';
 
 suite('Structural diff', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

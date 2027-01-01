@@ -17,9 +17,8 @@ import type { ComponentType } from 'react';
 import { ApiConfirmationProvider } from '@/components/api';
 import { useApi } from '@/lib/hooks/use-api';
 import { useSelection } from '@/lib/hooks/use-selection';
-
-import { type Metadata, MetadataDialog } from './metadata';
-import { useFilters } from './use-filters';
+import { type Metadata, MetadataDialog } from '@/platform/routes/admin/metadata';
+import { useFilters } from '@/platform/routes/admin/use-filters';
 
 interface ListingProps<Row extends { id: string }> {
     title: string;

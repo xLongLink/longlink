@@ -5,11 +5,11 @@
 
 import { CancellationToken } from '@vswork/core/common/cancellation.js';
 
-import { mergeArrayPages } from '../client/pagination.js';
-import { ApiPaginationOptions, ApiRequestOptions } from '../client/request.js';
-import { numberSegment, pathSegment, repositoryPath, withQuery } from '../client/routing.js';
-import { parse } from '../client/schema.js';
-import { PageOptions, RepositoryRef } from '../client/types.js';
+import { mergeArrayPages } from '@/vs/platform/github/common/client/pagination.js';
+import { ApiPaginationOptions, ApiRequestOptions } from '@/vs/platform/github/common/client/request.js';
+import { numberSegment, pathSegment, repositoryPath, withQuery } from '@/vs/platform/github/common/client/routing.js';
+import { parse } from '@/vs/platform/github/common/client/schema.js';
+import { PageOptions, RepositoryRef } from '@/vs/platform/github/common/client/types.js';
 import {
     CheckAnnotation,
     CheckApp,
@@ -21,8 +21,8 @@ import {
     CommitStatus,
     IChecksClient,
     ListCheckRunsOptions
-} from './checks.js';
-import { CoreClient, parseCheckConclusion, parseCheckStatus } from './coreClient.js';
+} from '@/vs/platform/github/common/core/checks.js';
+import { CoreClient, parseCheckConclusion, parseCheckStatus } from '@/vs/platform/github/common/core/coreClient.js';
 
 export class ChecksClient implements IChecksClient {
     constructor(private readonly _client: CoreClient) {}

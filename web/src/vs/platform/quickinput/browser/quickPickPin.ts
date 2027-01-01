@@ -9,8 +9,8 @@ import { DisposableStore, IDisposable } from '@vswork/core/common/lifecycle.js';
 import { ThemeIcon } from '@vswork/core/common/themables.js';
 import { localize } from '@vswork/core/nls.js';
 
-import { IStorageService, StorageScope, StorageTarget } from '../../storage/common/storage.js';
-import { IQuickPick, IQuickPickItem, QuickPickItem } from '../common/quickInput.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+import { IQuickPick, IQuickPickItem, QuickPickItem } from '@/vs/platform/quickinput/common/quickInput.js';
 
 const pinButtonClass = ThemeIcon.asClassName(Codicon.pin);
 const pinnedButtonClass = ThemeIcon.asClassName(Codicon.pinned);

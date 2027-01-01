@@ -5,7 +5,7 @@
 
 import { asPromise } from '@vswork/core/common/async.js';
 import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import './media/searchEditor.css';
+import '@/vs/workbench/contrib/searchEditor/browser/media/searchEditor.css';
 import { bufferToReadable, VSBuffer } from '@vswork/core/common/buffer.js';
 import { CancellationToken } from '@vswork/core/common/cancellation.js';
 import { Codicon } from '@vswork/core/common/codicons.js';
@@ -34,32 +34,32 @@ import {
     IMoveResult,
     IRevertOptions,
     IUntypedEditorInput
-} from '../../../common/editor.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
-import { Memento } from '../../../common/memento.js';
-import { IPathService } from '../../../services/path/common/pathService.js';
-import { ISearchComplete, ISearchConfigurationProperties } from '../../../services/search/common/search.js';
-import { ITextFileSaveOptions, ITextFileService } from '../../../services/textfile/common/textfiles.js';
+} from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { Memento } from '@/vs/workbench/common/memento.js';
+import { IPathService } from '@/vs/workbench/services/path/common/pathService.js';
+import { ISearchComplete, ISearchConfigurationProperties } from '@/vs/workbench/services/search/common/search.js';
+import { ITextFileSaveOptions, ITextFileService } from '@/vs/workbench/services/textfile/common/textfiles.js';
 import {
     IWorkingCopy,
     IWorkingCopyBackup,
     IWorkingCopySaveEvent,
     WorkingCopyCapabilities
-} from '../../../services/workingCopy/common/workingCopy.js';
-import { IWorkingCopyService } from '../../../services/workingCopy/common/workingCopyService.js';
+} from '@/vs/workbench/services/workingCopy/common/workingCopy.js';
+import { IWorkingCopyService } from '@/vs/workbench/services/workingCopy/common/workingCopyService.js';
 import {
     SearchConfiguration,
     SearchEditorFindMatchClass,
     SearchEditorInputTypeId,
     SearchEditorScheme,
     SearchEditorWorkingCopyTypeId
-} from './constants.js';
-import { SearchConfigurationModel, SearchEditorModel, searchEditorModelFactory } from './searchEditorModel.js';
+} from '@/vs/workbench/contrib/searchEditor/browser/constants.js';
+import { SearchConfigurationModel, SearchEditorModel, searchEditorModelFactory } from '@/vs/workbench/contrib/searchEditor/browser/searchEditorModel.js';
 import {
     defaultSearchConfig,
     parseSavedSearchEditor,
     serializeSearchConfiguration
-} from './searchEditorSerialization.js';
+} from '@/vs/workbench/contrib/searchEditor/browser/searchEditorSerialization.js';
 
 export const SEARCH_EDITOR_EXT = '.code-search';
 

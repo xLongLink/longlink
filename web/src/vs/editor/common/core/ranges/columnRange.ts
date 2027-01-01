@@ -5,8 +5,8 @@
 
 import { BugIndicatingError } from '@vswork/core/common/errors.js';
 
-import { Range } from '../range.js';
-import { OffsetRange } from './offsetRange.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
 
 /**
  * Represents a 1-based range of columns.

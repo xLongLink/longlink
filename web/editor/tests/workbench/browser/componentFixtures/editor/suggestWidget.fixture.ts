@@ -33,7 +33,7 @@ import {
     createTextModel,
     defineComponentFixture,
     defineThemedFixtureGroup
-} from '../fixtureUtils.js';
+} from '@web/editor/tests/workbench/browser/componentFixtures/fixtureUtils.js';
 
 // CSS imports for the suggest widget
 import '@vswork/editor/contrib/suggest/browser/media/suggest.css';

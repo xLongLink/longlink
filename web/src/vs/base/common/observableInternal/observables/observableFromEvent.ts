@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IObservable, ITransaction } from '../base.js';
-import { EqualityComparer, Event, IDisposable, strictEquals } from '../commonFacade/deps.js';
-import { DebugLocation } from '../debugLocation.js';
-import { DebugNameData, DebugOwner, IDebugNameData } from '../debugName.js';
-import { getLogger } from '../logging/logging.js';
-import { subtransaction } from '../transaction.js';
-import { BaseObservable } from './baseObservable.js';
+import { IObservable, ITransaction } from '@/vs/base/common/observableInternal/base.js';
+import { EqualityComparer, Event, IDisposable, strictEquals } from '@/vs/base/common/observableInternal/commonFacade/deps.js';
+import { DebugLocation } from '@/vs/base/common/observableInternal/debugLocation.js';
+import { DebugNameData, DebugOwner, IDebugNameData } from '@/vs/base/common/observableInternal/debugName.js';
+import { getLogger } from '@/vs/base/common/observableInternal/logging/logging.js';
+import { subtransaction } from '@/vs/base/common/observableInternal/transaction.js';
+import { BaseObservable } from '@/vs/base/common/observableInternal/observables/baseObservable.js';
 
 export function observableFromEvent<T, TArgs = unknown>(
     owner: DebugOwner,

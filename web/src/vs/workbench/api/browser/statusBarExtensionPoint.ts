@@ -22,9 +22,9 @@ import { ExtensionIdentifier } from '@vswork/platform/extensions/common/extensio
 import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
 import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { STATUS_BAR_ERROR_ITEM_BACKGROUND, STATUS_BAR_WARNING_ITEM_BACKGROUND } from '../../common/theme.js';
-import { isProposedApiEnabled } from '../../services/extensions/common/extensions.js';
-import { ExtensionsRegistry } from '../../services/extensions/common/extensionsRegistry.js';
+import { STATUS_BAR_ERROR_ITEM_BACKGROUND, STATUS_BAR_WARNING_ITEM_BACKGROUND } from '@/vs/workbench/common/theme.js';
+import { isProposedApiEnabled } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { ExtensionsRegistry } from '@/vs/workbench/services/extensions/common/extensionsRegistry.js';
 import {
     IStatusbarEntry,
     IStatusbarEntryAccessor,
@@ -33,8 +33,8 @@ import {
     StatusbarAlignment as MainThreadStatusBarAlignment,
     StatusbarAlignment,
     StatusbarEntryKind
-} from '../../services/statusbar/browser/statusbar.js';
-import { asStatusBarItemIdentifier } from '../common/extHostTypes.js';
+} from '@/vs/workbench/services/statusbar/browser/statusbar.js';
+import { asStatusBarItemIdentifier } from '@/vs/workbench/api/common/extHostTypes.js';
 
 // --- service
 

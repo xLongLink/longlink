@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { DisposableStore, DisposableTracker, IDisposable, setDisposableTracker } from '../../../../src/vs/base/common/lifecycle.js';
-import { join } from '../../../../src/vs/base/common/path.js';
-import { isWindows } from '../../../../src/vs/base/common/platform.js';
-import { URI } from '../../../../src/vs/base/common/uri.js';
+import { DisposableStore, DisposableTracker, IDisposable, setDisposableTracker } from '@/vs/base/common/lifecycle.js';
+import { join } from '@/vs/base/common/path.js';
+import { isWindows } from '@/vs/base/common/platform.js';
+import { URI } from '@/vs/base/common/uri.js';
 
 export type ValueCallback<T = unknown> = (value: T | Promise<T>) => void;
 

@@ -13,14 +13,14 @@ import { IContextKeyService } from '@vswork/platform/contextkey/common/contextke
 import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
 import { bindContextKey, observableConfigValue } from '@vswork/platform/observable/common/platformObservableUtils.js';
 
-import { IViewsService } from '../../../services/views/common/viewsService.js';
-import { TestingConfigKeys } from './configuration.js';
-import { Testing } from './constants.js';
-import { TestCoverage } from './testCoverage.js';
-import { TestId } from './testId.js';
-import { TestingContextKeys } from './testingContextKeys.js';
-import { ITestRunTaskResults } from './testResult.js';
-import { ITestResultService } from './testResultService.js';
+import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
+import { TestingConfigKeys } from '@/vs/workbench/contrib/testing/common/configuration.js';
+import { Testing } from '@/vs/workbench/contrib/testing/common/constants.js';
+import { TestCoverage } from '@/vs/workbench/contrib/testing/common/testCoverage.js';
+import { TestId } from '@/vs/workbench/contrib/testing/common/testId.js';
+import { TestingContextKeys } from '@/vs/workbench/contrib/testing/common/testingContextKeys.js';
+import { ITestRunTaskResults } from '@/vs/workbench/contrib/testing/common/testResult.js';
+import { ITestResultService } from '@/vs/workbench/contrib/testing/common/testResultService.js';
 
 export const ITestCoverageService = createDecorator<ITestCoverageService>('testCoverageService');
 

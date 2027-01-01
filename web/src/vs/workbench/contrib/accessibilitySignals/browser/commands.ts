@@ -20,7 +20,7 @@ import { IConfigurationService } from '@vswork/platform/configuration/common/con
 import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
 import { IQuickInputService, IQuickPickItem } from '@vswork/platform/quickinput/common/quickInput.js';
 
-import { IPreferencesService } from '../../../services/preferences/common/preferences.js';
+import { IPreferencesService } from '@/vs/workbench/services/preferences/common/preferences.js';
 
 export class ShowSignalSoundHelp extends Action2 {
     static readonly ID = 'signals.sounds.help';

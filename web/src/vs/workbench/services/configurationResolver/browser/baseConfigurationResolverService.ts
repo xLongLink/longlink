@@ -28,18 +28,18 @@ import {
 import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
 import { IWorkspaceContextService, IWorkspaceFolderData } from '@vswork/platform/workspace/common/workspace.js';
 
-import { EditorResourceAccessor, SideBySideEditor } from '../../../common/editor.js';
-import { IEditorService } from '../../editor/common/editorService.js';
-import { IExtensionService } from '../../extensions/common/extensions.js';
-import { IPathService } from '../../path/common/pathService.js';
+import { EditorResourceAccessor, SideBySideEditor } from '@/vs/workbench/common/editor.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { IPathService } from '@/vs/workbench/services/path/common/pathService.js';
 import {
     ConfiguredInput,
     ResolvedConfiguration,
     VariableError,
     VariableKind
-} from '../common/configurationResolver.js';
-import { ConfigurationResolverExpression, IResolvedValue } from '../common/configurationResolverExpression.js';
-import { AbstractVariableResolverService } from '../common/variableResolver.js';
+} from '@/vs/workbench/services/configurationResolver/common/configurationResolver.js';
+import { ConfigurationResolverExpression, IResolvedValue } from '@/vs/workbench/services/configurationResolver/common/configurationResolverExpression.js';
+import { AbstractVariableResolverService } from '@/vs/workbench/services/configurationResolver/common/variableResolver.js';
 
 const LAST_INPUT_STORAGE_KEY = 'configResolveInputLru';
 const LAST_INPUT_CACHE_SIZE = 5;

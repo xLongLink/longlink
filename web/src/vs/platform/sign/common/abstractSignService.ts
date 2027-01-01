@@ -5,7 +5,7 @@
 
 import { asPromise } from '@vswork/core/common/async.js';
 
-import { IMessage, ISignService } from './sign.js';
+import { IMessage, ISignService } from '@/vs/platform/sign/common/sign.js';
 
 export interface IVsdaSigner {
     sign(arg: string): string;

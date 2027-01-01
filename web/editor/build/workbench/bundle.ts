@@ -6,17 +6,17 @@
 import * as fs from 'fs';
 import * as path from 'path';
 
-import { getGitCommitDate } from '../core/date.ts';
+import { getGitCommitDate } from '@web/editor/build/core/date.ts';
 import { Transpiler } from 'bun';
 import type { RawSourceMap } from 'source-map';
 
-import { createNLSCollector, finalizeNLS, nlsPlugin, postProcessNLS } from './nls-plugin.ts';
-import { adjustSourceMap, convertPrivateFields, type ConvertPrivateFieldsResult } from './private-to-property.ts';
-import { copyResources } from './resources.ts';
-import { rewriteSourceMappingURL } from './source-map-url.ts';
-import { compileBrowser } from './standalone.ts';
-import { optimizeSvgFiles } from './svg.ts';
-import { webScripts } from './targets.ts';
+import { createNLSCollector, finalizeNLS, nlsPlugin, postProcessNLS } from '@web/editor/build/workbench/nls-plugin.ts';
+import { adjustSourceMap, convertPrivateFields, type ConvertPrivateFieldsResult } from '@web/editor/build/workbench/private-to-property.ts';
+import { copyResources } from '@web/editor/build/workbench/resources.ts';
+import { rewriteSourceMappingURL } from '@web/editor/build/workbench/source-map-url.ts';
+import { compileBrowser } from '@web/editor/build/workbench/standalone.ts';
+import { optimizeSvgFiles } from '@web/editor/build/workbench/svg.ts';
+import { webScripts } from '@web/editor/build/workbench/targets.ts';
 
 const REPO_ROOT = path.resolve(import.meta.dirname, '../..');
 
@@ -55,12 +55,12 @@ export async function bundleToOutput(outDir: string, doMinify = true, sourceMapB
     // Map from JS file path to pre-mangle content + edits, for source map adjustment
     const mangleEdits = new Map<
         string,
-        { preMangleCode: string; edits: readonly import('./private-to-property.ts').TextEdit[] }
+        { preMangleCode: string; edits: readonly import('@web/editor/build/workbench/private-to-property.ts').TextEdit[] }
     >();
     // Map from JS file path to pre-NLS content + edits, for source map adjustment
     const nlsEdits = new Map<
         string,
-        { preNLSCode: string; edits: readonly import('./private-to-property.ts').TextEdit[] }
+        { preNLSCode: string; edits: readonly import('@web/editor/build/workbench/private-to-property.ts').TextEdit[] }
     >();
     // Adjust maps only after collecting all NLS and private field edits.
     const deferredMaps: { path: string; text: string; contents: Uint8Array }[] = [];

@@ -25,7 +25,7 @@ import {
     defineComponentFixture,
     defineThemedFixtureGroup,
     registerWorkbenchServices
-} from '../../fixtureUtils.js';
+} from '@web/editor/tests/workbench/browser/componentFixtures/fixtureUtils.js';
 import '@vswork/editor/contrib/inlineCompletions/browser/inlineCompletions.contribution.js';
 import {
     InlineCompletionsSource,

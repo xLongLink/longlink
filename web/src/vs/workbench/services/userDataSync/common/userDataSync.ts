@@ -21,7 +21,7 @@ import {
     SyncStatus
 } from '@vswork/platform/userDataSync/common/userDataSync.js';
 
-import { IView } from '../../../common/views.js';
+import { IView } from '@/vs/workbench/common/views.js';
 
 export interface IUserDataSyncAccount {
     readonly authenticationProviderId: string;

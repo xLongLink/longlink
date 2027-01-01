@@ -6,11 +6,11 @@
 import { illegalArgument, onUnexpectedError } from '@vswork/core/common/errors.js';
 import * as vscode from 'vscode';
 
-import { MainThreadNotebookEditorsShape } from './extHost.protocol.js';
-import { ExtHostNotebookDocument } from './extHostNotebookDocument.js';
-import * as extHostConverter from './extHostTypeConverters.js';
-import * as extHostTypes from './extHostTypes.js';
-import { NotebookRange } from './extHostTypes.js';
+import { MainThreadNotebookEditorsShape } from '@/vs/workbench/api/common/extHost.protocol.js';
+import { ExtHostNotebookDocument } from '@/vs/workbench/api/common/extHostNotebookDocument.js';
+import * as extHostConverter from '@/vs/workbench/api/common/extHostTypeConverters.js';
+import * as extHostTypes from '@/vs/workbench/api/common/extHostTypes.js';
+import { NotebookRange } from '@/vs/workbench/api/common/extHostTypes.js';
 
 export class ExtHostNotebookEditor {
     public static readonly apiEditorsToExtHost = new WeakMap<vscode.NotebookEditor, ExtHostNotebookEditor>();

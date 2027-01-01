@@ -26,19 +26,19 @@ import { IUndoRedoService } from '@vswork/platform/undoRedo/common/undoRedo.js';
 import {
     insertCellAtIndex,
     runDeleteAction
-} from '../../../../../../src/vs/workbench/contrib/notebook/browser/controller/cellOperations.js';
-import { IBaseCellEditorOptions } from '../../../../../../src/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
-import { NotebookOptions } from '../../../../../../src/vs/workbench/contrib/notebook/browser/notebookOptions.js';
-import { NotebookEventDispatcher } from '../../../../../../src/vs/workbench/contrib/notebook/browser/viewModel/eventDispatcher.js';
-import { NotebookViewModel } from '../../../../../../src/vs/workbench/contrib/notebook/browser/viewModel/notebookViewModelImpl.js';
-import { ViewContext } from '../../../../../../src/vs/workbench/contrib/notebook/browser/viewModel/viewContext.js';
-import { NotebookTextModel } from '../../../../../../src/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
-import { CellKind, diff } from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookCommon.js';
-import { INotebookExecutionStateService } from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookExecutionStateService.js';
-import { INotebookLoggingService } from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookLoggingService.js';
-import { ICellRange } from '../../../../../../src/vs/workbench/contrib/notebook/common/notebookRange.js';
-import { ILanguageDetectionService } from '../../../../../../src/vs/workbench/services/languageDetection/common/languageDetectionWorkerService.js';
-import { NotebookEditorTestModel, setupInstantiationService, withTestNotebook } from './testNotebookEditor.js';
+} from '@/vs/workbench/contrib/notebook/browser/controller/cellOperations.js';
+import { IBaseCellEditorOptions } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { NotebookOptions } from '@/vs/workbench/contrib/notebook/browser/notebookOptions.js';
+import { NotebookEventDispatcher } from '@/vs/workbench/contrib/notebook/browser/viewModel/eventDispatcher.js';
+import { NotebookViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/notebookViewModelImpl.js';
+import { ViewContext } from '@/vs/workbench/contrib/notebook/browser/viewModel/viewContext.js';
+import { NotebookTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
+import { CellKind, diff } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { INotebookExecutionStateService } from '@/vs/workbench/contrib/notebook/common/notebookExecutionStateService.js';
+import { INotebookLoggingService } from '@/vs/workbench/contrib/notebook/common/notebookLoggingService.js';
+import { ICellRange } from '@/vs/workbench/contrib/notebook/common/notebookRange.js';
+import { ILanguageDetectionService } from '@/vs/workbench/services/languageDetection/common/languageDetectionWorkerService.js';
+import { NotebookEditorTestModel, setupInstantiationService, withTestNotebook } from '@web/editor/tests/workbench/contrib/notebook/browser/testNotebookEditor.js';
 
 suite('NotebookViewModel', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

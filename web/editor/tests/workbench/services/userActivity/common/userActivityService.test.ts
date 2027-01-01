@@ -13,7 +13,7 @@ import {
     IMarkActiveOptions,
     IUserActivityService,
     UserActivityService
-} from '../../../../../../src/vs/workbench/services/userActivity/common/userActivityService.js';
+} from '@/vs/workbench/services/userActivity/common/userActivityService.js';
 
 const MARK_INACTIVE_DEBOUNCE = 10_000;
 

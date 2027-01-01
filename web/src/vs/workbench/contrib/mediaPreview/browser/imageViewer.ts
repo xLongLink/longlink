@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import './media/imageViewer.css';
+import '@/vs/workbench/contrib/mediaPreview/browser/media/imageViewer.css';
 import {
     $,
     addDisposableListener,
@@ -30,8 +30,8 @@ import { IContextMenuService } from '@vswork/platform/contextview/browser/contex
 import { WebWorkerDescriptor } from '@vswork/platform/webWorker/browser/webWorkerDescriptor.js';
 import { IWebWorkerService } from '@vswork/platform/webWorker/browser/webWorkerService.js';
 
-import { IEditorPane } from '../../../common/editor.js';
-import { ImageEncoderWorker } from './imageEncoderWorker.js';
+import { IEditorPane } from '@/vs/workbench/common/editor.js';
+import { ImageEncoderWorker } from '@/vs/workbench/contrib/mediaPreview/browser/imageEncoderWorker.js';
 
 /**
  * Either a numeric zoom factor (`1` is the natural size) or `'fit'` to scale the image to fit

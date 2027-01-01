@@ -18,7 +18,7 @@ import {
     SESSIONS_EDITOR_WORD_WRAP_SETTING,
     SessionsDiffViewModeContext,
     SessionsWordWrap
-} from '../common/diffEditorOptionsService.js';
+} from '@/vs/workbench/services/editor/common/diffEditorOptionsService.js';
 
 const VIEW_MODE_STORAGE_KEY = 'sessions.diffEditor.viewMode';
 const LEGACY_RENDER_SIDE_BY_SIDE_STORAGE_KEY = 'sessions.diffEditor.renderSideBySide';

@@ -30,8 +30,8 @@ import {
     WorkspaceFolder
 } from '@vswork/platform/workspace/common/workspace.js';
 
-import { WorkspaceFolderLocationService } from '../../../../../../src/vs/workbench/services/workspaces/common/workspaceFolderLocationService.js';
-import { TestContextService } from '../../../common/workbenchTestServices.js';
+import { WorkspaceFolderLocationService } from '@/vs/workbench/services/workspaces/common/workspaceFolderLocationService.js';
+import { TestContextService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
 
 suite('WorkspaceFolderLocationService', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

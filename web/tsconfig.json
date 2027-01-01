@@ -2,6 +2,8 @@
     "compilerOptions": {
         "paths": {
             "@/*": ["./src/*"],
+            "@web/*": ["./*"],
+            "@ide/protocol.json": ["../ide/protocol.json"],
             "@vswork/ui/*": ["./src/ui/*"],
             "@vswork/core/nls.js": ["./src/vs/nls.ts"],
             "@vswork/core/amdX.js": ["./src/vs/amdX.ts"],

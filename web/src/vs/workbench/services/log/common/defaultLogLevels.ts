@@ -22,8 +22,8 @@ import {
     parseLogLevel
 } from '@vswork/platform/log/common/log.js';
 
-import { IJSONEditingService } from '../../configuration/common/jsonEditing.js';
-import { IWorkbenchEnvironmentService } from '../../environment/common/environmentService.js';
+import { IJSONEditingService } from '@/vs/workbench/services/configuration/common/jsonEditing.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
 
 interface ParsedArgvLogLevels {
     default?: LogLevel;

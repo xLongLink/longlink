@@ -3,7 +3,7 @@
 import { html } from '@vswork/core/browser/lit.js';
 import { ThemeIcon } from '@vswork/core/common/themables.js';
 
-import { EditorElement } from './element.js';
+import { EditorElement } from '@/ui/element.js';
 
 export class Icon extends EditorElement {
     static override properties = { name: { type: String } };

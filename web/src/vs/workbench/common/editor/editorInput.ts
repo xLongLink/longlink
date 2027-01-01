@@ -25,7 +25,7 @@ import {
     isEditorInput,
     IUntypedEditorInput,
     Verbosity
-} from '../editor.js';
+} from '@/vs/workbench/common/editor.js';
 
 export interface IEditorCloseHandler {
     /**

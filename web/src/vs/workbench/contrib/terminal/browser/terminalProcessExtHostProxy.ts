@@ -17,8 +17,8 @@ import {
     ProcessPropertyType
 } from '@vswork/platform/terminal/common/terminal.js';
 
-import { ITerminalProcessExtHostProxy } from '../common/terminal.js';
-import { ITerminalService } from './terminal.js';
+import { ITerminalProcessExtHostProxy } from '@/vs/workbench/contrib/terminal/common/terminal.js';
+import { ITerminalService } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
 
 export class TerminalProcessExtHostProxy
     extends Disposable

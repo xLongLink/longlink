@@ -8,7 +8,7 @@ import { mainWindow } from '@vswork/core/browser/window.js';
 import { Event } from '@vswork/core/common/event.js';
 import { Disposable, MutableDisposable } from '@vswork/core/common/lifecycle.js';
 
-import { IUserActivityService } from '../common/userActivityService.js';
+import { IUserActivityService } from '@/vs/workbench/services/userActivity/common/userActivityService.js';
 
 /**
  * This uses a time interval and checks whether there's any activity in that

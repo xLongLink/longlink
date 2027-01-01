@@ -27,12 +27,12 @@ import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 import type { IDecoration, IDecorationOptions, Terminal } from '@xterm/xterm';
 import { stub } from 'sinon';
 
-import { MODERN_SIDE_BAR_BACKGROUND, PANEL_BACKGROUND, SIDE_BAR_BACKGROUND } from '../../../../../../../src/vs/workbench/common/theme.js';
-import { IViewDescriptorService, ViewContainerLocation } from '../../../../../../../src/vs/workbench/common/views.js';
-import { registerEdgeScrollbar } from '../../../../../../../src/vs/workbench/contrib/modernUI/browser/edgeScrollbar.js';
-import { TerminalInstanceColorProvider } from '../../../../../../../src/vs/workbench/contrib/terminal/browser/terminalInstance.js';
-import { XtermTerminal } from '../../../../../../../src/vs/workbench/contrib/terminal/browser/xterm/xtermTerminal.js';
-import { ITerminalConfiguration } from '../../../../../../../src/vs/workbench/contrib/terminal/common/terminal.js';
+import { MODERN_SIDE_BAR_BACKGROUND, PANEL_BACKGROUND, SIDE_BAR_BACKGROUND } from '@/vs/workbench/common/theme.js';
+import { IViewDescriptorService, ViewContainerLocation } from '@/vs/workbench/common/views.js';
+import { registerEdgeScrollbar } from '@/vs/workbench/contrib/modernUI/browser/edgeScrollbar.js';
+import { TerminalInstanceColorProvider } from '@/vs/workbench/contrib/terminal/browser/terminalInstance.js';
+import { XtermTerminal } from '@/vs/workbench/contrib/terminal/browser/xterm/xtermTerminal.js';
+import { ITerminalConfiguration } from '@/vs/workbench/contrib/terminal/common/terminal.js';
 import {
     registerColors,
     TERMINAL_BACKGROUND_COLOR,
@@ -42,13 +42,13 @@ import {
     TERMINAL_INACTIVE_SELECTION_BACKGROUND_COLOR,
     TERMINAL_SELECTION_BACKGROUND_COLOR,
     TERMINAL_SELECTION_FOREGROUND_COLOR
-} from '../../../../../../../src/vs/workbench/contrib/terminal/common/terminalColorRegistry.js';
-import { IWorkbenchEnvironmentService } from '../../../../../../../src/vs/workbench/services/environment/common/environmentService.js';
-import { LayoutSettings } from '../../../../../../../src/vs/workbench/services/layout/browser/layoutService.js';
-import { ILifecycleService } from '../../../../../../../src/vs/workbench/services/lifecycle/common/lifecycle.js';
-import { workbenchInstantiationService } from '../../../../browser/workbenchTestServices.js';
-import { TestLifecycleService } from '../../../../common/workbenchTestServices.js';
-import { TestViewDescriptorService, TestWebglAddon, TestXtermAddonImporter } from './xtermTestUtils.js';
+} from '@/vs/workbench/contrib/terminal/common/terminalColorRegistry.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { LayoutSettings } from '@/vs/workbench/services/layout/browser/layoutService.js';
+import { ILifecycleService } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
+import { workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
+import { TestLifecycleService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
+import { TestViewDescriptorService, TestWebglAddon, TestXtermAddonImporter } from '@web/editor/tests/workbench/contrib/terminal/browser/xterm/xtermTestUtils.js';
 
 registerColors();
 

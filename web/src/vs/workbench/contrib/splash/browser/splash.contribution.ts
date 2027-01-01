@@ -7,9 +7,9 @@ import { asPromise } from '@vswork/core/common/async.js';
 import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
 import { IPartsSplash } from '@vswork/platform/theme/common/themeService.js';
 
-import { registerWorkbenchContribution2, WorkbenchPhase } from '../../../common/contributions.js';
-import { PartsSplash } from './partsSplash.js';
-import { ISplashStorageService } from './splash.js';
+import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
+import { PartsSplash } from '@/vs/workbench/contrib/splash/browser/partsSplash.js';
+import { ISplashStorageService } from '@/vs/workbench/contrib/splash/browser/splash.js';
 
 registerSingleton(
     ISplashStorageService,

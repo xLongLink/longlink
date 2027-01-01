@@ -26,9 +26,9 @@ import {
     MINIMUM_FONT_WEIGHT,
     MINIMUM_LETTER_SPACING,
     TERMINAL_CONFIG_SECTION
-} from '../common/terminal.js';
-import { ITerminalConfigurationService, LinuxDistro } from './terminal.js';
-import type { IXtermCore } from './xterm-private.js';
+} from '@/vs/workbench/contrib/terminal/common/terminal.js';
+import { ITerminalConfigurationService, LinuxDistro } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
+import type { IXtermCore } from '@/vs/workbench/contrib/terminal/browser/xterm-private.js';
 
 // #region TerminalConfigurationService
 

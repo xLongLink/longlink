@@ -11,9 +11,9 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/comm
 import {
     EditorViewBracketGuideColors,
     toEditorViewBracketGuide
-} from '../../../../../../src/vs/editor/browser/viewParts/editorViewGpu/editorViewGuides.js';
-import { BracketPairGuidesClassNames } from '../../../../../../src/vs/editor/common/model/guidesTextModelPart.js';
-import { IndentGuide, IndentGuideHorizontalLine } from '../../../../../../src/vs/editor/common/textModelGuides.js';
+} from '@/vs/editor/browser/viewParts/editorViewGpu/editorViewGuides.js';
+import { BracketPairGuidesClassNames } from '@/vs/editor/common/model/guidesTextModelPart.js';
+import { IndentGuide, IndentGuideHorizontalLine } from '@/vs/editor/common/textModelGuides.js';
 
 suite('EditorView bracket guides', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

@@ -6,7 +6,7 @@
 import * as dom from '@vswork/core/browser/dom.js';
 import { onUnexpectedError } from '@vswork/core/common/errors.js';
 import * as nls from '@vswork/core/nls.js';
-import './notebookFindReplaceWidget.css';
+import '@/vs/workbench/contrib/notebook/browser/contrib/find/notebookFindReplaceWidget.css';
 import { ActionBar } from '@vswork/ui/base/actionbar/actionbar.js';
 import { IActionViewItemOptions } from '@vswork/ui/base/actionbar/actionViewItems.js';
 import { AnchorAlignment, IContextViewProvider } from '@vswork/ui/base/contextview/contextview.js';
@@ -64,17 +64,17 @@ import {
 import { registerIcon, widgetClose } from '@vswork/platform/theme/common/iconRegistry.js';
 import { registerThemingParticipant } from '@vswork/platform/theme/common/themeService.js';
 
-import { NotebookFindScopeType, NotebookSetting } from '../../../common/notebookCommon.js';
-import { ICellRange } from '../../../common/notebookRange.js';
+import { NotebookFindScopeType, NotebookSetting } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { ICellRange } from '@/vs/workbench/contrib/notebook/common/notebookRange.js';
 import {
     ICellModelDecorations,
     ICellModelDeltaDecorations,
     ICellViewModel,
     INotebookDeltaDecoration,
     INotebookEditor
-} from '../../notebookBrowser.js';
-import { NotebookFindFilters } from './findFilters.js';
-import { IShowNotebookFindWidgetOptions } from './notebookFindWidget.js';
+} from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { NotebookFindFilters } from '@/vs/workbench/contrib/notebook/browser/contrib/find/findFilters.js';
+import { IShowNotebookFindWidgetOptions } from '@/vs/workbench/contrib/notebook/browser/contrib/find/notebookFindWidget.js';
 
 const NLS_FIND_INPUT_LABEL = nls.localize('label.find', 'Find');
 const NLS_FIND_INPUT_PLACEHOLDER = nls.localize('placeholder.find', 'Find');

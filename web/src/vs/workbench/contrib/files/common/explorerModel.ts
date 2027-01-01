@@ -21,9 +21,9 @@ import { FileSystemProviderCapabilities, IFileService, IFileStat } from '@vswork
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
 
-import { IFilesConfigurationService } from '../../../services/filesConfiguration/common/filesConfigurationService.js';
-import { ExplorerFileNestingTrie } from './explorerFileNestingTrie.js';
-import { IFilesConfiguration, SortOrder } from './files.js';
+import { IFilesConfigurationService } from '@/vs/workbench/services/filesConfiguration/common/filesConfigurationService.js';
+import { ExplorerFileNestingTrie } from '@/vs/workbench/contrib/files/common/explorerFileNestingTrie.js';
+import { IFilesConfiguration, SortOrder } from '@/vs/workbench/contrib/files/common/files.js';
 
 export class ExplorerModel implements IDisposable {
     private _roots!: ExplorerItem[];

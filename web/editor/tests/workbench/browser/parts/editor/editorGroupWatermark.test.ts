@@ -31,9 +31,9 @@ import { TestNotificationService } from '@vswork/platform/tests/notification/com
 import { getIconRegistry } from '@vswork/platform/theme/common/iconRegistry.js';
 import { IWorkspaceContextService, WorkbenchState } from '@vswork/platform/workspace/common/workspace.js';
 
-import { EditorGroupWatermark } from '../../../../../../src/vs/workbench/browser/parts/editor/editorGroupWatermark.js';
-import { TestContextService } from '../../../common/workbenchTestServices.js';
-import { workbenchInstantiationService } from '../../workbenchTestServices.js';
+import { EditorGroupWatermark } from '@/vs/workbench/browser/parts/editor/editorGroupWatermark.js';
+import { TestContextService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
+import { workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 
 suite('EditorGroupWatermark', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

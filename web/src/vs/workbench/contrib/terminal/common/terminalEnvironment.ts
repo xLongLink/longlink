@@ -20,7 +20,7 @@ import {
 import { escapeNonWindowsPath } from '@vswork/platform/terminal/common/terminalEnvironment.js';
 import { IWorkspaceContextService, IWorkspaceFolder } from '@vswork/platform/workspace/common/workspace.js';
 
-import { IHistoryService } from '../../../services/history/common/history.js';
+import { IHistoryService } from '@/vs/workbench/services/history/common/history.js';
 
 export * from '@vswork/platform/terminal/common/terminalProcessEnvironment.js';
 

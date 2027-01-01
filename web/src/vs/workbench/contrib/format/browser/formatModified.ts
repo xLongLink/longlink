@@ -21,8 +21,8 @@ import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 import { Progress } from '@vswork/platform/progress/common/progress.js';
 
-import { IQuickDiffService } from '../../scm/common/quickDiff.js';
-import { getOriginalResource } from '../../scm/common/quickDiffService.js';
+import { IQuickDiffService } from '@/vs/workbench/contrib/scm/common/quickDiff.js';
+import { getOriginalResource } from '@/vs/workbench/contrib/scm/common/quickDiffService.js';
 
 registerEditorAction(
     class FormatModifiedAction extends EditorAction {

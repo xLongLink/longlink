@@ -8,9 +8,9 @@ import * as assert from 'assert';
 import { CancellationToken } from '@vswork/core/common/cancellation.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { Range } from '../../../../../../src/vs/editor/common/core/range.js';
-import { IColorInformation } from '../../../../../../src/vs/editor/common/languages.js';
-import { DefaultDocumentColorProvider } from '../../../../../../src/vs/editor/contrib/colorPicker/browser/defaultDocumentColorProvider.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { IColorInformation } from '@/vs/editor/common/languages.js';
+import { DefaultDocumentColorProvider } from '@/vs/editor/contrib/colorPicker/browser/defaultDocumentColorProvider.js';
 
 suite('DefaultDocumentColorProvider', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

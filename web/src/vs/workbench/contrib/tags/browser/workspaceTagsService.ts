@@ -7,7 +7,7 @@ import { URI } from '@vswork/core/common/uri.js';
 import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
 import { IWorkspace, WorkbenchState } from '@vswork/platform/workspace/common/workspace.js';
 
-import { IWorkspaceTagsService, Tags } from '../common/workspaceTags.js';
+import { IWorkspaceTagsService, Tags } from '@/vs/workbench/contrib/tags/common/workspaceTags.js';
 
 export class NoOpWorkspaceTagsService implements IWorkspaceTagsService {
     declare readonly _serviceBrand: undefined;

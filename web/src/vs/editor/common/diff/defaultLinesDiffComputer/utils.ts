@@ -5,8 +5,8 @@
 
 import { CharCode } from '@vswork/core/common/charCode.js';
 
-import { LineRange } from '../../core/ranges/lineRange.js';
-import { DetailedLineRangeMapping } from '../rangeMapping.js';
+import { LineRange } from '@/vs/editor/common/core/ranges/lineRange.js';
+import { DetailedLineRangeMapping } from '@/vs/editor/common/diff/rangeMapping.js';
 
 export class Array2D<T> {
     private readonly array: T[] = [];

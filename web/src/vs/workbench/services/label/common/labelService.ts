@@ -45,15 +45,15 @@ import {
     IWorkbenchContribution,
     registerWorkbenchContribution2,
     WorkbenchPhase
-} from '../../../common/contributions.js';
-import { Memento } from '../../../common/memento.js';
-import { IWorkbenchEnvironmentService } from '../../environment/common/environmentService.js';
-import { isProposedApiEnabled } from '../../extensions/common/extensions.js';
-import { ExtensionsRegistry } from '../../extensions/common/extensionsRegistry.js';
-import { ILifecycleService } from '../../lifecycle/common/lifecycle.js';
-import { IPathService } from '../../path/common/pathService.js';
-import { IRemoteAgentService } from '../../remote/common/remoteAgentService.js';
-import { ResourceLabelTemplate } from './resourceLabelTemplate.js';
+} from '@/vs/workbench/common/contributions.js';
+import { Memento } from '@/vs/workbench/common/memento.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { isProposedApiEnabled } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { ExtensionsRegistry } from '@/vs/workbench/services/extensions/common/extensionsRegistry.js';
+import { ILifecycleService } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
+import { IPathService } from '@/vs/workbench/services/path/common/pathService.js';
+import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
+import { ResourceLabelTemplate } from '@/vs/workbench/services/label/common/resourceLabelTemplate.js';
 
 const resourceLabelFormattersExtPoint = ExtensionsRegistry.registerExtensionPoint<ResourceLabelFormatter[]>({
     extensionPoint: 'resourceLabelFormatters',

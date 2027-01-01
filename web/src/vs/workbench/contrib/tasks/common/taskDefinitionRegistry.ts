@@ -15,8 +15,8 @@ import { ExtensionIdentifier } from '@vswork/platform/extensions/common/extensio
 import {
     ExtensionMessageCollector,
     ExtensionsRegistry
-} from '../../../services/extensions/common/extensionsRegistry.js';
-import * as Tasks from './tasks.js';
+} from '@/vs/workbench/services/extensions/common/extensionsRegistry.js';
+import * as Tasks from '@/vs/workbench/contrib/tasks/common/tasks.js';
 
 const taskDefinitionSchema: IJSONSchema = {
     type: 'object',

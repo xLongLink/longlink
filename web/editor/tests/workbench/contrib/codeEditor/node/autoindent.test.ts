@@ -39,7 +39,7 @@ import { TestInstantiationService } from '@vswork/platform/tests/instantiation/c
 import {
     ILanguageConfiguration,
     LanguageConfigurationFileHandler
-} from '../../../../../../src/vs/workbench/contrib/codeEditor/common/languageConfigurationExtensionPoint.js';
+} from '@/vs/workbench/contrib/codeEditor/common/languageConfigurationExtensionPoint.js';
 
 function getIRange(range: IRange): IRange {
     return {

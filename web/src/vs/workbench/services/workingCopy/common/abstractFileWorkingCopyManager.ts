@@ -11,8 +11,8 @@ import { URI } from '@vswork/core/common/uri.js';
 import { IFileService } from '@vswork/platform/files/common/files.js';
 import { ILogService } from '@vswork/platform/log/common/log.js';
 
-import { IFileWorkingCopy, IFileWorkingCopyModel } from './fileWorkingCopy.js';
-import { IWorkingCopyBackupService } from './workingCopyBackup.js';
+import { IFileWorkingCopy, IFileWorkingCopyModel } from '@/vs/workbench/services/workingCopy/common/fileWorkingCopy.js';
+import { IWorkingCopyBackupService } from '@/vs/workbench/services/workingCopy/common/workingCopyBackup.js';
 
 export interface IBaseFileWorkingCopyManager<
     M extends IFileWorkingCopyModel,

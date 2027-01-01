@@ -6,8 +6,8 @@
 import { IStringDictionary } from '@vswork/core/common/collections.js';
 import { Event } from '@vswork/core/common/event.js';
 
-import { ILogService } from '../../log/common/log.js';
-import { AbstractPolicyService, IPolicyService, PolicyDefinition, PolicyValue } from './policy.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { AbstractPolicyService, IPolicyService, PolicyDefinition, PolicyValue } from '@/vs/platform/policy/common/policy.js';
 
 export class MultiplexPolicyService extends AbstractPolicyService implements IPolicyService {
     constructor(

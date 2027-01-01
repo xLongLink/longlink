@@ -13,10 +13,10 @@ import {
 import { IQuickInputService } from '@vswork/platform/quickinput/common/quickInput.js';
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 
-import { getQuickNavigateHandler } from '../../../../browser/quickaccess.js';
-import { registerTerminalAction } from '../../../terminal/browser/terminalActions.js';
-import { TerminalContextKeys } from '../../../terminal/common/terminalContextKey.js';
-import { TerminalQuickAccessProvider } from './terminalQuickAccess.js';
+import { getQuickNavigateHandler } from '@/vs/workbench/browser/quickaccess.js';
+import { registerTerminalAction } from '@/vs/workbench/contrib/terminal/browser/terminalActions.js';
+import { TerminalContextKeys } from '@/vs/workbench/contrib/terminal/common/terminalContextKey.js';
+import { TerminalQuickAccessProvider } from '@/vs/workbench/contrib/terminalContrib/quickAccess/browser/terminalQuickAccess.js';
 
 const enum TerminalQuickAccessCommandId {
     QuickOpenTerm = 'workbench.action.quickOpenTerm'

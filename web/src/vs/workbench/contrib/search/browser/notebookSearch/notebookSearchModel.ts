@@ -20,46 +20,46 @@ import {
     ITextSearchMatch,
     ITextSearchPreviewOptions,
     resultIsMatch
-} from '../../../../services/search/common/search.js';
-import { getTextSearchMatchWithModelContext } from '../../../../services/search/common/searchHelpers.js';
-import { FindMatchDecorationModel } from '../../../notebook/browser/contrib/find/findMatchDecorationModel.js';
-import { CellFindMatchModel } from '../../../notebook/browser/contrib/find/findModel.js';
+} from '@/vs/workbench/services/search/common/search.js';
+import { getTextSearchMatchWithModelContext } from '@/vs/workbench/services/search/common/searchHelpers.js';
+import { FindMatchDecorationModel } from '@/vs/workbench/contrib/notebook/browser/contrib/find/findMatchDecorationModel.js';
+import { CellFindMatchModel } from '@/vs/workbench/contrib/notebook/browser/contrib/find/findModel.js';
 import {
     CellFindMatchWithIndex,
     CellWebviewFindMatch,
     ICellViewModel
-} from '../../../notebook/browser/notebookBrowser.js';
-import { NotebookEditorWidget } from '../../../notebook/browser/notebookEditorWidget.js';
-import { INotebookEditorService } from '../../../notebook/browser/services/notebookEditorService.js';
-import { NotebookCellsChangeType } from '../../../notebook/common/notebookCommon.js';
-import { CellSearchModel } from '../../common/cellSearchModel.js';
+} from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { NotebookEditorWidget } from '@/vs/workbench/contrib/notebook/browser/notebookEditorWidget.js';
+import { INotebookEditorService } from '@/vs/workbench/contrib/notebook/browser/services/notebookEditorService.js';
+import { NotebookCellsChangeType } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { CellSearchModel } from '@/vs/workbench/contrib/search/common/cellSearchModel.js';
 import {
     INotebookCellMatchNoModel,
     isINotebookFileMatchNoModel,
     rawCellPrefix
-} from '../../common/searchNotebookHelpers.js';
-import { IReplaceService } from '../replace.js';
-import { FileMatchImpl } from '../searchTreeModel/fileMatch.js';
-import { MatchImpl, textSearchResultToMatches } from '../searchTreeModel/match.js';
+} from '@/vs/workbench/contrib/search/common/searchNotebookHelpers.js';
+import { IReplaceService } from '@/vs/workbench/contrib/search/browser/replace.js';
+import { FileMatchImpl } from '@/vs/workbench/contrib/search/browser/searchTreeModel/fileMatch.js';
+import { MatchImpl, textSearchResultToMatches } from '@/vs/workbench/contrib/search/browser/searchTreeModel/match.js';
 import {
     ISearchTreeFolderMatch,
     ISearchTreeFolderMatchWorkspaceRoot,
     ISearchTreeMatch,
     MATCH_PREFIX
-} from '../searchTreeModel/searchTreeCommon.js';
+} from '@/vs/workbench/contrib/search/browser/searchTreeModel/searchTreeCommon.js';
 import {
     ICellMatch,
     IMatchInNotebook,
     INotebookFileInstanceMatch,
     isIMatchInNotebook
-} from './notebookSearchModelBase.js';
+} from '@/vs/workbench/contrib/search/browser/notebookSearch/notebookSearchModelBase.js';
 import {
     contentMatchesToTextSearchMatches,
     INotebookCellMatchWithModel,
     isINotebookCellMatchWithModel,
     isINotebookFileMatchWithModel,
     webviewMatchesToTextSearchMatches
-} from './searchNotebookHelpers.js';
+} from '@/vs/workbench/contrib/search/browser/notebookSearch/searchNotebookHelpers.js';
 
 export class MatchInNotebook extends MatchImpl implements IMatchInNotebook {
     private _webviewIndex: number | undefined;

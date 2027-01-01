@@ -10,9 +10,9 @@ import { basename } from '@vswork/core/common/path.js';
 import { localize } from '@vswork/core/nls.js';
 import { type IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
 
-import type { ITerminalStatusHoverAction } from '../common/terminal.js';
-import { TerminalStorageKeys } from '../common/terminalStorageKeys.js';
-import { ITerminalInstance } from './terminal.js';
+import type { ITerminalStatusHoverAction } from '@/vs/workbench/contrib/terminal/common/terminal.js';
+import { TerminalStorageKeys } from '@/vs/workbench/contrib/terminal/common/terminalStorageKeys.js';
+import { ITerminalInstance } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
 
 export function getInstanceHoverInfo(
     instance: ITerminalInstance,

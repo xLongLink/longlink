@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import './media/keybindingsEditor.css';
+import '@/vs/workbench/contrib/preferences/browser/media/keybindingsEditor.css';
 import * as DOM from '@vswork/core/browser/dom.js';
 import { ActionBar } from '@vswork/ui/base/actionbar/actionbar.js';
 import { IActionViewItemOptions } from '@vswork/ui/base/actionbar/actionViewItems.js';
@@ -72,21 +72,21 @@ import {
     registerThemingParticipant
 } from '@vswork/platform/theme/common/themeService.js';
 
-import { registerNavigableContainer } from '../../../browser/actions/widgetNavigationCommands.js';
-import { EditorPane } from '../../../browser/parts/editor/editorPane.js';
-import { IEditorOpenContext } from '../../../common/editor.js';
-import { WORKBENCH_BACKGROUND } from '../../../common/theme.js';
-import { IEditorGroup } from '../../../services/editor/common/editorGroupsService.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { IKeybindingEditingService } from '../../../services/keybinding/common/keybindingEditing.js';
-import { KeybindingsEditorInput } from '../../../services/preferences/browser/keybindingsEditorInput.js';
+import { registerNavigableContainer } from '@/vs/workbench/browser/actions/widgetNavigationCommands.js';
+import { EditorPane } from '@/vs/workbench/browser/parts/editor/editorPane.js';
+import { IEditorOpenContext } from '@/vs/workbench/common/editor.js';
+import { WORKBENCH_BACKGROUND } from '@/vs/workbench/common/theme.js';
+import { IEditorGroup } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IKeybindingEditingService } from '@/vs/workbench/services/keybinding/common/keybindingEditing.js';
+import { KeybindingsEditorInput } from '@/vs/workbench/services/preferences/browser/keybindingsEditorInput.js';
 import {
     KEYBINDING_ENTRY_TEMPLATE_ID,
     KeybindingsEditorModel
-} from '../../../services/preferences/browser/keybindingsEditorModel.js';
-import { IKeybindingItemEntry, IKeybindingsEditorPane } from '../../../services/preferences/common/preferences.js';
-import { AccessibilityVerbositySettingId } from '../../accessibility/browser/accessibilityConfiguration.js';
-import { SuggestEnabledInput } from '../../codeEditor/browser/suggestEnabledInput/suggestEnabledInput.js';
+} from '@/vs/workbench/services/preferences/browser/keybindingsEditorModel.js';
+import { IKeybindingItemEntry, IKeybindingsEditorPane } from '@/vs/workbench/services/preferences/common/preferences.js';
+import { AccessibilityVerbositySettingId } from '@/vs/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
+import { SuggestEnabledInput } from '@/vs/workbench/contrib/codeEditor/browser/suggestEnabledInput/suggestEnabledInput.js';
 import {
     CONTEXT_KEYBINDING_FOCUS,
     CONTEXT_KEYBINDINGS_EDITOR,
@@ -105,16 +105,16 @@ import {
     KEYBINDINGS_EDITOR_COMMAND_RESET,
     KEYBINDINGS_EDITOR_COMMAND_SHOW_SIMILAR,
     KEYBINDINGS_EDITOR_COMMAND_SORTBY_PRECEDENCE
-} from '../common/preferences.js';
-import { settingsTextInputBorder } from '../common/settingsEditorColorRegistry.js';
-import { DefineKeybindingWidget, KeybindingsSearchWidget } from './keybindingWidgets.js';
+} from '@/vs/workbench/contrib/preferences/common/preferences.js';
+import { settingsTextInputBorder } from '@/vs/workbench/contrib/preferences/common/settingsEditorColorRegistry.js';
+import { DefineKeybindingWidget, KeybindingsSearchWidget } from '@/vs/workbench/contrib/preferences/browser/keybindingWidgets.js';
 import {
     keybindingsAddIcon,
     keybindingsEditIcon,
     keybindingsRecordKeysIcon,
     keybindingsSortIcon,
     preferencesClearInputIcon
-} from './preferencesIcons.js';
+} from '@/vs/workbench/contrib/preferences/browser/preferencesIcons.js';
 
 const $ = DOM.$;
 

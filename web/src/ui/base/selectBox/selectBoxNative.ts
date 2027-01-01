@@ -16,7 +16,7 @@ import {
     ISelectBoxStyles,
     ISelectData,
     ISelectOptionItem
-} from './selectBox.js';
+} from '@/ui/base/selectBox/selectBox.js';
 
 export class SelectBoxNative extends Disposable implements ISelectBoxDelegate {
     private selectElement: HTMLSelectElement;

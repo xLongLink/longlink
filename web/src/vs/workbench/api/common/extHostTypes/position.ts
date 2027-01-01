@@ -6,7 +6,7 @@
 import { illegalArgument } from '@vswork/core/common/errors.js';
 import type * as vscode from 'vscode';
 
-import { es5ClassCompat } from './es5ClassCompat.js';
+import { es5ClassCompat } from '@/vs/workbench/api/common/extHostTypes/es5ClassCompat.js';
 
 @es5ClassCompat
 export class Position {

@@ -11,13 +11,13 @@ import { Event } from '@vswork/core/common/event.js';
 import { mock } from '@vswork/core/tests/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { createGitHubClientMetadata, GitHubRequestMetadata } from '../../../../../src/vs/platform/github/common/githubRequestMetadata.js';
-import { GitHubTransport } from '../../../../../src/vs/platform/github/common/githubTransport.js';
-import { GitHubClientMetadata, IGitHubEndpointProvider } from '../../../../../src/vs/platform/github/common/githubTypes.js';
-import { AccountHandle } from '../../../../../src/vs/platform/github/common/types.js';
-import { IProductService } from '../../../../../src/vs/platform/product/common/productService.js';
-import { requestUrl } from '../common/fetchRequest.js';
-import { FakeScheduler } from './fakeScheduler.js';
+import { createGitHubClientMetadata, GitHubRequestMetadata } from '@/vs/platform/github/common/githubRequestMetadata.js';
+import { GitHubTransport } from '@/vs/platform/github/common/githubTransport.js';
+import { GitHubClientMetadata, IGitHubEndpointProvider } from '@/vs/platform/github/common/githubTypes.js';
+import { AccountHandle } from '@/vs/platform/github/common/types.js';
+import { IProductService } from '@/vs/platform/product/common/productService.js';
+import { requestUrl } from '@web/editor/tests/platform/github/common/fetchRequest.js';
+import { FakeScheduler } from '@web/editor/tests/platform/github/node/fakeScheduler.js';
 
 const client: GitHubClientMetadata = {
     application: 'vscode-insiders/1.141.0',

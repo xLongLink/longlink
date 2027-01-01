@@ -11,7 +11,7 @@ import { TerminalSettingId } from '@vswork/platform/terminal/common/terminal.js'
 import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
 import { TestTelemetryService } from '@vswork/platform/tests/telemetry/common/testTelemetryService.js';
 
-import { TerminalProfileConfigurationTelemetry } from '../../../../../../../src/vs/workbench/contrib/terminalContrib/telemetry/browser/terminalProfileConfigurationTelemetry.js';
+import { TerminalProfileConfigurationTelemetry } from '@/vs/workbench/contrib/terminalContrib/telemetry/browser/terminalProfileConfigurationTelemetry.js';
 
 const profileSettings = [
     {

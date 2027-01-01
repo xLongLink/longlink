@@ -28,7 +28,7 @@ import {
     defineComponentFixture,
     defineThemedFixtureGroup,
     registerWorkbenchServices
-} from '../fixtureUtils.js';
+} from '@web/editor/tests/workbench/browser/componentFixtures/fixtureUtils.js';
 
 import '@vswork/editor/contrib/peekView/browser/media/peekViewWidget.css';
 import '@vswork/editor/contrib/gotoSymbol/browser/peek/referencesWidget.css';

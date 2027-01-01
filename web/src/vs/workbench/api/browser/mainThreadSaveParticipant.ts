@@ -11,14 +11,14 @@ import { shouldSynchronizeModel } from '@vswork/editor/common/model.js';
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 import { IProgress, IProgressStep } from '@vswork/platform/progress/common/progress.js';
 
-import { extHostCustomer, IExtHostContext } from '../../services/extensions/common/extHostCustomers.js';
+import { extHostCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
 import {
     ITextFileEditorModel,
     ITextFileSaveParticipant,
     ITextFileSaveParticipantContext,
     ITextFileService
-} from '../../services/textfile/common/textfiles.js';
-import { ExtHostContext, ExtHostDocumentSaveParticipantShape } from '../common/extHost.protocol.js';
+} from '@/vs/workbench/services/textfile/common/textfiles.js';
+import { ExtHostContext, ExtHostDocumentSaveParticipantShape } from '@/vs/workbench/api/common/extHost.protocol.js';
 
 class ExtHostSaveParticipant implements ITextFileSaveParticipant {
     private readonly _proxy: ExtHostDocumentSaveParticipantShape;

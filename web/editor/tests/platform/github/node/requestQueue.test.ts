@@ -10,9 +10,9 @@ import { CancellationToken, CancellationTokenSource } from '@vswork/core/common/
 import { isCancellationError } from '@vswork/core/common/errors.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { RequestQueue, RequestQueueOptions } from '../../../../../src/vs/platform/github/common/requestQueue.js';
-import { RequestContext, RequestError } from '../../../../../src/vs/platform/github/common/types.js';
-import { FakeScheduler } from './fakeScheduler.js';
+import { RequestQueue, RequestQueueOptions } from '@/vs/platform/github/common/requestQueue.js';
+import { RequestContext, RequestError } from '@/vs/platform/github/common/types.js';
+import { FakeScheduler } from '@web/editor/tests/platform/github/node/fakeScheduler.js';
 
 function context(overrides: Partial<RequestContext> = {}): RequestContext {
     return {

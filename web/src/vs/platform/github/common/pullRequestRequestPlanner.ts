@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { PullRequestFragment, PullRequestPriority } from './githubPullRequestService.js';
-import { GitHubHostCapabilities } from './githubTypes.js';
-import { RequestPriority } from './types.js';
+import { PullRequestFragment, PullRequestPriority } from '@/vs/platform/github/common/githubPullRequestService.js';
+import { GitHubHostCapabilities } from '@/vs/platform/github/common/githubTypes.js';
+import { RequestPriority } from '@/vs/platform/github/common/types.js';
 
 export type PullRequestRequestStrategy =
     'rest' | 'graphql' | 'restChecksFallback' | 'restMergeabilityFallback' | 'unavailable';

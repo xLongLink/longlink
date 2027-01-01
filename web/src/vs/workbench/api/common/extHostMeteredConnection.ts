@@ -7,7 +7,7 @@ import { Emitter, Event } from '@vswork/core/common/event.js';
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { ExtHostMeteredConnectionShape } from './extHost.protocol.js';
+import { ExtHostMeteredConnectionShape } from '@/vs/workbench/api/common/extHost.protocol.js';
 
 export interface IExtHostMeteredConnection extends ExtHostMeteredConnectionShape {
     readonly _serviceBrand: undefined;

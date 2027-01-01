@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IRawURITransformer, IURITransformer, UriParts, URITransformer } from './uriIpc.js';
+import { IRawURITransformer, IURITransformer, UriParts, URITransformer } from '@/vs/base/common/uriIpc.js';
 
 /**
  * ```

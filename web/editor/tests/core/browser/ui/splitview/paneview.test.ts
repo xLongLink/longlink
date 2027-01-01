@@ -10,8 +10,8 @@ import {
     Pane,
     PaneView,
     setGlobalPaneHeaderSize
-} from '../../../../../../src/ui/base/splitview/paneview.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../common/utils.js';
+} from '@/ui/base/splitview/paneview.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 class TestPane extends Pane {
     lastLayout: { height: number; width: number } | undefined;

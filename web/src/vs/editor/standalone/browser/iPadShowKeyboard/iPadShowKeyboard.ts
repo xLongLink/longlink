@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import './iPadShowKeyboard.css';
+import '@/vs/editor/standalone/browser/iPadShowKeyboard/iPadShowKeyboard.css';
 import * as dom from '@vswork/core/browser/dom.js';
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 import { isIOS } from '@vswork/core/common/platform.js';
@@ -13,10 +13,10 @@ import {
     IOverlayWidget,
     IOverlayWidgetPosition,
     OverlayWidgetPositionPreference
-} from '../../../browser/editorBrowser.js';
-import { EditorContributionInstantiation, registerEditorContribution } from '../../../browser/editorExtensions.js';
-import { EditorOption } from '../../../common/config/editorOptions.js';
-import { IEditorContribution } from '../../../common/editorCommon.js';
+} from '@/vs/editor/browser/editorBrowser.js';
+import { EditorContributionInstantiation, registerEditorContribution } from '@/vs/editor/browser/editorExtensions.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { IEditorContribution } from '@/vs/editor/common/editorCommon.js';
 
 export class IPadShowKeyboard extends Disposable implements IEditorContribution {
     public static readonly ID = 'editor.contrib.iPadShowKeyboard';

@@ -8,7 +8,7 @@ import assert from 'assert';
 import { URI } from '@vswork/core/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { LanguagesRegistry } from '../../../../../src/vs/editor/common/services/languagesRegistry.js';
+import { LanguagesRegistry } from '@/vs/editor/common/services/languagesRegistry.js';
 
 suite('LanguagesRegistry', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

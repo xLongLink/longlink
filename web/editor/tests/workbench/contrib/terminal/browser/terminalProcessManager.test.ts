@@ -37,14 +37,14 @@ import {
 import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
 import { IWorkspaceTrustManagementService } from '@vswork/platform/workspace/common/workspaceTrust.js';
 
-import { RemotePty } from '../../../../../../src/vs/workbench/contrib/terminal/browser/remotePty.js';
-import { ITerminalInstanceService, ITerminalService } from '../../../../../../src/vs/workbench/contrib/terminal/browser/terminal.js';
-import { TerminalProcessManager } from '../../../../../../src/vs/workbench/contrib/terminal/browser/terminalProcessManager.js';
-import { IEnvironmentVariableService } from '../../../../../../src/vs/workbench/contrib/terminal/common/environmentVariable.js';
-import { RemoteTerminalChannelClient } from '../../../../../../src/vs/workbench/contrib/terminal/common/remote/remoteTerminalChannel.js';
-import { IHostService } from '../../../../../../src/vs/workbench/services/host/browser/host.js';
-import { IRemoteAgentService } from '../../../../../../src/vs/workbench/services/remote/common/remoteAgentService.js';
-import { workbenchInstantiationService } from '../../../browser/workbenchTestServices.js';
+import { RemotePty } from '@/vs/workbench/contrib/terminal/browser/remotePty.js';
+import { ITerminalInstanceService, ITerminalService } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
+import { TerminalProcessManager } from '@/vs/workbench/contrib/terminal/browser/terminalProcessManager.js';
+import { IEnvironmentVariableService } from '@/vs/workbench/contrib/terminal/common/environmentVariable.js';
+import { RemoteTerminalChannelClient } from '@/vs/workbench/contrib/terminal/common/remote/remoteTerminalChannel.js';
+import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
+import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
+import { workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 
 function listenerCount(emitter: Emitter<unknown>): number {
     return (emitter as unknown as { _size: number })._size ?? 0;

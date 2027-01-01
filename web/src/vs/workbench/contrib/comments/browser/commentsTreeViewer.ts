@@ -49,13 +49,13 @@ import {
 import { IStyleOverride } from '@vswork/platform/theme/browser/defaultStyles.js';
 import { IColorTheme, IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { IResourceLabel, ResourceLabels } from '../../../browser/labels.js';
-import { MarshalledCommentThread, MarshalledCommentThreadInternal } from '../../../common/comments.js';
-import { CommentNode, ResourceWithCommentThreads } from '../common/commentModel.js';
-import { commentViewThreadStateColorVar, getCommentThreadStateIconColor } from './commentColors.js';
-import { FilterOptions } from './commentsFilterOptions.js';
-import { CommentsModel } from './commentsModel.js';
-import { TimestampWidget } from './timestamp.js';
+import { IResourceLabel, ResourceLabels } from '@/vs/workbench/browser/labels.js';
+import { MarshalledCommentThread, MarshalledCommentThreadInternal } from '@/vs/workbench/common/comments.js';
+import { CommentNode, ResourceWithCommentThreads } from '@/vs/workbench/contrib/comments/common/commentModel.js';
+import { commentViewThreadStateColorVar, getCommentThreadStateIconColor } from '@/vs/workbench/contrib/comments/browser/commentColors.js';
+import { FilterOptions } from '@/vs/workbench/contrib/comments/browser/commentsFilterOptions.js';
+import { CommentsModel } from '@/vs/workbench/contrib/comments/browser/commentsModel.js';
+import { TimestampWidget } from '@/vs/workbench/contrib/comments/browser/timestamp.js';
 
 export const COMMENTS_VIEW_ID = 'workbench.panel.comments';
 export const COMMENTS_VIEW_STORAGE_ID = 'Comments';

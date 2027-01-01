@@ -7,18 +7,18 @@ import { KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
 import { CommandsRegistry } from '@vswork/platform/commands/common/commands.js';
 import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
 
-import { registerEditorCommand } from '../../../browser/editorExtensions.js';
-import { Position } from '../../../common/core/position.js';
-import { Range } from '../../../common/core/range.js';
-import { WordCharacterClassifier } from '../../../common/core/wordCharacterClassifier.js';
+import { registerEditorCommand } from '@/vs/editor/browser/editorExtensions.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { WordCharacterClassifier } from '@/vs/editor/common/core/wordCharacterClassifier.js';
 import {
     DeleteWordContext,
     WordNavigationType,
     WordPartOperations
-} from '../../../common/cursor/cursorWordOperations.js';
-import { EditorContextKeys } from '../../../common/editorContextKeys.js';
-import { ITextModel } from '../../../common/model.js';
-import { DeleteWordCommand, MoveWordCommand } from '../../wordOperations/browser/wordOperations.js';
+} from '@/vs/editor/common/cursor/cursorWordOperations.js';
+import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { DeleteWordCommand, MoveWordCommand } from '@/vs/editor/contrib/wordOperations/browser/wordOperations.js';
 
 export class DeleteWordPartLeft extends DeleteWordCommand {
     constructor() {

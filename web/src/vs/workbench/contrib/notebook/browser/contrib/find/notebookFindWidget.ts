@@ -26,12 +26,12 @@ import { IHoverService } from '@vswork/platform/hover/browser/hover.js';
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 import { IStorageService } from '@vswork/platform/storage/common/storage.js';
 
-import { INotebookFindScope } from '../../../common/notebookCommon.js';
-import { KEYBINDING_CONTEXT_NOTEBOOK_FIND_WIDGET_FOCUSED } from '../../../common/notebookContextKeys.js';
-import { CellEditState, ICellViewModel, INotebookEditor, INotebookEditorContribution } from '../../notebookBrowser.js';
-import { NotebookFindFilters } from './findFilters.js';
-import { FindModel } from './findModel.js';
-import { SimpleFindReplaceWidget } from './notebookFindReplaceWidget.js';
+import { INotebookFindScope } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { KEYBINDING_CONTEXT_NOTEBOOK_FIND_WIDGET_FOCUSED } from '@/vs/workbench/contrib/notebook/common/notebookContextKeys.js';
+import { CellEditState, ICellViewModel, INotebookEditor, INotebookEditorContribution } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { NotebookFindFilters } from '@/vs/workbench/contrib/notebook/browser/contrib/find/findFilters.js';
+import { FindModel } from '@/vs/workbench/contrib/notebook/browser/contrib/find/findModel.js';
+import { SimpleFindReplaceWidget } from '@/vs/workbench/contrib/notebook/browser/contrib/find/notebookFindReplaceWidget.js';
 
 const FIND_HIDE_TRANSITION = 'find-hide-transition';
 const FIND_SHOW_TRANSITION = 'find-show-transition';

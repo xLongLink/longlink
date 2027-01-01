@@ -14,7 +14,7 @@ import {
 } from '@vswork/platform/secrets/common/secrets.js';
 import { IStorageService } from '@vswork/platform/storage/common/storage.js';
 
-import { IBrowserWorkbenchEnvironmentService } from '../../environment/browser/environmentService.js';
+import { IBrowserWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/browser/environmentService.js';
 
 export class BrowserSecretStorageService extends BaseSecretStorageService {
     private readonly _secretStorageProvider: ISecretStorageProvider | undefined;

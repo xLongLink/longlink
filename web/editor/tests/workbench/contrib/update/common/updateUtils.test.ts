@@ -17,7 +17,7 @@ import {
     formatDate,
     formatTimeRemaining,
     tryParseDate
-} from '../../../../../../src/vs/workbench/contrib/update/common/updateUtils.js';
+} from '@/vs/workbench/contrib/update/common/updateUtils.js';
 
 suite('UpdateUtils', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

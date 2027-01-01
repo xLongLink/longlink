@@ -7,7 +7,7 @@ import { Color } from '@vswork/core/common/color.js';
 import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
 import { IColorTheme, IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { ITokenThemeRule, TokenTheme } from '../../common/languages/supports/tokenization.js';
+import { ITokenThemeRule, TokenTheme } from '@/vs/editor/common/languages/supports/tokenization.js';
 
 export const IStandaloneThemeService = createDecorator<IStandaloneThemeService>('themeService');
 

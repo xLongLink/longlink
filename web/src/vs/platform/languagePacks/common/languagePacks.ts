@@ -9,9 +9,9 @@ import { language } from '@vswork/core/common/platform.js';
 import { URI } from '@vswork/core/common/uri.js';
 import { localize } from '@vswork/core/nls.js';
 
-import { IExtensionGalleryService, IGalleryExtension } from '../../extensionManagement/common/extensionManagement.js';
-import { createDecorator } from '../../instantiation/common/instantiation.js';
-import { IQuickPickItem } from '../../quickinput/common/quickInput.js';
+import { IExtensionGalleryService, IGalleryExtension } from '@/vs/platform/extensionManagement/common/extensionManagement.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IQuickPickItem } from '@/vs/platform/quickinput/common/quickInput.js';
 
 export function getLocale(extension: IGalleryExtension): string | undefined {
     return extension.tags.find((t) => t.startsWith('lp-'))?.split('lp-')[1];

@@ -7,12 +7,12 @@ import assert from 'assert';
 
 import sinon from 'sinon';
 
-import { $, addDisposableListener, append, EventType } from '../../../../../../src/vs/base/browser/dom.js';
-import { CopyButton } from '../../../../../../src/ui/base/button/copyButton.js';
-import { CopyFeedback } from '../../../../../../src/ui/base/button/copyFeedback.js';
-import { asPromise, DeferredPromise } from '../../../../../../src/vs/base/common/async.js';
-import { toDisposable } from '../../../../../../src/vs/base/common/lifecycle.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../common/utils.js';
+import { $, addDisposableListener, append, EventType } from '@/vs/base/browser/dom.js';
+import { CopyButton } from '@/ui/base/button/copyButton.js';
+import { CopyFeedback } from '@/ui/base/button/copyFeedback.js';
+import { asPromise, DeferredPromise } from '@/vs/base/common/async.js';
+import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 suite('CopyButton', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

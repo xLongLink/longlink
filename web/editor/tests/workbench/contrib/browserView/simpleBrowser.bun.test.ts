@@ -6,7 +6,7 @@ import {
     BrowserHistory,
     browserUrl,
     isLocalBrowserUrl
-} from '../../../../../src/vs/workbench/contrib/browserView/common/simpleBrowser.js';
+} from '@/vs/workbench/contrib/browserView/common/simpleBrowser.js';
 
 test('browser navigation rejects executable, local-file and credential-bearing addresses', () => {
     for (const url of [

@@ -25,12 +25,12 @@ import {
     SCMGroupFeatures,
     SCMProviderFeatures,
     SCMRawResourceSplices
-} from '../../../../../src/vs/workbench/api/common/extHost.protocol.js';
-import { ArgumentProcessor, ExtHostCommands } from '../../../../../src/vs/workbench/api/common/extHostCommands.js';
-import { ExtHostDocuments } from '../../../../../src/vs/workbench/api/common/extHostDocuments.js';
-import { ExtHostSCM } from '../../../../../src/vs/workbench/api/common/extHostSCM.js';
-import { nullExtensionDescription } from '../../../../../src/vs/workbench/services/extensions/common/extensions.js';
-import { TestRPCProtocol } from './testRPCProtocol.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
+import { ArgumentProcessor, ExtHostCommands } from '@/vs/workbench/api/common/extHostCommands.js';
+import { ExtHostDocuments } from '@/vs/workbench/api/common/extHostDocuments.js';
+import { ExtHostSCM } from '@/vs/workbench/api/common/extHostSCM.js';
+import { nullExtensionDescription } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { TestRPCProtocol } from '@web/editor/tests/workbench/api/common/testRPCProtocol.js';
 
 suite('ExtHostSCM', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

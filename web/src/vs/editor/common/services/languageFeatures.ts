@@ -5,7 +5,7 @@
 
 import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { LanguageFeatureRegistry, NotebookInfoResolver } from '../languageFeatureRegistry.js';
+import { LanguageFeatureRegistry, NotebookInfoResolver } from '@/vs/editor/common/languageFeatureRegistry.js';
 import {
     CodeActionProvider,
     CodeLensProvider,
@@ -39,7 +39,7 @@ import {
     SignatureHelpProvider,
     StructuralDiffProvider,
     TypeDefinitionProvider
-} from '../languages.js';
+} from '@/vs/editor/common/languages.js';
 
 export const ILanguageFeaturesService = createDecorator<ILanguageFeaturesService>('ILanguageFeaturesService');
 

@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { handleAsync, onUnexpectedError } from '@vswork/core/common/errors.js';
-import './media/review.css';
+import '@/vs/workbench/contrib/comments/browser/media/review.css';
 import * as dom from '@vswork/core/browser/dom.js';
 import { GlobalPointerMoveMonitor } from '@vswork/core/browser/globalPointerMoveMonitor.js';
 import { IMouseWheelEvent } from '@vswork/core/browser/mouseEvent.js';
@@ -45,10 +45,10 @@ import {
     commentThreadStateBackgroundColorVar,
     commentThreadStateColorVar,
     getCommentThreadRangeBorderColor
-} from './commentColors.js';
-import { CommentGlyphWidget } from './commentGlyphWidget.js';
-import { ICommentService } from './commentService.js';
-import { CommentedCodeGeometry, CommentThreadConnector } from './commentThreadConnector.js';
+} from '@/vs/workbench/contrib/comments/browser/commentColors.js';
+import { CommentGlyphWidget } from '@/vs/workbench/contrib/comments/browser/commentGlyphWidget.js';
+import { ICommentService } from '@/vs/workbench/contrib/comments/browser/commentService.js';
+import { CommentedCodeGeometry, CommentThreadConnector } from '@/vs/workbench/contrib/comments/browser/commentThreadConnector.js';
 import {
     commentThreadHasDraft,
     CommentWidgetFocus,
@@ -57,7 +57,7 @@ import {
     getCommentThreadWidgetStateColor,
     ICommentThreadEditorWidget,
     updateCommentThreadTemplateRange
-} from './commentThreadEditorWidget.js';
+} from '@/vs/workbench/contrib/comments/browser/commentThreadEditorWidget.js';
 import {
     computeFloatingWidgetPlacement,
     EDGE_MARGIN,
@@ -85,9 +85,9 @@ import {
     MIN_WIDTH,
     rectsIntersect,
     shouldDockFloatingWidgets
-} from './commentThreadFloatingWidgetLayout.js';
-import { FloatingWidgetDockZone, FloatingWidgetRoom } from './commentThreadFloatingWidgetRoom.js';
-import { CommentThreadWidget } from './commentThreadWidget.js';
+} from '@/vs/workbench/contrib/comments/browser/commentThreadFloatingWidgetLayout.js';
+import { FloatingWidgetDockZone, FloatingWidgetRoom } from '@/vs/workbench/contrib/comments/browser/commentThreadFloatingWidgetRoom.js';
+import { CommentThreadWidget } from '@/vs/workbench/contrib/comments/browser/commentThreadWidget.js';
 
 const closeIcon = registerIcon(
     'review-comment-close',

@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import './simpleFindWidget.css';
+import '@/vs/workbench/contrib/codeEditor/browser/find/simpleFindWidget.css';
 import * as dom from '@vswork/core/browser/dom.js';
 import { status } from '@vswork/ui/base/aria/aria.js';
 import { FindInput } from '@vswork/ui/base/findinput/findInput.js';

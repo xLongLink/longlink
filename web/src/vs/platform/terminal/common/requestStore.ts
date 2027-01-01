@@ -9,7 +9,7 @@ import { onUnexpectedError } from '@vswork/core/common/errors.js';
 import { Emitter } from '@vswork/core/common/event.js';
 import { Disposable, dispose, IDisposable, toDisposable } from '@vswork/core/common/lifecycle.js';
 
-import { ILogService } from '../../log/common/log.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
 
 /**
  * A helper class to track requests that have replies. Using this it's easy to implement an event

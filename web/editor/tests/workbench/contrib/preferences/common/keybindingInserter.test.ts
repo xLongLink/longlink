@@ -9,7 +9,7 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/comm
 import { Position } from '@vswork/editor/common/core/position.js';
 import { createTextModel } from '@vswork/editor/tests/common/testTextModel.js';
 
-import { KeybindingInserter } from '../../../../../../src/vs/workbench/contrib/preferences/common/keybindingInserter.js';
+import { KeybindingInserter } from '@/vs/workbench/contrib/preferences/common/keybindingInserter.js';
 
 suite('KeybindingInserter', () => {
     function testKeybindingInserter(

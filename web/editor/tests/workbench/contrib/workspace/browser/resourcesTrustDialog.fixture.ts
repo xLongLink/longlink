@@ -26,16 +26,16 @@ import {
     ResourceTrustRequestOptions
 } from '@vswork/platform/workspace/common/workspaceTrust.js';
 
-import { WorkspaceTrustRequestHandler } from '../../../../../../src/vs/workbench/contrib/workspace/browser/workspace.contribution.js';
-import { IWorkbenchEnvironmentService } from '../../../../../../src/vs/workbench/services/environment/common/environmentService.js';
+import { WorkspaceTrustRequestHandler } from '@/vs/workbench/contrib/workspace/browser/workspace.contribution.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
 import {
     ComponentFixtureContext,
     createEditorServices,
     defineComponentFixture,
     defineThemedFixtureGroup,
     waitForFixtureDomCondition
-} from '../../../browser/componentFixtures/fixtureUtils.js';
-import { TestContextService, TestWorkspaceTrustManagementService } from '../../../common/workbenchTestServices.js';
+} from '@web/editor/tests/workbench/browser/componentFixtures/fixtureUtils.js';
+import { TestContextService, TestWorkspaceTrustManagementService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
 
 export default defineThemedFixtureGroup(
     { path: 'workspace/resourcesTrustDialog/' },

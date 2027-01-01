@@ -12,7 +12,7 @@ import { IMarkdownString } from '@vswork/core/common/htmlContent.js';
 import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
 import { escapeRegExpCharacters } from '@vswork/core/common/strings.js';
 import { assertReturnsDefined } from '@vswork/core/common/types.js';
-import './parameterHints.css';
+import '@/vs/editor/contrib/parameterHints/browser/parameterHints.css';
 import { IRenderedMarkdown } from '@vswork/core/browser/markdownRenderer.js';
 import { ThemeIcon } from '@vswork/core/common/themables.js';
 import * as nls from '@vswork/core/nls.js';
@@ -26,13 +26,13 @@ import {
     ICodeEditor,
     IContentWidget,
     IContentWidgetPosition
-} from '../../../browser/editorBrowser.js';
-import { getEditorMarkdownSanitizerConfig } from '../../../browser/editorMarkdownSanitizer.js';
-import { EditorOption } from '../../../common/config/editorOptions.js';
-import { EDITOR_FONT_DEFAULTS } from '../../../common/config/fontInfo.js';
-import * as languages from '../../../common/languages.js';
-import { ParameterHintsModel } from './parameterHintsModel.js';
-import { Context } from './provideSignatureHelp.js';
+} from '@/vs/editor/browser/editorBrowser.js';
+import { getEditorMarkdownSanitizerConfig } from '@/vs/editor/browser/editorMarkdownSanitizer.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { EDITOR_FONT_DEFAULTS } from '@/vs/editor/common/config/fontInfo.js';
+import * as languages from '@/vs/editor/common/languages.js';
+import { ParameterHintsModel } from '@/vs/editor/contrib/parameterHints/browser/parameterHintsModel.js';
+import { Context } from '@/vs/editor/contrib/parameterHints/browser/provideSignatureHelp.js';
 
 const $ = dom.$;
 

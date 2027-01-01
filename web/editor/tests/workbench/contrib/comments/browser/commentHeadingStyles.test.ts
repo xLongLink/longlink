@@ -25,13 +25,13 @@ import { IMarkdownRendererService } from '@vswork/platform/markdown/browser/mark
 import { NullHoverService } from '@vswork/platform/tests/hover/browser/nullHoverService.js';
 import { getIconsStyleSheet } from '@vswork/platform/theme/browser/iconsStyleSheet.js';
 
-import { CommentMenus } from '../../../../../../src/vs/workbench/contrib/comments/browser/commentMenus.js';
-import { CommentNode } from '../../../../../../src/vs/workbench/contrib/comments/browser/commentNode.js';
-import { ICommentService } from '../../../../../../src/vs/workbench/contrib/comments/browser/commentService.js';
-import { CommentThreadHeader } from '../../../../../../src/vs/workbench/contrib/comments/browser/commentThreadHeader.js';
-import '../../../../../../src/vs/workbench/contrib/comments/browser/media/review.css';
-import '../../../../../../src/vs/workbench/browser/media/style.css';
-import { TestMenuService } from '../../../browser/workbenchTestServices.js';
+import { CommentMenus } from '@/vs/workbench/contrib/comments/browser/commentMenus.js';
+import { CommentNode } from '@/vs/workbench/contrib/comments/browser/commentNode.js';
+import { ICommentService } from '@/vs/workbench/contrib/comments/browser/commentService.js';
+import { CommentThreadHeader } from '@/vs/workbench/contrib/comments/browser/commentThreadHeader.js';
+import '@/vs/workbench/contrib/comments/browser/media/review.css';
+import '@/vs/workbench/browser/media/style.css';
+import { TestMenuService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 
 suite('Floating comment heading styles', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

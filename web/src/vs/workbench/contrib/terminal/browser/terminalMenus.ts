@@ -17,14 +17,14 @@ import {
     TerminalSettingId
 } from '@vswork/platform/terminal/common/terminal.js';
 
-import { LayoutModeContext, ResourceContextKey } from '../../../common/contextkeys.js';
-import { ACTIVE_GROUP, AUX_WINDOW_GROUP, SIDE_GROUP } from '../../../services/editor/common/editorService.js';
-import { HasSpeechProvider } from '../../speech/common/speechService.js';
-import { TaskExecutionSupportedContext } from '../../tasks/common/taskService.js';
-import { TERMINAL_VIEW_ID, TerminalCommandId } from '../common/terminal.js';
-import { TerminalContextKeys, TerminalContextKeyStrings } from '../common/terminalContextKey.js';
-import { terminalStrings } from '../common/terminalStrings.js';
-import { ICreateTerminalOptions, ITerminalLocationOptions, ITerminalService } from './terminal.js';
+import { LayoutModeContext, ResourceContextKey } from '@/vs/workbench/common/contextkeys.js';
+import { ACTIVE_GROUP, AUX_WINDOW_GROUP, SIDE_GROUP } from '@/vs/workbench/services/editor/common/editorService.js';
+import { HasSpeechProvider } from '@/vs/workbench/contrib/speech/common/speechService.js';
+import { TaskExecutionSupportedContext } from '@/vs/workbench/contrib/tasks/common/taskService.js';
+import { TERMINAL_VIEW_ID, TerminalCommandId } from '@/vs/workbench/contrib/terminal/common/terminal.js';
+import { TerminalContextKeys, TerminalContextKeyStrings } from '@/vs/workbench/contrib/terminal/common/terminalContextKey.js';
+import { terminalStrings } from '@/vs/workbench/contrib/terminal/common/terminalStrings.js';
+import { ICreateTerminalOptions, ITerminalLocationOptions, ITerminalService } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
 
 export const enum TerminalContextMenuGroup {
     Create = '1_create',

@@ -14,10 +14,10 @@ import { ITextModelService } from '@vswork/editor/common/services/resolverServic
 import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
 import { IUndoRedoService } from '@vswork/platform/undoRedo/common/undoRedo.js';
 
-import { NotebookCellTextModel } from '../../common/model/notebookCellTextModel.js';
-import { CellKind, INotebookFindOptions, NotebookCellOutputsSplice } from '../../common/notebookCommon.js';
-import { ICellExecutionError, ICellExecutionStateChangedEvent } from '../../common/notebookExecutionStateService.js';
-import { INotebookService } from '../../common/notebookService.js';
+import { NotebookCellTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookCellTextModel.js';
+import { CellKind, INotebookFindOptions, NotebookCellOutputsSplice } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { ICellExecutionError, ICellExecutionStateChangedEvent } from '@/vs/workbench/contrib/notebook/common/notebookExecutionStateService.js';
+import { INotebookService } from '@/vs/workbench/contrib/notebook/common/notebookService.js';
 import {
     CellEditState,
     CellFindMatch,
@@ -26,12 +26,12 @@ import {
     CodeCellLayoutInfo,
     ICellOutputViewModel,
     ICellViewModel
-} from '../notebookBrowser.js';
-import { NotebookOptionsChangeEvent } from '../notebookOptions.js';
-import { NotebookLayoutInfo } from '../notebookViewEvents.js';
-import { BaseCellViewModel } from './baseCellViewModel.js';
-import { CellOutputViewModel } from './cellOutputViewModel.js';
-import { ViewContext } from './viewContext.js';
+} from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { NotebookOptionsChangeEvent } from '@/vs/workbench/contrib/notebook/browser/notebookOptions.js';
+import { NotebookLayoutInfo } from '@/vs/workbench/contrib/notebook/browser/notebookViewEvents.js';
+import { BaseCellViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/baseCellViewModel.js';
+import { CellOutputViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/cellOutputViewModel.js';
+import { ViewContext } from '@/vs/workbench/contrib/notebook/browser/viewModel/viewContext.js';
 
 export const outputDisplayLimit = 500;
 

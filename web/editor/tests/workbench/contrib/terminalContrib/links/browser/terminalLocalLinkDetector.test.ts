@@ -25,11 +25,11 @@ import { UriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdent
 import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
 import type { Terminal } from '@xterm/xterm';
 
-import { TerminalBuiltinLinkType } from '../../../../../../../src/vs/workbench/contrib/terminalContrib/links/browser/links.js';
-import { TerminalLinkResolver } from '../../../../../../../src/vs/workbench/contrib/terminalContrib/links/browser/terminalLinkResolver.js';
-import { TerminalLocalLinkDetector } from '../../../../../../../src/vs/workbench/contrib/terminalContrib/links/browser/terminalLocalLinkDetector.js';
-import { TestContextService } from '../../../../common/workbenchTestServices.js';
-import { assertLinkHelper, TestFileService } from './linkTestUtils.js';
+import { TerminalBuiltinLinkType } from '@/vs/workbench/contrib/terminalContrib/links/browser/links.js';
+import { TerminalLinkResolver } from '@/vs/workbench/contrib/terminalContrib/links/browser/terminalLinkResolver.js';
+import { TerminalLocalLinkDetector } from '@/vs/workbench/contrib/terminalContrib/links/browser/terminalLocalLinkDetector.js';
+import { TestContextService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
+import { assertLinkHelper, TestFileService } from '@web/editor/tests/workbench/contrib/terminalContrib/links/browser/linkTestUtils.js';
 
 const unixLinks: (string | { link: string; resource: URI })[] = [
     // Absolute

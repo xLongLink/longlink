@@ -15,8 +15,8 @@ import {
     PowerSaveBlockerType,
     PowerSystemIdleState,
     PowerThermalState
-} from './extHost.protocol.js';
-import { IExtHostRpcService } from './extHostRpcService.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
+import { IExtHostRpcService } from '@/vs/workbench/api/common/extHostRpcService.js';
 
 export class ExtHostPower extends Disposable implements ExtHostPowerShape {
     declare _serviceBrand: undefined;

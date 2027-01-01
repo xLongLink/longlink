@@ -17,8 +17,8 @@ import { TerminalExitReason } from '@vswork/platform/terminal/common/terminal.js
 import { registerIcon } from '@vswork/platform/theme/common/iconRegistry.js';
 import { IWorkspace, IWorkspaceFolder } from '@vswork/platform/workspace/common/workspace.js';
 
-import { ProblemMatcher } from './problemMatcher.js';
-import { TaskDefinitionRegistry } from './taskDefinitionRegistry.js';
+import { ProblemMatcher } from '@/vs/workbench/contrib/tasks/common/problemMatcher.js';
+import { TaskDefinitionRegistry } from '@/vs/workbench/contrib/tasks/common/taskDefinitionRegistry.js';
 
 export const USER_TASKS_GROUP_KEY = 'settings';
 

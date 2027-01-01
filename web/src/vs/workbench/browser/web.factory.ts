@@ -22,9 +22,9 @@ import {
     IProgressWindowOptions
 } from '@vswork/platform/progress/common/progress.js';
 
-import { IEmbedderTerminalOptions } from '../services/terminal/common/embedderTerminalService.js';
-import { ICommand, ITunnel, ITunnelOptions, IWorkbench, IWorkbenchConstructionOptions, Menu } from './web.api.js';
-import { BrowserMain } from './web.main.js';
+import { IEmbedderTerminalOptions } from '@/vs/workbench/services/terminal/common/embedderTerminalService.js';
+import { ICommand, ITunnel, ITunnelOptions, IWorkbench, IWorkbenchConstructionOptions, Menu } from '@/vs/workbench/browser/web.api.js';
+import { BrowserMain } from '@/vs/workbench/browser/web.main.js';
 
 let created = false;
 const workbenchPromise = new DeferredPromise<IWorkbench>();

@@ -25,12 +25,12 @@ import {
 import { isCancellationError } from '@vswork/core/common/errors.js';
 import { combinedDisposable, DisposableStore, IDisposable } from '@vswork/core/common/lifecycle.js';
 
-import { getMenuActionGroupTitle } from '../../actions/common/actions.js';
-import { IKeybindingService } from '../../keybinding/common/keybinding.js';
-import { INotificationService } from '../../notification/common/notification.js';
-import { ITelemetryService } from '../../telemetry/common/telemetry.js';
-import { defaultMenuStyles } from '../../theme/browser/defaultStyles.js';
-import { IContextViewService } from './contextView.js';
+import { getMenuActionGroupTitle } from '@/vs/platform/actions/common/actions.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { INotificationService } from '@/vs/platform/notification/common/notification.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { defaultMenuStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
+import { IContextViewService } from '@/vs/platform/contextview/browser/contextView.js';
 
 export interface IContextMenuHandlerOptions {
     blockMouse: boolean;

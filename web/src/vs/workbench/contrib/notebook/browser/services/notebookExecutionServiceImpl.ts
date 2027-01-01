@@ -11,13 +11,13 @@ import { ICommandService } from '@vswork/platform/commands/common/commands.js';
 import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
 import { IWorkspaceTrustRequestService } from '@vswork/platform/workspace/common/workspaceTrust.js';
 
-import { NotebookCellTextModel } from '../../common/model/notebookCellTextModel.js';
-import { CellKind, INotebookTextModel, NotebookCellExecutionState } from '../../common/notebookCommon.js';
-import { ICellExecutionParticipant, INotebookExecutionService } from '../../common/notebookExecutionService.js';
-import { INotebookCellExecution, INotebookExecutionStateService } from '../../common/notebookExecutionStateService.js';
-import { INotebookKernelHistoryService, INotebookKernelService } from '../../common/notebookKernelService.js';
-import { INotebookLoggingService } from '../../common/notebookLoggingService.js';
-import { KernelPickerMRUStrategy } from '../viewParts/notebookKernelQuickPickStrategy.js';
+import { NotebookCellTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookCellTextModel.js';
+import { CellKind, INotebookTextModel, NotebookCellExecutionState } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { ICellExecutionParticipant, INotebookExecutionService } from '@/vs/workbench/contrib/notebook/common/notebookExecutionService.js';
+import { INotebookCellExecution, INotebookExecutionStateService } from '@/vs/workbench/contrib/notebook/common/notebookExecutionStateService.js';
+import { INotebookKernelHistoryService, INotebookKernelService } from '@/vs/workbench/contrib/notebook/common/notebookKernelService.js';
+import { INotebookLoggingService } from '@/vs/workbench/contrib/notebook/common/notebookLoggingService.js';
+import { KernelPickerMRUStrategy } from '@/vs/workbench/contrib/notebook/browser/viewParts/notebookKernelQuickPickStrategy.js';
 
 export class NotebookExecutionService implements INotebookExecutionService, IDisposable {
     declare _serviceBrand: undefined;

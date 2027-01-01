@@ -19,29 +19,29 @@ import { IInstantiationService } from '@vswork/platform/instantiation/common/ins
 import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
 import { IEditorProgressService, Progress } from '@vswork/platform/progress/common/progress.js';
 
-import { ICodeEditor } from '../../../browser/editorBrowser.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import {
     EditorAction,
     EditorContributionInstantiation,
     registerEditorAction,
     registerEditorContribution,
     ServicesAccessor
-} from '../../../browser/editorExtensions.js';
-import { ICodeEditorService } from '../../../browser/services/codeEditorService.js';
-import { EditorOption } from '../../../common/config/editorOptions.js';
-import { CharacterSet } from '../../../common/core/characterClassifier.js';
-import { Range } from '../../../common/core/range.js';
-import { IEditorContribution } from '../../../common/editorCommon.js';
-import { EditorContextKeys } from '../../../common/editorContextKeys.js';
-import { IEditorWorkerService } from '../../../common/services/editorWorker.js';
-import { ILanguageFeaturesService } from '../../../common/services/languageFeatures.js';
+} from '@/vs/editor/browser/editorExtensions.js';
+import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { CharacterSet } from '@/vs/editor/common/core/characterClassifier.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { IEditorContribution } from '@/vs/editor/common/editorCommon.js';
+import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
+import { IEditorWorkerService } from '@/vs/editor/common/services/editorWorker.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
 import {
     formatDocumentRangesWithSelectedProvider,
     formatDocumentWithSelectedProvider,
     FormattingMode,
     getOnTypeFormattingEdits
-} from './format.js';
-import { FormattingEdit } from './formattingEdit.js';
+} from '@/vs/editor/contrib/format/browser/format.js';
+import { FormattingEdit } from '@/vs/editor/contrib/format/browser/formattingEdit.js';
 
 export class FormatOnType implements IEditorContribution {
     public static readonly ID = 'editor.contrib.autoFormat';

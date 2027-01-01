@@ -2,8 +2,8 @@
 
 import { html, type TemplateResult } from '@vswork/core/browser/lit.js';
 
-import { EditorElement } from './element.js';
-import { navigationIndex } from './navigation.js';
+import { EditorElement } from '@/ui/element.js';
+import { navigationIndex } from '@/ui/navigation.js';
 
 export interface Tab {
     label: string;

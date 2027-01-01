@@ -17,8 +17,8 @@ import { IStorageService } from '@vswork/platform/storage/common/storage.js';
 import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { Component } from '../common/component.js';
-import { IComposite, ICompositeControl } from '../common/composite.js';
+import { Component } from '@/vs/workbench/common/component.js';
+import { IComposite, ICompositeControl } from '@/vs/workbench/common/composite.js';
 
 /**
  * Composites are layed out in the sidebar and panel part of the workbench. At a time only one composite

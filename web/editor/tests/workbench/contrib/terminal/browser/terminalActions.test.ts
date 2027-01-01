@@ -37,10 +37,10 @@ import { TestInstantiationService } from '@vswork/platform/tests/instantiation/c
 import { IWorkspaceContextService, IWorkspaceFolder } from '@vswork/platform/workspace/common/workspace.js';
 import sinon from 'sinon';
 
-import { mixedAppearanceValue } from '../../../../../../src/vs/workbench/browser/appearanceCustomization/appearanceCustomization.js';
-import { AppearanceCustomizationSettings } from '../../../../../../src/vs/workbench/browser/appearanceCustomization/appearanceCustomizationModel.js';
-import { AppearanceEditorInput } from '../../../../../../src/vs/workbench/browser/appearanceCustomization/appearanceEditor.js';
-import { getEditorTabContextMenuAdapter } from '../../../../../../src/vs/workbench/browser/parts/editor/editorTabContextMenu.js';
+import { mixedAppearanceValue } from '@/vs/workbench/browser/appearanceCustomization/appearanceCustomization.js';
+import { AppearanceCustomizationSettings } from '@/vs/workbench/browser/appearanceCustomization/appearanceCustomizationModel.js';
+import { AppearanceEditorInput } from '@/vs/workbench/browser/appearanceCustomization/appearanceEditor.js';
+import { getEditorTabContextMenuAdapter } from '@/vs/workbench/browser/parts/editor/editorTabContextMenu.js';
 import {
     ITerminalConfigurationService,
     ITerminalEditingService,
@@ -49,7 +49,7 @@ import {
     ITerminalInstance,
     ITerminalInstanceService,
     ITerminalService
-} from '../../../../../../src/vs/workbench/contrib/terminal/browser/terminal.js';
+} from '@/vs/workbench/contrib/terminal/browser/terminal.js';
 import {
     createNewTerminal,
     getTerminalAppearanceOptions,
@@ -60,20 +60,20 @@ import {
     TerminalAppearanceCustomization,
     TerminalAppearanceMenuModality,
     WorkspaceFolderCwdPair
-} from '../../../../../../src/vs/workbench/contrib/terminal/browser/terminalActions.js';
+} from '@/vs/workbench/contrib/terminal/browser/terminalActions.js';
 import {
     InstanceContext,
     withTerminalAppearanceActions
-} from '../../../../../../src/vs/workbench/contrib/terminal/browser/terminalContextMenu.js';
-import { TerminalEditorInput } from '../../../../../../src/vs/workbench/contrib/terminal/browser/terminalEditorInput.js';
+} from '@/vs/workbench/contrib/terminal/browser/terminalContextMenu.js';
+import { TerminalEditorInput } from '@/vs/workbench/contrib/terminal/browser/terminalEditorInput.js';
 import {
     ITerminalProfileResolverService,
     ITerminalProfileService,
     TerminalCommandId
-} from '../../../../../../src/vs/workbench/contrib/terminal/common/terminal.js';
-import { IConfigurationResolverService } from '../../../../../../src/vs/workbench/services/configurationResolver/common/configurationResolver.js';
-import { IEditorGroupsService } from '../../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IEditorService } from '../../../../../../src/vs/workbench/services/editor/common/editorService.js';
+} from '@/vs/workbench/contrib/terminal/common/terminal.js';
+import { IConfigurationResolverService } from '@/vs/workbench/services/configurationResolver/common/configurationResolver.js';
+import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 
 function makeFakeFolder(name: string, uri: URI): IWorkspaceFolder {
     return { name, uri, index: 0, toResource: () => uri };

@@ -10,8 +10,8 @@ import {
 import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 
-import { externalUriOpenersConfigurationNode } from './configuration.js';
-import { ExternalUriOpenerService, IExternalUriOpenerService } from './externalUriOpenerService.js';
+import { externalUriOpenersConfigurationNode } from '@/vs/workbench/contrib/externalUriOpener/common/configuration.js';
+import { ExternalUriOpenerService, IExternalUriOpenerService } from '@/vs/workbench/contrib/externalUriOpener/common/externalUriOpenerService.js';
 
 registerSingleton(IExternalUriOpenerService, ExternalUriOpenerService, InstantiationType.Delayed);
 

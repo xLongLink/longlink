@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IView } from '../../../common/views.js';
-import { MarkersViewMode } from '../common/markers.js';
-import { MarkerElement, ResourceMarkers } from './markersModel.js';
-import { MarkersFilters } from './markersViewActions.js';
+import { IView } from '@/vs/workbench/common/views.js';
+import { MarkersViewMode } from '@/vs/workbench/contrib/markers/common/markers.js';
+import { MarkerElement, ResourceMarkers } from '@/vs/workbench/contrib/markers/browser/markersModel.js';
+import { MarkersFilters } from '@/vs/workbench/contrib/markers/browser/markersViewActions.js';
 
 export interface IMarkersView extends IView {
     readonly filters: MarkersFilters;

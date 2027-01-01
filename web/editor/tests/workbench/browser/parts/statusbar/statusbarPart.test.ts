@@ -19,24 +19,24 @@ import { TestInstantiationService } from '@vswork/platform/tests/instantiation/c
 import { TestColorTheme, TestThemeService } from '@vswork/platform/tests/theme/common/testThemeService.js';
 import { WorkbenchState } from '@vswork/platform/workspace/common/workspace.js';
 
-import { StatusbarEntryItem } from '../../../../../../src/vs/workbench/browser/parts/statusbar/statusbarItem.js';
-import { MainStatusbarPart } from '../../../../../../src/vs/workbench/browser/parts/statusbar/statusbarPart.js';
+import { StatusbarEntryItem } from '@/vs/workbench/browser/parts/statusbar/statusbarItem.js';
+import { MainStatusbarPart } from '@/vs/workbench/browser/parts/statusbar/statusbarPart.js';
 import {
     MODERN_UI_INACTIVE_SHELL_BACKGROUND,
     MODERN_UI_SHELL_BACKGROUND,
     STATUS_BAR_BACKGROUND,
     STATUS_BAR_INACTIVE_BACKGROUND,
     STATUS_BAR_NO_FOLDER_BACKGROUND
-} from '../../../../../../src/vs/workbench/common/theme.js';
-import { ActivityBarPosition, LayoutSettings } from '../../../../../../src/vs/workbench/services/layout/browser/layoutService.js';
-import { ShowTooltipCommand } from '../../../../../../src/vs/workbench/services/statusbar/browser/statusbar.js';
-import { TestContextService, TestStorageService } from '../../../common/workbenchTestServices.js';
+} from '@/vs/workbench/common/theme.js';
+import { ActivityBarPosition, LayoutSettings } from '@/vs/workbench/services/layout/browser/layoutService.js';
+import { ShowTooltipCommand } from '@/vs/workbench/services/statusbar/browser/statusbar.js';
+import { TestContextService, TestStorageService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
 import {
     TestContextMenuService,
     TestHostService,
     TestLayoutService,
     workbenchInstantiationService
-} from '../../workbenchTestServices.js';
+} from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 
 suite('StatusbarPart', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

@@ -8,8 +8,8 @@ import { IReference } from '@vswork/core/common/lifecycle.js';
 import { URI } from '@vswork/core/common/uri.js';
 import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { NotebookTextModel } from './model/notebookTextModel.js';
-import { IResolvedNotebookEditorModel, NotebookEditorModelCreationOptions } from './notebookCommon.js';
+import { NotebookTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
+import { IResolvedNotebookEditorModel, NotebookEditorModelCreationOptions } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
 
 export const INotebookEditorModelResolverService = createDecorator<INotebookEditorModelResolverService>(
     'INotebookModelResolverService'

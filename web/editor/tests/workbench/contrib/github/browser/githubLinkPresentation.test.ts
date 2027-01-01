@@ -29,8 +29,8 @@ import { GitHubIssue, GitHubRepository } from '@vswork/platform/github/common/gi
 import { IGitHubClient } from '@vswork/platform/github/common/githubService.js';
 import { NullLogService } from '@vswork/platform/log/common/log.js';
 
-import { GitHubLinkPresentationContribution } from '../../../../../../src/vs/workbench/contrib/github/browser/githubLinkPresentation.contribution.js';
-import { IWorkbenchGitHubService } from '../../../../../../src/vs/workbench/services/github/common/githubService.js';
+import { GitHubLinkPresentationContribution } from '@/vs/workbench/contrib/github/browser/githubLinkPresentation.contribution.js';
+import { IWorkbenchGitHubService } from '@/vs/workbench/services/github/common/githubService.js';
 
 suite('GitHub link presentations', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

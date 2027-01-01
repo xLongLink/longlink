@@ -10,8 +10,8 @@ import { Emitter } from '@vswork/core/common/event.js';
 import { dispose, IDisposable } from '@vswork/core/common/lifecycle.js';
 import { URI, UriComponents } from '@vswork/core/common/uri.js';
 
-import { IDecorationData, IDecorationsService } from '../../services/decorations/common/decorations.js';
-import { extHostNamedCustomer, IExtHostContext } from '../../services/extensions/common/extHostCustomers.js';
+import { IDecorationData, IDecorationsService } from '@/vs/workbench/services/decorations/common/decorations.js';
+import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
 import {
     DecorationData,
     DecorationRequest,
@@ -19,7 +19,7 @@ import {
     ExtHostDecorationsShape,
     MainContext,
     MainThreadDecorationsShape
-} from '../common/extHost.protocol.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
 
 class DecorationRequestsQueue {
     private _idPool = 0;

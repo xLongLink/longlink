@@ -13,11 +13,11 @@ import { deepClone, equals } from '@vswork/core/common/objects.js';
 import { PolicyName } from '@vswork/core/common/policy.js';
 import { isEmptyObject, isString } from '@vswork/core/common/types.js';
 
-import { ILogService, NullLogService } from '../../log/common/log.js';
-import { IPolicyService, PolicyDefinition, PolicyValue } from '../../policy/common/policy.js';
-import { Registry } from '../../registry/common/platform.js';
-import { ConfigurationModel } from './configurationModels.js';
-import { Extensions, IConfigurationRegistry, IRegisteredConfigurationPropertySchema } from './configurationRegistry.js';
+import { ILogService, NullLogService } from '@/vs/platform/log/common/log.js';
+import { IPolicyService, PolicyDefinition, PolicyValue } from '@/vs/platform/policy/common/policy.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { ConfigurationModel } from '@/vs/platform/configuration/common/configurationModels.js';
+import { Extensions, IConfigurationRegistry, IRegisteredConfigurationPropertySchema } from '@/vs/platform/configuration/common/configurationRegistry.js';
 
 export class DefaultConfiguration extends Disposable {
     private readonly _onDidChangeConfiguration = this._register(

@@ -7,11 +7,11 @@ import { asPromise } from '@vswork/core/common/async.js';
 import { Emitter } from '@vswork/core/common/event.js';
 import { Disposable, IDisposable } from '@vswork/core/common/lifecycle.js';
 
-import { IAuthenticationAccessService } from '../../../../../../src/vs/workbench/services/authentication/browser/authenticationAccessService.js';
+import { IAuthenticationAccessService } from '@/vs/workbench/services/authentication/browser/authenticationAccessService.js';
 import {
     IAccountUsage,
     IAuthenticationUsageService
-} from '../../../../../../src/vs/workbench/services/authentication/browser/authenticationUsageService.js';
+} from '@/vs/workbench/services/authentication/browser/authenticationUsageService.js';
 import {
     AllowedExtension,
     AuthenticationProviderInformation,
@@ -21,7 +21,7 @@ import {
     IAuthenticationExtensionsService,
     IAuthenticationProvider,
     IAuthenticationService
-} from '../../../../../../src/vs/workbench/services/authentication/common/authentication.js';
+} from '@/vs/workbench/services/authentication/common/authentication.js';
 
 /**
  * Helper function to create a mock authentication provider

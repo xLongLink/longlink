@@ -8,19 +8,19 @@ import { Disposable, MutableDisposable } from '@vswork/core/common/lifecycle.js'
 import { localize } from '@vswork/core/nls.js';
 import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
 
-import { EditorOption } from '../../../../common/config/editorOptions.js';
-import { FontInfo } from '../../../../common/config/fontInfo.js';
-import { Selection } from '../../../../common/core/selection.js';
-import { ViewConfigurationChangedEvent, ViewCursorStateChangedEvent } from '../../../../common/viewEvents.js';
-import { ViewContext } from '../../../../common/viewModel/viewContext.js';
-import { applyFontInfo } from '../../../config/domFontInfo.js';
-import { IEditorAriaOptions } from '../../../editorBrowser.js';
-import { HorizontalPosition, RenderingContext, RestrictedRenderingContext } from '../../../view/renderingContext.js';
-import { ViewController } from '../../../view/viewController.js';
-import { ariaLabelForScreenReaderContent } from '../screenReaderUtils.js';
-import { RichScreenReaderContent } from './screenReaderContentRich.js';
-import { SimpleScreenReaderContent } from './screenReaderContentSimple.js';
-import { IScreenReaderContent } from './screenReaderUtils.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { FontInfo } from '@/vs/editor/common/config/fontInfo.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { ViewConfigurationChangedEvent, ViewCursorStateChangedEvent } from '@/vs/editor/common/viewEvents.js';
+import { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
+import { applyFontInfo } from '@/vs/editor/browser/config/domFontInfo.js';
+import { IEditorAriaOptions } from '@/vs/editor/browser/editorBrowser.js';
+import { HorizontalPosition, RenderingContext, RestrictedRenderingContext } from '@/vs/editor/browser/view/renderingContext.js';
+import { ViewController } from '@/vs/editor/browser/view/viewController.js';
+import { ariaLabelForScreenReaderContent } from '@/vs/editor/browser/controller/editContext/screenReaderUtils.js';
+import { RichScreenReaderContent } from '@/vs/editor/browser/controller/editContext/native/screenReaderContentRich.js';
+import { SimpleScreenReaderContent } from '@/vs/editor/browser/controller/editContext/native/screenReaderContentSimple.js';
+import { IScreenReaderContent } from '@/vs/editor/browser/controller/editContext/native/screenReaderUtils.js';
 
 export class ScreenReaderSupport extends Disposable {
     // Configuration values

@@ -31,10 +31,10 @@ import {
 import { getIconRegistry } from '@vswork/platform/theme/common/iconRegistry.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { ITerminalProfileResolverService, ITerminalProfileService } from '../common/terminal.js';
-import { IQuickPickTerminalObject, ITerminalInstance } from './terminal.js';
-import { createColorStyleElement, getColorClass, getUriClasses } from './terminalIcon.js';
-import { configureTerminalProfileIcon } from './terminalIcons.js';
+import { ITerminalProfileResolverService, ITerminalProfileService } from '@/vs/workbench/contrib/terminal/common/terminal.js';
+import { IQuickPickTerminalObject, ITerminalInstance } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
+import { createColorStyleElement, getColorClass, getUriClasses } from '@/vs/workbench/contrib/terminal/browser/terminalIcon.js';
+import { configureTerminalProfileIcon } from '@/vs/workbench/contrib/terminal/browser/terminalIcons.js';
 
 type DefaultProfileName = string;
 export class TerminalProfileQuickpick {

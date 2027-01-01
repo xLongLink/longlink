@@ -50,11 +50,11 @@ import {
     IWorkbenchContribution,
     registerWorkbenchContribution2,
     WorkbenchPhase
-} from '../../../common/contributions.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { IWorkbenchExtensionEnablementService } from '../../../services/extensionManagement/common/extensionManagement.js';
-import { IExtensionService, toExtension } from '../../../services/extensions/common/extensions.js';
-import { ILanguageStatusService } from '../../../services/languageStatus/common/languageStatusService.js';
+} from '@/vs/workbench/common/contributions.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IWorkbenchExtensionEnablementService } from '@/vs/workbench/services/extensionManagement/common/extensionManagement.js';
+import { IExtensionService, toExtension } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { ILanguageStatusService } from '@/vs/workbench/services/languageStatus/common/languageStatusService.js';
 
 type FormattingEditProvider = DocumentFormattingEditProvider | DocumentRangeFormattingEditProvider;
 

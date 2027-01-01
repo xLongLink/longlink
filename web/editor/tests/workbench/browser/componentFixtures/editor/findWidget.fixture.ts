@@ -23,7 +23,7 @@ import {
     createTextModel,
     defineComponentFixture,
     defineThemedFixtureGroup
-} from '../fixtureUtils.js';
+} from '@web/editor/tests/workbench/browser/componentFixtures/fixtureUtils.js';
 
 import '@vswork/editor/contrib/find/browser/findWidget.css';
 import '@vswork/ui/base/codicons/codiconStyles.js';

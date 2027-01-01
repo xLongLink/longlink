@@ -5,11 +5,11 @@
 
 import assert from 'assert';
 
-import { registerWindow } from '../../../../src/vs/base/browser/dom.js';
-import { PixelRatio } from '../../../../src/vs/base/browser/pixelRatio.js';
-import { ensureCodeWindow, mainWindow } from '../../../../src/vs/base/browser/window.js';
-import { toDisposable } from '../../../../src/vs/base/common/lifecycle.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '../common/utils.js';
+import { registerWindow } from '@/vs/base/browser/dom.js';
+import { PixelRatio } from '@/vs/base/browser/pixelRatio.js';
+import { ensureCodeWindow, mainWindow } from '@/vs/base/browser/window.js';
+import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 suite('PixelRatio', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

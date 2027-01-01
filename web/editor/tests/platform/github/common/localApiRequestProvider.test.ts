@@ -13,38 +13,38 @@ import { mock } from '@vswork/core/tests/common/mock.js';
 import { runWithFakedTimers } from '@vswork/core/tests/common/timeTravelScheduler.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { LocalApiRequestProvider } from '../../../../../src/vs/platform/github/common/client/localApiRequestProvider.js';
-import { PaginationLimitError } from '../../../../../src/vs/platform/github/common/client/pagination.js';
+import { LocalApiRequestProvider } from '@/vs/platform/github/common/client/localApiRequestProvider.js';
+import { PaginationLimitError } from '@/vs/platform/github/common/client/pagination.js';
 import {
     ApiRequest,
     BufferedApiRequestProvider,
     PaginationOptions,
     parseRequest
-} from '../../../../../src/vs/platform/github/common/client/request.js';
-import { parse, SchemaError } from '../../../../../src/vs/platform/github/common/client/schema.js';
-import { ContentClient } from '../../../../../src/vs/platform/github/common/content/contentClient.js';
-import { ActionsClient } from '../../../../../src/vs/platform/github/common/core/actionsClient.js';
-import { ChecksClient } from '../../../../../src/vs/platform/github/common/core/checksClient.js';
-import { CoreClient } from '../../../../../src/vs/platform/github/common/core/coreClient.js';
-import { IssuesClient } from '../../../../../src/vs/platform/github/common/core/issuesClient.js';
-import { PullRequestsClient } from '../../../../../src/vs/platform/github/common/core/pullRequestsClient.js';
-import { RepositoriesClient } from '../../../../../src/vs/platform/github/common/core/repositoriesClient.js';
-import { ReviewsClient } from '../../../../../src/vs/platform/github/common/core/reviewsClient.js';
-import { SearchClient } from '../../../../../src/vs/platform/github/common/core/searchClient.js';
-import { UsersClient } from '../../../../../src/vs/platform/github/common/core/usersClient.js';
-import { IGitHubCredentials } from '../../../../../src/vs/platform/github/common/githubCredentialService.js';
-import { GitHubService } from '../../../../../src/vs/platform/github/common/githubService.js';
-import { GitHubTransport, GitHubTransportOptions } from '../../../../../src/vs/platform/github/common/githubTransport.js';
+} from '@/vs/platform/github/common/client/request.js';
+import { parse, SchemaError } from '@/vs/platform/github/common/client/schema.js';
+import { ContentClient } from '@/vs/platform/github/common/content/contentClient.js';
+import { ActionsClient } from '@/vs/platform/github/common/core/actionsClient.js';
+import { ChecksClient } from '@/vs/platform/github/common/core/checksClient.js';
+import { CoreClient } from '@/vs/platform/github/common/core/coreClient.js';
+import { IssuesClient } from '@/vs/platform/github/common/core/issuesClient.js';
+import { PullRequestsClient } from '@/vs/platform/github/common/core/pullRequestsClient.js';
+import { RepositoriesClient } from '@/vs/platform/github/common/core/repositoriesClient.js';
+import { ReviewsClient } from '@/vs/platform/github/common/core/reviewsClient.js';
+import { SearchClient } from '@/vs/platform/github/common/core/searchClient.js';
+import { UsersClient } from '@/vs/platform/github/common/core/usersClient.js';
+import { IGitHubCredentials } from '@/vs/platform/github/common/githubCredentialService.js';
+import { GitHubService } from '@/vs/platform/github/common/githubService.js';
+import { GitHubTransport, GitHubTransportOptions } from '@/vs/platform/github/common/githubTransport.js';
 import {
     GitHubRequestError,
     IGitHubCredentialProvider,
     MissingCommitError
-} from '../../../../../src/vs/platform/github/common/githubTypes.js';
-import { gitHubRequestDomains, RequestFetch, RequestPriority } from '../../../../../src/vs/platform/github/common/types.js';
-import { NullLogService } from '../../../../../src/vs/platform/log/common/log.js';
-import { NullTelemetryService } from '../../../../../src/vs/platform/telemetry/common/telemetryUtils.js';
-import { requestUrl } from './fetchRequest.js';
-import { getGitHubClientInternals } from './githubClientTestUtils.js';
+} from '@/vs/platform/github/common/githubTypes.js';
+import { gitHubRequestDomains, RequestFetch, RequestPriority } from '@/vs/platform/github/common/types.js';
+import { NullLogService } from '@/vs/platform/log/common/log.js';
+import { NullTelemetryService } from '@/vs/platform/telemetry/common/telemetryUtils.js';
+import { requestUrl } from '@web/editor/tests/platform/github/common/fetchRequest.js';
+import { getGitHubClientInternals } from '@web/editor/tests/platform/github/common/githubClientTestUtils.js';
 
 suite('LocalApiRequestProvider', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

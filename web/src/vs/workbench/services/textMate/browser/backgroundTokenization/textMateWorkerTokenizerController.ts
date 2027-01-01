@@ -28,8 +28,8 @@ import { IConfigurationService } from '@vswork/platform/configuration/common/con
 import { observableConfigValue } from '@vswork/platform/observable/common/platformObservableUtils.js';
 import type { applyStateStackDiff, StateStack } from 'vscode-textmate';
 
-import { MonotonousIndexTransformer } from '../indexTransformer.js';
-import type { StateDeltas, TextMateTokenizationWorker } from './worker/textMateTokenizationWorker.worker.js';
+import { MonotonousIndexTransformer } from '@/vs/workbench/services/textMate/browser/indexTransformer.js';
+import type { StateDeltas, TextMateTokenizationWorker } from '@/vs/workbench/services/textMate/browser/backgroundTokenization/worker/textMateTokenizationWorker.worker.js';
 
 export class TextMateWorkerTokenizerController extends Disposable {
     private static _id = 0;

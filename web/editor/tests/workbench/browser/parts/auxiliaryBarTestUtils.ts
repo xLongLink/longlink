@@ -24,11 +24,11 @@ import { IContextKeyService } from '@vswork/platform/contextkey/common/contextke
 import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
 import { MockKeybindingService } from '@vswork/platform/tests/keybinding/common/mockKeybindingService.js';
 
-import { AuxiliaryBarPart } from '../../../../../src/vs/workbench/browser/parts/auxiliarybar/auxiliaryBarPart.js';
-import { IComposite } from '../../../../../src/vs/workbench/common/composite.js';
-import { IViewDescriptorService } from '../../../../../src/vs/workbench/common/views.js';
-import { ViewDescriptorService } from '../../../../../src/vs/workbench/services/views/browser/viewDescriptorService.js';
-import { workbenchInstantiationService } from '../workbenchTestServices.js';
+import { AuxiliaryBarPart } from '@/vs/workbench/browser/parts/auxiliarybar/auxiliaryBarPart.js';
+import { IComposite } from '@/vs/workbench/common/composite.js';
+import { IViewDescriptorService } from '@/vs/workbench/common/views.js';
+import { ViewDescriptorService } from '@/vs/workbench/services/views/browser/viewDescriptorService.js';
+import { workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 
 const newChatMenu = MenuId.for('test.auxiliaryBar.newChat');
 /** The menu of the part's own title actions, after those of its view, such as Maximize and Hide. */

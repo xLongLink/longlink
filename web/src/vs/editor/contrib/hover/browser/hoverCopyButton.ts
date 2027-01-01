@@ -11,7 +11,7 @@ import { localize } from '@vswork/core/nls.js';
 import { IClipboardService } from '@vswork/platform/clipboard/common/clipboardService.js';
 import { IHoverService } from '@vswork/platform/hover/browser/hover.js';
 
-import { SimpleButton } from '../../find/browser/findWidget.js';
+import { SimpleButton } from '@/vs/editor/contrib/find/browser/findWidget.js';
 
 /**
  * A button that appears in hover parts to copy their content to the clipboard.

@@ -9,8 +9,8 @@ import { asPromise, DeferredPromise } from '@vswork/core/common/async.js';
 import { CancellationToken } from '@vswork/core/common/cancellation.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { GitHubTransport } from '../../../../../src/vs/platform/github/common/githubTransport.js';
-import { FakeScheduler } from './fakeScheduler.js';
+import { GitHubTransport } from '@/vs/platform/github/common/githubTransport.js';
+import { FakeScheduler } from '@web/editor/tests/platform/github/node/fakeScheduler.js';
 
 suite('GitHub HTTP rate limits', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

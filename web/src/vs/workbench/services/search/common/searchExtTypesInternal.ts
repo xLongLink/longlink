@@ -7,7 +7,7 @@ import {
     FileSearchProviderOptions,
     TextSearchProviderFolderOptions,
     TextSearchProviderOptions
-} from './searchExtTypes.js';
+} from '@/vs/workbench/services/search/common/searchExtTypes.js';
 
 interface RipgrepSearchOptionsCommon {
     numThreads?: number;

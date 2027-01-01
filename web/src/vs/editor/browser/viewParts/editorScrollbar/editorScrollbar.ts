@@ -16,12 +16,12 @@ import {
 } from '@vswork/ui/base/scrollbar/scrollableElementOptions.js';
 import { getThemeTypeSelector } from '@vswork/platform/theme/common/themeService.js';
 
-import { EditorOption } from '../../../common/config/editorOptions.js';
-import { INewScrollPosition, ScrollType } from '../../../common/editorCommon.js';
-import * as viewEvents from '../../../common/viewEvents.js';
-import { ViewContext } from '../../../common/viewModel/viewContext.js';
-import { RenderingContext, RestrictedRenderingContext } from '../../view/renderingContext.js';
-import { PartFingerprint, PartFingerprints, ViewPart } from '../../view/viewPart.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { INewScrollPosition, ScrollType } from '@/vs/editor/common/editorCommon.js';
+import * as viewEvents from '@/vs/editor/common/viewEvents.js';
+import { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
+import { RenderingContext, RestrictedRenderingContext } from '@/vs/editor/browser/view/renderingContext.js';
+import { PartFingerprint, PartFingerprints, ViewPart } from '@/vs/editor/browser/view/viewPart.js';
 
 /**
  * The editor scrollbar built on VS Code's scrollable element that sits beside

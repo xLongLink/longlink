@@ -24,14 +24,14 @@ import { URI } from '@vswork/core/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { SnapshotContext } from '../../../../../../src/vs/workbench/services/workingCopy/common/fileWorkingCopy.js';
+import { SnapshotContext } from '@/vs/workbench/services/workingCopy/common/fileWorkingCopy.js';
 import {
     IUntitledFileWorkingCopyModel,
     IUntitledFileWorkingCopyModelContentChangedEvent,
     IUntitledFileWorkingCopyModelFactory,
     UntitledFileWorkingCopy
-} from '../../../../../../src/vs/workbench/services/workingCopy/common/untitledFileWorkingCopy.js';
-import { TestServiceAccessor, workbenchInstantiationService } from '../../../browser/workbenchTestServices.js';
+} from '@/vs/workbench/services/workingCopy/common/untitledFileWorkingCopy.js';
+import { TestServiceAccessor, workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 
 export class TestUntitledFileWorkingCopyModel extends Disposable implements IUntitledFileWorkingCopyModel {
     private readonly _onDidChangeContent = this._register(

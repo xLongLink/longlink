@@ -5,8 +5,8 @@
 
 import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
 
-import { EditorPaneDescriptor } from '../../../browser/editor.js';
-import { IEditorPaneService } from '../common/editorPaneService.js';
+import { EditorPaneDescriptor } from '@/vs/workbench/browser/editor.js';
+import { IEditorPaneService } from '@/vs/workbench/services/editor/common/editorPaneService.js';
 
 export class EditorPaneService implements IEditorPaneService {
     declare readonly _serviceBrand: undefined;

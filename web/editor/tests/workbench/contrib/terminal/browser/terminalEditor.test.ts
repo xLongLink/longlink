@@ -22,18 +22,18 @@ import {
     ITerminalEditorService,
     ITerminalInstance,
     ITerminalService
-} from '../../../../../../src/vs/workbench/contrib/terminal/browser/terminal.js';
+} from '@/vs/workbench/contrib/terminal/browser/terminal.js';
 import {
     TerminalEditor,
     TerminalEditorDropdownWithPrimaryActionViewItem
-} from '../../../../../../src/vs/workbench/contrib/terminal/browser/terminalEditor.js';
-import { TerminalEditorInput } from '../../../../../../src/vs/workbench/contrib/terminal/browser/terminalEditorInput.js';
+} from '@/vs/workbench/contrib/terminal/browser/terminalEditor.js';
+import { TerminalEditorInput } from '@/vs/workbench/contrib/terminal/browser/terminalEditorInput.js';
 import {
     ITerminalProfileResolverService,
     ITerminalProfileService,
     TerminalCommandId
-} from '../../../../../../src/vs/workbench/contrib/terminal/common/terminal.js';
-import { TestEditorGroupView, workbenchInstantiationService } from '../../../browser/workbenchTestServices.js';
+} from '@/vs/workbench/contrib/terminal/common/terminal.js';
+import { TestEditorGroupView, workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 
 suite('TerminalEditor', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

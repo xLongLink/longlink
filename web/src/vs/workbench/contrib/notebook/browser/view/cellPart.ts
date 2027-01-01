@@ -7,9 +7,9 @@ import * as DOM from '@vswork/core/browser/dom.js';
 import { onUnexpectedError } from '@vswork/core/common/errors.js';
 import { Disposable, DisposableStore, MutableDisposable } from '@vswork/core/common/lifecycle.js';
 
-import { ICellExecutionStateChangedEvent } from '../../common/notebookExecutionStateService.js';
-import { ICellViewModel } from '../notebookBrowser.js';
-import { CellViewModelStateChangeEvent } from '../notebookViewEvents.js';
+import { ICellExecutionStateChangedEvent } from '@/vs/workbench/contrib/notebook/common/notebookExecutionStateService.js';
+import { ICellViewModel } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { CellViewModelStateChangeEvent } from '@/vs/workbench/contrib/notebook/browser/notebookViewEvents.js';
 
 /**
  * A content part is a non-floating element that is rendered inside a cell.

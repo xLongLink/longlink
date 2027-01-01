@@ -10,7 +10,7 @@ import { KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
 import { DisposableStore, IDisposable } from '@vswork/core/common/lifecycle.js';
 import { isMacintosh } from '@vswork/core/common/platform.js';
 
-import { IEditorOptions } from '../common/editor.js';
+import { IEditorOptions } from '@/vs/platform/editor/common/editor.js';
 
 //#region Editor Open Event Listeners
 

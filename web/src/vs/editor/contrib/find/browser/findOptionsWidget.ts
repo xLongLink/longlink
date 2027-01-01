@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import * as dom from '@vswork/core/browser/dom.js';
-import './findOptionsWidget.css';
+import '@/vs/editor/contrib/find/browser/findOptionsWidget.css';
 import {
     CaseSensitiveToggle,
     RegexToggle,
@@ -26,9 +26,9 @@ import {
     IOverlayWidget,
     IOverlayWidgetPosition,
     OverlayWidgetPositionPreference
-} from '../../../browser/editorBrowser.js';
-import { FIND_IDS } from './findModel.js';
-import { FindReplaceState } from './findState.js';
+} from '@/vs/editor/browser/editorBrowser.js';
+import { FIND_IDS } from '@/vs/editor/contrib/find/browser/findModel.js';
+import { FindReplaceState } from '@/vs/editor/contrib/find/browser/findState.js';
 
 export class FindOptionsWidget extends Widget implements IOverlayWidget {
     private static readonly ID = 'editor.contrib.findOptionsWidget';

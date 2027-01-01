@@ -7,7 +7,7 @@ import { URI, UriComponents } from '@vswork/core/common/uri.js';
 import { IURITransformer } from '@vswork/core/common/uriIpc.js';
 import { IChannel, IServerChannel } from '@vswork/core/parts/ipc/common/ipc.js';
 
-import { IDownloadService } from './download.js';
+import { IDownloadService } from '@/vs/platform/download/common/download.js';
 
 export class DownloadServiceChannel implements IServerChannel {
     constructor(private readonly service: IDownloadService) {}

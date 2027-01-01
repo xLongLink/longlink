@@ -9,17 +9,17 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/comm
 import { TestColorTheme } from '@vswork/platform/tests/theme/common/testThemeService.js';
 import * as sinon from 'sinon';
 
-import { HorizontalPosition, IViewLines, RenderingContext } from '../../../../../src/vs/editor/browser/view/renderingContext.js';
-import { WhitespaceOverlay } from '../../../../../src/vs/editor/browser/viewParts/whitespace/whitespace.js';
-import { EditorOption, IEditorOptions } from '../../../../../src/vs/editor/common/config/editorOptions.js';
-import { CursorColumns } from '../../../../../src/vs/editor/common/core/cursorColumns.js';
-import { Selection } from '../../../../../src/vs/editor/common/core/selection.js';
-import { CursorChangeReason } from '../../../../../src/vs/editor/common/cursorEvents.js';
-import { TextModel } from '../../../../../src/vs/editor/common/model/textModel.js';
-import { ViewCursorStateChangedEvent } from '../../../../../src/vs/editor/common/viewEvents.js';
-import { ViewportData } from '../../../../../src/vs/editor/common/viewLayout/viewLinesViewportData.js';
-import { ViewContext } from '../../../../../src/vs/editor/common/viewModel/viewContext.js';
-import { testViewModel } from '../viewModel/testViewModel.js';
+import { HorizontalPosition, IViewLines, RenderingContext } from '@/vs/editor/browser/view/renderingContext.js';
+import { WhitespaceOverlay } from '@/vs/editor/browser/viewParts/whitespace/whitespace.js';
+import { EditorOption, IEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
+import { CursorColumns } from '@/vs/editor/common/core/cursorColumns.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { CursorChangeReason } from '@/vs/editor/common/cursorEvents.js';
+import { TextModel } from '@/vs/editor/common/model/textModel.js';
+import { ViewCursorStateChangedEvent } from '@/vs/editor/common/viewEvents.js';
+import { ViewportData } from '@/vs/editor/common/viewLayout/viewLinesViewportData.js';
+import { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
+import { testViewModel } from '@web/editor/tests/editor/browser/viewModel/testViewModel.js';
 
 suite('WhitespaceOverlay', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

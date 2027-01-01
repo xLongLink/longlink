@@ -5,10 +5,10 @@
 
 import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
 
-import { IEditorWorkerService } from '../../common/services/editorWorker.js';
-import { EditorContributionInstantiation, registerEditorContribution } from '../editorExtensions.js';
-import { EditorWorkerService } from './editorWorkerService.js';
-import { MarkerDecorationsContribution } from './markerDecorations.js';
+import { IEditorWorkerService } from '@/vs/editor/common/services/editorWorker.js';
+import { EditorContributionInstantiation, registerEditorContribution } from '@/vs/editor/browser/editorExtensions.js';
+import { EditorWorkerService } from '@/vs/editor/browser/services/editorWorkerService.js';
+import { MarkerDecorationsContribution } from '@/vs/editor/browser/services/markerDecorations.js';
 
 /* registers link detection and word based suggestions for any document */
 registerSingleton(IEditorWorkerService, EditorWorkerService, InstantiationType.Eager);

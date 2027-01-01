@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import './output.css';
+import '@/vs/workbench/contrib/output/browser/output.css';
 import { Dimension } from '@vswork/core/browser/dom.js';
 import { pushMany } from '@vswork/core/common/arrays.js';
 import { asPromise, CancelablePromise, createCancelablePromise } from '@vswork/core/common/async.js';
@@ -43,18 +43,18 @@ import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/s
 import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { computeEditorAriaLabel } from '../../../browser/editor.js';
-import { IEditorConfiguration } from '../../../browser/parts/editor/textEditor.js';
-import { AbstractTextResourceEditor } from '../../../browser/parts/editor/textResourceEditor.js';
-import { viewFilterSubmenu } from '../../../browser/parts/views/viewFilter.js';
-import { FilterViewPane, IViewPaneOptions } from '../../../browser/parts/views/viewPane.js';
-import { ResourceContextKey } from '../../../common/contextkeys.js';
-import { IEditorOpenContext } from '../../../common/editor.js';
-import { TextResourceEditorInput } from '../../../common/editor/textResourceEditorInput.js';
-import { Memento } from '../../../common/memento.js';
-import { IViewDescriptorService } from '../../../common/views.js';
-import { IEditorGroupsService } from '../../../services/editor/common/editorGroupsService.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
+import { computeEditorAriaLabel } from '@/vs/workbench/browser/editor.js';
+import { IEditorConfiguration } from '@/vs/workbench/browser/parts/editor/textEditor.js';
+import { AbstractTextResourceEditor } from '@/vs/workbench/browser/parts/editor/textResourceEditor.js';
+import { viewFilterSubmenu } from '@/vs/workbench/browser/parts/views/viewFilter.js';
+import { FilterViewPane, IViewPaneOptions } from '@/vs/workbench/browser/parts/views/viewPane.js';
+import { ResourceContextKey } from '@/vs/workbench/common/contextkeys.js';
+import { IEditorOpenContext } from '@/vs/workbench/common/editor.js';
+import { TextResourceEditorInput } from '@/vs/workbench/common/editor/textResourceEditorInput.js';
+import { Memento } from '@/vs/workbench/common/memento.js';
+import { IViewDescriptorService } from '@/vs/workbench/common/views.js';
+import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import {
     CONTEXT_IN_OUTPUT,
     CONTEXT_OUTPUT_SCROLL_LOCK,
@@ -65,8 +65,8 @@ import {
     IOutputViewFilters,
     OUTPUT_FILTER_FOCUS_CONTEXT,
     OUTPUT_VIEW_ID
-} from '../../../services/output/common/output.js';
-import { Markers } from '../../markers/common/markers.js';
+} from '@/vs/workbench/services/output/common/output.js';
+import { Markers } from '@/vs/workbench/contrib/markers/common/markers.js';
 
 interface IOutputViewState {
     filter?: string;

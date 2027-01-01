@@ -6,16 +6,16 @@
 import { DisposableStore, IDisposable } from '@vswork/core/common/lifecycle.js';
 import { localize } from '@vswork/core/nls.js';
 
-import { IContextKeyService } from '../../contextkey/common/contextkey.js';
-import { IKeybindingService } from '../../keybinding/common/keybinding.js';
-import { Registry } from '../../registry/common/platform.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { Registry } from '@/vs/platform/registry/common/platform.js';
 import {
     Extensions,
     IQuickAccessProvider,
     IQuickAccessProviderDescriptor,
     IQuickAccessRegistry
-} from '../common/quickAccess.js';
-import { IQuickInputService, IQuickPick, IQuickPickItem } from '../common/quickInput.js';
+} from '@/vs/platform/quickinput/common/quickAccess.js';
+import { IQuickInputService, IQuickPick, IQuickPickItem } from '@/vs/platform/quickinput/common/quickInput.js';
 
 interface IHelpQuickAccessPickItem extends IQuickPickItem {
     readonly prefix: string;

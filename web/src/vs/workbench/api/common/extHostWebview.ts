@@ -14,12 +14,12 @@ import { normalizeVersion, parseVersion } from '@vswork/platform/extensions/comm
 import { ILogService } from '@vswork/platform/log/common/log.js';
 import type * as vscode from 'vscode';
 
-import { asWebviewUri, webviewGenericCspSource, WebviewRemoteInfo } from '../../contrib/webview/common/webview.js';
-import { SerializableObjectWithBuffers } from '../../services/extensions/common/proxyIdentifier.js';
-import * as extHostProtocol from './extHost.protocol.js';
-import { IExtHostApiDeprecationService } from './extHostApiDeprecationService.js';
-import { deserializeWebviewMessage, serializeWebviewMessage } from './extHostWebviewMessaging.js';
-import { IExtHostWorkspace } from './extHostWorkspace.js';
+import { asWebviewUri, webviewGenericCspSource, WebviewRemoteInfo } from '@/vs/workbench/contrib/webview/common/webview.js';
+import { SerializableObjectWithBuffers } from '@/vs/workbench/services/extensions/common/proxyIdentifier.js';
+import * as extHostProtocol from '@/vs/workbench/api/common/extHost.protocol.js';
+import { IExtHostApiDeprecationService } from '@/vs/workbench/api/common/extHostApiDeprecationService.js';
+import { deserializeWebviewMessage, serializeWebviewMessage } from '@/vs/workbench/api/common/extHostWebviewMessaging.js';
+import { IExtHostWorkspace } from '@/vs/workbench/api/common/extHostWorkspace.js';
 
 export class ExtHostWebview implements vscode.Webview {
     readonly #handle: extHostProtocol.WebviewHandle;

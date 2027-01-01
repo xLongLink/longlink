@@ -35,8 +35,8 @@ import {
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 import { hasNativeContextMenu } from '@vswork/platform/window/common/window.js';
 
-import { SettingValueType } from '../../../services/preferences/common/preferences.js';
-import { validatePropertyName } from '../../../services/preferences/common/preferencesValidation.js';
+import { SettingValueType } from '@/vs/workbench/services/preferences/common/preferences.js';
+import { validatePropertyName } from '@/vs/workbench/services/preferences/common/preferencesValidation.js';
 import {
     settingsSelectBackground,
     settingsSelectBorder,
@@ -45,9 +45,9 @@ import {
     settingsTextInputBackground,
     settingsTextInputBorder,
     settingsTextInputForeground
-} from '../common/settingsEditorColorRegistry.js';
-import './media/settingsWidgets.css';
-import { settingsDiscardIcon, settingsEditIcon, settingsRemoveIcon } from './preferencesIcons.js';
+} from '@/vs/workbench/contrib/preferences/common/settingsEditorColorRegistry.js';
+import '@/vs/workbench/contrib/preferences/browser/media/settingsWidgets.css';
+import { settingsDiscardIcon, settingsEditIcon, settingsRemoveIcon } from '@/vs/workbench/contrib/preferences/browser/preferencesIcons.js';
 
 const $ = DOM.$;
 

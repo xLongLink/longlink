@@ -16,8 +16,8 @@ import Severity from '@vswork/core/common/severity.js';
 import { ThemeColor } from '@vswork/core/common/themables.js';
 import { URI } from '@vswork/core/common/uri.js';
 
-import { createDecorator } from '../../instantiation/common/instantiation.js';
-import { IQuickAccessController } from './quickAccess.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IQuickAccessController } from '@/vs/platform/quickinput/common/quickAccess.js';
 
 export interface IQuickItemHighlights {
     label?: IMatch[];

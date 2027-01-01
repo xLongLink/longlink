@@ -24,16 +24,16 @@ import {
 import { getListStyles } from '@vswork/platform/theme/browser/defaultStyles.js';
 import { editorBackground, focusBorder } from '@vswork/platform/theme/common/colorRegistry.js';
 
-import { IWorkbenchEnvironmentService } from '../../../services/environment/common/environmentService.js';
-import { settingsHeaderForeground, settingsHeaderHoverForeground } from '../common/settingsEditorColorRegistry.js';
-import { SettingsTreeFilter } from './settingsTree.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { settingsHeaderForeground, settingsHeaderHoverForeground } from '@/vs/workbench/contrib/preferences/common/settingsEditorColorRegistry.js';
+import { SettingsTreeFilter } from '@/vs/workbench/contrib/preferences/browser/settingsTree.js';
 import {
     ISettingsEditorViewState,
     SearchResultModel,
     SettingsTreeElement,
     SettingsTreeGroupElement,
     SettingsTreeSettingElement
-} from './settingsTreeModels.js';
+} from '@/vs/workbench/contrib/preferences/browser/settingsTreeModels.js';
 
 const $ = DOM.$;
 

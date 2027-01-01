@@ -18,35 +18,35 @@ import { generateUuid } from '@vswork/core/common/uuid.js';
 import { mock } from '@vswork/core/tests/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { IAccessibilityService } from '../../../../../src/vs/platform/accessibility/common/accessibility.js';
+import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
 import {
     DropdownWithDefaultActionViewItem,
     getFlatContextMenuActions
-} from '../../../../../src/vs/platform/actions/browser/menuEntryActionViewItem.js';
-import { IMenuService, MenuId, MenuItemAction, SubmenuItemAction } from '../../../../../src/vs/platform/actions/common/actions.js';
-import { ICommandService } from '../../../../../src/vs/platform/commands/common/commands.js';
-import { ContextKeyExpr, ContextKeyExpression, IContextKeyService } from '../../../../../src/vs/platform/contextkey/common/contextkey.js';
-import { ContextMenuService } from '../../../../../src/vs/platform/contextview/browser/contextMenuService.js';
+} from '@/vs/platform/actions/browser/menuEntryActionViewItem.js';
+import { IMenuService, MenuId, MenuItemAction, SubmenuItemAction } from '@/vs/platform/actions/common/actions.js';
+import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { ContextKeyExpr, ContextKeyExpression, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { ContextMenuService } from '@/vs/platform/contextview/browser/contextMenuService.js';
 import {
     IContextMenuService,
     IContextViewDelegate,
     IContextViewService
-} from '../../../../../src/vs/platform/contextview/browser/contextView.js';
-import { IKeybindingService } from '../../../../../src/vs/platform/keybinding/common/keybinding.js';
-import { INotificationService } from '../../../../../src/vs/platform/notification/common/notification.js';
+} from '@/vs/platform/contextview/browser/contextView.js';
+import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { INotificationService } from '@/vs/platform/notification/common/notification.js';
 import {
     InMemoryStorageService,
     IStorageService,
     StorageScope,
     StorageTarget
-} from '../../../../../src/vs/platform/storage/common/storage.js';
-import { NullTelemetryService } from '../../../../../src/vs/platform/telemetry/common/telemetryUtils.js';
-import { IThemeService } from '../../../../../src/vs/platform/theme/common/themeService.js';
-import { TestAccessibilityService } from '../../accessibility/common/testAccessibilityService.js';
-import { TestInstantiationService } from '../../instantiation/common/instantiationServiceMock.js';
-import { MockContextKeyService, MockKeybindingService } from '../../keybinding/common/mockKeybindingService.js';
-import { TestNotificationService } from '../../notification/common/testNotificationService.js';
-import { TestThemeService } from '../../theme/common/testThemeService.js';
+} from '@/vs/platform/storage/common/storage.js';
+import { NullTelemetryService } from '@/vs/platform/telemetry/common/telemetryUtils.js';
+import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { TestAccessibilityService } from '@web/editor/tests/platform/accessibility/common/testAccessibilityService.js';
+import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
+import { MockContextKeyService, MockKeybindingService } from '@web/editor/tests/platform/keybinding/common/mockKeybindingService.js';
+import { TestNotificationService } from '@web/editor/tests/platform/notification/common/testNotificationService.js';
+import { TestThemeService } from '@web/editor/tests/platform/theme/common/testThemeService.js';
 
 suite('Context menu alternative actions', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

@@ -14,9 +14,9 @@ import { compare } from '@vswork/core/common/strings.js';
 import { isArrayOf } from '@vswork/core/common/types.js';
 import { URI } from '@vswork/core/common/uri.js';
 
-import { IConfigurationService } from '../../configuration/common/configuration.js';
-import { IEnvironmentService } from '../../environment/common/environment.js';
-import { GlobalExtensionEnablementService } from '../../extensionManagement/common/extensionEnablementService.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
+import { GlobalExtensionEnablementService } from '@/vs/platform/extensionManagement/common/extensionEnablementService.js';
 import {
     DISABLED_EXTENSIONS_STORAGE_PATH,
     EXTENSION_INSTALL_SKIP_PUBLISHER_TRUST_CONTEXT,
@@ -31,27 +31,27 @@ import {
     IGlobalExtensionEnablementService,
     ILocalExtension,
     InstallExtensionInfo
-} from '../../extensionManagement/common/extensionManagement.js';
-import { areSameExtensions } from '../../extensionManagement/common/extensionManagementUtil.js';
+} from '@/vs/platform/extensionManagement/common/extensionManagement.js';
+import { areSameExtensions } from '@/vs/platform/extensionManagement/common/extensionManagementUtil.js';
 import {
     ExtensionStorageService,
     IExtensionStorageService
-} from '../../extensionManagement/common/extensionStorage.js';
+} from '@/vs/platform/extensionManagement/common/extensionStorage.js';
 import {
     ExtensionType,
     IExtensionIdentifier,
     isApplicationScopedExtension
-} from '../../extensions/common/extensions.js';
-import { IFileService } from '../../files/common/files.js';
-import { IInstantiationService } from '../../instantiation/common/instantiation.js';
-import { ServiceCollection } from '../../instantiation/common/serviceCollection.js';
-import { ILogService } from '../../log/common/log.js';
-import { IProductService } from '../../product/common/productService.js';
-import { IStorageService } from '../../storage/common/storage.js';
-import { ITelemetryService } from '../../telemetry/common/telemetry.js';
-import { IUriIdentityService } from '../../uriIdentity/common/uriIdentity.js';
-import { IUserDataProfile, IUserDataProfilesService } from '../../userDataProfile/common/userDataProfile.js';
-import { IUserDataProfileStorageService } from '../../userDataProfile/common/userDataProfileStorageService.js';
+} from '@/vs/platform/extensions/common/extensions.js';
+import { IFileService } from '@/vs/platform/files/common/files.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { IProductService } from '@/vs/platform/product/common/productService.js';
+import { IStorageService } from '@/vs/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
+import { IUserDataProfile, IUserDataProfilesService } from '@/vs/platform/userDataProfile/common/userDataProfile.js';
+import { IUserDataProfileStorageService } from '@/vs/platform/userDataProfile/common/userDataProfileStorageService.js';
 import {
     AbstractInitializer,
     AbstractSynchroniser,
@@ -59,10 +59,10 @@ import {
     IAcceptResult,
     IMergeResult,
     IResourcePreview
-} from './abstractSynchronizer.js';
-import { IMergeResult as IExtensionMergeResult, merge } from './extensionsMerge.js';
-import { IIgnoredExtensionsManagementService } from './ignoredExtensions.js';
-import { isSyncObject } from './syncData.js';
+} from '@/vs/platform/userDataSync/common/abstractSynchronizer.js';
+import { IMergeResult as IExtensionMergeResult, merge } from '@/vs/platform/userDataSync/common/extensionsMerge.js';
+import { IIgnoredExtensionsManagementService } from '@/vs/platform/userDataSync/common/ignoredExtensions.js';
+import { isSyncObject } from '@/vs/platform/userDataSync/common/syncData.js';
 import {
     Change,
     getSyncErrorForLog,
@@ -77,7 +77,7 @@ import {
     IUserDataSyncStoreService,
     SyncResource,
     USER_DATA_SYNC_SCHEME
-} from './userDataSync.js';
+} from '@/vs/platform/userDataSync/common/userDataSync.js';
 
 type IExtensionResourceMergeResult = IAcceptResult & IExtensionMergeResult;
 

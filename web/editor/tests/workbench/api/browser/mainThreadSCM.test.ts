@@ -18,11 +18,11 @@ import { IResolvedTextEditorModel, ITextModelService } from '@vswork/editor/comm
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
 
-import { MainThreadSCM } from '../../../../../src/vs/workbench/api/browser/mainThreadSCM.js';
-import { ExtHostSCMShape } from '../../../../../src/vs/workbench/api/common/extHost.protocol.js';
-import { IQuickDiffService } from '../../../../../src/vs/workbench/contrib/scm/common/quickDiff.js';
-import { ISCMProvider, ISCMRepository, ISCMService, ISCMViewService } from '../../../../../src/vs/workbench/contrib/scm/common/scm.js';
-import { SingleProxyRPCProtocol } from '../common/testRPCProtocol.js';
+import { MainThreadSCM } from '@/vs/workbench/api/browser/mainThreadSCM.js';
+import { ExtHostSCMShape } from '@/vs/workbench/api/common/extHost.protocol.js';
+import { IQuickDiffService } from '@/vs/workbench/contrib/scm/common/quickDiff.js';
+import { ISCMProvider, ISCMRepository, ISCMService, ISCMViewService } from '@/vs/workbench/contrib/scm/common/scm.js';
+import { SingleProxyRPCProtocol } from '@web/editor/tests/workbench/api/common/testRPCProtocol.js';
 
 suite('MainThreadSCM', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

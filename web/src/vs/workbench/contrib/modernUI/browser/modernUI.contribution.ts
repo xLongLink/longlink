@@ -15,28 +15,28 @@ import { MenuId, MenuRegistry } from '@vswork/platform/actions/common/actions.js
 import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
 import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js';
 
-import { LayoutDensityMenu } from '../../../browser/actions/layoutDensityActions.js';
-import { CONNECTED_EDITOR_TABS_CLASS } from '../../../browser/parts/editor/editor.js';
+import { LayoutDensityMenu } from '@/vs/workbench/browser/actions/layoutDensityActions.js';
+import { CONNECTED_EDITOR_TABS_CLASS } from '@/vs/workbench/browser/parts/editor/editor.js';
 import {
     COMPACT_NOTIFICATION_ROW_HEIGHT,
     DEFAULT_NOTIFICATION_ROW_HEIGHT,
     setNotificationRowHeight
-} from '../../../browser/parts/notifications/notificationsViewer.js';
-import { IsSessionsWindowContext, TitleBarVisibleContext } from '../../../common/contextkeys.js';
+} from '@/vs/workbench/browser/parts/notifications/notificationsViewer.js';
+import { IsSessionsWindowContext, TitleBarVisibleContext } from '@/vs/workbench/common/contextkeys.js';
 import {
     IWorkbenchContribution,
     registerWorkbenchContribution2,
     WorkbenchPhase
-} from '../../../common/contributions.js';
-import { IAuxiliaryWindowService } from '../../../services/auxiliaryWindow/browser/auxiliaryWindowService.js';
+} from '@/vs/workbench/common/contributions.js';
+import { IAuxiliaryWindowService } from '@/vs/workbench/services/auxiliaryWindow/browser/auxiliaryWindowService.js';
 import {
     IWorkbenchLayoutService,
     LayoutSettings,
     ModernUIDensity,
     ModernUIEditorTabStyle
-} from '../../../services/layout/browser/layoutService.js';
-import { ILifecycleService } from '../../../services/lifecycle/common/lifecycle.js';
-import { registerEdgeScrollbar } from './edgeScrollbar.js';
+} from '@/vs/workbench/services/layout/browser/layoutService.js';
+import { ILifecycleService } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
+import { registerEdgeScrollbar } from '@/vs/workbench/contrib/modernUI/browser/edgeScrollbar.js';
 
 /** Reduced scrollbar size (px) applied when Modern UI is on. */
 const MODERN_UI_SCROLLBAR_SIZE = 8;
@@ -46,25 +46,25 @@ const MODERN_UI_PANE_HEADER_SIZE = 28;
 
 // Bundle the CSS for every Modern UI module. Styles remain inert until their
 // corresponding classes are toggled onto the workbench container(s) below.
-import './media/activityBar.css';
-import './media/commandCenter.css';
-import './media/editorBorder.css';
-import './media/fontRamp.css';
-import './media/keyboardFocusOnly.css';
-import './media/notificationsDialogs.css';
-import './media/padding.css';
-import './media/paneHeaders.css';
-import './sidebarColors.js';
-import './media/roundedCorners.css';
-import './media/sashHandles.css';
-import './media/shadows.css';
-import './media/statusBar.css';
-import './media/suggestWidget.css';
-import './media/tabs.css';
-import './connectedEditorTabs.js';
-import './media/connectedPaneTabs.css';
-import './media/titlebar.css';
-import '../../../services/themes/browser/modernTabColorCustomizations.js';
+import '@/vs/workbench/contrib/modernUI/browser/media/activityBar.css';
+import '@/vs/workbench/contrib/modernUI/browser/media/commandCenter.css';
+import '@/vs/workbench/contrib/modernUI/browser/media/editorBorder.css';
+import '@/vs/workbench/contrib/modernUI/browser/media/fontRamp.css';
+import '@/vs/workbench/contrib/modernUI/browser/media/keyboardFocusOnly.css';
+import '@/vs/workbench/contrib/modernUI/browser/media/notificationsDialogs.css';
+import '@/vs/workbench/contrib/modernUI/browser/media/padding.css';
+import '@/vs/workbench/contrib/modernUI/browser/media/paneHeaders.css';
+import '@/vs/workbench/contrib/modernUI/browser/sidebarColors.js';
+import '@/vs/workbench/contrib/modernUI/browser/media/roundedCorners.css';
+import '@/vs/workbench/contrib/modernUI/browser/media/sashHandles.css';
+import '@/vs/workbench/contrib/modernUI/browser/media/shadows.css';
+import '@/vs/workbench/contrib/modernUI/browser/media/statusBar.css';
+import '@/vs/workbench/contrib/modernUI/browser/media/suggestWidget.css';
+import '@/vs/workbench/contrib/modernUI/browser/media/tabs.css';
+import '@/vs/workbench/contrib/modernUI/browser/connectedEditorTabs.js';
+import '@/vs/workbench/contrib/modernUI/browser/media/connectedPaneTabs.css';
+import '@/vs/workbench/contrib/modernUI/browser/media/titlebar.css';
+import '@/vs/workbench/services/themes/browser/modernTabColorCustomizations.js';
 
 interface IModernUIModule {
     readonly id: string;

@@ -1,14 +1,13 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
 import userEvent from '@testing-library/user-event';
+import { mockFetch } from '@web/tests/http';
+import { waitForRender, withMounted } from '@web/tests/render';
 import { act, Suspense } from 'react';
 import { expect, it, vi } from 'vitest';
 
 import { ApiProvider } from '@/components/api';
 import Connections from '@/platform/routes/user/connections';
-
-import { mockFetch } from '../../../http';
-import { waitForRender, withMounted } from '../../../render';
 
 const mcpResource = 'https://platform.example/api/v1/mcp';
 

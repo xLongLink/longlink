@@ -2,17 +2,16 @@
 // @vitest-environment-options {"url":"http://localhost"}
 import { QueryClient } from '@tanstack/react-query';
 import userEvent from '@testing-library/user-event';
+import { mockFetch } from '@web/tests/http';
+import { membership } from '@web/tests/platform/render';
+import { invitation, openInvitation } from '@web/tests/platform/routes/user/invitation-fixture';
+import { waitForRender, withMounted } from '@web/tests/render';
 import { act } from 'react';
 import { expect, it, vi } from 'vitest';
 
 import { ApiBoundary } from '@/components/api';
 import { ApiErrorContext } from '@/lib/errors';
 import Management from '@/platform/routes/user/organization-management';
-
-import { mockFetch } from '../../../http';
-import { waitForRender, withMounted } from '../../../render';
-import { membership } from '../../render';
-import { invitation, openInvitation } from './invitation-fixture';
 
 function pendingLists() {
     const requests: string[] = [];

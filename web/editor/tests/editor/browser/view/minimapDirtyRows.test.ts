@@ -7,7 +7,7 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { RowSignatures } from '../../../../../src/vs/editor/browser/viewParts/minimap/minimapDirtyRows.js';
+import { RowSignatures } from '@/vs/editor/browser/viewParts/minimap/minimapDirtyRows.js';
 
 suite('Minimap RowSignatures', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

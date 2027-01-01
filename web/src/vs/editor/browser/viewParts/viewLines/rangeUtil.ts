@@ -5,8 +5,8 @@
 
 import { Constants } from '@vswork/core/common/uint.js';
 
-import { FloatHorizontalRange } from '../../view/renderingContext.js';
-import { DomReadingContext } from './domReadingContext.js';
+import { FloatHorizontalRange } from '@/vs/editor/browser/view/renderingContext.js';
+import { DomReadingContext } from '@/vs/editor/browser/viewParts/viewLines/domReadingContext.js';
 
 export class RangeUtil {
     /**

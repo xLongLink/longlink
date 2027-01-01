@@ -1,6 +1,7 @@
 import * as timers from 'node:timers/promises';
 
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { actEnvironment } from '@web/tests/act';
 import { Router } from '@xlonglink/core/router';
 import { ConfirmationProvider } from '@xlonglink/core/ui/confirmation';
 import type { DetachedWindowAPI } from 'happy-dom';
@@ -11,8 +12,6 @@ import { MemoryRouter } from 'react-router';
 import { vi } from 'vitest';
 
 import { AppearanceProvider } from '@/components/appearance';
-
-import { actEnvironment } from './act';
 
 export async function waitForRender(check: () => void) {
     const deadline = vi.getRealSystemTime() + 1000;

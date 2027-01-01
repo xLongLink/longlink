@@ -5,7 +5,7 @@
 
 import { IDisposable } from '@vswork/core/common/lifecycle.js';
 import { $ } from '@vswork/core/browser/dom.js';
-import { IListRenderer } from './list.js';
+import { IListRenderer } from '@/ui/base/list/list.js';
 
 export interface IRow {
     domNode: HTMLElement;

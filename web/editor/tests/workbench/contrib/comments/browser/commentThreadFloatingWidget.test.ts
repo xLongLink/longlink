@@ -43,13 +43,13 @@ import { InMemoryStorageService, IStorageService } from '@vswork/platform/storag
 import { TestInstantiationService } from '@vswork/platform/tests/instantiation/common/instantiationServiceMock.js';
 import { defaultMenuStyles } from '@vswork/platform/theme/browser/defaultStyles.js';
 
-import { CommentMenus } from '../../../../../../src/vs/workbench/contrib/comments/browser/commentMenus.js';
-import { ICommentService } from '../../../../../../src/vs/workbench/contrib/comments/browser/commentService.js';
-import { CommentThreadConnector } from '../../../../../../src/vs/workbench/contrib/comments/browser/commentThreadConnector.js';
+import { CommentMenus } from '@/vs/workbench/contrib/comments/browser/commentMenus.js';
+import { ICommentService } from '@/vs/workbench/contrib/comments/browser/commentService.js';
+import { CommentThreadConnector } from '@/vs/workbench/contrib/comments/browser/commentThreadConnector.js';
 import {
     ICommentThreadFloatingWidgetHost,
     ReviewFloatingWidget
-} from '../../../../../../src/vs/workbench/contrib/comments/browser/commentThreadFloatingWidget.js';
+} from '@/vs/workbench/contrib/comments/browser/commentThreadFloatingWidget.js';
 import {
     computeFloatingWidgetPlacement,
     FloatingWidgetSizeModel,
@@ -66,15 +66,15 @@ import {
     IRect,
     isInTheWayOf,
     shouldDockFloatingWidgets
-} from '../../../../../../src/vs/workbench/contrib/comments/browser/commentThreadFloatingWidgetLayout.js';
+} from '@/vs/workbench/contrib/comments/browser/commentThreadFloatingWidgetLayout.js';
 import {
     FloatingWidgetDockZone,
     FloatingWidgetRoom
-} from '../../../../../../src/vs/workbench/contrib/comments/browser/commentThreadFloatingWidgetRoom.js';
-import { SimpleCommentEditor } from '../../../../../../src/vs/workbench/contrib/comments/browser/simpleCommentEditor.js';
-import { TestMenuService } from '../../../browser/workbenchTestServices.js';
-import '../../../../../../src/vs/workbench/contrib/comments/browser/media/review.css';
-import '../../../../../../src/vs/workbench/browser/media/style.css';
+} from '@/vs/workbench/contrib/comments/browser/commentThreadFloatingWidgetRoom.js';
+import { SimpleCommentEditor } from '@/vs/workbench/contrib/comments/browser/simpleCommentEditor.js';
+import { TestMenuService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
+import '@/vs/workbench/contrib/comments/browser/media/review.css';
+import '@/vs/workbench/browser/media/style.css';
 
 suite('Comment thread floating widget', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

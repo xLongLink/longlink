@@ -15,16 +15,16 @@ import { IModelService } from '@vswork/editor/common/services/model.js';
 import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
 import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
 
-import { ChangeLanguageAction } from '../../../browser/parts/editor/editorStatus.js';
-import { UntitledTextEditorOrigin } from '../../../common/editor.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { IFilesConfigurationService } from '../../../services/filesConfiguration/common/filesConfigurationService.js';
-import { LanguageDetectionLanguageEventSource } from '../../../services/languageDetection/common/languageDetectionWorkerService.js';
-import { ILifecycleService } from '../../../services/lifecycle/common/lifecycle.js';
-import { IUntitledDocumentTelemetryService } from '../../../services/untitled/common/untitledDocumentTelemetry.js';
-import { IUntitledTextEditorModel } from '../../../services/untitled/common/untitledTextEditorModel.js';
-import { IUntitledTextEditorService } from '../../../services/untitled/common/untitledTextEditorService.js';
-import { IWorkingCopyService } from '../../../services/workingCopy/common/workingCopyService.js';
+import { ChangeLanguageAction } from '@/vs/workbench/browser/parts/editor/editorStatus.js';
+import { UntitledTextEditorOrigin } from '@/vs/workbench/common/editor.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IFilesConfigurationService } from '@/vs/workbench/services/filesConfiguration/common/filesConfigurationService.js';
+import { LanguageDetectionLanguageEventSource } from '@/vs/workbench/services/languageDetection/common/languageDetectionWorkerService.js';
+import { ILifecycleService } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
+import { IUntitledDocumentTelemetryService } from '@/vs/workbench/services/untitled/common/untitledDocumentTelemetry.js';
+import { IUntitledTextEditorModel } from '@/vs/workbench/services/untitled/common/untitledTextEditorModel.js';
+import { IUntitledTextEditorService } from '@/vs/workbench/services/untitled/common/untitledTextEditorService.js';
+import { IWorkingCopyService } from '@/vs/workbench/services/workingCopy/common/workingCopyService.js';
 
 type UntitledDocumentKind = 'created' | 'firstEdit' | 'ended';
 type UntitledDocumentOutcome = 'saved' | 'closedEmpty' | 'closedDiscarded' | 'other';

@@ -6,8 +6,8 @@
 import { CancellationToken, CancellationTokenSource } from '@vswork/core/common/cancellation.js';
 import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
 
-import { ILogService } from '../../log/common/log.js';
-import { IRequestScheduler, schedulerDelay } from './scheduler.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { IRequestScheduler, schedulerDelay } from '@/vs/platform/github/common/scheduler.js';
 
 /**
  * Shapes how far apart repeated attempts against a failing subject are spaced.

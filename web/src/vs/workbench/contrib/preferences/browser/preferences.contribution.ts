@@ -35,37 +35,37 @@ import {
     WorkbenchState
 } from '@vswork/platform/workspace/common/workspace.js';
 
-import { PICK_WORKSPACE_FOLDER_COMMAND_ID } from '../../../browser/actions/workspaceCommands.js';
-import { EditorPaneDescriptor, IEditorPaneRegistry } from '../../../browser/editor.js';
-import { resolveCommandsContext } from '../../../browser/parts/editor/editorCommandsContext.js';
-import { RemoteNameContext, ResourceContextKey, WorkbenchStateContext } from '../../../common/contextkeys.js';
+import { PICK_WORKSPACE_FOLDER_COMMAND_ID } from '@/vs/workbench/browser/actions/workspaceCommands.js';
+import { EditorPaneDescriptor, IEditorPaneRegistry } from '@/vs/workbench/browser/editor.js';
+import { resolveCommandsContext } from '@/vs/workbench/browser/parts/editor/editorCommandsContext.js';
+import { RemoteNameContext, ResourceContextKey, WorkbenchStateContext } from '@/vs/workbench/common/contextkeys.js';
 import {
     IWorkbenchContribution,
     registerWorkbenchContribution2,
     WorkbenchPhase
-} from '../../../common/contributions.js';
-import { EditorExtensions, IEditorFactoryRegistry, IEditorSerializer } from '../../../common/editor.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
-import { IEditorGroup, IEditorGroupsService } from '../../../services/editor/common/editorGroupsService.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { IWorkbenchEnvironmentService } from '../../../services/environment/common/environmentService.js';
-import { IExtensionService } from '../../../services/extensions/common/extensions.js';
-import { KeybindingsEditorInput } from '../../../services/preferences/browser/keybindingsEditorInput.js';
+} from '@/vs/workbench/common/contributions.js';
+import { EditorExtensions, IEditorFactoryRegistry, IEditorSerializer } from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { IEditorGroup, IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { KeybindingsEditorInput } from '@/vs/workbench/services/preferences/browser/keybindingsEditorInput.js';
 import {
     DEFINE_KEYBINDING_EDITOR_CONTRIB_ID,
     IDefineKeybindingEditorContribution,
     IPreferencesService
-} from '../../../services/preferences/common/preferences.js';
+} from '@/vs/workbench/services/preferences/common/preferences.js';
 import {
     PreferencesEditorInput,
     SettingsEditor2Input
-} from '../../../services/preferences/common/preferencesEditorInput.js';
-import { SettingsEditorModel } from '../../../services/preferences/common/preferencesModels.js';
+} from '@/vs/workbench/services/preferences/common/preferencesEditorInput.js';
+import { SettingsEditorModel } from '@/vs/workbench/services/preferences/common/preferencesModels.js';
 import {
     CURRENT_PROFILE_CONTEXT,
     IUserDataProfileService
-} from '../../../services/userDataProfile/common/userDataProfile.js';
-import { ExplorerFolderContext, ExplorerRootContext } from '../../files/common/files.js';
+} from '@/vs/workbench/services/userDataProfile/common/userDataProfile.js';
+import { ExplorerFolderContext, ExplorerRootContext } from '@/vs/workbench/contrib/files/common/files.js';
 import {
     CONTEXT_HAS_WORKSPACE_SETTINGS,
     CONTEXT_KEYBINDING_FOCUS,
@@ -103,15 +103,15 @@ import {
     REQUIRE_TRUSTED_WORKSPACE_SETTING_TAG,
     SETTINGS_EDITOR_COMMAND_CLEAR_SEARCH_RESULTS,
     SETTINGS_EDITOR_COMMAND_SHOW_CONTEXT_MENU
-} from '../common/preferences.js';
-import { PreferencesContribution } from '../common/preferencesContribution.js';
-import { KeybindingsEditor } from './keybindingsEditor.js';
-import { ConfigureLanguageBasedSettingsAction } from './preferencesActions.js';
-import { PreferencesEditor } from './preferencesEditor.js';
-import { preferencesOpenSettingsIcon } from './preferencesIcons.js';
-import { IPreferencesRenderer, UserSettingsRenderer, WorkspaceSettingsRenderer } from './preferencesRenderers.js';
-import { SettingsEditor2, SettingsFocusContext } from './settingsEditor2.js';
-import { WorkspaceSettingsAvailabilityContribution } from './workspaceSettingsAvailability.js';
+} from '@/vs/workbench/contrib/preferences/common/preferences.js';
+import { PreferencesContribution } from '@/vs/workbench/contrib/preferences/common/preferencesContribution.js';
+import { KeybindingsEditor } from '@/vs/workbench/contrib/preferences/browser/keybindingsEditor.js';
+import { ConfigureLanguageBasedSettingsAction } from '@/vs/workbench/contrib/preferences/browser/preferencesActions.js';
+import { PreferencesEditor } from '@/vs/workbench/contrib/preferences/browser/preferencesEditor.js';
+import { preferencesOpenSettingsIcon } from '@/vs/workbench/contrib/preferences/browser/preferencesIcons.js';
+import { IPreferencesRenderer, UserSettingsRenderer, WorkspaceSettingsRenderer } from '@/vs/workbench/contrib/preferences/browser/preferencesRenderers.js';
+import { SettingsEditor2, SettingsFocusContext } from '@/vs/workbench/contrib/preferences/browser/settingsEditor2.js';
+import { WorkspaceSettingsAvailabilityContribution } from '@/vs/workbench/contrib/preferences/browser/workspaceSettingsAvailability.js';
 
 const SETTINGS_EDITOR_COMMAND_SEARCH = 'settings.action.search';
 

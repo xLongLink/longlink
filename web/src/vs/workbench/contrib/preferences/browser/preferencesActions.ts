@@ -28,9 +28,9 @@ import {
     EnablementState,
     IWorkbenchExtensionEnablementService,
     IWorkbenchExtensionManagementService
-} from '../../../services/extensionManagement/common/extensionManagement.js';
-import { IExtensionService } from '../../../services/extensions/common/extensions.js';
-import { IPreferencesService } from '../../../services/preferences/common/preferences.js';
+} from '@/vs/workbench/services/extensionManagement/common/extensionManagement.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { IPreferencesService } from '@/vs/workbench/services/preferences/common/preferences.js';
 
 export class ConfigureLanguageBasedSettingsAction extends Action {
     static readonly ID = 'workbench.action.configureLanguageBasedSettings';

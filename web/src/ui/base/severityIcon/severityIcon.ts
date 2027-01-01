@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import './media/severityIcon.css';
+import '@/ui/base/severityIcon/media/severityIcon.css';
 import { Codicon } from '@vswork/core/common/codicons.js';
 import Severity from '@vswork/core/common/severity.js';
 import { ThemeIcon } from '@vswork/core/common/themables.js';

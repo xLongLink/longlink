@@ -7,9 +7,9 @@ import { isEqual } from '@vswork/core/common/resources.js';
 import { URI } from '@vswork/core/common/uri.js';
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 
-import { EditorInputCapabilities, IUntypedEditorInput } from '../../../common/editor.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
-import { IViewEditorRegistry, ViewEditorExtensions } from './viewEditorRegistry.js';
+import { EditorInputCapabilities, IUntypedEditorInput } from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { IViewEditorRegistry, ViewEditorExtensions } from '@/vs/workbench/browser/parts/editor/viewEditorRegistry.js';
 
 /**
  * An editor input that shows a view, created by the view editor

@@ -10,10 +10,10 @@ import { CancellationError, isCancellationError, onUnexpectedExternalError } fro
 import { DisposableStore } from '@vswork/core/common/lifecycle.js';
 import { Constants } from '@vswork/core/common/uint.js';
 
-import { diffEditorDefaultOptions } from '../../../common/config/diffEditor.js';
-import { clampedInt } from '../../../common/config/editorOptions.js';
-import { IRange, Range } from '../../../common/core/range.js';
-import { LanguageFeatureRegistry } from '../../../common/languageFeatureRegistry.js';
+import { diffEditorDefaultOptions } from '@/vs/editor/common/config/diffEditor.js';
+import { clampedInt } from '@/vs/editor/common/config/editorOptions.js';
+import { IRange, Range } from '@/vs/editor/common/core/range.js';
+import { LanguageFeatureRegistry } from '@/vs/editor/common/languageFeatureRegistry.js';
 import {
     StructuralDiff,
     StructuralDiffClassification,
@@ -26,10 +26,10 @@ import {
     StructuralDiffTag,
     SymbolKind,
     symbolKindNames
-} from '../../../common/languages.js';
-import { ITextModel } from '../../../common/model.js';
-import { IEditorWorkerService } from '../../../common/services/editorWorker.js';
-import { ITextResourceConfigurationService } from '../../../common/services/textResourceConfiguration.js';
+} from '@/vs/editor/common/languages.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { IEditorWorkerService } from '@/vs/editor/common/services/editorWorker.js';
+import { ITextResourceConfigurationService } from '@/vs/editor/common/services/textResourceConfiguration.js';
 
 /** The diff editor setting that limits how long a text diff may take. It is shared so that both give up at the same point. */
 const MAX_COMPUTATION_TIME_SETTING = 'diffEditor.maxComputationTime';

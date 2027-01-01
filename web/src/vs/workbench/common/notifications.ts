@@ -38,7 +38,7 @@ import {
     withNotificationActionTelemetry
 } from '@vswork/platform/notification/common/notificationTelemetry.js';
 
-import { inheritNotificationTelemetry } from './notificationTelemetry.js';
+import { inheritNotificationTelemetry } from '@/vs/workbench/common/notificationTelemetry.js';
 
 export interface INotificationsModel {
     //#region Notifications as Toasts/Center

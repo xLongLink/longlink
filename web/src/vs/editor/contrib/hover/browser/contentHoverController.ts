@@ -11,21 +11,21 @@ import { IInstantiationService } from '@vswork/platform/instantiation/common/ins
 import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
 import { ResultKind } from '@vswork/platform/keybinding/common/keybindingResolver.js';
 
-import { ICodeEditor, IEditorMouseEvent, IPartialEditorMouseEvent } from '../../../browser/editorBrowser.js';
-import { ConfigurationChangedEvent, EditorOption } from '../../../common/config/editorOptions.js';
-import { Range } from '../../../common/core/range.js';
-import { IEditorContribution, IScrollEvent } from '../../../common/editorCommon.js';
-import { HoverVerbosityAction } from '../../../common/languages.js';
-import { InlineSuggestionHintsContentWidget } from '../../inlineCompletions/browser/hintsWidget/inlineCompletionsHintsWidget.js';
-import { ContentHoverWidgetWrapper } from './contentHoverWidgetWrapper.js';
+import { ICodeEditor, IEditorMouseEvent, IPartialEditorMouseEvent } from '@/vs/editor/browser/editorBrowser.js';
+import { ConfigurationChangedEvent, EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { IEditorContribution, IScrollEvent } from '@/vs/editor/common/editorCommon.js';
+import { HoverVerbosityAction } from '@/vs/editor/common/languages.js';
+import { InlineSuggestionHintsContentWidget } from '@/vs/editor/contrib/inlineCompletions/browser/hintsWidget/inlineCompletionsHintsWidget.js';
+import { ContentHoverWidgetWrapper } from '@/vs/editor/contrib/hover/browser/contentHoverWidgetWrapper.js';
 import {
     DECREASE_HOVER_VERBOSITY_ACTION_ID,
     INCREASE_HOVER_VERBOSITY_ACTION_ID,
     SHOW_OR_FOCUS_HOVER_ACTION_ID
-} from './hoverActionIds.js';
-import { HoverStartMode, HoverStartSource } from './hoverOperation.js';
-import { isMousePositionWithinElement, isTriggerModifierPressed, shouldShowHover } from './hoverUtils.js';
-import './hover.css';
+} from '@/vs/editor/contrib/hover/browser/hoverActionIds.js';
+import { HoverStartMode, HoverStartSource } from '@/vs/editor/contrib/hover/browser/hoverOperation.js';
+import { isMousePositionWithinElement, isTriggerModifierPressed, shouldShowHover } from '@/vs/editor/contrib/hover/browser/hoverUtils.js';
+import '@/vs/editor/contrib/hover/browser/hover.css';
 import { isHTMLElement } from '@vswork/core/browser/dom.js';
 import { Emitter } from '@vswork/core/common/event.js';
 import { isModifierKey, KeyCode } from '@vswork/core/common/keyCodes.js';
@@ -34,7 +34,7 @@ import { IContextMenuService } from '@vswork/platform/contextview/browser/contex
 import {
     isOnColorDecorator,
     isOnColorDecoratorOf
-} from '../../colorPicker/browser/hoverColorPicker/hoverColorPicker.js';
+} from '@/vs/editor/contrib/colorPicker/browser/hoverColorPicker/hoverColorPicker.js';
 
 // sticky hover widget which doesn't disappear on focus out and such
 const _sticky = false;

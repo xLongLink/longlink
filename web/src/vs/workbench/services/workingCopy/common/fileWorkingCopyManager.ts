@@ -23,45 +23,45 @@ import { IProgressService } from '@vswork/platform/progress/common/progress.js';
 import { listErrorForeground } from '@vswork/platform/theme/common/colorRegistry.js';
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 
-import { ISaveOptions, SaveSourceRegistry } from '../../../common/editor.js';
-import { IDecorationData, IDecorationsProvider, IDecorationsService } from '../../decorations/common/decorations.js';
-import { IEditorService } from '../../editor/common/editorService.js';
-import { IWorkbenchEnvironmentService } from '../../environment/common/environmentService.js';
-import { IElevatedFileService } from '../../files/common/elevatedFileService.js';
-import { IFilesConfigurationService } from '../../filesConfiguration/common/filesConfigurationService.js';
-import { ILifecycleService } from '../../lifecycle/common/lifecycle.js';
-import { IPathService } from '../../path/common/pathService.js';
-import { IBaseFileWorkingCopyManager } from './abstractFileWorkingCopyManager.js';
-import { IFileWorkingCopy, SnapshotContext } from './fileWorkingCopy.js';
+import { ISaveOptions, SaveSourceRegistry } from '@/vs/workbench/common/editor.js';
+import { IDecorationData, IDecorationsProvider, IDecorationsService } from '@/vs/workbench/services/decorations/common/decorations.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { IElevatedFileService } from '@/vs/workbench/services/files/common/elevatedFileService.js';
+import { IFilesConfigurationService } from '@/vs/workbench/services/filesConfiguration/common/filesConfigurationService.js';
+import { ILifecycleService } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
+import { IPathService } from '@/vs/workbench/services/path/common/pathService.js';
+import { IBaseFileWorkingCopyManager } from '@/vs/workbench/services/workingCopy/common/abstractFileWorkingCopyManager.js';
+import { IFileWorkingCopy, SnapshotContext } from '@/vs/workbench/services/workingCopy/common/fileWorkingCopy.js';
 import {
     IStoredFileWorkingCopy,
     IStoredFileWorkingCopyModel,
     IStoredFileWorkingCopyModelFactory,
     IStoredFileWorkingCopyResolveOptions,
     StoredFileWorkingCopyState
-} from './storedFileWorkingCopy.js';
+} from '@/vs/workbench/services/workingCopy/common/storedFileWorkingCopy.js';
 import {
     IStoredFileWorkingCopyManager,
     IStoredFileWorkingCopyManagerResolveOptions,
     StoredFileWorkingCopyManager
-} from './storedFileWorkingCopyManager.js';
+} from '@/vs/workbench/services/workingCopy/common/storedFileWorkingCopyManager.js';
 import {
     IUntitledFileWorkingCopy,
     IUntitledFileWorkingCopyModel,
     IUntitledFileWorkingCopyModelFactory,
     UntitledFileWorkingCopy
-} from './untitledFileWorkingCopy.js';
+} from '@/vs/workbench/services/workingCopy/common/untitledFileWorkingCopy.js';
 import {
     INewOrExistingUntitledFileWorkingCopyOptions,
     INewUntitledFileWorkingCopyOptions,
     INewUntitledFileWorkingCopyWithAssociatedResourceOptions,
     IUntitledFileWorkingCopyManager,
     UntitledFileWorkingCopyManager
-} from './untitledFileWorkingCopyManager.js';
-import { IWorkingCopyBackupService } from './workingCopyBackup.js';
-import { IWorkingCopyEditorService } from './workingCopyEditorService.js';
-import { IWorkingCopyFileService } from './workingCopyFileService.js';
-import { IWorkingCopyService } from './workingCopyService.js';
+} from '@/vs/workbench/services/workingCopy/common/untitledFileWorkingCopyManager.js';
+import { IWorkingCopyBackupService } from '@/vs/workbench/services/workingCopy/common/workingCopyBackup.js';
+import { IWorkingCopyEditorService } from '@/vs/workbench/services/workingCopy/common/workingCopyEditorService.js';
+import { IWorkingCopyFileService } from '@/vs/workbench/services/workingCopy/common/workingCopyFileService.js';
+import { IWorkingCopyService } from '@/vs/workbench/services/workingCopy/common/workingCopyService.js';
 
 export interface IFileWorkingCopyManager<
     S extends IStoredFileWorkingCopyModel,

@@ -37,15 +37,15 @@ import { UndoRedoSource } from '@vswork/platform/undoRedo/common/undoRedo.js';
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
 
-import { ResourceGlobMatcher } from '../../../common/resources.js';
-import { IEditableData } from '../../../common/views.js';
-import { IDecorationsService } from '../../../services/decorations/common/decorations.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { IWorkbenchEnvironmentService } from '../../../services/environment/common/environmentService.js';
-import { IFilesConfigurationService } from '../../../services/filesConfiguration/common/filesConfigurationService.js';
-import { IHostService } from '../../../services/host/browser/host.js';
-import { IWorkingCopyFileService } from '../../../services/workingCopy/common/workingCopyFileService.js';
-import { ExplorerItem, ExplorerModel, NewExplorerItem } from '../common/explorerModel.js';
+import { ResourceGlobMatcher } from '@/vs/workbench/common/resources.js';
+import { IEditableData } from '@/vs/workbench/common/views.js';
+import { IDecorationsService } from '@/vs/workbench/services/decorations/common/decorations.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { IFilesConfigurationService } from '@/vs/workbench/services/filesConfiguration/common/filesConfigurationService.js';
+import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
+import { IWorkingCopyFileService } from '@/vs/workbench/services/workingCopy/common/workingCopyFileService.js';
+import { ExplorerItem, ExplorerModel, NewExplorerItem } from '@/vs/workbench/contrib/files/common/explorerModel.js';
 import {
     IFilesConfiguration,
     ISortOrderConfiguration,
@@ -53,9 +53,9 @@ import {
     SESSIONS_FILES_VIEW_ID,
     SortOrder,
     VIEW_ID
-} from '../common/files.js';
-import { IExplorerService, IExplorerView } from './files.js';
-import { ExplorerDecorationsProvider } from './views/explorerDecorationsProvider.js';
+} from '@/vs/workbench/contrib/files/common/files.js';
+import { IExplorerService, IExplorerView } from '@/vs/workbench/contrib/files/browser/files.js';
+import { ExplorerDecorationsProvider } from '@/vs/workbench/contrib/files/browser/views/explorerDecorationsProvider.js';
 
 export const UNDO_REDO_SOURCE = new UndoRedoSource();
 

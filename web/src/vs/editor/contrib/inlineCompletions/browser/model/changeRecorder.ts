@@ -8,9 +8,9 @@ import { autorun, observableFromEvent } from '@vswork/core/common/observable.js'
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 import { canLog, ILoggerService, LogLevel } from '@vswork/platform/log/common/log.js';
 
-import { ICodeEditor } from '../../../../browser/editorBrowser.js';
-import { CodeEditorWidget } from '../../../../browser/widget/codeEditor/codeEditorWidget.js';
-import { IDocumentEventDataSetChangeReason, IRecordableEditorLogEntry, StructuredLogger } from '../structuredLogger.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { CodeEditorWidget } from '@/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
+import { IDocumentEventDataSetChangeReason, IRecordableEditorLogEntry, StructuredLogger } from '@/vs/editor/contrib/inlineCompletions/browser/structuredLogger.js';
 
 export interface ITextModelChangeRecorderMetadata {
     source?: string;

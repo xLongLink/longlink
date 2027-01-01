@@ -11,9 +11,9 @@ import { Position } from '@vswork/editor/common/core/position.js';
 import { Range } from '@vswork/editor/common/core/range.js';
 import { ITextModel } from '@vswork/editor/common/model.js';
 
-import { LineRangeEdit, RangeEdit } from './editing.js';
-import { MergeEditorLineRange } from './lineRange.js';
-import { DetailedLineRangeMapping, MappingAlignment } from './mapping.js';
+import { LineRangeEdit, RangeEdit } from '@/vs/workbench/contrib/mergeEditor/browser/model/editing.js';
+import { MergeEditorLineRange } from '@/vs/workbench/contrib/mergeEditor/browser/model/lineRange.js';
+import { DetailedLineRangeMapping, MappingAlignment } from '@/vs/workbench/contrib/mergeEditor/browser/model/mapping.js';
 
 /**
  * Describes modifications in input 1 and input 2 for a specific range in base.

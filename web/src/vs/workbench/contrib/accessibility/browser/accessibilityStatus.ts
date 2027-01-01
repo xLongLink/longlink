@@ -18,12 +18,12 @@ import {
 } from '@vswork/platform/notification/common/notification.js';
 import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
 
-import { IWorkbenchContribution } from '../../../common/contributions.js';
+import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
 import {
     IStatusbarEntryAccessor,
     IStatusbarService,
     StatusbarAlignment
-} from '../../../services/statusbar/browser/statusbar.js';
+} from '@/vs/workbench/services/statusbar/browser/statusbar.js';
 
 export class AccessibilityStatus extends Disposable implements IWorkbenchContribution {
     static readonly ID = 'workbench.contrib.accessibilityStatus';

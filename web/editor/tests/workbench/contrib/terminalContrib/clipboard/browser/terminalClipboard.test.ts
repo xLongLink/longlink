@@ -27,10 +27,10 @@ import {
     ITerminalConfigurationService,
     ITerminalInstance,
     IXtermTerminal
-} from '../../../../../../../src/vs/workbench/contrib/terminal/browser/terminal.js';
-import { ITerminalContributionContext } from '../../../../../../../src/vs/workbench/contrib/terminal/browser/terminalExtensions.js';
-import { TerminalClipboardContribution } from '../../../../../../../src/vs/workbench/contrib/terminalContrib/clipboard/browser/terminal.clipboard.contribution.js';
-import { shouldPasteTerminalText } from '../../../../../../../src/vs/workbench/contrib/terminalContrib/clipboard/browser/terminalClipboard.js';
+} from '@/vs/workbench/contrib/terminal/browser/terminal.js';
+import { ITerminalContributionContext } from '@/vs/workbench/contrib/terminal/browser/terminalExtensions.js';
+import { TerminalClipboardContribution } from '@/vs/workbench/contrib/terminalContrib/clipboard/browser/terminal.clipboard.contribution.js';
+import { shouldPasteTerminalText } from '@/vs/workbench/contrib/terminalContrib/clipboard/browser/terminalClipboard.js';
 
 suite('TerminalClipboard', function () {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

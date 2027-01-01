@@ -15,7 +15,7 @@ import {
     parseGitHubLinkTarget,
     parseGitHubPullRequestUrl,
     parsePullRequestUrl
-} from '../../../../../src/vs/platform/github/common/githubUrls.js';
+} from '@/vs/platform/github/common/githubUrls.js';
 
 suite('GitHub URL helpers', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

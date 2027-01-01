@@ -5,8 +5,8 @@
 
 import assert from 'assert';
 
-import { HighlightedLabel } from '../../../../src/ui/base/highlightedlabel/highlightedLabel.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '../common/utils.js';
+import { HighlightedLabel } from '@/ui/base/highlightedlabel/highlightedLabel.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 suite('HighlightedLabel', () => {
     let label: HighlightedLabel;

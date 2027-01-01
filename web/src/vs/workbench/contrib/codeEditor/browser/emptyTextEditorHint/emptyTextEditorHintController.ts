@@ -31,25 +31,25 @@ import { IInstantiationService } from '@vswork/platform/instantiation/common/ins
 import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
 import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
 
-import { ChangeLanguageAction } from '../../../../browser/parts/editor/editorStatus.js';
-import { IEditorResolverService } from '../../../../services/editor/common/editorResolverService.js';
-import { LOG_MODE_ID, OUTPUT_MODE_ID } from '../../../../services/output/common/output.js';
-import { SEARCH_RESULT_LANGUAGE_ID } from '../../../../services/search/common/search.js';
-import { IUntitledDocumentTelemetryService } from '../../../../services/untitled/common/untitledDocumentTelemetry.js';
-import { AccessibilityVerbositySettingId } from '../../../accessibility/browser/accessibilityConfiguration.js';
+import { ChangeLanguageAction } from '@/vs/workbench/browser/parts/editor/editorStatus.js';
+import { IEditorResolverService } from '@/vs/workbench/services/editor/common/editorResolverService.js';
+import { LOG_MODE_ID, OUTPUT_MODE_ID } from '@/vs/workbench/services/output/common/output.js';
+import { SEARCH_RESULT_LANGUAGE_ID } from '@/vs/workbench/services/search/common/search.js';
+import { IUntitledDocumentTelemetryService } from '@/vs/workbench/services/untitled/common/untitledDocumentTelemetry.js';
+import { AccessibilityVerbositySettingId } from '@/vs/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
 import {
     emptyEditorHintActionsSetting,
     EmptyEditorHintActionsWidget,
     IEmptyEditorHintActionsSize
-} from './emptyEditorHintActions.js';
-import { canOpenInMarkdownEditor, EmptyEditorHintReopener, markdownEditorId } from './emptyEditorHintReopen.js';
+} from '@/vs/workbench/contrib/codeEditor/browser/emptyTextEditorHint/emptyEditorHintActions.js';
+import { canOpenInMarkdownEditor, EmptyEditorHintReopener, markdownEditorId } from '@/vs/workbench/contrib/codeEditor/browser/emptyTextEditorHint/emptyEditorHintReopen.js';
 import {
     EmptyEditorHintAction,
     EmptyEditorHintVariant,
     logEmptyEditorHintEvent
-} from './emptyTextEditorHintTelemetry.js';
-import { EmptyTextEditorHintContributionId, IEmptyTextEditorHintContribution } from './emptyTextEditorHintTypes.js';
-import './emptyTextEditorHint.css';
+} from '@/vs/workbench/contrib/codeEditor/browser/emptyTextEditorHint/emptyTextEditorHintTelemetry.js';
+import { EmptyTextEditorHintContributionId, IEmptyTextEditorHintContribution } from '@/vs/workbench/contrib/codeEditor/browser/emptyTextEditorHint/emptyTextEditorHintTypes.js';
+import '@/vs/workbench/contrib/codeEditor/browser/emptyTextEditorHint/emptyTextEditorHint.css';
 
 export const emptyTextEditorHintSetting = 'workbench.editor.empty.hint';
 

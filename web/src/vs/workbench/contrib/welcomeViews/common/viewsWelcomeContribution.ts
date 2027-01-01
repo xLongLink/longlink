@@ -8,15 +8,15 @@ import * as nls from '@vswork/core/nls.js';
 import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js';
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 
-import { IWorkbenchContribution } from '../../../common/contributions.js';
+import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
 import {
     Extensions as ViewContainerExtensions,
     IViewContentDescriptor,
     IViewsRegistry
-} from '../../../common/views.js';
-import { isProposedApiEnabled } from '../../../services/extensions/common/extensions.js';
-import { IExtensionPoint, IExtensionPointUser } from '../../../services/extensions/common/extensionsRegistry.js';
-import { ViewIdentifierMap, ViewsWelcomeExtensionPoint, ViewWelcome } from './viewsWelcomeExtensionPoint.js';
+} from '@/vs/workbench/common/views.js';
+import { isProposedApiEnabled } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { IExtensionPoint, IExtensionPointUser } from '@/vs/workbench/services/extensions/common/extensionsRegistry.js';
+import { ViewIdentifierMap, ViewsWelcomeExtensionPoint, ViewWelcome } from '@/vs/workbench/contrib/welcomeViews/common/viewsWelcomeExtensionPoint.js';
 
 const viewsRegistry = Registry.as<IViewsRegistry>(ViewContainerExtensions.ViewsRegistry);
 

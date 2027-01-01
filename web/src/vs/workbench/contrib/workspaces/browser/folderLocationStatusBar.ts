@@ -29,13 +29,13 @@ import {
 } from '@vswork/platform/workspace/common/folderLocations.js';
 import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
 
-import { IWorkbenchContribution } from '../../../common/contributions.js';
+import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
 import {
     IStatusbarEntryAccessor,
     IStatusbarService,
     StatusbarAlignment
-} from '../../../services/statusbar/browser/statusbar.js';
-import { IWorkspaceEditingService } from '../../../services/workspaces/common/workspaceEditing.js';
+} from '@/vs/workbench/services/statusbar/browser/statusbar.js';
+import { IWorkspaceEditingService } from '@/vs/workbench/services/workspaces/common/workspaceEditing.js';
 const FOLDER_LOCATION_STATUS_ENTRY_ID = 'status.workspace.folderLocation';
 
 /** Just above the SCM entries (left priority 10000) and below the remote indicator (Number.MAX_VALUE). */

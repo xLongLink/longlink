@@ -32,23 +32,23 @@ import { IInstantiationService } from '@vswork/platform/instantiation/common/ins
 import { ServiceCollection } from '@vswork/platform/instantiation/common/serviceCollection.js';
 import { defaultButtonStyles } from '@vswork/platform/theme/browser/defaultStyles.js';
 
-import { EditorOption, IDiffEditorOptions } from '../../../common/config/editorOptions.js';
-import { IPosition, Position } from '../../../common/core/position.js';
-import { IRange, Range } from '../../../common/core/range.js';
-import { OffsetRange } from '../../../common/core/ranges/offsetRange.js';
-import { ScrollType } from '../../../common/editorCommon.js';
-import { EditorContextKeys } from '../../../common/editorContextKeys.js';
-import { observableCodeEditor } from '../../observableCodeEditor.js';
-import { DiffEditorWidget } from '../diffEditor/diffEditorWidget.js';
-import { IMultiDiffEditorVariantConfiguration } from './multiDiffEditorOptions.js';
-import { DocumentDiffItemViewModel } from './multiDiffEditorViewModel.js';
-import { ActionRunnerWithContext } from './utils.js';
+import { EditorOption, IDiffEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
+import { IPosition, Position } from '@/vs/editor/common/core/position.js';
+import { IRange, Range } from '@/vs/editor/common/core/range.js';
+import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
+import { ScrollType } from '@/vs/editor/common/editorCommon.js';
+import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
+import { observableCodeEditor } from '@/vs/editor/browser/observableCodeEditor.js';
+import { DiffEditorWidget } from '@/vs/editor/browser/widget/diffEditor/diffEditorWidget.js';
+import { IMultiDiffEditorVariantConfiguration } from '@/vs/editor/browser/widget/multiDiffEditor/multiDiffEditorOptions.js';
+import { DocumentDiffItemViewModel } from '@/vs/editor/browser/widget/multiDiffEditor/multiDiffEditorViewModel.js';
+import { ActionRunnerWithContext } from '@/vs/editor/browser/widget/multiDiffEditor/utils.js';
 import {
     IVirtualizedItemBindingContext,
     VirtualizedItemBinding,
     VirtualizedItemTemplate
-} from './virtualizedItemManager.js';
-import { IWorkbenchUIElementFactory, MultiDiffEditorItemLabelKind } from './workbenchUIElementFactory.js';
+} from '@/vs/editor/browser/widget/multiDiffEditor/virtualizedItemManager.js';
+import { IWorkbenchUIElementFactory, MultiDiffEditorItemLabelKind } from '@/vs/editor/browser/widget/multiDiffEditor/workbenchUIElementFactory.js';
 
 export const binaryFilePlaceholderContentHeight = 100;
 

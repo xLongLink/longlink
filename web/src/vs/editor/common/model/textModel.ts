@@ -25,23 +25,23 @@ import {
     UndoRedoGroup
 } from '@vswork/platform/undoRedo/common/undoRedo.js';
 
-import { ISingleEditOperation } from '../core/editOperation.js';
-import { TextEdit } from '../core/edits/textEdit.js';
-import { countEOL } from '../core/misc/eolCounter.js';
-import { normalizeIndentation } from '../core/misc/indentation.js';
-import { EDITOR_MODEL_DEFAULTS } from '../core/misc/textModelDefaults.js';
-import { IPosition, Position } from '../core/position.js';
-import { IRange, Range } from '../core/range.js';
-import { Selection } from '../core/selection.js';
-import { TextChange } from '../core/textChange.js';
-import { IWordAtPosition } from '../core/wordHelper.js';
-import { createDictionary } from '../dictionary.js';
-import { FormattingOptions } from '../languages.js';
-import { ILanguageSelection, ILanguageService } from '../languages/language.js';
-import { ILanguageConfigurationService } from '../languages/languageConfigurationRegistry.js';
-import * as model from '../model.js';
-import { IBracketPairsTextModelPart } from '../textModelBracketPairs.js';
-import { EditSources, TextModelEditSource } from '../textModelEditSource.js';
+import { ISingleEditOperation } from '@/vs/editor/common/core/editOperation.js';
+import { TextEdit } from '@/vs/editor/common/core/edits/textEdit.js';
+import { countEOL } from '@/vs/editor/common/core/misc/eolCounter.js';
+import { normalizeIndentation } from '@/vs/editor/common/core/misc/indentation.js';
+import { EDITOR_MODEL_DEFAULTS } from '@/vs/editor/common/core/misc/textModelDefaults.js';
+import { IPosition, Position } from '@/vs/editor/common/core/position.js';
+import { IRange, Range } from '@/vs/editor/common/core/range.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { TextChange } from '@/vs/editor/common/core/textChange.js';
+import { IWordAtPosition } from '@/vs/editor/common/core/wordHelper.js';
+import { createDictionary } from '@/vs/editor/common/dictionary.js';
+import { FormattingOptions } from '@/vs/editor/common/languages.js';
+import { ILanguageSelection, ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { ILanguageConfigurationService } from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
+import * as model from '@/vs/editor/common/model.js';
+import { IBracketPairsTextModelPart } from '@/vs/editor/common/textModelBracketPairs.js';
+import { EditSources, TextModelEditSource } from '@/vs/editor/common/textModelEditSource.js';
 import {
     IModelContentChangedEvent,
     IModelDecorationsChangedEvent,
@@ -60,24 +60,24 @@ import {
     ModelRawLineChanged,
     ModelRawLinesDeleted,
     ModelRawLinesInserted
-} from '../textModelEvents.js';
-import { IGuidesTextModelPart } from '../textModelGuides.js';
-import { ITokenizationTextModelPart } from '../tokenizationTextModelPart.js';
-import { LineTokens, TokenArray } from '../tokens/lineTokens.js';
-import { IViewModel } from '../viewModel.js';
-import { BracketPairsTextModelPart } from './bracketPairsTextModelPart/bracketPairsImpl.js';
-import { ColorizedBracketPairsDecorationProvider } from './bracketPairsTextModelPart/colorizedBracketPairsDecorationProvider.js';
-import { LineFontChangingDecoration, LineHeightChangingDecoration } from './decorationProvider.js';
-import { EditStack } from './editStack.js';
-import { GuidesTextModelPart } from './guidesTextModelPart.js';
-import { guessIndentation } from './indentationGuesser.js';
-import { IntervalNode, IntervalTree, recomputeMaxEnd } from './intervalTree.js';
-import { PieceTreeTextBuffer } from './pieceTreeTextBuffer/pieceTreeTextBuffer.js';
-import { PieceTreeTextBufferBuilder } from './pieceTreeTextBuffer/pieceTreeTextBufferBuilder.js';
-import { SearchParams, TextModelSearch } from './textModelSearch.js';
-import { AttachedViews } from './tokens/abstractSyntaxTokenBackend.js';
-import { TokenizationFontDecorationProvider } from './tokens/tokenizationFontDecorationsProvider.js';
-import { TokenizationTextModelPart } from './tokens/tokenizationTextModelPart.js';
+} from '@/vs/editor/common/textModelEvents.js';
+import { IGuidesTextModelPart } from '@/vs/editor/common/textModelGuides.js';
+import { ITokenizationTextModelPart } from '@/vs/editor/common/tokenizationTextModelPart.js';
+import { LineTokens, TokenArray } from '@/vs/editor/common/tokens/lineTokens.js';
+import { IViewModel } from '@/vs/editor/common/viewModel.js';
+import { BracketPairsTextModelPart } from '@/vs/editor/common/model/bracketPairsTextModelPart/bracketPairsImpl.js';
+import { ColorizedBracketPairsDecorationProvider } from '@/vs/editor/common/model/bracketPairsTextModelPart/colorizedBracketPairsDecorationProvider.js';
+import { LineFontChangingDecoration, LineHeightChangingDecoration } from '@/vs/editor/common/model/decorationProvider.js';
+import { EditStack } from '@/vs/editor/common/model/editStack.js';
+import { GuidesTextModelPart } from '@/vs/editor/common/model/guidesTextModelPart.js';
+import { guessIndentation } from '@/vs/editor/common/model/indentationGuesser.js';
+import { IntervalNode, IntervalTree, recomputeMaxEnd } from '@/vs/editor/common/model/intervalTree.js';
+import { PieceTreeTextBuffer } from '@/vs/editor/common/model/pieceTreeTextBuffer/pieceTreeTextBuffer.js';
+import { PieceTreeTextBufferBuilder } from '@/vs/editor/common/model/pieceTreeTextBuffer/pieceTreeTextBufferBuilder.js';
+import { SearchParams, TextModelSearch } from '@/vs/editor/common/model/textModelSearch.js';
+import { AttachedViews } from '@/vs/editor/common/model/tokens/abstractSyntaxTokenBackend.js';
+import { TokenizationFontDecorationProvider } from '@/vs/editor/common/model/tokens/tokenizationFontDecorationsProvider.js';
+import { TokenizationTextModelPart } from '@/vs/editor/common/model/tokens/tokenizationTextModelPart.js';
 
 export function createTextBufferFactory(text: string): model.ITextBufferFactory {
     const builder = new PieceTreeTextBufferBuilder();

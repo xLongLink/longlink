@@ -5,8 +5,8 @@
 
 import * as assert from 'assert';
 
-import { parseEnvFile } from '../../../../src/vs/base/common/envfile.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from './utils.js';
+import { parseEnvFile } from '@/vs/base/common/envfile.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 /*
 Test cases from https://github.com/motdotla/dotenv/blob/master/tests/.env

@@ -10,8 +10,8 @@ import { Disposable } from '@vswork/core/common/lifecycle.js';
 import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
 import { IUpdateService, State, UpdateType } from '@vswork/platform/update/common/update.js';
 
-import { IBrowserWorkbenchEnvironmentService } from '../../environment/browser/environmentService.js';
-import { IHostService } from '../../host/browser/host.js';
+import { IBrowserWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/browser/environmentService.js';
+import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
 
 export interface IUpdate {
     version: string;

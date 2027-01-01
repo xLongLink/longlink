@@ -15,14 +15,14 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/comm
 import type { Terminal } from '@xterm/headless';
 import { useFakeTimers } from 'sinon';
 
-import { NullLogService } from '../../../../../../../src/vs/platform/log/common/log.js';
-import type { ITerminalCommand } from '../../../../../../../src/vs/platform/terminal/common/capabilities/capabilities.js';
+import { NullLogService } from '@/vs/platform/log/common/log.js';
+import type { ITerminalCommand } from '@/vs/platform/terminal/common/capabilities/capabilities.js';
 import {
     type IPromptInputModelState,
     PromptInputModel
-} from '../../../../../../../src/vs/platform/terminal/common/capabilities/commandDetection/promptInputModel.js';
-import { GeneralShellType, PosixShellType } from '../../../../../../../src/vs/platform/terminal/common/terminal.js';
-import { TestXtermLogger } from '../../terminalTestHelpers.js';
+} from '@/vs/platform/terminal/common/capabilities/commandDetection/promptInputModel.js';
+import { GeneralShellType, PosixShellType } from '@/vs/platform/terminal/common/terminal.js';
+import { TestXtermLogger } from '@web/editor/tests/platform/terminal/common/terminalTestHelpers.js';
 
 suite('PromptInputModel', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

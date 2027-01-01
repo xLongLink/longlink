@@ -18,9 +18,9 @@ import {
     StorageValue
 } from '@vswork/core/parts/storage/common/storage.js';
 
-import { createDecorator } from '../../instantiation/common/instantiation.js';
-import { isUserDataProfile, IUserDataProfile } from '../../userDataProfile/common/userDataProfile.js';
-import { IAnyWorkspaceIdentifier } from '../../workspace/common/workspace.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { isUserDataProfile, IUserDataProfile } from '@/vs/platform/userDataProfile/common/userDataProfile.js';
+import { IAnyWorkspaceIdentifier } from '@/vs/platform/workspace/common/workspace.js';
 
 export const IS_NEW_KEY = '__$__isNewStorageMarker';
 export const TARGET_KEY = '__$__targetStorageMarker';

@@ -5,8 +5,8 @@
 
 import { URI } from '@vswork/core/common/uri.js';
 
-import { createDecorator, refineServiceDecorator } from '../../instantiation/common/instantiation.js';
-import { NativeParsedArgs } from './argv.js';
+import { createDecorator, refineServiceDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { NativeParsedArgs } from '@/vs/platform/environment/common/argv.js';
 
 export const IEnvironmentService = createDecorator<IEnvironmentService>('environmentService');
 export const INativeEnvironmentService = refineServiceDecorator<IEnvironmentService, INativeEnvironmentService>(

@@ -2,8 +2,8 @@
 
 import { html, LitElement } from '@vswork/core/browser/lit.js';
 
-import { navigationIndex } from './navigation.js';
-import './styles.css';
+import { navigationIndex } from '@/ui/navigation.js';
+import '@/ui/styles.css';
 
 export class Toolbar extends LitElement {
     override connectedCallback() {

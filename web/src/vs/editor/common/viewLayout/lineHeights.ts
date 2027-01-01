@@ -6,10 +6,10 @@
 import { binarySearch2 } from '@vswork/core/common/arrays.js';
 import { intersection } from '@vswork/core/common/collections.js';
 
-import { IEditorConfiguration } from '../config/editorConfiguration.js';
-import { EditorOption } from '../config/editorOptions.js';
-import { ICoordinatesConverter } from '../coordinatesConverter.js';
-import { IModelDecoration } from '../model.js';
+import { IEditorConfiguration } from '@/vs/editor/common/config/editorConfiguration.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { ICoordinatesConverter } from '@/vs/editor/common/coordinatesConverter.js';
+import { IModelDecoration } from '@/vs/editor/common/model.js';
 
 const enum PendingChangeKind {
     InsertOrChange,

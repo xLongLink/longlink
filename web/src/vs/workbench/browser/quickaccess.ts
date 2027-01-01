@@ -13,10 +13,10 @@ import { IResourceEditorInput, ITextResourceEditorInput } from '@vswork/platform
 import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
 import { IQuickInputService } from '@vswork/platform/quickinput/common/quickInput.js';
 
-import { IEditorPane, IUntitledTextResourceEditorInput, IUntypedEditorInput } from '../common/editor.js';
-import { EditorInput } from '../common/editor/editorInput.js';
-import { IEditorGroup, IEditorGroupsService } from '../services/editor/common/editorGroupsService.js';
-import { IEditorService, PreferredGroup } from '../services/editor/common/editorService.js';
+import { IEditorPane, IUntitledTextResourceEditorInput, IUntypedEditorInput } from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { IEditorGroup, IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService, PreferredGroup } from '@/vs/workbench/services/editor/common/editorService.js';
 
 export const inQuickPickContextKeyValue = 'inQuickOpen';
 export const InQuickPickContextKey = new RawContextKey<boolean>(

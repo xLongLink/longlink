@@ -11,9 +11,9 @@ import { AccessibleViewRegistry } from '@vswork/platform/accessibility/browser/a
 import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 
-import { FocusedViewContext } from '../../../common/contextkeys.js';
-import { Extensions, IViewDescriptor, IViewsRegistry } from '../../../common/views.js';
-import { IViewsService } from '../../../services/views/common/viewsService.js';
+import { FocusedViewContext } from '@/vs/workbench/common/contextkeys.js';
+import { Extensions, IViewDescriptor, IViewsRegistry } from '@/vs/workbench/common/views.js';
+import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
 
 export class ExtensionAccessibilityHelpDialogContribution extends Disposable {
     static ID = 'extensionAccessibilityHelpDialogContribution';

@@ -30,9 +30,9 @@ import {
     NotebookCellTextModelSplice,
     NotebookDocumentMetadata,
     TransientDocumentMetadata
-} from '../notebookCommon.js';
-import { computeDiff } from '../notebookDiff.js';
-import { matchCellBasedOnSimilarties } from './notebookCellMatching.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { computeDiff } from '@/vs/workbench/contrib/notebook/common/notebookDiff.js';
+import { matchCellBasedOnSimilarties } from '@/vs/workbench/contrib/notebook/common/services/notebookCellMatching.js';
 
 const PREFIX_FOR_UNMATCHED_ORIGINAL_CELLS = `unmatchedOriginalCell`;
 

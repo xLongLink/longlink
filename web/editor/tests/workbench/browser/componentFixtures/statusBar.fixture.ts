@@ -6,18 +6,18 @@
 import * as dom from '@vswork/core/browser/dom.js';
 import { nativeHoverDelegate } from '@vswork/platform/hover/browser/hover.js';
 
-import { StatusbarEntryItem } from '../../../../../src/vs/workbench/browser/parts/statusbar/statusbarItem.js';
-import { IStatusbarEntry } from '../../../../../src/vs/workbench/services/statusbar/browser/statusbar.js';
+import { StatusbarEntryItem } from '@/vs/workbench/browser/parts/statusbar/statusbarItem.js';
+import { IStatusbarEntry } from '@/vs/workbench/services/statusbar/browser/statusbar.js';
 import {
     ComponentFixtureContext,
     createEditorServices,
     defineComponentFixture,
     defineThemedFixtureGroup
-} from './fixtureUtils.js';
+} from '@web/editor/tests/workbench/browser/componentFixtures/fixtureUtils.js';
 
-import '../../../../../src/vs/workbench/browser/media/floatingPanels.css';
-import '../../../../../src/vs/workbench/browser/parts/statusbar/media/statusbarpart.css';
-import '../../../../../src/vs/workbench/contrib/modernUI/browser/media/statusBar.css';
+import '@/vs/workbench/browser/media/floatingPanels.css';
+import '@/vs/workbench/browser/parts/statusbar/media/statusbarpart.css';
+import '@/vs/workbench/contrib/modernUI/browser/media/statusBar.css';
 
 interface IFixtureStatusbarEntry {
     readonly entry: IStatusbarEntry;

@@ -1,15 +1,14 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost"}
 import { onlineManager } from '@tanstack/react-query';
+import { mockFetch } from '@web/tests/http';
+import { membership } from '@web/tests/platform/render';
+import { base, members, withOrganizationSettings } from '@web/tests/platform/routes/orgs/settings-fixture';
+import { waitForRender } from '@web/tests/render';
 import { act } from 'react';
 import { expect, it, vi } from 'vitest';
 
 import * as schemas from '@/lib/generated/platform-api-v1/zod.gen';
-
-import { mockFetch } from '../../../http';
-import { waitForRender } from '../../../render';
-import { membership } from '../../render';
-import { base, members, withOrganizationSettings } from './settings-fixture';
 
 const invitations = schemas.zOrganizationInvitationResponse.array().parse([
     {

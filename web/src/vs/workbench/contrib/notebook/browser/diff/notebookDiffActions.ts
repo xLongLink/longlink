@@ -24,11 +24,11 @@ import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindings
 import product from '@vswork/platform/product/common/product.js';
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 
-import { ActiveEditorContext } from '../../../../common/contextkeys.js';
-import { DEFAULT_EDITOR_ASSOCIATION } from '../../../../common/editor.js';
-import { IEditorService } from '../../../../services/editor/common/editorService.js';
-import { CellEditType, ICellEditOperation, NOTEBOOK_DIFF_EDITOR_ID } from '../../common/notebookCommon.js';
-import { NotebookDiffEditorInput } from '../../common/notebookDiffEditorInput.js';
+import { ActiveEditorContext } from '@/vs/workbench/common/contextkeys.js';
+import { DEFAULT_EDITOR_ASSOCIATION } from '@/vs/workbench/common/editor.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { CellEditType, ICellEditOperation, NOTEBOOK_DIFF_EDITOR_ID } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { NotebookDiffEditorInput } from '@/vs/workbench/contrib/notebook/common/notebookDiffEditorInput.js';
 import {
     nextChangeIcon,
     openAsTextIcon,
@@ -36,13 +36,13 @@ import {
     renderOutputIcon,
     revertIcon,
     toggleWhitespace
-} from '../notebookIcons.js';
+} from '@/vs/workbench/contrib/notebook/browser/notebookIcons.js';
 import {
     DiffElementCellViewModelBase,
     NotebookDocumentMetadataViewModel,
     SideBySideDiffElementViewModel
-} from './diffElementViewModel.js';
-import { NotebookTextDiffEditor } from './notebookDiffEditor.js';
+} from '@/vs/workbench/contrib/notebook/browser/diff/diffElementViewModel.js';
+import { NotebookTextDiffEditor } from '@/vs/workbench/contrib/notebook/browser/diff/notebookDiffEditor.js';
 import {
     INotebookTextDiffEditor,
     NOTEBOOK_DIFF_CELL_IGNORE_WHITESPACE_KEY,
@@ -54,8 +54,8 @@ import {
     NOTEBOOK_DIFF_ITEM_KIND,
     NOTEBOOK_DIFF_METADATA,
     NOTEBOOK_DIFF_UNCHANGED_CELLS_HIDDEN
-} from './notebookDiffEditorBrowser.js';
-import { NotebookMultiTextDiffEditor } from './notebookMultiDiffEditor.js';
+} from '@/vs/workbench/contrib/notebook/browser/diff/notebookDiffEditorBrowser.js';
+import { NotebookMultiTextDiffEditor } from '@/vs/workbench/contrib/notebook/browser/diff/notebookMultiDiffEditor.js';
 
 // ActiveEditorContext.isEqualTo(SearchEditorConstants.SearchEditorID)
 

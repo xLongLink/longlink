@@ -4,8 +4,8 @@
  *--------------------------------------------------------------------------------------------*/
 import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
 
-import { INotebookSearchService } from '../../common/notebookSearch.js';
-import { NotebookSearchService } from './notebookSearchService.js';
+import { INotebookSearchService } from '@/vs/workbench/contrib/search/common/notebookSearch.js';
+import { NotebookSearchService } from '@/vs/workbench/contrib/search/browser/notebookSearch/notebookSearchService.js';
 
 export function registerContributions(): void {
     registerSingleton(INotebookSearchService, NotebookSearchService, InstantiationType.Delayed);

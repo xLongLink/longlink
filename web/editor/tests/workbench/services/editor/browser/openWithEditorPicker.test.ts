@@ -25,27 +25,27 @@ import {
 } from '@vswork/platform/quickinput/common/quickInput.js';
 import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
 
-import { EditorPart } from '../../../../../../src/vs/workbench/browser/parts/editor/editorPart.js';
-import { DEFAULT_EDITOR_ASSOCIATION, IUntypedEditorInput } from '../../../../../../src/vs/workbench/common/editor.js';
-import { EditorResolverService } from '../../../../../../src/vs/workbench/services/editor/browser/editorResolverService.js';
+import { EditorPart } from '@/vs/workbench/browser/parts/editor/editorPart.js';
+import { DEFAULT_EDITOR_ASSOCIATION, IUntypedEditorInput } from '@/vs/workbench/common/editor.js';
+import { EditorResolverService } from '@/vs/workbench/services/editor/browser/editorResolverService.js';
 import {
     CONFIGURE_DEFAULT_EDITOR_COMMAND_ID,
     OpenWithEditorPicker
-} from '../../../../../../src/vs/workbench/services/editor/browser/openWithEditorPicker.js';
-import { IEditorGroupsService } from '../../../../../../src/vs/workbench/services/editor/common/editorGroupsService.js';
+} from '@/vs/workbench/services/editor/browser/openWithEditorPicker.js';
+import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
 import {
     diffEditorsAssociationsSettingId,
     EditorInputFactoryObject,
     editorsAssociationsSettingId,
     IEditorResolverService,
     RegisteredEditorPriority
-} from '../../../../../../src/vs/workbench/services/editor/common/editorResolverService.js';
+} from '@/vs/workbench/services/editor/common/editorResolverService.js';
 import {
     createEditorPart,
     ITestInstantiationService,
     TestFileEditorInput,
     workbenchInstantiationService
-} from '../../../browser/workbenchTestServices.js';
+} from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 
 /**
  * A quick pick that hands itself to the test when shown so that the test can accept or hide it.

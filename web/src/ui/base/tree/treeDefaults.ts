@@ -6,7 +6,7 @@
 import { Action } from '@vswork/core/common/actions.js';
 import { asPromise } from '@vswork/core/common/async.js';
 import * as nls from '@vswork/core/nls.js';
-import { AsyncDataTree } from './asyncDataTree.js';
+import { AsyncDataTree } from '@/ui/base/tree/asyncDataTree.js';
 
 export class CollapseAllAction<TInput, T, TFilterData = void> extends Action {
     constructor(

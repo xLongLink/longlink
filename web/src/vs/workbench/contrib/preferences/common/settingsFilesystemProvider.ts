@@ -28,7 +28,7 @@ import * as JSONContributionRegistry from '@vswork/platform/jsonschemas/common/j
 import { ILogService, LogLevel } from '@vswork/platform/log/common/log.js';
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 
-import { IPreferencesService } from '../../../services/preferences/common/preferences.js';
+import { IPreferencesService } from '@/vs/workbench/services/preferences/common/preferences.js';
 
 const schemaRegistry = Registry.as<JSONContributionRegistry.IJSONContributionRegistry>(
     JSONContributionRegistry.Extensions.JSONContribution

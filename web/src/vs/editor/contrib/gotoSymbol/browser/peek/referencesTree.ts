@@ -24,8 +24,8 @@ import { IKeybindingService } from '@vswork/platform/keybinding/common/keybindin
 import { ILabelService } from '@vswork/platform/label/common/label.js';
 import { defaultCountBadgeStyles } from '@vswork/platform/theme/browser/defaultStyles.js';
 
-import { ITextModelService } from '../../../../common/services/resolverService.js';
-import { FileReferences, OneReference, ReferencesModel } from '../referencesModel.js';
+import { ITextModelService } from '@/vs/editor/common/services/resolverService.js';
+import { FileReferences, OneReference, ReferencesModel } from '@/vs/editor/contrib/gotoSymbol/browser/referencesModel.js';
 
 //#region data source
 

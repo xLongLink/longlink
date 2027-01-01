@@ -10,16 +10,16 @@ import { IExtensionDescription } from '@vswork/platform/extensions/common/extens
 import { ILogService } from '@vswork/platform/log/common/log.js';
 import { NotebookDocumentWillSaveEvent } from 'vscode';
 
-import { SaveReason } from '../../common/editor.js';
-import { SerializableObjectWithBuffers } from '../../services/extensions/common/proxyIdentifier.js';
+import { SaveReason } from '@/vs/workbench/common/editor.js';
+import { SerializableObjectWithBuffers } from '@/vs/workbench/services/extensions/common/proxyIdentifier.js';
 import {
     ExtHostNotebookDocumentSaveParticipantShape,
     IWorkspaceEditDto,
     MainThreadBulkEditsShape
-} from './extHost.protocol.js';
-import { ExtHostNotebookController } from './extHostNotebook.js';
-import { TextDocumentSaveReason, WorkspaceEdit as WorksapceEditConverter } from './extHostTypeConverters.js';
-import { WorkspaceEdit } from './extHostTypes.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
+import { ExtHostNotebookController } from '@/vs/workbench/api/common/extHostNotebook.js';
+import { TextDocumentSaveReason, WorkspaceEdit as WorksapceEditConverter } from '@/vs/workbench/api/common/extHostTypeConverters.js';
+import { WorkspaceEdit } from '@/vs/workbench/api/common/extHostTypes.js';
 
 interface IExtensionListener<E> {
     extension: IExtensionDescription;

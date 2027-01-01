@@ -8,14 +8,14 @@ import { illegalArgument, onUnexpectedExternalError } from '@vswork/core/common/
 import { URI } from '@vswork/core/common/uri.js';
 import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
 
-import { ServicesAccessor } from '../../../browser/editorExtensions.js';
-import { IRange } from '../../../common/core/range.js';
-import { LanguageFeatureRegistry } from '../../../common/languageFeatureRegistry.js';
-import { DocumentColorProvider, IColorInformation, IColorPresentation } from '../../../common/languages.js';
-import { ITextModel } from '../../../common/model.js';
-import { ILanguageFeaturesService } from '../../../common/services/languageFeatures.js';
-import { IModelService } from '../../../common/services/model.js';
-import { DefaultDocumentColorProvider } from './defaultDocumentColorProvider.js';
+import { ServicesAccessor } from '@/vs/editor/browser/editorExtensions.js';
+import { IRange } from '@/vs/editor/common/core/range.js';
+import { LanguageFeatureRegistry } from '@/vs/editor/common/languageFeatureRegistry.js';
+import { DocumentColorProvider, IColorInformation, IColorPresentation } from '@/vs/editor/common/languages.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+import { IModelService } from '@/vs/editor/common/services/model.js';
+import { DefaultDocumentColorProvider } from '@/vs/editor/contrib/colorPicker/browser/defaultDocumentColorProvider.js';
 
 export async function getColors(
     colorProviderRegistry: LanguageFeatureRegistry<DocumentColorProvider>,

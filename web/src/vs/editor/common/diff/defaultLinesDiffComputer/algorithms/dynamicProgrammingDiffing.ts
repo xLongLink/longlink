@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { OffsetRange } from '../../../core/ranges/offsetRange.js';
-import { Array2D } from '../utils.js';
+import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
+import { Array2D } from '@/vs/editor/common/diff/defaultLinesDiffComputer/utils.js';
 import {
     DiffAlgorithmResult,
     IDiffAlgorithm,
@@ -12,7 +12,7 @@ import {
     ISequence,
     ITimeout,
     SequenceDiff
-} from './diffAlgorithm.js';
+} from '@/vs/editor/common/diff/defaultLinesDiffComputer/algorithms/diffAlgorithm.js';
 
 /**
  * A O(MN) diffing algorithm that supports a score function.

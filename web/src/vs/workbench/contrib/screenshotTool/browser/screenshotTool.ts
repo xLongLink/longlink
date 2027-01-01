@@ -13,8 +13,8 @@ import { localize } from '@vswork/core/nls.js';
 import { RawContextKey } from '@vswork/platform/contextkey/common/contextkey.js';
 import { createDecorator } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { IImageCarouselMarkUp } from '../../imageCarousel/browser/imageCarouselTypes.js';
-import { IAnnotationEditorState } from './screenshotAnnotation.js';
+import { IImageCarouselMarkUp } from '@/vs/workbench/contrib/imageCarousel/browser/imageCarouselTypes.js';
+import { IAnnotationEditorState } from '@/vs/workbench/contrib/screenshotTool/browser/screenshotAnnotation.js';
 
 /** True while the screenshot tool lets the user select a capture or mark up a screenshot. */
 export const ScreenshotToolActiveContext = new RawContextKey<boolean>(

@@ -11,7 +11,7 @@ import { score } from '@vswork/editor/common/languageSelector.js';
 import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 
-import { IQuickDiffService, QuickDiff, QuickDiffProvider } from './quickDiff.js';
+import { IQuickDiffService, QuickDiff, QuickDiffProvider } from '@/vs/workbench/contrib/scm/common/quickDiff.js';
 
 function createProviderComparer(uri: URI): (a: QuickDiffProvider, b: QuickDiffProvider) => number {
     return (a, b) => {

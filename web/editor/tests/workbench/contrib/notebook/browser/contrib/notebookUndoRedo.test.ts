@@ -12,8 +12,8 @@ import {
     CellEditType,
     CellKind,
     SelectionStateType
-} from '../../../../../../../src/vs/workbench/contrib/notebook/common/notebookCommon.js';
-import { createNotebookCellList, withTestNotebook } from '../testNotebookEditor.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { createNotebookCellList, withTestNotebook } from '@web/editor/tests/workbench/contrib/notebook/browser/testNotebookEditor.js';
 
 suite('Notebook Undo/Redo', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

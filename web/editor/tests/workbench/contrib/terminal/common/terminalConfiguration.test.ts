@@ -16,8 +16,8 @@ import { NullLogService } from '@vswork/platform/log/common/log.js';
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 import { TerminalSettingId } from '@vswork/platform/terminal/common/terminal.js';
 
-import { terminalConfiguration } from '../../../../../../src/vs/workbench/contrib/terminal/common/terminalConfiguration.js';
-import { WorkspaceConfigurationModelParser } from '../../../../../../src/vs/workbench/services/configuration/common/configurationModels.js';
+import { terminalConfiguration } from '@/vs/workbench/contrib/terminal/common/terminalConfiguration.js';
+import { WorkspaceConfigurationModelParser } from '@/vs/workbench/services/configuration/common/configurationModels.js';
 
 suite('Terminal configuration', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

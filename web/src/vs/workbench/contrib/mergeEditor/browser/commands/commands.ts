@@ -20,8 +20,8 @@ import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindings
 import { IOpenerService } from '@vswork/platform/opener/common/opener.js';
 import { IStorageService, StorageScope } from '@vswork/platform/storage/common/storage.js';
 
-import { IEditorIdentifier, IResourceMergeEditorInput } from '../../../../common/editor.js';
-import { IEditorService } from '../../../../services/editor/common/editorService.js';
+import { IEditorIdentifier, IResourceMergeEditorInput } from '@/vs/workbench/common/editor.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import {
     ctxIsMergeEditor,
     ctxMergeEditorLayout,
@@ -29,12 +29,12 @@ import {
     ctxMergeEditorShowBaseAtTop,
     ctxMergeEditorShowNonConflictingChanges,
     StorageCloseWithConflicts
-} from '../../common/mergeEditor.js';
-import { MergeEditorInput, MergeEditorInputData } from '../mergeEditorInput.js';
-import { IMergeEditorInputModel } from '../mergeEditorInputModel.js';
-import { ModifiedBaseRangeStateKind } from '../model/modifiedBaseRange.js';
-import { MergeEditor } from '../view/mergeEditor.js';
-import { MergeEditorViewModel } from '../view/viewModel.js';
+} from '@/vs/workbench/contrib/mergeEditor/common/mergeEditor.js';
+import { MergeEditorInput, MergeEditorInputData } from '@/vs/workbench/contrib/mergeEditor/browser/mergeEditorInput.js';
+import { IMergeEditorInputModel } from '@/vs/workbench/contrib/mergeEditor/browser/mergeEditorInputModel.js';
+import { ModifiedBaseRangeStateKind } from '@/vs/workbench/contrib/mergeEditor/browser/model/modifiedBaseRange.js';
+import { MergeEditor } from '@/vs/workbench/contrib/mergeEditor/browser/view/mergeEditor.js';
+import { MergeEditorViewModel } from '@/vs/workbench/contrib/mergeEditor/browser/view/viewModel.js';
 
 abstract class MergeEditorAction extends Action2 {
     constructor(desc: Readonly<IAction2Options>) {

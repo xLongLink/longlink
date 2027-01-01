@@ -8,8 +8,8 @@ import { deepClone, equals } from '@vswork/core/common/objects.js';
 import * as semver from '@vswork/core/common/semver/semver.js';
 import { assertReturnsDefined } from '@vswork/core/common/types.js';
 
-import { IExtensionIdentifier } from '../../extensions/common/extensions.js';
-import { ILocalSyncExtension, IRemoteSyncExtension, ISyncExtension } from './userDataSync.js';
+import { IExtensionIdentifier } from '@/vs/platform/extensions/common/extensions.js';
+import { ILocalSyncExtension, IRemoteSyncExtension, ISyncExtension } from '@/vs/platform/userDataSync/common/userDataSync.js';
 
 export interface IMergeResult {
     readonly local: { added: ISyncExtension[]; removed: IExtensionIdentifier[]; updated: ISyncExtension[] };

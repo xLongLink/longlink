@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationToken, CancellationTokenSource } from './cancellation.js';
+import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
 import {
     BugIndicatingError,
     CancellationError,
@@ -11,9 +11,9 @@ import {
     isCancellationError,
     onUnexpectedError,
     toError
-} from './errors.js';
-import { Emitter, Event } from './event.js';
-import { Lazy } from './lazy.js';
+} from '@/vs/base/common/errors.js';
+import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Lazy } from '@/vs/base/common/lazy.js';
 import {
     Disposable,
     DisposableMap,
@@ -22,12 +22,12 @@ import {
     isDisposable,
     MutableDisposable,
     toDisposable
-} from './lifecycle.js';
-import { setTimeout0 } from './platform.js';
-import { extUri as defaultExtUri, IExtUri } from './resources.js';
-import { MicrotaskDelay } from './symbols.js';
-import { isAsyncIterable } from './types.js';
-import { URI } from './uri.js';
+} from '@/vs/base/common/lifecycle.js';
+import { setTimeout0 } from '@/vs/base/common/platform.js';
+import { extUri as defaultExtUri, IExtUri } from '@/vs/base/common/resources.js';
+import { MicrotaskDelay } from '@/vs/base/common/symbols.js';
+import { isAsyncIterable } from '@/vs/base/common/types.js';
+import { URI } from '@/vs/base/common/uri.js';
 
 export function isThenable<T>(obj: unknown): obj is Promise<T> {
     return !!obj && typeof (obj as unknown as Promise<T>).then === 'function';

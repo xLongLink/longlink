@@ -14,17 +14,17 @@ import { IExtensionDescription } from '@vswork/platform/extensions/common/extens
 import * as files from '@vswork/platform/files/common/files.js';
 import type * as vscode from 'vscode';
 
-import { checkProposedApiEnabled } from '../../services/extensions/common/extensions.js';
+import { checkProposedApiEnabled } from '@/vs/workbench/services/extensions/common/extensions.js';
 import {
     ExtHostFileSystemShape,
     IFileChangeDto,
     IMainContext,
     MainContext,
     MainThreadFileSystemShape
-} from './extHost.protocol.js';
-import { ExtHostLanguageFeatures } from './extHostLanguageFeatures.js';
-import * as typeConverter from './extHostTypeConverters.js';
-import { FileChangeType } from './extHostTypes.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
+import { ExtHostLanguageFeatures } from '@/vs/workbench/api/common/extHostLanguageFeatures.js';
+import * as typeConverter from '@/vs/workbench/api/common/extHostTypeConverters.js';
+import { FileChangeType } from '@/vs/workbench/api/common/extHostTypes.js';
 
 class FsLinkProvider {
     private _schemes: string[] = [];

@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '../common/errors.js';
-import { isUNC } from '../common/extpath.js';
+import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { isUNC } from '@/vs/base/common/extpath.js';
 import {
     escapeDoubleQuotes,
     IMarkdownString,
@@ -12,24 +12,24 @@ import {
     parseHrefAndDimensions,
     removeMarkdownEscapes,
     resolveWithBaseUri
-} from '../common/htmlContent.js';
-import { markdownEscapeEscapedIcons } from '../common/iconLabels.js';
-import { defaultGenerator } from '../common/idGenerator.js';
-import { KeyCode } from '../common/keyCodes.js';
-import { DisposableStore, IDisposable } from '../common/lifecycle.js';
-import * as marked from '../common/marked/marked.js';
-import { parse } from '../common/marshalling.js';
-import { FileAccess, matchesSomeScheme, Schemas } from '../common/network.js';
-import { cloneAndChange } from '../common/objects.js';
-import { basename as pathBasename } from '../common/path.js';
-import { basename } from '../common/resources.js';
-import { escape } from '../common/strings.js';
-import { URI } from '../common/uri.js';
-import * as DOM from './dom.js';
-import * as domSanitize from './domSanitize.js';
-import { convertTagToPlaintext } from './domSanitize.js';
-import { StandardKeyboardEvent } from './keyboardEvent.js';
-import { StandardMouseEvent } from './mouseEvent.js';
+} from '@/vs/base/common/htmlContent.js';
+import { markdownEscapeEscapedIcons } from '@/vs/base/common/iconLabels.js';
+import { defaultGenerator } from '@/vs/base/common/idGenerator.js';
+import { KeyCode } from '@/vs/base/common/keyCodes.js';
+import { DisposableStore, IDisposable } from '@/vs/base/common/lifecycle.js';
+import * as marked from '@/vs/base/common/marked/marked.js';
+import { parse } from '@/vs/base/common/marshalling.js';
+import { FileAccess, matchesSomeScheme, Schemas } from '@/vs/base/common/network.js';
+import { cloneAndChange } from '@/vs/base/common/objects.js';
+import { basename as pathBasename } from '@/vs/base/common/path.js';
+import { basename } from '@/vs/base/common/resources.js';
+import { escape } from '@/vs/base/common/strings.js';
+import { URI } from '@/vs/base/common/uri.js';
+import * as DOM from '@/vs/base/browser/dom.js';
+import * as domSanitize from '@/vs/base/browser/domSanitize.js';
+import { convertTagToPlaintext } from '@/vs/base/browser/domSanitize.js';
+import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import { StandardMouseEvent } from '@/vs/base/browser/mouseEvent.js';
 import { renderIcon, renderLabelWithIcons } from '@vswork/ui/base/iconLabel/iconLabels.js';
 
 export type MarkdownActionHandler = (

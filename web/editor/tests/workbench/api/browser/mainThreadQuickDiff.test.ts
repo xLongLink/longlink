@@ -12,11 +12,11 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/comm
 import { LineRange } from '@vswork/editor/common/core/ranges/lineRange.js';
 import { DetailedLineRangeMapping } from '@vswork/editor/common/diff/rangeMapping.js';
 
-import { MainThreadQuickDiff } from '../../../../../src/vs/workbench/api/browser/mainThreadQuickDiff.js';
-import { ExtHostQuickDiffShape, ITextEditorDiffInformation } from '../../../../../src/vs/workbench/api/common/extHost.protocol.js';
-import { IQuickDiffModelService, QuickDiffModel } from '../../../../../src/vs/workbench/contrib/scm/browser/quickDiffModel.js';
-import { IQuickDiffService } from '../../../../../src/vs/workbench/contrib/scm/common/quickDiff.js';
-import { IExtHostContext } from '../../../../../src/vs/workbench/services/extensions/common/extHostCustomers.js';
+import { MainThreadQuickDiff } from '@/vs/workbench/api/browser/mainThreadQuickDiff.js';
+import { ExtHostQuickDiffShape, ITextEditorDiffInformation } from '@/vs/workbench/api/common/extHost.protocol.js';
+import { IQuickDiffModelService, QuickDiffModel } from '@/vs/workbench/contrib/scm/browser/quickDiffModel.js';
+import { IQuickDiffService } from '@/vs/workbench/contrib/scm/common/quickDiff.js';
+import { IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
 
 suite('MainThreadQuickDiff', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

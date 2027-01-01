@@ -15,7 +15,7 @@ import * as nls from '@vswork/core/nls.js';
 import { IContextKeyService, RawContextKey } from '@vswork/platform/contextkey/common/contextkey.js';
 import { IWorkspace, IWorkspaceFolder } from '@vswork/platform/workspace/common/workspace.js';
 
-import { ConfiguredInput } from '../../../services/configurationResolver/common/configurationResolver.js';
+import { ConfiguredInput } from '@/vs/workbench/services/configurationResolver/common/configurationResolver.js';
 import {
     Config as ProblemMatcherConfig,
     INamedProblemMatcher,
@@ -23,10 +23,10 @@ import {
     ProblemMatcher,
     ProblemMatcherParser,
     ProblemMatcherRegistry
-} from './problemMatcher.js';
-import { ITaskDefinitionRegistry, TaskDefinitionRegistry } from './taskDefinitionRegistry.js';
-import * as Tasks from './tasks.js';
-import { ProcessExecutionSupportedContext, ShellExecutionSupportedContext } from './taskService.js';
+} from '@/vs/workbench/contrib/tasks/common/problemMatcher.js';
+import { ITaskDefinitionRegistry, TaskDefinitionRegistry } from '@/vs/workbench/contrib/tasks/common/taskDefinitionRegistry.js';
+import * as Tasks from '@/vs/workbench/contrib/tasks/common/tasks.js';
+import { ProcessExecutionSupportedContext, ShellExecutionSupportedContext } from '@/vs/workbench/contrib/tasks/common/taskService.js';
 
 export const enum ShellQuoting {
     /**

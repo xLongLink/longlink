@@ -18,8 +18,8 @@ import {
     type TerminalShellExecutionStartEvent
 } from 'vscode';
 
-import { InternalTerminalShellIntegration } from '../../../../../src/vs/workbench/api/common/extHostTerminalShellIntegration.js';
-import { TerminalShellExecutionCommandLineConfidence } from '../../../../../src/vs/workbench/api/common/extHostTypes.js';
+import { InternalTerminalShellIntegration } from '@/vs/workbench/api/common/extHostTerminalShellIntegration.js';
+import { TerminalShellExecutionCommandLineConfidence } from '@/vs/workbench/api/common/extHostTypes.js';
 
 function cmdLine(value: string): TerminalShellExecutionCommandLine {
     return Object.freeze({ confidence: TerminalShellExecutionCommandLineConfidence.High, value, isTrusted: true });

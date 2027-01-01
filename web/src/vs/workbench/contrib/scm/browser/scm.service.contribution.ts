@@ -5,9 +5,9 @@
 
 import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
 
-import { ISCMService, ISCMViewService } from '../common/scm.js';
-import { SCMService } from '../common/scmService.js';
-import { SCMViewService } from './scmViewService.js';
+import { ISCMService, ISCMViewService } from '@/vs/workbench/contrib/scm/common/scm.js';
+import { SCMService } from '@/vs/workbench/contrib/scm/common/scmService.js';
+import { SCMViewService } from '@/vs/workbench/contrib/scm/browser/scmViewService.js';
 
 registerSingleton(ISCMService, SCMService, InstantiationType.Delayed);
 registerSingleton(ISCMViewService, SCMViewService, InstantiationType.Delayed);

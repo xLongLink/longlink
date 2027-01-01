@@ -7,7 +7,7 @@ import { localize } from '@vswork/core/nls.js';
 import { ILoggerService } from '@vswork/platform/log/common/log.js';
 import { LogService } from '@vswork/platform/log/common/logService.js';
 
-import { IExtHostInitDataService } from './extHostInitDataService.js';
+import { IExtHostInitDataService } from '@/vs/workbench/api/common/extHostInitDataService.js';
 
 export class ExtHostLogService extends LogService {
     declare readonly _serviceBrand: undefined;

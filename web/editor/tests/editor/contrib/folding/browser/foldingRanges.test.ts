@@ -7,15 +7,15 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { FoldingMarkers } from '../../../../../../src/vs/editor/common/languages/languageConfiguration.js';
+import { FoldingMarkers } from '@/vs/editor/common/languages/languageConfiguration.js';
 import {
     FoldingRegions,
     FoldRange,
     FoldSource,
     MAX_FOLDING_REGIONS
-} from '../../../../../../src/vs/editor/contrib/folding/browser/foldingRanges.js';
-import { computeRanges, RangesCollector } from '../../../../../../src/vs/editor/contrib/folding/browser/indentRangeProvider.js';
-import { createTextModel } from '../../../common/testTextModel.js';
+} from '@/vs/editor/contrib/folding/browser/foldingRanges.js';
+import { computeRanges, RangesCollector } from '@/vs/editor/contrib/folding/browser/indentRangeProvider.js';
+import { createTextModel } from '@web/editor/tests/editor/common/testTextModel.js';
 
 const markers: FoldingMarkers = { start: /^#region$/, end: /^#endregion$/ };
 

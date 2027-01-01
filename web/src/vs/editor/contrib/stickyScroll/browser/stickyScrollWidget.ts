@@ -8,7 +8,7 @@ import { createTrustedTypesPolicy } from '@vswork/core/browser/trustedTypes.js';
 import { equals } from '@vswork/core/common/arrays.js';
 import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
 import { ThemeIcon } from '@vswork/core/common/themables.js';
-import './stickyScroll.css';
+import '@/vs/editor/contrib/stickyScroll/browser/stickyScroll.css';
 import { Emitter } from '@vswork/core/common/event.js';
 
 import {
@@ -16,17 +16,17 @@ import {
     IOverlayWidget,
     IOverlayWidgetPosition,
     OverlayWidgetPositionPreference
-} from '../../../browser/editorBrowser.js';
-import { getColumnOfNodeOffset } from '../../../browser/viewParts/viewLines/viewLine.js';
-import { EmbeddedCodeEditorWidget } from '../../../browser/widget/codeEditor/embeddedCodeEditorWidget.js';
-import { EditorLayoutInfo, EditorOption, RenderLineNumbersType } from '../../../common/config/editorOptions.js';
-import { Position } from '../../../common/core/position.js';
-import { StringBuilder } from '../../../common/core/stringBuilder.js';
-import { LineDecoration } from '../../../common/viewLayout/lineDecorations.js';
-import { CharacterMapping, RenderLineInput, renderViewLine } from '../../../common/viewLayout/viewLineRenderer.js';
-import { IViewModel } from '../../../common/viewModel.js';
-import { foldingCollapsedIcon, foldingExpandedIcon } from '../../folding/browser/foldingDecorations.js';
-import { FoldingModel } from '../../folding/browser/foldingModel.js';
+} from '@/vs/editor/browser/editorBrowser.js';
+import { getColumnOfNodeOffset } from '@/vs/editor/browser/viewParts/viewLines/viewLine.js';
+import { EmbeddedCodeEditorWidget } from '@/vs/editor/browser/widget/codeEditor/embeddedCodeEditorWidget.js';
+import { EditorLayoutInfo, EditorOption, RenderLineNumbersType } from '@/vs/editor/common/config/editorOptions.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { StringBuilder } from '@/vs/editor/common/core/stringBuilder.js';
+import { LineDecoration } from '@/vs/editor/common/viewLayout/lineDecorations.js';
+import { CharacterMapping, RenderLineInput, renderViewLine } from '@/vs/editor/common/viewLayout/viewLineRenderer.js';
+import { IViewModel } from '@/vs/editor/common/viewModel.js';
+import { foldingCollapsedIcon, foldingExpandedIcon } from '@/vs/editor/contrib/folding/browser/foldingDecorations.js';
+import { FoldingModel } from '@/vs/editor/contrib/folding/browser/foldingModel.js';
 
 export class StickyScrollWidgetState {
     constructor(

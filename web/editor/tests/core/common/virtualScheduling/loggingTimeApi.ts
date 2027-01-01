@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { TimeApi } from './timeApi.js';
+import { TimeApi } from '@web/editor/tests/core/common/virtualScheduling/timeApi.js';
 
 /**
  * Wrap `underlying` so that every call to `setTimeout`, `setInterval`,

@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import './media/scm.css';
+import '@/vs/workbench/contrib/scm/browser/media/scm.css';
 import {
     $,
     AnimationFrameScheduler,
@@ -85,14 +85,14 @@ import product from '@vswork/platform/product/common/product.js';
 import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
 import { ITelemetryService } from '@vswork/platform/telemetry/common/telemetry.js';
 
-import { AccessibilityVerbositySettingId } from '../../accessibility/browser/accessibilityConfiguration.js';
-import { AccessibilityCommandId } from '../../accessibility/common/accessibilityCommands.js';
-import { MenuPreventer } from '../../codeEditor/browser/menuPreventer.js';
-import { SelectionClipboardContributionID } from '../../codeEditor/browser/selectionClipboard.js';
+import { AccessibilityVerbositySettingId } from '@/vs/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
+import { AccessibilityCommandId } from '@/vs/workbench/contrib/accessibility/common/accessibilityCommands.js';
+import { MenuPreventer } from '@/vs/workbench/contrib/codeEditor/browser/menuPreventer.js';
+import { SelectionClipboardContributionID } from '@/vs/workbench/contrib/codeEditor/browser/selectionClipboard.js';
 import {
     getSimpleEditorOptions,
     setupSimpleEditorSelectionStyling
-} from '../../codeEditor/browser/simpleEditorOptions.js';
+} from '@/vs/workbench/contrib/codeEditor/browser/simpleEditorOptions.js';
 import {
     IInputValidation,
     InputValidationType,
@@ -100,7 +100,7 @@ import {
     ISCMInputValueProviderContext,
     ISCMViewService,
     SCMInputChangeReason
-} from '../common/scm.js';
+} from '@/vs/workbench/contrib/scm/common/scm.js';
 
 export const SCMInputContextKeys = {
     SCMInputHasValidationMessage: new RawContextKey<boolean>('scmInputHasValidationMessage', false)

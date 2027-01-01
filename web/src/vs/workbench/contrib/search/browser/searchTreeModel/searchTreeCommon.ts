@@ -11,7 +11,7 @@ import { ITextModel } from '@vswork/editor/common/model.js';
 import { IFileService, IFileStatWithPartialMetadata } from '@vswork/platform/files/common/files.js';
 import { IProgress, IProgressStep } from '@vswork/platform/progress/common/progress.js';
 
-import { ReplacePattern } from '../../../../services/search/common/replace.js';
+import { ReplacePattern } from '@/vs/workbench/services/search/common/replace.js';
 import {
     IFileMatch,
     ISearchComplete,
@@ -20,9 +20,9 @@ import {
     ITextQuery,
     ITextSearchQuery,
     ITextSearchResult
-} from '../../../../services/search/common/search.js';
-import { NotebookEditorWidget } from '../../../notebook/browser/notebookEditorWidget.js';
-import { RangeHighlightDecorations } from './rangeDecorations.js';
+} from '@/vs/workbench/services/search/common/search.js';
+import { NotebookEditorWidget } from '@/vs/workbench/contrib/notebook/browser/notebookEditorWidget.js';
+import { RangeHighlightDecorations } from '@/vs/workbench/contrib/search/browser/searchTreeModel/rangeDecorations.js';
 
 export type FileMatchOrMatch = ISearchTreeFileMatch | ISearchTreeMatch;
 

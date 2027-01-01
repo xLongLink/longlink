@@ -5,13 +5,13 @@
 
 import assert from 'assert';
 
-import { $, append, Dimension } from '../../../../../../src/vs/base/browser/dom.js';
-import { IconSelectBox } from '../../../../../../src/ui/base/icons/iconSelectBox.js';
-import { unthemedInboxStyles } from '../../../../../../src/ui/base/inputbox/inputBox.js';
-import { mainWindow } from '../../../../../../src/vs/base/browser/window.js';
-import { Codicon } from '../../../../../../src/vs/base/common/codicons.js';
-import { toDisposable } from '../../../../../../src/vs/base/common/lifecycle.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../common/utils.js';
+import { $, append, Dimension } from '@/vs/base/browser/dom.js';
+import { IconSelectBox } from '@/ui/base/icons/iconSelectBox.js';
+import { unthemedInboxStyles } from '@/ui/base/inputbox/inputBox.js';
+import { mainWindow } from '@/vs/base/browser/window.js';
+import { Codicon } from '@/vs/base/common/codicons.js';
+import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 suite('IconSelectBox', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

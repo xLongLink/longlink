@@ -1,7 +1,6 @@
+import { adminPages } from '@/platform/admin';
+import { organizationGroups, settingsPanel } from '@/platform/routes/orgs/navigation';
 import type { NavigationGroup } from '@/session';
-
-import { adminPages } from '../admin';
-import { organizationGroups, settingsPanel } from '../routes/orgs/navigation';
 
 export function editorsPath(id: string) {
     return `/editor/?organization=${encodeURIComponent(id)}`;

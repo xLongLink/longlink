@@ -23,12 +23,12 @@ import {
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/storage/common/storage.js';
 
-import { IWorkbenchContribution } from '../../../common/contributions.js';
+import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
 import {
     readTrustedDomains,
     TRUSTED_DOMAINS_CONTENT_STORAGE_KEY,
     TRUSTED_DOMAINS_STORAGE_KEY
-} from './trustedDomains.js';
+} from '@/vs/workbench/contrib/url/browser/trustedDomains.js';
 
 const TRUSTED_DOMAINS_SCHEMA = 'trustedDomains';
 

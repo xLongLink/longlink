@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { illegalArgument } from './errors.js';
-import { escapeIcons } from './iconLabels.js';
-import { matchesSomeScheme, Schemas } from './network.js';
-import { dirname, isEqual, resolvePath } from './resources.js';
-import { URI, UriComponents } from './uri.js';
+import { illegalArgument } from '@/vs/base/common/errors.js';
+import { escapeIcons } from '@/vs/base/common/iconLabels.js';
+import { matchesSomeScheme, Schemas } from '@/vs/base/common/network.js';
+import { dirname, isEqual, resolvePath } from '@/vs/base/common/resources.js';
+import { URI, UriComponents } from '@/vs/base/common/uri.js';
 
 export interface MarkdownStringTrustedOptions {
     readonly enabledCommands: readonly string[];

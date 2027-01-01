@@ -37,23 +37,23 @@ import {
     IEditorOpenContext,
     isEditorOpenError,
     IVisibleEditorPane
-} from '../../../common/editor.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
-import { IHostService } from '../../../services/host/browser/host.js';
-import { IWorkbenchLayoutService } from '../../../services/layout/browser/layoutService.js';
-import { IEditorPaneDescriptor, IEditorPaneRegistry } from '../../editor.js';
+} from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
+import { IWorkbenchLayoutService } from '@/vs/workbench/services/layout/browser/layoutService.js';
+import { IEditorPaneDescriptor, IEditorPaneRegistry } from '@/vs/workbench/browser/editor.js';
 import {
     DEFAULT_EDITOR_MAX_DIMENSIONS,
     DEFAULT_EDITOR_MIN_DIMENSIONS,
     IEditorGroupView,
     IInternalEditorOpenOptions
-} from './editor.js';
-import { EditorPane } from './editorPane.js';
+} from '@/vs/workbench/browser/parts/editor/editor.js';
+import { EditorPane } from '@/vs/workbench/browser/parts/editor/editorPane.js';
 import {
     ErrorPlaceholderEditor,
     IErrorEditorPlaceholderOptions,
     WorkspaceTrustRequiredPlaceholderEditor
-} from './editorPlaceholder.js';
+} from '@/vs/workbench/browser/parts/editor/editorPlaceholder.js';
 
 export interface IOpenEditorResult {
     /**

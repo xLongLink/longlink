@@ -25,7 +25,7 @@ import {
     CellKind,
     NOTEBOOK_EDITOR_CURSOR_BOUNDARY,
     NOTEBOOK_EDITOR_CURSOR_LINE_BOUNDARY
-} from '../../../common/notebookCommon.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
 import {
     IS_COMPOSITE_NOTEBOOK,
     NOTEBOOK_CELL_EDITOR_FOCUSED,
@@ -37,15 +37,15 @@ import {
     NOTEBOOK_OR_COMPOSITE_IS_ACTIVE_EDITOR,
     NOTEBOOK_OUTPUT_FOCUSED,
     NOTEBOOK_OUTPUT_INPUT_FOCUSED
-} from '../../../common/notebookContextKeys.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookContextKeys.js';
 import {
     INotebookActionContext,
     INotebookCellActionContext,
     NOTEBOOK_EDITOR_WIDGET_ACTION_WEIGHT,
     NotebookAction,
     NotebookCellAction
-} from '../../controller/coreActions.js';
-import { CellEditState } from '../../notebookBrowser.js';
+} from '@/vs/workbench/contrib/notebook/browser/controller/coreActions.js';
+import { CellEditState } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
 
 const NOTEBOOK_FOCUS_TOP = 'notebook.focusTop';
 const NOTEBOOK_FOCUS_BOTTOM = 'notebook.focusBottom';

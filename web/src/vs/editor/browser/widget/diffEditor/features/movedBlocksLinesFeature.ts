@@ -25,14 +25,14 @@ import {
 import { ThemeIcon } from '@vswork/core/common/themables.js';
 import { localize } from '@vswork/core/nls.js';
 
-import { EditorLayoutInfo } from '../../../../common/config/editorOptions.js';
-import { LineRange } from '../../../../common/core/ranges/lineRange.js';
-import { OffsetRange, OffsetRangeSet } from '../../../../common/core/ranges/offsetRange.js';
-import { MovedText } from '../../../../common/diff/linesDiffComputer.js';
-import { ICodeEditor } from '../../../editorBrowser.js';
-import { DiffEditorEditors } from '../components/diffEditorEditors.js';
-import { DiffEditorViewModel } from '../diffEditorViewModel.js';
-import { applyStyle, applyViewZones, PlaceholderViewZone, ViewZoneOverlayWidget } from '../utils.js';
+import { EditorLayoutInfo } from '@/vs/editor/common/config/editorOptions.js';
+import { LineRange } from '@/vs/editor/common/core/ranges/lineRange.js';
+import { OffsetRange, OffsetRangeSet } from '@/vs/editor/common/core/ranges/offsetRange.js';
+import { MovedText } from '@/vs/editor/common/diff/linesDiffComputer.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { DiffEditorEditors } from '@/vs/editor/browser/widget/diffEditor/components/diffEditorEditors.js';
+import { DiffEditorViewModel } from '@/vs/editor/browser/widget/diffEditor/diffEditorViewModel.js';
+import { applyStyle, applyViewZones, PlaceholderViewZone, ViewZoneOverlayWidget } from '@/vs/editor/browser/widget/diffEditor/utils.js';
 
 export class MovedBlocksLinesFeature extends Disposable {
     public static readonly movedCodeBlockPadding = 4;

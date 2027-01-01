@@ -26,12 +26,12 @@ import { IFileService } from '@vswork/platform/files/common/files.js';
 import { IInstantiationService, ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
 import type { IGrammar, StateStack } from 'vscode-textmate';
 
-import { EditorResourceAccessor } from '../../../common/editor.js';
-import { IEditorService } from '../../../services/editor/common/editorService.js';
-import { ITextMateTokenizationService } from '../../../services/textMate/browser/textMateTokenizationFeature.js';
-import { findMatchingThemeRule, ThemeRule } from '../../../services/textMate/common/TMHelper.js';
-import { ColorThemeData, findMetadata } from '../../../services/themes/common/colorThemeData.js';
-import { IWorkbenchColorTheme, IWorkbenchThemeService } from '../../../services/themes/common/workbenchThemeService.js';
+import { EditorResourceAccessor } from '@/vs/workbench/common/editor.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { ITextMateTokenizationService } from '@/vs/workbench/services/textMate/browser/textMateTokenizationFeature.js';
+import { findMatchingThemeRule, ThemeRule } from '@/vs/workbench/services/textMate/common/TMHelper.js';
+import { ColorThemeData, findMetadata } from '@/vs/workbench/services/themes/common/colorThemeData.js';
+import { IWorkbenchColorTheme, IWorkbenchThemeService } from '@/vs/workbench/services/themes/common/workbenchThemeService.js';
 
 interface IToken {
     c: string; // token

@@ -22,18 +22,18 @@ import { IHoverService } from '@vswork/platform/hover/browser/hover.js';
 import { IInstantiationService, ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
 import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
 
-import { ICodeEditor } from '../../../browser/editorBrowser.js';
-import { ICodeEditorService } from '../../../browser/services/codeEditorService.js';
-import { EditorContextKeys } from '../../../common/editorContextKeys.js';
-import { HoverVerbosityAction } from '../../../common/languages.js';
-import { ContentHoverController } from './contentHoverController.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
+import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
+import { HoverVerbosityAction } from '@/vs/editor/common/languages.js';
+import { ContentHoverController } from '@/vs/editor/contrib/hover/browser/contentHoverController.js';
 import {
     DECREASE_HOVER_VERBOSITY_ACCESSIBLE_ACTION_ID,
     DECREASE_HOVER_VERBOSITY_ACTION_ID,
     INCREASE_HOVER_VERBOSITY_ACCESSIBLE_ACTION_ID,
     INCREASE_HOVER_VERBOSITY_ACTION_ID
-} from './hoverActionIds.js';
-import { labelForHoverVerbosityAction } from './markdownHoverParticipant.js';
+} from '@/vs/editor/contrib/hover/browser/hoverActionIds.js';
+import { labelForHoverVerbosityAction } from '@/vs/editor/contrib/hover/browser/markdownHoverParticipant.js';
 
 const HoverAccessibilityHelpNLS = {
     increaseVerbosity: localize(

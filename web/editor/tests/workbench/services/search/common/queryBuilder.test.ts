@@ -14,8 +14,8 @@ import { IWorkspaceContextService } from '@vswork/platform/workspace/common/work
 import {
     escapeGlobPattern,
     resolveResourcesForSearchIncludes
-} from '../../../../../../src/vs/workbench/services/search/common/queryBuilder.js';
-import { TestContextService } from '../../../common/workbenchTestServices.js';
+} from '@/vs/workbench/services/search/common/queryBuilder.js';
+import { TestContextService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
 
 suite('QueryBuilderCommon', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

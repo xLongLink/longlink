@@ -26,10 +26,10 @@ import {
     UserDataProfilesService
 } from '@vswork/platform/userDataProfile/common/userDataProfile.js';
 
-import { migrateExtensionStorage } from '../../../../../../src/vs/workbench/services/extensions/common/extensionStorageMigration.js';
-import { IUserDataProfileService } from '../../../../../../src/vs/workbench/services/userDataProfile/common/userDataProfile.js';
-import { UserDataProfileService } from '../../../../../../src/vs/workbench/services/userDataProfile/common/userDataProfileService.js';
-import { workbenchInstantiationService } from '../../../browser/workbenchTestServices.js';
+import { migrateExtensionStorage } from '@/vs/workbench/services/extensions/common/extensionStorageMigration.js';
+import { IUserDataProfileService } from '@/vs/workbench/services/userDataProfile/common/userDataProfile.js';
+import { UserDataProfileService } from '@/vs/workbench/services/userDataProfile/common/userDataProfileService.js';
+import { workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 
 suite('ExtensionStorageMigration', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

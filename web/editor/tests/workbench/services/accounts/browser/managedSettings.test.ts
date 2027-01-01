@@ -12,7 +12,7 @@ import {
     appendManagedSettingsClientIdentity,
     IManagedSettingsResponse,
     parseManagedSettingsCompatibilityError
-} from '../../../../../../src/vs/workbench/services/accounts/browser/managedSettings.js';
+} from '@/vs/workbench/services/accounts/browser/managedSettings.js';
 
 suite('adaptManagedSettings', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

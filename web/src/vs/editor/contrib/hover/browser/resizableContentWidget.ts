@@ -12,9 +12,9 @@ import {
     ICodeEditor,
     IContentWidget,
     IContentWidgetPosition
-} from '../../../browser/editorBrowser.js';
-import { EditorOption } from '../../../common/config/editorOptions.js';
-import { IPosition, Position } from '../../../common/core/position.js';
+} from '@/vs/editor/browser/editorBrowser.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { IPosition, Position } from '@/vs/editor/common/core/position.js';
 
 const TOP_HEIGHT = 30;
 const BOTTOM_HEIGHT = 24;

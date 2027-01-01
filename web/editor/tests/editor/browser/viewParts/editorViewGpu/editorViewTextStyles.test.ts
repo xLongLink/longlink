@@ -7,8 +7,8 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { applyTextStyleRuns } from '../../../../../../src/vs/editor/browser/viewParts/editorViewGpu/editorViewTextStyles.js';
-import type { TokenInput } from '../../../../../../src/vs/editor/browser/viewParts/editorViewGpu/editorViewTypes.js';
+import { applyTextStyleRuns } from '@/vs/editor/browser/viewParts/editorViewGpu/editorViewTextStyles.js';
+import type { TokenInput } from '@/vs/editor/browser/viewParts/editorViewGpu/editorViewTypes.js';
 
 suite('applyTextStyleRuns', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

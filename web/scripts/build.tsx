@@ -1,15 +1,15 @@
 import { cp, rm } from 'node:fs/promises';
 import path from 'node:path';
 
+import assetPlugin from '@web/scripts/assets';
+import mdx from '@web/scripts/mdx';
+import { publish } from '@web/scripts/publish';
 import tailwind from 'bun-plugin-tailwind';
 import { prerender } from 'react-dom/static';
 import { createStaticHandler, createStaticRouter, type RouteObject, StaticRouterProvider } from 'react-router';
 
-import { appearanceBootstrap, marketingPath } from '../src/lib/appearance';
-import { siteUrl } from '../src/site';
-import assetPlugin from './assets';
-import mdx from './mdx';
-import { publish } from './publish';
+import { appearanceBootstrap, marketingPath } from '@/lib/appearance';
+import { siteUrl } from '@/site';
 
 const directory = 'build/api';
 const assets = '/assets';
@@ -79,7 +79,7 @@ function* pages(routes: RouteObject[]): Generator<RouteObject> {
 
 async function prerenderPlatform() {
     Bun.plugin(mdx);
-    const { default: routes } = await import('../src/platform/routes');
+    const { default: routes } = await import('@/platform/routes');
     const handler = createStaticHandler(routes);
     const urls = [];
     const patterns = [];

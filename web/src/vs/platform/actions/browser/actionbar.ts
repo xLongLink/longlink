@@ -6,7 +6,7 @@
 import { ActionBar, IActionBarOptions } from '@vswork/ui/base/actionbar/actionbar.js';
 import { WorkbenchActionExecutedClassification, WorkbenchActionExecutedEvent } from '@vswork/core/common/actions.js';
 
-import { ITelemetryService } from '../../telemetry/common/telemetry.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
 
 export interface IWorkbenchActionBarOptions extends IActionBarOptions {
     /**

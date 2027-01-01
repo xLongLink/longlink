@@ -48,9 +48,9 @@ import {
     WorkspaceTrustUriResponse
 } from '@vswork/platform/workspace/common/workspaceTrust.js';
 
-import { EditorServiceImpl, IEditorGroupView } from '../../../browser/parts/editor/editor.js';
-import { EditorsObserver } from '../../../browser/parts/editor/editorsObserver.js';
-import { SideBySideEditor as SideBySideEditorPane } from '../../../browser/parts/editor/sideBySideEditor.js';
+import { EditorServiceImpl, IEditorGroupView } from '@/vs/workbench/browser/parts/editor/editor.js';
+import { EditorsObserver } from '@/vs/workbench/browser/parts/editor/editorsObserver.js';
+import { SideBySideEditor as SideBySideEditorPane } from '@/vs/workbench/browser/parts/editor/sideBySideEditor.js';
 import {
     EditorInputCapabilities,
     EditorInputWithOptions,
@@ -79,13 +79,13 @@ import {
     IWorkbenchEditorConfiguration,
     SaveReason,
     SideBySideEditor
-} from '../../../common/editor.js';
-import { DiffEditorInput } from '../../../common/editor/diffEditorInput.js';
-import { EditorInput } from '../../../common/editor/editorInput.js';
-import { SideBySideEditorInput } from '../../../common/editor/sideBySideEditorInput.js';
-import { IHostService } from '../../host/browser/host.js';
-import { ITextEditorService } from '../../textfile/common/textEditorService.js';
-import { findGroup } from '../common/editorGroupFinder.js';
+} from '@/vs/workbench/common/editor.js';
+import { DiffEditorInput } from '@/vs/workbench/common/editor/diffEditorInput.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { SideBySideEditorInput } from '@/vs/workbench/common/editor/sideBySideEditorInput.js';
+import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
+import { ITextEditorService } from '@/vs/workbench/services/textfile/common/textEditorService.js';
+import { findGroup } from '@/vs/workbench/services/editor/common/editorGroupFinder.js';
 import {
     GroupsOrder,
     ICloseEditorOptions,
@@ -94,8 +94,8 @@ import {
     IEditorGroupsService,
     IEditorReplacement,
     isEditorReplacement
-} from '../common/editorGroupsService.js';
-import { IEditorResolverService, ResolvedStatus } from '../common/editorResolverService.js';
+} from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorResolverService, ResolvedStatus } from '@/vs/workbench/services/editor/common/editorResolverService.js';
 import {
     ACTIVE_GROUP,
     IBaseSaveRevertAllEditorOptions,
@@ -111,7 +111,7 @@ import {
     IVisibleEditorsChangeEvent,
     PreferredGroup,
     SIDE_GROUP
-} from '../common/editorService.js';
+} from '@/vs/workbench/services/editor/common/editorService.js';
 
 export class EditorService extends Disposable implements EditorServiceImpl {
     declare readonly _serviceBrand: undefined;

@@ -13,15 +13,15 @@ import { combinedDisposable, toDisposable } from '@vswork/core/common/lifecycle.
 import { ThemeIcon } from '@vswork/core/common/themables.js';
 import { defaultMenuStyles } from '@vswork/platform/theme/browser/defaultStyles.js';
 
-import { ActivitybarPart } from '../../../../../src/vs/workbench/browser/parts/activitybar/activitybarPart.js';
-import { ComponentFixtureContext, defineComponentFixture, defineThemedFixtureGroup } from './fixtureUtils.js';
+import { ActivitybarPart } from '@/vs/workbench/browser/parts/activitybar/activitybarPart.js';
+import { ComponentFixtureContext, defineComponentFixture, defineThemedFixtureGroup } from '@web/editor/tests/workbench/browser/componentFixtures/fixtureUtils.js';
 
-import '../../../../../src/vs/workbench/browser/media/floatingPanels.css';
-import '../../../../../src/vs/workbench/browser/parts/activitybar/media/activitybarpart.css';
-import '../../../../../src/vs/workbench/browser/parts/activitybar/media/activityaction.css';
-import '../../../../../src/vs/workbench/browser/parts/titlebar/media/menubarControl.css';
-import '../../../../../src/vs/workbench/contrib/modernUI/browser/media/activityBar.css';
-import '../../../../../src/vs/workbench/contrib/modernUI/browser/media/roundedCorners.css';
+import '@/vs/workbench/browser/media/floatingPanels.css';
+import '@/vs/workbench/browser/parts/activitybar/media/activitybarpart.css';
+import '@/vs/workbench/browser/parts/activitybar/media/activityaction.css';
+import '@/vs/workbench/browser/parts/titlebar/media/menubarControl.css';
+import '@/vs/workbench/contrib/modernUI/browser/media/activityBar.css';
+import '@/vs/workbench/contrib/modernUI/browser/media/roundedCorners.css';
 
 function renderActivityBarMenu({ container, disposableStore }: ComponentFixtureContext, compact: boolean): void {
     container.style.width = '560px';

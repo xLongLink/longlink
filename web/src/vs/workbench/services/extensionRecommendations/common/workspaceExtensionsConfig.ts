@@ -28,7 +28,7 @@ import {
     IWorkspaceFolder
 } from '@vswork/platform/workspace/common/workspace.js';
 
-import { IJSONEditingService, IJSONValue } from '../../configuration/common/jsonEditing.js';
+import { IJSONEditingService, IJSONValue } from '@/vs/workbench/services/configuration/common/jsonEditing.js';
 
 export const EXTENSIONS_CONFIG = '.vscode/extensions.json';
 

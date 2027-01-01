@@ -6,7 +6,7 @@
 import * as dom from '@vswork/core/browser/dom.js';
 import { renderLabelWithIcons } from '@vswork/ui/base/iconLabel/iconLabels.js';
 import { Constants } from '@vswork/core/common/uint.js';
-import './codelensWidget.css';
+import '@/vs/editor/contrib/codelens/browser/codelensWidget.css';
 import {
     ContentWidgetPositionPreference,
     IActiveCodeEditor,
@@ -14,12 +14,12 @@ import {
     IContentWidgetPosition,
     IViewZone,
     IViewZoneChangeAccessor
-} from '../../../browser/editorBrowser.js';
-import { Range } from '../../../common/core/range.js';
-import { CodeLens, Command } from '../../../common/languages.js';
-import { IModelDecorationsChangeAccessor, IModelDeltaDecoration, ITextModel } from '../../../common/model.js';
-import { ModelDecorationOptions } from '../../../common/model/textModel.js';
-import { CodeLensItem } from './codelens.js';
+} from '@/vs/editor/browser/editorBrowser.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { CodeLens, Command } from '@/vs/editor/common/languages.js';
+import { IModelDecorationsChangeAccessor, IModelDeltaDecoration, ITextModel } from '@/vs/editor/common/model.js';
+import { ModelDecorationOptions } from '@/vs/editor/common/model/textModel.js';
+import { CodeLensItem } from '@/vs/editor/contrib/codelens/browser/codelens.js';
 
 class CodeLensViewZone implements IViewZone {
     readonly suppressMouseDown: boolean;

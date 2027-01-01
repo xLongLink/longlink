@@ -27,27 +27,27 @@ import { NullTelemetryService } from '@vswork/platform/telemetry/common/telemetr
 import { MockKeybindingService } from '@vswork/platform/tests/keybinding/common/mockKeybindingService.js';
 import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
 
-import { Range } from '../../../../../../src/vs/editor/common/core/range.js';
+import { Range } from '@/vs/editor/common/core/range.js';
 import {
     CompletionItemKind,
     CompletionItemProvider,
     InlineCompletionsProvider
-} from '../../../../../../src/vs/editor/common/languages.js';
-import { IEditorWorkerService } from '../../../../../../src/vs/editor/common/services/editorWorker.js';
-import { ILanguageFeaturesService } from '../../../../../../src/vs/editor/common/services/languageFeatures.js';
-import { LanguageFeaturesService } from '../../../../../../src/vs/editor/common/services/languageFeaturesService.js';
-import { ViewModel } from '../../../../../../src/vs/editor/common/viewModel/viewModelImpl.js';
-import { InlineCompletionsController } from '../../../../../../src/vs/editor/contrib/inlineCompletions/browser/controller/inlineCompletionsController.js';
-import { InlineCompletionsModel } from '../../../../../../src/vs/editor/contrib/inlineCompletions/browser/model/inlineCompletionsModel.js';
-import { InlineSuggestionsView } from '../../../../../../src/vs/editor/contrib/inlineCompletions/browser/view/inlineSuggestionsView.js';
-import { SuggestController } from '../../../../../../src/vs/editor/contrib/suggest/browser/suggestController.js';
-import { ISuggestMemoryService } from '../../../../../../src/vs/editor/contrib/suggest/browser/suggestMemory.js';
+} from '@/vs/editor/common/languages.js';
+import { IEditorWorkerService } from '@/vs/editor/common/services/editorWorker.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+import { LanguageFeaturesService } from '@/vs/editor/common/services/languageFeaturesService.js';
+import { ViewModel } from '@/vs/editor/common/viewModel/viewModelImpl.js';
+import { InlineCompletionsController } from '@/vs/editor/contrib/inlineCompletions/browser/controller/inlineCompletionsController.js';
+import { InlineCompletionsModel } from '@/vs/editor/contrib/inlineCompletions/browser/model/inlineCompletionsModel.js';
+import { InlineSuggestionsView } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineSuggestionsView.js';
+import { SuggestController } from '@/vs/editor/contrib/suggest/browser/suggestController.js';
+import { ISuggestMemoryService } from '@/vs/editor/contrib/suggest/browser/suggestMemory.js';
 import {
     ITestCodeEditor,
     TestCodeEditorInstantiationOptions,
     withAsyncTestCodeEditor
-} from '../../../browser/testCodeEditor.js';
-import { GhostTextContext } from './utils.js';
+} from '@web/editor/tests/editor/browser/testCodeEditor.js';
+import { GhostTextContext } from '@web/editor/tests/editor/contrib/inlineCompletions/browser/utils.js';
 
 suite('Suggest Widget Model', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

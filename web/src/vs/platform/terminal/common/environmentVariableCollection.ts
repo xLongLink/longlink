@@ -13,7 +13,7 @@ import {
     IExtensionOwnedEnvironmentVariableMutator,
     IMergedEnvironmentVariableCollection,
     IMergedEnvironmentVariableCollectionDiff
-} from './environmentVariable.js';
+} from '@/vs/platform/terminal/common/environmentVariable.js';
 
 type VariableResolver = (str: string) => Promise<string>;
 

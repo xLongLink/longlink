@@ -17,12 +17,12 @@ import { createDecorator, IInstantiationService } from '@vswork/platform/instant
 import { IProgress, IProgressStep } from '@vswork/platform/progress/common/progress.js';
 import { IUriIdentityService } from '@vswork/platform/uriIdentity/common/uriIdentity.js';
 
-import { SaveReason } from '../../../common/editor.js';
-import { IStoredFileWorkingCopy, IStoredFileWorkingCopyModel } from './storedFileWorkingCopy.js';
-import { StoredFileWorkingCopySaveParticipant } from './storedFileWorkingCopySaveParticipant.js';
-import { IWorkingCopy } from './workingCopy.js';
-import { WorkingCopyFileOperationParticipant } from './workingCopyFileOperationParticipant.js';
-import { IWorkingCopyService } from './workingCopyService.js';
+import { SaveReason } from '@/vs/workbench/common/editor.js';
+import { IStoredFileWorkingCopy, IStoredFileWorkingCopyModel } from '@/vs/workbench/services/workingCopy/common/storedFileWorkingCopy.js';
+import { StoredFileWorkingCopySaveParticipant } from '@/vs/workbench/services/workingCopy/common/storedFileWorkingCopySaveParticipant.js';
+import { IWorkingCopy } from '@/vs/workbench/services/workingCopy/common/workingCopy.js';
+import { WorkingCopyFileOperationParticipant } from '@/vs/workbench/services/workingCopy/common/workingCopyFileOperationParticipant.js';
+import { IWorkingCopyService } from '@/vs/workbench/services/workingCopy/common/workingCopyService.js';
 
 export const IWorkingCopyFileService = createDecorator<IWorkingCopyFileService>('workingCopyFileService');
 

@@ -20,8 +20,8 @@ import {
 import { isFalsyOrWhitespace } from '@vswork/core/common/strings.js';
 import { localize } from '@vswork/core/nls.js';
 
-import { createDecorator } from '../../instantiation/common/instantiation.js';
-import { LexingError, Scanner, Token, TokenType } from './scanner.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { LexingError, Scanner, Token, TokenType } from '@/vs/platform/contextkey/common/scanner.js';
 
 const CONSTANT_VALUES = new Map<string, boolean>();
 CONSTANT_VALUES.set('false', false);

@@ -11,17 +11,17 @@ import {
     TerminalCapability
 } from '@vswork/platform/terminal/common/capabilities/capabilities.js';
 
-import { type ITerminalInstance, ITerminalService } from '../../contrib/terminal/browser/terminal.js';
-import { IWorkbenchEnvironmentService } from '../../services/environment/common/environmentService.js';
-import { IExtensionService } from '../../services/extensions/common/extensions.js';
-import { extHostNamedCustomer, type IExtHostContext } from '../../services/extensions/common/extHostCustomers.js';
+import { type ITerminalInstance, ITerminalService } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { extHostNamedCustomer, type IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
 import {
     ExtHostContext,
     type ExtHostTerminalShellIntegrationShape,
     MainContext,
     type MainThreadTerminalShellIntegrationShape
-} from '../common/extHost.protocol.js';
-import { TerminalShellExecutionCommandLineConfidence } from '../common/extHostTypes.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
+import { TerminalShellExecutionCommandLineConfidence } from '@/vs/workbench/api/common/extHostTypes.js';
 
 @extHostNamedCustomer(MainContext.MainThreadTerminalShellIntegration)
 export class MainThreadTerminalShellIntegration extends Disposable implements MainThreadTerminalShellIntegrationShape {

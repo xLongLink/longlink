@@ -25,21 +25,21 @@ import { WorkbenchListFocusContextKey } from '@vswork/platform/list/browser/list
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 import { registerIcon } from '@vswork/platform/theme/common/iconRegistry.js';
 
-import { ViewPaneContainer } from '../../../../browser/parts/views/viewPaneContainer.js';
-import { FocusedViewContext } from '../../../../common/contextkeys.js';
-import { registerWorkbenchContribution2, WorkbenchPhase } from '../../../../common/contributions.js';
-import { EditorResourceAccessor, SideBySideEditor } from '../../../../common/editor.js';
-import { EditorInput } from '../../../../common/editor/editorInput.js';
+import { ViewPaneContainer } from '@/vs/workbench/browser/parts/views/viewPaneContainer.js';
+import { FocusedViewContext } from '@/vs/workbench/common/contextkeys.js';
+import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
+import { EditorResourceAccessor, SideBySideEditor } from '@/vs/workbench/common/editor.js';
+import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
 import {
     Extensions as ViewContainerExtensions,
     IViewContainersRegistry,
     IViewsRegistry,
     ViewContainerLocation
-} from '../../../../common/views.js';
-import { IEditorGroupsService } from '../../../../services/editor/common/editorGroupsService.js';
-import { IPaneCompositePartService } from '../../../../services/panecomposite/browser/panecomposite.js';
-import { IViewsService } from '../../../../services/views/common/viewsService.js';
-import { BulkEditPane } from './bulkEditPane.js';
+} from '@/vs/workbench/common/views.js';
+import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IPaneCompositePartService } from '@/vs/workbench/services/panecomposite/browser/panecomposite.js';
+import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
+import { BulkEditPane } from '@/vs/workbench/contrib/bulkEdit/browser/preview/bulkEditPane.js';
 
 async function getBulkEditPane(viewsService: IViewsService): Promise<BulkEditPane | undefined> {
     const view = await viewsService.openView(BulkEditPane.ID, true);

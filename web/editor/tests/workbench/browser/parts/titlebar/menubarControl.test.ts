@@ -22,11 +22,11 @@ import { IStorageService } from '@vswork/platform/storage/common/storage.js';
 import { IUpdateService, State } from '@vswork/platform/update/common/update.js';
 import { IRecentlyOpened, IWorkspacesService } from '@vswork/platform/workspaces/common/workspaces.js';
 
-import { IOpenRecentAction, MenubarControl } from '../../../../../../src/vs/workbench/browser/parts/titlebar/menubarControl.js';
-import { IWorkbenchEnvironmentService } from '../../../../../../src/vs/workbench/services/environment/common/environmentService.js';
-import { IHostService } from '../../../../../../src/vs/workbench/services/host/browser/host.js';
-import { IPreferencesService } from '../../../../../../src/vs/workbench/services/preferences/common/preferences.js';
-import { TestMenuService, workbenchInstantiationService } from '../../workbenchTestServices.js';
+import { IOpenRecentAction, MenubarControl } from '@/vs/workbench/browser/parts/titlebar/menubarControl.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
+import { IPreferencesService } from '@/vs/workbench/services/preferences/common/preferences.js';
+import { TestMenuService, workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 
 class TestMenubarMenuService extends TestMenuService {
     override createMenu(): IMenu {

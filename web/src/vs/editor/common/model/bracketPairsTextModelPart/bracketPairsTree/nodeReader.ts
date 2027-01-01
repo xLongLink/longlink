@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { AstNode } from './ast.js';
-import { Length, lengthAdd, lengthLessThan, lengthZero } from './length.js';
+import { AstNode } from '@/vs/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/ast.js';
+import { Length, lengthAdd, lengthLessThan, lengthZero } from '@/vs/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/length.js';
 
 /**
  * Allows to efficiently find a longest child at a given offset in a fixed node.

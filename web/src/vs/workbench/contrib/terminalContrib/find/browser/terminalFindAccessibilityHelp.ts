@@ -17,9 +17,9 @@ import { IAccessibleViewImplementation } from '@vswork/platform/accessibility/br
 import { ICommandService } from '@vswork/platform/commands/common/commands.js';
 import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { AccessibilityVerbositySettingId } from '../../../accessibility/browser/accessibilityConfiguration.js';
-import { TerminalContextKeys } from '../../../terminal/common/terminalContextKey.js';
-import { TerminalFindCommandId } from '../common/terminal.find.js';
+import { AccessibilityVerbositySettingId } from '@/vs/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
+import { TerminalContextKeys } from '@/vs/workbench/contrib/terminal/common/terminalContextKey.js';
+import { TerminalFindCommandId } from '@/vs/workbench/contrib/terminalContrib/find/common/terminal.find.js';
 
 export class TerminalFindAccessibilityHelp implements IAccessibleViewImplementation {
     readonly priority = 105;

@@ -13,17 +13,17 @@ import { IAccessibilityService } from '@vswork/platform/accessibility/common/acc
 import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
 import { IKeybindingService } from '@vswork/platform/keybinding/common/keybinding.js';
 
-import { AccessibilityVerbositySettingId } from '../../accessibility/browser/accessibilityConfiguration.js';
-import { AccessibilityCommandId } from '../../accessibility/common/accessibilityCommands.js';
-import { CellKind, NotebookCellExecutionState } from '../common/notebookCommon.js';
+import { AccessibilityVerbositySettingId } from '@/vs/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
+import { AccessibilityCommandId } from '@/vs/workbench/contrib/accessibility/common/accessibilityCommands.js';
+import { CellKind, NotebookCellExecutionState } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
 import {
     ICellExecutionStateChangedEvent,
     IExecutionStateChangedEvent,
     INotebookExecutionStateService,
     NotebookExecutionType
-} from '../common/notebookExecutionStateService.js';
-import { getAllOutputsText } from './viewModel/cellOutputTextHelper.js';
-import { CellViewModel, NotebookViewModel } from './viewModel/notebookViewModelImpl.js';
+} from '@/vs/workbench/contrib/notebook/common/notebookExecutionStateService.js';
+import { getAllOutputsText } from '@/vs/workbench/contrib/notebook/browser/viewModel/cellOutputTextHelper.js';
+import { CellViewModel, NotebookViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/notebookViewModelImpl.js';
 
 type executionUpdate = { cellHandle: number; state: NotebookCellExecutionState | undefined };
 

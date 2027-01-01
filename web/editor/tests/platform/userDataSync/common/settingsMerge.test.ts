@@ -7,8 +7,8 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { addSetting, merge, updateIgnoredSettings } from '../../../../../src/vs/platform/userDataSync/common/settingsMerge.js';
-import type { IConflictSetting } from '../../../../../src/vs/platform/userDataSync/common/userDataSync.js';
+import { addSetting, merge, updateIgnoredSettings } from '@/vs/platform/userDataSync/common/settingsMerge.js';
+import type { IConflictSetting } from '@/vs/platform/userDataSync/common/userDataSync.js';
 
 const formattingOptions = { eol: '\n', insertSpaces: false, tabSize: 4 };
 

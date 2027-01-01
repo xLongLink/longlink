@@ -28,12 +28,12 @@ import {
     type ITerminalPersistedHistory,
     sanitizeFishHistoryCmd,
     TerminalPersistedHistory
-} from '../../../../../../../src/vs/workbench/contrib/terminalContrib/history/common/history.js';
+} from '@/vs/workbench/contrib/terminalContrib/history/common/history.js';
 import {
     IRemoteAgentConnection,
     IRemoteAgentService
-} from '../../../../../../../src/vs/workbench/services/remote/common/remoteAgentService.js';
-import { TestStorageService } from '../../../../common/workbenchTestServices.js';
+} from '@/vs/workbench/services/remote/common/remoteAgentService.js';
+import { TestStorageService } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
 
 function getConfig(limit: number) {
     return { terminal: { integrated: { shellIntegration: { history: limit } } } };

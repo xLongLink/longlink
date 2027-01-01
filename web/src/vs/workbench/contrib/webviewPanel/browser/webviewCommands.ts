@@ -13,16 +13,16 @@ import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js
 import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
 import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
 
-import { IEditorService } from '../../../services/editor/common/editorService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import {
     IWebview,
     IWebviewService,
     KEYBINDING_CONTEXT_WEBVIEW_FIND_WIDGET_ENABLED,
     KEYBINDING_CONTEXT_WEBVIEW_FIND_WIDGET_FOCUSED,
     KEYBINDING_CONTEXT_WEBVIEW_FIND_WIDGET_VISIBLE
-} from '../../webview/browser/webview.js';
-import { WebviewEditor } from './webviewEditor.js';
-import { WebviewInput } from './webviewEditorInput.js';
+} from '@/vs/workbench/contrib/webview/browser/webview.js';
+import { WebviewEditor } from '@/vs/workbench/contrib/webviewPanel/browser/webviewEditor.js';
+import { WebviewInput } from '@/vs/workbench/contrib/webviewPanel/browser/webviewEditorInput.js';
 
 const webviewActiveContextKeyExpr = ContextKeyExpr.and(
     ContextKeyExpr.equals('activeEditor', WebviewEditor.ID),

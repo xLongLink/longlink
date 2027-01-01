@@ -7,7 +7,7 @@ import { CharCode } from '@vswork/core/common/charCode.js';
 import { onUnexpectedError } from '@vswork/core/common/errors.js';
 import * as strings from '@vswork/core/common/strings.js';
 
-import { ColumnSelectionPasteCommand } from '../commands/columnSelectionPasteCommand.js';
+import { ColumnSelectionPasteCommand } from '@/vs/editor/common/commands/columnSelectionPasteCommand.js';
 import {
     ReplaceCommand,
     ReplaceCommandThatPreservesSelection,
@@ -15,30 +15,30 @@ import {
     ReplaceCommandWithoutChangingPosition,
     ReplaceOvertypeCommand,
     ReplaceOvertypeCommandOnCompositionEnd
-} from '../commands/replaceCommand.js';
-import { ShiftCommand } from '../commands/shiftCommand.js';
-import { SurroundSelectionCommand } from '../commands/surroundSelectionCommand.js';
-import { EditorAutoClosingStrategy, EditorAutoIndentStrategy } from '../config/editorOptions.js';
-import { Position } from '../core/position.js';
-import { Range } from '../core/range.js';
-import { Selection } from '../core/selection.js';
-import { getMapForWordSeparators, WordCharacterClass } from '../core/wordCharacterClassifier.js';
+} from '@/vs/editor/common/commands/replaceCommand.js';
+import { ShiftCommand } from '@/vs/editor/common/commands/shiftCommand.js';
+import { SurroundSelectionCommand } from '@/vs/editor/common/commands/surroundSelectionCommand.js';
+import { EditorAutoClosingStrategy, EditorAutoIndentStrategy } from '@/vs/editor/common/config/editorOptions.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { getMapForWordSeparators, WordCharacterClass } from '@/vs/editor/common/core/wordCharacterClassifier.js';
 import {
     CursorConfiguration,
     EditOperationResult,
     EditOperationType,
     ICursorSimpleModel,
     isQuote
-} from '../cursorCommon.js';
-import { ICommand, ICursorStateComputerData, IEditOperationBuilder } from '../editorCommon.js';
-import { getIndentActionForType, getIndentForEnter, getInheritIndentForLine } from '../languages/autoIndent.js';
-import { getEnterAction } from '../languages/enterAction.js';
-import { EnterAction, IndentAction, StandardAutoClosingPairConditional } from '../languages/languageConfiguration.js';
-import { getIndentationAtPosition } from '../languages/languageConfigurationRegistry.js';
-import { createScopedLineTokens } from '../languages/supports.js';
-import { IElectricAction } from '../languages/supports/electricCharacter.js';
-import { ITextModel } from '../model.js';
-import { CompositionOutcome } from './cursorTypeOperations.js';
+} from '@/vs/editor/common/cursorCommon.js';
+import { ICommand, ICursorStateComputerData, IEditOperationBuilder } from '@/vs/editor/common/editorCommon.js';
+import { getIndentActionForType, getIndentForEnter, getInheritIndentForLine } from '@/vs/editor/common/languages/autoIndent.js';
+import { getEnterAction } from '@/vs/editor/common/languages/enterAction.js';
+import { EnterAction, IndentAction, StandardAutoClosingPairConditional } from '@/vs/editor/common/languages/languageConfiguration.js';
+import { getIndentationAtPosition } from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
+import { createScopedLineTokens } from '@/vs/editor/common/languages/supports.js';
+import { IElectricAction } from '@/vs/editor/common/languages/supports/electricCharacter.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { CompositionOutcome } from '@/vs/editor/common/cursor/cursorTypeOperations.js';
 
 export class AutoIndentOperation {
     public static getEdits(

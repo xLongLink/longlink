@@ -6,12 +6,12 @@
 import * as DOM from '@vswork/core/browser/dom.js';
 import { FastDomNode } from '@vswork/core/browser/fastDomNode.js';
 
-import { CellKind } from '../../../common/notebookCommon.js';
-import { CodeCellLayoutInfo, ICellViewModel, INotebookEditorDelegate } from '../../notebookBrowser.js';
-import { CodeCellViewModel } from '../../viewModel/codeCellViewModel.js';
-import { MarkupCellViewModel } from '../../viewModel/markupCellViewModel.js';
-import { CellContentPart } from '../cellPart.js';
-import { CellTitleToolbarPart } from './cellToolbars.js';
+import { CellKind } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { CodeCellLayoutInfo, ICellViewModel, INotebookEditorDelegate } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { CodeCellViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/codeCellViewModel.js';
+import { MarkupCellViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/markupCellViewModel.js';
+import { CellContentPart } from '@/vs/workbench/contrib/notebook/browser/view/cellPart.js';
+import { CellTitleToolbarPart } from '@/vs/workbench/contrib/notebook/browser/view/cellParts/cellToolbars.js';
 
 export class CellFocusIndicator extends CellContentPart {
     public codeFocusIndicator: FastDomNode<HTMLElement>;

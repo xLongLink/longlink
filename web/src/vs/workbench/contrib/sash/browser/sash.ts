@@ -12,8 +12,8 @@ import { clamp } from '@vswork/core/common/numbers.js';
 import { IConfigurationService } from '@vswork/platform/configuration/common/configuration.js';
 import { ILayoutService } from '@vswork/platform/layout/browser/layoutService.js';
 
-import { IWorkbenchContribution } from '../../../common/contributions.js';
-import { WebviewMouseActivity, webviewMouseActivityEvent } from '../../webview/common/webview.js';
+import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
+import { WebviewMouseActivity, webviewMouseActivityEvent } from '@/vs/workbench/contrib/webview/common/webview.js';
 
 export const minSize = 1;
 export const maxSize = 20; // see also https://ux.stackexchange.com/questions/39023/what-is-the-optimum-button-size-of-touch-screen-applications

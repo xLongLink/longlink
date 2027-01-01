@@ -5,10 +5,10 @@
 
 import { commonPrefixLength } from '@vswork/core/common/strings.js';
 
-import { TextReplacement } from '../../../../common/core/edits/textEdit.js';
-import { Range } from '../../../../common/core/range.js';
-import { TextLength } from '../../../../common/core/text/textLength.js';
-import { EndOfLinePreference, ITextModel } from '../../../../common/model.js';
+import { TextReplacement } from '@/vs/editor/common/core/edits/textEdit.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { TextLength } from '@/vs/editor/common/core/text/textLength.js';
+import { EndOfLinePreference, ITextModel } from '@/vs/editor/common/model.js';
 
 export function singleTextRemoveCommonPrefix(
     edit: TextReplacement,

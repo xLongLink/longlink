@@ -14,15 +14,15 @@ import { ISerializedAnnotation } from '@vswork/editor/common/model/tokens/annota
 import { IFontTokenOption } from '@vswork/editor/common/textModelEvents.js';
 import type { IOnigLib, IRawTheme, StackDiff } from 'vscode-textmate';
 
-import { ICreateGrammarResult, TMGrammarFactory } from '../../../common/TMGrammarFactory.js';
+import { ICreateGrammarResult, TMGrammarFactory } from '@/vs/workbench/services/textMate/common/TMGrammarFactory.js';
 import {
     IValidEmbeddedLanguagesMap,
     IValidGrammarDefinition,
     IValidTokenTypeMap
-} from '../../../common/TMScopeRegistry.js';
-import { createTextMateWasmOnigLib, loadTextMateWasm } from '../../textMateWasm.js';
-import { TextMateWorkerHost } from './textMateWorkerHost.js';
-import { TextMateWorkerTokenizer } from './textMateWorkerTokenizer.js';
+} from '@/vs/workbench/services/textMate/common/TMScopeRegistry.js';
+import { createTextMateWasmOnigLib, loadTextMateWasm } from '@/vs/workbench/services/textMate/browser/textMateWasm.js';
+import { TextMateWorkerHost } from '@/vs/workbench/services/textMate/browser/backgroundTokenization/worker/textMateWorkerHost.js';
+import { TextMateWorkerTokenizer } from '@/vs/workbench/services/textMate/browser/backgroundTokenization/worker/textMateWorkerTokenizer.js';
 
 export function create(workerServer: IWebWorkerServer): TextMateTokenizationWorker {
     return new TextMateTokenizationWorker(workerServer);

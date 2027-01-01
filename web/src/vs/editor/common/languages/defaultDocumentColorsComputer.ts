@@ -4,9 +4,9 @@
  *--------------------------------------------------------------------------------------------*/
 import { Color, HSLA } from '@vswork/core/common/color.js';
 
-import { IPosition } from '../core/position.js';
-import { IRange } from '../core/range.js';
-import { IColor, IColorInformation } from '../languages.js';
+import { IPosition } from '@/vs/editor/common/core/position.js';
+import { IRange } from '@/vs/editor/common/core/range.js';
+import { IColor, IColorInformation } from '@/vs/editor/common/languages.js';
 
 export interface IDocumentColorComputerTarget {
     getValue(): string;

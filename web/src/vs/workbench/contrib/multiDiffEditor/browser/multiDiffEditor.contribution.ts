@@ -9,9 +9,9 @@ import { SyncDescriptor } from '@vswork/platform/instantiation/common/descriptor
 import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
 import { Registry } from '@vswork/platform/registry/common/platform.js';
 
-import { EditorPaneDescriptor, IEditorPaneRegistry } from '../../../browser/editor.js';
-import { registerWorkbenchContribution2, WorkbenchPhase } from '../../../common/contributions.js';
-import { EditorExtensions, IEditorFactoryRegistry } from '../../../common/editor.js';
+import { EditorPaneDescriptor, IEditorPaneRegistry } from '@/vs/workbench/browser/editor.js';
+import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
+import { EditorExtensions, IEditorFactoryRegistry } from '@/vs/workbench/common/editor.js';
 import {
     CollapseAllAction,
     ExpandAllAction,
@@ -26,16 +26,16 @@ import {
     ToggleSyncSplitViewAction,
     ViewFileListAsListAction,
     ViewFileListAsTreeAction
-} from './actions.js';
-import { MultiDiffEditor } from './multiDiffEditor.js';
+} from '@/vs/workbench/contrib/multiDiffEditor/browser/actions.js';
+import { MultiDiffEditor } from '@/vs/workbench/contrib/multiDiffEditor/browser/multiDiffEditor.js';
 import {
     MultiDiffEditorInput,
     MultiDiffEditorResolverContribution,
     MultiDiffEditorSerializer
-} from './multiDiffEditorInput.js';
-import { IMultiDiffSourceResolverService, MultiDiffSourceResolverService } from './multiDiffSourceResolverService.js';
-import { OpenScmGroupAction, ScmMultiDiffSourceResolverContribution } from './scmMultiDiffSourceResolver.js';
-import './multiDiffEditorAccessibilityHelp.js';
+} from '@/vs/workbench/contrib/multiDiffEditor/browser/multiDiffEditorInput.js';
+import { IMultiDiffSourceResolverService, MultiDiffSourceResolverService } from '@/vs/workbench/contrib/multiDiffEditor/browser/multiDiffSourceResolverService.js';
+import { OpenScmGroupAction, ScmMultiDiffSourceResolverContribution } from '@/vs/workbench/contrib/multiDiffEditor/browser/scmMultiDiffSourceResolver.js';
+import '@/vs/workbench/contrib/multiDiffEditor/browser/multiDiffEditorAccessibilityHelp.js';
 
 registerAction2(GoToFileAction);
 registerAction2(GoToNextChangeAction);

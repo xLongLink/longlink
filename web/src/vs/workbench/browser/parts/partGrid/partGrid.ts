@@ -53,23 +53,23 @@ import { hasKey } from '@vswork/core/common/types.js';
 import { localize } from '@vswork/core/nls.js';
 import { IContextKeyService } from '@vswork/platform/contextkey/common/contextkey.js';
 
-import { EditorPartInPartGridContext } from '../../../common/contextkeys.js';
-import { EditorsOrder, IEditorIdentifier } from '../../../common/editor.js';
+import { EditorPartInPartGridContext } from '@/vs/workbench/common/contextkeys.js';
+import { EditorsOrder, IEditorIdentifier } from '@/vs/workbench/common/editor.js';
 import {
     GroupsOrder,
     IContentPart,
     IEditorGroup,
     IEditorGroupsService,
     IEditorPart
-} from '../../../services/editor/common/editorGroupsService.js';
-import { IEditorGroupView } from '../editor/editor.js';
-import { getPartName } from '../editor/editorPartActions.js';
-import { PART_GRID_CLASS, PART_GRID_TOP_STRIP_CLASS } from '../editor/partGridClass.js';
-import { PartGridCardDrag, PartGridCardDrop } from './partGridCardDrag.js';
-import { getPartTitleDragSource, PART_GRID_NEW_PART_ID, PartGridDropTarget } from './partGridDnd.js';
-import { getGridEdgeInsets, IGridEdgeInsets, NO_GRID_EDGE_INSETS, updateGridGapSashes } from './partGridGap.js';
-import { PartGridMotion } from './partGridMotion.js';
-import { IPartGridReflowCell } from './partGridReflow.js';
+} from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorGroupView } from '@/vs/workbench/browser/parts/editor/editor.js';
+import { getPartName } from '@/vs/workbench/browser/parts/editor/editorPartActions.js';
+import { PART_GRID_CLASS, PART_GRID_TOP_STRIP_CLASS } from '@/vs/workbench/browser/parts/editor/partGridClass.js';
+import { PartGridCardDrag, PartGridCardDrop } from '@/vs/workbench/browser/parts/partGrid/partGridCardDrag.js';
+import { getPartTitleDragSource, PART_GRID_NEW_PART_ID, PartGridDropTarget } from '@/vs/workbench/browser/parts/partGrid/partGridDnd.js';
+import { getGridEdgeInsets, IGridEdgeInsets, NO_GRID_EDGE_INSETS, updateGridGapSashes } from '@/vs/workbench/browser/parts/partGrid/partGridGap.js';
+import { PartGridMotion } from '@/vs/workbench/browser/parts/partGrid/partGridMotion.js';
+import { IPartGridReflowCell } from '@/vs/workbench/browser/parts/partGrid/partGridReflow.js';
 
 /**
  * The class of the card of the part the pointer is over, also over what draws over the part, such as a webview, for its

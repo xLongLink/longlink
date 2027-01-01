@@ -4,8 +4,8 @@
  *--------------------------------------------------------------------------------------------*/
 import assert from 'assert';
 
-import * as objects from '../../../../src/vs/base/common/objects.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from './utils.js';
+import * as objects from '@/vs/base/common/objects.js';
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 const check = (one: unknown, other: unknown, msg: string) => {
     assert(objects.equals(one, other), msg);

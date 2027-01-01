@@ -20,9 +20,9 @@ import { URI } from '@vswork/core/common/uri.js';
 import { localize } from '@vswork/core/nls.js';
 import { IHeaders } from '@vswork/core/parts/request/common/request.js';
 
-import { IConfigurationService } from '../../configuration/common/configuration.js';
-import { IEnvironmentService } from '../../environment/common/environment.js';
-import { getServiceMachineId } from '../../externalServices/common/serviceMachineId.js';
+import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
+import { getServiceMachineId } from '@/vs/platform/externalServices/common/serviceMachineId.js';
 import {
     FileChangesEvent,
     FileOperationError,
@@ -30,13 +30,13 @@ import {
     IFileContent,
     IFileService,
     toFileOperationResult
-} from '../../files/common/files.js';
-import { ILogService } from '../../log/common/log.js';
-import { IStorageService, StorageScope, StorageTarget } from '../../storage/common/storage.js';
-import { ITelemetryService } from '../../telemetry/common/telemetry.js';
-import { IUriIdentityService } from '../../uriIdentity/common/uriIdentity.js';
-import { IUserDataProfile, IUserDataProfilesService } from '../../userDataProfile/common/userDataProfile.js';
-import { isSyncObject } from './syncData.js';
+} from '@/vs/platform/files/common/files.js';
+import { ILogService } from '@/vs/platform/log/common/log.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
+import { IUserDataProfile, IUserDataProfilesService } from '@/vs/platform/userDataProfile/common/userDataProfile.js';
+import { isSyncObject } from '@/vs/platform/userDataSync/common/syncData.js';
 import {
     Change,
     getLastSyncResourceUri,
@@ -67,7 +67,7 @@ import {
     USER_DATA_SYNC_SCHEME,
     UserDataSyncError,
     UserDataSyncErrorCode
-} from './userDataSync.js';
+} from '@/vs/platform/userDataSync/common/userDataSync.js';
 
 export function isRemoteUserData(thing: unknown): thing is IRemoteUserData {
     return (

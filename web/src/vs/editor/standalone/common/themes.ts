@@ -10,8 +10,8 @@ import {
     editorSelectionHighlight
 } from '@vswork/platform/theme/common/colorRegistry.js';
 
-import { editorActiveIndentGuide1, editorIndentGuide1 } from '../../common/core/editorColorRegistry.js';
-import { IStandaloneThemeData } from './standaloneTheme.js';
+import { editorActiveIndentGuide1, editorIndentGuide1 } from '@/vs/editor/common/core/editorColorRegistry.js';
+import { IStandaloneThemeData } from '@/vs/editor/standalone/common/standaloneTheme.js';
 
 /* -------------------------------- Begin vs theme -------------------------------- */
 export const vs: IStandaloneThemeData = {

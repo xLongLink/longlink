@@ -18,17 +18,17 @@ import { IQuickPickSeparator } from '@vswork/platform/quickinput/common/quickInp
 import { TerminalLocation } from '@vswork/platform/terminal/common/terminal.js';
 import { IThemeService } from '@vswork/platform/theme/common/themeService.js';
 
-import { IEditorService } from '../../../../services/editor/common/editorService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import {
     ITerminalEditorService,
     ITerminalGroupService,
     ITerminalInstance,
     ITerminalService
-} from '../../../terminal/browser/terminal.js';
-import { getColorClass, getIconId, getUriClasses } from '../../../terminal/browser/terminalIcon.js';
-import { killTerminalIcon, renameTerminalIcon } from '../../../terminal/browser/terminalIcons.js';
-import { TerminalCommandId } from '../../../terminal/common/terminal.js';
-import { terminalStrings } from '../../../terminal/common/terminalStrings.js';
+} from '@/vs/workbench/contrib/terminal/browser/terminal.js';
+import { getColorClass, getIconId, getUriClasses } from '@/vs/workbench/contrib/terminal/browser/terminalIcon.js';
+import { killTerminalIcon, renameTerminalIcon } from '@/vs/workbench/contrib/terminal/browser/terminalIcons.js';
+import { TerminalCommandId } from '@/vs/workbench/contrib/terminal/common/terminal.js';
+import { terminalStrings } from '@/vs/workbench/contrib/terminal/common/terminalStrings.js';
 let terminalPicks: Array<IPickerQuickAccessItem | IQuickPickSeparator> = [];
 
 export class TerminalQuickAccessProvider extends PickerQuickAccessProvider<IPickerQuickAccessItem> {

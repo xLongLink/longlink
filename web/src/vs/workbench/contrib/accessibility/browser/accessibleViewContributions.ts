@@ -13,8 +13,8 @@ import {
 import { AccessibleViewRegistry } from '@vswork/platform/accessibility/browser/accessibleViewRegistry.js';
 import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { accessibleViewIsShown } from './accessibilityConfiguration.js';
-import { AccessibilityHelpAction, AccessibleViewAction } from './accessibleViewActions.js';
+import { accessibleViewIsShown } from '@/vs/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
+import { AccessibilityHelpAction, AccessibleViewAction } from '@/vs/workbench/contrib/accessibility/browser/accessibleViewActions.js';
 
 export class AccesibleViewHelpContribution extends Disposable {
     static readonly ID = 'workbench.contrib.accessibleViewHelp';

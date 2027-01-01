@@ -42,28 +42,28 @@ import { AgentSandboxSettingId } from '@vswork/platform/sandbox/common/settings.
 import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
 import { IUserDataSyncEnablementService } from '@vswork/platform/userDataSync/common/userDataSync.js';
 
-import { SettingsTarget } from '../../../../../../src/vs/workbench/contrib/preferences/browser/preferencesWidgets.js';
+import { SettingsTarget } from '@/vs/workbench/contrib/preferences/browser/preferencesWidgets.js';
 import {
     AbstractSettingRenderer,
     ISettingChangeEvent,
     SettingTreeRenderers
-} from '../../../../../../src/vs/workbench/contrib/preferences/browser/settingsTree.js';
+} from '@/vs/workbench/contrib/preferences/browser/settingsTree.js';
 import {
     SettingsTreeElement,
     SettingsTreeGroupElement,
     SettingsTreeModel,
     SettingsTreeSettingElement
-} from '../../../../../../src/vs/workbench/contrib/preferences/browser/settingsTreeModels.js';
-import { APPLY_ALL_PROFILES_SETTING } from '../../../../../../src/vs/workbench/services/configuration/common/configuration.js';
+} from '@/vs/workbench/contrib/preferences/browser/settingsTreeModels.js';
+import { APPLY_ALL_PROFILES_SETTING } from '@/vs/workbench/services/configuration/common/configuration.js';
 import {
     IManagedSettingsPresentationService,
     ManagedSettingsPresentationService
-} from '../../../../../../src/vs/workbench/services/configuration/common/managedSettingsPresentation.js';
-import { IWorkbenchEnvironmentService } from '../../../../../../src/vs/workbench/services/environment/common/environmentService.js';
-import { ISetting } from '../../../../../../src/vs/workbench/services/preferences/common/preferences.js';
-import { TestContextMenuService, workbenchInstantiationService } from '../../../browser/workbenchTestServices.js';
-import { networkSettings } from './networkSettings.js';
-import { sandboxSettings } from './sandboxSettings.js';
+} from '@/vs/workbench/services/configuration/common/managedSettingsPresentation.js';
+import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { ISetting } from '@/vs/workbench/services/preferences/common/preferences.js';
+import { TestContextMenuService, workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
+import { networkSettings } from '@web/editor/tests/workbench/contrib/preferences/browser/networkSettings.js';
+import { sandboxSettings } from '@web/editor/tests/workbench/contrib/preferences/browser/sandboxSettings.js';
 
 class TestSettingRenderer extends AbstractSettingRenderer {
     readonly templateId = 'test';

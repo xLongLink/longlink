@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { ILanguageConfigurationService } from '../../languages/languageConfigurationRegistry.js';
-import { IViewLineTokens } from '../../tokens/lineTokens.js';
-import { AstNode, AstNodeKind } from './bracketPairsTree/ast.js';
-import { LanguageAgnosticBracketTokens } from './bracketPairsTree/brackets.js';
-import { Length, lengthAdd, lengthGetColumnCountIfZeroLineCount, lengthZero } from './bracketPairsTree/length.js';
-import { parseDocument } from './bracketPairsTree/parser.js';
-import { DenseKeyProvider } from './bracketPairsTree/smallImmutableSet.js';
-import { ITokenizerSource, TextBufferTokenizer } from './bracketPairsTree/tokenizer.js';
+import { ILanguageConfigurationService } from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
+import { IViewLineTokens } from '@/vs/editor/common/tokens/lineTokens.js';
+import { AstNode, AstNodeKind } from '@/vs/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/ast.js';
+import { LanguageAgnosticBracketTokens } from '@/vs/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/brackets.js';
+import { Length, lengthAdd, lengthGetColumnCountIfZeroLineCount, lengthZero } from '@/vs/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/length.js';
+import { parseDocument } from '@/vs/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/parser.js';
+import { DenseKeyProvider } from '@/vs/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/smallImmutableSet.js';
+import { ITokenizerSource, TextBufferTokenizer } from '@/vs/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/tokenizer.js';
 
 export function fixBracketsInLine(
     tokens: IViewLineTokens,

@@ -18,9 +18,9 @@ import { IResolvedTextEditorModel, ITextModelService } from '@vswork/editor/comm
 import { IFileService } from '@vswork/platform/files/common/files.js';
 import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
 
-import { IFilesConfigurationService } from '../../filesConfiguration/common/filesConfigurationService.js';
-import { ITextFileService } from '../../textfile/common/textfiles.js';
-import { IJSONEditingService, IJSONValue, JSONEditingError, JSONEditingErrorCode } from './jsonEditing.js';
+import { IFilesConfigurationService } from '@/vs/workbench/services/filesConfiguration/common/filesConfigurationService.js';
+import { ITextFileService } from '@/vs/workbench/services/textfile/common/textfiles.js';
+import { IJSONEditingService, IJSONValue, JSONEditingError, JSONEditingErrorCode } from '@/vs/workbench/services/configuration/common/jsonEditing.js';
 
 export class JSONEditingService implements IJSONEditingService {
     public _serviceBrand: undefined;

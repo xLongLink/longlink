@@ -10,14 +10,14 @@ import { MutableDisposable } from '@vswork/core/common/lifecycle.js';
 import { ThemeIcon } from '@vswork/core/common/themables.js';
 import { localize } from '@vswork/core/nls.js';
 
-import { CellKind, NotebookCellExecutionState } from '../../../common/notebookCommon.js';
-import { INotebookExecutionStateService } from '../../../common/notebookExecutionStateService.js';
-import { ICellRange } from '../../../common/notebookRange.js';
-import { FoldingController } from '../../controller/foldingController.js';
-import { CellEditState, CellFoldingState, INotebookEditor } from '../../notebookBrowser.js';
-import { executingStateIcon } from '../../notebookIcons.js';
-import { MarkupCellViewModel } from '../../viewModel/markupCellViewModel.js';
-import { CellContentPart } from '../cellPart.js';
+import { CellKind, NotebookCellExecutionState } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { INotebookExecutionStateService } from '@/vs/workbench/contrib/notebook/common/notebookExecutionStateService.js';
+import { ICellRange } from '@/vs/workbench/contrib/notebook/common/notebookRange.js';
+import { FoldingController } from '@/vs/workbench/contrib/notebook/browser/controller/foldingController.js';
+import { CellEditState, CellFoldingState, INotebookEditor } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { executingStateIcon } from '@/vs/workbench/contrib/notebook/browser/notebookIcons.js';
+import { MarkupCellViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/markupCellViewModel.js';
+import { CellContentPart } from '@/vs/workbench/contrib/notebook/browser/view/cellPart.js';
 
 export class FoldedCellHint extends CellContentPart {
     private readonly _runButtonListener = this._register(new MutableDisposable());

@@ -9,11 +9,11 @@ import { CancellationToken, CancellationTokenSource } from '@vswork/core/common/
 import { handleAsync, onUnexpectedError } from '@vswork/core/common/errors.js';
 import { Disposable, DisposableStore, toDisposable } from '@vswork/core/common/lifecycle.js';
 
-import { createDecorator } from '../../instantiation/common/instantiation.js';
-import { INotificationSource, NotificationPriority } from '../../notification/common/notification.js';
-import type { LegacyExtensionLinkParsing } from '../../notification/common/notificationLegacy.js';
-import { NotificationText } from '../../notification/common/notificationMessage.js';
-import type { NotificationTelemetry } from '../../notification/common/notificationTelemetry.js';
+import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
+import { INotificationSource, NotificationPriority } from '@/vs/platform/notification/common/notification.js';
+import type { LegacyExtensionLinkParsing } from '@/vs/platform/notification/common/notificationLegacy.js';
+import { NotificationText } from '@/vs/platform/notification/common/notificationMessage.js';
+import type { NotificationTelemetry } from '@/vs/platform/notification/common/notificationTelemetry.js';
 
 export const IProgressService = createDecorator<IProgressService>('progressService');
 

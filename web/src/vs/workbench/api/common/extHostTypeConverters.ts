@@ -46,14 +46,14 @@ import { ProgressLocation as MainProgressLocation } from '@vswork/platform/progr
 import { WorkbenchMode as InternalWorkbenchMode } from '@vswork/platform/workspace/common/workspace.js';
 import type * as vscode from 'vscode';
 
-import { DEFAULT_EDITOR_ASSOCIATION, SaveReason } from '../../common/editor.js';
-import { IViewBadge } from '../../common/views.js';
-import * as notebooks from '../../contrib/notebook/common/notebookCommon.js';
-import { CellEditType } from '../../contrib/notebook/common/notebookCommon.js';
-import { ICellRange } from '../../contrib/notebook/common/notebookRange.js';
-import { InputValidationType } from '../../contrib/scm/common/scm.js';
-import * as search from '../../contrib/search/common/search.js';
-import { TestId } from '../../contrib/testing/common/testId.js';
+import { DEFAULT_EDITOR_ASSOCIATION, SaveReason } from '@/vs/workbench/common/editor.js';
+import { IViewBadge } from '@/vs/workbench/common/views.js';
+import * as notebooks from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { CellEditType } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { ICellRange } from '@/vs/workbench/contrib/notebook/common/notebookRange.js';
+import { InputValidationType } from '@/vs/workbench/contrib/scm/common/scm.js';
+import * as search from '@/vs/workbench/contrib/search/common/search.js';
+import { TestId } from '@/vs/workbench/contrib/testing/common/testId.js';
 import {
     CoverageDetails,
     denamespaceTestTag,
@@ -69,14 +69,14 @@ import {
     TestMessageType,
     TestResultItem,
     TestRunProfileBitset
-} from '../../contrib/testing/common/testTypes.js';
-import { EditorGroupColumn } from '../../services/editor/common/editorGroupColumn.js';
-import { ACTIVE_GROUP, SIDE_GROUP } from '../../services/editor/common/editorService.js';
-import { Dto } from '../../services/extensions/common/proxyIdentifier.js';
-import * as extHostProtocol from './extHost.protocol.js';
-import { CommandsConverter } from './extHostCommands.js';
-import { getPrivateApiFor } from './extHostTestingPrivateApi.js';
-import * as types from './extHostTypes.js';
+} from '@/vs/workbench/contrib/testing/common/testTypes.js';
+import { EditorGroupColumn } from '@/vs/workbench/services/editor/common/editorGroupColumn.js';
+import { ACTIVE_GROUP, SIDE_GROUP } from '@/vs/workbench/services/editor/common/editorService.js';
+import { Dto } from '@/vs/workbench/services/extensions/common/proxyIdentifier.js';
+import * as extHostProtocol from '@/vs/workbench/api/common/extHost.protocol.js';
+import { CommandsConverter } from '@/vs/workbench/api/common/extHostCommands.js';
+import { getPrivateApiFor } from '@/vs/workbench/api/common/extHostTestingPrivateApi.js';
+import * as types from '@/vs/workbench/api/common/extHostTypes.js';
 
 export interface ICommandsConverter {
     fromInternal(command: extHostProtocol.ICommandDto): vscode.Command | undefined;

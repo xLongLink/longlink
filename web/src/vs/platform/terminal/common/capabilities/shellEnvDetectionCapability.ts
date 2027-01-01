@@ -12,7 +12,7 @@ import {
     IShellEnvDetectionCapability,
     TerminalCapability,
     TerminalShellIntegrationEnvironment
-} from './capabilities.js';
+} from '@/vs/platform/terminal/common/capabilities/capabilities.js';
 
 export interface IShellEnv {
     value: Map<string, string>;

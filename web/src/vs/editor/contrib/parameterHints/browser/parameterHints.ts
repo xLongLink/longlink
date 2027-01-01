@@ -11,7 +11,7 @@ import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
 
-import { ICodeEditor } from '../../../browser/editorBrowser.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import {
     EditorAction,
     EditorCommand,
@@ -20,14 +20,14 @@ import {
     registerEditorCommand,
     registerEditorContribution,
     ServicesAccessor
-} from '../../../browser/editorExtensions.js';
-import { IEditorContribution } from '../../../common/editorCommon.js';
-import { EditorContextKeys } from '../../../common/editorContextKeys.js';
-import * as languages from '../../../common/languages.js';
-import { ILanguageFeaturesService } from '../../../common/services/languageFeatures.js';
-import { ParameterHintsModel, TriggerContext } from './parameterHintsModel.js';
-import { ParameterHintsWidget } from './parameterHintsWidget.js';
-import { Context } from './provideSignatureHelp.js';
+} from '@/vs/editor/browser/editorExtensions.js';
+import { IEditorContribution } from '@/vs/editor/common/editorCommon.js';
+import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
+import * as languages from '@/vs/editor/common/languages.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+import { ParameterHintsModel, TriggerContext } from '@/vs/editor/contrib/parameterHints/browser/parameterHintsModel.js';
+import { ParameterHintsWidget } from '@/vs/editor/contrib/parameterHints/browser/parameterHintsWidget.js';
+import { Context } from '@/vs/editor/contrib/parameterHints/browser/provideSignatureHelp.js';
 
 export class ParameterHintsController extends Disposable implements IEditorContribution {
     public static readonly ID = 'editor.controller.parameterHints';

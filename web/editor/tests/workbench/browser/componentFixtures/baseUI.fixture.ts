@@ -22,7 +22,7 @@ import { asPromise } from '@vswork/core/common/async.js';
 import { Codicon } from '@vswork/core/common/codicons.js';
 import { ThemeIcon } from '@vswork/core/common/themables.js';
 
-import { ComponentFixtureContext, defineComponentFixture, defineThemedFixtureGroup } from './fixtureUtils.js';
+import { ComponentFixtureContext, defineComponentFixture, defineThemedFixtureGroup } from '@web/editor/tests/workbench/browser/componentFixtures/fixtureUtils.js';
 
 export default defineThemedFixtureGroup({
     Buttons: defineComponentFixture({ labels: { kind: 'screenshot' }, render: renderButtons }),

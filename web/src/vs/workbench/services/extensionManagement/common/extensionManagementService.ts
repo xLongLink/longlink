@@ -80,8 +80,8 @@ import {
     WorkspaceTrustRequestButton
 } from '@vswork/platform/workspace/common/workspaceTrust.js';
 
-import { IExtensionManifestPropertiesService } from '../../extensions/common/extensionManifestPropertiesService.js';
-import { IUserDataProfileService } from '../../userDataProfile/common/userDataProfile.js';
+import { IExtensionManifestPropertiesService } from '@/vs/workbench/services/extensions/common/extensionManifestPropertiesService.js';
+import { IUserDataProfileService } from '@/vs/workbench/services/userDataProfile/common/userDataProfile.js';
 import {
     DidChangeProfileForServerEvent,
     DidUninstallExtensionOnServerEvent,
@@ -92,8 +92,8 @@ import {
     IResourceExtension,
     IWorkbenchExtensionManagementService,
     UninstallExtensionOnServerEvent
-} from './extensionManagement.js';
-import { verifiedPublisherIcon } from './extensionsIcons.js';
+} from '@/vs/workbench/services/extensionManagement/common/extensionManagement.js';
+import { verifiedPublisherIcon } from '@/vs/workbench/services/extensionManagement/common/extensionsIcons.js';
 
 const TrustedPublishersStorageKey = 'extensions.trustedPublishers';
 

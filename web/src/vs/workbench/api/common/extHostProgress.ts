@@ -13,10 +13,10 @@ import { NotificationTelemetryId } from '@vswork/platform/notification/common/no
 import { Progress } from '@vswork/platform/progress/common/progress.js';
 import { ProgressOptions } from 'vscode';
 
-import { checkProposedApiEnabled } from '../../services/extensions/common/extensions.js';
-import { ExtHostProgressShape, IProgressStepDto, MainContext, MainThreadProgressShape } from './extHost.protocol.js';
-import { IExtHostRpcService } from './extHostRpcService.js';
-import { ProgressLocation } from './extHostTypeConverters.js';
+import { checkProposedApiEnabled } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { ExtHostProgressShape, IProgressStepDto, MainContext, MainThreadProgressShape } from '@/vs/workbench/api/common/extHost.protocol.js';
+import { IExtHostRpcService } from '@/vs/workbench/api/common/extHostRpcService.js';
+import { ProgressLocation } from '@/vs/workbench/api/common/extHostTypeConverters.js';
 
 export type IExtHostProgress = ExtHostProgress;
 export const IExtHostProgress = createDecorator<IExtHostProgress>('IExtHostProgress');

@@ -14,11 +14,11 @@ import {
     ITextQuery,
     ITextSearchResult,
     QueryType
-} from '../../../../../../src/vs/workbench/services/search/common/search.js';
+} from '@/vs/workbench/services/search/common/search.js';
 import {
     editorMatchesToTextSearchResults,
     getTextSearchMatchWithModelContext
-} from '../../../../../../src/vs/workbench/services/search/common/searchHelpers.js';
+} from '@/vs/workbench/services/search/common/searchHelpers.js';
 
 suite('SearchHelpers', () => {
     suite('editorMatchesToTextSearchResults', () => {

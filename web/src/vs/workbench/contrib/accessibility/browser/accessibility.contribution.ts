@@ -6,24 +6,24 @@
 import { IAccessibleViewService } from '@vswork/platform/accessibility/browser/accessibleView.js';
 import { InstantiationType, registerSingleton } from '@vswork/platform/instantiation/common/extensions.js';
 
-import { registerWorkbenchContribution2, WorkbenchPhase } from '../../../common/contributions.js';
+import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
 import {
     AccessibleViewInformationService,
     IAccessibleViewInformationService
-} from '../../../services/accessibility/common/accessibleViewInformationService.js';
-import { DiffEditorActiveAnnouncementContribution } from '../../accessibilitySignals/browser/openDiffEditorAnnouncement.js';
-import { SaveAccessibilitySignalContribution } from '../../accessibilitySignals/browser/saveAccessibilitySignal.js';
-import { SpeechAccessibilitySignalContribution } from '../../speech/browser/speechAccessibilitySignal.js';
+} from '@/vs/workbench/services/accessibility/common/accessibleViewInformationService.js';
+import { DiffEditorActiveAnnouncementContribution } from '@/vs/workbench/contrib/accessibilitySignals/browser/openDiffEditorAnnouncement.js';
+import { SaveAccessibilitySignalContribution } from '@/vs/workbench/contrib/accessibilitySignals/browser/saveAccessibilitySignal.js';
+import { SpeechAccessibilitySignalContribution } from '@/vs/workbench/contrib/speech/browser/speechAccessibilitySignal.js';
 import {
     DynamicSpeechAccessibilityConfiguration,
     registerAccessibilityConfiguration
-} from './accessibilityConfiguration.js';
-import { AccessibilityStatus } from './accessibilityStatus.js';
-import { AccessibleViewService } from './accessibleView.js';
-import { AccesibleViewContributions, AccesibleViewHelpContribution } from './accessibleViewContributions.js';
-import { EditorAccessibilityHelpContribution } from './editorAccessibilityHelp.js';
-import { ExtensionAccessibilityHelpDialogContribution } from './extensionAccesibilityHelp.contribution.js';
-import { UnfocusedViewDimmingContribution } from './unfocusedViewDimmingContribution.js';
+} from '@/vs/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
+import { AccessibilityStatus } from '@/vs/workbench/contrib/accessibility/browser/accessibilityStatus.js';
+import { AccessibleViewService } from '@/vs/workbench/contrib/accessibility/browser/accessibleView.js';
+import { AccesibleViewContributions, AccesibleViewHelpContribution } from '@/vs/workbench/contrib/accessibility/browser/accessibleViewContributions.js';
+import { EditorAccessibilityHelpContribution } from '@/vs/workbench/contrib/accessibility/browser/editorAccessibilityHelp.js';
+import { ExtensionAccessibilityHelpDialogContribution } from '@/vs/workbench/contrib/accessibility/browser/extensionAccesibilityHelp.contribution.js';
+import { UnfocusedViewDimmingContribution } from '@/vs/workbench/contrib/accessibility/browser/unfocusedViewDimmingContribution.js';
 
 registerAccessibilityConfiguration();
 registerSingleton(IAccessibleViewService, AccessibleViewService, InstantiationType.Delayed);

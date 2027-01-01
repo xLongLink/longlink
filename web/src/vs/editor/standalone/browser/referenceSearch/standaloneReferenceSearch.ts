@@ -9,10 +9,10 @@ import { IInstantiationService } from '@vswork/platform/instantiation/common/ins
 import { INotificationService } from '@vswork/platform/notification/common/notification.js';
 import { IStorageService } from '@vswork/platform/storage/common/storage.js';
 
-import { ICodeEditor } from '../../../browser/editorBrowser.js';
-import { EditorContributionInstantiation, registerEditorContribution } from '../../../browser/editorExtensions.js';
-import { ICodeEditorService } from '../../../browser/services/codeEditorService.js';
-import { ReferencesController } from '../../../contrib/gotoSymbol/browser/peek/referencesController.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { EditorContributionInstantiation, registerEditorContribution } from '@/vs/editor/browser/editorExtensions.js';
+import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
+import { ReferencesController } from '@/vs/editor/contrib/gotoSymbol/browser/peek/referencesController.js';
 
 export class StandaloneReferencesController extends ReferencesController {
     public constructor(

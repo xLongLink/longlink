@@ -8,7 +8,7 @@ import { DisposableStore } from '@vswork/core/common/lifecycle.js';
 import { ExtensionIdentifier, IExtensionDescription } from '@vswork/platform/extensions/common/extensions.js';
 import type * as vscode from 'vscode';
 
-import { ExtHostSecretState } from './extHostSecretState.js';
+import { ExtHostSecretState } from '@/vs/workbench/api/common/extHostSecretState.js';
 
 export class ExtensionSecrets implements vscode.SecretStorage {
     protected readonly _id: string;

@@ -7,19 +7,19 @@ import { CallbackIterable } from '@vswork/core/common/arrays.js';
 import { Emitter } from '@vswork/core/common/event.js';
 import { Disposable } from '@vswork/core/common/lifecycle.js';
 
-import { Position } from '../../../core/position.js';
-import { Range } from '../../../core/range.js';
-import { ResolvedLanguageConfiguration } from '../../../languages/languageConfigurationRegistry.js';
-import { ClosingBracketKind, OpeningBracketKind } from '../../../languages/supports/languageBracketsConfiguration.js';
-import { ITextModel } from '../../../model.js';
-import { BracketInfo, BracketPairWithMinIndentationInfo, IFoundBracket } from '../../../textModelBracketPairs.js';
-import { IModelContentChangedEvent, IModelTokensChangedEvent } from '../../../textModelEvents.js';
-import { BackgroundTokenizationState } from '../../../tokenizationTextModelPart.js';
-import { TextModel } from '../../textModel.js';
-import { AstNode, AstNodeKind } from './ast.js';
-import { TextEditInfo } from './beforeEditPositionMapper.js';
-import { LanguageAgnosticBracketTokens } from './brackets.js';
-import { combineTextEditInfos } from './combineTextEditInfos.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { ResolvedLanguageConfiguration } from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
+import { ClosingBracketKind, OpeningBracketKind } from '@/vs/editor/common/languages/supports/languageBracketsConfiguration.js';
+import { ITextModel } from '@/vs/editor/common/model.js';
+import { BracketInfo, BracketPairWithMinIndentationInfo, IFoundBracket } from '@/vs/editor/common/textModelBracketPairs.js';
+import { IModelContentChangedEvent, IModelTokensChangedEvent } from '@/vs/editor/common/textModelEvents.js';
+import { BackgroundTokenizationState } from '@/vs/editor/common/tokenizationTextModelPart.js';
+import { TextModel } from '@/vs/editor/common/model/textModel.js';
+import { AstNode, AstNodeKind } from '@/vs/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/ast.js';
+import { TextEditInfo } from '@/vs/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/beforeEditPositionMapper.js';
+import { LanguageAgnosticBracketTokens } from '@/vs/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/brackets.js';
+import { combineTextEditInfos } from '@/vs/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/combineTextEditInfos.js';
 import {
     Length,
     lengthAdd,
@@ -30,10 +30,10 @@ import {
     lengthZero,
     positionToLength,
     toLength
-} from './length.js';
-import { parseDocument } from './parser.js';
-import { DenseKeyProvider } from './smallImmutableSet.js';
-import { FastTokenizer, TextBufferTokenizer, Token, TokenKind } from './tokenizer.js';
+} from '@/vs/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/length.js';
+import { parseDocument } from '@/vs/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/parser.js';
+import { DenseKeyProvider } from '@/vs/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/smallImmutableSet.js';
+import { FastTokenizer, TextBufferTokenizer, Token, TokenKind } from '@/vs/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/tokenizer.js';
 
 export class BracketPairsTree extends Disposable {
     private readonly didChangeEmitter;

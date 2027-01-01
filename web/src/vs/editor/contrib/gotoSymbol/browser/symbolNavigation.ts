@@ -16,11 +16,11 @@ import { IKeybindingService } from '@vswork/platform/keybinding/common/keybindin
 import { KeybindingsRegistry, KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
 import { INotificationService, IStatusHandle } from '@vswork/platform/notification/common/notification.js';
 
-import { ICodeEditor } from '../../../browser/editorBrowser.js';
-import { EditorCommand, registerEditorCommand } from '../../../browser/editorExtensions.js';
-import { ICodeEditorService } from '../../../browser/services/codeEditorService.js';
-import { Range } from '../../../common/core/range.js';
-import { OneReference, ReferencesModel } from './referencesModel.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { EditorCommand, registerEditorCommand } from '@/vs/editor/browser/editorExtensions.js';
+import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { OneReference, ReferencesModel } from '@/vs/editor/contrib/gotoSymbol/browser/referencesModel.js';
 
 export const ctxHasSymbols = new RawContextKey(
     'hasSymbols',

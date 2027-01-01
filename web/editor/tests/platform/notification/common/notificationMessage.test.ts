@@ -13,14 +13,14 @@ import {
     INotificationHandle,
     INotificationService,
     NotificationMessage
-} from '../../../../../src/vs/platform/notification/common/notification.js';
+} from '@/vs/platform/notification/common/notification.js';
 import {
     isLegacyExtensionLinkParsing,
     type LegacyExtensionLinkParsing,
     legacyExtensionLinkParsing
-} from '../../../../../src/vs/platform/notification/common/notificationLegacy.js';
-import { NotificationText } from '../../../../../src/vs/platform/notification/common/notificationMessage.js';
-import { IProgressOptions, IProgressStep } from '../../../../../src/vs/platform/progress/common/progress.js';
+} from '@/vs/platform/notification/common/notificationLegacy.js';
+import { NotificationText } from '@/vs/platform/notification/common/notificationMessage.js';
+import { IProgressOptions, IProgressStep } from '@/vs/platform/progress/common/progress.js';
 
 suite('NotificationText', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

@@ -8,11 +8,11 @@ import assert from 'assert';
 import { mainWindow } from '@vswork/core/browser/window.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 
-import { DOMLineBreaksComputerFactory } from '../../../../../src/vs/editor/browser/view/domLineBreaksComputer.js';
-import { WrappingIndent } from '../../../../../src/vs/editor/common/config/editorOptions.js';
-import { FontInfo } from '../../../../../src/vs/editor/common/config/fontInfo.js';
-import { ILineBreaksComputerContext } from '../../../../../src/vs/editor/common/modelLineProjectionData.js';
-import { LineInjectedText } from '../../../../../src/vs/editor/common/textModelEvents.js';
+import { DOMLineBreaksComputerFactory } from '@/vs/editor/browser/view/domLineBreaksComputer.js';
+import { WrappingIndent } from '@/vs/editor/common/config/editorOptions.js';
+import { FontInfo } from '@/vs/editor/common/config/fontInfo.js';
+import { ILineBreaksComputerContext } from '@/vs/editor/common/modelLineProjectionData.js';
+import { LineInjectedText } from '@/vs/editor/common/textModelEvents.js';
 
 /**
  * Measures `text` the way advanced wrapping does, in a container one pixel wide unless

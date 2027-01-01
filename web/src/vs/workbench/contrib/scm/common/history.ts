@@ -10,7 +10,7 @@ import { ThemeIcon } from '@vswork/core/common/themables.js';
 import { URI } from '@vswork/core/common/uri.js';
 import { ColorIdentifier } from '@vswork/platform/theme/common/colorUtils.js';
 
-import { ISCMRepository } from './scm.js';
+import { ISCMRepository } from '@/vs/workbench/contrib/scm/common/scm.js';
 
 export const SCMIncomingHistoryItemId = 'scm-graph-incoming-changes';
 export const SCMOutgoingHistoryItemId = 'scm-graph-outgoing-changes';

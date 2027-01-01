@@ -6,17 +6,17 @@
 import { KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
 import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
 
-import { ICodeEditor } from '../../../browser/editorBrowser.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import {
     EditorCommand,
     EditorContributionInstantiation,
     registerEditorCommand,
     registerEditorContribution,
     ServicesAccessor
-} from '../../../browser/editorExtensions.js';
-import { registerEditorFeature } from '../../../common/editorFeatures.js';
-import { DefaultDropProvidersFeature } from './defaultProviders.js';
-import { changeDropTypeCommandId, DropIntoEditorController, dropWidgetVisibleCtx } from './dropIntoEditorController.js';
+} from '@/vs/editor/browser/editorExtensions.js';
+import { registerEditorFeature } from '@/vs/editor/common/editorFeatures.js';
+import { DefaultDropProvidersFeature } from '@/vs/editor/contrib/dropOrPasteInto/browser/defaultProviders.js';
+import { changeDropTypeCommandId, DropIntoEditorController, dropWidgetVisibleCtx } from '@/vs/editor/contrib/dropOrPasteInto/browser/dropIntoEditorController.js';
 
 registerEditorContribution(
     DropIntoEditorController.ID,

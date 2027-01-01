@@ -15,23 +15,23 @@ import { IDataChannelService } from '@vswork/platform/dataChannel/common/dataCha
 import { ServiceCollection } from '@vswork/platform/instantiation/common/serviceCollection.js';
 import { TestConfigurationService } from '@vswork/platform/tests/configuration/common/testConfigurationService.js';
 
-import { Range } from '../../../../../../src/vs/editor/common/core/range.js';
-import { Selection } from '../../../../../../src/vs/editor/common/core/selection.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
 import {
     InlineCompletions,
     InlineCompletionsProvider,
     InlineCompletionTriggerKind,
     ProviderId
-} from '../../../../../../src/vs/editor/common/languages.js';
-import { InlineCompletionsModel } from '../../../../../../src/vs/editor/contrib/inlineCompletions/browser/model/inlineCompletionsModel.js';
-import { InlineCompletionsSource } from '../../../../../../src/vs/editor/contrib/inlineCompletions/browser/model/inlineCompletionsSource.js';
-import { InlineCompletionEditorType } from '../../../../../../src/vs/editor/contrib/inlineCompletions/browser/model/provideInlineCompletions.js';
-import { ITestCodeEditor } from '../../../browser/testCodeEditor.js';
+} from '@/vs/editor/common/languages.js';
+import { InlineCompletionsModel } from '@/vs/editor/contrib/inlineCompletions/browser/model/inlineCompletionsModel.js';
+import { InlineCompletionsSource } from '@/vs/editor/contrib/inlineCompletions/browser/model/inlineCompletionsSource.js';
+import { InlineCompletionEditorType } from '@/vs/editor/contrib/inlineCompletions/browser/model/provideInlineCompletions.js';
+import { ITestCodeEditor } from '@web/editor/tests/editor/browser/testCodeEditor.js';
 import {
     IWithAsyncTestCodeEditorAndInlineCompletionsModel,
     MockInlineCompletionsProvider,
     withAsyncTestCodeEditorAndInlineCompletionsModel
-} from './utils.js';
+} from '@web/editor/tests/editor/contrib/inlineCompletions/browser/utils.js';
 
 suite('Inline Completions', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

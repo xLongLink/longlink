@@ -9,32 +9,32 @@ import { constObservable, derived, IObservable, observableValue } from '@vswork/
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 import { asCssVariable } from '@vswork/platform/theme/common/colorUtils.js';
 
-import { ICodeEditor } from '../../../../../../browser/editorBrowser.js';
-import { ObservableCodeEditor, observableCodeEditor } from '../../../../../../browser/observableCodeEditor.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { ObservableCodeEditor, observableCodeEditor } from '@/vs/editor/browser/observableCodeEditor.js';
 import {
     LineSource,
     renderLines,
     RenderOptions
-} from '../../../../../../browser/widget/diffEditor/components/diffEditorViewZones/renderLines.js';
-import { Rect } from '../../../../../../common/core/2d/rect.js';
-import { Position } from '../../../../../../common/core/position.js';
-import { Range } from '../../../../../../common/core/range.js';
-import { LineRange } from '../../../../../../common/core/ranges/lineRange.js';
-import { OffsetRange } from '../../../../../../common/core/ranges/offsetRange.js';
-import { ILanguageService } from '../../../../../../common/languages/language.js';
-import { LineTokens, TokenArray } from '../../../../../../common/tokens/lineTokens.js';
-import { InlineDecoration, InlineDecorationType } from '../../../../../../common/viewModel/inlineDecorations.js';
-import { GhostText, GhostTextPart } from '../../../model/ghostText.js';
-import { InlineCompletionEditorType } from '../../../model/provideInlineCompletions.js';
-import { GhostTextView, IGhostTextWidgetData } from '../../ghostText/ghostTextView.js';
-import { IInlineEditsView, InlineEditClickEvent, InlineEditTabAction } from '../inlineEditsViewInterface.js';
+} from '@/vs/editor/browser/widget/diffEditor/components/diffEditorViewZones/renderLines.js';
+import { Rect } from '@/vs/editor/common/core/2d/rect.js';
+import { Position } from '@/vs/editor/common/core/position.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { LineRange } from '@/vs/editor/common/core/ranges/lineRange.js';
+import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
+import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { LineTokens, TokenArray } from '@/vs/editor/common/tokens/lineTokens.js';
+import { InlineDecoration, InlineDecorationType } from '@/vs/editor/common/viewModel/inlineDecorations.js';
+import { GhostText, GhostTextPart } from '@/vs/editor/contrib/inlineCompletions/browser/model/ghostText.js';
+import { InlineCompletionEditorType } from '@/vs/editor/contrib/inlineCompletions/browser/model/provideInlineCompletions.js';
+import { GhostTextView, IGhostTextWidgetData } from '@/vs/editor/contrib/inlineCompletions/browser/view/ghostText/ghostTextView.js';
+import { IInlineEditsView, InlineEditClickEvent, InlineEditTabAction } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsViewInterface.js';
 import {
     getEditorBackgroundColor,
     getModifiedBorderColor,
     INLINE_EDITS_BORDER_RADIUS,
     modifiedBackgroundColor
-} from '../theme.js';
-import { getPrefixTrim, mapOutFalsy } from '../utils/utils.js';
+} from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/theme.js';
+import { getPrefixTrim, mapOutFalsy } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/utils/utils.js';
 
 const BORDER_WIDTH = 1;
 const WIDGET_SEPARATOR_WIDTH = 1;

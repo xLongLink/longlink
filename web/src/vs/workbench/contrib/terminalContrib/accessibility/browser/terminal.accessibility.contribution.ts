@@ -37,26 +37,26 @@ import type { Terminal } from '@xterm/xterm';
 import {
     accessibleViewCurrentProviderId,
     accessibleViewIsShown
-} from '../../../accessibility/browser/accessibilityConfiguration.js';
-import { AccessibilityHelpAction, AccessibleViewAction } from '../../../accessibility/browser/accessibleViewActions.js';
+} from '@/vs/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
+import { AccessibilityHelpAction, AccessibleViewAction } from '@/vs/workbench/contrib/accessibility/browser/accessibleViewActions.js';
 import {
     ITerminalContribution,
     ITerminalInstance,
     ITerminalService,
     IXtermTerminal
-} from '../../../terminal/browser/terminal.js';
-import { registerTerminalAction } from '../../../terminal/browser/terminalActions.js';
+} from '@/vs/workbench/contrib/terminal/browser/terminal.js';
+import { registerTerminalAction } from '@/vs/workbench/contrib/terminal/browser/terminalActions.js';
 import {
     type ITerminalContributionContext,
     registerTerminalContribution
-} from '../../../terminal/browser/terminalExtensions.js';
-import { TerminalContextKeys } from '../../../terminal/common/terminalContextKey.js';
-import { TerminalAccessibilityCommandId } from '../common/terminal.accessibility.js';
-import { TerminalAccessibilitySettingId } from '../common/terminalAccessibilityConfiguration.js';
-import { BufferContentTracker } from './bufferContentTracker.js';
-import { TerminalAccessibilityHelpProvider } from './terminalAccessibilityHelp.js';
-import { ICommandWithEditorLine, TerminalAccessibleBufferProvider } from './terminalAccessibleBufferProvider.js';
-import { TextAreaSyncAddon } from './textAreaSyncAddon.js';
+} from '@/vs/workbench/contrib/terminal/browser/terminalExtensions.js';
+import { TerminalContextKeys } from '@/vs/workbench/contrib/terminal/common/terminalContextKey.js';
+import { TerminalAccessibilityCommandId } from '@/vs/workbench/contrib/terminalContrib/accessibility/common/terminal.accessibility.js';
+import { TerminalAccessibilitySettingId } from '@/vs/workbench/contrib/terminalContrib/accessibility/common/terminalAccessibilityConfiguration.js';
+import { BufferContentTracker } from '@/vs/workbench/contrib/terminalContrib/accessibility/browser/bufferContentTracker.js';
+import { TerminalAccessibilityHelpProvider } from '@/vs/workbench/contrib/terminalContrib/accessibility/browser/terminalAccessibilityHelp.js';
+import { ICommandWithEditorLine, TerminalAccessibleBufferProvider } from '@/vs/workbench/contrib/terminalContrib/accessibility/browser/terminalAccessibleBufferProvider.js';
+import { TextAreaSyncAddon } from '@/vs/workbench/contrib/terminalContrib/accessibility/browser/textAreaSyncAddon.js';
 
 // #region Terminal Contributions
 

@@ -9,11 +9,10 @@ import { useCurrentUser } from '@/platform/hooks/use-user';
 import CreateOrganization from '@/platform/routes/user/dialogs/create-organization';
 import { useWorkspaceAccount } from '@/platform/workspaces/account';
 import '@/platform/workspaces/workspaces';
+import { navigation } from '@/platform/layouts/navigation';
 import type { WorkspaceHost } from '@/platform/workspaces/workspaces';
-
-import { navigation } from './navigation';
-import './sidebar';
-import type { SidebarModel } from './sidebar';
+import '@/platform/layouts/sidebar';
+import type { SidebarModel } from '@/platform/layouts/sidebar';
 
 declare module 'react' {
     namespace JSX {

@@ -10,9 +10,9 @@ import { Categories } from '@vswork/platform/action/common/actionCommonCategorie
 import { Action2, registerAction2 } from '@vswork/platform/actions/common/actions.js';
 import { ServicesAccessor } from '@vswork/platform/instantiation/common/instantiation.js';
 
-import { IEditorService } from '../../../../../services/editor/common/editorService.js';
-import { CellStatusbarAlignment, INotebookCellStatusBarItem } from '../../../common/notebookCommon.js';
-import { INotebookService } from '../../../common/notebookService.js';
+import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { CellStatusbarAlignment, INotebookCellStatusBarItem } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { INotebookService } from '@/vs/workbench/contrib/notebook/common/notebookService.js';
 import {
     CellLayoutState,
     getNotebookEditorFromEditorPane,
@@ -20,9 +20,9 @@ import {
     INotebookDeltaCellStatusBarItems,
     INotebookEditor,
     INotebookEditorContribution
-} from '../../notebookBrowser.js';
-import { registerNotebookContribution } from '../../notebookEditorExtensions.js';
-import { NotebookEditorWidget } from '../../notebookEditorWidget.js';
+} from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { registerNotebookContribution } from '@/vs/workbench/contrib/notebook/browser/notebookEditorExtensions.js';
+import { NotebookEditorWidget } from '@/vs/workbench/contrib/notebook/browser/notebookEditorWidget.js';
 
 export class TroubleshootController extends Disposable implements INotebookEditorContribution {
     static id: string = 'workbench.notebook.troubleshoot';

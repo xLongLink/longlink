@@ -16,14 +16,14 @@ import {
     TimelineOptions,
     TimelineProviderDescriptor,
     WorkspaceTimelineProviderDescriptor
-} from '../../contrib/timeline/common/timeline.js';
-import { extHostNamedCustomer, IExtHostContext } from '../../services/extensions/common/extHostCustomers.js';
+} from '@/vs/workbench/contrib/timeline/common/timeline.js';
+import { extHostNamedCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
 import {
     ExtHostContext,
     ExtHostTimelineShape,
     MainContext,
     MainThreadTimelineShape
-} from '../common/extHost.protocol.js';
+} from '@/vs/workbench/api/common/extHost.protocol.js';
 
 @extHostNamedCustomer(MainContext.MainThreadTimeline)
 export class MainThreadTimeline extends Disposable implements MainThreadTimelineShape {

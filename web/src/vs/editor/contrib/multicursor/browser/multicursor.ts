@@ -14,27 +14,27 @@ import { ContextKeyExpr } from '@vswork/platform/contextkey/common/contextkey.js
 import { IInstantiationService } from '@vswork/platform/instantiation/common/instantiation.js';
 import { KeybindingWeight } from '@vswork/platform/keybinding/common/keybindingsRegistry.js';
 
-import { ICodeEditor } from '../../../browser/editorBrowser.js';
+import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import {
     EditorAction,
     EditorContributionInstantiation,
     registerEditorAction,
     registerEditorContribution,
     ServicesAccessor
-} from '../../../browser/editorExtensions.js';
-import { EditorOption } from '../../../common/config/editorOptions.js';
-import { Range } from '../../../common/core/range.js';
-import { Selection } from '../../../common/core/selection.js';
-import { CursorMoveCommands } from '../../../common/cursor/cursorMoveCommands.js';
-import { CursorState } from '../../../common/cursorCommon.js';
-import { CursorChangeReason, ICursorSelectionChangedEvent } from '../../../common/cursorEvents.js';
-import { IEditorContribution, IEditorDecorationsCollection, ScrollType } from '../../../common/editorCommon.js';
-import { EditorContextKeys } from '../../../common/editorContextKeys.js';
-import { FindMatch, ITextModel } from '../../../common/model.js';
-import { ILanguageFeaturesService } from '../../../common/services/languageFeatures.js';
-import { CommonFindController } from '../../find/browser/findController.js';
-import { FindOptionOverride, INewFindReplaceState } from '../../find/browser/findState.js';
-import { getSelectionHighlightDecorationOptions } from '../../wordHighlighter/browser/highlightDecorations.js';
+} from '@/vs/editor/browser/editorExtensions.js';
+import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { Range } from '@/vs/editor/common/core/range.js';
+import { Selection } from '@/vs/editor/common/core/selection.js';
+import { CursorMoveCommands } from '@/vs/editor/common/cursor/cursorMoveCommands.js';
+import { CursorState } from '@/vs/editor/common/cursorCommon.js';
+import { CursorChangeReason, ICursorSelectionChangedEvent } from '@/vs/editor/common/cursorEvents.js';
+import { IEditorContribution, IEditorDecorationsCollection, ScrollType } from '@/vs/editor/common/editorCommon.js';
+import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
+import { FindMatch, ITextModel } from '@/vs/editor/common/model.js';
+import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+import { CommonFindController } from '@/vs/editor/contrib/find/browser/findController.js';
+import { FindOptionOverride, INewFindReplaceState } from '@/vs/editor/contrib/find/browser/findState.js';
+import { getSelectionHighlightDecorationOptions } from '@/vs/editor/contrib/wordHighlighter/browser/highlightDecorations.js';
 
 function announceCursorChange(previousCursorState: CursorState[], cursorState: CursorState[]): void {
     const cursorDiff = cursorState.filter((cs) => !previousCursorState.find((pcs) => pcs.equals(cs)));

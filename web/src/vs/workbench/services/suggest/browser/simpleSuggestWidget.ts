@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import './media/suggest.css';
+import '@/vs/workbench/services/suggest/browser/media/suggest.css';
 import * as dom from '@vswork/core/browser/dom.js';
 import { status } from '@vswork/ui/base/aria/aria.js';
 import { IListEvent, IListGestureEvent, IListMouseEvent } from '@vswork/ui/base/list/list.js';
@@ -35,19 +35,19 @@ import { IStorageService, StorageScope, StorageTarget } from '@vswork/platform/s
 import { getListStyles } from '@vswork/platform/theme/browser/defaultStyles.js';
 import { activeContrastBorder, focusBorder } from '@vswork/platform/theme/common/colorRegistry.js';
 
-import { SimpleCompletionItem } from './simpleCompletionItem.js';
-import { LineContext, SimpleCompletionModel } from './simpleCompletionModel.js';
+import { SimpleCompletionItem } from '@/vs/workbench/services/suggest/browser/simpleCompletionItem.js';
+import { LineContext, SimpleCompletionModel } from '@/vs/workbench/services/suggest/browser/simpleCompletionModel.js';
 import {
     canExpandCompletionItem,
     SimpleSuggestDetailsOverlay,
     type SimpleSuggestDetailsPlacement,
     SimpleSuggestDetailsWidget
-} from './simpleSuggestWidgetDetails.js';
+} from '@/vs/workbench/services/suggest/browser/simpleSuggestWidgetDetails.js';
 import {
     getAriaId,
     type ISimpleSuggestWidgetFontInfo,
     SimpleSuggestWidgetItemRenderer
-} from './simpleSuggestWidgetRenderer.js';
+} from '@/vs/workbench/services/suggest/browser/simpleSuggestWidgetRenderer.js';
 
 const $ = dom.$;
 

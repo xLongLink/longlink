@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IKeymapInfo } from '../../common/keymapInfo.js';
-import { KeyboardLayoutContribution } from './_.contribution.js';
+import { IKeymapInfo } from '@/vs/workbench/services/keybinding/common/keymapInfo.js';
+import { KeyboardLayoutContribution } from '@/vs/workbench/services/keybinding/browser/keyboardLayouts/_.contribution.js';
 
 export const EN_US_LINUX_LAYOUT: IKeymapInfo = {
     layout: { model: 'pc105', group: 0, layout: 'us', variant: '', options: '', rules: 'evdev', isUSStandard: true },

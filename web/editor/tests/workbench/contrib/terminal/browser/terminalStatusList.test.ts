@@ -11,9 +11,9 @@ import { ThemeIcon } from '@vswork/core/common/themables.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@vswork/core/tests/common/utils.js';
 import { spinningLoading } from '@vswork/platform/theme/common/iconRegistry.js';
 
-import { TerminalStatusList } from '../../../../../../src/vs/workbench/contrib/terminal/browser/terminalStatusList.js';
-import { ITerminalStatus } from '../../../../../../src/vs/workbench/contrib/terminal/common/terminal.js';
-import { workbenchInstantiationService } from '../../../browser/workbenchTestServices.js';
+import { TerminalStatusList } from '@/vs/workbench/contrib/terminal/browser/terminalStatusList.js';
+import { ITerminalStatus } from '@/vs/workbench/contrib/terminal/common/terminal.js';
+import { workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 
 function statusesEqual(list: TerminalStatusList, expected: [string, Severity][]) {
     deepStrictEqual(

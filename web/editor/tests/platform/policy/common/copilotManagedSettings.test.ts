@@ -57,9 +57,9 @@ import {
     projectManagedSettings,
     requiresCopilotAgentHost,
     resolveForceRemoteSettingsRefresh
-} from '../../../../../src/vs/platform/policy/common/copilotManagedSettings.js';
-import { PolicyDefinition } from '../../../../../src/vs/platform/policy/common/policy.js';
-import { TestConfigurationService } from '../../configuration/common/testConfigurationService.js';
+} from '@/vs/platform/policy/common/copilotManagedSettings.js';
+import { PolicyDefinition } from '@/vs/platform/policy/common/policy.js';
+import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
 
 suite('Copilot managed settings projection', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();
