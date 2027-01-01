@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { importAMDNodeModule } from '@/vs/amdX.js';
+import { importXterm } from '@/vs/workbench/contrib/terminal/browser/xterm/xtermAddonImporter.js';
 import { asPromise } from '@/vs/base/common/async.js';
 import { OperatingSystem } from '@/vs/base/common/platform.js';
 import { URI } from '@/vs/base/common/uri.js';
@@ -49,8 +49,7 @@ suite('Workbench - TerminalUriLinkDetector', () => {
         instantiationService.stub(ITerminalLogService, new NullLogService());
         validResources = [];
 
-        const TerminalCtor = (await importAMDNodeModule<typeof import('@xterm/xterm')>('@xterm/xterm', 'lib/xterm.js'))
-            .Terminal;
+        const TerminalCtor = (await importXterm()).Terminal;
         xterm = new TerminalCtor({ allowProposedApi: true, cols: 80, rows: 30, logger: TestXtermLogger });
         detector = instantiationService.createInstance(
             TerminalUriLinkDetector,

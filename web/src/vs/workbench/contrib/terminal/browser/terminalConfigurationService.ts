@@ -3,6 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
+import type { IDimension } from '@/vs/base/browser/dom.js';
 import { Emitter, Event } from '@/vs/base/common/event.js';
 import { Disposable, toDisposable } from '@/vs/base/common/lifecycle.js';
 import { clamp } from '@/vs/base/common/numbers.js';
@@ -28,7 +29,6 @@ import {
     TERMINAL_CONFIG_SECTION
 } from '@/vs/workbench/contrib/terminal/common/terminal.js';
 import { ITerminalConfigurationService, LinuxDistro } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
-import type { IXtermCore } from '@/vs/workbench/contrib/terminal/browser/xterm-private.js';
 
 // #region TerminalConfigurationService
 
@@ -78,8 +78,8 @@ export class TerminalConfigurationService extends Disposable implements ITermina
     configFontIsMonospace(): boolean {
         return this._fontMetrics.configFontIsMonospace();
     }
-    getFont(w: Window, xtermCore?: IXtermCore, excludeDimensions?: boolean): ITerminalFont {
-        return this._fontMetrics.getFont(w, xtermCore, excludeDimensions);
+    getFont(w: Window, cellDims?: IDimension, excludeDimensions?: boolean): ITerminalFont {
+        return this._fontMetrics.getFont(w, cellDims, excludeDimensions);
     }
     shouldCommandSkipShell(commandId: string): boolean {
         return this._skipTerminalCommands.has(commandId);
@@ -163,7 +163,7 @@ export class TerminalFontMetrics extends Disposable {
      * Gets the font information based on the terminal.integrated.fontFamily
      * terminal.integrated.fontSize, terminal.integrated.lineHeight configuration properties
      */
-    getFont(w: Window, xtermCore?: IXtermCore, excludeDimensions?: boolean): ITerminalFont {
+    getFont(w: Window, cellDims?: IDimension, excludeDimensions?: boolean): ITerminalFont {
         const editorConfig = this._configurationService.getValue<IEditorOptions>('editor');
 
         let fontFamily =
@@ -218,18 +218,15 @@ export class TerminalFontMetrics extends Disposable {
         }
 
         // Get the character dimensions from xterm if it's available
-        if (xtermCore?._renderService?._renderer.value) {
-            const cellDims = xtermCore._renderService.dimensions.css.cell;
-            if (cellDims?.width && cellDims?.height) {
-                return {
-                    fontFamily,
-                    fontSize,
-                    letterSpacing,
-                    lineHeight,
-                    charHeight: cellDims.height / lineHeight,
-                    charWidth: cellDims.width - Math.round(letterSpacing) / w.devicePixelRatio
-                };
-            }
+        if (cellDims?.width && cellDims?.height) {
+            return {
+                fontFamily,
+                fontSize,
+                letterSpacing,
+                lineHeight,
+                charHeight: cellDims.height / lineHeight,
+                charWidth: cellDims.width - Math.round(letterSpacing) / w.devicePixelRatio
+            };
         }
 
         // Fall back to measuring the font ourselves

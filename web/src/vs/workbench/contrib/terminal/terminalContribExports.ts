@@ -30,7 +30,6 @@ import {
     terminalSuggestConfiguration,
     TerminalSuggestSettingId
 } from '@/vs/workbench/contrib/terminalContrib/suggest/common/terminalSuggestConfiguration.js';
-import { terminalTypeAheadConfiguration } from '@/vs/workbench/contrib/terminalContrib/typeAhead/common/terminalTypeAheadConfiguration.js';
 import { terminalZoomConfiguration } from '@/vs/workbench/contrib/terminalContrib/zoom/common/terminal.zoom.js';
 
 // HACK: Export some commands from `terminalContrib/` that are depended upon elsewhere. These are
@@ -69,7 +68,6 @@ export const terminalContribConfiguration: IConfigurationNode['properties'] = {
     ...terminalResizeDimensionsOverlayConfiguration,
     ...terminalStickyScrollConfiguration,
     ...terminalSuggestConfiguration,
-    ...terminalTypeAheadConfiguration,
     ...terminalZoomConfiguration
 };
 

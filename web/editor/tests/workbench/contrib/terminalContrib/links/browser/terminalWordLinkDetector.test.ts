@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { importAMDNodeModule } from '@/vs/amdX.js';
+import { importXterm } from '@/vs/workbench/contrib/terminal/browser/xterm/xtermAddonImporter.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 import { ConfigurationTarget, IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import { IProductService } from '@/vs/platform/product/common/productService.js';
@@ -36,8 +36,7 @@ suite('Workbench - TerminalWordLinkDetector', () => {
         instantiationService.stub(IConfigurationService, configurationService);
         instantiationService.set(IProductService, TestProductService);
 
-        const TerminalCtor = (await importAMDNodeModule<typeof import('@xterm/xterm')>('@xterm/xterm', 'lib/xterm.js'))
-            .Terminal;
+        const TerminalCtor = (await importXterm()).Terminal;
         xterm = store.add(new TerminalCtor({ allowProposedApi: true, cols: 80, rows: 30, logger: TestXtermLogger }));
         detector = store.add(instantiationService.createInstance(TerminalWordLinkDetector, xterm));
     });

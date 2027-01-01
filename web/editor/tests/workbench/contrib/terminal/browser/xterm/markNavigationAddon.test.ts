@@ -5,7 +5,7 @@
 
 import { strictEqual } from 'assert';
 
-import { importAMDNodeModule } from '@/vs/amdX.js';
+import { importXterm } from '@/vs/workbench/contrib/terminal/browser/xterm/xtermAddonImporter.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 import { BufferMarkCapability } from '@/vs/platform/terminal/common/capabilities/bufferMarkCapability.js';
 import { TerminalCapability } from '@/vs/platform/terminal/common/capabilities/capabilities.js';
@@ -33,8 +33,7 @@ suite('MarkNavigationAddon', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();
 
     test('should consume buffer mark iterators when navigating', async () => {
-        const TerminalCtor = (await importAMDNodeModule<typeof import('@xterm/xterm')>('@xterm/xterm', 'lib/xterm.js'))
-            .Terminal;
+        const TerminalCtor = (await importXterm()).Terminal;
         const terminal: Terminal = store.add(
             new TerminalCtor({ allowProposedApi: true, cols: 80, rows: 30, logger: TestXtermLogger })
         );

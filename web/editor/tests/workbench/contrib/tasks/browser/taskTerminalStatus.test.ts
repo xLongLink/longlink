@@ -5,7 +5,7 @@
 
 import { deepStrictEqual, ok } from 'assert';
 
-import { importAMDNodeModule } from '@/vs/amdX.js';
+import { importXterm } from '@/vs/workbench/contrib/terminal/browser/xterm/xtermAddonImporter.js';
 import { Emitter, Event } from '@/vs/base/common/event.js';
 import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
 import { upcastPartial } from '@web/editor/tests/core/common/mock.js';
@@ -160,9 +160,7 @@ suite('Task Terminal Status', () => {
     suite('background task markers', () => {
         async function createBackgroundTerminal(instanceId: number) {
             const disposables = store.add(new DisposableStore());
-            const TerminalCtor = (
-                await importAMDNodeModule<typeof import('@xterm/xterm')>('@xterm/xterm', 'lib/xterm.js')
-            ).Terminal;
+            const TerminalCtor = (await importXterm()).Terminal;
             const xterm = store.add(new TerminalCtor({ allowProposedApi: true, logger: TestXtermLogger }));
             const marks = store.add(new BufferMarkCapability(xterm));
             const collector = store.add(

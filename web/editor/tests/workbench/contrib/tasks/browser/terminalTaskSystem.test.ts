@@ -5,7 +5,7 @@
 
 import * as assert from 'assert';
 
-import { importAMDNodeModule } from '@/vs/amdX.js';
+import { importXterm } from '@/vs/workbench/contrib/terminal/browser/xterm/xtermAddonImporter.js';
 import { asPromise, DeferredPromise, Sequencer, timeout } from '@/vs/base/common/async.js';
 import { Emitter, Event } from '@/vs/base/common/event.js';
 import { URI } from '@/vs/base/common/uri.js';
@@ -48,7 +48,7 @@ suite('TerminalTaskSystem shell integration', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();
 
     test('preserves task working directories in shell integration', async () => {
-        const { Terminal } = await importAMDNodeModule<typeof import('@xterm/xterm')>('@xterm/xterm', 'lib/xterm.js');
+        const { Terminal } = await importXterm();
         const xterm = store.add(new Terminal({ allowProposedApi: true, logger: TestXtermLogger }));
         const integration = store.add(new ShellIntegrationAddon('', true, undefined, undefined, new NullLogService()));
         xterm.loadAddon(integration);

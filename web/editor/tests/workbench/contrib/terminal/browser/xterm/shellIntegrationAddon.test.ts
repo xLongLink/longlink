@@ -5,7 +5,7 @@
 
 import { deepEqual, deepStrictEqual, strictEqual } from 'assert';
 
-import { importAMDNodeModule } from '@/vs/amdX.js';
+import { importXterm } from '@/vs/workbench/contrib/terminal/browser/xterm/xtermAddonImporter.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 import { NullLogService } from '@/vs/platform/log/common/log.js';
 import {
@@ -46,8 +46,7 @@ suite('ShellIntegrationAddon', () => {
     let capabilities: ITerminalCapabilityStore;
 
     setup(async () => {
-        const TerminalCtor = (await importAMDNodeModule<typeof import('@xterm/xterm')>('@xterm/xterm', 'lib/xterm.js'))
-            .Terminal;
+        const TerminalCtor = (await importXterm()).Terminal;
         xterm = store.add(new TerminalCtor({ allowProposedApi: true, cols: 80, rows: 30, logger: TestXtermLogger }));
         shellIntegrationAddon = store.add(
             new TestShellIntegrationAddon('', true, undefined, undefined, new NullLogService())

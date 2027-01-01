@@ -5,7 +5,7 @@
 
 import { deepStrictEqual } from 'assert';
 
-import { importAMDNodeModule } from '@/vs/amdX.js';
+import { importXterm } from '@/vs/workbench/contrib/terminal/browser/xterm/xtermAddonImporter.js';
 import { OperatingSystem } from '@/vs/base/common/platform.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 import { TestXtermLogger } from '@web/editor/tests/platform/terminal/common/terminalTestHelpers.js';
@@ -25,7 +25,7 @@ suite('LineDataEventAddon', () => {
 
         setup(async () => {
             const TerminalCtor = (
-                await importAMDNodeModule<typeof import('@xterm/xterm')>('@xterm/xterm', 'lib/xterm.js')
+                await importXterm()
             ).Terminal;
             xterm = store.add(new TerminalCtor({ allowProposedApi: true, cols: 4, logger: TestXtermLogger }));
             lineDataEventAddon = store.add(new LineDataEventAddon());

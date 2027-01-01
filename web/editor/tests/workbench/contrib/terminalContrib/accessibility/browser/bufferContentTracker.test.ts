@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { importAMDNodeModule } from '@/vs/amdX.js';
+import { importXterm } from '@/vs/workbench/contrib/terminal/browser/xterm/xtermAddonImporter.js';
 import { isWindows } from '@/vs/base/common/platform.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 import { IAccessibilitySignalService } from '@/vs/platform/accessibilitySignal/browser/accessibilitySignalService.js';
@@ -88,8 +88,7 @@ suite('Buffer Content Tracker', () => {
         if (!isWindows) {
             capabilities.add(TerminalCapability.NaiveCwdDetection, null!);
         }
-        const TerminalCtor = (await importAMDNodeModule<typeof import('@xterm/xterm')>('@xterm/xterm', 'lib/xterm.js'))
-            .Terminal;
+        const TerminalCtor = (await importXterm()).Terminal;
         xterm = store.add(
             instantiationService.createInstance(
                 XtermTerminal,

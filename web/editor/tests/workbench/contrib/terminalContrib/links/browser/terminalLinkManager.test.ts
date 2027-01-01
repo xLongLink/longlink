@@ -5,7 +5,7 @@
 
 import { deepStrictEqual, strictEqual } from 'assert';
 
-import { importAMDNodeModule } from '@/vs/amdX.js';
+import { importXterm } from '@/vs/workbench/contrib/terminal/browser/xterm/xtermAddonImporter.js';
 import { renderMarkdown } from '@/vs/base/browser/markdownRenderer.js';
 import { equals } from '@/vs/base/common/arrays.js';
 import { asPromise, timeout } from '@/vs/base/common/async.js';
@@ -36,7 +36,6 @@ import { IViewDescriptorService } from '@/vs/workbench/common/views.js';
 import { ITerminalConfigurationService } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
 import { ILinkHoverTargetOptions } from '@/vs/workbench/contrib/terminal/browser/widgets/terminalHoverWidget.js';
 import { TerminalWidgetManager } from '@/vs/workbench/contrib/terminal/browser/widgets/widgetManager.js';
-import { IXtermCore } from '@/vs/workbench/contrib/terminal/browser/xterm-private.js';
 import {
     ITerminalConfiguration,
     ITerminalProcessInfo,
@@ -127,8 +126,7 @@ suite('TerminalLinkManager', () => {
         instantiationService.stub(IThemeService, themeService);
         instantiationService.stub(IViewDescriptorService, viewDescriptorService);
 
-        const TerminalCtor = (await importAMDNodeModule<typeof import('@xterm/xterm')>('@xterm/xterm', 'lib/xterm.js'))
-            .Terminal;
+        const TerminalCtor = (await importXterm()).Terminal;
         xterm = store.add(new TerminalCtor({ allowProposedApi: true, cols: 80, rows: 30, logger: TestXtermLogger }));
         linkManager = createLinkManager(
             upcastPartial<ITerminalProcessManager>({ initialCwd: '', write: async () => {} }),
@@ -213,21 +211,12 @@ suite('TerminalLinkManager', () => {
         };
     }
 
-    function mockXtermCoreRenderService(): IDisposable {
-        interface XtermWithCore extends Terminal {
-            _core: IXtermCore;
-        }
-        const xtermWithCore = xterm as unknown as XtermWithCore;
-        const origRenderService = xtermWithCore._core?._renderService;
-        if (!xtermWithCore._core) {
-            xtermWithCore._core = {} as IXtermCore;
-        }
-        xtermWithCore._core._renderService = { dimensions: { css: { cell: { width: 8, height: 16 } } }, _renderer: {} };
-        return {
-            dispose: () => {
-                xtermWithCore._core._renderService = origRenderService!;
-            }
-        };
+    function mockDimensions(): IDisposable {
+        Object.defineProperty(xterm, 'dimensions', {
+            configurable: true,
+            value: { css: { cell: { width: 8, height: 16 } } }
+        });
+        return { dispose: () => { Reflect.deleteProperty(xterm, 'dimensions'); } };
     }
 
     suite('OSC 8 hover', () => {
@@ -277,7 +266,7 @@ suite('TerminalLinkManager', () => {
                     hoverDisposed = true;
                 }
             });
-            const renderServiceRestore = mockXtermCoreRenderService();
+            const renderServiceRestore = mockDimensions();
             const range: Parameters<typeof linkHandler.hover>[2] = { start: { x: 1, y: 1 }, end: { x: 10, y: 1 } };
             let fireEvent: (() => void) | undefined;
             const eventRestore = overrideEvent((fn) => {
@@ -330,7 +319,7 @@ suite('TerminalLinkManager', () => {
                     hovers.push(args[1] as IMarkdownString);
                     return undefined;
                 };
-                const renderServiceRestore = mockXtermCoreRenderService();
+                const renderServiceRestore = mockDimensions();
                 const range: Parameters<typeof linkHandler.hover>[2] = { start: { x: 1, y: 1 }, end: { x: 10, y: 1 } };
                 const urls = [
                     'https://example.com/search?q=a>b',

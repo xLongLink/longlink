@@ -602,6 +602,11 @@ test('terminal state survives a reload and appears in the process manager', asyn
     }
     await shell('export VSWORK_TEST=retained; touch ready');
     await first.getByRole('treeitem', { name: 'ready' }).waitFor();
+    await page.keyboard.press('Control+f');
+    const find = first.locator('.simple-find-part.visible');
+    await find.locator('input').first().fill('VSWORK_TEST=retained');
+    await find.locator('.matchesCount').filter({ hasText: '1 of 1' }).waitFor();
+    await page.keyboard.press('Escape');
     await page.reload();
     await connect(port, token);
     await shell('touch "restored-$VSWORK_TEST"');

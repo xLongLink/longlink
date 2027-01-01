@@ -27,7 +27,6 @@ import '@/vs/workbench/contrib/terminalContrib/zoom/browser/terminal.zoom.contri
 import '@/vs/workbench/contrib/terminalContrib/stickyScroll/browser/terminal.stickyScroll.contribution.js';
 import '@/vs/workbench/contrib/terminalContrib/quickAccess/browser/terminal.quickAccess.contribution.js';
 import '@/vs/workbench/contrib/terminalContrib/quickFix/browser/terminal.quickFix.contribution.js';
-import '@/vs/workbench/contrib/terminalContrib/typeAhead/browser/terminal.typeAhead.contribution.js';
 import '@/vs/workbench/contrib/terminalContrib/resizeDimensionsOverlay/browser/terminal.resizeDimensionsOverlay.contribution.js';
 import '@/vs/workbench/contrib/terminalContrib/sendSequence/browser/terminal.sendSequence.contribution.js';
 import '@/vs/workbench/contrib/terminalContrib/sendSignal/browser/terminal.sendSignal.contribution.js';

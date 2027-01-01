@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { importAMDNodeModule } from '@/vs/amdX.js';
+import { importXterm } from '@/vs/workbench/contrib/terminal/browser/xterm/xtermAddonImporter.js';
 import { mainWindow } from '@/vs/base/browser/window.js';
 import { DeferredPromise } from '@/vs/base/common/async.js';
 import { VSBuffer } from '@/vs/base/common/buffer.js';
@@ -70,8 +70,7 @@ suite('Testing output terminal', () => {
     let viewLocation: ViewContainerLocation;
 
     setup(async () => {
-        const TerminalCtor = (await importAMDNodeModule<typeof import('@xterm/xterm')>('@xterm/xterm', 'lib/xterm.js'))
-            .Terminal;
+        const TerminalCtor = (await importXterm()).Terminal;
         raw = store.add(new TerminalCtor({ allowProposedApi: true, cols: 80, rows: 10, logger: TestXtermLogger }));
         logService = store.add(new NullLogService());
         telemetryService = new (class extends mock<ITelemetryService>() {

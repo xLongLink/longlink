@@ -5,7 +5,6 @@
 
 import { deepStrictEqual, ok } from 'assert';
 
-import { importAMDNodeModule } from '@/vs/amdX.js';
 import { $, getWindow } from '@/vs/base/browser/dom.js';
 import { Orientation, SplitView } from '@/ui/base/splitview/splitview.js';
 import { Event } from '@/vs/base/common/event.js';
@@ -27,7 +26,7 @@ import { SinonFakeTimersConfig, useFakeTimers } from 'sinon';
 import { IViewDescriptorService, ViewContainerLocation } from '@/vs/workbench/common/views.js';
 import { ITerminalInstance, IXtermTerminal } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
 import { ITerminalContributionContext } from '@/vs/workbench/contrib/terminal/browser/terminalExtensions.js';
-import { XtermAddonImporter } from '@/vs/workbench/contrib/terminal/browser/xterm/xtermAddonImporter.js';
+import { importXterm, XtermAddonImporter } from '@/vs/workbench/contrib/terminal/browser/xterm/xtermAddonImporter.js';
 import { TerminalStickyScrollContribution } from '@/vs/workbench/contrib/terminalContrib/stickyScroll/browser/terminalStickyScrollContribution.js';
 import { workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 import '@/vs/workbench/contrib/terminal/browser/media/terminal.css';
@@ -39,8 +38,7 @@ suite('TerminalStickyScrollOverlay', () => {
     let TerminalCtor: typeof Terminal;
 
     suiteSetup(async () => {
-        TerminalCtor = (await importAMDNodeModule<typeof import('@xterm/xterm')>('@xterm/xterm', 'lib/xterm.js'))
-            .Terminal;
+        TerminalCtor = (await importXterm()).Terminal;
         const importer = new XtermAddonImporter();
         await Promise.all([importer.importAddon('serialize'), importer.importAddon('ligatures')]);
     });

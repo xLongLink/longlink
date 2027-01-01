@@ -5,7 +5,7 @@
 
 import { strictEqual } from 'assert';
 
-import { importAMDNodeModule } from '@/vs/amdX.js';
+import { importXterm } from '@/vs/workbench/contrib/terminal/browser/xterm/xtermAddonImporter.js';
 import { IAction } from '@/vs/base/common/actions.js';
 import { Event } from '@/vs/base/common/event.js';
 import { isWindows } from '@/vs/base/common/platform.js';
@@ -70,8 +70,7 @@ suite('QuickFixAddon', () => {
 
     setup(async () => {
         instantiationService = store.add(new TestInstantiationService());
-        const TerminalCtor = (await importAMDNodeModule<typeof import('@xterm/xterm')>('@xterm/xterm', 'lib/xterm.js'))
-            .Terminal;
+        const TerminalCtor = (await importXterm()).Terminal;
         terminal = store.add(new TerminalCtor({ allowProposedApi: true, cols: 80, rows: 30, logger: TestXtermLogger }));
         instantiationService.stub(IStorageService, store.add(new TestStorageService()));
         instantiationService.stub(ITerminalQuickFixService, {

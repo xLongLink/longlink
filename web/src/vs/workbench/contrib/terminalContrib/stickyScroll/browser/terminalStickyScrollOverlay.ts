@@ -44,7 +44,6 @@ import {
     IXtermTerminal
 } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
 import { openContextMenu } from '@/vs/workbench/contrib/terminal/browser/terminalContextMenu.js';
-import { IXtermCore } from '@/vs/workbench/contrib/terminal/browser/xterm-private.js';
 import { updateTerminalFontRendering } from '@/vs/workbench/contrib/terminal/browser/xterm/terminalFontRendering.js';
 import { XtermAddonImporter } from '@/vs/workbench/contrib/terminal/browser/xterm/xtermAddonImporter.js';
 import { TERMINAL_CONFIG_SECTION, TerminalCommandId } from '@/vs/workbench/contrib/terminal/common/terminal.js';
@@ -479,10 +478,7 @@ export class TerminalStickyScrollOverlay extends Disposable {
         }
         hoverOverlay.title = hoverTitle;
 
-        interface XtermWithCore extends XTermTerminal {
-            _core: IXtermCore;
-        }
-        const scrollBarWidth = (this._xterm.raw as XtermWithCore)._core.viewport?.scrollBarWidth;
+        const scrollBarWidth = this._xterm.raw.options.scrollbar?.width;
         if (scrollBarWidth !== undefined) {
             this._element.style.right = `${scrollBarWidth}px`;
         }
