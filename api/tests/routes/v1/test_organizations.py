@@ -18,7 +18,6 @@ from sqlalchemy.orm import Mapper, object_session
 from src.kubernetes import databases
 from tests.conftest import kubernetes_client
 from collections.abc import AsyncGenerator
-from src.models.tags import TagKind
 from src.models.roles import OrganizationRoles
 from sqlalchemy.engine import URL, Connection
 from botocore.exceptions import ClientError, BotoCoreError
@@ -27,7 +26,6 @@ from src.database.session import session_scope
 from src.database.services import operations, invitations, organizations
 from src.models.operations import OperationKind
 from kubernetes.aio.dynamic import DynamicClient
-from src.database.models.tags import OrganizationTag
 from src.models.organizations import DatabaseState
 from src.database.models.users import User
 from src.database.models.solutions import Solution
@@ -58,9 +56,6 @@ async def test_create_organization_persists_desired_state_and_queues_creation(
         organization = await session.get(Organization, UUID(payload["id"]))
         assert organization is not None
         memberships = await organizations.members(session, organization.id)
-        default_tag = await session.scalar(
-            select(OrganizationTag).where(OrganizationTag.organization_id == organization.id, OrganizationTag.kind == TagKind.all),
-        )
     assert organization.name == "acme"
     expected_allocations = {
         "compute_cpu_millicores": 250,
@@ -71,8 +66,6 @@ async def test_create_organization_persists_desired_state_and_queues_creation(
         "database_storage_bytes": 1024**3,
     }
     assert organization.model_dump(include=set(expected_allocations)) == expected_allocations
-    assert default_tag is not None
-    assert default_tag.name == "Company"
 
     # Creation persists an active Organization before asynchronous provisioning.
     assert organization.deleted_at is None
@@ -143,7 +136,6 @@ async def test_create_organization_rolls_back_after_queue_insert_failure(
     async with session_scope() as session:
         assert await session.scalar(select(col(Organization.id))) is None
         assert await session.scalar(select(col(UserOrganization.organization_id))) is None
-        assert await session.scalar(select(col(OrganizationTag.id))) is None
     assert await fetch_operations() == []
 
 

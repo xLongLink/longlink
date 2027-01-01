@@ -9,7 +9,6 @@ from sqlalchemy import Select, func, delete, select
 from sqlalchemy import update as sql_update
 from sqlalchemy.orm import InstrumentedAttribute, defer, load_only, joinedload, selectinload, contains_eager
 from collections.abc import Sequence
-from src.models.tags import TagIcon, TagKind
 from src.environments import env
 from src.models.roles import OrganizationRoles
 from src.database.types import attr
@@ -18,7 +17,6 @@ from src.database.services import operations
 from src.models.operations import OperationKind
 from src.models.pagination import Pagination
 from sqlalchemy.ext.asyncio import AsyncSession
-from src.database.models.tags import OrganizationTag
 from src.models.organizations import OrganizationUsage, OrganizationUsageUpdate, solution_limit
 from src.database.models.users import User
 from src.database.models.computes import ComputeRegistry
@@ -355,7 +353,6 @@ async def solutions(session: AsyncSession, organization_id: UUID) -> Sequence[So
             ),
             selectinload(attr(Solution.desired_revision)).load_only(attr(Revision.failed), raiseload=True),
             selectinload(attr(Solution.deployed_revision)).load_only(attr(Revision.banner), attr(Revision.version), raiseload=True),
-            selectinload(attr(Solution.tag_assignments)),
         )
         .where(col(Solution.organization_id) == organization_id, col(Solution.deleted_at).is_(None))
         .order_by(col(Solution.created_at))
@@ -705,9 +702,6 @@ async def create(session: AsyncSession, name: str, user: User) -> Organization:
     session.add(UserOrganization(user_id=user.id, organization_id=organization.id, role=OrganizationRoles.owner))
     session.add(organization)
     await session.flush()
-
-    # Store the Company filter once so later renames and deletions remain permanent.
-    session.add(OrganizationTag(organization_id=organization.id, name="Company", kind=TagKind.all, icon=TagIcon.app_window))
 
     # Queue infrastructure creation in the caller's transaction after persisting the Organization.
     allocation = OrganizationUsageUpdate.model_validate(organization, from_attributes=True)
