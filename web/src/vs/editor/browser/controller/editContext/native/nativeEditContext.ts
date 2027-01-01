@@ -47,7 +47,7 @@ import { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
 import { IEditorAriaOptions } from '@/vs/editor/browser/editorBrowser.js';
 import { HorizontalPosition, RenderingContext, RestrictedRenderingContext } from '@/vs/editor/browser/view/renderingContext.js';
 import { ViewController } from '@/vs/editor/browser/view/viewController.js';
-import { CopyOptions, createClipboardCopyEvent, createClipboardPasteEvent } from '@/vs/editor/browser/controller/editContext/clipboardUtils.js';
+import { createClipboardCopyEvent, createClipboardPasteEvent } from '@/vs/editor/browser/controller/editContext/clipboardUtils.js';
 import { AbstractEditContext } from '@/vs/editor/browser/controller/editContext/editContext.js';
 import { IVisibleRangeProvider } from '@/vs/editor/browser/controller/editContext/textArea/textAreaEditContext.js';
 import { EditContext } from '@/vs/editor/browser/controller/editContext/native/editContextFactory.js';
@@ -143,13 +143,6 @@ export class NativeEditContext extends AbstractEditContext {
         this._register(
             addDisposableListener(this.domNode.domNode, 'copy', (e) => {
                 this.logService.trace('NativeEditContext#copy');
-
-                // !!!!!
-                // This is a workaround for what we think is an Electron bug where
-                // execCommand('copy') does not always work (it does not fire a clipboard event)
-                // !!!!!
-                // We signal that we have executed a copy command
-                CopyOptions.electronBugWorkaroundCopyEventHasFired = true;
 
                 const copyEvent = createClipboardCopyEvent(
                     e,

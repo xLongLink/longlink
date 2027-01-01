@@ -23,7 +23,6 @@ import { handleAsync, isCancellationError, onUnexpectedError } from '@vswork/cor
 import { HierarchicalKind } from '@vswork/core/common/hierarchicalKind.js';
 import { Disposable, DisposableStore } from '@vswork/core/common/lifecycle.js';
 import { Mimes } from '@vswork/core/common/mime.js';
-import { isLinux, isNative } from '@vswork/core/common/platform.js';
 import { isStringArray, upcast } from '@vswork/core/common/types.js';
 import { generateUuid } from '@vswork/core/common/uuid.js';
 import { localize } from '@vswork/core/nls.js';
@@ -743,9 +742,7 @@ export class CopyPasteController extends Disposable implements IEditorContributi
             }
         }
 
-        // On Linux desktop a nonempty paste can come from PRIMARY, while Explorer resources are on CLIPBOARD.
-        const shouldReadResources = isNative && isLinux ? dataTransfer.size === 0 : !dataTransfer.has(Mimes.uriList);
-        if (shouldReadResources) {
+        if (!dataTransfer.has(Mimes.uriList)) {
             const resources = await this._clipboardService.readResources();
             if (token.isCancellationRequested) {
                 return;

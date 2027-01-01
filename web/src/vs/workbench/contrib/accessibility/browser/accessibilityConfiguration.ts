@@ -129,7 +129,6 @@ export const AccessibilityVerbositySettingId = {
     SessionPorts: 'accessibility.verbosity.sessionPorts',
     SessionDesktop: 'accessibility.verbosity.sessionDesktop',
     BrowserElementCommenting: 'accessibility.verbosity.browserElementCommenting',
-    ScreenshotTool: 'accessibility.verbosity.screenshotTool',
     ChatPetAchievements: 'accessibility.verbosity.chatPetAchievements',
     ChatPetJumpGame: 'accessibility.verbosity.chatPetJumpGame',
     ChatPlanNudge: 'accessibility.verbosity.chatPlanNudge'
@@ -348,13 +347,6 @@ const configuration: IConfigurationNode = {
             description: localize(
                 'verbosity.browserElementCommenting',
                 'Provide information about how to access element commenting accessibility help in the Integrated Browser.'
-            ),
-            ...baseVerbosityProperty
-        },
-        [AccessibilityVerbositySettingId.ScreenshotTool]: {
-            description: localize(
-                'verbosity.screenshotTool',
-                'Provide information about how to access the screenshot tool accessibility help when the screenshot tool opens.'
             ),
             ...baseVerbosityProperty
         },

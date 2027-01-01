@@ -244,6 +244,29 @@ test('anonymous users can retry a rejected connection without reloading the app'
         .waitFor();
 });
 
+test('browser copy, cut and paste edit the draft without saving', async () => {
+    const path = `${fixture}/clipboard.txt`;
+    await Bun.write(path, 'alpha beta');
+    const project = await connect(port, token);
+    await project.getByRole('treeitem', { name: 'clipboard.txt' }).dblclick();
+    const line = project.locator('.view-lines .view-line').first();
+    await line.click();
+
+    await page.keyboard.press('Control+a');
+    await page.keyboard.press('Control+c');
+    await page.keyboard.press('Control+End');
+    await page.keyboard.press('Control+v');
+    await line.filter({ hasText: /alpha\s+betaalpha\s+beta/ }).waitFor();
+
+    await page.keyboard.press('Control+End');
+    await page.keyboard.press('Control+Shift+ArrowLeft');
+    await page.keyboard.press('Control+x');
+    await page.keyboard.press('Control+Home');
+    await page.keyboard.press('Control+v');
+    await line.filter({ hasText: /betaalpha\s+betaalpha/ }).waitFor();
+    expect(await Bun.file(path).text()).toBe('alpha beta');
+});
+
 test('workspace drafts reach IDE recovery without saving the project file', async () => {
     const path = `${fixture}/draft.txt`;
     await Bun.write(path, 'original');

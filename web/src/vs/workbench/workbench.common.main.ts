@@ -214,9 +214,6 @@ import '@/vs/workbench/contrib/speech/browser/speech.contribution.js';
 
 import '@/vs/workbench/contrib/imageCarousel/browser/imageCarousel.contribution.js';
 
-// Screenshot Tool
-import '@/vs/workbench/contrib/screenshotTool/browser/screenshotTool.contribution.js';
-
 // Interactive
 import '@/vs/workbench/contrib/interactive/browser/interactive.contribution.js';
 
