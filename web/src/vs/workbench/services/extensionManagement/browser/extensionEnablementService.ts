@@ -11,7 +11,6 @@ import { Disposable, toDisposable } from '@/vs/base/common/lifecycle.js';
 import { isString } from '@/vs/base/common/types.js';
 import { localize } from '@/vs/nls.js';
 import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IDefaultAccountService } from '@/vs/platform/defaultAccount/common/defaultAccount.js';
 import { StorageManager } from '@/vs/platform/extensionManagement/common/extensionEnablementService.js';
 import {
     DISABLED_EXTENSIONS_STORAGE_PATH,
@@ -35,8 +34,6 @@ import {
     EXTENSIONS_AGENTS_WINDOW_MANAGEMENT,
     ExtensionType,
     IExtension,
-    IExtensionManifest,
-    isAuthenticationProviderExtension,
     isLanguagePackExtension,
     isResolverExtension
 } from '@/vs/platform/extensions/common/extensions.js';
@@ -103,8 +100,6 @@ export class ExtensionEnablementService extends Disposable implements IWorkbench
         private readonly configurationService: IConfigurationService,
         @IExtensionManagementServerService
         private readonly extensionManagementServerService: IExtensionManagementServerService,
-        @IDefaultAccountService
-        private readonly defaultAccountService: IDefaultAccountService,
         @ILifecycleService private readonly lifecycleService: ILifecycleService,
         @INotificationService
         private readonly notificationService: INotificationService,
@@ -262,25 +257,7 @@ export class ExtensionEnablementService extends Disposable implements IWorkbench
     }
 
     canChangeWorkspaceEnablement(extension: IExtension): boolean {
-        if (!this.canChangeEnablement(extension)) {
-            return false;
-        }
-
-        try {
-            this.throwErrorIfCannotChangeWorkspaceEnablement(extension);
-            return true;
-        } catch {
-            return false;
-        }
-    }
-
-    private isDefaultAuthProviderExtension(manifest: IExtensionManifest): boolean {
-        if (!isAuthenticationProviderExtension(manifest)) {
-            return false;
-        }
-
-        const defaultAccountAuthProvider = this.defaultAccountService.getDefaultAccountAuthenticationProvider();
-        return manifest.contributes!.authentication!.some((a) => a.id === defaultAccountAuthProvider.id);
+        return this.hasWorkspace && this.canChangeEnablement(extension);
     }
 
     private throwErrorIfCannotChangeEnablement(extension: IExtension, donotCheckDependencies?: boolean): void {
@@ -289,16 +266,6 @@ export class ExtensionEnablementService extends Disposable implements IWorkbench
                 localize(
                     'cannot disable language pack extension',
                     'Cannot change enablement of {0} extension because it contributes language packs.',
-                    extension.manifest.displayName || extension.identifier.id
-                )
-            );
-        }
-
-        if (this.isDefaultAuthProviderExtension(extension.manifest)) {
-            throw new Error(
-                localize(
-                    'cannot disable default account auth extension',
-                    'Cannot change enablement of {0} extension because the default account depends on it.',
                     extension.manifest.displayName || extension.identifier.id
                 )
             );
@@ -396,22 +363,6 @@ export class ExtensionEnablementService extends Disposable implements IWorkbench
         }
     }
 
-    private throwErrorIfCannotChangeWorkspaceEnablement(extension: IExtension): void {
-        if (!this.hasWorkspace) {
-            throw new Error(localize('noWorkspace', 'No workspace.'));
-        }
-
-        if (this.isDefaultAuthProviderExtension(extension.manifest)) {
-            throw new Error(
-                localize(
-                    'cannot disable default account auth extension in workspace',
-                    'Cannot change enablement of {0} extension in workspace because the default account depends on it.',
-                    extension.manifest.displayName || extension.identifier.id
-                )
-            );
-        }
-    }
-
     async setEnablement(extensions: IExtension[], newState: EnablementState): Promise<boolean[]> {
         await this.extensionsManager.whenInitialized();
 
@@ -426,10 +377,11 @@ export class ExtensionEnablementService extends Disposable implements IWorkbench
 
         const workspace =
             newState === EnablementState.DisabledWorkspace || newState === EnablementState.EnabledWorkspace;
-        for (const extension of extensions) {
-            if (workspace) {
-                this.throwErrorIfCannotChangeWorkspaceEnablement(extension);
-            } else {
+        if (workspace && !this.hasWorkspace) {
+            throw new Error(localize('noWorkspace', 'No workspace.'));
+        }
+        if (!workspace) {
+            for (const extension of extensions) {
                 this.throwErrorIfCannotChangeEnablement(extension);
             }
         }

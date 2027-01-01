@@ -26,7 +26,6 @@ import {
     IProcessProperty,
     IProcessPropertyMap,
     IProcessReadyEvent,
-    IProcessReadyWindowsPty,
     IShellLaunchConfig,
     ITerminalBackend,
     ITerminalContributions,
@@ -367,30 +366,6 @@ export const enum ProcessState {
     // The process was killed by itself, for example the shell crashed or `exit`
     // was run.
     KilledByProcess = 6
-}
-
-export interface ITerminalProcessExtHostProxy extends IDisposable {
-    readonly instanceId: number;
-
-    emitData(data: string): void;
-    emitProcessProperty(property: IProcessProperty): void;
-    emitReady(pid: number, cwd: string, windowsPty: IProcessReadyWindowsPty | undefined): void;
-    emitExit(exitCode: number | undefined): void;
-
-    readonly onInput: Event<string>;
-    readonly onBinary: Event<string>;
-    readonly onResize: Event<{ cols: number; rows: number }>;
-    readonly onAcknowledgeDataEvent: Event<number>;
-    readonly onShutdown: Event<boolean>;
-    readonly onRequestInitialCwd: Event<void>;
-    readonly onRequestCwd: Event<void>;
-}
-
-export interface IStartExtensionTerminalRequest {
-    proxy: ITerminalProcessExtHostProxy;
-    cols: number;
-    rows: number;
-    callback: (error: ITerminalLaunchError | undefined) => void;
 }
 
 export interface ITerminalStatus {

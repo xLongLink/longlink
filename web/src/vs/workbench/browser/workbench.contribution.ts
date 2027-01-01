@@ -26,7 +26,7 @@ import {
 } from '@/vs/workbench/common/configuration.js';
 import { registerWorkbenchContribution2, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
 import { NotificationsPosition, NotificationsSettings } from '@/vs/workbench/common/notifications.js';
-import { ACCOUNTS_AVATAR_SETTING } from '@/vs/workbench/services/authentication/common/authentication.js';
+import { ACCOUNTS_AVATAR_SETTING } from '@/vs/workbench/common/activity.js';
 import { CustomEditorLabelService } from '@/vs/workbench/services/editor/common/customEditorLabelService.js';
 import { MOUSE_BACK_FORWARD_NAVIGATION_SETTING } from '@/vs/workbench/services/history/common/history.js';
 import {

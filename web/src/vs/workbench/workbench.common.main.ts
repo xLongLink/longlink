@@ -7,7 +7,7 @@
 
 import '@/vs/editor/editor.all.js';
 
-import '@/vs/workbench/api/browser/extensionHost.contribution.js';
+import '@/vs/workbench/api/browser/extensionPoints.contribution.js';
 import '@/vs/workbench/browser/workbench.contribution.js';
 import '@/vs/workbench/browser/workbench.zenMode.contribution.js';
 
@@ -101,12 +101,6 @@ import '@/vs/workbench/services/filesConfiguration/common/filesConfigurationServ
 import '@/vs/workbench/services/views/browser/viewDescriptorService.js';
 import '@/vs/workbench/services/views/browser/viewsService.js';
 import '@/vs/workbench/services/quickinput/browser/quickInputService.js';
-import '@/vs/workbench/services/authentication/browser/authenticationService.js';
-import '@/vs/workbench/services/authentication/browser/authenticationExtensionsService.js';
-import '@/vs/workbench/services/authentication/browser/authenticationUsageService.js';
-import '@/vs/workbench/services/authentication/browser/authenticationAccessService.js';
-import '@/vs/workbench/services/authentication/browser/dynamicAuthenticationProviderStorageService.js';
-import '@/vs/workbench/services/authentication/browser/authenticationQueryService.js';
 import '@/vs/platform/hover/browser/hoverService.js';
 import '@/vs/platform/userInteraction/browser/userInteractionServiceImpl.js';
 import '@/vs/workbench/services/outline/browser/outlineService.js';
@@ -253,9 +247,6 @@ import '@/vs/workbench/contrib/scm/browser/scm.service.contribution.js';
 // Markers
 import '@/vs/workbench/contrib/markers/browser/markers.contribution.js';
 
-// Process Explorer
-import '@/vs/workbench/contrib/processExplorer/browser/processExplorer.contribution.js';
-
 // Merge Editor
 import '@/vs/workbench/contrib/mergeEditor/browser/mergeEditor.contribution.js';
 import '@/vs/workbench/contrib/mergeEditor/browser/mergeMarkers/conflictActions.js';
@@ -353,9 +344,6 @@ import '@/vs/workbench/contrib/languageDetection/browser/languageDetection.contr
 // Language Status
 import '@/vs/workbench/contrib/languageStatus/browser/languageStatus.contribution.js';
 
-// Authentication
-import '@/vs/workbench/contrib/authentication/browser/authentication.contribution.js';
-
 // Code Actions
 import '@/vs/workbench/contrib/codeActions/browser/codeActions.contribution.js';
 
@@ -380,9 +368,6 @@ import '@/vs/workbench/contrib/accessibility/browser/accessibility.contribution.
 
 // Metered Connection
 import '@/vs/workbench/contrib/meteredConnection/browser/meteredConnection.contribution.js';
-
-// Share
-import '@/vs/workbench/contrib/share/browser/share.contribution.js';
 
 // Synchronized Scrolling
 import '@/vs/workbench/contrib/scrollLocking/browser/scrollLocking.contribution.js';

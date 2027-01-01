@@ -7,7 +7,6 @@ import assert from 'assert';
 import { asPromise } from '@/vs/base/common/async.js';
 import { encodeHex, VSBuffer } from '@/vs/base/common/buffer.js';
 import { IStringDictionary } from '@/vs/base/common/collections.js';
-import { IDefaultAccountAuthenticationProvider } from '@/vs/base/common/defaultAccount.js';
 import { handleAsync } from '@/vs/base/common/errors.js';
 import { Emitter, Event } from '@/vs/base/common/event.js';
 import { DisposableStore } from '@/vs/base/common/lifecycle.js';
@@ -20,7 +19,6 @@ import {
     IConfigurationChangeEvent,
     IConfigurationService
 } from '@/vs/platform/configuration/common/configuration.js';
-import { IDefaultAccountService } from '@/vs/platform/defaultAccount/common/defaultAccount.js';
 import { AllowedExtensionsService } from '@/vs/platform/extensionManagement/common/allowedExtensionsService.js';
 import { GlobalExtensionEnablementService } from '@/vs/platform/extensionManagement/common/extensionEnablementService.js';
 import {
@@ -179,15 +177,6 @@ export class TestExtensionEnablementService extends ExtensionEnablementService {
             workbenchExtensionManagementService,
             instantiationService.get(IConfigurationService),
             extensionManagementServerService,
-            instantiationService.get(IDefaultAccountService) ||
-                instantiationService.stub(
-                    IDefaultAccountService,
-                    new (class extends mock<IDefaultAccountService>() {
-                        override getDefaultAccountAuthenticationProvider(): IDefaultAccountAuthenticationProvider {
-                            return { id: 'default-auth-provider', name: 'default-auth-provider', enterprise: false };
-                        }
-                    })()
-                ),
             instantiationService.get(ILifecycleService) ||
                 instantiationService.stub(ILifecycleService, disposables.add(new TestLifecycleService())),
             instantiationService.get(INotificationService) ||
@@ -644,21 +633,6 @@ suite('ExtensionEnablementService Test', () => {
         assert.strictEqual(testObject.getEnablementState(dep), EnablementState.EnabledGlobally);
     });
 
-    test('test enable an extension in workspace with a dependency extension that has auth providers', async () => {
-        installed.push(
-            ...[
-                aLocalExtension2('pub.a', { extensionDependencies: ['pub.b'] }),
-                aLocalExtension('pub.b', { authentication: [{ id: 'a', label: 'a' }] })
-            ]
-        );
-        const target = installed[0];
-        await testObject.waitUntilInitialized();
-        await testObject.setEnablement([target], EnablementState.DisabledWorkspace);
-        await testObject.setEnablement([target], EnablementState.EnabledWorkspace);
-        assert.ok(testObject.isEnabled(target));
-        assert.strictEqual(testObject.getEnablementState(target), EnablementState.EnabledWorkspace);
-    });
-
     test('test enable an extension with a dependency extension that cannot be enabled', async () => {
         instantiationService.stub(
             IExtensionManagementServerService,
@@ -749,13 +723,6 @@ suite('ExtensionEnablementService Test', () => {
         );
     });
 
-    test('test canChangeEnablement return true for auth extension', () => {
-        assert.strictEqual(
-            testObject.canChangeEnablement(aLocalExtension('pub.a', { authentication: [{ id: 'a', label: 'a' }] })),
-            true
-        );
-    });
-
     test('test canChangeWorkspaceEnablement return true', () => {
         assert.strictEqual(testObject.canChangeWorkspaceEnablement(aLocalExtension('pub.a')), true);
     });
@@ -763,15 +730,6 @@ suite('ExtensionEnablementService Test', () => {
     test('test canChangeWorkspaceEnablement return false if there is no workspace', () => {
         instantiationService.stub(IWorkspaceContextService, 'getWorkbenchState', WorkbenchState.EMPTY);
         assert.strictEqual(testObject.canChangeWorkspaceEnablement(aLocalExtension('pub.a')), false);
-    });
-
-    test('test canChangeWorkspaceEnablement return true for auth extension when it is not the default provider', () => {
-        assert.strictEqual(
-            testObject.canChangeWorkspaceEnablement(
-                aLocalExtension('pub.a', { authentication: [{ id: 'a', label: 'a' }] })
-            ),
-            true
-        );
     });
 
     test('test canChangeEnablement return false when extensions are disabled in environment', () => {

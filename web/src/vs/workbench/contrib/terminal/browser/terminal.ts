@@ -63,10 +63,8 @@ import {} from '@/vs/workbench/services/editor/common/editorService.js';
 import {
     IRegisterContributedProfileArgs,
     IRemoteTerminalAttachTarget,
-    IStartExtensionTerminalRequest,
     ITerminalConfiguration,
     ITerminalFont,
-    ITerminalProcessExtHostProxy,
     ITerminalProcessInfo
 } from '@/vs/workbench/contrib/terminal/common/terminal.js';
 import type { TerminalEditorInput } from '@/vs/workbench/contrib/terminal/browser/terminalEditorInput.js';
@@ -384,7 +382,6 @@ export interface ITerminalService extends ITerminalInstanceHost {
 
     readonly onDidCreateInstance: Event<ITerminalInstance>;
     readonly onDidChangeInstanceDimensions: Event<ITerminalInstance>;
-    readonly onDidRequestStartExtensionTerminal: Event<IStartExtensionTerminalRequest>;
     readonly onDidRegisterProcessSupport: Event<void>;
     readonly onDidChangeConnectionState: Event<void>;
 
@@ -467,11 +464,6 @@ export interface ITerminalService extends ITerminalInstanceHost {
 
     setContainers(panelContainer: HTMLElement, terminalContainer: HTMLElement): void | Promise<void>;
 
-    requestStartExtensionTerminal(
-        proxy: ITerminalProcessExtHostProxy,
-        cols: number,
-        rows: number
-    ): Promise<ITerminalLaunchError | undefined>;
     isAttachedToTerminal(remoteTerm: IRemoteTerminalAttachTarget): boolean;
     safeDisposeTerminal(instance: ITerminalInstance): Promise<void>;
 
@@ -873,7 +865,6 @@ export interface ITerminalInstance extends IBaseTerminalInstance {
 
     readonly onProcessIdReady: Event<ITerminalInstance>;
     readonly onProcessReplayComplete: Event<void>;
-    readonly onRequestExtHostProcess: Event<ITerminalInstance>;
     readonly onDimensionsChanged: Event<void>;
     readonly onMaximumDimensionsChanged: Event<void>;
     readonly onDidChangeHasChildProcesses: Event<boolean>;
