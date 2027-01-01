@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { Color, HSLA, HSVA, RGBA } from '@/vs/base/common/color.js';
+import { Color, HSLA, HSVA, RGBA, blend, ensureContrast } from '@/vs/base/common/color.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 suite('Color', () => {
@@ -81,19 +81,19 @@ suite('Color', () => {
 
     test('blending', () => {
         assert.deepStrictEqual(
-            new Color(new RGBA(0, 0, 0, 0)).blend(new Color(new RGBA(243, 34, 43))),
+            blend(new Color(new RGBA(0, 0, 0, 0)), new Color(new RGBA(243, 34, 43))),
             new Color(new RGBA(243, 34, 43))
         );
         assert.deepStrictEqual(
-            new Color(new RGBA(255, 255, 255)).blend(new Color(new RGBA(243, 34, 43))),
+            blend(new Color(new RGBA(255, 255, 255)), new Color(new RGBA(243, 34, 43))),
             new Color(new RGBA(255, 255, 255))
         );
         assert.deepStrictEqual(
-            new Color(new RGBA(122, 122, 122, 0.7)).blend(new Color(new RGBA(243, 34, 43))),
+            blend(new Color(new RGBA(122, 122, 122, 0.7)), new Color(new RGBA(243, 34, 43))),
             new Color(new RGBA(158, 95, 98))
         );
         assert.deepStrictEqual(
-            new Color(new RGBA(0, 0, 0, 0.58)).blend(new Color(new RGBA(255, 255, 255, 0.33))),
+            blend(new Color(new RGBA(0, 0, 0, 0.58)), new Color(new RGBA(255, 255, 255, 0.33))),
             new Color(new RGBA(49, 49, 49, 0.719))
         );
     });
@@ -732,7 +732,7 @@ suite('Color', () => {
     const assertContrastRatio = (background: number, foreground: number, ratio: number, expected = foreground) => {
         const bgColor = rgbaFromInt(background);
         const fgColor = rgbaFromInt(foreground);
-        assert.deepStrictEqual(bgColor.ensureConstrast(fgColor, ratio).rgba, rgbaFromInt(expected).rgba);
+        assert.deepStrictEqual(ensureContrast(bgColor, fgColor, ratio).rgba, rgbaFromInt(expected).rgba);
     };
 
     // https://github.com/xtermjs/xterm.js/blob/44f9fa39ae03e2ca6d28354d88a399608686770e/src/common/Color.test.ts#L355

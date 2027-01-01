@@ -6,6 +6,14 @@
 import { LRUCachedFunction } from '@/vs/base/common/cache.js';
 import { CharCode } from '@/vs/base/common/charCode.js';
 import { Lazy } from '@/vs/base/common/lazy.js';
+import { equalsIgnoreCase, isHighSurrogate, isLowSurrogate, isEmojiImprecise } from '@/vs/base/common/monacoCore.js';
+
+export {
+    trim, ltrim, rtrim, compare, compareSubstring, compareIgnoreCase, compareSubstringIgnoreCase,
+    isAsciiDigit, isLowerAsciiLetter, isUpperAsciiLetter, equalsIgnoreCase, startsWithIgnoreCase, endsWithIgnoreCase,
+    commonPrefixLength, commonSuffixLength, isHighSurrogate, isLowSurrogate, computeCodePoint,
+    isFullWidthCharacter, isEmojiImprecise
+} from '@/vs/base/common/monacoCore.js';
 
 export function isFalsyOrWhitespace(str: string | undefined): boolean {
     if (!str || typeof str !== 'string') {
@@ -174,71 +182,6 @@ export function truncateLongLines(value: string, maxLineLength: number, suffix =
     return result === undefined ? value : result + value.substring(copiedUpTo);
 }
 
-/**
- * Removes all occurrences of needle from the beginning and end of haystack.
- * @param haystack string to trim
- * @param needle the thing to trim (default is a blank)
- */
-export function trim(haystack: string, needle: string = ' '): string {
-    const trimmed = ltrim(haystack, needle);
-    return rtrim(trimmed, needle);
-}
-
-/**
- * Removes all occurrences of needle from the beginning of haystack.
- * @param haystack string to trim
- * @param needle the thing to trim
- */
-export function ltrim(haystack: string, needle: string): string {
-    if (!haystack || !needle) {
-        return haystack;
-    }
-
-    const needleLen = needle.length;
-    let offset = 0;
-    if (needleLen === 1) {
-        const ch = needle.charCodeAt(0);
-        while (offset < haystack.length && haystack.charCodeAt(offset) === ch) {
-            offset++;
-        }
-    } else {
-        while (haystack.startsWith(needle, offset)) {
-            offset += needleLen;
-        }
-    }
-    return haystack.substring(offset);
-}
-
-/**
- * Removes all occurrences of needle from the end of haystack.
- * @param haystack string to trim
- * @param needle the thing to trim
- */
-export function rtrim(haystack: string, needle: string): string {
-    if (!haystack || !needle) {
-        return haystack;
-    }
-
-    const needleLen = needle.length;
-    const haystackLen = haystack.length;
-
-    if (needleLen === 1) {
-        let end = haystackLen;
-        const ch = needle.charCodeAt(0);
-        while (end > 0 && haystack.charCodeAt(end - 1) === ch) {
-            end--;
-        }
-        return haystack.substring(0, end);
-    }
-
-    let offset = haystackLen;
-    while (offset > 0 && haystack.endsWith(needle, offset)) {
-        offset -= needleLen;
-    }
-
-    return haystack.substring(0, offset);
-}
-
 export function convertSimple2RegExpPattern(pattern: string): string {
     return pattern.replace(/[-\\{}+?|^$.,[\]()#\s]/g, '\\$&').replace(/[*]/g, '.*');
 }
@@ -398,184 +341,8 @@ export function replaceAsync(
     return Promise.all(parts.map((value) => Promise.resolve(value))).then((p) => p.join(''));
 }
 
-export function compare(a: string, b: string): number {
-    if (a < b) {
-        return -1;
-    } else if (a > b) {
-        return 1;
-    } else {
-        return 0;
-    }
-}
-
-export function compareSubstring(
-    a: string,
-    b: string,
-    aStart: number = 0,
-    aEnd: number = a.length,
-    bStart: number = 0,
-    bEnd: number = b.length
-): number {
-    for (; aStart < aEnd && bStart < bEnd; aStart++, bStart++) {
-        const codeA = a.charCodeAt(aStart);
-        const codeB = b.charCodeAt(bStart);
-        if (codeA < codeB) {
-            return -1;
-        } else if (codeA > codeB) {
-            return 1;
-        }
-    }
-    const aLen = aEnd - aStart;
-    const bLen = bEnd - bStart;
-    if (aLen < bLen) {
-        return -1;
-    } else if (aLen > bLen) {
-        return 1;
-    }
-    return 0;
-}
-
-export function compareIgnoreCase(a: string, b: string): number {
-    return compareSubstringIgnoreCase(a, b, 0, a.length, 0, b.length);
-}
-
-export function compareSubstringIgnoreCase(
-    a: string,
-    b: string,
-    aStart: number = 0,
-    aEnd: number = a.length,
-    bStart: number = 0,
-    bEnd: number = b.length
-): number {
-    for (; aStart < aEnd && bStart < bEnd; aStart++, bStart++) {
-        let codeA = a.charCodeAt(aStart);
-        let codeB = b.charCodeAt(bStart);
-
-        if (codeA === codeB) {
-            // equal
-            continue;
-        }
-
-        if (codeA >= 128 || codeB >= 128) {
-            // not ASCII letters -> fallback to lower-casing strings
-            return compare(a.substring(aStart, aEnd).toLowerCase(), b.substring(bStart, bEnd).toLowerCase());
-        }
-
-        // mapper lower-case ascii letter onto upper-case varinats
-        // [97-122] (lower ascii) --> [65-90] (upper ascii)
-        if (isLowerAsciiLetter(codeA)) {
-            codeA -= 32;
-        }
-        if (isLowerAsciiLetter(codeB)) {
-            codeB -= 32;
-        }
-
-        // compare both code points
-        const diff = codeA - codeB;
-        if (diff === 0) {
-            continue;
-        }
-
-        return diff;
-    }
-
-    const aLen = aEnd - aStart;
-    const bLen = bEnd - bStart;
-
-    if (aLen < bLen) {
-        return -1;
-    } else if (aLen > bLen) {
-        return 1;
-    }
-
-    return 0;
-}
-
-export function isAsciiDigit(code: CharCode): boolean {
-    return code >= CharCode.Digit0 && code <= CharCode.Digit9;
-}
-
-export function isLowerAsciiLetter(code: CharCode): boolean {
-    return code >= CharCode.a && code <= CharCode.z;
-}
-
-export function isUpperAsciiLetter(code: CharCode): boolean {
-    return code >= CharCode.A && code <= CharCode.Z;
-}
-
-export function equalsIgnoreCase(a: string, b: string): boolean {
-    return a.length === b.length && compareSubstringIgnoreCase(a, b) === 0;
-}
-
 export function equals(a: string | undefined, b: string | undefined, ignoreCase?: boolean): boolean {
     return a === b || (!!ignoreCase && a !== undefined && b !== undefined && equalsIgnoreCase(a, b));
-}
-
-export function startsWithIgnoreCase(str: string, candidate: string): boolean {
-    const len = candidate.length;
-    return len <= str.length && compareSubstringIgnoreCase(str, candidate, 0, len) === 0;
-}
-
-export function endsWithIgnoreCase(str: string, candidate: string): boolean {
-    const len = str.length;
-    const start = len - candidate.length;
-    return start >= 0 && compareSubstringIgnoreCase(str, candidate, start, len) === 0;
-}
-
-/**
- * @returns the length of the common prefix of the two strings.
- */
-export function commonPrefixLength(a: string, b: string): number {
-    const len = Math.min(a.length, b.length);
-    let i: number;
-
-    for (i = 0; i < len; i++) {
-        if (a.charCodeAt(i) !== b.charCodeAt(i)) {
-            return i;
-        }
-    }
-
-    return len;
-}
-
-/**
- * @returns the length of the common suffix of the two strings.
- */
-export function commonSuffixLength(a: string, b: string): number {
-    const len = Math.min(a.length, b.length);
-    let i: number;
-
-    const aLastIndex = a.length - 1;
-    const bLastIndex = b.length - 1;
-
-    for (i = 0; i < len; i++) {
-        if (a.charCodeAt(aLastIndex - i) !== b.charCodeAt(bLastIndex - i)) {
-            return i;
-        }
-    }
-
-    return len;
-}
-
-/**
- * See http://en.wikipedia.org/wiki/Surrogate_pair
- */
-export function isHighSurrogate(charCode: number): boolean {
-    return 0xd800 <= charCode && charCode <= 0xdbff;
-}
-
-/**
- * See http://en.wikipedia.org/wiki/Surrogate_pair
- */
-export function isLowSurrogate(charCode: number): boolean {
-    return 0xdc00 <= charCode && charCode <= 0xdfff;
-}
-
-/**
- * See http://en.wikipedia.org/wiki/Surrogate_pair
- */
-export function computeCodePoint(highSurrogate: number, lowSurrogate: number): number {
-    return ((highSurrogate - 0xd800) << 10) + (lowSurrogate - 0xdc00) + 0x10000;
 }
 
 export const graphemeSegmenter = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
@@ -661,76 +428,6 @@ export function containsUnusualLineTerminators(str: string): boolean {
  */
 export function escapeControlAndFormatCharacters(str: string): string {
     return str.replace(/[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/gu, (character) => `\\u{${character.codePointAt(0)?.toString(16)}}`);
-}
-
-export function isFullWidthCharacter(charCode: number): boolean {
-    // Do a cheap trick to better support wrapping of wide characters, treat them as 2 columns
-    // http://jrgraphix.net/research/unicode_blocks.php
-    //          2E80 - 2EFF   CJK Radicals Supplement
-    //          2F00 - 2FDF   Kangxi Radicals
-    //          2FF0 - 2FFF   Ideographic Description Characters
-    //          3000 - 303F   CJK Symbols and Punctuation
-    //          3040 - 309F   Hiragana
-    //          30A0 - 30FF   Katakana
-    //          3100 - 312F   Bopomofo
-    //          3130 - 318F   Hangul Compatibility Jamo
-    //          3190 - 319F   Kanbun
-    //          31A0 - 31BF   Bopomofo Extended
-    //          31F0 - 31FF   Katakana Phonetic Extensions
-    //          3200 - 32FF   Enclosed CJK Letters and Months
-    //          3300 - 33FF   CJK Compatibility
-    //          3400 - 4DBF   CJK Unified Ideographs Extension A
-    //          4DC0 - 4DFF   Yijing Hexagram Symbols
-    //          4E00 - 9FFF   CJK Unified Ideographs
-    //          A000 - A48F   Yi Syllables
-    //          A490 - A4CF   Yi Radicals
-    //          AC00 - D7AF   Hangul Syllables
-    // [IGNORE] D800 - DB7F   High Surrogates
-    // [IGNORE] DB80 - DBFF   High Private Use Surrogates
-    // [IGNORE] DC00 - DFFF   Low Surrogates
-    // [IGNORE] E000 - F8FF   Private Use Area
-    //          F900 - FAFF   CJK Compatibility Ideographs
-    // [IGNORE] FB00 - FB4F   Alphabetic Presentation Forms
-    // [IGNORE] FB50 - FDFF   Arabic Presentation Forms-A
-    // [IGNORE] FE00 - FE0F   Variation Selectors
-    // [IGNORE] FE20 - FE2F   Combining Half Marks
-    // [IGNORE] FE30 - FE4F   CJK Compatibility Forms
-    // [IGNORE] FE50 - FE6F   Small Form Variants
-    // [IGNORE] FE70 - FEFF   Arabic Presentation Forms-B
-    //          FF00 - FFEF   Halfwidth and Fullwidth Forms
-    //               [https://en.wikipedia.org/wiki/Halfwidth_and_fullwidth_forms]
-    //               of which FF01 - FF5E fullwidth ASCII of 21 to 7E
-    //               and FFE0 - FFE6 fullwidth symbol variants
-    // [IGNORE]    and FF65 - FFDC halfwidth of Katakana and Hangul
-    // [IGNORE] FFF0 - FFFF   Specials
-    return (
-        (charCode >= 0x2e80 && charCode <= 0xd7af) ||
-        (charCode >= 0xf900 && charCode <= 0xfaff) ||
-        (charCode >= 0xff01 && charCode <= 0xff5e) ||
-        (charCode >= 0xffe0 && charCode <= 0xffe6)
-    );
-}
-
-/**
- * A fast function (therefore imprecise) to check if code points are emojis.
- * Generated using https://github.com/alexdima/unicode-utils/blob/main/emoji-test.js
- */
-export function isEmojiImprecise(x: number): boolean {
-    return (
-        (x >= 0x1f1e6 && x <= 0x1f1ff) ||
-        x === 8986 ||
-        x === 8987 ||
-        x === 9200 ||
-        x === 9203 ||
-        (x >= 9728 && x <= 10175) ||
-        x === 11088 ||
-        x === 11093 ||
-        (x >= 127744 && x <= 128591) ||
-        (x >= 128640 && x <= 128764) ||
-        (x >= 128992 && x <= 129008) ||
-        (x >= 129280 && x <= 129535) ||
-        (x >= 129648 && x <= 129782)
-    );
 }
 
 /**

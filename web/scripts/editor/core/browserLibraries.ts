@@ -11,6 +11,7 @@ import { build, write } from 'bun';
 const browserLibraries = [
     'vs/base/browser/dompurify/dompurify',
     'ui/base/lit',
+    'ui/base/floating',
     'vs/base/common/yaml-parser',
     'vs/base/common/marked/marked',
     'vs/base/common/semver/semver',
