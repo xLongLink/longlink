@@ -9,7 +9,6 @@ import { IAction } from '@/vs/base/common/actions.js';
 import { disposableTimeout } from '@/vs/base/common/async.js';
 import { KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
 import { Disposable, DisposableStore, IDisposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
-import '@/vs/platform/actionWidget/browser/actionWidget.css';
 import { StandardMouseEvent } from '@/vs/base/browser/mouseEvent.js';
 import { IListAccessibilityProvider } from '@/ui/base/list/listWidget.js';
 import { localize, localize2 } from '@/vs/nls.js';
@@ -29,12 +28,12 @@ import {
     IActionListOptions,
     IActionListUpdateOptions,
     previewSelectedActionCommand
-} from '@/vs/platform/actionWidget/browser/actionList.js';
+} from '@/ui/base/actionWidget/actionList.js';
 import {
     ACTION_WIDGET_ANIMATED_CLASS,
     ACTION_WIDGET_DROPDOWN_MOTION_CLASS,
     finishActionWidgetOpeningAnimation
-} from '@/vs/platform/actionWidget/browser/actionWidgetMotion.js';
+} from '@/ui/base/actionWidget/actionWidgetMotion.js';
 
 registerColor(
     'actionBar.toggledBackground',

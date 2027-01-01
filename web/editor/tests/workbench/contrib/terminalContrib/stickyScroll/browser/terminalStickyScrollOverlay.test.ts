@@ -29,9 +29,9 @@ import { ITerminalContributionContext } from '@/vs/workbench/contrib/terminal/br
 import { importXterm, XtermAddonImporter } from '@/vs/workbench/contrib/terminal/browser/xterm/xtermAddonImporter.js';
 import { TerminalStickyScrollContribution } from '@/vs/workbench/contrib/terminalContrib/stickyScroll/browser/terminalStickyScrollContribution.js';
 import { workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
-import '@/vs/workbench/contrib/terminal/browser/media/terminal.css';
-import '@/vs/workbench/contrib/terminal/browser/media/xterm.css';
-import '@/vs/workbench/contrib/modernUI/browser/media/padding.css';
+import '@/ui/features/terminal/media/terminal.css';
+import '@/ui/features/terminal/media/xterm.css';
+import '@/ui/features/modernUI/media/padding.css';
 
 suite('TerminalStickyScrollOverlay', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

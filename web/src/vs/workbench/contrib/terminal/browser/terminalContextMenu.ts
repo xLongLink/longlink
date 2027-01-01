@@ -10,7 +10,7 @@ import { asArray } from '@/vs/base/common/arrays.js';
 import { dispose, IDisposable } from '@/vs/base/common/lifecycle.js';
 import { MarshalledId } from '@/vs/base/common/marshallingIds.js';
 import { SingleOrMany } from '@/vs/base/common/types.js';
-import { getFlatContextMenuActions } from '@/vs/platform/actions/browser/menuEntryActionViewItem.js';
+import { getFlatContextMenuActions } from '@/ui/base/actions/menuEntryActionViewItem.js';
 import { IMenu } from '@/vs/platform/actions/common/actions.js';
 import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
 

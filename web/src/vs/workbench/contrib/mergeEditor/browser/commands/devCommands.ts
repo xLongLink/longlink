@@ -21,7 +21,7 @@ import { IQuickInputService } from '@/vs/platform/quickinput/common/quickInput.j
 import { IResourceMergeEditorInput } from '@/vs/workbench/common/editor.js';
 import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import { ctxIsMergeEditor, MergeEditorContents } from '@/vs/workbench/contrib/mergeEditor/common/mergeEditor.js';
-import { MergeEditor } from '@/vs/workbench/contrib/mergeEditor/browser/view/mergeEditor.js';
+import { MergeEditor } from '@/ui/features/mergeEditor/view/mergeEditor.js';
 
 const MERGE_EDITOR_CATEGORY: ILocalizedString = localize2('mergeEditor', 'Merge Editor (Dev)');
 

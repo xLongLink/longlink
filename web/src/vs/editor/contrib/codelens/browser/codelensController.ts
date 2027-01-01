@@ -43,7 +43,7 @@ import {
 import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
 import { CodeLensItem, CodeLensModel, getCodeLensModel } from '@/vs/editor/contrib/codelens/browser/codelens.js';
 import { ICodeLensCache } from '@/vs/editor/contrib/codelens/browser/codeLensCache.js';
-import { CodeLensHelper, CodeLensWidget } from '@/vs/editor/contrib/codelens/browser/codelensWidget.js';
+import { CodeLensHelper, CodeLensWidget } from '@/ui/editor/codelens/codelensWidget.js';
 
 export class CodeLensContribution implements IEditorContribution {
     static readonly ID: string = 'css.editor.codeLens';

@@ -7,8 +7,8 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
-import { MinimapCharRendererFactory } from '@/vs/editor/browser/viewParts/minimap/minimapCharRendererFactory.js';
-import { Constants } from '@/vs/editor/browser/viewParts/minimap/minimapCharSheet.js';
+import { MinimapCharRendererFactory } from '@/ui/editor/viewParts/minimap/minimapCharRendererFactory.js';
+import { Constants } from '@/ui/editor/viewParts/minimap/minimapCharSheet.js';
 import { RGBA8 } from '@/vs/editor/common/core/misc/rgba.js';
 
 suite('MinimapCharRenderer', () => {

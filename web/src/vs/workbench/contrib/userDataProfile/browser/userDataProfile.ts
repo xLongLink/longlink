@@ -60,7 +60,7 @@ import {
     UserDataProfilesEditor,
     UserDataProfilesEditorInput,
     UserDataProfilesEditorInputSerializer
-} from '@/vs/workbench/contrib/userDataProfile/browser/userDataProfilesEditor.js';
+} from '@/ui/features/userDataProfile/userDataProfilesEditor.js';
 
 export const OpenProfileMenu = new MenuId('OpenProfile');
 const ProfilesMenu = new MenuId('Profiles');

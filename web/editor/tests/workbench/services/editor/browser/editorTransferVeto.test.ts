@@ -23,7 +23,7 @@ import { TestInstantiationService } from '@web/editor/tests/platform/instantiati
 import { MockScopableContextKeyService } from '@web/editor/tests/platform/keybinding/common/mockKeybindingService.js';
 
 import { DraggedEditorGroupIdentifier } from '@/vs/workbench/browser/dnd.js';
-import { AuxiliaryEditorPartImpl } from '@/vs/workbench/browser/parts/editor/auxiliaryEditorPart.js';
+import { AuxiliaryEditorPartImpl } from '@/ui/workbench/parts/editor/auxiliaryEditorPart.js';
 import { IEditorGroupView } from '@/vs/workbench/browser/parts/editor/editor.js';
 import {
     CopyEditorToNewindowAction,
@@ -31,7 +31,7 @@ import {
     MoveEditorToNewWindowAction
 } from '@/vs/workbench/browser/parts/editor/editorActions.js';
 import { MoveModalEditorToMainWindowAction } from '@/vs/workbench/browser/parts/editor/editorCommands.js';
-import { EditorPart } from '@/vs/workbench/browser/parts/editor/editorPart.js';
+import { EditorPart } from '@/ui/workbench/parts/editor/editorPart.js';
 import {
     getEditorsTransferVeto,
     IEditorTransferVeto,

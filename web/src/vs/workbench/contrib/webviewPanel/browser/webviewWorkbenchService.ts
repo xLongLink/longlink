@@ -19,7 +19,7 @@ import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
 import { IEditorGroup, IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
 import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import { IOverlayWebview, IWebviewService, WebviewInitInfo } from '@/vs/workbench/contrib/webview/browser/webview.js';
-import { CONTEXT_ACTIVE_WEBVIEW_PANEL_ID } from '@/vs/workbench/contrib/webviewPanel/browser/webviewEditor.js';
+import { CONTEXT_ACTIVE_WEBVIEW_PANEL_ID } from '@/ui/features/webviewPanel/webviewEditor.js';
 import { WebviewIconPath, WebviewInput, WebviewInputInitInfo } from '@/vs/workbench/contrib/webviewPanel/browser/webviewEditorInput.js';
 
 export interface IWebViewShowOptions {

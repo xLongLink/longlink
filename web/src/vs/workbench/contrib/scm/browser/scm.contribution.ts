@@ -52,11 +52,11 @@ import {
 } from '@/vs/workbench/contrib/scm/common/scm.js';
 import { SCMActiveRepositoryController, SCMActiveResourceContextKeyController } from '@/vs/workbench/contrib/scm/browser/activity.js';
 import { SCMAccessibilityHelp } from '@/vs/workbench/contrib/scm/browser/scmAccessibilityHelp.js';
-import { SCMHistoryViewPane } from '@/vs/workbench/contrib/scm/browser/scmHistoryViewPane.js';
-import { SCMInputContextKeys } from '@/vs/workbench/contrib/scm/browser/scmInput.js';
-import { SCMRepositoriesViewPane } from '@/vs/workbench/contrib/scm/browser/scmRepositoriesViewPane.js';
-import { ContextKeys, SCMViewPane } from '@/vs/workbench/contrib/scm/browser/scmViewPane.js';
-import { SCMViewPaneContainer } from '@/vs/workbench/contrib/scm/browser/scmViewPaneContainer.js';
+import { SCMHistoryViewPane } from '@/ui/features/scm/scmHistoryViewPane.js';
+import { SCMInputContextKeys } from '@/ui/features/scm/scmInput.js';
+import { SCMRepositoriesViewPane } from '@/ui/features/scm/scmRepositoriesViewPane.js';
+import { ContextKeys, SCMViewPane } from '@/ui/features/scm/scmViewPane.js';
+import { SCMViewPaneContainer } from '@/ui/features/scm/scmViewPaneContainer.js';
 import { RepositoryPicker } from '@/vs/workbench/contrib/scm/browser/scmViewService.js';
 import { isSCMRepository } from '@/vs/workbench/contrib/scm/browser/util.js';
 import { SCMWorkingSetController } from '@/vs/workbench/contrib/scm/browser/workingSet.js';

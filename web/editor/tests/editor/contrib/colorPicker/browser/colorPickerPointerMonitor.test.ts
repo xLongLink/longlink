@@ -11,11 +11,11 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/
 
 import { ColorPickerModel } from '@/vs/editor/contrib/colorPicker/browser/colorPickerModel.js';
 import { ColorPickerWidgetType } from '@/vs/editor/contrib/colorPicker/browser/colorPickerParticipantUtils.js';
-import { SaturationBox } from '@/vs/editor/contrib/colorPicker/browser/colorPickerParts/colorPickerSaturationBox.js';
+import { SaturationBox } from '@/ui/editor/colorPicker/colorPickerParts/colorPickerSaturationBox.js';
 import {
     HueStrip,
     OpacityStrip
-} from '@/vs/editor/contrib/colorPicker/browser/colorPickerParts/colorPickerStrip.js';
+} from '@/ui/editor/colorPicker/colorPickerParts/colorPickerStrip.js';
 
 suite('Color picker pointer monitors', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

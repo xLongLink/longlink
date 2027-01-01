@@ -27,8 +27,8 @@ import { Position } from '@/vs/editor/common/core/position.js';
 import { Range } from '@/vs/editor/common/core/range.js';
 import { HoverVerbosityAction, LinkProvider } from '@/vs/editor/common/languages.js';
 import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
-import { RenderedContentHover } from '@/vs/editor/contrib/hover/browser/contentHoverRendered.js';
-import { EditorHoverStatusBar } from '@/vs/editor/contrib/hover/browser/contentHoverStatusBar.js';
+import { RenderedContentHover } from '@/ui/editor/hover/contentHoverRendered.js';
+import { EditorHoverStatusBar } from '@/ui/editor/hover/contentHoverStatusBar.js';
 import { ContentHoverResult } from '@/vs/editor/contrib/hover/browser/contentHoverTypes.js';
 import { HoverStartSource } from '@/vs/editor/contrib/hover/browser/hoverOperation.js';
 import {

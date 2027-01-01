@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 
+import { html, type TemplateResult } from '@/ui/base/lit.js';
 import { EditorElement } from '@/ui/element.js';
-import { html, type TemplateResult } from '@/vs/base/browser/lit.js';
 import { localize } from '@/vs/nls.js';
 import '@/ui/icon.js';
 

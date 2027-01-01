@@ -5,7 +5,7 @@
 
 import { asPromise } from '@/vs/base/common/async.js';
 import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import '@/vs/workbench/contrib/workspace/browser/media/workspaceTrustEditor.css';
+import '@/ui/features/workspace/media/workspaceTrustEditor.css';
 import { Codicon } from '@/vs/base/common/codicons.js';
 import { IMarkdownString, MarkdownString } from '@/vs/base/common/htmlContent.js';
 import { Disposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
@@ -83,7 +83,7 @@ import {
 } from '@/vs/workbench/services/workspaces/common/workspaceTrust.js';
 import { WORKSPACE_TRUST_SETTING_TAG } from '@/vs/workbench/contrib/preferences/common/preferences.js';
 import { MANAGE_TRUST_COMMAND_ID, WorkspaceTrustContext } from '@/vs/workbench/contrib/workspace/common/workspace.js';
-import { shieldIcon, WorkspaceTrustEditor } from '@/vs/workbench/contrib/workspace/browser/workspaceTrustEditor.js';
+import { shieldIcon, WorkspaceTrustEditor } from '@/ui/features/workspace/workspaceTrustEditor.js';
 
 const BANNER_RESTRICTED_MODE = 'workbench.banner.restrictedMode';
 const STARTUP_PROMPT_SHOWN_KEY = 'workspace.trust.startupPrompt.shown';

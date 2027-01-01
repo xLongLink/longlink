@@ -41,7 +41,7 @@ import { CoreEditingCommands } from '@/vs/editor/browser/coreCommands.js';
 import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import { observableCodeEditor } from '@/vs/editor/browser/observableCodeEditor.js';
 import { TriggerInlineEditCommandsRegistry } from '@/vs/editor/browser/triggerInlineEditCommandsRegistry.js';
-import { getOuterEditor } from '@/vs/editor/browser/widget/codeEditor/embeddedCodeEditorWidget.js';
+import { getOuterEditor } from '@/ui/editor/widget/codeEditor/embeddedCodeEditorWidget.js';
 import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
 import { Position } from '@/vs/editor/common/core/position.js';
 import { Range } from '@/vs/editor/common/core/range.js';
@@ -56,12 +56,12 @@ import {
     PrevMarkerInFilesAction
 } from '@/vs/editor/contrib/gotoError/browser/gotoError.js';
 import { InsertLineAfterAction, InsertLineBeforeAction } from '@/vs/editor/contrib/linesOperations/browser/linesOperations.js';
-import { InlineSuggestionHintsContentWidget } from '@/vs/editor/contrib/inlineCompletions/browser/hintsWidget/inlineCompletionsHintsWidget.js';
+import { InlineSuggestionHintsContentWidget } from '@/ui/editor/inlineCompletions/hintsWidget/inlineCompletionsHintsWidget.js';
 import { TextModelChangeRecorder } from '@/vs/editor/contrib/inlineCompletions/browser/model/changeRecorder.js';
 import { InlineCompletionsModel } from '@/vs/editor/contrib/inlineCompletions/browser/model/inlineCompletionsModel.js';
 import { ObservableSuggestWidgetAdapter } from '@/vs/editor/contrib/inlineCompletions/browser/model/suggestWidgetAdapter.js';
 import { ObservableContextKeyService } from '@/vs/editor/contrib/inlineCompletions/browser/utils.js';
-import { InlineSuggestionsView } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineSuggestionsView.js';
+import { InlineSuggestionsView } from '@/ui/editor/inlineCompletions/view/inlineSuggestionsView.js';
 import { inlineSuggestCommitId, jumpToNextInlineEditId } from '@/vs/editor/contrib/inlineCompletions/browser/controller/commandIds.js';
 import { setInlineCompletionsControllerGetter } from '@/vs/editor/contrib/inlineCompletions/browser/controller/common.js';
 import { InlineCompletionContextKeys } from '@/vs/editor/contrib/inlineCompletions/browser/controller/inlineCompletionContextKeys.js';

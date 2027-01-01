@@ -21,7 +21,7 @@ import {
     ICompressedVirtualizedScrollItem,
     ICompressedVirtualizedScrollItemContext,
     ICompressedVirtualizedScrollViewContext
-} from '@/vs/editor/browser/widget/multiDiffEditor/compressedVirtualizedScrollView.js';
+} from '@/ui/editor/widget/multiDiffEditor/compressedVirtualizedScrollView.js';
 
 export interface IVirtualizedItemBindingContext {
     readonly initialSize: number;

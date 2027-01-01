@@ -9,7 +9,7 @@ import { autorunWithStore, observableFromEvent } from '@/vs/base/common/observab
 import { localize } from '@/vs/nls.js';
 import { IDiffEditor } from '@/vs/editor/browser/editorBrowser.js';
 import { registerDiffEditorContribution } from '@/vs/editor/browser/editorExtensions.js';
-import { EmbeddedDiffEditorWidget } from '@/vs/editor/browser/widget/diffEditor/embeddedDiffEditorWidget.js';
+import { EmbeddedDiffEditorWidget } from '@/ui/editor/widget/diffEditor/embeddedDiffEditorWidget.js';
 import { IDiffEditorContribution } from '@/vs/editor/common/editorCommon.js';
 import { ITextResourceConfigurationService } from '@/vs/editor/common/services/textResourceConfiguration.js';
 import { AccessibleViewRegistry } from '@/vs/platform/accessibility/browser/accessibleViewRegistry.js';
@@ -17,7 +17,7 @@ import { IInstantiationService } from '@/vs/platform/instantiation/common/instan
 import { INotificationService, Severity } from '@/vs/platform/notification/common/notification.js';
 import { Registry } from '@/vs/platform/registry/common/platform.js';
 
-import { FloatingEditorClickWidget } from '@/vs/workbench/browser/codeeditor.js';
+import { FloatingEditorClickWidget } from '@/ui/workbench/floatingEditorClickWidget.js';
 import { Extensions, IConfigurationMigrationRegistry } from '@/vs/workbench/common/configuration.js';
 import { DiffEditorAccessibilityHelp } from '@/vs/workbench/contrib/codeEditor/browser/diffEditorAccessibilityHelp.js';
 

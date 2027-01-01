@@ -3,11 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { getDomNodePagePosition, h } from '@/vs/base/browser/dom.js';
-import {
-    KeybindingLabel,
-    unthemedKeybindingLabelOptions
-} from '@/ui/base/keybindingLabel/keybindingLabel.js';
+import { getDomNodePagePosition } from '@/vs/base/browser/dom.js';
 import { numberComparator } from '@/vs/base/common/arrays.js';
 import { findFirstMin } from '@/vs/base/common/arraysFind.js';
 import { BugIndicatingError } from '@/vs/base/common/errors.js';
@@ -23,10 +19,8 @@ import {
     observableValue,
     transaction
 } from '@/vs/base/common/observable.js';
-import { OS } from '@/vs/base/common/platform.js';
 import { splitLines } from '@/vs/base/common/strings.js';
 import { URI } from '@/vs/base/common/uri.js';
-import { MenuEntryActionViewItem } from '@/vs/platform/actions/browser/menuEntryActionViewItem.js';
 
 import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import { ObservableCodeEditor, observableCodeEditor } from '@/vs/editor/browser/observableCodeEditor.js';
@@ -185,35 +179,6 @@ export function getEditorValidOverlayRect(editor: ObservableCodeEditor): IObserv
     return derived({ name: 'editor.validOverlay' }, (r) =>
         Rect.fromLeftTopWidthHeight(contentLeft.read(r), 0, width.read(r), height.read(r))
     );
-}
-
-export class StatusBarViewItem extends MenuEntryActionViewItem {
-    protected readonly _updateLabelListener = this._register(
-        this._contextKeyService.onDidChangeContext(() => {
-            this.updateLabel();
-        })
-    );
-
-    protected override updateLabel() {
-        const kb = this._keybindingService.lookupKeybinding(this._action.id, this._contextKeyService, true);
-        if (!kb) {
-            return super.updateLabel();
-        }
-        if (this.label) {
-            const div = h('div.keybinding').root;
-            const keybindingLabel = this._register(
-                new KeybindingLabel(div, OS, { disableTitle: true, ...unthemedKeybindingLabelOptions })
-            );
-            keybindingLabel.set(kb);
-            this.label.textContent = this._action.label;
-            this.label.appendChild(div);
-            this.label.classList.add('inlineSuggestionStatusBarItemLabel');
-        }
-    }
-
-    protected override updateTooltip(): void {
-        // NOOP, disable tooltip
-    }
 }
 
 export class UniqueUriGenerator {

@@ -16,8 +16,8 @@ import { ITerminalContribution, ITerminalInstance, IXtermTerminal } from '@/vs/w
 import type { ITerminalContributionContext } from '@/vs/workbench/contrib/terminal/browser/terminalExtensions.js';
 import { TerminalInstance, TerminalInstanceColorProvider } from '@/vs/workbench/contrib/terminal/browser/terminalInstance.js';
 import { TerminalStickyScrollSettingId } from '@/vs/workbench/contrib/terminalContrib/stickyScroll/common/terminalStickyScrollConfiguration.js';
-import '@/vs/workbench/contrib/terminalContrib/stickyScroll/browser/media/stickyScroll.css';
-import { TerminalStickyScrollOverlay } from '@/vs/workbench/contrib/terminalContrib/stickyScroll/browser/terminalStickyScrollOverlay.js';
+import '@/ui/features/terminalContrib/stickyScroll/media/stickyScroll.css';
+import { TerminalStickyScrollOverlay } from '@/ui/features/terminalContrib/stickyScroll/terminalStickyScrollOverlay.js';
 
 export class TerminalStickyScrollContribution extends Disposable implements ITerminalContribution {
     static readonly ID = 'terminal.stickyScroll';

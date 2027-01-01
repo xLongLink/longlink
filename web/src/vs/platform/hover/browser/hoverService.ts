@@ -48,8 +48,8 @@ import { ILayoutService } from '@/vs/platform/layout/browser/layoutService.js';
 import { editorHoverBorder } from '@/vs/platform/theme/common/colorRegistry.js';
 import { registerThemingParticipant } from '@/vs/platform/theme/common/themeService.js';
 import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
-import { HoverWidget } from '@/vs/platform/hover/browser/hoverWidget.js';
-import { ManagedHoverWidget } from '@/vs/platform/hover/browser/updatableHoverWidget.js';
+import { HoverWidget } from '@/ui/base/hover/workbenchHoverWidget.js';
+import { ManagedHoverWidget } from '@/ui/base/hover/updatableHoverWidget.js';
 
 /**
  * Maximum nesting depth for hovers. This prevents runaway nesting.

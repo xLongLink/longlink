@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@/vs/editor/browser/coreCommands.js';
-import '@/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
+import '@/ui/editor/widget/codeEditor/codeEditorWidget.js';
 import '@/vs/editor/browser/widget/diffEditor/diffEditor.contribution.js';
 import '@/vs/editor/contrib/anchorSelect/browser/anchorSelect.js';
 import '@/vs/editor/contrib/bracketMatching/browser/bracketMatching.js';
@@ -26,7 +26,7 @@ import '@/vs/editor/contrib/fontZoom/browser/fontZoom.js';
 import '@/vs/editor/contrib/format/browser/formatActions.js';
 import '@/vs/editor/contrib/documentSymbols/browser/documentSymbols.js';
 import '@/vs/editor/contrib/inlineCompletions/browser/inlineCompletions.contribution.js';
-import '@/vs/editor/contrib/inlineProgress/browser/inlineProgress.js';
+import '@/ui/editor/inlineProgress/inlineProgress.js';
 import '@/vs/editor/contrib/gotoSymbol/browser/goToCommands.js';
 import '@/vs/editor/contrib/gotoSymbol/browser/link/goToDefinitionAtPosition.js';
 import '@/vs/editor/contrib/gotoError/browser/gotoError.js';

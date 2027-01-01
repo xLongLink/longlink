@@ -14,7 +14,7 @@ import { refineServiceDecorator } from '@/vs/platform/instantiation/common/insta
 import { ILayoutService } from '@/vs/platform/layout/browser/layoutService.js';
 import { getMenuBarVisibility, hasCustomTitlebar, hasNativeMenu, hasNativeTitlebar } from '@/vs/platform/window/common/window.js';
 
-import { Part } from '@/vs/workbench/browser/part.js';
+import { Part } from '@/ui/workbench/part.js';
 
 export const IWorkbenchLayoutService = refineServiceDecorator<ILayoutService, IWorkbenchLayoutService>(ILayoutService);
 

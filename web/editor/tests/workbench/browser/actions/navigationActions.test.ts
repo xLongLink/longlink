@@ -17,7 +17,7 @@ import { NAVIGATE_VIEW_COMMANDS } from '@/vs/workbench/browser/actions/navigatio
 import { ViewContainerLocation } from '@/vs/workbench/common/views.js';
 import { IEditorGroup, IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
 import { IWorkbenchLayoutService, Parts } from '@/vs/workbench/services/layout/browser/layoutService.js';
-import { IPaneCompositePartService } from '@/vs/workbench/services/panecomposite/browser/panecomposite.js';
+import { IPaneCompositePartService } from '@/ui/workbench/services/panecomposite/panecomposite.js';
 
 suite('Navigate to the view on the left or right', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

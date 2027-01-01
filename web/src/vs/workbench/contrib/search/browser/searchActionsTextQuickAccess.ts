@@ -15,7 +15,7 @@ import * as Constants from '@/vs/workbench/contrib/search/common/constants.js';
 import { TEXT_SEARCH_QUICK_ACCESS_PREFIX } from '@/vs/workbench/contrib/search/browser/quickTextSearch/textSearchQuickAccess.js';
 import { category } from '@/vs/workbench/contrib/search/browser/searchActionsBase.js';
 import { RenderableMatch } from '@/vs/workbench/contrib/search/browser/searchTreeModel/searchTreeCommon.js';
-import { getSelectionTextFromEditor } from '@/vs/workbench/contrib/search/browser/searchView.js';
+import { getSelectionTextFromEditor } from '@/ui/features/search/searchView.js';
 
 registerAction2(
     class TextSearchQuickAccessAction extends Action2 {

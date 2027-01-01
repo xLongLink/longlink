@@ -8,7 +8,7 @@ import { Registry } from '@/vs/platform/registry/common/platform.js';
 
 import { ITerminalProcessInfo, ITerminalProcessManager } from '@/vs/workbench/contrib/terminal/common/terminal.js';
 import { IDetachedTerminalInstance, ITerminalContribution, ITerminalInstance } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
-import { TerminalWidgetManager } from '@/vs/workbench/contrib/terminal/browser/widgets/widgetManager.js';
+import { TerminalWidgetManager } from '@/ui/features/terminal/widgets/widgetManager.js';
 
 export interface ITerminalContributionContext {
     instance: ITerminalInstance;

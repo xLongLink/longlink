@@ -8,16 +8,16 @@ import { onUnexpectedError } from '@/vs/base/common/errors.js';
 import { URI } from '@/vs/base/common/uri.js';
 import { IEditorConstructionOptions } from '@/vs/editor/browser/config/editorConfiguration.js';
 import { EditorExtensionsRegistry, IEditorContributionDescription } from '@/vs/editor/browser/editorExtensions.js';
-import { CodeEditorWidget } from '@/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
+import { CodeEditorWidget } from '@/ui/editor/widget/codeEditor/codeEditorWidget.js';
 import { Range } from '@/vs/editor/common/core/range.js';
 import { DocumentColorProvider, InlayHintsProvider } from '@/vs/editor/common/languages.js';
 import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
 import { ColorDetector } from '@/vs/editor/contrib/colorPicker/browser/colorDetector.js';
 import '@/vs/editor/contrib/colorPicker/browser/colorPickerContribution.js';
-import '@/vs/editor/contrib/colorPicker/browser/colorPicker.css';
+import '@/ui/editor/colorPicker/colorPicker.css';
 import { InlayHintsController } from '@/vs/editor/contrib/inlayHints/browser/inlayHintsController.js';
 import '@/vs/editor/contrib/inlayHints/browser/inlayHintsContribution.js';
-import { InlineProgressManager } from '@/vs/editor/contrib/inlineProgress/browser/inlineProgress.js';
+import { InlineProgressManager } from '@/ui/editor/inlineProgress/inlineProgress.js';
 import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
 
 import {

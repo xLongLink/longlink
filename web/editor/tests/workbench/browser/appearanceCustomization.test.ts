@@ -55,11 +55,11 @@ import {
 import {
     AppearanceCombinedPanel,
     IAppearanceEmojiPicker
-} from '@/vs/workbench/browser/appearanceCustomization/appearanceCustomizationWidget.js';
-import { AppearanceEditor, AppearanceEditorInput } from '@/vs/workbench/browser/appearanceCustomization/appearanceEditor.js';
+} from '@/ui/workbench/appearanceCustomization/appearanceCustomizationWidget.js';
+import { AppearanceEditor, AppearanceEditorInput } from '@/ui/workbench/appearanceCustomization/appearanceEditor.js';
 import { IEditorGroup } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
-import { getPickableIcons } from '@/vs/workbench/services/userDataProfile/browser/iconPicker.js';
-import '@/vs/workbench/browser/media/style.css';
+import { getPickableIcons } from '@/ui/workbench/services/userDataProfile/iconPicker.js';
+import '@/ui/workbench/media/style.css';
 
 /** A menu that disposes its items when it is disposed. */
 class OwningMenu extends Menu {

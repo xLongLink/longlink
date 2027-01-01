@@ -34,8 +34,8 @@ import type { ILink, Terminal } from '@xterm/xterm';
 
 import { IViewDescriptorService } from '@/vs/workbench/common/views.js';
 import { ITerminalConfigurationService } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
-import { ILinkHoverTargetOptions } from '@/vs/workbench/contrib/terminal/browser/widgets/terminalHoverWidget.js';
-import { TerminalWidgetManager } from '@/vs/workbench/contrib/terminal/browser/widgets/widgetManager.js';
+import { ILinkHoverTargetOptions } from '@/ui/features/terminal/widgets/terminalHoverWidget.js';
+import { TerminalWidgetManager } from '@/ui/features/terminal/widgets/widgetManager.js';
 import {
     ITerminalConfiguration,
     ITerminalProcessInfo,

@@ -28,8 +28,8 @@ import {
     EditorMouseEventFactory,
     GlobalEditorPointerMoveMonitor
 } from '@/vs/editor/browser/editorDom.js';
-import { HorizontalPosition } from '@/vs/editor/browser/view/renderingContext.js';
-import { ViewController } from '@/vs/editor/browser/view/viewController.js';
+import { HorizontalPosition } from '@/ui/editor/view/renderingContext.js';
+import { ViewController } from '@/ui/editor/view/viewController.js';
 import { LeftRightDragScrolling, TopBottomDragScrolling } from '@/vs/editor/browser/controller/dragScrolling.js';
 import { HitTestContext, MouseTarget, MouseTargetFactory, PointerHandlerLastRenderData } from '@/vs/editor/browser/controller/mouseTarget.js';
 

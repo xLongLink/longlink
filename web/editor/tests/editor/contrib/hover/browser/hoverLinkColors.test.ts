@@ -10,10 +10,10 @@ import { mainWindow } from '@/vs/base/browser/window.js';
 import { toDisposable } from '@/vs/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 import '@/ui/base/hover/hoverWidget.css';
-import '@/vs/platform/hover/browser/hover.css';
-import '@/vs/editor/contrib/message/browser/messageController.css';
-import '@/vs/editor/contrib/parameterHints/browser/parameterHints.css';
-import '@/vs/editor/contrib/hover/browser/hover.css';
+import '@/ui/base/hover/hover.css';
+import '@/ui/editor/message/messageController.css';
+import '@/ui/editor/parameterHints/parameterHints.css';
+import '@/ui/editor/hover/hover.css';
 
 suite('Hover link colors', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

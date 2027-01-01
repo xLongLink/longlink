@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import '@/vs/workbench/browser/actions/media/actions.css';
+import '@/ui/workbench/actions/media/actions.css';
 
 import {
     $,

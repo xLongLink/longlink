@@ -8,11 +8,11 @@ import assert from 'assert';
 import { Action, Separator } from '@/vs/base/common/actions.js';
 import { mock } from '@web/editor/tests/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
-import { CodeEditorWidget } from '@/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
+import { CodeEditorWidget } from '@/ui/editor/widget/codeEditor/codeEditorWidget.js';
 import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
 
-import { SuggestEnabledInput } from '@/vs/workbench/contrib/codeEditor/browser/suggestEnabledInput/suggestEnabledInput.js';
-import { SettingsSearchFilterDropdownMenuActionViewItem } from '@/vs/workbench/contrib/preferences/browser/settingsSearchMenu.js';
+import { SuggestEnabledInput } from '@/ui/features/codeEditor/suggestEnabledInput/suggestEnabledInput.js';
+import { SettingsSearchFilterDropdownMenuActionViewItem } from '@/ui/features/preferences/settingsSearchMenu.js';
 
 suite('SettingsSearchFilterDropdownMenuActionViewItem', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

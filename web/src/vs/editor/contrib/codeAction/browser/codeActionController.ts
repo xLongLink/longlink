@@ -16,7 +16,7 @@ import { Lazy } from '@/vs/base/common/lazy.js';
 import { Disposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
 import { derivedOpts, IObservable, observableValue } from '@/vs/base/common/observable.js';
 import { localize } from '@/vs/nls.js';
-import { IActionListDelegate } from '@/vs/platform/actionWidget/browser/actionList.js';
+import { IActionListDelegate } from '@/ui/base/actionWidget/actionList.js';
 import { IActionWidgetService } from '@/vs/platform/actionWidget/browser/actionWidget.js';
 import { ICommandService } from '@/vs/platform/commands/common/commands.js';
 import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
@@ -54,7 +54,7 @@ import { applyCodeAction, ApplyCodeActionReason, autoFixCommandId, quickFixComma
 import { CodeActionKeybindingResolver } from '@/vs/editor/contrib/codeAction/browser/codeActionKeybindingResolver.js';
 import { toMenuItems } from '@/vs/editor/contrib/codeAction/browser/codeActionMenu.js';
 import { CodeActionModel, CodeActionsState, CodeActionsStateType } from '@/vs/editor/contrib/codeAction/browser/codeActionModel.js';
-import { computeLightBulbInfo, LightBulbInfo, LightBulbWidget } from '@/vs/editor/contrib/codeAction/browser/lightBulbWidget.js';
+import { computeLightBulbInfo, LightBulbInfo, LightBulbWidget } from '@/ui/editor/codeAction/lightBulbWidget.js';
 
 interface IActionShowOptions {
     readonly includeDisabledActions?: boolean;

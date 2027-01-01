@@ -35,7 +35,7 @@ import {
     SHOW_OR_FOCUS_HOVER_ACTION_ID
 } from '@/vs/editor/contrib/hover/browser/hoverActionIds.js';
 import { HoverStartMode, HoverStartSource } from '@/vs/editor/contrib/hover/browser/hoverOperation.js';
-import '@/vs/editor/contrib/hover/browser/hover.css';
+import '@/ui/editor/hover/hover.css';
 
 enum HoverFocusBehavior {
     NoAutoFocus = 'noAutoFocus',

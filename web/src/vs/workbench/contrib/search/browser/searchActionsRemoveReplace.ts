@@ -38,7 +38,7 @@ import {
     isTextSearchHeading,
     RenderableMatch
 } from '@/vs/workbench/contrib/search/browser/searchTreeModel/searchTreeCommon.js';
-import { SearchView } from '@/vs/workbench/contrib/search/browser/searchView.js';
+import { SearchView } from '@/ui/features/search/searchView.js';
 
 //#region Interfaces
 export interface ISearchActionContext {

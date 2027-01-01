@@ -21,7 +21,7 @@ import {
     ITextSearchQuery,
     ITextSearchResult
 } from '@/vs/workbench/services/search/common/search.js';
-import { NotebookEditorWidget } from '@/vs/workbench/contrib/notebook/browser/notebookEditorWidget.js';
+import { NotebookEditorWidget } from '@/ui/features/notebook/notebookEditorWidget.js';
 import { RangeHighlightDecorations } from '@/vs/workbench/contrib/search/browser/searchTreeModel/rangeDecorations.js';
 
 export type FileMatchOrMatch = ISearchTreeFileMatch | ISearchTreeMatch;

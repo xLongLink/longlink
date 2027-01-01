@@ -54,11 +54,11 @@ import { IEditorWorkerService } from '@/vs/editor/common/services/editorWorker.j
 import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
 import { LanguageFeaturesService } from '@/vs/editor/common/services/languageFeaturesService.js';
 import { InlineCompletionsController } from '@/vs/editor/contrib/inlineCompletions/browser/controller/inlineCompletionsController.js';
-import { InlineSuggestionsView } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineSuggestionsView.js';
+import { InlineSuggestionsView } from '@/ui/editor/inlineCompletions/view/inlineSuggestionsView.js';
 import { SuggestController } from '@/vs/editor/contrib/suggest/browser/suggestController.js';
 import { ISuggestMemoryService } from '@/vs/editor/contrib/suggest/browser/suggestMemory.js';
 import { LineContext, SuggestModel } from '@/vs/editor/contrib/suggest/browser/suggestModel.js';
-import { ISelectedSuggestion } from '@/vs/editor/contrib/suggest/browser/suggestWidget.js';
+import { ISelectedSuggestion } from '@/ui/editor/suggest/suggestWidget.js';
 import { createTestCodeEditor, ITestCodeEditor, withAsyncTestCodeEditor } from '@web/editor/tests/editor/browser/testCodeEditor.js';
 import { createModelServices, createTextModel, instantiateTextModel } from '@web/editor/tests/editor/common/testTextModel.js';
 

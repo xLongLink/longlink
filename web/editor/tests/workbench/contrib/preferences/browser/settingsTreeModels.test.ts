@@ -48,8 +48,8 @@ import { IUserDataProfilesService } from '@/vs/platform/userDataProfile/common/u
 import { stub } from 'sinon';
 
 import { SettingMatches } from '@/vs/workbench/contrib/preferences/browser/preferencesSearch.js';
-import { SettingsTarget } from '@/vs/workbench/contrib/preferences/browser/preferencesWidgets.js';
-import { getIndicatorsLabelAriaLabel } from '@/vs/workbench/contrib/preferences/browser/settingsEditorSettingIndicators.js';
+import { SettingsTarget } from '@/ui/features/preferences/preferencesWidgets.js';
+import { getIndicatorsLabelAriaLabel } from '@/ui/features/preferences/settingsEditorSettingIndicators.js';
 import {
     IParsedQuery,
     ISettingsEditorViewState,

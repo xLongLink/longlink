@@ -34,13 +34,13 @@ import { MockScopableContextKeyService } from '@web/editor/tests/platform/keybin
 import sinon from 'sinon';
 
 import { DraggedEditorGroupIdentifier, DraggedEditorIdentifier } from '@/vs/workbench/browser/dnd.js';
-import { ContentPart } from '@/vs/workbench/browser/parts/editor/contentPart.js';
+import { ContentPart } from '@/ui/workbench/parts/editor/contentPart.js';
 import {
     getGridWithViewOnTop,
     IPartGridRect,
     IPartGridView,
     PartGrid
-} from '@/vs/workbench/browser/parts/partGrid/partGrid.js';
+} from '@/ui/workbench/parts/partGrid/partGrid.js';
 import {
     MoveEditorIntoNewPartBelowAction,
     MovePartRightAction
@@ -50,7 +50,7 @@ import {
     getPartGridNewPartZone,
     IPartGridDrop
 } from '@/vs/workbench/browser/parts/partGrid/partGridDnd.js';
-import { GRID_GAP_SASH_CLASS } from '@/vs/workbench/browser/parts/partGrid/partGridGap.js';
+import { GRID_GAP_SASH_CLASS } from '@/ui/workbench/parts/partGrid/partGridGap.js';
 import {
     PART_GRID_PLACEHOLDER_CLASS,
     PART_GRID_REFLOW_DURATION
@@ -72,7 +72,7 @@ import {
     TestFileEditorInput,
     workbenchInstantiationService
 } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
-import '@/vs/workbench/contrib/modernUI/browser/media/tabs.css';
+import '@/ui/features/modernUI/media/tabs.css';
 
 suite('Part Grid', () => {
     const TEST_EDITOR_ID = 'MyFileEditorForPartGrid';

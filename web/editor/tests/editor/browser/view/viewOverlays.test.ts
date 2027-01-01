@@ -8,9 +8,9 @@ import assert from 'assert';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 import { TestColorTheme } from '@web/editor/tests/platform/theme/common/testThemeService.js';
 
-import { DynamicViewOverlay } from '@/vs/editor/browser/view/dynamicViewOverlay.js';
-import { IViewLines, RenderingContext } from '@/vs/editor/browser/view/renderingContext.js';
-import { ContentViewOverlays } from '@/vs/editor/browser/view/viewOverlays.js';
+import { DynamicViewOverlay } from '@/ui/editor/view/dynamicViewOverlay.js';
+import { IViewLines, RenderingContext } from '@/ui/editor/view/renderingContext.js';
+import { ContentViewOverlays } from '@/ui/editor/view/viewOverlays.js';
 import { Selection } from '@/vs/editor/common/core/selection.js';
 import { ViewportData } from '@/vs/editor/common/viewLayout/viewLinesViewportData.js';
 import { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';

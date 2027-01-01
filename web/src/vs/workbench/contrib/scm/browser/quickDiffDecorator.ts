@@ -5,7 +5,7 @@
 
 import * as nls from '@/vs/nls.js';
 
-import '@/vs/workbench/contrib/scm/browser/media/dirtydiffDecorator.css';
+import '@/ui/features/scm/media/dirtydiffDecorator.css';
 import * as domStylesheetsJs from '@/vs/base/browser/domStylesheets.js';
 import { Event } from '@/vs/base/common/event.js';
 import { Disposable, DisposableMap, DisposableStore, IReference } from '@/vs/base/common/lifecycle.js';

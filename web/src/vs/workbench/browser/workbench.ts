@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import '@/vs/workbench/browser/style.js';
+import '@/ui/workbench/style.js';
 import { isChrome, isFirefox, isSafari } from '@/vs/base/browser/browser.js';
 import { runWhenWindowIdle } from '@/vs/base/browser/dom.js';
 import { PixelRatio } from '@/vs/base/browser/pixelRatio.js';
@@ -19,7 +19,7 @@ import { Emitter, Event, setGlobalLeakWarningThreshold } from '@/vs/base/common/
 import { mark } from '@/vs/base/common/performance.js';
 import { isLinux, isMacintosh, isNative, isWeb, isWindows } from '@/vs/base/common/platform.js';
 import { FontMeasurements, ISerializedFontInfo } from '@/vs/editor/browser/config/fontMeasurements.js';
-import { EditorMarkdownCodeBlockRenderer } from '@/vs/editor/browser/widget/markdownRenderer/browser/editorMarkdownCodeBlockRenderer.js';
+import { EditorMarkdownCodeBlockRenderer } from '@/ui/editor/widget/markdownRenderer/editorMarkdownCodeBlockRenderer.js';
 import { createBareFontInfoFromRawSettings } from '@/vs/editor/common/config/fontInfoFromSettings.js';
 import { AccessibleViewRegistry } from '@/vs/platform/accessibility/browser/accessibleViewRegistry.js';
 import { AccessibilityProgressSignalScheduler } from '@/vs/platform/accessibilitySignal/browser/progressAccessibilitySignalScheduler.js';
@@ -59,10 +59,10 @@ import { WorkbenchContextKeysHandler } from '@/vs/workbench/browser/contextkeys.
 import { Layout } from '@/vs/workbench/browser/layout.js';
 import { NotificationAccessibleView } from '@/vs/workbench/browser/parts/notifications/notificationAccessibleView.js';
 import { NotificationsAlerts } from '@/vs/workbench/browser/parts/notifications/notificationsAlerts.js';
-import { NotificationsCenter } from '@/vs/workbench/browser/parts/notifications/notificationsCenter.js';
+import { NotificationsCenter } from '@/ui/workbench/parts/notifications/notificationsCenter.js';
 import { registerNotificationCommands } from '@/vs/workbench/browser/parts/notifications/notificationsCommands.js';
 import { NotificationsStatus } from '@/vs/workbench/browser/parts/notifications/notificationsStatus.js';
-import { NotificationsToasts } from '@/vs/workbench/browser/parts/notifications/notificationsToasts.js';
+import { NotificationsToasts } from '@/ui/workbench/parts/notifications/notificationsToasts.js';
 
 export interface IWorkbenchOptions {
     /**

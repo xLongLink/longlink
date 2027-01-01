@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import '@/vs/workbench/contrib/terminalContrib/stickyScroll/browser/media/stickyScroll.css';
+import '@/ui/features/terminalContrib/stickyScroll/media/stickyScroll.css';
 import { localize, localize2 } from '@/vs/nls.js';
 import { MenuId } from '@/vs/platform/actions/common/actions.js';
 import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';

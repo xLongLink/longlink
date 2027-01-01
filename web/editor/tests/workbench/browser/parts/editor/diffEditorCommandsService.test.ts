@@ -18,7 +18,7 @@ import {
     DiffEditorCommandsService,
     FocusTextDiffEditorMode
 } from '@/vs/workbench/browser/parts/editor/diffEditorCommandsService.js';
-import { TextDiffEditor } from '@/vs/workbench/browser/parts/editor/textDiffEditor.js';
+import { TextDiffEditor } from '@/ui/workbench/parts/editor/textDiffEditor.js';
 import { IEditorPane, IVisibleEditorPane } from '@/vs/workbench/common/editor.js';
 import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 

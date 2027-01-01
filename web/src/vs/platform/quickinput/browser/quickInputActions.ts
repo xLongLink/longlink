@@ -26,7 +26,7 @@ import {
     QuickInputType,
     QuickPickFocus
 } from '@/vs/platform/quickinput/common/quickInput.js';
-import { endOfQuickInputBoxContext, inQuickInputContext, quickInputTypeContextKeyValue } from '@/vs/platform/quickinput/browser/quickInput.js';
+import { endOfQuickInputBoxContext, inQuickInputContext, quickInputTypeContextKeyValue } from '@/ui/base/quickinput/quickInput.js';
 
 function registerQuickInputCommandAndKeybindingRule(
     rule: PartialExcept<ICommandAndKeybindingRule, 'id' | 'handler'>,

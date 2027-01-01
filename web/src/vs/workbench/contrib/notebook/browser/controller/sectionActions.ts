@@ -11,7 +11,7 @@ import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiati
 
 import { OutlineTarget } from '@/vs/workbench/services/outline/browser/outline.js';
 import { CellKind } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
-import { NotebookOutlineContext } from '@/vs/workbench/contrib/notebook/browser/contrib/outline/notebookOutline.js';
+import { NotebookOutlineContext } from '@/ui/features/notebook/contrib/outline/notebookOutline.js';
 import { CellEditState, CellFoldingState, ICellViewModel, INotebookEditor } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
 import * as icons from '@/vs/workbench/contrib/notebook/browser/notebookIcons.js';
 import { OutlineEntry } from '@/vs/workbench/contrib/notebook/browser/viewModel/OutlineEntry.js';

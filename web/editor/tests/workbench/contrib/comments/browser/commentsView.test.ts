@@ -44,7 +44,7 @@ import {
     ICommentService,
     INotebookCommentInfo
 } from '@/vs/workbench/contrib/comments/browser/commentService.js';
-import { CommentsPanel } from '@/vs/workbench/contrib/comments/browser/commentsView.js';
+import { CommentsPanel } from '@/ui/features/comments/commentsView.js';
 import { workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 
 class TestCommentThread implements CommentThread<IRange> {

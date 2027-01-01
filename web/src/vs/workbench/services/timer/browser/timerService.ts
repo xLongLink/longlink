@@ -22,7 +22,7 @@ import { IEditorService } from '@/vs/workbench/services/editor/common/editorServ
 import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
 import { IWorkbenchLayoutService } from '@/vs/workbench/services/layout/browser/layoutService.js';
 import { ILifecycleService, LifecyclePhase } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
-import { IPaneCompositePartService } from '@/vs/workbench/services/panecomposite/browser/panecomposite.js';
+import { IPaneCompositePartService } from '@/ui/workbench/services/panecomposite/panecomposite.js';
 
 /* __GDPR__FRAGMENT__
 	"IMemoryInfo" : {

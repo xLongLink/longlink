@@ -22,8 +22,8 @@ import { SASH_GRIPPERS_HIDDEN_ATTRIBUTE, SashGrippersController } from '@/vs/wor
 import { webviewMouseActivityEvent } from '@/vs/workbench/contrib/webview/common/webview.js';
 import { TestLayoutService, workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 import '@/vs/workbench/contrib/sash/browser/sash.contribution.js';
-import '@/vs/workbench/browser/media/style.css';
-import '@/vs/workbench/contrib/modernUI/browser/media/sashHandles.css';
+import '@/ui/workbench/media/style.css';
+import '@/ui/features/modernUI/media/sashHandles.css';
 
 suite('Sash grippers', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

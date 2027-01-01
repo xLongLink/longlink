@@ -15,7 +15,7 @@ import {
     registerTerminalContribution
 } from '@/vs/workbench/contrib/terminal/browser/terminalExtensions.js';
 import { TerminalResizeDimensionsOverlaySettingId } from '@/vs/workbench/contrib/terminalContrib/resizeDimensionsOverlay/common/terminalResizeDimensionsOverlayConfiguration.js';
-import { TerminalResizeDimensionsOverlay } from '@/vs/workbench/contrib/terminalContrib/resizeDimensionsOverlay/browser/terminalResizeDimensionsOverlay.js';
+import { TerminalResizeDimensionsOverlay } from '@/ui/features/terminalContrib/resizeDimensionsOverlay/terminalResizeDimensionsOverlay.js';
 
 class TerminalResizeDimensionsOverlayContribution extends Disposable implements ITerminalContribution {
     static readonly ID = 'terminal.resizeDimensionsOverlay';

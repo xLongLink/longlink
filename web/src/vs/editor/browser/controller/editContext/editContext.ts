@@ -8,7 +8,7 @@ import { Emitter, Event } from '@/vs/base/common/event.js';
 
 import { Position } from '@/vs/editor/common/core/position.js';
 import { IEditorAriaOptions } from '@/vs/editor/browser/editorBrowser.js';
-import { ViewPart } from '@/vs/editor/browser/view/viewPart.js';
+import { ViewPart } from '@/ui/editor/view/viewPart.js';
 import { IClipboardCopyEvent, IClipboardPasteEvent } from '@/vs/editor/browser/controller/editContext/clipboardUtils.js';
 
 export abstract class AbstractEditContext extends ViewPart {

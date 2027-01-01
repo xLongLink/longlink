@@ -18,12 +18,12 @@ import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
 import { ICodeEditor, IDiffEditor } from '@/vs/editor/browser/editorBrowser.js';
 import { EditorAction2, ServicesAccessor } from '@/vs/editor/browser/editorExtensions.js';
 import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
-import { DiffEditorWidget } from '@/vs/editor/browser/widget/diffEditor/diffEditorWidget.js';
+import { DiffEditorWidget } from '@/ui/editor/widget/diffEditor/diffEditorWidget.js';
 import '@/vs/editor/browser/widget/diffEditor/registrations.contribution.js';
 import { URI } from '@/vs/base/common/uri.js';
 
 import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
-import { DiffEditorSelectionHunkToolbarContext } from '@/vs/editor/browser/widget/diffEditor/features/gutterFeature.js';
+import { DiffEditorSelectionHunkToolbarContext } from '@/ui/editor/widget/diffEditor/features/gutterFeature.js';
 
 export class ToggleCollapseUnchangedRegions extends Action2 {
     constructor() {

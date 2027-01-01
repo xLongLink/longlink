@@ -28,7 +28,7 @@ import { DraggedEditorIdentifier, registerContentDropTarget } from '@/vs/workben
 import { EditorPaneDescriptor, IEditorPaneRegistry } from '@/vs/workbench/browser/editor.js';
 import { IEditorGroupView, IEditorPaneTitleMenu } from '@/vs/workbench/browser/parts/editor/editor.js';
 import { ViewEditorInput } from '@/vs/workbench/browser/parts/editor/viewEditorInput.js';
-import { ViewEditorPane } from '@/vs/workbench/browser/parts/editor/viewEditorPane.js';
+import { ViewEditorPane } from '@/ui/workbench/parts/editor/viewEditorPane.js';
 import {
     IViewEditorRegistry,
     IViewEditorView,

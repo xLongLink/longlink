@@ -12,7 +12,7 @@ import {
     CodeCellLayoutInfo,
     IActiveNotebookEditorDelegate
 } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
-import { CodeCellLayout } from '@/vs/workbench/contrib/notebook/browser/view/cellParts/codeCell.js';
+import { CodeCellLayout } from '@/ui/features/notebook/view/cellParts/codeCell.js';
 import { CodeCellRenderTemplate } from '@/vs/workbench/contrib/notebook/browser/view/notebookRenderingCommon.js';
 import { CodeCellViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/codeCellViewModel.js';
 

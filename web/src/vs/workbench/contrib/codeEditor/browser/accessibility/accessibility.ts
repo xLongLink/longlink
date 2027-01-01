@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import '@/vs/workbench/contrib/codeEditor/browser/accessibility/accessibility.css';
+import '@/ui/features/codeEditor/accessibility/accessibility.css';
 import { alert } from '@/ui/base/aria/aria.js';
 import { KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
 import * as nls from '@/vs/nls.js';

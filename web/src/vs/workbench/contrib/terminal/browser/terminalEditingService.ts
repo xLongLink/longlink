@@ -7,7 +7,7 @@ import { IEditableData } from '@/vs/workbench/common/views.js';
 import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
 import { TERMINAL_VIEW_ID } from '@/vs/workbench/contrib/terminal/common/terminal.js';
 import { ITerminalEditingService, ITerminalInstance } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
-import { TerminalViewPane } from '@/vs/workbench/contrib/terminal/browser/terminalView.js';
+import { TerminalViewPane } from '@/ui/features/terminal/terminalView.js';
 
 export class TerminalEditingService implements ITerminalEditingService {
     readonly _serviceBrand: undefined;

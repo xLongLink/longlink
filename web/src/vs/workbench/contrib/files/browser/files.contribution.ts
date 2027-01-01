@@ -55,14 +55,14 @@ import {
     SortOrder,
     UndoConfirmLevel
 } from '@/vs/workbench/contrib/files/common/files.js';
-import { BinaryFileEditor } from '@/vs/workbench/contrib/files/browser/editors/binaryFileEditor.js';
+import { BinaryFileEditor } from '@/ui/features/files/editors/binaryFileEditor.js';
 import { FileEditorInputSerializer, FileEditorWorkingCopyEditorHandler } from '@/vs/workbench/contrib/files/browser/editors/fileEditorHandler.js';
 import { FileEditorInput } from '@/vs/workbench/contrib/files/browser/editors/fileEditorInput.js';
-import { TextFileEditor } from '@/vs/workbench/contrib/files/browser/editors/textFileEditor.js';
+import { TextFileEditor } from '@/ui/features/files/editors/textFileEditor.js';
 import { TextFileEditorTracker } from '@/vs/workbench/contrib/files/browser/editors/textFileEditorTracker.js';
 import { TextFileSaveErrorHandler } from '@/vs/workbench/contrib/files/browser/editors/textFileSaveErrorHandler.js';
 import { ExplorerService, UNDO_REDO_SOURCE } from '@/vs/workbench/contrib/files/browser/explorerService.js';
-import { ExplorerViewletViewsContribution } from '@/vs/workbench/contrib/files/browser/explorerViewlet.js';
+import { ExplorerViewletViewsContribution } from '@/ui/features/files/explorerViewlet.js';
 import { IExplorerService } from '@/vs/workbench/contrib/files/browser/files.js';
 import { UntitledDocumentTelemetry } from '@/vs/workbench/contrib/files/browser/untitledDocumentTelemetry.js';
 import { WorkspaceWatcher } from '@/vs/workbench/contrib/files/browser/workspaceWatcher.js';

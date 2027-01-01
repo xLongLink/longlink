@@ -61,7 +61,7 @@ import { searchNewEditorIcon, searchRefreshIcon } from '@/vs/workbench/contrib/s
 import * as SearchConstants from '@/vs/workbench/contrib/search/common/constants.js';
 import { searchConfigurationNode } from '@/vs/workbench/contrib/search/common/search.js';
 import * as SearchEditorConstants from '@/vs/workbench/contrib/searchEditor/browser/constants.js';
-import { SearchEditor } from '@/vs/workbench/contrib/searchEditor/browser/searchEditor.js';
+import { SearchEditor } from '@/ui/features/searchEditor/searchEditor.js';
 import {
     createEditorFromSearchResult,
     modifySearchEditorContextLinesCommand,

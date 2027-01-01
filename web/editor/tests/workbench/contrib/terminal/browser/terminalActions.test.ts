@@ -39,7 +39,7 @@ import sinon from 'sinon';
 
 import { mixedAppearanceValue } from '@/vs/workbench/browser/appearanceCustomization/appearanceCustomization.js';
 import { AppearanceCustomizationSettings } from '@/vs/workbench/browser/appearanceCustomization/appearanceCustomizationModel.js';
-import { AppearanceEditorInput } from '@/vs/workbench/browser/appearanceCustomization/appearanceEditor.js';
+import { AppearanceEditorInput } from '@/ui/workbench/appearanceCustomization/appearanceEditor.js';
 import { getEditorTabContextMenuAdapter } from '@/vs/workbench/browser/parts/editor/editorTabContextMenu.js';
 import {
     ITerminalConfigurationService,

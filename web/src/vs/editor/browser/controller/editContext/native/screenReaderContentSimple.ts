@@ -14,7 +14,7 @@ import { Selection } from '@/vs/editor/common/core/selection.js';
 import { PositionOffsetTransformer } from '@/vs/editor/common/core/text/positionToOffset.js';
 import { EndOfLineSequence } from '@/vs/editor/common/model.js';
 import { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
-import { ViewController } from '@/vs/editor/browser/view/viewController.js';
+import { ViewController } from '@/ui/editor/view/viewController.js';
 import { ISimpleScreenReaderContentState, SimplePagedScreenReaderStrategy } from '@/vs/editor/browser/controller/editContext/screenReaderUtils.js';
 import { IScreenReaderContent } from '@/vs/editor/browser/controller/editContext/native/screenReaderUtils.js';
 

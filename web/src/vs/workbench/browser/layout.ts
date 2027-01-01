@@ -137,13 +137,13 @@ import {
     ZenModeSettings
 } from '@/vs/workbench/services/layout/browser/layoutService.js';
 import { ILifecycleService, StartupKind } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
-import { IPaneCompositePartService } from '@/vs/workbench/services/panecomposite/browser/panecomposite.js';
+import { IPaneCompositePartService } from '@/ui/workbench/services/panecomposite/panecomposite.js';
 import { IStatusbarService } from '@/vs/workbench/services/statusbar/browser/statusbar.js';
 import { ITitleService } from '@/vs/workbench/services/title/browser/titleService.js';
-import { Part, relayoutWorkbenchParts, updateSashEndpoints } from '@/vs/workbench/browser/part.js';
-import { AuxiliaryBarPart } from '@/vs/workbench/browser/parts/auxiliarybar/auxiliaryBarPart.js';
-import { PanelPart } from '@/vs/workbench/browser/parts/panel/panelPart.js';
-import { SidebarPart } from '@/vs/workbench/browser/parts/sidebar/sidebarPart.js';
+import { Part, relayoutWorkbenchParts, updateSashEndpoints } from '@/ui/workbench/part.js';
+import { AuxiliaryBarPart } from '@/ui/workbench/parts/auxiliarybar/auxiliaryBarPart.js';
+import { PanelPart } from '@/ui/workbench/parts/panel/panelPart.js';
+import { SidebarPart } from '@/ui/workbench/parts/sidebar/sidebarPart.js';
 
 //#region Layout Implementation
 

@@ -24,7 +24,7 @@ import { TextLength } from '@/vs/editor/common/core/text/textLength.js';
 import { DetailedLineRangeMapping } from '@/vs/editor/common/diff/rangeMapping.js';
 import { IModelDeltaDecoration } from '@/vs/editor/common/model.js';
 import { ElementSizeObserver } from '@/vs/editor/browser/config/elementSizeObserver.js';
-import { ICodeEditor, IOverlayWidget, IViewZone } from '@/vs/editor/browser/editorBrowser.js';
+import { ICodeEditor, IViewZone } from '@/vs/editor/browser/editorBrowser.js';
 
 export function joinCombine<T>(
     arr1: readonly T[],
@@ -224,15 +224,6 @@ function easeOutExpo(t: number, b: number, c: number, d: number): number {
     return t === d ? b + c : c * (-Math.pow(2, (-10 * t) / d) + 1) + b;
 }
 
-export abstract class ViewZoneOverlayWidget extends Disposable {
-    constructor(editor: ICodeEditor, viewZone: PlaceholderViewZone, htmlElement: HTMLElement) {
-        super();
-
-        this._register(new ManagedOverlayWidget(editor, htmlElement));
-        this._register(applyStyle(htmlElement, { height: viewZone.actualHeight, top: viewZone.actualTop }));
-    }
-}
-
 export interface IObservableViewZone extends IViewZone {
     // Causes the view zone to relayout.
     onChange?: IObservable<unknown>;
@@ -280,28 +271,6 @@ export class PlaceholderViewZone implements IObservableViewZone {
     onDomNodeTop;
 
     onComputedHeight;
-}
-
-export class ManagedOverlayWidget implements IDisposable {
-    private static _counter = 0;
-    private readonly _overlayWidgetId = `managedOverlayWidget-${ManagedOverlayWidget._counter++}`;
-
-    private readonly _overlayWidget: IOverlayWidget = {
-        getId: () => this._overlayWidgetId,
-        getDomNode: () => this._domElement,
-        getPosition: () => null
-    };
-
-    constructor(
-        private readonly _editor: ICodeEditor,
-        private readonly _domElement: HTMLElement
-    ) {
-        this._editor.addOverlayWidget(this._overlayWidget);
-    }
-
-    dispose(): void {
-        this._editor.removeOverlayWidget(this._overlayWidget);
-    }
 }
 
 export interface CSSStyle {

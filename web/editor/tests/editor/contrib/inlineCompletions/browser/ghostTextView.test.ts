@@ -10,7 +10,7 @@ import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
 import { constObservable, observableValue } from '@/vs/base/common/observable.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
-import { CodeEditorWidget } from '@/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
+import { CodeEditorWidget } from '@/ui/editor/widget/codeEditor/codeEditorWidget.js';
 import { EDITOR_FONT_DEFAULTS } from '@/vs/editor/common/config/fontInfo.js';
 import { TextEdit, TextReplacement } from '@/vs/editor/common/core/edits/textEdit.js';
 import { Position } from '@/vs/editor/common/core/position.js';
@@ -18,8 +18,8 @@ import { Range } from '@/vs/editor/common/core/range.js';
 import { EditSources } from '@/vs/editor/common/textModelEditSource.js';
 import { InlineCompletionEditorType } from '@/vs/editor/contrib/inlineCompletions/browser/model/provideInlineCompletions.js';
 import { InlineEditTabAction } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsViewInterface.js';
-import { InlineEditsInsertionView } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsViews/inlineEditsInsertionView.js';
-import { InlineSuggestionsView } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineSuggestionsView.js';
+import { InlineEditsInsertionView } from '@/ui/editor/inlineCompletions/view/inlineEdits/inlineEditsViews/inlineEditsInsertionView.js';
+import { InlineSuggestionsView } from '@/ui/editor/inlineCompletions/view/inlineSuggestionsView.js';
 import { createCodeEditorServices } from '@web/editor/tests/editor/browser/testCodeEditor.js';
 import { createTextModel } from '@web/editor/tests/editor/common/testTextModel.js';
 

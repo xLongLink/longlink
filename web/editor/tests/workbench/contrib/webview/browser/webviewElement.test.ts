@@ -48,7 +48,7 @@ import sinon from 'sinon';
 import { SASH_GRIPPERS_HIDDEN_ATTRIBUTE, SashGrippersController } from '@/vs/workbench/contrib/sash/browser/sash.js';
 import { WebviewThemeDataProvider } from '@/vs/workbench/contrib/webview/browser/themeing.js';
 import { WebviewOptions } from '@/vs/workbench/contrib/webview/browser/webview.js';
-import { WebviewElement } from '@/vs/workbench/contrib/webview/browser/webviewElement.js';
+import { WebviewElement } from '@/ui/features/webview/webviewElement.js';
 import { FromWebviewMessage, ToWebviewMessage } from '@/vs/workbench/contrib/webview/browser/webviewMessages.js';
 import {
     asWebviewUri,

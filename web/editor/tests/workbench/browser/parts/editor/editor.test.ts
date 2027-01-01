@@ -31,8 +31,8 @@ import {
     fillActiveEditorSelection,
     IEditorGroupViewOptions
 } from '@/vs/workbench/browser/parts/editor/editor.js';
-import { EditorGroupView } from '@/vs/workbench/browser/parts/editor/editorGroupView.js';
-import { TextEditorPaneSelection } from '@/vs/workbench/browser/parts/editor/textEditor.js';
+import { EditorGroupView } from '@/ui/workbench/parts/editor/editorGroupView.js';
+import { TextEditorPaneSelection } from '@/ui/workbench/parts/editor/textEditor.js';
 import { ActiveEditorContext } from '@/vs/workbench/common/contextkeys.js';
 import {
     EditorInputCapabilities,

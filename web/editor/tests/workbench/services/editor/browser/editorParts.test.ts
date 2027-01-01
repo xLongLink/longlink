@@ -29,14 +29,14 @@ import { MockScopableContextKeyService } from '@web/editor/tests/platform/keybin
 import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
 import { EditorPaneDescriptor, IEditorPaneRegistry } from '@/vs/workbench/browser/editor.js';
-import { AuxiliaryEditorPartImpl } from '@/vs/workbench/browser/parts/editor/auxiliaryEditorPart.js';
+import { AuxiliaryEditorPartImpl } from '@/ui/workbench/parts/editor/auxiliaryEditorPart.js';
 import {
     IEditorGroupView,
     IEditorGroupViewOptions,
     IEditorPartsView
 } from '@/vs/workbench/browser/parts/editor/editor.js';
-import { EditorPane } from '@/vs/workbench/browser/parts/editor/editorPane.js';
-import { EditorPart } from '@/vs/workbench/browser/parts/editor/editorPart.js';
+import { EditorPane } from '@/ui/workbench/parts/editor/editorPane.js';
+import { EditorPart } from '@/ui/workbench/parts/editor/editorPart.js';
 import { PART_GRID_CLASS } from '@/vs/workbench/browser/parts/editor/partGridClass.js';
 import { EditorGroupLockActionsHiddenContext } from '@/vs/workbench/common/contextkeys.js';
 import {

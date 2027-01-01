@@ -12,14 +12,14 @@ import { onUnexpectedError } from '@/vs/base/common/errors.js';
 import { Disposable, DisposableStore, dispose, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
 import { LRUCache } from '@/vs/base/common/map.js';
 import { isMacintosh } from '@/vs/base/common/platform.js';
-import '@/vs/workbench/contrib/comments/browser/media/review.css';
+import '@/ui/features/comments/media/review.css';
 import { status } from '@/ui/base/aria/aria.js';
 import { Emitter } from '@/vs/base/common/event.js';
 import { URI } from '@/vs/base/common/uri.js';
 import * as nls from '@/vs/nls.js';
 import { ICodeEditor, IEditorMouseEvent, isCodeEditor, isDiffEditor } from '@/vs/editor/browser/editorBrowser.js';
 import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
-import { EmbeddedCodeEditorWidget } from '@/vs/editor/browser/widget/codeEditor/embeddedCodeEditorWidget.js';
+import { EmbeddedCodeEditorWidget } from '@/ui/editor/widget/codeEditor/embeddedCodeEditorWidget.js';
 import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
 import { Position } from '@/vs/editor/common/core/position.js';
 import { IRange, Range } from '@/vs/editor/common/core/range.js';
@@ -57,22 +57,22 @@ import {
     CommentThreadStyle,
     ICommentsConfiguration
 } from '@/vs/workbench/contrib/comments/common/commentsConfiguration.js';
-import { CommentGlyphWidget } from '@/vs/workbench/contrib/comments/browser/commentGlyphWidget.js';
-import { COMMENTEDITOR_DECORATION_KEY } from '@/vs/workbench/contrib/comments/browser/commentReply.js';
+import { CommentGlyphWidget } from '@/ui/features/comments/commentGlyphWidget.js';
+import { COMMENTEDITOR_DECORATION_KEY } from '@/ui/features/comments/commentReply.js';
 import { ICommentInfo, ICommentService } from '@/vs/workbench/contrib/comments/browser/commentService.js';
 import { threadHasMeaningfulComments } from '@/vs/workbench/contrib/comments/browser/commentsModel.js';
-import { COMMENTS_VIEW_ID } from '@/vs/workbench/contrib/comments/browser/commentsTreeViewer.js';
-import { CommentsPanel } from '@/vs/workbench/contrib/comments/browser/commentsView.js';
-import { CommentWidgetFocus, ICommentThreadEditorWidget } from '@/vs/workbench/contrib/comments/browser/commentThreadEditorWidget.js';
-import { ICommentThreadFloatingWidgetHost, ReviewFloatingWidget } from '@/vs/workbench/contrib/comments/browser/commentThreadFloatingWidget.js';
-import { ICommentThreadFloatingWidgetLayout, IFloatingWidgetChosenSize } from '@/vs/workbench/contrib/comments/browser/commentThreadFloatingWidgetLayout.js';
-import { FloatingWidgetRoom } from '@/vs/workbench/contrib/comments/browser/commentThreadFloatingWidgetRoom.js';
+import { COMMENTS_VIEW_ID } from '@/ui/features/comments/commentsTreeViewer.js';
+import { CommentsPanel } from '@/ui/features/comments/commentsView.js';
+import { CommentWidgetFocus, ICommentThreadEditorWidget } from '@/ui/features/comments/commentThreadEditorWidget.js';
+import { ICommentThreadFloatingWidgetHost, ReviewFloatingWidget } from '@/ui/features/comments/commentThreadFloatingWidget.js';
+import { ICommentThreadFloatingWidgetLayout, IFloatingWidgetChosenSize } from '@/ui/features/comments/commentThreadFloatingWidgetLayout.js';
+import { FloatingWidgetRoom } from '@/ui/features/comments/commentThreadFloatingWidgetRoom.js';
 import { CommentThreadRangeDecorator } from '@/vs/workbench/contrib/comments/browser/commentThreadRangeDecorator.js';
 import {
     isMouseUpEventDragFromMouseDown,
     parseMouseDownInfoFromEvent,
     ReviewZoneWidget
-} from '@/vs/workbench/contrib/comments/browser/commentThreadZoneWidget.js';
+} from '@/ui/features/comments/commentThreadZoneWidget.js';
 
 export const ID = 'editor.contrib.review';
 

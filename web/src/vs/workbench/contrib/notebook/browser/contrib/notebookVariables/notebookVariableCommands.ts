@@ -13,7 +13,7 @@ import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiati
 
 import { INotebookKernelService, VariablesResult } from '@/vs/workbench/contrib/notebook/common/notebookKernelService.js';
 import { INotebookService } from '@/vs/workbench/contrib/notebook/common/notebookService.js';
-import { contextMenuArg } from '@/vs/workbench/contrib/notebook/browser/contrib/notebookVariables/notebookVariablesView.js';
+import { contextMenuArg } from '@/ui/features/notebook/contrib/notebookVariables/notebookVariablesView.js';
 
 export const COPY_NOTEBOOK_VARIABLE_VALUE_ID = 'workbench.debug.viewlet.action.copyWorkspaceVariableValue';
 export const COPY_NOTEBOOK_VARIABLE_VALUE_LABEL = localize('copyWorkspaceVariableValue', 'Copy Value');

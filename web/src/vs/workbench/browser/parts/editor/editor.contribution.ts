@@ -89,7 +89,7 @@ import {
     MovePartRightAction,
     MovePartUpAction
 } from '@/vs/workbench/browser/parts/partGrid/partGridActions.js';
-import { BinaryResourceDiffEditor } from '@/vs/workbench/browser/parts/editor/binaryDiffEditor.js';
+import { BinaryResourceDiffEditor } from '@/ui/workbench/parts/editor/binaryDiffEditor.js';
 import { DefaultEditorTelemetry } from '@/vs/workbench/browser/parts/editor/defaultEditorTelemetry.js';
 import {
     DIFF_SWAP_SIDES,
@@ -269,11 +269,11 @@ import {
     ChangeLanguageAction,
     EditorStatusContribution
 } from '@/vs/workbench/browser/parts/editor/editorStatus.js';
-import { SideBySideEditor } from '@/vs/workbench/browser/parts/editor/sideBySideEditor.js';
-import { TextDiffEditor } from '@/vs/workbench/browser/parts/editor/textDiffEditor.js';
-import { TextResourceEditor } from '@/vs/workbench/browser/parts/editor/textResourceEditor.js';
+import { SideBySideEditor } from '@/ui/workbench/parts/editor/sideBySideEditor.js';
+import { TextDiffEditor } from '@/ui/workbench/parts/editor/textDiffEditor.js';
+import { TextResourceEditor } from '@/ui/workbench/parts/editor/textResourceEditor.js';
 import { ViewEditorInput } from '@/vs/workbench/browser/parts/editor/viewEditorInput.js';
-import { ViewEditorPane } from '@/vs/workbench/browser/parts/editor/viewEditorPane.js';
+import { ViewEditorPane } from '@/ui/workbench/parts/editor/viewEditorPane.js';
 
 //#region Editor Registrations
 

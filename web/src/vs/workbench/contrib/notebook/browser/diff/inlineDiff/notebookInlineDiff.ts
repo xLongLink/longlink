@@ -18,8 +18,8 @@ import { INotebookEditorWorkerService } from '@/vs/workbench/contrib/notebook/co
 import { INotebookEditor, INotebookEditorContribution } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
 import { registerNotebookContribution } from '@/vs/workbench/contrib/notebook/browser/notebookEditorExtensions.js';
 import { CellDiffInfo } from '@/vs/workbench/contrib/notebook/browser/diff/notebookDiffViewModel.js';
-import { NotebookCellDiffDecorator } from '@/vs/workbench/contrib/notebook/browser/diff/inlineDiff/notebookCellDiffDecorator.js';
-import { NotebookDeletedCellDecorator } from '@/vs/workbench/contrib/notebook/browser/diff/inlineDiff/notebookDeletedCellDecorator.js';
+import { NotebookCellDiffDecorator } from '@/ui/features/notebook/diff/inlineDiff/notebookCellDiffDecorator.js';
+import { NotebookDeletedCellDecorator } from '@/ui/features/notebook/diff/inlineDiff/notebookDeletedCellDecorator.js';
 import { NotebookInsertedCellDecorator } from '@/vs/workbench/contrib/notebook/browser/diff/inlineDiff/notebookInsertedCellDecorator.js';
 import {
     INotebookOriginalCellModelFactory,

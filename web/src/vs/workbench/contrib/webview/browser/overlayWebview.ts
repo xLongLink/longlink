@@ -21,7 +21,7 @@ import { ExtensionIdentifier } from '@/vs/platform/extensions/common/extensions.
 import { ISizeService } from '@/vs/platform/theme/common/sizeService.js';
 import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
-import { PartOverlayCorners } from '@/vs/workbench/browser/part.js';
+import { PartOverlayCorners } from '@/ui/workbench/part.js';
 import { IWorkbenchLayoutService } from '@/vs/workbench/services/layout/browser/layoutService.js';
 import {
     IOverlayWebview,

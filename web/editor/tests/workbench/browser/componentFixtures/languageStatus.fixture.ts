@@ -15,14 +15,14 @@ import { IActiveCodeEditor, ICodeEditor } from '@/vs/editor/browser/editorBrowse
 import { EditorType } from '@/vs/editor/common/editorCommon.js';
 import { ITextModel } from '@/vs/editor/common/model.js';
 import { nativeHoverDelegate } from '@/vs/platform/hover/browser/hover.js';
-import { HoverWidget } from '@/vs/platform/hover/browser/hoverWidget.js';
+import { HoverWidget } from '@/ui/base/hover/workbenchHoverWidget.js';
 import { getSingletonServiceDescriptors } from '@/vs/platform/instantiation/common/extensions.js';
 import {
     IMarkdownRendererService,
     MarkdownRendererService
 } from '@/vs/platform/markdown/browser/markdownRenderer.js';
 
-import { StatusbarEntryItem } from '@/vs/workbench/browser/parts/statusbar/statusbarItem.js';
+import { StatusbarEntryItem } from '@/ui/workbench/parts/statusbar/statusbarItem.js';
 import { LanguageStatusContribution } from '@/vs/workbench/contrib/languageStatus/browser/languageStatus.js';
 import { IEditorGroupsService, IEditorPart } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
 import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
@@ -46,8 +46,8 @@ import {
 } from '@web/editor/tests/workbench/browser/componentFixtures/fixtureUtils.js';
 
 import '@/ui/base/hover/hoverWidget.css';
-import '@/vs/platform/hover/browser/hover.css';
-import '@/vs/workbench/browser/parts/statusbar/media/statusbarpart.css';
+import '@/ui/base/hover/hover.css';
+import '@/ui/workbench/parts/statusbar/media/statusbarpart.css';
 
 const combinedEntryId = 'status.languageStatus';
 

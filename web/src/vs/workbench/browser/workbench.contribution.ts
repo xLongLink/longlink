@@ -39,7 +39,7 @@ import {
     ModernUIFrostedGlassOpacity
 } from '@/vs/workbench/services/layout/browser/layoutService.js';
 import { AppearanceCustomizationSettings } from '@/vs/workbench/browser/appearanceCustomization/appearanceCustomizationModel.js';
-import { NEW_TAB_BUTTON_SETTING } from '@/vs/workbench/browser/parts/editor/newTabButton.js';
+import { NEW_TAB_BUTTON_SETTING } from '@/ui/workbench/parts/editor/newTabButton.js';
 import { defaultWindowTitle, defaultWindowTitleSeparator } from '@/vs/workbench/browser/parts/titlebar/windowTitle.js';
 
 const registry = Registry.as<IConfigurationRegistry>(ConfigurationExtensions.Configuration);

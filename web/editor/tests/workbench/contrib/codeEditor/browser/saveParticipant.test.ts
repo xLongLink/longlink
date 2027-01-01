@@ -22,7 +22,7 @@ import { Progress } from '@/vs/platform/progress/common/progress.js';
 import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
 import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
 
-import { SideBySideEditor } from '@/vs/workbench/browser/parts/editor/sideBySideEditor.js';
+import { SideBySideEditor } from '@/ui/workbench/parts/editor/sideBySideEditor.js';
 import { IVisibleEditorPane, SaveReason } from '@/vs/workbench/common/editor.js';
 import {
     CodeActionOnSaveParticipant,

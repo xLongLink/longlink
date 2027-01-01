@@ -14,7 +14,7 @@ import { basename } from '@/vs/base/common/resources.js';
 import Severity from '@/vs/base/common/severity.js';
 import { URI } from '@/vs/base/common/uri.js';
 import { localize } from '@/vs/nls.js';
-import { EmbeddedCodeEditorWidget } from '@/vs/editor/browser/widget/codeEditor/embeddedCodeEditorWidget.js';
+import { EmbeddedCodeEditorWidget } from '@/ui/editor/widget/codeEditor/embeddedCodeEditorWidget.js';
 import {
     FileFilter,
     IFileDialogService,

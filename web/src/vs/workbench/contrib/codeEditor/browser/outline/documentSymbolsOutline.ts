@@ -65,7 +65,7 @@ import {
     DocumentSymbolNavigationLabelProvider,
     DocumentSymbolRenderer,
     DocumentSymbolVirtualDelegate
-} from '@/vs/workbench/contrib/codeEditor/browser/outline/documentSymbolsTree.js';
+} from '@/ui/features/codeEditor/outline/documentSymbolsTree.js';
 
 type DocumentSymbolItem = OutlineGroup | OutlineElement;
 

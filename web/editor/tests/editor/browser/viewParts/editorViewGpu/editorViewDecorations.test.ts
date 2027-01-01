@@ -10,7 +10,7 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/
 import {
     EditorViewDecorationResolver,
     parseContentStrings
-} from '@/vs/editor/browser/viewParts/editorViewGpu/editorViewDecorations.js';
+} from '@/ui/editor/viewParts/editorViewGpu/editorViewDecorations.js';
 import { createBareFontInfoFromRawSettings } from '@/vs/editor/common/config/fontInfoFromSettings.js';
 import { Range } from '@/vs/editor/common/core/range.js';
 import { ModelDecorationOptions } from '@/vs/editor/common/model/textModel.js';

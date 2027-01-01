@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import '@/vs/workbench/contrib/share/browser/share.css';
+import '@/ui/features/share/share.css';
 import { CancellationToken } from '@/vs/base/common/cancellation.js';
 import { Codicon } from '@/vs/base/common/codicons.js';
 import { MarkdownString } from '@/vs/base/common/htmlContent.js';

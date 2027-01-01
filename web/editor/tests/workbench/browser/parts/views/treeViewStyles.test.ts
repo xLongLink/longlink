@@ -15,7 +15,7 @@ import { timeout } from '@/vs/base/common/async.js';
 import { toDisposable } from '@/vs/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 import { getListStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
-import '@/vs/workbench/browser/parts/views/media/views.css';
+import '@/ui/workbench/parts/views/media/views.css';
 
 suite('Custom tree action backgrounds', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

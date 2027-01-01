@@ -23,9 +23,9 @@ import { UnthemedProductIconTheme } from '@/vs/platform/theme/browser/iconsStyle
 import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
 
-import { DEFAULT_LABELS_CONTAINER, ResourceLabels } from '@/vs/workbench/browser/labels.js';
-import '@/vs/workbench/contrib/scm/browser/media/scm.css';
-import { SCMStructuralDiffRenderer } from '@/vs/workbench/contrib/scm/browser/scmStructuralDiffRenderer.js';
+import { DEFAULT_LABELS_CONTAINER, ResourceLabels } from '@/ui/workbench/labels.js';
+import '@/ui/features/scm/media/scm.css';
+import { SCMStructuralDiffRenderer } from '@/ui/features/scm/scmStructuralDiffRenderer.js';
 import { ISCMResource } from '@/vs/workbench/contrib/scm/common/scm.js';
 import {
     SCMStructuralDiffElement,

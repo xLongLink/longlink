@@ -10,7 +10,7 @@ import { IInstantiationService } from '@/vs/platform/instantiation/common/instan
 import { OverlayWebview } from '@/vs/workbench/contrib/webview/browser/overlayWebview.js';
 import { WebviewThemeDataProvider } from '@/vs/workbench/contrib/webview/browser/themeing.js';
 import { IOverlayWebview, IWebview, IWebviewElement, IWebviewService, WebviewInitInfo } from '@/vs/workbench/contrib/webview/browser/webview.js';
-import { WebviewElement } from '@/vs/workbench/contrib/webview/browser/webviewElement.js';
+import { WebviewElement } from '@/ui/features/webview/webviewElement.js';
 
 export class WebviewService extends Disposable implements IWebviewService {
     declare readonly _serviceBrand: undefined;

@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import '@/vs/workbench/contrib/search/browser/media/anythingQuickAccess.css';
+import '@/ui/features/search/media/anythingQuickAccess.css';
 import { top } from '@/vs/base/common/arrays.js';
 import { ThrottledDelayer } from '@/vs/base/common/async.js';
 import { CancellationToken } from '@/vs/base/common/cancellation.js';

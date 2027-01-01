@@ -55,7 +55,7 @@ import {
 } from '@/vs/workbench/common/contributions.js';
 import { IWorkbenchConfigurationService } from '@/vs/workbench/services/configuration/common/configuration.js';
 import { LayoutSettings } from '@/vs/workbench/services/layout/browser/layoutService.js';
-import { IPaneCompositePartService } from '@/vs/workbench/services/panecomposite/browser/panecomposite.js';
+import { IPaneCompositePartService } from '@/ui/workbench/services/panecomposite/panecomposite.js';
 import { LayoutSettingsFileSystemProvider } from '@/vs/workbench/contrib/namedLayouts/browser/layoutSettingsFileSystemProvider.js';
 import {
     ActiveNamedLayoutContext,

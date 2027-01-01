@@ -24,7 +24,7 @@ import {
     IEditorGroupView,
     IEditorGroupViewOptions
 } from '@/vs/workbench/browser/parts/editor/editor.js';
-import { EditorHeaderControl } from '@/vs/workbench/browser/parts/editor/editorHeaderControl.js';
+import { EditorHeaderControl } from '@/ui/workbench/parts/editor/editorHeaderControl.js';
 import { IActiveEditorChangeEvent, IEditorCommandsContext } from '@/vs/workbench/common/editor.js';
 import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
 import { workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';

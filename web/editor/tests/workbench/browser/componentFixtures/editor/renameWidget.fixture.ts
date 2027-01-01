@@ -10,8 +10,8 @@ import { URI } from '@/vs/base/common/uri.js';
 import {
     CodeEditorWidget,
     ICodeEditorWidgetOptions
-} from '@/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
-import { RenameWidget } from '@/vs/editor/contrib/rename/browser/renameWidget.js';
+} from '@/ui/editor/widget/codeEditor/codeEditorWidget.js';
+import { RenameWidget } from '@/ui/editor/rename/renameWidget.js';
 
 import {
     ComponentFixtureContext,
@@ -21,7 +21,7 @@ import {
     defineThemedFixtureGroup
 } from '@web/editor/tests/workbench/browser/componentFixtures/fixtureUtils.js';
 
-import '@/vs/editor/contrib/rename/browser/renameWidget.css';
+import '@/ui/editor/rename/renameWidget.css';
 import '@/ui/base/codicons/codiconStyles.js';
 
 const SAMPLE_CODE = `class UserService {

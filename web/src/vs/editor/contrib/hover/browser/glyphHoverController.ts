@@ -14,8 +14,8 @@ import { ConfigurationChangedEvent, EditorOption } from '@/vs/editor/common/conf
 import { IEditorContribution, IScrollEvent } from '@/vs/editor/common/editorCommon.js';
 import { IHoverWidget } from '@/vs/editor/contrib/hover/browser/hoverTypes.js';
 import { isMousePositionWithinElement, isTriggerModifierPressed, shouldShowHover } from '@/vs/editor/contrib/hover/browser/hoverUtils.js';
-import '@/vs/editor/contrib/hover/browser/hover.css';
-import { GlyphHoverWidget } from '@/vs/editor/contrib/hover/browser/glyphHoverWidget.js';
+import '@/ui/editor/hover/hover.css';
+import { GlyphHoverWidget } from '@/ui/editor/hover/glyphHoverWidget.js';
 
 // sticky hover widget which doesn't disappear on focus out and such
 const _sticky = false;

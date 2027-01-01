@@ -16,7 +16,7 @@ import { IInstantiationService } from '@/vs/platform/instantiation/common/instan
 import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
 
 import { GroupIdentifier, IEditorCloseEvent, IEditorWillMoveEvent } from '@/vs/workbench/common/editor.js';
-import { NotebookEditorWidget } from '@/vs/workbench/contrib/notebook/browser/notebookEditorWidget.js';
+import { NotebookEditorWidget } from '@/ui/features/notebook/notebookEditorWidget.js';
 import { NotebookEditorWidgetService } from '@/vs/workbench/contrib/notebook/browser/services/notebookEditorServiceImpl.js';
 import { NotebookEditorInput } from '@/vs/workbench/contrib/notebook/common/notebookEditorInput.js';
 import {

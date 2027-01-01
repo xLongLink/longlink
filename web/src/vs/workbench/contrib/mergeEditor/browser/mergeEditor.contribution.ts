@@ -49,7 +49,7 @@ import {
     MergeEditor,
     MergeEditorOpenHandlerContribution,
     MergeEditorResolverContribution
-} from '@/vs/workbench/contrib/mergeEditor/browser/view/mergeEditor.js';
+} from '@/ui/features/mergeEditor/view/mergeEditor.js';
 
 Registry.as<IEditorPaneRegistry>(EditorExtensions.EditorPane).registerEditorPane(
     EditorPaneDescriptor.create(MergeEditor, MergeEditor.ID, localize('name', 'Merge Editor')),

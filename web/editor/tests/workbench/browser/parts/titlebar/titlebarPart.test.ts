@@ -20,7 +20,7 @@ import {
     IActionViewItemFactory,
     IActionViewItemService
 } from '@/vs/platform/actions/browser/actionViewItemService.js';
-import { WorkbenchToolBar } from '@/vs/platform/actions/browser/toolbar.js';
+import { WorkbenchToolBar } from '@/ui/base/actions/toolbar.js';
 import {
     IMenu,
     IMenuCreateOptions,
@@ -44,8 +44,8 @@ import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 import { IUpdateService, StateType } from '@/vs/platform/update/common/update.js';
 import { getMenuBarVisibility, hasNativeMenu } from '@/vs/platform/window/common/window.js';
 
-import { CustomMenubarControl } from '@/vs/workbench/browser/parts/titlebar/menubarControl.js';
-import { BrowserTitlebarPart } from '@/vs/workbench/browser/parts/titlebar/titlebarPart.js';
+import { CustomMenubarControl } from '@/ui/workbench/parts/titlebar/menubarControl.js';
+import { BrowserTitlebarPart } from '@/ui/workbench/parts/titlebar/titlebarPart.js';
 import { WindowTitle } from '@/vs/workbench/browser/parts/titlebar/windowTitle.js';
 import { ACCOUNTS_ACTIVITY_ID } from '@/vs/workbench/common/activity.js';
 import { IEditorPartOptions } from '@/vs/workbench/common/editor.js';

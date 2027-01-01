@@ -18,11 +18,11 @@ import {
 import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
 import { KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
 
-import { viewFilterSubmenu } from '@/vs/workbench/browser/parts/views/viewFilter.js';
-import { ViewAction } from '@/vs/workbench/browser/parts/views/viewPane.js';
+import { viewFilterSubmenu } from '@/ui/workbench/parts/views/viewFilter.js';
+import { ViewAction } from '@/ui/workbench/parts/views/viewPane.js';
 import { FocusedViewContext } from '@/vs/workbench/common/contextkeys.js';
 import { CommentsViewFilterFocusContextKey, ICommentsView } from '@/vs/workbench/contrib/comments/browser/comments.js';
-import { COMMENTS_VIEW_ID } from '@/vs/workbench/contrib/comments/browser/commentsTreeViewer.js';
+import { COMMENTS_VIEW_ID } from '@/ui/features/comments/commentsTreeViewer.js';
 
 export const enum CommentsSortOrder {
     ResourceAscending = 'resourceAscending',

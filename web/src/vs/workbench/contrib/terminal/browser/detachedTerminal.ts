@@ -26,7 +26,7 @@ import {
     IXtermAttachToElementOptions
 } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
 import { TerminalExtensionsRegistry } from '@/vs/workbench/contrib/terminal/browser/terminalExtensions.js';
-import { TerminalWidgetManager } from '@/vs/workbench/contrib/terminal/browser/widgets/widgetManager.js';
+import { TerminalWidgetManager } from '@/ui/features/terminal/widgets/widgetManager.js';
 import { XtermTerminal } from '@/vs/workbench/contrib/terminal/browser/xterm/xtermTerminal.js';
 
 export class DetachedTerminal extends Disposable implements IDetachedTerminalInstance {

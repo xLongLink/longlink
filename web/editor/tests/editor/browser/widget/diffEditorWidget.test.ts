@@ -14,13 +14,13 @@ import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCol
 import { emptyProgressRunner, IEditorProgressService } from '@/vs/platform/progress/common/progress.js';
 import { TestAccessibilityService } from '@web/editor/tests/platform/accessibility/common/testAccessibilityService.js';
 
-import { CodeEditorWidget } from '@/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
+import { CodeEditorWidget } from '@/ui/editor/widget/codeEditor/codeEditorWidget.js';
 import { DiffEditorOptions } from '@/vs/editor/browser/widget/diffEditor/diffEditorOptions.js';
 import { DiffEditorViewModel, UnchangedRegion } from '@/vs/editor/browser/widget/diffEditor/diffEditorViewModel.js';
-import { DiffEditorWidget } from '@/vs/editor/browser/widget/diffEditor/diffEditorWidget.js';
+import { DiffEditorWidget } from '@/ui/editor/widget/diffEditor/diffEditorWidget.js';
 import { IDiffProviderFactoryService } from '@/vs/editor/browser/widget/diffEditor/diffProviderFactoryService.js';
 import { RefCounted } from '@/vs/editor/browser/widget/diffEditor/utils.js';
-import { EditorGutter } from '@/vs/editor/browser/widget/diffEditor/utils/editorGutter.js';
+import { EditorGutter } from '@/ui/editor/widget/diffEditor/utils/editorGutter.js';
 import { LineRange } from '@/vs/editor/common/core/ranges/lineRange.js';
 import { DetailedLineRangeMapping } from '@/vs/editor/common/diff/rangeMapping.js';
 import { instantiateTextModel } from '@web/editor/tests/editor/common/testTextModel.js';

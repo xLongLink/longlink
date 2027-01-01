@@ -26,7 +26,7 @@ import type { ViewportData } from '@/vs/editor/common/viewLayout/viewLinesViewpo
 import type { ViewLineRenderingData } from '@/vs/editor/common/viewModel.js';
 import { InlineDecoration } from '@/vs/editor/common/viewModel/inlineDecorations.js';
 import type { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
-import type { ViewLineOptions } from '@/vs/editor/browser/viewParts/viewLines/viewLineOptions.js';
+import type { ViewLineOptions } from '@/ui/editor/viewParts/viewLines/viewLineOptions.js';
 import type { ITextureAtlasPageGlyph } from '@/vs/editor/browser/gpu/atlas/atlas.js';
 import { createContentSegmenter, type IContentSegmenter } from '@/vs/editor/browser/gpu/contentSegmenter.js';
 import { BindingId } from '@/vs/editor/browser/gpu/gpu.js';

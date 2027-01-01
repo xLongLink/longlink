@@ -49,7 +49,7 @@ import { IHistoryService } from '@/vs/workbench/services/history/common/history.
 import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
 import { IPathService } from '@/vs/workbench/services/path/common/pathService.js';
 import { IRemoteAgentService } from '@/vs/workbench/services/remote/common/remoteAgentService.js';
-import { ISimpleFileDialog, SimpleFileDialog } from '@/vs/workbench/services/dialogs/browser/simpleFileDialog.js';
+import { ISimpleFileDialog, SimpleFileDialog } from '@/ui/workbench/services/dialogs/simpleFileDialog.js';
 
 export abstract class AbstractFileDialogService implements IFileDialogService {
     declare readonly _serviceBrand: undefined;

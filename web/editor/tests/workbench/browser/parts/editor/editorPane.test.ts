@@ -20,8 +20,8 @@ import { TestThemeService } from '@web/editor/tests/platform/theme/common/testTh
 import { IWorkspaceTrustManagementService } from '@/vs/platform/workspace/common/workspaceTrust.js';
 
 import { EditorPaneDescriptor, EditorPaneRegistry } from '@/vs/workbench/browser/editor.js';
-import { EditorMemento, EditorPane } from '@/vs/workbench/browser/parts/editor/editorPane.js';
-import { WorkspaceTrustRequiredPlaceholderEditor } from '@/vs/workbench/browser/parts/editor/editorPlaceholder.js';
+import { EditorMemento, EditorPane } from '@/ui/workbench/parts/editor/editorPane.js';
+import { WorkspaceTrustRequiredPlaceholderEditor } from '@/ui/workbench/parts/editor/editorPlaceholder.js';
 import {
     EditorExtensions,
     EditorInputCapabilities,

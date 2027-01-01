@@ -15,7 +15,7 @@ import { ActionWidgetService, IActionWidgetService } from '@/vs/platform/actionW
 import {
     IMultiSelectDropdownOptions,
     MultiSelectDropdown
-} from '@/vs/platform/actionWidget/browser/multiSelectDropdown.js';
+} from '@/ui/base/actionWidget/multiSelectDropdown.js';
 import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
 import { IContextViewService } from '@/vs/platform/contextview/browser/contextView.js';
 import { ContextViewService } from '@/vs/platform/contextview/browser/contextViewService.js';

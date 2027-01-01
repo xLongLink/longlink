@@ -14,7 +14,7 @@ import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
 import {
     ISettingOverrideClickEvent,
     SettingsTreeIndicatorsLabel
-} from '@/vs/workbench/contrib/preferences/browser/settingsEditorSettingIndicators.js';
+} from '@/ui/features/preferences/settingsEditorSettingIndicators.js';
 import { SettingsTreeSettingElement } from '@/vs/workbench/contrib/preferences/browser/settingsTreeModels.js';
 
 suite('SettingsTreeIndicatorsLabel', () => {

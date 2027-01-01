@@ -27,7 +27,7 @@ import { registerAction2 } from '@/vs/platform/actions/common/actions.js';
 import { IContextKey, IContextKeyService, RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
 import { IInstantiationService, ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
 import { KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
-import { Link } from '@/vs/platform/opener/browser/link.js';
+import { Link } from '@/ui/base/link/link.js';
 
 export class InlayHintsAccessibility implements IEditorContribution {
     static readonly IsReading = new RawContextKey<boolean>('isReadingLineWithInlayHints', false, {

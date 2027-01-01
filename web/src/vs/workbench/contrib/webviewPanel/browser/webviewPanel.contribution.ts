@@ -28,7 +28,7 @@ import {
     WebViewEditorFindNextCommand,
     WebViewEditorFindPreviousCommand
 } from '@/vs/workbench/contrib/webviewPanel/browser/webviewCommands.js';
-import { WebviewEditor } from '@/vs/workbench/contrib/webviewPanel/browser/webviewEditor.js';
+import { WebviewEditor } from '@/ui/features/webviewPanel/webviewEditor.js';
 import { WebviewInput } from '@/vs/workbench/contrib/webviewPanel/browser/webviewEditorInput.js';
 import { WebviewEditorInputSerializer } from '@/vs/workbench/contrib/webviewPanel/browser/webviewEditorInputSerializer.js';
 import { IWebviewWorkbenchService, WebviewEditorService } from '@/vs/workbench/contrib/webviewPanel/browser/webviewWorkbenchService.js';

@@ -14,10 +14,10 @@ import { mock } from '@web/editor/tests/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
 import { Layout } from '@/vs/workbench/browser/layout.js';
-import { Part, updateSashEndpoints } from '@/vs/workbench/browser/part.js';
+import { Part, updateSashEndpoints } from '@/ui/workbench/part.js';
 import { PanelAlignment, Parts, Position } from '@/vs/workbench/services/layout/browser/layoutService.js';
-import '@/vs/workbench/browser/media/floatingPanels.css';
-import '@/vs/workbench/browser/parts/panel/media/panelpart.css';
+import '@/ui/workbench/media/floatingPanels.css';
+import '@/ui/workbench/parts/panel/media/panelpart.css';
 
 suite('Workbench layout sash endpoints', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

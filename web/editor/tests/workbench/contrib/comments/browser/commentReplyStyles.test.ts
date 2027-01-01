@@ -11,9 +11,9 @@ import { mainWindow } from '@/vs/base/browser/window.js';
 import { toDisposable } from '@/vs/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 import '@/ui/base/inputbox/inputBox.css';
-import '@/vs/editor/contrib/placeholderText/browser/placeholderText.css';
-import '@/vs/workbench/browser/media/style.css';
-import '@/vs/workbench/contrib/comments/browser/media/review.css';
+import '@/ui/editor/placeholderText/placeholderText.css';
+import '@/ui/workbench/media/style.css';
+import '@/ui/features/comments/media/review.css';
 
 suite('Floating comment reply styles', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

@@ -30,8 +30,8 @@ import {
 } from '@/vs/workbench/contrib/terminal/browser/terminalExtensions.js';
 import { TerminalContextKeys } from '@/vs/workbench/contrib/terminal/common/terminalContextKey.js';
 import { TerminalFindCommandId } from '@/vs/workbench/contrib/terminalContrib/find/common/terminal.find.js';
-import '@/vs/workbench/contrib/terminalContrib/find/browser/media/terminalFind.css';
-import { TerminalFindWidget } from '@/vs/workbench/contrib/terminalContrib/find/browser/terminalFindWidget.js';
+import '@/ui/features/terminalContrib/find/media/terminalFind.css';
+import { TerminalFindWidget } from '@/ui/features/terminalContrib/find/terminalFindWidget.js';
 
 // #region Terminal Contributions
 

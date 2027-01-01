@@ -9,9 +9,9 @@ import { mainWindow } from '@/vs/base/browser/window.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 import { ColorScheme } from '@/vs/platform/theme/common/theme.js';
 
-import { DomReadingContext } from '@/vs/editor/browser/viewParts/viewLines/domReadingContext.js';
-import { ViewLine } from '@/vs/editor/browser/viewParts/viewLines/viewLine.js';
-import { ViewLineOptions } from '@/vs/editor/browser/viewParts/viewLines/viewLineOptions.js';
+import { DomReadingContext } from '@/ui/editor/viewParts/viewLines/domReadingContext.js';
+import { ViewLine } from '@/ui/editor/viewParts/viewLines/viewLine.js';
+import { ViewLineOptions } from '@/ui/editor/viewParts/viewLines/viewLineOptions.js';
 import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
 import { Range } from '@/vs/editor/common/core/range.js';
 import { StringBuilder } from '@/vs/editor/common/core/stringBuilder.js';

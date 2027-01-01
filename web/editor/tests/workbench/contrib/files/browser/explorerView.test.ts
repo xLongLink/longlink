@@ -36,7 +36,7 @@ import {
     WorkbenchState
 } from '@/vs/platform/workspace/common/workspace.js';
 
-import { DEFAULT_LABELS_CONTAINER, IResourceLabel, ResourceLabels } from '@/vs/workbench/browser/labels.js';
+import { DEFAULT_LABELS_CONTAINER, IResourceLabel, ResourceLabels } from '@/ui/workbench/labels.js';
 import {
     IViewContainerModel,
     IViewDescriptorService,
@@ -52,7 +52,7 @@ import {
     ExplorerView,
     getContext,
     shouldPreserveWorkspaceNameCase
-} from '@/vs/workbench/contrib/files/browser/views/explorerView.js';
+} from '@/ui/features/files/views/explorerView.js';
 import {
     CompressedNavigationController,
     ExplorerDataSource,
@@ -62,7 +62,7 @@ import {
     FileSorter,
     FilesRenderer,
     ICompressedNavigationController
-} from '@/vs/workbench/contrib/files/browser/views/explorerViewer.js';
+} from '@/ui/features/files/views/explorerViewer.js';
 import { ExplorerItem } from '@/vs/workbench/contrib/files/common/explorerModel.js';
 import { IEditorResolverService } from '@/vs/workbench/services/editor/common/editorResolverService.js';
 import { LabelService } from '@/vs/workbench/services/label/common/labelService.js';
@@ -72,7 +72,7 @@ import {
     TestContextService,
     TestFileService
 } from '@web/editor/tests/workbench/common/workbenchTestServices.js';
-import '@/vs/workbench/contrib/files/browser/media/explorerviewlet.css';
+import '@/ui/features/files/media/explorerviewlet.css';
 
 class TestExplorerView extends ExplorerView {
     lastTreeInput: Promise<void> | undefined;

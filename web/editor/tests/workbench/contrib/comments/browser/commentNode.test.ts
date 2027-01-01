@@ -20,7 +20,7 @@ import { IContextMenuService } from '@/vs/platform/contextview/browser/contextVi
 import { IMarkdownRendererService } from '@/vs/platform/markdown/browser/markdownRenderer.js';
 
 import { CommentMenus } from '@/vs/workbench/contrib/comments/browser/commentMenus.js';
-import { CommentNode } from '@/vs/workbench/contrib/comments/browser/commentNode.js';
+import { CommentNode } from '@/ui/features/comments/commentNode.js';
 import { ICommentService } from '@/vs/workbench/contrib/comments/browser/commentService.js';
 import { ICommentThreadWidget } from '@/vs/workbench/contrib/comments/common/commentThreadWidget.js';
 import { TestMenuService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';

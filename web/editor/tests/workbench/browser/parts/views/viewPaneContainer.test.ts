@@ -17,8 +17,8 @@ import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.j
 import { IConstructorSignature } from '@/vs/platform/instantiation/common/instantiation.js';
 import { spy } from 'sinon';
 
-import { IViewPaneOptions, ViewPane } from '@/vs/workbench/browser/parts/views/viewPane.js';
-import { ViewPaneContainer } from '@/vs/workbench/browser/parts/views/viewPaneContainer.js';
+import { IViewPaneOptions, ViewPane } from '@/ui/workbench/parts/views/viewPane.js';
+import { ViewPaneContainer } from '@/ui/workbench/parts/views/viewPaneContainer.js';
 import {
     IViewContainerModel,
     IViewDescriptorService,

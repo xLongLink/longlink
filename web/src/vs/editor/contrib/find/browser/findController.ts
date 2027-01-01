@@ -55,9 +55,9 @@ import {
     ToggleSearchScopeKeybinding,
     ToggleWholeWordKeybinding
 } from '@/vs/editor/contrib/find/browser/findModel.js';
-import { FindOptionsWidget } from '@/vs/editor/contrib/find/browser/findOptionsWidget.js';
+import { FindOptionsWidget } from '@/ui/editor/find/findOptionsWidget.js';
 import { FindReplaceState, FindReplaceStateChangedEvent, INewFindReplaceState } from '@/vs/editor/contrib/find/browser/findState.js';
-import { FindWidget, IFindController, NLS_NO_RESULTS } from '@/vs/editor/contrib/find/browser/findWidget.js';
+import { FindWidget, IFindController, NLS_NO_RESULTS } from '@/ui/editor/find/findWidget.js';
 import { FindWidgetSearchHistory } from '@/vs/editor/contrib/find/browser/findWidgetSearchHistory.js';
 import { ReplaceWidgetHistory } from '@/vs/editor/contrib/find/browser/replaceWidgetHistory.js';
 

@@ -12,7 +12,7 @@ import { Categories } from '@/vs/platform/action/common/actionCommonCategories.j
 import { Action2, registerAction2 } from '@/vs/platform/actions/common/actions.js';
 import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
 
-import { SideBySideEditor } from '@/vs/workbench/browser/parts/editor/sideBySideEditor.js';
+import { SideBySideEditor } from '@/ui/workbench/parts/editor/sideBySideEditor.js';
 import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
 import { IEditorPane, IEditorPaneScrollPosition, isEditorPaneWithScrolling } from '@/vs/workbench/common/editor.js';
 import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';

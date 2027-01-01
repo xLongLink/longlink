@@ -29,7 +29,7 @@ import {
     CellWebviewFindMatch,
     ICellViewModel
 } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
-import { NotebookEditorWidget } from '@/vs/workbench/contrib/notebook/browser/notebookEditorWidget.js';
+import { NotebookEditorWidget } from '@/ui/features/notebook/notebookEditorWidget.js';
 import { INotebookEditorService } from '@/vs/workbench/contrib/notebook/browser/services/notebookEditorService.js';
 import { NotebookCellsChangeType } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
 import { CellSearchModel } from '@/vs/workbench/contrib/search/common/cellSearchModel.js';

@@ -29,7 +29,7 @@ import {
     ValidDiffEditorBaseOptions
 } from '@/vs/editor/common/config/editorOptions.js';
 import { LineRangeMapping } from '@/vs/editor/common/diff/rangeMapping.js';
-import { allowsTrueInlineDiffRendering } from '@/vs/editor/browser/widget/diffEditor/components/diffEditorViewZones/diffEditorViewZones.js';
+import { allowsTrueInlineDiffRendering } from '@/ui/editor/widget/diffEditor/components/diffEditorViewZones/diffEditorViewZones.js';
 import { DiffEditorViewModel, DiffState } from '@/vs/editor/browser/widget/diffEditor/diffEditorViewModel.js';
 
 export type DiffEditorVariant = 'default' | 'compact';

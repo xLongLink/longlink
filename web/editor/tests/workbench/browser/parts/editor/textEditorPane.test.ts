@@ -11,7 +11,7 @@ import { ensureNoDisposablesAreLeakedInTestSuite, toResource } from '@web/editor
 import { Selection } from '@/vs/editor/common/core/selection.js';
 import { IEditorOptions } from '@/vs/platform/editor/common/editor.js';
 
-import { TextEditorPaneSelection } from '@/vs/workbench/browser/parts/editor/textEditor.js';
+import { TextEditorPaneSelection } from '@/ui/workbench/parts/editor/textEditor.js';
 import {
     EditorPaneSelectionChangeReason,
     EditorPaneSelectionCompareResult,

@@ -22,7 +22,7 @@ import {
     SCMHistoryTreeDataSource,
     SCMHistoryTreeIdentityProvider,
     SCMHistoryTreeSorter
-} from '@/vs/workbench/contrib/scm/browser/scmHistoryViewPane.js';
+} from '@/ui/features/scm/scmHistoryViewPane.js';
 import { isSCMHistoryItemChangeViewModelTreeElement } from '@/vs/workbench/contrib/scm/browser/util.js';
 import {
     ISCMHistoryItemChange,

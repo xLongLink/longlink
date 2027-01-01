@@ -26,11 +26,11 @@ import { NullHoverService } from '@web/editor/tests/platform/hover/browser/nullH
 import { getIconsStyleSheet } from '@/vs/platform/theme/browser/iconsStyleSheet.js';
 
 import { CommentMenus } from '@/vs/workbench/contrib/comments/browser/commentMenus.js';
-import { CommentNode } from '@/vs/workbench/contrib/comments/browser/commentNode.js';
+import { CommentNode } from '@/ui/features/comments/commentNode.js';
 import { ICommentService } from '@/vs/workbench/contrib/comments/browser/commentService.js';
-import { CommentThreadHeader } from '@/vs/workbench/contrib/comments/browser/commentThreadHeader.js';
-import '@/vs/workbench/contrib/comments/browser/media/review.css';
-import '@/vs/workbench/browser/media/style.css';
+import { CommentThreadHeader } from '@/ui/features/comments/commentThreadHeader.js';
+import '@/ui/features/comments/media/review.css';
+import '@/ui/workbench/media/style.css';
 import { TestMenuService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 
 suite('Floating comment heading styles', () => {

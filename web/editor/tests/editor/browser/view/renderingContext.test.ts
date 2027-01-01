@@ -15,7 +15,7 @@ import {
     IViewLines,
     LineVisibleRanges,
     RenderingContext
-} from '@/vs/editor/browser/view/renderingContext.js';
+} from '@/ui/editor/view/renderingContext.js';
 import { Range } from '@/vs/editor/common/core/range.js';
 import { ViewportData } from '@/vs/editor/common/viewLayout/viewLinesViewportData.js';
 import { IViewLayout, Viewport } from '@/vs/editor/common/viewModel.js';

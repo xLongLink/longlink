@@ -48,7 +48,7 @@ import { IResolvedTextEditorModel, ITextModelService } from '@/vs/editor/common/
 import { ViewModel } from '@/vs/editor/common/viewModel/viewModelImpl.js';
 import { InlineCompletionsController } from '@/vs/editor/contrib/inlineCompletions/browser/controller/inlineCompletionsController.js';
 import { InlineCompletionsModel } from '@/vs/editor/contrib/inlineCompletions/browser/model/inlineCompletionsModel.js';
-import { InlineSuggestionsView } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineSuggestionsView.js';
+import { InlineSuggestionsView } from '@/ui/editor/inlineCompletions/view/inlineSuggestionsView.js';
 import {
     ITestCodeEditor,
     TestCodeEditorInstantiationOptions,

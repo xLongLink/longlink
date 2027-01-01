@@ -23,7 +23,7 @@ import { MarkerService } from '@/vs/platform/markers/common/markerService.js';
 import { Registry } from '@/vs/platform/registry/common/platform.js';
 import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
 
-import { UserSettingsRenderer } from '@/vs/workbench/contrib/preferences/browser/preferencesRenderers.js';
+import { UserSettingsRenderer } from '@/ui/features/preferences/preferencesRenderers.js';
 import { SettingsEditorModel } from '@/vs/workbench/services/preferences/common/preferencesModels.js';
 import { workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 

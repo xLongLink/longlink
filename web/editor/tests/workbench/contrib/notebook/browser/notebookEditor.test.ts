@@ -26,13 +26,13 @@ import {
     expandCellRangesWithHiddenCells,
     INotebookEditor
 } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
-import { NotebookEditor } from '@/vs/workbench/contrib/notebook/browser/notebookEditor.js';
+import { NotebookEditor } from '@/ui/features/notebook/notebookEditor.js';
 import {
     getDefaultNotebookCreationOptions,
     NotebookEditorWidget
-} from '@/vs/workbench/contrib/notebook/browser/notebookEditorWidget.js';
+} from '@/ui/features/notebook/notebookEditorWidget.js';
 import { INotebookEditorService } from '@/vs/workbench/contrib/notebook/browser/services/notebookEditorService.js';
-import { ListViewInfoAccessor } from '@/vs/workbench/contrib/notebook/browser/view/notebookCellList.js';
+import { ListViewInfoAccessor } from '@/ui/features/notebook/view/notebookCellList.js';
 import {
     FoldingModel,
     updateFoldingStateAtIndex

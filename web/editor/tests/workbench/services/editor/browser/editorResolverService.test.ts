@@ -20,7 +20,7 @@ import { Registry } from '@/vs/platform/registry/common/platform.js';
 import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
 import sinon from 'sinon';
 
-import { EditorPart } from '@/vs/workbench/browser/parts/editor/editorPart.js';
+import { EditorPart } from '@/ui/workbench/parts/editor/editorPart.js';
 import {
     ConfigurationMigration,
     Extensions as WorkbenchExtensions,

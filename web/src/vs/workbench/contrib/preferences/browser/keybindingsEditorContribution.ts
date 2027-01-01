@@ -38,7 +38,7 @@ import {
 } from '@/vs/workbench/services/preferences/common/preferences.js';
 import { IUserDataProfileService } from '@/vs/workbench/services/userDataProfile/common/userDataProfile.js';
 import { KeybindingInserter } from '@/vs/workbench/contrib/preferences/common/keybindingInserter.js';
-import { DefineKeybindingOverlayWidget } from '@/vs/workbench/contrib/preferences/browser/keybindingWidgets.js';
+import { DefineKeybindingOverlayWidget } from '@/ui/features/preferences/keybindingWidgets.js';
 
 const NLS_KB_LAYOUT_ERROR_MESSAGE = nls.localize(
     'defineKeybinding.kbLayoutErrorMessage',

@@ -9,7 +9,7 @@ import '@/vs/workbench/contrib/terminal/browser/terminal.contribution.js';
 // Misc extensions to the workbench contribution
 import '@/vs/workbench/contrib/terminal/common/environmentVariable.contribution.js';
 import '@/vs/workbench/contrib/terminal/common/terminalExtensionPoints.contribution.js';
-import '@/vs/workbench/contrib/terminal/browser/terminalView.js';
+import '@/ui/features/terminal/terminalView.js';
 
 // Terminal contributions - Standalone extensions to the terminal, these cannot be imported from the
 // primary workbench contribution)

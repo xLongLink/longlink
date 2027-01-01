@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import '@/vs/workbench/browser/media/dnd.css';
+import '@/ui/workbench/media/dnd.css';
 import { BroadcastDataChannel } from '@/vs/base/browser/broadcast.js';
 import { DataTransfers, IDragAndDropData } from '@/vs/base/browser/dnd.js';
 import {

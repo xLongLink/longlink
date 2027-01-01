@@ -18,7 +18,7 @@ import {
     MockUserInteractionService
 } from '@/vs/platform/userInteraction/browser/userInteractionService.js';
 
-import { SuggestEnabledInput } from '@/vs/workbench/contrib/codeEditor/browser/suggestEnabledInput/suggestEnabledInput.js';
+import { SuggestEnabledInput } from '@/ui/features/codeEditor/suggestEnabledInput/suggestEnabledInput.js';
 import { workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 
 suite('SuggestEnabledInput', function () {

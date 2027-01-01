@@ -23,7 +23,7 @@ import { IQuickDiffService } from '@/vs/workbench/contrib/scm/common/quickDiff.j
 import { QuickDiffService } from '@/vs/workbench/contrib/scm/common/quickDiffService.js';
 import { QuickDiffWorkbenchController } from '@/vs/workbench/contrib/scm/browser/quickDiffDecorator.js';
 import { IQuickDiffModelService, QuickDiffModelService } from '@/vs/workbench/contrib/scm/browser/quickDiffModel.js';
-import { QuickDiffEditorController } from '@/vs/workbench/contrib/scm/browser/quickDiffWidget.js';
+import { QuickDiffEditorController } from '@/ui/features/scm/quickDiffWidget.js';
 
 MenuRegistry.appendMenuItem(MenuId.EditorLineNumberContext, {
     title: localize('quickDiffDecoration', 'Diff Decorations'),

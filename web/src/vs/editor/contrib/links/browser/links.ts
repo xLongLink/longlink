@@ -13,7 +13,7 @@ import * as platform from '@/vs/base/common/platform.js';
 import * as resources from '@/vs/base/common/resources.js';
 import { StopWatch } from '@/vs/base/common/stopwatch.js';
 import { URI } from '@/vs/base/common/uri.js';
-import '@/vs/editor/contrib/links/browser/links.css';
+import '@/ui/editor/links/links.css';
 import * as nls from '@/vs/nls.js';
 import { INotificationService } from '@/vs/platform/notification/common/notification.js';
 import { IOpenerService } from '@/vs/platform/opener/common/opener.js';

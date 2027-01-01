@@ -9,7 +9,7 @@ import { Disposable } from '@/vs/base/common/lifecycle.js';
 import {
     getActionBarActions,
     PrimaryAndSecondaryActions
-} from '@/vs/platform/actions/browser/menuEntryActionViewItem.js';
+} from '@/ui/base/actions/menuEntryActionViewItem.js';
 import { IMenu, IMenuActionOptions, IMenuService, MenuId } from '@/vs/platform/actions/common/actions.js';
 import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
 

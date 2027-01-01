@@ -58,7 +58,7 @@ import {
     QuickPickInput
 } from '@/vs/platform/quickinput/common/quickInput.js';
 import { QuickAccessController } from '@/vs/platform/quickinput/browser/quickAccess.js';
-import { IQuickInputOptions, IQuickInputStyles, QuickInputHoverDelegate } from '@/vs/platform/quickinput/browser/quickInput.js';
+import { IQuickInputOptions, IQuickInputStyles, QuickInputHoverDelegate } from '@/ui/base/quickinput/quickInput.js';
 import { IQuickInputControllerHost, QuickInputController } from '@/vs/platform/quickinput/browser/quickInputController.js';
 
 export class QuickInputService extends Themable implements IQuickInputService {

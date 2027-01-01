@@ -17,8 +17,8 @@ import {
     StatusbarAlignment
 } from '@/vs/workbench/services/statusbar/browser/statusbar.js';
 import { onDidChangeActiveInnerEditorPane } from '@/vs/workbench/contrib/mediaPreview/browser/activeMediaPreview.js';
-import { ImagePreviewEditor } from '@/vs/workbench/contrib/mediaPreview/browser/imagePreviewEditor.js';
-import { ImageViewerScale } from '@/vs/workbench/contrib/mediaPreview/browser/imageViewer.js';
+import { ImagePreviewEditor } from '@/ui/features/mediaPreview/imagePreviewEditor.js';
+import { ImageViewerScale } from '@/ui/features/mediaPreview/imageViewer.js';
 import { MediaPlayerEditorInput } from '@/vs/workbench/contrib/mediaPreview/browser/mediaPlayerEditorInput.js';
 
 export const SELECT_IMAGE_ZOOM_LEVEL_COMMAND_ID = 'imagePreview.selectZoomLevel';

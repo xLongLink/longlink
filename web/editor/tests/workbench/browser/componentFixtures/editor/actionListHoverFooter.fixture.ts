@@ -12,8 +12,8 @@ import {
     ActionListWidget,
     IActionListDelegate,
     IActionListItem
-} from '@/vs/platform/actionWidget/browser/actionList.js';
-import { HoverWidget } from '@/vs/platform/hover/browser/hoverWidget.js';
+} from '@/ui/base/actionWidget/actionList.js';
+import { HoverWidget } from '@/ui/base/hover/workbenchHoverWidget.js';
 import {
     IMarkdownRendererService,
     MarkdownRendererService
@@ -28,8 +28,8 @@ import {
 } from '@web/editor/tests/workbench/browser/componentFixtures/fixtureUtils.js';
 
 import '@/ui/base/hover/hoverWidget.css';
-import '@/vs/platform/actionWidget/browser/actionWidget.css';
-import '@/vs/platform/hover/browser/hover.css';
+import '@/ui/base/actionWidget/actionWidget.css';
+import '@/ui/base/hover/hover.css';
 
 function renderHoverFooterComparison({ container, disposableStore, theme }: ComponentFixtureContext): void {
     container.style.width = '960px';

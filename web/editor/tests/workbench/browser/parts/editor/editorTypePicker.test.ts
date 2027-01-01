@@ -22,7 +22,7 @@ import {
     createEditorTypeActions,
     getAvailableEditorTypes
 } from '@/vs/workbench/browser/parts/editor/editorTypePicker.js';
-import { TextEditorPaneSelection } from '@/vs/workbench/browser/parts/editor/textEditor.js';
+import { TextEditorPaneSelection } from '@/ui/workbench/parts/editor/textEditor.js';
 import {
     DEFAULT_EDITOR_ASSOCIATION,
     EditorInputCapabilities,

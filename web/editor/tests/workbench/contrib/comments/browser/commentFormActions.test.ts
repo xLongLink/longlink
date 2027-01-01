@@ -15,7 +15,7 @@ import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.j
 import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
 import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
 
-import { CommentFormActions } from '@/vs/workbench/contrib/comments/browser/commentFormActions.js';
+import { CommentFormActions } from '@/ui/features/comments/commentFormActions.js';
 
 suite('CommentFormActions', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

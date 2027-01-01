@@ -14,7 +14,7 @@ import { ContextKeyExpr } from '@/vs/platform/contextkey/common/contextkey.js';
 
 import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import { AccessibilityVerbositySettingId } from '@/vs/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
-import { isReplEditorControl } from '@/vs/workbench/contrib/replNotebook/browser/replEditor.js';
+import { isReplEditorControl } from '@/ui/features/replNotebook/replEditor.js';
 import { IS_COMPOSITE_NOTEBOOK, NOTEBOOK_CELL_LIST_FOCUSED } from '@/vs/workbench/contrib/notebook/common/notebookContextKeys.js';
 import { getAllOutputsText } from '@/vs/workbench/contrib/notebook/browser/viewModel/cellOutputTextHelper.js';
 

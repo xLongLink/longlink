@@ -5,7 +5,7 @@
 
 import { IDisposable } from '@/vs/base/common/lifecycle.js';
 import { EditorExtensionsRegistry } from '@/vs/editor/browser/editorExtensions.js';
-import { ICodeEditorWidgetOptions } from '@/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
+import { ICodeEditorWidgetOptions } from '@/ui/editor/widget/codeEditor/codeEditorWidget.js';
 import { IEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
 import { ContextMenuController } from '@/vs/editor/contrib/contextmenu/browser/contextmenu.js';
 import { SuggestController } from '@/vs/editor/contrib/suggest/browser/suggestController.js';

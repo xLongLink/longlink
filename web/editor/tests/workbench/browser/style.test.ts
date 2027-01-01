@@ -12,7 +12,7 @@ import { Color } from '@/vs/base/common/color.js';
 import { MarkdownString } from '@/vs/base/common/htmlContent.js';
 import { toDisposable } from '@/vs/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
-import '@/vs/workbench/browser/media/style.css';
+import '@/ui/workbench/media/style.css';
 
 suite('Workbench focus styles', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

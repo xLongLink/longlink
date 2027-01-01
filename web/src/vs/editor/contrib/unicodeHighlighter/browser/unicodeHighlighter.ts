@@ -11,7 +11,7 @@ import { createCommandUri, MarkdownString } from '@/vs/base/common/htmlContent.j
 import { Disposable } from '@/vs/base/common/lifecycle.js';
 import * as platform from '@/vs/base/common/platform.js';
 import { InvisibleCharacters, isBasicASCII } from '@/vs/base/common/strings.js';
-import '@/vs/editor/contrib/unicodeHighlighter/browser/unicodeHighlighter.css';
+import '@/ui/editor/unicodeHighlighter/unicodeHighlighter.css';
 import { safeIntl } from '@/vs/base/common/date.js';
 import * as nls from '@/vs/nls.js';
 import { Action2, registerAction2 } from '@/vs/platform/actions/common/actions.js';

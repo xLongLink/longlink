@@ -16,7 +16,7 @@ import {
     MockUserInteractionService
 } from '@/vs/platform/userInteraction/browser/userInteractionService.js';
 
-import { TextResourceEditor } from '@/vs/workbench/browser/parts/editor/textResourceEditor.js';
+import { TextResourceEditor } from '@/ui/workbench/parts/editor/textResourceEditor.js';
 import { UntitledTextEditorInput } from '@/vs/workbench/services/untitled/common/untitledTextEditorInput.js';
 import {
     TestEditorGroupView,

@@ -6,7 +6,7 @@
 import { onUnexpectedError } from '@/vs/base/common/errors.js';
 import { Schemas } from '@/vs/base/common/network.js';
 import { URI } from '@/vs/base/common/uri.js';
-import '@/vs/workbench/contrib/searchEditor/browser/media/searchEditor.css';
+import '@/ui/features/searchEditor/media/searchEditor.css';
 import { ICodeEditor, isDiffEditor } from '@/vs/editor/browser/editorBrowser.js';
 import { IEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
 import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
@@ -25,7 +25,7 @@ import { IViewsService } from '@/vs/workbench/services/views/common/viewsService
 import { getSearchView } from '@/vs/workbench/contrib/search/browser/searchActionsBase.js';
 import { ISearchResult } from '@/vs/workbench/contrib/search/browser/searchTreeModel/searchTreeCommon.js';
 import { OpenSearchEditorArgs } from '@/vs/workbench/contrib/searchEditor/browser/searchEditor.contribution.js';
-import { SearchEditor } from '@/vs/workbench/contrib/searchEditor/browser/searchEditor.js';
+import { SearchEditor } from '@/ui/features/searchEditor/searchEditor.js';
 import { getOrMakeSearchEditorInput, SearchEditorInput } from '@/vs/workbench/contrib/searchEditor/browser/searchEditorInput.js';
 import { serializeSearchResultForEditor } from '@/vs/workbench/contrib/searchEditor/browser/searchEditorSerialization.js';
 

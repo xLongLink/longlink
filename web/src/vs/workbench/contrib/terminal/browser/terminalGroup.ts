@@ -18,7 +18,7 @@ import {
 
 import { IViewDescriptorService, ViewContainerLocation } from '@/vs/workbench/common/views.js';
 import { isHorizontal, IWorkbenchLayoutService, Position } from '@/vs/workbench/services/layout/browser/layoutService.js';
-import { IPaneCompositePartService } from '@/vs/workbench/services/panecomposite/browser/panecomposite.js';
+import { IPaneCompositePartService } from '@/ui/workbench/services/panecomposite/panecomposite.js';
 import { TERMINAL_VIEW_ID } from '@/vs/workbench/contrib/terminal/common/terminal.js';
 import {
     Direction,

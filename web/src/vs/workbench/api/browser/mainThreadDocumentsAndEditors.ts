@@ -16,7 +16,7 @@ import { IConfigurationService } from '@/vs/platform/configuration/common/config
 import { IFileService } from '@/vs/platform/files/common/files.js';
 import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
 
-import { AbstractTextEditor } from '@/vs/workbench/browser/parts/editor/textEditor.js';
+import { AbstractTextEditor } from '@/ui/workbench/parts/editor/textEditor.js';
 import { IEditorPane } from '@/vs/workbench/common/editor.js';
 import { ViewContainerLocation } from '@/vs/workbench/common/views.js';
 import { IQuickDiffModelService } from '@/vs/workbench/contrib/scm/browser/quickDiffModel.js';
@@ -26,7 +26,7 @@ import { IEditorService } from '@/vs/workbench/services/editor/common/editorServ
 import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
 import { extHostCustomer, IExtHostContext } from '@/vs/workbench/services/extensions/common/extHostCustomers.js';
 import { IFilesConfigurationService } from '@/vs/workbench/services/filesConfiguration/common/filesConfigurationService.js';
-import { IPaneCompositePartService } from '@/vs/workbench/services/panecomposite/browser/panecomposite.js';
+import { IPaneCompositePartService } from '@/ui/workbench/services/panecomposite/panecomposite.js';
 import { IPathService } from '@/vs/workbench/services/path/common/pathService.js';
 import { ITextFileService } from '@/vs/workbench/services/textfile/common/textfiles.js';
 import { IWorkingCopyFileService } from '@/vs/workbench/services/workingCopy/common/workingCopyFileService.js';

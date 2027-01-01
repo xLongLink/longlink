@@ -27,7 +27,7 @@ import {
     CompressedVirtualizedScrollView,
     ICompressedVirtualizedScrollItem,
     ICompressedVirtualizedScrollItemContext
-} from '@/vs/editor/browser/widget/multiDiffEditor/compressedVirtualizedScrollView.js';
+} from '@/ui/editor/widget/multiDiffEditor/compressedVirtualizedScrollView.js';
 import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
 import { Random } from '@web/editor/tests/editor/common/core/random.js';
 

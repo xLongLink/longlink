@@ -10,7 +10,7 @@ import { IInstantiationService } from '@/vs/platform/instantiation/common/instan
 import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import { IEditorContribution } from '@/vs/editor/common/editorCommon.js';
 import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
-import { StandaloneColorPickerWidget } from '@/vs/editor/contrib/colorPicker/browser/standaloneColorPicker/standaloneColorPickerWidget.js';
+import { StandaloneColorPickerWidget } from '@/ui/editor/colorPicker/standaloneColorPicker/standaloneColorPickerWidget.js';
 
 export class StandaloneColorPickerController extends Disposable implements IEditorContribution {
     public static ID = 'editor.contrib.standaloneColorPickerController';

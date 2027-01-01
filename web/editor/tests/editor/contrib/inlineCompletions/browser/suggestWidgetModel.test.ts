@@ -39,7 +39,7 @@ import { LanguageFeaturesService } from '@/vs/editor/common/services/languageFea
 import { ViewModel } from '@/vs/editor/common/viewModel/viewModelImpl.js';
 import { InlineCompletionsController } from '@/vs/editor/contrib/inlineCompletions/browser/controller/inlineCompletionsController.js';
 import { InlineCompletionsModel } from '@/vs/editor/contrib/inlineCompletions/browser/model/inlineCompletionsModel.js';
-import { InlineSuggestionsView } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineSuggestionsView.js';
+import { InlineSuggestionsView } from '@/ui/editor/inlineCompletions/view/inlineSuggestionsView.js';
 import { SuggestController } from '@/vs/editor/contrib/suggest/browser/suggestController.js';
 import { ISuggestMemoryService } from '@/vs/editor/contrib/suggest/browser/suggestMemory.js';
 import {

@@ -31,7 +31,7 @@ import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
 import {
     ImageCarouselEditor,
     ImageCarouselMarkingUpContext
-} from '@/vs/workbench/contrib/imageCarousel/browser/imageCarouselEditor.js';
+} from '@/ui/features/imageCarousel/imageCarouselEditor.js';
 import { ImageCarouselEditorInput } from '@/vs/workbench/contrib/imageCarousel/browser/imageCarouselEditorInput.js';
 import {
     ICarouselImage,

@@ -7,7 +7,7 @@ import * as dom from '@/vs/base/browser/dom.js';
 import { IAction, Separator, SubmenuAction, toAction } from '@/vs/base/common/actions.js';
 import { Codicon } from '@/vs/base/common/codicons.js';
 import { ThemeIcon } from '@/vs/base/common/themables.js';
-import { IButtonConfigProvider, WorkbenchButtonBar } from '@/vs/platform/actions/browser/buttonbar.js';
+import { IButtonConfigProvider, WorkbenchButtonBar } from '@/ui/base/actions/buttonbar.js';
 import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
 
 import {

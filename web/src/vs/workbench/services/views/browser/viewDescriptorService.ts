@@ -35,7 +35,7 @@ import {
     ViewPaneContainer,
     ViewPaneContainerAction,
     ViewsSubMenu
-} from '@/vs/workbench/browser/parts/views/viewPaneContainer.js';
+} from '@/ui/workbench/parts/views/viewPaneContainer.js';
 import {
     defaultViewIcon,
     Extensions as ViewExtensions,

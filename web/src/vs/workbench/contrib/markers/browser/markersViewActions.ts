@@ -3,20 +3,16 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as DOM from '@/vs/base/browser/dom.js';
-import { ActionViewItem, IActionViewItemOptions } from '@/ui/base/actionbar/actionViewItems.js';
 import { Action, IAction } from '@/vs/base/common/actions.js';
 import { Codicon } from '@/vs/base/common/codicons.js';
 import { Emitter, Event } from '@/vs/base/common/event.js';
 import { Disposable } from '@/vs/base/common/lifecycle.js';
 import { ThemeIcon } from '@/vs/base/common/themables.js';
 import { IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
 
 import { MarkersContextKeys } from '@/vs/workbench/contrib/markers/common/markers.js';
 import { Marker } from '@/vs/workbench/contrib/markers/browser/markersModel.js';
 import Messages from '@/vs/workbench/contrib/markers/browser/messages.js';
-import '@/vs/workbench/contrib/markers/browser/markersViewActions.css';
 
 export interface IMarkersFiltersChangeEvent {
     excludedFiles?: boolean;
@@ -148,41 +144,5 @@ export class QuickFixAction extends Action {
     override run(): Promise<void> {
         this._onShowQuickFixes.fire();
         return Promise.resolve();
-    }
-}
-
-export class QuickFixActionViewItem extends ActionViewItem {
-    constructor(
-        action: QuickFixAction,
-        options: IActionViewItemOptions,
-        @IContextMenuService
-        private readonly contextMenuService: IContextMenuService
-    ) {
-        super(null, action, { ...options, icon: true, label: false });
-    }
-
-    public override onClick(event: DOM.EventLike): void {
-        DOM.EventHelper.stop(event, true);
-        this.showQuickFixes();
-    }
-
-    public showQuickFixes(): void {
-        if (!this.element) {
-            return;
-        }
-        if (!this.isEnabled()) {
-            return;
-        }
-        const elementPosition = DOM.getDomNodePagePosition(this.element);
-        const quickFixes = (<QuickFixAction>this.action).quickFixes;
-        if (quickFixes.length) {
-            this.contextMenuService.showContextMenu({
-                getAnchor: () => ({
-                    x: elementPosition.left + 10,
-                    y: elementPosition.top + elementPosition.height + 4
-                }),
-                getActions: () => quickFixes
-            });
-        }
     }
 }

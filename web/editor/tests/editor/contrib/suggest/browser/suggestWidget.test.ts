@@ -15,12 +15,12 @@ import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCol
 import { IMarkdownRendererService } from '@/vs/platform/markdown/browser/markdownRenderer.js';
 import { InMemoryStorageService, IStorageService } from '@/vs/platform/storage/common/storage.js';
 
-import { CodeEditorWidget } from '@/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
+import { CodeEditorWidget } from '@/ui/editor/widget/codeEditor/codeEditorWidget.js';
 import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
 import { CompletionItemKind, CompletionItemProvider } from '@/vs/editor/common/languages.js';
 import { CompletionModel } from '@/vs/editor/contrib/suggest/browser/completionModel.js';
 import { CompletionItem } from '@/vs/editor/contrib/suggest/browser/suggest.js';
-import { SuggestWidget } from '@/vs/editor/contrib/suggest/browser/suggestWidget.js';
+import { SuggestWidget } from '@/ui/editor/suggest/suggestWidget.js';
 import { WordDistance } from '@/vs/editor/contrib/suggest/browser/wordDistance.js';
 import { createCodeEditorServices } from '@web/editor/tests/editor/browser/testCodeEditor.js';
 import { createTextModel } from '@web/editor/tests/editor/common/testTextModel.js';

@@ -33,7 +33,7 @@ import { CellEditState, CellFocusMode, ICellViewModel, INotebookEditorDelegate }
 import { CellViewModelStateChangeEvent } from '@/vs/workbench/contrib/notebook/browser/notebookViewEvents.js';
 import { CodeCellViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/codeCellViewModel.js';
 import { MarkupCellViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/markupCellViewModel.js';
-import { CellContentPart } from '@/vs/workbench/contrib/notebook/browser/view/cellPart.js';
+import { CellContentPart } from '@/ui/features/notebook/view/cellPart.js';
 
 export class CellContextKeyPart extends CellContentPart {
     private cellContextKeyManager: CellContextKeyManager;

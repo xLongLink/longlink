@@ -28,8 +28,8 @@ import {
     INotebookViewZoneChangeAccessor
 } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
 import { CellViewModel, NotebookViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/notebookViewModelImpl.js';
-import { CellPartsCollection } from '@/vs/workbench/contrib/notebook/browser/view/cellPart.js';
-import { CellEditorOverflowWidgets } from '@/vs/workbench/contrib/notebook/browser/view/cellParts/cellEditorOverflowWidgets.js';
+import { CellPartsCollection } from '@/ui/features/notebook/view/cellPart.js';
+import { CellEditorOverflowWidgets } from '@/ui/features/notebook/view/cellParts/cellEditorOverflowWidgets.js';
 
 export interface INotebookCellList extends ICoordinatesConverter {
     isDisposed: boolean;

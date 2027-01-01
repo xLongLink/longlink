@@ -9,7 +9,7 @@ import { ILanguageService } from '@/vs/editor/common/languages/language.js';
 import { createCodeEditorServices } from '@web/editor/tests/editor/browser/testCodeEditor.js';
 import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
 
-import { renderMarkdownDocument } from '@/vs/workbench/contrib/markdown/browser/markdownDocumentRenderer.js';
+import { renderMarkdownDocument } from '@/ui/features/markdown/markdownDocumentRenderer.js';
 import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
 
 suite('Markdown Document Renderer Test', () => {

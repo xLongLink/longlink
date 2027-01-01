@@ -22,7 +22,7 @@ import {
     NotebookCellOutline,
     NotebookOutlinePaneProvider,
     NotebookQuickPickProvider
-} from '@/vs/workbench/contrib/notebook/browser/contrib/outline/notebookOutline.js';
+} from '@/ui/features/notebook/contrib/outline/notebookOutline.js';
 import { ICellViewModel } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
 import { INotebookCellOutlineDataSource } from '@/vs/workbench/contrib/notebook/browser/viewModel/notebookOutlineDataSource.js';
 import { NotebookOutlineEntryFactory } from '@/vs/workbench/contrib/notebook/browser/viewModel/notebookOutlineEntryFactory.js';

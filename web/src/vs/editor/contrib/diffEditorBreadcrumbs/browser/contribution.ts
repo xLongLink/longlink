@@ -17,7 +17,7 @@ import {
 import {
     HideUnchangedRegionsFeature,
     IDiffEditorBreadcrumbsSource
-} from '@/vs/editor/browser/widget/diffEditor/features/hideUnchangedRegionsFeature.js';
+} from '@/ui/editor/widget/diffEditor/features/hideUnchangedRegionsFeature.js';
 import { DisposableCancellationTokenSource } from '@/vs/editor/browser/widget/diffEditor/utils.js';
 import { LineRange } from '@/vs/editor/common/core/ranges/lineRange.js';
 import { SymbolKind } from '@/vs/editor/common/languages.js';

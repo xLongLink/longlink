@@ -20,7 +20,7 @@ import {
     IWorkbenchToolBarOptions,
     MenuWorkbenchToolBar,
     WorkbenchToolBar
-} from '@/vs/platform/actions/browser/toolbar.js';
+} from '@/ui/base/actions/toolbar.js';
 import {
     IMenu,
     IMenuItemHide,

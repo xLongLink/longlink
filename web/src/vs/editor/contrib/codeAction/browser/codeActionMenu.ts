@@ -13,7 +13,7 @@ import { CodeActionItem, CodeActionKind } from '@/vs/editor/contrib/codeAction/c
 import '@/vs/editor/contrib/symbolIcons/browser/symbolIcons.js'; // The codicon symbol colors are defined here and must be loaded to get colors
 import { HierarchicalKind } from '@/vs/base/common/hierarchicalKind.js';
 import { localize } from '@/vs/nls.js';
-import { ActionListItemKind, IActionListItem } from '@/vs/platform/actionWidget/browser/actionList.js';
+import { ActionListItemKind, IActionListItem } from '@/ui/base/actionWidget/actionList.js';
 
 interface ActionGroup {
     readonly kind: HierarchicalKind;

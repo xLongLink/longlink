@@ -13,19 +13,19 @@ import { IInstantiationService } from '@/vs/platform/instantiation/common/instan
 
 import { MouseTarget } from '@/vs/editor/browser/controller/mouseTarget.js';
 import { ICodeEditor, IPartialEditorMouseEvent } from '@/vs/editor/browser/editorBrowser.js';
-import { ViewUserInputEvents } from '@/vs/editor/browser/view/viewUserInputEvents.js';
+import { ViewUserInputEvents } from '@/ui/editor/view/viewUserInputEvents.js';
 import { Range } from '@/vs/editor/common/core/range.js';
 import { DocumentColorProvider } from '@/vs/editor/common/languages.js';
 import { PositionAffinity } from '@/vs/editor/common/model.js';
 import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
 import { ColorDetector } from '@/vs/editor/contrib/colorPicker/browser/colorDetector.js';
 import { createColorHover } from '@/vs/editor/contrib/colorPicker/browser/colorPickerParticipantUtils.js';
-import { isOnColorDecoratorOf } from '@/vs/editor/contrib/colorPicker/browser/hoverColorPicker/hoverColorPicker.js';
+import { isOnColorDecoratorOf } from '@/ui/editor/colorPicker/hoverColorPicker/hoverColorPicker.js';
 import {
     ColorHover,
     HoverColorPickerParticipant
 } from '@/vs/editor/contrib/colorPicker/browser/hoverColorPicker/hoverColorPickerParticipant.js';
-import { EditorHoverStatusBar } from '@/vs/editor/contrib/hover/browser/contentHoverStatusBar.js';
+import { EditorHoverStatusBar } from '@/ui/editor/hover/contentHoverStatusBar.js';
 import { withAsyncTestCodeEditor } from '@web/editor/tests/editor/browser/testCodeEditor.js';
 
 suite('Hover color picker', () => {

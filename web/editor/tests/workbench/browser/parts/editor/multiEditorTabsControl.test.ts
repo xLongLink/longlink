@@ -57,15 +57,15 @@ import {
     IEditorGroupView,
     IEditorPartsView
 } from '@/vs/workbench/browser/parts/editor/editor.js';
-import { EditorAddTabControl } from '@/vs/workbench/browser/parts/editor/editorAddTabControl.js';
+import { EditorAddTabControl } from '@/ui/workbench/parts/editor/editorAddTabControl.js';
 import {
     IEditorTabContextMenuAdapter,
     IEditorTabContextMenuContext,
     registerEditorTabContextMenuAdapter
 } from '@/vs/workbench/browser/parts/editor/editorTabContextMenu.js';
 import { IEditorTransferVeto } from '@/vs/workbench/browser/parts/editor/editorTransferVeto.js';
-import { MultiEditorTabsControl } from '@/vs/workbench/browser/parts/editor/multiEditorTabsControl.js';
-import { MultiRowEditorControl } from '@/vs/workbench/browser/parts/editor/multiRowEditorTabsControl.js';
+import { MultiEditorTabsControl } from '@/ui/workbench/parts/editor/multiEditorTabsControl.js';
+import { MultiRowEditorControl } from '@/ui/workbench/parts/editor/multiRowEditorTabsControl.js';
 import {
     EditorInputCapabilities,
     EditorsOrder,
@@ -90,7 +90,7 @@ import {
     TestMenuService,
     workbenchInstantiationService
 } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
-import '@/vs/workbench/contrib/modernUI/browser/media/tabs.css';
+import '@/ui/features/modernUI/media/tabs.css';
 import '@/vs/workbench/contrib/modernUI/browser/connectedEditorTabs.js';
 
 suite('MultiEditorTabsControl', () => {

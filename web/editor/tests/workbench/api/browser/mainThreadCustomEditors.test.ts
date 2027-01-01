@@ -47,7 +47,7 @@ import {
     WebviewExtensionDescription,
     WebviewOptions
 } from '@/vs/workbench/contrib/webview/browser/webview.js';
-import { WebviewEditor } from '@/vs/workbench/contrib/webviewPanel/browser/webviewEditor.js';
+import { WebviewEditor } from '@/ui/features/webviewPanel/webviewEditor.js';
 import { WebviewInput } from '@/vs/workbench/contrib/webviewPanel/browser/webviewEditorInput.js';
 import { IWebviewWorkbenchService } from '@/vs/workbench/contrib/webviewPanel/browser/webviewWorkbenchService.js';
 import { ICustomEditorLabelService } from '@/vs/workbench/services/editor/common/customEditorLabelService.js';

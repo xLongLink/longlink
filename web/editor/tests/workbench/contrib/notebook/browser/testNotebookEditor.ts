@@ -68,7 +68,7 @@ import { NotebookCellStatusBarService } from '@/vs/workbench/contrib/notebook/br
 import {
     ListViewInfoAccessor,
     NotebookCellList
-} from '@/vs/workbench/contrib/notebook/browser/view/notebookCellList.js';
+} from '@/ui/features/notebook/view/notebookCellList.js';
 import { BaseCellRenderTemplate } from '@/vs/workbench/contrib/notebook/browser/view/notebookRenderingCommon.js';
 import { NotebookEventDispatcher } from '@/vs/workbench/contrib/notebook/browser/viewModel/eventDispatcher.js';
 import {

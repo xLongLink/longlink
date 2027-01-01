@@ -14,7 +14,7 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/
 import * as sinon from 'sinon';
 
 import { ISearchModel } from '@/vs/workbench/contrib/search/browser/searchTreeModel/searchTreeCommon.js';
-import { SearchView } from '@/vs/workbench/contrib/search/browser/searchView.js';
+import { SearchView } from '@/ui/features/search/searchView.js';
 import {
     ISearchComplete,
     ISearchProgressItem,

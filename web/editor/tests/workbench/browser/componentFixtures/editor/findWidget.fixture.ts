@@ -8,9 +8,9 @@ import { URI } from '@/vs/base/common/uri.js';
 import {
     CodeEditorWidget,
     ICodeEditorWidgetOptions
-} from '@/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
+} from '@/ui/editor/widget/codeEditor/codeEditorWidget.js';
 import { FindReplaceState } from '@/vs/editor/contrib/find/browser/findState.js';
-import { FindWidget, IFindController } from '@/vs/editor/contrib/find/browser/findWidget.js';
+import { FindWidget, IFindController } from '@/ui/editor/find/findWidget.js';
 import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
 import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
@@ -25,7 +25,7 @@ import {
     defineThemedFixtureGroup
 } from '@web/editor/tests/workbench/browser/componentFixtures/fixtureUtils.js';
 
-import '@/vs/editor/contrib/find/browser/findWidget.css';
+import '@/ui/editor/find/findWidget.css';
 import '@/ui/base/codicons/codiconStyles.js';
 
 const SAMPLE_CODE = `import { useState } from 'react';

@@ -22,7 +22,7 @@ import { TerminalContextKeys } from '@/vs/workbench/contrib/terminal/common/term
 import { ITerminalGroup, ITerminalGroupService, ITerminalInstance } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
 import { TerminalGroup } from '@/vs/workbench/contrib/terminal/browser/terminalGroup.js';
 import { getInstanceFromResource } from '@/vs/workbench/contrib/terminal/browser/terminalUri.js';
-import { TerminalViewPane } from '@/vs/workbench/contrib/terminal/browser/terminalView.js';
+import { TerminalViewPane } from '@/ui/features/terminal/terminalView.js';
 
 export class TerminalGroupService extends Disposable implements ITerminalGroupService {
     declare _serviceBrand: undefined;

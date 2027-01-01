@@ -31,7 +31,7 @@ import {
     ExtHostTreeViewsShape,
     TreeChildrenGroupDto
 } from '@/vs/workbench/api/common/extHost.protocol.js';
-import { CustomTreeView, CustomTreeViewDragAndDrop } from '@/vs/workbench/browser/parts/views/treeView.js';
+import { CustomTreeView, CustomTreeViewDragAndDrop } from '@/ui/workbench/parts/views/treeView.js';
 import {
     Extensions,
     ITreeItem,

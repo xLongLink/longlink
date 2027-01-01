@@ -12,7 +12,7 @@ import { IPointerHandlerHelper } from '@/vs/editor/browser/controller/mouseHandl
 import { MouseTargetFactory, PointerHandlerLastRenderData } from '@/vs/editor/browser/controller/mouseTarget.js';
 import { MouseTargetType } from '@/vs/editor/browser/editorBrowser.js';
 import { CoordinatesRelativeToEditor, EditorPagePosition, PageCoordinates } from '@/vs/editor/browser/editorDom.js';
-import { PartFingerprint, PartFingerprints } from '@/vs/editor/browser/view/viewPart.js';
+import { PartFingerprint, PartFingerprints } from '@/ui/editor/view/viewPart.js';
 import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
 import { Position } from '@/vs/editor/common/core/position.js';
 import { Range } from '@/vs/editor/common/core/range.js';

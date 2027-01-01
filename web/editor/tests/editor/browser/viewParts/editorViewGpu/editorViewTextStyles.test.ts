@@ -7,8 +7,8 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
-import { applyTextStyleRuns } from '@/vs/editor/browser/viewParts/editorViewGpu/editorViewTextStyles.js';
-import type { TokenInput } from '@/vs/editor/browser/viewParts/editorViewGpu/editorViewTypes.js';
+import { applyTextStyleRuns } from '@/ui/editor/viewParts/editorViewGpu/editorViewTextStyles.js';
+import type { TokenInput } from '@/ui/editor/viewParts/editorViewGpu/editorViewTypes.js';
 
 suite('applyTextStyleRuns', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

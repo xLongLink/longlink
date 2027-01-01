@@ -22,8 +22,8 @@ import { TestConfigurationService } from '@web/editor/tests/platform/configurati
 import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
 import { MockScopableContextKeyService } from '@web/editor/tests/platform/keybinding/common/mockKeybindingService.js';
 
-import { ContentPart } from '@/vs/workbench/browser/parts/editor/contentPart.js';
-import { EditorPart } from '@/vs/workbench/browser/parts/editor/editorPart.js';
+import { ContentPart } from '@/ui/workbench/parts/editor/contentPart.js';
+import { EditorPart } from '@/ui/workbench/parts/editor/editorPart.js';
 import { EditorExtensions, IEditorFactoryRegistry } from '@/vs/workbench/common/editor.js';
 import { SideBySideEditorInput } from '@/vs/workbench/common/editor/sideBySideEditorInput.js';
 import {

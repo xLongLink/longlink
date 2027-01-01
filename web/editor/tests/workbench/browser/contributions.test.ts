@@ -13,7 +13,7 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/
 import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
 import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
 
-import { EditorPart } from '@/vs/workbench/browser/parts/editor/editorPart.js';
+import { EditorPart } from '@/ui/workbench/parts/editor/editorPart.js';
 import { WorkbenchContributionsRegistry, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
 import { EditorService } from '@/vs/workbench/services/editor/browser/editorService.js';
 import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';

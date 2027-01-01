@@ -17,7 +17,7 @@ import {
     registerAccessibilityConfiguration
 } from '@/vs/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
 import { AccessibilityStatus } from '@/vs/workbench/contrib/accessibility/browser/accessibilityStatus.js';
-import { AccessibleViewService } from '@/vs/workbench/contrib/accessibility/browser/accessibleView.js';
+import { AccessibleViewService } from '@/vs/workbench/contrib/accessibility/browser/accessibleViewService.js';
 import { AccesibleViewContributions, AccesibleViewHelpContribution } from '@/vs/workbench/contrib/accessibility/browser/accessibleViewContributions.js';
 import { EditorAccessibilityHelpContribution } from '@/vs/workbench/contrib/accessibility/browser/editorAccessibilityHelp.js';
 import { ExtensionAccessibilityHelpDialogContribution } from '@/vs/workbench/contrib/accessibility/browser/extensionAccesibilityHelp.contribution.js';

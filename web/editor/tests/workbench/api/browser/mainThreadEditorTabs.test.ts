@@ -29,7 +29,7 @@ import {
 } from '@/vs/workbench/api/common/extHost.protocol.js';
 import { ExtHostEditorTabs } from '@/vs/workbench/api/common/extHostEditorTabs.js';
 import { CustomEditorTabInput } from '@/vs/workbench/api/common/extHostTypes.js';
-import { EditorPart } from '@/vs/workbench/browser/parts/editor/editorPart.js';
+import { EditorPart } from '@/ui/workbench/parts/editor/editorPart.js';
 import { EditorExtensions, GroupModelChangeKind, IEditorFactoryRegistry } from '@/vs/workbench/common/editor.js';
 import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
 import { ImagePreviewEditorInput } from '@/vs/workbench/contrib/mediaPreview/browser/imagePreviewEditorInput.js';

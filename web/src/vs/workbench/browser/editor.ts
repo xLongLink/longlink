@@ -32,7 +32,7 @@ import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
 import { IEditorGroup } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
 import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import { IWorkingCopyService } from '@/vs/workbench/services/workingCopy/common/workingCopyService.js';
-import { EditorPane } from '@/vs/workbench/browser/parts/editor/editorPane.js';
+import { EditorPane } from '@/ui/workbench/parts/editor/editorPane.js';
 
 //#region Editor Pane Registry
 

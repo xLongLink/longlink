@@ -35,7 +35,7 @@ import {
 } from '@/vs/platform/quickinput/common/quickInput.js';
 import { TestAccessibilityService } from '@web/editor/tests/platform/accessibility/common/testAccessibilityService.js';
 
-import { SimpleFileDialog } from '@/vs/workbench/services/dialogs/browser/simpleFileDialog.js';
+import { SimpleFileDialog } from '@/ui/workbench/services/dialogs/simpleFileDialog.js';
 import { workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 
 suite('SimpleFileDialog', () => {

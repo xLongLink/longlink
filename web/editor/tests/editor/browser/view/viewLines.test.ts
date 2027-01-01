@@ -14,8 +14,8 @@ import {
     HorizontalRange,
     ILinesVisibleRangesRequest,
     LineVisibleRanges
-} from '@/vs/editor/browser/view/renderingContext.js';
-import { IViewLinesTextRenderer, ViewLines } from '@/vs/editor/browser/viewParts/viewLines/viewLines.js';
+} from '@/ui/editor/view/renderingContext.js';
+import { IViewLinesTextRenderer, ViewLines } from '@/ui/editor/viewParts/viewLines/viewLines.js';
 import { Position } from '@/vs/editor/common/core/position.js';
 import { Range } from '@/vs/editor/common/core/range.js';
 import { Selection } from '@/vs/editor/common/core/selection.js';

@@ -6,8 +6,8 @@
 import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
-import { IViewLines, RenderingContext } from '@/vs/editor/browser/view/renderingContext.js';
-import { LinesDecorationsOverlay } from '@/vs/editor/browser/viewParts/linesDecorations/linesDecorations.js';
+import { IViewLines, RenderingContext } from '@/ui/editor/view/renderingContext.js';
+import { LinesDecorationsOverlay } from '@/ui/editor/viewParts/linesDecorations/linesDecorations.js';
 import { CommentThreadState } from '@/vs/editor/common/languages.js';
 import { ViewportData } from '@/vs/editor/common/viewLayout/viewLinesViewportData.js';
 import { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
@@ -15,7 +15,7 @@ import { TestConfiguration } from '@web/editor/tests/editor/browser/config/testC
 import { withTestCodeEditor } from '@web/editor/tests/editor/browser/testCodeEditor.js';
 import { TestColorTheme } from '@web/editor/tests/platform/theme/common/testThemeService.js';
 
-import { CommentGlyphWidget } from '@/vs/workbench/contrib/comments/browser/commentGlyphWidget.js';
+import { CommentGlyphWidget } from '@/ui/features/comments/commentGlyphWidget.js';
 
 suite('CommentGlyphWidget', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

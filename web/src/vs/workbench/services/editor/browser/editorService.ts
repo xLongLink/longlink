@@ -50,7 +50,7 @@ import {
 
 import { EditorServiceImpl, IEditorGroupView } from '@/vs/workbench/browser/parts/editor/editor.js';
 import { EditorsObserver } from '@/vs/workbench/browser/parts/editor/editorsObserver.js';
-import { SideBySideEditor as SideBySideEditorPane } from '@/vs/workbench/browser/parts/editor/sideBySideEditor.js';
+import { SideBySideEditor as SideBySideEditorPane } from '@/ui/workbench/parts/editor/sideBySideEditor.js';
 import {
     EditorInputCapabilities,
     EditorInputWithOptions,

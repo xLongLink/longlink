@@ -19,8 +19,8 @@ import { TestInstantiationService } from '@web/editor/tests/platform/instantiati
 import { TestColorTheme, TestThemeService } from '@web/editor/tests/platform/theme/common/testThemeService.js';
 import { WorkbenchState } from '@/vs/platform/workspace/common/workspace.js';
 
-import { StatusbarEntryItem } from '@/vs/workbench/browser/parts/statusbar/statusbarItem.js';
-import { MainStatusbarPart } from '@/vs/workbench/browser/parts/statusbar/statusbarPart.js';
+import { StatusbarEntryItem } from '@/ui/workbench/parts/statusbar/statusbarItem.js';
+import { MainStatusbarPart } from '@/ui/workbench/parts/statusbar/statusbarPart.js';
 import {
     MODERN_UI_INACTIVE_SHELL_BACKGROUND,
     MODERN_UI_SHELL_BACKGROUND,

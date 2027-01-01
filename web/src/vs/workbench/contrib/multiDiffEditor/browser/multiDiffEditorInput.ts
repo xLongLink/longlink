@@ -43,7 +43,7 @@ import { ITextResourceConfigurationService } from '@/vs/editor/common/services/t
 import { ConfirmResult } from '@/vs/platform/dialogs/common/dialogs.js';
 import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
 
-import { IEditorConfiguration } from '@/vs/workbench/browser/parts/editor/textEditor.js';
+import { IEditorConfiguration } from '@/ui/workbench/parts/editor/textEditor.js';
 import {
     DEFAULT_EDITOR_ASSOCIATION,
     EditorInputCapabilities,

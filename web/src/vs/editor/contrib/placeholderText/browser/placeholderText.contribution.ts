@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import '@/vs/editor/contrib/placeholderText/browser/placeholderText.css';
+import '@/ui/editor/placeholderText/placeholderText.css';
 import { localize } from '@/vs/nls.js';
 import { wrapInReloadableClass1 } from '@/vs/platform/observable/common/wrapInReloadableClass.js';
 import { registerColor } from '@/vs/platform/theme/common/colorUtils.js';

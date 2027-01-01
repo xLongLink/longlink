@@ -20,8 +20,8 @@ import { TestConfigurationService } from '@web/editor/tests/platform/configurati
 import { MockScopableContextKeyService } from '@web/editor/tests/platform/keybinding/common/mockKeybindingService.js';
 import { WorkspaceTrustUriResponse } from '@/vs/platform/workspace/common/workspaceTrust.js';
 
-import { EditorPart } from '@/vs/workbench/browser/parts/editor/editorPart.js';
-import { ErrorPlaceholderEditor } from '@/vs/workbench/browser/parts/editor/editorPlaceholder.js';
+import { EditorPart } from '@/ui/workbench/parts/editor/editorPart.js';
+import { ErrorPlaceholderEditor } from '@/ui/workbench/parts/editor/editorPlaceholder.js';
 import {
     createEditorTypeActions,
     getAvailableEditorTypes

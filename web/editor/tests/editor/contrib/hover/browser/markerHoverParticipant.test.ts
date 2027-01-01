@@ -13,7 +13,7 @@ import { IMarker, MarkerSeverity } from '@/vs/platform/markers/common/markers.js
 
 import { Range } from '@/vs/editor/common/core/range.js';
 import { IMarkerDecorationsService } from '@/vs/editor/common/services/markerDecorations.js';
-import { EditorHoverStatusBar } from '@/vs/editor/contrib/hover/browser/contentHoverStatusBar.js';
+import { EditorHoverStatusBar } from '@/ui/editor/hover/contentHoverStatusBar.js';
 import { IEditorHoverRenderContext } from '@/vs/editor/contrib/hover/browser/hoverTypes.js';
 import { MarkerHover, MarkerHoverParticipant } from '@/vs/editor/contrib/hover/browser/markerHoverParticipant.js';
 import { withTestCodeEditor } from '@web/editor/tests/editor/browser/testCodeEditor.js';

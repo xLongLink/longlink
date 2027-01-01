@@ -10,7 +10,7 @@ import { List } from '@/ui/base/list/listWidget.js';
 import { URI } from '@/vs/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
-import { findFirstDirtyEditor } from '@/vs/workbench/contrib/files/browser/views/openEditorsView.js';
+import { findFirstDirtyEditor } from '@/ui/features/files/views/openEditorsView.js';
 import { OpenEditor } from '@/vs/workbench/contrib/files/common/files.js';
 import { TestEditorGroupView, TestEditorInput } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 

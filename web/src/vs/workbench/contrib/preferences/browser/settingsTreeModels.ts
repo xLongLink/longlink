@@ -56,7 +56,7 @@ import {
     REQUIRE_TRUSTED_WORKSPACE_SETTING_TAG,
     wordifyKey
 } from '@/vs/workbench/contrib/preferences/common/preferences.js';
-import { SettingsTarget } from '@/vs/workbench/contrib/preferences/browser/preferencesWidgets.js';
+import { SettingsTarget } from '@/ui/features/preferences/preferencesWidgets.js';
 import { ITOCEntry, tocData } from '@/vs/workbench/contrib/preferences/browser/settingsLayout.js';
 
 export const ONLINE_SERVICES_SETTING_TAG = 'usesOnlineServices';

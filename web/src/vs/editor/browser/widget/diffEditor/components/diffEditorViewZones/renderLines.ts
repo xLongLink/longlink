@@ -27,7 +27,7 @@ import { ViewLineRenderingData } from '@/vs/editor/common/viewModel.js';
 import { InlineDecoration } from '@/vs/editor/common/viewModel/inlineDecorations.js';
 import { applyFontInfo } from '@/vs/editor/browser/config/domFontInfo.js';
 import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
-import { getColumnOfNodeOffset } from '@/vs/editor/browser/viewParts/viewLines/viewLine.js';
+import { getColumnOfNodeOffset } from '@/ui/editor/viewParts/viewLines/viewLine.js';
 
 const ttPolicy = createTrustedTypesPolicy('diffEditorWidget', { createHTML: (value) => value });
 

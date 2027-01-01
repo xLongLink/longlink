@@ -30,7 +30,7 @@ import { TestConfigurationService } from '@web/editor/tests/platform/configurati
 import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
 
 import { IExplorerService } from '@/vs/workbench/contrib/files/browser/files.js';
-import { ExplorerFindProvider, FilesFilter } from '@/vs/workbench/contrib/files/browser/views/explorerViewer.js';
+import { ExplorerFindProvider, FilesFilter } from '@/ui/features/files/views/explorerViewer.js';
 import { ExplorerItem } from '@/vs/workbench/contrib/files/common/explorerModel.js';
 import {
     IFileMatch,

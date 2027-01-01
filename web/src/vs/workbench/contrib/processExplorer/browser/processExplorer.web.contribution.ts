@@ -9,7 +9,7 @@ import { Registry } from '@/vs/platform/registry/common/platform.js';
 
 import { EditorPaneDescriptor, IEditorPaneRegistry } from '@/vs/workbench/browser/editor.js';
 import { EditorExtensions } from '@/vs/workbench/common/editor.js';
-import { ProcessExplorerEditor } from '@/vs/workbench/contrib/processExplorer/browser/processExplorerEditor.js';
+import { ProcessExplorerEditor } from '@/ui/features/processExplorer/processExplorerEditor.js';
 import { ProcessExplorerEditorInput } from '@/vs/workbench/contrib/processExplorer/browser/processExplorerEditorInput.js';
 
 Registry.as<IEditorPaneRegistry>(EditorExtensions.EditorPane).registerEditorPane(

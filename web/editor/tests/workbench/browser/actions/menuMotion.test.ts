@@ -12,7 +12,7 @@ import {
     getWorkbenchMenuMotionContextMenuOptions,
     WORKBENCH_MENU_MOTION_CLASS,
     workbenchMenuCloseAnimation
-} from '@/vs/workbench/browser/actions/menuMotion.js';
+} from '@/ui/workbench/actions/menuMotion.js';
 
 suite('MenuMotion', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

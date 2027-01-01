@@ -5,7 +5,7 @@
 
 import { asPromise } from '@/vs/base/common/async.js';
 import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import '@/vs/workbench/browser/parts/panel/media/panelpart.css';
+import '@/ui/workbench/parts/panel/media/panelpart.css';
 import { Codicon } from '@/vs/base/common/codicons.js';
 import { KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
 import { localize, localize2 } from '@/vs/nls.js';
@@ -42,9 +42,9 @@ import {
     Position,
     positionToString
 } from '@/vs/workbench/services/layout/browser/layoutService.js';
-import { IPaneCompositePartService } from '@/vs/workbench/services/panecomposite/browser/panecomposite.js';
+import { IPaneCompositePartService } from '@/ui/workbench/services/panecomposite/panecomposite.js';
 import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
-import { SwitchCompositeViewAction } from '@/vs/workbench/browser/parts/compositeBarActions.js';
+import { SwitchCompositeViewAction } from '@/ui/workbench/parts/compositeBarActions.js';
 
 const maximizeIcon = registerIcon(
     'panel-maximize',

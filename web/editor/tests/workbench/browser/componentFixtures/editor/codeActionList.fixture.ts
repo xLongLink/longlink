@@ -11,7 +11,7 @@ import {
     ActionListItemKind,
     IActionListDelegate,
     IActionListItem
-} from '@/vs/platform/actionWidget/browser/actionList.js';
+} from '@/ui/base/actionWidget/actionList.js';
 import { ILayoutService } from '@/vs/platform/layout/browser/layoutService.js';
 
 import {
@@ -22,7 +22,7 @@ import {
     registerWorkbenchServices
 } from '@web/editor/tests/workbench/browser/componentFixtures/fixtureUtils.js';
 
-import '@/vs/platform/actionWidget/browser/actionWidget.css';
+import '@/ui/base/actionWidget/actionWidget.css';
 import '@/ui/base/codicons/codiconStyles.js';
 import '@/vs/editor/contrib/symbolIcons/browser/symbolIcons.js';
 

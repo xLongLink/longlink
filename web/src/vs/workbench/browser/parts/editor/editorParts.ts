@@ -77,17 +77,17 @@ import {
 import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import { ILifecycleService } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
 import { IStatusbarService } from '@/vs/workbench/services/statusbar/browser/statusbar.js';
-import { MultiWindowParts } from '@/vs/workbench/browser/part.js';
+import { MultiWindowParts } from '@/ui/workbench/part.js';
 import {
     AuxiliaryEditorPart,
     AuxiliaryEditorPartImpl,
     IAuxiliaryEditorPartOpenOptions
-} from '@/vs/workbench/browser/parts/editor/auxiliaryEditorPart.js';
-import { ContentPart } from '@/vs/workbench/browser/parts/editor/contentPart.js';
+} from '@/ui/workbench/parts/editor/auxiliaryEditorPart.js';
+import { ContentPart } from '@/ui/workbench/parts/editor/contentPart.js';
 import { IEditorGroupView, IEditorPartsView } from '@/vs/workbench/browser/parts/editor/editor.js';
-import { EditorPart, IEditorPartUIState, MainEditorPart } from '@/vs/workbench/browser/parts/editor/editorPart.js';
+import { EditorPart, IEditorPartUIState, MainEditorPart } from '@/ui/workbench/parts/editor/editorPart.js';
 import { IEditorTransferVeto, showEditorTransferVeto } from '@/vs/workbench/browser/parts/editor/editorTransferVeto.js';
-import { ModalEditorPart } from '@/vs/workbench/browser/parts/editor/modalEditorPart.js';
+import { ModalEditorPart } from '@/ui/workbench/parts/editor/modalEditorPart.js';
 import { PART_GRID_CLASS } from '@/vs/workbench/browser/parts/editor/partGridClass.js';
 
 function isInPartGrid(element: Element | null): boolean {

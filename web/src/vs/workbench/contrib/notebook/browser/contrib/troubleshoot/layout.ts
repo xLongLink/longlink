@@ -22,7 +22,7 @@ import {
     INotebookEditorContribution
 } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
 import { registerNotebookContribution } from '@/vs/workbench/contrib/notebook/browser/notebookEditorExtensions.js';
-import { NotebookEditorWidget } from '@/vs/workbench/contrib/notebook/browser/notebookEditorWidget.js';
+import { NotebookEditorWidget } from '@/ui/features/notebook/notebookEditorWidget.js';
 
 export class TroubleshootController extends Disposable implements INotebookEditorContribution {
     static id: string = 'workbench.notebook.troubleshoot';

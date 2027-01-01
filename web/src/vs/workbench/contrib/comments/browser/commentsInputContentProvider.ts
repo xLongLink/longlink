@@ -16,7 +16,7 @@ import { ITextModelContentProvider, ITextModelService } from '@/vs/editor/common
 import { ITextResourceEditorInput } from '@/vs/platform/editor/common/editor.js';
 
 import { applyTextEditorOptions } from '@/vs/workbench/common/editor/editorOptions.js';
-import { SimpleCommentEditor } from '@/vs/workbench/contrib/comments/browser/simpleCommentEditor.js';
+import { SimpleCommentEditor } from '@/ui/features/comments/simpleCommentEditor.js';
 
 export class CommentsInputContentProvider extends Disposable implements ITextModelContentProvider, IEditorContribution {
     public static readonly ID = 'comments.input.contentProvider';

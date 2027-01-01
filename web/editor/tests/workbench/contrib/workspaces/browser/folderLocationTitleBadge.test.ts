@@ -25,7 +25,7 @@ import {
 } from '@/vs/platform/workspace/common/workspace.js';
 
 import { SESSIONS_FILES_VIEW_ID, VIEW_ID } from '@/vs/workbench/contrib/files/common/files.js';
-import { FolderLocationTitleBadgeContribution } from '@/vs/workbench/contrib/workspaces/browser/folderLocationTitleBadge.js';
+import { FolderLocationTitleBadgeContribution } from '@/ui/features/workspaces/folderLocationTitleBadge.js';
 import { IActivityService, IViewTitleBadge } from '@/vs/workbench/services/activity/common/activity.js';
 
 suite('FolderLocationTitleBadgeContribution', () => {

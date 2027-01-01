@@ -57,7 +57,7 @@ import { foreground } from '@/vs/platform/theme/common/colors/baseColors.js';
 import { Extensions as ThemeServiceExtensions, IThemingRegistry } from '@/vs/platform/theme/common/themeService.js';
 import { WorkbenchState } from '@/vs/platform/workspace/common/workspace.js';
 
-import { MainStatusbarPart } from '@/vs/workbench/browser/parts/statusbar/statusbarPart.js';
+import { MainStatusbarPart } from '@/ui/workbench/parts/statusbar/statusbarPart.js';
 import { TitleBarVisibleContext } from '@/vs/workbench/common/contextkeys.js';
 import {
     EDITOR_BORDER,
@@ -119,7 +119,7 @@ import {
     PRESERVE_MERGED_WORKSPACE_NAME_CASE_CLASS,
     PRESERVE_WORKSPACE_NAME_CASE_CLASS,
     shouldPreserveWorkspaceNameCase
-} from '@/vs/workbench/contrib/files/browser/views/explorerView.js';
+} from '@/ui/features/files/views/explorerView.js';
 import {
     ActivityBarPosition,
     LayoutSettings,
@@ -135,34 +135,34 @@ import {
     TestLifecycleService,
     workbenchInstantiationService
 } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
-import '@/vs/workbench/browser/media/style.css';
-import '@/vs/workbench/browser/media/part.css';
-import '@/vs/workbench/browser/media/floatingPanels.css';
+import '@/ui/workbench/media/style.css';
+import '@/ui/workbench/media/part.css';
+import '@/ui/workbench/media/floatingPanels.css';
 import '@/ui/base/menu/menubar.css';
-import '@/vs/workbench/browser/parts/activitybar/media/activityaction.css';
-import '@/vs/workbench/browser/parts/editor/media/multieditortabscontrol.css';
-import '@/vs/workbench/browser/parts/editor/media/modalEditorPart.css';
-import '@/vs/workbench/browser/parts/media/paneCompositePart.css';
-import '@/vs/workbench/browser/parts/sidebar/media/sidebarpart.css';
-import '@/vs/workbench/browser/parts/auxiliarybar/media/auxiliaryBarPart.css';
-import '@/vs/workbench/contrib/modernUI/browser/media/sidebarColors.css';
-import '@/vs/workbench/browser/parts/statusbar/media/statusbarpart.css';
-import '@/vs/workbench/browser/parts/titlebar/media/menubarControl.css';
+import '@/ui/workbench/parts/activitybar/media/activityaction.css';
+import '@/ui/workbench/parts/editor/media/multieditortabscontrol.css';
+import '@/ui/workbench/parts/editor/media/modalEditorPart.css';
+import '@/ui/workbench/parts/media/paneCompositePart.css';
+import '@/ui/workbench/parts/sidebar/media/sidebarpart.css';
+import '@/ui/workbench/parts/auxiliarybar/media/auxiliaryBarPart.css';
+import '@/ui/features/modernUI/media/sidebarColors.css';
+import '@/ui/workbench/parts/statusbar/media/statusbarpart.css';
+import '@/ui/workbench/parts/titlebar/media/menubarControl.css';
 import { ModernUIContribution } from '@/vs/workbench/contrib/modernUI/browser/modernUI.contribution.js';
 import {
     IAuxiliaryWindow,
     IAuxiliaryWindowService
 } from '@/vs/workbench/services/auxiliaryWindow/browser/auxiliaryWindowService.js';
 import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
-import '@/vs/workbench/browser/parts/notifications/media/notificationsCenter.css';
-import '@/vs/workbench/browser/parts/notifications/media/notificationsToasts.css';
+import '@/ui/workbench/parts/notifications/media/notificationsCenter.css';
+import '@/ui/workbench/parts/notifications/media/notificationsToasts.css';
 import { testIWorkspace } from '@web/editor/tests/platform/workspace/common/testWorkspace.js';
 
 import {
     DEFAULT_NOTIFICATION_ROW_HEIGHT,
     onDidChangeNotificationRowHeight,
     setNotificationRowHeight
-} from '@/vs/workbench/browser/parts/notifications/notificationsViewer.js';
+} from '@/ui/workbench/parts/notifications/notificationsViewer.js';
 
 class ModernUITestPane extends Pane {
     constructor() {

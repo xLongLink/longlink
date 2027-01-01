@@ -21,7 +21,7 @@ import {
     ScrollType
 } from '@/vs/editor/common/editorCommon.js';
 import { IModelDecorationsChangeAccessor, IModelDeltaDecoration } from '@/vs/editor/common/model.js';
-import { CodeEditorWidget } from '@/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
+import { CodeEditorWidget } from '@/ui/editor/widget/codeEditor/codeEditorWidget.js';
 
 export abstract class DelegatingEditor extends Disposable implements IEditor {
     private static idCounter = 0;

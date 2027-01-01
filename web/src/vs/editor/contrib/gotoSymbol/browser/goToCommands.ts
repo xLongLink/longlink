@@ -32,7 +32,7 @@ import { IEditorProgressService } from '@/vs/platform/progress/common/progress.j
 import { IActiveCodeEditor, ICodeEditor, isCodeEditor } from '@/vs/editor/browser/editorBrowser.js';
 import { EditorAction2, ServicesAccessor } from '@/vs/editor/browser/editorExtensions.js';
 import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
-import { EmbeddedCodeEditorWidget } from '@/vs/editor/browser/widget/codeEditor/embeddedCodeEditorWidget.js';
+import { EmbeddedCodeEditorWidget } from '@/ui/editor/widget/codeEditor/embeddedCodeEditorWidget.js';
 import { EditorOption, GoToLocationValues } from '@/vs/editor/common/config/editorOptions.js';
 import * as corePosition from '@/vs/editor/common/core/position.js';
 import { IRange, Range } from '@/vs/editor/common/core/range.js';
@@ -44,7 +44,7 @@ import { ITextModel } from '@/vs/editor/common/model.js';
 import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
 import { CodeEditorStateFlag, EditorStateCancellationTokenSource } from '@/vs/editor/contrib/editorState/browser/editorState.js';
 import { MessageController } from '@/vs/editor/contrib/message/browser/messageController.js';
-import { PeekContext } from '@/vs/editor/contrib/peekView/browser/peekView.js';
+import { PeekContext } from '@/vs/editor/contrib/peekView/browser/peekViewService.js';
 import {
     getDeclarationsAtPosition,
     getDefinitionsAtPosition,

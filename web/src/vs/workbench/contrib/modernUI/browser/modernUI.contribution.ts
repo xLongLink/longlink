@@ -21,7 +21,7 @@ import {
     COMPACT_NOTIFICATION_ROW_HEIGHT,
     DEFAULT_NOTIFICATION_ROW_HEIGHT,
     setNotificationRowHeight
-} from '@/vs/workbench/browser/parts/notifications/notificationsViewer.js';
+} from '@/ui/workbench/parts/notifications/notificationsViewer.js';
 import { IsSessionsWindowContext, TitleBarVisibleContext } from '@/vs/workbench/common/contextkeys.js';
 import {
     IWorkbenchContribution,
@@ -46,24 +46,24 @@ const MODERN_UI_PANE_HEADER_SIZE = 28;
 
 // Bundle the CSS for every Modern UI module. Styles remain inert until their
 // corresponding classes are toggled onto the workbench container(s) below.
-import '@/vs/workbench/contrib/modernUI/browser/media/activityBar.css';
-import '@/vs/workbench/contrib/modernUI/browser/media/commandCenter.css';
-import '@/vs/workbench/contrib/modernUI/browser/media/editorBorder.css';
-import '@/vs/workbench/contrib/modernUI/browser/media/fontRamp.css';
-import '@/vs/workbench/contrib/modernUI/browser/media/keyboardFocusOnly.css';
-import '@/vs/workbench/contrib/modernUI/browser/media/notificationsDialogs.css';
-import '@/vs/workbench/contrib/modernUI/browser/media/padding.css';
-import '@/vs/workbench/contrib/modernUI/browser/media/paneHeaders.css';
+import '@/ui/features/modernUI/media/activityBar.css';
+import '@/ui/features/modernUI/media/commandCenter.css';
+import '@/ui/features/modernUI/media/editorBorder.css';
+import '@/ui/features/modernUI/media/fontRamp.css';
+import '@/ui/features/modernUI/media/keyboardFocusOnly.css';
+import '@/ui/features/modernUI/media/notificationsDialogs.css';
+import '@/ui/features/modernUI/media/padding.css';
+import '@/ui/features/modernUI/media/paneHeaders.css';
 import '@/vs/workbench/contrib/modernUI/browser/sidebarColors.js';
-import '@/vs/workbench/contrib/modernUI/browser/media/roundedCorners.css';
-import '@/vs/workbench/contrib/modernUI/browser/media/sashHandles.css';
-import '@/vs/workbench/contrib/modernUI/browser/media/shadows.css';
-import '@/vs/workbench/contrib/modernUI/browser/media/statusBar.css';
-import '@/vs/workbench/contrib/modernUI/browser/media/suggestWidget.css';
-import '@/vs/workbench/contrib/modernUI/browser/media/tabs.css';
+import '@/ui/features/modernUI/media/roundedCorners.css';
+import '@/ui/features/modernUI/media/sashHandles.css';
+import '@/ui/features/modernUI/media/shadows.css';
+import '@/ui/features/modernUI/media/statusBar.css';
+import '@/ui/features/modernUI/media/suggestWidget.css';
+import '@/ui/features/modernUI/media/tabs.css';
 import '@/vs/workbench/contrib/modernUI/browser/connectedEditorTabs.js';
-import '@/vs/workbench/contrib/modernUI/browser/media/connectedPaneTabs.css';
-import '@/vs/workbench/contrib/modernUI/browser/media/titlebar.css';
+import '@/ui/features/modernUI/media/connectedPaneTabs.css';
+import '@/ui/features/modernUI/media/titlebar.css';
 import '@/vs/workbench/services/themes/browser/modernTabColorCustomizations.js';
 
 interface IModernUIModule {

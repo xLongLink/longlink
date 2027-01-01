@@ -8,7 +8,7 @@ import { onUnexpectedError } from '@/vs/base/common/errors.js';
 
 import { INotebookEditor } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
 import { CodeCellViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/codeCellViewModel.js';
-import { CellContentPart } from '@/vs/workbench/contrib/notebook/browser/view/cellPart.js';
+import { CellContentPart } from '@/ui/features/notebook/view/cellPart.js';
 
 export class CellFocusPart extends CellContentPart {
     constructor(

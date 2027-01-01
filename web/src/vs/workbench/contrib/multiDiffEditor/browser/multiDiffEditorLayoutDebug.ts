@@ -10,7 +10,7 @@ import { Schemas } from '@/vs/base/common/network.js';
 import { autorun, IObservable } from '@/vs/base/common/observable.js';
 import { URI } from '@/vs/base/common/uri.js';
 import { generateUuid } from '@/vs/base/common/uuid.js';
-import { IMultiDiffEditorLayoutDebugState } from '@/vs/editor/browser/widget/multiDiffEditor/multiDiffEditorWidgetImpl.js';
+import { IMultiDiffEditorLayoutDebugState } from '@/ui/editor/widget/multiDiffEditor/multiDiffEditorWidgetImpl.js';
 import { ILanguageService } from '@/vs/editor/common/languages/language.js';
 import { ITextModel } from '@/vs/editor/common/model.js';
 import { IModelService } from '@/vs/editor/common/services/model.js';

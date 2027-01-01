@@ -21,7 +21,7 @@ import {
 } from '@/vs/platform/quickinput/common/quickAccess.js';
 import { Registry } from '@/vs/platform/registry/common/platform.js';
 
-import { ViewPaneContainer } from '@/vs/workbench/browser/parts/views/viewPaneContainer.js';
+import { ViewPaneContainer } from '@/ui/workbench/parts/views/viewPaneContainer.js';
 import {
     Extensions as ViewExtensions,
     IViewContainersRegistry,
@@ -40,8 +40,8 @@ import { IBrowserWorkbenchEnvironmentService } from '@/vs/workbench/services/env
 import { searchViewIcon } from '@/vs/workbench/contrib/search/browser/searchIcons.js';
 import { SearchViewModelWorkbenchService } from '@/vs/workbench/contrib/search/browser/searchTreeModel/searchModel.js';
 import { ISearchViewModelWorkbenchService } from '@/vs/workbench/contrib/search/browser/searchTreeModel/searchViewModelWorkbenchService.js';
-import { SearchView } from '@/vs/workbench/contrib/search/browser/searchView.js';
-import { registerContributions as searchWidgetContributions } from '@/vs/workbench/contrib/search/browser/searchWidget.js';
+import { SearchView } from '@/ui/features/search/searchView.js';
+import { registerContributions as searchWidgetContributions } from '@/ui/features/search/searchWidget.js';
 
 import '@/vs/workbench/contrib/search/browser/searchActionsCopy.js';
 import '@/vs/workbench/contrib/search/browser/searchActionsFind.js';

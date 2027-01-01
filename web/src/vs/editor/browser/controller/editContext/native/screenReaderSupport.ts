@@ -15,10 +15,10 @@ import { ViewConfigurationChangedEvent, ViewCursorStateChangedEvent } from '@/vs
 import { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
 import { applyFontInfo } from '@/vs/editor/browser/config/domFontInfo.js';
 import { IEditorAriaOptions } from '@/vs/editor/browser/editorBrowser.js';
-import { HorizontalPosition, RenderingContext, RestrictedRenderingContext } from '@/vs/editor/browser/view/renderingContext.js';
-import { ViewController } from '@/vs/editor/browser/view/viewController.js';
+import { HorizontalPosition, RenderingContext, RestrictedRenderingContext } from '@/ui/editor/view/renderingContext.js';
+import { ViewController } from '@/ui/editor/view/viewController.js';
 import { ariaLabelForScreenReaderContent } from '@/vs/editor/browser/controller/editContext/screenReaderUtils.js';
-import { RichScreenReaderContent } from '@/vs/editor/browser/controller/editContext/native/screenReaderContentRich.js';
+import { RichScreenReaderContent } from '@/ui/editor/controller/editContext/native/screenReaderContentRich.js';
 import { SimpleScreenReaderContent } from '@/vs/editor/browser/controller/editContext/native/screenReaderContentSimple.js';
 import { IScreenReaderContent } from '@/vs/editor/browser/controller/editContext/native/screenReaderUtils.js';
 

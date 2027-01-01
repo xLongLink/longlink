@@ -21,7 +21,7 @@ import { ContextKeyExpr } from '@/vs/platform/contextkey/common/contextkey.js';
 import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
 import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
 
-import { ViewAction } from '@/vs/workbench/browser/parts/views/viewPane.js';
+import { ViewAction } from '@/ui/workbench/parts/views/viewPane.js';
 import { MarshalledCommentThreadInternal } from '@/vs/workbench/common/comments.js';
 import {
     IWorkbenchContribution,
@@ -39,8 +39,8 @@ import { CommentsAccessibilityHelp } from '@/vs/workbench/contrib/comments/brows
 import { CommentsAccessibleView, CommentThreadAccessibleView } from '@/vs/workbench/contrib/comments/browser/commentsAccessibleView.js';
 import { revealCommentThread } from '@/vs/workbench/contrib/comments/browser/commentsController.js';
 import { CommentService, ICommentService, IWorkspaceCommentThreadsEvent } from '@/vs/workbench/contrib/comments/browser/commentService.js';
-import { COMMENTS_VIEW_ID } from '@/vs/workbench/contrib/comments/browser/commentsTreeViewer.js';
-import { CommentsPanel, CONTEXT_KEY_HAS_COMMENTS, CONTEXT_KEY_SOME_COMMENTS_EXPANDED } from '@/vs/workbench/contrib/comments/browser/commentsView.js';
+import { COMMENTS_VIEW_ID } from '@/ui/features/comments/commentsTreeViewer.js';
+import { CommentsPanel, CONTEXT_KEY_HAS_COMMENTS, CONTEXT_KEY_SOME_COMMENTS_EXPANDED } from '@/ui/features/comments/commentsView.js';
 
 registerAction2(
     class Collapse extends ViewAction<CommentsPanel> {

@@ -5,7 +5,7 @@
 
 import { ITextSearchMatch } from '@/vs/workbench/services/search/common/search.js';
 import { ICellViewModel } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
-import { NotebookEditorWidget } from '@/vs/workbench/contrib/notebook/browser/notebookEditorWidget.js';
+import { NotebookEditorWidget } from '@/ui/features/notebook/notebookEditorWidget.js';
 import { INotebookCellMatchNoModel } from '@/vs/workbench/contrib/search/common/searchNotebookHelpers.js';
 import {
     hasSearchMethod,

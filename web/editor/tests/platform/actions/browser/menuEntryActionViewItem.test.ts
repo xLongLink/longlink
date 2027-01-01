@@ -22,7 +22,7 @@ import { IAccessibilityService } from '@/vs/platform/accessibility/common/access
 import {
     DropdownWithDefaultActionViewItem,
     getFlatContextMenuActions
-} from '@/vs/platform/actions/browser/menuEntryActionViewItem.js';
+} from '@/ui/base/actions/menuEntryActionViewItem.js';
 import { IMenuService, MenuId, MenuItemAction, SubmenuItemAction } from '@/vs/platform/actions/common/actions.js';
 import { ICommandService } from '@/vs/platform/commands/common/commands.js';
 import { ContextKeyExpr, ContextKeyExpression, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';

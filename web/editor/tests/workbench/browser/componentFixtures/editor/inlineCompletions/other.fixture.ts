@@ -10,7 +10,7 @@ import { observableCodeEditor } from '@/vs/editor/browser/observableCodeEditor.j
 import {
     CodeEditorWidget,
     ICodeEditorWidgetOptions
-} from '@/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
+} from '@/ui/editor/widget/codeEditor/codeEditorWidget.js';
 import { IEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
 import { Position } from '@/vs/editor/common/core/position.js';
 import { Range } from '@/vs/editor/common/core/range.js';
@@ -33,13 +33,13 @@ import {
 } from '@/vs/editor/contrib/inlineCompletions/browser/model/inlineCompletionsSource.js';
 import { InlineEditItem } from '@/vs/editor/contrib/inlineCompletions/browser/model/inlineSuggestionItem.js';
 import { TextModelValueReference } from '@/vs/editor/contrib/inlineCompletions/browser/model/textModelValueReference.js';
-import { GutterIndicatorMenuContent } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/components/gutterIndicatorMenu.js';
-import { InlineSuggestionGutterMenuData } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/components/gutterIndicatorView.js';
-import { JumpToView } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsViews/jumpToView.js';
+import { GutterIndicatorMenuContent } from '@/ui/editor/inlineCompletions/view/inlineEdits/components/gutterIndicatorMenu.js';
+import { InlineSuggestionGutterMenuData } from '@/ui/editor/inlineCompletions/view/inlineEdits/components/gutterIndicatorView.js';
+import { JumpToView } from '@/ui/editor/inlineCompletions/view/inlineEdits/inlineEditsViews/jumpToView.js';
 import { IUserInteractionService } from '@/vs/platform/userInteraction/browser/userInteractionService.js';
 
-import '@/vs/editor/contrib/inlineCompletions/browser/hintsWidget/inlineCompletionsHintsWidget.css';
-import '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/view.css';
+import '@/ui/editor/inlineCompletions/hintsWidget/inlineCompletionsHintsWidget.css';
+import '@/ui/editor/inlineCompletions/view/inlineEdits/view.css';
 import '@/ui/base/codicons/codiconStyles.js';
 import { DisposableStore } from '@/vs/base/common/lifecycle.js';
 

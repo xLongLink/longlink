@@ -32,7 +32,7 @@ import { InMemoryStorageService, StorageScope, StorageTarget } from '@/vs/platfo
 import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
 
 import { ClearNotificationAction } from '@/vs/workbench/browser/parts/notifications/notificationsActions.js';
-import { NotificationsCenter } from '@/vs/workbench/browser/parts/notifications/notificationsCenter.js';
+import { NotificationsCenter } from '@/ui/workbench/parts/notifications/notificationsCenter.js';
 import {
     ACCEPT_PRIMARY_ACTION_NOTIFICATION,
     CLEAR_ALL_NOTIFICATIONS,
@@ -42,7 +42,7 @@ import {
     NotificationActionRunner,
     registerNotificationCommands
 } from '@/vs/workbench/browser/parts/notifications/notificationsCommands.js';
-import { NotificationsToasts } from '@/vs/workbench/browser/parts/notifications/notificationsToasts.js';
+import { NotificationsToasts } from '@/ui/workbench/parts/notifications/notificationsToasts.js';
 import { ChoiceAction } from '@/vs/workbench/common/notifications.js';
 import { logNotificationShown } from '@/vs/workbench/common/notificationTelemetry.js';
 import { NotificationService } from '@/vs/workbench/services/notification/common/notificationService.js';

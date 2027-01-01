@@ -9,7 +9,7 @@ import { IInstantiationService } from '@/vs/platform/instantiation/common/instan
 import { canLog, ILoggerService, LogLevel } from '@/vs/platform/log/common/log.js';
 
 import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
-import { CodeEditorWidget } from '@/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
+import { CodeEditorWidget } from '@/ui/editor/widget/codeEditor/codeEditorWidget.js';
 import { IDocumentEventDataSetChangeReason, IRecordableEditorLogEntry, StructuredLogger } from '@/vs/editor/contrib/inlineCompletions/browser/structuredLogger.js';
 
 export interface ITextModelChangeRecorderMetadata {

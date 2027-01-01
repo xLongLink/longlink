@@ -9,8 +9,8 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/
 import { TestColorTheme } from '@web/editor/tests/platform/theme/common/testThemeService.js';
 import * as sinon from 'sinon';
 
-import { HorizontalPosition, IViewLines, RenderingContext } from '@/vs/editor/browser/view/renderingContext.js';
-import { WhitespaceOverlay } from '@/vs/editor/browser/viewParts/whitespace/whitespace.js';
+import { HorizontalPosition, IViewLines, RenderingContext } from '@/ui/editor/view/renderingContext.js';
+import { WhitespaceOverlay } from '@/ui/editor/viewParts/whitespace/whitespace.js';
 import { EditorOption, IEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
 import { CursorColumns } from '@/vs/editor/common/core/cursorColumns.js';
 import { Selection } from '@/vs/editor/common/core/selection.js';

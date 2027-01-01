@@ -11,7 +11,7 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/
 import {
     quickInputButtonsToActionArrays,
     quickInputButtonToAction
-} from '@/vs/platform/quickinput/browser/quickInputUtils.js';
+} from '@/ui/base/quickinput/quickInputUtils.js';
 import { IQuickInputButton } from '@/vs/platform/quickinput/common/quickInput.js';
 
 suite('QuickInputUtils', () => {

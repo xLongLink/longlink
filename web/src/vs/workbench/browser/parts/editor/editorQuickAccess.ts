@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import '@/vs/workbench/browser/parts/editor/media/editorquickaccess.css';
+import '@/ui/workbench/parts/editor/media/editorquickaccess.css';
 import { CancellationToken } from '@/vs/base/common/cancellation.js';
 import { Codicon } from '@/vs/base/common/codicons.js';
 import {

@@ -19,9 +19,9 @@ import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 import { OverlayWebview } from '@/vs/workbench/contrib/webview/browser/overlayWebview.js';
 import { IWebviewService } from '@/vs/workbench/contrib/webview/browser/webview.js';
 import { IWorkbenchLayoutService } from '@/vs/workbench/services/layout/browser/layoutService.js';
-import '@/vs/workbench/browser/media/style.css';
-import '@/vs/workbench/browser/media/floatingPanels.css';
-import '@/vs/workbench/contrib/modernUI/browser/media/editorBorder.css';
+import '@/ui/workbench/media/style.css';
+import '@/ui/workbench/media/floatingPanels.css';
+import '@/ui/features/modernUI/media/editorBorder.css';
 import { registerTestIframe } from '@web/editor/tests/core/browser/testWindow.js';
 
 suite('OverlayWebview', () => {

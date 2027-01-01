@@ -10,8 +10,8 @@ import { mainWindow } from '@/vs/base/browser/window.js';
 import { toDisposable } from '@/vs/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
-import { MenuActivityBar, MenuActivityBarSize } from '@/vs/workbench/browser/parts/activitybar/menuActivityBar.js';
-import '@/vs/workbench/browser/parts/activitybar/media/menuActivityBar.css';
+import { MenuActivityBar, MenuActivityBarSize } from '@/ui/workbench/parts/activitybar/menuActivityBar.js';
+import '@/ui/workbench/parts/activitybar/media/menuActivityBar.css';
 
 suite('MenuActivityBar', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

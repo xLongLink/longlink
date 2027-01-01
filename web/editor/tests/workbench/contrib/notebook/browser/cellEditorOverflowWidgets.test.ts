@@ -30,7 +30,7 @@ import { ContentHoverController } from '@/vs/editor/contrib/hover/browser/conten
 import { HoverStartMode, HoverStartSource } from '@/vs/editor/contrib/hover/browser/hoverOperation.js';
 import { HoverParticipantRegistry } from '@/vs/editor/contrib/hover/browser/hoverTypes.js';
 import { MarkdownHoverParticipant } from '@/vs/editor/contrib/hover/browser/markdownHoverParticipant.js';
-import { InlineSuggestionHintsContentWidget } from '@/vs/editor/contrib/inlineCompletions/browser/hintsWidget/inlineCompletionsHintsWidget.js';
+import { InlineSuggestionHintsContentWidget } from '@/ui/editor/inlineCompletions/hintsWidget/inlineCompletionsHintsWidget.js';
 import { ParameterHintsController } from '@/vs/editor/contrib/parameterHints/browser/parameterHints.js';
 import { SuggestController } from '@/vs/editor/contrib/suggest/browser/suggestController.js';
 import { ISuggestMemoryService } from '@/vs/editor/contrib/suggest/browser/suggestMemory.js';
@@ -56,27 +56,27 @@ import {
     ICellViewModel,
     INotebookEditorCreationOptions
 } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
-import { CellContentPart, CellPartsCollection } from '@/vs/workbench/contrib/notebook/browser/view/cellPart.js';
-import { CellComments } from '@/vs/workbench/contrib/notebook/browser/view/cellParts/cellComments.js';
+import { CellContentPart, CellPartsCollection } from '@/ui/features/notebook/view/cellPart.js';
+import { CellComments } from '@/ui/features/notebook/view/cellParts/cellComments.js';
 import { CellContextKeyPart } from '@/vs/workbench/contrib/notebook/browser/view/cellParts/cellContextKeys.js';
 import { CellDragAndDropController } from '@/vs/workbench/contrib/notebook/browser/view/cellParts/cellDnd.js';
 import { CellExecutionPart } from '@/vs/workbench/contrib/notebook/browser/view/cellParts/cellExecution.js';
-import { CellOutputContainer } from '@/vs/workbench/contrib/notebook/browser/view/cellParts/cellOutput.js';
-import { CellProgressBar } from '@/vs/workbench/contrib/notebook/browser/view/cellParts/cellProgressBar.js';
-import { CellEditorStatusBar } from '@/vs/workbench/contrib/notebook/browser/view/cellParts/cellStatusPart.js';
+import { CellOutputContainer } from '@/ui/features/notebook/view/cellParts/cellOutput.js';
+import { CellProgressBar } from '@/ui/features/notebook/view/cellParts/cellProgressBar.js';
+import { CellEditorStatusBar } from '@/ui/features/notebook/view/cellParts/cellStatusPart.js';
 import {
     BetweenCellToolbar,
     CellTitleToolbarPart
-} from '@/vs/workbench/contrib/notebook/browser/view/cellParts/cellToolbars.js';
-import { CellChatPart } from '@/vs/workbench/contrib/notebook/browser/view/cellParts/chat/cellChatPart.js';
-import { CollapsedCodeCellExecutionIcon } from '@/vs/workbench/contrib/notebook/browser/view/cellParts/codeCellExecutionIcon.js';
-import { CollapsedCellOutput } from '@/vs/workbench/contrib/notebook/browser/view/cellParts/collapsedCellOutput.js';
+} from '@/ui/features/notebook/view/cellParts/cellToolbars.js';
+import { CellChatPart } from '@/ui/features/notebook/view/cellParts/chat/cellChatPart.js';
+import { CollapsedCodeCellExecutionIcon } from '@/ui/features/notebook/view/cellParts/codeCellExecutionIcon.js';
+import { CollapsedCellOutput } from '@/ui/features/notebook/view/cellParts/collapsedCellOutput.js';
 import { NotebookCellEditorPool } from '@/vs/workbench/contrib/notebook/browser/view/notebookCellEditorPool.js';
 import { BaseCellRenderTemplate } from '@/vs/workbench/contrib/notebook/browser/view/notebookRenderingCommon.js';
 import {
     CodeCellRenderer,
     MarkupCellRenderer
-} from '@/vs/workbench/contrib/notebook/browser/view/renderers/cellRenderer.js';
+} from '@/ui/features/notebook/view/renderers/cellRenderer.js';
 import { CodeCellViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/codeCellViewModel.js';
 import { MarkupCellViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/markupCellViewModel.js';
 import { CellViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/notebookViewModelImpl.js';

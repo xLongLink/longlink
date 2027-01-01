@@ -18,7 +18,7 @@ import { IHoverService, WorkbenchHoverDelegate } from '@/vs/platform/hover/brows
 import { HoverService } from '@/vs/platform/hover/browser/hoverService.js';
 import { ILayoutService } from '@/vs/platform/layout/browser/layoutService.js';
 
-import { StatusbarEntryItem } from '@/vs/workbench/browser/parts/statusbar/statusbarItem.js';
+import { StatusbarEntryItem } from '@/ui/workbench/parts/statusbar/statusbarItem.js';
 import {
     IStatusbarEntry,
     ShowTooltipCommand,

@@ -29,10 +29,10 @@ import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFe
 import { DraggedTreeItemsIdentifier } from '@/vs/editor/common/services/treeViewsDnd.js';
 import { ITreeViewsDnDService } from '@/vs/editor/common/services/treeViewsDndService.js';
 import { CodeEditorStateFlag, EditorStateCancellationTokenSource } from '@/vs/editor/contrib/editorState/browser/editorState.js';
-import { InlineProgressManager } from '@/vs/editor/contrib/inlineProgress/browser/inlineProgress.js';
+import { InlineProgressManager } from '@/ui/editor/inlineProgress/inlineProgress.js';
 import { PreferredDropConfiguration } from '@/vs/editor/contrib/dropOrPasteInto/browser/dropIntoEditorContribution.js';
 import { sortEditsByYieldTo } from '@/vs/editor/contrib/dropOrPasteInto/browser/edit.js';
-import { PostEditWidgetManager } from '@/vs/editor/contrib/dropOrPasteInto/browser/postEditWidget.js';
+import { PostEditWidgetManager } from '@/ui/editor/dropOrPasteInto/postEditWidget.js';
 
 export const dropAsPreferenceConfig = 'editor.dropIntoEditor.preferences';
 

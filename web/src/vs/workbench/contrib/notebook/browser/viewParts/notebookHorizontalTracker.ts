@@ -7,7 +7,7 @@ import { addDisposableListener, EventType, getWindow } from '@/vs/base/browser/d
 import { IMouseWheelEvent } from '@/vs/base/browser/mouseEvent.js';
 import { Disposable } from '@/vs/base/common/lifecycle.js';
 import { isChrome, isMacintosh } from '@/vs/base/common/platform.js';
-import { CodeEditorWidget } from '@/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
+import { CodeEditorWidget } from '@/ui/editor/widget/codeEditor/codeEditorWidget.js';
 
 import { INotebookEditorDelegate } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
 

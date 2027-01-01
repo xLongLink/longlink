@@ -10,7 +10,7 @@ import { errorHandler, setUnexpectedErrorHandler } from '@/vs/base/common/errors
 import { autorun, constObservable, IObservable, observableValue } from '@/vs/base/common/observable.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
-import { ICompressedVirtualizedScrollViewContext } from '@/vs/editor/browser/widget/multiDiffEditor/compressedVirtualizedScrollView.js';
+import { ICompressedVirtualizedScrollViewContext } from '@/ui/editor/widget/multiDiffEditor/compressedVirtualizedScrollView.js';
 import {
     IVirtualizedItemBindingContext,
     VirtualizedItemBinding,

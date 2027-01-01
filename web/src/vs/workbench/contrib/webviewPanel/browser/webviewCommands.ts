@@ -21,7 +21,7 @@ import {
     KEYBINDING_CONTEXT_WEBVIEW_FIND_WIDGET_FOCUSED,
     KEYBINDING_CONTEXT_WEBVIEW_FIND_WIDGET_VISIBLE
 } from '@/vs/workbench/contrib/webview/browser/webview.js';
-import { WebviewEditor } from '@/vs/workbench/contrib/webviewPanel/browser/webviewEditor.js';
+import { WebviewEditor } from '@/ui/features/webviewPanel/webviewEditor.js';
 import { WebviewInput } from '@/vs/workbench/contrib/webviewPanel/browser/webviewEditorInput.js';
 
 const webviewActiveContextKeyExpr = ContextKeyExpr.and(

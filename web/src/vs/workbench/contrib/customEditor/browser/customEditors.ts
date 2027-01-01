@@ -5,7 +5,7 @@
 
 import { asPromise } from '@/vs/base/common/async.js';
 import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import '@/vs/workbench/contrib/customEditor/browser/media/customEditor.css';
+import '@/ui/features/customEditor/media/customEditor.css';
 import { coalesce } from '@/vs/base/common/arrays.js';
 import { Emitter } from '@/vs/base/common/event.js';
 import { Disposable, DisposableStore, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';

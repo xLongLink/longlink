@@ -12,9 +12,9 @@ import { ObservableCodeEditor, observableCodeEditor } from '@/vs/editor/browser/
 import { TextEdit, TextReplacement } from '@/vs/editor/common/core/edits/textEdit.js';
 import { Range } from '@/vs/editor/common/core/range.js';
 import { InlineCompletionsModel } from '@/vs/editor/contrib/inlineCompletions/browser/model/inlineCompletionsModel.js';
-import { InlineSuggestionGutterMenuData, SimpleInlineSuggestModel } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/components/gutterIndicatorView.js';
+import { InlineSuggestionGutterMenuData, SimpleInlineSuggestModel } from '@/ui/editor/inlineCompletions/view/inlineEdits/components/gutterIndicatorView.js';
 import { ModelPerInlineEdit } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsModel.js';
-import { InlineEditsView } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsView.js';
+import { InlineEditsView } from '@/ui/editor/inlineCompletions/view/inlineEdits/inlineEditsView.js';
 import { InlineEditTabAction } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsViewInterface.js';
 import { InlineEditWithChanges } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditWithChanges.js';
 

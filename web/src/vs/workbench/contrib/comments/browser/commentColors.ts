@@ -6,7 +6,7 @@
 import { Color } from '@/vs/base/common/color.js';
 import * as nls from '@/vs/nls.js';
 import * as languages from '@/vs/editor/common/languages.js';
-import { peekViewTitleBackground } from '@/vs/editor/contrib/peekView/browser/peekView.js';
+import { peekViewTitleBackground } from '@/ui/editor/peekView/peekView.js';
 import {
     contrastBorder,
     disabledForeground,

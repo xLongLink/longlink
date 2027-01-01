@@ -23,7 +23,7 @@ import {
 import { DiffEditorInput } from '@/vs/workbench/common/editor/diffEditorInput.js';
 import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
 import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
-import { TextDiffEditor } from '@/vs/workbench/browser/parts/editor/textDiffEditor.js';
+import { TextDiffEditor } from '@/ui/workbench/parts/editor/textDiffEditor.js';
 
 interface IDiffEditorWidthBasedLayoutReset {
     resetDiffEditorWidthBasedLayout(): void;

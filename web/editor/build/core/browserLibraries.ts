@@ -9,20 +9,20 @@ import { build, write } from 'bun';
 
 // Unbundled workbench windows and workers resolve relative ESM imports only.
 const browserLibraries = [
-    'browser/dompurify/dompurify',
-    'browser/lit',
-    'common/yaml-parser',
-    'common/marked/marked',
-    'common/semver/semver',
-    'common/jsonc-parser',
-    'common/webLanguages'
+    'vs/base/browser/dompurify/dompurify',
+    'ui/base/lit',
+    'vs/base/common/yaml-parser',
+    'vs/base/common/marked/marked',
+    'vs/base/common/semver/semver',
+    'vs/base/common/jsonc-parser',
+    'vs/base/common/webLanguages'
 ];
 
 export async function buildBrowserLibraries() {
     await Promise.all([
         buildMonacoCore(),
         ...browserLibraries.map(async (entry) => {
-            const base = path.join(import.meta.dirname, '../../../src/vs/base', entry);
+            const base = path.join(import.meta.dirname, '../../../src', entry);
             const { outputs } = await build({ entrypoints: [`${base}.d.ts`], target: 'browser' });
             await write(`${base}.js`, outputs[0]);
         })

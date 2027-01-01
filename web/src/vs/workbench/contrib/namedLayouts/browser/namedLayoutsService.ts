@@ -32,7 +32,7 @@ import {
 import {
     IPaneCompositePartService,
     IPinnedViewContainerState
-} from '@/vs/workbench/services/panecomposite/browser/panecomposite.js';
+} from '@/ui/workbench/services/panecomposite/panecomposite.js';
 import { getLayoutSettingsResource, ILayoutSettingsStore } from '@/vs/workbench/contrib/namedLayouts/browser/layoutSettingsFileSystemProvider.js';
 import {
     DEFAULT_NAMED_LAYOUT_ID,

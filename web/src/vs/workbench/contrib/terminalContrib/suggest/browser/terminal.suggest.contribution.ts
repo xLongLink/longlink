@@ -28,8 +28,8 @@ import { TerminalLocation } from '@/vs/platform/terminal/common/terminal.js';
 import type { Terminal as RawXtermTerminal } from '@xterm/xterm';
 
 import { IPreferencesService } from '@/vs/workbench/services/preferences/common/preferences.js';
-import { SimpleSuggestContext } from '@/vs/workbench/services/suggest/browser/simpleSuggestWidget.js';
-import { SuggestDetailsClassName } from '@/vs/workbench/services/suggest/browser/simpleSuggestWidgetDetails.js';
+import { SimpleSuggestContext } from '@/ui/workbench/services/suggest/simpleSuggestWidget.js';
+import { SuggestDetailsClassName } from '@/ui/workbench/services/suggest/simpleSuggestWidgetDetails.js';
 import { ITerminalContribution, ITerminalInstance, IXtermTerminal } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
 import { registerActiveInstanceAction, registerTerminalAction } from '@/vs/workbench/contrib/terminal/browser/terminalActions.js';
 import {

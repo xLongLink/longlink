@@ -35,7 +35,7 @@ import {
     IEditorGroupsView,
     IEditorGroupView
 } from '@/vs/workbench/browser/parts/editor/editor.js';
-import { EditorDropTarget } from '@/vs/workbench/browser/parts/editor/editorDropTarget.js';
+import { EditorDropTarget } from '@/ui/workbench/parts/editor/editorDropTarget.js';
 import { EditorInputCapabilities, EditorInputWithOptions, GroupIdentifier } from '@/vs/workbench/common/editor.js';
 import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
 import {

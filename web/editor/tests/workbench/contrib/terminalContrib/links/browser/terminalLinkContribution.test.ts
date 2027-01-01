@@ -23,7 +23,7 @@ import {
     IDetachedCompatibleTerminalContributionContext,
     ITerminalContributionContext
 } from '@/vs/workbench/contrib/terminal/browser/terminalExtensions.js';
-import { TerminalWidgetManager } from '@/vs/workbench/contrib/terminal/browser/widgets/widgetManager.js';
+import { TerminalWidgetManager } from '@/ui/features/terminal/widgets/widgetManager.js';
 import { ITerminalProcessInfo, ITerminalProcessManager } from '@/vs/workbench/contrib/terminal/common/terminal.js';
 import { ITerminalLinkProviderService } from '@/vs/workbench/contrib/terminalContrib/links/browser/links.js';
 import { TerminalLinkContribution } from '@/vs/workbench/contrib/terminalContrib/links/browser/terminalLinkContribution.js';

@@ -11,7 +11,7 @@ import { Range } from '@/vs/editor/common/core/range.js';
 import { IEditorContribution } from '@/vs/editor/common/editorCommon.js';
 import { ContentHoverController } from '@/vs/editor/contrib/hover/browser/contentHoverController.js';
 import { HoverStartMode, HoverStartSource } from '@/vs/editor/contrib/hover/browser/hoverOperation.js';
-import { isOnColorDecorator } from '@/vs/editor/contrib/colorPicker/browser/hoverColorPicker/hoverColorPicker.js';
+import { isOnColorDecorator } from '@/ui/editor/colorPicker/hoverColorPicker/hoverColorPicker.js';
 
 export class HoverColorPickerContribution extends Disposable implements IEditorContribution {
     public static readonly ID: string = 'editor.contrib.colorContribution';

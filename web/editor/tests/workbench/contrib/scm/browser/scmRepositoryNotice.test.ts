@@ -11,7 +11,7 @@ import { mock } from '@web/editor/tests/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
 
-import { SCMTreeDataSource, SCMTreeSorter } from '@/vs/workbench/contrib/scm/browser/scmViewPane.js';
+import { SCMTreeDataSource, SCMTreeSorter } from '@/ui/features/scm/scmViewPane.js';
 import {
     ISCMActionButtonDescriptor,
     ISCMInput,

@@ -17,7 +17,7 @@ import { TestInstantiationService } from '@web/editor/tests/platform/instantiati
 import {
     IInlineEditInputBoxOptions,
     InlineEditInputBox
-} from '@/vs/workbench/browser/parts/views/inlineEditInputBox.js';
+} from '@/ui/workbench/parts/views/inlineEditInputBox.js';
 import { IEditableData } from '@/vs/workbench/common/views.js';
 
 suite('InlineEditInputBox', () => {

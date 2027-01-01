@@ -44,13 +44,13 @@ import { NullHoverService } from '@web/editor/tests/platform/hover/browser/nullH
 import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
 import { getCountBadgeStyle } from '@/vs/platform/theme/browser/defaultStyles.js';
 
-import { DEFAULT_LABELS_CONTAINER, ResourceLabels } from '@/vs/workbench/browser/labels.js';
+import { DEFAULT_LABELS_CONTAINER, ResourceLabels } from '@/ui/workbench/labels.js';
 import { DEFAULT_EDITOR_ASSOCIATION, ITextDiffEditorPane, IUntypedEditorInput } from '@/vs/workbench/common/editor.js';
 import { SCMAccessibilityHelp } from '@/vs/workbench/contrib/scm/browser/scmAccessibilityHelp.js';
 import {
     openSCMStructuralDiff,
     SCMStructuralDiffRenderer
-} from '@/vs/workbench/contrib/scm/browser/scmStructuralDiffRenderer.js';
+} from '@/ui/features/scm/scmStructuralDiffRenderer.js';
 import {
     ContextKeys,
     getSCMTreeTwistieCssClass,
@@ -61,7 +61,7 @@ import {
     SCMTreeSorter,
     SCMViewPane,
     shouldAlignSCMTreeIconsAndTwisties
-} from '@/vs/workbench/contrib/scm/browser/scmViewPane.js';
+} from '@/ui/features/scm/scmViewPane.js';
 import {
     ISCMProvider,
     ISCMResource,
@@ -79,8 +79,8 @@ import { IDecorationsService } from '@/vs/workbench/services/decorations/common/
 import { IEditorService, PreferredGroup, SIDE_GROUP } from '@/vs/workbench/services/editor/common/editorService.js';
 import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
 import { workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
-import '@/vs/workbench/contrib/modernUI/browser/media/fontRamp.css';
-import '@/vs/workbench/contrib/modernUI/browser/media/padding.css';
+import '@/ui/features/modernUI/media/fontRamp.css';
+import '@/ui/features/modernUI/media/padding.css';
 
 class TestCodeEditor extends mock<ICodeEditor>() {
     readonly selections: IRange[] = [];

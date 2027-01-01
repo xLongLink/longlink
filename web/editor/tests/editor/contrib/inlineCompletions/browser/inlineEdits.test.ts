@@ -21,11 +21,11 @@ import { TextModelValueReference } from '@/vs/editor/contrib/inlineCompletions/b
 import {
     InlineSuggestionGutterMenuData,
     SimpleInlineSuggestModel
-} from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/components/gutterIndicatorView.js';
+} from '@/ui/editor/inlineCompletions/view/inlineEdits/components/gutterIndicatorView.js';
 import { InlineEditsOnboardingExperience } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsNewUsers.js';
 import { InlineEditTabAction } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsViewInterface.js';
-import { LongDistancePreviewEditor } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsViews/longDistanceHint/longDistancePreviewEditor.js';
-import { InlineSuggestionsView } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineSuggestionsView.js';
+import { LongDistancePreviewEditor } from '@/ui/editor/inlineCompletions/view/inlineEdits/inlineEditsViews/longDistanceHint/longDistancePreviewEditor.js';
+import { InlineSuggestionsView } from '@/ui/editor/inlineCompletions/view/inlineSuggestionsView.js';
 import {
     AnnotatedText,
     InlineEditContext,

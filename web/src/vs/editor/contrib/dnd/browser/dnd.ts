@@ -8,7 +8,7 @@ import { IMouseEvent } from '@/vs/base/browser/mouseEvent.js';
 import { KeyCode } from '@/vs/base/common/keyCodes.js';
 import { Disposable } from '@/vs/base/common/lifecycle.js';
 import { isMacintosh } from '@/vs/base/common/platform.js';
-import '@/vs/editor/contrib/dnd/browser/dnd.css';
+import '@/ui/editor/dnd/dnd.css';
 import {
     ICodeEditor,
     IEditorMouseEvent,
@@ -17,7 +17,7 @@ import {
     MouseTargetType
 } from '@/vs/editor/browser/editorBrowser.js';
 import { EditorContributionInstantiation, registerEditorContribution } from '@/vs/editor/browser/editorExtensions.js';
-import { CodeEditorWidget } from '@/vs/editor/browser/widget/codeEditor/codeEditorWidget.js';
+import { CodeEditorWidget } from '@/ui/editor/widget/codeEditor/codeEditorWidget.js';
 import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
 import { Position } from '@/vs/editor/common/core/position.js';
 import { Range } from '@/vs/editor/common/core/range.js';

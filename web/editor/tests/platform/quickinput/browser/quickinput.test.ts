@@ -42,7 +42,7 @@ import {
     IQuickInputOptions,
     IQuickInputStyles,
     QuickPick
-} from '@/vs/platform/quickinput/browser/quickInput.js';
+} from '@/ui/base/quickinput/quickInput.js';
 import { QuickInputController } from '@/vs/platform/quickinput/browser/quickInputController.js';
 import { QuickInputService } from '@/vs/platform/quickinput/browser/quickInputService.js';
 import {

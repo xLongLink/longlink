@@ -30,7 +30,7 @@ import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.j
 import { Registry } from '@/vs/platform/registry/common/platform.js';
 import { TestConfigurationService } from '@web/editor/tests/platform/configuration/common/testConfigurationService.js';
 
-import { AuxiliaryBarPart } from '@/vs/workbench/browser/parts/auxiliarybar/auxiliaryBarPart.js';
+import { AuxiliaryBarPart } from '@/ui/workbench/parts/auxiliarybar/auxiliaryBarPart.js';
 import {
     Extensions as ViewExtensions,
     IView,
@@ -44,10 +44,10 @@ import {
 import { ViewDescriptorService } from '@/vs/workbench/services/views/browser/viewDescriptorService.js';
 import { workbenchInstantiationService } from '@web/editor/tests/workbench/browser/workbenchTestServices.js';
 
-import '@/vs/workbench/browser/media/part.css';
-import '@/vs/workbench/contrib/modernUI/browser/media/padding.css';
-import '@/vs/workbench/contrib/modernUI/browser/media/fontRamp.css';
-import '@/vs/workbench/contrib/modernUI/browser/media/tabs.css';
+import '@/ui/workbench/media/part.css';
+import '@/ui/features/modernUI/media/padding.css';
+import '@/ui/features/modernUI/media/fontRamp.css';
+import '@/ui/features/modernUI/media/tabs.css';
 
 suite('Auxiliary Bar - Responsive title actions', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

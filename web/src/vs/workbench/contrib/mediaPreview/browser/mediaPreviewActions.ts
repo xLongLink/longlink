@@ -20,8 +20,8 @@ import { IEditorService } from '@/vs/workbench/services/editor/common/editorServ
 import { TEXT_FILE_EDITOR_ID } from '@/vs/workbench/contrib/files/common/files.js';
 import { IMAGE_PREVIEW_EDITOR_ID } from '@/vs/workbench/contrib/mediaPreview/common/mediaPreview.js';
 import { ActiveImagePreviewContext, getActiveInnerEditorPane } from '@/vs/workbench/contrib/mediaPreview/browser/activeMediaPreview.js';
-import { ImagePreviewEditor } from '@/vs/workbench/contrib/mediaPreview/browser/imagePreviewEditor.js';
-import { ImageViewer, ImageViewerContextMenuId, ImageViewerScale, isImageViewerEditorPane } from '@/vs/workbench/contrib/mediaPreview/browser/imageViewer.js';
+import { ImagePreviewEditor } from '@/ui/features/mediaPreview/imagePreviewEditor.js';
+import { ImageViewer, ImageViewerContextMenuId, ImageViewerScale, isImageViewerEditorPane } from '@/ui/features/mediaPreview/imageViewer.js';
 import { getImageZoomLabel, SELECT_IMAGE_ZOOM_LEVEL_COMMAND_ID } from '@/vs/workbench/contrib/mediaPreview/browser/mediaPreviewStatusBar.js';
 
 const imagePreviewCategory = localize2('imagePreview', 'Image Preview');

@@ -8,7 +8,7 @@ import assert from 'assert';
 import { mainWindow } from '@/vs/base/browser/window.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/editor/tests/core/common/utils.js';
 
-import { DOMLineBreaksComputerFactory } from '@/vs/editor/browser/view/domLineBreaksComputer.js';
+import { DOMLineBreaksComputerFactory } from '@/ui/editor/view/domLineBreaksComputer.js';
 import { WrappingIndent } from '@/vs/editor/common/config/editorOptions.js';
 import { FontInfo } from '@/vs/editor/common/config/fontInfo.js';
 import { ILineBreaksComputerContext } from '@/vs/editor/common/modelLineProjectionData.js';
