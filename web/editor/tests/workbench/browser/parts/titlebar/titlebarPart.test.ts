@@ -41,7 +41,6 @@ import { TestConfigurationService } from '@web/editor/tests/platform/configurati
 import { TestInstantiationService } from '@web/editor/tests/platform/instantiation/common/instantiationServiceMock.js';
 import { TestColorTheme, TestThemeService } from '@web/editor/tests/platform/theme/common/testThemeService.js';
 import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
-import { IUpdateService, StateType } from '@/vs/platform/update/common/update.js';
 import { getMenuBarVisibility, hasNativeMenu } from '@/vs/platform/window/common/window.js';
 
 import { CustomMenubarControl } from '@/ui/workbench/parts/titlebar/menubarControl.js';
@@ -83,15 +82,6 @@ function stubMenubarServices(instantiationService: TestInstantiationService): vo
         new (class extends TestMenuService {
             override createMenu(): IMenu {
                 return { onDidChange: Event.None, dispose: () => undefined, getActions: () => [['', []]] };
-            }
-        })()
-    );
-    instantiationService.stub(
-        IUpdateService,
-        new (class extends mock<IUpdateService>() {
-            override readonly onStateChange = Event.None;
-            override get state() {
-                return { type: StateType.Uninitialized as const };
             }
         })()
     );
@@ -206,15 +196,6 @@ suite('TitlebarPart colors', () => {
             new (class extends TestLayoutService {
                 override getContainer(): HTMLElement {
                     return root;
-                }
-            })()
-        );
-        instantiationService.stub(
-            IUpdateService,
-            new (class extends mock<IUpdateService>() {
-                override readonly onStateChange = Event.None;
-                override get state() {
-                    return { type: StateType.Uninitialized as const };
                 }
             })()
         );

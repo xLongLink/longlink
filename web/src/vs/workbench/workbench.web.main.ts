@@ -39,7 +39,6 @@ import '@/vs/workbench/services/extensionManagement/browser/extensionsProfileSca
 import '@/vs/workbench/services/extensions/browser/extensionsScannerService.js';
 import '@/vs/workbench/services/extensionManagement/common/extensionManagementServerService.js';
 import '@/vs/workbench/services/url/browser/urlService.js';
-import '@/vs/workbench/services/update/browser/updateService.js';
 import '@/vs/workbench/services/workspaces/browser/workspacesService.js';
 import '@/vs/workbench/services/workspaces/browser/workspaceEditingService.js';
 import '@/vs/workbench/services/dialogs/browser/fileDialogService.js';
@@ -134,8 +133,6 @@ import '@/vs/workbench/contrib/tags/browser/workspaceTagsService.js';
 
 // Issues
 import '@/vs/workbench/contrib/issue/browser/issue.contribution.js';
-
-// Surveys
 
 // Splash
 import '@/vs/workbench/contrib/splash/browser/splash.contribution.js';

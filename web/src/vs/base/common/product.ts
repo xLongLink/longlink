@@ -136,7 +136,6 @@ export interface IProductConfiguration {
     readonly featuredExtensions?: IFeaturedExtension[];
 
     readonly downloadUrl?: string;
-    readonly updateUrl?: string;
     readonly webUrl?: string;
     readonly webEndpointUrlTemplate?: string;
     readonly webviewContentExternalBaseUrlTemplate?: string;
@@ -226,8 +225,6 @@ export interface IProductConfiguration {
     readonly privacyStatementUrl?: string;
     readonly showTelemetryOptOut?: boolean;
 
-    readonly npsSurveyUrl?: string;
-    readonly surveys?: readonly ISurveyData[];
 
     readonly checksums?: { [path: string]: string };
     readonly checksumFailMoreInfoUrl?: string;
@@ -366,14 +363,6 @@ export interface IVirtualWorkspaceExtensionTip {
     extensionId: string;
     supportedPlatforms?: PlatformName[];
     startEntry: { helpLink: string; startConnectLabel: string; startCommand: string; priority: number };
-}
-
-export interface ISurveyData {
-    surveyId: string;
-    surveyUrl: string;
-    languageId: string;
-    editCount: number;
-    userProbability: number;
 }
 
 export interface IAiGeneratedWorkspaceTrust {

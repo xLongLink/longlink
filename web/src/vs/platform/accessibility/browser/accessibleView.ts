@@ -68,7 +68,6 @@ export const AccessibleViewProviderId = {
     SessionsListNotification: 'sessionsListNotification',
     SessionsGetStarted: 'sessionsGetStarted',
     SessionCanvas: 'sessionCanvas',
-    Survey: 'survey',
     Automations: 'automations',
     AgentsWindowExtensions: 'agentsWindowExtensions',
     CustomizationsPanel: 'customizationsPanel',
