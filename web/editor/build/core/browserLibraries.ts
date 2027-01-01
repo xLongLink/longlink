@@ -19,13 +19,20 @@ const browserLibraries = [
 ];
 
 export async function buildBrowserLibraries() {
-    await Promise.all(
-        browserLibraries.map(async (entry) => {
+    await Promise.all([
+        buildMonacoCore(),
+        ...browserLibraries.map(async (entry) => {
             const base = path.join(import.meta.dirname, '../../../src/vs/base', entry);
             const { outputs } = await build({ entrypoints: [`${base}.d.ts`], target: 'browser' });
             await write(`${base}.js`, outputs[0]);
         })
-    );
+    ]);
+}
+
+async function buildMonacoCore() {
+    const entry = path.join(import.meta.dirname, 'monacoCore.js');
+    const { outputs } = await build({ entrypoints: [entry], target: 'browser' });
+    await write(path.join(import.meta.dirname, '../../../src/vs/base/common/monacoCore.js'), outputs[0]);
 }
 
 if (import.meta.main) await buildBrowserLibraries();

@@ -42,7 +42,6 @@ import {
     IStringEditFromDiff,
     IUnicodeHighlightsResult
 } from '@/vs/editor/common/services/editorWorker.js';
-import { EditorWorkerHost } from '@/vs/editor/common/services/editorWorkerHost.js';
 import { FindSectionHeaderOptions, SectionHeader } from '@/vs/editor/common/services/findSectionHeaders.js';
 import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
 import { IModelService } from '@/vs/editor/common/services/model.js';
@@ -649,11 +648,7 @@ class SynchronousWorkerClient<T extends IDisposable> implements IWebWorkerClient
     }
 }
 
-export interface IEditorWorkerClient {
-    fhr(method: string, args: unknown[]): Promise<unknown>;
-}
-
-export class EditorWorkerClient extends Disposable implements IEditorWorkerClient {
+export class EditorWorkerClient extends Disposable {
     private readonly _modelService: IModelService;
     private readonly _webWorkerService: IWebWorkerService;
     private readonly _keepIdleModels: boolean;
@@ -675,18 +670,12 @@ export class EditorWorkerClient extends Disposable implements IEditorWorkerClien
         this._modelManager = null;
     }
 
-    // foreign host request
-    public fhr(_method: string, _args: unknown[]): Promise<unknown> {
-        throw new Error(`Not implemented!`);
-    }
-
     private _getOrCreateWorker(): IWebWorkerClient<EditorWorker> {
         if (!this._worker) {
             try {
                 this._worker = this._register(
                     this._webWorkerService.createWorkerClient<EditorWorker>(this._workerDescriptorOrWorker)
                 );
-                EditorWorkerHost.setChannel(this._worker, this._createEditorWorkerHost());
             } catch (err) {
                 logOnceWebWorkerWarning(err);
                 this._worker = this._createFallbackLocalWorker();
@@ -708,11 +697,7 @@ export class EditorWorkerClient extends Disposable implements IEditorWorkerClien
     }
 
     private _createFallbackLocalWorker(): SynchronousWorkerClient<EditorWorker> {
-        return new SynchronousWorkerClient(new EditorWorker(null));
-    }
-
-    private _createEditorWorkerHost(): EditorWorkerHost {
-        return { $fhr: (method, args) => this.fhr(method, args) };
+        return new SynchronousWorkerClient(new EditorWorker());
     }
 
     private _getOrCreateModelManager(proxy: Proxied<EditorWorker>): WorkerTextModelSyncClient {

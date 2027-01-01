@@ -45,23 +45,6 @@ suite('EditorWebWorker', () => {
     let worker: WorkerWithModels;
     let model: ICommonModel;
 
-    test('foreign methods retain their receiver and reject synchronous errors', async () => {
-        const failure = new Error('foreign method failed');
-        const module = {
-            prefix: 'editor:',
-            format(value: string) {
-                if (!value) {
-                    throw failure;
-                }
-                return this.prefix + value;
-            }
-        };
-        const foreign = store.add(new EditorWorker(module));
-        assert.strictEqual(await foreign.$fmr('format', ['test']), 'editor:test');
-        await assert.rejects(foreign.$fmr('format', ['']), (error: unknown) => error === failure);
-        await assert.rejects(foreign.$fmr('prefix', []), /Missing requestHandler or method/);
-    });
-
     for (const hitTimeout of [false, true]) {
         test(`string diff metadata preserves timeout status (${hitTimeout})`, async () => {
             const diff = new DefaultLinesDiffComputer().computeDiff(['aaa', 'zzz'], ['AAA', 'zzz'], {
