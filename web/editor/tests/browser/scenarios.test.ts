@@ -98,7 +98,7 @@ test('the activity bar creates a solution and links the returned ID to the origi
     } }));
     await page.route(`**/api/v1/solutions/${id}/proxy/views/overview.html`, route => route.fulfill({ body: '<h1>Deployed</h1>' }));
     await page.reload();
-    await page.getByText('Acme', { exact: true }).first().waitFor();
+    await page.locator('select[aria-label="Switch organization"] option:checked').filter({ hasText: 'Acme' }).waitFor({ state: 'attached' });
     const project = await connect(port, token);
 
     // Act
@@ -124,7 +124,7 @@ test('the activity bar creates a solution and links the returned ID to the origi
     await shortcut.waitFor();
     expect(await shortcut.getAttribute('href')).toBe(`/editor/orgs/${organization.id}/solutions/${id}`);
     await page.reload();
-    await page.getByText('Acme', { exact: true }).first().waitFor();
+    await page.locator('select[aria-label="Switch organization"] option:checked').filter({ hasText: 'Acme' }).waitFor({ state: 'attached' });
     const different = await connect(other, `${token}-second`);
     await different.getByRole('button', { name: 'Switch Project' }).click();
     expect(await shortcut.count()).toBe(0);
@@ -154,7 +154,7 @@ test('an existing solution contributes a sidebar and isolated HTML tabs', async 
         return route.fulfill({ status: 204 });
     });
     await page.reload();
-    await page.getByText('Acme', { exact: true }).first().waitFor();
+    await page.locator('select[aria-label="Switch organization"] option:checked').filter({ hasText: 'Acme' }).waitFor({ state: 'attached' });
     const project = await connect(port, token);
 
     // Act
@@ -214,6 +214,74 @@ test('recent servers survive invalid entries and forgetting a server persists ac
     // Assert
     await page.getByRole('heading', { name: 'Connected editors' }).waitFor();
     expect(await page.getByText('work.example').count()).toBe(0);
+});
+
+test('organization members can browse solutions and return from image inspection', async () => {
+    // Arrange
+    const organization = { id: '00000000-0000-4000-8000-000000000002', name: 'Acme', status: 'running' };
+    const membership = { organization, role: 'owner' };
+    const base = `**/api/v1/organizations/${organization.id}`;
+    const id = '00000000-0000-4000-8000-000000000003';
+    const solution = { id, name: 'Orders', status: 'running', deployment_pending: false, desired_revision_id: null };
+    await page.route('**/api/v1/me/organizations', route => route.fulfill({ json: [membership] }));
+    await page.route(base, route => route.fulfill({ json: membership }));
+    await page.route(`${base}/tags`, route => route.fulfill({ json: [{ id, name: 'All', kind: 'all', icon: 'app-window' }] }));
+    await page.route(`${base}/solutions`, route => route.fulfill({ json: [solution] }));
+    await page.route(`${base}/image?*`, route => route.fulfill({ json: { image: 'sample' } }));
+
+    // Act
+    await page.goto(new URL(`/editor/orgs/${organization.id}`, server.url).href);
+    await page.getByRole('button', { name: 'New Solution' }).click();
+    await page.getByRole('button', { name: 'Use sample image' }).click();
+    await page.getByRole('button', { name: 'Inspect' }).click();
+    await page.getByRole('button', { name: 'Back', exact: true }).click();
+
+    // Assert
+    expect(await page.getByLabel('Image', { exact: true }).evaluate(input => input === document.activeElement)).toBe(true);
+    await page.keyboard.press('Escape');
+    await page.getByRole('dialog').waitFor({ state: 'hidden' });
+    expect(await page.getByRole('link', { name: 'Orders' }).getAttribute('href')).toBe(`/editor/orgs/${organization.id}/solutions/${id}`);
+});
+
+test('workbench account navigation opens settings and returns to the live project', async () => {
+    // Arrange
+    const project = await connect(port, token);
+    await project.locator('[data-initials="EU"]').click();
+    expect(await project.getByText('Administration', { exact: true }).count()).toBe(0);
+
+    // Act
+    await project.getByRole('menuitem', { name: 'Personal settings', exact: true }).press('ArrowRight');
+    await project.getByRole('menuitem', { name: 'Account', exact: true }).press('Enter');
+    await page.getByLabel('Username').waitFor();
+    await page.getByRole('button', { name: 'Editors', exact: true }).click();
+    await page.getByRole('link', { name: 'Connected editors' }).click();
+    await page.getByRole('button', { name: new RegExp(`${port}.*Connected`) }).click();
+
+    // Assert
+    await project.getByRole('tab', { name: /^Explorer/ }).waitFor();
+    expect(await page.locator('iframe[data-workspace]').count()).toBe(1);
+});
+
+test('switching organizations from the workbench keeps the original project scoped to its organization', async () => {
+    // Arrange
+    const organization = { id: '00000000-0000-4000-8000-000000000002', name: 'Acme', status: 'running' };
+    await page.route('**/api/v1/me/organizations', route => route.fulfill({ json: [{ organization, role: 'owner' }] }));
+    await page.reload();
+    const selector = page.getByLabel('Switch organization');
+    await selector.locator('option:checked').filter({ hasText: 'Acme' }).waitFor({ state: 'attached' });
+    const project = await connect(port, token);
+
+    // Act
+    await project.locator('[data-initials="EU"]').click();
+    await project.getByRole('menuitem', { name: 'Switch organization', exact: true }).hover();
+    await project.getByRole('menuitem', { name: 'This device', exact: true }).click({ delay: 150 });
+
+    // Assert
+    await page.getByText('No connected editors', { exact: true }).waitFor();
+    expect(await selector.inputValue()).toBe('');
+    await selector.selectOption(organization.id);
+    await page.getByRole('button', { name: new RegExp(`${port}.*Connected`) }).click();
+    await project.getByRole('tab', { name: /^Explorer/ }).waitFor();
 });
 
 test('signing out in one workspace updates the other without closing either editor', async () => {

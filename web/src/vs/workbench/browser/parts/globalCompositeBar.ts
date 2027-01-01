@@ -698,18 +698,33 @@ export class AccountsActivityActionViewItem extends CompositeBarActionViewItem {
         appendCommandGroups(remainingCommandGroups);
 
         const account = this.platformAccount;
+        const navigation = account?.navigation;
+        if (navigation) {
+            const groups = navigation.groups.map(({ label, entries }) =>
+                new SubmenuAction(
+                    `platform.${label}`,
+                    label,
+                    entries.map(({ label, href }) => toAction({ id: href, label, run: () => navigation.open(href) }))
+                )
+            );
+            if (account.user) {
+                groups.push(
+                    new SubmenuAction(
+                        'platform.organizations',
+                        localize('switchOrganization', 'Switch organization'),
+                        navigation.organizations.map(({ name, href }) =>
+                            toAction({ id: href, label: name, run: () => navigation.open(href) })
+                        )
+                    )
+                );
+            }
+            menus = Separator.join(groups, menus);
+        }
         if (account?.user) {
             menus = Separator.join(
                 [
                     disposables.add(new Action('platform.name', account.user.name, undefined, false)),
                     disposables.add(new Action('platform.email', account.user.email, undefined, false)),
-                    toAction({
-                        id: 'platform.settings',
-                        label: localize('platformSettings', 'Account Settings'),
-                        run: () => {
-                            getWindow(this.label).open('/editor/user/settings', '_blank', 'noopener');
-                        }
-                    }),
                     toAction({
                         id: 'platform.logout',
                         label: localize('platformSignOut', 'Sign Out'),

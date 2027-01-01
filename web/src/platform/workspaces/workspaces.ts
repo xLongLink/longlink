@@ -3,7 +3,9 @@ import { keyed } from 'lit/directives/keyed.js';
 import { repeat } from 'lit/directives/repeat.js';
 
 import { discover } from '@/discovery';
-import type { Project, Session } from '@/session';
+import type { NavigationGroup, Project, Session } from '@/session';
+
+import { editorsPath } from '../layouts/navigation';
 
 import './connection-form';
 import type { ConnectionFormModel } from './connection-form';
@@ -18,7 +20,8 @@ export interface WorkspaceHost {
     connecting: boolean;
     address?: string;
     membership?: Membership;
-    organizations: string[];
+    organizations: { id: string; name: string }[];
+    groups: NavigationGroup[];
     account: Session['account'];
     user: string;
     create(workspace: string, created: (id: string) => void): void;
@@ -35,12 +38,28 @@ class Workspaces extends LitElement {
     private active?: Workspace;
     private recent = recentServers();
     private error = '';
+    protected willUpdate(changes: Map<PropertyKey, unknown>) {
+        if (!changes.has('host')) return;
+        const { account, groups, organizations } = this.host;
+        account.navigation = {
+            groups,
+            organizations: [...organizations, { id: '', name: 'This device' }].map((org) => ({
+                name: org.name,
+                href: editorsPath(org.id)
+            })),
+            open: (href) => {
+                this.select();
+                this.host.navigate(href);
+            }
+        };
+    }
 
     protected createRenderRoot() {
         return this;
     }
 
     disconnectedCallback() {
+        delete this.host.account.navigation;
         for (const editor of this.editors.values()) editor.dispose();
         super.disconnectedCallback();
     }
@@ -50,7 +69,8 @@ class Workspaces extends LitElement {
     }
 
     private visible(editor: Workspace) {
-        return (this.host.organizations.includes(editor.organization) ? editor.organization : '') === this.organization;
+        const owner = this.host.organizations.find((org) => org.id === editor.organization);
+        return (owner?.id ?? '') === this.organization;
     }
 
     private select(editor?: Workspace) {

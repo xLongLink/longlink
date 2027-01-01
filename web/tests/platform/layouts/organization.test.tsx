@@ -13,7 +13,7 @@ import { withMounted } from '../../render';
 import { membership, TestAccountProvider } from '../render';
 
 function categoryNavigation() {
-    const base = `/orgs/${membership.organization.id}`;
+    const base = `/editor/orgs/${membership.organization.id}`;
 
     const tags = zOrganizationTagResponse.array().parse([
         { id: '00000000-0000-4000-8000-000000000003', name: 'Company', kind: 'all', icon: 'app-window' },
@@ -40,7 +40,7 @@ it('selects the query category and updates it when following organization links'
             <TestAccountProvider>
                 <Routes>
                     <Route element={<OrganizationAccess />}>
-                        <Route path="/orgs/:organization" element={<Organization />} />
+                        <Route path="/editor/orgs/:organization" element={<Organization />} />
                     </Route>
                 </Routes>
             </TestAccountProvider>

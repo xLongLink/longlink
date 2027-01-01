@@ -7,7 +7,12 @@ export function serve(port: number) {
     return Bun.serve({
         hostname: '127.0.0.1',
         port,
-        routes: { '/editor/': platform, '/editor/user/*': platform, '/00000000-0000-4000-8000-000000000002/*': platform },
+        routes: {
+            '/editor/': platform,
+            '/editor/user/*': platform,
+            '/editor/orgs/*': platform,
+            '/00000000-0000-4000-8000-000000000002/*': platform
+        },
         async fetch(request) {
             let path: string;
             try {

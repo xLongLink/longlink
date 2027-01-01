@@ -10,8 +10,6 @@ import { useCurrentUser } from '@/platform/hooks/use-user';
 import { canMaintain } from '@/platform/permissions';
 import CreateSolution from '@/platform/routes/orgs/dialogs/create-solution';
 
-import { useWorkspaceAccount } from './account';
-import type { Membership } from './solutions';
 import './workspaces';
 import type { WorkspaceHost } from './workspaces';
 
@@ -23,11 +21,7 @@ declare module 'react' {
     }
 }
 
-interface ConnectionProps {
-    home: boolean;
-    membership?: Membership;
-    organizations: string[];
-}
+type ConnectionProps = Pick<WorkspaceHost, 'account' | 'home' | 'membership' | 'organizations' | 'groups'>;
 
 interface Creation {
     workspace: string;
@@ -62,9 +56,8 @@ function CreationDialog({ creation, close }: { creation: Creation; close: () => 
     );
 }
 
-export default function Connections({ home, membership, organizations }: ConnectionProps) {
+export default function Connections({ home, membership, organizations, groups, account }: ConnectionProps) {
     const { data: user } = useCurrentUser();
-    const account = useWorkspaceAccount();
     const { hash, search, state } = useLocation();
     const navigate = useNavigate();
     const client = useQueryClient();
@@ -75,6 +68,7 @@ export default function Connections({ home, membership, organizations }: Connect
         home,
         membership,
         organizations,
+        groups,
         account,
         navigate,
         user: user?.id ?? '',
