@@ -6,21 +6,21 @@
     "type": "module",
     "scripts": {
         "build": "bun run --bun tsc && bun run build:api",
-        "build:api": "bun run build:editor && bun scripts/build.ts",
-        "build:editor": "cd editor && bun build.ts",
+        "build:api": "bun scripts/build.ts",
+        "build:editor": "bun scripts/editor/build.ts",
         "check": "bun lint --quiet && bun fmt --check",
         "typecheck": "bun run --bun tsc && bun run typecheck:editor",
-        "typecheck:editor": "bun check --no-script -p editor/tsconfig.json",
+        "typecheck:editor": "bun check --no-script -p tsconfig.editor.json",
         "export:platform-api": "uv --directory ../api run --env-file .env.sample python -m scripts.openapi",
         "format": "bun fmt",
         "generate:platform-api": "bun run export:platform-api && bun scripts/openapi.ts",
         "check:platform-api": "bun run generate:platform-api && git diff --exit-code -- ../api/openapi/v1.json src/lib/generated/platform-api-v1",
         "dev": "bun dev.ts",
         "test": "bun run test:platform && bun run test:editor",
-        "test:platform": "bun test --parallel=4 ./tests",
-        "test:editor": "bun editor/build/core/browserLibraries.ts && bun test ./editor/tests/*.test.ts ./editor/tests/build && bun run --shell=bun test:workbench && bun test ./editor/tests/notebook",
-        "test:workbench": "bun test --tsconfig-override=editor/tsconfig.json ./editor/tests/workbench/**/*.bun.test.ts",
-        "test:components": "bun run --bun playwright test --config editor/tests/workbench/componentExplorer/playwright/playwright.config.ts"
+        "test:platform": "bun test --parallel=4 --path-ignore-patterns='**/tests/editor/**' ./tests",
+        "test:editor": "bun scripts/editor/core/browserLibraries.ts && bun test ./tests/editor/*.test.ts ./tests/editor/build && bun run --shell=bun test:workbench && bun test ./tests/editor/notebook",
+        "test:workbench": "bun test --tsconfig-override=tsconfig.editor.json ./tests/editor/workbench/**/*.bun.test.ts",
+        "test:components": "bun run --bun playwright test --config tests/editor/workbench/componentExplorer/playwright/playwright.config.ts"
     },
     "dependencies": {
         "@vscode/codicons": "^0.0.46-54",
