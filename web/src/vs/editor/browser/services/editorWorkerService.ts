@@ -159,8 +159,8 @@ export class EditorWorkerService extends Disposable implements IEditorWorkerServ
     ): Promise<IDocumentDiff | null> {
         const left = this._modelService.getModel(original);
         const right = this._modelService.getModel(modified);
-        if (this.workspaceDiff && workspaceResource(original) && workspaceResource(modified) && algorithm !== 'legacy' && !verify &&
-            left && right && !left.isTooLargeForSyncing() && !right.isTooLargeForSyncing()) {
+        if (workspaceResource(original) && workspaceResource(modified)) {
+            if (!this.workspaceDiff || !left || !right || left.isTooLargeForSyncing() || right.isTooLargeForSyncing()) return null;
             const a = new StringText(left.getValue(EndOfLinePreference.LF));
             const b = new StringText(right.getValue(EndOfLinePreference.LF));
             const version = [left.getVersionId(), right.getVersionId()];
@@ -170,7 +170,7 @@ export class EditorWorkerService extends Disposable implements IEditorWorkerServ
                 maxComputationTimeMs: options.maxComputationTimeMs
             });
             if (left.isDisposed() || right.isDisposed() || left.getVersionId() !== version[0] || right.getVersionId() !== version[1]) return null;
-            if (!result) return this.computeWorkerDiff(original, modified, options, algorithm, verify);
+            if (!result) return null;
             const mapping = ([x, y, u, v]: [number, number, number, number]) => {
                 if (x > y || u > v || y > a.value.length || v > b.value.length) throw new Error('Invalid diff range.');
                 return new RangeMapping(a.getTransformer().getRange(new OffsetRange(x, y)), b.getTransformer().getRange(new OffsetRange(u, v)));
@@ -237,7 +237,7 @@ export class EditorWorkerService extends Disposable implements IEditorWorkerServ
         modified: URI,
         ignoreTrimWhitespace: boolean
     ): Promise<IChange[] | null> {
-        if (this.workspaceDiff && workspaceResource(original) && workspaceResource(modified)) {
+        if (workspaceResource(original) && workspaceResource(modified)) {
             const diff = await this.computeDiff(original, modified, {
                 ignoreTrimWhitespace, computeMoves: false, maxComputationTimeMs: 1000
             }, 'advanced');
@@ -271,12 +271,36 @@ export class EditorWorkerService extends Disposable implements IEditorWorkerServ
         }
     }
 
+    private async workspaceEdits(resource: URI, edits: languages.TextEdit[]) {
+        const model = this._modelService.getModel(resource);
+        if (!model || !this.workspaceDiff) throw canceled();
+        const [edit] = edits;
+        if (edits.length !== 1 || !edit.range || edit.eol !== undefined || model.isTooLargeForSyncing()) return edits;
+        const version = model.getVersionId();
+        const start = model.getOffsetAt(Range.getStartPosition(edit.range));
+        const original = model.getValueInRange(edit.range);
+        const modified = edit.text.replace(/\r\n|\r|\n/g, model.getEOL());
+        const result = await this.workspaceDiff({
+            original, modified, computeMoves: false, ignoreTrimWhitespace: false, maxComputationTimeMs: 1000
+        });
+        if (model.isDisposed() || model.getVersionId() !== version || !result) throw canceled();
+        if (result.quitEarly) return edits;
+        return result.changes.map(([x, y, u, v]) => {
+            if (x > y || u > v || y > original.length || v > modified.length) throw new Error('Invalid edit range.');
+            return {
+                range: Range.fromPositions(model.getPositionAt(start + x), model.getPositionAt(start + y)),
+                text: modified.slice(u, v)
+            };
+        });
+    }
+
     public async computeMoreMinimalEdits(
         resource: URI,
         edits: languages.TextEdit[] | null | undefined,
         pretty: boolean = false
     ): Promise<languages.TextEdit[] | undefined> {
         if (isNonEmptyArray(edits)) {
+            if (workspaceResource(resource)) return this.workspaceEdits(resource, edits);
             if (!canSyncModel(this._modelService, resource)) {
                 return Promise.resolve(edits); // File too large
             }
@@ -303,6 +327,7 @@ export class EditorWorkerService extends Disposable implements IEditorWorkerServ
         edits: languages.TextEdit[] | null | undefined
     ): Promise<languages.TextEdit[] | undefined> {
         if (isNonEmptyArray(edits)) {
+            if (workspaceResource(resource)) return this.workspaceEdits(resource, edits);
             if (!canSyncModel(this._modelService, resource)) {
                 return Promise.resolve(edits); // File too large
             }

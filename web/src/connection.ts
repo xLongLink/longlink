@@ -49,7 +49,7 @@ export class WorkspaceError extends Error {
 
 export type FileRequest = { path: string } & (
     | { op: 'bytes' }
-    | { op: 'importSpreadsheet' }
+    | { op: 'importDocument' }
     | { op: 'put'; create: boolean; overwrite: boolean; revision?: string; data: Uint8Array }
 );
 
@@ -162,10 +162,24 @@ export class Connection {
         return message.op === 'put' ? this.enqueue(transfer) : this.queue.then(transfer);
     }
 
-    private async transfer(message: FileRequest) {
-        const url = this.fileUrl(message.path);
+    recovery(client: string) {
+        const url = new URL('/v1/recovery', this.address);
+        url.searchParams.set('client', client);
+        return {
+            file: (message: FileRequest) => this.transfer(message, new URL(url)),
+            send: async (message: Operation) => {
+                const response = await this.http(url, { method: 'POST', body: JSON.stringify(message) });
+                const reply: unknown = await response.json();
+                if (!isReply(reply) || 'error' in reply) throw new Error('Invalid recovery response.');
+                return reply;
+            }
+        };
+    }
+
+    private async transfer(message: FileRequest, url = new URL('/v1/file', this.address)) {
+        url.searchParams.set('path', message.path);
         const headers = new Headers();
-        if (message.op === 'importSpreadsheet') url.searchParams.set('xlsx', 'true');
+        if (message.op === 'importDocument') url.searchParams.set('import', 'true');
         if (message.op === 'put') {
             url.searchParams.set('create', String(message.create));
             url.searchParams.set('overwrite', String(message.overwrite));

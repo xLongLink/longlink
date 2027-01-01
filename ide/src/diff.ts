@@ -1,4 +1,5 @@
 import { createTsDiffComputer, type DiffResult as ComputedDiff, type StringEdit } from '@vscode/diff/core';
+import { diffArrays } from 'diff';
 
 import type { DiffRequest, DiffResult } from './protocol';
 
@@ -20,6 +21,28 @@ function offsets(edit: StringEdit | ComputedDiff['edits'], left: number, right: 
 }
 
 export function compare(input: DiffRequest): DiffResult {
+    if ('notebook' in input) {
+        const parts = diffArrays(input.original, input.modified, { timeout: 250 });
+        if (!parts) return { quitEarly: true, changes: [[0, input.original.length, 0, input.modified.length]], moves: [] };
+        const changes: DiffResult['changes'] = [];
+        let left = 0;
+        let right = 0;
+        for (const part of parts) {
+            if (!part.added && !part.removed) {
+                left += part.count;
+                right += part.count;
+                continue;
+            }
+            const last = changes.at(-1);
+            if (!last || last[1] !== left || last[3] !== right) changes.push([left, left, right, right]);
+            const change = changes[changes.length - 1];
+            if (part.added) right += part.count;
+            else left += part.count;
+            change[1] = left;
+            change[3] = right;
+        }
+        return { quitEarly: false, changes, moves: [] };
+    }
     if (input.original === input.modified) return { quitEarly: false, changes: [], moves: [] };
     const result = computer.computeDiff(input.original, input.modified, {
         maxComputationTimeMs: Math.min(input.maxComputationTimeMs || 250, 250),

@@ -153,13 +153,12 @@ class CraftInput extends EditorInput {
 
     private async load(restore: boolean) {
         const backup = restore && (await this.backups.resolve({ resource: this.resource, typeId: this.editorId }));
-        const importing = !backup && this.app === 'gridcraft' && !writable(this.app, this.getName());
+        const importing = !backup && !writable(this.app, this.getName()) &&
+            this.environment.options?.importDocument?.(this.resource, this.app === 'gridcraft');
         let data: VSBuffer;
         let version: typeof this.version;
         if (importing) {
-            const convert = this.environment.options?.importSpreadsheet;
-            if (!convert) throw new Error('Configure VSWORK_GRIDCRAFT on the workspace server to import spreadsheets.');
-            data = VSBuffer.wrap(await convert(this.resource));
+            data = VSBuffer.wrap(await importing);
         } else {
             const file = await this.files.readFile(this.resource);
             version = { etag: file.etag, mtime: file.mtime };

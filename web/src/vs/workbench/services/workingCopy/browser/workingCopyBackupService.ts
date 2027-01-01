@@ -10,7 +10,7 @@ import { ILogService } from '@vswork/platform/log/common/log.js';
 import { IWorkspaceContextService } from '@vswork/platform/workspace/common/workspace.js';
 
 import { registerWorkbenchContribution2, WorkbenchPhase } from '../../../common/contributions.js';
-import { IWorkbenchEnvironmentService } from '../../environment/common/environmentService.js';
+import { IBrowserWorkbenchEnvironmentService } from '../../environment/browser/environmentService.js';
 import { IWorkingCopyBackupService } from '../common/workingCopyBackup.js';
 import { WorkingCopyBackupService } from '../common/workingCopyBackupService.js';
 import { BrowserWorkingCopyBackupTracker } from './workingCopyBackupTracker.js';
@@ -18,13 +18,14 @@ import { BrowserWorkingCopyBackupTracker } from './workingCopyBackupTracker.js';
 export class BrowserWorkingCopyBackupService extends WorkingCopyBackupService {
     constructor(
         @IWorkspaceContextService contextService: IWorkspaceContextService,
-        @IWorkbenchEnvironmentService
-        environmentService: IWorkbenchEnvironmentService,
+        @IBrowserWorkbenchEnvironmentService
+        environmentService: IBrowserWorkbenchEnvironmentService,
         @IFileService fileService: IFileService,
         @ILogService logService: ILogService
     ) {
         super(
-            joinPath(environmentService.userRoamingDataHome, 'Backups', contextService.getWorkspace().id),
+            environmentService.options?.workspaceRecovery?.root ??
+                joinPath(environmentService.userRoamingDataHome, 'Backups', contextService.getWorkspace().id),
             fileService,
             logService
         );

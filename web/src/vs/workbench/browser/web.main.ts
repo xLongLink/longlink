@@ -412,6 +412,25 @@ export class BrowserMain extends Disposable {
         if (this.configuration.workspaceFileSystem) {
             this._register(fileService.registerProvider('vswork', this.configuration.workspaceFileSystem));
         }
+        const recovery = this.configuration.workspaceRecovery;
+        if (recovery) {
+            this._register(fileService.registerProvider(recovery.root.scheme, recovery.provider));
+            const legacy = joinPath(environmentService.userRoamingDataHome, 'Backups', workspace.id);
+            if (await fileService.exists(legacy)) {
+                const folders = await fileService.resolve(legacy);
+                for (const folder of folders.children ?? []) {
+                    if (!folder.isDirectory) continue;
+                    const entries = await fileService.resolve(folder.resource);
+                    for (const entry of entries.children ?? []) {
+                        if (entry.isDirectory) continue;
+                        const target = joinPath(recovery.root, folder.name, entry.name);
+                        if (!await fileService.exists(target)) {
+                            await fileService.move(entry.resource, target, false);
+                        }
+                    }
+                }
+            }
+        }
 
         const connectionToken = environmentService.options.connectionToken || getCookieValue(connectionTokenCookieName);
         const resourceProvider = this.configuration.remoteResourceProvider;

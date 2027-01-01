@@ -17,7 +17,7 @@ import {
 import { basename, dirname, join, relative, sep } from 'node:path';
 import { parse } from 'jsonc-parser';
 
-import { filmMedia, importSpreadsheet } from './artcraft';
+import { filmMedia, importDocument } from './artcraft';
 import { parseConflicts } from './conflicts';
 import { detect } from './detection';
 import { git } from './git';
@@ -51,11 +51,11 @@ function lockedPackages(target: string) {
     return packages;
 }
 
-export function createWorkspace(root: string, notify: (change: FileChange) => void) {
+export function createWorkspace(root: string, notify?: (change: FileChange) => void) {
     const watchers = new Map<string, { watcher: FSWatcher; names: Set<string> }>();
 
     function observe(folder: string, path: string, names: Set<string>) {
-        if (watchers.has(folder) || watchers.size >= watchLimit) {
+        if (!notify || watchers.has(folder) || watchers.size >= watchLimit) {
             return;
         }
         try {
@@ -155,7 +155,9 @@ export function createWorkspace(root: string, notify: (change: FileChange) => vo
             }
             if (!stat) return fail(404, 'File missing.', 'ENOENT');
             const source = readFileSync(target);
-            const result = params.has('xlsx') ? await importSpreadsheet(path, source, binaryLimit) : { data: source };
+            const result = params.has('import')
+                ? await importDocument(path, source, binaryLimit)
+                : { data: source };
             if (result.data === undefined) return fail(422, result.error);
             return new Response(result.data, {
                 headers: { ...headers, 'Content-Type': 'application/octet-stream', ETag: `"${Bun.SHA256.hash(result.data, 'hex')}"` }

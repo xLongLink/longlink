@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 fixture=$(mktemp -d)
+export XDG_STATE_HOME="$fixture/state"
 project=$fixture/first/project
 second=$fixture/second/project
 mkdir -p "$project" "$second"

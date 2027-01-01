@@ -21,6 +21,7 @@ async function start(lifecycle = 'persistent', terminal?: '0' | '1', gridcraft?:
             PORT: '0',
             VSWORK_TOKEN: token,
             VSWORK_GRIDCRAFT: gridcraft,
+            VSWORK_CADCRAFT: gridcraft,
             IDLE_MS: '300',
             LIFECYCLE: lifecycle,
             VSWORK_TERMINAL: terminal
@@ -193,16 +194,38 @@ test('film projects resolve unique sibling videos and respect the restored draft
     expect((await fetch(endpoint, { method: 'POST', headers, body: 'bad' })).status).toBe(422);
 });
 
-test('spreadsheet import converts an isolated copy without altering the original', async () => {
+test('recovery survives separate requests without sharing drafts or saving project files', async () => {
+    await start();
+    const headers = { Authorization: `Bearer ${token}` };
+    const endpoint = url + 'v1/recovery?client=' + crypto.randomUUID();
+    const file = endpoint + '&path=note.txt';
+    const put = { method: 'PUT', headers, body: 'unsaved' };
+
+    expect((await fetch(file + '&create=true&overwrite=true', put)).status).toBe(204);
+    expect(await (await fetch(file, { headers })).text()).toBe('unsaved');
+    expect((await fetch(file)).status).toBe(401);
+    expect((await fetch(url + 'v1/recovery?client=' + crypto.randomUUID() + '&path=note.txt', { headers })).status).toBe(404);
+    expect((await fetch(endpoint + '&path=../note.txt&create=true&overwrite=true', put)).status).toBe(400);
+    expect((await fetch(endpoint, { method: 'POST', headers, body: JSON.stringify({ op: 'packages', path: '' }) })).status).toBe(400);
+    expect((await fetch(endpoint, { method: 'POST', headers, body: JSON.stringify({ op: 'delete', path: '' }) })).ok).toBe(true);
+    expect((await fetch(file, { headers })).status).toBe(404);
+    expect(readFileSync(join(dir, 'project/note.txt'), 'utf8')).toBe('original');
+});
+
+test('ArtCraft imports convert isolated copies without altering the originals', async () => {
     const engine = join(import.meta.dir, 'gridcraft-fixture.sh');
     await start('persistent', '0', engine);
     const headers = { Authorization: `Bearer ${token}` };
     const csv = 'Item,Price\nTea,17\n';
     writeFileSync(join(dir, 'project/data.csv'), csv);
-    const converted = await fetch(url + 'v1/file?path=data.csv&xlsx', { headers });
+    const converted = await fetch(url + 'v1/file?path=data.csv&import', { headers });
     expect(await converted.text()).toBe('converted');
     expect(readFileSync(join(dir, 'project/data.csv'), 'utf8')).toBe(csv);
-    expect((await fetch(url + 'v1/file?path=note.txt&xlsx', { headers })).status).toBe(422);
+    writeFileSync(join(dir, 'project/plan.DWG'), 'drawing');
+    const drawing = await fetch(url + 'v1/file?path=plan.DWG&import', { headers });
+    expect(await drawing.text()).toBe('converted drawing');
+    expect(readFileSync(join(dir, 'project/plan.DWG'), 'utf8')).toBe('drawing');
+    expect((await fetch(url + 'v1/file?path=note.txt&import', { headers })).status).toBe(422);
 });
 
 test('rejects multiple roots instead of exposing another workspace', async () => {
@@ -229,7 +252,7 @@ test('discovery and opening require credentials and an allowed origin', async ()
     await expect(send(await connect(), { token: 'wrong', workspace: 'project' })).rejects.toThrow('closed');
     await expect(send(await connect(), { token, workspace: 'unknown' })).rejects.toThrow('closed');
     await expect(connect('terminal')).rejects.toBeDefined();
-    expect(await state()).toEqual({ name: 'project', status: 'idle', editor: 16 });
+    expect(await state()).toEqual({ name: 'project', status: 'idle', editor: 17 });
 });
 
 test('the hosted editor can connect to the local workspace with a token', async () => {
@@ -511,6 +534,20 @@ test('document comparisons return UTF-16 offsets and can ignore indentation alon
     expect((await compare('a'.repeat(16 * 1024 * 1024), '', false)).status).toBe(413);
 });
 
+test('notebook comparisons keep multiline cells intact across insertions and replacements', async () => {
+    await start();
+    const compare = (modified: unknown) => fetch(url + 'v1/diff', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${token}` },
+        body: JSON.stringify({ notebook: true, original: ['a\nb', 'middle', 'last'], modified })
+    });
+
+    const result = await compare(['first', 'a\nb', 'changed', 'last']);
+
+    expect(await result.json()).toMatchObject({ quitEarly: false, changes: [[0, 0, 0, 1], [1, 2, 2, 3]] });
+    expect((await compare([42])).status).toBe(400);
+});
+
 test('language requests isolate unsaved versions, apply edits and drop closed documents', async () => {
     await start();
     const first = await open();
@@ -750,7 +787,7 @@ function disconnect(ws: WebSocket, code = 1000) {
 
 test('keeps discovery compatible with strict clients until they request session support', async () => {
     await start();
-    expect(await state()).toEqual({ name: 'project', status: 'idle', terminal: true, editor: 16 });
+    expect(await state()).toEqual({ name: 'project', status: 'idle', terminal: true, editor: 17 });
 });
 
 test('reattaches a detached task, replays output and preserves shell state without relaunching', async () => {

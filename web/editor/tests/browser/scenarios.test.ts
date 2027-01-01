@@ -373,6 +373,33 @@ test('anonymous users can retry a rejected connection without reloading the app'
         .waitFor();
 });
 
+test('workspace drafts reach IDE recovery without saving the project file', async () => {
+    const path = `${fixture}/draft.txt`;
+    await Bun.write(path, 'original');
+    const project = await connect(port, token);
+    await project.getByRole('treeitem', { name: 'draft.txt' }).dblclick();
+    await project.locator('.view-lines .view-line').filter({ hasText: 'original' }).first().click();
+    const backup = page.waitForResponse(response =>
+        response.url().includes('/v1/recovery?') && response.request().method() === 'PUT' && response.ok()
+    );
+    await page.keyboard.press('Control+End');
+    await page.keyboard.type(' unsaved');
+    await project.locator('.view-lines').filter({ hasText: /original\s+unsaved/ }).first().waitFor({ timeout: 3000 });
+    const response = await backup;
+    expect(response.request().postDataBuffer()?.toString()).toContain('original unsaved');
+    await page.reload();
+    const restored = await connect(port, token);
+    await restored.locator('.view-lines').filter({ hasText: /original\s+unsaved/ }).first().waitFor();
+    expect(await Bun.file(path).text()).toBe('original');
+    const saved = page.waitForResponse(response =>
+        response.url().includes('/v1/file?path=draft.txt') && response.request().method() === 'PUT' && response.ok()
+    );
+    await restored.locator('.view-lines .view-line').first().click();
+    await page.keyboard.press('Control+s');
+    await saved;
+    expect(await Bun.file(path).text()).toBe('original unsaved');
+});
+
 test('merge actions apply the selected side and undo restores the unsaved conflict', async () => {
     await Bun.write(
         `${fixture}/merge.txt`,
