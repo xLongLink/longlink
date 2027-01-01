@@ -3,28 +3,20 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { $, getActiveWindow, hide, show } from '@/vs/base/browser/dom.js';
+import { compactWindowEmitter } from '@/vs/workbench/browser/parts/editor/auxiliaryEditorActions.js';
+import { $, hide, show } from '@/vs/base/browser/dom.js';
 import { mainWindow } from '@/vs/base/browser/window.js';
-import { asPromise } from '@/vs/base/common/async.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
 import { onUnexpectedError } from '@/vs/base/common/errors.js';
 import { Emitter, Event } from '@/vs/base/common/event.js';
-import { DisposableStore, markAsSingleton, MutableDisposable } from '@/vs/base/common/lifecycle.js';
-import { localize, localize2 } from '@/vs/nls.js';
-import { Categories } from '@/vs/platform/action/common/actionCommonCategories.js';
-import { Action2, MenuId, registerAction2 } from '@/vs/platform/actions/common/actions.js';
+import { DisposableStore, MutableDisposable } from '@/vs/base/common/lifecycle.js';
 import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { ContextKeyExpr, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
 import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
 import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
 import { IStorageService } from '@/vs/platform/storage/common/storage.js';
 import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
-import {
-    IsAuxiliaryWindowContext,
-    IsAuxiliaryWindowFocusedContext,
-    IsCompactTitleBarContext
-} from '@/vs/workbench/common/contextkeys.js';
+import { IsAuxiliaryWindowContext } from '@/vs/workbench/common/contextkeys.js';
 import { EditorCloseContext } from '@/vs/workbench/common/editor.js';
 import {
     IAuxiliaryWindowOpenOptions,
@@ -58,76 +50,6 @@ export interface ICreateAuxiliaryEditorPartResult {
     readonly instantiationService: IInstantiationService;
     readonly disposables: DisposableStore;
 }
-
-const compactWindowEmitter = markAsSingleton(new Emitter<{ windowId: number; compact: boolean | 'toggle' }>());
-
-registerAction2(
-    class extends Action2 {
-        constructor() {
-            super({
-                id: 'workbench.action.toggleCompactAuxiliaryWindow',
-                title: localize2('toggleCompactAuxiliaryWindow', 'Toggle Window Compact Mode'),
-                category: Categories.View,
-                f1: true,
-                precondition: IsAuxiliaryWindowFocusedContext
-            });
-        }
-
-        override run(): Promise<void> {
-            return asPromise(() => {
-                compactWindowEmitter.fire({ windowId: getActiveWindow().vscodeWindowId, compact: 'toggle' });
-            });
-        }
-    }
-);
-
-registerAction2(
-    class extends Action2 {
-        constructor() {
-            super({
-                id: 'workbench.action.enableCompactAuxiliaryWindow',
-                title: localize('enableCompactAuxiliaryWindow', 'Turn On Compact Mode'),
-                icon: Codicon.screenFull,
-                menu: {
-                    id: MenuId.LayoutControlMenu,
-                    when: ContextKeyExpr.and(IsCompactTitleBarContext.toNegated(), IsAuxiliaryWindowContext),
-                    order: 0,
-                    group: 'navigation'
-                }
-            });
-        }
-
-        override run(): Promise<void> {
-            return asPromise(() => {
-                compactWindowEmitter.fire({ windowId: getActiveWindow().vscodeWindowId, compact: true });
-            });
-        }
-    }
-);
-
-registerAction2(
-    class extends Action2 {
-        constructor() {
-            super({
-                id: 'workbench.action.disableCompactAuxiliaryWindow',
-                title: localize('disableCompactAuxiliaryWindow', 'Turn Off Compact Mode'),
-                icon: Codicon.screenNormal,
-                menu: {
-                    id: MenuId.LayoutControlMenu,
-                    when: ContextKeyExpr.and(IsCompactTitleBarContext, IsAuxiliaryWindowContext),
-                    order: 0,
-                    group: 'navigation'
-                }
-            });
-        }
-
-        override run(): Promise<void> {
-            return asPromise(() => {
-                compactWindowEmitter.fire({ windowId: getActiveWindow().vscodeWindowId, compact: false });
-            });
-        }
-    }
-);
 
 export class AuxiliaryEditorPart {
     private static STATUS_BAR_VISIBILITY = 'workbench.statusBar.visible';

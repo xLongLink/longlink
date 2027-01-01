@@ -26,6 +26,14 @@ import '@/vs/workbench/browser/actions/workspaceActions.js';
 import '@/vs/workbench/browser/actions/workspaceCommands.js';
 import '@/vs/workbench/browser/actions/quickAccessActions.js';
 import '@/vs/workbench/browser/actions/widgetNavigationCommands.js';
+import '@/vs/workbench/browser/parts/activitybar/activitybarActions.js';
+import '@/vs/workbench/browser/parts/editor/breadcrumbsActions.js';
+import '@/vs/workbench/browser/parts/views/viewPaneContainerActions.js';
+import '@/vs/workbench/contrib/files/browser/explorerViewActions.js';
+import '@/vs/workbench/contrib/files/browser/openEditorsViewActions.js';
+import '@/vs/workbench/contrib/notebook/browser/notebookKernelAction.js';
+import '@/vs/workbench/contrib/notebook/browser/notebookViewZoneAction.js';
+import '@/vs/workbench/services/userDataProfile/browser/iconSelectBoxCommands.js';
 
 //#endregion
 
@@ -211,7 +219,7 @@ import '@/vs/workbench/contrib/quickaccess/browser/quickAccess.contribution.js';
 import '@/vs/workbench/contrib/chats/browser/chats.contribution.js';
 
 // Explorer
-import '@/ui/features/files/explorerViewlet.js';
+import '@/vs/workbench/contrib/files/browser/explorerViewlet.contribution.js';
 import '@/vs/workbench/contrib/files/browser/fileActions.contribution.js';
 import '@/vs/workbench/contrib/files/browser/files.contribution.js';
 

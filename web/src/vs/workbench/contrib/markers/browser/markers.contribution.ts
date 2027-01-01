@@ -23,7 +23,7 @@ import { IMarkerService, MarkerStatistics } from '@/vs/platform/markers/common/m
 import { Registry } from '@/vs/platform/registry/common/platform.js';
 import { registerIcon } from '@/vs/platform/theme/common/iconRegistry.js';
 
-import { viewFilterSubmenu } from '@/ui/workbench/parts/views/viewFilter.js';
+import { viewFilterSubmenu } from '@/vs/workbench/browser/parts/views/viewMenuActions.js';
 import { ViewAction } from '@/ui/workbench/parts/views/viewPane.js';
 import { ViewPaneContainer } from '@/ui/workbench/parts/views/viewPaneContainer.js';
 import { problemsConfigurationNodeBase } from '@/vs/workbench/common/configuration.js';

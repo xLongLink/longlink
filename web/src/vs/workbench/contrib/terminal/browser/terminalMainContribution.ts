@@ -21,11 +21,9 @@ import { terminalStrings } from '@/vs/workbench/contrib/terminal/common/terminal
 import {
     ITerminalEditorService,
     ITerminalGroupService,
-    ITerminalInstanceService,
     ITerminalService,
     terminalEditorId
 } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
-import { parseTerminalUri } from '@/vs/workbench/contrib/terminal/browser/terminalUri.js';
 
 /**
  * The main contribution for the terminal contrib. This contains calls to other components necessary
@@ -44,8 +42,7 @@ export class TerminalMainContribution extends Disposable implements IWorkbenchCo
         @ILifecycleService lifecycleService: ILifecycleService,
         @ITerminalService terminalService: ITerminalService,
         @ITerminalEditorService terminalEditorService: ITerminalEditorService,
-        @ITerminalGroupService terminalGroupService: ITerminalGroupService,
-        @ITerminalInstanceService terminalInstanceService: ITerminalInstanceService
+        @ITerminalGroupService terminalGroupService: ITerminalGroupService
     ) {
         super();
 
@@ -57,8 +54,7 @@ export class TerminalMainContribution extends Disposable implements IWorkbenchCo
             lifecycleService,
             terminalService,
             terminalEditorService,
-            terminalGroupService,
-            terminalInstanceService
+            terminalGroupService
         )?.catch(onUnexpectedError);
     }
 
@@ -70,8 +66,7 @@ export class TerminalMainContribution extends Disposable implements IWorkbenchCo
         lifecycleService: ILifecycleService,
         terminalService: ITerminalService,
         terminalEditorService: ITerminalEditorService,
-        terminalGroupService: ITerminalGroupService,
-        terminalInstanceService: ITerminalInstanceService
+        terminalGroupService: ITerminalGroupService
     ) {
         // IMPORTANT: This listener needs to be set up before the workbench is ready to support
         // embedder terminals.
@@ -97,34 +92,9 @@ export class TerminalMainContribution extends Disposable implements IWorkbenchCo
                 { canSupportResource: (uri) => uri.scheme === Schemas.vscodeTerminal, singlePerResource: true },
                 {
                     createEditorInput: async ({ resource, options }) => {
-                        let instance = terminalService.getInstanceFromResource(resource);
-                        if (instance) {
-                            const sourceGroup = terminalGroupService.getGroupForInstance(instance);
-                            sourceGroup?.removeInstance(instance);
-                        } else {
-                            // Terminal from a different window
-                            const terminalIdentifier = parseTerminalUri(resource);
-                            if (!terminalIdentifier.instanceId) {
-                                throw new Error('Terminal identifier without instanceId');
-                            }
-
-                            const primaryBackend = terminalService.getPrimaryBackend();
-                            if (!primaryBackend) {
-                                throw new Error('No terminal primary backend');
-                            }
-
-                            const attachPersistentProcess = await primaryBackend.requestDetachInstance(
-                                terminalIdentifier.workspaceId,
-                                terminalIdentifier.instanceId
-                            );
-                            if (!attachPersistentProcess) {
-                                throw new Error('No terminal persistent process to attach');
-                            }
-                            instance = terminalInstanceService.createInstance(
-                                { attachPersistentProcess },
-                                TerminalLocation.Editor
-                            );
-                        }
+                        const instance = terminalService.getInstanceFromResource(resource);
+                        if (!instance) throw new Error('Terminal unavailable in this window');
+                        terminalGroupService.getGroupForInstance(instance)?.removeInstance(instance);
 
                         const resolvedResource = terminalEditorService.resolveResource(instance);
                         const editor = terminalEditorService.getInputFromResource(resolvedResource);

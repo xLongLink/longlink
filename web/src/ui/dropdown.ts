@@ -2,7 +2,7 @@
 
 import { html } from '@/ui/base/lit.js';
 import { EditorElement } from '@/ui/element.js';
-import { navigationIndex } from '@/ui/navigation.js';
+import { navigationButton } from '@/ui/navigation.js';
 import '@/ui/icon.js';
 
 export interface DropdownAction {
@@ -20,12 +20,11 @@ export class Dropdown extends EditorElement {
     private readonly menuId = `x-menu-${++nextId}`;
 
     private moveFocus(event: KeyboardEvent) {
-        const buttons = Array.from(this.querySelectorAll<HTMLButtonElement>('[role=menuitem]:enabled'));
-        const index = buttons.findIndex((button) => button === event.target);
-        const next = navigationIndex(event, index, buttons.length, 'vertical');
-        if (next === undefined) return;
-        if (index < 0 && !this.querySelector(':popover-open')) this.querySelector('button')!.click();
-        buttons[next].focus();
+        const buttons = this.querySelectorAll<HTMLButtonElement>('[role=menuitem]:enabled');
+        const next = navigationButton(event, buttons, 'vertical');
+        if (!next) return;
+        if (!this.querySelector(':popover-open')) this.querySelector('button')!.click();
+        next.focus();
     }
 
     protected override render() {

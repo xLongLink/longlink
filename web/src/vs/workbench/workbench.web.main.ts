@@ -142,6 +142,6 @@ import '@/vs/workbench/contrib/processExplorer/browser/processExplorer.web.contr
 
 // Browser View
 import '@/vs/workbench/contrib/browserView/browser/browserView.contribution.js';
-import '@/ui/features/browserView/simpleBrowser.js';
+import '@/vs/workbench/contrib/browserView/browser/simpleBrowser.contribution.js';
 
 //#endregion

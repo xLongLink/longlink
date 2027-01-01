@@ -3,6 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
+import { enableFocusMenuBarAction } from '@/vs/workbench/browser/parts/titlebar/focusMenuBarAction.js';
 import { onUnexpectedError } from '@/vs/base/common/errors.js';
 import '@/ui/workbench/parts/titlebar/media/menubarControl.css';
 import { isFullscreen, onDidChangeFullscreen } from '@/vs/base/browser/browser.js';
@@ -24,34 +25,23 @@ import {
 } from '@/vs/base/common/actions.js';
 import { asPromise, RunOnceScheduler } from '@/vs/base/common/async.js';
 import { Emitter, Event } from '@/vs/base/common/event.js';
-import { KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
 import { mnemonicMenuLabel, unmnemonicLabel } from '@/vs/base/common/labels.js';
 import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
 import { isIOS, isMacintosh, isWeb } from '@/vs/base/common/platform.js';
 import { truncateMiddle } from '@/vs/base/common/strings.js';
 import { URI } from '@/vs/base/common/uri.js';
-import { localize, localize2 } from '@/vs/nls.js';
+import { localize } from '@/vs/nls.js';
 import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
 import { isICommandActionToggleInfo } from '@/vs/platform/action/common/action.js';
 import { getFlatContextMenuActions } from '@/ui/base/actions/menuEntryActionViewItem.js';
-import {
-    Action2,
-    IMenu,
-    IMenuService,
-    MenuId,
-    MenuItemAction,
-    registerAction2,
-    SubmenuItemAction
-} from '@/vs/platform/actions/common/actions.js';
+import { IMenu, IMenuService, MenuId, MenuItemAction, SubmenuItemAction } from '@/vs/platform/actions/common/actions.js';
 import { ICommandService } from '@/vs/platform/commands/common/commands.js';
 import {
     IConfigurationChangeEvent,
     IConfigurationService
 } from '@/vs/platform/configuration/common/configuration.js';
 import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IsWebContext } from '@/vs/platform/contextkey/common/contextkeys.js';
 import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { KeybindingWeight } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
 import { ILabelService, Verbosity } from '@/vs/platform/label/common/label.js';
 import { INotificationService, Severity } from '@/vs/platform/notification/common/notification.js';
 import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
@@ -350,39 +340,6 @@ export abstract class MenubarControl extends Disposable {
             StorageTarget.USER
         );
     }
-}
-
-// This is a bit complex due to the issue https://github.com/microsoft/vscode/issues/205836
-let focusMenuBarEmitter: Emitter<void> | undefined = undefined;
-function enableFocusMenuBarAction(): Emitter<void> {
-    if (!focusMenuBarEmitter) {
-        focusMenuBarEmitter = new Emitter<void>();
-
-        registerAction2(
-            class extends Action2 {
-                constructor() {
-                    super({
-                        id: `workbench.actions.menubar.focus`,
-                        title: localize2('focusMenu', 'Focus Application Menu'),
-                        keybinding: {
-                            primary: KeyMod.Alt | KeyCode.F10,
-                            weight: KeybindingWeight.WorkbenchContrib,
-                            when: IsWebContext
-                        },
-                        f1: true
-                    });
-                }
-
-                run(): Promise<void> {
-                    return asPromise(() => {
-                        focusMenuBarEmitter?.fire();
-                    });
-                }
-            }
-        );
-    }
-
-    return focusMenuBarEmitter;
 }
 
 export class CustomMenubarControl extends MenubarControl {

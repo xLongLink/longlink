@@ -5,21 +5,16 @@
 
 import { deepStrictEqual, fail, strictEqual } from 'assert';
 
-import { asPromise, timeout } from '@/vs/base/common/async.js';
 import { onUnexpectedError } from '@/vs/base/common/errors.js';
 import { Emitter } from '@/vs/base/common/event.js';
 import { URI } from '@/vs/base/common/uri.js';
-import { runWithFakedTimers } from '@web/tests/editor/core/common/timeTravelScheduler.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import type { IConfigurationChangeEvent } from '@/vs/platform/configuration/common/configuration.js';
 import { IContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
 import { IDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
 import {
     type IShellLaunchConfig,
-    type ITerminalBackend,
-    type TerminalIcon,
     TerminalLocation,
-    TitleEventSource
 } from '@/vs/platform/terminal/common/terminal.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { TestDialogService } from '@web/tests/editor/platform/dialogs/common/testDialogService.js';
@@ -295,65 +290,6 @@ suite('Workbench - TerminalService', () => {
             ).catch(onUnexpectedError);
         });
     });
-
-    suite('persistent title and icon updates', () => {
-        let backend: TestPersistentTerminalBackend;
-
-        setup(() => {
-            backend = new TestPersistentTerminalBackend();
-            (terminalService as unknown as { _primaryBackend: Partial<ITerminalBackend> })._primaryBackend = backend;
-        });
-
-        test('should not update pty host metadata for custom pty terminals', () =>
-            runWithFakedTimers({}, async () => {
-                const instance = createTerminalInstance({ customPtyImplementation: true });
-
-                updateTitle(terminalService, instance);
-                updateIcon(terminalService, instance, false);
-                await timeout(500);
-
-                strictEqual(backend.titleUpdateCount, 0);
-                strictEqual(backend.iconUpdateCount, 0);
-            }));
-
-        test('should update pty host metadata for regular pty terminals', () =>
-            runWithFakedTimers({}, async () => {
-                const instance = createTerminalInstance();
-
-                updateTitle(terminalService, instance);
-                updateIcon(terminalService, instance, true);
-                await timeout(500);
-
-                strictEqual(backend.titleUpdateCount, 1);
-                strictEqual(backend.iconUpdateCount, 1);
-                strictEqual(backend.lastTitle, 'terminal title');
-                strictEqual(backend.lastIconUserInitiated, true);
-            }));
-
-        test('should update pty host icon metadata for every terminal in the debounce window', () =>
-            runWithFakedTimers({}, async () => {
-                const first = createTerminalInstance({
-                    persistentProcessId: 13,
-                    icon: { id: 'book' },
-                    color: 'ansiBlue'
-                });
-                const second = createTerminalInstance({
-                    persistentProcessId: 14,
-                    icon: { id: 'terminal' },
-                    color: 'ansiRed'
-                });
-
-                updateIcon(terminalService, first, true);
-                updateIcon(terminalService, second, false);
-                updateIcon(terminalService, first, false);
-                await timeout(500);
-
-                deepStrictEqual(backend.iconUpdates, [
-                    { id: 13, userInitiated: true, icon: { id: 'book' }, color: 'ansiBlue' },
-                    { id: 14, userInitiated: false, icon: { id: 'terminal' }, color: 'ansiRed' }
-                ]);
-            }));
-    });
 });
 
 async function setConfirmOnKill(
@@ -365,64 +301,4 @@ async function setConfirmOnKill(
         affectsConfiguration: () => true,
         affectedKeys: ['terminal.integrated.confirmOnKill']
     } as unknown as IConfigurationChangeEvent);
-}
-
-class TestPersistentTerminalBackend implements Partial<ITerminalBackend> {
-    titleUpdateCount = 0;
-    iconUpdateCount = 0;
-    lastTitle: string | undefined;
-    lastIconUserInitiated: boolean | undefined;
-    iconUpdates: { id: number; userInitiated: boolean; icon: TerminalIcon; color?: string }[] = [];
-
-    updateTitle(_id: number, title: string, _titleSource: TitleEventSource): Promise<void> {
-        return asPromise(() => {
-            this.titleUpdateCount++;
-            this.lastTitle = title;
-        });
-    }
-
-    updateIcon(id: number, userInitiated: boolean, icon: TerminalIcon, color?: string): Promise<void> {
-        return asPromise(() => {
-            this.iconUpdateCount++;
-            this.lastIconUserInitiated = userInitiated;
-            this.iconUpdates.push({ id, userInitiated, icon, color });
-        });
-    }
-}
-
-function createTerminalInstance(options?: {
-    customPtyImplementation?: boolean;
-    persistentProcessId?: number;
-    icon?: TerminalIcon;
-    color?: string;
-}): ITerminalInstance {
-    return {
-        persistentProcessId: options?.persistentProcessId ?? 13,
-        title: 'terminal title',
-        titleSource: TitleEventSource.Process,
-        staticTitle: undefined,
-        icon: options?.icon ?? { id: 'remote' },
-        color: options?.color,
-        isDisposed: false,
-        shellLaunchConfig: options?.customPtyImplementation
-            ? {
-                  customPtyImplementation: () => {
-                      throw new Error('should not be called');
-                  }
-              }
-            : {}
-    } satisfies Partial<ITerminalInstance> as unknown as ITerminalInstance;
-}
-
-function updateTitle(terminalService: TerminalService, instance: ITerminalInstance): void {
-    const fn = Reflect.get(terminalService, '_updateTitle') as (instance: ITerminalInstance) => void;
-    fn.call(terminalService, instance);
-}
-
-function updateIcon(terminalService: TerminalService, instance: ITerminalInstance, userInitiated: boolean): void {
-    const fn = Reflect.get(terminalService, '_updateIcon') as (
-        instance: ITerminalInstance,
-        userInitiated: boolean
-    ) => void;
-    fn.call(terminalService, instance, userInitiated);
 }

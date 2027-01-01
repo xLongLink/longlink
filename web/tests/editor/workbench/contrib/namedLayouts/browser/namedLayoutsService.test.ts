@@ -48,7 +48,7 @@ import {
 import {
     IPaneCompositePartService,
     IPinnedViewContainerState
-} from '@/ui/workbench/services/panecomposite/panecomposite.js';
+} from '@/vs/workbench/services/panecomposite/browser/panecomposite.js';
 import { TestStorageService } from '@web/tests/editor/workbench/common/workbenchTestServices.js';
 
 suite('NamedLayoutsService', () => {

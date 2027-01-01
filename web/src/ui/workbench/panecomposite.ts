@@ -8,15 +8,9 @@ import { IActionViewItem } from '@/ui/base/actionbar/actionbar.js';
 import { IBaseActionViewItemOptions } from '@/ui/base/actionbar/actionViewItems.js';
 import { IBoundarySashes } from '@/ui/base/sash/sash.js';
 import { IAction, Separator } from '@/vs/base/common/actions.js';
-import { URI } from '@/vs/base/common/uri.js';
 import { MenuId, SubmenuItemAction } from '@/vs/platform/actions/common/actions.js';
 import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
-import {
-    BrandedService,
-    IConstructorSignature,
-    IInstantiationService
-} from '@/vs/platform/instantiation/common/instantiation.js';
-import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
 import { IStorageService } from '@/vs/platform/storage/common/storage.js';
 import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
 import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
@@ -25,9 +19,10 @@ import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspa
 import { IPaneComposite } from '@/vs/workbench/common/panecomposite.js';
 import { IView } from '@/vs/workbench/common/views.js';
 import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
-import { Composite, CompositeDescriptor, CompositeRegistry } from '@/ui/workbench/composite.js';
+import { Composite } from '@/ui/workbench/composite.js';
 import { VIEWPANE_FILTER_ACTION } from '@/ui/workbench/parts/views/viewPane.js';
-import { ViewPaneContainer, ViewsSubMenu } from '@/ui/workbench/parts/views/viewPaneContainer.js';
+import { ViewPaneContainer } from '@/ui/workbench/parts/views/viewPaneContainer.js';
+import { ViewsSubMenu } from '@/vs/workbench/browser/parts/views/viewMenuActions.js';
 
 export abstract class PaneComposite<MementoType extends object = object>
     extends Composite<MementoType>
@@ -169,80 +164,3 @@ export abstract class PaneComposite<MementoType extends object = object>
 
     protected abstract createViewPaneContainer(parent: HTMLElement): ViewPaneContainer;
 }
-
-/**
- * A Pane Composite descriptor is a lightweight descriptor of a Pane Composite in the workbench.
- */
-export class PaneCompositeDescriptor extends CompositeDescriptor<PaneComposite> {
-    static create<Services extends BrandedService[]>(
-        ctor: { new (...services: Services): PaneComposite },
-        id: string,
-        name: string,
-        cssClass?: string,
-        order?: number,
-        requestedIndex?: number,
-        iconUrl?: URI
-    ): PaneCompositeDescriptor {
-        return new PaneCompositeDescriptor(
-            ctor as IConstructorSignature<PaneComposite>,
-            id,
-            name,
-            cssClass,
-            order,
-            requestedIndex,
-            iconUrl
-        );
-    }
-
-    private constructor(
-        ctor: IConstructorSignature<PaneComposite>,
-        id: string,
-        name: string,
-        cssClass?: string,
-        order?: number,
-        requestedIndex?: number,
-        readonly iconUrl?: URI
-    ) {
-        super(ctor, id, name, cssClass, order, requestedIndex);
-    }
-}
-
-export const Extensions = {
-    Viewlets: 'workbench.contributions.viewlets',
-    Panels: 'workbench.contributions.panels',
-    Auxiliary: 'workbench.contributions.auxiliary'
-};
-
-export class PaneCompositeRegistry extends CompositeRegistry<PaneComposite> {
-    /**
-     * Registers a viewlet to the platform.
-     */
-    registerPaneComposite(descriptor: PaneCompositeDescriptor): void {
-        super.registerComposite(descriptor);
-    }
-
-    /**
-     * Deregisters a viewlet to the platform.
-     */
-    deregisterPaneComposite(id: string): void {
-        super.deregisterComposite(id);
-    }
-
-    /**
-     * Returns the viewlet descriptor for the given id or null if none.
-     */
-    getPaneComposite(id: string): PaneCompositeDescriptor {
-        return this.getComposite(id) as PaneCompositeDescriptor;
-    }
-
-    /**
-     * Returns an array of registered viewlets known to the platform.
-     */
-    getPaneComposites(): PaneCompositeDescriptor[] {
-        return this.getComposites();
-    }
-}
-
-Registry.add(Extensions.Viewlets, new PaneCompositeRegistry());
-Registry.add(Extensions.Panels, new PaneCompositeRegistry());
-Registry.add(Extensions.Auxiliary, new PaneCompositeRegistry());

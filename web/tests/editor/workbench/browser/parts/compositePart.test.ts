@@ -22,7 +22,8 @@ import { TestNotificationService } from '@web/tests/editor/platform/notification
 import { TestThemeService } from '@web/tests/editor/platform/theme/common/testThemeService.js';
 import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
 
-import { Composite, CompositeDescriptor, CompositeRegistry } from '@/ui/workbench/composite.js';
+import { Composite } from '@/ui/workbench/composite.js';
+import { CompositeDescriptor, CompositeRegistry } from '@/vs/workbench/browser/compositeRegistry.js';
 import { CompositePart } from '@/ui/workbench/parts/compositePart.js';
 import { TestStorageService } from '@web/tests/editor/workbench/common/workbenchTestServices.js';
 import { TestLayoutService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';

@@ -10,7 +10,6 @@ import { IAsyncDataTreeViewState } from '@/ui/base/tree/asyncDataTree.js';
 import { ITreeContextMenuEvent, TreeVisibility } from '@/ui/base/tree/tree.js';
 import { WorkbenchActionExecutedClassification, WorkbenchActionExecutedEvent } from '@/vs/base/common/actions.js';
 import { Sequencer } from '@/vs/base/common/async.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
 import { memoize } from '@/vs/base/common/decorators.js';
 import { handleAsync, onUnexpectedError } from '@/vs/base/common/errors.js';
 import { Event } from '@/vs/base/common/event.js';
@@ -21,20 +20,20 @@ import * as perf from '@/vs/base/common/performance.js';
 import { URI } from '@/vs/base/common/uri.js';
 import * as nls from '@/vs/nls.js';
 import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
-import { Action2, MenuId, registerAction2 } from '@/vs/platform/actions/common/actions.js';
+import { MenuId } from '@/vs/platform/actions/common/actions.js';
 import { IClipboardService } from '@/vs/platform/clipboard/common/clipboardService.js';
 import { ICommandService } from '@/vs/platform/commands/common/commands.js';
 import {
     IConfigurationChangeEvent,
     IConfigurationService
 } from '@/vs/platform/configuration/common/configuration.js';
-import { ContextKeyExpr, IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
 import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
 import { EditorOpenSource } from '@/vs/platform/editor/common/editor.js';
 import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
 import { FileSystemProviderCapabilities, IFileService } from '@/vs/platform/files/common/files.js';
 import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
-import { IInstantiationService, ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
 import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
 import { ILabelService } from '@/vs/platform/label/common/label.js';
 import { WorkbenchCompressibleAsyncDataTree } from '@/vs/platform/list/browser/listService.js';
@@ -61,29 +60,9 @@ import { IEditorResolverService } from '@/vs/workbench/services/editor/common/ed
 import { ACTIVE_GROUP, IEditorService, SIDE_GROUP } from '@/vs/workbench/services/editor/common/editorService.js';
 import { IWorkbenchLayoutService } from '@/vs/workbench/services/layout/browser/layoutService.js';
 import { IWorkbenchThemeService } from '@/vs/workbench/services/themes/common/workbenchThemeService.js';
-import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
 import { ExplorerItem, NewExplorerItem } from '@/vs/workbench/contrib/files/common/explorerModel.js';
-import {
-    ExplorerCompressedFirstFocusContext,
-    ExplorerCompressedFocusContext,
-    ExplorerCompressedLastFocusContext,
-    ExplorerFindProviderActive,
-    ExplorerFocusedContext,
-    ExplorerFolderContext,
-    ExplorerResourceAvailableEditorIdsContext,
-    ExplorerResourceCut,
-    ExplorerResourceMoveableToTrash,
-    ExplorerResourceParentReadOnlyContext,
-    ExplorerResourceReadonlyContext,
-    ExplorerResourceWritableContext,
-    ExplorerRootContext,
-    FilesExplorerFocusedContext,
-    FoldersViewVisibleContext,
-    IFilesConfiguration,
-    VIEW_ID,
-    ViewHasSomeCollapsibleRootItemContext
-} from '@/vs/workbench/contrib/files/common/files.js';
-import { FileCopiedContext, NEW_FILE_COMMAND_ID, NEW_FOLDER_COMMAND_ID } from '@/vs/workbench/contrib/files/browser/fileActions.js';
+import { ExplorerCompressedFirstFocusContext, ExplorerCompressedFocusContext, ExplorerCompressedLastFocusContext, ExplorerFocusedContext, ExplorerFolderContext, ExplorerResourceAvailableEditorIdsContext, ExplorerResourceCut, ExplorerResourceMoveableToTrash, ExplorerResourceParentReadOnlyContext, ExplorerResourceReadonlyContext, ExplorerRootContext, FilesExplorerFocusedContext, FoldersViewVisibleContext, IFilesConfiguration, ViewHasSomeCollapsibleRootItemContext } from '@/vs/workbench/contrib/files/common/files.js';
+import { FileCopiedContext, NEW_FILE_COMMAND_ID } from '@/vs/workbench/contrib/files/browser/fileActions.js';
 import { IExplorerService, IExplorerView } from '@/vs/workbench/contrib/files/browser/files.js';
 import {
     ExplorerCompressionDelegate,
@@ -1314,121 +1293,3 @@ export function createFileIconThemableTreeContainerScope(
     onDidChangeFileIconTheme(themeService.getFileIconTheme());
     return themeService.onDidFileIconThemeChange(onDidChangeFileIconTheme);
 }
-
-const CanCreateContext = ContextKeyExpr.or(
-    // Folder: can create unless readonly
-    ContextKeyExpr.and(ExplorerFolderContext, ExplorerResourceWritableContext),
-    // File: can create unless parent is readonly
-    ContextKeyExpr.and(ExplorerFolderContext.toNegated(), ExplorerResourceParentReadOnlyContext.toNegated())
-);
-
-registerAction2(
-    class extends Action2 {
-        constructor() {
-            super({
-                id: 'workbench.files.action.createFileFromExplorer',
-                title: nls.localize('createNewFile', 'New File...'),
-                f1: false,
-                icon: Codicon.newFile,
-                precondition: CanCreateContext,
-                menu: {
-                    id: MenuId.ViewTitle,
-                    group: 'navigation',
-                    when: ContextKeyExpr.equals('view', VIEW_ID),
-                    order: 10
-                }
-            });
-        }
-
-        run(accessor: ServicesAccessor): void {
-            const commandService = accessor.get(ICommandService);
-            commandService.executeCommand(NEW_FILE_COMMAND_ID)?.catch(onUnexpectedError);
-        }
-    }
-);
-
-registerAction2(
-    class extends Action2 {
-        constructor() {
-            super({
-                id: 'workbench.files.action.createFolderFromExplorer',
-                title: nls.localize('createNewFolder', 'New Folder...'),
-                f1: false,
-                icon: Codicon.newFolder,
-                precondition: CanCreateContext,
-                menu: {
-                    id: MenuId.ViewTitle,
-                    group: 'navigation',
-                    when: ContextKeyExpr.equals('view', VIEW_ID),
-                    order: 20
-                }
-            });
-        }
-
-        run(accessor: ServicesAccessor): void {
-            const commandService = accessor.get(ICommandService);
-            commandService.executeCommand(NEW_FOLDER_COMMAND_ID)?.catch(onUnexpectedError);
-        }
-    }
-);
-
-registerAction2(
-    class extends Action2 {
-        constructor() {
-            super({
-                id: 'workbench.files.action.refreshFilesExplorer',
-                title: nls.localize2('refreshExplorer', 'Refresh Explorer'),
-                f1: true,
-                icon: Codicon.refresh,
-                menu: {
-                    id: MenuId.ViewTitle,
-                    group: 'navigation',
-                    when: ContextKeyExpr.equals('view', VIEW_ID),
-                    order: 30
-                },
-                metadata: {
-                    description: nls.localize2('refreshExplorerMetadata', 'Forces a refresh of the Explorer.')
-                },
-                precondition: ExplorerFindProviderActive.negate()
-            });
-        }
-
-        async run(accessor: ServicesAccessor): Promise<void> {
-            const viewsService = accessor.get(IViewsService);
-            const explorerService = accessor.get(IExplorerService);
-            await viewsService.openView(VIEW_ID);
-            await explorerService.refresh();
-        }
-    }
-);
-
-registerAction2(
-    class extends Action2 {
-        constructor() {
-            super({
-                id: 'workbench.files.action.collapseExplorerFolders',
-                title: nls.localize2('collapseExplorerFolders', 'Collapse Folders in Explorer'),
-                f1: true,
-                icon: Codicon.collapseAll,
-                menu: {
-                    id: MenuId.ViewTitle,
-                    group: 'navigation',
-                    when: ContextKeyExpr.equals('view', VIEW_ID),
-                    order: 40
-                },
-                metadata: {
-                    description: nls.localize2('collapseExplorerFoldersMetadata', 'Folds all folders in the Explorer.')
-                }
-            });
-        }
-
-        run(accessor: ServicesAccessor) {
-            const viewsService = accessor.get(IViewsService);
-            const view = viewsService.getViewWithId(VIEW_ID);
-            if (view !== null) {
-                const explorerView = view as ExplorerView;
-                explorerView.collapseAll();
-            }
-        }
-    }
-);

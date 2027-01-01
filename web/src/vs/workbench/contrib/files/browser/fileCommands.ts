@@ -62,7 +62,7 @@ import {
 } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
 import { IEditorService, ISaveEditorsOptions, SIDE_GROUP } from '@/vs/workbench/services/editor/common/editorService.js';
 import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
-import { IPaneCompositePartService } from '@/ui/workbench/services/panecomposite/panecomposite.js';
+import { IPaneCompositePartService } from '@/vs/workbench/services/panecomposite/browser/panecomposite.js';
 import { ITextFileService } from '@/vs/workbench/services/textfile/common/textfiles.js';
 import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
 import { IWorkspaceEditingService } from '@/vs/workbench/services/workspaces/common/workspaceEditing.js';

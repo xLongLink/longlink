@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
+import { TerminalInstanceDragAndDropController } from '@/ui/features/terminal/terminalDragAndDrop.js';
+import { TerminalHost } from '@/ui/features/terminal/terminalHost.js';
 import { importXterm } from '@/vs/workbench/contrib/terminal/browser/xterm/xtermAddonImporter.js';
 import { isFirefox } from '@/vs/base/browser/browser.js';
 import { BrowserFeatures } from '@/vs/base/browser/canIUse.js';
-import { DataTransfers } from '@/vs/base/browser/dnd.js';
 import * as dom from '@/vs/base/browser/dom.js';
 import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
-import { Orientation } from '@/ui/base/sash/sash.js';
 import { DomScrollableElement } from '@/ui/base/scrollbar/scrollableElement.js';
 import { asPromise, AutoOpenBarrier, disposableTimeout, timeout } from '@/vs/base/common/async.js';
 import { Codicon } from '@/vs/base/common/codicons.js';
@@ -49,7 +49,6 @@ import { ICommandService } from '@/vs/platform/commands/common/commands.js';
 import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
 import { IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
 import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
-import { CodeDataTransfers, containsDragType } from '@/vs/platform/dnd/browser/dnd.js';
 import { FileSystemProviderCapabilities, IFileService } from '@/vs/platform/files/common/files.js';
 import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
 import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
@@ -69,10 +68,8 @@ import {
 import { PromptInputState } from '@/vs/platform/terminal/common/capabilities/commandDetection/promptInputModel.js';
 import { TerminalCapabilityStoreMultiplexer } from '@/vs/platform/terminal/common/capabilities/terminalCapabilityStore.js';
 import {
-    IEnvironmentVariableCollection,
     IMergedEnvironmentVariableCollection
 } from '@/vs/platform/terminal/common/environmentVariable.js';
-import { deserializeEnvironmentVariableCollections } from '@/vs/platform/terminal/common/environmentVariableShared.js';
 import {
     GeneralShellType,
     IProcessDataEvent,
@@ -108,17 +105,12 @@ import { IViewDescriptorService, ViewContainerLocation } from '@/vs/workbench/co
 import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
 import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
 import { IHistoryService } from '@/vs/workbench/services/history/common/history.js';
-import {
-    isHorizontal,
-    IWorkbenchLayoutService,
-    LayoutSettings
-} from '@/vs/workbench/services/layout/browser/layoutService.js';
+import { LayoutSettings } from '@/vs/workbench/services/layout/browser/layoutService.js';
 import { IPathService } from '@/vs/workbench/services/path/common/pathService.js';
 import { IPreferencesService } from '@/vs/workbench/services/preferences/common/preferences.js';
 import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
 import { AccessibilityVerbositySettingId } from '@/vs/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
 import { AccessibilityCommandId } from '@/vs/workbench/contrib/accessibility/common/accessibilityCommands.js';
-import { IEnvironmentVariableInfo } from '@/vs/workbench/contrib/terminal/common/environmentVariable.js';
 import {
     ITerminalProcessManager,
     ITerminalProfileResolverService,
@@ -131,19 +123,11 @@ import { TerminalContextKeys } from '@/vs/workbench/contrib/terminal/common/term
 import {
     getShellIntegrationTimeout,
     getUriLabelForShell,
-    getWorkspaceForTerminal,
     preparePathForShell
 } from '@/vs/workbench/contrib/terminal/common/terminalEnvironment.js';
 import { getTerminalAccessibleTitle, terminalStrings } from '@/vs/workbench/contrib/terminal/common/terminalStrings.js';
 import { TerminalContribCommandId } from '@/vs/workbench/contrib/terminal/terminalContribExports.js';
-import {
-    IRequestAddInstanceToGroupEvent,
-    ITerminalConfigurationService,
-    ITerminalContribution,
-    ITerminalInstance,
-    IXtermColorProvider,
-    TerminalDataTransfers
-} from '@/vs/workbench/contrib/terminal/browser/terminal.js';
+import { IRequestAddInstanceToGroupEvent, ITerminalConfigurationService, ITerminalContribution, ITerminalInstance, IXtermColorProvider } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
 import { createTerminalLaunchHelpAction } from '@/vs/workbench/contrib/terminal/browser/terminalActions.js';
 import { openContextMenu } from '@/vs/workbench/contrib/terminal/browser/terminalContextMenu.js';
 import { TerminalEditorInput } from '@/vs/workbench/contrib/terminal/browser/terminalEditorInput.js';
@@ -153,7 +137,7 @@ import { TerminalIconPicker } from '@/ui/features/terminal/terminalIconPicker.js
 import { TerminalProcessManager } from '@/vs/workbench/contrib/terminal/browser/terminalProcessManager.js';
 import { TerminalResizeDebouncer } from '@/vs/workbench/contrib/terminal/browser/terminalResizeDebouncer.js';
 import { ITerminalStatusList, TerminalStatus, TerminalStatusList } from '@/vs/workbench/contrib/terminal/browser/terminalStatusList.js';
-import { getDroppedResource, getTerminalResourcesFromDragEvent, getTerminalUri } from '@/vs/workbench/contrib/terminal/browser/terminalUri.js';
+import { getTerminalUri } from '@/vs/workbench/contrib/terminal/browser/terminalUri.js';
 import { TerminalWidgetManager } from '@/ui/features/terminal/widgets/widgetManager.js';
 import { LineDataEventAddon } from '@/vs/workbench/contrib/terminal/browser/xterm/lineDataEventAddon.js';
 import { getXtermScaledDimensions, XtermTerminal } from '@/vs/workbench/contrib/terminal/browser/xterm/xtermTerminal.js';
@@ -225,9 +209,9 @@ export class TerminalInstance extends Disposable implements ITerminalInstance {
     private _title: string = '';
     private _titleSource: TitleEventSource = TitleEventSource.Process;
     private _container: HTMLElement | undefined;
-    private _wrapperElement: HTMLElement & { xterm?: XTermTerminal };
+    private readonly _host = new TerminalHost();
     get domElement(): HTMLElement {
-        return this._wrapperElement;
+        return this._host.element;
     }
     private _horizontalScrollbar: DomScrollableElement | undefined;
     private _terminalFocusContextKey: IContextKey<boolean>;
@@ -409,7 +393,7 @@ export class TerminalInstance extends Disposable implements ITerminalInstance {
         return this._processManager.remoteAuthority;
     }
     get hasFocus(): boolean {
-        return dom.isAncestorOfActiveElement(this._wrapperElement);
+        return dom.isAncestorOfActiveElement(this._host.element);
     }
     get title(): string {
         return this._title;
@@ -579,8 +563,6 @@ export class TerminalInstance extends Disposable implements ITerminalInstance {
 
         this._isRemoteResolverTerminal = this._shellLaunchConfig[remoteResolverTerminal] === true;
         delete this._shellLaunchConfig[remoteResolverTerminal];
-        this._wrapperElement = document.createElement('div');
-        this._wrapperElement.classList.add('terminal-wrapper');
 
         this._widgetManager = this._register(instantiationService.createInstance(TerminalWidgetManager));
 
@@ -629,7 +611,7 @@ export class TerminalInstance extends Disposable implements ITerminalInstance {
                 : undefined;
         }
 
-        const scopedContextKeyService = this._register(_contextKeyService.createScoped(this._wrapperElement));
+        const scopedContextKeyService = this._register(_contextKeyService.createScoped(this._host.element));
         this._scopedContextKeyService = scopedContextKeyService;
         this._scopedInstantiationService = this._register(
             instantiationService.createChild(new ServiceCollection([IContextKeyService, scopedContextKeyService]))
@@ -685,13 +667,12 @@ export class TerminalInstance extends Disposable implements ITerminalInstance {
                             )(refreshInfo)
                         );
                         store.add(
-                            e.capability.onCommandExecuted(async (command) => {
+                            e.capability.onCommandExecuted((command) => {
                                 // Only generate ID if command doesn't already have one (i.e., it's a manual command, not Copilot-initiated)
                                 // The tool terminal sets the command ID before command start, so this won't override it
                                 if (!command.id && command.command) {
                                     const commandId = generateUuid();
                                     this.xterm?.shellIntegration.setNextCommandId(command.command, commandId);
-                                    await this._processManager.setNextCommandId(command.command, commandId);
                                 }
                             })
                         );
@@ -777,11 +758,6 @@ export class TerminalInstance extends Disposable implements ITerminalInstance {
                     this.setShellType(guessShellTypeFromExecutable(os, this.shellLaunchConfig.executable));
                 }
 
-                // Starts the window handle lookup early; createProcess waits for it before starting the shell
-                this._processManager
-                    .setParentWindow(dom.getWindow(this._container).vscodeWindowId)
-                    ?.catch(onUnexpectedError);
-
                 await this._createProcess();
 
                 // Re-establish the title after reconnect
@@ -811,7 +787,6 @@ export class TerminalInstance extends Disposable implements ITerminalInstance {
                     this._setAriaLabel(this.xterm?.raw, this._instanceId, this.title);
                 }
                 if (e.affectsConfiguration('terminal.integrated')) {
-                    this.updateConfig();
                     this.setVisible(this._isVisible);
                 }
                 const layoutSettings: string[] = [
@@ -1352,7 +1327,6 @@ export class TerminalInstance extends Disposable implements ITerminalInstance {
         if (commandId && commandDetection) {
             const commandLineToReport = commandLineForMetadata ?? commandLine;
             this.xterm?.shellIntegration.setNextCommandId(commandLineToReport, commandId);
-            await this._processManager.setNextCommandId(commandLineToReport, commandId);
         }
 
         // Determine whether to send ETX (ctrl+c) before running the command. Only do this when the
@@ -1369,7 +1343,7 @@ export class TerminalInstance extends Disposable implements ITerminalInstance {
     }
 
     detachFromElement(): void {
-        this._wrapperElement.remove();
+        this._host.element.remove();
         this._container = undefined;
         this._dndObserver.clear();
     }
@@ -1386,8 +1360,7 @@ export class TerminalInstance extends Disposable implements ITerminalInstance {
 
         // The container changed, reattach
         this._container = container;
-        this._container.appendChild(this._wrapperElement);
-        this._processManager.setParentWindow(dom.getWindow(container).vscodeWindowId)?.catch(onUnexpectedError);
+        this._container.appendChild(this._host.element);
 
         // If xterm is already attached, call open again to pick up any changes to the window.
         if (this.xterm?.raw.element) {
@@ -1421,18 +1394,8 @@ export class TerminalInstance extends Disposable implements ITerminalInstance {
             );
         }
 
-        const xtermHost = document.createElement('div');
-        xtermHost.classList.add('terminal-xterm-host');
-        this._wrapperElement.appendChild(xtermHost);
-
-        this._container.appendChild(this._wrapperElement);
-
         const xterm = this.xterm;
-
-        // Attach the xterm object to the DOM, exposing it to the smoke tests
-        this._wrapperElement.xterm = xterm.raw;
-
-        const screenElement = xterm.attachToElement(xtermHost);
+        const screenElement = this._host.open(this._container, xterm);
 
         // Fire xtermOpen on all contributions
         for (const contribution of this._contributions.values()) {
@@ -1574,7 +1537,6 @@ export class TerminalInstance extends Disposable implements ITerminalInstance {
         if (this._lastLayoutDimensions) {
             this.layout(this._lastLayoutDimensions);
         }
-        this.updateConfig();
 
         // If IShellLaunchConfig.waitOnExit was true and the process finished before the terminal
         // panel was initialized.
@@ -1653,9 +1615,7 @@ export class TerminalInstance extends Disposable implements ITerminalInstance {
         if (this.xterm?.raw.element) {
             this._hadFocusOnExit = this.hasFocus;
         }
-        if (this._wrapperElement.xterm) {
-            this._wrapperElement.xterm = undefined;
-        }
+        this._host.element.xterm = undefined;
         if (this._horizontalScrollbar) {
             this._store.delete(this._horizontalScrollbar);
             this._horizontalScrollbar = undefined;
@@ -1791,7 +1751,7 @@ export class TerminalInstance extends Disposable implements ITerminalInstance {
     setVisible(visible: boolean): void {
         const didChange = this._isVisible !== visible;
         this._isVisible = visible;
-        this._wrapperElement.classList.toggle('active', visible);
+        this._host.element.classList.toggle('active', visible);
         if (visible && this.xterm) {
             this._open();
             // Flush any pending resizes
@@ -1846,17 +1806,8 @@ export class TerminalInstance extends Disposable implements ITerminalInstance {
     }
 
     protected _createProcessManager(): TerminalProcessManager {
-        let deserializedCollections: ReadonlyMap<string, IEnvironmentVariableCollection> | undefined;
-        if (this.shellLaunchConfig.attachPersistentProcess?.environmentVariableCollections) {
-            deserializedCollections = deserializeEnvironmentVariableCollections(
-                this.shellLaunchConfig.attachPersistentProcess.environmentVariableCollections
-            );
-        }
-        const processManager = this._scopedInstantiationService.createInstance(
-            TerminalProcessManager,
+        const processManager = new TerminalProcessManager(
             this._instanceId,
-            this.shellLaunchConfig?.cwd,
-            deserializedCollections,
             this.shellLaunchConfig.shellIntegrationNonce ??
                 this.shellLaunchConfig.attachPersistentProcess?.shellIntegrationNonce
         );
@@ -1964,9 +1915,6 @@ export class TerminalInstance extends Disposable implements ITerminalInstance {
             this._initialDataEvents?.push(ev.data)
         );
         this._register(processManager.onProcessReplayComplete(() => this._onProcessReplayComplete.fire()));
-        this._register(
-            processManager.onEnvironmentVariableInfoChanged((e) => this._onEnvironmentVariableInfoChanged(e))
-        );
         this._register(
             processManager.onPtyDisconnect(() => {
                 if (this.xterm) {
@@ -2363,18 +2311,6 @@ export class TerminalInstance extends Disposable implements ITerminalInstance {
 
         this._isExiting = false;
 
-        // Dispose the environment info widget if it exists
-        this.statusList.remove(TerminalStatus.RelaunchNeeded);
-
-        if (!reset) {
-            // HACK: Force initialText to be non-falsy for reused terminals such that the
-            // conptyInheritCursor flag is passed to the node-pty, this flag can cause a Window to stop
-            // responding in Windows 10 1903 so we only want to use it when something is definitely written
-            // to the terminal.
-            shell.initialText = ' ';
-        }
-
-        // Set the new shell launch config
         this._shellLaunchConfig = shell; // Must be done before calling _createProcess()
         await this._processManager
             .relaunch(
@@ -2462,12 +2398,6 @@ export class TerminalInstance extends Disposable implements ITerminalInstance {
             }
             throw e;
         }
-    }
-
-    updateConfig(): void {
-        this._refreshEnvironmentVariableInfoWidgetState(this._processManager.environmentVariableInfo)?.catch(
-            onUnexpectedError
-        );
     }
 
     private _updateUnicodeVersion(): void {
@@ -2809,14 +2739,14 @@ export class TerminalInstance extends Disposable implements ITerminalInstance {
         if (!this.xterm?.raw.element || !this._container || !charWidth || !this._fixedCols) {
             return;
         }
-        this._wrapperElement.classList.add('fixed-dims');
+        this._host.element.classList.add('fixed-dims');
         this._hasScrollBar = true;
         this._initDimensions();
         await this._resize();
         this._terminalHasFixedWidth.set(true);
         if (!this._horizontalScrollbar) {
             this._horizontalScrollbar = this._register(
-                new DomScrollableElement(this._wrapperElement, {
+                new DomScrollableElement(this._host.element, {
                     vertical: ScrollbarVisibility.Hidden,
                     horizontal: ScrollbarVisibility.Auto,
                     useShadows: false,
@@ -2841,9 +2771,9 @@ export class TerminalInstance extends Disposable implements ITerminalInstance {
             this._horizontalScrollbar.getDomNode().remove();
             this._store.delete(this._horizontalScrollbar);
             this._horizontalScrollbar = undefined;
-            this._wrapperElement.remove();
-            this._wrapperElement.classList.remove('fixed-dims');
-            this._container.appendChild(this._wrapperElement);
+            this._host.element.remove();
+            this._host.element.classList.remove('fixed-dims');
+            this._container.appendChild(this._host.element);
         });
     }
 
@@ -2852,59 +2782,6 @@ export class TerminalInstance extends Disposable implements ITerminalInstance {
         this._shellLaunchConfig.cwd = shellLaunchConfig.cwd;
         this._shellLaunchConfig.executable = shellLaunchConfig.executable;
         this._shellLaunchConfig.env = shellLaunchConfig.env;
-    }
-
-    private _onEnvironmentVariableInfoChanged(info: IEnvironmentVariableInfo | undefined): void {
-        if (info?.requiresAction) {
-            this.xterm?.raw.textarea?.setAttribute(
-                'aria-label',
-                nls.localize(
-                    'terminalStaleTextBoxAriaLabel',
-                    "Terminal {0} environment is stale, run the 'Show Environment Information' command for more information",
-                    this._instanceId
-                )
-            );
-        } else {
-            this._setAriaLabel(this.xterm?.raw, this._instanceId, this._title);
-        }
-        this._refreshEnvironmentVariableInfoWidgetState(info)?.catch(onUnexpectedError);
-    }
-
-    private async _refreshEnvironmentVariableInfoWidgetState(info?: IEnvironmentVariableInfo): Promise<void> {
-        // Check if the status should exist
-        if (!info) {
-            this.statusList.remove(TerminalStatus.RelaunchNeeded);
-            this.statusList.remove(TerminalStatus.EnvironmentVariableInfoChangesActive);
-            return;
-        }
-
-        // Recreate the process seamlessly without informing the use if the following conditions are
-        // met.
-        if (
-            // The change requires a relaunch
-            info.requiresAction &&
-            // The feature is enabled
-            this._terminalConfigurationService.config.environmentChangesRelaunch &&
-            // Has not been interacted with
-            !this._processManager.hasWrittenData &&
-            !this._shellLaunchConfig.isFeatureTerminal &&
-            // Not a custom pty
-            !this._shellLaunchConfig.customPtyImplementation &&
-            // Not an extension owned terminal
-            !this._shellLaunchConfig.isExtensionOwnedTerminal &&
-            // Not a reconnected or revived terminal
-            !this._shellLaunchConfig.attachPersistentProcess
-        ) {
-            this.relaunch();
-            return;
-        }
-        // Re-create statuses
-        const workspaceFolder = getWorkspaceForTerminal(
-            this.shellLaunchConfig.cwd,
-            this._workspaceContextService,
-            this._historyService
-        );
-        this.statusList.add(info.getStatus({ workspaceFolder }));
     }
 
     getInitialCwd(): Promise<string> {
@@ -3068,11 +2945,11 @@ export class TerminalInstance extends Disposable implements ITerminalInstance {
     }
 
     forceScrollbarVisibility(): void {
-        this._wrapperElement.classList.add('force-scrollbar');
+        this._host.element.classList.add('force-scrollbar');
     }
 
     resetScrollbarVisibility(): void {
-        this._wrapperElement.classList.remove('force-scrollbar');
+        this._host.element.classList.remove('force-scrollbar');
     }
 
     setParentContextKeyService(parentContextKeyService: IContextKeyService): void {
@@ -3139,135 +3016,6 @@ export class TerminalInstance extends Disposable implements ITerminalInstance {
                 return undefined;
             }
         }
-    }
-}
-
-class TerminalInstanceDragAndDropController extends Disposable implements dom.IDragAndDropObserverCallbacks {
-    private _dropOverlay?: HTMLElement;
-
-    private readonly _onDropFile = this._register(new Emitter<string | URI>());
-    get onDropFile(): Event<string | URI> {
-        return this._onDropFile.event;
-    }
-    private readonly _onDropTerminal = this._register(new Emitter<IRequestAddInstanceToGroupEvent>());
-    get onDropTerminal(): Event<IRequestAddInstanceToGroupEvent> {
-        return this._onDropTerminal.event;
-    }
-
-    constructor(
-        private readonly _container: HTMLElement,
-        @IWorkbenchLayoutService
-        private readonly _layoutService: IWorkbenchLayoutService,
-        @IViewDescriptorService
-        private readonly _viewDescriptorService: IViewDescriptorService
-    ) {
-        super();
-        this._register(toDisposable(() => this._clearDropOverlay()));
-    }
-
-    private _clearDropOverlay() {
-        this._dropOverlay?.remove();
-        this._dropOverlay = undefined;
-    }
-
-    onDragEnter(e: DragEvent) {
-        if (
-            !containsDragType(
-                e,
-                DataTransfers.FILES,
-                DataTransfers.RESOURCES,
-                TerminalDataTransfers.Terminals,
-                CodeDataTransfers.FILES
-            )
-        ) {
-            return;
-        }
-
-        if (!this._dropOverlay) {
-            this._dropOverlay = document.createElement('div');
-            this._dropOverlay.classList.add('terminal-drop-overlay');
-        }
-
-        // Dragging terminals
-        if (containsDragType(e, TerminalDataTransfers.Terminals)) {
-            const side = this._getDropSide(e);
-            this._dropOverlay.classList.toggle('drop-before', side === 'before');
-            this._dropOverlay.classList.toggle('drop-after', side === 'after');
-        }
-
-        if (!this._dropOverlay.parentElement) {
-            this._container.appendChild(this._dropOverlay);
-        }
-    }
-    onDragLeave(_e: DragEvent) {
-        this._clearDropOverlay();
-    }
-
-    onDragEnd(_e: DragEvent) {
-        this._clearDropOverlay();
-    }
-
-    onDragOver(e: DragEvent) {
-        if (!e.dataTransfer || !this._dropOverlay) {
-            return;
-        }
-
-        // Dragging terminals
-        if (containsDragType(e, TerminalDataTransfers.Terminals)) {
-            const side = this._getDropSide(e);
-            this._dropOverlay.classList.toggle('drop-before', side === 'before');
-            this._dropOverlay.classList.toggle('drop-after', side === 'after');
-        }
-
-        this._dropOverlay.style.opacity = '1';
-    }
-
-    onDrop(e: DragEvent) {
-        this._clearDropOverlay();
-
-        if (!e.dataTransfer) {
-            return;
-        }
-
-        const terminalResources = getTerminalResourcesFromDragEvent(e);
-        if (terminalResources) {
-            for (const uri of terminalResources) {
-                const side = this._getDropSide(e);
-                this._onDropTerminal.fire({ uri, side });
-            }
-            return;
-        }
-
-        const path = getDroppedResource(e.dataTransfer);
-        if (!path) {
-            return;
-        }
-
-        this._onDropFile.fire(path);
-    }
-
-    private _getDropSide(e: DragEvent): 'before' | 'after' {
-        const target = this._container;
-        if (!target) {
-            return 'after';
-        }
-
-        const rect = target.getBoundingClientRect();
-        return this._getViewOrientation() === Orientation.HORIZONTAL
-            ? e.clientX - rect.left < rect.width / 2
-                ? 'before'
-                : 'after'
-            : e.clientY - rect.top < rect.height / 2
-              ? 'before'
-              : 'after';
-    }
-
-    private _getViewOrientation(): Orientation {
-        const panelPosition = this._layoutService.getPanelPosition();
-        const terminalLocation = this._viewDescriptorService.getViewLocationById(TERMINAL_VIEW_ID);
-        return terminalLocation === ViewContainerLocation.Panel && isHorizontal(panelPosition)
-            ? Orientation.HORIZONTAL
-            : Orientation.VERTICAL;
     }
 }
 

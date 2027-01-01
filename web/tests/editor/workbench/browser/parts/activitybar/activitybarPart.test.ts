@@ -31,7 +31,7 @@ import { TestColorTheme, TestThemeService } from '@web/tests/editor/platform/the
 import { editorBackground } from '@/vs/platform/theme/common/colorRegistry.js';
 import { getMenuBarVisibility, hasNativeMenu, hasNativeTitlebar } from '@/vs/platform/window/common/window.js';
 
-import { Extensions, PaneCompositeDescriptor } from '@/ui/workbench/panecomposite.js';
+import { Extensions, PaneCompositeDescriptor } from '@/vs/workbench/browser/paneCompositeRegistry.js';
 import { ActivityBarCompositeBar, ActivitybarPart } from '@/ui/workbench/parts/activitybar/activitybarPart.js';
 import { GlobalCompositeBar } from '@/ui/workbench/parts/globalCompositeBar.js';
 import {

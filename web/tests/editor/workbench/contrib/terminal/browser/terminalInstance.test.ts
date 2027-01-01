@@ -60,7 +60,6 @@ import {
     ITerminalConfigurationService,
     ITerminalInstance,
     ITerminalInstanceService,
-    ITerminalService
 } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
 import { TerminalConfigurationService } from '@/vs/workbench/contrib/terminal/browser/terminalConfigurationService.js';
 import { TerminalIconPicker } from '@/ui/features/terminal/terminalIconPicker.js';
@@ -253,9 +252,6 @@ suite('Workbench - TerminalInstance', () => {
                 ITerminalInstanceService,
                 terminalInstanceService ?? store.add(new TestTerminalInstanceService())
             );
-            instantiationService.stub(ITerminalService, {
-                setNextCommandId: async () => {}
-            } as Partial<ITerminalService>);
             instantiationService.stub(
                 IWorkspaceTrustRequestService,
                 workspaceTrustRequestService ?? { requestWorkspaceTrust }
