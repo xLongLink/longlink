@@ -5,8 +5,6 @@
 
 import * as browser from '@vswork/core/browser/browser.js';
 import { getActiveDocument, getActiveWindow } from '@vswork/core/browser/dom.js';
-import { onUnexpectedError } from '@vswork/core/common/errors.js';
-import { KeyCode, KeyMod } from '@vswork/core/common/keyCodes.js';
 import * as platform from '@vswork/core/common/platform.js';
 import * as nls from '@vswork/core/nls.js';
 import { MenuId, MenuRegistry } from '@vswork/platform/actions/common/actions.js';
@@ -18,11 +16,10 @@ import { ILogService } from '@vswork/platform/log/common/log.js';
 
 import {
     CopyOptions,
-    generateDataToCopyAndStoreInMemory,
     InMemoryClipboardMetadataManager
 } from '../../../browser/controller/editContext/clipboardUtils.js';
 import { NativeEditContextRegistry } from '../../../browser/controller/editContext/native/nativeEditContextRegistry.js';
-import { IActiveCodeEditor, ICodeEditor } from '../../../browser/editorBrowser.js';
+import { ICodeEditor } from '../../../browser/editorBrowser.js';
 import { Command, EditorAction, MultiCommand, registerEditorAction } from '../../../browser/editorExtensions.js';
 import { ICodeEditorService } from '../../../browser/services/codeEditorService.js';
 import { EditorOption } from '../../../common/config/editorOptions.js';
@@ -32,8 +29,8 @@ import { CopyPasteController } from '../../dropOrPasteInto/browser/copyPasteCont
 
 const CLIPBOARD_CONTEXT_MENU_GROUP = '9_cutcopypaste';
 
-const supportsCut = platform.isNative || (document.queryCommandSupported && document.queryCommandSupported('cut'));
-const supportsCopy = platform.isNative || (document.queryCommandSupported && document.queryCommandSupported('copy'));
+const supportsCut = document.queryCommandSupported?.('cut');
+const supportsCopy = document.queryCommandSupported?.('copy');
 // Firefox only supports navigator.clipboard.readText() in browser extensions.
 // See https://developer.mozilla.org/en-US/docs/Web/API/Clipboard/readText#Browser_compatibility
 // When loading over http, navigator.clipboard can be undefined. See https://github.com/microsoft/monaco-editor/issues/2313
@@ -52,16 +49,6 @@ export const CutAction = supportsCut
           new MultiCommand({
               id: 'editor.action.clipboardCutAction',
               precondition: undefined,
-              kbOpts:
-                  // Do not bind cut keybindings in the browser,
-                  // since browsers do that for us and it avoids security prompts
-                  platform.isNative
-                      ? {
-                            primary: KeyMod.CtrlCmd | KeyCode.KeyX,
-                            win: { primary: KeyMod.CtrlCmd | KeyCode.KeyX, secondary: [KeyMod.Shift | KeyCode.Delete] },
-                            weight: KeybindingWeight.EditorContrib
-                        }
-                      : undefined,
               menuOpts: [
                   {
                       menuId: MenuId.MenubarEditMenu,
@@ -99,19 +86,6 @@ export const CopyAction = supportsCopy
           new MultiCommand({
               id: 'editor.action.clipboardCopyAction',
               precondition: undefined,
-              kbOpts:
-                  // Do not bind copy keybindings in the browser,
-                  // since browsers do that for us and it avoids security prompts
-                  platform.isNative
-                      ? {
-                            primary: KeyMod.CtrlCmd | KeyCode.KeyC,
-                            win: {
-                                primary: KeyMod.CtrlCmd | KeyCode.KeyC,
-                                secondary: [KeyMod.CtrlCmd | KeyCode.Insert]
-                            },
-                            weight: KeybindingWeight.EditorContrib
-                        }
-                      : undefined,
               menuOpts: [
                   {
                       menuId: MenuId.MenubarEditMenu,
@@ -173,20 +147,6 @@ export const PasteAction = supportsPaste
           new MultiCommand({
               id: 'editor.action.clipboardPasteAction',
               precondition: undefined,
-              kbOpts:
-                  // Do not bind paste keybindings in the browser,
-                  // since browsers do that for us and it avoids security prompts
-                  platform.isNative
-                      ? {
-                            primary: KeyMod.CtrlCmd | KeyCode.KeyV,
-                            win: { primary: KeyMod.CtrlCmd | KeyCode.KeyV, secondary: [KeyMod.Shift | KeyCode.Insert] },
-                            linux: {
-                                primary: KeyMod.CtrlCmd | KeyCode.KeyV,
-                                secondary: [KeyMod.Shift | KeyCode.Insert]
-                            },
-                            weight: KeybindingWeight.EditorContrib
-                        }
-                      : undefined,
               menuOpts: [
                   {
                       menuId: MenuId.MenubarEditMenu,
@@ -231,7 +191,6 @@ class ExecCommandCopyWithSyntaxHighlightingAction extends EditorAction {
 
     public run(accessor: ServicesAccessor, editor: ICodeEditor): void {
         const logService = accessor.get(ILogService);
-        const clipboardService = accessor.get(IClipboardService);
         logService.trace('ExecCommandCopyWithSyntaxHighlightingAction#run');
         if (!editor.hasModel()) {
             return;
@@ -243,29 +202,13 @@ class ExecCommandCopyWithSyntaxHighlightingAction extends EditorAction {
             return;
         }
 
-        CopyOptions.forceCopyWithSyntaxHighlighting = true;
         editor.focus();
-        logService.trace('ExecCommandCopyWithSyntaxHighlightingAction (before execCommand copy)');
-        executeClipboardCopyWithWorkaround(editor, clipboardService);
-        logService.trace('ExecCommandCopyWithSyntaxHighlightingAction (after execCommand copy)');
-        CopyOptions.forceCopyWithSyntaxHighlighting = false;
-    }
-}
-
-function executeClipboardCopyWithWorkaround(editor: IActiveCodeEditor, clipboardService: IClipboardService) {
-    // !!!!!
-    // This is a workaround for what we think is an Electron bug where
-    // execCommand('copy') does not always work (it does not fire a clipboard event)
-    // We will use this as a signal that we have executed a copy command
-    // !!!!!
-    CopyOptions.electronBugWorkaroundCopyEventHasFired = false;
-    editor.getContainerDomNode().ownerDocument.execCommand('copy');
-    if (platform.isNative && CopyOptions.electronBugWorkaroundCopyEventHasFired === false) {
-        // We have encountered the Electron bug!
-        // As a workaround, we will write (only the plaintext data) to the clipboard in a different way
-        // We will use the clipboard service (which in the native case will go to electron's clipboard API)
-        const { dataToCopy } = generateDataToCopyAndStoreInMemory(editor._getViewModel(), undefined, browser.isFirefox);
-        clipboardService.writeText(dataToCopy.text)?.catch(onUnexpectedError);
+        CopyOptions.forceCopyWithSyntaxHighlighting = true;
+        try {
+            editor.getContainerDomNode().ownerDocument.execCommand('copy');
+        } finally {
+            CopyOptions.forceCopyWithSyntaxHighlighting = false;
+        }
     }
 }
 
@@ -277,7 +220,6 @@ function registerExecCommandImpl(target: MultiCommand | undefined, browserComman
     // 1. handle case when focus is in editor.
     target.addImplementation(10000, 'code-editor', (accessor: ServicesAccessor, _args: unknown) => {
         const logService = accessor.get(ILogService);
-        const clipboardService = accessor.get(IClipboardService);
         logService.trace('registerExecCommandImpl (addImplementation code-editor for : ', browserCommand, ')');
         // Only if editor text focus (i.e. not if editor has widget focus).
         const focusedEditor = accessor.get(ICodeEditorService).getFocusedCodeEditor();
@@ -288,22 +230,17 @@ function registerExecCommandImpl(target: MultiCommand | undefined, browserComman
             if (selection && selection.isEmpty() && !emptySelectionClipboard) {
                 return true;
             }
-            // TODO this is very ugly. The entire copy/paste/cut system needs a complete refactoring.
+            logCopyCommand(focusedEditor);
+            const document = focusedEditor.getContainerDomNode().ownerDocument;
             if (focusedEditor.getOption(EditorOption.effectiveEditContext) && browserCommand === 'cut') {
-                logCopyCommand(focusedEditor);
                 // execCommand(copy) works for edit context, but not execCommand(cut).
                 logService.trace('registerExecCommandImpl (before execCommand copy)');
-                executeClipboardCopyWithWorkaround(focusedEditor, clipboardService);
+                document.execCommand('copy');
                 focusedEditor.trigger(undefined, Handler.Cut, undefined);
                 logService.trace('registerExecCommandImpl (after execCommand copy)');
             } else {
-                logCopyCommand(focusedEditor);
                 logService.trace('registerExecCommandImpl (before execCommand ' + browserCommand + ')');
-                if (browserCommand === 'copy') {
-                    executeClipboardCopyWithWorkaround(focusedEditor, clipboardService);
-                } else {
-                    focusedEditor.getContainerDomNode().ownerDocument.execCommand(browserCommand);
-                }
+                document.execCommand(browserCommand);
                 logService.trace('registerExecCommandImpl (after execCommand ' + browserCommand + ')');
             }
             return true;

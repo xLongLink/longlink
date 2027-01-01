@@ -21,7 +21,6 @@ import { Selection } from '../../../../common/core/selection.js';
 import { ViewContext } from '../../../../common/viewModel/viewContext.js';
 import {
     ClipboardStoredMetadata,
-    CopyOptions,
     createClipboardCopyEvent,
     createClipboardPasteEvent,
     IClipboardCopyEvent,
@@ -413,13 +412,6 @@ export class TextAreaInput extends Disposable {
         this._register(
             this._textArea.onCopy((e) => {
                 this._logService.trace(`TextAreaInput#onCopy`, e);
-
-                // !!!!!
-                // This is a workaround for what we think is an Electron bug where
-                // execCommand('copy') does not always work (it does not fire a clipboard event)
-                // !!!!!
-                // We signal that we have executed a copy command
-                CopyOptions.electronBugWorkaroundCopyEventHasFired = true;
 
                 // Fire onWillCopy event to allow interception
                 const copyEvent = createClipboardCopyEvent(
