@@ -92,6 +92,7 @@
 }
 
 .monaco-workbench .part > .title > .title-actions .action-label {
+	box-sizing: content-box;
 	display: block;
 	background-size: 16px;
 	background-position: center center;
