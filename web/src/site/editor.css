@@ -173,6 +173,9 @@
         > x-workspaces {
             display: contents;
         }
+        [data-workspace-loading] > span {
+            mask: url('./workspaces/longlink-loader.svg') center / contain no-repeat;
+        }
         x-document-viewer {
             display: block;
             height: 100%;
@@ -210,7 +213,7 @@
             min-height: 100%;
         }
     }
-    &:has(iframe[data-workspace]:not([hidden])) {
+    &:has(iframe[data-workspace]:not([hidden]), [data-workspace-loading]) {
         grid-template-columns: minmax(0, 1fr);
         x-editor-sidebar {
             position: fixed;

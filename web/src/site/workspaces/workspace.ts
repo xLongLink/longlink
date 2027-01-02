@@ -36,13 +36,13 @@ export class Workspace<T extends Session | SampleSession = Session> {
                 await target.startWorkspace({
                     ...session,
                     onReady: ({ hasDirty }) => {
+                        if (generation !== this.generation) return;
                         this.hasDirty = hasDirty;
+                        window.clearTimeout(this.timer);
+                        this.ready = true;
+                        update();
                     }
                 });
-                if (generation !== this.generation) return;
-                window.clearTimeout(this.timer);
-                this.ready = true;
-                update();
             } catch (error) {
                 if (generation === this.generation)
                     fail(error instanceof Error ? error.message : 'Could not open the workspace.');
