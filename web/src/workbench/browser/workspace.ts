@@ -5,7 +5,7 @@ import { registerSamplePreview } from '@/workbench/browser/samplePreview.js';
 import * as workbench from '@/workbench/browser/web.factory.js';
 import { workspaceTerminals } from '@/workbench/contrib/terminal/browser/workspaceTerminals.js';
 import { workspaceFiles } from '@/workbench/services/files/browser/workspaceFiles.js';
-import { Connection, workspaceChats } from '@/workbench/services/remote/browser/connection.js';
+import { Connection } from '@/workbench/services/remote/browser/connection.js';
 
 async function recoveryClient(key: string): Promise<string> {
     const saved = sessionStorage.getItem(key) ?? localStorage.getItem(key);
@@ -85,11 +85,12 @@ Select **Toggle Preview** in the toolbar to edit this README or the landing page
 export async function open(session: Session | SampleSession) {
     if (!('project' in session)) return openSamples(session);
     const { project } = session;
+    const accountId = session.account.user?.id;
     const remote = await connectWorkspace(project, session.connected);
     if (!remote) return;
     const { origin, workspace } = project;
     const { folderUri, credentials, files, connection, reconnect, current } = remote;
-    const key = `vswork.recovery:${origin}/${workspace.name}/${session.account.user?.id ?? ''}`;
+    const key = `vswork.recovery:${origin}/${workspace.name}/${accountId ?? ''}`;
     const client = await recoveryClient(key);
     const recoveryRoot = URI.from({
         scheme: 'vswork-recovery',
@@ -97,7 +98,9 @@ export async function open(session: Session | SampleSession) {
         path: '/backups'
     });
     const recovery = workspaceFiles(recoveryRoot, () => connection().recovery(client));
-    const terminals = workspace.terminal ? workspaceTerminals(origin, credentials, current) : undefined;
+    const terminals = workspace.terminal
+        ? workspaceTerminals(origin, credentials, accountId, current, workbench.window)
+        : undefined;
     const switchProject = { id: 'vswork.projects', label: 'Switch Project', handler: session.projects };
     workbench.create(document.body, {
         platformAccount: session.account,
@@ -123,7 +126,6 @@ export async function open(session: Session | SampleSession) {
             const result = await socket.diff(input);
             return current() === socket ? result : undefined;
         },
-        workspaceChats: workspaceChats(origin, credentials, workspace.chats),
         workspaceGit: workspace.terminal
             ? (action, uri, value) => connection().git(action, uri ? files.relative(uri) : '', value)
             : undefined,

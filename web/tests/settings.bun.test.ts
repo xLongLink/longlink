@@ -8,11 +8,12 @@ import { openSettings } from '@/site/dialogs/settings';
 import { navigation } from '@/site/layouts/navigation';
 import type { SidebarModel } from '@/site/layouts/sidebar';
 import Sidebar from '@/site/layouts/Sidebar.svelte';
+import { resolveRoute } from '@/site/paths';
 import { Preferences } from '@/site/preferences';
 import { auth } from '@/site/routes/auth';
 import { people } from '@/site/routes/orgs/people';
 import { type Page, settings } from '@/site/routes/settings';
-import { render, view } from '@/site/view';
+import { render, type View, view } from '@/site/view';
 
 const id = '00000000-0000-4000-8000-000000000001';
 const other = '00000000-0000-4000-8000-000000000002';
@@ -44,24 +45,29 @@ function mount() {
     return root;
 }
 
-function sidebarFor(context: Page) {
-    const sidebar = mount();
+function sidebarFor(context: Page, sidebar = mount(), directory?: View) {
+    const route = resolveRoute(location);
     const model: SidebarModel = {
-        id,
-        user,
-        href: location.href,
+        ...navigation(route, context.user, [organization]),
+        user: context.user,
+        directory,
+        route,
         organizations: [organization],
-        groups: navigation(id, user, location.pathname, location, [organization]),
         navigate: context.navigate,
         createOrganization: context.createOrganization,
         settings: vi.fn(),
         signIn: vi.fn(),
         signOut: vi.fn(async () => {})
     };
-    context.showDirectory = (directory) =>
-        render(view(Sidebar, { model: { ...model, href: location.href, directory } }), sidebar);
     render(view(Sidebar, { model }), sidebar);
     return sidebar;
+}
+
+async function renderSettings(context: Page, root: HTMLElement, sidebar?: HTMLDivElement) {
+    const { content, directory } = await settings(resolveRoute(location), context);
+    if (sidebar) sidebarFor(context, sidebar, directory);
+    render(content, root);
+    await tick();
 }
 
 afterEach(() => {
@@ -149,7 +155,8 @@ it('opens the host creation dialog from the organizations page', async () => {
     const context = page();
     const root = mount();
     vi.stubGlobal('fetch', async () => Response.json([]));
-    render(await settings('/user/organizations', context), root);
+    history.replaceState(null, '', '/user/organizations');
+    await renderSettings(context, root);
 
     // Act
     root.querySelector('button')!.click();
@@ -157,6 +164,74 @@ it('opens the host creation dialog from the organizations page', async () => {
     // Assert
     expect(context.createOrganization).toHaveBeenCalledTimes(1);
 });
+
+it.each([
+    ['#connected', false, undefined, 'Projects'],
+    ['#connect', true, undefined, 'Open project'],
+    ['#connect/', true, '', 'Manage servers'],
+    ['#connect/example', true, 'example', 'Manage servers']
+] as const)('keeps the active link consistent with the workspace for %s', (hash, connecting, server, label) => {
+    // Arrange
+    const route = resolveRoute(new URL(`/?organization=${id}${hash}`, location.href));
+
+    // Act
+    const model = navigation(route, user, [organization]);
+
+    // Assert
+    expect(model.id).toBe(id);
+    expect(route.connecting).toBe(connecting);
+    expect(route.server).toBe(server);
+    expect(model.groups.flatMap((group) => group.entries).filter((entry) => entry.current)).toMatchObject([{ label }]);
+});
+
+it('opens Organizations and marks its account link current with a trailing slash', async () => {
+    // Arrange
+    history.replaceState(null, '', '/user/organizations/');
+
+    // Act
+    const sidebar = sidebarFor(page());
+    await tick();
+
+    // Assert
+    expect(sidebar.querySelector('[aria-label="Organizations"]')?.getAttribute('aria-expanded')).toBe('true');
+    expect(sidebar.querySelector('#editor-account [aria-current]')?.textContent).toContain('Organizations');
+});
+
+it('loads administrator settings for a nonmember without selecting that workspace', async () => {
+    // Arrange
+    history.replaceState(null, '', `/orgs/${id}/settings/?organization=${other}#general`);
+    const context = page();
+    context.user = { ...user, administrator: true };
+    const fetch = vi.fn(async () => Response.json({ organization, role: 'admin' }));
+    vi.stubGlobal('fetch', fetch);
+    const route = resolveRoute(location);
+
+    // Act
+    const model = navigation(route, context.user, context.organizations);
+    await settings(route, context);
+
+    // Assert
+    expect(model.id).toBe('');
+    expect(fetch).toHaveBeenCalledWith(base, expect.anything());
+});
+
+it.each(['/orgs/invalid/settings', `/orgs/${id}/other`, `/?organization=${id}`])(
+    'skips organization settings requests for %s',
+    async (path) => {
+        // Arrange
+        const fetch = vi.fn();
+        vi.stubGlobal('fetch', fetch);
+        const root = mount();
+
+        // Act
+        history.replaceState(null, '', path);
+        await renderSettings(page(), root);
+
+        // Assert
+        expect(root.textContent).toContain('Page not found');
+        expect(fetch).not.toHaveBeenCalled();
+    }
+);
 
 it('prevents an administrator from changing the owner role', async () => {
     // Arrange
@@ -173,12 +248,12 @@ it('prevents an administrator from changing the owner role', async () => {
     );
     const root = mount();
     // Act
-    render(await settings(location.pathname, page()), root);
+    await renderSettings(page(), root);
     // Assert
     expect(root.querySelector('h1')!.textContent).toBe(user.name);
     expect(root.querySelector('button')).toBeNull();
     history.replaceState(null, '', `/orgs/${id}/settings#members/${other}`);
-    render(await settings(location.pathname, page()), root);
+    await renderSettings(page(), root);
     expect(root.querySelector('h1')!.textContent).toBe('Member');
     expect(root.querySelector('button')).not.toBeNull();
 });
@@ -195,10 +270,9 @@ it('loads one member list for the People sidebar and detail on navigation', asyn
     });
     vi.stubGlobal('fetch', fetch);
     const context = page();
-    const sidebar = sidebarFor(context);
+    const sidebar = mount();
     const root = mount();
-    render(await settings(location.pathname, context), root);
-    await tick();
+    await renderSettings(context, root, sidebar);
     expect(sidebar.querySelector('#editor-options [aria-current]')?.textContent).toContain(user.name);
     expect(root.querySelector('h1')?.textContent).toBe(user.name);
 
@@ -206,8 +280,7 @@ it('loads one member list for the People sidebar and detail on navigation', asyn
     const link = sidebar.querySelectorAll<HTMLAnchorElement>('#editor-options a')[1];
     history.pushState(null, '', link.href);
 
-    render(await settings(location.pathname, context), root);
-    await tick();
+    await renderSettings(context, root, sidebar);
 
     // Assert
     expect(fetch.mock.calls.map(([path]) => path)).toEqual([base, `${base}/members`, base, `${base}/members`]);
@@ -313,10 +386,13 @@ it.each(['members', 'general'])(
             return new Response(null, { status: 204 });
         });
         const context = page();
-        const sidebar = sidebarFor(context);
-        await tick();
-        if (panel === 'members') render(await settings(location.pathname, context), mount());
-        else sidebar.querySelector<HTMLButtonElement>('button[aria-label=People]')!.click();
+        const sidebar = mount();
+        if (panel === 'members') await renderSettings(context, mount(), sidebar);
+        else {
+            sidebarFor(context, sidebar);
+            await tick();
+            sidebar.querySelector<HTMLButtonElement>('button[aria-label=People]')!.click();
+        }
         const invite = await vi.waitFor(() => {
             const button = sidebar.querySelector<HTMLButtonElement>('button[aria-label="Invite member"]');
             expect(button).not.toBeNull();
@@ -390,21 +466,20 @@ it('shows only the user selected from the administration sidebar', async () => {
     const context = page();
     context.user = { ...user, administrator: true };
     const sidebar = mount();
-    context.showDirectory = (directory) => render(directory, sidebar);
     const main = mount();
     const first = { ...user, created_at: '2025-01-01T00:00:00Z' };
     const second = { ...first, id: other, name: 'Second', email: 'second@example.org' };
     vi.stubGlobal('fetch', async () => Response.json({ items: [first, second], total: 2 }));
-    render(await settings(location.pathname, context), main);
+    await renderSettings(context, main, sidebar);
 
     // Act
-    const link = sidebar.querySelectorAll('a')[1];
+    const link = sidebar.querySelectorAll<HTMLAnchorElement>('#editor-options a')[1];
     history.pushState(null, '', link.href);
-    render(await settings(location.pathname, context), main);
+    await renderSettings(context, main, sidebar);
 
     // Assert
     expect(location.search).toBe('?search=test');
-    expect(sidebar.querySelector('[aria-current=page]')?.textContent).toContain(second.name);
+    expect(sidebar.querySelector('#editor-options [aria-current=page]')?.textContent).toContain(second.name);
     expect(main.textContent).toContain(second.email);
     expect(main.textContent).not.toContain(first.email);
 });
@@ -415,16 +490,15 @@ it('targets the selected organization when opening its settings from administrat
     const context = page();
     context.user = { ...user, administrator: true };
     const sidebar = mount();
-    context.showDirectory = (directory) => render(directory, sidebar);
     const main = mount();
     const second = { ...organization, id: other, name: 'Second' };
     vi.stubGlobal('fetch', async () => Response.json({ items: [organization, second], total: 2 }));
 
     // Act
-    render(await settings(location.pathname, context), main);
+    await renderSettings(context, main, sidebar);
 
     // Assert
-    expect(sidebar.querySelectorAll('a')).toHaveLength(2);
+    expect(sidebar.querySelectorAll('#editor-options a')).toHaveLength(2);
     expect(main.querySelector('h1')?.textContent).toBe(second.name);
     expect(main.querySelector('a')?.pathname).toBe(`/orgs/${other}/settings`);
     expect(main.textContent).not.toContain(organization.name);
@@ -437,7 +511,7 @@ it('blocks administration before making a privileged request', async () => {
     vi.stubGlobal('fetch', fetch);
     const root = mount();
     // Act
-    render(await settings(location.pathname, page()), root);
+    await renderSettings(page(), root);
     // Assert
     expect(root.textContent).toContain('Page not found');
     expect(fetch).not.toHaveBeenCalled();
@@ -477,7 +551,7 @@ it('edits compute capacity in display units while preserving database and storag
         }
         return Response.json({ space_used: 10, quota_bytes: 100 });
     });
-    render(await settings(location.pathname, context), root);
+    await renderSettings(context, root);
     // Act
     const input = root.querySelector<HTMLInputElement>('input[name=compute_cpu_millicores]')!;
     input.value = '1.25';
@@ -496,7 +570,7 @@ it.each(['invoices', 'payment-methods'])(
         vi.stubGlobal('fetch', fetch);
         const root = mount();
         // Act
-        render(await settings(location.pathname, page()), root);
+        await renderSettings(page(), root);
         // Assert
         expect(root.textContent).toContain('owner');
         expect(fetch).toHaveBeenCalledTimes(1);

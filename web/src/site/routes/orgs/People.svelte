@@ -1,21 +1,21 @@
 <script lang="ts">
-    import { onDestroy } from 'svelte';
+    import { flushSync } from 'svelte';
 
     import Invitation from '@/site/dialogs/Invitation.svelte';
     import { canAdminister, canMaintain } from '@/site/permissions';
     import type { loadPeople } from '@/site/routes/orgs/people';
     let { members, member, role, path, base, signal }: Awaited<ReturnType<typeof loadPeople>> = $props();
-    let controller = $state<AbortController>();
+    let inviting = $state(false);
     function invite() {
         if (signal.aborted) return;
-        controller?.abort();
-        controller = new AbortController();
+        if (inviting) dismiss();
+        inviting = true;
     }
     function dismiss() {
-        controller?.abort();
-        controller = undefined;
+        flushSync(() => {
+            inviting = false;
+        });
     }
-    onDestroy(dismiss);
 </script>
 
 <div class="flex items-center justify-between pl-3 leading-8 font-medium">
@@ -38,13 +38,6 @@
         </span>
     </a>
 {/each}
-{#if controller}
-    {#key controller}
-        <Invitation
-            invitations={base + '/invitations'}
-            allowAdmin={canAdminister(role)}
-            signal={AbortSignal.any([signal, controller.signal])}
-            {dismiss}
-        />
-    {/key}
+{#if inviting}
+    <Invitation invitations={base + '/invitations'} allowAdmin={canAdminister(role)} {signal} {dismiss} />
 {/if}

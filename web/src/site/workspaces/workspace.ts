@@ -1,17 +1,17 @@
 import type { SampleSession, Session, WorkspaceWindow } from '@/workbench/browser/session';
 
+export type WorkspaceIdentity = { user: string; organization: string; device: string; name: string };
+
 export class Workspace<T extends Session | SampleSession = Session> {
     readonly frame = document.createElement('iframe');
-    online = false;
-    ready = false;
     hasDirty?: () => boolean;
     private timer?: number;
     private generation = 0;
 
     constructor(
-        readonly organization: string,
+        readonly identity: WorkspaceIdentity | undefined,
         readonly session: T,
-        update: () => void,
+        readonly status: { online: boolean; ready: boolean },
         fail: (message: string) => void
     ) {
         const frame = this.frame;
@@ -27,10 +27,9 @@ export class Workspace<T extends Session | SampleSession = Session> {
         this.timer = timeout();
         frame.onload = async () => {
             const generation = ++this.generation;
-            this.ready = false;
-            this.online = false;
+            this.status.ready = false;
+            this.status.online = false;
             this.hasDirty = undefined;
-            update();
             window.clearTimeout(this.timer);
             this.timer = timeout();
             const target = frame.contentWindow as WorkspaceWindow | null;
@@ -57,8 +56,7 @@ export class Workspace<T extends Session | SampleSession = Session> {
                         if (generation !== this.generation) return;
                         this.hasDirty = hasDirty;
                         window.clearTimeout(this.timer);
-                        this.ready = true;
-                        update();
+                        this.status.ready = true;
                     }
                 });
             } catch (error) {

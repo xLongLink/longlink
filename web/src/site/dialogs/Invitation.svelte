@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { onMount } from 'svelte';
+    import { getAbortSignal, onMount } from 'svelte';
 
     import { api, read } from '@/lib/api';
     import * as schema from '@/lib/generated/platform-api-v1/zod.gen';
@@ -15,6 +15,9 @@
         dismiss
     }: { invitations: string; allowAdmin: boolean; signal: AbortSignal; dismiss: () => void } = $props();
     const roles = assignableRoleSchema.options.filter((value) => value !== 'admin' || allowAdmin);
+    const pending = $derived(
+        read(invitations, schema.zOrganizationInvitationResponse.array(), AbortSignal.any([signal, getAbortSignal()]))
+    );
     onMount(() => {
         dialog.addEventListener('close', dismiss);
         dialog.showModal();
@@ -47,7 +50,7 @@
         <Actions label="Send invitation" cancel={close} />
     </Form>
 
-    {#await read(invitations, schema.zOrganizationInvitationResponse.array(), signal) then rows}
+    {#await pending then rows}
         {#if rows.length}
             <h2>Pending invitations</h2>
         {/if}

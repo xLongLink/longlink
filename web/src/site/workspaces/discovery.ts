@@ -17,7 +17,7 @@ export function endpoint(address: string) {
 
 export async function discover(address: string, token: string, signal?: AbortSignal): Promise<Workspace> {
     const timeout = AbortSignal.timeout(8000);
-    const response = await fetch(`${address}/v1/workspace?chats`, {
+    const response = await fetch(`${address}/v1/workspace`, {
         headers: { Authorization: `Bearer ${token}` },
         signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
         redirect: 'error'

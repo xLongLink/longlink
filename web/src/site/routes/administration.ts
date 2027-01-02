@@ -39,6 +39,5 @@ export async function listing(
 }
 export async function administration(...args: Parameters<typeof listing>) {
     const data = await listing(...args);
-    data.page.showDirectory?.(view(Directory, data));
-    return view(Administration, data);
+    return { content: view(Administration, data), directory: view(Directory, data) };
 }

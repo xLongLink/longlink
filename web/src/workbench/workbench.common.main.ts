@@ -200,9 +200,6 @@ import '@/workbench/contrib/logs/common/logs.contribution.js';
 // Quickaccess
 import '@/workbench/contrib/quickaccess/browser/quickAccess.contribution.js';
 
-// Chats
-import '@/workbench/contrib/chats/browser/chats.contribution.js';
-
 // Explorer
 import '@/workbench/contrib/files/browser/explorerViewlet.contribution.js';
 import '@/workbench/contrib/files/browser/fileActions.contribution.js';

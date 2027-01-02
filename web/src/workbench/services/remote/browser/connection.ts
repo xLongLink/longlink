@@ -1,29 +1,5 @@
-import type { ChatRequest, Credentials, DiffRequest, FileChange, GitRequest, Operation, Reply, Workspace } from '@/protocol.js';
-import { isChange, isChat, isDiff, isReply } from '@/validators.js';
-
-export function workspaceChats(origin: string, credentials: Credentials, mode: Workspace['chats']) {
-    if (!mode) return;
-    async function request(change?: ChatRequest) {
-        const response = await fetch(`${origin}/v1/chats`, {
-            method: change ? 'POST' : 'GET',
-            headers: { Authorization: `Bearer ${credentials.token}` },
-            body: change && JSON.stringify(change),
-            redirect: 'error',
-            signal: AbortSignal.timeout(change?.action === 'agent' ? 690000 : 15000)
-        });
-        if (response.status === 409) throw new Error('Chat changed elsewhere. Reopen the project to refresh.');
-        if (response.status === 403 && change?.action === 'agent')
-            throw new Error('OpenCode is unavailable. Reconnect or save a note.');
-        if (response.status === 502)
-            throw new Error('Cannot open the agent worktree. Check the Git repository and branch.');
-        if (!response.ok) throw new Error('Cannot access workspace chats.');
-        const data: unknown = response.status === 204 ? [] : await response.json();
-        const items: unknown[] = Array.isArray(data) ? data : [data];
-        if (!items.every(isChat)) throw new Error('Invalid workspace chat.');
-        return items;
-    }
-    return { agent: mode === 'opencode', request };
-}
+import type { Credentials, DiffRequest, FileChange, GitRequest, Operation, Reply } from '@/protocol.js';
+import { isChange, isDiff, isReply } from '@/validators.js';
 
 export function openSocket(address: string, channel: 'workspace' | 'terminal', credentials: Credentials) {
     const socket = new WebSocket(`${address.replace(/^http/, 'ws')}/v1/${channel}`);

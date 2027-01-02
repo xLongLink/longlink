@@ -1,27 +1,46 @@
 import { afterAll, afterEach, beforeEach, expect, test } from 'bun:test';
 
 import { chromium, type Page, type Route } from 'playwright';
-
-import site, { editorRoutes } from '@web/server';
+import { z } from 'zod';
 
 const token = Bun.env.VSWORK_TOKEN!;
 const fixture = Bun.env.VSWORK_BROWSER_FIXTURE!;
 if (!token || !fixture) throw new Error('Run bash web/tests/editor/browser.sh');
 const port = Number(Bun.env.API_TEST_PORT);
 const other = Number(Bun.env.SECOND_TEST_PORT);
-const browser = await chromium.launch();
 const development = Bun.env.WEB_DEV === '1';
 const output = '../api/src/.static/web';
-const routes = development ? { ...site.routes, ...editorRoutes() } : {
-    ...Object.fromEntries(Object.keys(site.routes).map(path => [path, Bun.file(`${output}/index.html`)])),
-    ...Object.fromEntries([...new Bun.Glob('**/*').scanSync(output)].map(path => [`/${path}`, Bun.file(`${output}/${path}`)]))
-};
+
+async function publishedSite() {
+    const paths = z.array(z.string()).parse(await Bun.file(`${output}/spa.json`).json());
+    const index = Bun.file(`${output}/index.html`);
+    const routes: Bun.Serve.Routes<undefined, string> = { '/': index };
+    for (const path of paths) {
+        const route = path.replace('{organization}', ':organization');
+        routes[route] = index;
+        routes[`${route}/`] = index;
+    }
+    for (const path of new Bun.Glob('**/*').scanSync(output)) {
+        if (path === 'index.html' || path === '404.html') continue;
+        const file = Bun.file(`${output}/${path}`);
+        routes[`/${path}`] = file;
+        if (path.endsWith('/index.html')) routes[`/${path.slice(0, -'index.html'.length)}`] = file;
+    }
+    routes['/index.html'] = (request: Request) => Response.redirect(`/${new URL(request.url).search}`, 308);
+    return {
+        hostname: '127.0.0.1',
+        development: false,
+        routes,
+        fetch: () => new Response(Bun.file(`${output}/404.html`), { status: 404, headers: { 'X-Robots-Tag': 'noindex' } })
+    };
+}
+
+const site = development ? (await import('@web/server')).default : await publishedSite();
 const server = Bun.serve<undefined, string>({
     ...site,
-    development,
-    port: Number(Bun.env.WEB_TEST_PORT),
-    routes
+    port: Number(Bun.env.WEB_TEST_PORT)
 });
+const browser = await chromium.launch();
 let page: Page;
 const hostRequests: string[] = [];
 
@@ -167,6 +186,89 @@ test('the activity bar separates paired servers from open projects', async () =>
     expect(await bar.getByRole('button', { name: 'Projects' }).getAttribute('aria-expanded')).toBe('true');
 });
 
+test('reopening a workstation project reuses the editor without requesting credentials', async () => {
+    // Arrange
+    await page.goto(server.url.href);
+    const project = await connect(port);
+    await project.getByRole('treeitem', { name: 'example.txt' }).dblclick();
+    await project.getByRole('tab', { name: 'example.txt' }).waitFor();
+    await project.getByRole('button', { name: 'Switch Project' }).click();
+    const requests: string[] = [];
+    page.on('request', request => {
+        const path = new URL(request.url()).pathname;
+        if (path.endsWith('/access') || path === '/v1/session' || path === '/v1/workspace') requests.push(path);
+    });
+
+    // Act
+    await connect(port);
+
+    // Assert
+    await project.getByRole('tab', { name: 'example.txt' }).waitFor();
+    expect(requests).toEqual([]);
+});
+
+const laptop = '00000000-0000-4000-8000-000000000002';
+const desktop = '00000000-0000-4000-8000-000000000003';
+
+async function pairedWorkstations() {
+    const project = { name: `Project ${port}`, origin: `https://project-${port}.example` };
+    await page.route('**/api/v1/workstations', route => route.fulfill({ json: [
+        { id: laptop, name: 'Test workstation', online: true, status: 'online',
+            projects: [project, { ...project, name: 'Renamed' }] },
+        { id: desktop, name: 'Desktop', online: true, status: 'online', projects: [project] }
+    ] }));
+}
+
+test('a different device or advertised name at the same address cannot replace an open draft', async () => {
+    // Arrange
+    await pairedWorkstations();
+    await page.goto(server.url.href);
+    const project = await connect(port);
+    await project.getByRole('treeitem', { name: 'example.txt' }).dblclick();
+    await project.locator('.view-lines .view-line').filter({ hasText: 'browser fixture' }).first().click();
+    await page.keyboard.type('original draft');
+    const draft = project.locator('.view-lines').filter({ hasText: /original\s+draft/ }).first();
+    await draft.waitFor();
+    await project.getByRole('button', { name: 'Switch Project' }).click();
+
+    // Act
+    await page.getByRole('link', { name: 'Open project' }).click();
+    await page.getByRole('button', { name: 'View projects on Desktop' }).click();
+    await projectButton(port).click();
+    const conflict = page.getByRole('alert').filter({ hasText: 'already in use' });
+    await conflict.waitFor();
+    await page.getByRole('button', { name: 'Back to workstations' }).click();
+    await page.getByRole('button', { name: 'View projects on Test workstation' }).click();
+    await page.getByRole('button', { name: 'Renamed' }).click();
+
+    // Assert
+    await conflict.waitFor();
+    await projectButton(port).click();
+    await draft.waitFor();
+    expect(await page.locator('iframe[data-workspace]').count()).toBe(1);
+});
+
+test('switching workstation links aborts pending discovery and shows the requested device', async () => {
+    // Arrange
+    await pairedWorkstations();
+    const discovery = `http://127.0.0.1:${port}/v1/workspace`;
+    await page.route(discovery, () => {});
+    await page.goto(`${server.url.href}#connect/${laptop}`);
+    const pending = page.waitForRequest(discovery);
+    await projectButton(port).click();
+    const request = await pending;
+    const aborted = page.waitForEvent('requestfailed', { predicate: failed => failed === request, timeout: 5000 });
+
+    // Act
+    await page.evaluate(id => { location.hash = `#connect/${id}`; }, desktop);
+
+    // Assert
+    await aborted;
+    await page.getByRole('dialog', { name: 'Projects' }).getByText('Desktop', { exact: true }).waitFor();
+    expect(await projectButton(port).isEnabled()).toBe(true);
+    expect(await page.locator('iframe[data-workspace]').count()).toBe(0);
+});
+
 test('workstation progress keeps projects disabled until the tunnel is online', async () => {
     // Arrange
     await page.clock.install();
@@ -276,7 +378,12 @@ test('back from organizations restores the active editor without restarting the 
     const project = await connect(port);
     await project.getByRole('treeitem', { name: 'example.txt' }).dblclick();
     const line = project.locator('.view-lines .view-line').filter({ hasText: 'browser fixture' }).first();
-    await line.waitFor();
+    await line.click();
+    await page.keyboard.press('Home');
+    await page.keyboard.type('draft-');
+    await page.keyboard.press('Shift+Home');
+    const selection = project.locator('.part.statusbar').getByText(/6 selected/);
+    await selection.waitFor();
     await page.route('**/api/v1/me/invitations', route => route.fulfill({ json: [] }));
     const loads: string[] = [];
     page.on('request', request => {
@@ -292,6 +399,10 @@ test('back from organizations restores the active editor without restarting the 
 
     // Assert
     await line.waitFor();
+    await selection.waitFor();
+    await line.click();
+    await page.keyboard.press('Control+z');
+    await project.locator('.view-lines .view-line').filter({ hasText: /^browser\s+fixture$/ }).first().waitFor();
     expect(loads).toEqual([]);
 });
 
@@ -525,7 +636,7 @@ test('canceling discovery discards the pending workstation connection', async ()
     // Arrange
     await page.goto(server.url.href);
     const address = `http://127.0.0.1:${port}`;
-    const discovery = `${address}/v1/workspace?chats`;
+    const discovery = `${address}/v1/workspace`;
     const pending = page.waitForRequest(discovery);
     await page.route(discovery, () => {});
     await page.getByRole('link', { name: 'Open project' }).click();
@@ -582,6 +693,75 @@ test('returning focus after sign-in loads the account and organizations once', a
     // Assert
     await page.getByRole('dialog', { name: 'Settings' }).waitFor();
     expect(requests).toEqual(['/api/v1/me', '/api/v1/me/organizations']);
+});
+
+test('sign-in after leaving settings refreshes the current route without opening settings', async () => {
+    // Arrange
+    await openSettingsAsGuest();
+    await page.evaluate(() => {
+        history.pushState(null, '', '/?tab=projects');
+        window.dispatchEvent(new PopStateEvent('popstate'));
+    });
+
+    // Act
+    await page.evaluate(() => window.dispatchEvent(new Event('focus')));
+
+    // Assert
+    await page.getByRole('link', { name: 'Open project' }).waitFor();
+    expect(new URL(page.url()).search).toBe('?tab=projects');
+    expect(await page.getByRole('dialog').count()).toBe(0);
+});
+
+async function expireDirtySession() {
+    await page.goto(server.url.href);
+    const project = await connect(port);
+    await project.getByRole('treeitem', { name: 'example.txt' }).dblclick();
+    await project.locator('.view-line').filter({ hasText: 'browser fixture' }).first().click();
+    await page.keyboard.type('privateDraft');
+    const draft = project.locator('.view-lines').filter({ hasText: 'privateDraft' }).first();
+    await draft.waitFor();
+    await page.route('**/api/v1/me', route => route.fulfill({ status: 401 }), { times: 1 });
+    await page.route('**/api/v1/auth/oauth', route => route.fulfill({ json: { github: true, google: false } }));
+    await page.locator('#root').dispatchEvent('unauthorized');
+    await page.getByRole('dialog', { name: 'Sign in' }).getByLabel('Email').waitFor();
+    return draft;
+}
+
+test('expired sign-in keeps drafts hidden until the original account returns', async () => {
+    // Arrange
+    const draft = await expireDirtySession();
+    await page.route('**/api/v1/me', route => route.fulfill({ json: {
+        id: '00000000-0000-4000-8000-000000000002',
+        name: 'New User', email: 'new@example.com', avatar: '', theme: 'system', administrator: false
+    } }), { times: 1 });
+
+    // Act
+    await page.evaluate(() => window.dispatchEvent(new Event('focus')));
+    await page.getByText('This is a different account.', { exact: false }).waitFor();
+    await page.locator('#root').dispatchEvent('unauthorized');
+    page.once('dialog', dialog => dialog.dismiss());
+    await page.keyboard.press('Escape');
+
+    // Assert
+    expect(await page.locator('iframe[data-workspace]').isVisible()).toBe(false);
+    expect(await page.getByRole('dialog', { name: 'Sign in' }).count()).toBe(1);
+    await page.evaluate(() => window.dispatchEvent(new Event('focus')));
+    await draft.waitFor();
+    expect(await page.getByRole('dialog').count()).toBe(0);
+});
+
+test('closing expired sign-in discards drafts only after confirmation', async () => {
+    // Arrange
+    await expireDirtySession();
+    await page.route('**/api/v1/me', route => route.fulfill({ status: 401 }));
+    page.once('dialog', dialog => dialog.accept());
+
+    // Act
+    await page.getByRole('dialog', { name: 'Sign in' }).getByRole('button', { name: 'Close' }).click();
+
+    // Assert
+    await page.locator('iframe[title="Sample project"]').waitFor();
+    expect(await page.locator('iframe[data-workspace]').count()).toBe(1);
 });
 
 test('only the latest overlapping focus can complete sign-in', async () => {

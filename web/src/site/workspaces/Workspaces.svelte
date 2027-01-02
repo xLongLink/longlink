@@ -5,16 +5,23 @@
     import Connection from '@/site/dialogs/Connection.svelte';
     import { editorsPath } from '@/site/layouts/navigation';
     import { discover } from '@/site/workspaces/discovery';
-    import { Workspace } from '@/site/workspaces/workspace';
-    import type { WorkspaceHost } from '@/site/workspaces/workspaces';
+    import { Workspace, type WorkspaceIdentity } from '@/site/workspaces/workspace';
+    import type { EditorList, WorkspaceHost } from '@/site/workspaces/workspaces';
     import type { Project, SampleSession, Session } from '@/workbench/browser/session';
     let { host }: { host: WorkspaceHost } = $props();
     const editors = new SvelteMap<string, Workspace>();
     let active = $state.raw<Workspace>();
     let sample = $state.raw<Workspace<SampleSession>>();
     let error = $state('');
-    let revision = $state(0);
-    const update = () => revision++;
+    function createWorkspace<T extends Session | SampleSession>(
+        identity: WorkspaceIdentity | undefined,
+        session: T,
+        fail: (message: string) => void
+    ) {
+        const status = $state({ online: false, ready: false });
+        return new Workspace(identity, session, status, fail);
+    }
+
     export function hasDirty() {
         return [...editors.values()].some((editor) => editor.hasDirty?.());
     }
@@ -30,7 +37,7 @@
         }
         if (sampleError) return;
         const account = untrack(() => host.account);
-        const workspace = new Workspace<SampleSession>('', { account }, update, (message) => {
+        const workspace = createWorkspace<SampleSession>(undefined, { account }, (message) => {
             sampleError = message;
         });
         sample = workspace;
@@ -40,7 +47,7 @@
         };
     });
     function visible(editor: Workspace) {
-        return editor.organization === host.organization;
+        return editor.identity?.user === host.user && editor.identity.organization === host.organization;
     }
 
     function select(editor?: Workspace) {
@@ -48,25 +55,34 @@
         error = '';
     }
 
-    async function connect(origin: string, secret: string, signal: AbortSignal, renew: () => Promise<string>) {
+    async function connect(
+        device: string,
+        name: string,
+        origin: string,
+        signal: AbortSignal,
+        authorize: (signal?: AbortSignal) => Promise<string>
+    ) {
         let editor = editors.get(origin);
-        if (editor && !visible(editor)) {
-            throw new Error(
-                'This server is already open in another organization. Switch organizations to return to it.'
-            );
-        }
-        if (!editor) {
+        if (editor) {
+            if (!visible(editor) || editor.identity?.device !== device || editor.identity.name !== name) {
+                return 'This address is already in use. Close the open project before connecting to another one.';
+            }
+        } else {
             const { user, organization } = host;
+            const stale = () => signal.aborted || host.user !== user || host.organization !== organization;
+            const secret = await authorize(signal);
+            if (stale()) return;
             const workspace = await discover(origin, secret, signal);
-            if (signal.aborted || host.user !== user || host.organization !== organization) return;
-            editor = open({ origin, secret, workspace, renew });
+            if (stale()) return;
+            editor = open({ user, organization, device, name }, { origin, secret, workspace, renew: authorize });
             editors.set(origin, editor);
         }
         select(editor);
         host.dismiss();
+        return undefined;
     }
 
-    function open(project: Project) {
+    function open(identity: WorkspaceIdentity, project: Project) {
         const close = (message = '') => {
             if (editors.get(project.origin) !== editor) return;
             editor.dispose();
@@ -79,51 +95,49 @@
             account: host.account,
             projects: () => select(),
             connected: (online) => {
-                editor.online = online;
-                update();
+                editor.status.online = online;
             },
             close: () => {
                 if (confirm(`Close ${project.workspace.name}? Unsaved edits will be lost.`)) close();
             }
         };
-        const editor = new Workspace(host.organization, session, update, close);
+        const editor = createWorkspace(identity, session, close);
         return editor;
     }
 
     let current = $derived(
         host.home && host.user && !host.connecting && active && visible(active) ? active : undefined
     );
-    let loading = $derived.by(() => {
-        revision;
-        return (current && !current.ready) || (sample && !sample.ready);
-    });
-    $effect(() => {
-        revision;
-        const visibleEditors = [...editors.values()]
-            .filter((editor) => visible(editor))
-            .map(({ session: { project }, online }) => ({
+    let loading = $derived((current && !current.status.ready) || (sample && !sample.status.ready));
+    const visibleEditors = $derived(
+        [...editors.values()]
+            .filter(visible)
+            .map(({ session: { project }, status }) => ({
                 name: project.workspace.name,
                 origin: project.origin,
-                online
-            }));
-        host.showEditors({
-            editors: visibleEditors,
-            select: (origin) => {
-                const editor = editors.get(origin);
-                if (!editor || !visible(editor)) return;
-                select(editor);
-                if (!host.home || host.connecting) host.navigate(editorsPath(host.organization));
-            }
-        });
-
-        if (host.home) document.title = host.user ? `${current?.frame.title ?? 'Projects'} | LongLink` : 'LongLink';
-        sample?.setVisible(sample.ready);
-        for (const editor of editors.values()) {
-            editor.setVisible(editor === current && editor.ready);
+                online: status.online
+            }))
+    );
+    export const connections: EditorList = {
+        get editors() {
+            return visibleEditors;
+        },
+        select(origin) {
+            const editor = editors.get(origin);
+            if (!editor || !visible(editor)) return;
+            select(editor);
+            if (!host.home || host.connecting) host.navigate(editorsPath(host.organization));
         }
+    };
+
+    $effect(() => {
+        if (host.home) document.title = host.user ? `${current?.frame.title ?? 'Projects'} | LongLink` : 'LongLink';
     });
     function frame(node: HTMLElement, workspace: Workspace | Workspace<SampleSession>) {
         node.append(workspace.frame);
+        $effect(() => {
+            workspace.setVisible((workspace === sample || workspace === current) && workspace.status.ready);
+        });
         return { destroy: () => workspace.frame.remove() };
     }
 </script>
@@ -144,7 +158,7 @@
 {/if}
 {#if host.home && host.user && !current}
     {#if host.connecting}
-        {#key host.user + ':' + host.organization}
+        {#key host.user + ':' + host.organization + ':' + host.server}
             <Connection {connect} server={host.server} cancel={host.dismiss} />
         {/key}
     {:else if error}

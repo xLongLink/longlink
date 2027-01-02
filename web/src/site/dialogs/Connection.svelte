@@ -7,7 +7,7 @@
     import { dialogClass } from '@/site/dialogs/dialog';
     import TitleBar from '@/site/dialogs/TitleBar.svelte';
     import { endpoint } from '@/site/workspaces/discovery';
-    import { registry, type Server, watchServers } from '@/site/workspaces/servers';
+    import { getServers, registry } from '@/site/workspaces/servers';
 
     async function authorize(id: string, project: z.infer<typeof zProject>, signal = AbortSignal.timeout(15000)) {
         const result = await api(`${registry}/${id}/access`, 'POST', project, signal);
@@ -29,28 +29,30 @@
         cancel
     }: {
         server?: string;
-        connect(origin: string, secret: string, signal: AbortSignal, renew: () => Promise<string>): Promise<void>;
+        connect(
+            device: string,
+            name: string,
+            origin: string,
+            signal: AbortSignal,
+            authorize: (signal?: AbortSignal) => Promise<string>
+        ): Promise<string | undefined>;
         cancel(): void;
     } = $props();
-    let request = $state<AbortController>();
+    let opening = $state(false);
     let error = $state('');
-    let devices = $state.raw<Server[]>([]);
+    const saved = getServers()();
+    const devices = $derived($saved.servers ?? []);
     let selected = $state<string>();
     const workstation = $derived(devices.find((device) => device.id === selected));
     const title = $derived(workstation ? 'Projects' : 'Workstations');
     let code = $state('');
     let adding = $state(false);
-    let unavailable = $state(false);
     const lifetime = new AbortController();
     let expiry: ReturnType<typeof setTimeout> | undefined;
     let dialog: HTMLDialogElement;
     onMount(() => {
         selected = server;
         dialog.showModal();
-        return watchServers((result) => {
-            unavailable = !result;
-            if (result) devices = result;
-        });
     });
 
     async function add() {
@@ -74,40 +76,38 @@
     async function revoke(id: string) {
         if (!confirm('Remove this workstation and revoke remote access?')) return;
         try {
-            await api(`${registry}/${id}`, 'DELETE', undefined, lifetime.signal);
-            devices = devices.filter((device) => device.id !== id);
+            await saved.revoke(id, lifetime.signal);
         } catch {
             error = 'Could not remove workstation.';
         }
     }
 
     async function open(id: string, project: z.infer<typeof zProject>) {
-        if (request) return;
-        const attempt = new AbortController();
-        request = attempt;
+        if (opening) return;
+        opening = true;
         error = '';
 
         try {
-            const signal = AbortSignal.any([attempt.signal, AbortSignal.timeout(15000)]);
-            const secret = await authorize(id, project, signal);
-            await connect(endpoint(project.origin), secret, signal, () => authorize(id, project));
+            const signal = AbortSignal.any([lifetime.signal, AbortSignal.timeout(15000)]);
+            const origin = endpoint(project.origin);
+            error = (await connect(id, project.name, origin, signal, (signal) => authorize(id, project, signal))) ?? '';
         } catch {
             error = 'Could not open project. Check the workstation connection and try again.';
-            request = undefined;
+        } finally {
+            opening = false;
         }
     }
 
     onDestroy(() => {
         lifetime.abort();
         clearTimeout(expiry);
-        request?.abort();
     });
 </script>
 
 <dialog bind:this={dialog} aria-label={title} class={dialogClass} oncancel={cancel}>
     <TitleBar {title} icon={workstation ? 'folder' : 'server'} close={cancel} />
     <section class="grid grid-cols-1 gap-4 p-6">
-        {#if !code && !devices.length && !error && !unavailable}
+        {#if !code && !devices.length && !error && !$saved.failed}
             <p>Add a workstation to get a pairing code.</p>
         {/if}
 
@@ -130,7 +130,7 @@
                 <button
                     class="grid size-7 shrink-0 cursor-pointer place-items-center rounded hover:bg-muted"
                     aria-label="Back to workstations"
-                    disabled={!!request}
+                    disabled={opening}
                     onclick={() => {
                         selected = undefined;
                         error = '';
@@ -145,7 +145,7 @@
                 {#each workstation.projects as project}
                     <button
                         class="flex cursor-pointer items-center gap-2 rounded px-2 py-2 text-left hover:bg-muted disabled:opacity-50"
-                        disabled={!workstation.online || !!request}
+                        disabled={!workstation.online || opening}
                         onclick={() => workstation && open(workstation.id, project)}
                     >
                         <i class="codicon codicon-folder" aria-hidden="true"></i>
@@ -182,7 +182,7 @@
             {/each}
         {/if}
 
-        {#if error || unavailable}
+        {#if error || $saved.failed}
             <p role="alert" class="text-destructive">
                 {error || 'Could not refresh saved workstations.'}
             </p>
@@ -192,7 +192,7 @@
             {#if !workstation}
                 <button
                     class="cursor-pointer rounded bg-primary px-3 py-2 text-primary-foreground disabled:opacity-60"
-                    disabled={!!request || adding}
+                    disabled={opening || adding}
                     onclick={add}
                 >
                     {adding ? 'Creating code…' : code ? 'New pairing code' : 'Add workstation'}

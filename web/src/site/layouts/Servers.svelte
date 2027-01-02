@@ -1,17 +1,9 @@
 <script lang="ts">
-    import { onMount } from 'svelte';
-
-    import { type Server, watchServers } from '@/site/workspaces/servers';
+    import { getServers } from '@/site/workspaces/servers';
 
     let { href }: { href: string } = $props();
-    let servers = $state.raw<Server[]>();
-    let failed = $state(false);
-    onMount(() =>
-        watchServers((result) => {
-            failed = !result;
-            if (result) servers = result;
-        })
-    );
+    const devices = getServers()();
+    const { servers, failed } = $derived($devices);
 </script>
 
 <div class="flex h-8 items-center justify-between pl-3 font-medium">

@@ -10,10 +10,11 @@ import { message } from '@/site/forms';
 import { navigation } from '@/site/layouts/navigation';
 import { fallbackAvatar } from '@/site/layouts/sidebar';
 import type { SidebarModel } from '@/site/layouts/sidebar';
+import { resolveRoute, type SiteRoute } from '@/site/paths';
 import { Preferences } from '@/site/preferences';
 import Shell from '@/site/Shell.svelte';
 import Status from '@/site/Status.svelte';
-import { render, view } from '@/site/view';
+import { render, type View, view } from '@/site/view';
 import type { WorkspaceHost } from '@/site/workspaces/workspaces';
 import type { Session } from '@/workbench/browser/session';
 import '@/site/index.css';
@@ -21,12 +22,11 @@ import '@vscode/codicons/dist/codicon.css';
 import '@/site/editor.css';
 
 const root = document.getElementById('root')!;
+const loading = view(Status, { text: 'Loading…' });
 let app: ReturnType<typeof Shell> | undefined;
 const createOrganization = () => app?.createOrganization();
 function clearShell() {
     if (!app) return;
-    const settings = root.querySelector<HTMLElement>('main.settings');
-    if (settings) render(undefined, settings);
     void unmount(app);
     app = undefined;
 }
@@ -39,15 +39,15 @@ const account: Session['account'] = Object.assign(new EventTarget(), {
             view(Profile, {
                 user,
                 saved: (updated: User) => {
-                    if (user?.id !== id || updated.id !== id) return;
+                    if (root.hidden || user?.id !== id || updated.id !== id) return;
                     setUser(updated);
-                    app?.updateSidebar({ user: updated });
+                    app?.updateUser(updated);
                 }
             }),
             container
         );
     },
-    signIn: () => void signIn((verified) => route(true, verified)),
+    signIn: () => signIn((verified) => route(true, verified)),
     signOut: async () => {
         if (app?.hasDirty() && !confirm('Sign out and close all editors? Unsaved changes may be lost.')) return;
         await preferences?.flush();
@@ -67,6 +67,7 @@ let accountLoaded = false;
 function setUser(value: User | null) {
     if (!value) clearAppearanceCache();
     if (user?.id !== value?.id) {
+        if (user) clearShell();
         organizations = [];
         preferences?.dispose();
         preferences = value ? new Preferences(value.id, value.preferences ?? {}) : undefined;
@@ -98,26 +99,19 @@ function navigate(href: string, state?: string, replace = false) {
     void route();
 }
 
-function shell(path: string, error = false) {
-    const home = path === '/';
-    const requested = home
-        ? new URLSearchParams(location.search).get('organization')
-        : path.match(/^\/orgs\/([^/]+)/)?.[1];
+function shell(target: SiteRoute, page: View = loading, error = false) {
+    const { home, connecting, server } = target;
     const choices = [{ id: '', name: 'Your account' }, ...organizations];
-    const id = organizations.find((org) => org.id === requested)?.id ?? '';
-    const groups = navigation(id, user, path, location, organizations);
+    const { id, groups } = navigation(target, user, organizations);
     const host: WorkspaceHost = {
         home,
         account,
         organization: id,
         user: user?.id ?? '',
         navigate,
-        connecting: location.hash === '#connect' || location.hash.startsWith('#connect/'),
-        server: location.hash.split('/')[1],
-        dismiss: () => navigate(location.pathname + location.search, undefined, true),
-        showEditors: (model) => {
-            app?.showEditors(model);
-        }
+        connecting,
+        server,
+        dismiss: () => navigate(location.pathname + location.search, undefined, true)
     };
     const model: SidebarModel = {
         id,
@@ -125,13 +119,13 @@ function shell(path: string, error = false) {
         organizations: choices,
         groups,
         navigate,
-        href: location.href,
+        route: target,
         createOrganization,
         settings: (editorSettings) => openSettings(account, editorSettings),
         signIn: account.signIn,
         signOut: account.signOut
     };
-    const state = { model, host, error };
+    const state = { model, host, error, page: home ? undefined : page };
     if (!app) {
         render(undefined, root);
         app = mount(Shell, {
@@ -139,23 +133,39 @@ function shell(path: string, error = false) {
             props: { initial: state, retry: () => route(), refresh: () => route(true) }
         });
     } else {
-        if (home) {
-            const settings = root.querySelector<HTMLElement>('main.settings');
-            if (settings) render(undefined, settings);
-        }
         flushSync(() => app?.update(state));
     }
 }
 
+function lockEditors() {
+    if (!user || !app?.hasDirty()) return false;
+    request.abort();
+    root.hidden = true;
+    document.title = 'Sign in | LongLink';
+    for (const dialog of document.querySelectorAll<HTMLDialogElement>('body > dialog[open]')) dialog.close();
+    signIn(
+        async (verified) => {
+            root.hidden = false;
+            await route(true, verified);
+        },
+        {
+            owner: user.id,
+            discard() {
+                setUser(null);
+                root.hidden = false;
+                void route(true);
+            }
+        }
+    );
+    return true;
+}
+
 async function loadAccount(signal: AbortSignal) {
     try {
-        const value = await read('/api/v1/me', zCurrentUser, signal);
-        signal.throwIfAborted();
-        setUser(value);
+        return await read('/api/v1/me', zCurrentUser, signal);
     } catch (error) {
-        signal.throwIfAborted();
         if (!(error instanceof ApiError && error.status === 401)) throw error;
-        setUser(null);
+        return null;
     }
 }
 
@@ -164,41 +174,50 @@ function isEditor(path: string) {
 }
 
 async function route(refresh = false, verified?: User) {
+    if (root.hidden) {
+        if (!isEditor(location.pathname)) history.replaceState(null, '', '/');
+        return;
+    }
     request?.abort();
     request = new AbortController();
     const { signal } = request;
-    const path = location.pathname.replace(/\/$/, '') || '/';
-    if (path === '/editor') return navigate(`/${location.search}${location.hash}`, undefined, true);
-    if (path === '/user/settings' && location.hash === '#organizations')
-        return navigate('/user/organizations' + location.search, undefined, true);
+    const target = resolveRoute(location);
+    const { path, search, hash } = target;
+    if (path === '/editor') return navigate(`/${search}${hash}`, undefined, true);
+    if (path === '/user/settings' && hash === '#organizations')
+        return navigate('/user/organizations' + search, undefined, true);
     if (path === '/user/settings') {
         history.replaceState(null, '', '/');
-        await route();
-        if (user) openSettings(account);
-        else
-            await signIn(async (verified) => {
-                await route(true, verified);
-                if (user) openSettings(account);
-            });
+        const home = resolveRoute(location);
+        await load(home, signal, refresh, verified);
+        if (signal.aborted) return;
+        if (user) return openSettings(account);
+        signIn(async (verified) => {
+            if (signal.aborted) return route(true, verified);
+            await load(home, signal, true, verified);
+            if (!signal.aborted && user) openSettings(account);
+        });
         return;
     }
+    await load(target, signal, refresh, verified);
+}
+
+async function load(target: SiteRoute, signal: AbortSignal, refresh = false, verified?: User) {
+    const { path, home } = target;
     const editor = isEditor(path);
-    const home = path === '/';
-    if (!editor) clearShell();
-    let target = root;
-    if (editor && (!home || accountLoaded)) {
-        shell(path);
-        if (!home) target = root.querySelector('main.settings')!;
-    }
-    if (!home || (editor && !accountLoaded && !root.childElementCount))
-        render(view(Status, { text: 'Loading…' }), target);
+    if (!editor) {
+        clearShell();
+        render(loading, root);
+    } else if (!home || accountLoaded) shell(target);
+    else if (!root.childElementCount) render(loading, root);
     try {
         if (home && accountLoaded && !refresh) return;
         if ((editor && (!accountLoaded || refresh)) || path === '/login') {
             accountLoaded = false;
-            if (verified) setUser(verified);
-            else await loadAccount(signal);
+            const value = verified ?? (await loadAccount(signal));
             signal.throwIfAborted();
+            if (value?.id !== user?.id && lockEditors()) return;
+            setUser(value);
         }
         if (!editor) {
             const { auth } = await import('@/site/routes/auth');
@@ -214,20 +233,17 @@ async function route(refresh = false, verified?: User) {
         }
         if (!accountLoaded) {
             accountLoaded = true;
-            shell(path);
+            shell(target);
         }
         if (home) return;
         if (!user) {
-            render(view(Status, { text: 'Sign in', action: account.signIn }), target);
-            await signIn((verified) => route(true, verified));
+            shell(target, view(Status, { text: 'Sign in', action: account.signIn }));
+            account.signIn();
             return;
         }
         const { settings } = await import('@/site/routes/settings');
         signal.throwIfAborted();
-        const page = await settings(path, {
-            showDirectory: (directory) => {
-                if (!signal.aborted) app?.updateSidebar({ directory });
-            },
+        const page = await settings(target, {
             createOrganization,
             user,
             organizations,
@@ -242,14 +258,18 @@ async function route(refresh = false, verified?: User) {
             }
         });
         if (signal.aborted) return;
-        render(page, target);
-        document.title = `${target.querySelector('h1')?.textContent ?? 'Settings'} | LongLink`;
+        flushSync(() => app?.showPage(page));
     } catch (error) {
         if (signal.aborted) return;
         accountLoaded = false;
-        if (error instanceof ApiError && error.status === 401) setUser(null);
-        if (editor) shell(path, home);
-        if (!home) render(view(Status, { text: message(error), retry: () => route() }), target);
+        if (error instanceof ApiError && error.status === 401) {
+            if (lockEditors()) return;
+            setUser(null);
+        }
+        if (home) return shell(target, undefined, true);
+        const page = view(Status, { text: message(error), retry: () => route() });
+        if (editor) shell(target, page);
+        else render(page, root);
     }
 }
 

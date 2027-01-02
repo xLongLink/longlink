@@ -12,7 +12,7 @@
     let { model, connections }: { model: SidebarModel; connections?: EditorList } = $props();
     let { id, user, groups, organizations } = $derived(model);
     let name = $derived(organizations.find((org) => org.id === id)?.name ?? 'Your account');
-    let path = $derived(new URL(model.href).pathname);
+    let { path, hash } = $derived(model.route);
     let menu: HTMLElement;
     let editorSettings: (() => void) | undefined;
     const dismissMenu = () => menu?.hidePopover();
@@ -25,11 +25,10 @@
         window.addEventListener('blur', dismissMenu);
     }
     let open = $derived.by(() => {
-        const url = new URL(model.href);
-        const browsing = url.pathname.startsWith('/admin/') && !url.hash;
+        const browsing = path.startsWith('/admin/') && !hash;
         return !browsing && window.matchMedia('(max-width: 680px)').matches
             ? ''
-            : url.pathname === '/user/organizations'
+            : path === '/user/organizations'
               ? 'Organizations'
               : (model.groups.find((group) => group.entries.some((entry) => entry.current))?.label ?? 'Projects');
     });
@@ -172,7 +171,7 @@
                     <div class="truncate text-xs text-muted-foreground">{user.email}</div>
                 </div>
                 <div class="mb-1 border-b pb-1">
-                    {@render links(accountLinks(new URL(model.href).pathname, user.administrator))}
+                    {@render links(accountLinks(path, user.administrator))}
                     <button
                         onclick={(event: MouseEvent) => {
                             const settings = editorSettings;

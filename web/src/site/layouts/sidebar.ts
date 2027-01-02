@@ -2,6 +2,7 @@ import * as dicebear from '@dicebear/core';
 import glyphs from '@dicebear/styles/glyphs.json' with { type: 'json' };
 import waves from '@dicebear/styles/waves.json' with { type: 'json' };
 
+import type { SiteRoute } from '@/site/paths';
 import type { View } from '@/site/view';
 import type { NavigationGroup } from '@/workbench/browser/session';
 const wavesStyle = new dicebear.Style(waves);
@@ -15,7 +16,7 @@ export function fallbackAvatar(name: string) {
 export interface SidebarModel {
     directory?: View;
     id: string;
-    href: string;
+    route: SiteRoute;
     groups: NavigationGroup[];
     organizations: { id: string; name: string }[];
     user: { id: string; name: string; email: string; avatar: string; administrator: boolean } | null;

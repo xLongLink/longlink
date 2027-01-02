@@ -11,7 +11,6 @@ export interface WorkspaceHost {
     organization: string;
     account: Session['account'];
     user: string;
-    showEditors(model: EditorList): void;
     dismiss(): void;
     navigate(href: string): void;
 }

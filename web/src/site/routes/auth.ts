@@ -27,12 +27,12 @@ async function verification(register: boolean, signal: AbortSignal) {
     sessionStorage.removeItem(key);
     return view(Verification, { register, signal, email });
 }
-export async function auth(path: string, signal: AbortSignal, signedIn: boolean, complete?: () => Promise<void>) {
+export async function auth(path: string, signal: AbortSignal, signedIn: boolean) {
     if (path === '/auth/verify-email' || path === '/auth/reset-password')
         return await verification(path === '/auth/verify-email', signal);
     if (path === '/login' && signedIn) {
         location.replace('/');
         return;
     }
-    return view(Auth, { path, signal, complete });
+    return view(Auth, { path, signal });
 }
