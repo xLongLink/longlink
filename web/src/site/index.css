@@ -129,7 +129,6 @@
             margin-top: 8px;
         }
     }
-    dialog.settings,
     .auth {
         width: min(390px, 94vw);
         background: var(--background);

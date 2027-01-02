@@ -22,6 +22,8 @@
         "test:components": "bun run --bun playwright test --config tests/editor/workbench/componentExplorer/playwright/playwright.config.ts"
     },
     "dependencies": {
+        "@dicebear/core": "11.2.0",
+        "@dicebear/styles": "11.2.0",
         "@vscode/codicons": "^0.0.46-54",
         "@vscode/diff": "0.0.2-176",
         "@vscode/iconv-lite-umd": "0.7.1",

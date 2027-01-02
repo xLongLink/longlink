@@ -6,24 +6,26 @@ import { editorsPath } from '@/site/layouts/navigation';
 import { discover } from '@/site/workspaces/discovery';
 import type { NavigationGroup, Project, Session } from '@/workbench/browser/session';
 
-import '@/site/workspaces/connection-form';
-import type { ConnectionFormModel } from '@/site/workspaces/connection-form';
-import '@/site/workspaces/launcher';
+import '@/site/dialogs/connection';
+import type { ConnectionFormModel } from '@/site/dialogs/connection';
 import '@/site/workspaces/viewer';
-import type { LauncherModel } from '@/site/workspaces/launcher';
 import { recentServers, saveServers } from '@/site/workspaces/recent-servers';
 import { Workspace } from '@/site/workspaces/workspace';
+
+export interface EditorList {
+    editors: { name: string; origin: string; online?: boolean }[];
+    select(origin: string): void;
+}
 
 export interface WorkspaceHost {
     home: boolean;
     connecting: boolean;
-    address?: string;
     organization: string;
     organizations: { id: string; name: string }[];
     groups: NavigationGroup[];
     account: Session['account'];
     user: string;
-    showForm(origin?: string): void;
+    showEditors(model: EditorList): void;
     dismiss(): void;
     navigate(href: string): void;
 }
@@ -53,10 +55,7 @@ export class Workspaces extends LitElement {
         }
         account.navigation = {
             groups,
-            organizations: [...organizations, { id: '', name: 'This device' }].map((org) => ({
-                name: org.name,
-                href: editorsPath(org.id)
-            })),
+            organizations: organizations.map((org) => ({ name: org.name, href: editorsPath(org.id) })),
             open: (href) => {
                 this.select();
                 this.host.navigate(href);
@@ -138,6 +137,15 @@ export class Workspaces extends LitElement {
     }
 
     protected override updated() {
+        this.host.showEditors({
+            editors: this.visibleEditors,
+            select: (origin) => {
+                const editor = this.editors.get(origin);
+                if (!editor || !this.visible(editor)) return;
+                this.select(editor);
+                if (!this.host.home || this.host.connecting) this.host.navigate(editorsPath(this.host.organization));
+            }
+        });
         const current = this.current;
         if (this.host.home)
             document.title = `${this.host.user ? (current?.frame.title ?? 'Connected editors') : 'Document viewer'} | LongLink`;
@@ -149,38 +157,34 @@ export class Workspaces extends LitElement {
         }
     }
 
-    private launcher() {
-        const { user, organization, address, connecting, dismiss } = this.host;
-        if (user && connecting) {
-            const form: ConnectionFormModel = { address, connect: this.connect.bind(this), cancel: dismiss };
-            return keyed(`${user}:${organization}`, html`<x-connection-form .model=${form}></x-connection-form>`);
-        }
-        const editors = [...this.editors.values()]
+    private get visibleEditors() {
+        return [...this.editors.values()]
             .filter((editor) => this.visible(editor))
             .map(({ project, online }) => ({ name: project.workspace.name, origin: project.origin, online }));
-        const model: LauncherModel = {
-            editors,
-            error: this.error,
+    }
+
+    private connection() {
+        const { user, organization, connecting, dismiss } = this.host;
+        if (!connecting)
+            return this.error ? html`<p role="alert" class="p-4 text-destructive">${this.error}</p>` : null;
+        const model: ConnectionFormModel = {
+            connect: this.connect.bind(this),
+            cancel: dismiss,
             recent: this.recent.filter((origin) => !this.editors.has(origin)),
-            select: (origin: string) => this.select(this.editors.get(origin)),
-            showForm: (origin?: string) => {
-                this.error = '';
-                this.host.showForm(origin);
-            },
             forget: (origin: string) => {
                 this.recent = this.recent.filter((value) => value !== origin);
                 saveServers(this.recent);
                 this.requestUpdate();
             }
         };
-        return html`<x-workspace-launcher .model=${model}></x-workspace-launcher>`;
+        return keyed(`${user}:${organization}`, html`<x-connection-form .model=${model}></x-connection-form>`);
     }
 
     override render() {
         const current = this.current;
         return html`
             ${this.host.home && !this.host.user ? html`<x-document-viewer .signIn=${this.host.account.signIn}></x-document-viewer>` : null}
-            ${this.host.home && this.host.user && !current ? html`<main data-editor-settings>${this.launcher()}</main>` : null}
+            ${this.host.home && this.host.user && !current ? this.connection() : null}
             ${current && !current.ready ? html`<main data-editor-settings role="status">Opening…</main>` : null}
             ${repeat(
                 this.editors.values(),

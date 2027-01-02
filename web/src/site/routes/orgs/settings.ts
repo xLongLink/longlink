@@ -1,7 +1,9 @@
 import { html } from 'lit';
+import { createRef } from 'lit/directives/ref.js';
 
 import { api, read } from '@/lib/api';
 import * as schema from '@/lib/generated/platform-api-v1/zod.gen';
+import { invitation } from '@/site/dialogs/invitation';
 import { action, form } from '@/site/forms';
 import { assignableRoleSchema, canAdminister, canMaintain, canManageMember } from '@/site/permissions';
 import { billing } from '@/site/routes/orgs/billing';
@@ -79,24 +81,9 @@ export async function organization(id: string, page: Page) {
     if (panel === 'invitations') {
         const path = `${base}/invitations`;
         const rows = await read(path, schema.zOrganizationInvitationResponse.array(), signal);
+        const dialog = createRef<HTMLDialogElement>();
         return html`<h1>Invitations</h1>
-            ${
-                maintain
-                    ? form(
-                          html` <label>Email<input name="email" type="email" required /></label>
-                              <label
-                                  >Role<select name="role">
-                                      ${roles.filter((value) => value !== 'admin' || canAdminister(role)).map((value) => html`<option ?selected=${value === 'write'}>${value}</option>`)}
-                                  </select></label
-                              >`,
-                          async (data) => {
-                              await api(path, 'POST', Object.fromEntries(data));
-                              await refresh();
-                          },
-                          'Invite'
-                      )
-                    : null
-            }
+            ${maintain ? html`<button aria-haspopup="dialog" @click=${() => dialog.value?.showModal()}>Invite member</button>${invitation(dialog, path, canAdminister(role), refresh)}` : null}
             ${rows.map(
                 (row) =>
                     html`<section>

@@ -69,8 +69,8 @@ afterAll(async () => {
 
 async function connect(port: number, secret: string) {
     const launcher = page.locator('.editor-content');
-    await launcher.getByRole('heading', { name: 'Connected editors' }).waitFor();
-    await launcher.getByRole('button', { name: 'Connect to Server' }).click();
+    await page.getByRole('link', { name: 'New connection' }).click();
+    await launcher.getByRole('dialog', { name: 'Connect to a server' }).waitFor();
     await launcher.getByLabel('API address').fill(`http://127.0.0.1:${port}`);
     await launcher.getByLabel('Access token').fill(secret);
     await launcher.getByRole('button', { name: 'Connect', exact: true }).click();
@@ -125,11 +125,12 @@ test('recent servers survive invalid entries and forgetting a server persists ac
     await page.reload();
 
     // Act
+    await page.getByRole('link', { name: 'New connection' }).click();
     await page.getByRole('button', { name: 'Forget work.example' }).click();
     await page.reload();
 
     // Assert
-    await page.getByRole('heading', { name: 'Connected editors' }).waitFor();
+    await page.getByRole('dialog', { name: 'Connect to a server' }).waitFor();
     expect(await page.getByText('work.example').count()).toBe(0);
 });
 
@@ -168,7 +169,6 @@ test('workbench account navigation opens settings and returns to the live projec
     await project.getByRole('menuitem', { name: 'Personal settings', exact: true }).press('ArrowRight');
     await project.getByRole('menuitem', { name: 'Account', exact: true }).press('Enter');
     await page.getByLabel('Username').waitFor();
-    await page.getByRole('button', { name: 'Editors', exact: true }).click();
     await page.getByRole('link', { name: 'Connected editors' }).click();
     await page.getByRole('button', { name: new RegExp(`${port}.*Connected`) }).click();
 
@@ -183,16 +183,18 @@ test('switching organizations from the workbench keeps the original project scop
     await page.route('**/api/v1/me/organizations', route => route.fulfill({ json: [{ organization, role: 'owner' }] }));
     await page.reload();
     const selector = page.getByLabel('Switch organization');
-    await selector.locator('option:checked').filter({ hasText: 'Acme' }).waitFor({ state: 'attached' });
+    await selector.locator('option').filter({ hasText: 'Acme' }).waitFor({ state: 'attached' });
+    expect((await selector.locator('option:checked').textContent())?.trim()).toBe('Your account');
+    await selector.selectOption(organization.id);
     const project = await connect(port, token);
 
     // Act
     await project.locator('[data-initials="EU"]').click();
     await project.getByRole('menuitem', { name: 'Switch organization', exact: true }).hover();
-    await project.getByRole('menuitem', { name: 'This device', exact: true }).click({ delay: 150 });
+    await project.getByRole('menuitem', { name: 'Your account', exact: true }).click({ delay: 150 });
 
     // Assert
-    await page.getByText('No connected editors', { exact: true }).waitFor();
+    await page.getByText('No open editors', { exact: true }).waitFor();
     expect(await selector.inputValue()).toBe('');
     await selector.selectOption(organization.id);
     await page.getByRole('button', { name: new RegExp(`${port}.*Connected`) }).click();
@@ -242,13 +244,14 @@ test('canceling sign out keeps unsaved work open', async () => {
 test('a failed workspace load can be retried from recent servers', async () => {
     // Arrange
     await page.route('**/editor/workspace.html', route => route.fulfill({ contentType: 'text/html', body: '' }), { times: 1 });
-    await page.getByRole('button', { name: 'Connect to Server' }).click();
+    await page.getByRole('link', { name: 'New connection' }).click();
     await page.getByLabel('API address').fill(`http://127.0.0.1:${port}`);
     await page.getByLabel('Access token').fill(token);
 
     // Act
     await page.getByRole('button', { name: 'Connect', exact: true }).click();
     await page.getByRole('alert').filter({ hasText: 'Could not load the workspace' }).waitFor();
+    await page.getByRole('link', { name: 'New connection' }).click();
     await page.getByRole('button', { name: new RegExp(`${port}.*Sign in`) }).click();
     expect(await page.getByLabel('Access token').inputValue()).toBe('');
     await page.getByLabel('Access token').fill(token);
@@ -275,7 +278,7 @@ test('canceling discovery discards the pending connection and clears the token',
     const aborted = page.waitForEvent('requestfailed', (failed) => failed === request);
     await page.getByRole('button', { name: 'Cancel', exact: true }).click();
     await aborted;
-    await page.getByRole('button', { name: 'Connect to Server' }).click();
+    await page.getByRole('link', { name: 'New connection' }).click();
 
     // Assert
     expect(await page.getByLabel('Access token').inputValue()).toBe('');
@@ -540,7 +543,8 @@ test('JSON and HTML diagnostics, lockfile suggestions and Emmet', async () => {
 
 test('launcher, Git commit, project switching and reconnect preserve a draft', async () => {
     const launcher = page.locator('.editor-content');
-    await launcher.getByRole('heading', { name: 'Connected editors' }).waitFor();
+    await page.getByRole('link', { name: 'New connection' }).waitFor();
+    expect(await launcher.innerText()).toBe('');
     if (await launcher.locator('iframe').count()) throw new Error('Editor started before opening a workspace.');
     const background = () => launcher.evaluate((el) => getComputedStyle(el).backgroundColor);
     const dark = await background();
@@ -548,9 +552,9 @@ test('launcher, Git commit, project switching and reconnect preserve a draft', a
     if ((await background()) === dark) throw new Error('Projects did not follow the browser theme.');
     if (await launcher.getByRole('button', { name: 'Open Folder' }).count())
         throw new Error('Local project available.');
-    await launcher.getByRole('button', { name: 'Connect to Server' }).click();
+    await page.getByRole('link', { name: 'New connection' }).click();
     await launcher.getByRole('button', { name: 'Cancel' }).click();
-    await launcher.getByRole('heading', { name: 'Connected editors' }).waitFor();
+    await launcher.getByRole('dialog').waitFor({ state: 'detached' });
     const folders = ['src', 'lib'];
     for (const folder of folders) await Bun.write(`${fixture}/${folder}/initial.txt`, 'before');
     const first = await connect(port, token);
@@ -590,13 +594,11 @@ test('launcher, Git commit, project switching and reconnect preserve a draft', a
     const draft = first.locator('.view-lines').filter({ hasText: /draft\s+browser/ });
     await draft.first().waitFor();
     await first.locator('.part.statusbar').getByRole('button', { name: 'Switch Project' }).click();
-    await launcher.getByRole('heading', { name: 'Connected editors' }).waitFor();
-    const firstEditor = launcher.getByRole('button', { name: new RegExp(`${port}.*Connected`) });
+    const firstEditor = page.getByRole('button', { name: new RegExp(`${port}.*Connected`) });
     await firstEditor.waitFor();
-    await page.getByRole('button', { name: 'Personal settings' }).click();
+    await page.getByRole('button', { name: 'Account', exact: true }).click();
     await page.getByRole('link', { name: 'Account', exact: true }).click();
     await page.getByLabel('Username').waitFor();
-    await page.getByRole('button', { name: 'Editors', exact: true }).click();
     await page.getByRole('link', { name: 'Connected editors' }).click();
     await firstEditor.waitFor();
     const second = await connect(other, `${token}-second`);
@@ -624,7 +626,7 @@ test('launcher, Git commit, project switching and reconnect preserve a draft', a
     await second.getByRole('button', { name: 'Commit Staged Changes' }).click();
     await second.getByRole('treeitem', { name: /^example\.txt,/ }).waitFor({ state: 'hidden' });
     await second.getByRole('button', { name: 'Switch Project' }).click();
-    await launcher.getByRole('button', { name: new RegExp(`${port}.*Connected`) }).click();
+    await firstEditor.click();
     await draft.first().waitFor();
     await first.locator('body').evaluate(() => window.dispatchEvent(new Event('testDisconnect')));
     const reconnect = first.getByRole('button', { name: 'Reconnect', exact: true });
@@ -636,18 +638,20 @@ test('launcher, Git commit, project switching and reconnect preserve a draft', a
     await first.getByRole('treeitem', { name: 'new.txt' }).nth(1).waitFor();
     await draft.first().waitFor();
     await first.getByRole('button', { name: 'Switch Project' }).click();
-    await launcher.getByRole('button', { name: new RegExp(`${other}.*Connected`) }).click();
+    await page.getByRole('button', { name: new RegExp(`${other}.*Connected`) }).click();
     await page.keyboard.press('F1');
     await page.keyboard.type('VSWork: Disconnect');
     await second.locator('.quick-input-list .monaco-list-row').filter({ hasText: 'Disconnect' }).first().waitFor();
     page.once('dialog', (dialog) => dialog.accept());
     await page.keyboard.press('Enter');
+    await page.getByRole('link', { name: 'New connection' }).click();
     await launcher.getByRole('button', { name: new RegExp(`${other}.*Sign in`) }).waitFor();
+    await page.keyboard.press('Escape');
     if (await page.locator(`iframe[title*=":${other}"]`).count()) throw new Error('Disconnected session was retained.');
     if (await page.evaluate((secret) => JSON.stringify(localStorage).includes(secret), token)) {
         throw new Error('The launcher persisted credentials.');
     }
-    await launcher.getByRole('button', { name: new RegExp(`${port}.*Connected`) }).click();
+    await firstEditor.click();
     await draft.first().click();
 });
 
