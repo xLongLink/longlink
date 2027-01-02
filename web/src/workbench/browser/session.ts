@@ -1,6 +1,6 @@
 import type { Workspace } from '@/protocol.js';
 
-export type Project = { origin: string; secret: string; workspace: Workspace };
+export type Project = { origin: string; secret: string; workspace: Workspace; renew?: () => Promise<string> };
 
 export interface NavigationGroup {
     label: string;

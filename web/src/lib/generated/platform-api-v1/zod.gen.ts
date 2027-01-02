@@ -378,6 +378,15 @@ export const zPageOperationResponse = z.object({
 });
 
 /**
+ * Pairing
+ *
+ * Local pairing request.
+ */
+export const zPairing = z.object({
+    name: z.string().min(1).max(255)
+});
+
+/**
  * PasswordLogin
  *
  * Validate one local password login request.
@@ -446,6 +455,28 @@ export const zPermissionSettings = z.object({
 });
 
 /**
+ * Project
+ *
+ * Project metadata visible to the owner.
+ */
+export const zProject = z.object({
+    name: z.string().min(1).max(255),
+    origin: z.string().max(300).regex(/^https:\/\/[a-z0-9-]+(\.[a-z0-9-]+)+$/)
+});
+
+/**
+ * Device
+ *
+ * Saved workstation and its last reported projects.
+ */
+export const zDevice = z.object({
+    id: z.uuid(),
+    name: z.string(),
+    online: z.boolean(),
+    projects: z.array(zProject)
+});
+
+/**
  * PublicOrganization
  *
  * Expose only a public Solution's owning Organization identity.
@@ -453,6 +484,16 @@ export const zPermissionSettings = z.object({
 export const zPublicOrganization = z.object({
     id: z.uuid(),
     name: z.string()
+});
+
+/**
+ * Registration
+ *
+ * Device credential and account for local confirmation.
+ */
+export const zRegistration = z.object({
+    email: z.string(),
+    token: z.string()
 });
 
 /**
@@ -484,6 +525,17 @@ export const zRegistryResponse = z.object({
     host: z.string(),
     provider: z.literal('ghcr'),
     username: z.string()
+});
+
+/**
+ * Route
+ *
+ * Live project endpoint with a temporary admission ticket.
+ */
+export const zRoute = z.object({
+    name: z.string().min(1).max(255),
+    origin: z.string().max(300).regex(/^https:\/\/[a-z0-9-]+(\.[a-z0-9-]+)+$/),
+    ticket: z.string().regex(/^[a-f0-9]{64}$/)
 });
 
 /**
@@ -751,6 +803,16 @@ export const zValidationError = z.object({
  */
 export const zHttpValidationError = z.object({
     detail: z.array(zValidationError).optional()
+});
+
+/**
+ * Pairing
+ *
+ * Local pairing request.
+ */
+export const zPairingWritable = z.object({
+    code: z.string(),
+    name: z.string().min(1).max(255)
 });
 
 /**

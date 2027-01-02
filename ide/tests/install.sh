@@ -18,7 +18,7 @@ SH
 chmod +x "$fixture/curl"
 
 HOME="$fixture" PATH="$fixture:$PATH" sh < "$installer"
-binary=$fixture/.local/bin/longlink-ide
+binary=$fixture/.local/bin/longlink
 "$binary" --help
 if CORRUPT=yes HOME="$fixture" PATH="$fixture:$PATH" sh < "$installer"; then
     echo 'Installer accepted a corrupt download.' >&2

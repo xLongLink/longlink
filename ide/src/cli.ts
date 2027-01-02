@@ -14,10 +14,15 @@ export async function workspaceRoot(args: string[]) {
         }
     });
     if (values.help) {
-        console.log(`Usage: longlink-ide [serve] <workspace> [--port 8787] [--managed] [--no-terminal] [--opencode]
-       longlink-ide health [--port 8787]
+        console.log(`Usage: longlink connect [folders...] [--opencode]
+       longlink projects [folders...] [--opencode]
+       longlink start|stop|status|disconnect|daemon
+       longlink [serve] <workspace> [--port 8787] [--managed] [--no-terminal] [--opencode]
+       longlink health [--port 8787]
 
---opencode allows trusted clients to run OpenCode in Git worktrees.
+connect defaults to the current directory. projects lists or replaces shared folders.
+With connect or projects, --opencode includes known local OpenCode projects.
+With serve, --opencode allows trusted clients to run OpenCode in Git worktrees.
 Set VSWORK_TOKEN to supply a token instead of generating one.`);
         process.exit(0);
     }

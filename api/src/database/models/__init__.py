@@ -7,4 +7,5 @@ from src.database.models import registries as registries
 from src.database.models import association as association
 from src.database.models import invitations as invitations
 from src.database.models import permissions as permissions
+from src.database.models import workstations as workstations
 from src.database.models import organizations as organizations

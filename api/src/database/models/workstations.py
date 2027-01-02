@@ -1,0 +1,18 @@
+from uuid import UUID, uuid4
+from typing import ClassVar
+from sqlmodel import Field
+from sqlalchemy import JSON, Column
+from src.database.models.base import PlatformModel
+
+
+class Workstation(PlatformModel, table=True):
+    """A pending pairing or registered device owned by one account."""
+
+    __tablename__: ClassVar[str] = "workstations"
+
+    id: UUID = Field(default_factory=uuid4, primary_key=True)
+    user_id: UUID = Field(foreign_key="users.id", index=True)
+    credential: str = Field(unique=True, max_length=64)
+    name: str | None = Field(default=None, max_length=255)
+    seen: int
+    projects: list[dict[str, str]] = Field(default_factory=list, sa_column=Column(JSON, nullable=False))

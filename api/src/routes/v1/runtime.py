@@ -1,7 +1,7 @@
 import src.routes.v1.admin.runtime
 import src.routes.v1.organization.runtime
 from fastapi import APIRouter
-from src.routes.v1 import auth, proxy, users, health, public, payments, solutions, permissions, organizations
+from src.routes.v1 import auth, proxy, users, health, public, payments, solutions, permissions, workstations, organizations
 
 router = APIRouter(prefix="/api/v1")
 
@@ -15,5 +15,6 @@ router.include_router(src.routes.v1.admin.runtime.router)
 router.include_router(health.router)
 router.include_router(organizations.router)
 router.include_router(users.router)
+router.include_router(workstations.router)
 router.include_router(src.routes.v1.organization.runtime.router)
 router.include_router(payments.router)

@@ -88,7 +88,7 @@ export class Workspaces extends LitElement {
         this.requestUpdate();
     }
 
-    private async connect(origin: string, secret: string, signal: AbortSignal) {
+    private async connect(origin: string, secret: string, signal: AbortSignal, renew?: Project['renew']) {
         let editor = this.editors.get(origin);
         if (editor && !this.visible(editor)) {
             throw new Error(
@@ -98,9 +98,9 @@ export class Workspaces extends LitElement {
         if (!editor) {
             const workspace = await discover(origin, secret, signal);
             if (signal.aborted) return;
-            editor = this.open({ origin, secret, workspace });
+            editor = this.open({ origin, secret, workspace, renew });
             this.editors.set(origin, editor);
-            if (!this.recent.includes(origin)) {
+            if (!renew && !this.recent.includes(origin)) {
                 this.recent.push(origin);
                 saveServers(this.recent);
             }

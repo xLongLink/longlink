@@ -27,6 +27,6 @@ export async function discover(address: string, token: string, signal?: AbortSig
     }
     const data: unknown = await response.json();
     if (!isWorkspace(data)) throw new Error('Invalid workspace response.');
-    if (data.editor !== editorVersion) throw new Error('Update longlink-ide and reconnect to open this workspace.');
+    if (data.editor !== editorVersion) throw new Error('Update longlink and reconnect to open this workspace.');
     return data;
 }

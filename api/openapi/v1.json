@@ -2032,6 +2032,341 @@
         }
       }
     },
+    "/api/v1/workstations/code": {
+      "post": {
+        "summary": "Issue",
+        "description": "Issue a single-use pairing code to the signed-in owner.\n\nReturns:\n    Random code valid for five minutes.",
+        "operationId": "issue_api_v1_workstations_code_post",
+        "parameters": [
+          {
+            "name": "longlink_auth",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Longlink Auth"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string",
+                  "title": "Response Issue Api V1 Workstations Code Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/workstations/pair": {
+      "post": {
+        "summary": "Pair",
+        "description": "Consume the code atomically and identify the account for local confirmation.\n\nReturns:\n    The new device credential.\n\nRaises:\n    HTTPException: If the code is invalid or expired.",
+        "operationId": "pair_api_v1_workstations_pair_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Pairing"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Registration"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/workstations": {
+      "delete": {
+        "summary": "Disconnect",
+        "description": "Let a local device discard its registration.",
+        "operationId": "disconnect_api_v1_workstations_delete",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "summary": "Devices",
+        "description": "List saved projects even while the workstation is offline.\n\nReturns:\n    Workstations for the current account.",
+        "operationId": "devices_api_v1_workstations_get",
+        "parameters": [
+          {
+            "name": "longlink_auth",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Longlink Auth"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Device"
+                  },
+                  "title": "Response Devices Api V1 Workstations Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/workstations/heartbeat": {
+      "put": {
+        "summary": "Heartbeat",
+        "description": "Refresh routes and short-lived admission tickets for this device.\n\nRaises:\n    HTTPException: If the device credential is invalid.",
+        "operationId": "heartbeat_api_v1_workstations_heartbeat_put",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/Route"
+                },
+                "maxItems": 100,
+                "title": "Projects"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/workstations/{device}/access": {
+      "post": {
+        "summary": "Access",
+        "description": "Authorize one project on an online workstation.\n\nReturns:\n    A temporary project ticket.\n\nRaises:\n    HTTPException: If the project is unavailable.",
+        "operationId": "access_api_v1_workstations__device__access_post",
+        "parameters": [
+          {
+            "name": "device",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Device"
+            }
+          },
+          {
+            "name": "longlink_auth",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Longlink Auth"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Project"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string",
+                  "title": "Response Access Api V1 Workstations  Device  Access Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/workstations/{device}": {
+      "delete": {
+        "summary": "Revoke",
+        "description": "Invalidate a device and remove its routes.",
+        "operationId": "revoke_api_v1_workstations__device__delete",
+        "parameters": [
+          {
+            "name": "device",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Device"
+            }
+          },
+          {
+            "name": "longlink_auth",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Longlink Auth"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/organizations/{organization_id}/image": {
       "get": {
         "summary": "Inspect Image",
@@ -3530,6 +3865,39 @@
         "title": "DatabaseState",
         "description": "Describe the availability of an Organization's CNPG database."
       },
+      "Device": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "online": {
+            "type": "boolean",
+            "title": "Online"
+          },
+          "projects": {
+            "items": {
+              "$ref": "#/components/schemas/Project"
+            },
+            "type": "array",
+            "title": "Projects"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "online",
+          "projects"
+        ],
+        "title": "Device",
+        "description": "Saved workstation and its last reported projects."
+      },
       "EditorPreferences": {
         "properties": {
           "editor.tabSize": {
@@ -4663,6 +5031,29 @@
         ],
         "title": "Page[SolutionResponse]"
       },
+      "Pairing": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "format": "password",
+            "title": "Code",
+            "writeOnly": true
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "Name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "name"
+        ],
+        "title": "Pairing",
+        "description": "Local pairing request."
+      },
       "PasswordLogin": {
         "properties": {
           "email": {
@@ -4866,6 +5257,29 @@
         "title": "PermissionSettings",
         "description": "Expose discovered defaults without Solution secrets."
       },
+      "Project": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "Name"
+          },
+          "origin": {
+            "type": "string",
+            "maxLength": 300,
+            "pattern": "^https://[a-z0-9-]+(\\.[a-z0-9-]+)+$",
+            "title": "Origin"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "origin"
+        ],
+        "title": "Project",
+        "description": "Project metadata visible to the owner."
+      },
       "PublicOrganization": {
         "properties": {
           "id": {
@@ -4954,6 +5368,25 @@
         "title": "PublicSolution",
         "description": "Expose public display metadata without deployment configuration or credentials."
       },
+      "Registration": {
+        "properties": {
+          "email": {
+            "type": "string",
+            "title": "Email"
+          },
+          "token": {
+            "type": "string",
+            "title": "Token"
+          }
+        },
+        "type": "object",
+        "required": [
+          "email",
+          "token"
+        ],
+        "title": "Registration",
+        "description": "Device credential and account for local confirmation."
+      },
       "RegistrationComplete": {
         "properties": {
           "name": {
@@ -5031,6 +5464,35 @@
         ],
         "title": "RegistryResponse",
         "description": "Expose registry connection identity without encrypted credentials."
+      },
+      "Route": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "Name"
+          },
+          "origin": {
+            "type": "string",
+            "maxLength": 300,
+            "pattern": "^https://[a-z0-9-]+(\\.[a-z0-9-]+)+$",
+            "title": "Origin"
+          },
+          "ticket": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Ticket"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "origin",
+          "ticket"
+        ],
+        "title": "Route",
+        "description": "Live project endpoint with a temporary admission ticket."
       },
       "SolutionCreate": {
         "properties": {
