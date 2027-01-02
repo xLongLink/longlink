@@ -662,9 +662,9 @@ test('launcher, Git commit, project switching and reconnect preserve a draft', a
     await firstEditor.waitFor();
     await page.getByRole('button', { name: 'Account', exact: true }).click();
     await page.getByRole('button', { name: 'Settings', exact: true }).click();
-    await page.frameLocator('iframe[title="Settings"]').getByRole('button', { name: 'Account', exact: true }).click();
-    await page.frameLocator('iframe[title="Settings"]').getByLabel('Username').press('Escape');
-    await page.locator('iframe[title="Settings"]').waitFor({state:'detached'});
+    const settings = page.getByRole('dialog', { name: 'Settings' });
+    await settings.getByLabel('Username').press('Escape');
+    await settings.waitFor({state:'detached'});
     await firstEditor.waitFor();
     const second = await connect(other, `${token}-second`);
     await second.getByRole('treeitem', { name: 'example.txt' }).dblclick();
