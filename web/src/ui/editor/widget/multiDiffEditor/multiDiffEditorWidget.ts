@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Dimension } from '@/vs/base/browser/dom.js';
-import { Event } from '@/vs/base/common/event.js';
-import { readHotReloadableExport } from '@/vs/base/common/hotReloadHelpers.js';
-import { Disposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import { Dimension } from '@/base/browser/dom.js';
+import { Event } from '@/base/common/event.js';
+import { readHotReloadableExport } from '@/base/common/hotReloadHelpers.js';
+import { Disposable, MutableDisposable } from '@/base/common/lifecycle.js';
 import {
     autorun,
     derived,
@@ -14,32 +14,32 @@ import {
     ISettableObservable,
     observableValue,
     transaction
-} from '@/vs/base/common/observable.js';
-import { URI } from '@/vs/base/common/uri.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+} from '@/base/common/observable.js';
+import { URI } from '@/base/common/uri.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
 
-import { DiffEditorViewMode, IDiffEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { IDiffEditor } from '@/vs/editor/common/editorCommon.js';
-import { IMultiDiffResourceId } from '@/vs/editor/common/multiDiffEditor.js';
-import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { DiffEditorViewMode, IDiffEditorOptions } from '@/editor/common/config/editorOptions.js';
+import { Range } from '@/editor/common/core/range.js';
+import { IDiffEditor } from '@/editor/common/editorCommon.js';
+import { IMultiDiffResourceId } from '@/editor/common/multiDiffEditor.js';
+import { ICodeEditor } from '@/editor/browser/editorBrowser.js';
 import { DiffEditorWidget } from '@/ui/editor/widget/diffEditor/diffEditorWidget.js';
-import '@/vs/editor/browser/widget/multiDiffEditor/colors.js';
+import '@/editor/browser/widget/multiDiffEditor/colors.js';
 import { DiffEditorItemTemplate } from '@/ui/editor/widget/multiDiffEditor/diffEditorItemTemplate.js';
-import { IDocumentDiffItem, IMultiDiffEditorModel } from '@/vs/editor/browser/widget/multiDiffEditor/model.js';
+import { IDocumentDiffItem, IMultiDiffEditorModel } from '@/editor/browser/widget/multiDiffEditor/model.js';
 import {
     getMultiDiffEditorVariantConfiguration,
     IMultiDiffEditorWidgetOptions,
     MultiDiffEditorVariant
-} from '@/vs/editor/browser/widget/multiDiffEditor/multiDiffEditorOptions.js';
-import { DocumentDiffItemViewModel, MultiDiffEditorViewModel } from '@/vs/editor/browser/widget/multiDiffEditor/multiDiffEditorViewModel.js';
+} from '@/editor/browser/widget/multiDiffEditor/multiDiffEditorOptions.js';
+import { DocumentDiffItemViewModel, MultiDiffEditorViewModel } from '@/editor/browser/widget/multiDiffEditor/multiDiffEditorViewModel.js';
 import {
     IMultiDiffEditorLayoutDebugState,
     IMultiDiffEditorViewState,
     MultiDiffEditorWidgetImpl
 } from '@/ui/editor/widget/multiDiffEditor/multiDiffEditorWidgetImpl.js';
-import { IWorkbenchUIElementFactory } from '@/vs/editor/browser/widget/multiDiffEditor/workbenchUIElementFactory.js';
+import { IWorkbenchUIElementFactory } from '@/editor/browser/widget/multiDiffEditor/workbenchUIElementFactory.js';
 
 export class MultiDiffEditorWidget extends Disposable {
     private readonly _dimension = observableValue<Dimension | undefined>(this, undefined);

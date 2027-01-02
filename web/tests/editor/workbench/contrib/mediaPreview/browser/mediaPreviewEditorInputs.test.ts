@@ -5,40 +5,40 @@
 
 import assert from 'assert';
 
-import { asPromise, DeferredPromise, timeout } from '@/vs/base/common/async.js';
-import { VSBuffer } from '@/vs/base/common/buffer.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { Schemas } from '@/vs/base/common/network.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { asPromise, DeferredPromise, timeout } from '@/base/common/async.js';
+import { VSBuffer } from '@/base/common/buffer.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { Schemas } from '@/base/common/network.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { runWithFakedTimers } from '@web/tests/editor/core/common/timeTravelScheduler.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IFileDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
-import { IResourceEditorInput } from '@/vs/platform/editor/common/editor.js';
+import { IFileDialogService } from '@/platform/dialogs/common/dialogs.js';
+import { IResourceEditorInput } from '@/platform/editor/common/editor.js';
 import {
     FileChangesEvent,
     FileChangeType,
     IFileContent,
     IFileService,
     IFileStatWithMetadata
-} from '@/vs/platform/files/common/files.js';
+} from '@/platform/files/common/files.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 
-import { EditorInputCapabilities } from '@/vs/workbench/common/editor.js';
-import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
-import { isCustomEditorCompatibleInput } from '@/vs/workbench/contrib/customEditor/common/customEditor.js';
-import { ImagePreviewEditorInput } from '@/vs/workbench/contrib/mediaPreview/browser/imagePreviewEditorInput.js';
+import { EditorInputCapabilities } from '@/workbench/common/editor.js';
+import { EditorInput } from '@/workbench/common/editor/editorInput.js';
+import { isCustomEditorCompatibleInput } from '@/workbench/contrib/customEditor/common/customEditor.js';
+import { ImagePreviewEditorInput } from '@/workbench/contrib/mediaPreview/browser/imagePreviewEditorInput.js';
 import {
     MediaPlayerEditorInput,
     MediaPlayerKind
-} from '@/vs/workbench/contrib/mediaPreview/browser/mediaPlayerEditorInput.js';
+} from '@/workbench/contrib/mediaPreview/browser/mediaPlayerEditorInput.js';
 import {
     AUDIO_PREVIEW_EDITOR_ID,
     IMAGE_PREVIEW_EDITOR_ID,
     VIDEO_PREVIEW_EDITOR_ID
-} from '@/vs/workbench/contrib/mediaPreview/common/mediaPreview.js';
-import { IOverlayWebview, WebviewMessageReceivedEvent } from '@/vs/workbench/contrib/webview/browser/webview.js';
+} from '@/workbench/contrib/mediaPreview/common/mediaPreview.js';
+import { IOverlayWebview, WebviewMessageReceivedEvent } from '@/workbench/contrib/webview/browser/webview.js';
 import { TestFileDialogService, workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 import { TestFileService } from '@web/tests/editor/workbench/common/workbenchTestServices.js';
 import { uint16LE, wav, webm } from '@web/tests/editor/workbench/contrib/mediaPreview/common/mediaTestFiles.js';

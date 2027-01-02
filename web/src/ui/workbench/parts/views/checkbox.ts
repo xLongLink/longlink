@@ -3,18 +3,18 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as DOM from '@/vs/base/browser/dom.js';
+import * as DOM from '@/base/browser/dom.js';
 import type { IManagedHover } from '@/ui/base/hover/hover.js';
 import { IHoverDelegate } from '@/ui/base/hover/hoverDelegate.js';
 import { Checkbox } from '@/ui/base/toggle/toggle.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { Disposable } from '@/vs/base/common/lifecycle.js';
-import { localize } from '@/vs/nls.js';
-import type { IHoverService } from '@/vs/platform/hover/browser/hover.js';
-import { defaultCheckboxStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { Disposable } from '@/base/common/lifecycle.js';
+import { localize } from '@/nls.js';
+import type { IHoverService } from '@/platform/hover/browser/hover.js';
+import { defaultCheckboxStyles } from '@/platform/theme/browser/defaultStyles.js';
 
-import { ITreeItem, ITreeItemCheckboxState } from '@/vs/workbench/common/views.js';
+import { ITreeItem, ITreeItemCheckboxState } from '@/workbench/common/views.js';
 
 export class CheckboxStateHandler extends Disposable {
     private readonly _onDidChangeCheckboxState = this._register(new Emitter<ITreeItem[]>());

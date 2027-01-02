@@ -5,19 +5,19 @@
 
 import assert from 'assert';
 
-import { Event } from '@/vs/base/common/event.js';
+import { Event } from '@/base/common/event.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ConfigurationTarget } from '@/vs/platform/configuration/common/configuration.js';
-import { NullLogService } from '@/vs/platform/log/common/log.js';
+import { ConfigurationTarget } from '@/platform/configuration/common/configuration.js';
+import { NullLogService } from '@/platform/log/common/log.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
-import { SIZE_CUSTOMIZATIONS_SETTING } from '@/vs/platform/theme/common/sizeService.js';
-import { ColorScheme } from '@/vs/platform/theme/common/theme.js';
+import { SIZE_CUSTOMIZATIONS_SETTING } from '@/platform/theme/common/sizeService.js';
+import { ColorScheme } from '@/platform/theme/common/theme.js';
 
-import { WebviewThemeDataProvider } from '@/vs/workbench/contrib/webview/browser/themeing.js';
-import { WorkbenchSizeService } from '@/vs/workbench/services/themes/browser/workbenchSizeService.js';
-import { ColorThemeData } from '@/vs/workbench/services/themes/common/colorThemeData.js';
-import { IWorkbenchThemeService } from '@/vs/workbench/services/themes/common/workbenchThemeService.js';
+import { WebviewThemeDataProvider } from '@/workbench/contrib/webview/browser/themeing.js';
+import { WorkbenchSizeService } from '@/workbench/services/themes/browser/workbenchSizeService.js';
+import { ColorThemeData } from '@/workbench/services/themes/common/colorThemeData.js';
+import { IWorkbenchThemeService } from '@/workbench/services/themes/common/workbenchThemeService.js';
 
 suite('Webview semantic sizes', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

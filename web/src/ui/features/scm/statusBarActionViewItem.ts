@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { reset } from '@/vs/base/browser/dom.js';
+import { reset } from '@/base/browser/dom.js';
 import { IActionViewItemProvider } from '@/ui/base/actionbar/actionbar.js';
 import { ActionViewItem, IBaseActionViewItemOptions } from '@/ui/base/actionbar/actionViewItems.js';
 import { renderLabelWithIcons } from '@/ui/base/iconLabel/iconLabels.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
 import { createActionViewItem } from '@/ui/base/actions/menuEntryActionViewItem.js';
-import { StatusBarAction } from '@/vs/workbench/contrib/scm/browser/util.js';
+import { StatusBarAction } from '@/workbench/contrib/scm/browser/util.js';
 
 class StatusBarActionViewItem extends ActionViewItem {
     private readonly _commandTitle: string | undefined;

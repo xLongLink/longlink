@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { range } from '@/vs/base/common/arrays.js';
-import { CancellationTokenSource } from '@/vs/base/common/cancellation.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Event } from '@/vs/base/common/event.js';
-import { Disposable, DisposableStore, IDisposable } from '@/vs/base/common/lifecycle.js';
-import { IPagedModel } from '@/vs/base/common/paging.js';
-import { ScrollbarVisibility } from '@/vs/base/common/scrollable.js';
+import { range } from '@/base/common/arrays.js';
+import { CancellationTokenSource } from '@/base/common/cancellation.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { Event } from '@/base/common/event.js';
+import { Disposable, DisposableStore, IDisposable } from '@/base/common/lifecycle.js';
+import { IPagedModel } from '@/base/common/paging.js';
+import { ScrollbarVisibility } from '@/base/common/scrollable.js';
 import '@/ui/base/list/list.css';
-import { isActiveElement } from '@/vs/base/browser/dom.js';
+import { isActiveElement } from '@/base/browser/dom.js';
 import {
     IListContextMenuEvent,
     IListElementRenderDetails,

@@ -4,15 +4,15 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@/ui/base/icons/iconSelectBox.css';
-import { equals } from '@/vs/base/common/arrays.js';
-import { Emitter } from '@/vs/base/common/event.js';
-import { KeyCode } from '@/vs/base/common/keyCodes.js';
-import { Disposable, DisposableStore, IDisposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
-import { ScrollbarVisibility } from '@/vs/base/common/scrollable.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import { localize } from '@/vs/nls.js';
-import * as dom from '@/vs/base/browser/dom.js';
-import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import { equals } from '@/base/common/arrays.js';
+import { Emitter } from '@/base/common/event.js';
+import { KeyCode } from '@/base/common/keyCodes.js';
+import { Disposable, DisposableStore, IDisposable, MutableDisposable } from '@/base/common/lifecycle.js';
+import { ScrollbarVisibility } from '@/base/common/scrollable.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import { localize } from '@/nls.js';
+import * as dom from '@/base/browser/dom.js';
+import { StandardKeyboardEvent } from '@/base/browser/keyboardEvent.js';
 import { status } from '@/ui/base/aria/aria.js';
 import { HoverStyle, IHoverDelegate2, IHoverLifecycleOptions } from '@/ui/base/hover/hover.js';
 import { IInputBoxStyles, InputBox } from '@/ui/base/inputbox/inputBox.js';

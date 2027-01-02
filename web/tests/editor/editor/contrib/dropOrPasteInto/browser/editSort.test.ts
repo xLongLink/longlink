@@ -4,11 +4,11 @@
  *--------------------------------------------------------------------------------------------*/
 import assert from 'assert';
 
-import { HierarchicalKind } from '@/vs/base/common/hierarchicalKind.js';
+import { HierarchicalKind } from '@/base/common/hierarchicalKind.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { DocumentDropEdit } from '@/vs/editor/common/languages.js';
-import { sortEditsByYieldTo } from '@/vs/editor/contrib/dropOrPasteInto/browser/edit.js';
+import { DocumentDropEdit } from '@/editor/common/languages.js';
+import { sortEditsByYieldTo } from '@/editor/contrib/dropOrPasteInto/browser/edit.js';
 
 function createTestEdit(kind: string, args?: Partial<DocumentDropEdit>): DocumentDropEdit {
     return { title: '', insertText: '', kind: new HierarchicalKind(kind), ...args };

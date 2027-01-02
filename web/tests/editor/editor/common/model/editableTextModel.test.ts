@@ -5,14 +5,14 @@
 
 import assert from 'assert';
 
-import { IDisposable } from '@/vs/base/common/lifecycle.js';
+import { IDisposable } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { ISingleEditOperation } from '@/vs/editor/common/core/editOperation.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { EndOfLinePreference, EndOfLineSequence } from '@/vs/editor/common/model.js';
-import { MirrorTextModel } from '@/vs/editor/common/model/mirrorTextModel.js';
-import { IModelContentChangedEvent } from '@/vs/editor/common/textModelEvents.js';
+import { ISingleEditOperation } from '@/editor/common/core/editOperation.js';
+import { Range } from '@/editor/common/core/range.js';
+import { EndOfLinePreference, EndOfLineSequence } from '@/editor/common/model.js';
+import { MirrorTextModel } from '@/editor/common/model/mirrorTextModel.js';
+import { IModelContentChangedEvent } from '@/editor/common/textModelEvents.js';
 import { createTextModel } from '@web/tests/editor/editor/common/testTextModel.js';
 import { assertSyncedModels, testApplyEditsWithSyncedModels } from '@web/tests/editor/editor/common/model/editableTextModelTestUtils.js';
 

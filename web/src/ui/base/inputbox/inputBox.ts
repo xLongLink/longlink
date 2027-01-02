@@ -3,16 +3,16 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IAction } from '@/vs/base/common/actions.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { HistoryNavigator, IHistory } from '@/vs/base/common/history.js';
-import { equals } from '@/vs/base/common/objects.js';
-import { ScrollbarVisibility } from '@/vs/base/common/scrollable.js';
-import * as cssJs from '@/vs/base/browser/cssValue.js';
-import * as dom from '@/vs/base/browser/dom.js';
-import { DomEmitter } from '@/vs/base/browser/event.js';
-import { renderFormattedText, renderText } from '@/vs/base/browser/formattedTextRenderer.js';
-import { IHistoryNavigationWidget } from '@/vs/base/browser/history.js';
+import { IAction } from '@/base/common/actions.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { HistoryNavigator, IHistory } from '@/base/common/history.js';
+import { equals } from '@/base/common/objects.js';
+import { ScrollbarVisibility } from '@/base/common/scrollable.js';
+import * as cssJs from '@/base/browser/cssValue.js';
+import * as dom from '@/base/browser/dom.js';
+import { DomEmitter } from '@/base/browser/event.js';
+import { renderFormattedText, renderText } from '@/base/browser/formattedTextRenderer.js';
+import { IHistoryNavigationWidget } from '@/base/browser/history.js';
 import { ActionBar, IActionViewItemProvider } from '@/ui/base/actionbar/actionbar.js';
 import * as aria from '@/ui/base/aria/aria.js';
 import { AnchorAlignment, IContextViewProvider } from '@/ui/base/contextview/contextview.js';
@@ -20,8 +20,8 @@ import { getBaseLayerHoverDelegate } from '@/ui/base/hover/hoverDelegate2.js';
 import { ScrollableElement } from '@/ui/base/scrollbar/scrollableElement.js';
 import { Widget } from '@/ui/base/widget.js';
 import '@/ui/base/inputbox/inputBox.css';
-import { DisposableStore, type IDisposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
-import * as nls from '@/vs/nls.js';
+import { DisposableStore, type IDisposable, MutableDisposable } from '@/base/common/lifecycle.js';
+import * as nls from '@/nls.js';
 
 const $ = dom.$;
 

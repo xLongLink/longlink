@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Event } from '@/vs/base/common/event.js';
-import { IDragAndDropData } from '@/vs/base/browser/dnd.js';
-import { IMouseEvent } from '@/vs/base/browser/mouseEvent.js';
+import { Event } from '@/base/common/event.js';
+import { IDragAndDropData } from '@/base/browser/dnd.js';
+import { IMouseEvent } from '@/base/browser/mouseEvent.js';
 import {
     IListDragAndDrop,
     IListDragOverReaction,

@@ -7,7 +7,7 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { TrackedRangeStickiness } from '@/vs/editor/common/model.js';
+import { TrackedRangeStickiness } from '@/editor/common/model.js';
 import {
     getNodeColor,
     intervalCompare,
@@ -17,7 +17,7 @@ import {
     NodeColor,
     SENTINEL,
     setNodeStickiness
-} from '@/vs/editor/common/model/intervalTree.js';
+} from '@/editor/common/model/intervalTree.js';
 
 const GENERATE_TESTS = false;
 const TEST_COUNT = GENERATE_TESTS ? 10000 : 0;

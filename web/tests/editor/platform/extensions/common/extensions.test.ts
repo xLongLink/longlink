@@ -11,7 +11,7 @@ import {
     getManifestCacheFileName,
     isManifestCacheFileName,
     parseEnabledApiProposalNames
-} from '@/vs/platform/extensions/common/extensions.js';
+} from '@/platform/extensions/common/extensions.js';
 
 suite('Parsing Enabled Api Proposals', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

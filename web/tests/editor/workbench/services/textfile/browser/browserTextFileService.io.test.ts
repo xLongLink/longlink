@@ -3,19 +3,19 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise } from '@/vs/base/common/async.js';
-import { VSBuffer } from '@/vs/base/common/buffer.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { Schemas } from '@/vs/base/common/network.js';
-import { join } from '@/vs/base/common/path.js';
-import { isWeb } from '@/vs/base/common/platform.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { asPromise } from '@/base/common/async.js';
+import { VSBuffer } from '@/base/common/buffer.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { Schemas } from '@/base/common/network.js';
+import { join } from '@/base/common/path.js';
+import { isWeb } from '@/base/common/platform.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IFileService, IStat } from '@/vs/platform/files/common/files.js';
-import { FileService } from '@/vs/platform/files/common/fileService.js';
-import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
-import { NullLogService } from '@/vs/platform/log/common/log.js';
-import { UriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentityService.js';
+import { IFileService, IStat } from '@/platform/files/common/files.js';
+import { FileService } from '@/platform/files/common/fileService.js';
+import { ServiceCollection } from '@/platform/instantiation/common/serviceCollection.js';
+import { NullLogService } from '@/platform/log/common/log.js';
+import { UriIdentityService } from '@/platform/uriIdentity/common/uriIdentityService.js';
 
 import {
     detectEncodingByBOMFromBuffer,
@@ -23,14 +23,14 @@ import {
     UTF8_with_bom,
     UTF16be,
     UTF16le
-} from '@/vs/workbench/services/textfile/common/encoding.js';
-import { TextFileEditorModelManager } from '@/vs/workbench/services/textfile/common/textFileEditorModelManager.js';
-import { ITextFileService } from '@/vs/workbench/services/textfile/common/textfiles.js';
+} from '@/workbench/services/textfile/common/encoding.js';
+import { TextFileEditorModelManager } from '@/workbench/services/textfile/common/textFileEditorModelManager.js';
+import { ITextFileService } from '@/workbench/services/textfile/common/textfiles.js';
 import {
     IWorkingCopyFileService,
     WorkingCopyFileService
-} from '@/vs/workbench/services/workingCopy/common/workingCopyFileService.js';
-import { WorkingCopyService } from '@/vs/workbench/services/workingCopy/common/workingCopyService.js';
+} from '@/workbench/services/workingCopy/common/workingCopyFileService.js';
+import { WorkingCopyService } from '@/workbench/services/workingCopy/common/workingCopyService.js';
 import {
     TestBrowserTextFileServiceWithEncodingOverrides,
     TestInMemoryFileSystemProvider,

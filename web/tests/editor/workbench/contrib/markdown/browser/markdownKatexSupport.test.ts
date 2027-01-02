@@ -4,14 +4,14 @@
  *--------------------------------------------------------------------------------------------*/
 import assert from 'assert';
 
-import { getWindow } from '@/vs/base/browser/dom.js';
-import { basicMarkupHtmlTags, defaultAllowedAttrs, safeSetInnerHtml } from '@/vs/base/browser/domSanitize.js';
-import { renderMarkdown } from '@/vs/base/browser/markdownRenderer.js';
-import { MarkdownString } from '@/vs/base/common/htmlContent.js';
+import { getWindow } from '@/base/browser/dom.js';
+import { basicMarkupHtmlTags, defaultAllowedAttrs, safeSetInnerHtml } from '@/base/browser/domSanitize.js';
+import { renderMarkdown } from '@/base/browser/markdownRenderer.js';
+import { MarkdownString } from '@/base/common/htmlContent.js';
 import { assertSnapshot } from '@web/tests/editor/core/common/snapshot.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { MarkedKatexSupport } from '@/vs/workbench/contrib/markdown/browser/markedKatexSupport.js';
+import { MarkedKatexSupport } from '@/workbench/contrib/markdown/browser/markedKatexSupport.js';
 
 suite('Markdown Katex Support Test', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

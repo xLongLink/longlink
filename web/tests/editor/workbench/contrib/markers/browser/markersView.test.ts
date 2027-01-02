@@ -5,15 +5,15 @@
 
 import assert from 'assert';
 
-import { Event, Relay } from '@/vs/base/common/event.js';
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { Event, Relay } from '@/base/common/event.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
+import { URI } from '@/base/common/uri.js';
 import { upcastPartial } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ILanguageService } from '@/vs/editor/common/languages/language.js';
-import { LanguageService } from '@/vs/editor/common/services/languageService.js';
-import { IMarkerData, IMarkerService, MarkerSeverity } from '@/vs/platform/markers/common/markers.js';
-import { MarkerService } from '@/vs/platform/markers/common/markerService.js';
+import { ILanguageService } from '@/editor/common/languages/language.js';
+import { LanguageService } from '@/editor/common/services/languageService.js';
+import { IMarkerData, IMarkerService, MarkerSeverity } from '@/platform/markers/common/markers.js';
+import { MarkerService } from '@/platform/markers/common/markerService.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { spy } from 'sinon';
 
@@ -23,11 +23,11 @@ import {
     IViewDescriptorService,
     ViewContainer,
     ViewContainerLocation
-} from '@/vs/workbench/common/views.js';
-import { Marker } from '@/vs/workbench/contrib/markers/browser/markersModel.js';
+} from '@/workbench/common/views.js';
+import { Marker } from '@/workbench/contrib/markers/browser/markersModel.js';
 import { ResourceMarkersRenderer } from '@/ui/features/markers/markersTreeViewer.js';
 import { MarkersView } from '@/ui/features/markers/markersView.js';
-import { Markers, MarkersViewMode } from '@/vs/workbench/contrib/markers/common/markers.js';
+import { Markers, MarkersViewMode } from '@/workbench/contrib/markers/common/markers.js';
 import { workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 
 suite('MarkersView', () => {

@@ -5,14 +5,14 @@
 
 import assert from 'assert';
 
-import { deepClone } from '@/vs/base/common/objects.js';
+import { deepClone } from '@/base/common/objects.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { ILocalizedString } from '@/vs/platform/action/common/action.js';
-import { IConfigurationNode } from '@/vs/platform/configuration/common/configurationRegistry.js';
-import { localizeManifest } from '@/vs/platform/extensionManagement/common/extensionNls.js';
-import { IExtensionManifest } from '@/vs/platform/extensions/common/extensions.js';
-import { NullLogger } from '@/vs/platform/log/common/log.js';
+import { ILocalizedString } from '@/platform/action/common/action.js';
+import { IConfigurationNode } from '@/platform/configuration/common/configurationRegistry.js';
+import { localizeManifest } from '@/platform/extensionManagement/common/extensionNls.js';
+import { IExtensionManifest } from '@/platform/extensions/common/extensions.js';
+import { NullLogger } from '@/platform/log/common/log.js';
 
 const manifest: IExtensionManifest = {
     name: 'test',

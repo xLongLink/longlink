@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { mainWindow } from '@/vs/base/browser/window.js';
+import { mainWindow } from '@/base/browser/window.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 import {
@@ -24,7 +24,7 @@ import {
     type PanelAlignment,
     Parts,
     Position
-} from '@/vs/workbench/services/layout/browser/layoutService.js';
+} from '@/workbench/services/layout/browser/layoutService.js';
 import { TestLayoutService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 
 suite('LayoutService - isFloatingTopEdgeExposed', () => {

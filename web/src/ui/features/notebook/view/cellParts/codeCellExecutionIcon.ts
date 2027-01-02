@@ -3,20 +3,20 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as DOM from '@/vs/base/browser/dom.js';
+import * as DOM from '@/base/browser/dom.js';
 import { renderLabelWithIcons } from '@/ui/base/iconLabel/iconLabels.js';
-import { Disposable } from '@/vs/base/common/lifecycle.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import { localize } from '@/vs/nls.js';
+import { Disposable } from '@/base/common/lifecycle.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import { localize } from '@/nls.js';
 
-import { NotebookCellExecutionState, NotebookCellInternalMetadata } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { NotebookCellExecutionState, NotebookCellInternalMetadata } from '@/workbench/contrib/notebook/common/notebookCommon.js';
 import {
     INotebookCellExecution,
     INotebookExecutionStateService,
     NotebookExecutionType
-} from '@/vs/workbench/contrib/notebook/common/notebookExecutionStateService.js';
-import { ICellViewModel, INotebookEditorDelegate } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
-import { errorStateIcon, executingStateIcon, pendingStateIcon, successStateIcon } from '@/vs/workbench/contrib/notebook/browser/notebookIcons.js';
+} from '@/workbench/contrib/notebook/common/notebookExecutionStateService.js';
+import { ICellViewModel, INotebookEditorDelegate } from '@/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { errorStateIcon, executingStateIcon, pendingStateIcon, successStateIcon } from '@/workbench/contrib/notebook/browser/notebookIcons.js';
 
 interface IExecutionItem {
     text: string;

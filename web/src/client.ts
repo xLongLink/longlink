@@ -1,5 +1,35 @@
-import type { WorkspaceWindow } from '@/session';
-import { open } from '@/workbench';
+import { getGitCommitDate } from '@web/scripts/editor/core/date' with { type: 'macro' };
+import { getVersion } from '@web/scripts/editor/core/getVersion' with { type: 'macro' };
+
+import type { Session, WorkspaceWindow } from '@/workbench/browser/session';
+
+async function open(session: Session) {
+    const out = new URL('./out/', location.href).href;
+    Object.assign(globalThis, { _VSCODE_FILE_ROOT: out });
+    if (import.meta.hot) {
+        Object.assign(globalThis, { VSWORK_BUILD: { commit: getVersion(), date: getGitCommitDate() } });
+        const workbench = await import('@/workbench/workbench.web.main.internal');
+        return workbench.open(session);
+    }
+    const style = document.createElement('link');
+    style.rel = 'stylesheet';
+    style.href = out + 'workbench/workbench.web.main.internal.css';
+    const styles = new Promise<void>((resolve, reject) => {
+        style.onload = () => resolve();
+        style.onerror = () => reject(new Error('Could not load the workbench stylesheet.'));
+        document.head.append(style);
+    });
+    async function loadWorkbench(): Promise<unknown> {
+        // Only production replaces inline messages with localization table indices.
+        await import(out + 'nls.messages.js');
+        return import(out + 'workbench/workbench.web.main.internal.js');
+    }
+    const [mod] = await Promise.all([loadWorkbench(), styles]);
+    if (!mod || typeof mod !== 'object' || !('open' in mod) || typeof mod.open !== 'function') {
+        throw new Error('Could not load the workspace.');
+    }
+    await mod.open(session);
+}
 
 const workspace: WorkspaceWindow = window;
 workspace.startWorkspace = open;
@@ -10,7 +40,6 @@ if (import.meta.hot) {
         if (!state.dirty?.()) location.reload();
     };
     import.meta.hot.accept(reload);
-    const updates = new EventSource('./__updates');
     workspace.startWorkspace = async (session) => {
         await open({
             ...session,
@@ -20,22 +49,4 @@ if (import.meta.hot) {
             }
         });
     };
-    updates.onmessage = ({ data }) => {
-        if (data !== 'css') {
-            reload();
-            return;
-        }
-        const sheet = document.querySelector<HTMLLinkElement>('link[href*="workbench.web.main.internal.css"]');
-        if (!sheet) return;
-        const next = sheet.cloneNode() as HTMLLinkElement;
-        next.href = `${sheet.href.split('?')[0]}?${Date.now()}`;
-        next.onload = () => sheet.remove();
-        sheet.after(next);
-    };
-    const close = () => updates.close();
-    window.addEventListener('pagehide', close, { once: true });
-    import.meta.hot.dispose(() => {
-        window.removeEventListener('pagehide', close);
-        close();
-    });
 }

@@ -10,8 +10,8 @@ import {
     BreadcrumbsWidget,
     IBreadcrumbsWidgetStyles
 } from '@/ui/base/breadcrumbs/breadcrumbsWidget.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { IDisposable, toDisposable } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 class TestBreadcrumbsItem extends BreadcrumbsItem {

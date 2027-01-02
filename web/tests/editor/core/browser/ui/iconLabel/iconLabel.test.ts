@@ -5,15 +5,15 @@
 
 import assert from 'assert';
 
-import { $ } from '@/vs/base/browser/dom.js';
+import { $ } from '@/base/browser/dom.js';
 import '@/ui/base/codicons/codiconStyles.js';
 import { IconLabel } from '@/ui/base/iconLabel/iconLabel.js';
 import { pixelSpinnerIcon } from '@/ui/base/pixelSpinner/pixelSpinner.js';
-import { mainWindow } from '@/vs/base/browser/window.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { mainWindow } from '@/base/browser/window.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 suite('IconLabel', () => {

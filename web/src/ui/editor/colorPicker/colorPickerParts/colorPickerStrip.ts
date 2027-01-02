@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 import '@/ui/editor/colorPicker/colorPicker.css';
-import * as dom from '@/vs/base/browser/dom.js';
-import { GlobalPointerMoveMonitor } from '@/vs/base/browser/globalPointerMoveMonitor.js';
-import { Color, RGBA } from '@/vs/base/common/color.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { Disposable } from '@/vs/base/common/lifecycle.js';
+import * as dom from '@/base/browser/dom.js';
+import { GlobalPointerMoveMonitor } from '@/base/browser/globalPointerMoveMonitor.js';
+import { Color, RGBA } from '@/base/common/color.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { Disposable } from '@/base/common/lifecycle.js';
 
-import { ColorPickerModel } from '@/vs/editor/contrib/colorPicker/browser/colorPickerModel.js';
-import { ColorPickerWidgetType } from '@/vs/editor/contrib/colorPicker/browser/colorPickerParticipantUtils.js';
+import { ColorPickerModel } from '@/editor/contrib/colorPicker/browser/colorPickerModel.js';
+import { ColorPickerWidgetType } from '@/editor/contrib/colorPicker/browser/colorPickerParticipantUtils.js';
 
 const $ = dom.$;
 

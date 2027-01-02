@@ -5,20 +5,20 @@
 
 import assert from 'assert';
 
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
-import { ILanguageSelection, ILanguageService } from '@/vs/editor/common/languages/language.js';
-import { ITextModel } from '@/vs/editor/common/model.js';
-import { IModelService } from '@/vs/editor/common/services/model.js';
-import { IProductService } from '@/vs/platform/product/common/productService.js';
+import { ICodeEditorService } from '@/editor/browser/services/codeEditorService.js';
+import { ILanguageSelection, ILanguageService } from '@/editor/common/languages/language.js';
+import { ITextModel } from '@/editor/common/model.js';
+import { IModelService } from '@/editor/common/services/model.js';
+import { IProductService } from '@/platform/product/common/productService.js';
 
 import { PerfModelContentProvider } from '@/ui/features/performance/perfviewEditor.js';
-import { ITerminalService } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
-import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
-import { ILifecycleService } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
-import { ITimerService } from '@/vs/workbench/services/timer/browser/timerService.js';
+import { ITerminalService } from '@/workbench/contrib/terminal/browser/terminal.js';
+import { IExtensionService } from '@/workbench/services/extensions/common/extensions.js';
+import { ILifecycleService } from '@/workbench/services/lifecycle/common/lifecycle.js';
+import { ITimerService } from '@/workbench/services/timer/browser/timerService.js';
 
 suite('PerfModelContentProvider', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

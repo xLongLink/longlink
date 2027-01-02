@@ -5,25 +5,25 @@
 
 import assert from 'assert';
 
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { URI } from '@/base/common/uri.js';
 import { runWithFakedTimers } from '@web/tests/editor/core/common/timeTravelScheduler.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 
-import { CoreEditingCommands } from '@/vs/editor/browser/coreCommands.js';
-import { ISingleEditOperation } from '@/vs/editor/common/core/editOperation.js';
-import { IPosition, Position } from '@/vs/editor/common/core/position.js';
-import { IRange, Range } from '@/vs/editor/common/core/range.js';
-import { USUAL_WORD_SEPARATORS } from '@/vs/editor/common/core/wordHelper.js';
-import { Handler } from '@/vs/editor/common/editorCommon.js';
-import { ILanguageConfigurationService } from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
-import { ITextModel } from '@/vs/editor/common/model.js';
-import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
-import { DeleteAllLeftAction } from '@/vs/editor/contrib/linesOperations/browser/linesOperations.js';
-import { LinkedEditingContribution } from '@/vs/editor/contrib/linkedEditing/browser/linkedEditing.js';
-import { DeleteWordLeft } from '@/vs/editor/contrib/wordOperations/browser/wordOperations.js';
+import { CoreEditingCommands } from '@/editor/browser/coreCommands.js';
+import { ISingleEditOperation } from '@/editor/common/core/editOperation.js';
+import { IPosition, Position } from '@/editor/common/core/position.js';
+import { IRange, Range } from '@/editor/common/core/range.js';
+import { USUAL_WORD_SEPARATORS } from '@/editor/common/core/wordHelper.js';
+import { Handler } from '@/editor/common/editorCommon.js';
+import { ILanguageConfigurationService } from '@/editor/common/languages/languageConfigurationRegistry.js';
+import { ITextModel } from '@/editor/common/model.js';
+import { ILanguageFeaturesService } from '@/editor/common/services/languageFeatures.js';
+import { DeleteAllLeftAction } from '@/editor/contrib/linesOperations/browser/linesOperations.js';
+import { LinkedEditingContribution } from '@/editor/contrib/linkedEditing/browser/linkedEditing.js';
+import { DeleteWordLeft } from '@/editor/contrib/wordOperations/browser/wordOperations.js';
 import {
     createCodeEditorServices,
     instantiateTestCodeEditor,

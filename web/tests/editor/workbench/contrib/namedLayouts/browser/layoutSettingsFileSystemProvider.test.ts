@@ -5,16 +5,16 @@
 
 import assert from 'assert';
 
-import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { VSBuffer } from '@/base/common/buffer.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { FileChangeType, toFileSystemProviderErrorCode } from '@/vs/platform/files/common/files.js';
-import { StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+import { FileChangeType, toFileSystemProviderErrorCode } from '@/platform/files/common/files.js';
+import { StorageScope, StorageTarget } from '@/platform/storage/common/storage.js';
 
 import {
     getLayoutSettingsResource,
     LayoutSettingsFileSystemProvider
-} from '@/vs/workbench/contrib/namedLayouts/browser/layoutSettingsFileSystemProvider.js';
-import { NamedLayoutSettingsStore } from '@/vs/workbench/contrib/namedLayouts/browser/namedLayoutsService.js';
+} from '@/workbench/contrib/namedLayouts/browser/layoutSettingsFileSystemProvider.js';
+import { NamedLayoutSettingsStore } from '@/workbench/contrib/namedLayouts/browser/namedLayoutsService.js';
 import { TestStorageService } from '@web/tests/editor/workbench/common/workbenchTestServices.js';
 
 suite('LayoutSettingsFileSystemProvider', () => {

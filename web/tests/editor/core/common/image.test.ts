@@ -5,8 +5,8 @@
 
 import assert from 'assert';
 
-import { VSBuffer } from '@/vs/base/common/buffer.js';
-import { detectImageMimeType, readImageDimensions } from '@/vs/base/common/image.js';
+import { VSBuffer } from '@/base/common/buffer.js';
+import { detectImageMimeType, readImageDimensions } from '@/base/common/image.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 function buf(...bytes: number[]): VSBuffer {

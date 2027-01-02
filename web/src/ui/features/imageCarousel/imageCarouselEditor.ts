@@ -14,48 +14,48 @@ import {
     hide,
     reset,
     show
-} from '@/vs/base/browser/dom.js';
-import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+} from '@/base/browser/dom.js';
+import { StandardKeyboardEvent } from '@/base/browser/keyboardEvent.js';
 import { ActionViewItem, IActionViewItemOptions } from '@/ui/base/actionbar/actionViewItems.js';
-import { IAction, toAction } from '@/vs/base/common/actions.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { toErrorMessage } from '@/vs/base/common/errorMessage.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { KeyCode } from '@/vs/base/common/keyCodes.js';
-import { DisposableStore, MutableDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { getExtensionForMimeType, getMediaMime } from '@/vs/base/common/mime.js';
-import { extname } from '@/vs/base/common/path.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import { generateUuid } from '@/vs/base/common/uuid.js';
-import { localize } from '@/vs/nls.js';
+import { IAction, toAction } from '@/base/common/actions.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { toErrorMessage } from '@/base/common/errorMessage.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { KeyCode } from '@/base/common/keyCodes.js';
+import { DisposableStore, MutableDisposable, toDisposable } from '@/base/common/lifecycle.js';
+import { getExtensionForMimeType, getMediaMime } from '@/base/common/mime.js';
+import { extname } from '@/base/common/path.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import { generateUuid } from '@/base/common/uuid.js';
+import { localize } from '@/nls.js';
 import { WorkbenchToolBar } from '@/ui/base/actions/toolbar.js';
-import { IContextKey, IContextKeyService, RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
-import { ConfirmResult, IFileDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
-import { IEditorOptions } from '@/vs/platform/editor/common/editor.js';
-import { IFileService } from '@/vs/platform/files/common/files.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { INotificationService } from '@/vs/platform/notification/common/notification.js';
-import { IStorageService } from '@/vs/platform/storage/common/storage.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
-import { ISharedWebContentExtractorService } from '@/vs/platform/webContentExtractor/common/webContentExtractor.js';
+import { IContextKey, IContextKeyService, RawContextKey } from '@/platform/contextkey/common/contextkey.js';
+import { ConfirmResult, IFileDialogService } from '@/platform/dialogs/common/dialogs.js';
+import { IEditorOptions } from '@/platform/editor/common/editor.js';
+import { IFileService } from '@/platform/files/common/files.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { INotificationService } from '@/platform/notification/common/notification.js';
+import { IStorageService } from '@/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
+import { ISharedWebContentExtractorService } from '@/platform/webContentExtractor/common/webContentExtractor.js';
 
-import { downloadFile } from '@/vs/workbench/browser/download.js';
+import { downloadFile } from '@/workbench/browser/download.js';
 import { EditorPane } from '@/ui/workbench/parts/editor/editorPane.js';
-import { IEditorOpenContext } from '@/vs/workbench/common/editor.js';
-import { IEditorCloseHandler } from '@/vs/workbench/common/editor/editorInput.js';
-import { IEditorGroup } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorOpenContext } from '@/workbench/common/editor.js';
+import { IEditorCloseHandler } from '@/workbench/common/editor/editorInput.js';
+import { IEditorGroup } from '@/workbench/services/editor/common/editorGroupsService.js';
 import { IImageViewerEditorPane, ImageViewer } from '@/ui/features/mediaPreview/imageViewer.js';
-import { IWebviewElement, IWebviewService } from '@/vs/workbench/contrib/webview/browser/webview.js';
-import { ImageCarouselEditorInput } from '@/vs/workbench/contrib/imageCarousel/browser/imageCarouselEditorInput.js';
+import { IWebviewElement, IWebviewService } from '@/workbench/contrib/webview/browser/webview.js';
+import { ImageCarouselEditorInput } from '@/workbench/contrib/imageCarousel/browser/imageCarouselEditorInput.js';
 import {
     ICarouselImage,
     ICarouselSection,
     IImageCarouselMarkUp,
     IImageCarouselMarkUpResult,
     isVideoMimeType
-} from '@/vs/workbench/contrib/imageCarousel/browser/imageCarouselTypes.js';
+} from '@/workbench/contrib/imageCarousel/browser/imageCarouselTypes.js';
 
 /** Whether the Images Preview shows the markup of an image instead of its preview. */
 export const ImageCarouselMarkingUpContext = new RawContextKey<boolean>(

@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
 import '@/ui/workbench/parts/editor/media/editordroptarget.css';
-import { DataTransfers } from '@/vs/base/browser/dnd.js';
+import { DataTransfers } from '@/base/browser/dnd.js';
 import {
     $,
     addDisposableListener,
@@ -15,34 +15,34 @@ import {
     getWindow,
     isAncestor,
     isHTMLElement
-} from '@/vs/base/browser/dom.js';
-import { renderFormattedText } from '@/vs/base/browser/formattedTextRenderer.js';
+} from '@/base/browser/dom.js';
+import { renderFormattedText } from '@/base/browser/formattedTextRenderer.js';
 import { status } from '@/ui/base/aria/aria.js';
-import { RunOnceScheduler } from '@/vs/base/common/async.js';
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
-import { isMacintosh, isWeb } from '@/vs/base/common/platform.js';
-import { assertReturnsAllDefined, assertReturnsDefined } from '@/vs/base/common/types.js';
-import { localize } from '@/vs/nls.js';
-import { DraggedTreeItemsIdentifier } from '@/vs/editor/common/services/treeViewsDnd.js';
-import { ITreeViewsDnDService } from '@/vs/editor/common/services/treeViewsDndService.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
+import { RunOnceScheduler } from '@/base/common/async.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
+import { isMacintosh, isWeb } from '@/base/common/platform.js';
+import { assertReturnsAllDefined, assertReturnsDefined } from '@/base/common/types.js';
+import { localize } from '@/nls.js';
+import { DraggedTreeItemsIdentifier } from '@/editor/common/services/treeViewsDnd.js';
+import { ITreeViewsDnDService } from '@/editor/common/services/treeViewsDndService.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IDialogService } from '@/platform/dialogs/common/dialogs.js';
 import {
     CodeDataTransfers,
     containsDragType,
     Extensions as DragAndDropExtensions,
     IDragAndDropContributionRegistry,
     LocalSelectionTransfer
-} from '@/vs/platform/dnd/browser/dnd.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { Registry } from '@/vs/platform/registry/common/platform.js';
-import { activeContrastBorder } from '@/vs/platform/theme/common/colorRegistry.js';
-import { IThemeService, Themable } from '@/vs/platform/theme/common/themeService.js';
-import { isTemporaryWorkspace, IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
+} from '@/platform/dnd/browser/dnd.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { Registry } from '@/platform/registry/common/platform.js';
+import { activeContrastBorder } from '@/platform/theme/common/colorRegistry.js';
+import { IThemeService, Themable } from '@/platform/theme/common/themeService.js';
+import { isTemporaryWorkspace, IWorkspaceContextService } from '@/platform/workspace/common/workspace.js';
 
-import { EditorInputCapabilities, IEditorIdentifier, IUntypedEditorInput } from '@/vs/workbench/common/editor.js';
-import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
-import { EDITOR_DRAG_AND_DROP_BACKGROUND } from '@/vs/workbench/common/theme.js';
+import { EditorInputCapabilities, IEditorIdentifier, IUntypedEditorInput } from '@/workbench/common/editor.js';
+import { EditorInput } from '@/workbench/common/editor/editorInput.js';
+import { EDITOR_DRAG_AND_DROP_BACKGROUND } from '@/workbench/common/theme.js';
 import {
     GroupDirection,
     IEditorDropTargetDelegate,
@@ -50,8 +50,8 @@ import {
     IEditorGroupsService,
     IMergeGroupOptions,
     MergeGroupMode
-} from '@/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+} from '@/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/workbench/services/editor/common/editorService.js';
 import {
     DraggedEditorGroupIdentifier,
     DraggedEditorIdentifier,
@@ -63,16 +63,16 @@ import {
     PASS_THROUGH_MODIFIER_LABEL,
     registerPassThroughDropTarget,
     ResourcesDropHandler
-} from '@/vs/workbench/browser/dnd.js';
+} from '@/workbench/browser/dnd.js';
 import {
     DEFAULT_EDITOR_MIN_DIMENSIONS,
     GroupTransferKind,
     IEditorGroupsView,
     IEditorGroupView,
     prepareMoveCopyEditors
-} from '@/vs/workbench/browser/parts/editor/editor.js';
-import { getPartName } from '@/vs/workbench/browser/parts/editor/editorPartActions.js';
-import { getEditorsTransferVeto, showEditorTransferVeto } from '@/vs/workbench/browser/parts/editor/editorTransferVeto.js';
+} from '@/workbench/browser/parts/editor/editor.js';
+import { getPartName } from '@/workbench/browser/parts/editor/editorPartActions.js';
+import { getEditorsTransferVeto, showEditorTransferVeto } from '@/workbench/browser/parts/editor/editorTransferVeto.js';
 
 interface IDropOperation {
     splitDirection?: GroupDirection;

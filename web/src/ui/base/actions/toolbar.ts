@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { addDisposableListener, getWindow } from '@/vs/base/browser/dom.js';
-import { StandardMouseEvent } from '@/vs/base/browser/mouseEvent.js';
+import { addDisposableListener, getWindow } from '@/base/browser/dom.js';
+import { StandardMouseEvent } from '@/base/browser/mouseEvent.js';
 import { IToolBarOptions, ToggleMenuAction, ToolBar } from '@/ui/base/toolbar/toolbar.js';
 import {
     IAction,
@@ -13,21 +13,21 @@ import {
     toAction,
     WorkbenchActionExecutedClassification,
     WorkbenchActionExecutedEvent
-} from '@/vs/base/common/actions.js';
-import { coalesceInPlace } from '@/vs/base/common/arrays.js';
-import { intersection } from '@/vs/base/common/collections.js';
-import { BugIndicatingError } from '@/vs/base/common/errors.js';
-import { Emitter } from '@/vs/base/common/event.js';
-import { Iterable } from '@/vs/base/common/iterator.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { localize } from '@/vs/nls.js';
+} from '@/base/common/actions.js';
+import { coalesceInPlace } from '@/base/common/arrays.js';
+import { intersection } from '@/base/common/collections.js';
+import { BugIndicatingError } from '@/base/common/errors.js';
+import { Emitter } from '@/base/common/event.js';
+import { Iterable } from '@/base/common/iterator.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { localize } from '@/nls.js';
 
-import { ICommandService } from '@/vs/platform/commands/common/commands.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { ICommandService } from '@/platform/commands/common/commands.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/platform/contextview/browser/contextView.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
 import {
     IMenu,
     IMenuActionOptions,
@@ -35,9 +35,9 @@ import {
     MenuId,
     MenuItemAction,
     SubmenuItemAction
-} from '@/vs/platform/actions/common/actions.js';
-import { createConfigureKeybindingAction } from '@/vs/platform/actions/common/menuService.js';
-import { IActionViewItemService } from '@/vs/platform/actions/browser/actionViewItemService.js';
+} from '@/platform/actions/common/actions.js';
+import { createConfigureKeybindingAction } from '@/platform/actions/common/menuService.js';
+import { IActionViewItemService } from '@/platform/actions/browser/actionViewItemService.js';
 import { createActionViewItem, getActionBarActions } from '@/ui/base/actions/menuEntryActionViewItem.js';
 
 export const enum HiddenItemStrategy {

@@ -4,22 +4,22 @@
  *--------------------------------------------------------------------------------------------*/
 import assert from 'assert';
 
-import { AsyncIterableProducer } from '@/vs/base/common/async.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { AsyncIterableProducer } from '@/base/common/async.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 import {
     INotebookVariableElement,
     NotebookVariableDataSource
-} from '@/vs/workbench/contrib/notebook/browser/contrib/notebookVariables/notebookVariablesDataSource.js';
-import { NotebookTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
+} from '@/workbench/contrib/notebook/browser/contrib/notebookVariables/notebookVariablesDataSource.js';
+import { NotebookTextModel } from '@/workbench/contrib/notebook/common/model/notebookTextModel.js';
 import {
     INotebookKernel,
     INotebookKernelService,
     VariablesResult
-} from '@/vs/workbench/contrib/notebook/common/notebookKernelService.js';
+} from '@/workbench/contrib/notebook/common/notebookKernelService.js';
 
 suite('NotebookVariableDataSource', () => {
     let dataSource: NotebookVariableDataSource;

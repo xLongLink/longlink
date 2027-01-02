@@ -7,11 +7,11 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import type { Position } from '@/vs/editor/common/core/position.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { StandardTokenType } from '@/vs/editor/common/encodedTokenAttributes.js';
-import type { ITextModel } from '@/vs/editor/common/model.js';
-import { RenameInferenceEngine } from '@/vs/editor/contrib/inlineCompletions/browser/model/renameSymbolProcessor.js';
+import type { Position } from '@/editor/common/core/position.js';
+import { Range } from '@/editor/common/core/range.js';
+import { StandardTokenType } from '@/editor/common/encodedTokenAttributes.js';
+import type { ITextModel } from '@/editor/common/model.js';
+import { RenameInferenceEngine } from '@/editor/contrib/inlineCompletions/browser/model/renameSymbolProcessor.js';
 import { createTextModel } from '@web/tests/editor/editor/common/testTextModel.js';
 
 class TestRenameInferenceEngine extends RenameInferenceEngine {

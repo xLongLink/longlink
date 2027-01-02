@@ -4,18 +4,18 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@/ui/editor/viewParts/overlayWidgets/overlayWidgets.css';
-import * as dom from '@/vs/base/browser/dom.js';
-import { createFastDomNode, FastDomNode } from '@/vs/base/browser/fastDomNode.js';
+import * as dom from '@/base/browser/dom.js';
+import { createFastDomNode, FastDomNode } from '@/base/browser/fastDomNode.js';
 
-import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
-import * as viewEvents from '@/vs/editor/common/viewEvents.js';
-import { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
+import { EditorOption } from '@/editor/common/config/editorOptions.js';
+import * as viewEvents from '@/editor/common/viewEvents.js';
+import { ViewContext } from '@/editor/common/viewModel/viewContext.js';
 import {
     IOverlayWidget,
     IOverlayWidgetPosition,
     IOverlayWidgetPositionCoordinates,
     OverlayWidgetPositionPreference
-} from '@/vs/editor/browser/editorBrowser.js';
+} from '@/editor/browser/editorBrowser.js';
 import { RenderingContext, RestrictedRenderingContext } from '@/ui/editor/view/renderingContext.js';
 import { PartFingerprint, PartFingerprints, ViewPart } from '@/ui/editor/view/viewPart.js';
 

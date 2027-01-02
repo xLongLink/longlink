@@ -4,10 +4,10 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@/ui/features/notebook/diff/notebookDiff.css';
-import * as DOM from '@/vs/base/browser/dom.js';
-import * as domStylesheets from '@/vs/base/browser/domStylesheets.js';
-import { IMouseWheelEvent } from '@/vs/base/browser/mouseEvent.js';
-import { PixelRatio } from '@/vs/base/browser/pixelRatio.js';
+import * as DOM from '@/base/browser/dom.js';
+import * as domStylesheets from '@/base/browser/domStylesheets.js';
+import { IMouseWheelEvent } from '@/base/browser/mouseEvent.js';
+import { PixelRatio } from '@/base/browser/pixelRatio.js';
 import { IListMouseEvent, IListRenderer, IListVirtualDelegate } from '@/ui/base/list/list.js';
 import {
     IListOptions,
@@ -16,29 +16,29 @@ import {
     IStyleController,
     MouseController
 } from '@/ui/base/list/listWidget.js';
-import { DisposableStore, IDisposable } from '@/vs/base/common/lifecycle.js';
-import { localize } from '@/vs/nls.js';
-import { IEditorConstructionOptions } from '@/vs/editor/browser/config/editorConfiguration.js';
-import { IDiffEditorConstructionOptions } from '@/vs/editor/browser/editorBrowser.js';
-import { EditorExtensionsRegistry } from '@/vs/editor/browser/editorExtensions.js';
+import { DisposableStore, IDisposable } from '@/base/common/lifecycle.js';
+import { localize } from '@/nls.js';
+import { IEditorConstructionOptions } from '@/editor/browser/config/editorConfiguration.js';
+import { IDiffEditorConstructionOptions } from '@/editor/browser/editorBrowser.js';
+import { EditorExtensionsRegistry } from '@/editor/browser/editorExtensions.js';
 import { CodeEditorWidget } from '@/ui/editor/widget/codeEditor/codeEditorWidget.js';
 import { DiffEditorWidget } from '@/ui/editor/widget/diffEditor/diffEditorWidget.js';
-import { IEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
-import { createBareFontInfoFromRawSettings } from '@/vs/editor/common/config/fontInfoFromSettings.js';
-import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
+import { IEditorOptions } from '@/editor/common/config/editorOptions.js';
+import { createBareFontInfoFromRawSettings } from '@/editor/common/config/fontInfoFromSettings.js';
+import { IAccessibilityService } from '@/platform/accessibility/common/accessibility.js';
 import { WorkbenchToolBar } from '@/ui/base/actions/toolbar.js';
-import { IMenuService, MenuItemAction } from '@/vs/platform/actions/common/actions.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { IListService, IWorkbenchListOptions, WorkbenchList } from '@/vs/platform/list/browser/listService.js';
-import { INotificationService } from '@/vs/platform/notification/common/notification.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { IMenuService, MenuItemAction } from '@/platform/actions/common/actions.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/platform/contextview/browser/contextView.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { IListService, IWorkbenchListOptions, WorkbenchList } from '@/platform/list/browser/listService.js';
+import { INotificationService } from '@/platform/notification/common/notification.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
 
 import { CodiconActionViewItem } from '@/ui/features/notebook/view/cellParts/cellActionView.js';
-import { fixedDiffEditorOptions, fixedEditorOptions } from '@/vs/workbench/contrib/notebook/browser/diff/diffCellEditorOptions.js';
+import { fixedDiffEditorOptions, fixedEditorOptions } from '@/workbench/contrib/notebook/browser/diff/diffCellEditorOptions.js';
 import {
     CellDiffPlaceholderElement,
     CollapsedCellOverlayWidget,
@@ -55,7 +55,7 @@ import {
     NotebookDocumentMetadataViewModel,
     SideBySideDiffElementViewModel,
     SingleSideDiffElementViewModel
-} from '@/vs/workbench/contrib/notebook/browser/diff/diffElementViewModel.js';
+} from '@/workbench/contrib/notebook/browser/diff/diffElementViewModel.js';
 import {
     CellDiffPlaceholderRenderTemplate,
     CellDiffSideBySideRenderTemplate,
@@ -63,7 +63,7 @@ import {
     DIFF_CELL_MARGIN,
     INotebookTextDiffEditor,
     NotebookDocumentDiffElementRenderTemplate
-} from '@/vs/workbench/contrib/notebook/browser/diff/notebookDiffEditorBrowser.js';
+} from '@/workbench/contrib/notebook/browser/diff/notebookDiffEditorBrowser.js';
 
 export class NotebookCellTextDiffListDelegate implements IListVirtualDelegate<IDiffElementViewModelBase> {
     private readonly lineHeight: number;

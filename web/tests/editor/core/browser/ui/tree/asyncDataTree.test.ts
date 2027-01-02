@@ -14,8 +14,8 @@ import {
 import { ICompressedTreeNode } from '@/ui/base/tree/compressedObjectTreeModel.js';
 import { ICompressibleTreeRenderer } from '@/ui/base/tree/objectTree.js';
 import { IAsyncDataSource, ITreeNode } from '@/ui/base/tree/tree.js';
-import { asPromise, timeout } from '@/vs/base/common/async.js';
-import { Iterable } from '@/vs/base/common/iterator.js';
+import { asPromise, timeout } from '@/base/common/async.js';
+import { Iterable } from '@/base/common/iterator.js';
 import { runWithFakedTimers } from '@web/tests/editor/core/common/timeTravelScheduler.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 

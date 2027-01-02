@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Event } from '@/vs/base/common/event.js';
-import { DisposableMap, IDisposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
-import { IExtUri } from '@/vs/base/common/resources.js';
-import { URI } from '@/vs/base/common/uri.js';
-import { ITextResourceConfigurationService } from '@/vs/editor/common/services/textResourceConfiguration.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IStorageService } from '@/vs/platform/storage/common/storage.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { Event } from '@/base/common/event.js';
+import { DisposableMap, IDisposable, MutableDisposable } from '@/base/common/lifecycle.js';
+import { IExtUri } from '@/base/common/resources.js';
+import { URI } from '@/base/common/uri.js';
+import { ITextResourceConfigurationService } from '@/editor/common/services/textResourceConfiguration.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IStorageService } from '@/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
 
 import {
     EditorResourceAccessor,
@@ -19,10 +19,10 @@ import {
     IEditorMemento,
     IEditorOpenContext,
     SideBySideEditor
-} from '@/vs/workbench/common/editor.js';
-import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
-import { IEditorGroup, IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+} from '@/workbench/common/editor.js';
+import { EditorInput } from '@/workbench/common/editor/editorInput.js';
+import { IEditorGroup, IEditorGroupsService } from '@/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/workbench/services/editor/common/editorService.js';
 import { EditorPane } from '@/ui/workbench/parts/editor/editorPane.js';
 
 /**

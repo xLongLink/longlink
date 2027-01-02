@@ -5,12 +5,12 @@
 
 import assert from 'assert';
 
-import { PolicyName } from '@/vs/base/common/policy.js';
+import { PolicyName } from '@/base/common/policy.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { AbstractPolicyService, PolicyValue, PolicyValueSource } from '@/vs/platform/policy/common/policy.js';
+import { AbstractPolicyService, PolicyValue, PolicyValueSource } from '@/platform/policy/common/policy.js';
 import * as sinon from 'sinon';
 
-import { PolicyTelemetryContribution } from '@/vs/workbench/services/policies/browser/policyTelemetry.contribution.js';
+import { PolicyTelemetryContribution } from '@/workbench/services/policies/browser/policyTelemetry.contribution.js';
 
 class TestPolicyService extends AbstractPolicyService {
     setPolicy(name: PolicyName, value: PolicyValue, source?: PolicyValueSource): void {

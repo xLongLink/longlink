@@ -5,14 +5,14 @@
 
 import assert from 'assert';
 
-import { URI } from '@/vs/base/common/uri.js';
+import { URI } from '@/base/common/uri.js';
 import { upcastPartial } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IConfigurationChangeEvent } from '@/vs/platform/configuration/common/configuration.js';
+import { IConfigurationChangeEvent } from '@/platform/configuration/common/configuration.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
-import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
+import { IWorkspaceContextService } from '@/platform/workspace/common/workspace.js';
 
-import { ExcludeResourceGlobMatcher, ResourceGlobMatcher } from '@/vs/workbench/common/resources.js';
+import { ExcludeResourceGlobMatcher, ResourceGlobMatcher } from '@/workbench/common/resources.js';
 import { TestContextService } from '@web/tests/editor/workbench/common/workbenchTestServices.js';
 
 suite('ResourceGlobMatcher', () => {

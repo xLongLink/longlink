@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as DOM from '@/vs/base/browser/dom.js';
-import { DomEmitter } from '@/vs/base/browser/event.js';
+import * as DOM from '@/base/browser/dom.js';
+import { DomEmitter } from '@/base/browser/event.js';
 import { ActionBar } from '@/ui/base/actionbar/actionbar.js';
 import { HighlightedLabel } from '@/ui/base/highlightedlabel/highlightedLabel.js';
 import { IListElementRenderDetails } from '@/ui/base/list/list.js';
@@ -15,30 +15,30 @@ import {
     ITableRenderer,
     ITableVirtualDelegate
 } from '@/ui/base/table/table.js';
-import { IAction } from '@/vs/base/common/actions.js';
-import { Event } from '@/vs/base/common/event.js';
-import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
-import Severity from '@/vs/base/common/severity.js';
-import { isUndefinedOrNull } from '@/vs/base/common/types.js';
-import { localize } from '@/vs/nls.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { ILabelService } from '@/vs/platform/label/common/label.js';
-import { IOpenEvent, IWorkbenchTableOptions, WorkbenchTable } from '@/vs/platform/list/browser/listService.js';
-import { MarkerSeverity } from '@/vs/platform/markers/common/markers.js';
-import { unsupportedSchemas } from '@/vs/platform/markers/common/markerService.js';
+import { IAction } from '@/base/common/actions.js';
+import { Event } from '@/base/common/event.js';
+import { Disposable, DisposableStore } from '@/base/common/lifecycle.js';
+import Severity from '@/base/common/severity.js';
+import { isUndefinedOrNull } from '@/base/common/types.js';
+import { localize } from '@/nls.js';
+import { Range } from '@/editor/common/core/range.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IHoverService } from '@/platform/hover/browser/hover.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { ILabelService } from '@/platform/label/common/label.js';
+import { IOpenEvent, IWorkbenchTableOptions, WorkbenchTable } from '@/platform/list/browser/listService.js';
+import { MarkerSeverity } from '@/platform/markers/common/markers.js';
+import { unsupportedSchemas } from '@/platform/markers/common/markerService.js';
 import { Link } from '@/ui/base/link/link.js';
-import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
+import { IOpenerService } from '@/platform/opener/common/opener.js';
 
-import { FilterOptions } from '@/vs/workbench/contrib/markers/browser/markersFilterOptions.js';
-import { compareMarkersByUri, Marker, MarkerTableItem, ResourceMarkers } from '@/vs/workbench/contrib/markers/browser/markersModel.js';
+import { FilterOptions } from '@/workbench/contrib/markers/browser/markersFilterOptions.js';
+import { compareMarkersByUri, Marker, MarkerTableItem, ResourceMarkers } from '@/workbench/contrib/markers/browser/markersModel.js';
 import { MarkersViewModel } from '@/ui/features/markers/markersTreeViewer.js';
 import { IProblemsWidget } from '@/ui/features/markers/markersView.js';
 import { QuickFixActionViewItem } from '@/ui/features/markers/quickFixActionViewItem.js';
-import { QuickFixAction } from '@/vs/workbench/contrib/markers/browser/markersViewActions.js';
-import Messages from '@/vs/workbench/contrib/markers/browser/messages.js';
+import { QuickFixAction } from '@/workbench/contrib/markers/browser/markersViewActions.js';
+import Messages from '@/workbench/contrib/markers/browser/messages.js';
 
 const $ = DOM.$;
 

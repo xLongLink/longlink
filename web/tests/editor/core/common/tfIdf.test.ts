@@ -5,8 +5,8 @@
 
 import assert from 'assert';
 
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { TfIdfCalculator, TfIdfDocument, TfIdfScore } from '@/vs/base/common/tfIdf.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { TfIdfCalculator, TfIdfDocument, TfIdfScore } from '@/base/common/tfIdf.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 /**

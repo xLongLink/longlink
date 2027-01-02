@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Dimension, reset } from '@/vs/base/browser/dom.js';
+import { Dimension, reset } from '@/base/browser/dom.js';
 import {
     Grid,
     GridNodeDescriptor,
@@ -12,10 +12,10 @@ import {
     SerializableGrid
 } from '@/ui/base/grid/grid.js';
 import { Orientation } from '@/ui/base/splitview/splitview.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { Color } from '@/vs/base/common/color.js';
-import { BugIndicatingError, onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { Color } from '@/base/common/color.js';
+import { BugIndicatingError, onUnexpectedError } from '@/base/common/errors.js';
+import { Emitter, Event } from '@/base/common/event.js';
 import {
     Disposable,
     DisposableStore,
@@ -23,7 +23,7 @@ import {
     MutableDisposable,
     thenIfNotDisposed,
     toDisposable
-} from '@/vs/base/common/lifecycle.js';
+} from '@/base/common/lifecycle.js';
 import {
     autorun,
     autorunWithStore,
@@ -31,25 +31,25 @@ import {
     IReader,
     observableValue,
     transaction
-} from '@/vs/base/common/observable.js';
-import { basename, isEqual } from '@/vs/base/common/resources.js';
-import { isDefined } from '@/vs/base/common/types.js';
-import { URI } from '@/vs/base/common/uri.js';
+} from '@/base/common/observable.js';
+import { basename, isEqual } from '@/base/common/resources.js';
+import { isDefined } from '@/base/common/types.js';
+import { URI } from '@/base/common/uri.js';
 import '@/ui/features/mergeEditor/view/media/mergeEditor.css';
-import { localize } from '@/vs/nls.js';
-import { ICodeEditor, IViewZoneChangeAccessor } from '@/vs/editor/browser/editorBrowser.js';
-import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
-import { IEditorOptions as ICodeEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
-import { ICodeEditorViewState, ScrollType } from '@/vs/editor/common/editorCommon.js';
-import { ITextModel } from '@/vs/editor/common/model.js';
-import { ITextResourceConfigurationService } from '@/vs/editor/common/services/textResourceConfiguration.js';
-import { IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IEditorOptions, ITextEditorOptions, ITextResourceEditorInput } from '@/vs/platform/editor/common/editor.js';
-import { IFileService } from '@/vs/platform/files/common/files.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { localize } from '@/nls.js';
+import { ICodeEditor, IViewZoneChangeAccessor } from '@/editor/browser/editorBrowser.js';
+import { ICodeEditorService } from '@/editor/browser/services/codeEditorService.js';
+import { IEditorOptions as ICodeEditorOptions } from '@/editor/common/config/editorOptions.js';
+import { ICodeEditorViewState, ScrollType } from '@/editor/common/editorCommon.js';
+import { ITextModel } from '@/editor/common/model.js';
+import { ITextResourceConfigurationService } from '@/editor/common/services/textResourceConfiguration.js';
+import { IContextKey, IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IEditorOptions, ITextEditorOptions, ITextResourceEditorInput } from '@/platform/editor/common/editor.js';
+import { IFileService } from '@/platform/files/common/files.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
 
 import { AbstractTextEditor } from '@/ui/workbench/parts/editor/textEditor.js';
 import {
@@ -57,18 +57,18 @@ import {
     EditorInputWithOptions,
     IEditorOpenContext,
     IResourceMergeEditorInput
-} from '@/vs/workbench/common/editor.js';
-import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
-import { applyTextEditorOptions } from '@/vs/workbench/common/editor/editorOptions.js';
-import { IEditorGroup, IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+} from '@/workbench/common/editor.js';
+import { EditorInput } from '@/workbench/common/editor/editorInput.js';
+import { applyTextEditorOptions } from '@/workbench/common/editor/editorOptions.js';
+import { IEditorGroup, IEditorGroupsService } from '@/workbench/services/editor/common/editorGroupsService.js';
 import {
     IEditorResolverService,
     MergeEditorInputFactoryFunction,
     RegisteredEditorPriority
-} from '@/vs/workbench/services/editor/common/editorResolverService.js';
-import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
-import { readTransientState, writeTransientState } from '@/vs/workbench/contrib/codeEditor/browser/toggleWordWrap.js';
-import { settingsSashBorder } from '@/vs/workbench/contrib/preferences/common/settingsEditorColorRegistry.js';
+} from '@/workbench/services/editor/common/editorResolverService.js';
+import { IEditorService } from '@/workbench/services/editor/common/editorService.js';
+import { readTransientState, writeTransientState } from '@/workbench/contrib/codeEditor/browser/toggleWordWrap.js';
+import { settingsSashBorder } from '@/workbench/contrib/preferences/common/settingsEditorColorRegistry.js';
 import {
     ctxIsMergeEditor,
     ctxMergeBaseUri,
@@ -78,16 +78,16 @@ import {
     ctxMergeEditorShowNonConflictingChanges,
     ctxMergeResultUri,
     MergeEditorLayoutKind
-} from '@/vs/workbench/contrib/mergeEditor/common/mergeEditor.js';
-import { MergeEditorInput } from '@/vs/workbench/contrib/mergeEditor/browser/mergeEditorInput.js';
-import { IMergeEditorInputModel } from '@/vs/workbench/contrib/mergeEditor/browser/mergeEditorInputModel.js';
-import { MergeEditorModel } from '@/vs/workbench/contrib/mergeEditor/browser/model/mergeEditorModel.js';
-import { deepMerge, PersistentStore } from '@/vs/workbench/contrib/mergeEditor/browser/utils.js';
+} from '@/workbench/contrib/mergeEditor/common/mergeEditor.js';
+import { MergeEditorInput } from '@/workbench/contrib/mergeEditor/browser/mergeEditorInput.js';
+import { IMergeEditorInputModel } from '@/workbench/contrib/mergeEditor/browser/mergeEditorInputModel.js';
+import { MergeEditorModel } from '@/workbench/contrib/mergeEditor/browser/model/mergeEditorModel.js';
+import { deepMerge, PersistentStore } from '@/workbench/contrib/mergeEditor/browser/utils.js';
 import { BaseCodeEditorView } from '@/ui/features/mergeEditor/view/editors/baseCodeEditorView.js';
-import { ScrollSynchronizer } from '@/vs/workbench/contrib/mergeEditor/browser/view/scrollSynchronizer.js';
-import { MergeEditorViewModel } from '@/vs/workbench/contrib/mergeEditor/browser/view/viewModel.js';
+import { ScrollSynchronizer } from '@/workbench/contrib/mergeEditor/browser/view/scrollSynchronizer.js';
+import { MergeEditorViewModel } from '@/workbench/contrib/mergeEditor/browser/view/viewModel.js';
 import { ViewZoneComputer } from '@/ui/features/mergeEditor/view/viewZones.js';
-import '@/vs/workbench/contrib/mergeEditor/browser/view/colors.js';
+import '@/workbench/contrib/mergeEditor/browser/view/colors.js';
 import { InputCodeEditorView } from '@/ui/features/mergeEditor/view/editors/inputCodeEditorView.js';
 import { ResultCodeEditorView } from '@/ui/features/mergeEditor/view/editors/resultCodeEditorView.js';
 

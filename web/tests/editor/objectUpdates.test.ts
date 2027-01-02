@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test';
-import { mixin } from '@/vs/base/common/objects';
-import { deepAssign, deepAssignDeleteNulls } from '@/vs/base/common/observableInternal/logging/debugger/utils';
-import { EditorOptions } from '@/vs/editor/common/config/editorOptions';
+import { mixin } from '@/base/common/objects';
+import { deepAssign, deepAssignDeleteNulls } from '@/base/common/observableInternal/logging/debugger/utils';
+import { EditorOptions } from '@/editor/common/config/editorOptions';
 
 type Options = typeof EditorOptions.minimap.defaultValue;
 const updates: Record<string, (target: Options, update: Options) => void> = {

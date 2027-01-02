@@ -7,8 +7,8 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { Range } from '@/vs/editor/common/core/range.js';
-import { MetadataConsts } from '@/vs/editor/common/encodedTokenAttributes.js';
+import { Range } from '@/editor/common/core/range.js';
+import { MetadataConsts } from '@/editor/common/encodedTokenAttributes.js';
 import {
     EncodedTokenizationResult,
     IBackgroundTokenizationStore,
@@ -17,11 +17,11 @@ import {
     ITokenizationSupport,
     TokenizationRegistry,
     TokenizationResult
-} from '@/vs/editor/common/languages.js';
-import { ITextModel } from '@/vs/editor/common/model.js';
-import { computeIndentLevel } from '@/vs/editor/common/model/utils.js';
-import { ContiguousMultilineTokensBuilder } from '@/vs/editor/common/tokens/contiguousMultilineTokensBuilder.js';
-import { LineTokens } from '@/vs/editor/common/tokens/lineTokens.js';
+} from '@/editor/common/languages.js';
+import { ITextModel } from '@/editor/common/model.js';
+import { computeIndentLevel } from '@/editor/common/model/utils.js';
+import { ContiguousMultilineTokensBuilder } from '@/editor/common/tokens/contiguousMultilineTokensBuilder.js';
+import { LineTokens } from '@/editor/common/tokens/lineTokens.js';
 import { TestLineToken, TestLineTokenFactory } from '@web/tests/editor/editor/common/core/testLineToken.js';
 import { createTextModel } from '@web/tests/editor/editor/common/testTextModel.js';
 

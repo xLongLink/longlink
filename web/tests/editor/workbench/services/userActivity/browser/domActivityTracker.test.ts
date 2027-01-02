@@ -9,8 +9,8 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 import * as sinon from 'sinon';
 
-import { DomActivityTracker } from '@/vs/workbench/services/userActivity/browser/domActivityTracker.js';
-import { UserActivityService } from '@/vs/workbench/services/userActivity/common/userActivityService.js';
+import { DomActivityTracker } from '@/workbench/services/userActivity/browser/domActivityTracker.js';
+import { UserActivityService } from '@/workbench/services/userActivity/common/userActivityService.js';
 
 suite('DomActivityTracker', () => {
     let uas: UserActivityService;

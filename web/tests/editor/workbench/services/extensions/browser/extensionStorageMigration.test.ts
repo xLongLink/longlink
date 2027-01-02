@@ -5,30 +5,30 @@
 
 import assert from 'assert';
 
-import { VSBuffer } from '@/vs/base/common/buffer.js';
-import { joinPath } from '@/vs/base/common/resources.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { VSBuffer } from '@/base/common/buffer.js';
+import { joinPath } from '@/base/common/resources.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
+import { IEnvironmentService } from '@/platform/environment/common/environment.js';
 import {
     ExtensionStorageService,
     IExtensionStorageService
-} from '@/vs/platform/extensionManagement/common/extensionStorage.js';
-import { IFileService } from '@/vs/platform/files/common/files.js';
-import { NullLogService } from '@/vs/platform/log/common/log.js';
-import { IStorageService, StorageScope } from '@/vs/platform/storage/common/storage.js';
+} from '@/platform/extensionManagement/common/extensionStorage.js';
+import { IFileService } from '@/platform/files/common/files.js';
+import { NullLogService } from '@/platform/log/common/log.js';
+import { IStorageService, StorageScope } from '@/platform/storage/common/storage.js';
 import { createInMemoryFileService } from '@web/tests/editor/platform/files/common/inMemoryFileService.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 import { TestWorkspace } from '@web/tests/editor/platform/workspace/common/testWorkspace.js';
-import { UriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentityService.js';
+import { UriIdentityService } from '@/platform/uriIdentity/common/uriIdentityService.js';
 import {
     IUserDataProfilesService,
     UserDataProfilesService
-} from '@/vs/platform/userDataProfile/common/userDataProfile.js';
+} from '@/platform/userDataProfile/common/userDataProfile.js';
 
-import { migrateExtensionStorage } from '@/vs/workbench/services/extensions/common/extensionStorageMigration.js';
-import { IUserDataProfileService } from '@/vs/workbench/services/userDataProfile/common/userDataProfile.js';
-import { UserDataProfileService } from '@/vs/workbench/services/userDataProfile/common/userDataProfileService.js';
+import { migrateExtensionStorage } from '@/workbench/services/extensions/common/extensionStorageMigration.js';
+import { IUserDataProfileService } from '@/workbench/services/userDataProfile/common/userDataProfile.js';
+import { UserDataProfileService } from '@/workbench/services/userDataProfile/common/userDataProfileService.js';
 import { workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 
 suite('ExtensionStorageMigration', () => {

@@ -5,9 +5,9 @@
 
 import assert from 'assert';
 
-import { timeout } from '@/vs/base/common/async.js';
-import { errorHandler, setUnexpectedErrorHandler } from '@/vs/base/common/errors.js';
-import { autorun, constObservable, IObservable, observableValue } from '@/vs/base/common/observable.js';
+import { timeout } from '@/base/common/async.js';
+import { errorHandler, setUnexpectedErrorHandler } from '@/base/common/errors.js';
+import { autorun, constObservable, IObservable, observableValue } from '@/base/common/observable.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 import { ICompressedVirtualizedScrollViewContext } from '@/ui/editor/widget/multiDiffEditor/compressedVirtualizedScrollView.js';
@@ -16,8 +16,8 @@ import {
     VirtualizedItemBinding,
     VirtualizedItemManager,
     VirtualizedItemTemplate
-} from '@/vs/editor/browser/widget/multiDiffEditor/virtualizedItemManager.js';
-import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
+} from '@/editor/browser/widget/multiDiffEditor/virtualizedItemManager.js';
+import { OffsetRange } from '@/editor/common/core/ranges/offsetRange.js';
 
 suite('VirtualizedItemManager', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

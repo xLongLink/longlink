@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { KeyCode } from '@/vs/base/common/keyCodes.js';
-import { Disposable } from '@/vs/base/common/lifecycle.js';
-import * as dom from '@/vs/base/browser/dom.js';
-import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import { KeyCode } from '@/base/common/keyCodes.js';
+import { Disposable } from '@/base/common/lifecycle.js';
+import * as dom from '@/base/browser/dom.js';
+import { StandardKeyboardEvent } from '@/base/browser/keyboardEvent.js';
 import { DomScrollableElement } from '@/ui/base/scrollbar/scrollableElement.js';
 import '@/ui/base/hover/hoverWidget.css';
-import { localize } from '@/vs/nls.js';
+import { localize } from '@/nls.js';
 
 const $ = dom.$;
 

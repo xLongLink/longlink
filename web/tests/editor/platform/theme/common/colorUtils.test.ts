@@ -5,10 +5,10 @@
 
 import assert from 'assert';
 
-import { RGBA } from '@/vs/base/common/color.js';
+import { RGBA } from '@/base/common/color.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { executeTransform, lighten, withOpacity } from '@/vs/platform/theme/common/colorUtils.js';
+import { executeTransform, lighten, withOpacity } from '@/platform/theme/common/colorUtils.js';
 import { TestColorTheme } from '@web/tests/editor/platform/theme/common/testThemeService.js';
 
 suite('Color transforms', () => {

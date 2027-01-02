@@ -3,17 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
 import '@/ui/workbench/parts/views/media/viewTitleBadge.css';
-import { $, append } from '@/vs/base/browser/dom.js';
+import { $, append } from '@/base/browser/dom.js';
 import type { IManagedHover } from '@/ui/base/hover/hover.js';
 import { getDefaultHoverDelegate } from '@/ui/base/hover/hoverDelegateFactory.js';
-import { Emitter } from '@/vs/base/common/event.js';
-import { Disposable } from '@/vs/base/common/lifecycle.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
+import { Emitter } from '@/base/common/event.js';
+import { Disposable } from '@/base/common/lifecycle.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import { IHoverService } from '@/platform/hover/browser/hover.js';
 
-import { IActivityService, IViewTitleBadge } from '@/vs/workbench/services/activity/common/activity.js';
+import { IActivityService, IViewTitleBadge } from '@/workbench/services/activity/common/activity.js';
 
 /**
  * Renders the {@link IViewTitleBadge} of a view, as {@link IActivityService.showViewTitleBadge} shows it, after its title.

@@ -5,17 +5,17 @@
 
 import assert from 'assert';
 
-import { asPromise } from '@/vs/base/common/async.js';
+import { asPromise } from '@/base/common/async.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { CommandsRegistry } from '@/vs/platform/commands/common/commands.js';
-import { IOpenerService, OpenOptions } from '@/vs/platform/opener/common/opener.js';
-import { IQuickInputService } from '@/vs/platform/quickinput/common/quickInput.js';
-import { IStorageService } from '@/vs/platform/storage/common/storage.js';
+import { CommandsRegistry } from '@/platform/commands/common/commands.js';
+import { IOpenerService, OpenOptions } from '@/platform/opener/common/opener.js';
+import { IQuickInputService } from '@/platform/quickinput/common/quickInput.js';
+import { IStorageService } from '@/platform/storage/common/storage.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 
 import { TestStorageService } from '@web/tests/editor/workbench/common/workbenchTestServices.js';
-import '@/vs/workbench/contrib/url/browser/url.contribution.js';
+import '@/workbench/contrib/url/browser/url.contribution.js';
 
 suite('Open URL action', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

@@ -6,19 +6,19 @@
 import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IExtensionDescription } from '@/vs/platform/extensions/common/extensions.js';
+import { IExtensionDescription } from '@/platform/extensions/common/extensions.js';
 
-import { DEFAULT_EDITOR_ASSOCIATION } from '@/vs/workbench/common/editor.js';
+import { DEFAULT_EDITOR_ASSOCIATION } from '@/workbench/common/editor.js';
 import {
     countOtherMarkdownEditors,
     countPreviewExtensions,
     defaultMarkdownEditorKind
-} from '@/vs/workbench/contrib/codeEditor/browser/markdownEditorNudgeContext.js';
+} from '@/workbench/contrib/codeEditor/browser/markdownEditorNudgeContext.js';
 import {
     EditorMatches,
     EditorMatchRuleSource,
     RegisteredEditorPriority
-} from '@/vs/workbench/services/editor/common/editorResolverService.js';
+} from '@/workbench/services/editor/common/editorResolverService.js';
 
 suite('Markdown Editor nudge context', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

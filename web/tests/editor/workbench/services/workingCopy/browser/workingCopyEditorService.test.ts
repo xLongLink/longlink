@@ -5,17 +5,17 @@
 
 import assert from 'assert';
 
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { EditorService } from '@/vs/workbench/services/editor/browser/editorService.js';
-import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
-import { UntitledTextEditorInput } from '@/vs/workbench/services/untitled/common/untitledTextEditorInput.js';
+import { EditorService } from '@/workbench/services/editor/browser/editorService.js';
+import { IEditorGroupsService } from '@/workbench/services/editor/common/editorGroupsService.js';
+import { UntitledTextEditorInput } from '@/workbench/services/untitled/common/untitledTextEditorInput.js';
 import {
     IWorkingCopyEditorHandler,
     WorkingCopyEditorService
-} from '@/vs/workbench/services/workingCopy/common/workingCopyEditorService.js';
+} from '@/workbench/services/workingCopy/common/workingCopyEditorService.js';
 import {
     createEditorPart,
     registerTestResourceEditor,

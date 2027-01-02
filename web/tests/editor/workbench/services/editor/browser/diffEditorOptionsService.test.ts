@@ -6,16 +6,16 @@
 import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { InMemoryStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+import { InMemoryStorageService, StorageScope, StorageTarget } from '@/platform/storage/common/storage.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { MockContextKeyService } from '@web/tests/editor/platform/keybinding/common/mockKeybindingService.js';
 
-import { DiffEditorOptionsService } from '@/vs/workbench/services/editor/browser/diffEditorOptionsService.js';
+import { DiffEditorOptionsService } from '@/workbench/services/editor/browser/diffEditorOptionsService.js';
 import {
     SESSIONS_DIFF_EDITOR_WORD_WRAP_SETTING,
     SESSIONS_EDITOR_WORD_WRAP_SETTING,
     SessionsDiffViewModeContext
-} from '@/vs/workbench/services/editor/common/diffEditorOptionsService.js';
+} from '@/workbench/services/editor/common/diffEditorOptionsService.js';
 
 suite('DiffEditorOptionsService', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

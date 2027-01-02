@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Lazy } from '@/vs/base/common/lazy.js';
-import { FileAccess } from '@/vs/base/common/network.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { Lazy } from '@/base/common/lazy.js';
+import { FileAccess } from '@/base/common/network.js';
+import { URI } from '@/base/common/uri.js';
 
 declare const __readFileInTests: (path: string) => Promise<string>;
 declare const __writeFileInTests: (path: string, contents: string) => Promise<void>;

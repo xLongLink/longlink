@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { createFastDomNode, FastDomNode } from '@/vs/base/browser/fastDomNode.js';
-import { createTrustedTypesPolicy } from '@/vs/base/browser/trustedTypes.js';
-import { BugIndicatingError } from '@/vs/base/common/errors.js';
+import { createFastDomNode, FastDomNode } from '@/base/browser/fastDomNode.js';
+import { createTrustedTypesPolicy } from '@/base/browser/trustedTypes.js';
+import { BugIndicatingError } from '@/base/common/errors.js';
 
-import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
-import { StringBuilder } from '@/vs/editor/common/core/stringBuilder.js';
-import * as viewEvents from '@/vs/editor/common/viewEvents.js';
-import { ViewportData } from '@/vs/editor/common/viewLayout/viewLinesViewportData.js';
-import { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
+import { EditorOption } from '@/editor/common/config/editorOptions.js';
+import { StringBuilder } from '@/editor/common/core/stringBuilder.js';
+import * as viewEvents from '@/editor/common/viewEvents.js';
+import { ViewportData } from '@/editor/common/viewLayout/viewLinesViewportData.js';
+import { ViewContext } from '@/editor/common/viewModel/viewContext.js';
 
 /**
  * Represents a visible line

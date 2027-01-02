@@ -12,17 +12,17 @@ import { type RawSourceMap, SourceMapConsumer } from 'source-map';
 import { rewriteSourceMappingURL } from '@web/scripts/editor/workbench/source-map-url';
 
 const uiResources = [
-    'vs/workbench/services/themes/media/**/*',
-    'vs/workbench/services/language/media/**/*',
-    'vs/editor/common/languages/highlights/*.scm',
-    'vs/editor/common/languages/injections/*.scm',
+    'workbench/services/themes/media/**/*',
+    'workbench/services/language/media/**/*',
+    'editor/common/languages/highlights/*.scm',
+    'editor/common/languages/injections/*.scm',
 
     'ui/workbench/media/code-icon.svg',
     'ui/workbench/parts/editor/media/letterpress*.svg',
-    'vs/workbench/contrib/webview/browser/pre/*.html',
-    'vs/workbench/contrib/webview/browser/pre/*.js',
-    'vs/platform/accessibilitySignal/browser/media/*.mp3',
-    'vs/workbench/services/extensionManagement/common/media/*.{svg,png}'
+    'workbench/contrib/webview/browser/pre/*.html',
+    'workbench/contrib/webview/browser/pre/*.js',
+    'platform/accessibilitySignal/browser/media/*.mp3',
+    'workbench/services/extensionManagement/common/media/*.{svg,png}'
 ];
 
 export function getResourcePaths(srcDir: string): string[] {

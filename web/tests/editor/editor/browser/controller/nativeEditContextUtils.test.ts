@@ -5,13 +5,13 @@
 
 import assert from 'assert';
 
-import { mainWindow } from '@/vs/base/browser/window.js';
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { mainWindow } from '@/base/browser/window.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
 import { registerTestIframe } from '@web/tests/editor/core/browser/testWindow.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { NullLogService } from '@/vs/platform/log/common/log.js';
+import { NullLogService } from '@/platform/log/common/log.js';
 
-import { FocusTracker } from '@/vs/editor/browser/controller/editContext/native/nativeEditContextUtils.js';
+import { FocusTracker } from '@/editor/browser/controller/editContext/native/nativeEditContextUtils.js';
 
 suite('NativeEditContextUtils', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

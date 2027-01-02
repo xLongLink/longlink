@@ -5,16 +5,16 @@
 
 import assert from 'assert';
 
-import { $, getWindow } from '@/vs/base/browser/dom.js';
+import { $, getWindow } from '@/base/browser/dom.js';
 import { ActionBar } from '@/ui/base/actionbar/actionbar.js';
 import { ObjectTree } from '@/ui/base/tree/objectTree.js';
 import { ITreeNode, ITreeRenderer } from '@/ui/base/tree/tree.js';
-import { mainWindow } from '@/vs/base/browser/window.js';
-import { Action } from '@/vs/base/common/actions.js';
-import { timeout } from '@/vs/base/common/async.js';
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { mainWindow } from '@/base/browser/window.js';
+import { Action } from '@/base/common/actions.js';
+import { timeout } from '@/base/common/async.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { getListStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
+import { getListStyles } from '@/platform/theme/browser/defaultStyles.js';
 import '@/ui/workbench/parts/views/media/views.css';
 
 suite('Custom tree action backgrounds', () => {

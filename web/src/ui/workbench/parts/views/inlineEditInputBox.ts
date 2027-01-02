@@ -3,20 +3,20 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as DOM from '@/vs/base/browser/dom.js';
-import { IKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import * as DOM from '@/base/browser/dom.js';
+import { IKeyboardEvent } from '@/base/browser/keyboardEvent.js';
 import { isContextViewFocused } from '@/ui/base/contextview/contextview.js';
 import { InputBox, MessageType } from '@/ui/base/inputbox/inputBox.js';
-import { timeout } from '@/vs/base/common/async.js';
-import { handleAsync, onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Event } from '@/vs/base/common/event.js';
-import { KeyCode } from '@/vs/base/common/keyCodes.js';
-import { Disposable } from '@/vs/base/common/lifecycle.js';
-import Severity from '@/vs/base/common/severity.js';
-import { IContextMenuService, IContextViewService } from '@/vs/platform/contextview/browser/contextView.js';
-import { defaultInputBoxStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
+import { timeout } from '@/base/common/async.js';
+import { handleAsync, onUnexpectedError } from '@/base/common/errors.js';
+import { Event } from '@/base/common/event.js';
+import { KeyCode } from '@/base/common/keyCodes.js';
+import { Disposable } from '@/base/common/lifecycle.js';
+import Severity from '@/base/common/severity.js';
+import { IContextMenuService, IContextViewService } from '@/platform/contextview/browser/contextView.js';
+import { defaultInputBoxStyles } from '@/platform/theme/browser/defaultStyles.js';
 
-import { IEditableData } from '@/vs/workbench/common/views.js';
+import { IEditableData } from '@/workbench/common/views.js';
 
 export interface IInlineEditInputBoxOptions {
     /**

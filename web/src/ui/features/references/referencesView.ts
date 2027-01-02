@@ -1,35 +1,35 @@
 /* SPDX-License-Identifier: MIT */
 
-import { $, append } from '@/vs/base/browser/dom.js';
+import { $, append } from '@/base/browser/dom.js';
 import { IconLabel } from '@/ui/base/iconLabel/iconLabel.js';
-import { toAction } from '@/vs/base/common/actions.js';
-import { CancellationTokenSource } from '@/vs/base/common/cancellation.js';
-import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { basename, dirname } from '@/vs/base/common/resources.js';
-import { localize } from '@/vs/nls.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { LocationLink } from '@/vs/editor/common/languages.js';
-import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
-import { ITextModelService } from '@/vs/editor/common/services/resolverService.js';
+import { toAction } from '@/base/common/actions.js';
+import { CancellationTokenSource } from '@/base/common/cancellation.js';
+import { DisposableStore, toDisposable } from '@/base/common/lifecycle.js';
+import { basename, dirname } from '@/base/common/resources.js';
+import { localize } from '@/nls.js';
+import { Range } from '@/editor/common/core/range.js';
+import { LocationLink } from '@/editor/common/languages.js';
+import { ILanguageFeaturesService } from '@/editor/common/services/languageFeatures.js';
+import { ITextModelService } from '@/editor/common/services/resolverService.js';
 import {
     FileReferences,
     OneReference,
     ReferencesModel
-} from '@/vs/editor/contrib/gotoSymbol/browser/referencesModel.js';
-import { IClipboardService } from '@/vs/platform/clipboard/common/clipboardService.js';
-import { RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
-import { WorkbenchAsyncDataTree } from '@/vs/platform/list/browser/listService.js';
-import { IQuickInputService } from '@/vs/platform/quickinput/common/quickInput.js';
-import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+} from '@/editor/contrib/gotoSymbol/browser/referencesModel.js';
+import { IClipboardService } from '@/platform/clipboard/common/clipboardService.js';
+import { RawContextKey } from '@/platform/contextkey/common/contextkey.js';
+import { WorkbenchAsyncDataTree } from '@/platform/list/browser/listService.js';
+import { IQuickInputService } from '@/platform/quickinput/common/quickInput.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/platform/storage/common/storage.js';
 
 import { ViewPane } from '@/ui/workbench/parts/views/viewPane.js';
-import { IEditorService, SIDE_GROUP } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IEditorService, SIDE_GROUP } from '@/workbench/services/editor/common/editorService.js';
 import { Call, DataSource as Calls } from '@/ui/features/callHierarchy/callHierarchyTree.js';
-import { CallHierarchyModel } from '@/vs/workbench/contrib/callHierarchy/common/callHierarchy.js';
+import { CallHierarchyModel } from '@/workbench/contrib/callHierarchy/common/callHierarchy.js';
 import { DataSource as Types, Type } from '@/ui/features/typeHierarchy/typeHierarchyTree.js';
-import { TypeHierarchyModel } from '@/vs/workbench/contrib/typeHierarchy/common/typeHierarchy.js';
-import { adjacent } from '@/vs/workbench/contrib/references/common/results.js';
-import { Query, search, SearchKind, titles } from '@/vs/workbench/contrib/references/browser/search.js';
+import { TypeHierarchyModel } from '@/workbench/contrib/typeHierarchy/common/typeHierarchy.js';
+import { adjacent } from '@/workbench/contrib/references/common/results.js';
+import { Query, search, SearchKind, titles } from '@/workbench/contrib/references/browser/search.js';
 
 export const active = new RawContextKey<boolean>('reference-list.isActive', false);
 export const hasResult = new RawContextKey<boolean>('reference-list.hasResult', false);

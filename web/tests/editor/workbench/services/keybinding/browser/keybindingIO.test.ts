@@ -4,15 +4,15 @@
  *--------------------------------------------------------------------------------------------*/
 import assert from 'assert';
 
-import { KeybindingParser } from '@/vs/base/common/keybindingParser.js';
-import { decodeKeybinding, Keybinding, KeyCodeChord, ScanCodeChord } from '@/vs/base/common/keybindings.js';
-import { KeyChord, KeyCode, KeyMod, ScanCode } from '@/vs/base/common/keyCodes.js';
-import { OperatingSystem } from '@/vs/base/common/platform.js';
+import { KeybindingParser } from '@/base/common/keybindingParser.js';
+import { decodeKeybinding, Keybinding, KeyCodeChord, ScanCodeChord } from '@/base/common/keybindings.js';
+import { KeyChord, KeyCode, KeyMod, ScanCode } from '@/base/common/keyCodes.js';
+import { OperatingSystem } from '@/base/common/platform.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ResolvedKeybindingItem } from '@/vs/platform/keybinding/common/resolvedKeybindingItem.js';
+import { ResolvedKeybindingItem } from '@/platform/keybinding/common/resolvedKeybindingItem.js';
 import { createUSLayoutResolvedKeybinding } from '@web/tests/editor/platform/keybinding/common/keybindingsTestUtils.js';
 
-import { KeybindingIO, OutputBuilder } from '@/vs/workbench/services/keybinding/common/keybindingIO.js';
+import { KeybindingIO, OutputBuilder } from '@/workbench/services/keybinding/common/keybindingIO.js';
 
 suite('keybindingIO', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

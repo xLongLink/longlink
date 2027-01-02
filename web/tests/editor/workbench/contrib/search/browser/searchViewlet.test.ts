@@ -4,41 +4,41 @@
  *--------------------------------------------------------------------------------------------*/
 import assert from 'assert';
 
-import { URI } from '@/vs/base/common/uri.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ILanguageConfigurationService } from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
-import { IModelService } from '@/vs/editor/common/services/model.js';
+import { ILanguageConfigurationService } from '@/editor/common/languages/languageConfigurationRegistry.js';
+import { IModelService } from '@/editor/common/services/model.js';
 import { TestLanguageConfigurationService } from '@web/tests/editor/editor/common/modes/testLanguageConfigurationService.js';
-import { FileService } from '@/vs/platform/files/common/fileService.js';
-import { ILabelService } from '@/vs/platform/label/common/label.js';
-import { ILogService, NullLogService } from '@/vs/platform/log/common/log.js';
+import { FileService } from '@/platform/files/common/fileService.js';
+import { ILabelService } from '@/platform/label/common/label.js';
+import { ILogService, NullLogService } from '@/platform/log/common/log.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 import { TestWorkspace } from '@web/tests/editor/platform/workspace/common/testWorkspace.js';
-import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
-import { UriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentityService.js';
-import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
+import { IUriIdentityService } from '@/platform/uriIdentity/common/uriIdentity.js';
+import { UriIdentityService } from '@/platform/uriIdentity/common/uriIdentityService.js';
+import { IWorkspaceContextService } from '@/platform/workspace/common/workspace.js';
 
-import { INotebookEditorService } from '@/vs/workbench/contrib/notebook/browser/services/notebookEditorService.js';
-import { NotebookCompatibleFileMatch } from '@/vs/workbench/contrib/search/browser/notebookSearch/notebookSearchModel.js';
-import { INotebookFileInstanceMatch } from '@/vs/workbench/contrib/search/browser/notebookSearch/notebookSearchModelBase.js';
-import { searchComparer, searchMatchComparer } from '@/vs/workbench/contrib/search/browser/searchCompare.js';
-import { FolderMatchImpl } from '@/vs/workbench/contrib/search/browser/searchTreeModel/folderMatch.js';
-import { MatchImpl } from '@/vs/workbench/contrib/search/browser/searchTreeModel/match.js';
-import { SearchModelImpl } from '@/vs/workbench/contrib/search/browser/searchTreeModel/searchModel.js';
+import { INotebookEditorService } from '@/workbench/contrib/notebook/browser/services/notebookEditorService.js';
+import { NotebookCompatibleFileMatch } from '@/workbench/contrib/search/browser/notebookSearch/notebookSearchModel.js';
+import { INotebookFileInstanceMatch } from '@/workbench/contrib/search/browser/notebookSearch/notebookSearchModelBase.js';
+import { searchComparer, searchMatchComparer } from '@/workbench/contrib/search/browser/searchCompare.js';
+import { FolderMatchImpl } from '@/workbench/contrib/search/browser/searchTreeModel/folderMatch.js';
+import { MatchImpl } from '@/workbench/contrib/search/browser/searchTreeModel/match.js';
+import { SearchModelImpl } from '@/workbench/contrib/search/browser/searchTreeModel/searchModel.js';
 import {
     FILE_MATCH_PREFIX,
     ISearchResult,
     ISearchTreeFolderMatch,
     ITextSearchHeading,
     MATCH_PREFIX
-} from '@/vs/workbench/contrib/search/browser/searchTreeModel/searchTreeCommon.js';
+} from '@/workbench/contrib/search/browser/searchTreeModel/searchTreeCommon.js';
 import {
     IFileMatch,
     ITextSearchMatch,
     OneLineRange,
     QueryType,
     SearchSortOrder
-} from '@/vs/workbench/services/search/common/search.js';
+} from '@/workbench/services/search/common/search.js';
 import { TestContextService } from '@web/tests/editor/workbench/common/workbenchTestServices.js';
 import { MockLabelService } from '@web/tests/editor/workbench/services/label/common/mockLabelService.js';
 import {

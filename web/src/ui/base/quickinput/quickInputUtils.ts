@@ -3,25 +3,25 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as cssJs from '@/vs/base/browser/cssValue.js';
-import * as dom from '@/vs/base/browser/dom.js';
-import * as domStylesheetsJs from '@/vs/base/browser/domStylesheets.js';
-import { DomEmitter } from '@/vs/base/browser/event.js';
-import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
-import { EventType as GestureEventType, Gesture } from '@/vs/base/browser/touch.js';
+import * as cssJs from '@/base/browser/cssValue.js';
+import * as dom from '@/base/browser/dom.js';
+import * as domStylesheetsJs from '@/base/browser/domStylesheets.js';
+import { DomEmitter } from '@/base/browser/event.js';
+import { StandardKeyboardEvent } from '@/base/browser/keyboardEvent.js';
+import { EventType as GestureEventType, Gesture } from '@/base/browser/touch.js';
 import { renderLabelWithIcons } from '@/ui/base/iconLabel/iconLabels.js';
-import { asPromise } from '@/vs/base/common/async.js';
-import { Event } from '@/vs/base/common/event.js';
-import { IdGenerator } from '@/vs/base/common/idGenerator.js';
-import { KeyCode } from '@/vs/base/common/keyCodes.js';
-import { parseLinkedText } from '@/vs/base/common/linkedText.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { asPromise } from '@/base/common/async.js';
+import { Event } from '@/base/common/event.js';
+import { IdGenerator } from '@/base/common/idGenerator.js';
+import { KeyCode } from '@/base/common/keyCodes.js';
+import { parseLinkedText } from '@/base/common/linkedText.js';
+import { URI } from '@/base/common/uri.js';
 import '@/ui/base/quickinput/media/quickInput.css';
-import { IAction } from '@/vs/base/common/actions.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { localize } from '@/vs/nls.js';
+import { IAction } from '@/base/common/actions.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { localize } from '@/nls.js';
 
-import { IQuickInputButton } from '@/vs/platform/quickinput/common/quickInput.js';
+import { IQuickInputButton } from '@/platform/quickinput/common/quickInput.js';
 
 const iconPathToClass: Record<string, string> = {};
 const iconClassGenerator = new IdGenerator('quick-input-button-icon-');

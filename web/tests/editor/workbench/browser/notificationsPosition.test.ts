@@ -5,18 +5,18 @@
 
 import assert from 'assert';
 
-import { Codicon } from '@/vs/base/common/codicons.js';
+import { Codicon } from '@/base/common/codicons.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
-import { DEFAULT_CUSTOM_TITLEBAR_HEIGHT } from '@/vs/platform/window/common/window.js';
+import { DEFAULT_CUSTOM_TITLEBAR_HEIGHT } from '@/platform/window/common/window.js';
 
 import {
     getNotificationCollapseIcon,
     getNotificationExpandIcon,
     hideIcon,
     hideUpIcon
-} from '@/vs/workbench/browser/parts/notifications/notificationsActions.js';
-import { NotificationsPosition, NotificationsSettings } from '@/vs/workbench/common/notifications.js';
+} from '@/workbench/browser/parts/notifications/notificationsActions.js';
+import { NotificationsPosition, NotificationsSettings } from '@/workbench/common/notifications.js';
 
 suite('Notifications Position', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

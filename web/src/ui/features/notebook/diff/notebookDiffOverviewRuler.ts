@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as DOM from '@/vs/base/browser/dom.js';
-import { createFastDomNode, FastDomNode } from '@/vs/base/browser/fastDomNode.js';
-import { PixelRatio } from '@/vs/base/browser/pixelRatio.js';
-import { Color } from '@/vs/base/common/color.js';
-import { DisposableStore, IDisposable } from '@/vs/base/common/lifecycle.js';
+import * as DOM from '@/base/browser/dom.js';
+import { createFastDomNode, FastDomNode } from '@/base/browser/fastDomNode.js';
+import { PixelRatio } from '@/base/browser/pixelRatio.js';
+import { Color } from '@/base/common/color.js';
+import { DisposableStore, IDisposable } from '@/base/common/lifecycle.js';
 import {
     defaultInsertColor,
     defaultRemoveColor,
@@ -15,12 +15,12 @@ import {
     diffOverviewRulerInserted,
     diffOverviewRulerRemoved,
     diffRemoved
-} from '@/vs/platform/theme/common/colorRegistry.js';
-import { IColorTheme, IThemeService, Themable } from '@/vs/platform/theme/common/themeService.js';
+} from '@/platform/theme/common/colorRegistry.js';
+import { IColorTheme, IThemeService, Themable } from '@/platform/theme/common/themeService.js';
 
-import { IDiffElementViewModelBase } from '@/vs/workbench/contrib/notebook/browser/diff/diffElementViewModel.js';
-import { NotebookDiffEditorEventDispatcher } from '@/vs/workbench/contrib/notebook/browser/diff/eventDispatcher.js';
-import { INotebookTextDiffEditor } from '@/vs/workbench/contrib/notebook/browser/diff/notebookDiffEditorBrowser.js';
+import { IDiffElementViewModelBase } from '@/workbench/contrib/notebook/browser/diff/diffElementViewModel.js';
+import { NotebookDiffEditorEventDispatcher } from '@/workbench/contrib/notebook/browser/diff/eventDispatcher.js';
+import { INotebookTextDiffEditor } from '@/workbench/contrib/notebook/browser/diff/notebookDiffEditorBrowser.js';
 
 const MINIMUM_SLIDER_SIZE = 20;
 

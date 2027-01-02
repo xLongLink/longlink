@@ -5,33 +5,33 @@
 
 import assert from 'assert';
 
-import { setFullscreen } from '@/vs/base/browser/browser.js';
-import { Dimension } from '@/vs/base/browser/dom.js';
+import { setFullscreen } from '@/base/browser/browser.js';
+import { Dimension } from '@/base/browser/dom.js';
 import { ActionsOrientation } from '@/ui/base/actionbar/actionbar.js';
 import { IViewSize } from '@/ui/base/grid/grid.js';
 import { HoverPosition } from '@/ui/base/hover/hoverWidget.js';
-import { mainWindow } from '@/vs/base/browser/window.js';
-import { timeout } from '@/vs/base/common/async.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { isMacintosh, isWeb } from '@/vs/base/common/platform.js';
+import { mainWindow } from '@/base/browser/window.js';
+import { timeout } from '@/base/common/async.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { isMacintosh, isWeb } from '@/base/common/platform.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IMenu, IMenuService } from '@/vs/platform/actions/common/actions.js';
+import { IMenu, IMenuService } from '@/platform/actions/common/actions.js';
 import {
     IConfigurationChangeEvent,
     IConfigurationService
-} from '@/vs/platform/configuration/common/configuration.js';
-import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+} from '@/platform/configuration/common/configuration.js';
+import { SyncDescriptor } from '@/platform/instantiation/common/descriptors.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/platform/storage/common/storage.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 import { TestColorTheme, TestThemeService } from '@web/tests/editor/platform/theme/common/testThemeService.js';
-import { editorBackground } from '@/vs/platform/theme/common/colorRegistry.js';
-import { getMenuBarVisibility, hasNativeMenu, hasNativeTitlebar } from '@/vs/platform/window/common/window.js';
+import { editorBackground } from '@/platform/theme/common/colorRegistry.js';
+import { getMenuBarVisibility, hasNativeMenu, hasNativeTitlebar } from '@/platform/window/common/window.js';
 
-import { Extensions, PaneCompositeDescriptor } from '@/vs/workbench/browser/paneCompositeRegistry.js';
+import { Extensions, PaneCompositeDescriptor } from '@/workbench/browser/paneCompositeRegistry.js';
 import { ActivityBarCompositeBar, ActivitybarPart } from '@/ui/workbench/parts/activitybar/activitybarPart.js';
 import { GlobalCompositeBar } from '@/ui/workbench/parts/globalCompositeBar.js';
 import {
@@ -44,7 +44,7 @@ import {
 import { IPaneCompositePart } from '@/ui/workbench/parts/paneCompositePart.js';
 import { CustomMenubarControl } from '@/ui/workbench/parts/titlebar/menubarControl.js';
 import { ViewPaneContainer } from '@/ui/workbench/parts/views/viewPaneContainer.js';
-import { IPaneComposite } from '@/vs/workbench/common/panecomposite.js';
+import { IPaneComposite } from '@/workbench/common/panecomposite.js';
 import {
     ACTIVITY_BAR_BACKGROUND,
     ACTIVITY_BAR_BORDER,
@@ -52,15 +52,15 @@ import {
     EDITOR_GROUP_HEADER_TABS_BACKGROUND,
     MODERN_ACTIVITY_BAR_BACKGROUND,
     MODERN_ACTIVITY_BAR_INACTIVE_BACKGROUND
-} from '@/vs/workbench/common/theme.js';
+} from '@/workbench/common/theme.js';
 import {
     IViewContainerModel,
     IViewDescriptorService,
     ViewContainer,
     ViewContainerLocation
-} from '@/vs/workbench/common/views.js';
-import { IActivityService } from '@/vs/workbench/services/activity/common/activity.js';
-import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+} from '@/workbench/common/views.js';
+import { IActivityService } from '@/workbench/services/activity/common/activity.js';
+import { IExtensionService } from '@/workbench/services/extensions/common/extensions.js';
 import {
     COMPACT_FLOATING_PANEL_OUTER_MARGIN,
     isCompactMenuInTitlebar,
@@ -70,7 +70,7 @@ import {
     ModernUIEditorTabStyle,
     Parts,
     Position
-} from '@/vs/workbench/services/layout/browser/layoutService.js';
+} from '@/workbench/services/layout/browser/layoutService.js';
 import { TestExtensionService, TestStorageService } from '@web/tests/editor/workbench/common/workbenchTestServices.js';
 import {
     TestHostService,

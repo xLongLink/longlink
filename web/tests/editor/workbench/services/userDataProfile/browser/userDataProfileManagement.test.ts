@@ -5,28 +5,28 @@
 
 import assert from 'assert';
 
-import { asPromise } from '@/vs/base/common/async.js';
-import { Event } from '@/vs/base/common/event.js';
-import { extUri } from '@/vs/base/common/resources.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { asPromise } from '@/base/common/async.js';
+import { Event } from '@/base/common/event.js';
+import { extUri } from '@/base/common/resources.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
-import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
+import { IUriIdentityService } from '@/platform/uriIdentity/common/uriIdentity.js';
 import {
     IUserDataProfile,
     IUserDataProfilesService,
     toUserDataProfile
-} from '@/vs/platform/userDataProfile/common/userDataProfile.js';
+} from '@/platform/userDataProfile/common/userDataProfile.js';
 import {
     IAnyWorkspaceIdentifier,
     IWorkspaceContextService,
     Workspace
-} from '@/vs/platform/workspace/common/workspace.js';
+} from '@/platform/workspace/common/workspace.js';
 
-import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
-import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
-import { UserDataProfileManagementService } from '@/vs/workbench/services/userDataProfile/browser/userDataProfileManagement.js';
-import { IUserDataProfileService } from '@/vs/workbench/services/userDataProfile/common/userDataProfile.js';
+import { IWorkbenchEnvironmentService } from '@/workbench/services/environment/common/environmentService.js';
+import { IExtensionService } from '@/workbench/services/extensions/common/extensions.js';
+import { UserDataProfileManagementService } from '@/workbench/services/userDataProfile/browser/userDataProfileManagement.js';
+import { IUserDataProfileService } from '@/workbench/services/userDataProfile/common/userDataProfile.js';
 
 suite('UserDataProfileManagementService', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

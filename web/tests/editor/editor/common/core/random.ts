@@ -3,16 +3,16 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { numberComparator } from '@/vs/base/common/arrays.js';
-import { BugIndicatingError } from '@/vs/base/common/errors.js';
+import { numberComparator } from '@/base/common/arrays.js';
+import { BugIndicatingError } from '@/base/common/errors.js';
 
-import { StringEdit, StringReplacement } from '@/vs/editor/common/core/edits/stringEdit.js';
-import { TextEdit, TextReplacement } from '@/vs/editor/common/core/edits/textEdit.js';
-import { Position } from '@/vs/editor/common/core/position.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
-import { AbstractText } from '@/vs/editor/common/core/text/abstractText.js';
-import { PositionOffsetTransformer } from '@/vs/editor/common/core/text/positionToOffset.js';
+import { StringEdit, StringReplacement } from '@/editor/common/core/edits/stringEdit.js';
+import { TextEdit, TextReplacement } from '@/editor/common/core/edits/textEdit.js';
+import { Position } from '@/editor/common/core/position.js';
+import { Range } from '@/editor/common/core/range.js';
+import { OffsetRange } from '@/editor/common/core/ranges/offsetRange.js';
+import { AbstractText } from '@/editor/common/core/text/abstractText.js';
+import { PositionOffsetTransformer } from '@/editor/common/core/text/positionToOffset.js';
 
 export abstract class Random {
     public static readonly alphabetSmallLowercase = 'abcdefgh';

@@ -6,10 +6,10 @@
 import assert from 'assert';
 import * as crypto from 'crypto';
 
-import { asPromise } from '@/vs/base/common/async.js';
+import { asPromise } from '@/base/common/async.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { getHashedRemotesFromConfig as baseGetHashedRemotesFromConfig } from '@/vs/workbench/contrib/tags/common/workspaceTags.js';
+import { getHashedRemotesFromConfig as baseGetHashedRemotesFromConfig } from '@/workbench/contrib/tags/common/workspaceTags.js';
 
 function hash(value: string): string {
     return crypto.createHash('sha256').update(value.toString()).digest('hex');

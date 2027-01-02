@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IMarkdownString } from '@/vs/base/common/htmlContent.js';
-import { IDisposable } from '@/vs/base/common/lifecycle.js';
+import { IMarkdownString } from '@/base/common/htmlContent.js';
+import { IDisposable } from '@/base/common/lifecycle.js';
 import type {
     IHoverPositionOptions,
     IHoverWidget,

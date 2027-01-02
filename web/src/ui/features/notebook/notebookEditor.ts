@@ -3,41 +3,41 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as DOM from '@/vs/base/browser/dom.js';
+import * as DOM from '@/base/browser/dom.js';
 import { IActionViewItem } from '@/ui/base/actionbar/actionbar.js';
 import { IActionViewItemOptions } from '@/ui/base/actionbar/actionViewItems.js';
-import { IAction, toAction } from '@/vs/base/common/actions.js';
-import { timeout } from '@/vs/base/common/async.js';
-import { streamToBuffer } from '@/vs/base/common/buffer.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { DisposableStore, MutableDisposable } from '@/vs/base/common/lifecycle.js';
-import { isWeb } from '@/vs/base/common/platform.js';
-import { extname, isEqual } from '@/vs/base/common/resources.js';
-import { StopWatch } from '@/vs/base/common/stopwatch.js';
-import { URI } from '@/vs/base/common/uri.js';
-import { generateUuid } from '@/vs/base/common/uuid.js';
-import { localize } from '@/vs/nls.js';
-import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
-import { Selection } from '@/vs/editor/common/core/selection.js';
-import { ITextResourceConfigurationService } from '@/vs/editor/common/services/textResourceConfiguration.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
-import { IEditorOptions } from '@/vs/platform/editor/common/editor.js';
+import { IAction, toAction } from '@/base/common/actions.js';
+import { timeout } from '@/base/common/async.js';
+import { streamToBuffer } from '@/base/common/buffer.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { DisposableStore, MutableDisposable } from '@/base/common/lifecycle.js';
+import { isWeb } from '@/base/common/platform.js';
+import { extname, isEqual } from '@/base/common/resources.js';
+import { StopWatch } from '@/base/common/stopwatch.js';
+import { URI } from '@/base/common/uri.js';
+import { generateUuid } from '@/base/common/uuid.js';
+import { localize } from '@/nls.js';
+import { ICodeEditor } from '@/editor/browser/editorBrowser.js';
+import { Selection } from '@/editor/common/core/selection.js';
+import { ITextResourceConfigurationService } from '@/editor/common/services/textResourceConfiguration.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IDialogService } from '@/platform/dialogs/common/dialogs.js';
+import { IEditorOptions } from '@/platform/editor/common/editor.js';
 import {
     ByteSize,
     FileOperationError,
     FileOperationResult,
     IFileService,
     TooLargeFileOperationError
-} from '@/vs/platform/files/common/files.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { ILogService } from '@/vs/platform/log/common/log.js';
-import { IEditorProgressService } from '@/vs/platform/progress/common/progress.js';
-import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+} from '@/platform/files/common/files.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { ILogService } from '@/platform/log/common/log.js';
+import { IEditorProgressService } from '@/platform/progress/common/progress.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
 
 import { EditorPane } from '@/ui/workbench/parts/editor/editorPane.js';
 import {
@@ -55,25 +55,25 @@ import {
     IEditorPaneSelectionChangeEvent,
     IEditorPaneWithScrolling,
     isEditorOpenError
-} from '@/vs/workbench/common/editor.js';
-import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+} from '@/workbench/common/editor.js';
+import { EditorInput } from '@/workbench/common/editor/editorInput.js';
 import {
     GroupsOrder,
     IEditorGroup,
     IEditorGroupsService
-} from '@/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
-import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
-import { IPreferencesService } from '@/vs/workbench/services/preferences/common/preferences.js';
-import { IWorkingCopyBackupService } from '@/vs/workbench/services/workingCopy/common/workingCopyBackup.js';
-import { NotebookTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
-import { CellKind, NOTEBOOK_EDITOR_ID, NotebookWorkingCopyTypeIdentifier } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
-import { NotebookEditorInput } from '@/vs/workbench/contrib/notebook/common/notebookEditorInput.js';
-import { NotebookPerfMarks } from '@/vs/workbench/contrib/notebook/common/notebookPerformance.js';
-import { SELECT_KERNEL_ID } from '@/vs/workbench/contrib/notebook/browser/controller/coreActions.js';
-import { INotebookEditorOptions, INotebookEditorPane, INotebookEditorViewState } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+} from '@/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/workbench/services/editor/common/editorService.js';
+import { IWorkbenchEnvironmentService } from '@/workbench/services/environment/common/environmentService.js';
+import { IPreferencesService } from '@/workbench/services/preferences/common/preferences.js';
+import { IWorkingCopyBackupService } from '@/workbench/services/workingCopy/common/workingCopyBackup.js';
+import { NotebookTextModel } from '@/workbench/contrib/notebook/common/model/notebookTextModel.js';
+import { CellKind, NOTEBOOK_EDITOR_ID, NotebookWorkingCopyTypeIdentifier } from '@/workbench/contrib/notebook/common/notebookCommon.js';
+import { NotebookEditorInput } from '@/workbench/contrib/notebook/common/notebookEditorInput.js';
+import { NotebookPerfMarks } from '@/workbench/contrib/notebook/common/notebookPerformance.js';
+import { SELECT_KERNEL_ID } from '@/workbench/contrib/notebook/browser/controller/coreActions.js';
+import { INotebookEditorOptions, INotebookEditorPane, INotebookEditorViewState } from '@/workbench/contrib/notebook/browser/notebookBrowser.js';
 import { NotebookEditorWidget } from '@/ui/features/notebook/notebookEditorWidget.js';
-import { IBorrowValue, INotebookEditorService } from '@/vs/workbench/contrib/notebook/browser/services/notebookEditorService.js';
+import { IBorrowValue, INotebookEditorService } from '@/workbench/contrib/notebook/browser/services/notebookEditorService.js';
 import { NotebooKernelActionViewItem } from '@/ui/features/notebook/viewParts/notebookKernelView.js';
 
 const NOTEBOOK_EDITOR_VIEW_STATE_PREFERENCE_KEY = 'NotebookEditorViewState';

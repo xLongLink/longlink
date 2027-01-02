@@ -3,22 +3,22 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@/vs/base/browser/dom.js';
-import { IKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import * as dom from '@/base/browser/dom.js';
+import { IKeyboardEvent } from '@/base/browser/keyboardEvent.js';
 import { IContextViewProvider } from '@/ui/base/contextview/contextview.js';
 import { HistoryInputBox, IInputBoxStyles } from '@/ui/base/inputbox/inputBox.js';
 import { Toggle } from '@/ui/base/toggle/toggle.js';
 import { Widget } from '@/ui/base/widget.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { Emitter, Event as CommonEvent } from '@/vs/base/common/event.js';
-import { KeyCode } from '@/vs/base/common/keyCodes.js';
-import * as nls from '@/vs/nls.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { Emitter, Event as CommonEvent } from '@/base/common/event.js';
+import { KeyCode } from '@/base/common/keyCodes.js';
+import * as nls from '@/nls.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
 import { ContextScopedHistoryInputBox } from '@/ui/base/history/contextScopedHistoryWidget.js';
 import { showHistoryKeybindingHint } from '@/ui/base/history/historyWidgetKeybindingHint.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { defaultToggleStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { defaultToggleStyles } from '@/platform/theme/browser/defaultStyles.js';
 
 export interface IOptions {
     placeholder?: string;

@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Action } from '@/vs/base/common/actions.js';
-import { asPromise } from '@/vs/base/common/async.js';
-import * as nls from '@/vs/nls.js';
+import { Action } from '@/base/common/actions.js';
+import { asPromise } from '@/base/common/async.js';
+import * as nls from '@/nls.js';
 import { AsyncDataTree } from '@/ui/base/tree/asyncDataTree.js';
 
 export class CollapseAllAction<TInput, T, TFilterData = void> extends Action {

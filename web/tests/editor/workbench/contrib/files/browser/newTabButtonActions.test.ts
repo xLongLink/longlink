@@ -5,30 +5,30 @@
 
 import assert from 'assert';
 
-import { asPromise } from '@/vs/base/common/async.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { asPromise } from '@/base/common/async.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { Action2 } from '@/vs/platform/actions/common/actions.js';
-import { ContextKeyExpression, ContextKeyValue, IContext } from '@/vs/platform/contextkey/common/contextkey.js';
+import { Action2 } from '@/platform/actions/common/actions.js';
+import { ContextKeyExpression, ContextKeyValue, IContext } from '@/platform/contextkey/common/contextkey.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 
 import { NEW_TAB_BUTTON_SETTING } from '@/ui/workbench/parts/editor/newTabButton.js';
-import { IEditorCommandsContext } from '@/vs/workbench/common/editor.js';
+import { IEditorCommandsContext } from '@/workbench/common/editor.js';
 import {
     NewMarkdownDocumentFromNewTabButtonAction,
     NewUntitledFileFromNewTabButtonAction
-} from '@/vs/workbench/contrib/files/browser/newTabButtonActions.js';
-import { IEditorGroup, IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+} from '@/workbench/contrib/files/browser/newTabButtonActions.js';
+import { IEditorGroup, IEditorGroupsService } from '@/workbench/services/editor/common/editorGroupsService.js';
 import {
     IEditorResolverService,
     RegisteredEditorInfo
-} from '@/vs/workbench/services/editor/common/editorResolverService.js';
-import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
-import { IUntitledTextEditorModel } from '@/vs/workbench/services/untitled/common/untitledTextEditorModel.js';
+} from '@/workbench/services/editor/common/editorResolverService.js';
+import { IEditorService } from '@/workbench/services/editor/common/editorService.js';
+import { IUntitledTextEditorModel } from '@/workbench/services/untitled/common/untitledTextEditorModel.js';
 import {
     INewUntitledTextEditorOptions,
     IUntitledTextEditorService
-} from '@/vs/workbench/services/untitled/common/untitledTextEditorService.js';
+} from '@/workbench/services/untitled/common/untitledTextEditorService.js';
 
 suite('New tab button entries', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

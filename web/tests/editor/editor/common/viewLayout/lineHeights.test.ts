@@ -7,7 +7,7 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { CustomLineHeightData, LineHeightsManager } from '@/vs/editor/common/viewLayout/lineHeights.js';
+import { CustomLineHeightData, LineHeightsManager } from '@/editor/common/viewLayout/lineHeights.js';
 
 suite('Editor ViewLayout - LineHeightsManager', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

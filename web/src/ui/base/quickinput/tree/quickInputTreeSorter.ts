@@ -4,9 +4,9 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { ITreeSorter } from '@/ui/base/tree/tree.js';
-import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { Disposable } from '@/base/common/lifecycle.js';
 
-import { IQuickTreeItem } from '@/vs/platform/quickinput/common/quickInput.js';
+import { IQuickTreeItem } from '@/platform/quickinput/common/quickInput.js';
 
 export class QuickInputTreeSorter extends Disposable implements ITreeSorter<IQuickTreeItem> {
     private _sortByLabel: boolean = true;

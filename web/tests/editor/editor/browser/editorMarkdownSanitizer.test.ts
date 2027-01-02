@@ -5,11 +5,11 @@
 
 import assert from 'assert';
 
-import { renderMarkdown } from '@/vs/base/browser/markdownRenderer.js';
+import { renderMarkdown } from '@/base/browser/markdownRenderer.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { getEditorMarkdownSanitizerConfig } from '@/vs/editor/browser/editorMarkdownSanitizer.js';
-import { EditorOption, IEditorMarkdownImagesOptions } from '@/vs/editor/common/config/editorOptions.js';
+import { getEditorMarkdownSanitizerConfig } from '@/editor/browser/editorMarkdownSanitizer.js';
+import { EditorOption, IEditorMarkdownImagesOptions } from '@/editor/common/config/editorOptions.js';
 import { withTestCodeEditor } from '@web/tests/editor/editor/browser/testCodeEditor.js';
 
 suite('Editor Markdown images', () => {

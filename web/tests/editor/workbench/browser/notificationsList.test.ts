@@ -5,23 +5,23 @@
 
 import assert from 'assert';
 
-import { Dimension, getWindow } from '@/vs/base/browser/dom.js';
-import { Action, ActionRunner } from '@/vs/base/common/actions.js';
-import { asPromise } from '@/vs/base/common/async.js';
-import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { Dimension, getWindow } from '@/base/browser/dom.js';
+import { Action, ActionRunner } from '@/base/common/actions.js';
+import { asPromise } from '@/base/common/async.js';
+import { DisposableStore, toDisposable } from '@/base/common/lifecycle.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ConfigurationTarget, IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { NotificationsFilter, Severity } from '@/vs/platform/notification/common/notification.js';
-import { legacyExtensionLinkParsing } from '@/vs/platform/notification/common/notificationLegacy.js';
-import { NotificationText } from '@/vs/platform/notification/common/notificationMessage.js';
-import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
+import { ConfigurationTarget, IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { NotificationsFilter, Severity } from '@/platform/notification/common/notification.js';
+import { legacyExtensionLinkParsing } from '@/platform/notification/common/notificationLegacy.js';
+import { NotificationText } from '@/platform/notification/common/notificationMessage.js';
+import { IOpenerService } from '@/platform/opener/common/opener.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { MockKeybindingService } from '@web/tests/editor/platform/keybinding/common/mockKeybindingService.js';
 
-import { ConfigureNotificationsPositionAction } from '@/vs/workbench/browser/parts/notifications/notificationsActions.js';
+import { ConfigureNotificationsPositionAction } from '@/workbench/browser/parts/notifications/notificationsActions.js';
 import { NotificationsCenter } from '@/ui/workbench/parts/notifications/notificationsCenter.js';
 import {
     NotificationAccessibilityProvider,
@@ -40,7 +40,7 @@ import {
     NotificationsPosition,
     NotificationsSettings,
     NotificationViewItem
-} from '@/vs/workbench/common/notifications.js';
+} from '@/workbench/common/notifications.js';
 import { workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 
 suite('NotificationsList row height', () => {

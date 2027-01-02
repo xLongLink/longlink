@@ -3,27 +3,27 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { KeybindingParser } from '@/vs/base/common/keybindingParser.js';
+import { KeybindingParser } from '@/base/common/keybindingParser.js';
 import {
     createSimpleKeybinding,
     decodeKeybinding,
     Keybinding,
     KeyCodeChord,
     ResolvedKeybinding
-} from '@/vs/base/common/keybindings.js';
-import { KeyCode } from '@/vs/base/common/keyCodes.js';
-import { Disposable, IDisposable } from '@/vs/base/common/lifecycle.js';
-import { OperatingSystem, OS } from '@/vs/base/common/platform.js';
+} from '@/base/common/keybindings.js';
+import { KeyCode } from '@/base/common/keyCodes.js';
+import { Disposable, IDisposable } from '@/base/common/lifecycle.js';
+import { OperatingSystem, OS } from '@/base/common/platform.js';
 
-import { ICommandService } from '@/vs/platform/commands/common/commands.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { AbstractKeybindingService } from '@/vs/platform/keybinding/common/abstractKeybindingService.js';
-import { IKeyboardEvent } from '@/vs/platform/keybinding/common/keybinding.js';
-import { KeybindingResolver, ResolutionResult } from '@/vs/platform/keybinding/common/keybindingResolver.js';
-import { USLayoutResolvedKeybinding } from '@/vs/platform/keybinding/common/usLayoutResolvedKeybinding.js';
-import { NullLogService } from '@/vs/platform/log/common/log.js';
-import { INotificationService } from '@/vs/platform/notification/common/notification.js';
-import { NullTelemetryService } from '@/vs/platform/telemetry/common/telemetryUtils.js';
+import { ICommandService } from '@/platform/commands/common/commands.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { AbstractKeybindingService } from '@/platform/keybinding/common/abstractKeybindingService.js';
+import { IKeyboardEvent } from '@/platform/keybinding/common/keybinding.js';
+import { KeybindingResolver, ResolutionResult } from '@/platform/keybinding/common/keybindingResolver.js';
+import { USLayoutResolvedKeybinding } from '@/platform/keybinding/common/usLayoutResolvedKeybinding.js';
+import { NullLogService } from '@/platform/log/common/log.js';
+import { INotificationService } from '@/platform/notification/common/notification.js';
+import { NullTelemetryService } from '@/platform/telemetry/common/telemetryUtils.js';
 
 export function createUSLayoutResolvedKeybinding(
     encodedKeybinding: number | number[],

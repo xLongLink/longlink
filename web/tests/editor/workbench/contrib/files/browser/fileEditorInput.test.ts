@@ -5,37 +5,37 @@
 
 import assert from 'assert';
 
-import { asPromise, timeout } from '@/vs/base/common/async.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { asPromise, timeout } from '@/base/common/async.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite, toResource } from '@web/tests/editor/core/common/utils.js';
-import { PLAINTEXT_LANGUAGE_ID } from '@/vs/editor/common/languages/modesRegistry.js';
-import { IResourceEditorInput } from '@/vs/platform/editor/common/editor.js';
+import { PLAINTEXT_LANGUAGE_ID } from '@/editor/common/languages/modesRegistry.js';
+import { IResourceEditorInput } from '@/platform/editor/common/editor.js';
 import {
     FileOperationResult,
     NotModifiedSinceFileOperationError,
     TooLargeFileOperationError
-} from '@/vs/platform/files/common/files.js';
-import { InMemoryFileSystemProvider } from '@/vs/platform/files/common/inMemoryFilesystemProvider.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { Registry } from '@/vs/platform/registry/common/platform.js';
+} from '@/platform/files/common/files.js';
+import { InMemoryFileSystemProvider } from '@/platform/files/common/inMemoryFilesystemProvider.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { Registry } from '@/platform/registry/common/platform.js';
 
 import {
     EditorExtensions,
     EditorInputCapabilities,
     IEditorFactoryRegistry,
     Verbosity
-} from '@/vs/workbench/common/editor.js';
-import { BinaryEditorModel } from '@/vs/workbench/common/editor/binaryEditorModel.js';
-import { FileEditorInputSerializer } from '@/vs/workbench/contrib/files/browser/editors/fileEditorHandler.js';
-import { FileEditorInput } from '@/vs/workbench/contrib/files/browser/editors/fileEditorInput.js';
-import { TextEditorService } from '@/vs/workbench/services/textfile/common/textEditorService.js';
-import { TextFileEditorModel } from '@/vs/workbench/services/textfile/common/textFileEditorModel.js';
+} from '@/workbench/common/editor.js';
+import { BinaryEditorModel } from '@/workbench/common/editor/binaryEditorModel.js';
+import { FileEditorInputSerializer } from '@/workbench/contrib/files/browser/editors/fileEditorHandler.js';
+import { FileEditorInput } from '@/workbench/contrib/files/browser/editors/fileEditorInput.js';
+import { TextEditorService } from '@/workbench/services/textfile/common/textEditorService.js';
+import { TextFileEditorModel } from '@/workbench/services/textfile/common/textFileEditorModel.js';
 import {
     EncodingMode,
     TextFileOperationError,
     TextFileOperationResult
-} from '@/vs/workbench/services/textfile/common/textfiles.js';
+} from '@/workbench/services/textfile/common/textfiles.js';
 import {
     getLastResolvedFileStat,
     TestServiceAccessor,

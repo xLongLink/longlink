@@ -5,51 +5,51 @@
 
 import { deepStrictEqual, rejects } from 'assert';
 
-import { importXterm } from '@/vs/workbench/contrib/terminal/browser/xterm/xtermAddonImporter.js';
-import { asPromise } from '@/vs/base/common/async.js';
-import { Event } from '@/vs/base/common/event.js';
-import { Schemas } from '@/vs/base/common/network.js';
-import { isWindows, OperatingSystem } from '@/vs/base/common/platform.js';
-import { URI } from '@/vs/base/common/uri.js';
-import { generateUuid } from '@/vs/base/common/uuid.js';
+import { importXterm } from '@/workbench/contrib/terminal/browser/xterm/xtermAddonImporter.js';
+import { asPromise } from '@/base/common/async.js';
+import { Event } from '@/base/common/event.js';
+import { Schemas } from '@/base/common/network.js';
+import { isWindows, OperatingSystem } from '@/base/common/platform.js';
+import { URI } from '@/base/common/uri.js';
+import { generateUuid } from '@/base/common/uuid.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import {
     IResourceEditorInputIdentifier,
     ITextEditorSelection,
     ITextResourceEditorInput
-} from '@/vs/platform/editor/common/editor.js';
-import { IFileService } from '@/vs/platform/files/common/files.js';
-import { ILogService, NullLogService } from '@/vs/platform/log/common/log.js';
-import { IQuickInputService } from '@/vs/platform/quickinput/common/quickInput.js';
-import { TerminalCapability } from '@/vs/platform/terminal/common/capabilities/capabilities.js';
-import { TerminalCommand } from '@/vs/platform/terminal/common/capabilities/commandDetection/terminalCommand.js';
-import { CommandDetectionCapability } from '@/vs/platform/terminal/common/capabilities/commandDetectionCapability.js';
-import { TerminalCapabilityStore } from '@/vs/platform/terminal/common/capabilities/terminalCapabilityStore.js';
-import { IShellLaunchConfig, ITerminalLogService } from '@/vs/platform/terminal/common/terminal.js';
+} from '@/platform/editor/common/editor.js';
+import { IFileService } from '@/platform/files/common/files.js';
+import { ILogService, NullLogService } from '@/platform/log/common/log.js';
+import { IQuickInputService } from '@/platform/quickinput/common/quickInput.js';
+import { TerminalCapability } from '@/platform/terminal/common/capabilities/capabilities.js';
+import { TerminalCommand } from '@/platform/terminal/common/capabilities/commandDetection/terminalCommand.js';
+import { CommandDetectionCapability } from '@/platform/terminal/common/capabilities/commandDetectionCapability.js';
+import { TerminalCapabilityStore } from '@/platform/terminal/common/capabilities/terminalCapabilityStore.js';
+import { IShellLaunchConfig, ITerminalLogService } from '@/platform/terminal/common/terminal.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 import { TestXtermLogger } from '@web/tests/editor/platform/terminal/common/terminalTestHelpers.js';
-import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
+import { IWorkspaceContextService } from '@/platform/workspace/common/workspace.js';
 import type { Terminal } from '@xterm/xterm';
 
-import { IEditorIdentifier } from '@/vs/workbench/common/editor.js';
-import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
-import { TerminalBuiltinLinkType } from '@/vs/workbench/contrib/terminalContrib/links/browser/links.js';
+import { IEditorIdentifier } from '@/workbench/common/editor.js';
+import { EditorInput } from '@/workbench/common/editor/editorInput.js';
+import { TerminalBuiltinLinkType } from '@/workbench/contrib/terminalContrib/links/browser/links.js';
 import {
     TerminalLocalFileLinkOpener,
     TerminalLocalFolderInWorkspaceLinkOpener,
     TerminalLocalFolderOutsideWorkspaceLinkOpener,
     TerminalSearchLinkOpener,
     TerminalUrlLinkOpener
-} from '@/vs/workbench/contrib/terminalContrib/links/browser/terminalLinkOpeners.js';
+} from '@/workbench/contrib/terminalContrib/links/browser/terminalLinkOpeners.js';
 import {
     IEditorGroup,
     IEditorGroupsService,
     IEditorPart
-} from '@/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IEditorService, PreferredGroup } from '@/vs/workbench/services/editor/common/editorService.js';
-import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
-import { IFileQuery, ISearchComplete, ISearchService } from '@/vs/workbench/services/search/common/search.js';
-import { SearchService } from '@/vs/workbench/services/search/common/searchService.js';
+} from '@/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService, PreferredGroup } from '@/workbench/services/editor/common/editorService.js';
+import { IWorkbenchEnvironmentService } from '@/workbench/services/environment/common/environmentService.js';
+import { IFileQuery, ISearchComplete, ISearchService } from '@/workbench/services/search/common/search.js';
+import { SearchService } from '@/workbench/services/search/common/searchService.js';
 import { TestContextService } from '@web/tests/editor/workbench/common/workbenchTestServices.js';
 import { TestFileService } from '@web/tests/editor/workbench/contrib/terminalContrib/links/browser/linkTestUtils.js';
 

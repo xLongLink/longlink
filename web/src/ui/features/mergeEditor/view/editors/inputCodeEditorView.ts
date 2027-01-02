@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { addDisposableListener, EventType, h, reset } from '@/vs/base/browser/dom.js';
+import { addDisposableListener, EventType, h, reset } from '@/base/browser/dom.js';
 import { renderLabelWithIcons } from '@/ui/base/iconLabel/iconLabels.js';
 import { Toggle } from '@/ui/base/toggle/toggle.js';
-import { Action, IAction, Separator } from '@/vs/base/common/actions.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { Disposable } from '@/vs/base/common/lifecycle.js';
-import { clamp } from '@/vs/base/common/numbers.js';
+import { Action, IAction, Separator } from '@/base/common/actions.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { Disposable } from '@/base/common/lifecycle.js';
+import { clamp } from '@/base/common/numbers.js';
 import {
     autorun,
     autorunOpts,
@@ -20,23 +20,23 @@ import {
     ITransaction,
     observableValue,
     transaction
-} from '@/vs/base/common/observable.js';
-import { noBreakWhitespace } from '@/vs/base/common/strings.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import { isDefined } from '@/vs/base/common/types.js';
-import { localize } from '@/vs/nls.js';
-import { IModelDeltaDecoration, MinimapPosition, OverviewRulerLane } from '@/vs/editor/common/model.js';
-import { MenuId } from '@/vs/platform/actions/common/actions.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { defaultToggleStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
+} from '@/base/common/observable.js';
+import { noBreakWhitespace } from '@/base/common/strings.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import { isDefined } from '@/base/common/types.js';
+import { localize } from '@/nls.js';
+import { IModelDeltaDecoration, MinimapPosition, OverviewRulerLane } from '@/editor/common/model.js';
+import { MenuId } from '@/platform/actions/common/actions.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextMenuService } from '@/platform/contextview/browser/contextView.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { defaultToggleStyles } from '@/platform/theme/browser/defaultStyles.js';
 
-import { InputState, ModifiedBaseRange, ModifiedBaseRangeState } from '@/vs/workbench/contrib/mergeEditor/browser/model/modifiedBaseRange.js';
-import { applyObservableDecorations, setFields } from '@/vs/workbench/contrib/mergeEditor/browser/utils.js';
-import { handledConflictMinimapOverViewRulerColor, unhandledConflictMinimapOverViewRulerColor } from '@/vs/workbench/contrib/mergeEditor/browser/view/colors.js';
+import { InputState, ModifiedBaseRange, ModifiedBaseRangeState } from '@/workbench/contrib/mergeEditor/browser/model/modifiedBaseRange.js';
+import { applyObservableDecorations, setFields } from '@/workbench/contrib/mergeEditor/browser/utils.js';
+import { handledConflictMinimapOverViewRulerColor, unhandledConflictMinimapOverViewRulerColor } from '@/workbench/contrib/mergeEditor/browser/view/colors.js';
 import { EditorGutter, IGutterItemInfo, IGutterItemView } from '@/ui/features/mergeEditor/view/editorGutter.js';
-import { MergeEditorViewModel } from '@/vs/workbench/contrib/mergeEditor/browser/view/viewModel.js';
+import { MergeEditorViewModel } from '@/workbench/contrib/mergeEditor/browser/view/viewModel.js';
 import { CodeEditorView, createSelectionsAutorun, TitleMenu } from '@/ui/features/mergeEditor/view/editors/codeEditorView.js';
 
 export class InputCodeEditorView extends CodeEditorView {

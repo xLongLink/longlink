@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { AccessibilitySupport } from '@/vs/platform/accessibility/common/accessibility.js';
-import { MenuId } from '@/vs/platform/actions/common/actions.js';
+import { AccessibilitySupport } from '@/platform/accessibility/common/accessibility.js';
+import { MenuId } from '@/platform/actions/common/actions.js';
 import { TestAccessibilityService } from '@web/tests/editor/platform/accessibility/common/testAccessibilityService.js';
 
-import { EditorConfiguration, IEnvConfiguration } from '@/vs/editor/browser/config/editorConfiguration.js';
-import { EditorFontLigatures, EditorFontVariations } from '@/vs/editor/common/config/editorOptions.js';
-import { BareFontInfo, FontInfo } from '@/vs/editor/common/config/fontInfo.js';
+import { EditorConfiguration, IEnvConfiguration } from '@/editor/browser/config/editorConfiguration.js';
+import { EditorFontLigatures, EditorFontVariations } from '@/editor/common/config/editorOptions.js';
+import { BareFontInfo, FontInfo } from '@/editor/common/config/fontInfo.js';
 import { TestCodeEditorCreationOptions } from '@web/tests/editor/editor/browser/testCodeEditor.js';
 
 export class TestConfiguration extends EditorConfiguration {

@@ -6,9 +6,9 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { ISingleEditOperation } from '@/vs/editor/common/core/editOperation.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { TextModel } from '@/vs/editor/common/model/textModel.js';
+import { ISingleEditOperation } from '@/editor/common/core/editOperation.js';
+import { Range } from '@/editor/common/core/range.js';
+import { TextModel } from '@/editor/common/model/textModel.js';
 import { createTextModel } from '@web/tests/editor/editor/common/testTextModel.js';
 
 suite('Editor Model - Model Edit Operation', () => {

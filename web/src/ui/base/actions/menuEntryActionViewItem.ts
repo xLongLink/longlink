@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asCSSUrl } from '@/vs/base/browser/cssValue.js';
-import { $, addDisposableListener, append, EventType, ModifierKeyEmitter, prepend } from '@/vs/base/browser/dom.js';
-import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import { asCSSUrl } from '@/base/browser/cssValue.js';
+import { $, addDisposableListener, append, EventType, ModifierKeyEmitter, prepend } from '@/base/browser/dom.js';
+import { StandardKeyboardEvent } from '@/base/browser/keyboardEvent.js';
 import {
     ActionViewItem,
     BaseActionViewItem,
@@ -30,34 +30,34 @@ import {
     IRunEvent,
     Separator,
     SubmenuAction
-} from '@/vs/base/common/actions.js';
-import { toError } from '@/vs/base/common/errors.js';
-import { Event } from '@/vs/base/common/event.js';
-import { UILabelProvider } from '@/vs/base/common/keybindingLabels.js';
-import { ResolvedKeybinding } from '@/vs/base/common/keybindings.js';
-import { KeyCode } from '@/vs/base/common/keyCodes.js';
-import { combinedDisposable, DisposableStore, MutableDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { OS } from '@/vs/base/common/platform.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import { assertType } from '@/vs/base/common/types.js';
-import { localize } from '@/vs/nls.js';
+} from '@/base/common/actions.js';
+import { toError } from '@/base/common/errors.js';
+import { Event } from '@/base/common/event.js';
+import { UILabelProvider } from '@/base/common/keybindingLabels.js';
+import { ResolvedKeybinding } from '@/base/common/keybindings.js';
+import { KeyCode } from '@/base/common/keyCodes.js';
+import { combinedDisposable, DisposableStore, MutableDisposable, toDisposable } from '@/base/common/lifecycle.js';
+import { OS } from '@/base/common/platform.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import { assertType } from '@/base/common/types.js';
+import { localize } from '@/nls.js';
 
-import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
-import { ICommandAction, isICommandActionToggleInfo } from '@/vs/platform/action/common/action.js';
-import { ICommandService } from '@/vs/platform/commands/common/commands.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IContextMenuService, IContextViewService } from '@/vs/platform/contextview/browser/contextView.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { INotificationService } from '@/vs/platform/notification/common/notification.js';
-import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
-import { defaultSelectBoxStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
-import { asCssVariable, selectBorder } from '@/vs/platform/theme/common/colorRegistry.js';
-import { isDark } from '@/vs/platform/theme/common/theme.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
-import { hasNativeContextMenu } from '@/vs/platform/window/common/window.js';
-import { IMenuService, MenuItemAction, SubmenuItemAction } from '@/vs/platform/actions/common/actions.js';
+import { IAccessibilityService } from '@/platform/accessibility/common/accessibility.js';
+import { ICommandAction, isICommandActionToggleInfo } from '@/platform/action/common/action.js';
+import { ICommandService } from '@/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IContextMenuService, IContextViewService } from '@/platform/contextview/browser/contextView.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { INotificationService } from '@/platform/notification/common/notification.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/platform/storage/common/storage.js';
+import { defaultSelectBoxStyles } from '@/platform/theme/browser/defaultStyles.js';
+import { asCssVariable, selectBorder } from '@/platform/theme/common/colorRegistry.js';
+import { isDark } from '@/platform/theme/common/theme.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
+import { hasNativeContextMenu } from '@/platform/window/common/window.js';
+import { IMenuService, MenuItemAction, SubmenuItemAction } from '@/platform/actions/common/actions.js';
 import '@/ui/base/actions/menuEntryActionViewItem.css';
 
 export interface PrimaryAndSecondaryActions {

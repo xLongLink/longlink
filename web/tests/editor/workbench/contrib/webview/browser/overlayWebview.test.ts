@@ -5,20 +5,20 @@
 
 import assert from 'assert';
 
-import { $, append, getWindow } from '@/vs/base/browser/dom.js';
-import { cloneGlobalStylesheets, createStyleSheet } from '@/vs/base/browser/domStylesheets.js';
-import { timeout } from '@/vs/base/common/async.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { $, append, getWindow } from '@/base/browser/dom.js';
+import { cloneGlobalStylesheets, createStyleSheet } from '@/base/browser/domStylesheets.js';
+import { timeout } from '@/base/common/async.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { DisposableStore, toDisposable } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
-import { ISizeService } from '@/vs/platform/theme/common/sizeService.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { ISizeService } from '@/platform/theme/common/sizeService.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
 
-import { OverlayWebview } from '@/vs/workbench/contrib/webview/browser/overlayWebview.js';
-import { IWebviewService } from '@/vs/workbench/contrib/webview/browser/webview.js';
-import { IWorkbenchLayoutService } from '@/vs/workbench/services/layout/browser/layoutService.js';
+import { OverlayWebview } from '@/workbench/contrib/webview/browser/overlayWebview.js';
+import { IWebviewService } from '@/workbench/contrib/webview/browser/webview.js';
+import { IWorkbenchLayoutService } from '@/workbench/services/layout/browser/layoutService.js';
 import '@/ui/workbench/media/style.css';
 import '@/ui/workbench/media/floatingPanels.css';
 import '@/ui/features/modernUI/media/editorBorder.css';

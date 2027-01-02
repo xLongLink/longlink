@@ -5,22 +5,22 @@
 
 import assert from 'assert';
 
-import { IContextMenuDelegate } from '@/vs/base/browser/contextmenu.js';
-import { $ } from '@/vs/base/browser/dom.js';
-import { Event } from '@/vs/base/common/event.js';
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
-import { MarshalledId } from '@/vs/base/common/marshallingIds.js';
+import { IContextMenuDelegate } from '@/base/browser/contextmenu.js';
+import { $ } from '@/base/browser/dom.js';
+import { Event } from '@/base/common/event.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
+import { MarshalledId } from '@/base/common/marshallingIds.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import { runWithFakedTimers } from '@web/tests/editor/core/common/virtualScheduling/index.js';
-import { IMenuItem, IMenuService, MenuId, MenuRegistry } from '@/vs/platform/actions/common/actions.js';
-import { MenuService } from '@/vs/platform/actions/common/menuService.js';
-import { ICommandService } from '@/vs/platform/commands/common/commands.js';
-import { ContextKeyExpr, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
-import { InMemoryStorageService } from '@/vs/platform/storage/common/storage.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
-import { NullTelemetryService } from '@/vs/platform/telemetry/common/telemetryUtils.js';
+import { IMenuItem, IMenuService, MenuId, MenuRegistry } from '@/platform/actions/common/actions.js';
+import { MenuService } from '@/platform/actions/common/menuService.js';
+import { ICommandService } from '@/platform/commands/common/commands.js';
+import { ContextKeyExpr, IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/platform/contextview/browser/contextView.js';
+import { InMemoryStorageService } from '@/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
+import { NullTelemetryService } from '@/platform/telemetry/common/telemetryUtils.js';
 import { MockKeybindingService } from '@web/tests/editor/platform/keybinding/common/mockKeybindingService.js';
 import sinon from 'sinon';
 
@@ -28,7 +28,7 @@ import {
     IActiveNotebookEditorDelegate,
     ICellViewModel,
     INotebookEditorDelegate
-} from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+} from '@/workbench/contrib/notebook/browser/notebookBrowser.js';
 import { CellTitleToolbarPart } from '@/ui/features/notebook/view/cellParts/cellToolbars.js';
 import { setupInstantiationService } from '@web/tests/editor/workbench/contrib/notebook/browser/testNotebookEditor.js';
 

@@ -5,10 +5,10 @@
 
 import assert from 'assert';
 
-import { $ } from '@/vs/base/browser/dom.js';
-import { mainWindow } from '@/vs/base/browser/window.js';
-import { asPromise, timeout } from '@/vs/base/common/async.js';
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { $ } from '@/base/browser/dom.js';
+import { mainWindow } from '@/base/browser/window.js';
+import { asPromise, timeout } from '@/base/common/async.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 
@@ -18,8 +18,8 @@ import {
     ITreeViewDataProvider,
     IViewDescriptorService,
     TreeItemCollapsibleState
-} from '@/vs/workbench/common/views.js';
-import { ViewDescriptorService } from '@/vs/workbench/services/views/browser/viewDescriptorService.js';
+} from '@/workbench/common/views.js';
+import { ViewDescriptorService } from '@/workbench/services/views/browser/viewDescriptorService.js';
 import { workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 
 suite('TreeView', function () {

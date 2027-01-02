@@ -5,13 +5,13 @@
 
 import assert from 'assert';
 
-import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { isLinux } from '@/vs/base/common/platform.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { Disposable, DisposableStore } from '@/base/common/lifecycle.js';
+import { isLinux } from '@/base/common/platform.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite, toResource } from '@web/tests/editor/core/common/utils.js';
-import { ILanguageService } from '@/vs/editor/common/languages/language.js';
-import { IFileService } from '@/vs/platform/files/common/files.js';
-import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
+import { ILanguageService } from '@/editor/common/languages/language.js';
+import { IFileService } from '@/platform/files/common/files.js';
+import { SyncDescriptor } from '@/platform/instantiation/common/descriptors.js';
 import { NullFileSystemProvider } from '@web/tests/editor/platform/files/common/nullFileSystemProvider.js';
 
 import {
@@ -21,16 +21,16 @@ import {
     isResourceSideBySideEditorInput,
     isUntitledResourceEditorInput,
     IUntitledTextResourceEditorInput
-} from '@/vs/workbench/common/editor.js';
-import { DiffEditorInput } from '@/vs/workbench/common/editor/diffEditorInput.js';
-import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
-import { SideBySideEditorInput } from '@/vs/workbench/common/editor/sideBySideEditorInput.js';
-import { TextResourceEditorInput } from '@/vs/workbench/common/editor/textResourceEditorInput.js';
-import { FileEditorInput } from '@/vs/workbench/contrib/files/browser/editors/fileEditorInput.js';
-import { TextEditorService } from '@/vs/workbench/services/textfile/common/textEditorService.js';
-import { ITextFileEditorModel } from '@/vs/workbench/services/textfile/common/textfiles.js';
-import { UntitledTextEditorInput } from '@/vs/workbench/services/untitled/common/untitledTextEditorInput.js';
-import { UntitledTextEditorModel } from '@/vs/workbench/services/untitled/common/untitledTextEditorModel.js';
+} from '@/workbench/common/editor.js';
+import { DiffEditorInput } from '@/workbench/common/editor/diffEditorInput.js';
+import { EditorInput } from '@/workbench/common/editor/editorInput.js';
+import { SideBySideEditorInput } from '@/workbench/common/editor/sideBySideEditorInput.js';
+import { TextResourceEditorInput } from '@/workbench/common/editor/textResourceEditorInput.js';
+import { FileEditorInput } from '@/workbench/contrib/files/browser/editors/fileEditorInput.js';
+import { TextEditorService } from '@/workbench/services/textfile/common/textEditorService.js';
+import { ITextFileEditorModel } from '@/workbench/services/textfile/common/textfiles.js';
+import { UntitledTextEditorInput } from '@/workbench/services/untitled/common/untitledTextEditorInput.js';
+import { UntitledTextEditorModel } from '@/workbench/services/untitled/common/untitledTextEditorModel.js';
 import {
     registerTestEditor,
     registerTestResourceEditor,

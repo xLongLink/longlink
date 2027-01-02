@@ -3,22 +3,22 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise, DeferredPromise, timeout } from '@/vs/base/common/async.js';
-import { bufferToStream, readableToBuffer, VSBuffer, VSBufferReadable } from '@/vs/base/common/buffer.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { IMarkdownString } from '@/vs/base/common/htmlContent.js';
-import { Iterable } from '@/vs/base/common/iterator.js';
-import { Disposable, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { ResourceMap, ResourceSet } from '@/vs/base/common/map.js';
-import { Schemas } from '@/vs/base/common/network.js';
-import { join } from '@/vs/base/common/path.js';
-import { isLinux, isMacintosh } from '@/vs/base/common/platform.js';
-import { basename, isEqual, isEqualAuthority, isEqualOrParent } from '@/vs/base/common/resources.js';
-import { URI } from '@/vs/base/common/uri.js';
-import { ITextResourcePropertiesService } from '@/vs/editor/common/services/textResourceConfiguration.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IResourceEditorInput } from '@/vs/platform/editor/common/editor.js';
+import { asPromise, DeferredPromise, timeout } from '@/base/common/async.js';
+import { bufferToStream, readableToBuffer, VSBuffer, VSBufferReadable } from '@/base/common/buffer.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { IMarkdownString } from '@/base/common/htmlContent.js';
+import { Iterable } from '@/base/common/iterator.js';
+import { Disposable, IDisposable, toDisposable } from '@/base/common/lifecycle.js';
+import { ResourceMap, ResourceSet } from '@/base/common/map.js';
+import { Schemas } from '@/base/common/network.js';
+import { join } from '@/base/common/path.js';
+import { isLinux, isMacintosh } from '@/base/common/platform.js';
+import { basename, isEqual, isEqualAuthority, isEqualOrParent } from '@/base/common/resources.js';
+import { URI } from '@/base/common/uri.js';
+import { ITextResourcePropertiesService } from '@/editor/common/services/textResourceConfiguration.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IResourceEditorInput } from '@/platform/editor/common/editor.js';
 import {
     FileChangesEvent,
     FileOperationEvent,
@@ -43,8 +43,8 @@ import {
     IWatchOptions,
     IWatchOptionsWithCorrelation,
     IWriteFileOptions
-} from '@/vs/platform/files/common/files.js';
-import { AbstractLoggerService, ILogger, LogLevel, NullLogger } from '@/vs/platform/log/common/log.js';
+} from '@/platform/files/common/files.js';
+import { AbstractLoggerService, ILogger, LogLevel, NullLogger } from '@/platform/log/common/log.js';
 import {
     IMarker,
     IMarkerChangeOptions,
@@ -52,12 +52,12 @@ import {
     IMarkerService,
     IResourceMarker,
     MarkerStatistics
-} from '@/vs/platform/markers/common/markers.js';
-import product from '@/vs/platform/product/common/product.js';
-import { IProgress, IProgressStep } from '@/vs/platform/progress/common/progress.js';
-import { InMemoryStorageService, WillSaveStateReason } from '@/vs/platform/storage/common/storage.js';
+} from '@/platform/markers/common/markers.js';
+import product from '@/platform/product/common/product.js';
+import { IProgress, IProgressStep } from '@/platform/progress/common/progress.js';
+import { InMemoryStorageService, WillSaveStateReason } from '@/platform/storage/common/storage.js';
 import { TestWorkspace } from '@web/tests/editor/platform/workspace/common/testWorkspace.js';
-import { toUserDataProfile } from '@/vs/platform/userDataProfile/common/userDataProfile.js';
+import { toUserDataProfile } from '@/platform/userDataProfile/common/userDataProfile.js';
 import {
     getWorkspaceScope,
     ISingleFolderWorkspaceIdentifier,
@@ -70,7 +70,7 @@ import {
     WorkbenchMode,
     WorkbenchState,
     Workspace
-} from '@/vs/platform/workspace/common/workspace.js';
+} from '@/platform/workspace/common/workspace.js';
 import {
     IWorkspaceTrustAuthorityMapping,
     IWorkspaceTrustEnablementService,
@@ -81,18 +81,18 @@ import {
     ResourceTrustRequestOptions,
     WorkspaceTrustRequestOptions,
     WorkspaceTrustUriResponse
-} from '@/vs/platform/workspace/common/workspaceTrust.js';
+} from '@/platform/workspace/common/workspaceTrust.js';
 
-import { GroupIdentifier, IRevertOptions, ISaveOptions, SaveReason } from '@/vs/workbench/common/editor.js';
-import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
-import { IActivity, IActivityService, IViewTitleBadge } from '@/vs/workbench/services/activity/common/activity.js';
-import { NullExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { GroupIdentifier, IRevertOptions, ISaveOptions, SaveReason } from '@/workbench/common/editor.js';
+import { EditorInput } from '@/workbench/common/editor/editorInput.js';
+import { IActivity, IActivityService, IViewTitleBadge } from '@/workbench/services/activity/common/activity.js';
+import { NullExtensionService } from '@/workbench/services/extensions/common/extensions.js';
 import {
     IAutoSaveConfiguration,
     IAutoSaveMode,
     IFilesConfigurationService
-} from '@/vs/workbench/services/filesConfiguration/common/filesConfigurationService.js';
-import { IHistoryService } from '@/vs/workbench/services/history/common/history.js';
+} from '@/workbench/services/filesConfiguration/common/filesConfigurationService.js';
+import { IHistoryService } from '@/workbench/services/history/common/history.js';
 import {
     BeforeShutdownErrorEvent,
     ILifecycleService,
@@ -101,15 +101,15 @@ import {
     ShutdownReason,
     StartupKind,
     WillShutdownEvent
-} from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
-import { IResourceEncoding } from '@/vs/workbench/services/textfile/common/textfiles.js';
-import { IUserDataProfileService } from '@/vs/workbench/services/userDataProfile/common/userDataProfile.js';
-import { IStoredFileWorkingCopySaveEvent } from '@/vs/workbench/services/workingCopy/common/storedFileWorkingCopy.js';
+} from '@/workbench/services/lifecycle/common/lifecycle.js';
+import { IResourceEncoding } from '@/workbench/services/textfile/common/textfiles.js';
+import { IUserDataProfileService } from '@/workbench/services/userDataProfile/common/userDataProfile.js';
+import { IStoredFileWorkingCopySaveEvent } from '@/workbench/services/workingCopy/common/storedFileWorkingCopy.js';
 import {
     IWorkingCopy,
     IWorkingCopyBackup,
     WorkingCopyCapabilities
-} from '@/vs/workbench/services/workingCopy/common/workingCopy.js';
+} from '@/workbench/services/workingCopy/common/workingCopy.js';
 import {
     ICopyOperation,
     ICreateFileOperation,
@@ -122,7 +122,7 @@ import {
     IWorkingCopyFileOperationParticipant,
     IWorkingCopyFileService,
     WorkingCopyFileEvent
-} from '@/vs/workbench/services/workingCopy/common/workingCopyFileService.js';
+} from '@/workbench/services/workingCopy/common/workingCopyFileService.js';
 
 export class TestLoggerService extends AbstractLoggerService {
     constructor(logsHome?: URI) {

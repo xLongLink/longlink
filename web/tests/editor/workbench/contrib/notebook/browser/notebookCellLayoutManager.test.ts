@@ -4,16 +4,16 @@ import * as assert from 'assert';
  *  Copyright (c) Microsoft Corporation. All rights reserved.
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { ICellViewModel } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
-import { NotebookCellLayoutManager } from '@/vs/workbench/contrib/notebook/browser/notebookCellLayoutManager.js';
+import { ICellViewModel } from '@/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { NotebookCellLayoutManager } from '@/workbench/contrib/notebook/browser/notebookCellLayoutManager.js';
 import { NotebookEditorWidget } from '@/ui/features/notebook/notebookEditorWidget.js';
-import { INotebookCellList } from '@/vs/workbench/contrib/notebook/browser/view/notebookRenderingCommon.js';
-import { NotebookViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/notebookViewModelImpl.js';
-import { INotebookLoggingService } from '@/vs/workbench/contrib/notebook/common/notebookLoggingService.js';
-import { ICellRange } from '@/vs/workbench/contrib/notebook/common/notebookRange.js';
+import { INotebookCellList } from '@/workbench/contrib/notebook/browser/view/notebookRenderingCommon.js';
+import { NotebookViewModel } from '@/workbench/contrib/notebook/browser/viewModel/notebookViewModelImpl.js';
+import { INotebookLoggingService } from '@/workbench/contrib/notebook/common/notebookLoggingService.js';
+import { ICellRange } from '@/workbench/contrib/notebook/common/notebookRange.js';
 
 suite('NotebookCellLayoutManager', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

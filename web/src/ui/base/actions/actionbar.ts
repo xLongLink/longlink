@@ -4,9 +4,9 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { ActionBar, IActionBarOptions } from '@/ui/base/actionbar/actionbar.js';
-import { WorkbenchActionExecutedClassification, WorkbenchActionExecutedEvent } from '@/vs/base/common/actions.js';
+import { WorkbenchActionExecutedClassification, WorkbenchActionExecutedEvent } from '@/base/common/actions.js';
 
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
 
 export interface IWorkbenchActionBarOptions extends IActionBarOptions {
     /**

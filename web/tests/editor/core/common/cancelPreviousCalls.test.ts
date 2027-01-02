@@ -5,10 +5,10 @@
 
 import assert from 'assert';
 
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { cancelPreviousCalls } from '@/vs/base/common/decorators/cancelPreviousCalls.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { cancelPreviousCalls } from '@/base/common/decorators/cancelPreviousCalls.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { Disposable } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 suite('cancelPreviousCalls decorator', () => {

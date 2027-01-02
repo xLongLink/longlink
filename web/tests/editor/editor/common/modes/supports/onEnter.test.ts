@@ -6,9 +6,9 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { EditorAutoIndentStrategy } from '@/vs/editor/common/config/editorOptions.js';
-import { CharacterPair, IndentAction } from '@/vs/editor/common/languages/languageConfiguration.js';
-import { OnEnterSupport } from '@/vs/editor/common/languages/supports/onEnter.js';
+import { EditorAutoIndentStrategy } from '@/editor/common/config/editorOptions.js';
+import { CharacterPair, IndentAction } from '@/editor/common/languages/languageConfiguration.js';
+import { OnEnterSupport } from '@/editor/common/languages/supports/onEnter.js';
 import { javascriptOnEnterRules } from '@web/tests/editor/editor/common/modes/supports/onEnterRules.js';
 
 suite('OnEnter', () => {

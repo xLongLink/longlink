@@ -5,27 +5,27 @@
 
 import assert from 'assert';
 
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ConfigurationTarget } from '@/vs/platform/configuration/common/configuration.js';
-import { IResourceEditorInput } from '@/vs/platform/editor/common/editor.js';
-import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
+import { ConfigurationTarget } from '@/platform/configuration/common/configuration.js';
+import { IResourceEditorInput } from '@/platform/editor/common/editor.js';
+import { SyncDescriptor } from '@/platform/instantiation/common/descriptors.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 
-import { DEFAULT_EDITOR_ASSOCIATION } from '@/vs/workbench/common/editor.js';
-import { findGroup } from '@/vs/workbench/services/editor/common/editorGroupFinder.js';
+import { DEFAULT_EDITOR_ASSOCIATION } from '@/workbench/common/editor.js';
+import { findGroup } from '@/workbench/services/editor/common/editorGroupFinder.js';
 import {
     GroupDirection,
     IEditorGroup,
     IEditorGroupsService
-} from '@/vs/workbench/services/editor/common/editorGroupsService.js';
-import { ACTIVE_GROUP } from '@/vs/workbench/services/editor/common/editorService.js';
+} from '@/workbench/services/editor/common/editorGroupsService.js';
+import { ACTIVE_GROUP } from '@/workbench/services/editor/common/editorService.js';
 import {
     getDefaultSettingsResource,
     ISettingsEditorOptions
-} from '@/vs/workbench/services/preferences/common/preferences.js';
-import { SplitSettingsEditorInput } from '@/vs/workbench/services/preferences/common/preferencesEditorInput.js';
+} from '@/workbench/services/preferences/common/preferences.js';
+import { SplitSettingsEditorInput } from '@/workbench/services/preferences/common/preferencesEditorInput.js';
 import {
     createEditorPart,
     ITestInstantiationService,

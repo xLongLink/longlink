@@ -7,27 +7,27 @@ import '@/ui/features/languageStatus/media/languageStatus.css';
 import { ActionBar } from '@/ui/base/actionbar/actionbar.js';
 import { renderLabelWithIcons } from '@/ui/base/iconLabel/iconLabels.js';
 import { Link } from '@/ui/base/link/link.js';
-import * as dom from '@/vs/base/browser/dom.js';
-import { Action } from '@/vs/base/common/actions.js';
-import { equals } from '@/vs/base/common/arrays.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { DisposableStore, dispose, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { LinkedText } from '@/vs/base/common/linkedText.js';
-import Severity from '@/vs/base/common/severity.js';
-import { joinStrings } from '@/vs/base/common/strings.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import { URI } from '@/vs/base/common/uri.js';
-import { getCodeEditor, ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
-import { localize } from '@/vs/nls.js';
-import { IAccessibilityInformation } from '@/vs/platform/accessibility/common/accessibility.js';
-import { IHoverService, nativeHoverDelegate } from '@/vs/platform/hover/browser/hover.js';
-import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
-import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
-import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import * as dom from '@/base/browser/dom.js';
+import { Action } from '@/base/common/actions.js';
+import { equals } from '@/base/common/arrays.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { DisposableStore, dispose, toDisposable } from '@/base/common/lifecycle.js';
+import { LinkedText } from '@/base/common/linkedText.js';
+import Severity from '@/base/common/severity.js';
+import { joinStrings } from '@/base/common/strings.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import { URI } from '@/base/common/uri.js';
+import { getCodeEditor, ICodeEditor } from '@/editor/browser/editorBrowser.js';
+import { localize } from '@/nls.js';
+import { IAccessibilityInformation } from '@/platform/accessibility/common/accessibility.js';
+import { IHoverService, nativeHoverDelegate } from '@/platform/hover/browser/hover.js';
+import { IOpenerService } from '@/platform/opener/common/opener.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/platform/storage/common/storage.js';
+import { IEditorService } from '@/workbench/services/editor/common/editorService.js';
 import {
     ILanguageStatus,
     ILanguageStatusService
-} from '@/vs/workbench/services/languageStatus/common/languageStatusService.js';
+} from '@/workbench/services/languageStatus/common/languageStatusService.js';
 import {
     IStatusbarEntry,
     IStatusbarEntryAccessor,
@@ -35,7 +35,7 @@ import {
     ShowTooltipCommand,
     StatusbarAlignment,
     StatusbarEntryKind
-} from '@/vs/workbench/services/statusbar/browser/statusbar.js';
+} from '@/workbench/services/statusbar/browser/statusbar.js';
 
 class LanguageStatusViewModel {
     constructor(

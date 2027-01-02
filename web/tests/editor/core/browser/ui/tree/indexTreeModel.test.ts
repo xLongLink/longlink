@@ -11,8 +11,8 @@ import {
     IndexTreeModel
 } from '@/ui/base/tree/indexTreeModel.js';
 import { ITreeElement, ITreeFilter, ITreeNode, TreeVisibility } from '@/ui/base/tree/tree.js';
-import { timeout } from '@/vs/base/common/async.js';
-import { DisposableStore, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { timeout } from '@/base/common/async.js';
+import { DisposableStore, IDisposable } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 function bindListToModel<T>(list: ITreeNode<T>[], model: IndexTreeModel<T>): IDisposable {

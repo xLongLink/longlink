@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IDragAndDropData } from '@/vs/base/browser/dnd.js';
-import * as dom from '@/vs/base/browser/dom.js';
+import { IDragAndDropData } from '@/base/browser/dnd.js';
+import * as dom from '@/base/browser/dom.js';
 import { HighlightedLabel } from '@/ui/base/highlightedlabel/highlightedLabel.js';
 import { IconLabel, IIconLabelValueOptions } from '@/ui/base/iconLabel/iconLabel.js';
 import {
@@ -21,11 +21,11 @@ import {
     ITreeNode,
     ITreeRenderer
 } from '@/ui/base/tree/tree.js';
-import { safeIntl } from '@/vs/base/common/date.js';
-import { createMatches, FuzzyScore } from '@/vs/base/common/filters.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import { URI } from '@/vs/base/common/uri.js';
-import { Range } from '@/vs/editor/common/core/range.js';
+import { safeIntl } from '@/base/common/date.js';
+import { createMatches, FuzzyScore } from '@/base/common/filters.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import { URI } from '@/base/common/uri.js';
+import { Range } from '@/editor/common/core/range.js';
 import {
     DocumentSymbol,
     getAriaLabelForSymbol,
@@ -33,25 +33,25 @@ import {
     symbolKindNames,
     SymbolKinds,
     SymbolTag
-} from '@/vs/editor/common/languages.js';
-import { ITextResourceConfigurationService } from '@/vs/editor/common/services/textResourceConfiguration.js';
+} from '@/editor/common/languages.js';
+import { ITextResourceConfigurationService } from '@/editor/common/services/textResourceConfiguration.js';
 import {
     OutlineElement,
     OutlineGroup,
     OutlineModel
-} from '@/vs/editor/contrib/documentSymbols/browser/outlineModel.js';
-import '@/vs/editor/contrib/symbolIcons/browser/symbolIcons.js'; // The codicon symbol colors are defined here and must be loaded to get colors
-import { localize } from '@/vs/nls.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { fillInSymbolsDragData, IResourceStat } from '@/vs/platform/dnd/browser/dnd.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { MarkerSeverity } from '@/vs/platform/markers/common/markers.js';
-import { withSelection } from '@/vs/platform/opener/common/opener.js';
-import { listErrorForeground, listWarningForeground } from '@/vs/platform/theme/common/colorRegistry.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+} from '@/editor/contrib/documentSymbols/browser/outlineModel.js';
+import '@/editor/contrib/symbolIcons/browser/symbolIcons.js'; // The codicon symbol colors are defined here and must be loaded to get colors
+import { localize } from '@/nls.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { fillInSymbolsDragData, IResourceStat } from '@/platform/dnd/browser/dnd.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { MarkerSeverity } from '@/platform/markers/common/markers.js';
+import { withSelection } from '@/platform/opener/common/opener.js';
+import { listErrorForeground, listWarningForeground } from '@/platform/theme/common/colorRegistry.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
 
-import { fillEditorsDragData } from '@/vs/workbench/browser/dnd.js';
-import { IOutlineComparator, OutlineConfigKeys, OutlineTarget } from '@/vs/workbench/services/outline/browser/outline.js';
+import { fillEditorsDragData } from '@/workbench/browser/dnd.js';
+import { IOutlineComparator, OutlineConfigKeys, OutlineTarget } from '@/workbench/services/outline/browser/outline.js';
 import '@/ui/features/codeEditor/outline/documentSymbolsTree.css';
 
 export type DocumentSymbolItem = OutlineGroup | OutlineElement;

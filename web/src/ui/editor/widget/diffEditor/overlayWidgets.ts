@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Disposable, IDisposable } from '@/vs/base/common/lifecycle.js';
-import { ICodeEditor, IOverlayWidget } from '@/vs/editor/browser/editorBrowser.js';
-import { applyStyle, type PlaceholderViewZone } from '@/vs/editor/browser/widget/diffEditor/utils.js';
+import { Disposable, IDisposable } from '@/base/common/lifecycle.js';
+import { ICodeEditor, IOverlayWidget } from '@/editor/browser/editorBrowser.js';
+import { applyStyle, type PlaceholderViewZone } from '@/editor/browser/widget/diffEditor/utils.js';
 
 export abstract class ViewZoneOverlayWidget extends Disposable {
     constructor(editor: ICodeEditor, viewZone: PlaceholderViewZone, htmlElement: HTMLElement) {

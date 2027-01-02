@@ -11,9 +11,9 @@ import {
     PosixShellType,
     TerminalShellType,
     WindowsShellType
-} from '@/vs/platform/terminal/common/terminal.js';
+} from '@/platform/terminal/common/terminal.js';
 
-import { escapeTerminalCompletionLabel } from '@/vs/workbench/contrib/terminalContrib/suggest/browser/terminalCompletionService.js';
+import { escapeTerminalCompletionLabel } from '@/workbench/contrib/terminalContrib/suggest/browser/terminalCompletionService.js';
 
 suite('escapeTerminalCompletionLabel', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

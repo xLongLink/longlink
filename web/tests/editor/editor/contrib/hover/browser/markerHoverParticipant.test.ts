@@ -5,17 +5,17 @@
 
 import assert from 'assert';
 
-import { mainWindow } from '@/vs/base/browser/window.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { mainWindow } from '@/base/browser/window.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IMenuService } from '@/vs/platform/actions/common/actions.js';
-import { IMarker, MarkerSeverity } from '@/vs/platform/markers/common/markers.js';
+import { IMenuService } from '@/platform/actions/common/actions.js';
+import { IMarker, MarkerSeverity } from '@/platform/markers/common/markers.js';
 
-import { Range } from '@/vs/editor/common/core/range.js';
-import { IMarkerDecorationsService } from '@/vs/editor/common/services/markerDecorations.js';
+import { Range } from '@/editor/common/core/range.js';
+import { IMarkerDecorationsService } from '@/editor/common/services/markerDecorations.js';
 import { EditorHoverStatusBar } from '@/ui/editor/hover/contentHoverStatusBar.js';
-import { IEditorHoverRenderContext } from '@/vs/editor/contrib/hover/browser/hoverTypes.js';
-import { MarkerHover, MarkerHoverParticipant } from '@/vs/editor/contrib/hover/browser/markerHoverParticipant.js';
+import { IEditorHoverRenderContext } from '@/editor/contrib/hover/browser/hoverTypes.js';
+import { MarkerHover, MarkerHoverParticipant } from '@/editor/contrib/hover/browser/markerHoverParticipant.js';
 import { withTestCodeEditor } from '@web/tests/editor/editor/browser/testCodeEditor.js';
 
 suite('Marker Hover Participant', () => {

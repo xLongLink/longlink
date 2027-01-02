@@ -4,27 +4,27 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@/ui/workbench/parts/banner/media/bannerpart.css';
-import { asCSSUrl } from '@/vs/base/browser/cssValue.js';
-import { $, addDisposableListener, append, clearNode, EventType, isHTMLElement } from '@/vs/base/browser/dom.js';
+import { asCSSUrl } from '@/base/browser/cssValue.js';
+import { $, addDisposableListener, append, clearNode, EventType, isHTMLElement } from '@/base/browser/dom.js';
 import { ActionBar } from '@/ui/base/actionbar/actionbar.js';
-import { Action } from '@/vs/base/common/actions.js';
-import { Emitter } from '@/vs/base/common/event.js';
-import { MarkdownString } from '@/vs/base/common/htmlContent.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import { URI } from '@/vs/base/common/uri.js';
-import { localize } from '@/vs/nls.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IMarkdownRendererService } from '@/vs/platform/markdown/browser/markdownRenderer.js';
+import { Action } from '@/base/common/actions.js';
+import { Emitter } from '@/base/common/event.js';
+import { MarkdownString } from '@/base/common/htmlContent.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import { URI } from '@/base/common/uri.js';
+import { localize } from '@/nls.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IMarkdownRendererService } from '@/platform/markdown/browser/markdownRenderer.js';
 import { Link } from '@/ui/base/link/link.js';
-import { IStorageService } from '@/vs/platform/storage/common/storage.js';
-import { widgetClose } from '@/vs/platform/theme/common/iconRegistry.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { IStorageService } from '@/platform/storage/common/storage.js';
+import { widgetClose } from '@/platform/theme/common/iconRegistry.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
 
-import { BannerFocused } from '@/vs/workbench/common/contextkeys.js';
-import { IBannerItem, IBannerService } from '@/vs/workbench/services/banner/browser/bannerService.js';
-import { IWorkbenchLayoutService, Parts } from '@/vs/workbench/services/layout/browser/layoutService.js';
+import { BannerFocused } from '@/workbench/common/contextkeys.js';
+import { IBannerItem, IBannerService } from '@/workbench/services/banner/browser/bannerService.js';
+import { IWorkbenchLayoutService, Parts } from '@/workbench/services/layout/browser/layoutService.js';
 import { Part } from '@/ui/workbench/part.js';
 
 // Banner Part

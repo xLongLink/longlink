@@ -3,43 +3,43 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IPeekViewService } from '@/vs/editor/contrib/peekView/browser/peekViewService.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { IPeekViewService } from '@/editor/contrib/peekView/browser/peekViewService.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
 import '@/ui/features/callHierarchy/media/callHierarchy.css';
-import { Dimension, isKeyboardEvent } from '@/vs/base/browser/dom.js';
+import { Dimension, isKeyboardEvent } from '@/base/browser/dom.js';
 import { Orientation, Sizing, SplitView } from '@/ui/base/splitview/splitview.js';
 import { IAsyncDataTreeViewState } from '@/ui/base/tree/asyncDataTree.js';
 import { ITreeNode, TreeMouseEventTarget } from '@/ui/base/tree/tree.js';
-import { Color } from '@/vs/base/common/color.js';
-import { Event } from '@/vs/base/common/event.js';
-import { FuzzyScore } from '@/vs/base/common/filters.js';
-import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { URI } from '@/vs/base/common/uri.js';
-import { localize } from '@/vs/nls.js';
-import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { Color } from '@/base/common/color.js';
+import { Event } from '@/base/common/event.js';
+import { FuzzyScore } from '@/base/common/filters.js';
+import { DisposableStore, toDisposable } from '@/base/common/lifecycle.js';
+import { URI } from '@/base/common/uri.js';
+import { localize } from '@/nls.js';
+import { ICodeEditor } from '@/editor/browser/editorBrowser.js';
 import { EmbeddedCodeEditorWidget } from '@/ui/editor/widget/codeEditor/embeddedCodeEditorWidget.js';
-import { IEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
-import { IPosition } from '@/vs/editor/common/core/position.js';
-import { IRange, Range } from '@/vs/editor/common/core/range.js';
-import { ScrollType } from '@/vs/editor/common/editorCommon.js';
+import { IEditorOptions } from '@/editor/common/config/editorOptions.js';
+import { IPosition } from '@/editor/common/core/position.js';
+import { IRange, Range } from '@/editor/common/core/range.js';
+import { ScrollType } from '@/editor/common/editorCommon.js';
 import {
     IModelDecorationOptions,
     IModelDeltaDecoration,
     OverviewRulerLane,
     TrackedRangeStickiness
-} from '@/vs/editor/common/model.js';
-import { ITextModelService } from '@/vs/editor/common/services/resolverService.js';
+} from '@/editor/common/model.js';
+import { ITextModelService } from '@/editor/common/services/resolverService.js';
 import * as peekView from '@/ui/editor/peekView/peekView.js';
 import { getFlatActionBarActions } from '@/ui/base/actions/menuEntryActionViewItem.js';
-import { IMenuService, MenuId } from '@/vs/platform/actions/common/actions.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IWorkbenchAsyncDataTreeOptions, WorkbenchAsyncDataTree } from '@/vs/platform/list/browser/listService.js';
-import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
-import { IColorTheme, IThemeService, themeColorFromId } from '@/vs/platform/theme/common/themeService.js';
+import { IMenuService, MenuId } from '@/platform/actions/common/actions.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IWorkbenchAsyncDataTreeOptions, WorkbenchAsyncDataTree } from '@/platform/list/browser/listService.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/platform/storage/common/storage.js';
+import { IColorTheme, IThemeService, themeColorFromId } from '@/platform/theme/common/themeService.js';
 
-import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
-import { CallHierarchyDirection, CallHierarchyModel } from '@/vs/workbench/contrib/callHierarchy/common/callHierarchy.js';
+import { IEditorService } from '@/workbench/services/editor/common/editorService.js';
+import { CallHierarchyDirection, CallHierarchyModel } from '@/workbench/contrib/callHierarchy/common/callHierarchy.js';
 import * as callHTree from '@/ui/features/callHierarchy/callHierarchyTree.js';
 
 const enum State {

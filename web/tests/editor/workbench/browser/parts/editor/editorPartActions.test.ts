@@ -5,26 +5,26 @@
 
 import assert from 'assert';
 
-import { mainWindow } from '@/vs/base/browser/window.js';
-import { asPromise } from '@/vs/base/common/async.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { mainWindow } from '@/base/browser/window.js';
+import { asPromise } from '@/base/common/async.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
-import { IQuickInputService, IQuickPickItem } from '@/vs/platform/quickinput/common/quickInput.js';
-import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { SyncDescriptor } from '@/platform/instantiation/common/descriptors.js';
+import { IQuickInputService, IQuickPickItem } from '@/platform/quickinput/common/quickInput.js';
+import { Registry } from '@/platform/registry/common/platform.js';
 import { MockScopableContextKeyService } from '@web/tests/editor/platform/keybinding/common/mockKeybindingService.js';
 
-import { MoveEditorToPartAction } from '@/vs/workbench/browser/parts/editor/editorPartActions.js';
-import { EditorExtensions, IEditorFactoryRegistry } from '@/vs/workbench/common/editor.js';
-import { SideBySideEditorInput } from '@/vs/workbench/common/editor/sideBySideEditorInput.js';
-import { IAuxiliaryWindowService } from '@/vs/workbench/services/auxiliaryWindow/browser/auxiliaryWindowService.js';
+import { MoveEditorToPartAction } from '@/workbench/browser/parts/editor/editorPartActions.js';
+import { EditorExtensions, IEditorFactoryRegistry } from '@/workbench/common/editor.js';
+import { SideBySideEditorInput } from '@/workbench/common/editor/sideBySideEditorInput.js';
+import { IAuxiliaryWindowService } from '@/workbench/services/auxiliaryWindow/browser/auxiliaryWindowService.js';
 import {
     IContentPart,
     IEditorGroupsService,
     IEditorPart
-} from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+} from '@/workbench/services/editor/common/editorGroupsService.js';
 import {
     createEditorParts,
     registerTestEditor,

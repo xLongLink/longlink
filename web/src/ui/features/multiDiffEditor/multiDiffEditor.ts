@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as DOM from '@/vs/base/browser/dom.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { Disposable, MutableDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { autorun, derived, IObservable, observableValue } from '@/vs/base/common/observable.js';
-import { URI } from '@/vs/base/common/uri.js';
-import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
-import { MultiDiffEditorLogger } from '@/vs/editor/browser/widget/multiDiffEditor/multiDiffEditorLogging.js';
-import { MultiDiffEditorViewModel } from '@/vs/editor/browser/widget/multiDiffEditor/multiDiffEditorViewModel.js';
+import * as DOM from '@/base/browser/dom.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { Disposable, MutableDisposable, toDisposable } from '@/base/common/lifecycle.js';
+import { autorun, derived, IObservable, observableValue } from '@/base/common/observable.js';
+import { URI } from '@/base/common/uri.js';
+import { ICodeEditor } from '@/editor/browser/editorBrowser.js';
+import { MultiDiffEditorLogger } from '@/editor/browser/widget/multiDiffEditor/multiDiffEditorLogging.js';
+import { MultiDiffEditorViewModel } from '@/editor/browser/widget/multiDiffEditor/multiDiffEditorViewModel.js';
 import { MultiDiffEditorWidget } from '@/ui/editor/widget/multiDiffEditor/multiDiffEditorWidget.js';
 import {
     IMultiDiffEditorLayoutDebugState,
@@ -20,31 +20,31 @@ import {
     IResourceLabel,
     IWorkbenchUIElementFactory,
     MultiDiffEditorItemLabelKind
-} from '@/vs/editor/browser/widget/multiDiffEditor/workbenchUIElementFactory.js';
-import { DiffEditorViewMode } from '@/vs/editor/common/config/editorOptions.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { IDiffEditor } from '@/vs/editor/common/editorCommon.js';
-import { IMultiDiffEditorOptions } from '@/vs/editor/common/multiDiffEditor.js';
-import { ITextResourceConfigurationService } from '@/vs/editor/common/services/textResourceConfiguration.js';
+} from '@/editor/browser/widget/multiDiffEditor/workbenchUIElementFactory.js';
+import { DiffEditorViewMode } from '@/editor/common/config/editorOptions.js';
+import { Range } from '@/editor/common/core/range.js';
+import { IDiffEditor } from '@/editor/common/editorCommon.js';
+import { IMultiDiffEditorOptions } from '@/editor/common/multiDiffEditor.js';
+import { ITextResourceConfigurationService } from '@/editor/common/services/textResourceConfiguration.js';
 import { FloatingEditorToolbarWidget } from '@/ui/editor/floatingMenu/floatingEditorToolbarWidget.js';
-import { MenuId } from '@/vs/platform/actions/common/actions.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { InstantiationService } from '@/vs/platform/instantiation/common/instantiationService.js';
-import { ILogService } from '@/vs/platform/log/common/log.js';
-import { IEditorProgressService } from '@/vs/platform/progress/common/progress.js';
-import { IStorageService } from '@/vs/platform/storage/common/storage.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { MenuId } from '@/platform/actions/common/actions.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { InstantiationService } from '@/platform/instantiation/common/instantiationService.js';
+import { ILogService } from '@/platform/log/common/log.js';
+import { IEditorProgressService } from '@/platform/progress/common/progress.js';
+import { IStorageService } from '@/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
 
 import { ResourceLabel } from '@/ui/workbench/labels.js';
 import { AbstractEditorWithViewState } from '@/ui/workbench/parts/editor/editorWithViewState.js';
-import { ICompositeControl } from '@/vs/workbench/common/composite.js';
-import { IEditorOpenContext } from '@/vs/workbench/common/editor.js';
-import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
-import { IEditorGroup, IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { ICompositeControl } from '@/workbench/common/composite.js';
+import { IEditorOpenContext } from '@/workbench/common/editor.js';
+import { EditorInput } from '@/workbench/common/editor/editorInput.js';
+import { IEditorGroup, IEditorGroupsService } from '@/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/workbench/services/editor/common/editorService.js';
 import {
     bindMultiDiffEditorFileListContextKeys,
     MULTI_DIFF_EDITOR_ID,
@@ -56,10 +56,10 @@ import {
     observableWorkbenchMultiDiffEditorVariant,
     sortMultiDiffEditorFileListItems,
     toggleMultiDiffEditorFileList
-} from '@/vs/workbench/contrib/multiDiffEditor/common/multiDiffEditor.js';
-import { IDocumentDiffItemWithMultiDiffEditorItem, MultiDiffEditorInput } from '@/vs/workbench/contrib/multiDiffEditor/browser/multiDiffEditorInput.js';
+} from '@/workbench/contrib/multiDiffEditor/common/multiDiffEditor.js';
+import { IDocumentDiffItemWithMultiDiffEditorItem, MultiDiffEditorInput } from '@/workbench/contrib/multiDiffEditor/browser/multiDiffEditorInput.js';
 import { MultiDiffEditorWithFileListWidget } from '@/ui/features/multiDiffEditor/multiDiffEditorWithFileListWidget.js';
-import { MultiDiffEditorItem } from '@/vs/workbench/contrib/multiDiffEditor/browser/multiDiffSourceResolverService.js';
+import { MultiDiffEditorItem } from '@/workbench/contrib/multiDiffEditor/browser/multiDiffSourceResolverService.js';
 
 type ResourceOrder = (resources: readonly MultiDiffEditorItem[]) => readonly MultiDiffEditorItem[];
 

@@ -11,9 +11,9 @@ import { TestColorTheme } from '@web/tests/editor/platform/theme/common/testThem
 import { DynamicViewOverlay } from '@/ui/editor/view/dynamicViewOverlay.js';
 import { IViewLines, RenderingContext } from '@/ui/editor/view/renderingContext.js';
 import { ContentViewOverlays } from '@/ui/editor/view/viewOverlays.js';
-import { Selection } from '@/vs/editor/common/core/selection.js';
-import { ViewportData } from '@/vs/editor/common/viewLayout/viewLinesViewportData.js';
-import { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
+import { Selection } from '@/editor/common/core/selection.js';
+import { ViewportData } from '@/editor/common/viewLayout/viewLinesViewportData.js';
+import { ViewContext } from '@/editor/common/viewModel/viewContext.js';
 import { testViewModel } from '@web/tests/editor/editor/browser/viewModel/testViewModel.js';
 
 const LINE_HEIGHT = 19;

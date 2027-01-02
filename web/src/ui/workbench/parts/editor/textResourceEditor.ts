@@ -3,34 +3,34 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { assertReturnsDefined } from '@/vs/base/common/types.js';
-import { ICodeEditor, IPasteEvent } from '@/vs/editor/browser/editorBrowser.js';
-import { EditorOption, IEditorOptions as ICodeEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
-import { ICodeEditorViewState, ScrollType } from '@/vs/editor/common/editorCommon.js';
-import { ILanguageService } from '@/vs/editor/common/languages/language.js';
-import { PLAINTEXT_LANGUAGE_ID } from '@/vs/editor/common/languages/modesRegistry.js';
-import { ModelConstants } from '@/vs/editor/common/model.js';
-import { IModelService } from '@/vs/editor/common/services/model.js';
-import { ITextResourceConfigurationService } from '@/vs/editor/common/services/textResourceConfiguration.js';
-import { ITextEditorOptions } from '@/vs/platform/editor/common/editor.js';
-import { IFileService } from '@/vs/platform/files/common/files.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IStorageService } from '@/vs/platform/storage/common/storage.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { assertReturnsDefined } from '@/base/common/types.js';
+import { ICodeEditor, IPasteEvent } from '@/editor/browser/editorBrowser.js';
+import { EditorOption, IEditorOptions as ICodeEditorOptions } from '@/editor/common/config/editorOptions.js';
+import { ICodeEditorViewState, ScrollType } from '@/editor/common/editorCommon.js';
+import { ILanguageService } from '@/editor/common/languages/language.js';
+import { PLAINTEXT_LANGUAGE_ID } from '@/editor/common/languages/modesRegistry.js';
+import { ModelConstants } from '@/editor/common/model.js';
+import { IModelService } from '@/editor/common/services/model.js';
+import { ITextResourceConfigurationService } from '@/editor/common/services/textResourceConfiguration.js';
+import { ITextEditorOptions } from '@/platform/editor/common/editor.js';
+import { IFileService } from '@/platform/files/common/files.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IStorageService } from '@/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
 
-import { IEditorOpenContext, isTextEditorViewState } from '@/vs/workbench/common/editor.js';
-import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
-import { applyTextEditorOptions } from '@/vs/workbench/common/editor/editorOptions.js';
-import { BaseTextEditorModel } from '@/vs/workbench/common/editor/textEditorModel.js';
+import { IEditorOpenContext, isTextEditorViewState } from '@/workbench/common/editor.js';
+import { EditorInput } from '@/workbench/common/editor/editorInput.js';
+import { applyTextEditorOptions } from '@/workbench/common/editor/editorOptions.js';
+import { BaseTextEditorModel } from '@/workbench/common/editor/textEditorModel.js';
 import {
     AbstractTextResourceEditorInput,
     TextResourceEditorInput
-} from '@/vs/workbench/common/editor/textResourceEditorInput.js';
-import { IEditorGroup, IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
-import { UntitledTextEditorInput } from '@/vs/workbench/services/untitled/common/untitledTextEditorInput.js';
+} from '@/workbench/common/editor/textResourceEditorInput.js';
+import { IEditorGroup, IEditorGroupsService } from '@/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/workbench/services/editor/common/editorService.js';
+import { UntitledTextEditorInput } from '@/workbench/services/untitled/common/untitledTextEditorInput.js';
 import { AbstractTextCodeEditor } from '@/ui/workbench/parts/editor/textCodeEditor.js';
 
 /**

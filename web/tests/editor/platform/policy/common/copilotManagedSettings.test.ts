@@ -5,8 +5,8 @@
 
 import assert from 'assert';
 
-import { IStringDictionary } from '@/vs/base/common/collections.js';
-import { ManagedSettingsData, ManagedSettingValue } from '@/vs/base/common/policy.js';
+import { IStringDictionary } from '@/base/common/collections.js';
+import { ManagedSettingsData, ManagedSettingValue } from '@/base/common/policy.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 import {
@@ -57,8 +57,8 @@ import {
     projectManagedSettings,
     requiresCopilotAgentHost,
     resolveForceRemoteSettingsRefresh
-} from '@/vs/platform/policy/common/copilotManagedSettings.js';
-import { PolicyDefinition } from '@/vs/platform/policy/common/policy.js';
+} from '@/platform/policy/common/copilotManagedSettings.js';
+import { PolicyDefinition } from '@/platform/policy/common/policy.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 
 suite('Copilot managed settings projection', () => {

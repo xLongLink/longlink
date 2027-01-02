@@ -3,35 +3,35 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as DOM from '@/vs/base/browser/dom.js';
-import { isHTMLElement } from '@/vs/base/browser/dom.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { DisposableStore, IDisposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
-import { isWeb } from '@/vs/base/common/platform.js';
-import { generateUuid } from '@/vs/base/common/uuid.js';
-import * as nls from '@/vs/nls.js';
+import * as DOM from '@/base/browser/dom.js';
+import { isHTMLElement } from '@/base/browser/dom.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { DisposableStore, IDisposable, MutableDisposable } from '@/base/common/lifecycle.js';
+import { isWeb } from '@/base/common/platform.js';
+import { generateUuid } from '@/base/common/uuid.js';
+import * as nls from '@/nls.js';
 import {
     IContextKeyService,
     IScopedContextKeyService,
     RawContextKey
-} from '@/vs/platform/contextkey/common/contextkey.js';
-import { IEditorOptions } from '@/vs/platform/editor/common/editor.js';
-import { IStorageService } from '@/vs/platform/storage/common/storage.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+} from '@/platform/contextkey/common/contextkey.js';
+import { IEditorOptions } from '@/platform/editor/common/editor.js';
+import { IStorageService } from '@/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
 
 import { Part } from '@/ui/workbench/part.js';
 import { EditorPane } from '@/ui/workbench/parts/editor/editorPane.js';
-import { IEditorOpenContext, IEditorPaneSelection } from '@/vs/workbench/common/editor.js';
-import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
-import { IEditorGroup, IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
-import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
-import { IWorkbenchLayoutService, Parts } from '@/vs/workbench/services/layout/browser/layoutService.js';
-import { IOverlayWebview } from '@/vs/workbench/contrib/webview/browser/webview.js';
-import { WebviewWindowDragMonitor } from '@/vs/workbench/contrib/webview/browser/webviewWindowDragMonitor.js';
-import { WebviewInput } from '@/vs/workbench/contrib/webviewPanel/browser/webviewEditorInput.js';
+import { IEditorOpenContext, IEditorPaneSelection } from '@/workbench/common/editor.js';
+import { EditorInput } from '@/workbench/common/editor/editorInput.js';
+import { IEditorGroup, IEditorGroupsService } from '@/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/workbench/services/editor/common/editorService.js';
+import { IHostService } from '@/workbench/services/host/browser/host.js';
+import { IWorkbenchLayoutService, Parts } from '@/workbench/services/layout/browser/layoutService.js';
+import { IOverlayWebview } from '@/workbench/contrib/webview/browser/webview.js';
+import { WebviewWindowDragMonitor } from '@/workbench/contrib/webview/browser/webviewWindowDragMonitor.js';
+import { WebviewInput } from '@/workbench/contrib/webviewPanel/browser/webviewEditorInput.js';
 
 /**
  * Tracks the id of the actively focused webview.

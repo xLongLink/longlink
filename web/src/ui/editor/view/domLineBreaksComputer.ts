@@ -3,23 +3,23 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { createTrustedTypesPolicy } from '@/vs/base/browser/trustedTypes.js';
-import { CharCode } from '@/vs/base/common/charCode.js';
-import * as strings from '@/vs/base/common/strings.js';
-import { assertReturnsDefined } from '@/vs/base/common/types.js';
+import { createTrustedTypesPolicy } from '@/base/browser/trustedTypes.js';
+import { CharCode } from '@/base/common/charCode.js';
+import * as strings from '@/base/common/strings.js';
+import { assertReturnsDefined } from '@/base/common/types.js';
 
-import { WrappingIndent } from '@/vs/editor/common/config/editorOptions.js';
-import { FontInfo } from '@/vs/editor/common/config/fontInfo.js';
-import { StringBuilder } from '@/vs/editor/common/core/stringBuilder.js';
-import { InjectedTextOptions } from '@/vs/editor/common/model.js';
+import { WrappingIndent } from '@/editor/common/config/editorOptions.js';
+import { FontInfo } from '@/editor/common/config/fontInfo.js';
+import { StringBuilder } from '@/editor/common/core/stringBuilder.js';
+import { InjectedTextOptions } from '@/editor/common/model.js';
 import {
     ILineBreaksComputer,
     ILineBreaksComputerContext,
     ILineBreaksComputerFactory,
     ModelLineProjectionData
-} from '@/vs/editor/common/modelLineProjectionData.js';
-import { FixedWidthInjectedTextRange, LineInjectedText } from '@/vs/editor/common/textModelEvents.js';
-import { applyFontInfo } from '@/vs/editor/browser/config/domFontInfo.js';
+} from '@/editor/common/modelLineProjectionData.js';
+import { FixedWidthInjectedTextRange, LineInjectedText } from '@/editor/common/textModelEvents.js';
+import { applyFontInfo } from '@/editor/browser/config/domFontInfo.js';
 
 const ttPolicy = createTrustedTypesPolicy('domLineBreaksComputer', { createHTML: (value) => value });
 

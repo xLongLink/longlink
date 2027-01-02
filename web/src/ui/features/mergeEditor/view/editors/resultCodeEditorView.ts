@@ -3,27 +3,27 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { reset } from '@/vs/base/browser/dom.js';
+import { reset } from '@/base/browser/dom.js';
 import { ActionBar } from '@/ui/base/actionbar/actionbar.js';
 import { renderLabelWithIcons } from '@/ui/base/iconLabel/iconLabels.js';
-import { CompareResult } from '@/vs/base/common/arrays.js';
-import { BugIndicatingError } from '@/vs/base/common/errors.js';
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
-import { autorun, autorunWithStore, derived, IObservable } from '@/vs/base/common/observable.js';
-import { localize } from '@/vs/nls.js';
-import { IModelDeltaDecoration, MinimapPosition, OverviewRulerLane } from '@/vs/editor/common/model.js';
-import { MenuId } from '@/vs/platform/actions/common/actions.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { ILabelService } from '@/vs/platform/label/common/label.js';
+import { CompareResult } from '@/base/common/arrays.js';
+import { BugIndicatingError } from '@/base/common/errors.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
+import { autorun, autorunWithStore, derived, IObservable } from '@/base/common/observable.js';
+import { localize } from '@/nls.js';
+import { IModelDeltaDecoration, MinimapPosition, OverviewRulerLane } from '@/editor/common/model.js';
+import { MenuId } from '@/platform/actions/common/actions.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { ILabelService } from '@/platform/label/common/label.js';
 
-import { ctxIsMergeResultEditor } from '@/vs/workbench/contrib/mergeEditor/common/mergeEditor.js';
-import { MergeEditorLineRange } from '@/vs/workbench/contrib/mergeEditor/browser/model/lineRange.js';
-import { applyObservableDecorations, join } from '@/vs/workbench/contrib/mergeEditor/browser/utils.js';
-import { handledConflictMinimapOverViewRulerColor, unhandledConflictMinimapOverViewRulerColor } from '@/vs/workbench/contrib/mergeEditor/browser/view/colors.js';
+import { ctxIsMergeResultEditor } from '@/workbench/contrib/mergeEditor/common/mergeEditor.js';
+import { MergeEditorLineRange } from '@/workbench/contrib/mergeEditor/browser/model/lineRange.js';
+import { applyObservableDecorations, join } from '@/workbench/contrib/mergeEditor/browser/utils.js';
+import { handledConflictMinimapOverViewRulerColor, unhandledConflictMinimapOverViewRulerColor } from '@/workbench/contrib/mergeEditor/browser/view/colors.js';
 import { EditorGutter } from '@/ui/features/mergeEditor/view/editorGutter.js';
-import { MergeEditorViewModel } from '@/vs/workbench/contrib/mergeEditor/browser/view/viewModel.js';
+import { MergeEditorViewModel } from '@/workbench/contrib/mergeEditor/browser/view/viewModel.js';
 import { CodeEditorView, createSelectionsAutorun, TitleMenu } from '@/ui/features/mergeEditor/view/editors/codeEditorView.js';
 
 export class ResultCodeEditorView extends CodeEditorView {

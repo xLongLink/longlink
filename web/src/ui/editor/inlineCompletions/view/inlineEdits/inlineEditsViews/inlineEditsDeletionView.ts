@@ -2,30 +2,30 @@
  *  Copyright (c) Microsoft Corporation. All rights reserved.
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
-import { n } from '@/vs/base/browser/dom.js';
-import { Event } from '@/vs/base/common/event.js';
-import { Disposable } from '@/vs/base/common/lifecycle.js';
-import { constObservable, derived, derivedObservableWithCache, IObservable } from '@/vs/base/common/observable.js';
-import { asCssVariable } from '@/vs/platform/theme/common/colorUtils.js';
+import { n } from '@/base/browser/dom.js';
+import { Event } from '@/base/common/event.js';
+import { Disposable } from '@/base/common/lifecycle.js';
+import { constObservable, derived, derivedObservableWithCache, IObservable } from '@/base/common/observable.js';
+import { asCssVariable } from '@/platform/theme/common/colorUtils.js';
 
-import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
-import { ObservableCodeEditor, observableCodeEditor } from '@/vs/editor/browser/observableCodeEditor.js';
-import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
-import { Rect } from '@/vs/editor/common/core/2d/rect.js';
-import { Position } from '@/vs/editor/common/core/position.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { LineRange } from '@/vs/editor/common/core/ranges/lineRange.js';
-import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
-import { InlineCompletionEditorType } from '@/vs/editor/contrib/inlineCompletions/browser/model/provideInlineCompletions.js';
-import { IInlineEditsView, InlineEditTabAction } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsViewInterface.js';
-import { InlineEditWithChanges } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditWithChanges.js';
+import { ICodeEditor } from '@/editor/browser/editorBrowser.js';
+import { ObservableCodeEditor, observableCodeEditor } from '@/editor/browser/observableCodeEditor.js';
+import { EditorOption } from '@/editor/common/config/editorOptions.js';
+import { Rect } from '@/editor/common/core/2d/rect.js';
+import { Position } from '@/editor/common/core/position.js';
+import { Range } from '@/editor/common/core/range.js';
+import { LineRange } from '@/editor/common/core/ranges/lineRange.js';
+import { OffsetRange } from '@/editor/common/core/ranges/offsetRange.js';
+import { InlineCompletionEditorType } from '@/editor/contrib/inlineCompletions/browser/model/provideInlineCompletions.js';
+import { IInlineEditsView, InlineEditTabAction } from '@/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsViewInterface.js';
+import { InlineEditWithChanges } from '@/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditWithChanges.js';
 import {
     getEditorBackgroundColor,
     getOriginalBorderColor,
     INLINE_EDITS_BORDER_RADIUS,
     originalBackgroundColor
-} from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/theme.js';
-import { getPrefixTrim, mapOutFalsy, maxContentWidthInRange } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/utils/utils.js';
+} from '@/editor/contrib/inlineCompletions/browser/view/inlineEdits/theme.js';
+import { getPrefixTrim, mapOutFalsy, maxContentWidthInRange } from '@/editor/contrib/inlineCompletions/browser/view/inlineEdits/utils/utils.js';
 
 const HORIZONTAL_PADDING = 0;
 const VERTICAL_PADDING = 0;

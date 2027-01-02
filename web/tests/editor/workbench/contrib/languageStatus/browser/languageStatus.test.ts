@@ -5,28 +5,28 @@
 
 import assert from 'assert';
 
-import * as dom from '@/vs/base/browser/dom.js';
-import { asPromise } from '@/vs/base/common/async.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { LinkedText } from '@/vs/base/common/linkedText.js';
-import Severity from '@/vs/base/common/severity.js';
+import * as dom from '@/base/browser/dom.js';
+import { asPromise } from '@/base/common/async.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { DisposableStore, toDisposable } from '@/base/common/lifecycle.js';
+import { LinkedText } from '@/base/common/linkedText.js';
+import Severity from '@/base/common/severity.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IActiveCodeEditor, ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
-import { EditorType } from '@/vs/editor/common/editorCommon.js';
+import { IActiveCodeEditor, ICodeEditor } from '@/editor/browser/editorBrowser.js';
+import { EditorType } from '@/editor/common/editorCommon.js';
 import { createTextModel } from '@web/tests/editor/editor/common/testTextModel.js';
-import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
-import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+import { IOpenerService } from '@/platform/opener/common/opener.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/platform/storage/common/storage.js';
 
-import { LanguageStatusContribution } from '@/vs/workbench/contrib/languageStatus/browser/languageStatus.js';
-import { IEditorGroupsService, IEditorPart } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { LanguageStatusContribution } from '@/workbench/contrib/languageStatus/browser/languageStatus.js';
+import { IEditorGroupsService, IEditorPart } from '@/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/workbench/services/editor/common/editorService.js';
 import {
     ILanguageStatus,
     ILanguageStatusService
-} from '@/vs/workbench/services/languageStatus/common/languageStatusService.js';
-import { IStatusbarEntry, IStatusbarService } from '@/vs/workbench/services/statusbar/browser/statusbar.js';
+} from '@/workbench/services/languageStatus/common/languageStatusService.js';
+import { IStatusbarEntry, IStatusbarService } from '@/workbench/services/statusbar/browser/statusbar.js';
 import { workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 
 suite('LanguageStatus - detail rendering', () => {

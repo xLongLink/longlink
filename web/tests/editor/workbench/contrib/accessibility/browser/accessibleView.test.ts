@@ -5,15 +5,15 @@
 
 import assert from 'assert';
 
-import { toAction } from '@/vs/base/common/actions.js';
-import { asPromise, timeout } from '@/vs/base/common/async.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { toAction } from '@/base/common/actions.js';
+import { asPromise, timeout } from '@/base/common/async.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { IDisposable, toDisposable } from '@/base/common/lifecycle.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
-import { shouldSynchronizeModel } from '@/vs/editor/common/model.js';
-import { IModelService } from '@/vs/editor/common/services/model.js';
+import { EditorOption } from '@/editor/common/config/editorOptions.js';
+import { shouldSynchronizeModel } from '@/editor/common/model.js';
+import { IModelService } from '@/editor/common/services/model.js';
 import {
     AccesibleViewContentProvider,
     AccessibleContentProvider,
@@ -21,19 +21,19 @@ import {
     AccessibleViewType,
     ExtensionContentProvider,
     IAccessibleViewContentProvider
-} from '@/vs/platform/accessibility/browser/accessibleView.js';
-import { IMenu, IMenuService } from '@/vs/platform/actions/common/actions.js';
-import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+} from '@/platform/accessibility/browser/accessibleView.js';
+import { IMenu, IMenuService } from '@/platform/actions/common/actions.js';
+import { ICommandService } from '@/platform/commands/common/commands.js';
 import {
     IContextViewDelegate,
     IContextViewService,
     IOpenContextView
-} from '@/vs/platform/contextview/browser/contextView.js';
+} from '@/platform/contextview/browser/contextView.js';
 import { NullCommandService } from '@web/tests/editor/platform/commands/common/nullCommandService.js';
 import {
     IUserInteractionService,
     MockUserInteractionService
-} from '@/vs/platform/userInteraction/browser/userInteractionService.js';
+} from '@/platform/userInteraction/browser/userInteractionService.js';
 import { spy } from 'sinon';
 
 import { AccessibleView } from '@/ui/features/accessibility/accessibleView.js';

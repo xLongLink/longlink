@@ -1,13 +1,13 @@
 /* SPDX-License-Identifier: MIT */
 
 import { expect, test } from 'bun:test';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { Range } from '@/vs/editor/common/core/range.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { Range } from '@/editor/common/core/range.js';
 import { createTextModel } from '@web/tests/editor/editor/common/testTextModel.js';
-import { Extensions, IJSONContributionRegistry } from '@/vs/platform/jsonschemas/common/jsonContributionRegistry.js';
-import { Registry } from '@/vs/platform/registry/common/platform.js';
-import { abbreviation, completion, document } from '@/vs/workbench/contrib/webLanguages/browser/documents.js';
-import { documents } from '@/vs/workbench/contrib/webLanguages/browser/sync.js';
+import { Extensions, IJSONContributionRegistry } from '@/platform/jsonschemas/common/jsonContributionRegistry.js';
+import { Registry } from '@/platform/registry/common/platform.js';
+import { abbreviation, completion, document } from '@/workbench/contrib/webLanguages/browser/documents.js';
+import { documents } from '@/workbench/contrib/webLanguages/browser/sync.js';
 
 test('initial sync, incremental edits, reconnect and disposal follow the live model', async () => {
     const store = new DisposableStore();

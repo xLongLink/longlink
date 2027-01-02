@@ -3,16 +3,16 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Disposable, DisposableStore, MutableDisposable } from '@/vs/base/common/lifecycle.js';
-import { basename } from '@/vs/base/common/resources.js';
-import { localize } from '@/vs/nls.js';
-import { ILabelService } from '@/vs/platform/label/common/label.js';
-import { IWorkspaceFolderLocationService } from '@/vs/platform/workspace/common/folderLocations.js';
-import { IWorkspaceContextService, WorkbenchState } from '@/vs/platform/workspace/common/workspace.js';
+import { Disposable, DisposableStore, MutableDisposable } from '@/base/common/lifecycle.js';
+import { basename } from '@/base/common/resources.js';
+import { localize } from '@/nls.js';
+import { ILabelService } from '@/platform/label/common/label.js';
+import { IWorkspaceFolderLocationService } from '@/platform/workspace/common/folderLocations.js';
+import { IWorkspaceContextService, WorkbenchState } from '@/platform/workspace/common/workspace.js';
 
-import { IWorkbenchContribution } from '@/vs/workbench/common/contributions.js';
-import { IActivityService, IViewTitleBadge } from '@/vs/workbench/services/activity/common/activity.js';
-import { SESSIONS_FILES_VIEW_ID, VIEW_ID } from '@/vs/workbench/contrib/files/common/files.js';
+import { IWorkbenchContribution } from '@/workbench/common/contributions.js';
+import { IActivityService, IViewTitleBadge } from '@/workbench/services/activity/common/activity.js';
+import { SESSIONS_FILES_VIEW_ID, VIEW_ID } from '@/workbench/contrib/files/common/files.js';
 
 /** The views that show the files of the workspace folder, in the editor window and in the Agents window. */
 const FOLDER_VIEW_IDS = [VIEW_ID, SESSIONS_FILES_VIEW_ID];

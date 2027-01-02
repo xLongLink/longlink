@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import { StandardKeyboardEvent } from '@/base/browser/keyboardEvent.js';
 import { navigateToggles } from '@/ui/base/findinput/findInputToggles.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 

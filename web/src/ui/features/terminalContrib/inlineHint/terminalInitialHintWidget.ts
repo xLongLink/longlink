@@ -1,22 +1,22 @@
 import '@/ui/features/terminalContrib/inlineHint/media/terminalInitialHint.css';
-import * as dom from '@/vs/base/browser/dom.js';
-import { IContentActionHandler, renderFormattedText } from '@/vs/base/browser/formattedTextRenderer.js';
-import { StandardMouseEvent } from '@/vs/base/browser/mouseEvent.js';
+import * as dom from '@/base/browser/dom.js';
+import { IContentActionHandler, renderFormattedText } from '@/base/browser/formattedTextRenderer.js';
+import { StandardMouseEvent } from '@/base/browser/mouseEvent.js';
 import { status } from '@/ui/base/aria/aria.js';
 import { KeybindingLabel } from '@/ui/base/keybindingLabel/keybindingLabel.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { OS } from '@/vs/base/common/platform.js';
-import { localize } from '@/vs/nls.js';
-import { ICommandService } from '@/vs/platform/commands/common/commands.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { AccessibilityVerbositySettingId } from '@/vs/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
-import { ITerminalInstance } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
-import { TerminalInitialHintSettingId } from '@/vs/workbench/contrib/terminalContrib/inlineHint/common/terminalInitialHintConfiguration.js';
-import { TerminalSuggestCommandId } from '@/vs/workbench/contrib/terminalContrib/suggest/common/terminal.suggest.js';
-import { TerminalSuggestSettingId } from '@/vs/workbench/contrib/terminalContrib/suggest/common/terminalSuggestConfiguration.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { Disposable, DisposableStore } from '@/base/common/lifecycle.js';
+import { OS } from '@/base/common/platform.js';
+import { localize } from '@/nls.js';
+import { ICommandService } from '@/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextMenuService } from '@/platform/contextview/browser/contextView.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { AccessibilityVerbositySettingId } from '@/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
+import { ITerminalInstance } from '@/workbench/contrib/terminal/browser/terminal.js';
+import { TerminalInitialHintSettingId } from '@/workbench/contrib/terminalContrib/inlineHint/common/terminalInitialHintConfiguration.js';
+import { TerminalSuggestCommandId } from '@/workbench/contrib/terminalContrib/suggest/common/terminal.suggest.js';
+import { TerminalSuggestSettingId } from '@/workbench/contrib/terminalContrib/suggest/common/terminalSuggestConfiguration.js';
 
 const $ = dom.$;
 

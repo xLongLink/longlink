@@ -7,7 +7,7 @@ import { strictEqual } from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { BufferDirtyTracker } from '@/vs/editor/browser/gpu/bufferDirtyTracker.js';
+import { BufferDirtyTracker } from '@/editor/browser/gpu/bufferDirtyTracker.js';
 
 suite('BufferDirtyTracker', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

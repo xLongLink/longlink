@@ -7,7 +7,7 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { Registry } from '@/platform/registry/common/platform.js';
 
 suite('Platform / Registry', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

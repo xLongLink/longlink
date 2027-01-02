@@ -5,15 +5,15 @@
 
 import assert from 'assert';
 
-import { getWindow } from '@/vs/base/browser/dom.js';
+import { getWindow } from '@/base/browser/dom.js';
 import {
     captureAnimationTarget,
     ClickAnimation,
     triggerClickAnimation,
     triggerConfettiAnimation
 } from '@/ui/base/animations/animations.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 suite('Animations', () => {

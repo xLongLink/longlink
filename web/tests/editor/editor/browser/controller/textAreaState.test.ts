@@ -5,16 +5,16 @@
 
 import assert from 'assert';
 
-import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { Disposable } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { SimplePagedScreenReaderStrategy } from '@/vs/editor/browser/controller/editContext/screenReaderUtils.js';
+import { SimplePagedScreenReaderStrategy } from '@/editor/browser/controller/editContext/screenReaderUtils.js';
 import {
     ITextAreaWrapper,
     TextAreaState
-} from '@/vs/editor/browser/controller/editContext/textArea/textAreaEditContextState.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { Selection } from '@/vs/editor/common/core/selection.js';
+} from '@/editor/browser/controller/editContext/textArea/textAreaEditContextState.js';
+import { Range } from '@/editor/common/core/range.js';
+import { Selection } from '@/editor/common/core/selection.js';
 import { createTextModel } from '@web/tests/editor/editor/common/testTextModel.js';
 
 class MockTextAreaWrapper extends Disposable implements ITextAreaWrapper {

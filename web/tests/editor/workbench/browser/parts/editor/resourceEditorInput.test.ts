@@ -5,25 +5,25 @@
 
 import assert from 'assert';
 
-import { asPromise } from '@/vs/base/common/async.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { asPromise } from '@/base/common/async.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ITextResourceConfigurationService } from '@/vs/editor/common/services/textResourceConfiguration.js';
-import { ConfigurationTarget, IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IFileService } from '@/vs/platform/files/common/files.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { ILabelService } from '@/vs/platform/label/common/label.js';
+import { ITextResourceConfigurationService } from '@/editor/common/services/textResourceConfiguration.js';
+import { ConfigurationTarget, IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IFileService } from '@/platform/files/common/files.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { ILabelService } from '@/platform/label/common/label.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
-import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
+import { IWorkspaceContextService } from '@/platform/workspace/common/workspace.js';
 
-import { EditorInputCapabilities, Verbosity } from '@/vs/workbench/common/editor.js';
-import { AbstractResourceEditorInput } from '@/vs/workbench/common/editor/resourceEditorInput.js';
+import { EditorInputCapabilities, Verbosity } from '@/workbench/common/editor.js';
+import { AbstractResourceEditorInput } from '@/workbench/common/editor/resourceEditorInput.js';
 import {
     CustomEditorLabelService,
     ICustomEditorLabelService
-} from '@/vs/workbench/services/editor/common/customEditorLabelService.js';
-import { IFilesConfigurationService } from '@/vs/workbench/services/filesConfiguration/common/filesConfigurationService.js';
+} from '@/workbench/services/editor/common/customEditorLabelService.js';
+import { IFilesConfigurationService } from '@/workbench/services/filesConfiguration/common/filesConfigurationService.js';
 import { workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 
 suite('ResourceEditorInput', () => {

@@ -3,25 +3,25 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IDisposable } from '@/vs/base/common/lifecycle.js';
-import { isWindows } from '@/vs/base/common/platform.js';
-import { URI } from '@/vs/base/common/uri.js';
-import { IModelService } from '@/vs/editor/common/services/model.js';
-import { ModelService } from '@/vs/editor/common/services/modelService.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IDisposable } from '@/base/common/lifecycle.js';
+import { isWindows } from '@/base/common/platform.js';
+import { URI } from '@/base/common/uri.js';
+import { IModelService } from '@/editor/common/services/model.js';
+import { ModelService } from '@/editor/common/services/modelService.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 import { MockContextKeyService } from '@web/tests/editor/platform/keybinding/common/mockKeybindingService.js';
 import { TestThemeService } from '@web/tests/editor/platform/theme/common/testThemeService.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
 
-import { INotebookEditorService } from '@/vs/workbench/contrib/notebook/browser/services/notebookEditorService.js';
-import { NotebookEditorWidgetService } from '@/vs/workbench/contrib/notebook/browser/services/notebookEditorServiceImpl.js';
-import { ISearchResult } from '@/vs/workbench/contrib/search/browser/searchTreeModel/searchTreeCommon.js';
-import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
-import { IFileMatch } from '@/vs/workbench/services/search/common/search.js';
+import { INotebookEditorService } from '@/workbench/contrib/notebook/browser/services/notebookEditorService.js';
+import { NotebookEditorWidgetService } from '@/workbench/contrib/notebook/browser/services/notebookEditorServiceImpl.js';
+import { ISearchResult } from '@/workbench/contrib/search/browser/searchTreeModel/searchTreeCommon.js';
+import { IEditorGroupsService } from '@/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/workbench/services/editor/common/editorService.js';
+import { IFileMatch } from '@/workbench/services/search/common/search.js';
 import { TestEditorGroupsService, TestEditorService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 
 export function createFileUriFromPathFromRoot(path?: string): URI {

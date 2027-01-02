@@ -5,19 +5,19 @@
 
 import assert from 'assert';
 
-import { URI } from '@/vs/base/common/uri.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import {
     ConfigurationTarget,
     IConfigurationService,
     IConfigurationValue
-} from '@/vs/platform/configuration/common/configuration.js';
+} from '@/platform/configuration/common/configuration.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 
-import { ILanguageService } from '@/vs/editor/common/languages/language.js';
-import { IModelService } from '@/vs/editor/common/services/model.js';
-import { TextResourceConfigurationService } from '@/vs/editor/common/services/textResourceConfigurationService.js';
+import { ILanguageService } from '@/editor/common/languages/language.js';
+import { IModelService } from '@/editor/common/services/model.js';
+import { TextResourceConfigurationService } from '@/editor/common/services/textResourceConfigurationService.js';
 
 suite('TextResourceConfigurationService - Update', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

@@ -5,12 +5,12 @@
 
 import assert from 'assert';
 
-import { $, getWindow, ModifierKeyEmitter } from '@/vs/base/browser/dom.js';
+import { $, getWindow, ModifierKeyEmitter } from '@/base/browser/dom.js';
 import { HorizontalDirection, unthemedMenuStyles, VerticalDirection } from '@/ui/base/menu/menu.js';
 import { MenuBar } from '@/ui/base/menu/menubar.js';
-import { mainWindow } from '@/vs/base/browser/window.js';
-import { toAction } from '@/vs/base/common/actions.js';
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { mainWindow } from '@/base/browser/window.js';
+import { toAction } from '@/base/common/actions.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 function getButtonElementByAriaLabel(menubarElement: HTMLElement, ariaLabel: string): HTMLElement | null {

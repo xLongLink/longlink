@@ -5,49 +5,49 @@
 
 import assert from 'assert';
 
-import { asPromise, Barrier, timeout } from '@/vs/base/common/async.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { errorHandler, setUnexpectedErrorHandler } from '@/vs/base/common/errors.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { asPromise, Barrier, timeout } from '@/base/common/async.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { errorHandler, setUnexpectedErrorHandler } from '@/base/common/errors.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { runWithFakedTimers } from '@web/tests/editor/core/common/timeTravelScheduler.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
-import { NullLogService } from '@/vs/platform/log/common/log.js';
+import { IEnvironmentService } from '@/platform/environment/common/environment.js';
+import { NullLogService } from '@/platform/log/common/log.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { TestDialogService } from '@web/tests/editor/platform/dialogs/common/testDialogService.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 import { TestNotificationService } from '@web/tests/editor/platform/notification/common/testNotificationService.js';
 import { TestColorTheme, TestThemeService } from '@web/tests/editor/platform/theme/common/testThemeService.js';
-import { ColorScheme } from '@/vs/platform/theme/common/theme.js';
-import { IColorTheme, ITokenStyle } from '@/vs/platform/theme/common/themeService.js';
-import { UndoRedoService } from '@/vs/platform/undoRedo/common/undoRedoService.js';
+import { ColorScheme } from '@/platform/theme/common/theme.js';
+import { IColorTheme, ITokenStyle } from '@/platform/theme/common/themeService.js';
+import { UndoRedoService } from '@/platform/undoRedo/common/undoRedoService.js';
 import { spy } from 'sinon';
 
-import { Range } from '@/vs/editor/common/core/range.js';
+import { Range } from '@/editor/common/core/range.js';
 import {
     DocumentSemanticTokensProvider,
     SemanticTokens,
     SemanticTokensEdits,
     SemanticTokensLegend
-} from '@/vs/editor/common/languages.js';
-import { ILanguageService } from '@/vs/editor/common/languages/language.js';
-import { ILanguageConfigurationService } from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
-import { ITextModel } from '@/vs/editor/common/model.js';
-import { LanguageFeatureDebounceService } from '@/vs/editor/common/services/languageFeatureDebounce.js';
-import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
-import { LanguageFeaturesService } from '@/vs/editor/common/services/languageFeaturesService.js';
-import { LanguageService } from '@/vs/editor/common/services/languageService.js';
-import { IModelService } from '@/vs/editor/common/services/model.js';
-import { ModelService } from '@/vs/editor/common/services/modelService.js';
-import { SemanticTokensStylingService } from '@/vs/editor/common/services/semanticTokensStylingService.js';
-import { ITreeSitterLibraryService } from '@/vs/editor/common/services/treeSitter/treeSitterLibraryService.js';
-import { DocumentSemanticTokensFeature } from '@/vs/editor/contrib/semanticTokens/browser/documentSemanticTokens.js';
+} from '@/editor/common/languages.js';
+import { ILanguageService } from '@/editor/common/languages/language.js';
+import { ILanguageConfigurationService } from '@/editor/common/languages/languageConfigurationRegistry.js';
+import { ITextModel } from '@/editor/common/model.js';
+import { LanguageFeatureDebounceService } from '@/editor/common/services/languageFeatureDebounce.js';
+import { ILanguageFeaturesService } from '@/editor/common/services/languageFeatures.js';
+import { LanguageFeaturesService } from '@/editor/common/services/languageFeaturesService.js';
+import { LanguageService } from '@/editor/common/services/languageService.js';
+import { IModelService } from '@/editor/common/services/model.js';
+import { ModelService } from '@/editor/common/services/modelService.js';
+import { SemanticTokensStylingService } from '@/editor/common/services/semanticTokensStylingService.js';
+import { ITreeSitterLibraryService } from '@/editor/common/services/treeSitter/treeSitterLibraryService.js';
+import { DocumentSemanticTokensFeature } from '@/editor/contrib/semanticTokens/browser/documentSemanticTokens.js';
 import {
     getDocumentSemanticTokens,
     isSemanticTokens
-} from '@/vs/editor/contrib/semanticTokens/common/getSemanticTokens.js';
+} from '@/editor/contrib/semanticTokens/common/getSemanticTokens.js';
 import { TestLanguageConfigurationService } from '@web/tests/editor/editor/common/modes/testLanguageConfigurationService.js';
 import { TestTextResourcePropertiesService } from '@web/tests/editor/editor/common/services/testTextResourcePropertiesService.js';
 import { TestTreeSitterLibraryService } from '@web/tests/editor/editor/common/services/testTreeSitterLibraryService.js';

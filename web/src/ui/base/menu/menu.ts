@@ -11,22 +11,22 @@ import {
     IActionRunner,
     Separator,
     SubmenuAction
-} from '@/vs/base/common/actions.js';
-import { RunOnceScheduler } from '@/vs/base/common/async.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { getCodiconFontCharacters } from '@/vs/base/common/codiconsUtil.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { stripIcons } from '@/vs/base/common/iconLabels.js';
-import { ResolvedKeybinding } from '@/vs/base/common/keybindings.js';
-import { KeyCode } from '@/vs/base/common/keyCodes.js';
-import { AnchorAlignment, layout, LayoutAnchorMode, LayoutAnchorPosition } from '@/vs/base/common/layout.js';
-import { DisposableStore, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { isLinux, isMacintosh } from '@/vs/base/common/platform.js';
-import { ScrollbarVisibility, ScrollEvent } from '@/vs/base/common/scrollable.js';
-import * as strings from '@/vs/base/common/strings.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import { getVisibleWCOTitlebarAreaRect, isFirefox } from '@/vs/base/browser/browser.js';
+} from '@/base/common/actions.js';
+import { RunOnceScheduler } from '@/base/common/async.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { getCodiconFontCharacters } from '@/base/common/codiconsUtil.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { stripIcons } from '@/base/common/iconLabels.js';
+import { ResolvedKeybinding } from '@/base/common/keybindings.js';
+import { KeyCode } from '@/base/common/keyCodes.js';
+import { AnchorAlignment, layout, LayoutAnchorMode, LayoutAnchorPosition } from '@/base/common/layout.js';
+import { DisposableStore, IDisposable, toDisposable } from '@/base/common/lifecycle.js';
+import { isLinux, isMacintosh } from '@/base/common/platform.js';
+import { ScrollbarVisibility, ScrollEvent } from '@/base/common/scrollable.js';
+import * as strings from '@/base/common/strings.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import { getVisibleWCOTitlebarAreaRect, isFirefox } from '@/base/browser/browser.js';
 import {
     $,
     addDisposableListener,
@@ -44,11 +44,11 @@ import {
     isHTMLElement,
     isInShadowDOM,
     ModifierKeyEmitter
-} from '@/vs/base/browser/dom.js';
-import { createStyleSheet } from '@/vs/base/browser/domStylesheets.js';
-import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
-import { StandardMouseEvent } from '@/vs/base/browser/mouseEvent.js';
-import { EventType as TouchEventType, Gesture } from '@/vs/base/browser/touch.js';
+} from '@/base/browser/dom.js';
+import { createStyleSheet } from '@/base/browser/domStylesheets.js';
+import { StandardKeyboardEvent } from '@/base/browser/keyboardEvent.js';
+import { StandardMouseEvent } from '@/base/browser/mouseEvent.js';
+import { EventType as TouchEventType, Gesture } from '@/base/browser/touch.js';
 import { ActionBar, ActionsOrientation, IActionViewItemProvider } from '@/ui/base/actionbar/actionbar.js';
 import { ActionViewItem, BaseActionViewItem, IActionViewItemOptions } from '@/ui/base/actionbar/actionViewItems.js';
 import {

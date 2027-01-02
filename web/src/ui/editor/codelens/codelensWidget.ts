@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@/vs/base/browser/dom.js';
+import * as dom from '@/base/browser/dom.js';
 import { renderLabelWithIcons } from '@/ui/base/iconLabel/iconLabels.js';
-import { Constants } from '@/vs/base/common/uint.js';
+import { Constants } from '@/base/common/uint.js';
 import '@/ui/editor/codelens/codelensWidget.css';
 import {
     ContentWidgetPositionPreference,
@@ -14,12 +14,12 @@ import {
     IContentWidgetPosition,
     IViewZone,
     IViewZoneChangeAccessor
-} from '@/vs/editor/browser/editorBrowser.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { CodeLens, Command } from '@/vs/editor/common/languages.js';
-import { IModelDecorationsChangeAccessor, IModelDeltaDecoration, ITextModel } from '@/vs/editor/common/model.js';
-import { ModelDecorationOptions } from '@/vs/editor/common/model/textModel.js';
-import { CodeLensItem } from '@/vs/editor/contrib/codelens/browser/codelens.js';
+} from '@/editor/browser/editorBrowser.js';
+import { Range } from '@/editor/common/core/range.js';
+import { CodeLens, Command } from '@/editor/common/languages.js';
+import { IModelDecorationsChangeAccessor, IModelDeltaDecoration, ITextModel } from '@/editor/common/model.js';
+import { ModelDecorationOptions } from '@/editor/common/model/textModel.js';
+import { CodeLensItem } from '@/editor/contrib/codelens/browser/codelens.js';
 
 class CodeLensViewZone implements IViewZone {
     readonly suppressMouseDown: boolean;

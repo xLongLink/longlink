@@ -5,15 +5,15 @@
 
 import assert from 'assert';
 
-import { $ } from '@/vs/base/browser/dom.js';
+import { $ } from '@/base/browser/dom.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { NullTelemetryServiceShape } from '@/vs/platform/telemetry/common/telemetryUtils.js';
+import { NullTelemetryServiceShape } from '@/platform/telemetry/common/telemetryUtils.js';
 
 import {
     AppearanceCustomizationModel,
     IAppearanceCustomizationSummary
-} from '@/vs/workbench/browser/appearanceCustomization/appearanceCustomizationModel.js';
-import { logAppearanceCustomizationClosed } from '@/vs/workbench/browser/appearanceCustomization/appearanceCustomizationTelemetry.js';
+} from '@/workbench/browser/appearanceCustomization/appearanceCustomizationModel.js';
+import { logAppearanceCustomizationClosed } from '@/workbench/browser/appearanceCustomization/appearanceCustomizationTelemetry.js';
 
 suite('Appearance customization telemetry', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

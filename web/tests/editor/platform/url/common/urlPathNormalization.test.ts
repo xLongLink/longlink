@@ -5,11 +5,11 @@
 
 import assert from 'assert';
 
-import { URI } from '@/vs/base/common/uri.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { isURLDomainTrusted, normalizeURL } from '@/vs/platform/url/common/trustedDomains.js';
-import { normalizeURLPathSeparators, testUrlMatchesGlob } from '@/vs/platform/url/common/urlGlob.js';
+import { isURLDomainTrusted, normalizeURL } from '@/platform/url/common/trustedDomains.js';
+import { normalizeURLPathSeparators, testUrlMatchesGlob } from '@/platform/url/common/urlGlob.js';
 
 suite('URL effective path normalization', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

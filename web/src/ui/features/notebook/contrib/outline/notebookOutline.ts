@@ -3,55 +3,55 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as DOM from '@/vs/base/browser/dom.js';
+import * as DOM from '@/base/browser/dom.js';
 import { IconLabel, IIconLabelValueOptions } from '@/ui/base/iconLabel/iconLabel.js';
 import { IKeyboardNavigationLabelProvider, IListVirtualDelegate } from '@/ui/base/list/list.js';
 import { IListAccessibilityProvider } from '@/ui/base/list/listWidget.js';
 import { ToolBar } from '@/ui/base/toolbar/toolbar.js';
 import { IDataSource, ITreeNode, ITreeRenderer } from '@/ui/base/tree/tree.js';
-import { IAction } from '@/vs/base/common/actions.js';
-import { Delayer, disposableTimeout } from '@/vs/base/common/async.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { safeIntl } from '@/vs/base/common/date.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { createMatches, FuzzyScore } from '@/vs/base/common/filters.js';
+import { IAction } from '@/base/common/actions.js';
+import { Delayer, disposableTimeout } from '@/base/common/async.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { safeIntl } from '@/base/common/date.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { createMatches, FuzzyScore } from '@/base/common/filters.js';
 import {
     Disposable,
     DisposableStore,
     IDisposable,
     type IReference,
     toDisposable
-} from '@/vs/base/common/lifecycle.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import { URI } from '@/vs/base/common/uri.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { IModelDeltaDecoration } from '@/vs/editor/common/model.js';
-import { getIconClassesForLanguageId } from '@/vs/editor/common/services/getIconClasses.js';
-import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+} from '@/base/common/lifecycle.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import { URI } from '@/base/common/uri.js';
+import { Range } from '@/editor/common/core/range.js';
+import { IModelDeltaDecoration } from '@/editor/common/model.js';
+import { getIconClassesForLanguageId } from '@/editor/common/services/getIconClasses.js';
+import { ILanguageFeaturesService } from '@/editor/common/services/languageFeatures.js';
 import {
     getActionBarActions,
     MenuEntryActionViewItem
 } from '@/ui/base/actions/menuEntryActionViewItem.js';
-import { IMenu, IMenuService, MenuId, MenuItemAction } from '@/vs/platform/actions/common/actions.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKeyService, RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
-import { IEditorOptions } from '@/vs/platform/editor/common/editor.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IWorkbenchDataTreeOptions } from '@/vs/platform/list/browser/listService.js';
-import { MarkerSeverity } from '@/vs/platform/markers/common/markers.js';
-import { listErrorForeground, listWarningForeground } from '@/vs/platform/theme/common/colorRegistry.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { IMenu, IMenuService, MenuId, MenuItemAction } from '@/platform/actions/common/actions.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextKeyService, RawContextKey } from '@/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/platform/contextview/browser/contextView.js';
+import { IEditorOptions } from '@/platform/editor/common/editor.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IWorkbenchDataTreeOptions } from '@/platform/list/browser/listService.js';
+import { MarkerSeverity } from '@/platform/markers/common/markers.js';
+import { listErrorForeground, listWarningForeground } from '@/platform/theme/common/colorRegistry.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
 
-import { IEditorService, SIDE_GROUP } from '@/vs/workbench/services/editor/common/editorService.js';
-import { IBreadcrumbsDataSource, IBreadcrumbsOutlineElement, IOutline, IOutlineComparator, IOutlineListConfig, IQuickPickDataSource, IQuickPickOutlineElement, OutlineChangeEvent, OutlineConfigCollapseItemsValues, OutlineConfigKeys, OutlineTarget } from '@/vs/workbench/services/outline/browser/outline.js';
-import { CellKind, NotebookCellsChangeType, NotebookSetting } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { IEditorService, SIDE_GROUP } from '@/workbench/services/editor/common/editorService.js';
+import { IBreadcrumbsDataSource, IBreadcrumbsOutlineElement, IOutline, IOutlineComparator, IOutlineListConfig, IQuickPickDataSource, IQuickPickOutlineElement, OutlineChangeEvent, OutlineConfigCollapseItemsValues, OutlineConfigKeys, OutlineTarget } from '@/workbench/services/outline/browser/outline.js';
+import { CellKind, NotebookCellsChangeType, NotebookSetting } from '@/workbench/contrib/notebook/common/notebookCommon.js';
 import {
     INotebookExecutionStateService,
     NotebookExecutionType
-} from '@/vs/workbench/contrib/notebook/common/notebookExecutionStateService.js';
-import { NotebookOutlineEntryArgs } from '@/vs/workbench/contrib/notebook/browser/controller/sectionActions.js';
+} from '@/workbench/contrib/notebook/common/notebookExecutionStateService.js';
+import { NotebookOutlineEntryArgs } from '@/workbench/contrib/notebook/browser/controller/sectionActions.js';
 import {
     CellFoldingState,
     CellRevealType,
@@ -62,15 +62,15 @@ import {
     INotebookEditorOptions,
     INotebookEditorPane,
     INotebookViewModel
-} from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
-import { MarkupCellViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/markupCellViewModel.js';
+} from '@/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { MarkupCellViewModel } from '@/workbench/contrib/notebook/browser/viewModel/markupCellViewModel.js';
 import {
     INotebookCellOutlineDataSource,
     NotebookCellOutlineDataSource
-} from '@/vs/workbench/contrib/notebook/browser/viewModel/notebookOutlineDataSource.js';
-import { INotebookCellOutlineDataSourceFactory } from '@/vs/workbench/contrib/notebook/browser/viewModel/notebookOutlineDataSourceFactory.js';
-import { NotebookOutlineConstants } from '@/vs/workbench/contrib/notebook/browser/viewModel/notebookOutlineEntryFactory.js';
-import { OutlineEntry } from '@/vs/workbench/contrib/notebook/browser/viewModel/OutlineEntry.js';
+} from '@/workbench/contrib/notebook/browser/viewModel/notebookOutlineDataSource.js';
+import { INotebookCellOutlineDataSourceFactory } from '@/workbench/contrib/notebook/browser/viewModel/notebookOutlineDataSourceFactory.js';
+import { NotebookOutlineConstants } from '@/workbench/contrib/notebook/browser/viewModel/notebookOutlineEntryFactory.js';
+import { OutlineEntry } from '@/workbench/contrib/notebook/browser/viewModel/OutlineEntry.js';
 
 class NotebookOutlineTemplate {
     static readonly templateId = 'NotebookOutlineRenderer';

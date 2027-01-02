@@ -4,28 +4,28 @@
  *--------------------------------------------------------------------------------------------*/
 import assert from 'assert';
 
-import { ResourceMap } from '@/vs/base/common/map.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { ResourceMap } from '@/base/common/map.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import {
     ConfigurationModel,
     ConfigurationModelParser,
     ConfigurationParseOptions
-} from '@/vs/platform/configuration/common/configurationModels.js';
+} from '@/platform/configuration/common/configurationModels.js';
 import {
     ConfigurationScope,
     Extensions as ConfigurationExtensions,
     IConfigurationRegistry
-} from '@/vs/platform/configuration/common/configurationRegistry.js';
-import { NullLogService } from '@/vs/platform/log/common/log.js';
-import { Registry } from '@/vs/platform/registry/common/platform.js';
+} from '@/platform/configuration/common/configurationRegistry.js';
+import { NullLogService } from '@/platform/log/common/log.js';
+import { Registry } from '@/platform/registry/common/platform.js';
 import { Workspace } from '@web/tests/editor/platform/workspace/common/testWorkspace.js';
-import { WorkspaceFolder } from '@/vs/platform/workspace/common/workspace.js';
+import { WorkspaceFolder } from '@/platform/workspace/common/workspace.js';
 
 import {
     Configuration,
     StandaloneConfigurationModelParser
-} from '@/vs/workbench/services/configuration/common/configurationModels.js';
+} from '@/workbench/services/configuration/common/configurationModels.js';
 
 suite('FolderSettingsModelParser', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

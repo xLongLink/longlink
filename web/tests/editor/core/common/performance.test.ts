@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 import assert from 'assert';
 
-import { clearMarks, getMarks, mark } from '@/vs/base/common/performance.js';
+import { clearMarks, getMarks, mark } from '@/base/common/performance.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 // Each test uses a unique prefix via a counter to avoid singleton state leaking between tests.

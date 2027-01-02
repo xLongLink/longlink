@@ -5,20 +5,20 @@
 
 import assert from 'assert';
 
-import { asPromise } from '@/vs/base/common/async.js';
-import { DisposableStore, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { isEqual } from '@/vs/base/common/resources.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { asPromise } from '@/base/common/async.js';
+import { DisposableStore, IDisposable, toDisposable } from '@/base/common/lifecycle.js';
+import { isEqual } from '@/base/common/resources.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { Registry } from '@/vs/platform/registry/common/platform.js';
-import { IStorageService } from '@/vs/platform/storage/common/storage.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
-import { NullTelemetryService } from '@/vs/platform/telemetry/common/telemetryUtils.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { Registry } from '@/platform/registry/common/platform.js';
+import { IStorageService } from '@/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
+import { NullTelemetryService } from '@/platform/telemetry/common/telemetryUtils.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
-import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
+import { IWorkspaceContextService } from '@/platform/workspace/common/workspace.js';
 
 import {
     CloseDirection,
@@ -32,8 +32,8 @@ import {
     IResourceDiffEditorInput,
     IResourceSideBySideEditorInput,
     SideBySideEditor
-} from '@/vs/workbench/common/editor.js';
-import { DiffEditorInput } from '@/vs/workbench/common/editor/diffEditorInput.js';
+} from '@/workbench/common/editor.js';
+import { DiffEditorInput } from '@/workbench/common/editor/diffEditorInput.js';
 import {
     EditorGroupModel,
     IGroupEditorChangeEvent,
@@ -45,10 +45,10 @@ import {
     isGroupEditorCloseEvent,
     isGroupEditorMoveEvent,
     isGroupEditorOpenEvent
-} from '@/vs/workbench/common/editor/editorGroupModel.js';
-import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
-import { SideBySideEditorInput } from '@/vs/workbench/common/editor/sideBySideEditorInput.js';
-import { ILifecycleService } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
+} from '@/workbench/common/editor/editorGroupModel.js';
+import { EditorInput } from '@/workbench/common/editor/editorInput.js';
+import { SideBySideEditorInput } from '@/workbench/common/editor/sideBySideEditorInput.js';
+import { ILifecycleService } from '@/workbench/services/lifecycle/common/lifecycle.js';
 import { TestContextService, TestStorageService } from '@web/tests/editor/workbench/common/workbenchTestServices.js';
 import { TestLifecycleService, workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 

@@ -5,18 +5,18 @@
 
 import assert from 'assert';
 
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
-import { IColorTheme, IThemeService, ITokenStyle } from '@/vs/platform/theme/common/themeService.js';
+import { IColorTheme, IThemeService, ITokenStyle } from '@/platform/theme/common/themeService.js';
 
-import { MetadataConsts } from '@/vs/editor/common/encodedTokenAttributes.js';
-import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { MetadataConsts } from '@/editor/common/encodedTokenAttributes.js';
+import { ILanguageService } from '@/editor/common/languages/language.js';
 import {
     SemanticTokensProviderStyling,
     toMultilineTokens2
-} from '@/vs/editor/common/services/semanticTokensProviderStyling.js';
-import { SparseMultilineTokens } from '@/vs/editor/common/tokens/sparseMultilineTokens.js';
+} from '@/editor/common/services/semanticTokensProviderStyling.js';
+import { SparseMultilineTokens } from '@/editor/common/tokens/sparseMultilineTokens.js';
 import { createModelServices } from '@web/tests/editor/editor/common/testTextModel.js';
 
 suite('ModelService', () => {

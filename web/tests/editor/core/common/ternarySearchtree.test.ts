@@ -5,16 +5,16 @@
 
 import assert from 'assert';
 
-import { shuffle } from '@/vs/base/common/arrays.js';
-import { randomPath } from '@/vs/base/common/extpath.js';
+import { shuffle } from '@/base/common/arrays.js';
+import { randomPath } from '@/base/common/extpath.js';
 import {
     ConfigKeysIterator,
     PathIterator,
     StringIterator,
     TernarySearchTree,
     UriIterator
-} from '@/vs/base/common/ternarySearchTree.js';
-import { URI } from '@/vs/base/common/uri.js';
+} from '@/base/common/ternarySearchTree.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 suite('Ternary Search Tree', () => {

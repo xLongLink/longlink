@@ -5,38 +5,38 @@
 
 import assert from 'assert';
 
-import { DeferredPromise, timeout } from '@/vs/base/common/async.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { CancellationError, errorHandler, setUnexpectedErrorHandler } from '@/vs/base/common/errors.js';
-import { Event } from '@/vs/base/common/event.js';
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
-import { ResourceMap } from '@/vs/base/common/map.js';
-import { Schemas } from '@/vs/base/common/network.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { DeferredPromise, timeout } from '@/base/common/async.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { CancellationError, errorHandler, setUnexpectedErrorHandler } from '@/base/common/errors.js';
+import { Event } from '@/base/common/event.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
+import { ResourceMap } from '@/base/common/map.js';
+import { Schemas } from '@/base/common/network.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import { runWithFakedTimers } from '@web/tests/editor/core/common/virtualScheduling/index.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { ServiceCollection } from '@/platform/instantiation/common/serviceCollection.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 
-import { IEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
-import { Position } from '@/vs/editor/common/core/position.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { LanguageFeatureRegistry } from '@/vs/editor/common/languageFeatureRegistry.js';
+import { IEditorOptions } from '@/editor/common/config/editorOptions.js';
+import { Position } from '@/editor/common/core/position.js';
+import { Range } from '@/editor/common/core/range.js';
+import { LanguageFeatureRegistry } from '@/editor/common/languageFeatureRegistry.js';
 import {
     DocumentHighlight,
     DocumentHighlightKind,
     DocumentHighlightProvider
-} from '@/vs/editor/common/languages.js';
-import { ITextModel } from '@/vs/editor/common/model.js';
-import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
-import { IModelService } from '@/vs/editor/common/services/model.js';
-import { TextualDocumentHighlightProvider } from '@/vs/editor/contrib/wordHighlighter/browser/textualHighlightProvider.js';
+} from '@/editor/common/languages.js';
+import { ITextModel } from '@/editor/common/model.js';
+import { ILanguageFeaturesService } from '@/editor/common/services/languageFeatures.js';
+import { IModelService } from '@/editor/common/services/model.js';
+import { TextualDocumentHighlightProvider } from '@/editor/contrib/wordHighlighter/browser/textualHighlightProvider.js';
 import {
     getOccurrencesAtPosition,
     WordHighlighterContribution
-} from '@/vs/editor/contrib/wordHighlighter/browser/wordHighlighter.js';
+} from '@/editor/contrib/wordHighlighter/browser/wordHighlighter.js';
 import {
     createCodeEditorServices,
     instantiateTestCodeEditor,

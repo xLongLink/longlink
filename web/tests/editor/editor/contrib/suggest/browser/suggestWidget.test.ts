@@ -5,23 +5,23 @@
 
 import assert from 'assert';
 
-import { Event } from '@/vs/base/common/event.js';
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { Event } from '@/base/common/event.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
 import { registerTestIframe } from '@web/tests/editor/core/browser/testWindow.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IMenu, IMenuService } from '@/vs/platform/actions/common/actions.js';
-import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
-import { IMarkdownRendererService } from '@/vs/platform/markdown/browser/markdownRenderer.js';
-import { InMemoryStorageService, IStorageService } from '@/vs/platform/storage/common/storage.js';
+import { IMenu, IMenuService } from '@/platform/actions/common/actions.js';
+import { ServiceCollection } from '@/platform/instantiation/common/serviceCollection.js';
+import { IMarkdownRendererService } from '@/platform/markdown/browser/markdownRenderer.js';
+import { InMemoryStorageService, IStorageService } from '@/platform/storage/common/storage.js';
 
 import { CodeEditorWidget } from '@/ui/editor/widget/codeEditor/codeEditorWidget.js';
-import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
-import { CompletionItemKind, CompletionItemProvider } from '@/vs/editor/common/languages.js';
-import { CompletionModel } from '@/vs/editor/contrib/suggest/browser/completionModel.js';
-import { CompletionItem } from '@/vs/editor/contrib/suggest/browser/suggest.js';
+import { EditorOption } from '@/editor/common/config/editorOptions.js';
+import { CompletionItemKind, CompletionItemProvider } from '@/editor/common/languages.js';
+import { CompletionModel } from '@/editor/contrib/suggest/browser/completionModel.js';
+import { CompletionItem } from '@/editor/contrib/suggest/browser/suggest.js';
 import { SuggestWidget } from '@/ui/editor/suggest/suggestWidget.js';
-import { WordDistance } from '@/vs/editor/contrib/suggest/browser/wordDistance.js';
+import { WordDistance } from '@/editor/contrib/suggest/browser/wordDistance.js';
 import { createCodeEditorServices } from '@web/tests/editor/editor/browser/testCodeEditor.js';
 import { createTextModel } from '@web/tests/editor/editor/common/testTextModel.js';
 

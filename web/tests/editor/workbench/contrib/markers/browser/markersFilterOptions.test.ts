@@ -5,16 +5,16 @@
 
 import assert from 'assert';
 
-import { URI } from '@/vs/base/common/uri.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IFileService } from '@/vs/platform/files/common/files.js';
-import { FileService } from '@/vs/platform/files/common/fileService.js';
-import { NullLogService } from '@/vs/platform/log/common/log.js';
+import { IFileService } from '@/platform/files/common/files.js';
+import { FileService } from '@/platform/files/common/fileService.js';
+import { NullLogService } from '@/platform/log/common/log.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
-import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
-import { UriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentityService.js';
+import { IUriIdentityService } from '@/platform/uriIdentity/common/uriIdentity.js';
+import { UriIdentityService } from '@/platform/uriIdentity/common/uriIdentityService.js';
 
-import { FilterOptions } from '@/vs/workbench/contrib/markers/browser/markersFilterOptions.js';
+import { FilterOptions } from '@/workbench/contrib/markers/browser/markersFilterOptions.js';
 
 suite('MarkersFilterOptions', () => {
     let instantiationService: TestInstantiationService;

@@ -5,26 +5,26 @@
 
 import assert from 'assert';
 
-import { asPromise, timeout } from '@/vs/base/common/async.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { observableValue } from '@/vs/base/common/observable.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { asPromise, timeout } from '@/base/common/async.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { observableValue } from '@/base/common/observable.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 import {
     ScmHistoryItemResolver,
     ScmMultiDiffSourceResolver
-} from '@/vs/workbench/contrib/multiDiffEditor/browser/scmMultiDiffSourceResolver.js';
-import { ISCMHistoryProvider } from '@/vs/workbench/contrib/scm/common/history.js';
+} from '@/workbench/contrib/multiDiffEditor/browser/scmMultiDiffSourceResolver.js';
+import { ISCMHistoryProvider } from '@/workbench/contrib/scm/common/history.js';
 import {
     ISCMProvider,
     ISCMRepository,
     ISCMResource,
     ISCMResourceGroup,
     ISCMService
-} from '@/vs/workbench/contrib/scm/common/scm.js';
-import { IActivity, IActivityService, ProgressBadge } from '@/vs/workbench/services/activity/common/activity.js';
+} from '@/workbench/contrib/scm/common/scm.js';
+import { IActivity, IActivityService, ProgressBadge } from '@/workbench/services/activity/common/activity.js';
 
 suite('ScmMultiDiffSourceResolver', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

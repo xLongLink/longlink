@@ -4,12 +4,12 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { status } from '@/ui/base/aria/aria.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { handleAsync } from '@/vs/base/common/errors.js';
-import { Disposable } from '@/vs/base/common/lifecycle.js';
-import { localize } from '@/vs/nls.js';
-import { IClipboardService } from '@/vs/platform/clipboard/common/clipboardService.js';
-import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { handleAsync } from '@/base/common/errors.js';
+import { Disposable } from '@/base/common/lifecycle.js';
+import { localize } from '@/nls.js';
+import { IClipboardService } from '@/platform/clipboard/common/clipboardService.js';
+import { IHoverService } from '@/platform/hover/browser/hover.js';
 
 import { SimpleButton } from '@/ui/editor/find/findWidget.js';
 

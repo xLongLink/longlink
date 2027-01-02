@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Event } from '@/vs/base/common/event.js';
-import { Keybinding, KeyCodeChord, ResolvedKeybinding } from '@/vs/base/common/keybindings.js';
-import { Disposable } from '@/vs/base/common/lifecycle.js';
-import { OS } from '@/vs/base/common/platform.js';
+import { Event } from '@/base/common/event.js';
+import { Keybinding, KeyCodeChord, ResolvedKeybinding } from '@/base/common/keybindings.js';
+import { Disposable } from '@/base/common/lifecycle.js';
+import { OS } from '@/base/common/platform.js';
 
 import {
     ContextKeyExpression,
@@ -16,11 +16,11 @@ import {
     IContextKeyService,
     IContextKeyServiceTarget,
     IScopedContextKeyService
-} from '@/vs/platform/contextkey/common/contextkey.js';
-import { IKeybindingService, IKeyboardEvent } from '@/vs/platform/keybinding/common/keybinding.js';
-import { NoMatchingKb, ResolutionResult } from '@/vs/platform/keybinding/common/keybindingResolver.js';
-import { ResolvedKeybindingItem } from '@/vs/platform/keybinding/common/resolvedKeybindingItem.js';
-import { USLayoutResolvedKeybinding } from '@/vs/platform/keybinding/common/usLayoutResolvedKeybinding.js';
+} from '@/platform/contextkey/common/contextkey.js';
+import { IKeybindingService, IKeyboardEvent } from '@/platform/keybinding/common/keybinding.js';
+import { NoMatchingKb, ResolutionResult } from '@/platform/keybinding/common/keybindingResolver.js';
+import { ResolvedKeybindingItem } from '@/platform/keybinding/common/resolvedKeybindingItem.js';
+import { USLayoutResolvedKeybinding } from '@/platform/keybinding/common/usLayoutResolvedKeybinding.js';
 
 class MockKeybindingContextKey<T extends ContextKeyValue = ContextKeyValue> implements IContextKey<T> {
     private _defaultValue: T | undefined;

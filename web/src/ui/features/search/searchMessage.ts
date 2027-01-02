@@ -3,25 +3,25 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@/vs/base/browser/dom.js';
+import * as dom from '@/base/browser/dom.js';
 import { SeverityIcon } from '@/ui/base/severityIcon/severityIcon.js';
-import { handleAsync, onUnexpectedError } from '@/vs/base/common/errors.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { parseLinkedText } from '@/vs/base/common/linkedText.js';
-import { Schemas } from '@/vs/base/common/network.js';
-import Severity from '@/vs/base/common/severity.js';
-import { URI } from '@/vs/base/common/uri.js';
-import * as nls from '@/vs/nls.js';
-import { ICommandService } from '@/vs/platform/commands/common/commands.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { INotificationService } from '@/vs/platform/notification/common/notification.js';
+import { handleAsync, onUnexpectedError } from '@/base/common/errors.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { parseLinkedText } from '@/base/common/linkedText.js';
+import { Schemas } from '@/base/common/network.js';
+import Severity from '@/base/common/severity.js';
+import { URI } from '@/base/common/uri.js';
+import * as nls from '@/nls.js';
+import { ICommandService } from '@/platform/commands/common/commands.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { INotificationService } from '@/platform/notification/common/notification.js';
 import { Link } from '@/ui/base/link/link.js';
-import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
+import { IOpenerService } from '@/platform/opener/common/opener.js';
 
 import {
     TextSearchCompleteMessage,
     TextSearchCompleteMessageType
-} from '@/vs/workbench/services/search/common/searchExtTypes.js';
+} from '@/workbench/services/search/common/searchExtTypes.js';
 
 export const renderSearchMessage = (
     message: TextSearchCompleteMessage,

@@ -5,15 +5,15 @@
 
 import assert from 'assert';
 
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { IWorkingCopy } from '@/vs/workbench/services/workingCopy/common/workingCopy.js';
+import { IWorkingCopy } from '@/workbench/services/workingCopy/common/workingCopy.js';
 import {
     IWorkingCopySaveEvent,
     WorkingCopyService
-} from '@/vs/workbench/services/workingCopy/common/workingCopyService.js';
+} from '@/workbench/services/workingCopy/common/workingCopyService.js';
 import { TestWorkingCopy } from '@web/tests/editor/workbench/common/workbenchTestServices.js';
 
 suite('WorkingCopyService', () => {

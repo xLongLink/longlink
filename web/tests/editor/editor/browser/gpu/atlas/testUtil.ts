@@ -5,11 +5,11 @@
 
 import { fail, ok } from 'assert';
 
-import { isNumber } from '@/vs/base/common/types.js';
+import { isNumber } from '@/base/common/types.js';
 
-import type { ITextureAtlasPageGlyph } from '@/vs/editor/browser/gpu/atlas/atlas.js';
-import { TextureAtlas } from '@/vs/editor/browser/gpu/atlas/textureAtlas.js';
-import { ensureNonNullable } from '@/vs/editor/browser/gpu/gpuUtils.js';
+import type { ITextureAtlasPageGlyph } from '@/editor/browser/gpu/atlas/atlas.js';
+import { TextureAtlas } from '@/editor/browser/gpu/atlas/textureAtlas.js';
+import { ensureNonNullable } from '@/editor/browser/gpu/gpuUtils.js';
 
 export function assertIsValidGlyph(
     glyph: Readonly<ITextureAtlasPageGlyph> | undefined,

@@ -3,32 +3,32 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { getActiveWindow } from '@/vs/base/browser/dom.js';
-import { BugIndicatingError, onUnexpectedError } from '@/vs/base/common/errors.js';
-import { MutableDisposable } from '@/vs/base/common/lifecycle.js';
-import { autorun, runOnChange } from '@/vs/base/common/observable.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { ILogService } from '@/vs/platform/log/common/log.js';
+import { getActiveWindow } from '@/base/browser/dom.js';
+import { BugIndicatingError, onUnexpectedError } from '@/base/common/errors.js';
+import { MutableDisposable } from '@/base/common/lifecycle.js';
+import { autorun, runOnChange } from '@/base/common/observable.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { ILogService } from '@/platform/log/common/log.js';
 
-import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
-import { CursorColumns } from '@/vs/editor/common/core/cursorColumns.js';
-import { Position } from '@/vs/editor/common/core/position.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import type * as viewEvents from '@/vs/editor/common/viewEvents.js';
-import type { ViewportData } from '@/vs/editor/common/viewLayout/viewLinesViewportData.js';
-import type { ViewLineRenderingData } from '@/vs/editor/common/viewModel.js';
-import type { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
-import type { IViewLineHitTestProvider } from '@/vs/editor/browser/controller/mouseHandler.js';
-import { TextureAtlas } from '@/vs/editor/browser/gpu/atlas/textureAtlas.js';
-import { TextureAtlasPage } from '@/vs/editor/browser/gpu/atlas/textureAtlasPage.js';
-import { createContentSegmenter, type IContentSegmenter } from '@/vs/editor/browser/gpu/contentSegmenter.js';
-import { BindingId, type IGpuRenderStrategy } from '@/vs/editor/browser/gpu/gpu.js';
-import { GPULifecycle } from '@/vs/editor/browser/gpu/gpuDisposable.js';
-import { quadVertices } from '@/vs/editor/browser/gpu/gpuUtils.js';
-import { GlyphRasterizer } from '@/vs/editor/browser/gpu/raster/glyphRasterizer.js';
-import { FullFileRenderStrategy } from '@/vs/editor/browser/gpu/renderStrategy/fullFileRenderStrategy.js';
-import { ViewportRenderStrategy } from '@/vs/editor/browser/gpu/renderStrategy/viewportRenderStrategy.js';
-import { ViewGpuContext } from '@/vs/editor/browser/gpu/viewGpuContext.js';
+import { EditorOption } from '@/editor/common/config/editorOptions.js';
+import { CursorColumns } from '@/editor/common/core/cursorColumns.js';
+import { Position } from '@/editor/common/core/position.js';
+import { Range } from '@/editor/common/core/range.js';
+import type * as viewEvents from '@/editor/common/viewEvents.js';
+import type { ViewportData } from '@/editor/common/viewLayout/viewLinesViewportData.js';
+import type { ViewLineRenderingData } from '@/editor/common/viewModel.js';
+import type { ViewContext } from '@/editor/common/viewModel/viewContext.js';
+import type { IViewLineHitTestProvider } from '@/editor/browser/controller/mouseHandler.js';
+import { TextureAtlas } from '@/editor/browser/gpu/atlas/textureAtlas.js';
+import { TextureAtlasPage } from '@/editor/browser/gpu/atlas/textureAtlasPage.js';
+import { createContentSegmenter, type IContentSegmenter } from '@/editor/browser/gpu/contentSegmenter.js';
+import { BindingId, type IGpuRenderStrategy } from '@/editor/browser/gpu/gpu.js';
+import { GPULifecycle } from '@/editor/browser/gpu/gpuDisposable.js';
+import { quadVertices } from '@/editor/browser/gpu/gpuUtils.js';
+import { GlyphRasterizer } from '@/editor/browser/gpu/raster/glyphRasterizer.js';
+import { FullFileRenderStrategy } from '@/editor/browser/gpu/renderStrategy/fullFileRenderStrategy.js';
+import { ViewportRenderStrategy } from '@/editor/browser/gpu/renderStrategy/viewportRenderStrategy.js';
+import { ViewGpuContext } from '@/editor/browser/gpu/viewGpuContext.js';
 import {
     FloatHorizontalRange,
     HorizontalPosition,

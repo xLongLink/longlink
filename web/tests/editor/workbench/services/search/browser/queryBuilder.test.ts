@@ -4,34 +4,34 @@
  *--------------------------------------------------------------------------------------------*/
 import assert from 'assert';
 
-import { IExpression } from '@/vs/base/common/glob.js';
-import { join } from '@/vs/base/common/path.js';
-import { isWindows } from '@/vs/base/common/platform.js';
-import { ExtUri, extUriBiasedIgnorePathCase } from '@/vs/base/common/resources.js';
-import { URI, URI as uri } from '@/vs/base/common/uri.js';
+import { IExpression } from '@/base/common/glob.js';
+import { join } from '@/base/common/path.js';
+import { isWindows } from '@/base/common/platform.js';
+import { ExtUri, extUriBiasedIgnorePathCase } from '@/base/common/resources.js';
+import { URI, URI as uri } from '@/base/common/uri.js';
 import { upcastPartial } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
-import { ILogService } from '@/vs/platform/log/common/log.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IEnvironmentService } from '@/platform/environment/common/environment.js';
+import { ILogService } from '@/platform/log/common/log.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 import { Workspace } from '@web/tests/editor/platform/workspace/common/testWorkspace.js';
-import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
-import { IWorkspaceContextService, toWorkspaceFolder } from '@/vs/platform/workspace/common/workspace.js';
-import { toWorkspaceFolders } from '@/vs/platform/workspaces/common/workspaces.js';
+import { IUriIdentityService } from '@/platform/uriIdentity/common/uriIdentity.js';
+import { IWorkspaceContextService, toWorkspaceFolder } from '@/platform/workspace/common/workspace.js';
+import { toWorkspaceFolders } from '@/platform/workspaces/common/workspaces.js';
 
-import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
-import { IEditorGroup, IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IPathService } from '@/vs/workbench/services/path/common/pathService.js';
-import { ISearchPathsInfo, QueryBuilder } from '@/vs/workbench/services/search/common/queryBuilder.js';
+import { EditorInput } from '@/workbench/common/editor/editorInput.js';
+import { IEditorGroup, IEditorGroupsService } from '@/workbench/services/editor/common/editorGroupsService.js';
+import { IPathService } from '@/workbench/services/path/common/pathService.js';
+import { ISearchPathsInfo, QueryBuilder } from '@/workbench/services/search/common/queryBuilder.js';
 import {
     IFileQuery,
     IFolderQuery,
     IPatternInfo,
     ITextQuery,
     QueryType
-} from '@/vs/workbench/services/search/common/search.js';
+} from '@/workbench/services/search/common/search.js';
 import { TestEnvironmentService, TestPathService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 import { TestContextService } from '@web/tests/editor/workbench/common/workbenchTestServices.js';
 

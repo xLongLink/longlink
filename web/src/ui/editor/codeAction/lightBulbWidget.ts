@@ -3,18 +3,18 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@/vs/base/browser/dom.js';
-import { IMouseEvent } from '@/vs/base/browser/mouseEvent.js';
-import { Gesture } from '@/vs/base/browser/touch.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { Disposable } from '@/vs/base/common/lifecycle.js';
-import { autorun, derived, IObservable, observableValue } from '@/vs/base/common/observable.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
+import * as dom from '@/base/browser/dom.js';
+import { IMouseEvent } from '@/base/browser/mouseEvent.js';
+import { Gesture } from '@/base/browser/touch.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { Disposable } from '@/base/common/lifecycle.js';
+import { autorun, derived, IObservable, observableValue } from '@/base/common/observable.js';
+import { ThemeIcon } from '@/base/common/themables.js';
 import '@/ui/editor/codeAction/lightBulbWidget.css';
-import * as nls from '@/vs/nls.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { registerIcon } from '@/vs/platform/theme/common/iconRegistry.js';
+import * as nls from '@/nls.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { registerIcon } from '@/platform/theme/common/iconRegistry.js';
 
 import {
     ContentWidgetPositionPreference,
@@ -22,15 +22,15 @@ import {
     IContentWidget,
     IContentWidgetPosition,
     IEditorMouseEvent
-} from '@/vs/editor/browser/editorBrowser.js';
-import { EditorOption, ShowLightbulbIconMode } from '@/vs/editor/common/config/editorOptions.js';
-import { IPosition } from '@/vs/editor/common/core/position.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { GlyphMarginLane, IModelDecorationsChangeAccessor, TrackedRangeStickiness } from '@/vs/editor/common/model.js';
-import { ModelDecorationOptions } from '@/vs/editor/common/model/textModel.js';
-import { computeIndentLevel } from '@/vs/editor/common/model/utils.js';
-import { CodeActionSet, CodeActionTrigger } from '@/vs/editor/contrib/codeAction/common/types.js';
-import { autoFixCommandId, quickFixCommandId } from '@/vs/editor/contrib/codeAction/browser/codeAction.js';
+} from '@/editor/browser/editorBrowser.js';
+import { EditorOption, ShowLightbulbIconMode } from '@/editor/common/config/editorOptions.js';
+import { IPosition } from '@/editor/common/core/position.js';
+import { Range } from '@/editor/common/core/range.js';
+import { GlyphMarginLane, IModelDecorationsChangeAccessor, TrackedRangeStickiness } from '@/editor/common/model.js';
+import { ModelDecorationOptions } from '@/editor/common/model/textModel.js';
+import { computeIndentLevel } from '@/editor/common/model/utils.js';
+import { CodeActionSet, CodeActionTrigger } from '@/editor/contrib/codeAction/common/types.js';
+import { autoFixCommandId, quickFixCommandId } from '@/editor/contrib/codeAction/browser/codeAction.js';
 
 const GUTTER_LIGHTBULB_ICON = registerIcon(
     'gutter-lightbulb',

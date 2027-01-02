@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Dimension } from '@/vs/base/browser/dom.js';
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { Dimension } from '@/base/browser/dom.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
+import { URI } from '@/base/common/uri.js';
 import { DiffEditorWidget } from '@/ui/editor/widget/diffEditor/diffEditorWidget.js';
-import { IDiffProviderFactoryService } from '@/vs/editor/browser/widget/diffEditor/diffProviderFactoryService.js';
-import { RefCounted } from '@/vs/editor/browser/widget/diffEditor/utils.js';
-import { IDiffEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
+import { IDiffProviderFactoryService } from '@/editor/browser/widget/diffEditor/diffProviderFactoryService.js';
+import { RefCounted } from '@/editor/browser/widget/diffEditor/utils.js';
+import { IDiffEditorOptions } from '@/editor/common/config/editorOptions.js';
 import { TestDiffProviderFactoryService } from '@web/tests/editor/editor/browser/diff/testDiffProviderFactoryService.js';
-import { IEditorProgressService } from '@/vs/platform/progress/common/progress.js';
+import { IEditorProgressService } from '@/platform/progress/common/progress.js';
 import { z } from 'zod';
 
 import {

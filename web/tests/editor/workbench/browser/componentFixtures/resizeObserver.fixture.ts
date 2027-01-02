@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@/vs/base/browser/dom.js';
-import { IDisposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import * as dom from '@/base/browser/dom.js';
+import { IDisposable, MutableDisposable } from '@/base/common/lifecycle.js';
 
 import { ComponentFixtureContext, defineComponentFixture, defineThemedFixtureGroup } from '@web/tests/editor/workbench/browser/componentFixtures/fixtureUtils.js';
 

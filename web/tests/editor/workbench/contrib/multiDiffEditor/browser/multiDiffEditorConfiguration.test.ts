@@ -5,19 +5,19 @@
 
 import * as assert from 'assert';
 
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { autorun, constObservable, observableValue } from '@/vs/base/common/observable.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { autorun, constObservable, observableValue } from '@/base/common/observable.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import '@/vs/editor/common/config/editorConfigurationSchema.js';
-import { IConfigurationChangeEvent } from '@/vs/platform/configuration/common/configuration.js';
+import '@/editor/common/config/editorConfigurationSchema.js';
+import { IConfigurationChangeEvent } from '@/platform/configuration/common/configuration.js';
 import {
     ConfigurationScope,
     Extensions,
     IConfigurationRegistry
-} from '@/vs/platform/configuration/common/configurationRegistry.js';
-import { Registry } from '@/vs/platform/registry/common/platform.js';
-import { InMemoryStorageService } from '@/vs/platform/storage/common/storage.js';
+} from '@/platform/configuration/common/configurationRegistry.js';
+import { Registry } from '@/platform/registry/common/platform.js';
+import { InMemoryStorageService } from '@/platform/storage/common/storage.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 
 import {
@@ -31,7 +31,7 @@ import {
     setMultiDiffEditorFileListPosition,
     setMultiDiffEditorFileListViewMode,
     toggleMultiDiffEditorFileList
-} from '@/vs/workbench/contrib/multiDiffEditor/common/multiDiffEditor.js';
+} from '@/workbench/contrib/multiDiffEditor/common/multiDiffEditor.js';
 
 // Capture registration before configuration-registry tests clear the shared registry.
 const configurationProperties = Registry.as<IConfigurationRegistry>(

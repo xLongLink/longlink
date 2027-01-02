@@ -3,37 +3,37 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
 import '@/ui/workbench/parts/notifications/media/notificationsCenter.css';
 import '@/ui/workbench/parts/notifications/media/notificationsActions.css';
-import { $, Dimension, getActiveElement, isAncestorOfActiveElement, isHTMLElement } from '@/vs/base/browser/dom.js';
+import { $, Dimension, getActiveElement, isAncestorOfActiveElement, isHTMLElement } from '@/base/browser/dom.js';
 import { ActionBar } from '@/ui/base/actionbar/actionbar.js';
 import { DropdownMenuActionViewItem } from '@/ui/base/dropdown/dropdownActionViewItem.js';
-import { mainWindow } from '@/vs/base/browser/window.js';
-import { IAction, Separator, toAction } from '@/vs/base/common/actions.js';
-import { disposableTimeout } from '@/vs/base/common/async.js';
-import { Emitter } from '@/vs/base/common/event.js';
-import { DisposableStore, MutableDisposable } from '@/vs/base/common/lifecycle.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import { assertReturnsAllDefined, assertReturnsDefined } from '@/vs/base/common/types.js';
-import { localize } from '@/vs/nls.js';
+import { mainWindow } from '@/base/browser/window.js';
+import { IAction, Separator, toAction } from '@/base/common/actions.js';
+import { disposableTimeout } from '@/base/common/async.js';
+import { Emitter } from '@/base/common/event.js';
+import { DisposableStore, MutableDisposable } from '@/base/common/lifecycle.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import { assertReturnsAllDefined, assertReturnsDefined } from '@/base/common/types.js';
+import { localize } from '@/nls.js';
 import {
     AccessibilitySignal,
     IAccessibilitySignalService
-} from '@/vs/platform/accessibilitySignal/browser/accessibilitySignalService.js';
+} from '@/platform/accessibilitySignal/browser/accessibilitySignalService.js';
 import { createActionViewItem } from '@/ui/base/actions/menuEntryActionViewItem.js';
-import { IMenuService, MenuId } from '@/vs/platform/actions/common/actions.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { INotificationService, NotificationsFilter } from '@/vs/platform/notification/common/notification.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
-import { IThemeService, Themable } from '@/vs/platform/theme/common/themeService.js';
-import { DEFAULT_CUSTOM_TITLEBAR_HEIGHT } from '@/vs/platform/window/common/window.js';
+import { IMenuService, MenuId } from '@/platform/actions/common/actions.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/platform/contextview/browser/contextView.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { INotificationService, NotificationsFilter } from '@/platform/notification/common/notification.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
+import { IThemeService, Themable } from '@/platform/theme/common/themeService.js';
+import { DEFAULT_CUSTOM_TITLEBAR_HEIGHT } from '@/platform/window/common/window.js';
 
-import { NotificationsCenterVisibleContext } from '@/vs/workbench/common/contextkeys.js';
+import { NotificationsCenterVisibleContext } from '@/workbench/common/contextkeys.js';
 import {
     getNotificationsPosition,
     INotificationChangeEvent,
@@ -42,15 +42,15 @@ import {
     NotificationsPosition,
     NotificationsSettings,
     NotificationViewItemContentChangeKind
-} from '@/vs/workbench/common/notifications.js';
-import { logNotificationInteraction } from '@/vs/workbench/common/notificationTelemetry.js';
+} from '@/workbench/common/notifications.js';
+import { logNotificationInteraction } from '@/workbench/common/notificationTelemetry.js';
 import {
     NOTIFICATIONS_CENTER_BORDER,
     NOTIFICATIONS_CENTER_HEADER_BACKGROUND,
     NOTIFICATIONS_CENTER_HEADER_FOREGROUND
-} from '@/vs/workbench/common/theme.js';
-import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IWorkbenchLayoutService, Parts } from '@/vs/workbench/services/layout/browser/layoutService.js';
+} from '@/workbench/common/theme.js';
+import { IEditorGroupsService } from '@/workbench/services/editor/common/editorGroupsService.js';
+import { IWorkbenchLayoutService, Parts } from '@/workbench/services/layout/browser/layoutService.js';
 import {
     ClearAllNotificationsAction,
     ConfigureDoNotDisturbAction,
@@ -60,9 +60,9 @@ import {
     hideUpIcon,
     ToggleDoNotDisturbAction,
     ToggleDoNotDisturbBySourceAction
-} from '@/vs/workbench/browser/parts/notifications/notificationsActions.js';
-import { INotificationsCenterController, NotificationActionRunner } from '@/vs/workbench/browser/parts/notifications/notificationsCommands.js';
-import { getNotificationActivityBarColumnWidth, observeNotificationActivityBarColumn } from '@/vs/workbench/browser/parts/notifications/notificationsLayout.js';
+} from '@/workbench/browser/parts/notifications/notificationsActions.js';
+import { INotificationsCenterController, NotificationActionRunner } from '@/workbench/browser/parts/notifications/notificationsCommands.js';
+import { getNotificationActivityBarColumnWidth, observeNotificationActivityBarColumn } from '@/workbench/browser/parts/notifications/notificationsLayout.js';
 import { NotificationsList } from '@/ui/workbench/parts/notifications/notificationsList.js';
 import { onDidChangeNotificationRowHeight } from '@/ui/workbench/parts/notifications/notificationsViewer.js';
 

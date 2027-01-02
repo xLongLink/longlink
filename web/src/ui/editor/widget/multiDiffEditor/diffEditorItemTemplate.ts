@@ -10,11 +10,11 @@ import {
     h,
     scheduleAtNextAnimationFrame,
     trackFocus
-} from '@/vs/base/browser/dom.js';
+} from '@/base/browser/dom.js';
 import { Button } from '@/ui/base/button/button.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { BugIndicatingError } from '@/vs/base/common/errors.js';
-import { DisposableStore, MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { BugIndicatingError } from '@/base/common/errors.js';
+import { DisposableStore, MutableDisposable } from '@/base/common/lifecycle.js';
 import {
     autorun,
     derived,
@@ -22,33 +22,33 @@ import {
     IObservable,
     ISettableObservable,
     observableValue
-} from '@/vs/base/common/observable.js';
-import { localize } from '@/vs/nls.js';
+} from '@/base/common/observable.js';
+import { localize } from '@/nls.js';
 import { createActionViewItem } from '@/ui/base/actions/menuEntryActionViewItem.js';
 import { MenuWorkbenchToolBar } from '@/ui/base/actions/toolbar.js';
-import { MenuId } from '@/vs/platform/actions/common/actions.js';
-import { IContextKeyService, type IScopedContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
-import { defaultButtonStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
+import { MenuId } from '@/platform/actions/common/actions.js';
+import { IContextKeyService, type IScopedContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { ServiceCollection } from '@/platform/instantiation/common/serviceCollection.js';
+import { defaultButtonStyles } from '@/platform/theme/browser/defaultStyles.js';
 
-import { EditorOption, IDiffEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
-import { IPosition, Position } from '@/vs/editor/common/core/position.js';
-import { IRange, Range } from '@/vs/editor/common/core/range.js';
-import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
-import { ScrollType } from '@/vs/editor/common/editorCommon.js';
-import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
-import { observableCodeEditor } from '@/vs/editor/browser/observableCodeEditor.js';
+import { EditorOption, IDiffEditorOptions } from '@/editor/common/config/editorOptions.js';
+import { IPosition, Position } from '@/editor/common/core/position.js';
+import { IRange, Range } from '@/editor/common/core/range.js';
+import { OffsetRange } from '@/editor/common/core/ranges/offsetRange.js';
+import { ScrollType } from '@/editor/common/editorCommon.js';
+import { EditorContextKeys } from '@/editor/common/editorContextKeys.js';
+import { observableCodeEditor } from '@/editor/browser/observableCodeEditor.js';
 import { DiffEditorWidget } from '@/ui/editor/widget/diffEditor/diffEditorWidget.js';
-import { IMultiDiffEditorVariantConfiguration } from '@/vs/editor/browser/widget/multiDiffEditor/multiDiffEditorOptions.js';
-import { DocumentDiffItemViewModel } from '@/vs/editor/browser/widget/multiDiffEditor/multiDiffEditorViewModel.js';
-import { ActionRunnerWithContext } from '@/vs/editor/browser/widget/multiDiffEditor/utils.js';
+import { IMultiDiffEditorVariantConfiguration } from '@/editor/browser/widget/multiDiffEditor/multiDiffEditorOptions.js';
+import { DocumentDiffItemViewModel } from '@/editor/browser/widget/multiDiffEditor/multiDiffEditorViewModel.js';
+import { ActionRunnerWithContext } from '@/editor/browser/widget/multiDiffEditor/utils.js';
 import {
     IVirtualizedItemBindingContext,
     VirtualizedItemBinding,
     VirtualizedItemTemplate
-} from '@/vs/editor/browser/widget/multiDiffEditor/virtualizedItemManager.js';
-import { IWorkbenchUIElementFactory, MultiDiffEditorItemLabelKind } from '@/vs/editor/browser/widget/multiDiffEditor/workbenchUIElementFactory.js';
+} from '@/editor/browser/widget/multiDiffEditor/virtualizedItemManager.js';
+import { IWorkbenchUIElementFactory, MultiDiffEditorItemLabelKind } from '@/editor/browser/widget/multiDiffEditor/workbenchUIElementFactory.js';
 
 export const binaryFilePlaceholderContentHeight = 100;
 

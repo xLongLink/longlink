@@ -5,25 +5,25 @@
 
 import assert from 'assert';
 
-import { $ } from '@/vs/base/browser/dom.js';
-import { EventType as TouchEventType } from '@/vs/base/browser/touch.js';
-import { mainWindow } from '@/vs/base/browser/window.js';
-import { asPromise, timeout } from '@/vs/base/common/async.js';
-import { Event } from '@/vs/base/common/event.js';
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { $ } from '@/base/browser/dom.js';
+import { EventType as TouchEventType } from '@/base/browser/touch.js';
+import { mainWindow } from '@/base/browser/window.js';
+import { asPromise, timeout } from '@/base/common/async.js';
+import { Event } from '@/base/common/event.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
 import { runWithFakedTimers } from '@web/tests/editor/core/common/timeTravelScheduler.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ICommandService } from '@/vs/platform/commands/common/commands.js';
-import { IHoverService, WorkbenchHoverDelegate } from '@/vs/platform/hover/browser/hover.js';
-import { HoverService } from '@/vs/platform/hover/browser/hoverService.js';
-import { ILayoutService } from '@/vs/platform/layout/browser/layoutService.js';
+import { ICommandService } from '@/platform/commands/common/commands.js';
+import { IHoverService, WorkbenchHoverDelegate } from '@/platform/hover/browser/hover.js';
+import { HoverService } from '@/platform/hover/browser/hoverService.js';
+import { ILayoutService } from '@/platform/layout/browser/layoutService.js';
 
 import { StatusbarEntryItem } from '@/ui/workbench/parts/statusbar/statusbarItem.js';
 import {
     IStatusbarEntry,
     ShowTooltipCommand,
     ToggleTooltipCommand
-} from '@/vs/workbench/services/statusbar/browser/statusbar.js';
+} from '@/workbench/services/statusbar/browser/statusbar.js';
 import { workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 
 suite('StatusbarEntryItem', () => {

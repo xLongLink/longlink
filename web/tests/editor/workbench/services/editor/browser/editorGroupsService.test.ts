@@ -5,27 +5,27 @@
 
 import assert from 'assert';
 
-import { Action } from '@/vs/base/common/actions.js';
-import { DeferredPromise } from '@/vs/base/common/async.js';
-import { errorHandler, setUnexpectedErrorHandler } from '@/vs/base/common/errors.js';
-import { Emitter } from '@/vs/base/common/event.js';
-import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { isEqual } from '@/vs/base/common/resources.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { Action } from '@/base/common/actions.js';
+import { DeferredPromise } from '@/base/common/async.js';
+import { errorHandler, setUnexpectedErrorHandler } from '@/base/common/errors.js';
+import { Emitter } from '@/base/common/event.js';
+import { DisposableStore, toDisposable } from '@/base/common/lifecycle.js';
+import { isEqual } from '@/base/common/resources.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IMenu, IMenuService, MenuId } from '@/vs/platform/actions/common/actions.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKeyService, RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
-import { ConfirmResult } from '@/vs/platform/dialogs/common/dialogs.js';
-import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
-import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { IMenu, IMenuService, MenuId } from '@/platform/actions/common/actions.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextKeyService, RawContextKey } from '@/platform/contextkey/common/contextkey.js';
+import { ConfirmResult } from '@/platform/dialogs/common/dialogs.js';
+import { SyncDescriptor } from '@/platform/instantiation/common/descriptors.js';
+import { Registry } from '@/platform/registry/common/platform.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 import { MockScopableContextKeyService } from '@web/tests/editor/platform/keybinding/common/mockKeybindingService.js';
 import { createSandbox } from 'sinon';
 
-import { CloseAllEditorGroupsAction } from '@/vs/workbench/browser/parts/editor/editorActions.js';
-import { ActiveEditorContext } from '@/vs/workbench/common/contextkeys.js';
+import { CloseAllEditorGroupsAction } from '@/workbench/browser/parts/editor/editorActions.js';
+import { ActiveEditorContext } from '@/workbench/common/contextkeys.js';
 import {
     CloseDirection,
     EditorExtensions,
@@ -35,13 +35,13 @@ import {
     IEditorFactoryRegistry,
     IEditorPartOptions,
     SideBySideEditor
-} from '@/vs/workbench/common/editor.js';
+} from '@/workbench/common/editor.js';
 import {
     IGroupEditorMoveEvent,
     IGroupEditorOpenEvent,
     IGroupModelChangeEvent
-} from '@/vs/workbench/common/editor/editorGroupModel.js';
-import { SideBySideEditorInput } from '@/vs/workbench/common/editor/sideBySideEditorInput.js';
+} from '@/workbench/common/editor/editorGroupModel.js';
+import { SideBySideEditorInput } from '@/workbench/common/editor/sideBySideEditorInput.js';
 import {
     GroupActivationReason,
     GroupDirection,
@@ -54,8 +54,8 @@ import {
     IEditorGroupsService,
     isEditorGroup,
     MergeGroupMode
-} from '@/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IWorkbenchLayoutService, Parts, Position } from '@/vs/workbench/services/layout/browser/layoutService.js';
+} from '@/workbench/services/editor/common/editorGroupsService.js';
+import { IWorkbenchLayoutService, Parts, Position } from '@/workbench/services/layout/browser/layoutService.js';
 import {
     createEditorParts,
     ITestInstantiationService,

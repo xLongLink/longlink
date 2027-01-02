@@ -5,14 +5,14 @@
 
 import assert from 'assert';
 
-import { asPromise, timeout } from '@/vs/base/common/async.js';
-import { Emitter } from '@/vs/base/common/event.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { asPromise, timeout } from '@/base/common/async.js';
+import { Emitter } from '@/base/common/event.js';
+import { URI } from '@/base/common/uri.js';
 import { runWithFakedTimers } from '@web/tests/editor/core/common/timeTravelScheduler.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ConfigurationTarget } from '@/vs/platform/configuration/common/configuration.js';
-import { IDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
-import { IProductService } from '@/vs/platform/product/common/productService.js';
+import { ConfigurationTarget } from '@/platform/configuration/common/configuration.js';
+import { IDialogService } from '@/platform/dialogs/common/dialogs.js';
+import { IProductService } from '@/platform/product/common/productService.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { testWorkspace } from '@web/tests/editor/platform/workspace/common/testWorkspace.js';
 import {
@@ -20,14 +20,14 @@ import {
     IWorkspaceFoldersChangeEvent,
     WorkbenchMode,
     WorkbenchState
-} from '@/vs/platform/workspace/common/workspace.js';
+} from '@/platform/workspace/common/workspace.js';
 
 import {
     SettingsChangeRelauncher,
     WorkspaceChangeExtHostRelauncher
-} from '@/vs/workbench/contrib/relauncher/browser/relauncher.contribution.js';
-import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
-import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
+} from '@/workbench/contrib/relauncher/browser/relauncher.contribution.js';
+import { IWorkbenchEnvironmentService } from '@/workbench/services/environment/common/environmentService.js';
+import { IHostService } from '@/workbench/services/host/browser/host.js';
 
 suite('SettingsChangeRelauncher', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

@@ -5,15 +5,15 @@
 
 import assert from 'assert';
 
-import { asPromise } from '@/vs/base/common/async.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { asPromise } from '@/base/common/async.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { ConfigurationTarget } from '@/vs/platform/configuration/common/configuration.js';
-import { AgentNetworkFilterService } from '@/vs/platform/networkFilter/common/networkFilterService.js';
-import { AgentNetworkDomainSettingId } from '@/vs/platform/networkFilter/common/settings.js';
-import { ISandboxNetworkRestrictions } from '@/vs/platform/sandbox/common/sandboxSettingsResolutionHelper.js';
-import { AgentSandboxEnabledValue, AgentSandboxSettingId } from '@/vs/platform/sandbox/common/settings.js';
+import { ConfigurationTarget } from '@/platform/configuration/common/configuration.js';
+import { AgentNetworkFilterService } from '@/platform/networkFilter/common/networkFilterService.js';
+import { AgentNetworkDomainSettingId } from '@/platform/networkFilter/common/settings.js';
+import { ISandboxNetworkRestrictions } from '@/platform/sandbox/common/sandboxSettingsResolutionHelper.js';
+import { AgentSandboxEnabledValue, AgentSandboxSettingId } from '@/platform/sandbox/common/settings.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 
 suite('AgentNetworkFilterService', () => {

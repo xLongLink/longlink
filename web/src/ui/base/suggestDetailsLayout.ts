@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 
 import { computePosition, flip, type Placement, type Side } from '@/ui/base/floating.js';
-import type { IRect } from '@/vs/base/common/layout.js';
+import type { IRect } from '@/base/common/layout.js';
 
 type Size = Pick<IRect, 'width' | 'height'>;
 

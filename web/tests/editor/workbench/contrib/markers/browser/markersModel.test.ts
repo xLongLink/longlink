@@ -5,16 +5,16 @@
 
 import assert from 'assert';
 
-import { URI } from '@/vs/base/common/uri.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IMarker, IRelatedInformation, MarkerSeverity } from '@/vs/platform/markers/common/markers.js';
+import { IMarker, IRelatedInformation, MarkerSeverity } from '@/platform/markers/common/markers.js';
 
 import {
     Marker,
     MarkersModel,
     RelatedInformation,
     ResourceMarkers
-} from '@/vs/workbench/contrib/markers/browser/markersModel.js';
+} from '@/workbench/contrib/markers/browser/markersModel.js';
 
 class TestMarkersModel extends MarkersModel {
     constructor(markers: IMarker[]) {

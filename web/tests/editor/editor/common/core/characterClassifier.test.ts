@@ -4,10 +4,10 @@
  *--------------------------------------------------------------------------------------------*/
 import assert from 'assert';
 
-import { CharCode } from '@/vs/base/common/charCode.js';
+import { CharCode } from '@/base/common/charCode.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { CharacterClassifier } from '@/vs/editor/common/core/characterClassifier.js';
+import { CharacterClassifier } from '@/editor/common/core/characterClassifier.js';
 
 suite('CharacterClassifier', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

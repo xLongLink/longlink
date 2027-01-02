@@ -5,22 +5,22 @@
 
 import assert from 'assert';
 
-import { DeferredPromise, timeout } from '@/vs/base/common/async.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { extUri } from '@/vs/base/common/resources.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { DeferredPromise, timeout } from '@/base/common/async.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { extUri } from '@/base/common/resources.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import * as sinon from 'sinon';
 
-import { ISearchModel } from '@/vs/workbench/contrib/search/browser/searchTreeModel/searchTreeCommon.js';
+import { ISearchModel } from '@/workbench/contrib/search/browser/searchTreeModel/searchTreeCommon.js';
 import { SearchView } from '@/ui/features/search/searchView.js';
 import {
     ISearchComplete,
     ISearchProgressItem,
     ITextQuery,
     SemanticSearchBehavior
-} from '@/vs/workbench/services/search/common/search.js';
+} from '@/workbench/services/search/common/search.js';
 
 function createSearchView(members: object) {
     const view: unknown = Object.create(SearchView.prototype);

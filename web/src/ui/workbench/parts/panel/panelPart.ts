@@ -4,27 +4,27 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@/ui/workbench/parts/panel/media/panelpart.css';
-import { Dimension } from '@/vs/base/browser/dom.js';
+import { Dimension } from '@/base/browser/dom.js';
 import { ActionsOrientation } from '@/ui/base/actionbar/actionbar.js';
 import { HoverPosition } from '@/ui/base/hover/hoverWidget.js';
-import { IAction, Separator, SubmenuAction, toAction } from '@/vs/base/common/actions.js';
-import { assertReturnsDefined } from '@/vs/base/common/types.js';
-import { localize } from '@/vs/nls.js';
+import { IAction, Separator, SubmenuAction, toAction } from '@/base/common/actions.js';
+import { assertReturnsDefined } from '@/base/common/types.js';
+import { localize } from '@/nls.js';
 import { getContextMenuActions } from '@/ui/base/actions/menuEntryActionViewItem.js';
-import { IMenuService, MenuId } from '@/vs/platform/actions/common/actions.js';
-import { ICommandService } from '@/vs/platform/commands/common/commands.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
-import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { INotificationService } from '@/vs/platform/notification/common/notification.js';
-import { IStorageService } from '@/vs/platform/storage/common/storage.js';
-import { contrastBorder } from '@/vs/platform/theme/common/colorRegistry.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { IMenuService, MenuId } from '@/platform/actions/common/actions.js';
+import { ICommandService } from '@/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/platform/contextview/browser/contextView.js';
+import { IHoverService } from '@/platform/hover/browser/hover.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { INotificationService } from '@/platform/notification/common/notification.js';
+import { IStorageService } from '@/platform/storage/common/storage.js';
+import { contrastBorder } from '@/platform/theme/common/colorRegistry.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
 
-import { ActivePanelContext, PanelFocusContext } from '@/vs/workbench/common/contextkeys.js';
+import { ActivePanelContext, PanelFocusContext } from '@/workbench/common/contextkeys.js';
 import {
     PANEL_ACTIVE_TITLE_BORDER,
     PANEL_ACTIVE_TITLE_FOREGROUND,
@@ -35,14 +35,14 @@ import {
     PANEL_TITLE_BADGE_BACKGROUND,
     PANEL_TITLE_BADGE_FOREGROUND,
     PANEL_TITLE_BORDER
-} from '@/vs/workbench/common/theme.js';
-import { IViewDescriptorService, ViewContainerLocation } from '@/vs/workbench/common/views.js';
-import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
-import { IWorkbenchLayoutService, Parts, Position } from '@/vs/workbench/services/layout/browser/layoutService.js';
-import { Extensions } from '@/vs/workbench/browser/paneCompositeRegistry.js';
+} from '@/workbench/common/theme.js';
+import { IViewDescriptorService, ViewContainerLocation } from '@/workbench/common/views.js';
+import { IExtensionService } from '@/workbench/services/extensions/common/extensions.js';
+import { IWorkbenchLayoutService, Parts, Position } from '@/workbench/services/layout/browser/layoutService.js';
+import { Extensions } from '@/workbench/browser/paneCompositeRegistry.js';
 import { IPaneCompositeBarOptions } from '@/ui/workbench/parts/paneCompositeBar.js';
 import { AbstractPaneCompositePart, CompositeBarPosition } from '@/ui/workbench/parts/paneCompositePart.js';
-import { TogglePanelAction } from '@/vs/workbench/browser/parts/panel/panelActions.js';
+import { TogglePanelAction } from '@/workbench/browser/parts/panel/panelActions.js';
 
 export class PanelPart extends AbstractPaneCompositePart {
     //#region IView

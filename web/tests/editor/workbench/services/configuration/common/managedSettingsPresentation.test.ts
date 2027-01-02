@@ -5,20 +5,20 @@
 
 import assert from 'assert';
 
-import { Emitter } from '@/vs/base/common/event.js';
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
-import { ManagedSettingValue } from '@/vs/base/common/policy.js';
+import { Emitter } from '@/base/common/event.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
+import { ManagedSettingValue } from '@/base/common/policy.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import {
     Extensions,
     IConfigurationPropertySchema,
     IConfigurationRegistry
-} from '@/vs/platform/configuration/common/configurationRegistry.js';
-import { IManagedSettingsService } from '@/vs/platform/policy/common/copilotManagedSettings.js';
-import { Registry } from '@/vs/platform/registry/common/platform.js';
+} from '@/platform/configuration/common/configurationRegistry.js';
+import { IManagedSettingsService } from '@/platform/policy/common/copilotManagedSettings.js';
+import { Registry } from '@/platform/registry/common/platform.js';
 
-import { ManagedSettingsPresentationService } from '@/vs/workbench/services/configuration/common/managedSettingsPresentation.js';
+import { ManagedSettingsPresentationService } from '@/workbench/services/configuration/common/managedSettingsPresentation.js';
 
 suite('ManagedSettingsPresentationService', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

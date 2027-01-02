@@ -5,17 +5,17 @@
 
 import assert from 'assert';
 
-import { splitLines } from '@/vs/base/common/strings.js';
+import { splitLines } from '@/base/common/strings.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { Position } from '@/vs/editor/common/core/position.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { WordCharacterClassifier } from '@/vs/editor/common/core/wordCharacterClassifier.js';
-import { DefaultEndOfLine, ITextSnapshot, SearchData } from '@/vs/editor/common/model.js';
-import { PieceTreeBase } from '@/vs/editor/common/model/pieceTreeTextBuffer/pieceTreeBase.js';
-import { PieceTreeTextBuffer } from '@/vs/editor/common/model/pieceTreeTextBuffer/pieceTreeTextBuffer.js';
-import { PieceTreeTextBufferBuilder } from '@/vs/editor/common/model/pieceTreeTextBuffer/pieceTreeTextBufferBuilder.js';
-import { NodeColor, SENTINEL, TreeNode } from '@/vs/editor/common/model/pieceTreeTextBuffer/rbTreeBase.js';
+import { Position } from '@/editor/common/core/position.js';
+import { Range } from '@/editor/common/core/range.js';
+import { WordCharacterClassifier } from '@/editor/common/core/wordCharacterClassifier.js';
+import { DefaultEndOfLine, ITextSnapshot, SearchData } from '@/editor/common/model.js';
+import { PieceTreeBase } from '@/editor/common/model/pieceTreeTextBuffer/pieceTreeBase.js';
+import { PieceTreeTextBuffer } from '@/editor/common/model/pieceTreeTextBuffer/pieceTreeTextBuffer.js';
+import { PieceTreeTextBufferBuilder } from '@/editor/common/model/pieceTreeTextBuffer/pieceTreeTextBufferBuilder.js';
+import { NodeColor, SENTINEL, TreeNode } from '@/editor/common/model/pieceTreeTextBuffer/rbTreeBase.js';
 import { createTextModel } from '@web/tests/editor/editor/common/testTextModel.js';
 
 const alphabet = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ\r\n';

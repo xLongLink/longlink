@@ -5,8 +5,8 @@
 
 import assert from 'assert';
 
-import { timeout } from '@/vs/base/common/async.js';
-import { toErrorMessage } from '@/vs/base/common/errorMessage.js';
+import { timeout } from '@/base/common/async.js';
+import { toErrorMessage } from '@/base/common/errorMessage.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import { runWithFakedTimers } from '@web/tests/editor/core/common/virtualScheduling/runWithFakedTimers.js';
 
@@ -15,7 +15,7 @@ import {
     AdapterLogger,
     createUnexpectedErrorHandler,
     LogLevel
-} from '@/vs/platform/log/common/log.js';
+} from '@/platform/log/common/log.js';
 
 class TestLogger extends AbstractMessageLogger {
     readonly errors: (string | Error)[] = [];

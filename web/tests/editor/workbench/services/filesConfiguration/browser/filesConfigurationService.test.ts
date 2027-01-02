@@ -5,9 +5,9 @@
 
 import assert from 'assert';
 
-import { MarkdownString } from '@/vs/base/common/htmlContent.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { MarkdownString } from '@/base/common/htmlContent.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 import {

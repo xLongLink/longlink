@@ -5,27 +5,27 @@
 
 import assert from 'assert';
 
-import { asPromise } from '@/vs/base/common/async.js';
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
-import { Schemas } from '@/vs/base/common/network.js';
-import { extUri } from '@/vs/base/common/resources.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { asPromise } from '@/base/common/async.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
+import { Schemas } from '@/base/common/network.js';
+import { extUri } from '@/base/common/resources.js';
+import { URI } from '@/base/common/uri.js';
 import { upcastPartial } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { ICommandService } from '@/platform/commands/common/commands.js';
 import {
     FileOperationError,
     FileOperationResult,
     IFileService,
     IFileStatWithPartialMetadata
-} from '@/vs/platform/files/common/files.js';
-import { IOpener, IOpenerService } from '@/vs/platform/opener/common/opener.js';
+} from '@/platform/files/common/files.js';
+import { IOpener, IOpenerService } from '@/platform/opener/common/opener.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
-import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
+import { IWorkspaceContextService } from '@/platform/workspace/common/workspace.js';
 
-import { REVEAL_IN_EXPLORER_COMMAND_ID } from '@/vs/workbench/contrib/files/browser/fileConstants.js';
-import { WorkbenchOpenerContribution } from '@/vs/workbench/contrib/opener/browser/opener.contribution.js';
-import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { REVEAL_IN_EXPLORER_COMMAND_ID } from '@/workbench/contrib/files/browser/fileConstants.js';
+import { WorkbenchOpenerContribution } from '@/workbench/contrib/opener/browser/opener.contribution.js';
+import { IWorkbenchEnvironmentService } from '@/workbench/services/environment/common/environmentService.js';
 
 suite('WorkbenchOpenerContribution', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

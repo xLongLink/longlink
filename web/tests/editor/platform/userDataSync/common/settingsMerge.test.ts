@@ -7,7 +7,7 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { addSetting, updateIgnoredSettings } from '@/vs/platform/userDataSync/common/settingsMerge.js';
+import { addSetting, updateIgnoredSettings } from '@/platform/userDataSync/common/settingsMerge.js';
 
 const formattingOptions = { eol: '\n', insertSpaces: false, tabSize: 4 };
 

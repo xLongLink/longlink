@@ -13,7 +13,7 @@ import {
     getWindow,
     isAncestorOfActiveElement,
     isHTMLElement
-} from '@/vs/base/browser/dom.js';
+} from '@/base/browser/dom.js';
 import { CenteredViewLayout, CenteredViewState } from '@/ui/base/centered/centeredViewLayout.js';
 import {
     createSerializedGrid,
@@ -33,30 +33,30 @@ import {
     Sizing
 } from '@/ui/base/grid/grid.js';
 import { IBoundarySashes } from '@/ui/base/sash/sash.js';
-import { mainWindow } from '@/vs/base/browser/window.js';
-import { coalesce, distinct } from '@/vs/base/common/arrays.js';
-import { asPromise, DeferredPromise, Promises } from '@/vs/base/common/async.js';
-import { Color } from '@/vs/base/common/color.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Emitter, Event, PauseableEmitter, Relay } from '@/vs/base/common/event.js';
-import { DisposableStore, dispose, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { assertType, DeepPartial } from '@/vs/base/common/types.js';
-import { MenuId } from '@/vs/platform/actions/common/actions.js';
+import { mainWindow } from '@/base/browser/window.js';
+import { coalesce, distinct } from '@/base/common/arrays.js';
+import { asPromise, DeferredPromise, Promises } from '@/base/common/async.js';
+import { Color } from '@/base/common/color.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { Emitter, Event, PauseableEmitter, Relay } from '@/base/common/event.js';
+import { DisposableStore, dispose, IDisposable, toDisposable } from '@/base/common/lifecycle.js';
+import { assertType, DeepPartial } from '@/base/common/types.js';
+import { MenuId } from '@/platform/actions/common/actions.js';
 import {
     IConfigurationChangeEvent,
     IConfigurationService
-} from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
+} from '@/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { ServiceCollection } from '@/platform/instantiation/common/serviceCollection.js';
 import {
     IStorageService,
     IStorageValueChangeEvent,
     StorageScope,
     StorageTarget
-} from '@/vs/platform/storage/common/storage.js';
-import { contrastBorder, editorBackground } from '@/vs/platform/theme/common/colorRegistry.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+} from '@/platform/storage/common/storage.js';
+import { contrastBorder, editorBackground } from '@/platform/theme/common/colorRegistry.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
 
 import {
     EditorAreaFocusContext,
@@ -64,7 +64,7 @@ import {
     EditorPartMultipleEditorGroupsContext,
     EditorTabsVisibleContext,
     IsTopRightEditorGroupContext
-} from '@/vs/workbench/common/contextkeys.js';
+} from '@/workbench/common/contextkeys.js';
 import {
     EditorCloseContext,
     EditorInputWithOptions,
@@ -73,11 +73,11 @@ import {
     IEditorPartOptions,
     IEditorPartOptionsChangeEvent,
     SideBySideEditor
-} from '@/vs/workbench/common/editor.js';
-import { ISerializedEditorGroupModel, isSerializedEditorGroupModel } from '@/vs/workbench/common/editor/editorGroupModel.js';
-import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
-import { EDITOR_GROUP_BORDER, EDITOR_PANE_BACKGROUND } from '@/vs/workbench/common/theme.js';
-import { findGroup } from '@/vs/workbench/services/editor/common/editorGroupFinder.js';
+} from '@/workbench/common/editor.js';
+import { ISerializedEditorGroupModel, isSerializedEditorGroupModel } from '@/workbench/common/editor/editorGroupModel.js';
+import { EditorInput } from '@/workbench/common/editor/editorInput.js';
+import { EDITOR_GROUP_BORDER, EDITOR_PANE_BACKGROUND } from '@/workbench/common/theme.js';
+import { findGroup } from '@/workbench/services/editor/common/editorGroupFinder.js';
 import {
     EditorGroupLayout,
     GroupActivationReason,
@@ -94,9 +94,9 @@ import {
     IFindGroupScope,
     IMergeGroupOptions,
     MergeGroupMode
-} from '@/vs/workbench/services/editor/common/editorGroupsService.js';
-import { SIDE_GROUP } from '@/vs/workbench/services/editor/common/editorService.js';
-import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
+} from '@/workbench/services/editor/common/editorGroupsService.js';
+import { SIDE_GROUP } from '@/workbench/services/editor/common/editorService.js';
+import { IHostService } from '@/workbench/services/host/browser/host.js';
 import {
     getFloatingEditorVerticalMargins,
     getFloatingEditorVerticalOuterEdges,
@@ -105,8 +105,8 @@ import {
     IWorkbenchLayoutService,
     Parts,
     Position
-} from '@/vs/workbench/services/layout/browser/layoutService.js';
-import { CompositeDragAndDropObserver } from '@/vs/workbench/browser/dnd.js';
+} from '@/workbench/services/layout/browser/layoutService.js';
+import { CompositeDragAndDropObserver } from '@/workbench/browser/dnd.js';
 import { Part } from '@/ui/workbench/part.js';
 import {
     getEditorPartOptions,
@@ -117,10 +117,10 @@ import {
     IEditorPartCreationOptions,
     IEditorPartsView,
     impactsEditorPartOptions
-} from '@/vs/workbench/browser/parts/editor/editor.js';
+} from '@/workbench/browser/parts/editor/editor.js';
 import { EditorDropTarget } from '@/ui/workbench/parts/editor/editorDropTarget.js';
 import { EditorGroupView } from '@/ui/workbench/parts/editor/editorGroupView.js';
-import { getGroupTransferVeto } from '@/vs/workbench/browser/parts/editor/editorTransferVeto.js';
+import { getGroupTransferVeto } from '@/workbench/browser/parts/editor/editorTransferVeto.js';
 
 /**
  * The width (in pixels) of each visible editor card border when the

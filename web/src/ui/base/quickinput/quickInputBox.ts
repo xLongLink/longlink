@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@/vs/base/browser/dom.js';
+import * as dom from '@/base/browser/dom.js';
 import { IActionViewItemProvider } from '@/ui/base/actionbar/actionbar.js';
 import { FindInput } from '@/ui/base/findinput/findInput.js';
 import { IInputBoxStyles, IRange, MessageType } from '@/ui/base/inputbox/inputBox.js';
 import { createToggleActionViewItemProvider, IToggleStyles, Toggle } from '@/ui/base/toggle/toggle.js';
-import { IAction } from '@/vs/base/common/actions.js';
-import { Disposable, IDisposable } from '@/vs/base/common/lifecycle.js';
-import Severity from '@/vs/base/common/severity.js';
+import { IAction } from '@/base/common/actions.js';
+import { Disposable, IDisposable } from '@/base/common/lifecycle.js';
+import Severity from '@/base/common/severity.js';
 import '@/ui/base/quickinput/media/quickInput.css';
 
 const $ = dom.$;

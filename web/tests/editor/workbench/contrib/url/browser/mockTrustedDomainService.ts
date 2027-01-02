@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Event } from '@/vs/base/common/event.js';
-import { URI } from '@/vs/base/common/uri.js';
-import { isURLDomainTrusted } from '@/vs/platform/url/common/trustedDomains.js';
+import { Event } from '@/base/common/event.js';
+import { URI } from '@/base/common/uri.js';
+import { isURLDomainTrusted } from '@/platform/url/common/trustedDomains.js';
 
-import { ITrustedDomainService } from '@/vs/workbench/contrib/url/common/trustedDomainService.js';
+import { ITrustedDomainService } from '@/workbench/contrib/url/common/trustedDomainService.js';
 
 export class MockTrustedDomainService implements ITrustedDomainService {
     _serviceBrand: undefined;

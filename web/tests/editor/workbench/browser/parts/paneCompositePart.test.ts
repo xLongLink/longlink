@@ -5,22 +5,22 @@
 
 import assert from 'assert';
 
-import { $, append } from '@/vs/base/browser/dom.js';
+import { $, append } from '@/base/browser/dom.js';
 import { ActionsOrientation } from '@/ui/base/actionbar/actionbar.js';
 import { HoverPosition } from '@/ui/base/hover/hoverWidget.js';
-import { mainWindow } from '@/vs/base/browser/window.js';
-import { toAction } from '@/vs/base/common/actions.js';
-import { timeout } from '@/vs/base/common/async.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { Event } from '@/vs/base/common/event.js';
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
-import { assertReturnsDefined } from '@/vs/base/common/types.js';
+import { mainWindow } from '@/base/browser/window.js';
+import { toAction } from '@/base/common/actions.js';
+import { timeout } from '@/base/common/async.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { Event } from '@/base/common/event.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
+import { assertReturnsDefined } from '@/base/common/types.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import {
     IConfigurationChangeEvent,
     IConfigurationService
-} from '@/vs/platform/configuration/common/configuration.js';
+} from '@/platform/configuration/common/configuration.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import sinon from 'sinon';
 
@@ -28,15 +28,15 @@ import { PaneComposite } from '@/ui/workbench/panecomposite.js';
 import { CompositeBar } from '@/ui/workbench/parts/compositeBar.js';
 import { CompositeBarAction } from '@/ui/workbench/parts/compositeBarActions.js';
 import { PanelPart } from '@/ui/workbench/parts/panel/panelPart.js';
-import { IViewDescriptorService, ViewContainerLocation } from '@/vs/workbench/common/views.js';
-import { ActivityService } from '@/vs/workbench/services/activity/browser/activityService.js';
-import { IActivityService } from '@/vs/workbench/services/activity/common/activity.js';
+import { IViewDescriptorService, ViewContainerLocation } from '@/workbench/common/views.js';
+import { ActivityService } from '@/workbench/services/activity/browser/activityService.js';
+import { IActivityService } from '@/workbench/services/activity/common/activity.js';
 import {
     IWorkbenchLayoutService,
     LayoutSettings,
     Parts,
     Position
-} from '@/vs/workbench/services/layout/browser/layoutService.js';
+} from '@/workbench/services/layout/browser/layoutService.js';
 import { TestLayoutService, workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 
 class TestPaneCompositeLayoutService extends TestLayoutService {

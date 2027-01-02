@@ -5,11 +5,11 @@
 
 import assert from 'assert';
 
-import { $, addDisposableListener, append, EventType, isHTMLElement } from '@/vs/base/browser/dom.js';
-import { mainWindow } from '@/vs/base/browser/window.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { Emitter } from '@/vs/base/common/event.js';
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { $, addDisposableListener, append, EventType, isHTMLElement } from '@/base/browser/dom.js';
+import { mainWindow } from '@/base/browser/window.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { Emitter } from '@/base/common/event.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
 import { upcastPartial } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import {
@@ -17,19 +17,19 @@ import {
     IQuickInputService,
     IQuickWidget,
     QuickInputHideReason
-} from '@/vs/platform/quickinput/common/quickInput.js';
-import { defaultInputBoxStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
-import { getIconRegistry, IconContribution } from '@/vs/platform/theme/common/iconRegistry.js';
+} from '@/platform/quickinput/common/quickInput.js';
+import { defaultInputBoxStyles } from '@/platform/theme/browser/defaultStyles.js';
+import { getIconRegistry, IconContribution } from '@/platform/theme/common/iconRegistry.js';
 
 import { TerminalIconPicker } from '@/ui/features/terminal/terminalIconPicker.js';
-import { ProductIconThemeData } from '@/vs/workbench/services/themes/browser/productIconThemeData.js';
+import { ProductIconThemeData } from '@/workbench/services/themes/browser/productIconThemeData.js';
 import {
     getPickableIcons,
     IconPicker,
     resolvePickableIcon
 } from '@/ui/workbench/services/userDataProfile/iconPicker.js';
 import { WorkbenchIconSelectBox } from '@/ui/workbench/services/userDataProfile/iconSelectBox.js';
-import { DEFAULT_ICON } from '@/vs/workbench/services/userDataProfile/common/userDataProfileIcons.js';
+import { DEFAULT_ICON } from '@/workbench/services/userDataProfile/common/userDataProfileIcons.js';
 import { workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 import '@/ui/base/quickinput/media/quickInput.css';
 

@@ -2,14 +2,14 @@
  *  Copyright (c) Microsoft Corporation. All rights reserved.
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
-import * as dom from '@/vs/base/browser/dom.js';
+import * as dom from '@/base/browser/dom.js';
 import { getDefaultHoverDelegate } from '@/ui/base/hover/hoverDelegateFactory.js';
 import { HoverAction } from '@/ui/base/hover/hoverWidget.js';
-import { Disposable } from '@/vs/base/common/lifecycle.js';
-import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { Disposable } from '@/base/common/lifecycle.js';
+import { IHoverService } from '@/platform/hover/browser/hover.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
 
-import { IEditorHoverAction, IEditorHoverStatusBar } from '@/vs/editor/contrib/hover/browser/hoverTypes.js';
+import { IEditorHoverAction, IEditorHoverStatusBar } from '@/editor/contrib/hover/browser/hoverTypes.js';
 
 const $ = dom.$;
 

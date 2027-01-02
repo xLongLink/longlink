@@ -5,22 +5,22 @@
 
 import { deepStrictEqual, notStrictEqual, strictEqual } from 'assert';
 
-import { Emitter } from '@/vs/base/common/event.js';
-import { IProcessEnvironment, OperatingSystem } from '@/vs/base/common/platform.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { Emitter } from '@/base/common/event.js';
+import { IProcessEnvironment, OperatingSystem } from '@/base/common/platform.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ILogService } from '@/vs/platform/log/common/log.js';
-import { IStorageService } from '@/vs/platform/storage/common/storage.js';
+import { ILogService } from '@/platform/log/common/log.js';
+import { IStorageService } from '@/platform/storage/common/storage.js';
 import {
     EnvironmentVariableMutatorType,
     IEnvironmentVariableMutator
-} from '@/vs/platform/terminal/common/environmentVariable.js';
+} from '@/platform/terminal/common/environmentVariable.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 
-import { IEnvironmentVariableCollectionWithPersistence } from '@/vs/workbench/contrib/terminal/common/environmentVariable.js';
-import { EnvironmentVariableService } from '@/vs/workbench/contrib/terminal/common/environmentVariableService.js';
-import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
-import { IHistoryService } from '@/vs/workbench/services/history/common/history.js';
+import { IEnvironmentVariableCollectionWithPersistence } from '@/workbench/contrib/terminal/common/environmentVariable.js';
+import { EnvironmentVariableService } from '@/workbench/contrib/terminal/common/environmentVariableService.js';
+import { IExtensionService } from '@/workbench/services/extensions/common/extensions.js';
+import { IHistoryService } from '@/workbench/services/history/common/history.js';
 import { TestExtensionService, TestHistoryService, TestStorageService } from '@web/tests/editor/workbench/common/workbenchTestServices.js';
 
 class TestEnvironmentVariableService extends EnvironmentVariableService {

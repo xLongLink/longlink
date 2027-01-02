@@ -5,32 +5,32 @@
 
 import assert from 'assert';
 
-import { EventType } from '@/vs/base/browser/dom.js';
-import { mainWindow } from '@/vs/base/browser/window.js';
-import { asPromise } from '@/vs/base/common/async.js';
-import { Emitter } from '@/vs/base/common/event.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { isMacintosh } from '@/vs/base/common/platform.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { EventType } from '@/base/browser/dom.js';
+import { mainWindow } from '@/base/browser/window.js';
+import { asPromise } from '@/base/common/async.js';
+import { Emitter } from '@/base/common/event.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { isMacintosh } from '@/base/common/platform.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ConfirmResult, IDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
-import { LocalSelectionTransfer } from '@/vs/platform/dnd/browser/dnd.js';
-import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
-import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { ConfirmResult, IDialogService } from '@/platform/dialogs/common/dialogs.js';
+import { LocalSelectionTransfer } from '@/platform/dnd/browser/dnd.js';
+import { SyncDescriptor } from '@/platform/instantiation/common/descriptors.js';
+import { Registry } from '@/platform/registry/common/platform.js';
 import { TestDialogService } from '@web/tests/editor/platform/dialogs/common/testDialogService.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 import { MockScopableContextKeyService } from '@web/tests/editor/platform/keybinding/common/mockKeybindingService.js';
 
-import { DraggedEditorGroupIdentifier } from '@/vs/workbench/browser/dnd.js';
+import { DraggedEditorGroupIdentifier } from '@/workbench/browser/dnd.js';
 import { AuxiliaryEditorPartImpl } from '@/ui/workbench/parts/editor/auxiliaryEditorPart.js';
-import { IEditorGroupView } from '@/vs/workbench/browser/parts/editor/editor.js';
+import { IEditorGroupView } from '@/workbench/browser/parts/editor/editor.js';
 import {
     CopyEditorToNewindowAction,
     MoveEditorGroupToNewWindowAction,
     MoveEditorToNewWindowAction
-} from '@/vs/workbench/browser/parts/editor/editorActions.js';
-import { MoveModalEditorToMainWindowAction } from '@/vs/workbench/browser/parts/editor/editorCommands.js';
+} from '@/workbench/browser/parts/editor/editorActions.js';
+import { MoveModalEditorToMainWindowAction } from '@/workbench/browser/parts/editor/editorCommands.js';
 import { EditorPart } from '@/ui/workbench/parts/editor/editorPart.js';
 import {
     getEditorsTransferVeto,
@@ -38,17 +38,17 @@ import {
     INewWindowTransfer,
     NEW_WINDOW_TARGET,
     transferToNewWindow
-} from '@/vs/workbench/browser/parts/editor/editorTransferVeto.js';
+} from '@/workbench/browser/parts/editor/editorTransferVeto.js';
 import {
     EditorExtensions,
     EditorInputCapabilities,
     EditorsOrder,
     GroupIdentifier,
     IEditorFactoryRegistry
-} from '@/vs/workbench/common/editor.js';
-import { EditorInput, IEditorCloseHandler } from '@/vs/workbench/common/editor/editorInput.js';
-import { SideBySideEditorInput } from '@/vs/workbench/common/editor/sideBySideEditorInput.js';
-import { IAuxiliaryWindowService } from '@/vs/workbench/services/auxiliaryWindow/browser/auxiliaryWindowService.js';
+} from '@/workbench/common/editor.js';
+import { EditorInput, IEditorCloseHandler } from '@/workbench/common/editor/editorInput.js';
+import { SideBySideEditorInput } from '@/workbench/common/editor/sideBySideEditorInput.js';
+import { IAuxiliaryWindowService } from '@/workbench/services/auxiliaryWindow/browser/auxiliaryWindowService.js';
 import {
     GroupDirection,
     GroupsOrder,
@@ -59,7 +59,7 @@ import {
     IEditorPart,
     IModalEditorPart,
     MergeGroupMode
-} from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+} from '@/workbench/services/editor/common/editorGroupsService.js';
 import {
     createEditorParts,
     registerTestEditor,

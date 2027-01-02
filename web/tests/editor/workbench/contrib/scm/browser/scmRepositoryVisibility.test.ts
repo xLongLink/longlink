@@ -7,12 +7,12 @@ import assert from 'assert';
 
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ContextKeyService } from '@/vs/platform/contextkey/browser/contextKeyService.js';
-import { RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
+import { ContextKeyService } from '@/platform/contextkey/browser/contextKeyService.js';
+import { RawContextKey } from '@/platform/contextkey/common/contextkey.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 
-import { ContextKeys } from '@/vs/workbench/contrib/scm/browser/scmViewActions.js';
-import { ISCMProvider, ISCMRepository } from '@/vs/workbench/contrib/scm/common/scm.js';
+import { ContextKeys } from '@/workbench/contrib/scm/browser/scmViewActions.js';
+import { ISCMProvider, ISCMRepository } from '@/workbench/contrib/scm/common/scm.js';
 
 suite('SCM repository visibility context keys', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

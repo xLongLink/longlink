@@ -3,31 +3,31 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { createStyleSheet } from '@/vs/base/browser/domStylesheets.js';
-import { Color } from '@/vs/base/common/color.js';
-import { DisposableStore, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { ColorId, StandardTokenType } from '@/vs/editor/common/encodedTokenAttributes.js';
-import { TokenizationRegistry } from '@/vs/editor/common/languages.js';
-import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { createStyleSheet } from '@/base/browser/domStylesheets.js';
+import { Color } from '@/base/common/color.js';
+import { DisposableStore, IDisposable, toDisposable } from '@/base/common/lifecycle.js';
+import { ColorId, StandardTokenType } from '@/editor/common/encodedTokenAttributes.js';
+import { TokenizationRegistry } from '@/editor/common/languages.js';
+import { ILanguageService } from '@/editor/common/languages/language.js';
 import {
     generateTokensCSSForColorMap,
     generateTokensCSSForFontMap
-} from '@/vs/editor/common/languages/supports/tokenization.js';
-import { LanguageService } from '@/vs/editor/common/services/languageService.js';
-import { ColorScheme } from '@/vs/platform/theme/common/theme.js';
-import { IColorTheme } from '@/vs/platform/theme/common/themeService.js';
+} from '@/editor/common/languages/supports/tokenization.js';
+import { LanguageService } from '@/editor/common/services/languageService.js';
+import { ColorScheme } from '@/platform/theme/common/theme.js';
+import { IColorTheme } from '@/platform/theme/common/themeService.js';
 import * as vscodeOniguruma from 'vscode-oniguruma';
 import * as vscodeTextmate from 'vscode-textmate';
 import type { IOnigLib, IRawTheme } from 'vscode-textmate';
 
-import { TextMateTokenizationSupport } from '@/vs/workbench/services/textMate/browser/tokenizationSupport/textMateTokenizationSupport.js';
-import { TMGrammarFactory } from '@/vs/workbench/services/textMate/common/TMGrammarFactory.js';
+import { TextMateTokenizationSupport } from '@/workbench/services/textMate/browser/tokenizationSupport/textMateTokenizationSupport.js';
+import { TMGrammarFactory } from '@/workbench/services/textMate/common/TMGrammarFactory.js';
 import {
     IValidEmbeddedLanguagesMap,
     IValidGrammarDefinition,
     IValidTokenTypeMap
-} from '@/vs/workbench/services/textMate/common/TMScopeRegistry.js';
-import { ITextMateThemingRule } from '@/vs/workbench/services/themes/common/workbenchThemeService.js';
+} from '@/workbench/services/textMate/common/TMScopeRegistry.js';
+import { ITextMateThemingRule } from '@/workbench/services/themes/common/workbenchThemeService.js';
 import { fixtureResourceUri, readFixtureBinaryResource, readFixtureTextResource } from '@web/tests/editor/workbench/browser/componentFixtures/fixtureResourceLoader.js';
 
 const fixtureLanguageIds = [
@@ -53,7 +53,7 @@ const grammarDescriptors: readonly FixtureGrammarDescriptor[] = [
     {
         language: 'typescript',
         scopeName: 'source.ts',
-        path: 'src/vs/workbench/services/language/media/typescript-basics/syntaxes/TypeScript.tmLanguage.json',
+        path: 'src/workbench/services/language/media/typescript-basics/syntaxes/TypeScript.tmLanguage.json',
         tokenTypes: commonScriptTokenTypes,
         unbalancedBracketScopes: [
             'keyword.operator.relational',
@@ -67,7 +67,7 @@ const grammarDescriptors: readonly FixtureGrammarDescriptor[] = [
     {
         language: 'typescriptreact',
         scopeName: 'source.tsx',
-        path: 'src/vs/workbench/services/language/media/typescript-basics/syntaxes/TypeScriptReact.tmLanguage.json',
+        path: 'src/workbench/services/language/media/typescript-basics/syntaxes/TypeScriptReact.tmLanguage.json',
         embeddedLanguages: {
             'meta.tag.tsx': 'jsx-tags',
             'meta.tag.without-attributes.tsx': 'jsx-tags',
@@ -85,18 +85,18 @@ const grammarDescriptors: readonly FixtureGrammarDescriptor[] = [
     },
     {
         scopeName: 'documentation.injection.ts',
-        path: 'src/vs/workbench/services/language/media/typescript-basics/syntaxes/jsdoc.ts.injection.tmLanguage.json',
+        path: 'src/workbench/services/language/media/typescript-basics/syntaxes/jsdoc.ts.injection.tmLanguage.json',
         injectTo: ['source.ts', 'source.tsx']
     },
     {
         scopeName: 'documentation.injection.js.jsx',
-        path: 'src/vs/workbench/services/language/media/typescript-basics/syntaxes/jsdoc.js.injection.tmLanguage.json',
+        path: 'src/workbench/services/language/media/typescript-basics/syntaxes/jsdoc.js.injection.tmLanguage.json',
         injectTo: ['source.js', 'source.js.jsx']
     },
     {
         language: 'javascript',
         scopeName: 'source.js',
-        path: 'src/vs/workbench/services/language/media/javascript/syntaxes/JavaScript.tmLanguage.json',
+        path: 'src/workbench/services/language/media/javascript/syntaxes/JavaScript.tmLanguage.json',
         embeddedLanguages: {
             'meta.tag.js': 'jsx-tags',
             'meta.tag.without-attributes.js': 'jsx-tags',
@@ -108,7 +108,7 @@ const grammarDescriptors: readonly FixtureGrammarDescriptor[] = [
     {
         language: 'javascriptreact',
         scopeName: 'source.js.jsx',
-        path: 'src/vs/workbench/services/language/media/javascript/syntaxes/JavaScriptReact.tmLanguage.json',
+        path: 'src/workbench/services/language/media/javascript/syntaxes/JavaScriptReact.tmLanguage.json',
         embeddedLanguages: {
             'meta.tag.js': 'jsx-tags',
             'meta.tag.without-attributes.js': 'jsx-tags',
@@ -119,29 +119,29 @@ const grammarDescriptors: readonly FixtureGrammarDescriptor[] = [
     },
     {
         scopeName: 'source.js.regexp',
-        path: 'src/vs/workbench/services/language/media/javascript/syntaxes/Regular Expressions (JavaScript).tmLanguage'
+        path: 'src/workbench/services/language/media/javascript/syntaxes/Regular Expressions (JavaScript).tmLanguage'
     },
     {
         language: 'json',
         scopeName: 'source.json',
-        path: 'src/vs/workbench/services/language/media/json/syntaxes/JSON.tmLanguage.json'
+        path: 'src/workbench/services/language/media/json/syntaxes/JSON.tmLanguage.json'
     },
     {
         language: 'css',
         scopeName: 'source.css',
-        path: 'src/vs/workbench/services/language/media/css/syntaxes/css.tmLanguage.json',
+        path: 'src/workbench/services/language/media/css/syntaxes/css.tmLanguage.json',
         tokenTypes: { 'meta.function.url string.quoted': StandardTokenType.Other }
     },
     {
         scopeName: 'text.html.basic',
-        path: 'src/vs/workbench/services/language/media/html/syntaxes/html.tmLanguage.json',
+        path: 'src/workbench/services/language/media/html/syntaxes/html.tmLanguage.json',
         embeddedLanguages: { 'text.html': 'html', 'source.css': 'css', 'source.js': 'javascript' },
         tokenTypes: { 'meta.tag string.quoted': StandardTokenType.Other }
     },
     {
         language: 'html',
         scopeName: 'text.html.derivative',
-        path: 'src/vs/workbench/services/language/media/html/syntaxes/html-derivative.tmLanguage.json',
+        path: 'src/workbench/services/language/media/html/syntaxes/html-derivative.tmLanguage.json',
         embeddedLanguages: { 'text.html': 'html', 'source.css': 'css', 'source.js': 'javascript' },
         tokenTypes: { 'meta.tag string.quoted': StandardTokenType.Other }
     }

@@ -5,18 +5,18 @@
 
 import assert from 'assert';
 
-import { URI } from '@/vs/base/common/uri.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ITelemetryService, TelemetryLevel } from '@/vs/platform/telemetry/common/telemetry.js';
+import { ITelemetryService, TelemetryLevel } from '@/platform/telemetry/common/telemetry.js';
 
 import {
     DiffAlgorithmRollout,
     DiffTimingSampler,
     IDiffTimingSamplingOptions
-} from '@/vs/editor/browser/services/diffAlgorithmRollout.js';
-import { IDiffTiming } from '@/vs/editor/common/services/diffTiming.js';
-import { ITextResourceConfigurationService } from '@/vs/editor/common/services/textResourceConfiguration.js';
+} from '@/editor/browser/services/diffAlgorithmRollout.js';
+import { IDiffTiming } from '@/editor/common/services/diffTiming.js';
+import { ITextResourceConfigurationService } from '@/editor/common/services/textResourceConfiguration.js';
 
 suite('DiffAlgorithmRollout', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

@@ -5,26 +5,26 @@
 
 import assert from 'assert';
 
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 import { TestThemeService } from '@web/tests/editor/platform/theme/common/testThemeService.js';
 
-import { NavigationCommandRevealType } from '@/vs/editor/browser/coreCommands.js';
+import { NavigationCommandRevealType } from '@/editor/browser/coreCommands.js';
 import { ViewController } from '@/ui/editor/view/viewController.js';
 import { ViewUserInputEvents } from '@/ui/editor/view/viewUserInputEvents.js';
-import { Position } from '@/vs/editor/common/core/position.js';
-import { MetadataConsts, StandardTokenType } from '@/vs/editor/common/encodedTokenAttributes.js';
+import { Position } from '@/editor/common/core/position.js';
+import { MetadataConsts, StandardTokenType } from '@/editor/common/encodedTokenAttributes.js';
 import {
     EncodedTokenizationResult,
     ITokenizationSupport,
     TokenizationRegistry
-} from '@/vs/editor/common/languages.js';
-import { ILanguageService } from '@/vs/editor/common/languages/language.js';
-import { ILanguageConfigurationService } from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
-import { NullState } from '@/vs/editor/common/languages/nullTokenize.js';
-import { MonospaceLineBreaksComputerFactory } from '@/vs/editor/common/viewModel/monospaceLineBreaksComputer.js';
-import { ViewModel } from '@/vs/editor/common/viewModel/viewModelImpl.js';
+} from '@/editor/common/languages.js';
+import { ILanguageService } from '@/editor/common/languages/language.js';
+import { ILanguageConfigurationService } from '@/editor/common/languages/languageConfigurationRegistry.js';
+import { NullState } from '@/editor/common/languages/nullTokenize.js';
+import { MonospaceLineBreaksComputerFactory } from '@/editor/common/viewModel/monospaceLineBreaksComputer.js';
+import { ViewModel } from '@/editor/common/viewModel/viewModelImpl.js';
 import { TestLanguageConfigurationService } from '@web/tests/editor/editor/common/modes/testLanguageConfigurationService.js';
 import { instantiateTextModel } from '@web/tests/editor/editor/common/testTextModel.js';
 import { TestConfiguration } from '@web/tests/editor/editor/browser/config/testConfiguration.js';

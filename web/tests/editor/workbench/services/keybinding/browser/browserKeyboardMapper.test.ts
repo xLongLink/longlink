@@ -3,20 +3,20 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 import assert from 'assert';
-import '@/vs/workbench/services/keybinding/browser/keyboardLayouts/en.darwin.js';
-import '@/vs/workbench/services/keybinding/browser/keyboardLayouts/de.darwin.js';
+import '@/workbench/services/keybinding/browser/keyboardLayouts/en.darwin.js';
+import '@/workbench/services/keybinding/browser/keyboardLayouts/de.darwin.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ICommandService } from '@/vs/platform/commands/common/commands.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { INotificationService } from '@/vs/platform/notification/common/notification.js';
-import { IStorageService } from '@/vs/platform/storage/common/storage.js';
+import { ICommandService } from '@/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { INotificationService } from '@/platform/notification/common/notification.js';
+import { IStorageService } from '@/platform/storage/common/storage.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 import { TestNotificationService } from '@web/tests/editor/platform/notification/common/testNotificationService.js';
 
-import { KeyboardLayoutContribution } from '@/vs/workbench/services/keybinding/browser/keyboardLayouts/_.contribution.js';
-import { BrowserKeyboardMapperFactoryBase } from '@/vs/workbench/services/keybinding/browser/keyboardLayoutService.js';
-import { IKeymapInfo, KeymapInfo } from '@/vs/workbench/services/keybinding/common/keymapInfo.js';
+import { KeyboardLayoutContribution } from '@/workbench/services/keybinding/browser/keyboardLayouts/_.contribution.js';
+import { BrowserKeyboardMapperFactoryBase } from '@/workbench/services/keybinding/browser/keyboardLayoutService.js';
+import { IKeymapInfo, KeymapInfo } from '@/workbench/services/keybinding/common/keymapInfo.js';
 import { TestStorageService } from '@web/tests/editor/workbench/common/workbenchTestServices.js';
 
 class TestKeyboardMapperFactory extends BrowserKeyboardMapperFactoryBase {

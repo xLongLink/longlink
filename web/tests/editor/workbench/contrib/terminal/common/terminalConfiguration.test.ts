@@ -6,18 +6,18 @@
 import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ConfigurationModelParser } from '@/vs/platform/configuration/common/configurationModels.js';
+import { ConfigurationModelParser } from '@/platform/configuration/common/configurationModels.js';
 import {
     Extensions,
     IConfigurationNode,
     IConfigurationRegistry
-} from '@/vs/platform/configuration/common/configurationRegistry.js';
-import { NullLogService } from '@/vs/platform/log/common/log.js';
-import { Registry } from '@/vs/platform/registry/common/platform.js';
-import { TerminalSettingId } from '@/vs/platform/terminal/common/terminal.js';
+} from '@/platform/configuration/common/configurationRegistry.js';
+import { NullLogService } from '@/platform/log/common/log.js';
+import { Registry } from '@/platform/registry/common/platform.js';
+import { TerminalSettingId } from '@/platform/terminal/common/terminal.js';
 
-import { terminalConfiguration } from '@/vs/workbench/contrib/terminal/common/terminalConfiguration.js';
-import { WorkspaceConfigurationModelParser } from '@/vs/workbench/services/configuration/common/configurationModels.js';
+import { terminalConfiguration } from '@/workbench/contrib/terminal/common/terminalConfiguration.js';
+import { WorkspaceConfigurationModelParser } from '@/workbench/services/configuration/common/configurationModels.js';
 
 suite('Terminal configuration', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

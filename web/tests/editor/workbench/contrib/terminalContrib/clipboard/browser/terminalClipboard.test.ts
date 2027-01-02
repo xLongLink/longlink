@@ -5,17 +5,17 @@
 
 import { deepStrictEqual, strictEqual } from 'assert';
 
-import { mainWindow } from '@/vs/base/browser/window.js';
-import { Event } from '@/vs/base/common/event.js';
-import { isLinux } from '@/vs/base/common/platform.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { mainWindow } from '@/base/browser/window.js';
+import { Event } from '@/base/common/event.js';
+import { isLinux } from '@/base/common/platform.js';
+import { URI } from '@/base/common/uri.js';
 import { upcastDeepPartial, upcastPartial } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IClipboardService } from '@/vs/platform/clipboard/common/clipboardService.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
-import { INotificationService } from '@/vs/platform/notification/common/notification.js';
-import { TerminalSettingId } from '@/vs/platform/terminal/common/terminal.js';
+import { IClipboardService } from '@/platform/clipboard/common/clipboardService.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IDialogService } from '@/platform/dialogs/common/dialogs.js';
+import { INotificationService } from '@/platform/notification/common/notification.js';
+import { TerminalSettingId } from '@/platform/terminal/common/terminal.js';
 import { TestClipboardService } from '@web/tests/editor/platform/clipboard/common/testClipboardService.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { TestDialogService } from '@web/tests/editor/platform/dialogs/common/testDialogService.js';
@@ -27,10 +27,10 @@ import {
     ITerminalConfigurationService,
     ITerminalInstance,
     IXtermTerminal
-} from '@/vs/workbench/contrib/terminal/browser/terminal.js';
-import { ITerminalContributionContext } from '@/vs/workbench/contrib/terminal/browser/terminalExtensions.js';
-import { TerminalClipboardContribution } from '@/vs/workbench/contrib/terminalContrib/clipboard/browser/terminal.clipboard.contribution.js';
-import { shouldPasteTerminalText } from '@/vs/workbench/contrib/terminalContrib/clipboard/browser/terminalClipboard.js';
+} from '@/workbench/contrib/terminal/browser/terminal.js';
+import { ITerminalContributionContext } from '@/workbench/contrib/terminal/browser/terminalExtensions.js';
+import { TerminalClipboardContribution } from '@/workbench/contrib/terminalContrib/clipboard/browser/terminal.clipboard.contribution.js';
+import { shouldPasteTerminalText } from '@/workbench/contrib/terminalContrib/clipboard/browser/terminalClipboard.js';
 
 suite('TerminalClipboard', function () {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

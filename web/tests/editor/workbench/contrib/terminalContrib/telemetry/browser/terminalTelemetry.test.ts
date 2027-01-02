@@ -5,24 +5,24 @@
 
 import assert from 'assert';
 
-import { Emitter } from '@/vs/base/common/event.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { Emitter } from '@/base/common/event.js';
+import { URI } from '@/base/common/uri.js';
 import { upcastPartial } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import { pushGlobalTimeApi } from '@web/tests/editor/core/common/virtualScheduling/globalTimeApi.js';
 import { captureGlobalTimeApi, type TimeoutId } from '@web/tests/editor/core/common/virtualScheduling/timeApi.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
-import { TerminalCapabilityStore } from '@/vs/platform/terminal/common/capabilities/terminalCapabilityStore.js';
-import { TerminalLocation } from '@/vs/platform/terminal/common/terminal.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
+import { TerminalCapabilityStore } from '@/platform/terminal/common/capabilities/terminalCapabilityStore.js';
+import { TerminalLocation } from '@/platform/terminal/common/terminal.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 
 import {
     ITerminalEditorService,
     type ITerminalInstance,
     ITerminalService
-} from '@/vs/workbench/contrib/terminal/browser/terminal.js';
-import { TerminalTelemetryContribution } from '@/vs/workbench/contrib/terminalContrib/telemetry/browser/terminalTelemetry.js';
-import { ILifecycleService, type WillShutdownEvent } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
+} from '@/workbench/contrib/terminal/browser/terminal.js';
+import { TerminalTelemetryContribution } from '@/workbench/contrib/terminalContrib/telemetry/browser/terminalTelemetry.js';
+import { ILifecycleService, type WillShutdownEvent } from '@/workbench/services/lifecycle/common/lifecycle.js';
 
 suite('TerminalTelemetryContribution', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

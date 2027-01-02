@@ -5,8 +5,8 @@
 
 import { strictEqual } from 'assert';
 
-import { asPromise } from '@/vs/base/common/async.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
+import { asPromise } from '@/base/common/async.js';
+import { Emitter, Event } from '@/base/common/event.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import {
     type INotification,
@@ -16,12 +16,12 @@ import {
     type NotificationMessage,
     NotificationPriority,
     Severity
-} from '@/vs/platform/notification/common/notification.js';
+} from '@/platform/notification/common/notification.js';
 
 import {
     type IOsc99NotificationHost,
     TerminalNotificationHandler
-} from '@/vs/workbench/contrib/terminalContrib/notification/browser/terminalNotificationHandler.js';
+} from '@/workbench/contrib/terminalContrib/notification/browser/terminalNotificationHandler.js';
 
 class TestNotificationProgress implements INotificationProgress {
     infinite(): void {}

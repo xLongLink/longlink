@@ -5,14 +5,14 @@
 
 import assert from 'assert';
 
-import { StandardMouseEvent } from '@/vs/base/browser/mouseEvent.js';
+import { StandardMouseEvent } from '@/base/browser/mouseEvent.js';
 import { IAnchor } from '@/ui/base/contextview/contextview.js';
 import { CheckBoxAccessibleState } from '@/ui/base/list/listView.js';
 import { IListAccessibilityProvider } from '@/ui/base/list/listWidget.js';
-import { mainWindow } from '@/vs/base/browser/window.js';
-import { IAction, toAction } from '@/vs/base/common/actions.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { Emitter, IValueWithChangeEvent } from '@/vs/base/common/event.js';
+import { mainWindow } from '@/base/browser/window.js';
+import { IAction, toAction } from '@/base/common/actions.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { Emitter, IValueWithChangeEvent } from '@/base/common/event.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
@@ -24,7 +24,7 @@ import {
     IActionListOptions,
     IActionListUpdateOptions
 } from '@/ui/base/actionWidget/actionList.js';
-import { IActionWidgetService } from '@/vs/platform/actionWidget/browser/actionWidget.js';
+import { IActionWidgetService } from '@/platform/actionWidget/browser/actionWidget.js';
 import {
     ACTION_WIDGET_DROPDOWN_MOTION_CLASS,
     ActionWidgetDropdown,
@@ -32,7 +32,7 @@ import {
     IActionWidgetDropdownAction,
     withActionWidgetDropdownMotion
 } from '@/ui/base/actionWidget/actionWidgetDropdown.js';
-import { NullTelemetryService } from '@/vs/platform/telemetry/common/telemetryUtils.js';
+import { NullTelemetryService } from '@/platform/telemetry/common/telemetryUtils.js';
 import { MockContextKeyService, MockKeybindingService } from '@web/tests/editor/platform/keybinding/common/mockKeybindingService.js';
 
 interface ICapturedAction {

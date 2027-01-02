@@ -6,12 +6,12 @@
 import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ConfigurationTarget } from '@/vs/platform/configuration/common/configuration.js';
-import { TerminalSettingId } from '@/vs/platform/terminal/common/terminal.js';
+import { ConfigurationTarget } from '@/platform/configuration/common/configuration.js';
+import { TerminalSettingId } from '@/platform/terminal/common/terminal.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { TestTelemetryService } from '@web/tests/editor/platform/telemetry/common/testTelemetryService.js';
 
-import { TerminalProfileConfigurationTelemetry } from '@/vs/workbench/contrib/terminalContrib/telemetry/browser/terminalProfileConfigurationTelemetry.js';
+import { TerminalProfileConfigurationTelemetry } from '@/workbench/contrib/terminalContrib/telemetry/browser/terminalProfileConfigurationTelemetry.js';
 
 const profileSettings = [
     {

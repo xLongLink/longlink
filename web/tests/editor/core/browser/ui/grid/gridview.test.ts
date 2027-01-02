@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { $ } from '@/vs/base/browser/dom.js';
+import { $ } from '@/base/browser/dom.js';
 import { GridView, IView, Orientation, Sizing } from '@/ui/base/grid/gridview.js';
 import type { IBoundarySashes } from '@/ui/base/sash/sash.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';

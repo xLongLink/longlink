@@ -7,11 +7,11 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { TextReplacement } from '@/vs/editor/common/core/edits/textEdit.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { computeGhostText } from '@/vs/editor/contrib/inlineCompletions/browser/model/computeGhostText.js';
+import { TextReplacement } from '@/editor/common/core/edits/textEdit.js';
+import { Range } from '@/editor/common/core/range.js';
+import { computeGhostText } from '@/editor/contrib/inlineCompletions/browser/model/computeGhostText.js';
 import { createTextModel } from '@web/tests/editor/editor/common/testTextModel.js';
-import '@/vs/editor/common/core/text/positionToOffset.js';
+import '@/editor/common/core/text/positionToOffset.js';
 
 suite('computeGhostText', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { h, reset } from '@/vs/base/browser/dom.js';
-import { Disposable, DisposableMap, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { h, reset } from '@/base/browser/dom.js';
+import { Disposable, DisposableMap, IDisposable, toDisposable } from '@/base/common/lifecycle.js';
 import {
     autorun,
     IObservable,
@@ -15,10 +15,10 @@ import {
     observableSignalFromEvent,
     observableValue,
     transaction
-} from '@/vs/base/common/observable.js';
+} from '@/base/common/observable.js';
 
-import { LineRange } from '@/vs/editor/common/core/ranges/lineRange.js';
-import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
+import { LineRange } from '@/editor/common/core/ranges/lineRange.js';
+import { OffsetRange } from '@/editor/common/core/ranges/offsetRange.js';
 import { CodeEditorWidget } from '@/ui/editor/widget/codeEditor/codeEditorWidget.js';
 
 export class EditorGutter<T extends IGutterItemInfo = IGutterItemInfo> extends Disposable {

@@ -5,19 +5,19 @@
 
 import assert from 'assert';
 
-import { VSBuffer } from '@/vs/base/common/buffer.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { Schemas } from '@/vs/base/common/network.js';
-import { isWeb } from '@/vs/base/common/platform.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { VSBuffer } from '@/base/common/buffer.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { Schemas } from '@/base/common/network.js';
+import { isWeb } from '@/base/common/platform.js';
+import { URI } from '@/base/common/uri.js';
 import { upcastPartial } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IFileDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
-import { IFileService } from '@/vs/platform/files/common/files.js';
-import { ISharedWebContentExtractorService } from '@/vs/platform/webContentExtractor/common/webContentExtractor.js';
+import { IFileDialogService } from '@/platform/dialogs/common/dialogs.js';
+import { IFileService } from '@/platform/files/common/files.js';
+import { ISharedWebContentExtractorService } from '@/platform/webContentExtractor/common/webContentExtractor.js';
 import sinon from 'sinon';
 
-import { downloadFile } from '@/vs/workbench/browser/download.js';
+import { downloadFile } from '@/workbench/browser/download.js';
 
 suite('downloadFile', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

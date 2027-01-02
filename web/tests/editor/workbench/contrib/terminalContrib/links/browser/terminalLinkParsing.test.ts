@@ -5,7 +5,7 @@
 
 import { deepStrictEqual, ok, strictEqual } from 'assert';
 
-import { OperatingSystem } from '@/vs/base/common/platform.js';
+import { OperatingSystem } from '@/base/common/platform.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 import {
@@ -15,7 +15,7 @@ import {
     IParsedLink,
     removeLinkQueryString,
     removeLinkSuffix
-} from '@/vs/workbench/contrib/terminalContrib/links/browser/terminalLinkParsing.js';
+} from '@/workbench/contrib/terminalContrib/links/browser/terminalLinkParsing.js';
 
 interface ITestLink {
     link: string;

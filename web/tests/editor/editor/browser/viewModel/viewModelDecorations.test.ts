@@ -5,22 +5,22 @@
 
 import assert from 'assert';
 
-import { DisposableStore, disposeOnReturn } from '@/vs/base/common/lifecycle.js';
+import { DisposableStore, disposeOnReturn } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import * as sinon from 'sinon';
 
-import { IEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
-import { Position } from '@/vs/editor/common/core/position.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
-import { IBackgroundTokenizationStore, TokenizationRegistry } from '@/vs/editor/common/languages.js';
-import { ILanguageService } from '@/vs/editor/common/languages/language.js';
-import { ILanguageConfigurationService } from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
-import { NullState, nullTokenize, nullTokenizeEncoded } from '@/vs/editor/common/languages/nullTokenize.js';
-import { IModelDeltaDecoration } from '@/vs/editor/common/model.js';
-import { AnnotationsUpdate } from '@/vs/editor/common/model/tokens/annotations.js';
-import { InlineDecoration, InlineDecorationType } from '@/vs/editor/common/viewModel/inlineDecorations.js';
-import { ViewModel } from '@/vs/editor/common/viewModel/viewModelImpl.js';
+import { IEditorOptions } from '@/editor/common/config/editorOptions.js';
+import { Position } from '@/editor/common/core/position.js';
+import { Range } from '@/editor/common/core/range.js';
+import { OffsetRange } from '@/editor/common/core/ranges/offsetRange.js';
+import { IBackgroundTokenizationStore, TokenizationRegistry } from '@/editor/common/languages.js';
+import { ILanguageService } from '@/editor/common/languages/language.js';
+import { ILanguageConfigurationService } from '@/editor/common/languages/languageConfigurationRegistry.js';
+import { NullState, nullTokenize, nullTokenizeEncoded } from '@/editor/common/languages/nullTokenize.js';
+import { IModelDeltaDecoration } from '@/editor/common/model.js';
+import { AnnotationsUpdate } from '@/editor/common/model/tokens/annotations.js';
+import { InlineDecoration, InlineDecorationType } from '@/editor/common/viewModel/inlineDecorations.js';
+import { ViewModel } from '@/editor/common/viewModel/viewModelImpl.js';
 import { Random } from '@web/tests/editor/editor/common/core/random.js';
 import { createModelServices, instantiateTextModel } from '@web/tests/editor/editor/common/testTextModel.js';
 import { testViewModel, testViewModelOfModel } from '@web/tests/editor/editor/browser/viewModel/testViewModel.js';

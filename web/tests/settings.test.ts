@@ -3,8 +3,8 @@
 import { render } from 'lit';
 import { afterEach, expect, it, vi } from 'vitest';
 
-import { auth } from '@/platform/routes/auth';
-import { type Page, settings } from '@/platform/routes/settings';
+import { auth } from '@/site/routes/auth';
+import { type Page, settings } from '@/site/routes/settings';
 
 const id = '00000000-0000-4000-8000-000000000001';
 const other = '00000000-0000-4000-8000-000000000002';

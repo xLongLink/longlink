@@ -5,20 +5,20 @@
 
 import '@/ui/features/github/media/githubResourceHover.css';
 
-import { $, append } from '@/vs/base/browser/dom.js';
-import { renderAsPlaintext } from '@/vs/base/browser/markdownRenderer.js';
+import { $, append } from '@/base/browser/dom.js';
+import { renderAsPlaintext } from '@/base/browser/markdownRenderer.js';
 import { renderIcon } from '@/ui/base/iconLabel/iconLabels.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { safeIntl } from '@/vs/base/common/date.js';
-import { MarkdownString } from '@/vs/base/common/htmlContent.js';
-import { language } from '@/vs/base/common/platform.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import { localize } from '@/vs/nls.js';
-import { asCssVariable } from '@/vs/platform/theme/common/colorUtils.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { safeIntl } from '@/base/common/date.js';
+import { MarkdownString } from '@/base/common/htmlContent.js';
+import { language } from '@/base/common/platform.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import { localize } from '@/nls.js';
+import { asCssVariable } from '@/platform/theme/common/colorUtils.js';
 
 import { createChatPillHoverElement, type IChatPillHoverContent } from '@/ui/workbench/chatPillHover.js';
-import { computeIssueIcon } from '@/vs/workbench/common/chatIssue.js';
-import { computePullRequestIcon } from '@/vs/workbench/common/chatPullRequest.js';
+import { computeIssueIcon } from '@/workbench/common/chatIssue.js';
+import { computePullRequestIcon } from '@/workbench/common/chatPullRequest.js';
 
 const MAX_DESCRIPTION_LENGTH = 200;
 const MAX_TITLE_LENGTH = 80;

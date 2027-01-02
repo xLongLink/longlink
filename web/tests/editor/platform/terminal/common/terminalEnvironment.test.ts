@@ -5,15 +5,15 @@
 
 import { strictEqual } from 'assert';
 
-import { OperatingSystem, OS } from '@/vs/base/common/platform.js';
+import { OperatingSystem, OS } from '@/base/common/platform.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { GeneralShellType, PosixShellType, WindowsShellType } from '@/vs/platform/terminal/common/terminal.js';
+import { GeneralShellType, PosixShellType, WindowsShellType } from '@/platform/terminal/common/terminal.js';
 import {
     collapseTildePath,
     escapeNonWindowsPath,
     sanitizeCwd
-} from '@/vs/platform/terminal/common/terminalEnvironment.js';
+} from '@/platform/terminal/common/terminalEnvironment.js';
 
 suite('terminalEnvironment', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

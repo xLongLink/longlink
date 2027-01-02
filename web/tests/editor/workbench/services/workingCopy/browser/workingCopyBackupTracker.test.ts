@@ -5,33 +5,33 @@
 
 import assert from 'assert';
 
-import { timeout } from '@/vs/base/common/async.js';
-import { bufferToReadable, VSBuffer } from '@/vs/base/common/buffer.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { Schemas } from '@/vs/base/common/network.js';
-import { isWindows } from '@/vs/base/common/platform.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { timeout } from '@/base/common/async.js';
+import { bufferToReadable, VSBuffer } from '@/base/common/buffer.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { Schemas } from '@/base/common/network.js';
+import { isWindows } from '@/base/common/platform.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite, toResource } from '@web/tests/editor/core/common/utils.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { ILogService } from '@/vs/platform/log/common/log.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { ILogService } from '@/platform/log/common/log.js';
 
 import { EditorPart } from '@/ui/workbench/parts/editor/editorPart.js';
-import { IUntitledTextResourceEditorInput } from '@/vs/workbench/common/editor.js';
-import { EditorService } from '@/vs/workbench/services/editor/browser/editorService.js';
-import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
-import { IFilesConfigurationService } from '@/vs/workbench/services/filesConfiguration/common/filesConfigurationService.js';
-import { ILifecycleService, LifecyclePhase } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
-import { UntitledTextEditorInput } from '@/vs/workbench/services/untitled/common/untitledTextEditorInput.js';
-import { BrowserWorkingCopyBackupTracker } from '@/vs/workbench/services/workingCopy/browser/workingCopyBackupTracker.js';
-import { IWorkingCopyBackup } from '@/vs/workbench/services/workingCopy/common/workingCopy.js';
-import { IWorkingCopyBackupService } from '@/vs/workbench/services/workingCopy/common/workingCopyBackup.js';
+import { IUntitledTextResourceEditorInput } from '@/workbench/common/editor.js';
+import { EditorService } from '@/workbench/services/editor/browser/editorService.js';
+import { IEditorGroupsService } from '@/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/workbench/services/editor/common/editorService.js';
+import { IFilesConfigurationService } from '@/workbench/services/filesConfiguration/common/filesConfigurationService.js';
+import { ILifecycleService, LifecyclePhase } from '@/workbench/services/lifecycle/common/lifecycle.js';
+import { UntitledTextEditorInput } from '@/workbench/services/untitled/common/untitledTextEditorInput.js';
+import { BrowserWorkingCopyBackupTracker } from '@/workbench/services/workingCopy/browser/workingCopyBackupTracker.js';
+import { IWorkingCopyBackup } from '@/workbench/services/workingCopy/common/workingCopy.js';
+import { IWorkingCopyBackupService } from '@/workbench/services/workingCopy/common/workingCopyBackup.js';
 import {
     IWorkingCopyEditorHandler,
     IWorkingCopyEditorService
-} from '@/vs/workbench/services/workingCopy/common/workingCopyEditorService.js';
-import { IWorkingCopyService } from '@/vs/workbench/services/workingCopy/common/workingCopyService.js';
+} from '@/workbench/services/workingCopy/common/workingCopyEditorService.js';
+import { IWorkingCopyService } from '@/workbench/services/workingCopy/common/workingCopyService.js';
 import {
     createEditorPart,
     InMemoryTestWorkingCopyBackupService,

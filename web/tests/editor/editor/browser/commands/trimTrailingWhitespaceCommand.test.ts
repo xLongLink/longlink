@@ -5,25 +5,25 @@
 
 import assert from 'assert';
 
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 import {
     trimTrailingWhitespace,
     TrimTrailingWhitespaceCommand
-} from '@/vs/editor/common/commands/trimTrailingWhitespaceCommand.js';
-import { ISingleEditOperation } from '@/vs/editor/common/core/editOperation.js';
-import { Position } from '@/vs/editor/common/core/position.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { Selection } from '@/vs/editor/common/core/selection.js';
-import { MetadataConsts, StandardTokenType } from '@/vs/editor/common/encodedTokenAttributes.js';
+} from '@/editor/common/commands/trimTrailingWhitespaceCommand.js';
+import { ISingleEditOperation } from '@/editor/common/core/editOperation.js';
+import { Position } from '@/editor/common/core/position.js';
+import { Range } from '@/editor/common/core/range.js';
+import { Selection } from '@/editor/common/core/selection.js';
+import { MetadataConsts, StandardTokenType } from '@/editor/common/encodedTokenAttributes.js';
 import {
     EncodedTokenizationResult,
     ITokenizationSupport,
     TokenizationRegistry
-} from '@/vs/editor/common/languages.js';
-import { ILanguageService } from '@/vs/editor/common/languages/language.js';
-import { NullState } from '@/vs/editor/common/languages/nullTokenize.js';
+} from '@/editor/common/languages.js';
+import { ILanguageService } from '@/editor/common/languages/language.js';
+import { NullState } from '@/editor/common/languages/nullTokenize.js';
 import { createModelServices, instantiateTextModel, withEditorModel } from '@web/tests/editor/editor/common/testTextModel.js';
 import { getEditOperation } from '@web/tests/editor/editor/browser/testCommand.js';
 

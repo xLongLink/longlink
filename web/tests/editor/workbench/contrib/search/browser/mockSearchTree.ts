@@ -4,10 +4,10 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { ITreeNavigator } from '@/ui/base/tree/tree.js';
-import { Emitter } from '@/vs/base/common/event.js';
-import { IDisposable } from '@/vs/base/common/lifecycle.js';
+import { Emitter } from '@/base/common/event.js';
+import { IDisposable } from '@/base/common/lifecycle.js';
 
-import { RenderableMatch } from '@/vs/workbench/contrib/search/browser/searchTreeModel/searchTreeCommon.js';
+import { RenderableMatch } from '@/workbench/contrib/search/browser/searchTreeModel/searchTreeCommon.js';
 
 const someEvent = new Emitter().event;
 

@@ -3,27 +3,27 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as DOM from '@/vs/base/browser/dom.js';
-import { createTrustedTypesPolicy } from '@/vs/base/browser/trustedTypes.js';
+import * as DOM from '@/base/browser/dom.js';
+import { createTrustedTypesPolicy } from '@/base/browser/trustedTypes.js';
 import { IActionViewItemProvider } from '@/ui/base/actionbar/actionbar.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Disposable, DisposableStore, dispose, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { splitLines } from '@/vs/base/common/strings.js';
-import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
-import { ILanguageService } from '@/vs/editor/common/languages/language.js';
-import { tokenizeToString } from '@/vs/editor/common/languages/textToHtmlTokenizer.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { Disposable, DisposableStore, dispose, toDisposable } from '@/base/common/lifecycle.js';
+import { splitLines } from '@/base/common/strings.js';
+import { EditorOption } from '@/editor/common/config/editorOptions.js';
+import { ILanguageService } from '@/editor/common/languages/language.js';
+import { tokenizeToString } from '@/editor/common/languages/textToHtmlTokenizer.js';
 import { HiddenItemStrategy, MenuWorkbenchToolBar } from '@/ui/base/actions/toolbar.js';
-import { MenuId } from '@/vs/platform/actions/common/actions.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
+import { MenuId } from '@/platform/actions/common/actions.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { ServiceCollection } from '@/platform/instantiation/common/serviceCollection.js';
 
-import { overviewRulerDeletedForeground } from '@/vs/workbench/contrib/scm/common/quickDiff.js';
-import { NotebookCellTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookCellTextModel.js';
-import { NotebookTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
-import { INotebookEditor, NotebookOverviewRulerLane } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
-import { DefaultLineHeight } from '@/vs/workbench/contrib/notebook/browser/diff/diffElementViewModel.js';
-import { CellDiffInfo } from '@/vs/workbench/contrib/notebook/browser/diff/notebookDiffViewModel.js';
+import { overviewRulerDeletedForeground } from '@/workbench/contrib/scm/common/quickDiff.js';
+import { NotebookCellTextModel } from '@/workbench/contrib/notebook/common/model/notebookCellTextModel.js';
+import { NotebookTextModel } from '@/workbench/contrib/notebook/common/model/notebookTextModel.js';
+import { INotebookEditor, NotebookOverviewRulerLane } from '@/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { DefaultLineHeight } from '@/workbench/contrib/notebook/browser/diff/diffElementViewModel.js';
+import { CellDiffInfo } from '@/workbench/contrib/notebook/browser/diff/notebookDiffViewModel.js';
 
 const ttPolicy = createTrustedTypesPolicy('notebookRenderer', { createHTML: (value) => value });
 

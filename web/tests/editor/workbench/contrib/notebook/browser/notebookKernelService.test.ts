@@ -5,27 +5,27 @@
 
 import assert from 'assert';
 
-import { AsyncIterableProducer } from '@/vs/base/common/async.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { AsyncIterableProducer } from '@/base/common/async.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { PLAINTEXT_LANGUAGE_ID } from '@/vs/editor/common/languages/modesRegistry.js';
-import { IMenu, IMenuService } from '@/vs/platform/actions/common/actions.js';
-import { ExtensionIdentifier } from '@/vs/platform/extensions/common/extensions.js';
+import { PLAINTEXT_LANGUAGE_ID } from '@/editor/common/languages/modesRegistry.js';
+import { IMenu, IMenuService } from '@/platform/actions/common/actions.js';
+import { ExtensionIdentifier } from '@/platform/extensions/common/extensions.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 
-import { NotebookKernelService } from '@/vs/workbench/contrib/notebook/browser/services/notebookKernelServiceImpl.js';
-import { NotebookTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
-import { TransientOptions } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { NotebookKernelService } from '@/workbench/contrib/notebook/browser/services/notebookKernelServiceImpl.js';
+import { NotebookTextModel } from '@/workbench/contrib/notebook/common/model/notebookTextModel.js';
+import { TransientOptions } from '@/workbench/contrib/notebook/common/notebookCommon.js';
 import {
     INotebookKernel,
     INotebookKernelService,
     VariablesResult
-} from '@/vs/workbench/contrib/notebook/common/notebookKernelService.js';
-import { INotebookService } from '@/vs/workbench/contrib/notebook/common/notebookService.js';
+} from '@/workbench/contrib/notebook/common/notebookKernelService.js';
+import { INotebookService } from '@/workbench/contrib/notebook/common/notebookService.js';
 import { setupInstantiationService } from '@web/tests/editor/workbench/contrib/notebook/browser/testNotebookEditor.js';
 
 suite('NotebookKernelService', () => {

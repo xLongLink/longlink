@@ -3,21 +3,21 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as DOM from '@/vs/base/browser/dom.js';
-import { CodeWindow } from '@/vs/base/browser/window.js';
-import { Disposable } from '@/vs/base/common/lifecycle.js';
-import { EditorExtensionsRegistry } from '@/vs/editor/browser/editorExtensions.js';
-import { MenuId } from '@/vs/platform/actions/common/actions.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import * as DOM from '@/base/browser/dom.js';
+import { CodeWindow } from '@/base/browser/window.js';
+import { Disposable } from '@/base/common/lifecycle.js';
+import { EditorExtensionsRegistry } from '@/editor/browser/editorExtensions.js';
+import { MenuId } from '@/platform/actions/common/actions.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
 
-import { NotebookTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
-import { NotebookDiffEditorInput } from '@/vs/workbench/contrib/notebook/common/notebookDiffEditorInput.js';
-import { INotebookEditorOptions } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
-import { NotebookEditorExtensionsRegistry } from '@/vs/workbench/contrib/notebook/browser/notebookEditorExtensions.js';
+import { NotebookTextModel } from '@/workbench/contrib/notebook/common/model/notebookTextModel.js';
+import { NotebookDiffEditorInput } from '@/workbench/contrib/notebook/common/notebookDiffEditorInput.js';
+import { INotebookEditorOptions } from '@/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { NotebookEditorExtensionsRegistry } from '@/workbench/contrib/notebook/browser/notebookEditorExtensions.js';
 import { NotebookEditorWidget } from '@/ui/features/notebook/notebookEditorWidget.js';
-import { NotebookOptions } from '@/vs/workbench/contrib/notebook/browser/notebookOptions.js';
-import { IBorrowValue, INotebookEditorService } from '@/vs/workbench/contrib/notebook/browser/services/notebookEditorService.js';
-import { NotebookInlineDiffDecorationContribution } from '@/vs/workbench/contrib/notebook/browser/diff/inlineDiff/notebookInlineDiff.js';
+import { NotebookOptions } from '@/workbench/contrib/notebook/browser/notebookOptions.js';
+import { IBorrowValue, INotebookEditorService } from '@/workbench/contrib/notebook/browser/services/notebookEditorService.js';
+import { NotebookInlineDiffDecorationContribution } from '@/workbench/contrib/notebook/browser/diff/inlineDiff/notebookInlineDiff.js';
 
 export class NotebookInlineDiffWidget extends Disposable {
     private widget: IBorrowValue<NotebookEditorWidget> = { value: undefined };

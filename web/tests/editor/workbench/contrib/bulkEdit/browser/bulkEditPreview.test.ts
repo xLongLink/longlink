@@ -5,18 +5,18 @@
 
 import assert from 'assert';
 
-import { Event } from '@/vs/base/common/event.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { Event } from '@/base/common/event.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ResourceFileEdit, ResourceTextEdit } from '@/vs/editor/browser/services/bulkEditService.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { IModelService } from '@/vs/editor/common/services/model.js';
-import { IFileService } from '@/vs/platform/files/common/files.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { InstantiationService } from '@/vs/platform/instantiation/common/instantiationService.js';
-import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
+import { ResourceFileEdit, ResourceTextEdit } from '@/editor/browser/services/bulkEditService.js';
+import { Range } from '@/editor/common/core/range.js';
+import { IModelService } from '@/editor/common/services/model.js';
+import { IFileService } from '@/platform/files/common/files.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { InstantiationService } from '@/platform/instantiation/common/instantiationService.js';
+import { ServiceCollection } from '@/platform/instantiation/common/serviceCollection.js';
 
-import { BulkFileOperations } from '@/vs/workbench/contrib/bulkEdit/browser/preview/bulkEditPreview.js';
+import { BulkFileOperations } from '@/workbench/contrib/bulkEdit/browser/preview/bulkEditPreview.js';
 import { mock } from '@web/tests/editor/workbench/common/workbenchTestServices.js';
 
 suite('BulkEditPreview', function () {

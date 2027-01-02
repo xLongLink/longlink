@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { $, append } from '@/vs/base/browser/dom.js';
+import { $, append } from '@/base/browser/dom.js';
 import { IconLabel } from '@/ui/base/iconLabel/iconLabel.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
-import { ILanguageService } from '@/vs/editor/common/languages/language.js';
-import { getIconClasses, getIconClassesForLanguageId } from '@/vs/editor/common/services/getIconClasses.js';
-import { IModelService } from '@/vs/editor/common/services/model.js';
-import { FileKind } from '@/vs/platform/files/common/files.js';
+import { ILanguageService } from '@/editor/common/languages/language.js';
+import { getIconClasses, getIconClassesForLanguageId } from '@/editor/common/services/getIconClasses.js';
+import { IModelService } from '@/editor/common/services/model.js';
+import { FileKind } from '@/platform/files/common/files.js';
 
 import { ComponentFixtureContext, defineComponentFixture, defineThemedFixtureGroup } from '@web/tests/editor/workbench/browser/componentFixtures/fixtureUtils.js';
 
@@ -40,7 +40,7 @@ async function renderModernIcons(
     colored: boolean
 ): Promise<void> {
     const themeUrl = new URL(
-        `./web/src/vs/workbench/services/themes/media/theme-modern-icons/fileicons/vscode-modern${colored ? '-color' : ''}-icons-icon-theme.json`,
+        `./web/src/workbench/services/themes/media/theme-modern-icons/fileicons/vscode-modern${colored ? '-color' : ''}-icons-icon-theme.json`,
         document.baseURI
     );
     const response = await fetch(themeUrl);

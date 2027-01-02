@@ -5,17 +5,17 @@
 
 import assert from 'assert';
 
-import { compare } from '@/vs/base/common/strings.js';
-import { assertReturnsDefined } from '@/vs/base/common/types.js';
-import { generateUuid } from '@/vs/base/common/uuid.js';
-import * as nls from '@/vs/nls.js';
+import { compare } from '@/base/common/strings.js';
+import { assertReturnsDefined } from '@/base/common/types.js';
+import { generateUuid } from '@/base/common/uuid.js';
+import * as nls from '@/nls.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ContextKeyService } from '@/vs/platform/contextkey/browser/contextKeyService.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
-import { Registry } from '@/vs/platform/registry/common/platform.js';
-import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+import { ContextKeyService } from '@/platform/contextkey/browser/contextKeyService.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { SyncDescriptor } from '@/platform/instantiation/common/descriptors.js';
+import { Registry } from '@/platform/registry/common/platform.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/platform/storage/common/storage.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 
 import {
@@ -27,8 +27,8 @@ import {
     ViewContainer,
     ViewContainerLocation,
     ViewContainerLocationToString
-} from '@/vs/workbench/common/views.js';
-import { ViewDescriptorService } from '@/vs/workbench/services/views/browser/viewDescriptorService.js';
+} from '@/workbench/common/views.js';
+import { ViewDescriptorService } from '@/workbench/services/views/browser/viewDescriptorService.js';
 import { workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 
 const ViewsRegistry = Registry.as<IViewsRegistry>(ViewContainerExtensions.ViewsRegistry);

@@ -5,34 +5,34 @@
 
 import assert from 'assert';
 
-import { mainWindow } from '@/vs/base/browser/window.js';
-import { asPromise, timeout } from '@/vs/base/common/async.js';
-import { VSBuffer } from '@/vs/base/common/buffer.js';
-import { Schemas } from '@/vs/base/common/network.js';
-import { posix, win32 } from '@/vs/base/common/path.js';
-import * as resources from '@/vs/base/common/resources.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { mainWindow } from '@/base/browser/window.js';
+import { asPromise, timeout } from '@/base/common/async.js';
+import { VSBuffer } from '@/base/common/buffer.js';
+import { Schemas } from '@/base/common/network.js';
+import { posix, win32 } from '@/base/common/path.js';
+import * as resources from '@/base/common/resources.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
-import { AGENT_HOST_SCHEME } from '@/vs/platform/agentHost/common/agentHostUri.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IOpenDialogOptions } from '@/vs/platform/dialogs/common/dialogs.js';
+import { IAccessibilityService } from '@/platform/accessibility/common/accessibility.js';
+import { AGENT_HOST_SCHEME } from '@/platform/agentHost/common/agentHostUri.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IOpenDialogOptions } from '@/platform/dialogs/common/dialogs.js';
 import {
     createFileSystemProviderError,
     FileSystemProviderErrorCode,
     IFileService,
     IFileStat
-} from '@/vs/platform/files/common/files.js';
-import { FileService } from '@/vs/platform/files/common/fileService.js';
-import { InMemoryFileSystemProvider } from '@/vs/platform/files/common/inMemoryFilesystemProvider.js';
-import { NullLogService } from '@/vs/platform/log/common/log.js';
+} from '@/platform/files/common/files.js';
+import { FileService } from '@/platform/files/common/fileService.js';
+import { InMemoryFileSystemProvider } from '@/platform/files/common/inMemoryFilesystemProvider.js';
+import { NullLogService } from '@/platform/log/common/log.js';
 import {
     IQuickInputService,
     IQuickPick,
     IQuickPickItem,
     ItemActivation
-} from '@/vs/platform/quickinput/common/quickInput.js';
+} from '@/platform/quickinput/common/quickInput.js';
 import { TestAccessibilityService } from '@web/tests/editor/platform/accessibility/common/testAccessibilityService.js';
 
 import { SimpleFileDialog } from '@/ui/workbench/services/dialogs/simpleFileDialog.js';

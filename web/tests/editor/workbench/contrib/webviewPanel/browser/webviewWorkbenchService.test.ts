@@ -5,19 +5,19 @@
 
 import assert from 'assert';
 
-import { asPromise, DeferredPromise } from '@/vs/base/common/async.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { CancellationError, isCancellationError } from '@/vs/base/common/errors.js';
+import { asPromise, DeferredPromise } from '@/base/common/async.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { CancellationError, isCancellationError } from '@/base/common/errors.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import { TestThemeService } from '@web/tests/editor/platform/theme/common/testThemeService.js';
 
-import { IOverlayWebview } from '@/vs/workbench/contrib/webview/browser/webview.js';
-import { WebviewInput } from '@/vs/workbench/contrib/webviewPanel/browser/webviewEditorInput.js';
+import { IOverlayWebview } from '@/workbench/contrib/webview/browser/webview.js';
+import { WebviewInput } from '@/workbench/contrib/webviewPanel/browser/webviewEditorInput.js';
 import {
     IWebviewWorkbenchService,
     LazilyResolvedWebviewEditorInput
-} from '@/vs/workbench/contrib/webviewPanel/browser/webviewWorkbenchService.js';
+} from '@/workbench/contrib/webviewPanel/browser/webviewWorkbenchService.js';
 
 suite('LazilyResolvedWebviewEditorInput', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

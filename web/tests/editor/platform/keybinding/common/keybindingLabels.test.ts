@@ -5,8 +5,8 @@
 
 import assert from 'assert';
 
-import { KeyChord, KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
-import { OperatingSystem } from '@/vs/base/common/platform.js';
+import { KeyChord, KeyCode, KeyMod } from '@/base/common/keyCodes.js';
+import { OperatingSystem } from '@/base/common/platform.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 import { createUSLayoutResolvedKeybinding } from '@web/tests/editor/platform/keybinding/common/keybindingsTestUtils.js';

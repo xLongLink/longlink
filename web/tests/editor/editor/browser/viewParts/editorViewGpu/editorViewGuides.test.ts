@@ -5,15 +5,15 @@
 
 import assert from 'assert';
 
-import { Color } from '@/vs/base/common/color.js';
+import { Color } from '@/base/common/color.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 import {
     EditorViewBracketGuideColors,
     toEditorViewBracketGuide
 } from '@/ui/editor/viewParts/editorViewGpu/editorViewGuides.js';
-import { BracketPairGuidesClassNames } from '@/vs/editor/common/model/guidesTextModelPart.js';
-import { IndentGuide, IndentGuideHorizontalLine } from '@/vs/editor/common/textModelGuides.js';
+import { BracketPairGuidesClassNames } from '@/editor/common/model/guidesTextModelPart.js';
+import { IndentGuide, IndentGuideHorizontalLine } from '@/editor/common/textModelGuides.js';
 
 suite('EditorView bracket guides', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Event } from '@/vs/base/common/event.js';
+import { Event } from '@/base/common/event.js';
 import type { Terminal } from '@xterm/xterm';
 
 import type {
     IDetachedTerminalInstance,
     IDetachedXTermOptions
-} from '@/vs/workbench/contrib/terminal/browser/terminal.js';
-import type { ITerminalFont } from '@/vs/workbench/contrib/terminal/common/terminal.js';
+} from '@/workbench/contrib/terminal/browser/terminal.js';
+import type { ITerminalFont } from '@/workbench/contrib/terminal/common/terminal.js';
 
 /**
  * Creates a fake detached terminal instance backed by a real raw xterm.js terminal so mirror

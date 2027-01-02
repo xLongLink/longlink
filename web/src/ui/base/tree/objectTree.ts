@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { memoize } from '@/vs/base/common/decorators.js';
-import { Event } from '@/vs/base/common/event.js';
-import { Iterable } from '@/vs/base/common/iterator.js';
+import { memoize } from '@/base/common/decorators.js';
+import { Event } from '@/base/common/event.js';
+import { Iterable } from '@/base/common/iterator.js';
 import { IIdentityProvider, IKeyboardNavigationLabelProvider, IListVirtualDelegate } from '@/ui/base/list/list.js';
 import {
     AbstractTree,

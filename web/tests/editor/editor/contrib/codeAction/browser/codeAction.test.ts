@@ -4,24 +4,24 @@
  *--------------------------------------------------------------------------------------------*/
 import assert from 'assert';
 
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { HierarchicalKind } from '@/vs/base/common/hierarchicalKind.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { HierarchicalKind } from '@/base/common/hierarchicalKind.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IMarkerData, MarkerSeverity } from '@/vs/platform/markers/common/markers.js';
-import { Progress } from '@/vs/platform/progress/common/progress.js';
+import { IMarkerData, MarkerSeverity } from '@/platform/markers/common/markers.js';
+import { Progress } from '@/platform/progress/common/progress.js';
 
-import { Range } from '@/vs/editor/common/core/range.js';
-import { LanguageFeatureRegistry } from '@/vs/editor/common/languageFeatureRegistry.js';
-import * as languages from '@/vs/editor/common/languages.js';
-import { TextModel } from '@/vs/editor/common/model/textModel.js';
-import { getCodeActions } from '@/vs/editor/contrib/codeAction/browser/codeAction.js';
+import { Range } from '@/editor/common/core/range.js';
+import { LanguageFeatureRegistry } from '@/editor/common/languageFeatureRegistry.js';
+import * as languages from '@/editor/common/languages.js';
+import { TextModel } from '@/editor/common/model/textModel.js';
+import { getCodeActions } from '@/editor/contrib/codeAction/browser/codeAction.js';
 import {
     CodeActionItem,
     CodeActionKind,
     CodeActionTriggerSource
-} from '@/vs/editor/contrib/codeAction/common/types.js';
+} from '@/editor/contrib/codeAction/common/types.js';
 import { createTextModel } from '@web/tests/editor/editor/common/testTextModel.js';
 
 function staticCodeActionProvider(...actions: languages.CodeAction[]): languages.CodeActionProvider {

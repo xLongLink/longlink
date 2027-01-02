@@ -7,13 +7,13 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { Size2D } from '@/vs/editor/common/core/2d/size.js';
-import { LineRange } from '@/vs/editor/common/core/ranges/lineRange.js';
+import { Size2D } from '@/editor/common/core/2d/size.js';
+import { LineRange } from '@/editor/common/core/ranges/lineRange.js';
 import {
     ContinuousLineSizes,
     WidgetLayoutConstants,
     WidgetPlacementContext
-} from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsViews/longDistanceHint/longDistnaceWidgetPlacement.js';
+} from '@/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsViews/longDistanceHint/longDistnaceWidgetPlacement.js';
 
 suite('WidgetPlacementContext', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

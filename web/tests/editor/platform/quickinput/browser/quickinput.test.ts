@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { $, addDisposableListener, append, EventType, registerWindow } from '@/vs/base/browser/dom.js';
+import { $, addDisposableListener, append, EventType, registerWindow } from '@/base/browser/dom.js';
 import { unthemedButtonStyles } from '@/ui/base/button/button.js';
 import { unthemedCountStyles } from '@/ui/base/countBadge/countBadge.js';
 import { unthemedInboxStyles } from '@/ui/base/inputbox/inputBox.js';
@@ -14,37 +14,37 @@ import { unthemedListStyles } from '@/ui/base/list/listWidget.js';
 import { unthemedProgressBarOptions } from '@/ui/base/progressbar/progressbar.js';
 import { unthemedToggleStyles } from '@/ui/base/toggle/toggle.js';
 import { ObjectTree } from '@/ui/base/tree/objectTree.js';
-import { ensureCodeWindow, mainWindow } from '@/vs/base/browser/window.js';
-import { asPromise, DeferredPromise, raceTimeout, timeout } from '@/vs/base/common/async.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Event } from '@/vs/base/common/event.js';
-import { IMarkdownString, MarkdownString } from '@/vs/base/common/htmlContent.js';
-import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { ensureCodeWindow, mainWindow } from '@/base/browser/window.js';
+import { asPromise, DeferredPromise, raceTimeout, timeout } from '@/base/common/async.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { Event } from '@/base/common/event.js';
+import { IMarkdownString, MarkdownString } from '@/base/common/htmlContent.js';
+import { DisposableStore, toDisposable } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import sinon from 'sinon';
 
-import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { ContextKeyService } from '@/vs/platform/contextkey/browser/contextKeyService.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IContextMenuService, IContextViewService } from '@/vs/platform/contextview/browser/contextView.js';
-import { ContextViewService } from '@/vs/platform/contextview/browser/contextViewService.js';
-import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
-import { HoverService } from '@/vs/platform/hover/browser/hoverService.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { NoMatchingKb } from '@/vs/platform/keybinding/common/keybindingResolver.js';
-import { ILayoutService } from '@/vs/platform/layout/browser/layoutService.js';
-import { IListService, ListService, WorkbenchListWidget } from '@/vs/platform/list/browser/listService.js';
-import { IMarkdownRendererService } from '@/vs/platform/markdown/browser/markdownRenderer.js';
-import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
+import { IAccessibilityService } from '@/platform/accessibility/common/accessibility.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { ContextKeyService } from '@/platform/contextkey/browser/contextKeyService.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IContextMenuService, IContextViewService } from '@/platform/contextview/browser/contextView.js';
+import { ContextViewService } from '@/platform/contextview/browser/contextViewService.js';
+import { IHoverService } from '@/platform/hover/browser/hover.js';
+import { HoverService } from '@/platform/hover/browser/hoverService.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { NoMatchingKb } from '@/platform/keybinding/common/keybindingResolver.js';
+import { ILayoutService } from '@/platform/layout/browser/layoutService.js';
+import { IListService, ListService, WorkbenchListWidget } from '@/platform/list/browser/listService.js';
+import { IMarkdownRendererService } from '@/platform/markdown/browser/markdownRenderer.js';
+import { IOpenerService } from '@/platform/opener/common/opener.js';
 import {
     backButton,
     IQuickInputOptions,
     IQuickInputStyles,
     QuickPick
 } from '@/ui/base/quickinput/quickInput.js';
-import { QuickInputController } from '@/vs/platform/quickinput/browser/quickInputController.js';
-import { QuickInputService } from '@/vs/platform/quickinput/browser/quickInputService.js';
+import { QuickInputController } from '@/platform/quickinput/browser/quickInputController.js';
+import { QuickInputService } from '@/platform/quickinput/browser/quickInputService.js';
 import {
     IQuickPick,
     IQuickPickItem,
@@ -53,14 +53,14 @@ import {
     NO_KEY_MODS,
     QuickInputType,
     QuickPickFocus
-} from '@/vs/platform/quickinput/common/quickInput.js';
-import { getListStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
+} from '@/platform/quickinput/common/quickInput.js';
+import { getListStyles } from '@/platform/theme/browser/defaultStyles.js';
 import {
     quickInputListFocusBackground,
     quickInputListFocusForeground,
     quickInputListFocusIconForeground
-} from '@/vs/platform/theme/common/colorRegistry.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+} from '@/platform/theme/common/colorRegistry.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
 import { TestAccessibilityService } from '@web/tests/editor/platform/accessibility/common/testAccessibilityService.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { NullHoverService } from '@web/tests/editor/platform/hover/browser/nullHoverService.js';

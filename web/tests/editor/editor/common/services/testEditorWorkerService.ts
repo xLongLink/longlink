@@ -3,21 +3,21 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { URI } from '@/vs/base/common/uri.js';
+import { URI } from '@/base/common/uri.js';
 
-import { StringEdit } from '@/vs/editor/common/core/edits/stringEdit.js';
-import { IRange } from '@/vs/editor/common/core/range.js';
-import { IDocumentDiff, IDocumentDiffProviderOptions } from '@/vs/editor/common/diff/documentDiffProvider.js';
-import { IChange } from '@/vs/editor/common/diff/legacyLinesDiffComputer.js';
-import { IColorInformation, IInplaceReplaceSupportResult, TextEdit } from '@/vs/editor/common/languages.js';
+import { StringEdit } from '@/editor/common/core/edits/stringEdit.js';
+import { IRange } from '@/editor/common/core/range.js';
+import { IDocumentDiff, IDocumentDiffProviderOptions } from '@/editor/common/diff/documentDiffProvider.js';
+import { IChange } from '@/editor/common/diff/legacyLinesDiffComputer.js';
+import { IColorInformation, IInplaceReplaceSupportResult, TextEdit } from '@/editor/common/languages.js';
 import {
     DiffAlgorithmName,
     IEditorWorkerService,
     IStringDiffOptions,
     IStringEditFromDiff,
     IUnicodeHighlightsResult
-} from '@/vs/editor/common/services/editorWorker.js';
-import { SectionHeader } from '@/vs/editor/common/services/findSectionHeaders.js';
+} from '@/editor/common/services/editorWorker.js';
+import { SectionHeader } from '@/editor/common/services/findSectionHeaders.js';
 
 export class TestEditorWorkerService implements IEditorWorkerService {
     declare readonly _serviceBrand: undefined;

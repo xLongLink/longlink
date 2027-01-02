@@ -3,30 +3,30 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@/vs/base/browser/dom.js';
-import { IMouseEvent } from '@/vs/base/browser/mouseEvent.js';
+import * as dom from '@/base/browser/dom.js';
+import { IMouseEvent } from '@/base/browser/mouseEvent.js';
 import { ActionBar, ActionsOrientation, IActionBarOptions } from '@/ui/base/actionbar/actionbar.js';
-import { Action } from '@/vs/base/common/actions.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { Color } from '@/vs/base/common/color.js';
-import { Emitter } from '@/vs/base/common/event.js';
-import * as objects from '@/vs/base/common/objects.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { Action } from '@/base/common/actions.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { Color } from '@/base/common/color.js';
+import { Emitter } from '@/base/common/event.js';
+import * as objects from '@/base/common/objects.js';
+import { ThemeIcon } from '@/base/common/themables.js';
 import '@/ui/editor/peekView/media/peekViewWidget.css';
-import * as nls from '@/vs/nls.js';
+import * as nls from '@/nls.js';
 import { createActionViewItem } from '@/ui/base/actions/menuEntryActionViewItem.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
 import {
     activeContrastBorder,
     contrastBorder,
     editorForeground,
     editorInfoForeground,
     registerColor
-} from '@/vs/platform/theme/common/colorRegistry.js';
+} from '@/platform/theme/common/colorRegistry.js';
 
-import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
-import { observableCodeEditor } from '@/vs/editor/browser/observableCodeEditor.js';
-import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { ICodeEditor } from '@/editor/browser/editorBrowser.js';
+import { observableCodeEditor } from '@/editor/browser/observableCodeEditor.js';
+import { EditorOption } from '@/editor/common/config/editorOptions.js';
 import { IOptions, IStyles, ZoneWidget } from '@/ui/editor/zoneWidget/zoneWidget.js';
 
 export interface IPeekViewStyles extends IStyles {

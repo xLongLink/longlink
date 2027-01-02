@@ -7,8 +7,8 @@ import assert from 'assert';
 
 import * as sinon from 'sinon';
 
-import { IContextMenuProvider } from '@/vs/base/browser/contextmenu.js';
-import { addDisposableListener } from '@/vs/base/browser/dom.js';
+import { IContextMenuProvider } from '@/base/browser/contextmenu.js';
+import { addDisposableListener } from '@/base/browser/dom.js';
 import { ActionBar } from '@/ui/base/actionbar/actionbar.js';
 import { BaseActionViewItem } from '@/ui/base/actionbar/actionViewItems.js';
 import {
@@ -16,8 +16,8 @@ import {
     DropdownMenuActionViewItem
 } from '@/ui/base/dropdown/dropdownActionViewItem.js';
 import { ToggleMenuAction, ToolBar } from '@/ui/base/toolbar/toolbar.js';
-import { mainWindow } from '@/vs/base/browser/window.js';
-import { Action, IAction, Separator, SubmenuAction } from '@/vs/base/common/actions.js';
+import { mainWindow } from '@/base/browser/window.js';
+import { Action, IAction, Separator, SubmenuAction } from '@/base/common/actions.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 class FixedWidthActionViewItem extends BaseActionViewItem {

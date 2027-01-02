@@ -171,7 +171,7 @@ suite('SVG finishing', () => {
         const examples = [
             'src/ui/workbench/media/code-icon.svg',
             'src/ui/workbench/parts/editor/media/letterpress-dark.svg',
-            'src/vs/workbench/services/themes/media/theme-defaults/fileicons/images/folder-dark.svg'
+            'src/workbench/services/themes/media/theme-defaults/fileicons/images/folder-dark.svg'
         ];
         const inputs = await Promise.all(
             examples.map(async (file) => {

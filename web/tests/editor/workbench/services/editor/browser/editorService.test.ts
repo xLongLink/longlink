@@ -5,27 +5,27 @@
 
 import assert from 'assert';
 
-import { asPromise, timeout } from '@/vs/base/common/async.js';
-import { Event } from '@/vs/base/common/event.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { asPromise, timeout } from '@/base/common/async.js';
+import { Event } from '@/base/common/event.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { PLAINTEXT_LANGUAGE_ID } from '@/vs/editor/common/languages/modesRegistry.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { EditorActivation, IResourceEditorInput } from '@/vs/platform/editor/common/editor.js';
-import { FileOperation, FileOperationEvent } from '@/vs/platform/files/common/files.js';
-import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
+import { PLAINTEXT_LANGUAGE_ID } from '@/editor/common/languages/modesRegistry.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { EditorActivation, IResourceEditorInput } from '@/platform/editor/common/editor.js';
+import { FileOperation, FileOperationEvent } from '@/platform/files/common/files.js';
+import { SyncDescriptor } from '@/platform/instantiation/common/descriptors.js';
 import { NullCommandService } from '@web/tests/editor/platform/commands/common/nullCommandService.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { MockScopableContextKeyService } from '@web/tests/editor/platform/keybinding/common/mockKeybindingService.js';
-import { WorkspaceTrustUriResponse } from '@/vs/platform/workspace/common/workspaceTrust.js';
+import { WorkspaceTrustUriResponse } from '@/platform/workspace/common/workspaceTrust.js';
 
 import { EditorPart } from '@/ui/workbench/parts/editor/editorPart.js';
 import { ErrorPlaceholderEditor } from '@/ui/workbench/parts/editor/editorPlaceholder.js';
 import {
     createEditorTypeActions,
     getAvailableEditorTypes
-} from '@/vs/workbench/browser/parts/editor/editorTypePicker.js';
+} from '@/workbench/browser/parts/editor/editorTypePicker.js';
 import {
     DEFAULT_EDITOR_ASSOCIATION,
     EditorCloseContext,
@@ -40,26 +40,26 @@ import {
     IUntitledTextResourceEditorInput,
     IUntypedEditorInput,
     SideBySideEditor
-} from '@/vs/workbench/common/editor.js';
-import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
-import { SideBySideEditorInput } from '@/vs/workbench/common/editor/sideBySideEditorInput.js';
-import { FileEditorInput } from '@/vs/workbench/contrib/files/browser/editors/fileEditorInput.js';
-import { EditorService } from '@/vs/workbench/services/editor/browser/editorService.js';
+} from '@/workbench/common/editor.js';
+import { EditorInput } from '@/workbench/common/editor/editorInput.js';
+import { SideBySideEditorInput } from '@/workbench/common/editor/sideBySideEditorInput.js';
+import { FileEditorInput } from '@/workbench/contrib/files/browser/editors/fileEditorInput.js';
+import { EditorService } from '@/workbench/services/editor/browser/editorService.js';
 import {
     GroupDirection,
     GroupsArrangement,
     IEditorGroup,
     IEditorGroupsService
-} from '@/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IEditorPaneService } from '@/vs/workbench/services/editor/common/editorPaneService.js';
-import { RegisteredEditorPriority } from '@/vs/workbench/services/editor/common/editorResolverService.js';
+} from '@/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorPaneService } from '@/workbench/services/editor/common/editorPaneService.js';
+import { RegisteredEditorPriority } from '@/workbench/services/editor/common/editorResolverService.js';
 import {
     ACTIVE_GROUP,
     IBaseSaveRevertAllEditorOptions,
     IEditorService,
     PreferredGroup,
     SIDE_GROUP
-} from '@/vs/workbench/services/editor/common/editorService.js';
+} from '@/workbench/services/editor/common/editorService.js';
 import {
     createEditorPart,
     ITestInstantiationService,

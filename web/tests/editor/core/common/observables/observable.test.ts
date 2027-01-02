@@ -5,10 +5,10 @@
 
 import assert from 'assert';
 
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { errorHandler, setUnexpectedErrorHandler } from '@/vs/base/common/errors.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { errorHandler, setUnexpectedErrorHandler } from '@/base/common/errors.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { DisposableStore, toDisposable } from '@/base/common/lifecycle.js';
 import {
     autorun,
     autorunHandleChanges,
@@ -32,9 +32,9 @@ import {
     runOnChange,
     transaction,
     waitForState
-} from '@/vs/base/common/observable.js';
-import { observableReducer } from '@/vs/base/common/observableInternal/experimental/reducer.js';
-import { BaseObservable } from '@/vs/base/common/observableInternal/observables/baseObservable.js';
+} from '@/base/common/observable.js';
+import { observableReducer } from '@/base/common/observableInternal/experimental/reducer.js';
+import { BaseObservable } from '@/base/common/observableInternal/observables/baseObservable.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 suite('observables', () => {

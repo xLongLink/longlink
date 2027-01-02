@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { Lazy } from '@/vs/base/common/lazy.js';
+import { Lazy } from '@/base/common/lazy.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 suite('Lazy', () => {

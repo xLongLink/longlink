@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@/vs/base/browser/dom.js';
+import * as dom from '@/base/browser/dom.js';
 import { ActionBar } from '@/ui/base/actionbar/actionbar.js';
 import { ActionViewItem } from '@/ui/base/actionbar/actionViewItems.js';
 import { CountBadge } from '@/ui/base/countBadge/countBadge.js';
@@ -20,55 +20,55 @@ import {
     TreeFilterResult,
     TreeVisibility
 } from '@/ui/base/tree/tree.js';
-import { Action, IAction, toAction } from '@/vs/base/common/actions.js';
-import { CancelablePromise, createCancelablePromise, Delayer } from '@/vs/base/common/async.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { IMatch } from '@/vs/base/common/filters.js';
-import { Disposable, DisposableStore, dispose, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
-import * as paths from '@/vs/base/common/path.js';
-import { basename, isEqual } from '@/vs/base/common/resources.js';
-import Severity from '@/vs/base/common/severity.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import { isUndefinedOrNull } from '@/vs/base/common/types.js';
-import { URI } from '@/vs/base/common/uri.js';
-import { localize } from '@/vs/nls.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { CodeActionTriggerType } from '@/vs/editor/common/languages.js';
-import { ITextModel } from '@/vs/editor/common/model.js';
-import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
-import { IModelService } from '@/vs/editor/common/services/model.js';
+import { Action, IAction, toAction } from '@/base/common/actions.js';
+import { CancelablePromise, createCancelablePromise, Delayer } from '@/base/common/async.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { IMatch } from '@/base/common/filters.js';
+import { Disposable, DisposableStore, dispose, IDisposable, toDisposable } from '@/base/common/lifecycle.js';
+import * as paths from '@/base/common/path.js';
+import { basename, isEqual } from '@/base/common/resources.js';
+import Severity from '@/base/common/severity.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import { isUndefinedOrNull } from '@/base/common/types.js';
+import { URI } from '@/base/common/uri.js';
+import { localize } from '@/nls.js';
+import { Range } from '@/editor/common/core/range.js';
+import { CodeActionTriggerType } from '@/editor/common/languages.js';
+import { ITextModel } from '@/editor/common/model.js';
+import { ILanguageFeaturesService } from '@/editor/common/services/languageFeatures.js';
+import { IModelService } from '@/editor/common/services/model.js';
 import {
     applyCodeAction,
     ApplyCodeActionReason,
     getCodeActions
-} from '@/vs/editor/contrib/codeAction/browser/codeAction.js';
+} from '@/editor/contrib/codeAction/browser/codeAction.js';
 import {
     CodeActionKind,
     CodeActionSet,
     CodeActionTriggerSource
-} from '@/vs/editor/contrib/codeAction/common/types.js';
-import { IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { ILabelService } from '@/vs/platform/label/common/label.js';
-import { IMarker, MarkerSeverity } from '@/vs/platform/markers/common/markers.js';
-import { unsupportedSchemas } from '@/vs/platform/markers/common/markerService.js';
+} from '@/editor/contrib/codeAction/common/types.js';
+import { IContextKey, IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IHoverService } from '@/platform/hover/browser/hover.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { ILabelService } from '@/platform/label/common/label.js';
+import { IMarker, MarkerSeverity } from '@/platform/markers/common/markers.js';
+import { unsupportedSchemas } from '@/platform/markers/common/markerService.js';
 import { Link } from '@/ui/base/link/link.js';
-import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
-import { Progress } from '@/vs/platform/progress/common/progress.js';
-import { defaultCountBadgeStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
-import { registerIcon } from '@/vs/platform/theme/common/iconRegistry.js';
+import { IOpenerService } from '@/platform/opener/common/opener.js';
+import { Progress } from '@/platform/progress/common/progress.js';
+import { defaultCountBadgeStyles } from '@/platform/theme/browser/defaultStyles.js';
+import { registerIcon } from '@/platform/theme/common/iconRegistry.js';
 
 import { IResourceLabel, ResourceLabels } from '@/ui/workbench/labels.js';
-import { ACTIVE_GROUP, IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
-import { MarkersContextKeys, MarkersViewMode } from '@/vs/workbench/contrib/markers/common/markers.js';
-import { FilterOptions } from '@/vs/workbench/contrib/markers/browser/markersFilterOptions.js';
-import { Marker, MarkerElement, MarkerTableItem, RelatedInformation, ResourceMarkers } from '@/vs/workbench/contrib/markers/browser/markersModel.js';
+import { ACTIVE_GROUP, IEditorService } from '@/workbench/services/editor/common/editorService.js';
+import { MarkersContextKeys, MarkersViewMode } from '@/workbench/contrib/markers/common/markers.js';
+import { FilterOptions } from '@/workbench/contrib/markers/browser/markersFilterOptions.js';
+import { Marker, MarkerElement, MarkerTableItem, RelatedInformation, ResourceMarkers } from '@/workbench/contrib/markers/browser/markersModel.js';
 import { QuickFixActionViewItem } from '@/ui/features/markers/quickFixActionViewItem.js';
-import { QuickFixAction } from '@/vs/workbench/contrib/markers/browser/markersViewActions.js';
-import Messages from '@/vs/workbench/contrib/markers/browser/messages.js';
+import { QuickFixAction } from '@/workbench/contrib/markers/browser/markersViewActions.js';
+import Messages from '@/workbench/contrib/markers/browser/messages.js';
 
 interface IResourceMarkersTemplateData {
     readonly resourceLabel: IResourceLabel;

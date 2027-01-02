@@ -3,23 +3,23 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { distinct, equals, splice } from '@/vs/base/common/arrays.js';
-import { Delayer, disposableTimeout } from '@/vs/base/common/async.js';
-import { memoize } from '@/vs/base/common/decorators.js';
-import { BugIndicatingError, onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Emitter, Event, IValueWithChangeEvent } from '@/vs/base/common/event.js';
+import { distinct, equals, splice } from '@/base/common/arrays.js';
+import { Delayer, disposableTimeout } from '@/base/common/async.js';
+import { memoize } from '@/base/common/decorators.js';
+import { BugIndicatingError, onUnexpectedError } from '@/base/common/errors.js';
+import { Emitter, Event, IValueWithChangeEvent } from '@/base/common/event.js';
 import {
     Disposable,
     DisposableStore,
     IDisposable,
     MutableDisposable,
     toDisposable
-} from '@/vs/base/common/lifecycle.js';
-import { clamp } from '@/vs/base/common/numbers.js';
-import { IRange, Range } from '@/vs/base/common/range.js';
-import { INewScrollDimensions, Scrollable, ScrollbarVisibility, ScrollEvent } from '@/vs/base/common/scrollable.js';
-import { ISpliceable } from '@/vs/base/common/sequence.js';
-import { DataTransfers, IDragAndDropData } from '@/vs/base/browser/dnd.js';
+} from '@/base/common/lifecycle.js';
+import { clamp } from '@/base/common/numbers.js';
+import { IRange, Range } from '@/base/common/range.js';
+import { INewScrollDimensions, Scrollable, ScrollbarVisibility, ScrollEvent } from '@/base/common/scrollable.js';
+import { ISpliceable } from '@/base/common/sequence.js';
+import { DataTransfers, IDragAndDropData } from '@/base/browser/dnd.js';
 import {
     addDisposableListener,
     animate,
@@ -34,10 +34,10 @@ import {
     isHTMLElement,
     isSVGElement,
     scheduleAtNextAnimationFrame
-} from '@/vs/base/browser/dom.js';
-import { DomEmitter } from '@/vs/base/browser/event.js';
-import { IMouseWheelEvent } from '@/vs/base/browser/mouseEvent.js';
-import { EventType as TouchEventType, Gesture, GestureEvent } from '@/vs/base/browser/touch.js';
+} from '@/base/browser/dom.js';
+import { DomEmitter } from '@/base/browser/event.js';
+import { IMouseWheelEvent } from '@/base/browser/mouseEvent.js';
+import { EventType as TouchEventType, Gesture, GestureEvent } from '@/base/browser/touch.js';
 import { AriaRole } from '@/ui/base/aria/aria.js';
 import { applyDragImage } from '@/ui/base/dnd/dnd.js';
 import { SmoothScrollableElement } from '@/ui/base/scrollbar/scrollableElement.js';

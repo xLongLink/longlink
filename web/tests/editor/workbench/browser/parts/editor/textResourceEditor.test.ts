@@ -5,19 +5,19 @@
 
 import assert from 'assert';
 
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
-import { Handler } from '@/vs/editor/common/editorCommon.js';
+import { ICodeEditor } from '@/editor/browser/editorBrowser.js';
+import { Handler } from '@/editor/common/editorCommon.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import {
     IUserInteractionService,
     MockUserInteractionService
-} from '@/vs/platform/userInteraction/browser/userInteractionService.js';
+} from '@/platform/userInteraction/browser/userInteractionService.js';
 
 import { TextResourceEditor } from '@/ui/workbench/parts/editor/textResourceEditor.js';
-import { UntitledTextEditorInput } from '@/vs/workbench/services/untitled/common/untitledTextEditorInput.js';
+import { UntitledTextEditorInput } from '@/workbench/services/untitled/common/untitledTextEditorInput.js';
 import {
     TestEditorGroupView,
     TestServiceAccessor,

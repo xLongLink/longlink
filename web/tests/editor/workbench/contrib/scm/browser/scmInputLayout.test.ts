@@ -5,25 +5,25 @@
 
 import assert from 'assert';
 
-import { $, append } from '@/vs/base/browser/dom.js';
+import { $, append } from '@/base/browser/dom.js';
 import { IListVirtualDelegate } from '@/ui/base/list/list.js';
 import { ObjectTree } from '@/ui/base/tree/objectTree.js';
 import { ITreeNode, ITreeRenderer } from '@/ui/base/tree/tree.js';
-import { retry } from '@/vs/base/common/async.js';
-import { Event } from '@/vs/base/common/event.js';
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
-import { constObservable } from '@/vs/base/common/observable.js';
+import { retry } from '@/base/common/async.js';
+import { Event } from '@/base/common/event.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
+import { constObservable } from '@/base/common/observable.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IModelService } from '@/vs/editor/common/services/model.js';
+import { IModelService } from '@/editor/common/services/model.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import {
     IUserInteractionService,
     MockUserInteractionService
-} from '@/vs/platform/userInteraction/browser/userInteractionService.js';
+} from '@/platform/userInteraction/browser/userInteractionService.js';
 
 import { SCMInputWidget } from '@/ui/features/scm/scmInput.js';
-import { ISCMInput, ISCMProvider, ISCMRepository, ISCMViewService } from '@/vs/workbench/contrib/scm/common/scm.js';
+import { ISCMInput, ISCMProvider, ISCMRepository, ISCMViewService } from '@/workbench/contrib/scm/common/scm.js';
 import { workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 import '@/ui/workbench/parts/views/media/views.css';
 import '@/ui/features/modernUI/media/padding.css';

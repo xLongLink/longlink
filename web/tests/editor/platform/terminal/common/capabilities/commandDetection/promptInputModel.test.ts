@@ -5,23 +5,23 @@
 
 import { notDeepStrictEqual, ok, strictEqual } from 'assert';
 
-import { importXterm } from '@/vs/workbench/contrib/terminal/browser/xterm/xtermAddonImporter.js';
-import { timeout } from '@/vs/base/common/async.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Emitter } from '@/vs/base/common/event.js';
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { importXterm } from '@/workbench/contrib/terminal/browser/xterm/xtermAddonImporter.js';
+import { timeout } from '@/base/common/async.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { Emitter } from '@/base/common/event.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
 import { runWithFakedTimers } from '@web/tests/editor/core/common/timeTravelScheduler.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import type { Terminal } from '@xterm/headless';
 import { useFakeTimers } from 'sinon';
 
-import { NullLogService } from '@/vs/platform/log/common/log.js';
-import type { ITerminalCommand } from '@/vs/platform/terminal/common/capabilities/capabilities.js';
+import { NullLogService } from '@/platform/log/common/log.js';
+import type { ITerminalCommand } from '@/platform/terminal/common/capabilities/capabilities.js';
 import {
     type IPromptInputModelState,
     PromptInputModel
-} from '@/vs/platform/terminal/common/capabilities/commandDetection/promptInputModel.js';
-import { GeneralShellType, PosixShellType } from '@/vs/platform/terminal/common/terminal.js';
+} from '@/platform/terminal/common/capabilities/commandDetection/promptInputModel.js';
+import { GeneralShellType, PosixShellType } from '@/platform/terminal/common/terminal.js';
 import { TestXtermLogger } from '@web/tests/editor/platform/terminal/common/terminalTestHelpers.js';
 
 suite('PromptInputModel', () => {

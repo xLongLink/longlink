@@ -5,26 +5,26 @@
 
 import assert from 'assert';
 
-import { addDisposableListener, EventType } from '@/vs/base/browser/dom.js';
-import { mainWindow } from '@/vs/base/browser/window.js';
-import { asPromise } from '@/vs/base/common/async.js';
-import { Event } from '@/vs/base/common/event.js';
-import { decodeKeybinding, KeyCodeChord } from '@/vs/base/common/keybindings.js';
-import { EVENT_KEY_CODE_MAP, KeyChord, KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
-import { OperatingSystem, OS } from '@/vs/base/common/platform.js';
+import { addDisposableListener, EventType } from '@/base/browser/dom.js';
+import { mainWindow } from '@/base/browser/window.js';
+import { asPromise } from '@/base/common/async.js';
+import { Event } from '@/base/common/event.js';
+import { decodeKeybinding, KeyCodeChord } from '@/base/common/keybindings.js';
+import { EVENT_KEY_CODE_MAP, KeyChord, KeyCode, KeyMod } from '@/base/common/keyCodes.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
+import { OperatingSystem, OS } from '@/base/common/platform.js';
 import { upcastPartial } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { registerAction2 } from '@/vs/platform/actions/common/actions.js';
-import { ICommandService } from '@/vs/platform/commands/common/commands.js';
-import { ContextKeyService } from '@/vs/platform/contextkey/browser/contextKeyService.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { registerAction2 } from '@/platform/actions/common/actions.js';
+import { ICommandService } from '@/platform/commands/common/commands.js';
+import { ContextKeyService } from '@/platform/contextkey/browser/contextKeyService.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
 import {
     Extensions as JSONExtensions,
     IJSONContributionRegistry
-} from '@/vs/platform/jsonschemas/common/jsonContributionRegistry.js';
-import { IKeyboardLayoutService } from '@/vs/platform/keyboardLayout/common/keyboardLayout.js';
-import { Registry } from '@/vs/platform/registry/common/platform.js';
+} from '@/platform/jsonschemas/common/jsonContributionRegistry.js';
+import { IKeyboardLayoutService } from '@/platform/keyboardLayout/common/keyboardLayout.js';
+import { Registry } from '@/platform/registry/common/platform.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 
 import {
@@ -32,13 +32,13 @@ import {
     FocusRightGroup,
     MoveGroupLeftAction,
     MoveGroupRightAction
-} from '@/vs/workbench/browser/parts/editor/editorActions.js';
-import { ChordRepeatContext } from '@/vs/workbench/common/contextkeys.js';
+} from '@/workbench/browser/parts/editor/editorActions.js';
+import { ChordRepeatContext } from '@/workbench/common/contextkeys.js';
 import {
     endKeybindingRepeatOnInput,
     WorkbenchKeybindingService
-} from '@/vs/workbench/services/keybinding/browser/keybindingService.js';
-import { FallbackKeyboardMapper } from '@/vs/workbench/services/keybinding/common/fallbackKeyboardMapper.js';
+} from '@/workbench/services/keybinding/browser/keybindingService.js';
+import { FallbackKeyboardMapper } from '@/workbench/services/keybinding/common/fallbackKeyboardMapper.js';
 import { workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 
 suite('Keybinding repeat', () => {

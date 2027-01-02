@@ -4,11 +4,11 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@/ui/editor/viewParts/decorations/decorations.css';
-import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import * as viewEvents from '@/vs/editor/common/viewEvents.js';
-import { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
-import { ViewModelDecoration } from '@/vs/editor/common/viewModel/viewModelDecoration.js';
+import { EditorOption } from '@/editor/common/config/editorOptions.js';
+import { Range } from '@/editor/common/core/range.js';
+import * as viewEvents from '@/editor/common/viewEvents.js';
+import { ViewContext } from '@/editor/common/viewModel/viewContext.js';
+import { ViewModelDecoration } from '@/editor/common/viewModel/viewModelDecoration.js';
 import { DynamicViewOverlay } from '@/ui/editor/view/dynamicViewOverlay.js';
 import { HorizontalRange, LineVisibleRanges, RenderingContext } from '@/ui/editor/view/renderingContext.js';
 

@@ -4,12 +4,12 @@
  *--------------------------------------------------------------------------------------------*/
 import assert from 'assert';
 
-import { Constants } from '@/vs/base/common/uint.js';
+import { Constants } from '@/base/common/uint.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { Range } from '@/vs/editor/common/core/range.js';
-import { DiffComputer, ICharChange, ILineChange } from '@/vs/editor/common/diff/legacyLinesDiffComputer.js';
-import { IIdentifiedSingleEditOperation, ITextModel } from '@/vs/editor/common/model.js';
+import { Range } from '@/editor/common/core/range.js';
+import { DiffComputer, ICharChange, ILineChange } from '@/editor/common/diff/legacyLinesDiffComputer.js';
+import { IIdentifiedSingleEditOperation, ITextModel } from '@/editor/common/model.js';
 import { createTextModel } from '@web/tests/editor/editor/common/testTextModel.js';
 
 function assertDiff(

@@ -5,9 +5,9 @@
 
 import assert from 'assert';
 
-import { $ } from '@/vs/base/browser/dom.js';
-import { mainWindow } from '@/vs/base/browser/window.js';
-import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { $ } from '@/base/browser/dom.js';
+import { mainWindow } from '@/base/browser/window.js';
+import { DisposableStore, toDisposable } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 import { applyFixtureFocus, createFixtureUserInteractionService } from '@web/tests/editor/workbench/browser/componentFixtures/fixtureFocus.js';

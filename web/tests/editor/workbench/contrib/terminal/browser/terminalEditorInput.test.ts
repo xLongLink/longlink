@@ -5,24 +5,24 @@
 
 import assert from 'assert';
 
-import { asPromise } from '@/vs/base/common/async.js';
-import { Event } from '@/vs/base/common/event.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { asPromise } from '@/base/common/async.js';
+import { Event } from '@/base/common/event.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
-import { TerminalExitReason, TerminalSettingId } from '@/vs/platform/terminal/common/terminal.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IDialogService } from '@/platform/dialogs/common/dialogs.js';
+import { TerminalExitReason, TerminalSettingId } from '@/platform/terminal/common/terminal.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 import { MockContextKeyService } from '@web/tests/editor/platform/keybinding/common/mockKeybindingService.js';
 import { TestThemeService } from '@web/tests/editor/platform/theme/common/testThemeService.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
 
-import { ITerminalInstance, ITerminalInstanceService } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
-import { TerminalEditorInput } from '@/vs/workbench/contrib/terminal/browser/terminalEditorInput.js';
-import { ILifecycleService, ShutdownReason } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
+import { ITerminalInstance, ITerminalInstanceService } from '@/workbench/contrib/terminal/browser/terminal.js';
+import { TerminalEditorInput } from '@/workbench/contrib/terminal/browser/terminalEditorInput.js';
+import { ILifecycleService, ShutdownReason } from '@/workbench/services/lifecycle/common/lifecycle.js';
 import { TestLifecycleService } from '@web/tests/editor/workbench/common/workbenchTestServices.js';
 
 suite('TerminalEditorInput', () => {

@@ -3,33 +3,33 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as DOM from '@/vs/base/browser/dom.js';
-import { IMouseWheelEvent, StandardMouseEvent } from '@/vs/base/browser/mouseEvent.js';
-import { EventType as TouchEventType } from '@/vs/base/browser/touch.js';
-import { Delayer } from '@/vs/base/common/async.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { handleAsync, onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { Disposable, DisposableStore, type IReference } from '@/vs/base/common/lifecycle.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
+import * as DOM from '@/base/browser/dom.js';
+import { IMouseWheelEvent, StandardMouseEvent } from '@/base/browser/mouseEvent.js';
+import { EventType as TouchEventType } from '@/base/browser/touch.js';
+import { Delayer } from '@/base/common/async.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { handleAsync, onUnexpectedError } from '@/base/common/errors.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { Disposable, DisposableStore, type IReference } from '@/base/common/lifecycle.js';
+import { ThemeIcon } from '@/base/common/themables.js';
 import {
     foldingCollapsedIcon,
     foldingExpandedIcon
-} from '@/vs/editor/contrib/folding/browser/foldingDecorations.js';
-import { MenuId } from '@/vs/platform/actions/common/actions.js';
-import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+} from '@/editor/contrib/folding/browser/foldingDecorations.js';
+import { MenuId } from '@/platform/actions/common/actions.js';
+import { IContextMenuService } from '@/platform/contextview/browser/contextView.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
 
-import { CellKind } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
-import { FoldingController } from '@/vs/workbench/contrib/notebook/browser/controller/foldingController.js';
-import { NotebookOutlineEntryArgs } from '@/vs/workbench/contrib/notebook/browser/controller/sectionActions.js';
-import { CellFoldingState, INotebookEditor } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
-import { NotebookOptionsChangeEvent } from '@/vs/workbench/contrib/notebook/browser/notebookOptions.js';
-import { INotebookCellList } from '@/vs/workbench/contrib/notebook/browser/view/notebookRenderingCommon.js';
-import { MarkupCellViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/markupCellViewModel.js';
-import { NotebookCellOutlineDataSource } from '@/vs/workbench/contrib/notebook/browser/viewModel/notebookOutlineDataSource.js';
-import { INotebookCellOutlineDataSourceFactory } from '@/vs/workbench/contrib/notebook/browser/viewModel/notebookOutlineDataSourceFactory.js';
-import { OutlineEntry } from '@/vs/workbench/contrib/notebook/browser/viewModel/OutlineEntry.js';
+import { CellKind } from '@/workbench/contrib/notebook/common/notebookCommon.js';
+import { FoldingController } from '@/workbench/contrib/notebook/browser/controller/foldingController.js';
+import { NotebookOutlineEntryArgs } from '@/workbench/contrib/notebook/browser/controller/sectionActions.js';
+import { CellFoldingState, INotebookEditor } from '@/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { NotebookOptionsChangeEvent } from '@/workbench/contrib/notebook/browser/notebookOptions.js';
+import { INotebookCellList } from '@/workbench/contrib/notebook/browser/view/notebookRenderingCommon.js';
+import { MarkupCellViewModel } from '@/workbench/contrib/notebook/browser/viewModel/markupCellViewModel.js';
+import { NotebookCellOutlineDataSource } from '@/workbench/contrib/notebook/browser/viewModel/notebookOutlineDataSource.js';
+import { INotebookCellOutlineDataSourceFactory } from '@/workbench/contrib/notebook/browser/viewModel/notebookOutlineDataSourceFactory.js';
+import { OutlineEntry } from '@/workbench/contrib/notebook/browser/viewModel/OutlineEntry.js';
 
 export class NotebookStickyLine extends Disposable {
     constructor(

@@ -3,16 +3,16 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Color } from '@/vs/base/common/color.js';
-import { autorun, type IReader } from '@/vs/base/common/observable.js';
+import { Color } from '@/base/common/color.js';
+import { autorun, type IReader } from '@/base/common/observable.js';
 
-import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
-import { editorRuler } from '@/vs/editor/common/core/editorColorRegistry.js';
-import * as viewEvents from '@/vs/editor/common/viewEvents.js';
-import { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
-import type { IObjectCollectionBufferEntry } from '@/vs/editor/browser/gpu/objectCollectionBuffer.js';
+import { EditorOption } from '@/editor/common/config/editorOptions.js';
+import { editorRuler } from '@/editor/common/core/editorColorRegistry.js';
+import * as viewEvents from '@/editor/common/viewEvents.js';
+import { ViewContext } from '@/editor/common/viewModel/viewContext.js';
+import type { IObjectCollectionBufferEntry } from '@/editor/browser/gpu/objectCollectionBuffer.js';
 import type { RectangleRenderer, RectangleRendererEntrySpec } from '@/ui/editor/gpu/rectangleRenderer.js';
-import type { ViewGpuContext } from '@/vs/editor/browser/gpu/viewGpuContext.js';
+import type { ViewGpuContext } from '@/editor/browser/gpu/viewGpuContext.js';
 import { RenderingContext, RestrictedRenderingContext } from '@/ui/editor/view/renderingContext.js';
 import { ViewPart } from '@/ui/editor/view/viewPart.js';
 

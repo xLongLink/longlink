@@ -14,7 +14,7 @@ import {
     ISerializedBrowserPermissionsSnapshot,
     PermissionCategory,
     toOriginKey
-} from '@/vs/platform/browserView/common/browserPermissions.js';
+} from '@/platform/browserView/common/browserPermissions.js';
 
 suite('BrowserPermissionStore', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

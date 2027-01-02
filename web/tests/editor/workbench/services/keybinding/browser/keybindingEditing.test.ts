@@ -5,35 +5,35 @@
 
 import assert from 'assert';
 
-import { VSBuffer } from '@/vs/base/common/buffer.js';
-import * as json from '@/vs/base/common/json.js';
-import { KeybindingParser } from '@/vs/base/common/keybindingParser.js';
-import { KeyCodeChord } from '@/vs/base/common/keybindings.js';
-import { KeyCode } from '@/vs/base/common/keyCodes.js';
-import { Schemas } from '@/vs/base/common/network.js';
-import { OS } from '@/vs/base/common/platform.js';
-import { joinPath } from '@/vs/base/common/resources.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { VSBuffer } from '@/base/common/buffer.js';
+import * as json from '@/base/common/json.js';
+import { KeybindingParser } from '@/base/common/keybindingParser.js';
+import { KeyCodeChord } from '@/base/common/keybindings.js';
+import { KeyCode } from '@/base/common/keyCodes.js';
+import { Schemas } from '@/base/common/network.js';
+import { OS } from '@/base/common/platform.js';
+import { joinPath } from '@/base/common/resources.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ContextKeyExpr } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
-import { IFileService } from '@/vs/platform/files/common/files.js';
-import { FileService } from '@/vs/platform/files/common/fileService.js';
-import { InMemoryFileSystemProvider } from '@/vs/platform/files/common/inMemoryFilesystemProvider.js';
-import { IKeybindingService, IUserFriendlyKeybinding } from '@/vs/platform/keybinding/common/keybinding.js';
-import { ResolvedKeybindingItem } from '@/vs/platform/keybinding/common/resolvedKeybindingItem.js';
-import { USLayoutResolvedKeybinding } from '@/vs/platform/keybinding/common/usLayoutResolvedKeybinding.js';
-import { NullLogService } from '@/vs/platform/log/common/log.js';
+import { ContextKeyExpr } from '@/platform/contextkey/common/contextkey.js';
+import { IEnvironmentService } from '@/platform/environment/common/environment.js';
+import { IFileService } from '@/platform/files/common/files.js';
+import { FileService } from '@/platform/files/common/fileService.js';
+import { InMemoryFileSystemProvider } from '@/platform/files/common/inMemoryFilesystemProvider.js';
+import { IKeybindingService, IUserFriendlyKeybinding } from '@/platform/keybinding/common/keybinding.js';
+import { ResolvedKeybindingItem } from '@/platform/keybinding/common/resolvedKeybindingItem.js';
+import { USLayoutResolvedKeybinding } from '@/platform/keybinding/common/usLayoutResolvedKeybinding.js';
+import { NullLogService } from '@/platform/log/common/log.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
-import { UriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentityService.js';
-import { FileUserDataProvider } from '@/vs/platform/userData/common/fileUserDataProvider.js';
-import { UserDataProfilesService } from '@/vs/platform/userDataProfile/common/userDataProfile.js';
+import { UriIdentityService } from '@/platform/uriIdentity/common/uriIdentityService.js';
+import { FileUserDataProvider } from '@/platform/userData/common/fileUserDataProvider.js';
+import { UserDataProfilesService } from '@/platform/userDataProfile/common/userDataProfile.js';
 
-import { KeybindingsEditingService } from '@/vs/workbench/services/keybinding/common/keybindingEditing.js';
-import { ITextFileService } from '@/vs/workbench/services/textfile/common/textfiles.js';
-import { IUserDataProfileService } from '@/vs/workbench/services/userDataProfile/common/userDataProfile.js';
-import { UserDataProfileService } from '@/vs/workbench/services/userDataProfile/common/userDataProfileService.js';
+import { KeybindingsEditingService } from '@/workbench/services/keybinding/common/keybindingEditing.js';
+import { ITextFileService } from '@/workbench/services/textfile/common/textfiles.js';
+import { IUserDataProfileService } from '@/workbench/services/userDataProfile/common/userDataProfile.js';
+import { UserDataProfileService } from '@/workbench/services/userDataProfile/common/userDataProfileService.js';
 import { TestEnvironmentService, workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 
 interface Modifiers {

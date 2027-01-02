@@ -3,19 +3,19 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { $ } from '@/vs/base/browser/dom.js';
-import { CompareResult } from '@/vs/base/common/arrays.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { IObservable, IReader } from '@/vs/base/common/observable.js';
-import { ICodeEditor, IViewZoneChangeAccessor } from '@/vs/editor/browser/editorBrowser.js';
+import { $ } from '@/base/browser/dom.js';
+import { CompareResult } from '@/base/common/arrays.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { IObservable, IReader } from '@/base/common/observable.js';
+import { ICodeEditor, IViewZoneChangeAccessor } from '@/editor/browser/editorBrowser.js';
 
-import { MergeEditorLineRange } from '@/vs/workbench/contrib/mergeEditor/browser/model/lineRange.js';
-import { DetailedLineRangeMapping } from '@/vs/workbench/contrib/mergeEditor/browser/model/mapping.js';
-import { ModifiedBaseRange } from '@/vs/workbench/contrib/mergeEditor/browser/model/modifiedBaseRange.js';
-import { join } from '@/vs/workbench/contrib/mergeEditor/browser/utils.js';
-import { ActionsSource, ConflictActionsFactory, IContentWidgetAction } from '@/vs/workbench/contrib/mergeEditor/browser/view/conflictActions.js';
-import { getAlignments } from '@/vs/workbench/contrib/mergeEditor/browser/view/lineAlignment.js';
-import { MergeEditorViewModel } from '@/vs/workbench/contrib/mergeEditor/browser/view/viewModel.js';
+import { MergeEditorLineRange } from '@/workbench/contrib/mergeEditor/browser/model/lineRange.js';
+import { DetailedLineRangeMapping } from '@/workbench/contrib/mergeEditor/browser/model/mapping.js';
+import { ModifiedBaseRange } from '@/workbench/contrib/mergeEditor/browser/model/modifiedBaseRange.js';
+import { join } from '@/workbench/contrib/mergeEditor/browser/utils.js';
+import { ActionsSource, ConflictActionsFactory, IContentWidgetAction } from '@/workbench/contrib/mergeEditor/browser/view/conflictActions.js';
+import { getAlignments } from '@/workbench/contrib/mergeEditor/browser/view/lineAlignment.js';
+import { MergeEditorViewModel } from '@/workbench/contrib/mergeEditor/browser/view/viewModel.js';
 
 export class ViewZoneComputer {
     private readonly conflictActionsFactoryInput1;

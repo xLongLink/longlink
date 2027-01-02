@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { addDisposableListener } from '@/vs/base/browser/dom.js';
+import { addDisposableListener } from '@/base/browser/dom.js';
 import { IIdentityProvider, IListVirtualDelegate } from '@/ui/base/list/list.js';
 import { RenderIndentGuides, TreeRenderer } from '@/ui/base/tree/abstractTree.js';
 import { ICompressedTreeNode } from '@/ui/base/tree/compressedObjectTreeModel.js';
@@ -16,11 +16,11 @@ import {
 } from '@/ui/base/tree/objectTree.js';
 import { ObjectTreeModel } from '@/ui/base/tree/objectTreeModel.js';
 import { ITreeNode, ITreeRenderer } from '@/ui/base/tree/tree.js';
-import { mainWindow } from '@/vs/base/browser/window.js';
-import { timeout } from '@/vs/base/common/async.js';
-import { errorHandler, setUnexpectedErrorHandler } from '@/vs/base/common/errors.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { SetMap } from '@/vs/base/common/map.js';
+import { mainWindow } from '@/base/browser/window.js';
+import { timeout } from '@/base/common/async.js';
+import { errorHandler, setUnexpectedErrorHandler } from '@/base/common/errors.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { SetMap } from '@/base/common/map.js';
 import { runWithFakedTimers } from '@web/tests/editor/core/common/timeTravelScheduler.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 

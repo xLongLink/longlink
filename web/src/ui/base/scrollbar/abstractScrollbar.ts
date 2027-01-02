@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as platform from '@/vs/base/common/platform.js';
-import { INewScrollPosition, Scrollable, ScrollbarVisibility } from '@/vs/base/common/scrollable.js';
-import * as dom from '@/vs/base/browser/dom.js';
-import { createFastDomNode, FastDomNode } from '@/vs/base/browser/fastDomNode.js';
-import { GlobalPointerMoveMonitor } from '@/vs/base/browser/globalPointerMoveMonitor.js';
-import { StandardWheelEvent } from '@/vs/base/browser/mouseEvent.js';
+import * as platform from '@/base/common/platform.js';
+import { INewScrollPosition, Scrollable, ScrollbarVisibility } from '@/base/common/scrollable.js';
+import * as dom from '@/base/browser/dom.js';
+import { createFastDomNode, FastDomNode } from '@/base/browser/fastDomNode.js';
+import { GlobalPointerMoveMonitor } from '@/base/browser/globalPointerMoveMonitor.js';
+import { StandardWheelEvent } from '@/base/browser/mouseEvent.js';
 import { Widget } from '@/ui/base/widget.js';
 import { ScrollbarArrow, ScrollbarArrowOptions } from '@/ui/base/scrollbar/scrollbarArrow.js';
 import { ScrollbarState } from '@/ui/base/scrollbar/scrollbarState.js';

@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
-import { INewScrollPosition, Scrollable, ScrollbarVisibility, ScrollEvent } from '@/vs/base/common/scrollable.js';
-import { StandardWheelEvent } from '@/vs/base/browser/mouseEvent.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
+import { INewScrollPosition, Scrollable, ScrollbarVisibility, ScrollEvent } from '@/base/common/scrollable.js';
+import { StandardWheelEvent } from '@/base/browser/mouseEvent.js';
 import { AbstractScrollbar, ISimplifiedPointerEvent, ScrollbarHost } from '@/ui/base/scrollbar/abstractScrollbar.js';
 import { ScrollableElementResolvedOptions } from '@/ui/base/scrollbar/scrollableElementOptions.js';
 import { ARROW_IMG_SIZE, ScrollbarArrow } from '@/ui/base/scrollbar/scrollbarArrow.js';

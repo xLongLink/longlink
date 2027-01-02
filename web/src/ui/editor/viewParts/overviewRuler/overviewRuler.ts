@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { createFastDomNode, FastDomNode } from '@/vs/base/browser/fastDomNode.js';
+import { createFastDomNode, FastDomNode } from '@/base/browser/fastDomNode.js';
 
-import { EditorOption, OverviewRulerPosition } from '@/vs/editor/common/config/editorOptions.js';
-import { ViewEventHandler } from '@/vs/editor/common/viewEventHandler.js';
-import * as viewEvents from '@/vs/editor/common/viewEvents.js';
-import { ColorZone, OverviewRulerZone, OverviewZoneManager } from '@/vs/editor/common/viewModel/overviewZoneManager.js';
-import { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
-import { IOverviewRuler } from '@/vs/editor/browser/editorBrowser.js';
+import { EditorOption, OverviewRulerPosition } from '@/editor/common/config/editorOptions.js';
+import { ViewEventHandler } from '@/editor/common/viewEventHandler.js';
+import * as viewEvents from '@/editor/common/viewEvents.js';
+import { ColorZone, OverviewRulerZone, OverviewZoneManager } from '@/editor/common/viewModel/overviewZoneManager.js';
+import { ViewContext } from '@/editor/common/viewModel/viewContext.js';
+import { IOverviewRuler } from '@/editor/browser/editorBrowser.js';
 
 /**
  * The overview ruler appears underneath the editor scroll bar and shows things

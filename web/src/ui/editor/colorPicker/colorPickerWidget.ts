@@ -4,14 +4,14 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@/ui/editor/colorPicker/colorPicker.css';
-import * as dom from '@/vs/base/browser/dom.js';
-import { PixelRatio } from '@/vs/base/browser/pixelRatio.js';
+import * as dom from '@/base/browser/dom.js';
+import { PixelRatio } from '@/base/browser/pixelRatio.js';
 import { Widget } from '@/ui/base/widget.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
 
-import { IEditorHoverColorPickerWidget } from '@/vs/editor/contrib/hover/browser/hoverTypes.js';
-import { ColorPickerModel } from '@/vs/editor/contrib/colorPicker/browser/colorPickerModel.js';
-import { ColorPickerWidgetType } from '@/vs/editor/contrib/colorPicker/browser/colorPickerParticipantUtils.js';
+import { IEditorHoverColorPickerWidget } from '@/editor/contrib/hover/browser/hoverTypes.js';
+import { ColorPickerModel } from '@/editor/contrib/colorPicker/browser/colorPickerModel.js';
+import { ColorPickerWidgetType } from '@/editor/contrib/colorPicker/browser/colorPickerParticipantUtils.js';
 import { ColorPickerBody } from '@/ui/editor/colorPicker/colorPickerParts/colorPickerBody.js';
 import { ColorPickerHeader } from '@/ui/editor/colorPicker/colorPickerParts/colorPickerHeader.js';
 

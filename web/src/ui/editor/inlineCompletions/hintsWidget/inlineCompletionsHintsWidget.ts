@@ -3,20 +3,20 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { h, n } from '@/vs/base/browser/dom.js';
-import { renderMarkdown } from '@/vs/base/browser/markdownRenderer.js';
+import { h, n } from '@/base/browser/dom.js';
+import { renderMarkdown } from '@/base/browser/markdownRenderer.js';
 import { ActionViewItem } from '@/ui/base/actionbar/actionViewItems.js';
 import {
     KeybindingLabel,
     unthemedKeybindingLabelOptions
 } from '@/ui/base/keybindingLabel/keybindingLabel.js';
-import { Action, IAction, Separator } from '@/vs/base/common/actions.js';
-import { equals } from '@/vs/base/common/arrays.js';
-import { RunOnceScheduler } from '@/vs/base/common/async.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { createHotClass } from '@/vs/base/common/hotReloadHelpers.js';
-import { Disposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { Action, IAction, Separator } from '@/base/common/actions.js';
+import { equals } from '@/base/common/arrays.js';
+import { RunOnceScheduler } from '@/base/common/async.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { createHotClass } from '@/base/common/hotReloadHelpers.js';
+import { Disposable, toDisposable } from '@/base/common/lifecycle.js';
 import {
     autorun,
     autorunWithStore,
@@ -24,41 +24,41 @@ import {
     derivedObservableWithCache,
     IObservable,
     observableFromEvent
-} from '@/vs/base/common/observable.js';
-import { OS } from '@/vs/base/common/platform.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import { localize } from '@/vs/nls.js';
+} from '@/base/common/observable.js';
+import { OS } from '@/base/common/platform.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import { localize } from '@/nls.js';
 import {
     getActionBarActions,
     MenuEntryActionViewItem
 } from '@/ui/base/actions/menuEntryActionViewItem.js';
 import { IMenuWorkbenchToolBarOptions, WorkbenchToolBar } from '@/ui/base/actions/toolbar.js';
-import { IMenuService, MenuId, MenuItemAction } from '@/vs/platform/actions/common/actions.js';
-import { ICommandService } from '@/vs/platform/commands/common/commands.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
-import { registerIcon } from '@/vs/platform/theme/common/iconRegistry.js';
+import { IMenuService, MenuId, MenuItemAction } from '@/platform/actions/common/actions.js';
+import { ICommandService } from '@/platform/commands/common/commands.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/platform/contextview/browser/contextView.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
+import { registerIcon } from '@/platform/theme/common/iconRegistry.js';
 
 import {
     ContentWidgetPositionPreference,
     ICodeEditor,
     IContentWidget,
     IContentWidgetPosition
-} from '@/vs/editor/browser/editorBrowser.js';
-import { getEditorMarkdownSanitizerConfig } from '@/vs/editor/browser/editorMarkdownSanitizer.js';
-import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
-import { Position } from '@/vs/editor/common/core/position.js';
+} from '@/editor/browser/editorBrowser.js';
+import { getEditorMarkdownSanitizerConfig } from '@/editor/browser/editorMarkdownSanitizer.js';
+import { EditorOption } from '@/editor/common/config/editorOptions.js';
+import { Position } from '@/editor/common/core/position.js';
 import {
     InlineCompletionCommand,
     InlineCompletionTriggerKind,
     InlineCompletionWarning
-} from '@/vs/editor/common/languages.js';
-import { PositionAffinity } from '@/vs/editor/common/model.js';
-import { showNextInlineSuggestionActionId, showPreviousInlineSuggestionActionId } from '@/vs/editor/contrib/inlineCompletions/browser/controller/commandIds.js';
-import { InlineCompletionsModel } from '@/vs/editor/contrib/inlineCompletions/browser/model/inlineCompletionsModel.js';
+} from '@/editor/common/languages.js';
+import { PositionAffinity } from '@/editor/common/model.js';
+import { showNextInlineSuggestionActionId, showPreviousInlineSuggestionActionId } from '@/editor/contrib/inlineCompletions/browser/controller/commandIds.js';
+import { InlineCompletionsModel } from '@/editor/contrib/inlineCompletions/browser/model/inlineCompletionsModel.js';
 import '@/ui/editor/inlineCompletions/hintsWidget/inlineCompletionsHintsWidget.css';
 
 export class InlineCompletionsHintsWidget extends Disposable {

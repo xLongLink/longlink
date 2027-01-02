@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { isHTMLElement } from '@/vs/base/browser/dom.js';
+import { isHTMLElement } from '@/base/browser/dom.js';
 import {
     type IHoverWidget,
     type IManagedHoverContent,
@@ -17,11 +17,11 @@ import type {
     IHoverDelegateTarget
 } from '@/ui/base/hover/hoverDelegate.js';
 import { HoverPosition } from '@/ui/base/hover/hoverWidget.js';
-import { CancellationTokenSource } from '@/vs/base/common/cancellation.js';
-import { type IMarkdownString, isMarkdownString } from '@/vs/base/common/htmlContent.js';
-import { IDisposable } from '@/vs/base/common/lifecycle.js';
-import { isFunction, isString } from '@/vs/base/common/types.js';
-import { localize } from '@/vs/nls.js';
+import { CancellationTokenSource } from '@/base/common/cancellation.js';
+import { type IMarkdownString, isMarkdownString } from '@/base/common/htmlContent.js';
+import { IDisposable } from '@/base/common/lifecycle.js';
+import { isFunction, isString } from '@/base/common/types.js';
+import { localize } from '@/nls.js';
 
 type IManagedHoverResolvedContent = IMarkdownString | string | HTMLElement | undefined;
 

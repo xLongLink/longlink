@@ -10,7 +10,7 @@ import {
     defineFixtureVariants,
     FixtureInputControlOptions
 } from '@vscode/component-explorer';
-import { $, ModifierKeyEmitter } from '@/vs/base/browser/dom.js';
+import { $, ModifierKeyEmitter } from '@/base/browser/dom.js';
 import { getBaseLayerHoverDelegate, setBaseLayerHoverDelegate } from '@/ui/base/hover/hoverDelegate2.js';
 import { disableScrollbarRevealOnScroll } from '@/ui/base/scrollbar/scrollableElement.js';
 import {
@@ -21,86 +21,86 @@ import {
     MutableDisposable,
     setDisposableTracker,
     toDisposable
-} from '@/vs/base/common/lifecycle.js';
-import { isFunction } from '@/vs/base/common/types.js';
-import { URI } from '@/vs/base/common/uri.js';
+} from '@/base/common/lifecycle.js';
+import { isFunction } from '@/base/common/types.js';
+import { URI } from '@/base/common/uri.js';
 import { z } from 'zod';
 import '@/ui/workbench/media/style.css';
 // Fixtures inside `.part.auxiliarybar` rely on these rules for inline editor backgrounds.
 import '@/ui/workbench/parts/auxiliarybar/media/auxiliaryBarPart.css';
 
 // Test service implementations
-import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Emitter, Event } from '@/base/common/event.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
-import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
+import { ICodeEditorService } from '@/editor/browser/services/codeEditorService.js';
 import {
     IInlineCompletionsService,
     InlineCompletionsService
-} from '@/vs/editor/browser/services/inlineCompletionsService.js';
-import { ILanguageService } from '@/vs/editor/common/languages/language.js';
-import { ILanguageConfigurationService } from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
+} from '@/editor/browser/services/inlineCompletionsService.js';
+import { ILanguageService } from '@/editor/common/languages/language.js';
+import { ILanguageConfigurationService } from '@/editor/common/languages/languageConfigurationRegistry.js';
 // Editor
-import { ITextModel } from '@/vs/editor/common/model.js';
-import { IEditorWorkerService } from '@/vs/editor/common/services/editorWorker.js';
-import { InMemoryTextModelService } from '@/vs/editor/common/services/inMemoryTextModelService.js';
+import { ITextModel } from '@/editor/common/model.js';
+import { IEditorWorkerService } from '@/editor/common/services/editorWorker.js';
+import { InMemoryTextModelService } from '@/editor/common/services/inMemoryTextModelService.js';
 import {
     ILanguageFeatureDebounceService,
     LanguageFeatureDebounceService
-} from '@/vs/editor/common/services/languageFeatureDebounce.js';
-import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
-import { LanguageFeaturesService } from '@/vs/editor/common/services/languageFeaturesService.js';
-import { LanguageService } from '@/vs/editor/common/services/languageService.js';
-import { IModelService } from '@/vs/editor/common/services/model.js';
-import { ModelService } from '@/vs/editor/common/services/modelService.js';
-import { IResolvedTextEditorModel, ITextModelService } from '@/vs/editor/common/services/resolverService.js';
-import { ITextResourcePropertiesService } from '@/vs/editor/common/services/textResourceConfiguration.js';
-import { ITreeSitterLibraryService } from '@/vs/editor/common/services/treeSitter/treeSitterLibraryService.js';
-import { ICodeLensCache } from '@/vs/editor/contrib/codelens/browser/codeLensCache.js';
+} from '@/editor/common/services/languageFeatureDebounce.js';
+import { ILanguageFeaturesService } from '@/editor/common/services/languageFeatures.js';
+import { LanguageFeaturesService } from '@/editor/common/services/languageFeaturesService.js';
+import { LanguageService } from '@/editor/common/services/languageService.js';
+import { IModelService } from '@/editor/common/services/model.js';
+import { ModelService } from '@/editor/common/services/modelService.js';
+import { IResolvedTextEditorModel, ITextModelService } from '@/editor/common/services/resolverService.js';
+import { ITextResourcePropertiesService } from '@/editor/common/services/textResourceConfiguration.js';
+import { ITreeSitterLibraryService } from '@/editor/common/services/treeSitter/treeSitterLibraryService.js';
+import { ICodeLensCache } from '@/editor/contrib/codelens/browser/codeLensCache.js';
 import {
     IOutlineModelService,
     OutlineModelService
-} from '@/vs/editor/contrib/documentSymbols/browser/outlineModel.js';
+} from '@/editor/contrib/documentSymbols/browser/outlineModel.js';
 import { TestCodeEditorService, TestCommandService } from '@web/tests/editor/editor/browser/editorTestServices.js';
 import { TestLanguageConfigurationService } from '@web/tests/editor/editor/common/modes/testLanguageConfigurationService.js';
 import { TestEditorWorkerService } from '@web/tests/editor/editor/common/services/testEditorWorkerService.js';
 import { TestTextResourcePropertiesService } from '@web/tests/editor/editor/common/services/testTextResourcePropertiesService.js';
 import { TestTreeSitterLibraryService } from '@web/tests/editor/editor/common/services/testTreeSitterLibraryService.js';
-import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
-import { IAccessibilitySignalService } from '@/vs/platform/accessibilitySignal/browser/accessibilitySignalService.js';
+import { IAccessibilityService } from '@/platform/accessibility/common/accessibility.js';
+import { IAccessibilitySignalService } from '@/platform/accessibilitySignal/browser/accessibilitySignalService.js';
 import {
     IActionViewItemService,
     NullActionViewItemService
-} from '@/vs/platform/actions/browser/actionViewItemService.js';
-import { IMenuService } from '@/vs/platform/actions/common/actions.js';
-import { IActionWidgetService } from '@/vs/platform/actionWidget/browser/actionWidget.js';
-import { IClipboardService } from '@/vs/platform/clipboard/common/clipboardService.js';
-import { ICommandService } from '@/vs/platform/commands/common/commands.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IContextMenuService, IContextViewService } from '@/vs/platform/contextview/browser/contextView.js';
-import { IDataChannelService, NullDataChannelService } from '@/vs/platform/dataChannel/common/dataChannel.js';
+} from '@/platform/actions/browser/actionViewItemService.js';
+import { IMenuService } from '@/platform/actions/common/actions.js';
+import { IActionWidgetService } from '@/platform/actionWidget/browser/actionWidget.js';
+import { IClipboardService } from '@/platform/clipboard/common/clipboardService.js';
+import { ICommandService } from '@/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IContextMenuService, IContextViewService } from '@/platform/contextview/browser/contextView.js';
+import { IDataChannelService, NullDataChannelService } from '@/platform/dataChannel/common/dataChannel.js';
 import {
     IDefaultAccountService,
     MANAGED_SETTINGS_FRESHNESS_NOT_REQUIRED
-} from '@/vs/platform/defaultAccount/common/defaultAccount.js';
-import { IDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
+} from '@/platform/defaultAccount/common/defaultAccount.js';
+import { IDialogService } from '@/platform/dialogs/common/dialogs.js';
 // Theme
-import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
-import { IExtensionResourceLoaderService } from '@/vs/platform/extensionResourceLoader/common/extensionResourceLoader.js';
-import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
+import { IEnvironmentService } from '@/platform/environment/common/environment.js';
+import { IExtensionResourceLoaderService } from '@/platform/extensionResourceLoader/common/extensionResourceLoader.js';
+import { IHoverService } from '@/platform/hover/browser/hover.js';
 // Instantiation
-import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
-import { ServiceIdentifier } from '@/vs/platform/instantiation/common/instantiation.js';
-import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { ILabelService } from '@/vs/platform/label/common/label.js';
-import { ILoggerService, ILogService, NullLoggerService, NullLogService } from '@/vs/platform/log/common/log.js';
-import { INotificationService } from '@/vs/platform/notification/common/notification.js';
-import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
+import { SyncDescriptor } from '@/platform/instantiation/common/descriptors.js';
+import { ServiceIdentifier } from '@/platform/instantiation/common/instantiation.js';
+import { ServiceCollection } from '@/platform/instantiation/common/serviceCollection.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { ILabelService } from '@/platform/label/common/label.js';
+import { ILoggerService, ILogService, NullLoggerService, NullLogService } from '@/platform/log/common/log.js';
+import { INotificationService } from '@/platform/notification/common/notification.js';
+import { IOpenerService } from '@/platform/opener/common/opener.js';
 import {
     IManagedSettingsService,
     NullManagedSettingsService
-} from '@/vs/platform/policy/common/copilotManagedSettings.js';
+} from '@/platform/policy/common/copilotManagedSettings.js';
 import {
     IApplicationSharedStorageValueChangeEvent,
     IApplicationStorageValueChangeEvent,
@@ -114,9 +114,9 @@ import {
     StorageScope,
     StorageTarget,
     WillSaveStateReason
-} from '@/vs/platform/storage/common/storage.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
-import { NullTelemetryServiceShape } from '@/vs/platform/telemetry/common/telemetryUtils.js';
+} from '@/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
+import { NullTelemetryServiceShape } from '@/platform/telemetry/common/telemetryUtils.js';
 import { TestAccessibilityService } from '@web/tests/editor/platform/accessibility/common/testAccessibilityService.js';
 import { TestClipboardService } from '@web/tests/editor/platform/clipboard/common/testClipboardService.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
@@ -129,28 +129,28 @@ import {
 import { TestNotificationService } from '@web/tests/editor/platform/notification/common/testNotificationService.js';
 import { NullOpenerService } from '@web/tests/editor/platform/opener/common/nullOpenerService.js';
 import { TestThemeService } from '@web/tests/editor/platform/theme/common/testThemeService.js';
-import { ThemeTypeSelector } from '@/vs/platform/theme/common/theme.js';
-import { IColorTheme, IFileIconTheme, IThemeService } from '@/vs/platform/theme/common/themeService.js';
-import { IUndoRedoService } from '@/vs/platform/undoRedo/common/undoRedo.js';
-import { UndoRedoService } from '@/vs/platform/undoRedo/common/undoRedoService.js';
-import { IUserDataProfile, toUserDataProfile } from '@/vs/platform/userDataProfile/common/userDataProfile.js';
-import { IUserInteractionService } from '@/vs/platform/userInteraction/browser/userInteractionService.js';
-import { IAnyWorkspaceIdentifier, IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
+import { ThemeTypeSelector } from '@/platform/theme/common/theme.js';
+import { IColorTheme, IFileIconTheme, IThemeService } from '@/platform/theme/common/themeService.js';
+import { IUndoRedoService } from '@/platform/undoRedo/common/undoRedo.js';
+import { UndoRedoService } from '@/platform/undoRedo/common/undoRedoService.js';
+import { IUserDataProfile, toUserDataProfile } from '@/platform/userDataProfile/common/userDataProfile.js';
+import { IUserInteractionService } from '@/platform/userInteraction/browser/userInteractionService.js';
+import { IAnyWorkspaceIdentifier, IWorkspaceContextService } from '@/platform/workspace/common/workspace.js';
 import {
     IWorkspaceTrustManagementService,
     IWorkspaceTrustRequestService
-} from '@/vs/platform/workspace/common/workspaceTrust.js';
+} from '@/platform/workspace/common/workspaceTrust.js';
 
-import { IActivityService } from '@/vs/workbench/services/activity/common/activity.js';
+import { IActivityService } from '@/workbench/services/activity/common/activity.js';
 import {
     AccountPolicyGateState,
     IAccountPolicyGateService
-} from '@/vs/workbench/services/policies/common/accountPolicyService.js';
-import { IPreferencesService } from '@/vs/workbench/services/preferences/common/preferences.js';
-import { FileIconThemeData, FileIconThemeLoader } from '@/vs/workbench/services/themes/browser/fileIconThemeData.js';
-import { ColorThemeData } from '@/vs/workbench/services/themes/common/colorThemeData.js';
-import { ExtensionData } from '@/vs/workbench/services/themes/common/workbenchThemeService.js';
-import { IUserDataProfileService } from '@/vs/workbench/services/userDataProfile/common/userDataProfile.js';
+} from '@/workbench/services/policies/common/accountPolicyService.js';
+import { IPreferencesService } from '@/workbench/services/preferences/common/preferences.js';
+import { FileIconThemeData, FileIconThemeLoader } from '@/workbench/services/themes/browser/fileIconThemeData.js';
+import { ColorThemeData } from '@/workbench/services/themes/common/colorThemeData.js';
+import { ExtensionData } from '@/workbench/services/themes/common/workbenchThemeService.js';
+import { IUserDataProfileService } from '@/workbench/services/userDataProfile/common/userDataProfile.js';
 import { TestActivityService, TestContextService } from '@web/tests/editor/workbench/common/workbenchTestServices.js';
 import { TestMenuService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 import { applyFixtureFocus, createFixtureUserInteractionService } from '@web/tests/editor/workbench/browser/componentFixtures/fixtureFocus.js';
@@ -167,7 +167,7 @@ export { applyFixtureFocus, createFixtureUserInteractionService };
 import '@web/tests/editor/workbench/browser/componentFixtures/fixtures.css';
 
 // Import color registrations to ensure colors are available
-import { IdleDeadline, installFakeRunWhenIdle } from '@/vs/base/common/async.js';
+import { IdleDeadline, installFakeRunWhenIdle } from '@/base/common/async.js';
 import { buildHistoryFromTasks, renderSwimlanes } from '@web/tests/editor/core/common/executionGraph.js';
 import { pushRandomOverwrite } from '@web/tests/editor/core/common/randomOverwrite.js';
 import {
@@ -183,11 +183,11 @@ import {
     VirtualClock,
     VirtualTimeProcessor
 } from '@web/tests/editor/core/common/virtualScheduling/index.js';
-import '@/vs/platform/theme/common/colors/baseColors.js';
-import '@/vs/platform/theme/common/colors/editorColors.js';
-import '@/vs/platform/theme/common/colors/listColors.js';
-import '@/vs/platform/theme/common/colors/miscColors.js';
-import '@/vs/workbench/common/theme.js';
+import '@/platform/theme/common/colors/baseColors.js';
+import '@/platform/theme/common/colors/editorColors.js';
+import '@/platform/theme/common/colors/listColors.js';
+import '@/platform/theme/common/colors/miscColors.js';
+import '@/workbench/common/theme.js';
 
 import sourceMapSupport from 'source-map-support';
 sourceMapSupport.install({
@@ -353,22 +353,22 @@ class NullStorageService implements IStorageService {
 // Themes
 // ============================================================================
 
-import abyss from '@/vs/workbench/services/themes/media/theme-abyss/themes/abyss-color-theme.json' with { type: 'json' };
+import abyss from '@/workbench/services/themes/media/theme-abyss/themes/abyss-color-theme.json' with { type: 'json' };
 // Bundle themes as text so the product JSONC parser handles comments and trailing commas.
-import dark_2026 from '@/vs/workbench/services/themes/media/theme-defaults/themes/2026-dark.json' with { type: 'json' };
-import light_2026 from '@/vs/workbench/services/themes/media/theme-defaults/themes/2026-light.json' with { type: 'json' };
-import dark_modern from '@/vs/workbench/services/themes/media/theme-defaults/themes/dark_modern.json' with { type: 'json' };
-import dark_plus from '@/vs/workbench/services/themes/media/theme-defaults/themes/dark_plus.json' with { type: 'json' };
-import dark_vs from '@/vs/workbench/services/themes/media/theme-defaults/themes/dark_vs.json' with { type: 'json' };
-import hc_black from '@/vs/workbench/services/themes/media/theme-defaults/themes/hc_black.json' with { type: 'json' };
-import hc_light from '@/vs/workbench/services/themes/media/theme-defaults/themes/hc_light.json' with { type: 'json' };
-import light_modern from '@/vs/workbench/services/themes/media/theme-defaults/themes/light_modern.json' with { type: 'json' };
-import light_plus from '@/vs/workbench/services/themes/media/theme-defaults/themes/light_plus.json' with { type: 'json' };
-import light_vs from '@/vs/workbench/services/themes/media/theme-defaults/themes/light_vs.json' with { type: 'json' };
-import monokai from '@/vs/workbench/services/themes/media/theme-monokai/themes/monokai-color-theme.json' with { type: 'json' };
-import quietlight from '@/vs/workbench/services/themes/media/theme-quietlight/themes/quietlight-color-theme.json' with { type: 'json' };
-import solarized_dark from '@/vs/workbench/services/themes/media/theme-solarized-dark/themes/solarized-dark-color-theme.json' with { type: 'json' };
-import solarized_light from '@/vs/workbench/services/themes/media/theme-solarized-light/themes/solarized-light-color-theme.json' with { type: 'json' };
+import dark_2026 from '@/workbench/services/themes/media/theme-defaults/themes/2026-dark.json' with { type: 'json' };
+import light_2026 from '@/workbench/services/themes/media/theme-defaults/themes/2026-light.json' with { type: 'json' };
+import dark_modern from '@/workbench/services/themes/media/theme-defaults/themes/dark_modern.json' with { type: 'json' };
+import dark_plus from '@/workbench/services/themes/media/theme-defaults/themes/dark_plus.json' with { type: 'json' };
+import dark_vs from '@/workbench/services/themes/media/theme-defaults/themes/dark_vs.json' with { type: 'json' };
+import hc_black from '@/workbench/services/themes/media/theme-defaults/themes/hc_black.json' with { type: 'json' };
+import hc_light from '@/workbench/services/themes/media/theme-defaults/themes/hc_light.json' with { type: 'json' };
+import light_modern from '@/workbench/services/themes/media/theme-defaults/themes/light_modern.json' with { type: 'json' };
+import light_plus from '@/workbench/services/themes/media/theme-defaults/themes/light_plus.json' with { type: 'json' };
+import light_vs from '@/workbench/services/themes/media/theme-defaults/themes/light_vs.json' with { type: 'json' };
+import monokai from '@/workbench/services/themes/media/theme-monokai/themes/monokai-color-theme.json' with { type: 'json' };
+import quietlight from '@/workbench/services/themes/media/theme-quietlight/themes/quietlight-color-theme.json' with { type: 'json' };
+import solarized_dark from '@/workbench/services/themes/media/theme-solarized-dark/themes/solarized-dark-color-theme.json' with { type: 'json' };
+import solarized_light from '@/workbench/services/themes/media/theme-solarized-light/themes/solarized-light-color-theme.json' with { type: 'json' };
 
 function toThemeJsonText(theme: string | object): string {
     return typeof theme === 'string' ? theme : JSON.stringify(theme);
@@ -380,24 +380,24 @@ type BuiltInComponentFixtureFileIconTheme = Exclude<ComponentFixtureFileIconThem
 
 const fileIconThemeResources = {
     'vs-seti': URI.parse(
-        new URL('./web/src/vs/workbench/services/themes/media/theme-seti/icons/vs-seti-icon-theme.json', document.baseURI)
+        new URL('./web/src/workbench/services/themes/media/theme-seti/icons/vs-seti-icon-theme.json', document.baseURI)
             .href
     ),
     'vs-minimal': URI.parse(
         new URL(
-            './web/src/vs/workbench/services/themes/media/theme-defaults/fileicons/vs_minimal-icon-theme.json',
+            './web/src/workbench/services/themes/media/theme-defaults/fileicons/vs_minimal-icon-theme.json',
             document.baseURI
         ).href
     ),
     'vscode-modern-icons': URI.parse(
         new URL(
-            './web/src/vs/workbench/services/themes/media/theme-modern-icons/fileicons/vscode-modern-icons-icon-theme.json',
+            './web/src/workbench/services/themes/media/theme-modern-icons/fileicons/vscode-modern-icons-icon-theme.json',
             document.baseURI
         ).href
     ),
     'vscode-modern-color-icons': URI.parse(
         new URL(
-            './web/src/vs/workbench/services/themes/media/theme-modern-icons/fileicons/vscode-modern-color-icons-icon-theme.json',
+            './web/src/workbench/services/themes/media/theme-modern-icons/fileicons/vscode-modern-color-icons-icon-theme.json',
             document.baseURI
         ).href
     )
@@ -407,23 +407,23 @@ const fileIconThemeResourceUrls = new Set(
 );
 
 const themeJsonModules: Record<string, string> = {
-    '/web/src/vs/workbench/services/themes/media/theme-defaults/themes/2026-dark.json': toThemeJsonText(dark_2026),
-    '/web/src/vs/workbench/services/themes/media/theme-defaults/themes/2026-light.json': toThemeJsonText(light_2026),
-    '/web/src/vs/workbench/services/themes/media/theme-defaults/themes/dark_modern.json': toThemeJsonText(dark_modern),
-    '/web/src/vs/workbench/services/themes/media/theme-defaults/themes/dark_plus.json': toThemeJsonText(dark_plus),
-    '/web/src/vs/workbench/services/themes/media/theme-defaults/themes/dark_vs.json': toThemeJsonText(dark_vs),
-    '/web/src/vs/workbench/services/themes/media/theme-defaults/themes/hc_black.json': toThemeJsonText(hc_black),
-    '/web/src/vs/workbench/services/themes/media/theme-defaults/themes/hc_light.json': toThemeJsonText(hc_light),
-    '/web/src/vs/workbench/services/themes/media/theme-defaults/themes/light_modern.json': toThemeJsonText(light_modern),
-    '/web/src/vs/workbench/services/themes/media/theme-defaults/themes/light_plus.json': toThemeJsonText(light_plus),
-    '/web/src/vs/workbench/services/themes/media/theme-defaults/themes/light_vs.json': toThemeJsonText(light_vs),
-    '/web/src/vs/workbench/services/themes/media/theme-abyss/themes/abyss-color-theme.json': toThemeJsonText(abyss),
-    '/web/src/vs/workbench/services/themes/media/theme-monokai/themes/monokai-color-theme.json': toThemeJsonText(monokai),
-    '/web/src/vs/workbench/services/themes/media/theme-quietlight/themes/quietlight-color-theme.json':
+    '/web/src/workbench/services/themes/media/theme-defaults/themes/2026-dark.json': toThemeJsonText(dark_2026),
+    '/web/src/workbench/services/themes/media/theme-defaults/themes/2026-light.json': toThemeJsonText(light_2026),
+    '/web/src/workbench/services/themes/media/theme-defaults/themes/dark_modern.json': toThemeJsonText(dark_modern),
+    '/web/src/workbench/services/themes/media/theme-defaults/themes/dark_plus.json': toThemeJsonText(dark_plus),
+    '/web/src/workbench/services/themes/media/theme-defaults/themes/dark_vs.json': toThemeJsonText(dark_vs),
+    '/web/src/workbench/services/themes/media/theme-defaults/themes/hc_black.json': toThemeJsonText(hc_black),
+    '/web/src/workbench/services/themes/media/theme-defaults/themes/hc_light.json': toThemeJsonText(hc_light),
+    '/web/src/workbench/services/themes/media/theme-defaults/themes/light_modern.json': toThemeJsonText(light_modern),
+    '/web/src/workbench/services/themes/media/theme-defaults/themes/light_plus.json': toThemeJsonText(light_plus),
+    '/web/src/workbench/services/themes/media/theme-defaults/themes/light_vs.json': toThemeJsonText(light_vs),
+    '/web/src/workbench/services/themes/media/theme-abyss/themes/abyss-color-theme.json': toThemeJsonText(abyss),
+    '/web/src/workbench/services/themes/media/theme-monokai/themes/monokai-color-theme.json': toThemeJsonText(monokai),
+    '/web/src/workbench/services/themes/media/theme-quietlight/themes/quietlight-color-theme.json':
         toThemeJsonText(quietlight),
-    '/web/src/vs/workbench/services/themes/media/theme-solarized-dark/themes/solarized-dark-color-theme.json':
+    '/web/src/workbench/services/themes/media/theme-solarized-dark/themes/solarized-dark-color-theme.json':
         toThemeJsonText(solarized_dark),
-    '/web/src/vs/workbench/services/themes/media/theme-solarized-light/themes/solarized-light-color-theme.json':
+    '/web/src/workbench/services/themes/media/theme-solarized-light/themes/solarized-light-color-theme.json':
         toThemeJsonText(solarized_light)
 };
 
@@ -464,19 +464,19 @@ function createBuiltInTheme(
 }
 
 export const darkTheme = createBuiltInTheme(
-    '/web/src/vs/workbench/services/themes/media/theme-defaults/themes/2026-dark.json',
+    '/web/src/workbench/services/themes/media/theme-defaults/themes/2026-dark.json',
     ThemeTypeSelector.VS_DARK
 );
 export const lightTheme = createBuiltInTheme(
-    '/web/src/vs/workbench/services/themes/media/theme-defaults/themes/light_modern.json',
+    '/web/src/workbench/services/themes/media/theme-defaults/themes/light_modern.json',
     ThemeTypeSelector.VS
 );
 const darkHighContrastTheme = createBuiltInTheme(
-    '/web/src/vs/workbench/services/themes/media/theme-defaults/themes/hc_black.json',
+    '/web/src/workbench/services/themes/media/theme-defaults/themes/hc_black.json',
     ThemeTypeSelector.HC_BLACK
 );
 const lightHighContrastTheme = createBuiltInTheme(
-    '/web/src/vs/workbench/services/themes/media/theme-defaults/themes/hc_light.json',
+    '/web/src/workbench/services/themes/media/theme-defaults/themes/hc_light.json',
     ThemeTypeSelector.HC_LIGHT
 );
 
@@ -522,7 +522,7 @@ const additionalThemeVariants = {
         label: 'DarkModern',
         background: 'dark',
         theme: createBuiltInTheme(
-            '/web/src/vs/workbench/services/themes/media/theme-defaults/themes/dark_modern.json',
+            '/web/src/workbench/services/themes/media/theme-defaults/themes/dark_modern.json',
             ThemeTypeSelector.VS_DARK
         )
     },
@@ -530,7 +530,7 @@ const additionalThemeVariants = {
         label: 'Light2026',
         background: 'light',
         theme: createBuiltInTheme(
-            '/web/src/vs/workbench/services/themes/media/theme-defaults/themes/2026-light.json',
+            '/web/src/workbench/services/themes/media/theme-defaults/themes/2026-light.json',
             ThemeTypeSelector.VS
         )
     },
@@ -538,7 +538,7 @@ const additionalThemeVariants = {
         label: 'DarkPlus',
         background: 'dark',
         theme: createBuiltInTheme(
-            '/web/src/vs/workbench/services/themes/media/theme-defaults/themes/dark_plus.json',
+            '/web/src/workbench/services/themes/media/theme-defaults/themes/dark_plus.json',
             ThemeTypeSelector.VS_DARK
         )
     },
@@ -546,7 +546,7 @@ const additionalThemeVariants = {
         label: 'LightPlus',
         background: 'light',
         theme: createBuiltInTheme(
-            '/web/src/vs/workbench/services/themes/media/theme-defaults/themes/light_plus.json',
+            '/web/src/workbench/services/themes/media/theme-defaults/themes/light_plus.json',
             ThemeTypeSelector.VS
         )
     },
@@ -554,7 +554,7 @@ const additionalThemeVariants = {
         label: 'VisualStudioDark',
         background: 'dark',
         theme: createBuiltInTheme(
-            '/web/src/vs/workbench/services/themes/media/theme-defaults/themes/dark_vs.json',
+            '/web/src/workbench/services/themes/media/theme-defaults/themes/dark_vs.json',
             ThemeTypeSelector.VS_DARK
         )
     },
@@ -562,7 +562,7 @@ const additionalThemeVariants = {
         label: 'VisualStudioLight',
         background: 'light',
         theme: createBuiltInTheme(
-            '/web/src/vs/workbench/services/themes/media/theme-defaults/themes/light_vs.json',
+            '/web/src/workbench/services/themes/media/theme-defaults/themes/light_vs.json',
             ThemeTypeSelector.VS
         )
     },
@@ -572,7 +572,7 @@ const additionalThemeVariants = {
         label: 'Abyss',
         background: 'dark',
         theme: createBuiltInTheme(
-            '/web/src/vs/workbench/services/themes/media/theme-abyss/themes/abyss-color-theme.json',
+            '/web/src/workbench/services/themes/media/theme-abyss/themes/abyss-color-theme.json',
             ThemeTypeSelector.VS_DARK,
             'theme-abyss'
         )
@@ -581,7 +581,7 @@ const additionalThemeVariants = {
         label: 'Monokai',
         background: 'dark',
         theme: createBuiltInTheme(
-            '/web/src/vs/workbench/services/themes/media/theme-monokai/themes/monokai-color-theme.json',
+            '/web/src/workbench/services/themes/media/theme-monokai/themes/monokai-color-theme.json',
             ThemeTypeSelector.VS_DARK,
             'theme-monokai'
         )
@@ -590,7 +590,7 @@ const additionalThemeVariants = {
         label: 'QuietLight',
         background: 'light',
         theme: createBuiltInTheme(
-            '/web/src/vs/workbench/services/themes/media/theme-quietlight/themes/quietlight-color-theme.json',
+            '/web/src/workbench/services/themes/media/theme-quietlight/themes/quietlight-color-theme.json',
             ThemeTypeSelector.VS,
             'theme-quietlight'
         )
@@ -599,7 +599,7 @@ const additionalThemeVariants = {
         label: 'SolarizedDark',
         background: 'dark',
         theme: createBuiltInTheme(
-            '/web/src/vs/workbench/services/themes/media/theme-solarized-dark/themes/solarized-dark-color-theme.json',
+            '/web/src/workbench/services/themes/media/theme-solarized-dark/themes/solarized-dark-color-theme.json',
             ThemeTypeSelector.VS_DARK,
             'theme-solarized-dark'
         )
@@ -608,7 +608,7 @@ const additionalThemeVariants = {
         label: 'SolarizedLight',
         background: 'light',
         theme: createBuiltInTheme(
-            '/web/src/vs/workbench/services/themes/media/theme-solarized-light/themes/solarized-light-color-theme.json',
+            '/web/src/workbench/services/themes/media/theme-solarized-light/themes/solarized-light-color-theme.json',
             ThemeTypeSelector.VS,
             'theme-solarized-light'
         )

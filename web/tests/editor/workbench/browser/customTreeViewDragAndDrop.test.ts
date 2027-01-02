@@ -6,18 +6,18 @@
 import assert from 'assert';
 
 import { ElementsDragAndDropData } from '@/ui/base/list/listView.js';
-import { asPromise, DeferredPromise } from '@/vs/base/common/async.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { createStringDataTransferItem, VSDataTransfer } from '@/vs/base/common/dataTransfer.js';
+import { asPromise, DeferredPromise } from '@/base/common/async.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { createStringDataTransferItem, VSDataTransfer } from '@/base/common/dataTransfer.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { TreeViewsDnDService } from '@/vs/editor/common/services/treeViewsDnd.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { ILabelService } from '@/vs/platform/label/common/label.js';
-import { NullLogService } from '@/vs/platform/log/common/log.js';
+import { TreeViewsDnDService } from '@/editor/common/services/treeViewsDnd.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { ILabelService } from '@/platform/label/common/label.js';
+import { NullLogService } from '@/platform/log/common/log.js';
 
 import { CustomTreeViewDragAndDrop } from '@/ui/workbench/parts/views/treeView.js';
-import { ITreeItem, TreeItemCollapsibleState } from '@/vs/workbench/common/views.js';
+import { ITreeItem, TreeItemCollapsibleState } from '@/workbench/common/views.js';
 
 suite('CustomTreeViewDragAndDrop', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

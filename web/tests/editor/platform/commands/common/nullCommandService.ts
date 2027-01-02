@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { Disposable } from '@/base/common/lifecycle.js';
 
-import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { ICommandService } from '@/platform/commands/common/commands.js';
 
 export const NullCommandService: ICommandService = {
     _serviceBrand: undefined,

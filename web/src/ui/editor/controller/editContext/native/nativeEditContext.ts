@@ -3,34 +3,34 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { handleAsync } from '@/vs/base/common/errors.js';
+import { handleAsync } from '@/base/common/errors.js';
 import '@/ui/editor/controller/editContext/native/nativeEditContext.css';
-import { isFirefox } from '@/vs/base/browser/browser.js';
+import { isFirefox } from '@/base/browser/browser.js';
 import {
     addDisposableListener,
     getActiveElement,
     getShadowRoot,
     getWindow,
     getWindowId
-} from '@/vs/base/browser/dom.js';
-import { FastDomNode } from '@/vs/base/browser/fastDomNode.js';
-import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
-import { inputLatency } from '@/vs/base/browser/performance.js';
-import { asPromise, disposableTimeout } from '@/vs/base/common/async.js';
-import { IME } from '@/vs/base/common/ime.js';
-import { KeyCode } from '@/vs/base/common/keyCodes.js';
-import { MutableDisposable } from '@/vs/base/common/lifecycle.js';
-import { isHighSurrogate, isLowSurrogate } from '@/vs/base/common/strings.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { ILogService } from '@/vs/platform/log/common/log.js';
+} from '@/base/browser/dom.js';
+import { FastDomNode } from '@/base/browser/fastDomNode.js';
+import { StandardKeyboardEvent } from '@/base/browser/keyboardEvent.js';
+import { inputLatency } from '@/base/browser/performance.js';
+import { asPromise, disposableTimeout } from '@/base/common/async.js';
+import { IME } from '@/base/common/ime.js';
+import { KeyCode } from '@/base/common/keyCodes.js';
+import { MutableDisposable } from '@/base/common/lifecycle.js';
+import { isHighSurrogate, isLowSurrogate } from '@/base/common/strings.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { ILogService } from '@/platform/log/common/log.js';
 
-import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
-import { Position } from '@/vs/editor/common/core/position.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
-import { Selection } from '@/vs/editor/common/core/selection.js';
-import { PositionOffsetTransformer } from '@/vs/editor/common/core/text/positionToOffset.js';
-import { EndOfLinePreference, IModelDeltaDecoration } from '@/vs/editor/common/model.js';
+import { EditorOption } from '@/editor/common/config/editorOptions.js';
+import { Position } from '@/editor/common/core/position.js';
+import { Range } from '@/editor/common/core/range.js';
+import { OffsetRange } from '@/editor/common/core/ranges/offsetRange.js';
+import { Selection } from '@/editor/common/core/selection.js';
+import { PositionOffsetTransformer } from '@/editor/common/core/text/positionToOffset.js';
+import { EndOfLinePreference, IModelDeltaDecoration } from '@/editor/common/model.js';
 import {
     ViewConfigurationChangedEvent,
     ViewCursorStateChangedEvent,
@@ -42,18 +42,18 @@ import {
     ViewLinesInsertedEvent,
     ViewScrollChangedEvent,
     ViewZonesChangedEvent
-} from '@/vs/editor/common/viewEvents.js';
-import { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
-import { IEditorAriaOptions } from '@/vs/editor/browser/editorBrowser.js';
+} from '@/editor/common/viewEvents.js';
+import { ViewContext } from '@/editor/common/viewModel/viewContext.js';
+import { IEditorAriaOptions } from '@/editor/browser/editorBrowser.js';
 import { HorizontalPosition, RenderingContext, RestrictedRenderingContext } from '@/ui/editor/view/renderingContext.js';
 import { ViewController } from '@/ui/editor/view/viewController.js';
-import { createClipboardCopyEvent, createClipboardPasteEvent } from '@/vs/editor/browser/controller/editContext/clipboardUtils.js';
-import { AbstractEditContext } from '@/vs/editor/browser/controller/editContext/editContext.js';
+import { createClipboardCopyEvent, createClipboardPasteEvent } from '@/editor/browser/controller/editContext/clipboardUtils.js';
+import { AbstractEditContext } from '@/editor/browser/controller/editContext/editContext.js';
 import { IVisibleRangeProvider } from '@/ui/editor/controller/editContext/textArea/textAreaEditContext.js';
-import { EditContext } from '@/vs/editor/browser/controller/editContext/native/editContextFactory.js';
-import { NativeEditContextRegistry } from '@/vs/editor/browser/controller/editContext/native/nativeEditContextRegistry.js';
-import { editContextAddDisposableListener, FocusTracker, ITypeData } from '@/vs/editor/browser/controller/editContext/native/nativeEditContextUtils.js';
-import { ScreenReaderSupport } from '@/vs/editor/browser/controller/editContext/native/screenReaderSupport.js';
+import { EditContext } from '@/editor/browser/controller/editContext/native/editContextFactory.js';
+import { NativeEditContextRegistry } from '@/editor/browser/controller/editContext/native/nativeEditContextRegistry.js';
+import { editContextAddDisposableListener, FocusTracker, ITypeData } from '@/editor/browser/controller/editContext/native/nativeEditContextUtils.js';
+import { ScreenReaderSupport } from '@/editor/browser/controller/editContext/native/screenReaderSupport.js';
 
 // Corresponds to classes in nativeEditContext.css
 enum CompositionClassName {

@@ -5,33 +5,33 @@
 
 import assert from 'assert';
 
-import { asPromise, DeferredPromise, timeout } from '@/vs/base/common/async.js';
-import { Emitter, Event, ValueWithChangeEvent } from '@/vs/base/common/event.js';
-import { DisposableStore, IReference, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { Schemas } from '@/vs/base/common/network.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { asPromise, DeferredPromise, timeout } from '@/base/common/async.js';
+import { Emitter, Event, ValueWithChangeEvent } from '@/base/common/event.js';
+import { DisposableStore, IReference, toDisposable } from '@/base/common/lifecycle.js';
+import { Schemas } from '@/base/common/network.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite, toResource } from '@web/tests/editor/core/common/utils.js';
-import { IDiffProviderFactoryService } from '@/vs/editor/browser/widget/diffEditor/diffProviderFactoryService.js';
-import { RefCounted } from '@/vs/editor/browser/widget/diffEditor/utils.js';
-import { DiffItemSource, IDocumentDiffItem } from '@/vs/editor/browser/widget/multiDiffEditor/model.js';
-import { MultiDiffEditorViewModel } from '@/vs/editor/browser/widget/multiDiffEditor/multiDiffEditorViewModel.js';
-import { ITextModel } from '@/vs/editor/common/model.js';
-import { createTextBufferFactory } from '@/vs/editor/common/model/textModel.js';
-import { IResolvedTextEditorModel, ITextModelService } from '@/vs/editor/common/services/resolverService.js';
+import { IDiffProviderFactoryService } from '@/editor/browser/widget/diffEditor/diffProviderFactoryService.js';
+import { RefCounted } from '@/editor/browser/widget/diffEditor/utils.js';
+import { DiffItemSource, IDocumentDiffItem } from '@/editor/browser/widget/multiDiffEditor/model.js';
+import { MultiDiffEditorViewModel } from '@/editor/browser/widget/multiDiffEditor/multiDiffEditorViewModel.js';
+import { ITextModel } from '@/editor/common/model.js';
+import { createTextBufferFactory } from '@/editor/common/model/textModel.js';
+import { IResolvedTextEditorModel, ITextModelService } from '@/editor/common/services/resolverService.js';
 import { TestDiffProviderFactoryService } from '@web/tests/editor/editor/browser/diff/testDiffProviderFactoryService.js';
-import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
+import { SyncDescriptor } from '@/platform/instantiation/common/descriptors.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { ServiceCollection } from '@/platform/instantiation/common/serviceCollection.js';
 
-import { TextResourceEditorInput } from '@/vs/workbench/common/editor/textResourceEditorInput.js';
-import { TextResourceEditorModel } from '@/vs/workbench/common/editor/textResourceEditorModel.js';
-import { ILanguageDetectionService } from '@/vs/workbench/services/languageDetection/common/languageDetectionWorkerService.js';
-import { TextFileEditorModel } from '@/vs/workbench/services/textfile/common/textFileEditorModel.js';
-import { TextFileEditorModelManager } from '@/vs/workbench/services/textfile/common/textFileEditorModelManager.js';
-import { snapshotToString } from '@/vs/workbench/services/textfile/common/textfiles.js';
-import { TextModelResolverService } from '@/vs/workbench/services/textmodelResolver/common/textModelResolverService.js';
-import { UntitledTextEditorInput } from '@/vs/workbench/services/untitled/common/untitledTextEditorInput.js';
+import { TextResourceEditorInput } from '@/workbench/common/editor/textResourceEditorInput.js';
+import { TextResourceEditorModel } from '@/workbench/common/editor/textResourceEditorModel.js';
+import { ILanguageDetectionService } from '@/workbench/services/languageDetection/common/languageDetectionWorkerService.js';
+import { TextFileEditorModel } from '@/workbench/services/textfile/common/textFileEditorModel.js';
+import { TextFileEditorModelManager } from '@/workbench/services/textfile/common/textFileEditorModelManager.js';
+import { snapshotToString } from '@/workbench/services/textfile/common/textfiles.js';
+import { TextModelResolverService } from '@/workbench/services/textmodelResolver/common/textModelResolverService.js';
+import { UntitledTextEditorInput } from '@/workbench/services/untitled/common/untitledTextEditorInput.js';
 import {
     ITestTextFileEditorModelManager,
     TestServiceAccessor,

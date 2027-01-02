@@ -7,7 +7,7 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { linkPresentationProviderKinds } from '@/vs/workbench/services/dataChannel/browser/dataChannelService.js';
+import { linkPresentationProviderKinds } from '@/workbench/services/dataChannel/browser/dataChannelService.js';
 
 suite('DataChannelService', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

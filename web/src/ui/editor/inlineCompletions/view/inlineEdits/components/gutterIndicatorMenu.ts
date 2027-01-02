@@ -7,14 +7,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { ChildNode, LiveElement, n } from '@/vs/base/browser/dom.js';
+import { ChildNode, LiveElement, n } from '@/base/browser/dom.js';
 import { ActionBar, IActionBarOptions } from '@/ui/base/actionbar/actionbar.js';
 import { renderIcon } from '@/ui/base/iconLabel/iconLabels.js';
 import { KeybindingLabel } from '@/ui/base/keybindingLabel/keybindingLabel.js';
-import { IAction } from '@/vs/base/common/actions.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { handleAsync, onUnexpectedError } from '@/vs/base/common/errors.js';
-import { ResolvedKeybinding } from '@/vs/base/common/keybindings.js';
+import { IAction } from '@/base/common/actions.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { handleAsync, onUnexpectedError } from '@/base/common/errors.js';
+import { ResolvedKeybinding } from '@/base/common/keybindings.js';
 import {
     autorun,
     constObservable,
@@ -22,31 +22,31 @@ import {
     IObservable,
     observableFromEvent,
     observableValue
-} from '@/vs/base/common/observable.js';
-import { OS } from '@/vs/base/common/platform.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import { localize } from '@/vs/nls.js';
-import { ICommandService } from '@/vs/platform/commands/common/commands.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { nativeHoverDelegate } from '@/vs/platform/hover/browser/hover.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { defaultKeybindingLabelStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
+} from '@/base/common/observable.js';
+import { OS } from '@/base/common/platform.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import { localize } from '@/nls.js';
+import { ICommandService } from '@/platform/commands/common/commands.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { nativeHoverDelegate } from '@/platform/hover/browser/hover.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { defaultKeybindingLabelStyles } from '@/platform/theme/browser/defaultStyles.js';
 import {
     asCssVariable,
     descriptionForeground,
     editorActionListForeground,
     editorHoverBorder
-} from '@/vs/platform/theme/common/colorRegistry.js';
+} from '@/platform/theme/common/colorRegistry.js';
 
-import { ObservableCodeEditor } from '@/vs/editor/browser/observableCodeEditor.js';
-import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { ObservableCodeEditor } from '@/editor/browser/observableCodeEditor.js';
+import { EditorOption } from '@/editor/common/config/editorOptions.js';
 import {
     hideInlineCompletionId,
     inlineSuggestCommitAlternativeActionId,
     inlineSuggestCommitId,
     toggleShowCollapsedId
-} from '@/vs/editor/contrib/inlineCompletions/browser/controller/commandIds.js';
-import { FirstFnArg } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/utils/utils.js';
+} from '@/editor/contrib/inlineCompletions/browser/controller/commandIds.js';
+import { FirstFnArg } from '@/editor/contrib/inlineCompletions/browser/view/inlineEdits/utils/utils.js';
 import { InlineSuggestionGutterMenuData } from '@/ui/editor/inlineCompletions/view/inlineEdits/components/gutterIndicatorView.js';
 
 export class GutterIndicatorMenuContent {

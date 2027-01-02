@@ -5,19 +5,19 @@
 
 import assert from 'assert';
 
-import { getWindow } from '@/vs/base/browser/dom.js';
-import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { constObservable, observableValue } from '@/vs/base/common/observable.js';
+import { getWindow } from '@/base/browser/dom.js';
+import { DisposableStore, toDisposable } from '@/base/common/lifecycle.js';
+import { constObservable, observableValue } from '@/base/common/observable.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 import { CodeEditorWidget } from '@/ui/editor/widget/codeEditor/codeEditorWidget.js';
-import { EDITOR_FONT_DEFAULTS } from '@/vs/editor/common/config/fontInfo.js';
-import { TextEdit, TextReplacement } from '@/vs/editor/common/core/edits/textEdit.js';
-import { Position } from '@/vs/editor/common/core/position.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { EditSources } from '@/vs/editor/common/textModelEditSource.js';
-import { InlineCompletionEditorType } from '@/vs/editor/contrib/inlineCompletions/browser/model/provideInlineCompletions.js';
-import { InlineEditTabAction } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsViewInterface.js';
+import { EDITOR_FONT_DEFAULTS } from '@/editor/common/config/fontInfo.js';
+import { TextEdit, TextReplacement } from '@/editor/common/core/edits/textEdit.js';
+import { Position } from '@/editor/common/core/position.js';
+import { Range } from '@/editor/common/core/range.js';
+import { EditSources } from '@/editor/common/textModelEditSource.js';
+import { InlineCompletionEditorType } from '@/editor/contrib/inlineCompletions/browser/model/provideInlineCompletions.js';
+import { InlineEditTabAction } from '@/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsViewInterface.js';
 import { InlineEditsInsertionView } from '@/ui/editor/inlineCompletions/view/inlineEdits/inlineEditsViews/inlineEditsInsertionView.js';
 import { InlineSuggestionsView } from '@/ui/editor/inlineCompletions/view/inlineSuggestionsView.js';
 import { createCodeEditorServices } from '@web/tests/editor/editor/browser/testCodeEditor.js';

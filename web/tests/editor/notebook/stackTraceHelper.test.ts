@@ -6,7 +6,7 @@
 import { describe, test } from 'bun:test';
 import assert from 'node:assert/strict';
 
-import { formatStackTrace } from '@/vs/workbench/contrib/notebook/browser/renderer/stackTraceHelper';
+import { formatStackTrace } from '@/workbench/contrib/notebook/browser/renderer/stackTraceHelper';
 
 // The stack frames for these tests can be retreived by using the raw json for a notebook with an error
 describe('StackTraceHelper', () => {

@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Emitter } from '@/vs/base/common/event.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { Emitter } from '@/base/common/event.js';
+import { ThemeIcon } from '@/base/common/themables.js';
 import { Widget } from '@/ui/base/widget.js';
 import '@/ui/base/radio/radio.css';
-import { KeyCode } from '@/vs/base/common/keyCodes.js';
-import { Disposable, DisposableMap, DisposableStore, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { $, addDisposableListener, DisposableResizeObserver, EventHelper, EventType, getWindow } from '@/vs/base/browser/dom.js';
-import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import { KeyCode } from '@/base/common/keyCodes.js';
+import { Disposable, DisposableMap, DisposableStore, IDisposable, toDisposable } from '@/base/common/lifecycle.js';
+import { $, addDisposableListener, DisposableResizeObserver, EventHelper, EventType, getWindow } from '@/base/browser/dom.js';
+import { StandardKeyboardEvent } from '@/base/browser/keyboardEvent.js';
 import { Button } from '@/ui/base/button/button.js';
 import { IHoverDelegate } from '@/ui/base/hover/hoverDelegate.js';
 import { createInstantHoverDelegate } from '@/ui/base/hover/hoverDelegateFactory.js';

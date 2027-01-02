@@ -5,17 +5,17 @@
 
 import assert from 'assert';
 
-import { timeout } from '@/vs/base/common/async.js';
-import { isCancellationError } from '@/vs/base/common/errors.js';
-import { generateUuid } from '@/vs/base/common/uuid.js';
+import { timeout } from '@/base/common/async.js';
+import { isCancellationError } from '@/base/common/errors.js';
+import { generateUuid } from '@/base/common/uuid.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IExtensionLockService } from '@/vs/platform/extensions/common/extensionLock.js';
-import { NullLogService } from '@/vs/platform/log/common/log.js';
+import { IExtensionLockService } from '@/platform/extensions/common/extensionLock.js';
+import { NullLogService } from '@/platform/log/common/log.js';
 
 import {
     WebLocksExtensionLockService,
     WindowExtensionLockService
-} from '@/vs/workbench/services/extensions/browser/extensionLockService.js';
+} from '@/workbench/services/extensions/browser/extensionLockService.js';
 
 suite('ExtensionLockService (browser)', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

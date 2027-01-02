@@ -10,7 +10,7 @@ import {
     ExplorerFileNestingTrie,
     PreTrie,
     SufTrie
-} from '@/vs/workbench/contrib/files/common/explorerFileNestingTrie.js';
+} from '@/workbench/contrib/files/common/explorerFileNestingTrie.js';
 
 const fakeFilenameAttributes = { dirname: 'mydir', basename: '', extname: '' };
 

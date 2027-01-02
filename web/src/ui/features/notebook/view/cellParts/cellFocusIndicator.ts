@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as DOM from '@/vs/base/browser/dom.js';
-import { FastDomNode } from '@/vs/base/browser/fastDomNode.js';
+import * as DOM from '@/base/browser/dom.js';
+import { FastDomNode } from '@/base/browser/fastDomNode.js';
 
-import { CellKind } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
-import { CodeCellLayoutInfo, ICellViewModel, INotebookEditorDelegate } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
-import { CodeCellViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/codeCellViewModel.js';
-import { MarkupCellViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/markupCellViewModel.js';
+import { CellKind } from '@/workbench/contrib/notebook/common/notebookCommon.js';
+import { CodeCellLayoutInfo, ICellViewModel, INotebookEditorDelegate } from '@/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { CodeCellViewModel } from '@/workbench/contrib/notebook/browser/viewModel/codeCellViewModel.js';
+import { MarkupCellViewModel } from '@/workbench/contrib/notebook/browser/viewModel/markupCellViewModel.js';
 import { CellContentPart } from '@/ui/features/notebook/view/cellPart.js';
 import { CellTitleToolbarPart } from '@/ui/features/notebook/view/cellParts/cellToolbars.js';
 

@@ -5,8 +5,8 @@
 
 import assert from 'assert';
 
-import { Event } from '@/vs/base/common/event.js';
-import { equals } from '@/vs/base/common/objects.js';
+import { Event } from '@/base/common/event.js';
+import { equals } from '@/base/common/objects.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 import {
@@ -14,10 +14,10 @@ import {
     Extensions,
     IConfigurationNode,
     IConfigurationRegistry
-} from '@/vs/platform/configuration/common/configurationRegistry.js';
-import { DefaultConfiguration } from '@/vs/platform/configuration/common/configurations.js';
-import { NullLogService } from '@/vs/platform/log/common/log.js';
-import { Registry } from '@/vs/platform/registry/common/platform.js';
+} from '@/platform/configuration/common/configurationRegistry.js';
+import { DefaultConfiguration } from '@/platform/configuration/common/configurations.js';
+import { NullLogService } from '@/platform/log/common/log.js';
+import { Registry } from '@/platform/registry/common/platform.js';
 import { restoreConfigurationRegistryAfterSuite } from '@web/tests/editor/platform/configuration/common/configurationRegistryTestUtils.js';
 
 suite('DefaultConfiguration', () => {

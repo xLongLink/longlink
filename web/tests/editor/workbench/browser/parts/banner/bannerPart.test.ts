@@ -5,13 +5,13 @@
 
 import assert from 'assert';
 
-import { $, append } from '@/vs/base/browser/dom.js';
-import { mainWindow } from '@/vs/base/browser/window.js';
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { $, append } from '@/base/browser/dom.js';
+import { mainWindow } from '@/base/browser/window.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 import { BannerPart } from '@/ui/workbench/parts/banner/bannerPart.js';
-import { IBannerItem } from '@/vs/workbench/services/banner/browser/bannerService.js';
+import { IBannerItem } from '@/workbench/services/banner/browser/bannerService.js';
 import { workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 
 suite('BannerPart', () => {

@@ -7,7 +7,7 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { ComputedEditorOptions } from '@/vs/editor/browser/config/editorConfiguration.js';
+import { ComputedEditorOptions } from '@/editor/browser/config/editorConfiguration.js';
 import {
     EditorLayoutInfo,
     EditorLayoutInfoComputer,
@@ -19,7 +19,7 @@ import {
     InternalEditorScrollbarOptions,
     RenderLineNumbersType,
     RenderMinimap
-} from '@/vs/editor/common/config/editorOptions.js';
+} from '@/editor/common/config/editorOptions.js';
 
 interface IEditorLayoutProviderOpts {
     readonly outerWidth: number;

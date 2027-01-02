@@ -4,22 +4,22 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { SuggestDetailsPopup } from '@/ui/base/suggestDetailsPopup.js';
-import * as dom from '@/vs/base/browser/dom.js';
+import * as dom from '@/base/browser/dom.js';
 import { DomScrollableElement } from '@/ui/base/scrollbar/scrollableElement.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { MarkdownString } from '@/vs/base/common/htmlContent.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import * as nls from '@/vs/nls.js';
-import { IMarkdownRendererService } from '@/vs/platform/markdown/browser/markdownRenderer.js';
-import { isHighContrast } from '@/vs/platform/theme/common/theme.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { MarkdownString } from '@/base/common/htmlContent.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import * as nls from '@/nls.js';
+import { IMarkdownRendererService } from '@/platform/markdown/browser/markdownRenderer.js';
+import { isHighContrast } from '@/platform/theme/common/theme.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
 
-import { ICodeEditor, IOverlayWidget, IOverlayWidgetPosition } from '@/vs/editor/browser/editorBrowser.js';
-import { getEditorMarkdownSanitizerConfig } from '@/vs/editor/browser/editorMarkdownSanitizer.js';
-import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
-import { CompletionItem } from '@/vs/editor/contrib/suggest/browser/suggest.js';
+import { ICodeEditor, IOverlayWidget, IOverlayWidgetPosition } from '@/editor/browser/editorBrowser.js';
+import { getEditorMarkdownSanitizerConfig } from '@/editor/browser/editorMarkdownSanitizer.js';
+import { EditorOption } from '@/editor/common/config/editorOptions.js';
+import { CompletionItem } from '@/editor/contrib/suggest/browser/suggest.js';
 
 export function canExpandCompletionItem(item: CompletionItem | undefined): boolean {
     return (

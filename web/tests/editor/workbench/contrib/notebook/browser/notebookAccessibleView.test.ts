@@ -5,29 +5,29 @@
 
 import assert from 'assert';
 
-import { asPromise } from '@/vs/base/common/async.js';
-import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { asPromise } from '@/base/common/async.js';
+import { VSBuffer } from '@/base/common/buffer.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { IVisibleEditorPane } from '@/vs/workbench/common/editor.js';
-import { getAccessibleOutputProvider } from '@/vs/workbench/contrib/notebook/browser/notebookAccessibleView.js';
+import { IVisibleEditorPane } from '@/workbench/common/editor.js';
+import { getAccessibleOutputProvider } from '@/workbench/contrib/notebook/browser/notebookAccessibleView.js';
 import {
     IActiveNotebookEditor,
     ICellOutputViewModel,
     ICellViewModel,
     INotebookViewModel
-} from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
-import { NotebookCellTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookCellTextModel.js';
-import { NotebookTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
+} from '@/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { NotebookCellTextModel } from '@/workbench/contrib/notebook/common/model/notebookCellTextModel.js';
+import { NotebookTextModel } from '@/workbench/contrib/notebook/common/model/notebookTextModel.js';
 import {
     ICellOutput,
     IOrderedMimeType,
     IOutputDto,
     NOTEBOOK_EDITOR_ID
-} from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
-import { ICellRange } from '@/vs/workbench/contrib/notebook/common/notebookRange.js';
-import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+} from '@/workbench/contrib/notebook/common/notebookCommon.js';
+import { ICellRange } from '@/workbench/contrib/notebook/common/notebookRange.js';
+import { IEditorService } from '@/workbench/services/editor/common/editorService.js';
 
 function textOutput(text: string, mime = 'text/plain'): IOutputDto {
     return { outputId: `out-${mime}-${text}`, outputs: [{ mime, data: VSBuffer.fromString(text) }] };

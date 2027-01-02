@@ -5,23 +5,23 @@
 
 import assert from 'assert';
 
-import { CharCode } from '@/vs/base/common/charCode.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import * as platform from '@/vs/base/common/platform.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { CharCode } from '@/base/common/charCode.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import * as platform from '@/base/common/platform.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 
-import { EditOperation } from '@/vs/editor/common/core/editOperation.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { Selection } from '@/vs/editor/common/core/selection.js';
-import { StringBuilder } from '@/vs/editor/common/core/stringBuilder.js';
-import { DefaultEndOfLine, ITextBuffer, ITextBufferFactory, ITextSnapshot } from '@/vs/editor/common/model.js';
-import { createTextBuffer } from '@/vs/editor/common/model/textModel.js';
-import { IModelService } from '@/vs/editor/common/services/model.js';
-import { ModelService } from '@/vs/editor/common/services/modelService.js';
+import { EditOperation } from '@/editor/common/core/editOperation.js';
+import { Range } from '@/editor/common/core/range.js';
+import { Selection } from '@/editor/common/core/selection.js';
+import { StringBuilder } from '@/editor/common/core/stringBuilder.js';
+import { DefaultEndOfLine, ITextBuffer, ITextBufferFactory, ITextSnapshot } from '@/editor/common/model.js';
+import { createTextBuffer } from '@/editor/common/model/textModel.js';
+import { IModelService } from '@/editor/common/services/model.js';
+import { ModelService } from '@/editor/common/services/modelService.js';
 import { createModelServices, createTextModel } from '@web/tests/editor/editor/common/testTextModel.js';
 
 const GENERATE_TESTS = false;

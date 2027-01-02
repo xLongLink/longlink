@@ -13,23 +13,23 @@ import {
     isAncestor,
     isEditableElement,
     show
-} from '@/vs/base/browser/dom.js';
+} from '@/base/browser/dom.js';
 import { IBoundarySashes } from '@/ui/base/sash/sash.js';
-import { IAction } from '@/vs/base/common/actions.js';
-import { toErrorMessage } from '@/vs/base/common/errorMessage.js';
-import { isCancellationError, onUnexpectedError, toError } from '@/vs/base/common/errors.js';
-import { Emitter } from '@/vs/base/common/event.js';
-import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
-import Severity from '@/vs/base/common/severity.js';
-import { assertReturnsDefined } from '@/vs/base/common/types.js';
-import { localize } from '@/vs/nls.js';
-import { IDialogService, IPromptButton, IPromptCancelButton } from '@/vs/platform/dialogs/common/dialogs.js';
-import { EditorOpenSource, IEditorOptions } from '@/vs/platform/editor/common/editor.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { ILogService } from '@/vs/platform/log/common/log.js';
-import { IEditorProgressService, LongRunningOperation } from '@/vs/platform/progress/common/progress.js';
-import { Registry } from '@/vs/platform/registry/common/platform.js';
-import { IWorkspaceTrustManagementService } from '@/vs/platform/workspace/common/workspaceTrust.js';
+import { IAction } from '@/base/common/actions.js';
+import { toErrorMessage } from '@/base/common/errorMessage.js';
+import { isCancellationError, onUnexpectedError, toError } from '@/base/common/errors.js';
+import { Emitter } from '@/base/common/event.js';
+import { Disposable, DisposableStore } from '@/base/common/lifecycle.js';
+import Severity from '@/base/common/severity.js';
+import { assertReturnsDefined } from '@/base/common/types.js';
+import { localize } from '@/nls.js';
+import { IDialogService, IPromptButton, IPromptCancelButton } from '@/platform/dialogs/common/dialogs.js';
+import { EditorOpenSource, IEditorOptions } from '@/platform/editor/common/editor.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { ILogService } from '@/platform/log/common/log.js';
+import { IEditorProgressService, LongRunningOperation } from '@/platform/progress/common/progress.js';
+import { Registry } from '@/platform/registry/common/platform.js';
+import { IWorkspaceTrustManagementService } from '@/platform/workspace/common/workspaceTrust.js';
 
 import {
     EditorExtensions,
@@ -37,17 +37,17 @@ import {
     IEditorOpenContext,
     isEditorOpenError,
     IVisibleEditorPane
-} from '@/vs/workbench/common/editor.js';
-import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
-import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
-import { IWorkbenchLayoutService } from '@/vs/workbench/services/layout/browser/layoutService.js';
-import { IEditorPaneDescriptor, IEditorPaneRegistry } from '@/vs/workbench/browser/editor.js';
+} from '@/workbench/common/editor.js';
+import { EditorInput } from '@/workbench/common/editor/editorInput.js';
+import { IHostService } from '@/workbench/services/host/browser/host.js';
+import { IWorkbenchLayoutService } from '@/workbench/services/layout/browser/layoutService.js';
+import { IEditorPaneDescriptor, IEditorPaneRegistry } from '@/workbench/browser/editor.js';
 import {
     DEFAULT_EDITOR_MAX_DIMENSIONS,
     DEFAULT_EDITOR_MIN_DIMENSIONS,
     IEditorGroupView,
     IInternalEditorOpenOptions
-} from '@/vs/workbench/browser/parts/editor/editor.js';
+} from '@/workbench/browser/parts/editor/editor.js';
 import { EditorPane } from '@/ui/workbench/parts/editor/editorPane.js';
 import {
     ErrorPlaceholderEditor,

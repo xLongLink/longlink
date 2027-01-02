@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { equals } from '@/vs/base/common/arrays.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import type { Event } from '@/vs/base/common/event.js';
+import { equals } from '@/base/common/arrays.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import type { Event } from '@/base/common/event.js';
 
-import type { RGBA8 } from '@/vs/editor/common/core/misc/rgba.js';
-import { MinimapPosition } from '@/vs/editor/common/model.js';
+import type { RGBA8 } from '@/editor/common/core/misc/rgba.js';
+import { MinimapPosition } from '@/editor/common/model.js';
 import type { IMinimapPainter, IMinimapPainterFrame } from '@/ui/editor/viewParts/minimap/minimap.js';
 import type { MinimapCharRenderer } from '@/ui/editor/viewParts/minimap/minimapCharRenderer.js';
 import { EditorViewSurface, type IEditorViewSurfaceHost, packColor } from '@/ui/editor/viewParts/editorViewGpu/editorViewSurfaces.js';

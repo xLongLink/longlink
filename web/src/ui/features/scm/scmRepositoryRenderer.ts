@@ -4,34 +4,34 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@/ui/features/scm/media/scm.css';
-import { $, append } from '@/vs/base/browser/dom.js';
+import { $, append } from '@/base/browser/dom.js';
 import { IActionViewItemProvider } from '@/ui/base/actionbar/actionbar.js';
 import { CountBadge } from '@/ui/base/countBadge/countBadge.js';
 import { IconLabel } from '@/ui/base/iconLabel/iconLabel.js';
 import { IListRenderer } from '@/ui/base/list/list.js';
 import { ICompressibleTreeRenderer } from '@/ui/base/tree/objectTree.js';
 import { ITreeNode, ITreeRenderer } from '@/ui/base/tree/tree.js';
-import { ActionRunner, IAction } from '@/vs/base/common/actions.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { FuzzyScore } from '@/vs/base/common/filters.js';
-import { shorten } from '@/vs/base/common/labels.js';
-import { combinedDisposable, DisposableStore, IDisposable } from '@/vs/base/common/lifecycle.js';
-import { autorun, IObservable, observableSignalFromEvent } from '@/vs/base/common/observable.js';
-import { dirname } from '@/vs/base/common/resources.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { ActionRunner, IAction } from '@/base/common/actions.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { FuzzyScore } from '@/base/common/filters.js';
+import { shorten } from '@/base/common/labels.js';
+import { combinedDisposable, DisposableStore, IDisposable } from '@/base/common/lifecycle.js';
+import { autorun, IObservable, observableSignalFromEvent } from '@/base/common/observable.js';
+import { dirname } from '@/base/common/resources.js';
+import { ThemeIcon } from '@/base/common/themables.js';
 import { WorkbenchToolBar } from '@/ui/base/actions/toolbar.js';
-import { IMenuService, MenuId, MenuItemAction } from '@/vs/platform/actions/common/actions.js';
-import { ICommandService } from '@/vs/platform/commands/common/commands.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { ILabelService } from '@/vs/platform/label/common/label.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
-import { defaultCountBadgeStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
-import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
+import { IMenuService, MenuId, MenuItemAction } from '@/platform/actions/common/actions.js';
+import { ICommandService } from '@/platform/commands/common/commands.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/platform/contextview/browser/contextView.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { ILabelService } from '@/platform/label/common/label.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
+import { defaultCountBadgeStyles } from '@/platform/theme/browser/defaultStyles.js';
+import { IUriIdentityService } from '@/platform/uriIdentity/common/uriIdentity.js';
 
-import { ISCMProvider, ISCMRepository, ISCMViewService } from '@/vs/workbench/contrib/scm/common/scm.js';
-import { connectPrimaryMenu, getRepositoryResourceCount, isSCMRepository, StatusBarAction } from '@/vs/workbench/contrib/scm/browser/util.js';
+import { ISCMProvider, ISCMRepository, ISCMViewService } from '@/workbench/contrib/scm/common/scm.js';
+import { connectPrimaryMenu, getRepositoryResourceCount, isSCMRepository, StatusBarAction } from '@/workbench/contrib/scm/browser/util.js';
 
 export class RepositoryActionRunner extends ActionRunner {
     constructor(private readonly getSelectedRepositories: () => ISCMRepository[]) {

@@ -3,30 +3,30 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { registerActivityBarVisibilityAction } from '@/vs/workbench/browser/parts/sidebar/activityBarVisibilityAction.js';
+import { registerActivityBarVisibilityAction } from '@/workbench/browser/parts/sidebar/activityBarVisibilityAction.js';
 import '@/ui/workbench/parts/sidebar/media/sidebarpart.css';
-import '@/vs/workbench/browser/parts/sidebar/sidebarActions.js';
+import '@/workbench/browser/parts/sidebar/sidebarActions.js';
 import { ActionsOrientation } from '@/ui/base/actionbar/actionbar.js';
 import { AnchorAlignment } from '@/ui/base/contextview/contextview.js';
 import { LayoutPriority } from '@/ui/base/grid/grid.js';
 import { HoverPosition } from '@/ui/base/hover/hoverWidget.js';
 import { IBoundarySashes } from '@/ui/base/sash/sash.js';
-import { Separator } from '@/vs/base/common/actions.js';
-import { MutableDisposable } from '@/vs/base/common/lifecycle.js';
-import { assertReturnsDefined } from '@/vs/base/common/types.js';
-import { IMenuService, MenuId } from '@/vs/platform/actions/common/actions.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
-import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { INotificationService } from '@/vs/platform/notification/common/notification.js';
-import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
-import { contrastBorder } from '@/vs/platform/theme/common/colorRegistry.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { Separator } from '@/base/common/actions.js';
+import { MutableDisposable } from '@/base/common/lifecycle.js';
+import { assertReturnsDefined } from '@/base/common/types.js';
+import { IMenuService, MenuId } from '@/platform/actions/common/actions.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/platform/contextview/browser/contextView.js';
+import { IHoverService } from '@/platform/hover/browser/hover.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { INotificationService } from '@/platform/notification/common/notification.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/platform/storage/common/storage.js';
+import { contrastBorder } from '@/platform/theme/common/colorRegistry.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
 
-import { ActiveViewletContext, SidebarFocusContext } from '@/vs/workbench/common/contextkeys.js';
+import { ActiveViewletContext, SidebarFocusContext } from '@/workbench/common/contextkeys.js';
 import {
     ACTIVITY_BAR_BADGE_BACKGROUND,
     ACTIVITY_BAR_BADGE_FOREGROUND,
@@ -40,21 +40,21 @@ import {
     SIDE_BAR_FOREGROUND,
     SIDE_BAR_TITLE_BORDER,
     SIDE_BAR_TITLE_FOREGROUND
-} from '@/vs/workbench/common/theme.js';
-import { IViewDescriptorService, ViewContainerLocation } from '@/vs/workbench/common/views.js';
-import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+} from '@/workbench/common/theme.js';
+import { IViewDescriptorService, ViewContainerLocation } from '@/workbench/common/views.js';
+import { IExtensionService } from '@/workbench/services/extensions/common/extensions.js';
 import {
     ActivityBarPosition,
     IWorkbenchLayoutService,
     LayoutSettings,
     Parts,
     Position as SideBarPosition
-} from '@/vs/workbench/services/layout/browser/layoutService.js';
-import { Extensions } from '@/vs/workbench/browser/paneCompositeRegistry.js';
+} from '@/workbench/services/layout/browser/layoutService.js';
+import { Extensions } from '@/workbench/browser/paneCompositeRegistry.js';
 import { ActivityBarCompositeBar, ActivitybarPart } from '@/ui/workbench/parts/activitybar/activitybarPart.js';
 import { IPaneCompositeBarOptions } from '@/ui/workbench/parts/paneCompositeBar.js';
 import { AbstractPaneCompositePart, CompositeBarPosition } from '@/ui/workbench/parts/paneCompositePart.js';
-import { VisibleViewContainersTracker } from '@/vs/workbench/browser/parts/visibleViewContainersTracker.js';
+import { VisibleViewContainersTracker } from '@/workbench/browser/parts/visibleViewContainersTracker.js';
 
 const PRIMARY_SIDE_BAR_SASH_CLASS = 'primary-sidebar-sash';
 

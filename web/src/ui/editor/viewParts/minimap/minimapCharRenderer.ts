@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { toUint8 } from '@/vs/base/common/uint.js';
+import { toUint8 } from '@/base/common/uint.js';
 
-import { RGBA8 } from '@/vs/editor/common/core/misc/rgba.js';
+import { RGBA8 } from '@/editor/common/core/misc/rgba.js';
 import { Constants, getCharIndex } from '@/ui/editor/viewParts/minimap/minimapCharSheet.js';
 
 export class MinimapCharRenderer {

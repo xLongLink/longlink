@@ -10,7 +10,7 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/
 import {
     createObjectCollectionBuffer,
     type IObjectCollectionBuffer
-} from '@/vs/editor/browser/gpu/objectCollectionBuffer.js';
+} from '@/editor/browser/gpu/objectCollectionBuffer.js';
 
 suite('ObjectCollectionBuffer', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

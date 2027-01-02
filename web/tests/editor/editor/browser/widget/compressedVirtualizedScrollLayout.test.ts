@@ -5,16 +5,16 @@
 
 import assert from 'assert';
 
-import { Dimension } from '@/vs/base/browser/dom.js';
-import { timeout } from '@/vs/base/common/async.js';
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { Dimension } from '@/base/browser/dom.js';
+import { timeout } from '@/base/common/async.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
 import {
     constObservable,
     IObservable,
     ITransaction,
     observableValue,
     transaction
-} from '@/vs/base/common/observable.js';
+} from '@/base/common/observable.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 import {
@@ -22,13 +22,13 @@ import {
     computeCompressedVirtualizedScrollLayout,
     createAnchoredSizeEditBatch,
     mapLogicalPosition
-} from '@/vs/editor/browser/widget/multiDiffEditor/compressedVirtualizedScrollLayout.js';
+} from '@/editor/browser/widget/multiDiffEditor/compressedVirtualizedScrollLayout.js';
 import {
     CompressedVirtualizedScrollView,
     ICompressedVirtualizedScrollItem,
     ICompressedVirtualizedScrollItemContext
 } from '@/ui/editor/widget/multiDiffEditor/compressedVirtualizedScrollView.js';
-import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
+import { OffsetRange } from '@/editor/common/core/ranges/offsetRange.js';
 import { Random } from '@web/tests/editor/editor/common/core/random.js';
 
 suite('CompressedVirtualizedScrollLayout', () => {

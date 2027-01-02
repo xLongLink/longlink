@@ -19,18 +19,18 @@ import '@/ui/features/notebook/media/notebookKernelActionViewItem.css';
 import '@/ui/features/notebook/media/notebookOutline.css';
 import '@/ui/features/notebook/media/notebookChatEditController.css';
 import '@/ui/features/notebook/media/notebookChatEditorOverlay.css';
-import * as DOM from '@/vs/base/browser/dom.js';
-import * as domStylesheets from '@/vs/base/browser/domStylesheets.js';
-import { IMouseWheelEvent, StandardMouseEvent } from '@/vs/base/browser/mouseEvent.js';
-import { OverlayLayoutElement } from '@/vs/base/browser/overlayLayoutElement.js';
-import { PixelRatio } from '@/vs/base/browser/pixelRatio.js';
+import * as DOM from '@/base/browser/dom.js';
+import * as domStylesheets from '@/base/browser/domStylesheets.js';
+import { IMouseWheelEvent, StandardMouseEvent } from '@/base/browser/mouseEvent.js';
+import { OverlayLayoutElement } from '@/base/browser/overlayLayoutElement.js';
+import { PixelRatio } from '@/base/browser/pixelRatio.js';
 import { IListContextMenuEvent } from '@/ui/base/list/list.js';
-import { mainWindow } from '@/vs/base/browser/window.js';
-import { SequencerByKey } from '@/vs/base/common/async.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { Color, RGBA } from '@/vs/base/common/color.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
+import { mainWindow } from '@/base/browser/window.js';
+import { SequencerByKey } from '@/base/common/async.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { Color, RGBA } from '@/base/common/color.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { Emitter, Event } from '@/base/common/event.js';
 import {
     combinedDisposable,
     Disposable,
@@ -38,35 +38,35 @@ import {
     dispose,
     MutableDisposable,
     toDisposable
-} from '@/vs/base/common/lifecycle.js';
-import { Schemas } from '@/vs/base/common/network.js';
-import { setTimeout0 } from '@/vs/base/common/platform.js';
-import { extname, isEqual } from '@/vs/base/common/resources.js';
-import { URI } from '@/vs/base/common/uri.js';
-import { generateUuid } from '@/vs/base/common/uuid.js';
-import * as nls from '@/vs/nls.js';
-import { FontMeasurements } from '@/vs/editor/browser/config/fontMeasurements.js';
-import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
-import { EditorExtensionsRegistry } from '@/vs/editor/browser/editorExtensions.js';
-import { IEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
-import { EDITOR_FONT_DEFAULTS, FontInfo, sanitizeFontFamily } from '@/vs/editor/common/config/fontInfo.js';
-import { createBareFontInfoFromRawSettings } from '@/vs/editor/common/config/fontInfoFromSettings.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { Selection } from '@/vs/editor/common/core/selection.js';
-import { CopyPasteController } from '@/vs/editor/contrib/dropOrPasteInto/browser/copyPasteController.js';
-import { DropIntoEditorController } from '@/vs/editor/contrib/dropOrPasteInto/browser/dropIntoEditorController.js';
-import { FloatingEditorToolbar } from '@/vs/editor/contrib/floatingMenu/browser/floatingMenu.js';
-import { InlineCompletionsController } from '@/vs/editor/contrib/inlineCompletions/browser/controller/inlineCompletionsController.js';
-import { SuggestController } from '@/vs/editor/contrib/suggest/browser/suggestController.js';
-import { MenuId } from '@/vs/platform/actions/common/actions.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKey, IContextKeyService, RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
-import { registerZIndex, ZIndex } from '@/vs/platform/layout/browser/zIndexRegistry.js';
-import { IEditorProgressService, IProgressRunner } from '@/vs/platform/progress/common/progress.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+} from '@/base/common/lifecycle.js';
+import { Schemas } from '@/base/common/network.js';
+import { setTimeout0 } from '@/base/common/platform.js';
+import { extname, isEqual } from '@/base/common/resources.js';
+import { URI } from '@/base/common/uri.js';
+import { generateUuid } from '@/base/common/uuid.js';
+import * as nls from '@/nls.js';
+import { FontMeasurements } from '@/editor/browser/config/fontMeasurements.js';
+import { ICodeEditor } from '@/editor/browser/editorBrowser.js';
+import { EditorExtensionsRegistry } from '@/editor/browser/editorExtensions.js';
+import { IEditorOptions } from '@/editor/common/config/editorOptions.js';
+import { EDITOR_FONT_DEFAULTS, FontInfo, sanitizeFontFamily } from '@/editor/common/config/fontInfo.js';
+import { createBareFontInfoFromRawSettings } from '@/editor/common/config/fontInfoFromSettings.js';
+import { Range } from '@/editor/common/core/range.js';
+import { Selection } from '@/editor/common/core/selection.js';
+import { CopyPasteController } from '@/editor/contrib/dropOrPasteInto/browser/copyPasteController.js';
+import { DropIntoEditorController } from '@/editor/contrib/dropOrPasteInto/browser/dropIntoEditorController.js';
+import { FloatingEditorToolbar } from '@/editor/contrib/floatingMenu/browser/floatingMenu.js';
+import { InlineCompletionsController } from '@/editor/contrib/inlineCompletions/browser/controller/inlineCompletionsController.js';
+import { SuggestController } from '@/editor/contrib/suggest/browser/suggestController.js';
+import { MenuId } from '@/platform/actions/common/actions.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextKey, IContextKeyService, RawContextKey } from '@/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/platform/contextview/browser/contextView.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { ServiceCollection } from '@/platform/instantiation/common/serviceCollection.js';
+import { registerZIndex, ZIndex } from '@/platform/layout/browser/zIndexRegistry.js';
+import { IEditorProgressService, IProgressRunner } from '@/platform/progress/common/progress.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
 import {
     contrastBorder,
     errorForeground,
@@ -78,19 +78,19 @@ import {
     scrollbarSliderBackground,
     scrollbarSliderHoverBackground,
     transparent
-} from '@/vs/platform/theme/common/colorRegistry.js';
-import { ISizeService } from '@/vs/platform/theme/common/sizeService.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+} from '@/platform/theme/common/colorRegistry.js';
+import { ISizeService } from '@/platform/theme/common/sizeService.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
 
-import { FloatingEditorClickMenu } from '@/vs/workbench/browser/codeeditor.js';
+import { FloatingEditorClickMenu } from '@/workbench/browser/codeeditor.js';
 import { Part, PartOverlayCorners } from '@/ui/workbench/part.js';
-import { runIconForeground } from '@/vs/workbench/common/runColor.js';
-import { EDITOR_PANE_BACKGROUND, PANEL_BORDER, SIDE_BAR_BACKGROUND } from '@/vs/workbench/common/theme.js';
-import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IWorkbenchLayoutService, Parts } from '@/vs/workbench/services/layout/browser/layoutService.js';
-import { PreventDefaultContextMenuItemsContextKeyName } from '@/vs/workbench/contrib/webview/browser/webview.contribution.js';
-import { IWebviewElement } from '@/vs/workbench/contrib/webview/browser/webview.js';
-import { NotebookTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
+import { runIconForeground } from '@/workbench/common/runColor.js';
+import { EDITOR_PANE_BACKGROUND, PANEL_BORDER, SIDE_BAR_BACKGROUND } from '@/workbench/common/theme.js';
+import { IEditorGroupsService } from '@/workbench/services/editor/common/editorGroupsService.js';
+import { IWorkbenchLayoutService, Parts } from '@/workbench/services/layout/browser/layoutService.js';
+import { PreventDefaultContextMenuItemsContextKeyName } from '@/workbench/contrib/webview/browser/webview.contribution.js';
+import { IWebviewElement } from '@/workbench/contrib/webview/browser/webview.js';
+import { NotebookTextModel } from '@/workbench/contrib/notebook/common/model/notebookTextModel.js';
 import {
     CellEditType,
     CellKind,
@@ -98,23 +98,23 @@ import {
     NotebookFindScopeType,
     RENDERER_NOT_AVAILABLE,
     SelectionStateType
-} from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+} from '@/workbench/contrib/notebook/common/notebookCommon.js';
 import {
     NOTEBOOK_CURSOR_NAVIGATION_MODE,
     NOTEBOOK_EDITOR_EDITABLE,
     NOTEBOOK_EDITOR_FOCUSED,
     NOTEBOOK_OUTPUT_FOCUSED,
     NOTEBOOK_OUTPUT_INPUT_FOCUSED
-} from '@/vs/workbench/contrib/notebook/common/notebookContextKeys.js';
-import { INotebookExecutionService } from '@/vs/workbench/contrib/notebook/common/notebookExecutionService.js';
-import { INotebookKernelService } from '@/vs/workbench/contrib/notebook/common/notebookKernelService.js';
-import { INotebookLoggingService } from '@/vs/workbench/contrib/notebook/common/notebookLoggingService.js';
-import { NotebookPerfMarks } from '@/vs/workbench/contrib/notebook/common/notebookPerformance.js';
-import { cellRangesToIndexes, ICellRange } from '@/vs/workbench/contrib/notebook/common/notebookRange.js';
-import { INotebookRendererMessagingService } from '@/vs/workbench/contrib/notebook/common/notebookRendererMessagingService.js';
-import { INotebookService } from '@/vs/workbench/contrib/notebook/common/notebookService.js';
-import { CellFindMatchModel } from '@/vs/workbench/contrib/notebook/browser/contrib/find/findModel.js';
-import { NotebookAccessibilityProvider } from '@/vs/workbench/contrib/notebook/browser/notebookAccessibilityProvider.js';
+} from '@/workbench/contrib/notebook/common/notebookContextKeys.js';
+import { INotebookExecutionService } from '@/workbench/contrib/notebook/common/notebookExecutionService.js';
+import { INotebookKernelService } from '@/workbench/contrib/notebook/common/notebookKernelService.js';
+import { INotebookLoggingService } from '@/workbench/contrib/notebook/common/notebookLoggingService.js';
+import { NotebookPerfMarks } from '@/workbench/contrib/notebook/common/notebookPerformance.js';
+import { cellRangesToIndexes, ICellRange } from '@/workbench/contrib/notebook/common/notebookRange.js';
+import { INotebookRendererMessagingService } from '@/workbench/contrib/notebook/common/notebookRendererMessagingService.js';
+import { INotebookService } from '@/workbench/contrib/notebook/common/notebookService.js';
+import { CellFindMatchModel } from '@/workbench/contrib/notebook/browser/contrib/find/findModel.js';
+import { NotebookAccessibilityProvider } from '@/workbench/contrib/notebook/browser/notebookAccessibilityProvider.js';
 import {
     CellEditState,
     CellFindMatchWithIndex,
@@ -146,31 +146,31 @@ import {
     INotebookWebviewMessage,
     RenderOutputType,
     ScrollToRevealBehavior
-} from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
-import { NotebookCellLayoutManager } from '@/vs/workbench/contrib/notebook/browser/notebookCellLayoutManager.js';
-import { NotebookEditorExtensionsRegistry } from '@/vs/workbench/contrib/notebook/browser/notebookEditorExtensions.js';
-import { notebookDebug } from '@/vs/workbench/contrib/notebook/browser/notebookLogger.js';
-import { NotebookOptions, OutputInnerContainerTopPadding } from '@/vs/workbench/contrib/notebook/browser/notebookOptions.js';
-import { NotebookCellStateChangedEvent, NotebookLayoutChangedEvent, NotebookLayoutInfo } from '@/vs/workbench/contrib/notebook/browser/notebookViewEvents.js';
-import { INotebookEditorService } from '@/vs/workbench/contrib/notebook/browser/services/notebookEditorService.js';
-import { CellContextKeyManager } from '@/vs/workbench/contrib/notebook/browser/view/cellParts/cellContextKeys.js';
-import { CellDragAndDropController } from '@/vs/workbench/contrib/notebook/browser/view/cellParts/cellDnd.js';
-import { NotebookCellEditorPool } from '@/vs/workbench/contrib/notebook/browser/view/notebookCellEditorPool.js';
+} from '@/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { NotebookCellLayoutManager } from '@/workbench/contrib/notebook/browser/notebookCellLayoutManager.js';
+import { NotebookEditorExtensionsRegistry } from '@/workbench/contrib/notebook/browser/notebookEditorExtensions.js';
+import { notebookDebug } from '@/workbench/contrib/notebook/browser/notebookLogger.js';
+import { NotebookOptions, OutputInnerContainerTopPadding } from '@/workbench/contrib/notebook/browser/notebookOptions.js';
+import { NotebookCellStateChangedEvent, NotebookLayoutChangedEvent, NotebookLayoutInfo } from '@/workbench/contrib/notebook/browser/notebookViewEvents.js';
+import { INotebookEditorService } from '@/workbench/contrib/notebook/browser/services/notebookEditorService.js';
+import { CellContextKeyManager } from '@/workbench/contrib/notebook/browser/view/cellParts/cellContextKeys.js';
+import { CellDragAndDropController } from '@/workbench/contrib/notebook/browser/view/cellParts/cellDnd.js';
+import { NotebookCellEditorPool } from '@/workbench/contrib/notebook/browser/view/notebookCellEditorPool.js';
 import { ListViewInfoAccessor, NOTEBOOK_WEBVIEW_BOUNDARY, NotebookCellList } from '@/ui/features/notebook/view/notebookCellList.js';
-import { INotebookCellList } from '@/vs/workbench/contrib/notebook/browser/view/notebookRenderingCommon.js';
+import { INotebookCellList } from '@/workbench/contrib/notebook/browser/view/notebookRenderingCommon.js';
 import { BackLayerWebView } from '@/ui/features/notebook/view/renderers/backLayerWebView.js';
 import { CodeCellRenderer, MarkupCellRenderer, NotebookCellListDelegate } from '@/ui/features/notebook/view/renderers/cellRenderer.js';
-import { IAckOutputHeight, IMarkupCellInitialization } from '@/vs/workbench/contrib/notebook/browser/view/renderers/webviewMessages.js';
-import { BaseCellEditorOptions } from '@/vs/workbench/contrib/notebook/browser/viewModel/cellEditorOptions.js';
-import { CodeCellViewModel, outputDisplayLimit } from '@/vs/workbench/contrib/notebook/browser/viewModel/codeCellViewModel.js';
-import { NotebookEventDispatcher } from '@/vs/workbench/contrib/notebook/browser/viewModel/eventDispatcher.js';
-import { MarkupCellViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/markupCellViewModel.js';
-import { CellViewModel, NotebookViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/notebookViewModelImpl.js';
-import { ViewContext } from '@/vs/workbench/contrib/notebook/browser/viewModel/viewContext.js';
+import { IAckOutputHeight, IMarkupCellInitialization } from '@/workbench/contrib/notebook/browser/view/renderers/webviewMessages.js';
+import { BaseCellEditorOptions } from '@/workbench/contrib/notebook/browser/viewModel/cellEditorOptions.js';
+import { CodeCellViewModel, outputDisplayLimit } from '@/workbench/contrib/notebook/browser/viewModel/codeCellViewModel.js';
+import { NotebookEventDispatcher } from '@/workbench/contrib/notebook/browser/viewModel/eventDispatcher.js';
+import { MarkupCellViewModel } from '@/workbench/contrib/notebook/browser/viewModel/markupCellViewModel.js';
+import { CellViewModel, NotebookViewModel } from '@/workbench/contrib/notebook/browser/viewModel/notebookViewModelImpl.js';
+import { ViewContext } from '@/workbench/contrib/notebook/browser/viewModel/viewContext.js';
 import { NotebookStickyScroll } from '@/ui/features/notebook/viewParts/notebookEditorStickyScroll.js';
 import { NotebookEditorWorkbenchToolbar } from '@/ui/features/notebook/viewParts/notebookEditorToolbar.js';
-import { NotebookEditorContextKeys } from '@/vs/workbench/contrib/notebook/browser/viewParts/notebookEditorWidgetContextKeys.js';
-import { NotebookHorizontalTracker } from '@/vs/workbench/contrib/notebook/browser/viewParts/notebookHorizontalTracker.js';
+import { NotebookEditorContextKeys } from '@/workbench/contrib/notebook/browser/viewParts/notebookEditorWidgetContextKeys.js';
+import { NotebookHorizontalTracker } from '@/workbench/contrib/notebook/browser/viewParts/notebookHorizontalTracker.js';
 import { NotebookOverviewRuler } from '@/ui/features/notebook/viewParts/notebookOverviewRuler.js';
 import { ListTopCellToolbar } from '@/ui/features/notebook/viewParts/notebookTopCellToolbar.js';
 

@@ -5,8 +5,8 @@
 
 import assert from 'assert';
 
-import { StopWatch } from '@/vs/base/common/stopwatch.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { StopWatch } from '@/base/common/stopwatch.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 import {
@@ -15,7 +15,7 @@ import {
     getPatternLabel,
     isUrlApproved,
     IUrlApprovalSettings
-} from '@/vs/platform/url/common/urlApprovalPatterns.js';
+} from '@/platform/url/common/urlApprovalPatterns.js';
 
 suite('Chat URL effective path approval', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

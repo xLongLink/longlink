@@ -3,21 +3,21 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@/vs/base/browser/dom.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { MarkdownString } from '@/vs/base/common/htmlContent.js';
-import { DisposableStore, IDisposable } from '@/vs/base/common/lifecycle.js';
-import { autorun, autorunWithStore, constObservable } from '@/vs/base/common/observable.js';
-import * as nls from '@/vs/nls.js';
-import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IMarkdownRendererService } from '@/vs/platform/markdown/browser/markdownRenderer.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import * as dom from '@/base/browser/dom.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { MarkdownString } from '@/base/common/htmlContent.js';
+import { DisposableStore, IDisposable } from '@/base/common/lifecycle.js';
+import { autorun, autorunWithStore, constObservable } from '@/base/common/observable.js';
+import * as nls from '@/nls.js';
+import { IAccessibilityService } from '@/platform/accessibility/common/accessibility.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IMarkdownRendererService } from '@/platform/markdown/browser/markdownRenderer.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
 
-import { ICodeEditor, IEditorMouseEvent, MouseTargetType } from '@/vs/editor/browser/editorBrowser.js';
-import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { IModelDecoration } from '@/vs/editor/common/model.js';
+import { ICodeEditor, IEditorMouseEvent, MouseTargetType } from '@/editor/browser/editorBrowser.js';
+import { EditorOption } from '@/editor/common/config/editorOptions.js';
+import { Range } from '@/editor/common/core/range.js';
+import { IModelDecoration } from '@/editor/common/model.js';
 import {
     HoverAnchor,
     HoverAnchorType,
@@ -28,8 +28,8 @@ import {
     IRenderedHoverPart,
     IRenderedHoverParts,
     RenderedHoverParts
-} from '@/vs/editor/contrib/hover/browser/hoverTypes.js';
-import { InlineCompletionsController } from '@/vs/editor/contrib/inlineCompletions/browser/controller/inlineCompletionsController.js';
+} from '@/editor/contrib/hover/browser/hoverTypes.js';
+import { InlineCompletionsController } from '@/editor/contrib/inlineCompletions/browser/controller/inlineCompletionsController.js';
 import { GhostTextView } from '@/ui/editor/inlineCompletions/view/ghostText/ghostTextView.js';
 import { InlineSuggestionHintsContentWidget } from '@/ui/editor/inlineCompletions/hintsWidget/inlineCompletionsHintsWidget.js';
 

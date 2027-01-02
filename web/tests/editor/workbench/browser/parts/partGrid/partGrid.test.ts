@@ -11,29 +11,29 @@ import {
     append,
     registerWindow,
     scheduleAtNextAnimationFrame
-} from '@/vs/base/browser/dom.js';
-import { registerOverlayAnchor } from '@/vs/base/browser/overlayLayoutElement.js';
+} from '@/base/browser/dom.js';
+import { registerOverlayAnchor } from '@/base/browser/overlayLayoutElement.js';
 import { setARIAContainer } from '@/ui/base/aria/aria.js';
 import { Direction, Orientation } from '@/ui/base/grid/grid.js';
-import { ensureCodeWindow, mainWindow } from '@/vs/base/browser/window.js';
-import { timeout } from '@/vs/base/common/async.js';
-import { errorHandler } from '@/vs/base/common/errors.js';
-import { Event } from '@/vs/base/common/event.js';
-import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { isMacintosh } from '@/vs/base/common/platform.js';
-import { hasKey } from '@/vs/base/common/types.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { ensureCodeWindow, mainWindow } from '@/base/browser/window.js';
+import { timeout } from '@/base/common/async.js';
+import { errorHandler } from '@/base/common/errors.js';
+import { Event } from '@/base/common/event.js';
+import { DisposableStore, toDisposable } from '@/base/common/lifecycle.js';
+import { isMacintosh } from '@/base/common/platform.js';
+import { hasKey } from '@/base/common/types.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { LocalSelectionTransfer } from '@/vs/platform/dnd/browser/dnd.js';
-import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
-import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { LocalSelectionTransfer } from '@/platform/dnd/browser/dnd.js';
+import { SyncDescriptor } from '@/platform/instantiation/common/descriptors.js';
+import { Registry } from '@/platform/registry/common/platform.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 import { MockScopableContextKeyService } from '@web/tests/editor/platform/keybinding/common/mockKeybindingService.js';
 import sinon from 'sinon';
 
-import { DraggedEditorGroupIdentifier, DraggedEditorIdentifier } from '@/vs/workbench/browser/dnd.js';
+import { DraggedEditorGroupIdentifier, DraggedEditorIdentifier } from '@/workbench/browser/dnd.js';
 import { ContentPart } from '@/ui/workbench/parts/editor/contentPart.js';
 import {
     getGridWithViewOnTop,
@@ -44,27 +44,27 @@ import {
 import {
     MoveEditorIntoNewPartBelowAction,
     MovePartRightAction
-} from '@/vs/workbench/browser/parts/partGrid/partGridActions.js';
+} from '@/workbench/browser/parts/partGrid/partGridActions.js';
 import {
     getPartGridDrop,
     getPartGridNewPartZone,
     IPartGridDrop
-} from '@/vs/workbench/browser/parts/partGrid/partGridDnd.js';
+} from '@/workbench/browser/parts/partGrid/partGridDnd.js';
 import { GRID_GAP_SASH_CLASS } from '@/ui/workbench/parts/partGrid/partGridGap.js';
 import {
     PART_GRID_PLACEHOLDER_CLASS,
     PART_GRID_REFLOW_DURATION
-} from '@/vs/workbench/browser/parts/partGrid/partGridReflow.js';
-import { EditorPartInPartGridContext } from '@/vs/workbench/common/contextkeys.js';
-import { EditorExtensions, EditorsOrder, IEditorFactoryRegistry } from '@/vs/workbench/common/editor.js';
-import { SideBySideEditorInput } from '@/vs/workbench/common/editor/sideBySideEditorInput.js';
-import { IAuxiliaryWindowService } from '@/vs/workbench/services/auxiliaryWindow/browser/auxiliaryWindowService.js';
+} from '@/workbench/browser/parts/partGrid/partGridReflow.js';
+import { EditorPartInPartGridContext } from '@/workbench/common/contextkeys.js';
+import { EditorExtensions, EditorsOrder, IEditorFactoryRegistry } from '@/workbench/common/editor.js';
+import { SideBySideEditorInput } from '@/workbench/common/editor/sideBySideEditorInput.js';
+import { IAuxiliaryWindowService } from '@/workbench/services/auxiliaryWindow/browser/auxiliaryWindowService.js';
 import {
     GroupDirection,
     IContentPart,
     IEditorGroupsService
-} from '@/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IWorkbenchLayoutService } from '@/vs/workbench/services/layout/browser/layoutService.js';
+} from '@/workbench/services/editor/common/editorGroupsService.js';
+import { IWorkbenchLayoutService } from '@/workbench/services/layout/browser/layoutService.js';
 import {
     createEditorParts,
     registerTestEditor,

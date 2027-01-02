@@ -5,11 +5,11 @@
 
 import assert from 'assert';
 
-import { MarkdownString } from '@/vs/base/common/htmlContent.js';
+import { MarkdownString } from '@/base/common/htmlContent.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
+import { IOpenerService } from '@/platform/opener/common/opener.js';
 
-import { MessageController } from '@/vs/editor/contrib/message/browser/messageController.js';
+import { MessageController } from '@/editor/contrib/message/browser/messageController.js';
 import { withTestCodeEditor } from '@web/tests/editor/editor/browser/testCodeEditor.js';
 
 suite('MessageController', () => {

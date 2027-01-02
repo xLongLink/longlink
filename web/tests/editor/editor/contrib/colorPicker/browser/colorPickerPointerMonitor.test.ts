@@ -5,12 +5,12 @@
 
 import * as assert from 'assert';
 
-import { Color } from '@/vs/base/common/color.js';
-import { DisposableTracker, setDisposableTracker } from '@/vs/base/common/lifecycle.js';
+import { Color } from '@/base/common/color.js';
+import { DisposableTracker, setDisposableTracker } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { ColorPickerModel } from '@/vs/editor/contrib/colorPicker/browser/colorPickerModel.js';
-import { ColorPickerWidgetType } from '@/vs/editor/contrib/colorPicker/browser/colorPickerParticipantUtils.js';
+import { ColorPickerModel } from '@/editor/contrib/colorPicker/browser/colorPickerModel.js';
+import { ColorPickerWidgetType } from '@/editor/contrib/colorPicker/browser/colorPickerParticipantUtils.js';
 import { SaturationBox } from '@/ui/editor/colorPicker/colorPickerParts/colorPickerSaturationBox.js';
 import {
     HueStrip,

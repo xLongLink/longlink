@@ -5,29 +5,29 @@
 
 import assert from 'assert';
 
-import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Emitter, Event } from '@/base/common/event.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ConfigurationTarget } from '@/vs/platform/configuration/common/configuration.js';
+import { ConfigurationTarget } from '@/platform/configuration/common/configuration.js';
 import {
     Extensions as ConfigurationExtensions,
     IConfigurationRegistry
-} from '@/vs/platform/configuration/common/configurationRegistry.js';
-import { Registry } from '@/vs/platform/registry/common/platform.js';
+} from '@/platform/configuration/common/configurationRegistry.js';
+import { Registry } from '@/platform/registry/common/platform.js';
 import { TestAccessibilityService } from '@web/tests/editor/platform/accessibility/common/testAccessibilityService.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import sinon from 'sinon';
 
-import { DynamicEditorConfigurations } from '@/vs/workbench/browser/parts/editor/editorConfiguration.js';
-import { DEFAULT_EDITOR_ASSOCIATION } from '@/vs/workbench/common/editor.js';
+import { DynamicEditorConfigurations } from '@/workbench/browser/parts/editor/editorConfiguration.js';
+import { DEFAULT_EDITOR_ASSOCIATION } from '@/workbench/common/editor.js';
 import {
     diffEditorsAssociationsSettingId,
     editorsAssociationsSettingId,
     IEditorResolverService,
     markdownDefaultEditorAgentsWindowSettingId,
     MarkdownDefaultEditorMode
-} from '@/vs/workbench/services/editor/common/editorResolverService.js';
-import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+} from '@/workbench/services/editor/common/editorResolverService.js';
+import { IWorkbenchEnvironmentService } from '@/workbench/services/environment/common/environmentService.js';
 import { TestExtensionService } from '@web/tests/editor/workbench/common/workbenchTestServices.js';
 
 suite('DynamicEditorConfigurations', () => {

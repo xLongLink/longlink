@@ -5,51 +5,51 @@
 
 import assert from 'assert';
 
-import { mainWindow } from '@/vs/base/browser/window.js';
-import { timeout } from '@/vs/base/common/async.js';
-import { bufferToReadable, VSBuffer } from '@/vs/base/common/buffer.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { extUriIgnorePathCase } from '@/vs/base/common/resources.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { mainWindow } from '@/base/browser/window.js';
+import { timeout } from '@/base/common/async.js';
+import { bufferToReadable, VSBuffer } from '@/base/common/buffer.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { extUriIgnorePathCase } from '@/base/common/resources.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ILogService } from '@/vs/platform/log/common/log.js';
-import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { ILogService } from '@/platform/log/common/log.js';
+import { Registry } from '@/platform/registry/common/platform.js';
 import {
     InMemoryStorageService,
     IStorageService,
     StorageScope,
     StorageTarget
-} from '@/vs/platform/storage/common/storage.js';
+} from '@/platform/storage/common/storage.js';
 import { MockScopableContextKeyService } from '@web/tests/editor/platform/keybinding/common/mockKeybindingService.js';
-import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
-import { IWorkspaceFolderLocationService } from '@/vs/platform/workspace/common/folderLocations.js';
-import { IWorkspaceContextService, Workspace, WorkspaceFolder } from '@/vs/platform/workspace/common/workspace.js';
+import { IUriIdentityService } from '@/platform/uriIdentity/common/uriIdentity.js';
+import { IWorkspaceFolderLocationService } from '@/platform/workspace/common/folderLocations.js';
+import { IWorkspaceContextService, Workspace, WorkspaceFolder } from '@/platform/workspace/common/workspace.js';
 
-import { EditorExtensions, EditorsOrder, IEditorFactoryRegistry } from '@/vs/workbench/common/editor.js';
-import { DiffEditorInput } from '@/vs/workbench/common/editor/diffEditorInput.js';
+import { EditorExtensions, EditorsOrder, IEditorFactoryRegistry } from '@/workbench/common/editor.js';
+import { DiffEditorInput } from '@/workbench/common/editor/diffEditorInput.js';
 import {
     FOLDER_LOCATION_MAX_WORKING_SETS,
     FOLDER_LOCATION_WORKING_SET_NAME_PREFIX,
     FOLDER_LOCATION_WORKING_SETS_STORAGE_KEY,
     FolderLocationWorkingSetsContribution
-} from '@/vs/workbench/contrib/workspaces/browser/folderLocationWorkingSets.js';
-import { IAuxiliaryWindowService } from '@/vs/workbench/services/auxiliaryWindow/browser/auxiliaryWindowService.js';
-import { EditorService } from '@/vs/workbench/services/editor/browser/editorService.js';
-import { IEditorGroupsService, IEditorWorkingSet } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
-import { UntitledTextEditorInput } from '@/vs/workbench/services/untitled/common/untitledTextEditorInput.js';
-import { IUntitledTextEditorService } from '@/vs/workbench/services/untitled/common/untitledTextEditorService.js';
+} from '@/workbench/contrib/workspaces/browser/folderLocationWorkingSets.js';
+import { IAuxiliaryWindowService } from '@/workbench/services/auxiliaryWindow/browser/auxiliaryWindowService.js';
+import { EditorService } from '@/workbench/services/editor/browser/editorService.js';
+import { IEditorGroupsService, IEditorWorkingSet } from '@/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/workbench/services/editor/common/editorService.js';
+import { UntitledTextEditorInput } from '@/workbench/services/untitled/common/untitledTextEditorInput.js';
+import { IUntitledTextEditorService } from '@/workbench/services/untitled/common/untitledTextEditorService.js';
 import {
     IWorkingCopyBackupMeta,
     IWorkingCopyIdentifier
-} from '@/vs/workbench/services/workingCopy/common/workingCopy.js';
+} from '@/workbench/services/workingCopy/common/workingCopy.js';
 import {
     IResolvedWorkingCopyBackup,
     IWorkingCopyBackupService
-} from '@/vs/workbench/services/workingCopy/common/workingCopyBackup.js';
-import { IWorkingCopyService } from '@/vs/workbench/services/workingCopy/common/workingCopyService.js';
+} from '@/workbench/services/workingCopy/common/workingCopyBackup.js';
+import { IWorkingCopyService } from '@/workbench/services/workingCopy/common/workingCopyService.js';
 import {
     createEditorParts,
     TestFileEditorInput,

@@ -5,26 +5,26 @@
 
 import assert from 'assert';
 
-import { StandardMouseEvent } from '@/vs/base/browser/mouseEvent.js';
-import { mainWindow } from '@/vs/base/browser/window.js';
-import { Event } from '@/vs/base/common/event.js';
+import { StandardMouseEvent } from '@/base/browser/mouseEvent.js';
+import { mainWindow } from '@/base/browser/window.js';
+import { Event } from '@/base/common/event.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
 
-import { MouseTarget } from '@/vs/editor/browser/controller/mouseTarget.js';
-import { ICodeEditor, IPartialEditorMouseEvent } from '@/vs/editor/browser/editorBrowser.js';
+import { MouseTarget } from '@/editor/browser/controller/mouseTarget.js';
+import { ICodeEditor, IPartialEditorMouseEvent } from '@/editor/browser/editorBrowser.js';
 import { ViewUserInputEvents } from '@/ui/editor/view/viewUserInputEvents.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { DocumentColorProvider } from '@/vs/editor/common/languages.js';
-import { PositionAffinity } from '@/vs/editor/common/model.js';
-import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
-import { ColorDetector } from '@/vs/editor/contrib/colorPicker/browser/colorDetector.js';
-import { createColorHover } from '@/vs/editor/contrib/colorPicker/browser/colorPickerParticipantUtils.js';
+import { Range } from '@/editor/common/core/range.js';
+import { DocumentColorProvider } from '@/editor/common/languages.js';
+import { PositionAffinity } from '@/editor/common/model.js';
+import { ILanguageFeaturesService } from '@/editor/common/services/languageFeatures.js';
+import { ColorDetector } from '@/editor/contrib/colorPicker/browser/colorDetector.js';
+import { createColorHover } from '@/editor/contrib/colorPicker/browser/colorPickerParticipantUtils.js';
 import { isOnColorDecoratorOf } from '@/ui/editor/colorPicker/hoverColorPicker/hoverColorPicker.js';
 import {
     ColorHover,
     HoverColorPickerParticipant
-} from '@/vs/editor/contrib/colorPicker/browser/hoverColorPicker/hoverColorPickerParticipant.js';
+} from '@/editor/contrib/colorPicker/browser/hoverColorPicker/hoverColorPickerParticipant.js';
 import { EditorHoverStatusBar } from '@/ui/editor/hover/contentHoverStatusBar.js';
 import { withAsyncTestCodeEditor } from '@web/tests/editor/editor/browser/testCodeEditor.js';
 

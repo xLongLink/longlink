@@ -1,14 +1,14 @@
 /* SPDX-License-Identifier: MIT */
 
 import { expect, spyOn, test } from 'bun:test';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { URI } from '@/vs/base/common/uri.js';
-import { CompletionTriggerKind } from '@/vs/editor/common/languages.js';
-import { LanguageFeaturesService } from '@/vs/editor/common/services/languageFeaturesService.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { URI } from '@/base/common/uri.js';
+import { CompletionTriggerKind } from '@/editor/common/languages.js';
+import { LanguageFeaturesService } from '@/editor/common/services/languageFeaturesService.js';
 import { createTextModel } from '@web/tests/editor/editor/common/testTextModel.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
-import { registerPackageJson } from '@/vs/workbench/contrib/webLanguages/browser/packageJson.js';
+import { registerPackageJson } from '@/workbench/contrib/webLanguages/browser/packageJson.js';
 
 test('npm suggestions and hovers use adjacent lockfiles; registry queries require opt-in', async () => {
     const store = new DisposableStore();

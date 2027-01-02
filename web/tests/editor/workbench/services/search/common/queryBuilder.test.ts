@@ -4,17 +4,17 @@
  *--------------------------------------------------------------------------------------------*/
 import assert from 'assert';
 
-import * as glob from '@/vs/base/common/glob.js';
-import { isWindows } from '@/vs/base/common/platform.js';
-import { URI } from '@/vs/base/common/uri.js';
+import * as glob from '@/base/common/glob.js';
+import { isWindows } from '@/base/common/platform.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import { testWorkspace } from '@web/tests/editor/platform/workspace/common/testWorkspace.js';
-import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
+import { IWorkspaceContextService } from '@/platform/workspace/common/workspace.js';
 
 import {
     escapeGlobPattern,
     resolveResourcesForSearchIncludes
-} from '@/vs/workbench/services/search/common/queryBuilder.js';
+} from '@/workbench/services/search/common/queryBuilder.js';
 import { TestContextService } from '@web/tests/editor/workbench/common/workbenchTestServices.js';
 
 suite('QueryBuilderCommon', () => {

@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { compareFileNames } from '@/vs/base/common/comparers.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { createMatches, FuzzyScore } from '@/vs/base/common/filters.js';
-import * as glob from '@/vs/base/common/glob.js';
-import { Disposable, DisposableStore, IDisposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
-import { posix, relative } from '@/vs/base/common/path.js';
-import { basename, dirname, isEqual } from '@/vs/base/common/resources.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { compareFileNames } from '@/base/common/comparers.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { createMatches, FuzzyScore } from '@/base/common/filters.js';
+import * as glob from '@/base/common/glob.js';
+import { Disposable, DisposableStore, IDisposable, MutableDisposable } from '@/base/common/lifecycle.js';
+import { posix, relative } from '@/base/common/path.js';
+import { basename, dirname, isEqual } from '@/base/common/resources.js';
+import { URI } from '@/base/common/uri.js';
 import '@/ui/workbench/parts/editor/media/breadcrumbscontrol.css';
 import {
     IIdentityProvider,
@@ -27,33 +27,33 @@ import {
     ITreeSorter,
     TreeVisibility
 } from '@/ui/base/tree/tree.js';
-import { localize } from '@/vs/nls.js';
-import { ITextResourceConfigurationService } from '@/vs/editor/common/services/textResourceConfiguration.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IEditorOptions } from '@/vs/platform/editor/common/editor.js';
+import { localize } from '@/nls.js';
+import { ITextResourceConfigurationService } from '@/editor/common/services/textResourceConfiguration.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IEditorOptions } from '@/platform/editor/common/editor.js';
 import {
     FileKind,
     FileSystemProviderCapabilities,
     IFileService,
     IFileStat
-} from '@/vs/platform/files/common/files.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { WorkbenchAsyncDataTree, WorkbenchDataTree } from '@/vs/platform/list/browser/listService.js';
-import { breadcrumbsPickerBackground, widgetBorder } from '@/vs/platform/theme/common/colorRegistry.js';
-import { IFileIconTheme, IThemeService } from '@/vs/platform/theme/common/themeService.js';
+} from '@/platform/files/common/files.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { WorkbenchAsyncDataTree, WorkbenchDataTree } from '@/platform/list/browser/listService.js';
+import { breadcrumbsPickerBackground, widgetBorder } from '@/platform/theme/common/colorRegistry.js';
+import { IFileIconTheme, IThemeService } from '@/platform/theme/common/themeService.js';
 import {
     isWorkspace,
     isWorkspaceFolder,
     IWorkspace,
     IWorkspaceContextService,
     IWorkspaceFolder
-} from '@/vs/platform/workspace/common/workspace.js';
+} from '@/platform/workspace/common/workspace.js';
 
-import { IEditorService, SIDE_GROUP } from '@/vs/workbench/services/editor/common/editorService.js';
-import { IOutline, IOutlineComparator } from '@/vs/workbench/services/outline/browser/outline.js';
+import { IEditorService, SIDE_GROUP } from '@/workbench/services/editor/common/editorService.js';
+import { IOutline, IOutlineComparator } from '@/workbench/services/outline/browser/outline.js';
 import { DEFAULT_LABELS_CONTAINER, IResourceLabel, ResourceLabels } from '@/ui/workbench/labels.js';
-import { BreadcrumbsConfig } from '@/vs/workbench/browser/parts/editor/breadcrumbs.js';
-import { FileElement, OutlineElement2 } from '@/vs/workbench/browser/parts/editor/breadcrumbsModel.js';
+import { BreadcrumbsConfig } from '@/workbench/browser/parts/editor/breadcrumbs.js';
+import { FileElement, OutlineElement2 } from '@/workbench/browser/parts/editor/breadcrumbsModel.js';
 
 interface ILayoutInfo {
     maxHeight: number;

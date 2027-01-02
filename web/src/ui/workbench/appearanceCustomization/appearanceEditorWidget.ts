@@ -3,26 +3,26 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as DOM from '@/vs/base/browser/dom.js';
+import * as DOM from '@/base/browser/dom.js';
 import { Button } from '@/ui/base/button/button.js';
 import { renderIcon } from '@/ui/base/iconLabel/iconLabels.js';
 import { InputBox } from '@/ui/base/inputbox/inputBox.js';
-import { Color, getContrastRatio } from '@/vs/base/common/color.js';
-import { KeyCode } from '@/vs/base/common/keyCodes.js';
-import { Disposable } from '@/vs/base/common/lifecycle.js';
-import { isWindows } from '@/vs/base/common/platform.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import { localize } from '@/vs/nls.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { defaultButtonStyles, defaultInputBoxStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
-import { editorBackground } from '@/vs/platform/theme/common/colors/editorColors.js';
-import { inputBackground } from '@/vs/platform/theme/common/colors/inputColors.js';
-import { asCssVariable } from '@/vs/platform/theme/common/colorUtils.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { Color, getContrastRatio } from '@/base/common/color.js';
+import { KeyCode } from '@/base/common/keyCodes.js';
+import { Disposable } from '@/base/common/lifecycle.js';
+import { isWindows } from '@/base/common/platform.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import { localize } from '@/nls.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { defaultButtonStyles, defaultInputBoxStyles } from '@/platform/theme/browser/defaultStyles.js';
+import { editorBackground } from '@/platform/theme/common/colors/editorColors.js';
+import { inputBackground } from '@/platform/theme/common/colors/inputColors.js';
+import { asCssVariable } from '@/platform/theme/common/colorUtils.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
 
-import { getAppearanceIconKind, normalizeHexColor } from '@/vs/workbench/common/appearanceCustomization/appearanceValue.js';
-import { AppearanceCustomization, IEmbeddedAppearance } from '@/vs/workbench/browser/appearanceCustomization/appearanceCustomization.js';
-import { AppearanceCustomizationValue, IAppearanceCustomizationOptions } from '@/vs/workbench/browser/appearanceCustomization/appearanceCustomizationModel.js';
+import { getAppearanceIconKind, normalizeHexColor } from '@/workbench/common/appearanceCustomization/appearanceValue.js';
+import { AppearanceCustomization, IEmbeddedAppearance } from '@/workbench/browser/appearanceCustomization/appearanceCustomization.js';
+import { AppearanceCustomizationValue, IAppearanceCustomizationOptions } from '@/workbench/browser/appearanceCustomization/appearanceCustomizationModel.js';
 
 export interface IAppearanceEditorState {
     readonly name: string;

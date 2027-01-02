@@ -5,24 +5,24 @@
 
 import assert from 'assert';
 
-import { asPromise } from '@/vs/base/common/async.js';
-import { errorHandler, setUnexpectedErrorHandler } from '@/vs/base/common/errors.js';
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { asPromise } from '@/base/common/async.js';
+import { errorHandler, setUnexpectedErrorHandler } from '@/base/common/errors.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import sinon from 'sinon';
 
-import { StringEdit } from '@/vs/editor/common/core/edits/stringEdit.js';
-import { Position } from '@/vs/editor/common/core/position.js';
-import { IRange, Range } from '@/vs/editor/common/core/range.js';
-import { DefaultLinesDiffComputer } from '@/vs/editor/common/diff/defaultLinesDiffComputer/defaultLinesDiffComputer.js';
-import { IPackageDiffComputer } from '@/vs/editor/common/diff/externalLinesDiffComputer.js';
-import { ILinesDiffComputer, LinesDiff } from '@/vs/editor/common/diff/linesDiffComputer.js';
-import { resolveLinesDiffComputerWithFallback } from '@/vs/editor/common/diff/linesDiffWithFallback.js';
-import { TextEdit } from '@/vs/editor/common/languages.js';
-import { IDiffTiming } from '@/vs/editor/common/services/diffTiming.js';
-import { EditorWorker } from '@/vs/editor/common/services/editorWebWorker.js';
-import { DiffAlgorithmName } from '@/vs/editor/common/services/editorWorker.js';
-import { ICommonModel } from '@/vs/editor/common/services/textModelSync/textModelSync.impl.js';
+import { StringEdit } from '@/editor/common/core/edits/stringEdit.js';
+import { Position } from '@/editor/common/core/position.js';
+import { IRange, Range } from '@/editor/common/core/range.js';
+import { DefaultLinesDiffComputer } from '@/editor/common/diff/defaultLinesDiffComputer/defaultLinesDiffComputer.js';
+import { IPackageDiffComputer } from '@/editor/common/diff/externalLinesDiffComputer.js';
+import { ILinesDiffComputer, LinesDiff } from '@/editor/common/diff/linesDiffComputer.js';
+import { resolveLinesDiffComputerWithFallback } from '@/editor/common/diff/linesDiffWithFallback.js';
+import { TextEdit } from '@/editor/common/languages.js';
+import { IDiffTiming } from '@/editor/common/services/diffTiming.js';
+import { EditorWorker } from '@/editor/common/services/editorWebWorker.js';
+import { DiffAlgorithmName } from '@/editor/common/services/editorWorker.js';
+import { ICommonModel } from '@/editor/common/services/textModelSync/textModelSync.impl.js';
 import { createTextModel } from '@web/tests/editor/editor/common/testTextModel.js';
 
 suite('EditorWebWorker', () => {

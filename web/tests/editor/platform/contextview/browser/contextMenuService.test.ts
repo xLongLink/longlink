@@ -5,15 +5,15 @@
 
 import assert from 'assert';
 
-import { mainWindow } from '@/vs/base/browser/window.js';
-import { Action } from '@/vs/base/common/actions.js';
+import { mainWindow } from '@/base/browser/window.js';
+import { Action } from '@/base/common/actions.js';
 import { mock, upcastPartial } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { IMenuService } from '@/vs/platform/actions/common/actions.js';
-import { ContextMenuService } from '@/vs/platform/contextview/browser/contextMenuService.js';
-import { IContextViewDelegate, IContextViewService } from '@/vs/platform/contextview/browser/contextView.js';
-import { NullTelemetryService } from '@/vs/platform/telemetry/common/telemetryUtils.js';
+import { IMenuService } from '@/platform/actions/common/actions.js';
+import { ContextMenuService } from '@/platform/contextview/browser/contextMenuService.js';
+import { IContextViewDelegate, IContextViewService } from '@/platform/contextview/browser/contextView.js';
+import { NullTelemetryService } from '@/platform/telemetry/common/telemetryUtils.js';
 import { MockContextKeyService, MockKeybindingService } from '@web/tests/editor/platform/keybinding/common/mockKeybindingService.js';
 import { TestNotificationService } from '@web/tests/editor/platform/notification/common/testNotificationService.js';
 

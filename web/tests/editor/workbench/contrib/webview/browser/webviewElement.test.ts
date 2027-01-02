@@ -5,56 +5,56 @@
 
 import assert from 'assert';
 
-import { isSafari } from '@/vs/base/browser/browser.js';
-import { $, addDisposableListener, append, registerWindow } from '@/vs/base/browser/dom.js';
+import { isSafari } from '@/base/browser/browser.js';
+import { $, addDisposableListener, append, registerWindow } from '@/base/browser/dom.js';
 import { Orientation, Sash } from '@/ui/base/sash/sash.js';
-import { ensureCodeWindow, mainWindow } from '@/vs/base/browser/window.js';
-import { Action } from '@/vs/base/common/actions.js';
-import { DeferredPromise, timeout } from '@/vs/base/common/async.js';
-import { VSBuffer } from '@/vs/base/common/buffer.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { errorHandler, setUnexpectedErrorHandler } from '@/vs/base/common/errors.js';
-import { Event, setGlobalLeakWarningThreshold } from '@/vs/base/common/event.js';
-import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { Schemas } from '@/vs/base/common/network.js';
-import { newWriteableStream, WriteableStream } from '@/vs/base/common/stream.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { ensureCodeWindow, mainWindow } from '@/base/browser/window.js';
+import { Action } from '@/base/common/actions.js';
+import { DeferredPromise, timeout } from '@/base/common/async.js';
+import { VSBuffer } from '@/base/common/buffer.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { errorHandler, setUnexpectedErrorHandler } from '@/base/common/errors.js';
+import { Event, setGlobalLeakWarningThreshold } from '@/base/common/event.js';
+import { DisposableStore, toDisposable } from '@/base/common/lifecycle.js';
+import { Schemas } from '@/base/common/network.js';
+import { newWriteableStream, WriteableStream } from '@/base/common/stream.js';
+import { URI } from '@/base/common/uri.js';
 import { upcastPartial } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
-import { MenuId } from '@/vs/platform/actions/common/actions.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
-import { ExtensionIdentifier } from '@/vs/platform/extensions/common/extensions.js';
+import { IAccessibilityService } from '@/platform/accessibility/common/accessibility.js';
+import { MenuId } from '@/platform/actions/common/actions.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextMenuService } from '@/platform/contextview/browser/contextView.js';
+import { ExtensionIdentifier } from '@/platform/extensions/common/extensions.js';
 import {
     FileSystemProviderCapabilities,
     IFileReadStreamOptions,
     IFileService
-} from '@/vs/platform/files/common/files.js';
-import { FileService } from '@/vs/platform/files/common/fileService.js';
-import { InMemoryFileSystemProvider } from '@/vs/platform/files/common/inMemoryFilesystemProvider.js';
-import { ILayoutService } from '@/vs/platform/layout/browser/layoutService.js';
-import { ILogService, NullLogService } from '@/vs/platform/log/common/log.js';
-import { INotificationService } from '@/vs/platform/notification/common/notification.js';
+} from '@/platform/files/common/files.js';
+import { FileService } from '@/platform/files/common/fileService.js';
+import { InMemoryFileSystemProvider } from '@/platform/files/common/inMemoryFilesystemProvider.js';
+import { ILayoutService } from '@/platform/layout/browser/layoutService.js';
+import { ILogService, NullLogService } from '@/platform/log/common/log.js';
+import { INotificationService } from '@/platform/notification/common/notification.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 import { MockContextKeyService } from '@web/tests/editor/platform/keybinding/common/mockKeybindingService.js';
-import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
-import { UriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentityService.js';
+import { IUriIdentityService } from '@/platform/uriIdentity/common/uriIdentity.js';
+import { UriIdentityService } from '@/platform/uriIdentity/common/uriIdentityService.js';
 import sinon from 'sinon';
 
-import { SASH_GRIPPERS_HIDDEN_ATTRIBUTE, SashGrippersController } from '@/vs/workbench/contrib/sash/browser/sash.js';
-import { WebviewThemeDataProvider } from '@/vs/workbench/contrib/webview/browser/themeing.js';
-import { WebviewOptions } from '@/vs/workbench/contrib/webview/browser/webview.js';
+import { SASH_GRIPPERS_HIDDEN_ATTRIBUTE, SashGrippersController } from '@/workbench/contrib/sash/browser/sash.js';
+import { WebviewThemeDataProvider } from '@/workbench/contrib/webview/browser/themeing.js';
+import { WebviewOptions } from '@/workbench/contrib/webview/browser/webview.js';
 import { WebviewElement } from '@/ui/features/webview/webviewElement.js';
-import { FromWebviewMessage, ToWebviewMessage } from '@/vs/workbench/contrib/webview/browser/webviewMessages.js';
+import { FromWebviewMessage, ToWebviewMessage } from '@/workbench/contrib/webview/browser/webviewMessages.js';
 import {
     asWebviewUri,
     WebviewMouseActivity,
     webviewMouseActivityEvent,
     webviewRootResourceAuthority
-} from '@/vs/workbench/contrib/webview/common/webview.js';
-import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+} from '@/workbench/contrib/webview/common/webview.js';
+import { IWorkbenchEnvironmentService } from '@/workbench/services/environment/common/environmentService.js';
 import { TestFileService } from '@web/tests/editor/workbench/common/workbenchTestServices.js';
 
 suite('WebviewElement', () => {

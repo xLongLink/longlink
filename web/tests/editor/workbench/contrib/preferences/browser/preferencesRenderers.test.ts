@@ -5,26 +5,26 @@
 
 import assert from 'assert';
 
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
-import { PolicyCategory } from '@/vs/base/common/policy.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
+import { PolicyCategory } from '@/base/common/policy.js';
 import { upcastPartial } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ITextEditorModel } from '@/vs/editor/common/services/resolverService.js';
+import { ITextEditorModel } from '@/editor/common/services/resolverService.js';
 import { createTestCodeEditor } from '@web/tests/editor/editor/browser/testCodeEditor.js';
 import { createTextModel } from '@web/tests/editor/editor/common/testTextModel.js';
-import { ConfigurationTarget, IConfigurationValue } from '@/vs/platform/configuration/common/configuration.js';
+import { ConfigurationTarget, IConfigurationValue } from '@/platform/configuration/common/configuration.js';
 import {
     Extensions,
     IConfigurationNode,
     IConfigurationRegistry
-} from '@/vs/platform/configuration/common/configurationRegistry.js';
-import { IMarkerService, MarkerSeverity, MarkerTag } from '@/vs/platform/markers/common/markers.js';
-import { MarkerService } from '@/vs/platform/markers/common/markerService.js';
-import { Registry } from '@/vs/platform/registry/common/platform.js';
+} from '@/platform/configuration/common/configurationRegistry.js';
+import { IMarkerService, MarkerSeverity, MarkerTag } from '@/platform/markers/common/markers.js';
+import { MarkerService } from '@/platform/markers/common/markerService.js';
+import { Registry } from '@/platform/registry/common/platform.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 
 import { UserSettingsRenderer } from '@/ui/features/preferences/preferencesRenderers.js';
-import { SettingsEditorModel } from '@/vs/workbench/services/preferences/common/preferencesModels.js';
+import { SettingsEditorModel } from '@/workbench/services/preferences/common/preferencesModels.js';
 import { workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 
 suite('Settings JSON policy descriptions', () => {

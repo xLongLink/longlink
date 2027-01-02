@@ -6,10 +6,10 @@
 import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { Position } from '@/vs/editor/common/core/position.js';
+import { Position } from '@/editor/common/core/position.js';
 import { createTextModel } from '@web/tests/editor/editor/common/testTextModel.js';
 
-import { KeybindingInserter } from '@/vs/workbench/contrib/preferences/common/keybindingInserter.js';
+import { KeybindingInserter } from '@/workbench/contrib/preferences/common/keybindingInserter.js';
 
 suite('KeybindingInserter', () => {
     function testKeybindingInserter(

@@ -5,13 +5,13 @@
 
 import assert from 'assert';
 
-import { mainWindow } from '@/vs/base/browser/window.js';
+import { mainWindow } from '@/base/browser/window.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IPoint, IRectangle } from '@/vs/platform/window/common/window.js';
+import { IPoint, IRectangle } from '@/platform/window/common/window.js';
 
-import { getNewWindowBoundsAtDragEnd } from '@/vs/workbench/browser/dnd.js';
-import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
+import { getNewWindowBoundsAtDragEnd } from '@/workbench/browser/dnd.js';
+import { IHostService } from '@/workbench/services/host/browser/host.js';
 
 suite('Workbench DnD', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

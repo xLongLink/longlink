@@ -5,37 +5,37 @@
 
 import assert from 'assert';
 
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IDiffEditor } from '@/vs/editor/browser/editorBrowser.js';
-import { EditorType } from '@/vs/editor/common/editorCommon.js';
-import { ITextModel } from '@/vs/editor/common/model.js';
-import { IMarkerDecorationsService } from '@/vs/editor/common/services/markerDecorations.js';
-import { MarkerDecorationsService } from '@/vs/editor/common/services/markerDecorationsService.js';
-import { IModelService } from '@/vs/editor/common/services/model.js';
-import { ColorDetector, DecoratorLimitReporter } from '@/vs/editor/contrib/colorPicker/browser/colorDetector.js';
-import { FoldingController, RangesLimitReporter } from '@/vs/editor/contrib/folding/browser/folding.js';
+import { IDiffEditor } from '@/editor/browser/editorBrowser.js';
+import { EditorType } from '@/editor/common/editorCommon.js';
+import { ITextModel } from '@/editor/common/model.js';
+import { IMarkerDecorationsService } from '@/editor/common/services/markerDecorations.js';
+import { MarkerDecorationsService } from '@/editor/common/services/markerDecorationsService.js';
+import { IModelService } from '@/editor/common/services/model.js';
+import { ColorDetector, DecoratorLimitReporter } from '@/editor/contrib/colorPicker/browser/colorDetector.js';
+import { FoldingController, RangesLimitReporter } from '@/editor/contrib/folding/browser/folding.js';
 import {
     createCodeEditorServices,
     instantiateTestCodeEditor,
     ITestCodeEditor
 } from '@web/tests/editor/editor/browser/testCodeEditor.js';
-import { MarkerSeverity } from '@/vs/platform/markers/common/markers.js';
-import { MarkerService } from '@/vs/platform/markers/common/markerService.js';
+import { MarkerSeverity } from '@/platform/markers/common/markers.js';
+import { MarkerService } from '@/platform/markers/common/markerService.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 
 import {
     DiagnosticDecorationLimitReporter,
     LimitIndicatorContribution
-} from '@/vs/workbench/contrib/limitIndicator/browser/limitIndicator.contribution.js';
-import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+} from '@/workbench/contrib/limitIndicator/browser/limitIndicator.contribution.js';
+import { IEditorService } from '@/workbench/services/editor/common/editorService.js';
 import {
     ILanguageStatus,
     ILanguageStatusService
-} from '@/vs/workbench/services/languageStatus/common/languageStatusService.js';
+} from '@/workbench/services/languageStatus/common/languageStatusService.js';
 
 suite('LimitIndicatorContribution', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();
