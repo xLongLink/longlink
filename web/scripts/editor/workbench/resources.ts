@@ -9,8 +9,6 @@ import * as path from 'path';
 import { copyFile } from '@web/scripts/editor/core/transpile';
 import { type RawSourceMap, SourceMapConsumer } from 'source-map';
 
-import { rewriteSourceMappingURL } from '@web/scripts/editor/workbench/source-map-url';
-
 const uiResources = [
     'workbench/services/themes/media/**/*',
     'workbench/services/language/media/**/*',
@@ -34,23 +32,18 @@ export function getResourcePaths(srcDir: string): string[] {
 }
 
 /**
- * Copies curated production resources, minifying JavaScript only when requested.
+ * Copies curated production resources and minifies JavaScript.
  * Bundled/generated outputs and development copies never pass through this stage.
  */
-export async function copyResources(
-    srcDir: string,
-    outDir: string,
-    minify: boolean,
-    sourceMapBaseUrl?: string
-): Promise<void> {
+export async function copyResources(srcDir: string, outDir: string): Promise<void> {
     console.log(`[resources] Copying to ${outDir}...`);
     const files = getResourcePaths(srcDir);
     for (const file of files) {
         try {
             const srcPath = path.resolve(srcDir, file);
             const destPath = path.resolve(outDir, file);
-            if (minify && /\.(?:cjs|mjs|js)$/.test(file)) {
-                await minifyJavaScriptResource(srcPath, destPath, file, sourceMapBaseUrl);
+            if (/\.(?:cjs|mjs|js)$/.test(file)) {
+                await minifyJavaScriptResource(srcPath, destPath);
             } else {
                 await copyFile(srcPath, destPath);
             }
@@ -64,12 +57,7 @@ export async function copyResources(
     console.log(`[resources] Copied ${files.length} files`);
 }
 
-async function minifyJavaScriptResource(
-    srcPath: string,
-    destPath: string,
-    relativePath: string,
-    sourceMapBaseUrl?: string
-): Promise<void> {
+async function minifyJavaScriptResource(srcPath: string, destPath: string): Promise<void> {
     const source = await fs.promises.readFile(srcPath, 'utf8');
     const header = source.match(/^\s*(?:#![^\n]*\n\s*)?(?<header>\/\*[\s\S]*?\*\/)/)?.groups?.header;
     // The standard source copyright header is not a legal comment.
@@ -93,8 +81,4 @@ async function minifyJavaScriptResource(
 
     // The CLI's --no-bundle preserves classic script globals and CommonJS wrapper semantics.
     await Bun.$`${process.execPath} build --no-bundle --minify --legal-comments=inline --input-sourcemaps --sourcemap=linked ${banner} --outfile=${destPath} ${srcPath}`.quiet();
-    if (sourceMapBaseUrl) {
-        const output = await Bun.file(destPath).text();
-        await Bun.write(destPath, rewriteSourceMappingURL(output, relativePath, sourceMapBaseUrl.replace(/\/$/, '')));
-    }
 }

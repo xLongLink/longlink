@@ -20,74 +20,55 @@ const optimizedSvg =
     '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path fill="red" d="M0 0h16v16H0z"/></svg>';
 
 suite('SVG finishing', () => {
-    for (const minify of [false, true]) {
-        test(`covers emitted assets and copied resources (minify: ${minify})`, async (context) => {
-            const { sourceDir, outDir } = await createFixture(context);
-            await Promise.all([
-                fs.promises.writeFile(path.join(sourceDir, 'entry.ts'), 'import "./entry.css";'),
-                fs.promises.writeFile(path.join(sourceDir, 'emitted.svg'), sourceSvg),
-                fs.promises.writeFile(path.join(sourceDir, 'copied.svg'), sourceSvg),
-                fs.promises.writeFile(
-                    path.join(sourceDir, 'entry.css'),
-                    '.icon { background-image: url("./emitted.svg"); }'
-                )
-            ]);
+    test('optimizes emitted assets and copied resources', async (context) => {
+        const { sourceDir, outDir } = await createFixture(context);
+        await Promise.all([
+            fs.promises.writeFile(path.join(sourceDir, 'entry.ts'), 'import "./entry.css";'),
+            fs.promises.writeFile(path.join(sourceDir, 'emitted.svg'), sourceSvg),
+            fs.promises.writeFile(path.join(sourceDir, 'copied.svg'), sourceSvg),
+            fs.promises.writeFile(
+                path.join(sourceDir, 'entry.css'),
+                '.icon { background-image: url("./emitted.svg"); }'
+            )
+        ]);
 
-            const files = await compileWorkbench('entry', sourceDir, outDir, minify, false, []);
-            for (const file of files) {
-                await fs.promises.mkdir(path.dirname(file.path), { recursive: true });
-                await fs.promises.writeFile(file.path, file.contents);
-            }
+        const files = await compileWorkbench('entry', sourceDir, outDir);
+        for (const file of files) {
+            await fs.promises.mkdir(path.dirname(file.path), { recursive: true });
+            await fs.promises.writeFile(file.path, file.contents);
+        }
 
-            const copiedPath = path.join(outDir, 'vs', 'feature', 'copied.svg');
-            await copyFile(path.join(sourceDir, 'copied.svg'), copiedPath);
-            const otherPaths = files.filter((file) => !file.path.endsWith('.svg')).map((file) => file.path);
-            const binaryPath = path.join(outDir, 'image.png');
-            const mapPath = path.join(outDir, 'copied.svg.map');
-            await fs.promises.writeFile(binaryPath, Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x00, 0xff]));
-            await fs.promises.writeFile(mapPath, 'not an SVG');
-            await fs.promises.mkdir(path.join(outDir, 'directory.svg'));
-            otherPaths.push(binaryPath, mapPath);
-            const otherContents = await Promise.all(otherPaths.map((file) => fs.promises.readFile(file)));
+        const copiedPath = path.join(outDir, 'vs', 'feature', 'copied.svg');
+        await copyFile(path.join(sourceDir, 'copied.svg'), copiedPath);
+        const otherPaths = files.filter((file) => !file.path.endsWith('.svg')).map((file) => file.path);
+        const binaryPath = path.join(outDir, 'image.png');
+        const mapPath = path.join(outDir, 'copied.svg.map');
+        await fs.promises.writeFile(binaryPath, Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x00, 0xff]));
+        await fs.promises.writeFile(mapPath, 'not an SVG');
+        await fs.promises.mkdir(path.join(outDir, 'directory.svg'));
+        otherPaths.push(binaryPath, mapPath);
+        const otherContents = await Promise.all(otherPaths.map((file) => fs.promises.readFile(file)));
 
-            await optimizeSvgFiles(outDir, minify);
+        await optimizeSvgFiles(outDir);
 
-            assert.deepStrictEqual(
-                {
-                    emitted: await fs.promises.readFile(path.join(outDir, 'media', 'emitted.svg'), 'utf8'),
-                    copied: await fs.promises.readFile(copiedPath, 'utf8'),
-                    otherFiles: await Promise.all(otherPaths.map((file) => fs.promises.readFile(file))),
-                    sources: await Promise.all(
-                        ['emitted.svg', 'copied.svg'].map((file) =>
-                            fs.promises.readFile(path.join(sourceDir, file), 'utf8')
-                        )
+        assert.deepStrictEqual(
+            {
+                emitted: await fs.promises.readFile(path.join(outDir, 'media', 'emitted.svg'), 'utf8'),
+                copied: await fs.promises.readFile(copiedPath, 'utf8'),
+                otherFiles: await Promise.all(otherPaths.map((file) => fs.promises.readFile(file))),
+                sources: await Promise.all(
+                    ['emitted.svg', 'copied.svg'].map((file) =>
+                        fs.promises.readFile(path.join(sourceDir, file), 'utf8')
                     )
-                },
-                {
-                    emitted: minify ? optimizedSvg : sourceSvg,
-                    copied: minify ? optimizedSvg : sourceSvg,
-                    otherFiles: otherContents,
-                    sources: [sourceSvg, sourceSvg]
-                }
-            );
-        });
-    }
-
-    test('does not parse SVGs or require an output tree when minification is disabled', async (context) => {
-        const { root, outDir } = await createFixture(context);
-        const filePath = path.join(outDir, 'malformed.svg');
-        const input = '<svg><path></svg>';
-        await fs.promises.writeFile(filePath, input);
-
-        await optimizeSvgFiles(outDir, false);
-        await optimizeSvgFiles(path.join(root, 'not-created'), false);
-
-        assert.strictEqual(await fs.promises.readFile(filePath, 'utf8'), input);
+                )
+            },
+            { emitted: optimizedSvg, copied: optimizedSvg, otherFiles: otherContents, sources: [sourceSvg, sourceSvg] }
+        );
     });
 
     test('accepts output trees without SVGs', async (context) => {
         const { outDir } = await createFixture(context);
-        await optimizeSvgFiles(outDir, true);
+        await optimizeSvgFiles(outDir);
         assert.deepStrictEqual(await fs.promises.readdir(outDir), []);
     });
 
@@ -100,14 +81,14 @@ suite('SVG finishing', () => {
             process.platform === 'win32' ? 'junction' : 'dir'
         );
 
-        await optimizeSvgFiles(outDir, true);
+        await optimizeSvgFiles(outDir);
 
         assert.strictEqual(await fs.promises.readFile(path.join(sourceDir, 'source.svg'), 'utf8'), sourceSvg);
     });
 
     test('rejects missing output trees', async (context) => {
         const { root } = await createFixture(context);
-        await assert.rejects(optimizeSvgFiles(path.join(root, 'not-created'), true), { code: 'ENOENT' });
+        await assert.rejects(optimizeSvgFiles(path.join(root, 'not-created')), { code: 'ENOENT' });
     });
 
     test('propagates optimization failures with the file path and preserves the failed input', async (context) => {
@@ -116,7 +97,7 @@ suite('SVG finishing', () => {
         const input = '<svg>\n<path></svg>';
         await fs.promises.writeFile(filePath, input);
 
-        await assert.rejects(optimizeSvgFiles(outDir, true), (error) => {
+        await assert.rejects(optimizeSvgFiles(outDir), (error) => {
             assert.ok(error instanceof Error);
             assert.ok(error.message.includes(filePath), error.message);
             assert.match(error.message, /Unexpected close tag/);
@@ -131,7 +112,7 @@ suite('SVG finishing', () => {
         const input = '<svg width="1e3" height="1e3"/>';
         await fs.promises.writeFile(filePath, input);
 
-        await optimizeSvgFiles(outDir, true);
+        await optimizeSvgFiles(outDir);
 
         assert.strictEqual(await fs.promises.readFile(filePath, 'utf8'), input);
     });
@@ -158,7 +139,7 @@ suite('SVG finishing', () => {
 </svg>`;
         await fs.promises.writeFile(filePath, input);
 
-        await optimizeSvgFiles(outDir, true);
+        await optimizeSvgFiles(outDir);
 
         const output = await fs.promises.readFile(filePath, 'utf8');
         assert.deepStrictEqual(svgContracts(output), svgContracts(input));
@@ -189,7 +170,7 @@ suite('SVG finishing', () => {
             <g><circle r="2"/></g>
         </svg>`
         );
-        await optimizeSvgFiles(outDir, true);
+        await optimizeSvgFiles(outDir);
 
         const outputs = await Promise.all(
             examples.map((file) => fs.promises.readFile(path.join(outDir, file), 'utf8'))

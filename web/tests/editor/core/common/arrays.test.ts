@@ -2,15 +2,13 @@
  *  Copyright (c) Microsoft Corporation. All rights reserved.
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
-import assert from 'assert';
+import { describe, test } from 'bun:test';
+import assert from 'node:assert';
 
 import * as arrays from '@/base/common/arrays.js';
 import * as arraysFind from '@/base/common/arraysFind.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-suite('Arrays', () => {
-    ensureNoDisposablesAreLeakedInTestSuite();
-
+describe('Arrays', () => {
     test('removeFastWithoutKeepingOrder', () => {
         const array = [1, 4, 5, 7, 55, 59, 60, 61, 64, 69];
         arrays.removeFastWithoutKeepingOrder(array, 1);
@@ -45,7 +43,7 @@ suite('Arrays', () => {
         assert.strictEqual(idx, array.length);
 
         idx = arraysFind.findFirstIdxMonotonousOrArrLen([], (e) => e >= 0);
-        assert.strictEqual(array[idx], 1);
+        assert.strictEqual(idx, 0);
     });
 
     test('quickSelect', () => {
@@ -408,8 +406,8 @@ suite('Arrays', () => {
         );
     });
 
-    suite('ArrayQueue', () => {
-        suite('takeWhile/takeFromEndWhile', () => {
+    describe('ArrayQueue', () => {
+        describe('takeWhile/takeFromEndWhile', () => {
             test('TakeWhile 1', () => {
                 const queue1 = new arrays.ArrayQueue([9, 8, 1, 7, 6]);
                 assert.deepStrictEqual(
@@ -465,7 +463,7 @@ suite('Arrays', () => {
             });
         });
 
-        suite('takeWhile/takeFromEndWhile monotonous', () => {
+        describe('takeWhile/takeFromEndWhile monotonous', () => {
             function testMonotonous(array: number[], predicate: (a: number) => boolean) {
                 function normalize(arr: number[]): number[] | null {
                     if (arr.length === 0) {

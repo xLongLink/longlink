@@ -37,11 +37,7 @@ const svgOptions: OptimizeOptions = {
 /**
  * Finish SVG assets in a complete bundle output, never in the source or development trees.
  */
-export async function optimizeSvgFiles(outDir: string, minify: boolean): Promise<void> {
-    if (!minify) {
-        return;
-    }
-
+export async function optimizeSvgFiles(outDir: string): Promise<void> {
     const { optimize } = await import('svgo');
     // Bun's recursive readdir follows directory symlinks into source trees.
     const directories = [outDir];

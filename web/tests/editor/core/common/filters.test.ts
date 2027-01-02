@@ -2,7 +2,8 @@
  *  Copyright (c) Microsoft Corporation. All rights reserved.
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
-import assert from 'assert';
+import { describe, test } from 'bun:test';
+import assert from 'node:assert';
 
 import {
     anyScore,
@@ -24,7 +25,6 @@ import {
     matchesWords,
     or
 } from '@/base/common/filters.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 function filterOk(
     filter: IFilter,
@@ -43,9 +43,7 @@ function filterNotOk(filter: IFilter, word: string, wordToMatchAgainst: string) 
     assert(!filter(word, wordToMatchAgainst), `${word} matched ${wordToMatchAgainst}`);
 }
 
-suite('Filters', () => {
-    ensureNoDisposablesAreLeakedInTestSuite();
-
+describe('Filters', () => {
     test('empty queries share immutable matches', () => {
         for (const filter of [matchesFuzzy, matchesContiguousSubString, matchesBaseContiguousSubString]) {
             const first = filter('', 'first')!;
@@ -317,7 +315,7 @@ suite('Filters', () => {
         // Searching for a term containing a word separator (e.g. `.`) against
         // command-id-like targets used to cause catastrophic backtracking and
         // freeze the Keyboard Shortcuts editor. Without the fix this loop
-        // exceeds Mocha's default test timeout.
+        // exceeds the test timeout.
         const targets = [
             'workbench.action.terminal.focusNextLine',
             'editor.action.clipboardCopyAction',

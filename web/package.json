@@ -17,7 +17,7 @@
         "dev": "bun server.ts",
         "test": "bun run test:platform && bun run test:editor",
         "test:platform": "bun test --parallel=4 --path-ignore-patterns='**/tests/editor/**' ./tests",
-        "test:editor": "bun test ./tests/editor/*.test.ts ./tests/editor/build && bun run --shell=bun test:workbench && bun test ./tests/editor/notebook",
+        "test:editor": "bun test ./tests/editor/*.test.ts ./tests/editor/build ./tests/editor/core/common/arrays.test.ts ./tests/editor/core/common/filters.test.ts && bun run --shell=bun test:workbench && bun test ./tests/editor/notebook",
         "test:workbench": "bun test ./tests/editor/workbench/**/*.bun.test.ts",
         "test:components": "bun run --bun playwright test --config tests/editor/workbench/componentExplorer/playwright/playwright.config.ts"
     },
