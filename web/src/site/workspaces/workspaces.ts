@@ -124,16 +124,6 @@ export class Workspaces extends LitElement {
             },
             close: () => {
                 if (confirm(`Close ${project.workspace.name}? Unsaved edits will be lost.`)) close();
-                this.host.showEditors({
-                    editors: this.visibleEditors,
-                    select: (origin) => {
-                        const editor = this.editors.get(origin);
-                        if (!editor || !this.visible(editor)) return;
-                        this.select(editor);
-                        if (!this.host.home || this.host.connecting)
-                            this.host.navigate(editorsPath(this.host.organization));
-                    }
-                });
             }
         };
         const editor = new Workspace(this.host.organization, session, () => this.requestUpdate(), close);
@@ -147,6 +137,15 @@ export class Workspaces extends LitElement {
     }
 
     protected override updated() {
+        this.host.showEditors({
+            editors: this.visibleEditors,
+            select: (origin) => {
+                const editor = this.editors.get(origin);
+                if (!editor || !this.visible(editor)) return;
+                this.select(editor);
+                if (!this.host.home || this.host.connecting) this.host.navigate(editorsPath(this.host.organization));
+            }
+        });
         const current = this.current;
         if (this.host.home)
             document.title = `${this.host.user ? (current?.frame.title ?? 'Connected editors') : 'Document viewer'} | LongLink`;
