@@ -27,7 +27,7 @@ import { NullLogService } from '@/platform/log/common/log.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 import { UriIdentityService } from '@/platform/uriIdentity/common/uriIdentityService.js';
-import { FileUserDataProvider } from '@/platform/userData/common/fileUserDataProvider.js';
+import { FileUserDataProvider } from '@web/tests/editor/platform/userData/common/fileUserDataProvider.js';
 import { UserDataProfilesService } from '@/platform/userDataProfile/common/userDataProfile.js';
 
 import { KeybindingsEditingService } from '@/workbench/services/keybinding/common/keybindingEditing.js';

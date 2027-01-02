@@ -88,6 +88,11 @@ jobs:
               working-directory: web
               run: bun run typecheck
 
+            - name: Report unused production files and dependencies
+              working-directory: web
+              continue-on-error: true
+              run: bun run audit:unused --exclude exports
+
             - name: Run tests
               working-directory: web
               run: bun run test:platform

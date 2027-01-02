@@ -9,6 +9,7 @@ import { file, Glob, write } from 'bun';
 import { getProductionDependencies } from '@web/scripts/editor/core/dependencies';
 import { createGlobFilter } from '@web/scripts/editor/core/glob';
 import { mapWithConcurrency, MAX_CONCURRENT_FILE_OPERATIONS, UTF8_BOM } from '@web/scripts/editor/core/transpile';
+import { runtimePackages } from '@web/scripts/editor/workbench/targets';
 
 export function runtimeFiles() {
     const assets = new Glob('**/*');
@@ -31,25 +32,7 @@ export function runtimeFiles() {
         ],
         false
     );
-    const packages = getProductionDependencies(path.resolve(import.meta.dir, '../..'), [
-        '@vscode/diff',
-        '@vscode/iconv-lite-umd',
-        '@vscode/tree-sitter-wasm',
-        '@xterm/addon-clipboard',
-        '@xterm/addon-image',
-        '@xterm/addon-ligatures',
-        '@xterm/addon-progress',
-        '@xterm/addon-search',
-        '@xterm/addon-serialize',
-        '@xterm/addon-unicode11',
-        '@xterm/addon-webgl',
-        '@xterm/xterm',
-        'jschardet',
-        'katex',
-        'socket.io-client',
-        'vscode-oniguruma',
-        'vscode-textmate'
-    ]);
+    const packages = getProductionDependencies(path.resolve(import.meta.dir, '../..'), runtimePackages);
     for (const [name, source] of packages) {
         const prefix = path.join('node_modules', name);
         for (const relative of assets.scanSync({ cwd: source })) {

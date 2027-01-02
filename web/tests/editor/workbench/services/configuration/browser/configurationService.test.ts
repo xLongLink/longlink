@@ -42,7 +42,7 @@ import { NullPolicyService } from '@/platform/policy/common/policy.js';
 import { Registry } from '@/platform/registry/common/platform.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 import { UriIdentityService } from '@/platform/uriIdentity/common/uriIdentityService.js';
-import { FileUserDataProvider } from '@/platform/userData/common/fileUserDataProvider.js';
+import { FileUserDataProvider } from '@web/tests/editor/platform/userData/common/fileUserDataProvider.js';
 import {
     IUserDataProfilesService,
     toUserDataProfile,
@@ -57,6 +57,7 @@ import {
     WorkbenchMode,
     WorkbenchState
 } from '@/platform/workspace/common/workspace.js';
+import { getWorkspaceIdentifier } from '@/platform/workspaces/common/workspaceIdentifier.js';
 import * as sinon from 'sinon';
 
 import { WorkspaceService } from '@/workbench/services/configuration/browser/configurationService.js';
