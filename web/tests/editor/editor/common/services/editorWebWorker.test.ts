@@ -3,6 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
+import type { IDiffComputer } from '@vscode/diff';
 import assert from 'assert';
 
 import { asPromise } from '@/base/common/async.js';
@@ -15,11 +16,9 @@ import { StringEdit } from '@/editor/common/core/edits/stringEdit.js';
 import { Position } from '@/editor/common/core/position.js';
 import { IRange, Range } from '@/editor/common/core/range.js';
 import { DefaultLinesDiffComputer } from '@/editor/common/diff/defaultLinesDiffComputer/defaultLinesDiffComputer.js';
-import { IPackageDiffComputer } from '@/editor/common/diff/externalLinesDiffComputer.js';
 import { ILinesDiffComputer, LinesDiff } from '@/editor/common/diff/linesDiffComputer.js';
 import { resolveLinesDiffComputerWithFallback } from '@/editor/common/diff/linesDiffWithFallback.js';
 import { TextEdit } from '@/editor/common/languages.js';
-import { IDiffTiming } from '@/editor/common/services/diffTiming.js';
 import { EditorWorker } from '@/editor/common/services/editorWebWorker.js';
 import { DiffAlgorithmName } from '@/editor/common/services/editorWorker.js';
 import { ICommonModel } from '@/editor/common/services/textModelSync/textModelSync.impl.js';
@@ -239,53 +238,47 @@ suite('EditorWebWorker', () => {
 
     suite('diff algorithm rollout', () => {
         /** Replaces the text between the common prefix and suffix, like a coarse diff of `@vscode/diff`. */
-        const fakePackage: IPackageDiffComputer = {
-            wasm: true,
-            computer: {
-                computeDiff: (original: string, modified: string) => {
-                    let prefix = 0;
-                    while (
-                        prefix < original.length &&
-                        prefix < modified.length &&
-                        original[prefix] === modified[prefix]
-                    ) {
-                        prefix++;
-                    }
-                    let suffix = 0;
-                    while (
-                        suffix < original.length - prefix &&
-                        suffix < modified.length - prefix &&
-                        original[original.length - 1 - suffix] === modified[modified.length - 1 - suffix]
-                    ) {
-                        suffix++;
-                    }
-                    const replacements =
-                        original === modified
-                            ? []
-                            : [
-                                  {
-                                      range: { start: prefix, endExclusive: original.length - suffix },
-                                      newText: modified.substring(prefix, modified.length - suffix),
-                                      data: { isTrimWhitespaceChange: false }
-                                  }
-                              ];
-                    return { edits: { replacements }, moves: [], hitTimeout: false } as unknown as ReturnType<
-                        IPackageDiffComputer['computer']['computeDiff']
-                    >;
+        const fakePackage: IDiffComputer = {
+            computeDiff: (original: string, modified: string) => {
+                let prefix = 0;
+                while (
+                    prefix < original.length &&
+                    prefix < modified.length &&
+                    original[prefix] === modified[prefix]
+                ) {
+                    prefix++;
                 }
+                let suffix = 0;
+                while (
+                    suffix < original.length - prefix &&
+                    suffix < modified.length - prefix &&
+                    original[original.length - 1 - suffix] === modified[modified.length - 1 - suffix]
+                ) {
+                    suffix++;
+                }
+                const replacements =
+                    original === modified
+                        ? []
+                        : [
+                              {
+                                  range: { start: prefix, endExclusive: original.length - suffix },
+                                  newText: modified.substring(prefix, modified.length - suffix),
+                                  data: { isTrimWhitespaceChange: false }
+                              }
+                          ];
+                return { edits: { replacements }, moves: [], hitTimeout: false } as unknown as ReturnType<
+                    IDiffComputer['computeDiff']
+                >;
             }
         };
 
         class RolloutWorker extends WorkerWithModels {
-            package: Promise<IPackageDiffComputer> = Promise.resolve(fakePackage);
+            readonly computeDiff = sinon.spy(fakePackage.computeDiff);
+            package: Promise<IDiffComputer> = Promise.resolve({ computeDiff: this.computeDiff });
 
-            protected override _getPackageDiffComputer(): Promise<IPackageDiffComputer> {
+            protected override _getPackageDiffComputer(): Promise<IDiffComputer> {
                 return this.package;
             }
-        }
-
-        function withoutTimes(timing: IDiffTiming | undefined) {
-            return timing && { ...timing, computeMs: timing.computeMs >= 0, loadMs: timing.loadMs >= 0 };
         }
 
         test('dirty diff: the package finds the same lines as the legacy algorithm', async () => {
@@ -309,49 +302,16 @@ suite('EditorWebWorker', () => {
                 const original = worker.addModel(originalLines).uri.toString();
                 const modified = worker.addModel(modifiedLines).uri.toString();
                 const legacy = await worker.$computeDirtyDiff(original, modified, false);
-                const fromPackage = await worker.$computeDirtyDiff(original, modified, false, { usePackage: true });
+                const fromPackage = await worker.$computeDirtyDiff(original, modified, false, true);
                 results.push({
                     legacy: legacy?.map((c) => ({ ...c, charChanges: undefined })),
                     fromPackage: fromPackage?.map((c) => ({ ...c, charChanges: undefined }))
                 });
             }
+            assert.strictEqual(worker.computeDiff.callCount, cases.length);
             assert.deepStrictEqual(
                 results.map((r) => r.fromPackage),
                 results.map((r) => r.legacy)
-            );
-        });
-
-        test('dirty diff: records the timing of a measured call', async () => {
-            const worker = new RolloutWorker();
-            const original = worker.addModel(['a', 'b', 'c']).uri.toString();
-            const modified = worker.addModel(['a', 'B', 'c']).uri.toString();
-            await worker.$computeDirtyDiff(original, modified, false, { usePackage: true, measureId: 1 });
-            await worker.$computeDirtyDiff(original, modified, false, { usePackage: false, measureId: 2 });
-            await worker.$computeDirtyDiff(original, modified, false, { usePackage: true });
-
-            const common = {
-                caller: 'dirtyDiff',
-                computeMs: true,
-                loadMs: true,
-                originalLength: 6,
-                modifiedLength: 6,
-                diffCount: 1,
-                changes: 1,
-                changedChars: 4,
-                timedOut: false,
-                packageFailed: false
-            };
-            assert.deepStrictEqual(
-                [
-                    withoutTimes(worker.$takeDiffTiming(1)),
-                    withoutTimes(worker.$takeDiffTiming(2)),
-                    worker.$takeDiffTiming(1)
-                ],
-                [
-                    { ...common, algorithm: 'package', wasm: true },
-                    { ...common, algorithm: 'legacy', wasm: false },
-                    undefined
-                ]
             );
         });
 
@@ -360,61 +320,26 @@ suite('EditorWebWorker', () => {
             worker.package = Promise.reject(new Error('load failed'));
             const original = worker.addModel(['a', 'b', 'c']).uri.toString();
             const modified = worker.addModel(['a', 'B', 'c']).uri.toString();
-            const changes = await worker.$computeDirtyDiff(original, modified, false, {
-                usePackage: true,
-                measureId: 1
-            });
-            const timing = worker.$takeDiffTiming(1);
-            assert.deepStrictEqual(
-                { changes: changes?.length, algorithm: timing?.algorithm, packageFailed: timing?.packageFailed },
-                { changes: 1, algorithm: 'legacy', packageFailed: true }
-            );
+            const changes = await worker.$computeDirtyDiff(original, modified, false, true);
+            assert.strictEqual(changes?.length, 1);
+            assert.deepStrictEqual(changes, await worker.$computeDirtyDiff(original, modified, false));
         });
 
         test('minimal edits: uses the legacy algorithm until the package has loaded, then the package', async () => {
             const worker = new RolloutWorker();
             const uri = worker.addModel(['This is line one']).uri.toString();
             const edit = () => [{ text: 'This is line One', range: new Range(1, 1, 1, 17) }];
-            const whileLoading = await worker.$computeMoreMinimalEdits(uri, edit(), false, {
-                usePackage: true,
-                measureId: 1
-            });
+            const whileLoading = await worker.$computeMoreMinimalEdits(uri, edit(), false, true);
+            assert.strictEqual(worker.computeDiff.callCount, 0);
             await worker.package;
-            const loaded = await worker.$computeMoreMinimalEdits(uri, edit(), false, {
-                usePackage: true,
-                measureId: 2
-            });
+            const loaded = await worker.$computeMoreMinimalEdits(uri, edit(), false, true);
+            assert.strictEqual(worker.computeDiff.callCount, 1);
 
             const expectedEdits = [
                 { text: 'O', range: { startLineNumber: 1, startColumn: 14, endLineNumber: 1, endColumn: 15 } }
             ];
-            const common = {
-                caller: 'minimalEdits',
-                computeMs: true,
-                loadMs: true,
-                originalLength: 16,
-                modifiedLength: 16,
-                diffCount: 1,
-                changes: 1,
-                changedChars: 2,
-                timedOut: false,
-                packageFailed: false
-            };
-            assert.deepStrictEqual(
-                {
-                    whileLoading,
-                    loaded,
-                    timings: [withoutTimes(worker.$takeDiffTiming(1)), withoutTimes(worker.$takeDiffTiming(2))]
-                },
-                {
-                    whileLoading: expectedEdits,
-                    loaded: expectedEdits,
-                    timings: [
-                        { ...common, algorithm: 'legacy', wasm: false },
-                        { ...common, algorithm: 'package', wasm: true }
-                    ]
-                }
-            );
+            assert.deepStrictEqual(whileLoading, expectedEdits);
+            assert.deepStrictEqual(loaded, expectedEdits);
         });
     });
 

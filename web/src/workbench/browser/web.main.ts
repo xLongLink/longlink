@@ -27,7 +27,6 @@ import { IEditorWorkerService } from '@/editor/common/services/editorWorker.js';
 import { Categories } from '@/platform/action/common/actionCommonCategories.js';
 import { Action2, MenuId, registerAction2 } from '@/platform/actions/common/actions.js';
 import { ICommandService } from '@/platform/commands/common/commands.js';
-import { ConfigurationTarget } from '@/platform/configuration/common/configuration.js';
 import { IDefaultAccountService } from '@/platform/defaultAccount/common/defaultAccount.js';
 import { IDialogService } from '@/platform/dialogs/common/dialogs.js';
 import { IEncryptionService } from '@/platform/encryption/common/encryptionService.js';
@@ -64,8 +63,6 @@ import { IRemoteAuthorityResolverService } from '@/platform/remote/common/remote
 import { RemoteAuthorityResolverService } from '@/platform/remote/browser/remoteAuthorityResolverService.js';
 import { IRequestService } from '@/platform/request/common/request.js';
 import { ISecretStorageService } from '@/platform/secrets/common/secrets.js';
-import { SignService } from '@/platform/sign/browser/signService.js';
-import { ISignService } from '@/platform/sign/common/sign.js';
 import { IStorageService } from '@/platform/storage/common/storage.js';
 import { IUriIdentityService } from '@/platform/uriIdentity/common/uriIdentity.js';
 import { UriIdentityService } from '@/platform/uriIdentity/common/uriIdentityService.js';
@@ -122,6 +119,7 @@ import {
     WorkspaceTrustEnablementService,
     WorkspaceTrustManagementService
 } from '@/workbench/services/workspaces/common/workspaceTrust.js';
+import { syncPreferences } from '@/workbench/browser/preferences.js';
 import { IWorkbench, IWorkbenchConstructionOptions, IWorkspace } from '@/workbench/browser/web.api.js';
 import { BrowserWindow } from '@/workbench/browser/window.js';
 import { Workbench } from '@/workbench/browser/workbench.js';
@@ -386,10 +384,6 @@ export class BrowserMain extends Disposable {
         );
         serviceCollection.set(IRemoteAuthorityResolverService, remoteAuthorityResolverService);
 
-        // Signing
-        const signService = new SignService(productService);
-        serviceCollection.set(ISignService, signService);
-
         // !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
         //
         // NOTE: Please do NOT register services here. Use `registerSingleton()`
@@ -465,24 +459,7 @@ export class BrowserMain extends Disposable {
         );
 
         if (preferences) {
-            const applyPreference = (event: globalThis.Event) => {
-                const key: unknown = (event as CustomEvent).detail;
-                if (typeof key !== 'string' || !preferences.keys.includes(key)) return;
-                const value = preferences.values[key];
-                if (configurationService.inspect(key).userLocalValue === value) return;
-                void configurationService.updateValue(key, value, ConfigurationTarget.USER_LOCAL)
-                    .catch(error => logService.error(toError(error)));
-            };
-            preferences.addEventListener('change', applyPreference);
-            this._register(toDisposable(() => preferences.removeEventListener('change', applyPreference)));
-            this._register(configurationService.onDidChangeConfiguration(event => {
-                if (event.source !== ConfigurationTarget.USER) return;
-                for (const key of event.affectedKeys) {
-                    if (!preferences.keys.includes(key)) continue;
-                    const { userLocalValue, defaultValue } = configurationService.inspect(key);
-                    preferences.change(key, userLocalValue === defaultValue ? undefined : userLocalValue);
-                }
-            }));
+            this._register(syncPreferences(preferences, configurationService, logService));
         }
         return { serviceCollection, configurationService, logService };
     }

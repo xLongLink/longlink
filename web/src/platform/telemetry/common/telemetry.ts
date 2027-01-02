@@ -87,23 +87,6 @@ export function escapeModelIdForTelemetry(modelId: string | undefined): string |
     return normalizeModelRouterTelemetryId(modelId)?.replace(/[/\\]/g, '|');
 }
 
-export interface ITelemetryEndpoint {
-    id: string;
-    aiKey: string;
-    sendErrorTelemetry: boolean;
-}
-
-export const ICustomEndpointTelemetryService = createDecorator<ICustomEndpointTelemetryService>(
-    'customEndpointTelemetryService'
-);
-
-export interface ICustomEndpointTelemetryService {
-    readonly _serviceBrand: undefined;
-
-    publicLog(endpoint: ITelemetryEndpoint, eventName: string, data?: ITelemetryData): void;
-    publicLogError(endpoint: ITelemetryEndpoint, errorEventName: string, data?: ITelemetryData): void;
-}
-
 // Keys
 export const currentSessionDateStorageKey = 'telemetry.currentSessionDate';
 export const firstSessionDateStorageKey = 'telemetry.firstSessionDate';

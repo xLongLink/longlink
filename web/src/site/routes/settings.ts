@@ -14,7 +14,7 @@ export interface Page {
     signal: AbortSignal;
     createOrganization(): void;
     navigate(href: string, options?: { refresh: boolean }): void;
-    refresh(): Promise<void>;
+    refresh(scope?: 'account'): Promise<void>;
 }
 
 async function organizations({ organizations, signal, refresh, createOrganization }: Page) {
@@ -34,7 +34,7 @@ async function organizations({ organizations, signal, refresh, createOrganizatio
                                   'Accept',
                                   async () => {
                                       await api(`${path}/${id}/accept`, 'POST');
-                                      await refresh();
+                                      await refresh('account');
                                   },
                                   `Join ${organization.name}?`
                               )}

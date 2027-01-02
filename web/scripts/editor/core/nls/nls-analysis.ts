@@ -5,26 +5,18 @@
 
 import * as ts from 'typescript6';
 
-// ============================================================================
-// Types
-// ============================================================================
-
-export interface ISpan {
-    start: ts.LineAndCharacter;
-    end: ts.LineAndCharacter;
-}
-
-export interface ILocalizeCall {
-    keySpan: ISpan;
-    key: string | { key: string; comment: string[] };
-    valueSpan: ISpan;
+interface ILocalizeCall {
+    name: LocalizeName;
+    keyStart: number;
+    keyEnd: number;
+    key: string;
     value: string;
 }
 
 type LocalizeName = 'localize' | 'localize2';
 
 export function analyzeLocalizeCalls(contents: string) {
-    const calls: Record<LocalizeName, ILocalizeCall[]> = { localize: [], localize2: [] };
+    const calls: ILocalizeCall[] = [];
     if (!contents.includes('/nls') || !contents.includes('localize')) {
         return calls;
     }
@@ -67,13 +59,6 @@ export function analyzeLocalizeCalls(contents: string) {
         }
     }
 
-    function span(node: ts.Expression): ISpan {
-        return {
-            start: file.getLineAndCharacterOfPosition(node.getStart()),
-            end: file.getLineAndCharacterOfPosition(node.getEnd())
-        };
-    }
-
     function visit(node: ts.Node): void {
         if (ts.isCallExpression(node) && node.arguments.length >= 2) {
             const callee = node.expression;
@@ -83,11 +68,12 @@ export function analyzeLocalizeCalls(contents: string) {
             const name = ts.isPropertyAccessExpression(callee) ? binding === '*' && callee.name.text : binding;
             if (name === 'localize' || name === 'localize2') {
                 const [key, value] = node.arguments;
-                calls[name].push({
+                calls.push({
+                    name,
+                    keyStart: key.getStart(file),
+                    keyEnd: key.getEnd(),
                     key: localizeKey(key),
-                    keySpan: span(key),
-                    value: literal(value),
-                    valueSpan: span(value)
+                    value: literal(value)
                 });
             }
         }
@@ -100,87 +86,14 @@ export function analyzeLocalizeCalls(contents: string) {
     return calls;
 }
 
-// ============================================================================
-// Text Model for patching
-// ============================================================================
-
-export class TextModel {
-    private lines: string[];
-    private lineEndings: string[];
-
-    constructor(contents: string) {
-        const regex = /\r\n|\r|\n/g;
-        let index = 0;
-        let match: RegExpExecArray | null;
-
-        this.lines = [];
-        this.lineEndings = [];
-
-        while ((match = regex.exec(contents))) {
-            this.lines.push(contents.substring(index, match.index));
-            this.lineEndings.push(match[0]);
-            index = regex.lastIndex;
-        }
-
-        if (contents.length > 0) {
-            this.lines.push(contents.substring(index, contents.length));
-            this.lineEndings.push('');
-        }
-    }
-
-    get(index: number): string {
-        return this.lines[index];
-    }
-
-    set(index: number, line: string): void {
-        this.lines[index] = line;
-    }
-
-    get lineCount(): number {
-        return this.lines.length;
-    }
-
-    /**
-     * Applies patch(es) to the model.
-     * Multiple patches must be ordered.
-     * Does not support patches spanning multiple lines.
-     */
-    apply(span: ISpan, content: string): void {
-        const startLineNumber = span.start.line;
-        const endLineNumber = span.end.line;
-
-        const startLine = this.lines[startLineNumber] || '';
-        const endLine = this.lines[endLineNumber] || '';
-
-        this.lines[startLineNumber] = [
-            startLine.substring(0, span.start.character),
-            content,
-            endLine.substring(span.end.character)
-        ].join('');
-
-        for (let i = startLineNumber + 1; i <= endLineNumber; i++) {
-            this.lines[i] = '';
-        }
-    }
-
-    toString(): string {
-        let result = '';
-        for (let i = 0; i < this.lines.length; i++) {
-            result += this.lines[i] + this.lineEndings[i];
-        }
-        return result;
-    }
-}
-
 function literal(node: ts.Expression): string {
     if (ts.isStringLiteralLike(node)) return node.text;
     throw new Error(`Expected a localization string literal: ${node.getText()}`);
 }
 
-function localizeKey(node: ts.Expression): ILocalizeCall['key'] {
+function localizeKey(node: ts.Expression): string {
     if (!ts.isObjectLiteralExpression(node)) return literal(node);
     let key: string | undefined;
-    let comment: string[] = [];
     for (const field of node.properties) {
         if (ts.isPropertyAssignment(field)) {
             const name = ts.isIdentifier(field.name) || ts.isStringLiteral(field.name) ? field.name.text : undefined;
@@ -189,12 +102,12 @@ function localizeKey(node: ts.Expression): ILocalizeCall['key'] {
                 continue;
             }
             if (name === 'comment' && ts.isArrayLiteralExpression(field.initializer)) {
-                comment = field.initializer.elements.map(literal);
+                field.initializer.elements.forEach(literal);
                 continue;
             }
         }
         throw new Error(`Invalid localization field: ${field.getText()}`);
     }
     if (key === undefined) throw new Error(`Missing localization key: ${node.getText()}`);
-    return { key, comment };
+    return key;
 }

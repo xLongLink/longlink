@@ -3,7 +3,6 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@/base/common/errors.js';
 import { FileAccess } from '@/base/common/network.js';
 import { URI } from '@/base/common/uri.js';
 import { ILanguageService } from '@/editor/common/languages/language.js';
@@ -24,7 +23,6 @@ import { ILogService } from '@/platform/log/common/log.js';
 import { Registry } from '@/platform/registry/common/platform.js';
 import { getTokenClassificationRegistry } from '@/platform/theme/common/tokenClassificationRegistry.js';
 
-import { IExtensionService } from '@/workbench/services/extensions/common/extensions.js';
 import { builtinLanguages } from '@/workbench/services/language/common/builtinLanguages.js';
 
 Registry.as<IConfigurationRegistry>(ConfigurationExtensions.Configuration).registerDefaultConfigurations(
@@ -46,17 +44,14 @@ for (const { semanticTokenScopes } of builtinLanguages) {
 
 export class WorkbenchLanguageService extends LanguageService {
     private _configurationService: IConfigurationService;
-    private _extensionService: IExtensionService;
 
     constructor(
-        @IExtensionService extensionService: IExtensionService,
         @IConfigurationService configurationService: IConfigurationService,
         @IEnvironmentService environmentService: IEnvironmentService,
         @ILogService private readonly logService: ILogService
     ) {
         super(environmentService.verbose || environmentService.isExtensionDevelopment || !environmentService.isBuilt);
         this._configurationService = configurationService;
-        this._extensionService = extensionService;
 
         const builtin = builtinLanguages.flatMap(({ folder, languages }) =>
             languages.map(({ configuration, ...language }) => ({
@@ -73,13 +68,6 @@ export class WorkbenchLanguageService extends LanguageService {
                 if (e.affectsConfiguration(FILES_ASSOCIATIONS_CONFIG)) {
                     this.updateMime();
                 }
-            })
-        );
-        this._register(
-            this.onDidRequestRichLanguageFeatures((languageId) => {
-                // extension activation
-                this._extensionService.activateByEvent(`onLanguage:${languageId}`)?.catch(onUnexpectedError);
-                this._extensionService.activateByEvent(`onLanguage`)?.catch(onUnexpectedError);
             })
         );
     }

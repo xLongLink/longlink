@@ -14,9 +14,7 @@ import { StopWatch } from '@/base/common/stopwatch.js';
 import { URI } from '@/base/common/uri.js';
 import { IWebWorkerClient, logOnceWebWorkerWarning, Proxied } from '@/base/common/worker/webWorker.js';
 import { ILogService } from '@/platform/log/common/log.js';
-import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
-import { WebWorkerDescriptor } from '@/platform/webWorker/browser/webWorkerDescriptor.js';
-import { IWebWorkerService } from '@/platform/webWorker/browser/webWorkerService.js';
+import { IWebWorkerService, WebWorkerDescriptor } from '@/platform/webWorker/browser/webWorkerService.js';
 
 import { StringEdit } from '@/editor/common/core/edits/stringEdit.js';
 import { Position } from '@/editor/common/core/position.js';
@@ -32,7 +30,6 @@ import * as languages from '@/editor/common/languages.js';
 import { ILanguageConfigurationService } from '@/editor/common/languages/languageConfigurationRegistry.js';
 import { EndOfLinePreference, ITextModel } from '@/editor/common/model.js';
 import { isCompletionsEnabledWithTextResourceConfig } from '@/editor/common/services/completionsEnablement.js';
-import { IDiffAlgorithmOptions } from '@/editor/common/services/diffTiming.js';
 import { EditorWorker } from '@/editor/common/services/editorWebWorker.js';
 import {
     DiffAlgorithmName,
@@ -48,7 +45,7 @@ import { IModelService } from '@/editor/common/services/model.js';
 import { WorkerTextModelSyncClient } from '@/editor/common/services/textModelSync/textModelSync.impl.js';
 import { ITextResourceConfigurationService } from '@/editor/common/services/textResourceConfiguration.js';
 import { UnicodeHighlighterOptions } from '@/editor/common/services/unicodeTextModelHighlighter.js';
-import { DiffAlgorithmRollout } from '@/editor/browser/services/diffAlgorithmRollout.js';
+import { useDiffPackage } from '@/editor/browser/services/diffAlgorithmRollout.js';
 
 /**
  * Stop the worker if it was not needed for 5 min.
@@ -74,31 +71,27 @@ export class EditorWorkerService extends Disposable implements IEditorWorkerServ
     declare readonly _serviceBrand: undefined;
     workspaceDiff?: IEditorWorkerService['workspaceDiff'];
 
-    public static readonly workerDescriptor = new WebWorkerDescriptor({
+    public static readonly workerDescriptor: WebWorkerDescriptor = {
         esmModuleLocation: () => FileAccess.asBrowserUri('editor/common/services/editorWebWorkerMain.js'),
-        esmModuleLocationBundler: () => new URL('../../common/services/editorWebWorkerMain.ts?esm', import.meta.url),
         label: 'editorWorkerService'
-    });
+    };
 
     private readonly _modelService: IModelService;
     private readonly _workerManager: WorkerManager;
     private readonly _logService: ILogService;
-    private readonly _diffAlgorithmRollout: DiffAlgorithmRollout;
 
     constructor(
         @IModelService modelService: IModelService,
         @ITextResourceConfigurationService
-        configurationService: ITextResourceConfigurationService,
+        private readonly configurationService: ITextResourceConfigurationService,
         @ILogService logService: ILogService,
         @ILanguageConfigurationService
         private readonly _languageConfigurationService: ILanguageConfigurationService,
         @ILanguageFeaturesService languageFeaturesService: ILanguageFeaturesService,
-        @IWebWorkerService private readonly _webWorkerService: IWebWorkerService,
-        @ITelemetryService telemetryService: ITelemetryService
+        @IWebWorkerService private readonly _webWorkerService: IWebWorkerService
     ) {
         super();
         this._modelService = modelService;
-        this._diffAlgorithmRollout = new DiffAlgorithmRollout(configurationService, telemetryService);
 
         this._workerManager = this._register(
             new WorkerManager(EditorWorkerService.workerDescriptor, this._modelService, this._webWorkerService)
@@ -242,32 +235,9 @@ export class EditorWorkerService extends Disposable implements IEditorWorkerServ
             }, 'advanced');
             return diff ? diff.changes.map(lineRangeMappingToChange) : null;
         }
-        const options = this._diffAlgorithmRollout.start('dirtyDiff', modified);
-        const sw = StopWatch.create();
+        const usePackage = useDiffPackage(this.configurationService, modified, 'dirtyDiff');
         const worker = await this._workerWithResources([original, modified]);
-        const result = await worker.$computeDirtyDiff(
-            original.toString(),
-            modified.toString(),
-            ignoreTrimWhitespace,
-            options
-        );
-        this._reportDiffTiming(worker, options, sw.elapsed())?.catch(onUnexpectedError);
-        return result;
-    }
-
-    private async _reportDiffTiming(
-        worker: Proxied<EditorWorker>,
-        options: IDiffAlgorithmOptions,
-        totalMs: number
-    ): Promise<void> {
-        if (options.measureId === undefined) {
-            return;
-        }
-        try {
-            this._diffAlgorithmRollout.report(await worker.$takeDiffTiming(options.measureId), totalMs);
-        } catch {
-            // e.g. the worker was stopped
-        }
+        return worker.$computeDirtyDiff(original.toString(), modified.toString(), ignoreTrimWhitespace, usePackage);
     }
 
     private async workspaceEdits(resource: URI, edits: languages.TextEdit[]) {
@@ -303,13 +273,11 @@ export class EditorWorkerService extends Disposable implements IEditorWorkerServ
             if (!canSyncModel(this._modelService, resource)) {
                 return Promise.resolve(edits); // File too large
             }
-            const options = this._diffAlgorithmRollout.start('minimalEdits', resource);
+            const usePackage = useDiffPackage(this.configurationService, resource, 'minimalEdits');
             const sw = StopWatch.create();
-            const result = this._workerWithResources([resource]).then(async (worker) => {
-                const minimalEdits = await worker.$computeMoreMinimalEdits(resource.toString(), edits, pretty, options);
-                this._reportDiffTiming(worker, options, sw.elapsed())?.catch(onUnexpectedError);
-                return minimalEdits;
-            });
+            const result = this._workerWithResources([resource]).then((worker) =>
+                worker.$computeMoreMinimalEdits(resource.toString(), edits, pretty, usePackage)
+            );
             result
                 .finally(() =>
                     this._logService.trace('FORMAT#computeMoreMinimalEdits', resource.toString(true), sw.elapsed())
@@ -617,7 +585,6 @@ class WorkerManager extends Disposable {
         if (!this._editorWorkerClient) {
             this._editorWorkerClient = new EditorWorkerClient(
                 this._workerDescriptor,
-                false,
                 this._modelService,
                 this._webWorkerService
             );
@@ -651,21 +618,18 @@ class SynchronousWorkerClient<T extends IDisposable> implements IWebWorkerClient
 export class EditorWorkerClient extends Disposable {
     private readonly _modelService: IModelService;
     private readonly _webWorkerService: IWebWorkerService;
-    private readonly _keepIdleModels: boolean;
     private _worker: IWebWorkerClient<EditorWorker> | null;
     private _modelManager: WorkerTextModelSyncClient | null;
     private _disposed = false;
 
     constructor(
-        private readonly _workerDescriptorOrWorker: WebWorkerDescriptor | Worker | Promise<Worker>,
-        keepIdleModels: boolean,
+        private readonly _workerDescriptor: WebWorkerDescriptor,
         @IModelService modelService: IModelService,
         @IWebWorkerService webWorkerService: IWebWorkerService
     ) {
         super();
         this._modelService = modelService;
         this._webWorkerService = webWorkerService;
-        this._keepIdleModels = keepIdleModels;
         this._worker = null;
         this._modelManager = null;
     }
@@ -674,7 +638,7 @@ export class EditorWorkerClient extends Disposable {
         if (!this._worker) {
             try {
                 this._worker = this._register(
-                    this._webWorkerService.createWorkerClient<EditorWorker>(this._workerDescriptorOrWorker)
+                    this._webWorkerService.createWorkerClient<EditorWorker>(this._workerDescriptor)
                 );
             } catch (err) {
                 logOnceWebWorkerWarning(err);
@@ -702,9 +666,7 @@ export class EditorWorkerClient extends Disposable {
 
     private _getOrCreateModelManager(proxy: Proxied<EditorWorker>): WorkerTextModelSyncClient {
         if (!this._modelManager) {
-            this._modelManager = this._register(
-                new WorkerTextModelSyncClient(proxy, this._modelService, this._keepIdleModels)
-            );
+            this._modelManager = this._register(new WorkerTextModelSyncClient(proxy, this._modelService));
         }
         return this._modelManager;
     }

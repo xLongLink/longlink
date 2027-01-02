@@ -21,7 +21,6 @@ import { IEnvironmentService } from '@/platform/environment/common/environment.j
 import { IExtensionResourceLoaderService } from '@/platform/extensionResourceLoader/common/extensionResourceLoader.js';
 import { INotificationService } from '@/platform/notification/common/notification.js';
 import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
-import { WebWorkerDescriptor } from '@/platform/webWorker/browser/webWorkerDescriptor.js';
 import { IWebWorkerService } from '@/platform/webWorker/browser/webWorkerService.js';
 import type { IRawTheme } from 'vscode-textmate';
 
@@ -182,14 +181,12 @@ export class ThreadedBackgroundTokenizerFactory implements IDisposable {
             onigurumaWASMUri: FileAccess.asBrowserUri(onigurumaWASM).toString(true),
             textMateWasmUri: this._useTextMateWasm ? getTextMateWasmUri(this._environmentService.isBuilt) : undefined
         };
-        const worker = (this._worker = this._webWorkerService.createWorkerClient<TextMateTokenizationWorker>(
-            new WebWorkerDescriptor({
-                esmModuleLocation: FileAccess.asBrowserUri(
-                    'workbench/services/textMate/browser/backgroundTokenization/worker/textMateTokenizationWorker.workerMain.js'
-                ),
-                label: 'TextMateWorker'
-            })
-        ));
+        const worker = (this._worker = this._webWorkerService.createWorkerClient<TextMateTokenizationWorker>({
+            esmModuleLocation: FileAccess.asBrowserUri(
+                'workbench/services/textMate/browser/backgroundTokenization/worker/textMateTokenizationWorker.workerMain.js'
+            ),
+            label: 'TextMateWorker'
+        }));
         TextMateWorkerHost.setChannel(worker, {
             $readFile: async (_resource: UriComponents): Promise<string> => {
                 const resource = URI.revive(_resource);

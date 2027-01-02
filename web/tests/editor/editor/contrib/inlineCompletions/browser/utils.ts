@@ -24,11 +24,6 @@ import { ServiceCollection } from '@/platform/instantiation/common/serviceCollec
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 
 import { CoreEditingCommands, CoreNavigationCommands } from '@/editor/browser/coreCommands.js';
-import { IBulkEditService } from '@/editor/browser/services/bulkEditService.js';
-import {
-    IRenameSymbolTrackerService,
-    NullRenameSymbolTrackerService
-} from '@/editor/browser/services/renameSymbolTrackerService.js';
 import { TextEdit } from '@/editor/common/core/edits/textEdit.js';
 import { Position } from '@/editor/common/core/position.js';
 import { Range } from '@/editor/common/core/range.js';
@@ -334,18 +329,6 @@ export async function withAsyncTestCodeEditorAndInlineCompletionsModel<T>(
                             override isSoundEnabled = () => false;
                         })()
                     );
-                    options.serviceCollection.set(IBulkEditService, {
-                        apply: () => {
-                            return Promise.reject(new Error('IBulkEditService.apply not implemented'));
-                        },
-                        hasPreviewHandler: () => {
-                            throw new Error('IBulkEditService.hasPreviewHandler not implemented');
-                        },
-                        setPreviewHandler: () => {
-                            throw new Error('IBulkEditService.setPreviewHandler not implemented');
-                        },
-                        _serviceBrand: undefined
-                    });
                     options.serviceCollection.set(ITextModelService, new SyncDescriptor(MockTextModelService));
                     options.serviceCollection.set(IDefaultAccountService, {
                         _serviceBrand: undefined,
@@ -376,7 +359,6 @@ export async function withAsyncTestCodeEditorAndInlineCompletionsModel<T>(
                         },
                         signOut: async () => {}
                     });
-                    options.serviceCollection.set(IRenameSymbolTrackerService, new NullRenameSymbolTrackerService());
 
                     const d = languageFeaturesService.inlineCompletionsProvider.register(
                         { pattern: '**' },

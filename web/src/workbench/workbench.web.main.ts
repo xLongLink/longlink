@@ -59,27 +59,16 @@ import '@/workbench/services/userDataProfile/browser/userDataProfileStorageServi
 import '@/workbench/services/configurationResolver/browser/configurationResolverService.js';
 import '@/platform/extensionResourceLoader/browser/extensionResourceLoaderService.js';
 import '@/workbench/services/auxiliaryWindow/browser/auxiliaryWindowService.js';
-import '@/workbench/services/power/browser/powerService.js';
 
 import { AccessibilityService } from '@/platform/accessibility/browser/accessibilityService.js';
 import { IAccessibilityService } from '@/platform/accessibility/common/accessibility.js';
 import { ContextMenuService } from '@/platform/contextview/browser/contextMenuService.js';
 import { IContextMenuService } from '@/platform/contextview/browser/contextView.js';
-import { IDiagnosticsService, NullDiagnosticsService } from '@/platform/diagnostics/common/diagnostics.js';
 import { InstantiationType, registerSingleton } from '@/platform/instantiation/common/extensions.js';
 import { WebLanguagePacksService } from '@/platform/languagePacks/browser/languagePacks.js';
 import { ILanguagePackService } from '@/platform/languagePacks/common/languagePacks.js';
-import { ICustomEndpointTelemetryService, ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
-import {
-    NullEndpointTelemetryService,
-    NullTelemetryServiceShape
-} from '@/platform/telemetry/common/telemetryUtils.js';
-import {
-    ISharedWebContentExtractorService,
-    IWebContentExtractorService,
-    NullSharedWebContentExtractorService,
-    NullWebContentExtractorService
-} from '@/platform/webContentExtractor/common/webContentExtractor.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
+import { NullTelemetryServiceShape } from '@/platform/telemetry/common/telemetryUtils.js';
 
 import { BrowserTitleService } from '@/workbench/services/title/browser/browserTitleService.js';
 import { IProfileAwareExtensionManagementService } from '@/workbench/services/extensionManagement/common/extensionManagement.js';
@@ -93,11 +82,7 @@ registerSingleton(IContextMenuService, ContextMenuService, InstantiationType.Del
 registerSingleton(ITitleService, BrowserTitleService, InstantiationType.Eager);
 registerSingleton(ITimerService, TimerService, InstantiationType.Delayed);
 registerSingleton(ITelemetryService, NullTelemetryServiceShape, InstantiationType.Delayed);
-registerSingleton(ICustomEndpointTelemetryService, NullEndpointTelemetryService, InstantiationType.Delayed);
-registerSingleton(IDiagnosticsService, NullDiagnosticsService, InstantiationType.Delayed);
 registerSingleton(ILanguagePackService, WebLanguagePacksService, InstantiationType.Delayed);
-registerSingleton(IWebContentExtractorService, NullWebContentExtractorService, InstantiationType.Delayed);
-registerSingleton(ISharedWebContentExtractorService, NullSharedWebContentExtractorService, InstantiationType.Delayed);
 
 //#endregion
 

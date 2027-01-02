@@ -40,23 +40,18 @@ import {
     IInlineSuggestDataActionEdit,
     InlineSuggestData,
     InlineSuggestionList,
-    PartialAcceptance,
-    RenameInfo
+    PartialAcceptance
 } from '@/editor/contrib/inlineCompletions/browser/model/provideInlineCompletions.js';
 import { TextModelValueReference } from '@/editor/contrib/inlineCompletions/browser/model/textModelValueReference.js';
 
 export type InlineSuggestionItem = InlineEditItem | InlineCompletionItem;
 
 export const InlineSuggestionItem = {
-    create(
-        data: InlineSuggestData,
-        textModel: TextModelValueReference,
-        shouldDiffEdit: boolean = true // TODO@benibenj it should only be created once and hence not meeded to be passed here
-    ): InlineSuggestionItem {
+    create(data: InlineSuggestData, textModel: TextModelValueReference): InlineSuggestionItem {
         if (!data.isInlineEdit && !data.action?.uri && data.action?.kind === 'edit') {
             return InlineCompletionItem.create(data, textModel, data.action);
         } else {
-            return InlineEditItem.create(data, textModel, shouldDiffEdit);
+            return InlineEditItem.create(data, textModel);
         }
     }
 };
@@ -140,9 +135,6 @@ abstract class InlineSuggestionItemBase {
     }
     public get command(): Command | undefined {
         return this._sourceInlineCompletion.command;
-    }
-    public get supportsRename(): boolean {
-        return this._data.supportsRename;
     }
     public get warning(): InlineCompletionWarning | undefined {
         return this._sourceInlineCompletion.warning;
@@ -242,14 +234,6 @@ abstract class InlineSuggestionItemBase {
      */
     public getSourceCompletion(): InlineCompletion {
         return this._sourceInlineCompletion;
-    }
-
-    public setRenameProcessingInfo(info: RenameInfo): void {
-        this._data.setRenameProcessingInfo(info);
-    }
-
-    public withAction(action: IInlineSuggestDataAction): InlineSuggestData {
-        return this._data.withAction(action);
     }
 
     public addPerformanceMarker(marker: string): void {
@@ -477,21 +461,15 @@ export class InlineEditItem extends InlineSuggestionItemBase {
         return InlineEditItem.create(InlineSuggestData.createForTest(action, textModel.uri), textModel);
     }
 
-    public static create(
-        data: InlineSuggestData,
-        textModel: TextModelValueReference,
-        shouldDiffEdit: boolean = true
-    ): InlineEditItem {
+    public static create(data: InlineSuggestData, textModel: TextModelValueReference): InlineEditItem {
         let action: InlineSuggestionAction | undefined;
         let edits: SingleUpdatedNextEdit[] = [];
         if (data.action?.kind === 'edit') {
-            const offsetEdit = shouldDiffEdit
-                ? getDiffedStringEdit(textModel, data.action.range, data.action.insertText)
-                : getStringEdit(textModel, data.action.range, data.action.insertText); // TODO compute async
+            const offsetEdit = getDiffedStringEdit(textModel, data.action.range, data.action.insertText);
             const textEdit = TextEdit.fromStringEdit(offsetEdit, textModel);
             const singleTextEdit = offsetEdit.isEmpty()
                 ? new TextReplacement(new Range(1, 1, 1, 1), '')
-                : textEdit.toReplacement(textModel); // FIXME: .toReplacement() can throw because offsetEdit is empty because we get an empty diff in getStringEdit after diffing
+                : textEdit.toReplacement(textModel);
 
             edits = offsetEdit.replacements.map((edit) => {
                 const replacedRange = Range.fromPositions(
@@ -598,7 +576,6 @@ export class InlineEditItem extends InlineSuggestionItemBase {
         const updatedTarget = TextModelValueReference.snapshot(textModel);
 
         if (this.action?.kind === 'edit') {
-            // TODO What about rename?
             edits = edits.map((innerEdit) => innerEdit.applyTextModelChanges(textModelChanges));
 
             if (edits.some((edit) => edit.edit === undefined)) {
@@ -711,10 +688,6 @@ function getDiffedStringEdit(textModel: TextModelValueReference, editRange: Rang
     );
 
     return offsetEdit;
-}
-
-function getStringEdit(textModel: TextModelValueReference, editRange: Range, replaceText: string): StringEdit {
-    return new StringEdit([new StringReplacement(textModel.getTransformer().getOffsetRange(editRange), replaceText)]);
 }
 
 class SingleUpdatedNextEdit {

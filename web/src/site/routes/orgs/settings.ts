@@ -6,40 +6,20 @@ import { action, form } from '@/site/forms';
 import { assignableRoleSchema, canMaintain, canManageMember } from '@/site/permissions';
 import { billing } from '@/site/routes/orgs/billing';
 import { settingsPanel } from '@/site/routes/orgs/navigation';
+import { membership, people } from '@/site/routes/orgs/people';
 import type { Page } from '@/site/routes/settings';
 
 export async function organization(id: string, page: Page) {
     const { signal, navigate, refresh, user } = page;
     const base = `/api/v1/organizations/${id}`;
-    const { organization, role } = await read(base, schema.zUserOrganizationMembership, signal);
-    if (organization.id !== id) throw new Error('Unexpected organization');
     const panel = settingsPanel(location.hash);
-    const owner = role === 'owner';
-    const maintain = canMaintain(role);
     const leave = () => navigate('/user/organizations', { refresh: true });
-    const roles = assignableRoleSchema.options;
-    if (panel === 'general')
-        return html`<h1>General</h1>
-            <p>${organization.name} · ${role}</p>
-            ${
-                owner
-                    ? html`<h2>Danger zone</h2>
-                          ${action(
-                              'Delete organization',
-                              async () => {
-                                  await api(base, 'DELETE');
-                                  leave();
-                              },
-                              `Permanently delete ${organization.name} and its data?`
-                          )}`
-                    : null
-            }`;
     if (panel === 'members') {
-        const members = await read(`${base}/members`, schema.zOrganizationMemberAccessResponse.array(), signal);
-        const selected = location.hash.split('/')[1];
-        const member = selected ? members.find(({ user }) => user.id === selected) : members[0];
+        const { organization, role, member, directory } = await people(id, signal, location.hash);
+        page.showDirectory?.(directory);
         if (!member) return html`<p>Member not found.</p>`;
         const { id: memberId, name, email } = member.user;
+        const roles = assignableRoleSchema.options;
         const path = `${base}/members/${memberId}`;
         return html`<h1>${name}</h1>
             <p>${email}</p>
@@ -77,6 +57,25 @@ export async function organization(id: string, page: Page) {
                 }
             </section>`;
     }
+    const { organization, role } = await membership(id, signal);
+    const owner = role === 'owner';
+    const maintain = canMaintain(role);
+    if (panel === 'general')
+        return html`<h1>General</h1>
+            <p>${organization.name} · ${role}</p>
+            ${
+                owner
+                    ? html`<h2>Danger zone</h2>
+                          ${action(
+                              'Delete organization',
+                              async () => {
+                                  await api(base, 'DELETE');
+                                  leave();
+                              },
+                              `Permanently delete ${organization.name} and its data?`
+                          )}`
+                    : null
+            }`;
     if (panel === 'private-registries') {
         const path = `${base}/registries`;
         const rows = await read(path, schema.zRegistryResponse.array(), signal);

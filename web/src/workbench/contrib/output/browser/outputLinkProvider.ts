@@ -12,7 +12,6 @@ import { ILink } from '@/editor/common/languages.js';
 import { ILanguageFeaturesService } from '@/editor/common/services/languageFeatures.js';
 import { IModelService } from '@/editor/common/services/model.js';
 import { WorkerTextModelSyncClient } from '@/editor/common/services/textModelSync/textModelSync.impl.js';
-import { WebWorkerDescriptor } from '@/platform/webWorker/browser/webWorkerDescriptor.js';
 import { IWebWorkerService } from '@/platform/webWorker/browser/webWorkerService.js';
 import { IWorkspaceContextService } from '@/platform/workspace/common/workspace.js';
 
@@ -112,14 +111,10 @@ class OutputLinkWorkerClient extends Disposable {
     ) {
         super();
         this._workerClient = this._register(
-            webWorkerService.createWorkerClient<OutputLinkComputer>(
-                new WebWorkerDescriptor({
-                    esmModuleLocation: FileAccess.asBrowserUri(
-                        'workbench/contrib/output/common/outputLinkComputerMain.js'
-                    ),
-                    label: 'OutputLinkDetectionWorker'
-                })
-            )
+            webWorkerService.createWorkerClient<OutputLinkComputer>({
+                esmModuleLocation: FileAccess.asBrowserUri('workbench/contrib/output/common/outputLinkComputerMain.js'),
+                label: 'OutputLinkDetectionWorker'
+            })
         );
         this._workerTextModelSyncClient = this._register(
             WorkerTextModelSyncClient.create(this._workerClient, modelService)

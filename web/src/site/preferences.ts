@@ -4,7 +4,7 @@ import { zCurrentUser, zEditorPreferences } from '@/lib/generated/platform-api-v
 export class Preferences extends EventTarget {
     readonly keys = Object.keys(zEditorPreferences.shape);
     values: Record<string, unknown> = {};
-    private pending: Record<string, unknown> = {};
+    private readonly pending = new Map<string, unknown>();
     private timer?: number;
     private saving?: Promise<void>;
     private controller = new AbortController();
@@ -21,40 +21,50 @@ export class Preferences extends EventTarget {
 
     load(values: Record<string, unknown>) {
         for (const key of this.keys) {
-            if (Object.hasOwn(this.pending, key) || this.saving) continue;
-            const parsed = zEditorPreferences.shape[key as keyof typeof zEditorPreferences.shape].safeParse(
-                values[key]
-            );
-            if (parsed.success) this.values[key] = parsed.data ?? undefined;
+            if (!this.pending.has(key)) this.apply(key, values[key], 'remote');
         }
     }
 
     change(key: string, value: unknown) {
-        if (!this.keys.includes(key) || this.controller.signal.aborted || this.values[key] === value) return;
-        const patch = zEditorPreferences.safeParse({ [key]: value ?? null });
-        if (!patch.success) return;
-        this.values[key] = value;
+        if (this.keys.includes(key)) this.apply(key, value, 'local');
+    }
+
+    private apply(key: string, value: unknown, source: 'local' | 'remote') {
+        if (this.controller.signal.aborted) return;
+        const parsed = zEditorPreferences.shape[key as keyof typeof zEditorPreferences.shape].safeParse(value);
+        if (!parsed.success) return;
+        const next = parsed.data ?? undefined;
+        if (this.values[key] === next) return;
+        this.values[key] = next;
+        if (source === 'local') {
+            this.pending.set(key, next ?? null);
+            window.clearTimeout(this.timer);
+            this.timer = window.setTimeout(this.save, 300);
+        }
         this.dispatchEvent(new CustomEvent('change', { detail: key }));
-        Object.assign(this.pending, patch.data);
-        window.clearTimeout(this.timer);
-        this.timer = window.setTimeout(this.save, 300);
     }
 
     private readonly save = () => {
         void this.flush().catch((error) => console.error('Could not sync editor preferences', error));
     };
 
-    async flush(): Promise<void> {
-        if (this.saving) await this.saving;
-        if (this.controller.signal.aborted || !Object.keys(this.pending).length) return;
-        const changes = this.pending;
-        this.pending = {};
-        this.saving = this.persist(changes);
+    flush(): Promise<void> {
+        if (this.saving) return this.saving;
+        if (this.controller.signal.aborted || !this.pending.size) return Promise.resolve();
+        this.saving = this.drain();
+        return this.saving;
+    }
+
+    private async drain() {
         try {
-            await this.saving;
-        } catch (error) {
-            this.pending = { ...changes, ...this.pending };
-            throw error;
+            while (this.pending.size && !this.controller.signal.aborted) {
+                window.clearTimeout(this.timer);
+                const changes = Object.fromEntries(this.pending);
+                await this.persist(changes);
+                for (const [key, value] of Object.entries(changes)) {
+                    if (this.pending.get(key) === value) this.pending.delete(key);
+                }
+            }
         } finally {
             this.saving = undefined;
         }

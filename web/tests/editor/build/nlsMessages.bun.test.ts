@@ -35,7 +35,7 @@ suite('NLS JavaScript messages', () => {
         );
     });
 
-    test('finalizeNLS writes ASCII JavaScript without changing JSON catalogs or message values', async (t) => {
+    test('finalizeNLS writes only ASCII JavaScript with messages indexed by module and key', async (t) => {
         const buildDir = path.resolve(import.meta.dirname, '..', '..', '..', '.build');
         await fs.promises.mkdir(buildDir, { recursive: true });
         const directory = await fs.promises.mkdtemp(path.join(buildDir, 'nls-messages-test-'));
@@ -47,44 +47,20 @@ suite('NLS JavaScript messages', () => {
             '\ud83d\ude80 \u2028\u2029',
             '\ud800'
         ];
-        const keys = messages.map((_, index) => ({ key: String(index), comment: ['Translator \u2026'] }));
         const collector = createNLSCollector();
-        for (let index = messages.length - 1; index >= 0; index--) {
-            collector.add({
-                moduleId: 'module',
-                key: keys[index],
-                message: messages[index],
-                placeholder: `message${index}`
-            });
-        }
+        collector.set('last', { moduleId: 'b', key: 'z', message: messages[3] });
+        collector.set('second', { moduleId: 'a', key: 'z', message: messages[1] });
+        collector.set('third', { moduleId: 'b', key: 'a', message: messages[2] });
+        collector.set('first', { moduleId: 'a', key: 'a', message: messages[0] });
 
-        const directories = [path.join(directory, 'primary'), path.join(directory, 'mirror')];
-        await finalizeNLS(collector, directories[0], [directories[1]]);
+        const indexes = await finalizeNLS(collector, directory);
+        const javascript = await fs.promises.readFile(path.join(directory, 'nls.messages.js'), 'utf8');
+        const context = { _VSCODE_NLS_MESSAGES: [] as string[] };
+        vm.runInNewContext(javascript, context);
 
-        const generated = await Promise.all(
-            directories.map(async (outDir) => {
-                const javascript = await fs.promises.readFile(path.join(outDir, 'nls.messages.js'), 'utf8');
-                const context = { _VSCODE_NLS_MESSAGES: [] as string[] };
-                vm.runInNewContext(javascript, context);
-                return {
-                    ascii: !/\P{ASCII}/u.test(javascript),
-                    messages: Array.from(context._VSCODE_NLS_MESSAGES),
-                    json: await fs.promises.readFile(path.join(outDir, 'nls.messages.json'), 'utf8'),
-                    keysJson: await fs.promises.readFile(path.join(outDir, 'nls.keys.json'), 'utf8'),
-                    metadataJson: await fs.promises.readFile(path.join(outDir, 'nls.metadata.json'), 'utf8')
-                };
-            })
-        );
-
-        assert.deepStrictEqual(
-            generated,
-            directories.map(() => ({
-                ascii: true,
-                messages,
-                json: JSON.stringify(messages),
-                keysJson: JSON.stringify([['module', keys.map((key) => key.key)]]),
-                metadataJson: JSON.stringify({ keys: { module: keys }, messages: { module: messages } }, null, '\t')
-            }))
-        );
+        assert.deepStrictEqual(await fs.promises.readdir(directory), ['nls.messages.js']);
+        assert.doesNotMatch(javascript, /\P{ASCII}/u);
+        assert.deepStrictEqual(Array.from(context._VSCODE_NLS_MESSAGES), messages);
+        assert.deepStrictEqual(Object.fromEntries(indexes), { first: 0, second: 1, third: 2, last: 3 });
     });
 });

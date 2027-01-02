@@ -7,14 +7,13 @@ import * as path from 'path';
 
 import { build, type BuildConfig } from 'bun';
 import tailwind from 'bun-plugin-tailwind';
-import type { RawSourceMap } from 'source-map';
 import { getVersion } from '@web/scripts/editor/core/getVersion';
 import { workbench, workers } from '@web/scripts/editor/workbench/targets';
 
 export function compileBrowser(root: string, outdir: string, date: string, localization: Bun.BunPlugin) {
     const define = { VSWORK_BUILD: JSON.stringify({ commit: getVersion(root), date }) };
     return Promise.all([
-        compileLocalizedScripts(outdir, false, {
+        compileLocalizedScripts(outdir, {
             root, target: 'browser', minify: true, plugins: [localization], define,
             entrypoints: workers.map(entry => path.join(root, `${entry}.ts`))
         }),
@@ -52,7 +51,7 @@ export async function compileWorkbench(
             });
         }
     };
-    const outputs = await compileLocalizedScripts(outdir, false, {
+    const outputs = await compileLocalizedScripts(outdir, {
         root,
         minify: true,
         entrypoints: [path.join(root, `${entry}.ts`)],
@@ -64,8 +63,7 @@ export async function compileWorkbench(
     for (const [name, source] of assets) {
         outputs.push({
             path: path.join(outdir, 'media', name),
-            contents: Buffer.from(await Bun.file(source).arrayBuffer()),
-            text: ''
+            contents: await Bun.file(source).bytes()
         });
     }
     return outputs;
@@ -73,7 +71,6 @@ export async function compileWorkbench(
 
 export async function compileLocalizedScripts(
     outdir: string,
-    sourceMaps: boolean,
     options: Pick<
         BuildConfig,
         'entrypoints' | 'root' | 'target' | 'plugins' | 'minify' | 'cssTarget' | 'files' | 'tsconfig' | 'define'
@@ -84,8 +81,6 @@ export async function compileLocalizedScripts(
         ...options,
         external: options.cssTarget ? ['module'] : ['module', '*.css'],
         banner: fileHeader,
-        sourcemap: sourceMaps ? 'linked' : 'none',
-        inputSourcemaps: sourceMaps,
         throw: false
     });
     // Bun preserves ::highlight with cssTarget esnext but still warns about the selector.
@@ -101,22 +96,11 @@ export async function compileLocalizedScripts(
     return Promise.all(
         outputs.map(async (output) => {
             const destination = path.join(outdir, output.path);
-            let text = await output.text();
             if (output.path.endsWith('.css')) {
-                text = `${fileHeader}\n${text}`;
+                return { path: destination, contents: `${fileHeader}\n${await output.text()}` };
             }
-            if (output.kind === 'sourcemap') {
-                // In-memory builds use the working directory as the source map base.
-                const map = JSON.parse(text) as RawSourceMap;
-                if (output.path.endsWith('.css.map')) {
-                    map.mappings = ';'.repeat(fileHeader.split('\n').length) + map.mappings;
-                }
-                map.sources = map.sources.map((source) =>
-                    path.relative(path.dirname(destination), source).replaceAll('\\', '/')
-                );
-                text = JSON.stringify(map);
-            }
-            return { path: destination, text, contents: Buffer.from(text) };
+            const contents = output.path.endsWith('.js') ? await output.text() : new Uint8Array(await output.arrayBuffer());
+            return { path: destination, contents };
         })
     );
 }

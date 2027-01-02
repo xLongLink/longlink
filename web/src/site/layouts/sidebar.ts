@@ -5,6 +5,7 @@ import { html, LitElement, nothing, type TemplateResult } from 'lit';
 import { guard } from 'lit/directives/guard.js';
 import { until } from 'lit/directives/until.js';
 
+import { message } from '@/site/forms';
 import { accountLinks, editorsPath } from '@/site/layouts/navigation';
 import { people } from '@/site/routes/orgs/people';
 import type { EditorList } from '@/site/workspaces/workspaces';
@@ -48,7 +49,7 @@ export class EditorSidebar extends LitElement {
         menu.querySelector('a')?.focus();
         window.addEventListener('blur', this.dismissMenu);
     }
-    private directory?: ReturnType<typeof people>;
+    private directory?: Promise<TemplateResult>;
     private request?: AbortController;
 
     private resetPeople() {
@@ -62,15 +63,19 @@ export class EditorSidebar extends LitElement {
         super.disconnectedCallback();
     }
 
-    private people() {
-        if (!this.directory) {
-            this.request = new AbortController();
-            this.directory = people(this.model.id, this.request.signal, () => {
+    private async loadPeople() {
+        this.request = new AbortController();
+        try {
+            const { directory } = await people(this.model.id, this.request.signal);
+            return directory;
+        } catch (error) {
+            const retry = () => {
                 this.resetPeople();
                 this.requestUpdate();
-            });
+            };
+            return html`<p role="alert" class="p-3">${message(error)}</p>
+                <button @click=${retry}>Retry</button>`;
         }
-        return until(this.directory, html`<p class="px-3 leading-8">Loading…</p>`);
     }
     private logout: 'idle' | 'pending' | 'failed' = 'idle';
 
@@ -99,13 +104,6 @@ export class EditorSidebar extends LitElement {
     private switchOrganization(event: Event) {
         const select = event.currentTarget as HTMLSelectElement;
         this.model.navigate(editorsPath(select.value));
-    }
-
-    private follow(event: MouseEvent, href: string) {
-        if (event.button || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-        event.preventDefault();
-        (event.currentTarget as HTMLElement).closest<HTMLElement>('[popover]')?.hidePopover();
-        this.model.navigate(href);
     }
 
     private async signOut() {
@@ -149,10 +147,7 @@ export class EditorSidebar extends LitElement {
     private links(entries: NavigationGroup['entries']) {
         return entries.map(
             ({ label, icon, href, current }) => html`
-                <a
-                    href=${href}
-                    aria-current=${current ? 'page' : nothing}
-                    @click=${(event: MouseEvent) => this.follow(event, href)}
+                <a href=${href} aria-current=${current ? 'page' : nothing}
                     ><i aria-hidden="true" class="codicon codicon-${icon}"></i>${label}</a
                 >
             `
@@ -235,27 +230,20 @@ export class EditorSidebar extends LitElement {
     }
 
     private options(group: NavigationGroup) {
-        if (group.entries[0]?.href.startsWith('/admin/'))
+        if (group.entries[0]?.href.startsWith('/admin/') || (group.label === 'People' && group.entries[0].current))
             return this.model.directory ?? html`<p class="px-3 leading-8">${group.label}</p>`;
-        if (group.label === 'People') return this.people();
+        if (group.label === 'People') {
+            this.directory ??= this.loadPeople();
+            return until(this.directory, html`<p class="px-3 leading-8">Loading…</p>`);
+        }
         if (group.label === 'Editors') {
             const [overview, connect] = group.entries;
             const connections = this.connections;
             return html`
                 <div class="flex h-8 items-center justify-between font-medium">
-                    <a
-                        aria-label=${overview.label}
-                        href=${overview.href}
-                        @click=${(event: MouseEvent) => this.follow(event, overview.href)}
-                        >Editors</a
-                    >
+                    <a aria-label=${overview.label} href=${overview.href}>Editors</a>
                     <span
-                        ><a
-                            title=${connect.label}
-                            aria-label=${connect.label}
-                            href=${connect.href}
-                            @click=${(event: MouseEvent) => this.follow(event, connect.href)}
-                        >
+                        ><a title=${connect.label} aria-label=${connect.label} href=${connect.href}>
                             <i class="codicon codicon-add" aria-hidden="true"></i> </a
                     ></span>
                 </div>
@@ -298,11 +286,7 @@ export class EditorSidebar extends LitElement {
                 group.entries.length
                     ? group.entries.map(
                           ({ label, href }) =>
-                              html` <a
-                                  class="organization-row"
-                                  href=${href}
-                                  @click=${(event: MouseEvent) => this.follow(event, href)}
-                              >
+                              html` <a class="organization-row" href=${href}>
                                   ${this.organizationAvatar(label)}<span class="truncate">${label}</span>
                               </a>`
                       )

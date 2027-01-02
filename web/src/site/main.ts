@@ -39,7 +39,7 @@ const account: Session['account'] = Object.assign(new EventTarget(), {
             container
         );
     },
-    signIn: () => void signIn(() => route(true)),
+    signIn: () => void signIn((verified) => route(true, verified)),
     signOut: async () => {
         if (
             root.querySelector<Workspaces>('x-workspaces')?.hasDirty &&
@@ -94,7 +94,7 @@ function navigate(href: string, state?: string, replace = false) {
     void route();
 }
 
-function shell(path: string, error = false, directory?: SidebarModel['directory']) {
+function shell(path: string, error = false) {
     const home = path === '/';
     const requested = home
         ? new URLSearchParams(location.search).get('organization')
@@ -117,7 +117,6 @@ function shell(path: string, error = false, directory?: SidebarModel['directory'
         }
     };
     const model: SidebarModel = {
-        directory,
         id,
         user,
         organizations: choices,
@@ -166,7 +165,7 @@ function isEditor(path: string) {
     return path === '/' || /^\/(admin|orgs|user)\//.test(path);
 }
 
-async function route(refresh = false) {
+async function route(refresh = false, verified?: User) {
     request?.abort();
     request = new AbortController();
     const { signal } = request;
@@ -179,8 +178,8 @@ async function route(refresh = false) {
         await route();
         if (user) openSettings(account);
         else
-            await signIn(async () => {
-                await route(true);
+            await signIn(async (verified) => {
+                await route(true, verified);
                 if (user) openSettings(account);
             });
         return;
@@ -198,7 +197,8 @@ async function route(refresh = false) {
         if (home && accountLoaded && !refresh) return;
         if ((editor && (!accountLoaded || refresh)) || path === '/login') {
             accountLoaded = false;
-            await loadAccount(signal);
+            if (verified) setUser(verified);
+            else await loadAccount(signal);
             signal.throwIfAborted();
         }
         if (!editor) {
@@ -220,14 +220,14 @@ async function route(refresh = false) {
         if (home) return;
         if (!user) {
             render(html`<button @click=${account.signIn}>Sign in</button>`, target);
-            await signIn(() => route(true));
+            await signIn((verified) => route(true, verified));
             return;
         }
         const { settings } = await import('@/site/routes/settings');
         signal.throwIfAborted();
         const page = await settings(path, {
             showDirectory: (directory) => {
-                if (!signal.aborted) shell(path, false, directory);
+                if (!signal.aborted && sidebar.value) sidebar.value.model = { ...sidebar.value.model, directory };
             },
             createOrganization,
             user,
@@ -238,8 +238,8 @@ async function route(refresh = false) {
                 if (options?.refresh) accountLoaded = false;
                 navigate(href);
             },
-            refresh: async () => {
-                if (!signal.aborted) await route(true);
+            refresh: async (scope) => {
+                if (!signal.aborted) await route(scope === 'account');
             }
         });
         if (signal.aborted) return;
@@ -268,6 +268,7 @@ root.addEventListener('click', (event) => {
     const link = event.target instanceof Element && event.target.closest('a');
     if (!link || link.target || link.origin !== location.origin || !isEditor(link.pathname)) return;
     event.preventDefault();
+    link.closest<HTMLElement>(':popover-open')?.hidePopover();
     navigate(link.href);
 });
 window.addEventListener('popstate', () => route());

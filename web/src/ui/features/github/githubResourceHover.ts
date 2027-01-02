@@ -16,7 +16,6 @@ import { ThemeIcon } from '@/base/common/themables.js';
 import { localize } from '@/nls.js';
 import { asCssVariable } from '@/platform/theme/common/colorUtils.js';
 
-import { createChatPillHoverElement, type IChatPillHoverContent } from '@/ui/workbench/chatPillHover.js';
 import { computeIssueIcon } from '@/workbench/common/chatIssue.js';
 import { computePullRequestIcon } from '@/workbench/common/chatPullRequest.js';
 
@@ -60,7 +59,11 @@ interface IGitHubResourceHoverData {
     readonly onDidClickReference?: () => void;
 }
 
-export interface IGitHubResourceHover extends IChatPillHoverContent {
+export interface IGitHubResourceHover {
+    readonly element: HTMLElement;
+    readonly tabbableElements: readonly HTMLElement[];
+    readonly liveElements?: readonly HTMLElement[];
+    readonly onRefreshing?: () => void;
     readonly statusRow?: HTMLElement;
     readonly refreshStatus?: HTMLElement;
 }
@@ -89,8 +92,15 @@ export interface ICommitResourceHoverData extends IGitHubResourceHoverData {
     readonly commit: IGitHubCommitHoverModel;
 }
 
+function createHoverElement(className: string, density: IGitHubResourceHoverData['density']): HTMLElement {
+    const element = $('.github-resource-hover');
+    element.classList.add(className);
+    element.classList.toggle('compact', density === 'compact');
+    return element;
+}
+
 export function createIssueResourceHover(data: IIssueResourceHoverData): IGitHubResourceHover {
-    const hoverElement = createChatPillHoverElement('sessions-issue-hover', data.density);
+    const hoverElement = createHoverElement('sessions-issue-hover', data.density);
 
     const header = append(hoverElement, $('.sessions-issue-hover-header'));
     const repositoryLink = appendHoverLink(
@@ -168,7 +178,7 @@ export function createIssueResourceHover(data: IIssueResourceHoverData): IGitHub
 }
 
 export function createPullRequestResourceHover(data: IPullRequestResourceHoverData): IGitHubResourceHover {
-    const hoverElement = createChatPillHoverElement('sessions-pr-hover', data.density);
+    const hoverElement = createHoverElement('sessions-pr-hover', data.density);
 
     const header = append(hoverElement, $('.sessions-pr-hover-header'));
     const repositoryLink = appendHoverLink(
@@ -269,7 +279,7 @@ export function createPullRequestResourceHover(data: IPullRequestResourceHoverDa
 }
 
 export function createCommitResourceHover(data: ICommitResourceHoverData): IGitHubResourceHover {
-    const hoverElement = createChatPillHoverElement('sessions-commit-hover', data.density);
+    const hoverElement = createHoverElement('sessions-commit-hover', data.density);
 
     const header = append(hoverElement, $('.sessions-commit-hover-header'));
     const repositoryLink = appendHoverLink(

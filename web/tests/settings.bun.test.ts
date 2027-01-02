@@ -5,6 +5,8 @@ import { afterEach, expect, it, vi } from 'vitest';
 
 import { profile } from '@/site/dialogs/profile';
 import { openSettings } from '@/site/dialogs/settings';
+import { navigation } from '@/site/layouts/navigation';
+import { EditorSidebar } from '@/site/layouts/sidebar';
 import { Preferences } from '@/site/preferences';
 import { auth } from '@/site/routes/auth';
 import { people } from '@/site/routes/orgs/people';
@@ -38,6 +40,27 @@ function mount() {
     const root = document.createElement('div');
     document.body.append(root);
     return root;
+}
+
+function sidebarFor(context: Page) {
+    const sidebar = new EditorSidebar();
+    sidebar.model = {
+        id,
+        user,
+        href: location.href,
+        organizations: [organization],
+        groups: navigation(id, user, location.pathname, location, [organization]),
+        navigate: context.navigate,
+        createOrganization: context.createOrganization,
+        settings: vi.fn(),
+        signIn: vi.fn(),
+        signOut: vi.fn(async () => {})
+    };
+    context.showDirectory = (directory) => {
+        sidebar.model = { ...sidebar.model, directory };
+    };
+    document.body.append(sidebar);
+    return sidebar;
 }
 
 afterEach(() => {
@@ -159,26 +182,199 @@ it('prevents an administrator from changing the owner role', async () => {
     expect(root.querySelector('button')).not.toBeNull();
 });
 
-it('opens and cancels an invitation from People', async () => {
+it('loads one member list for the People sidebar and detail on navigation', async () => {
     // Arrange
     history.replaceState(null, '', `/orgs/${id}/settings#members`);
+    const fetch = vi.fn(async (path: string) => {
+        if (path === base) return Response.json({ organization, role: 'read' });
+        return Response.json([
+            { user, role: 'owner' },
+            { user: { ...user, id: other, name: 'Second' }, role: 'read' }
+        ]);
+    });
+    vi.stubGlobal('fetch', fetch);
+    const context = page();
+    const sidebar = sidebarFor(context);
+    const root = mount();
+    render(await settings(location.pathname, context), root);
+    await sidebar.updateComplete;
+    expect(sidebar.querySelector('#editor-options [aria-current]')?.textContent).toContain(user.name);
+    expect(root.querySelector('h1')?.textContent).toBe(user.name);
+
+    // Act
+    const link = sidebar.querySelectorAll<HTMLAnchorElement>('#editor-options a')[1];
+    history.pushState(null, '', link.href);
+    sidebar.model = { ...sidebar.model, href: location.href, directory: undefined };
+    render(await settings(location.pathname, context), root);
+    await sidebar.updateComplete;
+
+    // Assert
+    expect(fetch.mock.calls.map(([path]) => path)).toEqual([base, `${base}/members`, base, `${base}/members`]);
+    expect(sidebar.querySelector('#editor-options [aria-current]')?.textContent).toContain('Second');
+    expect(root.querySelector('h1')?.textContent).toBe('Second');
+});
+
+it('leaves sidebar link navigation to the root click handler', async () => {
+    // Arrange
+    history.replaceState(null, '', `/orgs/${id}/settings#general`);
+    const context = page();
+    const sidebar = sidebarFor(context);
+    await sidebar.updateComplete;
+    const root = mount();
+    root.append(sidebar);
+    const links: string[] = [];
+    root.addEventListener('click', (event) => {
+        if (event.defaultPrevented || !(event.target instanceof Element)) return;
+        const anchor = event.target.closest('a');
+        if (!anchor) return;
+        event.preventDefault();
+        links.push(anchor.hash);
+    });
+
+    // Act
+    sidebar.querySelector<HTMLElement>('#editor-options a[href$="#private-registries"] i')!.click();
+    sidebar.querySelector<HTMLButtonElement>('button[aria-label=Editors]')!.click();
+    await sidebar.updateComplete;
+    sidebar.querySelector<HTMLAnchorElement>('a[aria-label="New connection"]')!.click();
+
+    // Assert
+    expect(links).toEqual(['#private-registries', '#connect']);
+    expect(context.navigate).not.toHaveBeenCalled();
+});
+
+it('retries standalone People and reloads pending invitations on each open', async () => {
+    // Arrange
+    history.replaceState(null, '', `/orgs/${id}/settings#general`);
+    let failed = true;
+    const pending = vi
+        .fn()
+        .mockResolvedValueOnce(Response.json({ detail: 'Invitations unavailable' }, { status: 503 }))
+        .mockResolvedValueOnce(
+            Response.json([
+                { id: other, email: 'invite@example.org', role: 'read', created_at: '2026-01-01T00:00:00Z' }
+            ])
+        );
     vi.stubGlobal('fetch', async (path: string) => {
+        if (path === `${base}/invitations`) return pending();
+        if (failed) return new Response(null, { status: 503 });
         if (path === base) return Response.json({ organization, role: 'owner' });
         if (path === `${base}/members`) return Response.json([{ user, role: 'owner' }]);
         return Response.json([]);
     });
-    const root = mount();
-    render(await people(id, page().signal, vi.fn()), root);
-    expect(root.querySelector('a')?.getAttribute('href')).toBe(`/orgs/${id}/settings#members/${user.id}`);
+    const sidebar = sidebarFor(page());
+    await sidebar.updateComplete;
+    sidebar.querySelector<HTMLButtonElement>('button[aria-label=People]')!.click();
+    const root = sidebar.querySelector('#editor-options')!;
+    await vi.waitFor(() => expect(root.querySelector('[role=alert]')).not.toBeNull());
 
     // Act
-    root.querySelector<HTMLButtonElement>('button[aria-label="Invite member"]')!.click();
+    failed = false;
+    root.querySelector('button')!.click();
+    await vi.waitFor(() => expect(root.querySelector('a')).not.toBeNull());
+    expect(root.querySelector('a')?.getAttribute('href')).toBe(`/orgs/${id}/settings#members/${user.id}`);
+    expect(root.querySelector('[aria-current]')).toBeNull();
+
+    expect(pending).not.toHaveBeenCalled();
+    const invite = root.querySelector<HTMLButtonElement>('button[aria-label="Invite member"]')!;
+    invite.click();
     const dialog = root.querySelector('dialog')!;
     expect(dialog.open).toBe(true);
+    await vi.waitFor(() => expect(dialog.textContent).toContain('Invitations unavailable'));
     dialog.querySelector<HTMLButtonElement>('button[type=button]')!.click();
+    expect(dialog.open).toBe(false);
+    invite.click();
 
     // Assert
-    expect(dialog.open).toBe(false);
+    expect(root.textContent).not.toContain('Invitations unavailable');
+    await vi.waitFor(() => expect(root.textContent).toContain('invite@example.org'));
+    expect(pending).toHaveBeenCalledTimes(2);
+});
+
+it.each(['members', 'general'])(
+    'sends and revokes invitations from #%s without reloading membership',
+    async (panel) => {
+        // Arrange
+        history.replaceState(null, '', `/orgs/${id}/settings#${panel}`);
+        const invitations = `${base}/invitations`;
+        const email = 'invite@example.org';
+        const pending = { id: other, email, role: 'write', created_at: '2026-01-01T00:00:00Z' };
+        const requests: string[] = [];
+        let sent = false;
+        vi.stubGlobal('confirm', () => true);
+        vi.stubGlobal('fetch', async (path: string, { method }: RequestInit) => {
+            requests.push(`${method} ${path}`);
+            if (path === base) return Response.json({ organization, role: 'owner' });
+            if (path === `${base}/members`) return Response.json([{ user, role: 'owner' }]);
+            if (method === 'GET') return Response.json(sent ? [pending] : []);
+            if (method === 'POST') sent = true;
+            return new Response(null, { status: 204 });
+        });
+        const context = page();
+        const sidebar = sidebarFor(context);
+        await sidebar.updateComplete;
+        if (panel === 'members') render(await settings(location.pathname, context), mount());
+        else sidebar.querySelector<HTMLButtonElement>('button[aria-label=People]')!.click();
+        const invite = await vi.waitFor(() => {
+            const button = sidebar.querySelector<HTMLButtonElement>('button[aria-label="Invite member"]');
+            expect(button).not.toBeNull();
+            return button!;
+        });
+
+        // Act
+        invite.click();
+        const send = sidebar.querySelector('dialog')!;
+        send.querySelector('input')!.value = email;
+        send.querySelector<HTMLButtonElement>('button[type=submit]')!.click();
+        await vi.waitFor(() => expect(send.open).toBe(false));
+        invite.click();
+        const revoke = sidebar.querySelector('dialog')!;
+        await vi.waitFor(() => expect(revoke.textContent).toContain(email));
+        revoke.querySelector<HTMLButtonElement>('section button')!.click();
+
+        // Assert
+        await vi.waitFor(() => expect(revoke.open).toBe(false));
+        expect(context.refresh).not.toHaveBeenCalled();
+        expect(requests).toEqual([
+            `GET ${base}`,
+            `GET ${base}/members`,
+            `GET ${invitations}`,
+            `POST ${invitations}`,
+            `GET ${invitations}`,
+            `DELETE ${invitations}/${other}`
+        ]);
+    }
+);
+
+it('cancels pending invitations on close without cancelling a rapid reopen', async () => {
+    // Arrange
+    const parent = new AbortController();
+    const signals: AbortSignal[] = [];
+    const pending = Promise.withResolvers<Response>();
+    vi.stubGlobal('fetch', async (path: string, { signal }: { signal: AbortSignal }) => {
+        if (path === base) return Response.json({ organization, role: 'owner' });
+        if (path === `${base}/members`) return Response.json([]);
+        signals.push(signal);
+        return pending.promise;
+    });
+    const root = mount();
+    const { directory } = await people(id, parent.signal);
+    render(directory, root);
+    const invite = root.querySelector<HTMLButtonElement>('button[aria-label="Invite member"]')!;
+    invite.click();
+    const first = root.querySelector('dialog')!;
+    expect(signals[0].aborted).toBe(false);
+
+    // Act
+    first.querySelector<HTMLButtonElement>('button[type=button]')!.click();
+    invite.click();
+    first.dispatchEvent(new Event('close'));
+
+    // Assert
+    expect(signals[0].aborted).toBe(true);
+    expect(signals[1].aborted).toBe(false);
+    parent.abort();
+    expect(signals[1].aborted).toBe(true);
+    pending.reject(new DOMException('Cancelled', 'AbortError'));
 });
 
 it('shows only the user selected from the administration sidebar', async () => {

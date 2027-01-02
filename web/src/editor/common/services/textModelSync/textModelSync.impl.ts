@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { IntervalTimer } from '@/base/common/async.js';
-import { Disposable, DisposableStore, dispose, IDisposable, toDisposable } from '@/base/common/lifecycle.js';
+import { Disposable, DisposableStore, toDisposable } from '@/base/common/lifecycle.js';
 import { URI } from '@/base/common/uri.js';
 import { IWebWorkerClient, IWebWorkerServer } from '@/base/common/worker/webWorker.js';
 
@@ -37,75 +37,50 @@ export class WorkerTextModelSyncClient extends Disposable {
         );
     }
 
-    private readonly _proxy: IWorkerTextModelSyncChannelServer;
-    private readonly _modelService: IModelService;
-    private _syncedModels: { [modelUrl: string]: IDisposable } = createDictionary();
-    private _syncedModelsLastUsedTime: { [modelUrl: string]: number } = createDictionary();
+    private readonly _syncedModels = new Map<string, { listeners: DisposableStore; lastUsed: number }>();
 
     constructor(
-        proxy: IWorkerTextModelSyncChannelServer,
-        modelService: IModelService,
-        keepIdleModels: boolean = false
+        private readonly _proxy: IWorkerTextModelSyncChannelServer,
+        private readonly _modelService: IModelService
     ) {
         super();
-        this._proxy = proxy;
-        this._modelService = modelService;
-
-        if (!keepIdleModels) {
-            const timer = new IntervalTimer();
-            timer.cancelAndSet(() => this._checkStopModelSync(), Math.round(STOP_SYNC_MODEL_DELTA_TIME_MS / 2));
-            this._register(timer);
-        }
+        const timer = this._register(new IntervalTimer());
+        timer.cancelAndSet(() => this._checkStopModelSync(), STOP_SYNC_MODEL_DELTA_TIME_MS / 2);
     }
 
     public override dispose(): void {
-        for (const modelUrl in this._syncedModels) {
-            dispose(this._syncedModels[modelUrl]);
+        for (const modelUrl of this._syncedModels.keys()) {
+            this._stopModelSync(modelUrl);
         }
-        this._syncedModels = createDictionary();
-        this._syncedModelsLastUsedTime = createDictionary();
         super.dispose();
     }
 
     public ensureSyncedResources(resources: URI[], forceLargeModels: boolean = false): void {
         for (const resource of resources) {
-            const resourceStr = resource.toString();
-
-            if (!this._syncedModels[resourceStr]) {
-                this._beginModelSync(resource, forceLargeModels);
-            }
-            if (this._syncedModels[resourceStr]) {
-                this._syncedModelsLastUsedTime[resourceStr] = new Date().getTime();
+            const modelUrl = resource.toString();
+            const sync = this._syncedModels.get(modelUrl);
+            if (sync) {
+                sync.lastUsed = Date.now();
+            } else {
+                this._beginModelSync(resource, modelUrl, forceLargeModels);
             }
         }
     }
 
     private _checkStopModelSync(): void {
-        const currentTime = new Date().getTime();
-
-        const toRemove: string[] = [];
-        for (const modelUrl in this._syncedModelsLastUsedTime) {
-            const elapsedTime = currentTime - this._syncedModelsLastUsedTime[modelUrl];
-            if (elapsedTime > STOP_SYNC_MODEL_DELTA_TIME_MS) {
-                toRemove.push(modelUrl);
+        const cutoff = Date.now() - STOP_SYNC_MODEL_DELTA_TIME_MS;
+        for (const [modelUrl, sync] of this._syncedModels) {
+            if (sync.lastUsed < cutoff) {
+                this._stopModelSync(modelUrl);
             }
-        }
-
-        for (const e of toRemove) {
-            this._stopModelSync(e);
         }
     }
 
-    private _beginModelSync(resource: URI, forceLargeModels: boolean): void {
+    private _beginModelSync(resource: URI, modelUrl: string, forceLargeModels: boolean): void {
         const model = this._modelService.getModel(resource);
-        if (!model) {
+        if (!model || (!forceLargeModels && model.isTooLargeForSyncing())) {
             return;
         }
-        if (!forceLargeModels && model.isTooLargeForSyncing()) {
-            return;
-        }
-
-        const modelUrl = resource.toString();
 
         this._proxy.$acceptNewModel({
             url: model.uri.toString(),
@@ -114,31 +89,17 @@ export class WorkerTextModelSyncClient extends Disposable {
             versionId: model.getVersionId()
         });
 
-        const toDispose = new DisposableStore();
-        toDispose.add(
-            model.onDidChangeContent((e) => {
-                this._proxy.$acceptModelChanged(modelUrl.toString(), e);
-            })
-        );
-        toDispose.add(
-            model.onWillDispose(() => {
-                this._stopModelSync(modelUrl);
-            })
-        );
-        toDispose.add(
-            toDisposable(() => {
-                this._proxy.$acceptRemovedModel(modelUrl);
-            })
-        );
-
-        this._syncedModels[modelUrl] = toDispose;
+        const listeners = new DisposableStore();
+        listeners.add(model.onDidChangeContent((e) => this._proxy.$acceptModelChanged(modelUrl, e)));
+        listeners.add(model.onWillDispose(() => this._stopModelSync(modelUrl)));
+        listeners.add(toDisposable(() => this._proxy.$acceptRemovedModel(modelUrl)));
+        this._syncedModels.set(modelUrl, { listeners, lastUsed: Date.now() });
     }
 
     private _stopModelSync(modelUrl: string): void {
-        const toDispose = this._syncedModels[modelUrl];
-        delete this._syncedModels[modelUrl];
-        delete this._syncedModelsLastUsedTime[modelUrl];
-        dispose(toDispose);
+        const sync = this._syncedModels.get(modelUrl);
+        this._syncedModels.delete(modelUrl);
+        sync?.listeners.dispose();
     }
 }
 
@@ -251,38 +212,12 @@ export class MirrorModel extends BaseMirrorModel implements ICommonModel {
         };
     }
 
-    public words(wordDefinition: RegExp): Iterable<string> {
-        const lines = this._lines;
-        const wordenize = this._wordenize.bind(this);
-
-        let lineNumber = 0;
-        let lineText = '';
-        let wordRangesIdx = 0;
-        let wordRanges: IWordRange[] = [];
-
-        return {
-            *[Symbol.iterator]() {
-                while (true) {
-                    if (wordRangesIdx < wordRanges.length) {
-                        const value = lineText.substring(
-                            wordRanges[wordRangesIdx].start,
-                            wordRanges[wordRangesIdx].end
-                        );
-                        wordRangesIdx += 1;
-                        yield value;
-                    } else {
-                        if (lineNumber < lines.length) {
-                            lineText = lines[lineNumber];
-                            wordRanges = wordenize(lineText, wordDefinition);
-                            wordRangesIdx = 0;
-                            lineNumber += 1;
-                        } else {
-                            break;
-                        }
-                    }
-                }
+    public *words(wordDefinition: RegExp): Iterable<string> {
+        for (const line of this._lines) {
+            for (const range of this._wordenize(line, wordDefinition)) {
+                yield line.substring(range.start, range.end);
             }
-        };
+        }
     }
 
     public getLineWords(lineNumber: number, wordDefinition: RegExp): IWordAtPosition[] {

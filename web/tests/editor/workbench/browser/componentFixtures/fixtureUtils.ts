@@ -189,43 +189,6 @@ import '@/platform/theme/common/colors/listColors.js';
 import '@/platform/theme/common/colors/miscColors.js';
 import '@/workbench/common/theme.js';
 
-import sourceMapSupport from 'source-map-support';
-sourceMapSupport.install({
-    environment: 'browser',
-    handleUncaughtExceptions: false,
-    retrieveSourceMap: (source: string) => {
-        const mapUrl = source + '.map';
-        try {
-            const xhr = new XMLHttpRequest();
-            xhr.open('GET', mapUrl, false);
-            xhr.send();
-            if (xhr.status === 200) {
-                return { url: null as never, map: xhr.responseText };
-            }
-        } catch {
-            return null;
-        }
-        return null;
-    }
-});
-
-// Parsing a source map sorts with Math.random, millions of times for a large bundle. Format stacks
-// with the native generator, so that a fixture's seeded Math.random (pushRandomOverwrite) yields
-// the same values whether or not an earlier fixture on the page has already parsed the map.
-const nativeRandom = Math.random;
-const sourceMappedPrepareStackTrace = Error.prepareStackTrace?.bind(Error);
-if (sourceMappedPrepareStackTrace) {
-    Error.prepareStackTrace = (error, stackTraces) => {
-        const random = Math.random;
-        Math.random = nativeRandom;
-        try {
-            return sourceMappedPrepareStackTrace(error, stackTraces) as unknown;
-        } finally {
-            Math.random = random;
-        }
-    };
-}
-
 /**
  * A storage service that never stores anything and always returns the default/fallback value.
  * This is useful for fixtures where we want consistent behavior without persisted state.
@@ -1381,7 +1344,6 @@ if (logOutsideTime) {
 }
 
 let fixtureRenderCounter = 0;
-let sourceMapsInitialized = false;
 
 /** Creates themed fixtures, awaiting the render promise and virtual-time layout before reporting readiness. */
 export function defineComponentFixture(options: ComponentFixtureOptions): ThemedFixtures {
@@ -1419,12 +1381,7 @@ export function defineComponentFixture(options: ComponentFixtureOptions): Themed
                 // Detect disposable leaks the same way unit tests do (`ensureNoDisposablesAreLeakedInTestSuite`).
                 // The tracker is global and therefore unsafe when fixtures render in parallel,
                 // so it is only enabled outside the explorer UI (e.g. in screenshot/CI mode).
-                const leakDetectionEnabled = true && context.host.kind !== 'explorer-ui';
-                if (leakDetectionEnabled && !sourceMapsInitialized) {
-                    // Initialize source maps before async render timeouts start, not on the first fixture error.
-                    void new Error().stack;
-                    sourceMapsInitialized = true;
-                }
+                const leakDetectionEnabled = context.host.kind !== 'explorer-ui';
                 // Warm up the `ModifierKeyEmitter` singleton before the leak tracker
                 // starts so its long-lived `DisposableStore` (created on first
                 // `MenuEntryActionViewItem.render`) doesn't show up as a leak in

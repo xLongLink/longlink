@@ -10,6 +10,7 @@ import type {
 // #if MONACO
 // import { createTsDiffComputer } from '@vscode/diff/core';
 // #endif
+import type { IDiffChange } from '@/base/common/diff/diff.js';
 import { resolveAmdNodeModulePath } from '@/amdX.js';
 
 import { LineRange } from '@/editor/common/core/ranges/lineRange.js';
@@ -55,25 +56,38 @@ export async function getExternalLinesDiffComputer(useWasm: boolean): Promise<IL
     return new ExternalLinesDiffComputer(await getExternalDiffComputer(useWasm));
 }
 
-export interface IPackageDiffComputer {
-    readonly computer: IExternalDiffComputer;
-    readonly wasm: boolean;
-}
-
-let packageDiffComputer: Promise<IPackageDiffComputer> | undefined;
-
 /**
  * The wasm backend of `@vscode/diff`, or its TypeScript backend where wasm cannot be loaded (e.g. a CSP without `wasm-unsafe-eval`).
  * Rejects only if the package itself cannot be loaded.
  */
-export function getPackageDiffComputer(): Promise<IPackageDiffComputer> {
-    if (!packageDiffComputer) {
-        packageDiffComputer = getExternalDiffComputer(true).then(
-            (computer) => ({ computer, wasm: true }),
-            async () => ({ computer: await getExternalDiffComputer(false), wasm: false })
-        );
+export function getPackageDiffComputer(): Promise<IExternalDiffComputer> {
+    return getExternalDiffComputer(true).catch(() => getExternalDiffComputer(false));
+}
+
+export function computePackageStringDiff(
+    computer: IExternalDiffComputer,
+    original: string,
+    modified: string,
+    maxComputationTimeMs: number
+): IDiffChange[] {
+    const result = computer.computeDiff(original, modified, {
+        maxComputationTimeMs,
+        computeMoves: false,
+        extendToSubwords: false
+    });
+    const changes: IDiffChange[] = [];
+    let delta = 0;
+    for (const r of result.edits.replacements) {
+        const originalLength = r.range.endExclusive - r.range.start;
+        changes.push({
+            originalStart: r.range.start,
+            originalLength,
+            modifiedStart: r.range.start + delta,
+            modifiedLength: r.newText.length
+        });
+        delta += r.newText.length - originalLength;
     }
-    return packageDiffComputer;
+    return changes;
 }
 
 export async function createExternalLinesDiffComputer(

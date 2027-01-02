@@ -11,7 +11,6 @@ import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import { NullLogService } from '@/platform/log/common/log.js';
-import { NullTelemetryService } from '@/platform/telemetry/common/telemetryUtils.js';
 
 import { EditorWorkerService } from '@/editor/browser/services/editorWorkerService.js';
 import { IPosition } from '@/editor/common/core/position.js';
@@ -82,8 +81,7 @@ suite('suggest, word distance', function () {
                     new NullLogService(),
                     new TestLanguageConfigurationService(),
                     new LanguageFeaturesService(),
-                    null!,
-                    NullTelemetryService
+                    null!
                 );
                 this._worker.$acceptNewModel({
                     url: model.uri.toString(),

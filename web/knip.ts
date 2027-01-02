@@ -1,4 +1,4 @@
-import { runtimePackages, workbench, workers } from '@web/scripts/editor/workbench/targets';
+import { runtimeAssets, workbench, workers } from '@web/scripts/editor/workbench/targets';
 
 export default {
     entry: [
@@ -10,5 +10,5 @@ export default {
         'scripts/**/*.ts'
     ],
     project: ['src/**/*.{js,ts}!', 'server.ts!'],
-    ignoreDependencies: runtimePackages
+    ignoreDependencies: Object.keys(runtimeAssets)
 };

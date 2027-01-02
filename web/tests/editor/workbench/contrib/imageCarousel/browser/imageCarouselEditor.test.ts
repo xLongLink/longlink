@@ -17,13 +17,9 @@ import { mock, upcastPartial } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import { IClipboardService } from '@/platform/clipboard/common/clipboardService.js';
 import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
-import { ConfirmResult, IFileDialogService } from '@/platform/dialogs/common/dialogs.js';
+import { ConfirmResult } from '@/platform/dialogs/common/dialogs.js';
 import { IFileContent, IFileService } from '@/platform/files/common/files.js';
 import { INotificationService } from '@/platform/notification/common/notification.js';
-import {
-    ISharedWebContentExtractorService,
-    NullSharedWebContentExtractorService
-} from '@/platform/webContentExtractor/common/webContentExtractor.js';
 import { IWebWorkerService } from '@/platform/webWorker/browser/webWorkerService.js';
 import * as sinon from 'sinon';
 
@@ -61,106 +57,70 @@ suite('ImageCarouselEditor', () => {
     });
 
     for (const source of ['memory', 'resource', 'resizedPreview'] as const) {
-        (isWeb ? test.skip : test)(
-            `downloads the selected image even if navigation changes during the save dialog (source: ${source})`,
-            async () => {
-                const target = URI.file('/saved/image.gif');
-                const resource = URI.parse('vscode-agent-host://remote/image.gif');
-                const bytes = VSBuffer.wrap(new Uint8Array([1, 2, 3]));
-                const saveResult = new DeferredPromise<URI | undefined>();
-                const showSaveDialog = sandbox
-                    .stub<[{ defaultUri: URI }], Promise<URI | undefined>>()
-                    .returns(saveResult.p);
-                const readFile = sandbox.stub().resolves({ value: bytes });
-                const writeFile = sandbox.stub().resolves();
-                const error = sandbox.stub();
-                const editor = Object.assign(Object.create(ImageCarouselEditor.prototype), {
-                    _currentIndex: 1,
-                    _flatImages: [
-                        {
-                            image: {
-                                id: 'first',
-                                name: 'first.png',
-                                mimeType: 'image/png',
-                                data: VSBuffer.fromString('other image')
-                            }
-                        },
-                        {
-                            image: {
-                                id: 'selected',
-                                name: 'selected',
-                                mimeType: 'image/gif',
-                                ...(source === 'memory' ? { data: bytes } : { uri: resource }),
-                                ...(source === 'resizedPreview'
-                                    ? { data: VSBuffer.fromString('resized preview bytes') }
-                                    : {})
-                            }
-                        }
-                    ],
-                    _fileService: upcastPartial<IFileService>({ readFile, writeFile }),
-                    _fileDialogService: upcastPartial<IFileDialogService>({
-                        defaultFilePath: () => asPromise(() => URI.file('/downloads')),
-                        showSaveDialog
-                    }),
-                    _notificationService: upcastPartial<INotificationService>({ error })
-                }) as ImageCarouselEditorTestAccessor;
-
-                const download = editor.downloadCurrentImage();
-                editor._currentIndex = 0;
-                await saveResult.complete(target);
-                await download;
-
-                assert.deepStrictEqual(
+        test(`downloads the selected original image from ${source}`, async () => {
+            const click = sandbox.stub(HTMLAnchorElement.prototype, 'click');
+            const resource = URI.parse('vscode-agent-host://remote/image.gif');
+            const bytes = VSBuffer.wrap(new Uint8Array([1, 2, 3]));
+            const readFile = sandbox.stub().resolves({ value: bytes });
+            const error = sandbox.stub();
+            const editor = Object.assign(Object.create(ImageCarouselEditor.prototype), {
+                _currentIndex: 1,
+                _flatImages: [
                     {
-                        suggested: showSaveDialog.firstCall.args[0].defaultUri,
-                        reads: readFile.args,
-                        writes: writeFile.args,
-                        errors: error.args
+                        image: {
+                            id: 'first',
+                            name: 'first.png',
+                            mimeType: 'image/png',
+                            data: VSBuffer.fromString('other image')
+                        }
                     },
                     {
-                        suggested: URI.file('/downloads/selected.gif'),
-                        reads: source === 'memory' ? [] : [[resource]],
-                        writes: [[target, bytes]],
-                        errors: []
+                        image: {
+                            id: 'selected',
+                            name: 'selected',
+                            mimeType: 'image/gif',
+                            ...(source === 'memory' ? { data: bytes } : { uri: resource }),
+                            ...(source === 'resizedPreview'
+                                ? { data: VSBuffer.fromString('resized preview bytes') }
+                                : {})
+                        }
                     }
-                );
-            }
-        );
+                ],
+                _fileService: upcastPartial<IFileService>({ readFile }),
+                _notificationService: upcastPartial<INotificationService>({ error })
+            }) as ImageCarouselEditorTestAccessor;
+
+            const download = editor.downloadCurrentImage();
+            editor._currentIndex = 0;
+            await download;
+
+            assert.deepStrictEqual(error.args, []);
+            assert.deepStrictEqual(readFile.args, source === 'memory' ? [] : [[resource]]);
+            sinon.assert.calledOnce(click);
+            const anchor: HTMLAnchorElement = click.firstCall.thisValue;
+            assert.strictEqual(anchor.download, 'selected.gif');
+            const response = await fetch(anchor.href);
+            assert.deepStrictEqual([...new Uint8Array(await response.arrayBuffer())], [1, 2, 3]);
+        });
     }
 
-    (isWeb ? test.skip : test)(
-        `suggests a name with the extension of the image's format, which a markup can change`,
-        async () => {
-            const suggested: string[] = [];
-            for (const [name, mimeType] of [
-                ['selected', 'image/gif'],
-                ['photo.jpg', 'image/jpeg'],
-                ['photo.jpg', 'image/png']
-            ]) {
-                const showSaveDialog = sandbox
-                    .stub<[{ defaultUri: URI }], Promise<URI | undefined>>()
-                    .resolves(undefined);
-                const editor = Object.assign(Object.create(ImageCarouselEditor.prototype), {
-                    _currentIndex: 0,
-                    _flatImages: [{ image: { id: 'image', name, mimeType, data: VSBuffer.fromString('image') } }],
-                    _fileDialogService: upcastPartial<IFileDialogService>({
-                        defaultFilePath: () => asPromise(() => URI.file('/downloads')),
-                        showSaveDialog
-                    }),
-                    _notificationService: upcastPartial<INotificationService>({ error: sandbox.stub() })
-                }) as ImageCarouselEditorTestAccessor;
-                await editor.downloadCurrentImage();
-                suggested.push(showSaveDialog.firstCall.args[0].defaultUri.path);
-            }
-            assert.deepStrictEqual(suggested, [
-                '/downloads/selected.gif',
-                '/downloads/photo.jpg',
-                '/downloads/photo.png'
-            ]);
-        }
-    );
+    test('updates the download extension when markup changes the image format', async () => {
+        const click = sandbox.stub(HTMLAnchorElement.prototype, 'click');
+        const editor = Object.assign(Object.create(ImageCarouselEditor.prototype), {
+            _currentIndex: 0,
+            _flatImages: ['image/jpeg', 'image/png'].map((mimeType) => ({
+                image: { id: mimeType, name: 'photo.jpg', mimeType, data: VSBuffer.fromString('image') }
+            }))
+        }) as ImageCarouselEditorTestAccessor;
 
-    (isWeb ? test.skip : test)('reports download failures', async () => {
+        await editor.downloadCurrentImage();
+        editor._currentIndex = 1;
+        await editor.downloadCurrentImage();
+
+        assert.deepStrictEqual(click.thisValues.map((anchor) => anchor.download), ['photo.jpg', 'photo.png']);
+    });
+
+    test('reports download failures', async () => {
         const error = sandbox.stub();
         const editor = Object.assign(Object.create(ImageCarouselEditor.prototype), {
             _currentIndex: 0,
@@ -172,10 +132,6 @@ suite('ImageCarouselEditor', () => {
                     return Promise.reject(new Error('Image unavailable'));
                 }
             }),
-            _fileDialogService: upcastPartial<IFileDialogService>({
-                defaultFilePath: () => asPromise(() => URI.file('/downloads')),
-                showSaveDialog: () => asPromise(() => URI.file('/downloads/image.png'))
-            }),
             _notificationService: upcastPartial<INotificationService>({ error })
         }) as ImageCarouselEditorTestAccessor;
 
@@ -184,70 +140,12 @@ suite('ImageCarouselEditor', () => {
         assert.deepStrictEqual(error.args, [['Failed to download image.png: Image unavailable']]);
     });
 
-    for (const available of [true, false]) {
-        (isWeb ? test.skip : test)(
-            `downloads URL attachments from the image reader, not the buffered preview (available: ${available})`,
-            async () => {
-                const source = URI.parse('https://example.com/image.jpg');
-                const original = VSBuffer.fromString('original JPEG bytes');
-                const readFile = sandbox.stub().rejects(new Error('ENOPRO'));
-                const readImage = sandbox
-                    .stub<[URI], Promise<VSBuffer | undefined>>()
-                    .resolves(available ? original : undefined);
-                const writeFile = sandbox.stub().resolves();
-                const error = sandbox.stub();
-                const target = URI.file('/downloads/image.jpg');
-                const editor = Object.assign(Object.create(ImageCarouselEditor.prototype), {
-                    _currentIndex: 0,
-                    _flatImages: [
-                        {
-                            image: {
-                                id: 'image',
-                                name: 'image.jpg',
-                                mimeType: 'image/jpeg',
-                                uri: source,
-                                data: VSBuffer.fromString('resized PNG preview')
-                            }
-                        }
-                    ],
-                    _fileService: upcastPartial<IFileService>({ readFile, writeFile }),
-                    _fileDialogService: upcastPartial<IFileDialogService>({
-                        defaultFilePath: () => asPromise(() => URI.file('/downloads')),
-                        showSaveDialog: () => Promise.resolve(target)
-                    }),
-                    _webContentExtractorService: upcastPartial<ISharedWebContentExtractorService>({ readImage }),
-                    _notificationService: upcastPartial<INotificationService>({ error })
-                }) as ImageCarouselEditorTestAccessor;
-
-                await editor.downloadCurrentImage();
-
-                assert.deepStrictEqual(
-                    {
-                        fileReads: readFile.args,
-                        imageReads: readImage.args.map(([resource]) => resource),
-                        writes: writeFile.args,
-                        errors: error.args
-                    },
-                    {
-                        fileReads: [],
-                        imageReads: [source],
-                        writes: available ? [[target, original]] : [],
-                        errors: available
-                            ? []
-                            : [['Failed to download image.jpg: Unable to read image data from the URL.']]
-                    }
-                );
-            }
-        );
-    }
-
     suite('markup', () => {
         function createEditor() {
             const instantiationService = workbenchInstantiationService(undefined, store);
             instantiationService.stub(IWebviewService, {});
             instantiationService.stub(IWebWorkerService, {});
             instantiationService.stub(IClipboardService, {});
-            instantiationService.stub(ISharedWebContentExtractorService, new NullSharedWebContentExtractorService());
             const closed: EditorInput[] = [];
             const group = new (class extends mock<IEditorGroup>() {
                 override windowId = mainWindow.vscodeWindowId;
