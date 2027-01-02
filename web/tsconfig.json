@@ -29,8 +29,7 @@
         "tests/*.ts",
         "tests/lib",
         "tests/editor/*.ts",
-        "tests/editor/core/common/arrays.test.ts",
-        "tests/editor/core/common/filters.test.ts",
+        "tests/editor/core/common/*.bun.test.ts",
         "tests/editor/browser/*.ts",
         "tests/editor/workbench/componentExplorer/playwright/**/*.ts"
     ]
