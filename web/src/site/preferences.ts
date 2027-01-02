@@ -7,6 +7,7 @@ export class Preferences extends EventTarget {
     private readonly pending = new Map<string, unknown>();
     private timer?: number;
     private saving?: Promise<void>;
+    private readonly lifetime = new AbortController();
     private controller = new AbortController();
 
     constructor(
@@ -15,8 +16,8 @@ export class Preferences extends EventTarget {
     ) {
         super();
         this.load(values);
-        window.addEventListener('online', this.save, { signal: this.controller.signal });
-        window.addEventListener('pagehide', this.save, { signal: this.controller.signal });
+        window.addEventListener('online', this.save, { signal: this.lifetime.signal });
+        window.addEventListener('pagehide', this.save, { signal: this.lifetime.signal });
     }
 
     load(values: Record<string, unknown>) {
@@ -30,7 +31,7 @@ export class Preferences extends EventTarget {
     }
 
     private apply(key: string, value: unknown, source: 'local' | 'remote') {
-        if (this.controller.signal.aborted) return;
+        if (this.lifetime.signal.aborted) return;
         const parsed = zEditorPreferences.shape[key as keyof typeof zEditorPreferences.shape].safeParse(value);
         if (!parsed.success) return;
         const next = parsed.data ?? undefined;
@@ -39,45 +40,61 @@ export class Preferences extends EventTarget {
         if (source === 'local') {
             this.pending.set(key, next ?? null);
             window.clearTimeout(this.timer);
-            this.timer = window.setTimeout(this.save, 300);
+            if (!this.controller.signal.aborted) this.timer = window.setTimeout(this.save, 300);
         }
         this.dispatchEvent(new CustomEvent('change', { detail: key }));
     }
 
     private readonly save = () => {
-        void this.flush().catch((error) => console.error('Could not sync editor preferences', error));
+        const { signal } = this.controller;
+        void this.flush().catch((error) => {
+            if (!signal.aborted) console.error('Could not sync editor preferences', error);
+        });
     };
 
     flush(): Promise<void> {
         if (this.saving) return this.saving;
         if (this.controller.signal.aborted || !this.pending.size) return Promise.resolve();
-        this.saving = this.drain();
+        this.saving = this.drain(this.controller.signal);
         return this.saving;
     }
 
-    private async drain() {
+    private async drain(signal: AbortSignal) {
         try {
-            while (this.pending.size && !this.controller.signal.aborted) {
+            while (this.pending.size) {
                 window.clearTimeout(this.timer);
                 const changes = Object.fromEntries(this.pending);
-                await this.persist(changes);
+                await this.persist(changes, signal);
+                if (signal.aborted) return;
                 for (const [key, value] of Object.entries(changes)) {
                     if (this.pending.get(key) === value) this.pending.delete(key);
                 }
             }
         } finally {
-            this.saving = undefined;
+            if (!signal.aborted) this.saving = undefined;
         }
     }
 
-    private async persist(preferences: Record<string, unknown>) {
-        const response = await api('/api/v1/me', 'PATCH', { preferences }, this.controller.signal);
+    private async persist(preferences: Record<string, unknown>, signal: AbortSignal) {
+        const response = await api('/api/v1/me', 'PATCH', { preferences }, signal);
         const updated = zCurrentUser.parse(await response.json());
         if (updated.id !== this.id) throw new Error('Unexpected account');
     }
 
-    dispose() {
+    pause() {
         window.clearTimeout(this.timer);
+        this.saving = undefined;
         this.controller.abort();
+    }
+
+    resume() {
+        if (this.lifetime.signal.aborted || !this.controller.signal.aborted) return;
+        this.controller = new AbortController();
+        this.save();
+    }
+
+    dispose() {
+        this.lifetime.abort();
+        this.pause();
     }
 }

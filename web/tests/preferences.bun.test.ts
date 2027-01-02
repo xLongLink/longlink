@@ -21,6 +21,7 @@ const user = {
 };
 
 afterEach(() => {
+    vi.useRealTimers();
     vi.unstubAllGlobals();
 });
 
@@ -252,6 +253,67 @@ it('applies valid remote changes and resets without echoing them or replacing un
     preferences.dispose();
 });
 
+it('holds pending edits through timers, online and pagehide until resumed', async () => {
+    // Arrange
+    vi.useFakeTimers();
+    const fetch = vi.fn().mockResolvedValueOnce(Response.json(user)).mockResolvedValueOnce(Response.json(user));
+    vi.stubGlobal('fetch', fetch);
+    const preferences = new Preferences(user.id, {});
+    preferences.change('editor.tabSize', 2);
+
+    // Act
+    preferences.pause();
+    preferences.change('editor.fontSize', 16);
+    vi.advanceTimersByTime(500);
+    window.dispatchEvent(new Event('online'));
+    window.dispatchEvent(new Event('pagehide'));
+    await preferences.flush();
+    preferences.load({ 'editor.tabSize': 4 });
+    expect(fetch).not.toHaveBeenCalled();
+    preferences.resume();
+
+    // Assert
+    expect(fetch).toHaveBeenCalledOnce();
+    expect(JSON.parse(fetch.mock.calls[0][1].body)).toEqual({
+        preferences: { 'editor.tabSize': 2, 'editor.fontSize': 16 }
+    });
+    await preferences.flush();
+    preferences.change('editor.tabSize', 8);
+    window.dispatchEvent(new Event('pagehide'));
+    expect(fetch).toHaveBeenCalledTimes(2);
+    await preferences.flush();
+    preferences.dispose();
+});
+
+it('isolates a resumed save from a late response to an aborted PATCH', async () => {
+    // Arrange
+    const first = Promise.withResolvers<Response>();
+    const second = Promise.withResolvers<Response>();
+    const fetch = vi.fn().mockReturnValueOnce(first.promise).mockReturnValueOnce(second.promise);
+    vi.stubGlobal('fetch', fetch);
+    const preferences = new Preferences(user.id, {});
+    preferences.change('editor.tabSize', 2);
+    const saving = preferences.flush();
+
+    // Act
+    preferences.pause();
+    expect(fetch.mock.calls[0][1].signal.aborted).toBe(true);
+    preferences.resume();
+    const resumed = preferences.flush();
+    first.resolve(Response.json(user));
+    await saving;
+    preferences.load({ 'editor.tabSize': 4 });
+
+    // Assert
+    expect(preferences.values['editor.tabSize']).toBe(2);
+    expect(preferences.flush()).toBe(resumed);
+    expect(fetch).toHaveBeenCalledTimes(2);
+    expect(fetch.mock.calls[1][1].signal.aborted).toBe(false);
+    second.resolve(Response.json(user));
+    await resumed;
+    preferences.dispose();
+});
+
 it('aborts an active PATCH and stops draining on disposal', async () => {
     // Arrange
     const first = Promise.withResolvers<Response>();
@@ -264,6 +326,7 @@ it('aborts an active PATCH and stops draining on disposal', async () => {
 
     // Act
     preferences.dispose();
+    preferences.resume();
     first.resolve(Response.json(user));
     await saving;
     await preferences.flush();

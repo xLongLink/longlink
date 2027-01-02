@@ -9,9 +9,7 @@
     import type { AdvertisedProject, EditorList, WorkspaceHost } from '@/site/workspaces/workspaces';
     import type { Project, Session } from '@/workbench/browser/session';
 
-    type WorkspaceIdentity = { organization: string; device: string; name: string };
     type Workspace = {
-        identity: WorkspaceIdentity;
         title: string;
         session: Omit<Session, 'connected'>;
         status: { online: boolean; hasDirty?: () => boolean };
@@ -29,7 +27,8 @@
     }
 
     function visible(editor: Workspace) {
-        return editor.identity.organization === model.id;
+        const { accountId, organization } = editor.session.project;
+        return accountId === host.user && organization === model.id;
     }
 
     function select(editor?: Workspace) {
@@ -42,7 +41,8 @@
         const { origin, authorize } = projectAccess(device, project);
         let editor = editors.get(origin);
         if (editor) {
-            if (!visible(editor) || editor.identity.device !== device || editor.identity.name !== name) {
+            const current = editor.session.project;
+            if (!visible(editor) || current.device !== device || current.name !== name) {
                 return 'This address is already in use. Close the open project before connecting to another one.';
             }
         } else {
@@ -53,7 +53,7 @@
             if (stale()) return;
             const workspace = await discover(origin, secret, signal);
             if (stale()) return;
-            editor = open({ organization, device, name }, { origin, secret, workspace, renew: authorize });
+            editor = open({ accountId: user, organization, device, name, origin, secret, workspace, renew: authorize });
             editors.set(origin, editor);
         }
         select(editor);
@@ -61,7 +61,7 @@
         return undefined;
     }
 
-    function open(identity: WorkspaceIdentity, project: Project): Workspace {
+    function open(project: Project): Workspace {
         const close = (message = '') => {
             if (editors.get(project.origin) !== editor) return;
             editors.delete(project.origin);
@@ -70,7 +70,6 @@
         };
         const status = $state({ online: false });
         const editor: Workspace = {
-            identity,
             title: `${project.workspace.name} (${new URL(project.origin).host})`,
             status,
             fail: close,

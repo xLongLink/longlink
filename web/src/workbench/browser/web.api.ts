@@ -335,6 +335,8 @@ export interface IWorkbenchConstructionOptions {
 export type IWorkspace = IWorkspaceToOpen | IFolderToOpen | undefined;
 
 export interface IWorkspaceProvider {
+    readonly id?: string;
+
     /**
      * The initial workspace to open.
      */

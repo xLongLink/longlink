@@ -10,13 +10,10 @@ import { localize2 } from '@/nls.js';
 import { ICodeEditorService } from '@/editor/browser/services/codeEditorService.js';
 import { Range } from '@/editor/common/core/range.js';
 import { EditorContextKeys } from '@/editor/common/editorContextKeys.js';
-import { CompletionItemKind } from '@/editor/common/languages.js';
 import { ITextModel, shouldSynchronizeModel } from '@/editor/common/model.js';
-import { isCompletionsEnabledWithTextResourceConfig } from '@/editor/common/services/completionsEnablement.js';
-import { workspaceResource } from '@/editor/common/services/editorWorker.js';
+import { IEditorWorkerService, workspaceResource } from '@/editor/common/services/editorWorker.js';
 import { ILanguageFeaturesService } from '@/editor/common/services/languageFeatures.js';
 import { IModelService } from '@/editor/common/services/model.js';
-import { ITextResourceConfigurationService } from '@/editor/common/services/textResourceConfiguration.js';
 import { Action2, registerAction2 } from '@/platform/actions/common/actions.js';
 import { CommandsRegistry, ICommandService } from '@/platform/commands/common/commands.js';
 import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
@@ -40,7 +37,7 @@ class WebLanguages extends Disposable {
         @IModelService models: IModelService,
         @IMarkerService markers: IMarkerService,
         @IConfigurationService configuration: IConfigurationService,
-        @ITextResourceConfigurationService textConfiguration: ITextResourceConfigurationService,
+        @IEditorWorkerService editorWorker: IEditorWorkerService,
         @IWorkspaceContextService workspace: IWorkspaceContextService
     ) {
         super();
@@ -50,6 +47,10 @@ class WebLanguages extends Disposable {
         const schemas = Registry.as<IJSONContributionRegistry>(Extensions.JSONContribution);
         if (!environment.options?.workspaceLanguages) return;
         const remote = documents(environment.options.workspaceLanguages, schemas);
+        editorWorker.workspaceWords = remote.words;
+        this._register(toDisposable(() => {
+            if (editorWorker.workspaceWords === remote.words) editorWorker.workspaceWords = undefined;
+        }));
         const subscriptions = this._register(new DisposableMap<ITextModel, DisposableStore>());
         const schemaChanges = this._register(new Emitter<void>());
         const watch = (model: ITextModel) => {
@@ -117,23 +118,6 @@ class WebLanguages extends Disposable {
             }
         }));
 
-        this._register(features.completionProvider.register('*', {
-            _debugDisplayName: 'wordbasedCompletions',
-            async provideCompletionItems(model, cursor, _context, token) {
-                if (!workspaceResource(model.uri)) return;
-                const mode = textConfiguration.getValue<string>(model.uri, cursor, 'editor.wordBasedSuggestions');
-                if (mode === 'offWithInlineSuggestions' && features.inlineCompletionsProvider.has(model) &&
-                    isCompletionsEnabledWithTextResourceConfig(textConfiguration, model.uri, model.getLanguageId())) return;
-                const word = model.getWordAtPosition(cursor);
-                const words = await remote.words(model, mode, word?.word, token);
-                if (!words || token.isCancellationRequested) return;
-                const replace = word ? new Range(cursor.lineNumber, word.startColumn, cursor.lineNumber, word.endColumn) : Range.fromPositions(cursor);
-                const insert = replace.setEndPosition(cursor.lineNumber, cursor.column);
-                return { suggestions: Array.from(words, label => ({
-                    kind: CompletionItemKind.Text, label, insertText: label, range: { insert, replace }
-                })) };
-            }
-        }));
         this._register(features.completionProvider.register(languages, {
             _debugDisplayName: 'Web Languages',
             triggerCharacters: ['<', '/', ' ', ':', '"', '=', '.', '#', '$', '@'],

@@ -51,15 +51,12 @@
                           }
                       }
                     : current;
-            await target.startWorkspace({
-                ...options,
-                onReady: ({ hasDirty }) => {
-                    if (attempt !== generation) return;
-                    status.hasDirty = hasDirty;
-                    window.clearTimeout(timer);
-                    ready = true;
-                }
-            });
+            const editor = await target.startWorkspace(options);
+            if (attempt !== generation) return;
+            if (!editor) return fail('Workspace version changed. Reload LongLink to reconnect.');
+            status.hasDirty = editor.hasDirty;
+            window.clearTimeout(timer);
+            ready = true;
         } catch (error) {
             if (attempt !== generation) return;
             const message = error && typeof error === 'object' && 'message' in error && error.message;

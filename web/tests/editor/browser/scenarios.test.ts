@@ -539,6 +539,38 @@ test('account navigation closes the menu and accepting an invitation reloads mem
     expect(await link.getAttribute('href')).toBe(`/orgs/${organization.id}/settings`);
 });
 
+test('joining an organization updates the switcher after leaving invitations', async () => {
+    // Arrange
+    const existing = { id: crypto.randomUUID(), name: 'Existing', status: 'running' };
+    const membership = { organization: existing, role: 'owner' };
+    const organization = { id: crypto.randomUUID(), name: 'Acme', status: 'running' };
+    const invitation = { id: crypto.randomUUID(), organization, role: 'read' };
+    const pending = Promise.withResolvers<Route>();
+    await page.route('**/api/v1/me/organizations', route => route.fulfill({ json: [membership] }));
+    await page.route(`**/api/v1/organizations/${existing.id}`, route => route.fulfill({ json: membership }));
+    await page.route(`**/api/v1/organizations/${existing.id}/registries`, route => route.fulfill({ json: [] }));
+    await page.route('**/api/v1/me/invitations', route => route.fulfill({ json: [invitation] }));
+    await page.route(`**/api/v1/me/invitations/${invitation.id}/accept`, route => pending.resolve(route));
+    await page.goto(server.url.href);
+    await page.getByRole('button', { name: 'Account', exact: true }).click();
+    await page.locator('#editor-account').getByRole('link', { name: 'Organizations' }).click();
+    page.once('dialog', dialog => dialog.accept());
+    await page.getByRole('button', { name: 'Accept' }).click();
+    const accept = await pending.promise;
+
+    // Act
+    await page.locator('main').getByRole('link', { name: 'Existing' }).click();
+    await page.getByRole('link', { name: 'Private registries' }).click();
+    const credential = page.locator('input[name="credential"]');
+    await credential.fill('unsaved');
+    await page.route('**/api/v1/me/organizations', route => route.fulfill({ json: [membership, invitation] }));
+    await accept.fulfill({ status: 204 });
+
+    // Assert
+    await page.getByLabel('Switch organization').locator(`option[value="${organization.id}"]`).waitFor({ state: 'attached' });
+    expect(await credential.inputValue()).toBe('unsaved');
+});
+
 test('capacity polling and usage retries reuse the loaded account', async () => {
     // Arrange
     const organization = { id: crypto.randomUUID(), name: 'Acme', status: 'running' };
@@ -805,6 +837,23 @@ async function dirtySession() {
     await page.route('**/api/v1/auth/oauth', route => route.fulfill({ json: { github: true, google: false } }));
     return draft;
 }
+
+test('profile expiry in detached settings locks dirty editors', async () => {
+    // Arrange
+    const draft = await dirtySession();
+    await page.frameLocator('iframe[data-workspace]').locator('.action-label.has-avatar').click();
+    await page.getByRole('button', { name: 'Settings', exact: true }).click();
+    await page.route('**/api/v1/me', route => route.fulfill({ status: 401 }));
+
+    // Act
+    const name = page.getByRole('dialog', { name: 'Settings' }).getByLabel('Username');
+    await name.fill('Changed name');
+    await name.press('Tab');
+
+    // Assert
+    await page.getByRole('dialog', { name: 'Sign in' }).waitFor();
+    expect(await draft.isVisible()).toBe(false);
+});
 
 test('account retry stays clickable above a ready sample workspace', async () => {
     // Arrange
@@ -1137,6 +1186,37 @@ test('opening a notebook reads cell sources from the IDE without changing the fi
     await editor.filter({ hasText: /Notebook\s+heading/ }).first().waitFor({ timeout: 10000 });
     await editor.filter({ hasText: 'print(123)' }).first().waitFor({ timeout: 10000 });
     expect(await Bun.file(path).text()).toBe(notebook);
+});
+
+test('the same account can claim an earlier IDE recovery client after an upgrade', async () => {
+    // Arrange
+    const backup = page.waitForResponse(response =>
+        response.url().includes('/v1/recovery?') && response.request().method() === 'PUT' && response.ok()
+    );
+    await dirtySession();
+    const client = new URL((await backup).url()).searchParams.get('client')!;
+    await page.evaluate(({ client, origin }) => {
+        const legacy = `vswork.recovery:${origin}/project/00000000-0000-4000-8000-000000000001`;
+        for (const storage of [sessionStorage, localStorage]) {
+            for (const key of Object.keys(storage)) {
+                if (key.startsWith('vswork.recovery:') && storage.getItem(key) === client) storage.removeItem(key);
+            }
+            storage.setItem(legacy, client);
+        }
+    }, { client, origin: `https://project-${port}.example` });
+
+    // Act
+    await page.reload();
+    const prompt = page.waitForEvent('dialog');
+    const opening = connect(port);
+    const dialog = await prompt;
+    await dialog.accept();
+    const project = await opening;
+
+    // Assert
+    expect(dialog.message()).toContain(`project-${port}.example`);
+    await project.locator('.view-lines').filter({ hasText: 'privateDraft' }).first().waitFor();
+    expect(await Bun.file(`${fixture}/example.txt`).text()).not.toContain('privateDraft');
 });
 
 test('workspace drafts reach IDE recovery without saving the project file', async () => {

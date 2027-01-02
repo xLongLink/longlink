@@ -7,6 +7,7 @@ import { WindowIntervalTimer } from '@/base/browser/dom.js';
 import { mainWindow } from '@/base/browser/window.js';
 import { isNonEmptyArray } from '@/base/common/arrays.js';
 import { RunOnceScheduler, timeout } from '@/base/common/async.js';
+import type { CancellationToken } from '@/base/common/cancellation.js';
 import { canceled, onUnexpectedError } from '@/base/common/errors.js';
 import { Disposable, IDisposable } from '@/base/common/lifecycle.js';
 import { FileAccess } from '@/base/common/network.js';
@@ -67,6 +68,7 @@ function canSyncModel(modelService: IModelService, resource: URI): boolean {
 export class EditorWorkerService extends Disposable implements IEditorWorkerService {
     declare readonly _serviceBrand: undefined;
     workspaceDiff?: IEditorWorkerService['workspaceDiff'];
+    workspaceWords?: IEditorWorkerService['workspaceWords'];
 
     public static readonly workerDescriptor: WebWorkerDescriptor = {
         esmModuleLocation: () => FileAccess.asBrowserUri('editor/common/services/editorWebWorkerMain.js'),
@@ -116,11 +118,7 @@ export class EditorWorkerService extends Disposable implements IEditorWorkerServ
                 '*',
                 new WordBasedCompletionItemProvider(
                     this._workerManager,
-                    uri => {
-                        // The in-memory demo shares the workspace scheme. A real host named "samples" has an IDE adapter.
-                        if (uri.scheme === 'vswork' && uri.authority === 'samples' && !this.workspaceDiff) return false;
-                        return workspaceResource(uri);
-                    },
+                    this,
                     configurationService,
                     this._modelService,
                     this._languageConfigurationService,
@@ -375,7 +373,7 @@ class WordBasedCompletionItemProvider implements languages.CompletionItemProvide
 
     constructor(
         workerManager: WorkerManager,
-        private readonly isWorkspaceModel: (uri: URI) => boolean,
+        private readonly editorWorker: IEditorWorkerService,
         configurationService: ITextResourceConfigurationService,
         modelService: IModelService,
         private readonly languageConfigurationService: ILanguageConfigurationService,
@@ -387,84 +385,76 @@ class WordBasedCompletionItemProvider implements languages.CompletionItemProvide
         this._modelService = modelService;
     }
 
-    async provideCompletionItems(model: ITextModel, position: Position): Promise<languages.CompletionList | undefined> {
-        type WordBasedSuggestionsConfig = {
-            wordBasedSuggestions?:
-                'off' | 'currentDocument' | 'matchingDocuments' | 'allDocuments' | 'offWithInlineSuggestions';
-        };
-        if (this.isWorkspaceModel(model.uri)) return undefined;
-        const config = this._configurationService.getValue<WordBasedSuggestionsConfig>(model.uri, position, 'editor');
-        if (config.wordBasedSuggestions === 'off') {
-            return undefined;
-        }
+    private isWorkspaceModel(uri: URI): boolean {
+        // The in-memory demo shares the workspace scheme. A real host named "samples" has an IDE adapter.
+        if (uri.scheme === 'vswork' && uri.authority === 'samples' && !this.editorWorker.workspaceDiff) return false;
+        return workspaceResource(uri);
+    }
 
+    async provideCompletionItems(
+        model: ITextModel, position: Position, _context: languages.CompletionContext, token: CancellationToken
+    ): Promise<languages.CompletionList | undefined> {
+        const mode = this._configurationService.getValue<string>(model.uri, position, 'editor.wordBasedSuggestions');
+        if (mode === 'off' || token.isCancellationRequested) return;
         if (
-            config.wordBasedSuggestions === 'offWithInlineSuggestions' &&
+            mode === 'offWithInlineSuggestions' &&
             this.languageFeaturesService.inlineCompletionsProvider.has(model) &&
             isCompletionsEnabledWithTextResourceConfig(this._configurationService, model.uri, model.getLanguageId())
         ) {
             return undefined;
         }
 
-        const models: URI[] = [];
-        if (config.wordBasedSuggestions === 'currentDocument') {
-            // only current file and only if not too large
-            if (canSyncModel(this._modelService, model.uri)) {
-                models.push(model.uri);
-            }
-        } else {
-            // either all files or files of same language
-            for (const candidate of this._modelService.getModels()) {
-                if (this.isWorkspaceModel(candidate.uri) || !canSyncModel(this._modelService, candidate.uri)) {
-                    continue;
-                }
-                if (candidate === model) {
-                    models.unshift(candidate.uri);
-                } else if (
-                    config.wordBasedSuggestions === 'allDocuments' ||
-                    candidate.getLanguageId() === model.getLanguageId()
-                ) {
-                    models.push(candidate.uri);
-                }
-            }
-        }
-
-        if (models.length === 0) {
-            return undefined; // File too large, no other files
-        }
-
-        const wordDefRegExp = this.languageConfigurationService
-            .getLanguageConfiguration(model.getLanguageId())
-            .getWordDefinition();
         const word = model.getWordAtPosition(position);
-        const replace = !word
-            ? Range.fromPositions(position)
-            : new Range(position.lineNumber, word.startColumn, position.lineNumber, word.endColumn);
+        const replace = word
+            ? new Range(position.lineNumber, word.startColumn, position.lineNumber, word.endColumn)
+            : Range.fromPositions(position);
         const insert = replace.setEndPosition(position.lineNumber, position.column);
+        let words: Iterable<string> | undefined;
+        let duration: number | undefined;
+        if (this.isWorkspaceModel(model.uri)) {
+            words = await this.editorWorker.workspaceWords?.(model, mode, word?.word, token);
+        } else {
+            const models = this.localModels(model, mode);
+            if (!models.length) return;
+            const wordDef = this.languageConfigurationService.getLanguageConfiguration(model.getLanguageId()).getWordDefinition();
+            this.logService.trace(
+                '[WordBasedCompletionItemProvider]',
+                `word: "${word?.word || ''}", wordDef: "${wordDef}", replace: [${replace}], insert: [${insert}]`
+            );
+            const client = await this._workerManager.withWorker();
+            if (token.isCancellationRequested) return;
+            const data = await client.textualSuggest(models, word?.word, wordDef);
+            if (!data) return;
+            words = data.words;
+            duration = data.duration;
+        }
+        if (!words || token.isCancellationRequested) return;
+        return {
+            duration,
+            suggestions: Array.from(words, label => ({
+                kind: languages.CompletionItemKind.Text, label, insertText: label, range: { insert, replace }
+            }))
+        };
+    }
 
-        // Trace logging about the word and replace/insert ranges
-        this.logService.trace(
-            '[WordBasedCompletionItemProvider]',
-            `word: "${word?.word || ''}", wordDef: "${wordDefRegExp}", replace: [${replace.toString()}], insert: [${insert.toString()}]`
-        );
-
-        const client = await this._workerManager.withWorker();
-        const data = await client.textualSuggest(models, word?.word, wordDefRegExp);
-        if (!data) {
-            return undefined;
+    private localModels(model: ITextModel, mode: string): URI[] {
+        if (mode === 'currentDocument') {
+            return canSyncModel(this._modelService, model.uri) ? [model.uri] : [];
         }
 
-        return {
-            duration: data.duration,
-            suggestions: data.words.map((word): languages.CompletionItem => {
-                return {
-                    kind: languages.CompletionItemKind.Text,
-                    label: word,
-                    insertText: word,
-                    range: { insert, replace }
-                };
-            })
-        };
+        const models: URI[] = [];
+        for (const candidate of this._modelService.getModels()) {
+            if (this.isWorkspaceModel(candidate.uri) || !canSyncModel(this._modelService, candidate.uri)) {
+                continue;
+            }
+            if (candidate === model) {
+                models.unshift(candidate.uri);
+            } else if (mode === 'allDocuments' || candidate.getLanguageId() === model.getLanguageId()) {
+                models.push(candidate.uri);
+            }
+        }
+
+        return models;
     }
 }
 

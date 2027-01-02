@@ -146,7 +146,7 @@ export class BrowserMain extends Disposable {
         setFullscreen(!!detectFullscreen(mainWindow), mainWindow);
     }
 
-    async open(): Promise<IWorkbench> {
+    async open() {
         // Init services and wait for DOM to be ready in parallel
         const [services] = await Promise.all([this.initServices(), domContentLoaded(getWindow(this.domElement))]);
 
@@ -171,10 +171,9 @@ export class BrowserMain extends Disposable {
         // Return API Facade
         return instantiationService.invokeFunction((accessor) => {
             accessor.get(IEditorWorkerService).workspaceDiff = this.configuration.workspaceDiff;
-            if (this.configuration.onReady) {
-                const workingCopies = accessor.get(IWorkingCopyService);
-                this.configuration.onReady({ hasDirty: () => workingCopies.hasDirty });
-            }
+            const workingCopies = accessor.get(IWorkingCopyService);
+            const hasDirty = () => workingCopies.hasDirty;
+            this.configuration.onReady?.({ hasDirty });
             const commandService = accessor.get(ICommandService);
             const lifecycleService = accessor.get(ILifecycleService);
             const timerService = accessor.get(ITimerService);
@@ -225,6 +224,7 @@ export class BrowserMain extends Disposable {
             let logger: DelayedLogChannel | undefined = undefined;
 
             return {
+                hasDirty,
                 commands: { executeCommand: (command, ...args) => commandService.executeCommand(command, ...args) },
                 env: {
                     getUriScheme(): Promise<string> {
@@ -259,7 +259,7 @@ export class BrowserMain extends Disposable {
                     showInformationMessage: (message, ...items) => showMessage(Severity.Info, message, ...items)
                 },
                 shutdown: () => lifecycleService.shutdown()
-            } satisfies IWorkbench;
+            } satisfies IWorkbench & { hasDirty(): boolean };
         });
     }
 
@@ -353,21 +353,6 @@ export class BrowserMain extends Disposable {
         const recovery = this.configuration.workspaceRecovery;
         if (recovery) {
             this._register(fileService.registerProvider(recovery.root.scheme, recovery.provider));
-            const legacy = joinPath(environmentService.userRoamingDataHome, 'Backups', workspace.id);
-            if (await fileService.exists(legacy)) {
-                const folders = await fileService.resolve(legacy);
-                for (const folder of folders.children ?? []) {
-                    if (!folder.isDirectory) continue;
-                    const entries = await fileService.resolve(folder.resource);
-                    for (const entry of entries.children ?? []) {
-                        if (entry.isDirectory) continue;
-                        const target = joinPath(recovery.root, folder.name, entry.name);
-                        if (!await fileService.exists(target)) {
-                            await fileService.move(entry.resource, target, false);
-                        }
-                    }
-                }
-            }
         }
 
         const browserResourceService = this._register(new BrowserResourceService(undefined, fileService));
@@ -789,7 +774,8 @@ export class BrowserMain extends Disposable {
 
         // Single-folder workspace
         if (workspace && isFolderToOpen(workspace)) {
-            return getSingleFolderWorkspaceIdentifier(workspace.folderUri);
+            const id = this.configuration.workspaceProvider?.id;
+            return id ? { id, uri: workspace.folderUri } : getSingleFolderWorkspaceIdentifier(workspace.folderUri);
         }
 
         // Empty window workspace

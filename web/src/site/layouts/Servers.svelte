@@ -2,7 +2,7 @@
     import { getServers } from '@/site/workspaces/servers';
 
     let { href }: { href: string } = $props();
-    const devices = getServers()();
+    const devices = getServers();
     const { servers, failed } = $derived($devices);
 </script>
 

@@ -1,10 +1,11 @@
 import { afterAll, afterEach, expect, mock, test, vi } from 'bun:test';
 import { Window } from 'happy-dom';
-import { CancellationToken } from '@/base/common/cancellation';
+import { CancellationToken, CancellationTokenSource } from '@/base/common/cancellation';
 import { isCancellationError } from '@/base/common/errors';
 import { Event } from '@/base/common/event';
 import { URI } from '@/base/common/uri';
 import { Position } from '@/editor/common/core/position';
+import { Range } from '@/editor/common/core/range';
 import { CompletionTriggerKind } from '@/editor/common/languages';
 import type { ILanguageConfigurationService } from '@/editor/common/languages/languageConfigurationRegistry';
 import type { ITextModel } from '@/editor/common/model';
@@ -62,7 +63,7 @@ function setup(wordBasedSuggestions = 'allDocuments') {
             getModels: () => models,
             onModelRemoved: Event.None
         } as unknown as IModelService,
-        { getValue: () => ({ wordBasedSuggestions }) } as unknown as ITextResourceConfigurationService,
+        { getValue: () => wordBasedSuggestions } as unknown as ITextResourceConfigurationService,
         new NullLogService(),
         { getLanguageConfiguration: () => ({ getWordDefinition: () => /\w+/g }) } as unknown as ILanguageConfigurationService,
         features,
@@ -104,13 +105,58 @@ test('propagates IDE diff failures', async () => {
     await expect(diff()).rejects.toBe(failure);
 });
 
-function complete(model: ITextModel) {
+function complete(model: ITextModel, column = 1, token = CancellationToken.None) {
     const [provider] = features.completionProvider.all(model);
-    return provider.provideCompletionItems(model, new Position(1, 1),
-        { triggerKind: CompletionTriggerKind.Invoke }, CancellationToken.None);
+    return provider.provideCompletionItems(model, new Position(1, column),
+        { triggerKind: CompletionTriggerKind.Invoke }, token);
 }
 
-test.each(['currentDocument', 'matchingDocuments', 'allDocuments'])('skips IDE word completions: %s', async mode => {
+test.each([modified, target])('inserts to the cursor and replaces the whole word in $uri', async document => {
+    setup();
+    service.workspaceWords = async () => new Set(['other']);
+    const word = vi.spyOn(document, 'getWordAtPosition').mockReturnValue({
+        word: document.getValue(), startColumn: 1, endColumn: document.getValue().length + 1
+    });
+    try {
+        const result = await complete(document, 3);
+
+        expect(result?.suggestions.find(item => item.label === 'other')?.range).toEqual({
+            insert: new Range(1, 1, 1, 3),
+            replace: new Range(1, 1, 1, document === modified ? 8 : 6)
+        });
+    } finally {
+        word.mockRestore();
+    }
+});
+
+test('disabled suggestions skip both word sources', async () => {
+    setup('off');
+    const words = mock(async () => new Set(['unused']));
+    service.workspaceWords = words;
+
+    expect(await complete(modified)).toBeUndefined();
+    expect(await complete(target)).toBeUndefined();
+    expect(words).not.toHaveBeenCalled();
+    expect(createWorkerClient).not.toHaveBeenCalled();
+});
+
+test('a real samples host forwards cancellation to the IDE and drops late suggestions', async () => {
+    setup('currentDocument');
+    service.workspaceDiff = async () => undefined;
+    const source = new CancellationTokenSource();
+    const words = mock(async () => new Set(['late']));
+    service.workspaceWords = words;
+
+    const pending = complete(sample, 1, source.token);
+    source.cancel();
+
+    expect(await pending).toBeUndefined();
+    expect(words).toHaveBeenCalledWith(sample, 'currentDocument', undefined, source.token);
+    expect(createWorkerClient).not.toHaveBeenCalled();
+    source.dispose();
+});
+
+test.each(['currentDocument', 'matchingDocuments', 'allDocuments'])('never falls back to local words without an IDE adapter: %s', async mode => {
     setup(mode);
 
     expect(await complete(modified)).toBeUndefined();

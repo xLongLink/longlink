@@ -12,12 +12,7 @@
     let { initial, refresh, retry }: { initial: State; refresh: () => Promise<void>; retry: () => void } = $props();
     let shell = $state.raw<State & { locked?: boolean }>(initial);
     let container: HTMLDivElement;
-    setServers(
-        createServers(
-            () => shell.host.user,
-            () => container.dispatchEvent(new Event('unauthorized', { bubbles: true }))
-        )
-    );
+    setServers(createServers(() => container.dispatchEvent(new Event('unauthorized', { bubbles: true }))));
     let sidebar: ReturnType<typeof Sidebar>;
     let workspaces = $state.raw<ReturnType<typeof Workspaces>>();
     let organization = $state.raw<{ user: string }>();
@@ -41,6 +36,9 @@
     }
     export function updateUser(user: SidebarModel['user']) {
         shell = { ...shell, model: { ...shell.model, user } };
+    }
+    export function updateMemberships(next: Pick<SidebarModel, 'id' | 'groups' | 'organizations'>) {
+        shell = { ...shell, model: { ...shell.model, ...next } };
     }
     export function createOrganization() {
         if (shell.model.user && !shell.locked) organization = { user: shell.model.user.id };

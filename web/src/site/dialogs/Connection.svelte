@@ -19,7 +19,7 @@
     } = $props();
     let opening = $state(false);
     let error = $state('');
-    const saved = getServers()();
+    const saved = getServers();
     const devices = $derived($saved.servers ?? []);
     let selected = $state<string>();
     const workstation = $derived(devices.find((device) => device.id === selected));

@@ -27,7 +27,12 @@ async function open(session: Session | SampleSession) {
     if (!mod || typeof mod !== 'object' || !('open' in mod) || typeof mod.open !== 'function') {
         throw new Error('Could not load the workspace.');
     }
-    await mod.open(session);
+    const editor: unknown = await mod.open(session);
+    if (!editor || typeof editor !== 'object' || !('hasDirty' in editor) || typeof editor.hasDirty !== 'function') {
+        throw new Error('Could not start the workspace.');
+    }
+    const { hasDirty } = editor;
+    return { hasDirty: () => Boolean(hasDirty()) };
 }
 
 if (location.pathname !== '/editor/workspace.html') {
@@ -42,13 +47,9 @@ if (location.pathname !== '/editor/workspace.html') {
         };
         import.meta.hot.accept(reload);
         workspace.startWorkspace = async (session) => {
-            await open({
-                ...session,
-                onReady: (editor) => {
-                    state.dirty = editor.hasDirty;
-                    session.onReady?.(editor);
-                }
-            });
+            const editor = await open(session);
+            state.dirty = editor.hasDirty;
+            return editor;
         };
     }
 }

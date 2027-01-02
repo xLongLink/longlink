@@ -41,7 +41,7 @@ const account: Session['account'] & { user?: { administrator: boolean } } = Obje
     renderProfile(container: HTMLElement) {
         if (!user) return;
         const id = user.id;
-        return view(Profile, {
+        const dispose = view(Profile, {
             user,
             saved: (updated: User) => {
                 if (root.hidden || user?.id !== id || updated.id !== id) return;
@@ -49,6 +49,11 @@ const account: Session['account'] & { user?: { administrator: boolean } } = Obje
                 app?.updateUser(account.user ?? null);
             }
         })(container);
+        container.addEventListener('unauthorized', unauthorized);
+        return () => {
+            container.removeEventListener('unauthorized', unauthorized);
+            dispose();
+        };
     },
     signIn: () => signIn((verified) => route(true, verified)),
     signOut: async () => {
@@ -102,19 +107,28 @@ function navigate(href: string, replace = false) {
     void route();
 }
 
+function membershipNavigation(target: SiteRoute) {
+    return {
+        ...navigation(target, user, organizations),
+        organizations: [{ id: '', name: 'Your account' }, ...organizations]
+    };
+}
+
+async function loadMemberships(signal: AbortSignal) {
+    const rows = await read('/api/v1/me/organizations', zUserOrganizationMembership.array(), signal);
+    signal.throwIfAborted();
+    organizations = rows.map((row) => row.organization);
+}
+
 function shell(target: SiteRoute, page: View = loading, error = false) {
-    const choices = [{ id: '', name: 'Your account' }, ...organizations];
-    const { id, groups } = navigation(target, user, organizations);
     const host: WorkspaceHost = {
         account,
         user: user?.id ?? '',
         dismiss: () => navigate(location.pathname + location.search, true)
     };
     const model: SidebarModel = {
-        id,
+        ...membershipNavigation(target),
         user: account.user ?? null,
-        organizations: choices,
-        groups,
         navigate,
         route: target,
         createOrganization,
@@ -137,12 +151,15 @@ function shell(target: SiteRoute, page: View = loading, error = false) {
 function lockEditors() {
     if (!user || !app?.hasDirty()) return false;
     request.abort();
+    preferences?.pause();
     root.hidden = true;
     flushSync(() => app?.lock());
     document.title = 'Sign in | LongLink';
     for (const dialog of document.querySelectorAll<HTMLDialogElement>('body > dialog[open]')) dialog.close();
     signIn(
         async (verified) => {
+            if (verified.id !== user?.id) return;
+            preferences?.resume();
             root.hidden = false;
             await route(true, verified);
         },
@@ -226,11 +243,8 @@ async function load(target: SiteRoute, signal: AbortSignal, refresh = false, ver
             if (!signal.aborted) renderStatus(view(Status, { page }));
             return;
         }
-        if (user && !accountLoaded) {
-            const rows = await read('/api/v1/me/organizations', zUserOrganizationMembership.array(), signal);
-            signal.throwIfAborted();
-            organizations = rows.map((row) => row.organization);
-        }
+        if (user && !accountLoaded) await loadMemberships(signal);
+        signal.throwIfAborted();
         if (!accountLoaded) {
             accountLoaded = true;
             shell(target);
@@ -243,6 +257,7 @@ async function load(target: SiteRoute, signal: AbortSignal, refresh = false, ver
         }
         const { settings } = await import('@/site/routes/settings');
         signal.throwIfAborted();
+        const owner = user.id;
         const page = await settings(target, {
             createOrganization,
             user,
@@ -254,7 +269,13 @@ async function load(target: SiteRoute, signal: AbortSignal, refresh = false, ver
                 navigate(href);
             },
             refresh: async (scope) => {
-                if (!signal.aborted) await route(scope === 'account');
+                if (user?.id !== owner || root.hidden) return;
+                if (!signal.aborted) return route(scope === 'account');
+                if (scope !== 'account' || checkingAccount === request.signal) return;
+                const current = request.signal;
+                await loadMemberships(current);
+                if (current.aborted || user?.id !== owner || !accountLoaded) return;
+                app?.updateMemberships(membershipNavigation(resolveRoute(location)));
             }
         });
         if (signal.aborted) return;
@@ -273,11 +294,18 @@ async function load(target: SiteRoute, signal: AbortSignal, refresh = false, ver
     }
 }
 
-root.addEventListener('unauthorized', (event) => {
+function unauthorized(event: Event) {
     if (!user || root.hidden) return;
-    if (checkingAccount === request.signal && !(event.target instanceof HTMLFormElement)) return;
+    if (
+        checkingAccount === request.signal &&
+        event.currentTarget === root &&
+        !(event.target instanceof HTMLFormElement)
+    )
+        return;
+    event.stopPropagation();
     void route(true);
-});
+}
+root.addEventListener('unauthorized', unauthorized);
 root.addEventListener('click', (event) => {
     if (event.defaultPrevented || event.button || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey)
         return;
