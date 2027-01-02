@@ -573,7 +573,7 @@ registerAction2(
                 type: 'warning',
                 message: localize(
                     'confirmDeleteAllMessage',
-                    'Do you want to delete all entries of all files in local history?'
+                    'Delete local history for this workspace and your shared settings?'
                 ),
                 detail: localize('confirmDeleteAllDetail', 'This action is irreversible!'),
                 primaryButton: localize(

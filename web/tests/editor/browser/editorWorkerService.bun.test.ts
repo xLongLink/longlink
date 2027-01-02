@@ -175,6 +175,50 @@ function complete(model: ITextModel, column = 1, token = CancellationToken.None)
         { triggerKind: CompletionTriggerKind.Invoke }, token);
 }
 
+test('concurrent failed pings share one fallback with a fresh model snapshot', async () => {
+    setup('currentDocument');
+    const proxy = new EditorWorker();
+    const dispose = mock(() => proxy.dispose());
+    createWorkerClient.mockReturnValueOnce({ proxy, dispose });
+    await complete(target);
+    using ping = vi.spyOn(proxy, '$ping');
+    ping.mockRejectedValue(new Error('worker stopped'));
+    using snapshot = vi.spyOn(target, 'getLinesContent');
+    snapshot.mockReturnValue(['updated']);
+
+    const results = await Promise.all([complete(target), complete(target)]);
+
+    expect(ping).toHaveBeenCalledTimes(2);
+    expect(dispose).toHaveBeenCalledTimes(1);
+    expect(snapshot).toHaveBeenCalledTimes(1);
+    for (const result of results) {
+        expect(result?.suggestions.map(item => item.label)).toEqual(['updated']);
+    }
+    expect(proxy.getModels()).toHaveLength(0);
+});
+
+test.each(['resolve', 'reject'] as const)('disposal cancels a pending ping even if it later settles: %s', async outcome => {
+    setup('currentDocument');
+    const proxy = new EditorWorker();
+    const started = Promise.withResolvers<void>();
+    const ping = Promise.withResolvers<string>();
+    proxy.$ping = () => {
+        started.resolve();
+        return ping.promise;
+    };
+    createWorkerClient.mockReturnValueOnce({ proxy, dispose: () => proxy.dispose() });
+    using snapshot = vi.spyOn(target, 'getLinesContent');
+    const pending = complete(target);
+    await started.promise;
+
+    service.dispose();
+    if (outcome === 'resolve') ping.resolve('pong');
+    else ping.reject(new Error('worker stopped'));
+
+    expect(await Promise.resolve(pending).catch(isCancellationError)).toBe(true);
+    expect(snapshot).not.toHaveBeenCalled();
+});
+
 test.each([modified, target])('inserts to the cursor and replaces the whole word in $uri', async document => {
     setup();
     service.workspaceWords = async () => new Set(['other']);

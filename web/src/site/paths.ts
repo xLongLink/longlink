@@ -12,6 +12,7 @@ export function resolveRoute({ pathname, search, hash }: Pick<Location, 'pathnam
         hash = '';
     }
     const home = path === '/';
+    const editor = home || /^\/(admin|orgs|user)\//.test(path);
     const requested = home
         ? new URLSearchParams(search).get('organization')
         : path.match(/^\/orgs\/([0-9a-f-]{36})\/settings$/i)?.[1];
@@ -19,7 +20,7 @@ export function resolveRoute({ pathname, search, hash }: Pick<Location, 'pathnam
     const [action, name] = hash.split('/', 2);
     const connecting = home && action === '#connect';
     const server = connecting ? name : undefined;
-    return { path, pathname, home, search, hash, requested, panel, connecting, server };
+    return { path, pathname, home, editor, search, hash, requested, panel, connecting, server };
 }
 
 export const sitePaths = [

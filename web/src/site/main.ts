@@ -127,10 +127,14 @@ function membershipNavigation(target: SiteRoute) {
     };
 }
 
-async function loadMemberships(signal: AbortSignal) {
-    const rows = await read('/api/v1/me/organizations', zUserOrganizationMembership.array(), signal, user?.id);
+let membershipVersion = 0;
+async function loadMemberships(signal: AbortSignal, owner: string) {
+    const version = ++membershipVersion;
+    const rows = await read('/api/v1/me/organizations', zUserOrganizationMembership.array(), signal, owner);
     signal.throwIfAborted();
+    if (version !== membershipVersion || user?.id !== owner) return false;
     organizations = rows.map((row) => row.organization);
+    return true;
 }
 
 function shell(target: SiteRoute, page: View = loading, error = false) {
@@ -201,20 +205,16 @@ async function loadAccount(signal: AbortSignal) {
     }
 }
 
-function isEditor(path: string) {
-    return path === '/' || /^\/(admin|orgs|user)\//.test(path);
-}
-
 let editorUrl = '/';
 async function route(refresh = false, verified?: User) {
     const target = resolveRoute(location);
     const { pathname, search, hash } = target;
     if (pathname !== location.pathname) history.replaceState(null, '', pathname + search + hash);
     if (root.hidden) {
-        if (!isEditor(pathname)) history.replaceState(null, '', '/');
+        if (!target.editor) history.replaceState(null, '', '/');
         return;
     }
-    if (isEditor(target.path)) editorUrl = target.path === '/user/settings' ? '/' : pathname + search + hash;
+    if (target.editor) editorUrl = target.path === '/user/settings' ? '/' : pathname + search + hash;
     else if (app?.hasDirty() && !confirm('Close all editors? Unsaved changes may be lost.')) {
         history.pushState(null, '', editorUrl);
         return;
@@ -239,8 +239,7 @@ async function route(refresh = false, verified?: User) {
 }
 
 async function load(target: SiteRoute, signal: AbortSignal, refresh = false, verified?: User) {
-    const { path, home } = target;
-    const editor = isEditor(path);
+    const { path, home, editor } = target;
     if (!editor) {
         clearShell();
         renderStatus(loading);
@@ -262,7 +261,7 @@ async function load(target: SiteRoute, signal: AbortSignal, refresh = false, ver
             if (!signal.aborted) renderStatus(view(Status, { page }));
             return;
         }
-        if (user && !accountLoaded) await loadMemberships(signal);
+        if (user && !accountLoaded) await loadMemberships(signal, user.id);
         signal.throwIfAborted();
         if (!accountLoaded) {
             accountLoaded = true;
@@ -291,9 +290,10 @@ async function load(target: SiteRoute, signal: AbortSignal, refresh = false, ver
                 if (user?.id !== owner || root.hidden) return;
                 if (!signal.aborted) return route(scope === 'account');
                 if (scope !== 'account' || checkingAccount === request.signal) return;
+                if (resolveRoute(location).path === '/user/organizations') return route(true);
                 const current = request.signal;
-                await loadMemberships(current);
-                if (current.aborted || user?.id !== owner || !accountLoaded) return;
+                const updated = await loadMemberships(current, owner);
+                if (!updated || current.aborted || user?.id !== owner || !accountLoaded) return;
                 app?.updateMemberships(membershipNavigation(resolveRoute(location)));
             }
         });
@@ -329,7 +329,7 @@ root.addEventListener('click', (event) => {
     if (event.defaultPrevented || event.button || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey)
         return;
     const link = event.target instanceof Element && event.target.closest('a');
-    if (!link || link.target || link.origin !== location.origin || !isEditor(link.pathname)) return;
+    if (!link || link.target || link.origin !== location.origin || !resolveRoute(link).editor) return;
     event.preventDefault();
     link.closest<HTMLElement>(':popover-open')?.hidePopover();
     navigate(link.href);

@@ -23,7 +23,7 @@ export class DBClosedError extends Error {
 export class IndexedDB {
     static async create(name: string, version: number | undefined, stores: string[]): Promise<IndexedDB> {
         const database = await IndexedDB.openDatabase(name, version, stores);
-        return new IndexedDB(database, name);
+        return new IndexedDB(database);
     }
 
     private static async openDatabase(
@@ -96,11 +96,11 @@ export class IndexedDB {
     private database: IDBDatabase | null = null;
     private readonly pendingTransactions: IDBTransaction[] = [];
 
-    constructor(
-        database: IDBDatabase,
-        private readonly name: string
-    ) {
+    readonly name: string;
+
+    constructor(database: IDBDatabase) {
         this.database = database;
+        this.name = database.name;
     }
 
     hasPendingTransactions(): boolean {

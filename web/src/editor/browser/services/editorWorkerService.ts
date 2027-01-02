@@ -9,11 +9,11 @@ import { isNonEmptyArray } from '@/base/common/arrays.js';
 import { RunOnceScheduler, timeout } from '@/base/common/async.js';
 import type { CancellationToken } from '@/base/common/cancellation.js';
 import { canceled, onUnexpectedError } from '@/base/common/errors.js';
-import { Disposable, IDisposable } from '@/base/common/lifecycle.js';
+import { Disposable } from '@/base/common/lifecycle.js';
 import { FileAccess } from '@/base/common/network.js';
 import { StopWatch } from '@/base/common/stopwatch.js';
 import { URI } from '@/base/common/uri.js';
-import { IWebWorkerClient, logOnceWebWorkerWarning, Proxied } from '@/base/common/worker/webWorker.js';
+import { logOnceWebWorkerWarning } from '@/base/common/worker/webWorker.js';
 import { ILogService } from '@/platform/log/common/log.js';
 import { IWebWorkerService, WebWorkerDescriptor } from '@/platform/webWorker/browser/webWorkerService.js';
 
@@ -361,7 +361,7 @@ export class EditorWorkerService extends Disposable implements IEditorWorkerServ
     private async _workerWithResources(
         resources: URI[],
         forceLargeModels: boolean = false
-    ): Promise<Proxied<EditorWorker>> {
+    ): Promise<EditorWorkerProxy> {
         const worker = await this._workerManager.withWorker();
         return await worker.workerWithSyncedResources(resources, forceLargeModels);
     }
@@ -548,94 +548,49 @@ class WorkerManager extends Disposable {
     }
 }
 
-class SynchronousWorkerClient<T extends IDisposable> implements IWebWorkerClient<T> {
-    private readonly _instance: T;
-    public readonly proxy: Proxied<T>;
-
-    constructor(instance: T) {
-        this._instance = instance;
-        this.proxy = this._instance as Proxied<T>;
-    }
-
-    public dispose(): void {
-        this._instance.dispose();
-    }
-
-    public setChannel<T extends object>(_channel: string, _handler: T): void {
-        throw new Error(`Not supported`);
-    }
-
-    public getChannel<T extends object>(_channel: string): Proxied<T> {
-        throw new Error(`Not supported`);
-    }
-}
+type EditorWorkerProxy = Pick<EditorWorker, keyof EditorWorker & `$${string}`>;
 
 export class EditorWorkerClient extends Disposable {
-    private readonly _modelService: IModelService;
-    private readonly _webWorkerService: IWebWorkerService;
-    private _worker: IWebWorkerClient<EditorWorker> | null;
-    private _modelManager: WorkerTextModelSyncClient | null;
-    private _disposed = false;
+    private _proxy?: EditorWorkerProxy;
+    private _modelManager?: WorkerTextModelSyncClient;
 
     constructor(
         private readonly _workerDescriptor: WebWorkerDescriptor,
-        @IModelService modelService: IModelService,
-        @IWebWorkerService webWorkerService: IWebWorkerService
+        @IModelService private readonly _modelService: IModelService,
+        @IWebWorkerService private readonly _webWorkerService: IWebWorkerService
     ) {
         super();
-        this._modelService = modelService;
-        this._webWorkerService = webWorkerService;
-        this._worker = null;
-        this._modelManager = null;
-    }
-
-    private _getOrCreateWorker(): IWebWorkerClient<EditorWorker> {
-        if (!this._worker) {
-            try {
-                this._worker = this._register(
-                    this._webWorkerService.createWorkerClient<EditorWorker>(this._workerDescriptor)
-                );
-            } catch (err) {
-                logOnceWebWorkerWarning(err);
-                this._worker = this._createFallbackLocalWorker();
-            }
-        }
-        return this._worker;
-    }
-
-    protected async _getProxy(): Promise<Proxied<EditorWorker>> {
-        try {
-            const proxy = this._getOrCreateWorker().proxy;
-            await proxy.$ping();
-            return proxy;
-        } catch (err) {
-            logOnceWebWorkerWarning(err);
-            this._worker = this._createFallbackLocalWorker();
-            return this._worker.proxy;
-        }
-    }
-
-    private _createFallbackLocalWorker(): SynchronousWorkerClient<EditorWorker> {
-        return new SynchronousWorkerClient(new EditorWorker());
-    }
-
-    private _getOrCreateModelManager(proxy: Proxied<EditorWorker>): WorkerTextModelSyncClient {
-        if (!this._modelManager) {
-            this._modelManager = this._register(new WorkerTextModelSyncClient(proxy, this._modelService));
-        }
-        return this._modelManager;
     }
 
     public async workerWithSyncedResources(
         resources: URI[],
         forceLargeModels: boolean = false
-    ): Promise<Proxied<EditorWorker>> {
-        if (this._disposed) {
-            return Promise.reject(canceled());
+    ): Promise<EditorWorkerProxy> {
+        if (this._store.isDisposed) {
+            throw canceled();
         }
-        const proxy = await this._getProxy();
-        this._getOrCreateModelManager(proxy).ensureSyncedResources(resources, forceLargeModels);
-        return proxy;
+        let proxy = this._proxy;
+        try {
+            if (!proxy) {
+                const worker = this._webWorkerService.createWorkerClient<EditorWorker>(this._workerDescriptor);
+                proxy = this._register(worker).proxy;
+                this._proxy = proxy;
+            }
+            await proxy.$ping();
+        } catch (err) {
+            if (!this._store.isDisposed && this._proxy === proxy) {
+                logOnceWebWorkerWarning(err);
+                this._store.clear();
+                this._modelManager = undefined;
+                this._proxy = this._register(new EditorWorker());
+            }
+        }
+        if (this._store.isDisposed || !this._proxy) {
+            throw canceled();
+        }
+        this._modelManager ??= this._register(new WorkerTextModelSyncClient(this._proxy, this._modelService));
+        this._modelManager.ensureSyncedResources(resources, forceLargeModels);
+        return this._proxy;
     }
 
     public async textualSuggest(
@@ -652,10 +607,5 @@ export class EditorWorkerClient extends Disposable {
             wordDef,
             wordDefFlags
         );
-    }
-
-    override dispose(): void {
-        super.dispose();
-        this._disposed = true;
     }
 }

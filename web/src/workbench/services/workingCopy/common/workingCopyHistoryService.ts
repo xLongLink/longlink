@@ -4,14 +4,15 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { distinct } from '@/base/common/arrays.js';
-import { Limiter, RunOnceScheduler } from '@/base/common/async.js';
+import { Limiter } from '@/base/common/async.js';
 import { VSBuffer } from '@/base/common/buffer.js';
-import { CancellationToken, CancellationTokenSource } from '@/base/common/cancellation.js';
-import { Emitter, Event } from '@/base/common/event.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { Emitter } from '@/base/common/event.js';
 import { indexOfPath, randomPath } from '@/base/common/extpath.js';
 import { hash } from '@/base/common/hash.js';
 import { Disposable } from '@/base/common/lifecycle.js';
 import { ResourceMap } from '@/base/common/map.js';
+import { Schemas } from '@/base/common/network.js';
 import { dirname, extname, isEqual, joinPath } from '@/base/common/resources.js';
 import { assertReturnsDefined } from '@/base/common/types.js';
 import { URI } from '@/base/common/uri.js';
@@ -30,7 +31,6 @@ import { IUriIdentityService } from '@/platform/uriIdentity/common/uriIdentity.j
 import { registerWorkbenchContribution2, WorkbenchPhase } from '@/workbench/common/contributions.js';
 import { SaveSource, SaveSourceRegistry } from '@/workbench/common/editor.js';
 import { IWorkbenchEnvironmentService } from '@/workbench/services/environment/common/environmentService.js';
-import { ILifecycleService, WillShutdownEvent } from '@/workbench/services/lifecycle/common/lifecycle.js';
 import {
     IWorkingCopyHistoryEntry,
     IWorkingCopyHistoryEntryDescriptor,
@@ -53,16 +53,11 @@ interface ISerializedWorkingCopyHistoryModelEntry {
     readonly sourceDescription?: string;
 }
 
-export interface IWorkingCopyHistoryModelOptions {
-    /**
-     * Whether to flush when the model changes. If not
-     * configured, `model.store()` has to be called
-     * explicitly.
-     */
-    flushOnChange: boolean;
+function historyFolder(resource: URI): string {
+    return hash(resource.toString()).toString(16);
 }
 
-export class WorkingCopyHistoryModel {
+class WorkingCopyHistoryModel {
     static readonly ENTRIES_FILE = 'entries.json';
 
     // Entries are named with 4 random characters and the extension the file had when the entry was
@@ -101,7 +96,6 @@ export class WorkingCopyHistoryModel {
         private readonly entryChangedEmitter: Emitter<IWorkingCopyHistoryEvent>,
         private readonly entryReplacedEmitter: Emitter<IWorkingCopyHistoryEvent>,
         private readonly entryRemovedEmitter: Emitter<IWorkingCopyHistoryEvent>,
-        private readonly options: IWorkingCopyHistoryModelOptions,
         private readonly fileService: IFileService,
         private readonly labelService: ILabelService,
         private readonly logService: ILogService,
@@ -116,16 +110,12 @@ export class WorkingCopyHistoryModel {
         this.workingCopyName = this.labelService.getUriBasenameLabel(workingCopyResource);
 
         // Update locations
-        this.historyEntriesFolder = this.toHistoryEntriesFolder(this.historyHome, workingCopyResource);
+        this.historyEntriesFolder = joinPath(this.historyHome, historyFolder(workingCopyResource));
         this.historyEntriesListingFile = joinPath(this.historyEntriesFolder, WorkingCopyHistoryModel.ENTRIES_FILE);
 
         // Reset entries and resolved cache
         this.entries = [];
         this.whenResolved = undefined;
-    }
-
-    private toHistoryEntriesFolder(historyHome: URI, workingCopyResource: URI): URI {
-        return joinPath(historyHome, hash(workingCopyResource.toString()).toString(16));
     }
 
     async addEntry(
@@ -163,10 +153,7 @@ export class WorkingCopyHistoryModel {
             entry = await this.doAddEntry(source, sourceDescription, timestamp, token);
         }
 
-        // Flush now if configured
-        if (this.options.flushOnChange && !token.isCancellationRequested) {
-            await this.store(token);
-        }
+        await this.store(token);
 
         return entry;
     }
@@ -257,10 +244,7 @@ export class WorkingCopyHistoryModel {
         // Events
         this.entryRemovedEmitter.fire({ entry });
 
-        // Flush now if configured
-        if (this.options.flushOnChange && !token.isCancellationRequested) {
-            await this.store(token);
-        }
+        await this.store(token);
 
         return true;
     }
@@ -291,10 +275,7 @@ export class WorkingCopyHistoryModel {
         // Events
         this.entryChangedEmitter.fire({ entry });
 
-        // Flush now if configured
-        if (this.options.flushOnChange && !token.isCancellationRequested) {
-            await this.store(token);
-        }
+        await this.store(token);
     }
 
     async getEntries(): Promise<readonly IWorkingCopyHistoryEntry[]> {
@@ -442,13 +423,10 @@ export class WorkingCopyHistoryModel {
 
         // Add entry for the move
         await this.addEntry(source, sourceDescription, timestamp, token);
-
-        // Store model again to updated location
-        await this.store(token);
     }
 
-    async store(token: CancellationToken): Promise<void> {
-        if (!this.shouldStore()) {
+    private async store(token: CancellationToken): Promise<void> {
+        if (token.isCancellationRequested || !this.shouldStore()) {
             return;
         }
 
@@ -610,7 +588,7 @@ export class WorkingCopyHistoryModel {
     }
 }
 
-export abstract class WorkingCopyHistoryService extends Disposable implements IWorkingCopyHistoryService {
+export class WorkingCopyHistoryService extends Disposable implements IWorkingCopyHistoryService {
     private static readonly FILE_MOVED_SOURCE = SaveSourceRegistry.registerSource(
         'moved.source',
         localize('moved.source', 'File Moved')
@@ -622,43 +600,42 @@ export abstract class WorkingCopyHistoryService extends Disposable implements IW
 
     declare readonly _serviceBrand: undefined;
 
-    protected readonly _onDidAddEntry = this._register(new Emitter<IWorkingCopyHistoryEvent>());
+    private readonly _onDidAddEntry = this._register(new Emitter<IWorkingCopyHistoryEvent>());
     readonly onDidAddEntry = this._onDidAddEntry.event;
 
-    protected readonly _onDidChangeEntry = this._register(new Emitter<IWorkingCopyHistoryEvent>());
+    private readonly _onDidChangeEntry = this._register(new Emitter<IWorkingCopyHistoryEvent>());
     readonly onDidChangeEntry = this._onDidChangeEntry.event;
 
-    protected readonly _onDidReplaceEntry = this._register(new Emitter<IWorkingCopyHistoryEvent>());
+    private readonly _onDidReplaceEntry = this._register(new Emitter<IWorkingCopyHistoryEvent>());
     readonly onDidReplaceEntry = this._onDidReplaceEntry.event;
 
     private readonly _onDidMoveEntries = this._register(new Emitter<void>());
     readonly onDidMoveEntries = this._onDidMoveEntries.event;
 
-    protected readonly _onDidRemoveEntry = this._register(new Emitter<IWorkingCopyHistoryEvent>());
+    private readonly _onDidRemoveEntry = this._register(new Emitter<IWorkingCopyHistoryEvent>());
     readonly onDidRemoveEntry = this._onDidRemoveEntry.event;
 
     private readonly _onDidRemoveEntries = this._register(new Emitter<void>());
     readonly onDidRemoveEntries = this._onDidRemoveEntries.event;
 
-
-    protected readonly models = new ResourceMap<WorkingCopyHistoryModel>((resource) =>
+    private readonly models = new ResourceMap<WorkingCopyHistoryModel>((resource) =>
         this.uriIdentityService.extUri.getComparisonKey(resource)
     );
 
     constructor(
-        @IFileService protected readonly fileService: IFileService,
+        @IFileService private readonly fileService: IFileService,
         @IWorkbenchEnvironmentService
-        protected readonly environmentService: IWorkbenchEnvironmentService,
+        private readonly environmentService: IWorkbenchEnvironmentService,
         @IUriIdentityService
-        protected readonly uriIdentityService: IUriIdentityService,
-        @ILabelService protected readonly labelService: ILabelService,
-        @ILogService protected readonly logService: ILogService,
+        private readonly uriIdentityService: IUriIdentityService,
+        @ILabelService private readonly labelService: ILabelService,
+        @ILogService private readonly logService: ILogService,
         @IConfigurationService
-        protected readonly configurationService: IConfigurationService
+        private readonly configurationService: IConfigurationService
     ) {
         super();
-
     }
+
     async moveEntries(source: URI, target: URI): Promise<URI[]> {
         const limiter = new Limiter<URI>(MAX_PARALLEL_HISTORY_IO_OPS);
         const promises: Promise<URI>[] = [];
@@ -763,8 +740,33 @@ export abstract class WorkingCopyHistoryService extends Disposable implements IW
         return model.removeEntry(entry, token);
     }
 
+    private settingsHistory?: Promise<URI>;
+
+    private get settingsHistoryHome(): Promise<URI> {
+        return this.settingsHistory ??= this.restoreSettingsHistory();
+    }
+
+    private async restoreSettingsHistory(): Promise<URI> {
+        const home = this.environmentService.userRoamingDataHome;
+        const legacy = joinPath(home, 'History');
+        const target = joinPath(home, 'SettingsHistory');
+        const resources = new ResourceMap<true>();
+        await this.collectHistory(legacy, resources, CancellationToken.None);
+        for (const resource of resources.keys()) {
+            if (resource.scheme !== Schemas.vscodeUserData) continue;
+            const folder = historyFolder(resource);
+            const destination = joinPath(target, folder);
+            if (await this.fileService.exists(destination)) continue;
+            try {
+                await this.fileService.move(joinPath(legacy, folder), destination);
+            } catch (error) {
+                if (!await this.fileService.exists(destination)) throw error;
+            }
+        }
+        return target;
+    }
+
     async removeAll(token: CancellationToken): Promise<void> {
-        const historyHome = this.environmentService.localHistoryHome;
         if (token.isCancellationRequested) {
             return;
         }
@@ -773,7 +775,9 @@ export abstract class WorkingCopyHistoryService extends Disposable implements IW
         this.models.clear();
 
         // Remove from disk
-        await this.fileService.del(historyHome, { recursive: true });
+        for (const home of [this.environmentService.localHistoryHome, await this.settingsHistoryHome]) {
+            if (await this.fileService.exists(home)) await this.fileService.del(home, { recursive: true });
+        }
 
         // Events
         this._onDidRemoveEntries.fire();
@@ -790,7 +794,6 @@ export abstract class WorkingCopyHistoryService extends Disposable implements IW
     }
 
     async getAll(token: CancellationToken): Promise<readonly URI[]> {
-        const historyHome = this.environmentService.localHistoryHome;
         if (token.isCancellationRequested) {
             return [];
         }
@@ -807,7 +810,15 @@ export abstract class WorkingCopyHistoryService extends Disposable implements IW
             }
         }
 
-        // Resolve all other resources by iterating the history home folder
+        const settingsHome = await this.settingsHistoryHome;
+        await Promise.all([
+            this.collectHistory(this.environmentService.localHistoryHome, all, token),
+            this.collectHistory(settingsHome, all, token)
+        ]);
+        return Array.from(all.keys());
+    }
+
+    private async collectHistory(historyHome: URI, all: ResourceMap<true>, token: CancellationToken) {
         try {
             const resolvedHistoryHome = await this.fileService.resolve(historyHome);
             if (resolvedHistoryHome.children) {
@@ -830,7 +841,8 @@ export abstract class WorkingCopyHistoryService extends Disposable implements IW
                                     ).value.toString()
                                 ) as ISerializedWorkingCopyHistoryModel;
                                 if (serializedModel.entries.length > 0) {
-                                    all.set(URI.parse(serializedModel.resource), true);
+                                    const resource = URI.parse(serializedModel.resource);
+                                    if (child.name === historyFolder(resource)) all.set(resource, true);
                                 }
                             } catch {
                                 // ignore - model might be missing or corrupt, but we need it
@@ -844,12 +856,12 @@ export abstract class WorkingCopyHistoryService extends Disposable implements IW
         } catch {
             // ignore - history might be entirely empty
         }
-
-        return Array.from(all.keys());
     }
 
     private async getModel(resource: URI): Promise<WorkingCopyHistoryModel> {
-        const historyHome = this.environmentService.localHistoryHome;
+        const historyHome = resource.scheme === Schemas.vscodeUserData
+            ? await this.settingsHistoryHome
+            : this.environmentService.localHistoryHome;
 
         let model = this.models.get(resource);
         if (!model) {
@@ -860,7 +872,6 @@ export abstract class WorkingCopyHistoryService extends Disposable implements IW
                 this._onDidChangeEntry,
                 this._onDidReplaceEntry,
                 this._onDidRemoveEntry,
-                this.getModelOptions(),
                 this.fileService,
                 this.labelService,
                 this.logService,
@@ -870,107 +881,6 @@ export abstract class WorkingCopyHistoryService extends Disposable implements IW
         }
 
         return model;
-    }
-
-    protected abstract getModelOptions(): IWorkingCopyHistoryModelOptions;
-}
-
-export class NativeWorkingCopyHistoryService extends WorkingCopyHistoryService {
-    private static readonly STORE_ALL_INTERVAL = 5 * 60 * 1000; // 5min
-
-    private readonly isRemotelyStored = typeof this.environmentService.remoteAuthority === 'string';
-
-    private readonly storeAllCts = this._register(new CancellationTokenSource());
-    private readonly storeAllScheduler = this._register(
-        new RunOnceScheduler(
-            () => this.storeAll(this.storeAllCts.token),
-            NativeWorkingCopyHistoryService.STORE_ALL_INTERVAL
-        )
-    );
-
-    constructor(
-        @IFileService fileService: IFileService,
-        @IWorkbenchEnvironmentService
-        environmentService: IWorkbenchEnvironmentService,
-        @IUriIdentityService uriIdentityService: IUriIdentityService,
-        @ILabelService labelService: ILabelService,
-        @ILifecycleService private readonly lifecycleService: ILifecycleService,
-        @ILogService logService: ILogService,
-        @IConfigurationService configurationService: IConfigurationService
-    ) {
-        super(
-            fileService,
-            environmentService,
-            uriIdentityService,
-            labelService,
-            logService,
-            configurationService
-        );
-
-        this.registerListeners();
-    }
-
-    private registerListeners(): void {
-        if (!this.isRemotelyStored) {
-            // Local: persist all on shutdown
-            this._register(this.lifecycleService.onWillShutdown((e) => this.onWillShutdown(e)));
-
-            // Local: schedule persist on change
-            this._register(
-                Event.any(
-                    this.onDidAddEntry,
-                    this.onDidChangeEntry,
-                    this.onDidReplaceEntry,
-                    this.onDidRemoveEntry
-                )(() => this.onDidChangeModels())
-            );
-        }
-    }
-
-    protected getModelOptions(): IWorkingCopyHistoryModelOptions {
-        return { flushOnChange: this.isRemotelyStored /* because the connection might drop anytime */ };
-    }
-
-    private onWillShutdown(e: WillShutdownEvent): void {
-        // Dispose the scheduler...
-        this.storeAllScheduler.dispose();
-        this.storeAllCts.dispose(true);
-
-        // ...because we now explicitly store all models
-        e.join(this.storeAll(e.token), {
-            id: 'join.workingCopyHistory',
-            label: localize('join.workingCopyHistory', 'Saving local history')
-        });
-    }
-
-    private onDidChangeModels(): void {
-        if (!this.storeAllScheduler.isScheduled()) {
-            this.storeAllScheduler.schedule();
-        }
-    }
-
-    private async storeAll(token: CancellationToken): Promise<void> {
-        const limiter = new Limiter(MAX_PARALLEL_HISTORY_IO_OPS);
-        const promises = [];
-
-        const models = Array.from(this.models.values());
-        for (const model of models) {
-            promises.push(
-                limiter.queue(async () => {
-                    if (token.isCancellationRequested) {
-                        return;
-                    }
-
-                    try {
-                        await model.store(token);
-                    } catch (error) {
-                        this.logService.trace(String(error));
-                    }
-                })
-            );
-        }
-
-        await Promise.all(promises);
     }
 }
 

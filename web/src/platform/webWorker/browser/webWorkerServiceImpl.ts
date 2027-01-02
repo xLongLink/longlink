@@ -4,9 +4,9 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { createTrustedTypesPolicy } from '@/base/browser/trustedTypes.js';
-import { onUnexpectedError } from '@/base/common/errors.js';
+import { toError } from '@/base/common/errors.js';
 import { Emitter } from '@/base/common/event.js';
-import { Disposable, toDisposable } from '@/base/common/lifecycle.js';
+import { Disposable, IDisposable, toDisposable } from '@/base/common/lifecycle.js';
 import { COI } from '@/base/common/network.js';
 import { IWebWorker, IWebWorkerClient, Message, WebWorkerClient } from '@/base/common/worker/webWorker.js';
 import { getNLSLanguage, getNLSMessages } from '@/nls.js';
@@ -19,16 +19,13 @@ export class WebWorkerService implements IWebWorkerService {
 
     createWorkerClient<T extends object>(descriptor: WebWorkerDescriptor): IWebWorkerClient<T> {
         const id = ++WebWorkerService._workerIdPool;
-        return new WebWorkerClient<T>(new WebWorker(this._createWorker(descriptor), id));
-    }
-
-    private _createWorker(descriptor: WebWorkerDescriptor): Promise<Worker> {
         const workerUrlWithNls = getWorkerBootstrapUrl(descriptor.label, this.getWorkerUrl(descriptor));
+        const revoke = toDisposable(() => URL.revokeObjectURL(workerUrlWithNls));
         try {
             const worker = createBlobWorker(workerUrlWithNls, { name: descriptor.label, type: 'module' });
-            return whenESMWorkerReady(worker).finally(() => URL.revokeObjectURL(workerUrlWithNls));
+            return new WebWorkerClient<T>(new WebWorker(worker, id, revoke));
         } catch (error) {
-            URL.revokeObjectURL(workerUrlWithNls);
+            revoke.dispose();
             throw error;
         }
     }
@@ -101,10 +98,12 @@ function getWorkerBootstrapUrl(label: string, workerScriptUrl: string): string {
             `globalThis._VSCODE_NLS_MESSAGES = ${JSON.stringify(getNLSMessages())};`,
             `globalThis._VSCODE_NLS_LANGUAGE = ${JSON.stringify(getNLSLanguage())};`,
             `globalThis._VSCODE_FILE_ROOT = ${JSON.stringify(globalThis._VSCODE_FILE_ROOT)};`,
+            `try {`,
             `const ttPolicy = globalThis.trustedTypes?.createPolicy('defaultWorkerFactory', { createScriptURL: value => value });`,
             `globalThis.workerttPolicy = ttPolicy;`,
             `await import(ttPolicy?.createScriptURL(${JSON.stringify(workerScriptUrl)}) ?? ${JSON.stringify(workerScriptUrl)});`,
             `globalThis.postMessage({ type: 'vscode-worker-ready' });`,
+            `} catch (error) { globalThis.postMessage({ type: 'vscode-worker-error', message: String(error) }); }`,
             `/*${label}*/`
         ],
         { type: 'application/javascript' }
@@ -112,60 +111,48 @@ function getWorkerBootstrapUrl(label: string, workerScriptUrl: string): string {
     return URL.createObjectURL(blob);
 }
 
-function whenESMWorkerReady(worker: Worker): Promise<Worker> {
-    return new Promise<Worker>((resolve, reject) => {
-        worker.onmessage = function (e: MessageEvent<{ type?: string }>) {
-            if (e.data.type === 'vscode-worker-ready') {
-                worker.onmessage = null;
-                resolve(worker);
-            }
-        };
-        worker.onerror = reject;
-    });
-}
-
-export class WebWorker extends Disposable implements IWebWorker {
-    private readonly id: number;
-    private worker: Promise<Worker> | null;
+class WebWorker extends Disposable implements IWebWorker {
+    private pending: [unknown, Transferable[]][] | undefined = [];
 
     private readonly _onMessage = this._register(new Emitter<Message>());
     public readonly onMessage = this._onMessage.event;
 
-    private readonly _onError = this._register(new Emitter<MessageEvent | ErrorEvent>());
+    private readonly _onError = this._register(new Emitter<Error>());
     public readonly onError = this._onError.event;
 
-    constructor(worker: Promise<Worker>, id: number) {
+    constructor(
+        private readonly worker: Worker,
+        private readonly id: number,
+        revoke: IDisposable
+    ) {
         super();
-        this.id = id;
-        this.worker = worker;
-        this.postMessage('-please-ignore-', []); // TODO: Eliminate this extra message
-        const errorHandler = (ev: ErrorEvent) => {
-            this._onError.fire(ev);
-        };
-        this.worker
-            .then((w) => {
-                w.onmessage = (ev: MessageEvent<Message>) => {
-                    this._onMessage.fire(ev.data);
-                };
-                w.onmessageerror = (ev) => {
-                    this._onError.fire(ev);
-                };
-                if (typeof w.addEventListener === 'function') {
-                    w.addEventListener('error', errorHandler);
+        this._register(revoke);
+        worker.onmessage = ({ data }: MessageEvent<unknown>) => {
+            if (!data || typeof data !== 'object' || !('type' in data)) {
+                return;
+            }
+            if (data.type === 'vscode-worker-error' && 'message' in data && typeof data.message === 'string') {
+                this._onError.fire(new Error(data.message));
+            } else if (data.type === 'vscode-worker-ready' && this.pending) {
+                revoke.dispose();
+                worker.onmessage = (ev: MessageEvent<Message>) => this._onMessage.fire(ev.data);
+                const pending = this.pending;
+                this.pending = undefined;
+                for (const [message, transfer] of pending) {
+                    this.postMessage(message, transfer);
                 }
-            })
-            .catch(onUnexpectedError);
+            }
+        };
+        worker.onerror = (ev) => this._onError.fire(new Error(ev.message || 'Worker failed', { cause: ev.error }));
+        worker.onmessageerror = () => this._onError.fire(new Error('Failed to deserialize worker message'));
+        this.postMessage('-please-ignore-', []);
         this._register(
             toDisposable(() => {
-                this.worker
-                    ?.then((w) => {
-                        w.onmessage = null;
-                        w.onmessageerror = null;
-                        w.removeEventListener('error', errorHandler);
-                        w.terminate();
-                    })
-                    ?.catch(onUnexpectedError);
-                this.worker = null;
+                this.pending = undefined;
+                worker.onmessage = null;
+                worker.onmessageerror = null;
+                worker.onerror = null;
+                worker.terminate();
             })
         );
     }
@@ -175,15 +162,17 @@ export class WebWorker extends Disposable implements IWebWorker {
     }
 
     public postMessage(message: unknown, transfer: Transferable[]): void {
-        this.worker
-            ?.then((w) => {
-                try {
-                    w.postMessage(message, transfer);
-                } catch (err) {
-                    onUnexpectedError(err);
-                    onUnexpectedError(new Error(`FAILED to post message to worker`, { cause: err }));
-                }
-            })
-            ?.catch(onUnexpectedError);
+        if (this._store.isDisposed) {
+            return;
+        }
+        if (this.pending) {
+            this.pending.push([message, transfer]);
+            return;
+        }
+        try {
+            this.worker.postMessage(message, transfer);
+        } catch (err) {
+            this._onError.fire(toError(err));
+        }
     }
 }

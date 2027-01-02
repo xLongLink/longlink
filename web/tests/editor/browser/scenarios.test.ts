@@ -539,6 +539,39 @@ test('account navigation closes the menu and accepting an invitation reloads mem
     expect(await link.getAttribute('href')).toBe(`/orgs/${organization.id}/settings`);
 });
 
+test('overlapping acceptances refresh the organization list as well as the switcher', async () => {
+    // Arrange
+    const invitations = ['First team', 'Second team'].map(name => ({
+        id: crypto.randomUUID(), role: 'read', organization: { id: crypto.randomUUID(), name, status: 'running' }
+    }));
+    const pending = invitations.map(() => Promise.withResolvers<Route>());
+    await page.route('**/api/v1/me/invitations', route => route.fulfill({ json: invitations }));
+    for (const [index, invitation] of invitations.entries()) {
+        await page.route(`**/api/v1/me/invitations/${invitation.id}/accept`, route => pending[index].resolve(route));
+    }
+    await page.goto(new URL('/user/organizations', server.url).href);
+    await page.getByRole('heading', { name: 'Invitations' }).waitFor();
+    for (const button of await page.getByRole('button', { name: 'Accept' }).all()) {
+        page.once('dialog', dialog => dialog.accept());
+        await button.click();
+    }
+
+    // Act
+    const held = Promise.withResolvers<Route>();
+    await page.route('**/api/v1/me/organizations', route => held.resolve(route), { times: 1 });
+    await (await pending[0].promise).fulfill({ status: 204 });
+    const first = await held.promise;
+    await page.route('**/api/v1/me/organizations', route => route.fulfill({ json: invitations }));
+    await (await pending[1].promise).fulfill({ status: 204 });
+    await page.getByLabel('Switch organization').locator('option').filter({ hasText: 'Second team' }).waitFor({ state: 'attached' });
+    await first.fulfill({ json: invitations.slice(0, 1) });
+
+    // Assert
+    for (const { organization } of invitations) {
+        await page.locator('main').getByRole('link', { name: organization.name }).waitFor();
+    }
+});
+
 test('joining an organization updates the switcher after leaving invitations', async () => {
     // Arrange
     const existing = { id: crypto.randomUUID(), name: 'Existing', status: 'running' };
@@ -546,29 +579,46 @@ test('joining an organization updates the switcher after leaving invitations', a
     const organization = { id: crypto.randomUUID(), name: 'Acme', status: 'running' };
     const invitation = { id: crypto.randomUUID(), organization, role: 'read' };
     const pending = Promise.withResolvers<Route>();
+    const second = { id: crypto.randomUUID(), organization: { ...organization, id: crypto.randomUUID(), name: 'Second' }, role: 'read' };
+    const pendingSecond = Promise.withResolvers<Route>();
     await page.route('**/api/v1/me/organizations', route => route.fulfill({ json: [membership] }));
     await page.route(`**/api/v1/organizations/${existing.id}`, route => route.fulfill({ json: membership }));
     await page.route(`**/api/v1/organizations/${existing.id}/registries`, route => route.fulfill({ json: [] }));
-    await page.route('**/api/v1/me/invitations', route => route.fulfill({ json: [invitation] }));
+    await page.route('**/api/v1/me/invitations', route => route.fulfill({ json: [invitation, second] }));
     await page.route(`**/api/v1/me/invitations/${invitation.id}/accept`, route => pending.resolve(route));
+    await page.route(`**/api/v1/me/invitations/${second.id}/accept`, route => pendingSecond.resolve(route));
     await page.goto(server.url.href);
     await page.getByRole('button', { name: 'Account', exact: true }).click();
     await page.locator('#editor-account').getByRole('link', { name: 'Organizations' }).click();
     page.once('dialog', dialog => dialog.accept());
-    await page.getByRole('button', { name: 'Accept' }).click();
+    await page.getByRole('button', { name: 'Accept' }).first().click();
     const accept = await pending.promise;
+    page.once('dialog', dialog => dialog.accept());
+    await page.getByRole('button', { name: 'Accept' }).last().click();
+    const acceptSecond = await pendingSecond.promise;
 
     // Act
     await page.locator('main').getByRole('link', { name: 'Existing' }).click();
     await page.getByRole('link', { name: 'Private registries' }).click();
     const credential = page.locator('input[name="credential"]');
     await credential.fill('unsaved');
-    await page.route('**/api/v1/me/organizations', route => route.fulfill({ json: [membership, invitation] }));
+    const delayed = Promise.withResolvers<Route>();
+    await page.route('**/api/v1/me/organizations', route => delayed.resolve(route), { times: 1 });
     await accept.fulfill({ status: 204 });
+    const stale = await delayed.promise;
+    await page.route('**/api/v1/me/organizations', route => route.fulfill({ json: [membership, invitation, second] }));
+    await acceptSecond.fulfill({ status: 204 });
+    const option = page.getByLabel('Switch organization').locator(`option[value="${second.organization.id}"]`);
+    await option.waitFor({ state: 'attached' });
+    const finished = page.waitForEvent('requestfinished', request => request === stale.request());
+    await stale.fulfill({ json: [membership, invitation] });
+    await finished;
 
     // Assert
     await page.getByLabel('Switch organization').locator(`option[value="${organization.id}"]`).waitFor({ state: 'attached' });
     expect(await credential.inputValue()).toBe('unsaved');
+    await page.getByLabel('Switch organization').selectOption(second.organization.id, { timeout: 3000 });
+    expect(new URL(page.url()).searchParams.get('organization')).toBe(second.organization.id);
 });
 
 test('capacity polling and usage retries reuse the loaded account', async () => {

@@ -158,7 +158,7 @@ export class BrowserWorkbenchEnvironmentService implements IBrowserWorkbenchEnvi
 
     @memoize
     get localHistoryHome(): URI {
-        return joinPath(this.userRoamingDataHome, 'History');
+        return joinPath(this.workspaceStorageHome, this.workspaceId, 'History');
     }
 
     @memoize

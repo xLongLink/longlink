@@ -14,7 +14,8 @@ import {
     VSBufferReadableStream
 } from '@/base/common/buffer.js';
 import { onUnexpectedError } from '@/base/common/errors.js';
-import { DisposableStore } from '@/base/common/lifecycle.js';
+import { Event } from '@/base/common/event.js';
+import { DisposableStore, toDisposable } from '@/base/common/lifecycle.js';
 import { Schemas } from '@/base/common/network.js';
 import { basename, joinPath } from '@/base/common/resources.js';
 import { URI } from '@/base/common/uri.js';
@@ -108,6 +109,32 @@ flakySuite('IndexedDBFileSystemProvider', function () {
     teardown(async () => {
         await userdataFileProvider.reset();
         disposables.clear();
+    });
+
+    test('broadcasts only to connections sharing the database, store and scheme', async () => {
+        const stores = ['vscode-userdata-store', 'vscode-logs-store'];
+        const shared = await IndexedDB.create('vscode-web-db-test', 1, stores);
+        disposables.add(toDisposable(() => shared.close()));
+        const otherAccount = await IndexedDB.create('vscode-web-db-test-other', 1, stores);
+        disposables.add(toDisposable(() => otherAccount.close()));
+        const scheme = Schemas.vscodeUserData;
+        const unexpected: string[] = [];
+        for (const provider of [
+            new IndexedDBFileSystemProvider(scheme, otherAccount, stores[0], true),
+            new IndexedDBFileSystemProvider(scheme, shared, stores[1], true),
+            new IndexedDBFileSystemProvider('other', shared, stores[0], true)
+        ]) {
+            disposables.add(provider);
+            disposables.add(provider.onDidChangeFile(([change]) => unexpected.push(change.resource.toString())));
+        }
+        const peer = disposables.add(new IndexedDBFileSystemProvider(scheme, shared, stores[0], true));
+        const received = Event.toPromise(peer.onDidChangeFile);
+        const resource = userdataURIFromPaths(['settings.json']);
+
+        await service.createFile(resource, VSBuffer.fromString('{}'));
+
+        assert.strictEqual((await received)[0].resource.toString(), resource.toString());
+        assert.deepStrictEqual(unexpected, []);
     });
 
     test('root is always present', async () => {

@@ -3,9 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError, SerializedError, toError, transformErrorForSerialization } from '@/base/common/errors.js';
+import {
+    CancellationError,
+    isCancellationError,
+    SerializedError,
+    toError,
+    transformErrorForSerialization
+} from '@/base/common/errors.js';
 import { Emitter, Event } from '@/base/common/event.js';
-import { Disposable, IDisposable } from '@/base/common/lifecycle.js';
+import { Disposable, dispose, IDisposable } from '@/base/common/lifecycle.js';
 import { isWeb } from '@/base/common/platform.js';
 import * as strings from '@/base/common/strings.js';
 
@@ -99,6 +105,7 @@ interface IMessageHandler {
 }
 
 class WebWorkerProtocol {
+    private _closed?: Error;
     private _workerId: number;
     private _lastSentReq: number;
     private _pendingReplies: { [req: string]: IMessageReply };
@@ -119,7 +126,25 @@ class WebWorkerProtocol {
         this._workerId = workerId;
     }
 
+    public dispose(error?: Error): void {
+        if (this._closed) {
+            return;
+        }
+        this._closed = error ?? new CancellationError();
+        for (const req in this._pendingReplies) {
+            this._pendingReplies[req].reject(this._closed);
+            delete this._pendingReplies[req];
+        }
+        dispose(this._pendingEmitters.values());
+        dispose(this._pendingEvents.values());
+        this._pendingEvents.clear();
+        this._pendingEmitters.clear();
+    }
+
     public async sendMessage(channel: string, method: string, args: unknown[]): Promise<unknown> {
+        if (this._closed) {
+            throw this._closed;
+        }
         const req = String(++this._lastSentReq);
         return new Promise<unknown>((resolve, reject) => {
             this._pendingReplies[req] = { resolve: resolve, reject: reject };
@@ -131,6 +156,9 @@ class WebWorkerProtocol {
         let req: string | null = null;
         const emitter = new Emitter<unknown>({
             onWillAddFirstListener: () => {
+                if (this._closed) {
+                    return;
+                }
                 req = String(++this._lastSentReq);
                 this._pendingEmitters.set(req, emitter);
                 this._send(new SubscribeEventMessage(this._workerId, req, channel, eventName, arg));
@@ -269,6 +297,9 @@ class WebWorkerProtocol {
     }
 
     private _send(msg: Message): void {
+        if (this._closed) {
+            return;
+        }
         const transfer: ArrayBuffer[] = [];
         if (msg.type === MessageType.Request) {
             for (let i = 0; i < msg.args.length; i++) {
@@ -328,13 +359,6 @@ export class WebWorkerClient<W extends object> extends Disposable implements IWe
                 this._protocol.handleMessage(msg);
             })
         );
-        this._register(
-            this._worker.onError((err) => {
-                logOnceWebWorkerWarning(err);
-                onUnexpectedError(err);
-            })
-        );
-
         this._protocol = new WebWorkerProtocol({
             sendMessage: (msg: Message, transfer: ArrayBuffer[]): void => {
                 this._worker.postMessage(msg, transfer);
@@ -346,7 +370,14 @@ export class WebWorkerClient<W extends object> extends Disposable implements IWe
                 return this._handleEvent(channel, eventName, arg);
             }
         });
+        this._register(this._protocol);
         this._protocol.setWorkerId(this._worker.getId());
+        this._register(
+            this._worker.onError((err) => {
+                this._protocol.dispose(toError(err));
+                this.dispose();
+            })
+        );
 
         // Send initialize message
         this._onModuleLoaded = this._protocol
@@ -356,8 +387,10 @@ export class WebWorkerClient<W extends object> extends Disposable implements IWe
         this.proxy = this._protocol.createProxyToRemoteChannel(DEFAULT_CHANNEL, async () => {
             await this._onModuleLoaded;
         });
-        this._onModuleLoaded.catch((e) => {
-            this._onError('Worker failed to load ', e);
+        this._onModuleLoaded.catch((e: unknown) => {
+            if (!isCancellationError(e)) {
+                this._onError('Worker failed to load ', e);
+            }
         });
     }
 
