@@ -415,10 +415,10 @@ test('signing out removes connected projects before showing the sample editor', 
 
     // Assert
     const sample = page.frameLocator('iframe[title="Sample project"]');
-    await sample.getByRole('tab', { name: 'weather.ts' }).waitFor();
+    await sample.getByRole('tab', { name: 'index.html' }).waitFor();
     expect(await page.locator('iframe[data-workspace]').count()).toBe(1);
-    await sample.getByRole('treeitem', { name: 'README.md' }).click();
-    await sample.locator('.view-lines').filter({ hasText: /Weather\s+report/ }).first().waitFor();
+    await sample.locator('.activitybar .codicon-info').waitFor();
+    await sample.getByRole('treeitem', { name: 'favicon.svg' }).waitFor();
 });
 
 test('canceling sign out keeps unsaved work open', async () => {
@@ -441,7 +441,7 @@ test('canceling sign out keeps unsaved work open', async () => {
     // Assert
     expect(dialog.message()).toContain('Unsaved changes');
     await project.locator('.view-lines').filter({ hasText: /keep\s+this/ }).first().waitFor();
-    expect(await page.locator('x-document-viewer').count()).toBe(0);
+    expect(await page.locator('iframe[title="Sample project"]').count()).toBe(0);
 });
 
 test('a failed workspace load can be retried from saved workstations', async () => {
@@ -483,48 +483,21 @@ test('canceling discovery discards the pending workstation connection', async ()
     expect(await page.locator('iframe[data-workspace]').count()).toBe(0);
 });
 
-test('guests can preview and download a document without opening a workspace or loading embedded content', async () => {
+test('the landing page retries a failed workspace without redirecting', async () => {
     // Arrange
     await page.route('**/api/v1/me', route => route.fulfill({ status: 401 }));
-    const requests: string[] = [];
-    page.on('request', request => {
-        if (request.method() !== 'GET' || /workspace.html|embedded.invalid/.test(request.url())) requests.push(request.url());
-    });
-    await page.goto(`${server.url.href}?guest#viewer`);
-    const input = page.getByLabel('Choose document');
-    const text = '# Notes\n\n![image](https://embedded.invalid/x)\n\n<script>alert(1)</script>';
+    await page.route('**/sample/index.html', route => route.fulfill({ status: 503 }), { times: 1 });
+    await page.goto(server.url.href);
+    await page.getByRole('alert').filter({ hasText: 'Could not load the sample workspace' }).waitFor();
 
     // Act
-    await input.setInputFiles({ name: 'notes.md', mimeType: 'text/markdown', buffer: Buffer.from(text) });
-    await page.getByRole('heading', { name: 'Notes', exact: true }).waitFor();
-    const download = page.waitForEvent('download');
-    await page.getByRole('link', { name: 'Download' }).click();
+    await page.getByRole('button', { name: 'Retry' }).click();
 
     // Assert
-    expect(await Bun.file(await (await download).path()).text()).toBe(text);
-    expect(await page.locator('article script, article img, iframe[data-workspace], [contenteditable=true]').count()).toBe(0);
-    expect(requests).toEqual([]);
-    await page.getByRole('button', { name: 'Close', exact: true }).click();
-    expect(await page.locator('article').count()).toBe(0);
-});
-
-test('guest preview switches between source and CSV and clears on reload', async () => {
-    // Arrange
-    await page.route('**/api/v1/me', route => route.fulfill({ status: 401 }));
-    await page.goto(`${server.url.href}?guest#viewer`);
-    const input = page.getByLabel('Choose document');
-
-    // Act
-    await input.setInputFiles({ name: 'code.ts', mimeType: 'text/plain', buffer: Buffer.from('const value = 1;') });
-    await page.locator('code .hljs-keyword').waitFor();
-    await input.setInputFiles({ name: 'list.csv', mimeType: 'text/csv', buffer: Buffer.from('name,count\n"one, two",2') });
-
-    // Assert
-    await page.getByRole('cell', { name: 'one, two' }).waitFor();
-    expect(await page.locator('pre').count()).toBe(0);
-    await page.reload();
-    await page.getByRole('heading', { name: 'Document viewer' }).waitFor();
-    expect(await page.locator('table').count()).toBe(0);
+    const sample = page.frameLocator('iframe[title="Sample project"]');
+    await sample.getByRole('tab', { name: 'index.html' }).waitFor();
+    expect(page.url()).toBe(server.url.href);
+    expect(await page.locator('iframe[data-workspace]').count()).toBe(1);
 });
 
 async function openSettingsAsGuest() {
@@ -576,6 +549,66 @@ test('only the latest overlapping focus can complete sign-in', async () => {
     expect(requests).toEqual(['/api/v1/me', '/api/v1/me', '/api/v1/me/organizations']);
 });
 
+test('the landing page opens the sign-in dialog', async () => {
+    // Arrange
+    await page.route('**/api/v1/me', route => route.fulfill({ status: 401 }));
+    await page.route('**/api/v1/auth/oauth', route => route.fulfill({ json: { github: false, google: false } }));
+    await page.goto(server.url.href);
+    const sample = page.frameLocator('iframe[title="Sample project"]');
+
+    // Act
+    const landing = sample.frameLocator('iframe[title="HTML preview"]');
+    await landing.getByRole('link', { name: 'Sign in to LongLink' }).click();
+
+    // Assert
+    await page.getByRole('dialog', { name: 'Sign in' }).getByLabel('Email').waitFor();
+});
+
+test('the landing page previews unsaved HTML without running scripts', async () => {
+    // Arrange
+    await page.route('**/api/v1/me', route => route.fulfill({ status: 401 }));
+    await page.goto(server.url.href);
+    const sample = page.frameLocator('iframe[title="Sample project"]');
+    const landing = sample.frameLocator('iframe[title="HTML preview"]');
+    await landing.getByRole('heading', { level: 1 }).waitFor();
+    const toggle = sample.getByRole('button', { name: 'Toggle Preview' });
+
+    // Act
+    await toggle.click();
+    await page.keyboard.press('Control+a');
+    await page.keyboard.insertText('<h1>Draft</h1><script>document.querySelector("h1").remove()</script>');
+    await toggle.click();
+
+    // Assert
+    await landing.getByRole('heading', { name: 'Draft' }).waitFor();
+});
+
+test('the landing page links to an editable README', async () => {
+    // Arrange
+    await page.route('**/api/v1/me', route => route.fulfill({ status: 401 }));
+    await page.goto(server.url.href);
+    const sample = page.frameLocator('iframe[title="Sample project"]');
+    const landing = sample.frameLocator('iframe[title="HTML preview"]');
+    await landing.getByRole('link', { name: 'README.md' }).click();
+    const toggle = sample.getByRole('button', { name: 'Toggle Preview' });
+    await sample.getByRole('heading', { level: 1 }).waitFor();
+    const logo = sample.locator('.sample-preview img');
+    await logo.evaluate(async (image: HTMLImageElement) => image.decode());
+    expect(await logo.getAttribute('data-src')).toBe('vswork://samples/longlink/favicon.svg');
+
+    // Act
+    await toggle.click();
+    await page.keyboard.press('Control+a');
+    await page.keyboard.insertText('# Draft\n\n1. First\n2. Second');
+    await toggle.click();
+
+    // Assert
+    await sample.getByRole('heading', { name: 'Draft' }).waitFor();
+    expect(await sample.locator('.sample-preview img').count()).toBe(0);
+    expect(await sample.locator('.sample-preview li').first().evaluate(item => getComputedStyle(item).listStyleType)).toBe('decimal');
+    expect(await sample.getByRole('textbox', { name: 'README.md' }).isVisible()).toBe(false);
+});
+
 test('a guest can sign in and connect an IDE to edit a project', async () => {
     // Arrange
     let authenticated = false;
@@ -597,7 +630,7 @@ test('a guest can sign in and connect an IDE to edit a project', async () => {
 
     // Assert
     await project.getByRole('treeitem', { name: 'example.txt' }).waitFor();
-    expect(await page.locator('x-document-viewer').count()).toBe(0);
+    expect(await page.locator('iframe[title="Sample project"]').count()).toBe(0);
 });
 
 test('signed-in users can retry a rejected connection without reloading the app', async () => {

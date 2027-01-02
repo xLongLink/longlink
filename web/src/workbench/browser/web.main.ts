@@ -373,6 +373,9 @@ export class BrowserMain extends Disposable {
         }
 
         const browserResourceService = this._register(new BrowserResourceService(undefined, fileService));
+        if (this.configuration.sampleWorkspace) {
+            this._register(browserResourceService.registerScheme('vswork'));
+        }
         serviceCollection.set(IBrowserResourceService, browserResourceService);
         const remoteAuthorityResolverService = new RemoteAuthorityResolverService(
             !environmentService.expectsResolverExtension,

@@ -62,8 +62,9 @@ export class Workspace<T extends Session | SampleSession = Session> {
                     }
                 });
             } catch (error) {
-                if (generation === this.generation)
-                    fail(error instanceof Error ? error.message : 'Could not open the workspace.');
+                if (generation !== this.generation) return;
+                const message = error && typeof error === 'object' && 'message' in error && error.message;
+                fail(typeof message === 'string' && message ? message : 'Could not open the workspace.');
             }
         };
     }

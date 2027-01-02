@@ -38,6 +38,7 @@ import {
     ViewContainerLocation
 } from '@/workbench/common/views.js';
 import { IActivityService } from '@/workbench/services/activity/common/activity.js';
+import { Codicon } from '@/base/common/codicons.js';
 import { IWorkbenchEnvironmentService } from '@/workbench/services/environment/common/environmentService.js';
 import { IExtensionService } from '@/workbench/services/extensions/common/extensions.js';
 import { IWorkbenchLayoutService, LayoutSettings, Parts } from '@/workbench/services/layout/browser/layoutService.js';
@@ -92,6 +93,7 @@ interface ICachedViewContainer {
 }
 
 export interface IPaneCompositeBarOptions {
+    readonly sampleWorkspace?: boolean;
     readonly partContainerClass: string;
     /**
      * The key that stores the pinned view containers of the bar for the profile, or for the workspace while the window has its own
@@ -660,6 +662,7 @@ export class PaneCompositeBar extends Disposable {
         let classNames: string[] | undefined = undefined;
         let iconUrl: URI | undefined = undefined;
         if (this.options.icon) {
+            if (this.options.sampleWorkspace) icon = Codicon.info;
             if (URI.isUri(icon)) {
                 iconUrl = icon;
                 const cssUrl = asCSSUrl(icon);
@@ -709,6 +712,7 @@ export class PaneCompositeBar extends Disposable {
             ? this.getViewContainer(viewContainerOrId)
             : viewContainerOrId;
         const viewContainerId = isString(viewContainerOrId) ? viewContainerOrId : viewContainerOrId.id;
+        if (this.options.sampleWorkspace) return viewContainerId !== 'workbench.view.explorer';
 
         if (viewContainer) {
             if (viewContainer.hideIfEmpty) {

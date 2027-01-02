@@ -1,6 +1,7 @@
 import { URI } from '@/base/common/uri.js';
 import { InMemoryFileSystemProvider } from '@/platform/files/common/inMemoryFilesystemProvider.js';
 import type { Project, SampleSession, Session } from '@/workbench/browser/session.js';
+import { registerSamplePreview } from '@/workbench/browser/samplePreview.js';
 import * as workbench from '@/workbench/browser/web.factory.js';
 import { workspaceTerminals } from '@/workbench/contrib/terminal/browser/workspaceTerminals.js';
 import { workspaceFiles } from '@/workbench/services/files/browser/workspaceFiles.js';
@@ -34,56 +35,49 @@ const defaults = {
 };
 
 async function openSamples(session: SampleSession) {
-    const folderUri = URI.from({ scheme: 'vswork', authority: 'samples', path: '/weather' });
+    const folderUri = URI.from({ scheme: 'vswork', authority: 'samples', path: '/longlink' });
+    const readme = URI.joinPath(folderUri, 'README.md');
+    const index = URI.joinPath(folderUri, 'index.html');
     const files = new InMemoryFileSystemProvider();
     await files.mkdir(folderUri);
-    const samples = {
-        'weather.ts': `type Reading = {
-    city: string;
-    celsius: number;
-};
-
-function forecast({ city, celsius }: Reading) {
-    const fahrenheit = celsius * 1.8 + 32;
-    return \`\${city}: \${fahrenheit}°F\`;
-}
-
-const readings: Reading[] = [
-    { city: "Lisbon", celsius: 20 },
-    { city: "Oslo", celsius: 6 },
-    { city: "Tokyo", celsius: 18 },
-];
-
-for (const reading of readings) {
-    console.log(forecast(reading));
-}
-`,
-        'cities.csv': 'City,Celsius\\nLisbon,20\\nOslo,6\\nTokyo,18\\n',
-        'README.md': `# Weather report
-
-Open **weather.ts** to see how the readings in **cities.csv** convert to Fahrenheit.
-
-This sample resets on reload. Sign in to connect your own IDE.
-`
-    };
-    for (const [name, text] of Object.entries(samples)) {
-        await files.writeFile(URI.joinPath(folderUri, name), new TextEncoder().encode(text), {
-            create: true, overwrite: false, unlock: false, atomic: false
-        });
-    }
     const signIn = { id: 'vswork.signIn', label: 'Sign in to connect an IDE', handler: session.account.signIn };
+    const text = `# ![](./favicon.svg) LongLink
+
+Open your projects in a browser from any device. Your files, tools, and terminal stay on your workstation.
+
+## Get started
+
+1. Sign in and choose **Add workstation** to get a pairing code.
+2. Follow the installation steps on your Mac or Linux machine. In your project folder, run \`~/.local/bin/longlink connect .\` and enter the code when prompted.
+3. Select your project in the browser to start editing.
+
+[Sign in to LongLink](command:${signIn.id})
+
+---
+
+Select **Toggle Preview** in the toolbar to edit this README or the landing page in [index.html](./index.html). Reloading resets the demo.
+`;
+    const encoder = new TextEncoder();
+    const options = { create: true, overwrite: false, unlock: false, atomic: false } as const;
+    await files.writeFile(readme, encoder.encode(text), options);
+    const [favicon, page] = await Promise.all([fetch('/favicon.svg'), fetch('/sample/index.html')]);
+    if (!favicon.ok || !page.ok) throw new Error('Could not load the sample workspace.');
+    await files.writeFile(URI.joinPath(folderUri, 'favicon.svg'), await favicon.bytes(), options);
+    await files.writeFile(index, await page.bytes(), options);
+    registerSamplePreview(readme, index, signIn);
     workbench.create(document.body, {
+        sampleWorkspace: true,
         platformAccount: session.account,
         workspaceProvider: {
             workspace: { folderUri },
-            payload: [['openFile', URI.joinPath(folderUri, 'weather.ts').toString()]],
+            payload: [['openFile', index.toString()]],
             trusted: false,
             open: () => Promise.resolve(false)
         },
         workspaceFileSystem: files,
         configurationDefaults: { ...defaults, 'workbench.startupEditor': 'none' },
         windowIndicator: { label: `$(account) ${signIn.label}`, tooltip: signIn.label, command: signIn.id },
-        commands: [signIn, { id: 'vswork.viewer', label: 'Open Document Viewer', handler: session.openViewer }],
+        commands: [signIn],
         onReady: session.onReady
     });
 }

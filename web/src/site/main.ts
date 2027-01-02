@@ -113,7 +113,6 @@ function shell(path: string, error = false) {
         user: user?.id ?? '',
         navigate,
         connecting: location.hash === '#connect',
-        viewer: location.hash === '#viewer',
         dismiss: () => navigate(location.pathname + location.search, undefined, true),
         showEditors: (model) => {
             app?.showEditors(model);

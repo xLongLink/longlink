@@ -173,6 +173,7 @@ export interface IWorkbenchConstructionOptions {
      */
     readonly workspaceProvider?: IWorkspaceProvider;
     readonly onReady?: Session['onReady'];
+    readonly sampleWorkspace?: boolean;
     readonly platformAccount?: Readonly<Session['account']>;
     readonly workspaceChats?: {
         agent: boolean;
