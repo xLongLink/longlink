@@ -110,6 +110,7 @@ function shell(path: string, error = false, directory?: SidebarModel['directory'
         user: user?.id ?? '',
         navigate,
         connecting: location.hash === '#connect',
+        viewer: location.hash === '#viewer',
         dismiss: () => navigate(location.pathname + location.search, undefined, true),
         showEditors: (model) => {
             if (sidebar.value) sidebar.value.connections = model;

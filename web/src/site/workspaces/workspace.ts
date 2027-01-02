@@ -1,22 +1,25 @@
-import type { Project, Session, WorkspaceWindow } from '@/workbench/browser/session';
+import type { SampleSession, Session, WorkspaceWindow } from '@/workbench/browser/session';
 
-export class Workspace {
+export class Workspace<T extends Session | SampleSession = Session> {
     readonly frame = document.createElement('iframe');
-    readonly project: Project;
-    readonly organization: string;
     online = false;
     ready = false;
     hasDirty?: () => boolean;
     private timer?: number;
     private generation = 0;
 
-    constructor(organization: string, session: Session, update: () => void, fail: (message: string) => void) {
-        const { project } = session;
-        this.project = project;
-        this.organization = organization;
+    constructor(
+        readonly organization: string,
+        readonly session: T,
+        update: () => void,
+        fail: (message: string) => void
+    ) {
         const frame = this.frame;
         frame.dataset.workspace = '';
-        frame.title = `${project.workspace.name} (${new URL(project.origin).host})`;
+        frame.title =
+            'project' in session
+                ? `${session.project.workspace.name} (${new URL(session.project.origin).host})`
+                : 'Sample project';
         frame.hidden = true;
         frame.src = '/editor/workspace.html';
         const timeout = () => window.setTimeout(() => fail('Workspace startup timed out.'), 30000);
