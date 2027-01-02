@@ -10,9 +10,13 @@ import { localize2 } from '@/nls.js';
 import { ICodeEditorService } from '@/editor/browser/services/codeEditorService.js';
 import { Range } from '@/editor/common/core/range.js';
 import { EditorContextKeys } from '@/editor/common/editorContextKeys.js';
+import { CompletionItemKind } from '@/editor/common/languages.js';
 import { ITextModel, shouldSynchronizeModel } from '@/editor/common/model.js';
+import { isCompletionsEnabledWithTextResourceConfig } from '@/editor/common/services/completionsEnablement.js';
+import { workspaceResource } from '@/editor/common/services/editorWorker.js';
 import { ILanguageFeaturesService } from '@/editor/common/services/languageFeatures.js';
 import { IModelService } from '@/editor/common/services/model.js';
+import { ITextResourceConfigurationService } from '@/editor/common/services/textResourceConfiguration.js';
 import { Action2, registerAction2 } from '@/platform/actions/common/actions.js';
 import { CommandsRegistry, ICommandService } from '@/platform/commands/common/commands.js';
 import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
@@ -36,6 +40,7 @@ class WebLanguages extends Disposable {
         @IModelService models: IModelService,
         @IMarkerService markers: IMarkerService,
         @IConfigurationService configuration: IConfigurationService,
+        @ITextResourceConfigurationService textConfiguration: ITextResourceConfigurationService,
         @IWorkspaceContextService workspace: IWorkspaceContextService
     ) {
         super();
@@ -49,10 +54,12 @@ class WebLanguages extends Disposable {
         const schemaChanges = this._register(new Emitter<void>());
         const watch = (model: ITextModel) => {
             subscriptions.deleteAndDispose(model);
-            if (!shouldSynchronizeModel(model) || !languages.includes(model.getLanguageId())) return;
+            const supported = languages.includes(model.getLanguageId());
+            if (!shouldSynchronizeModel(model) || (!supported && !workspaceResource(model.uri))) return;
             const store = new DisposableStore();
             subscriptions.set(model, store);
             remote.watch(model, store);
+            if (!supported) return;
             const owner = 'webLanguages';
             const validate = async () => {
                 if (model.isTooLargeForTokenization()) {
@@ -110,6 +117,23 @@ class WebLanguages extends Disposable {
             }
         }));
 
+        this._register(features.completionProvider.register('*', {
+            _debugDisplayName: 'wordbasedCompletions',
+            async provideCompletionItems(model, cursor, _context, token) {
+                if (!workspaceResource(model.uri)) return;
+                const mode = textConfiguration.getValue<string>(model.uri, cursor, 'editor.wordBasedSuggestions');
+                if (mode === 'offWithInlineSuggestions' && features.inlineCompletionsProvider.has(model) &&
+                    isCompletionsEnabledWithTextResourceConfig(textConfiguration, model.uri, model.getLanguageId())) return;
+                const word = model.getWordAtPosition(cursor);
+                const words = await remote.words(model, mode, word?.word, token);
+                if (!words || token.isCancellationRequested) return;
+                const replace = word ? new Range(cursor.lineNumber, word.startColumn, cursor.lineNumber, word.endColumn) : Range.fromPositions(cursor);
+                const insert = replace.setEndPosition(cursor.lineNumber, cursor.column);
+                return { suggestions: Array.from(words, label => ({
+                    kind: CompletionItemKind.Text, label, insertText: label, range: { insert, replace }
+                })) };
+            }
+        }));
         this._register(features.completionProvider.register(languages, {
             _debugDisplayName: 'Web Languages',
             triggerCharacters: ['<', '/', ' ', ':', '"', '=', '.', '#', '$', '@'],

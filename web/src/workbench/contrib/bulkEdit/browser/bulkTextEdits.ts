@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { CancellationToken } from '@/base/common/cancellation.js';
-import { dispose, IDisposable, IReference } from '@/base/common/lifecycle.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
 import { ResourceMap } from '@/base/common/map.js';
 import { URI } from '@/base/common/uri.js';
 import { ICodeEditor } from '@/editor/browser/editorBrowser.js';
@@ -16,27 +16,20 @@ import { EndOfLineSequence, ITextModel } from '@/editor/common/model.js';
 import { MultiModelEditStackElement, SingleModelEditStackElement } from '@/editor/common/model/editStack.js';
 import { IEditorWorkerService } from '@/editor/common/services/editorWorker.js';
 import { IModelService } from '@/editor/common/services/model.js';
-import { IResolvedTextEditorModel, ITextModelService } from '@/editor/common/services/resolverService.js';
+import { ITextModelService } from '@/editor/common/services/resolverService.js';
 import { TextModelEditSource } from '@/editor/common/textModelEditSource.js';
 import { IProgress } from '@/platform/progress/common/progress.js';
 import { IUndoRedoService, UndoRedoGroup, UndoRedoSource } from '@/platform/undoRedo/common/undoRedo.js';
 
 type ValidationResult = { canApply: true } | { canApply: false; reason: URI };
 
-class ModelEditTask implements IDisposable {
-    readonly model: ITextModel;
-
+class ModelEditTask {
     private _expectedModelVersionId: number | undefined;
     protected _edits: ISingleEditOperation[];
     protected _newEol: EndOfLineSequence | undefined;
 
-    constructor(private readonly _modelReference: IReference<IResolvedTextEditorModel>) {
-        this.model = this._modelReference.object.textEditorModel;
+    constructor(readonly model: ITextModel) {
         this._edits = [];
-    }
-
-    dispose() {
-        this._modelReference.dispose();
     }
 
     isNoOp() {
@@ -106,8 +99,8 @@ class ModelEditTask implements IDisposable {
 class EditorEditTask extends ModelEditTask {
     private readonly _editor: ICodeEditor;
 
-    constructor(modelReference: IReference<IResolvedTextEditorModel>, editor: ICodeEditor) {
-        super(modelReference);
+    constructor(model: ITextModel, editor: ICodeEditor) {
+        super(model);
         this._editor = editor;
     }
 
@@ -210,7 +203,7 @@ export class BulkTextEditSequence {
 
             let appliedAny = false;
             for (const step of this._steps) {
-                const task = new ModelEditTask({ object: ref.object, dispose: () => {} });
+                const task = new ModelEditTask(model);
                 for (const edit of step.edits) {
                     task.addEdit(edit);
                 }
@@ -283,36 +276,44 @@ export class BulkTextEdits {
         }
     }
 
-    private async _createEditsTasks(): Promise<ModelEditTask[]> {
+    private async _createEditsTasks(references: DisposableStore): Promise<ModelEditTask[]> {
         const tasks: ModelEditTask[] = [];
         const promises: Promise<void>[] = [];
 
         for (const [key, edits] of this._edits) {
             const promise = this._textModelResolverService.createModelReference(key).then(async (ref) => {
-                let task: ModelEditTask;
-                let makeMinimal = false;
-                if (this._editor?.getModel()?.uri.toString() === ref.object.textEditorModel.uri.toString()) {
-                    task = new EditorEditTask(ref, this._editor);
-                    makeMinimal = true;
-                } else {
-                    task = new ModelEditTask(ref);
+                if (references.isDisposed) {
+                    ref.dispose();
+                    return;
                 }
+                references.add(ref);
+                const model = ref.object.textEditorModel;
+                const editor =
+                    this._editor?.getModel()?.uri.toString() === model.uri.toString() ? this._editor : undefined;
+                const task = editor ? new EditorEditTask(model, editor) : new ModelEditTask(model);
                 tasks.push(task);
 
-                if (!makeMinimal) {
+                if (!editor) {
                     edits.forEach(task.addEdit.bind(task));
                     return;
                 }
 
                 // group edits by type (metadata, or simple) and make simple groups more minimal
 
-                const makeGroupMoreMinimal = async (start: number, end: number) => {
+                let start = 0;
+                for (let end = 0; end <= edits.length; end++) {
+                    if (end < edits.length && !edits[end].metadata) {
+                        continue;
+                    }
                     const oldEdits = edits.slice(start, end);
                     const newEdits = await this._editorWorker.computeMoreMinimalEdits(
-                        ref.object.textEditorModel.uri,
+                        model.uri,
                         oldEdits.map((e) => e.textEdit),
                         false
                     );
+                    if (references.isDisposed) {
+                        return;
+                    }
                     if (!newEdits) {
                         oldEdits.forEach(task.addEdit.bind(task));
                     } else {
@@ -320,23 +321,14 @@ export class BulkTextEdits {
                         // in the constructor by the resource URI.
                         const versionId = oldEdits[0]?.versionId;
                         newEdits.forEach((edit) =>
-                            task.addEdit(
-                                new ResourceTextEdit(ref.object.textEditorModel.uri, edit, versionId, undefined)
-                            )
+                            task.addEdit(new ResourceTextEdit(model.uri, edit, versionId, undefined))
                         );
                     }
-                };
-
-                let start = 0;
-                let i = 0;
-                for (; i < edits.length; i++) {
-                    if (edits[i].metadata) {
-                        await makeGroupMoreMinimal(start, i); // grouped edits until now
-                        task.addEdit(edits[i]); // this edit
-                        start = i + 1;
+                    if (end < edits.length) {
+                        task.addEdit(edits[end]);
+                        start = end + 1;
                     }
                 }
-                await makeGroupMoreMinimal(start, i);
             });
             promises.push(promise);
         }
@@ -357,9 +349,9 @@ export class BulkTextEdits {
 
     async apply(reason?: TextModelEditSource): Promise<readonly URI[]> {
         this._validateBeforePrepare();
-        const tasks = await this._createEditsTasks();
-
+        const references = new DisposableStore();
         try {
+            const tasks = await this._createEditsTasks(references);
             if (this._token.isCancellationRequested) {
                 return [];
             }
@@ -416,7 +408,7 @@ export class BulkTextEdits {
 
             return resources;
         } finally {
-            dispose(tasks);
+            references.dispose();
         }
     }
 }

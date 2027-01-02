@@ -116,6 +116,11 @@ export class EditorWorkerService extends Disposable implements IEditorWorkerServ
                 '*',
                 new WordBasedCompletionItemProvider(
                     this._workerManager,
+                    uri => {
+                        // The in-memory demo shares the workspace scheme. A real host named "samples" has an IDE adapter.
+                        if (uri.scheme === 'vswork' && uri.authority === 'samples' && !this.workspaceDiff) return false;
+                        return workspaceResource(uri);
+                    },
                     configurationService,
                     this._modelService,
                     this._languageConfigurationService,
@@ -158,8 +163,8 @@ export class EditorWorkerService extends Disposable implements IEditorWorkerServ
                 ignoreTrimWhitespace: options.ignoreTrimWhitespace, extendToSubwords: options.extendToSubwords,
                 maxComputationTimeMs: options.maxComputationTimeMs
             });
-            if (left.isDisposed() || right.isDisposed() || left.getVersionId() !== version[0] || right.getVersionId() !== version[1]) return null;
-            if (!result) return null;
+            if (!result || left.isDisposed() || right.isDisposed() ||
+                left.getVersionId() !== version[0] || right.getVersionId() !== version[1]) throw canceled();
             const mapping = ([x, y, u, v]: [number, number, number, number]) => {
                 if (x > y || u > v || y > a.value.length || v > b.value.length) throw new Error('Invalid diff range.');
                 return new RangeMapping(a.getTransformer().getRange(new OffsetRange(x, y)), b.getTransformer().getRange(new OffsetRange(u, v)));
@@ -370,6 +375,7 @@ class WordBasedCompletionItemProvider implements languages.CompletionItemProvide
 
     constructor(
         workerManager: WorkerManager,
+        private readonly isWorkspaceModel: (uri: URI) => boolean,
         configurationService: ITextResourceConfigurationService,
         modelService: IModelService,
         private readonly languageConfigurationService: ILanguageConfigurationService,
@@ -386,6 +392,7 @@ class WordBasedCompletionItemProvider implements languages.CompletionItemProvide
             wordBasedSuggestions?:
                 'off' | 'currentDocument' | 'matchingDocuments' | 'allDocuments' | 'offWithInlineSuggestions';
         };
+        if (this.isWorkspaceModel(model.uri)) return undefined;
         const config = this._configurationService.getValue<WordBasedSuggestionsConfig>(model.uri, position, 'editor');
         if (config.wordBasedSuggestions === 'off') {
             return undefined;
@@ -408,7 +415,7 @@ class WordBasedCompletionItemProvider implements languages.CompletionItemProvide
         } else {
             // either all files or files of same language
             for (const candidate of this._modelService.getModels()) {
-                if (!canSyncModel(this._modelService, candidate.uri)) {
+                if (this.isWorkspaceModel(candidate.uri) || !canSyncModel(this._modelService, candidate.uri)) {
                     continue;
                 }
                 if (candidate === model) {

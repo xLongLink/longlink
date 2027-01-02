@@ -1,18 +1,26 @@
+import { CancellationToken } from '@/base/common/cancellation.js';
 import { CancellationError } from '@/base/common/errors.js';
+import { Iterable } from '@/base/common/iterator.js';
 import { DisposableStore, toDisposable } from '@/base/common/lifecycle.js';
 import { isRecord, lsp } from '@/base/common/webLanguages.js';
 import { ITextModel } from '@/editor/common/model.js';
+import { workspaceResource } from '@/editor/common/services/editorWorker.js';
 import { IJSONContributionRegistry, normalizeId } from '@/platform/jsonschemas/common/jsonContributionRegistry.js';
 import type { LanguageRequest } from '@/protocol.js';
 import type { IWorkbenchConstructionOptions } from '@/workbench/browser/web.api.js';
+import { languages } from '@/workbench/contrib/webLanguages/browser/documents.js';
 
 type Connect = NonNullable<IWorkbenchConstructionOptions['workspaceLanguages']>;
 type Query = Pick<LanguageRequest, 'action' | 'position' | 'range' | 'options' | 'color' | 'folder' | 'name'>;
+const maxLength = 4194304;
+const maxWordLength = 16 * 1024 * 1024;
 
 export function documents(connect: Connect, schemas: IJSONContributionRegistry) {
-    const states = new WeakMap<ITextModel, {
+    const states = new Map<ITextModel, {
+        language: LanguageRequest['language'];
         socket?: ReturnType<Connect>;
         base?: number;
+        words?: string[];
         changes: NonNullable<LanguageRequest['changes']>;
     }>();
     let configured: ReturnType<Connect> | undefined;
@@ -20,12 +28,15 @@ export function documents(connect: Connect, schemas: IJSONContributionRegistry) 
     let associationsChanged = false;
 
     function watch(model: ITextModel, store: DisposableStore) {
-        const language = model.getLanguageId() as LanguageRequest['language'];
+        const id = model.getLanguageId();
+        const language = languages.includes(id) ? id as LanguageRequest['language'] : 'plaintext';
         const uri = model.uri.toString();
-        states.set(model, { changes: [] });
+        states.set(model, { language, changes: [] });
         store.add(model.onDidChangeContent(event => {
             const state = states.get(model);
-            if (!state?.base) return;
+            if (!state) return;
+            state.words = undefined;
+            if (!state.base) return;
             if (event.isFlush || event.isEolChange || state.changes.length + event.changes.length > 128) {
                 state.base = undefined;
                 state.changes = [];
@@ -42,11 +53,18 @@ export function documents(connect: Connect, schemas: IJSONContributionRegistry) 
         }));
     }
 
-    async function query(model: ITextModel, params: Query): Promise<unknown> {
+    function unchanged(model: ITextModel) {
         const state = states.get(model);
-        if (!state || model.getValueLength() > 4194304) throw new CancellationError();
+        const version = model.getVersionId();
+        return () => states.get(model) === state && !model.isDisposed() && model.getVersionId() === version;
+    }
+
+    async function query(model: ITextModel, params: Query, token?: CancellationToken): Promise<unknown> {
+        const state = states.get(model);
+        const limit = params.action === 'words' ? maxWordLength : maxLength;
+        if (!state || model.getValueLength() > limit || token?.isCancellationRequested) throw new CancellationError();
         const socket = connect();
-        const language = model.getLanguageId() as LanguageRequest['language'];
+        const { language } = state;
         const version = model.getVersionId();
         const request: LanguageRequest = { op: 'language', uri: model.uri.toString(), version, language, ...params };
         if (state.socket !== socket || state.base === undefined) request.text = model.getValue();
@@ -54,7 +72,7 @@ export function documents(connect: Connect, schemas: IJSONContributionRegistry) 
             request.base = state.base;
             if (state.changes.length) request.changes = state.changes;
         }
-        if ((language === 'json' || language === 'jsonc') && (configured !== socket || changed.size || associationsChanged)) {
+        if (params.action !== 'words' && (language === 'json' || language === 'jsonc') && (configured !== socket || changed.size || associationsChanged)) {
             const associations = schemas.getSchemaAssociations();
             request.schemas = Object.keys(schemas.getSchemaContributions().schemas).map(uri => ({
                 uri, fileMatch: associations[uri] ?? [],
@@ -64,10 +82,12 @@ export function documents(connect: Connect, schemas: IJSONContributionRegistry) 
             changed.clear();
             associationsChanged = false;
         }
+        if (state.socket !== socket) state.words = undefined;
         state.socket = socket;
         state.base = version;
         state.changes = [];
-        const current = () => states.get(model) === state && !model.isDisposed() && model.getVersionId() === version && connect() === socket;
+        const valid = unchanged(model);
+        const current = () => !token?.isCancellationRequested && valid() && connect() === socket;
         try {
             const reply = await socket.send(request);
             if (!current()) throw new CancellationError();
@@ -80,15 +100,15 @@ export function documents(connect: Connect, schemas: IJSONContributionRegistry) 
                 state.base = undefined;
                 if (request.text === undefined && isRecord(error) && error.code === 'ESYNC') {
                     if (!current()) throw new CancellationError();
-                    return query(model, params);
+                    return query(model, params, token);
                 }
             }
             throw error;
         }
     }
 
-    async function list<T>(model: ITextModel, params: Query, valid: (item: unknown) => item is T): Promise<T[]> {
-        const result = await query(model, params);
+    async function list<T>(model: ITextModel, params: Query, valid: (item: unknown) => item is T, token?: CancellationToken): Promise<T[]> {
+        const result = await query(model, params, token);
         if (result === null) return [];
         if (!Array.isArray(result) || !result.every(valid)) throw new Error('Invalid language results.');
         return result;
@@ -96,6 +116,35 @@ export function documents(connect: Connect, schemas: IJSONContributionRegistry) 
 
     return {
         watch, query, list,
+        async words(model: ITextModel, mode: string, leading: string | undefined, token: CancellationToken) {
+            if (!states.has(model) || !workspaceResource(model.uri) || mode === 'off' || token.isCancellationRequested) return;
+            const socket = connect();
+            const words = new Set<string>();
+            const active = unchanged(model);
+            const current = () => !token.isCancellationRequested && active() && connect() === socket;
+            const sources: (() => boolean)[] = [];
+            const others = mode === 'currentDocument' ? [] : Iterable.filter(states.keys(), candidate =>
+                candidate !== model && workspaceResource(candidate.uri) &&
+                (mode === 'allDocuments' || candidate.getLanguageId() === model.getLanguageId()));
+            outer: for (const candidate of Iterable.concat(model, others)) {
+                const state = states.get(candidate);
+                if (!state || candidate.getValueLength() > maxWordLength) continue;
+                const valid = unchanged(candidate);
+                sources.push(valid);
+                if (state.socket !== socket || !state.words) {
+                    const result = await list(candidate, {
+                        action: 'words', options: { languageId: candidate.getLanguageId() }
+                    }, value => typeof value === 'string', token);
+                    if (!current() || !valid()) return;
+                    state.words = result;
+                }
+                for (const word of state.words) {
+                    if (word !== leading) words.add(word);
+                    if (words.size === 10000) break outer;
+                }
+            }
+            return current() && sources.every(check => check()) ? words : undefined;
+        },
         resetSchemas(uri?: string) {
             if (uri === undefined) associationsChanged = true;
             else changed.add(normalizeId(uri));

@@ -161,7 +161,13 @@ export class Connection {
         try {
             return await new Promise<Reply>((resolve, reject) => {
                 this.pending = { resolve, reject };
-                if (message) this.socket.send(JSON.stringify(message));
+                if (message) {
+                    const payload = JSON.stringify(message);
+                    if (payload.length > 8 * 1024 * 1024 && new Blob([payload]).size > 24 * 1024 * 1024) {
+                        throw new Error('Workspace request too large.');
+                    }
+                    this.socket.send(payload);
+                }
             });
         } finally {
             clearTimeout(timer);

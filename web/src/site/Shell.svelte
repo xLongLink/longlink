@@ -23,7 +23,7 @@
     let organization = $state.raw<{ user: string }>();
     export function lock() {
         organization = undefined;
-        shell = { ...shell, locked: true, host: { ...shell.host, connecting: false } };
+        shell = { ...shell, locked: true };
     }
     export function update(next: State) {
         shell = next;
@@ -73,14 +73,14 @@
         <x-workspaces class="contents">
             {#if shell.host.user}
                 {#key shell.host.user}
-                    <Workspaces bind:this={workspaces} host={shell.host} />
+                    <Workspaces bind:this={workspaces} host={shell.host} model={shell.model} locked={shell.locked} />
                 {/key}
-            {:else if shell.host.home}
+            {:else if shell.model.route.home}
                 <Guest account={shell.host.account} />
             {/if}
         </x-workspaces>
 
-        {#if !shell.host.home}
+        {#if !shell.model.route.home}
             <main
                 {@attach shell.page}
                 data-editor-settings

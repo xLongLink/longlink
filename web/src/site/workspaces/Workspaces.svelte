@@ -3,6 +3,7 @@
 
     import Connection from '@/site/dialogs/Connection.svelte';
     import { editorsPath } from '@/site/layouts/navigation';
+    import type { SidebarModel } from '@/site/layouts/sidebar';
     import { discover, projectAccess } from '@/site/workspaces/discovery';
     import Frame from '@/site/workspaces/Frame.svelte';
     import type { AdvertisedProject, EditorList, WorkspaceHost } from '@/site/workspaces/workspaces';
@@ -16,7 +17,9 @@
         status: { online: boolean; hasDirty?: () => boolean };
         fail(message: string): void;
     };
-    let { host }: { host: WorkspaceHost } = $props();
+    type Props = { host: WorkspaceHost; model: Pick<SidebarModel, 'id' | 'route' | 'navigate'>; locked?: boolean };
+    let { host, model, locked }: Props = $props();
+    const connecting = $derived(!locked && model.route.connecting);
     const editors = new SvelteMap<string, Workspace>();
     let active = $state.raw<Workspace>();
     let error = $state('');
@@ -26,7 +29,7 @@
     }
 
     function visible(editor: Workspace) {
-        return editor.identity.organization === host.organization;
+        return editor.identity.organization === model.id;
     }
 
     function select(editor?: Workspace) {
@@ -43,8 +46,9 @@
                 return 'This address is already in use. Close the open project before connecting to another one.';
             }
         } else {
-            const { user, organization } = host;
-            const stale = () => signal.aborted || host.user !== user || host.organization !== organization;
+            const { user } = host;
+            const organization = model.id;
+            const stale = () => signal.aborted || host.user !== user || model.id !== organization;
             const secret = await authorize(signal);
             if (stale()) return;
             const workspace = await discover(origin, secret, signal);
@@ -82,7 +86,7 @@
         return editor;
     }
 
-    let current = $derived(host.home && !host.connecting && active && visible(active) ? active : undefined);
+    let current = $derived(model.route.home && !connecting && active && visible(active) ? active : undefined);
     const visibleEditors = $derived(
         [...editors.values()]
             .filter(visible)
@@ -100,19 +104,19 @@
             const editor = editors.get(origin);
             if (!editor || !visible(editor)) return;
             select(editor);
-            if (!host.home || host.connecting) host.navigate(editorsPath(host.organization));
+            if (!model.route.home || connecting) model.navigate(editorsPath(model.id));
         }
     };
 
     $effect(() => {
-        if (host.home) document.title = `${current?.title ?? 'Projects'} | LongLink`;
+        if (model.route.home) document.title = `${current?.title ?? 'Projects'} | LongLink`;
     });
 </script>
 
-{#if host.home && !current}
-    {#if host.connecting}
-        {#key host.user + ':' + host.organization + ':' + host.server}
-            <Connection {connect} server={host.server} cancel={host.dismiss} />
+{#if model.route.home && !current}
+    {#if connecting}
+        {#key host.user + ':' + model.id + ':' + model.route.server}
+            <Connection {connect} server={model.route.server} cancel={host.dismiss} />
         {/key}
     {:else if error}
         <p role="alert" class="p-4 text-destructive">{error}</p>

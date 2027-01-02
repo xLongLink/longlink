@@ -12,8 +12,6 @@ import { VSBuffer } from '@/base/common/buffer.js';
 import { toLocalISOString } from '@/base/common/date.js';
 import { onUnexpectedError, toError } from '@/base/common/errors.js';
 import { Event } from '@/base/common/event.js';
-import { parse, type ParseError } from '@/base/common/json.js';
-import { applyEdits, setProperty } from '@/base/common/jsonEdit.js';
 import { Disposable, DisposableStore, toDisposable } from '@/base/common/lifecycle.js';
 import { Schemas } from '@/base/common/network.js';
 import { mixin, safeStringify } from '@/base/common/objects.js';
@@ -119,7 +117,7 @@ import {
     WorkspaceTrustEnablementService,
     WorkspaceTrustManagementService
 } from '@/workbench/services/workspaces/common/workspaceTrust.js';
-import { syncPreferences } from '@/workbench/browser/preferences.js';
+import { seedPreferences } from '@/workbench/browser/preferences.js';
 import { IWorkbench, IWorkbenchConstructionOptions, IWorkspace } from '@/workbench/browser/web.api.js';
 import { BrowserWindow } from '@/workbench/browser/window.js';
 import { Workbench } from '@/workbench/browser/workbench.js';
@@ -160,6 +158,9 @@ export class BrowserMain extends Disposable {
 
         // Startup
         const instantiationService = workbench.startup();
+        if (services.syncPreferences && services.preferences === this.configuration.platformAccount?.preferences) {
+            this._register(services.syncPreferences(services.configurationService));
+        }
 
         // Window
         this._register(instantiationService.createInstance(BrowserWindow));
@@ -276,11 +277,7 @@ export class BrowserMain extends Disposable {
         this._register(workbench.onDidShutdown(() => this.dispose()));
     }
 
-    private async initServices(): Promise<{
-        serviceCollection: ServiceCollection;
-        configurationService: IWorkbenchConfigurationService;
-        logService: ILogService;
-    }> {
+    private async initServices() {
         const serviceCollection = new ServiceCollection();
 
         // !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
@@ -341,6 +338,7 @@ export class BrowserMain extends Disposable {
 
         // Register File System Providers depending on IndexedDB support
         // Register them early because they are needed for the profiles initialization
+        const preferences = this.configuration.platformAccount?.preferences;
         await this.registerIndexedDBFileSystemProviders(
             environmentService,
             fileService,
@@ -411,27 +409,9 @@ export class BrowserMain extends Disposable {
 
         const userDataProfileService = new UserDataProfileService(userDataProfilesService.defaultProfile);
         serviceCollection.set(IUserDataProfileService, userDataProfileService);
-        const preferences = this.configuration.platformAccount?.preferences;
-        if (preferences) {
-            const resource = userDataProfilesService.defaultProfile.settingsResource;
-            try {
-                const text = await fileService.exists(resource) ? (await fileService.readFile(resource)).value.toString() : '{}';
-                const errors: ParseError[] = [];
-                const cached = parse(text, errors);
-                if (!errors.length && cached && typeof cached === 'object' && !Array.isArray(cached)) {
-                    let updated = text;
-                    for (const key of preferences.keys) {
-                        const value = preferences.values[key];
-                        if (Reflect.get(cached, key) !== value) {
-                            updated = applyEdits(updated, setProperty(updated, [key], value, { tabSize: 4, insertSpaces: true }));
-                        }
-                    }
-                    if (updated !== text) await fileService.writeFile(resource, VSBuffer.fromString(updated));
-                }
-            } catch (error) {
-                logService.error(toError(error));
-            }
-        }
+        const syncPreferences = preferences
+            ? await seedPreferences(preferences, fileService, userDataProfilesService.defaultProfile.settingsResource, logService)
+            : undefined;
 
         // Default Account
         const defaultAccountService = this._register(new DefaultAccountService());
@@ -461,10 +441,7 @@ export class BrowserMain extends Disposable {
             remoteAuthorityResolverService
         );
 
-        if (preferences) {
-            this._register(syncPreferences(preferences, configurationService, logService));
-        }
-        return { serviceCollection, configurationService, logService };
+        return { serviceCollection, configurationService, logService, preferences, syncPreferences };
     }
 
     private async createWorkspaceAndDependentServices(

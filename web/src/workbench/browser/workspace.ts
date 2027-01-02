@@ -142,7 +142,7 @@ export async function open(session: Session | SampleSession) {
             {
                 id: 'vswork.connect',
                 label: 'VSWork: Connect in New Window',
-                handler: () => window.open('./', '_blank', 'noopener')
+                handler: () => window.open('/', '_blank', 'noopener')
             }
         ]
     });

@@ -35,15 +35,6 @@ import { IHostService } from '@/workbench/services/host/browser/host.js';
 import { createWorkbenchDialogOptions } from '@/workbench/browser/parts/dialogs/dialog.js';
 
 export class BrowserDialogHandler extends AbstractDialogHandler {
-    private static readonly ALLOWABLE_COMMANDS = new Set([
-        'copy',
-        'cut',
-        'editor.action.selectAll',
-        'editor.action.clipboardCopyAction',
-        'editor.action.clipboardCutAction',
-        'editor.action.clipboardPasteAction'
-    ]);
-
     constructor(
         @ILogService private readonly logService: ILogService,
         @ILayoutService private readonly layoutService: ILayoutService,
@@ -209,8 +200,7 @@ export class BrowserDialogHandler extends AbstractDialogHandler {
                 },
                 this.keybindingService,
                 this.layoutService,
-                this.hostService,
-                BrowserDialogHandler.ALLOWABLE_COMMANDS
+                this.hostService
             )
         );
 

@@ -191,6 +191,28 @@ test('the activity bar separates paired servers from open projects', async () =>
     expect(await bar.getByRole('button', { name: 'Projects' }).getAttribute('aria-expanded')).toBe('true');
 });
 
+test('connect in new window opens the canonical home route directly', async () => {
+    // Arrange
+    await page.goto(server.url.href);
+    const project = await connect(port);
+    await page.keyboard.press('F1');
+    await project.locator('.quick-input-widget input:visible').fill('>VSWork: Connect in New Window');
+    const opened = page.context().waitForEvent('page');
+
+    // Act
+    await page.keyboard.press('Enter');
+    const next = await opened;
+
+    // Assert
+    try {
+        await next.waitForLoadState('domcontentloaded');
+        expect(new URL(await next.evaluate(() => performance.getEntriesByType('navigation')[0].name)).pathname).toBe('/');
+        expect(await next.evaluate(() => window.opener === null)).toBe(true);
+    } finally {
+        await next.close();
+    }
+});
+
 test('reopening a workstation project reuses the editor without requesting credentials', async () => {
     // Arrange
     await page.goto(server.url.href);
@@ -753,6 +775,23 @@ test('legacy organization settings replace the current entry and retain the quer
     expect(page.url()).toBe(new URL('/user/organizations?tab=teams', server.url).href);
     await page.goBack();
     expect(page.url()).toBe(server.url.href);
+});
+
+test('word suggestions include unsaved plain text from the active IDE session', async () => {
+    // Arrange
+    await page.goto(server.url.href);
+    const project = await connect(port);
+    await project.getByRole('treeitem', { name: 'example.txt' }).dblclick();
+    await project.locator('.view-line').filter({ hasText: 'browser fixture' }).first().click();
+    await page.keyboard.press('Control+End');
+    await page.keyboard.insertText(' distinctiveWord dist');
+
+    // Act
+    await page.keyboard.press('Control+Space');
+
+    // Assert
+    await project.locator('.suggest-widget .monaco-list-row').filter({ hasText: 'distinctiveWord' }).first().waitFor();
+    expect(await Bun.file(`${fixture}/example.txt`).text()).not.toContain('distinctiveWord');
 });
 
 async function dirtySession() {

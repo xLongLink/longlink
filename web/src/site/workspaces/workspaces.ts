@@ -11,12 +11,7 @@ export interface EditorList {
 }
 
 export interface WorkspaceHost {
-    home: boolean;
-    connecting: boolean;
-    server?: string;
-    organization: string;
     account: Session['account'];
     user: string;
     dismiss(): void;
-    navigate(href: string): void;
 }

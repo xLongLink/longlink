@@ -96,6 +96,18 @@ function parser(json: jsonLanguage.LanguageService) {
 
 type Parsed = ReturnType<ReturnType<typeof parser>>;
 
+function words(text: string, language: unknown): string[] {
+    const unique = new Set<string>();
+    const pattern = typeof language === 'string' && ['javascript', 'javascriptreact', 'typescript', 'typescriptreact'].includes(language)
+        ? /-?\d*\.\d\w*|[^\s`~!@%^&*()=+[\]{}\\|;:'",.<>/?-]+/g
+        : /-?\d*\.\d\w*|[^\s`~!@#$%^&*()=+[\]{}\\|;:'",.<>/?-]+/g;
+    for (const [word] of text.matchAll(pattern)) {
+        if (Number.isNaN(Number(word))) unique.add(word);
+        if (unique.size === 10000) break;
+    }
+    return [...unique];
+}
+
 function analyze(parsed: Parsed, request: LanguageRequest, json: jsonLanguage.LanguageService) {
     const { doc, service } = parsed;
     const { action, range, position, options, color, name, folder } = request;
@@ -132,7 +144,7 @@ function analyze(parsed: Parsed, request: LanguageRequest, json: jsonLanguage.La
 }
 
 export class Languages {
-    private readonly documents = new Map<string, Parsed>();
+    private readonly documents = new Map<string, { doc: TextDocument; parsed?: Parsed }>();
     private readonly schemas = new Map<string, string>();
     private readonly json = jsonLanguage.getLanguageService({
         schemaRequestService: async uri => {
@@ -149,6 +161,8 @@ export class Languages {
             this.documents.delete(uri);
             return { ok: true };
         }
+        if (language === 'plaintext' && action !== 'words') return { error: 'Unsupported plaintext action.' };
+        const limit = action === 'words' ? 16777216 : 4194304;
         try {
             if (schemas) {
                 const active = new Set(schemas.map(schema => schema.uri));
@@ -160,28 +174,29 @@ export class Languages {
                 }
                 this.json.configure({ validate: true, schemas: schemas.map(({ uri, fileMatch }) => ({ uri, fileMatch })) });
             }
-            let parsed = this.documents.get(uri);
+            let snapshot = this.documents.get(uri);
             let text = request.text;
             if (text === undefined) {
-                if (!parsed || parsed.doc.languageId !== language || parsed.doc.version !== base) {
+                if (!snapshot || snapshot.doc.languageId !== language || snapshot.doc.version !== base) {
                     return { error: 'Resend document.', code: 'ESYNC' };
                 }
                 if (changes) {
-                    text = parsed.doc.getText();
+                    text = snapshot.doc.getText();
                     for (const { offset, length, text: insert } of changes) {
                         if (offset + length > text.length) return { error: 'Invalid document change.' };
                         text = text.slice(0, offset) + insert + text.slice(offset + length);
-                        if (text.length > 4194304) return { error: 'Document too large.' };
+                        if (text.length > limit) return { error: 'Document too large.' };
                     }
                 }
             }
             if (text !== undefined) {
-                if (text.length > 4194304) return { error: 'Document too large.' };
-                parsed = this.parse(TextDocument.create(uri, language, version, text));
+                if (text.length > limit) return { error: 'Document too large.' };
+                snapshot = { doc: TextDocument.create(uri, language, version, text) };
             }
-            if (!parsed || parsed.doc.version !== version) return { error: 'Resend document.', code: 'ESYNC' };
+            if (!snapshot || snapshot.doc.version !== version) return { error: 'Resend document.', code: 'ESYNC' };
+            if (snapshot.doc.getText().length > limit) return { error: 'Document too large.' };
             this.documents.delete(uri);
-            this.documents.set(uri, parsed);
+            this.documents.set(uri, snapshot);
             if (text !== undefined) {
                 let remaining = 8 * 1024 * 1024;
                 let slots = 32;
@@ -190,7 +205,9 @@ export class Languages {
                     if (remaining < 0 || --slots < 0) this.documents.delete(key);
                 }
             }
-            const result = await analyze(parsed, request, this.json);
+            if (action === 'words') return { result: words(snapshot.doc.getText(), request.options?.languageId) };
+            snapshot.parsed ??= this.parse(snapshot.doc);
+            const result = await analyze(snapshot.parsed, request, this.json);
             return { result: result ?? null };
         } catch {
             return { error: 'Unable to analyze document.' };

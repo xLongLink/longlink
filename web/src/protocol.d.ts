@@ -217,6 +217,7 @@ export interface LanguageRequest {
   op: "language";
   action:
     | "close"
+    | "words"
     | "validate"
     | "complete"
     | "hover"
@@ -234,7 +235,7 @@ export interface LanguageRequest {
     | "languageAt";
   uri: string;
   folder?: string;
-  language: "html" | "handlebars" | "css" | "scss" | "less" | "json" | "jsonc";
+  language: "html" | "handlebars" | "css" | "scss" | "less" | "json" | "jsonc" | "plaintext";
   version: number;
   base?: number;
   text?: string;

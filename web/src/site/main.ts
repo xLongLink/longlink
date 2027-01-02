@@ -103,17 +103,11 @@ function navigate(href: string, replace = false) {
 }
 
 function shell(target: SiteRoute, page: View = loading, error = false) {
-    const { home, connecting, server } = target;
     const choices = [{ id: '', name: 'Your account' }, ...organizations];
     const { id, groups } = navigation(target, user, organizations);
     const host: WorkspaceHost = {
-        home,
         account,
-        organization: id,
         user: user?.id ?? '',
-        navigate,
-        connecting,
-        server,
         dismiss: () => navigate(location.pathname + location.search, true)
     };
     const model: SidebarModel = {
@@ -128,7 +122,7 @@ function shell(target: SiteRoute, page: View = loading, error = false) {
         signIn: account.signIn,
         signOut: account.signOut
     };
-    const state = { model, host, error, page: home ? undefined : page };
+    const state = { model, host, error, page: target.home ? undefined : page };
     if (!app) {
         renderStatus();
         app = mount(Shell, {
