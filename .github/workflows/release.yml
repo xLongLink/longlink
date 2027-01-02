@@ -218,11 +218,11 @@ jobs:
         steps:
             - uses: actions/download-artifact@v8.0.2
               with:
-                  name: longlink-ide
+                  name: longlink
             - name: Create GitHub release
               uses: softprops/action-gh-release@v3.1.1
               with:
                   tag_name: ${{ github.ref_name }}
                   name: ${{ github.ref_name }}
                   generate_release_notes: true
-                  files: longlink-ide-*.tar.gz*
+                  files: longlink-*.tar.gz*

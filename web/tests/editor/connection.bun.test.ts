@@ -150,7 +150,7 @@ test('discovery rejects older servers before workspace edits can begin', async (
         fetch: () => Response.json({ name: 'project', status: 'idle' })
     });
     try {
-        await expect(discover(server.url.origin, 'test')).rejects.toThrow('Update longlink-ide');
+        await expect(discover(server.url.origin, 'test')).rejects.toThrow('Update longlink');
     } finally {
         await server.stop(true);
     }

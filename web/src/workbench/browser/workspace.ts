@@ -93,7 +93,7 @@ export async function open(session: Session | SampleSession) {
     const { project } = session;
     const remote = await connectWorkspace(project, session.connected);
     if (!remote) return;
-    const { origin, secret, workspace } = project;
+    const { origin, workspace } = project;
     const { folderUri, credentials, files, connection, reconnect, current } = remote;
     const key = `vswork.recovery:${origin}/${workspace.name}/${session.account.user?.id ?? ''}`;
     const client = await recoveryClient(key);
@@ -129,7 +129,7 @@ export async function open(session: Session | SampleSession) {
             const result = await socket.diff(input);
             return current() === socket ? result : undefined;
         },
-        workspaceChats: workspaceChats(origin, secret, workspace.chats),
+        workspaceChats: workspaceChats(origin, credentials, workspace.chats),
         workspaceGit: workspace.terminal
             ? (action, uri, value) => connection().git(action, uri ? files.relative(uri) : '', value)
             : undefined,
@@ -160,7 +160,7 @@ export async function open(session: Session | SampleSession) {
 }
 
 async function connectWorkspace(
-    { origin, secret, workspace }: Project,
+    { origin, secret, workspace, renew }: Project,
     connected: Session['connected']
 ) {
     const { name } = workspace;
@@ -192,12 +192,16 @@ async function connectWorkspace(
     }
 
     async function connect(refresh: boolean) {
+        if (refresh && renew) {
+            credentials.token = await renew();
+            if (closed) return;
+        }
         const socket = new Connection(origin, credentials, (event) => {
             if (closed || active !== socket) return;
             active = undefined;
             connected(false);
             const message = `Workspace disconnected (${event.code}). ${event.reason}`;
-            if (event.code === 1006 && Date.now() - lastRetry > 15000) {
+            if ((event.code === 1006 || (renew && event.code === 4003)) && Date.now() - lastRetry > 15000) {
                 lastRetry = Date.now();
                 void reconnect().catch(() => offerReconnect(message));
             } else {

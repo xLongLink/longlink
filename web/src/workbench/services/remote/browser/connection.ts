@@ -1,12 +1,12 @@
 import type { ChatRequest, Credentials, DiffRequest, FileChange, GitRequest, Operation, Reply, Workspace } from '@/protocol.js';
 import { isChange, isChat, isDiff, isReply } from '@/validators.js';
 
-export function workspaceChats(origin: string, token: string, mode: Workspace['chats']) {
+export function workspaceChats(origin: string, credentials: Credentials, mode: Workspace['chats']) {
     if (!mode) return;
     async function request(change?: ChatRequest) {
         const response = await fetch(`${origin}/v1/chats`, {
             method: change ? 'POST' : 'GET',
-            headers: { Authorization: `Bearer ${token}` },
+            headers: { Authorization: `Bearer ${credentials.token}` },
             body: change && JSON.stringify(change),
             redirect: 'error',
             signal: AbortSignal.timeout(change?.action === 'agent' ? 690000 : 15000)

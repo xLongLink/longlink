@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "bun src/server.ts",
-    "build": "bun build backend.js --outfile dist/979.js && bun build src/server.ts --compile --asset=dist/979.js --no-compile-autoload-dotenv --no-compile-autoload-bunfig --outfile dist/longlink-ide",
+    "build": "bun build backend.js --outfile dist/979.js && bun build src/server.ts --compile --asset=dist/979.js --no-compile-autoload-dotenv --no-compile-autoload-bunfig --outfile dist/longlink",
     "check": "bun check --no-script -p tsconfig.json",
     "typecheck": "bun run check",
     "test": "bun test ./tests",
@@ -18,11 +18,14 @@
   "version": "1.151.1",
   "packageManager": "bun@1.5.0",
   "dependencies": {
+    "@opentunnel/client": "^0.7.0",
     "@vscode/diff": "0.0.2-176",
     "@vscode/vscode-languagedetection": "1.0.23",
     "ajv": "^8",
     "diff": "^10.0.1",
+    "effect": "^4",
     "jsonc-parser": "3.3.1",
+    "undici": "7",
     "vscode-css-languageservice": "^7.0.0-next.4",
     "vscode-html-languageservice": "^6.0.0-next.3",
     "vscode-json-languageservice": "^6.0.0-next.5",

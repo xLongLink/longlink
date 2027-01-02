@@ -15,11 +15,11 @@ install_ide() {
 
     bin="$HOME/.local/bin"
     mkdir -p "$bin"
-    tmp=$(mktemp -d "$bin/.longlink-ide.XXXXXXXX")
+    tmp=$(mktemp -d "$bin/.longlink.XXXXXXXX")
     trap 'rm -rf "$tmp"' EXIT
     cd "$tmp"
     release=https://github.com/xLongLink/longlink/releases/latest/download
-    archive="longlink-ide-$os-$arch.tar.gz"
+    archive="longlink-$os-$arch.tar.gz"
     curl -fsSL --proto '=https' "$release/$archive.sha256" -o "$archive.sha256"
     curl -fsSL --proto '=https' "$release/$archive" -o "$archive"
     if command -v sha256sum >/dev/null 2>&1; then
@@ -27,13 +27,13 @@ install_ide() {
     else
         shasum -a 256 -c "$archive.sha256"
     fi
-    tar -xzf "$archive" longlink-ide
-    chmod 755 longlink-ide
-    mv -f longlink-ide "$bin/longlink-ide"
-    echo "Installed $bin/longlink-ide"
+    tar -xzf "$archive" longlink
+    chmod 755 longlink
+    mv -f longlink "$bin/longlink"
+    echo "Installed $bin/longlink"
     echo 'Run this in a trusted project directory:'
-    echo '  ~/.local/bin/longlink-ide .'
-    echo 'Open https://longlink.dev/ and paste the session token into Connect to Server.'
+    echo '  ~/.local/bin/longlink connect .'
+    echo 'Get a pairing code at https://longlink.dev/ under Connect to Server.'
     if ! command -v rg >/dev/null 2>&1; then
         echo 'Install ripgrep (rg) to enable workspace search.'
     fi

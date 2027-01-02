@@ -24,7 +24,7 @@ read -r WEB_TEST_PORT API_TEST_PORT SECOND_TEST_PORT < <(bun -e '
 ')
 export WEB_TEST_PORT API_TEST_PORT SECOND_TEST_PORT
 export WEB_ORIGIN="http://127.0.0.1:$WEB_TEST_PORT"
-server=${IDE_BIN:-ide/dist/longlink-ide}
+server=${IDE_BIN:-ide/dist/longlink}
 PORT=$API_TEST_PORT "$server" "$project" &
 first=$!
 PORT=$SECOND_TEST_PORT VSWORK_TOKEN="${VSWORK_TOKEN}-second" "$server" "$second" &
