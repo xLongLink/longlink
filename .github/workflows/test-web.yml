@@ -42,7 +42,8 @@ jobs:
                           - 'web/scripts/editor/**'
                           - 'web/server.ts'
                           - 'web/scripts/validators.ts'
-                          - 'web/tests/editor/**'
+                          - 'web/tests/editor/browser.sh'
+                          - 'web/tests/editor/browser/**'
                           - 'web/src/base/**'
                           - 'web/src/editor/**'
                           - 'web/src/platform/**'
@@ -75,7 +76,7 @@ jobs:
 
             - uses: oven-sh/setup-bun@v2.2.0
               with:
-                  bun-version-file: web/package.json
+                  bun-version: '1.5.0'
             - name: Install web dependencies
               working-directory: web
               run: bun install --frozen-lockfile
@@ -95,7 +96,7 @@ jobs:
 
             - name: Run tests
               working-directory: web
-              run: bun run test:platform
+              run: bun run test
 
     editor-tests:
         needs: changes
@@ -106,12 +107,10 @@ jobs:
             - uses: actions/checkout@v7.0.1
             - uses: oven-sh/setup-bun@v2.2.0
               with:
-                  bun-version-file: web/package.json
+                  bun-version: '1.5.0'
             - run: sudo apt-get update && sudo apt-get install -y ripgrep
             - run: bun install --cwd ide --frozen-lockfile
             - run: bun install --cwd web --frozen-lockfile
-            - run: bun run --cwd web test:editor
-              if: needs.changes.outputs.editor != 'false'
             - run: bun run --cwd web build:editor
             - run: web/node_modules/.bin/playwright install --with-deps chromium
             - name: Build and package the IDE for installation tests

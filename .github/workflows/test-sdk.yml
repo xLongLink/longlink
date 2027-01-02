@@ -37,7 +37,6 @@ jobs:
               with:
                   filters: |
                       frontend:
-                          - 'web/package.json'
                           - 'sdk/**'
                           - 'api/src/.static/kubernetes/solution.yml'
                           - '.github/workflows/test-sdk.yml'
@@ -54,7 +53,7 @@ jobs:
 
             - uses: oven-sh/setup-bun@v2.2.0
               with:
-                  bun-version-file: web/package.json
+                  bun-version: '1.5.0'
             - name: Check SDK release version
               run: |
                   if [[ "$GITHUB_EVENT_NAME" == push && "$VERSION" != "$GITHUB_REF_NAME" ]]; then

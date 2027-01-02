@@ -13,7 +13,11 @@
 
 # Development-only source
 api/Dockerfile
+api/openapi
+api/scripts
 api/tests
+web/.build
+web/knip.ts
 web/tests
 **/.codex
 **/CONTRIBUTING.md

@@ -64,6 +64,7 @@ def mysql_server() -> Iterator[MySqlContainer]:
         dbname="longlink",
         dialect="pymysql",
     )
+    container.with_tmpfs_mount("/var/lib/mysql", "size=512m")
 
     with container:
         yield container
