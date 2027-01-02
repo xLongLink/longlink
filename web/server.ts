@@ -6,10 +6,17 @@ import { workers } from '@web/scripts/editor/workbench/targets';
 import { missing, pages } from '@web/scripts/pages';
 
 import site from '@/site/index.html';
+import { sitePaths } from '@/site/paths';
 import workspace from '@/workspace.html';
 
 const source = resolve(import.meta.dir, 'src');
 const documents = await pages();
+const siteRoutes: Record<string, typeof site> = { '/': site };
+for (const path of sitePaths) {
+    const route = path.replace('{organization}', ':organization');
+    siteRoutes[route] = site;
+    siteRoutes[`${route}/`] = site;
+}
 
 function editorRoutes() {
     const routes: Bun.Serve.Routes<undefined, string> = { '/editor/workspace.html': workspace };
@@ -34,15 +41,8 @@ export default {
     port: 5173,
     development: true,
     routes: {
-        '/': site,
-        '/editor': site,
-        '/editor/': site,
+        ...siteRoutes,
         ...(import.meta.main ? editorRoutes() : {}),
-        '/login': site,
-        '/auth/*': site,
-        '/admin/*': site,
-        '/user/*': site,
-        '/orgs/*': site,
         '/site.css': Bun.file('public/site.css'),
         '/favicon.svg': Bun.file('public/favicon.svg'),
         '/index.html': (request: Request) => {
