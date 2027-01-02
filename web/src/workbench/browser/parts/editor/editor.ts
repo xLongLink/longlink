@@ -9,14 +9,7 @@ import { coalesce } from '@/base/common/arrays.js';
 import { Event } from '@/base/common/event.js';
 import { IDisposable } from '@/base/common/lifecycle.js';
 import { isObject } from '@/base/common/types.js';
-import {
-    BooleanVerifier,
-    EnumVerifier,
-    NumberVerifier,
-    ObjectVerifier,
-    SetVerifier,
-    verifyObject
-} from '@/base/common/verifier.js';
+import * as z from 'zod/mini';
 import { IMenuActionOptions, MenuId } from '@/platform/actions/common/actions.js';
 import {
     IConfigurationChangeEvent,
@@ -130,6 +123,75 @@ export const DEFAULT_EDITOR_PART_OPTIONS: IEditorPartOptions = {
     }
 };
 
+const defaults = DEFAULT_EDITOR_PART_OPTIONS;
+const editorPartOptions = z.object({
+    wrapTabs: z.catch(z.boolean(), defaults.wrapTabs),
+    scrollToSwitchTabs: z.catch(z.boolean(), defaults.scrollToSwitchTabs),
+    highlightModifiedTabs: z.catch(z.boolean(), defaults.highlightModifiedTabs),
+    tabActionReserveSpace: z.catch(z.boolean(), defaults.tabActionReserveSpace),
+    tabActionCloseVisibility: z.catch(z.boolean(), defaults.tabActionCloseVisibility),
+    tabActionUnpinVisibility: z.catch(z.boolean(), defaults.tabActionUnpinVisibility),
+    showTabIndex: z.catch(z.boolean(), defaults.showTabIndex),
+    alwaysShowEditorActions: z.catch(z.boolean(), defaults.alwaysShowEditorActions),
+    pinnedTabsOnSeparateRow: z.catch(z.boolean(), defaults.pinnedTabsOnSeparateRow),
+    focusRecentEditorAfterClose: z.catch(z.boolean(), defaults.focusRecentEditorAfterClose),
+    showIcons: z.catch(z.boolean(), defaults.showIcons),
+    enablePreview: z.catch(z.boolean(), defaults.enablePreview),
+    enablePreviewFromQuickOpen: z.catch(z.boolean(), defaults.enablePreviewFromQuickOpen),
+    enablePreviewFromCodeNavigation: z.catch(z.boolean(), defaults.enablePreviewFromCodeNavigation),
+    closeOnFileDelete: z.catch(z.boolean(), defaults.closeOnFileDelete),
+    closeEmptyGroups: z.catch(z.boolean(), defaults.closeEmptyGroups),
+    revealIfOpen: z.catch(z.boolean(), defaults.revealIfOpen),
+    swipeToNavigate: z.catch(z.boolean(), defaults.swipeToNavigate),
+    mouseBackForwardToNavigate: z.catch(z.boolean(), defaults.mouseBackForwardToNavigate),
+    restoreViewState: z.catch(z.boolean(), defaults.restoreViewState),
+    splitOnDragAndDrop: z.catch(z.boolean(), defaults.splitOnDragAndDrop),
+    allowDropIntoGroup: z.catch(z.boolean(), defaults.allowDropIntoGroup),
+    dragToOpenWindow: z.catch(z.boolean(), defaults.dragToOpenWindow),
+    centeredLayoutFixedWidth: z.catch(z.boolean(), defaults.centeredLayoutFixedWidth),
+    hasIcons: z.catch(z.boolean(), defaults.hasIcons),
+    tabSizingFixedMinWidth: z.catch(z.number(), defaults.tabSizingFixedMinWidth),
+    tabSizingFixedMaxWidth: z.catch(z.number(), defaults.tabSizingFixedMaxWidth),
+    showTabs: z.catch(z.enum(['multiple', 'single', 'none']), defaults.showTabs),
+    tabActionLocation: z.catch(z.enum(['left', 'right']), defaults.tabActionLocation),
+    tabSizing: z.catch(z.enum(['fit', 'shrink', 'fixed']), defaults.tabSizing),
+    pinnedTabSizing: z.catch(z.enum(['normal', 'compact', 'shrink']), defaults.pinnedTabSizing),
+    tabHeight: z.catch(z.enum(['default', 'compact']), defaults.tabHeight),
+    preventPinnedEditorClose: z.catch(
+        z.enum(['keyboardAndMouse', 'keyboard', 'mouse', 'never']),
+        defaults.preventPinnedEditorClose
+    ),
+    titleScrollbarSizing: z.catch(z.enum(['default', 'large']), defaults.titleScrollbarSizing),
+    titleScrollbarVisibility: z.catch(z.enum(['auto', 'visible', 'hidden']), defaults.titleScrollbarVisibility),
+    openPositioning: z.catch(z.enum(['left', 'right', 'first', 'last']), defaults.openPositioning),
+    openSideBySideDirection: z.catch(z.enum(['right', 'down']), defaults.openSideBySideDirection),
+    labelFormat: z.catch(z.enum(['default', 'short', 'medium', 'long']), defaults.labelFormat),
+    splitInGroupLayout: z.catch(z.enum(['vertical', 'horizontal']), defaults.splitInGroupLayout),
+    splitSizing: z.catch(z.enum(['distribute', 'split', 'auto']), defaults.splitSizing),
+    doubleClickTabToToggleEditorGroupSizes: z.catch(
+        z.enum(['maximize', 'expand', 'off']),
+        defaults.doubleClickTabToToggleEditorGroupSizes
+    ),
+    editorActionsLocation: z.catch(z.enum(['default', 'titleBar', 'hidden']), defaults.editorActionsLocation),
+    autoLockGroups: z.custom<Set<string>>((value) => value instanceof Set),
+    limit: z.catch(
+        z.object({
+            enabled: z.catch(z.boolean(), defaults.limit.enabled),
+            value: z.catch(z.number(), defaults.limit.value),
+            perEditorGroup: z.catch(z.boolean(), defaults.limit.perEditorGroup),
+            excludeDirty: z.catch(z.boolean(), defaults.limit.excludeDirty)
+        }),
+        () => defaults.limit
+    ),
+    decorations: z.catch(
+        z.object({
+            badges: z.catch(z.boolean(), defaults.decorations.badges),
+            colors: z.catch(z.boolean(), defaults.decorations.colors)
+        }),
+        () => defaults.decorations
+    )
+});
+
 export function impactsEditorPartOptions(event: IConfigurationChangeEvent): boolean {
     return (
         event.affectsConfiguration('workbench.editor') ||
@@ -168,117 +230,12 @@ export function getEditorPartOptions(
         options.tabHeight = windowConfig.window.density.editorTabHeight;
     }
 
-    return validateEditorPartOptions(options);
-}
-
-function validateEditorPartOptions(options: IEditorPartOptions): IEditorPartOptions {
     // Migrate: Show tabs (config migration kicks in very late and can cause flicker otherwise)
     if (typeof options.showTabs === 'boolean') {
         options.showTabs = options.showTabs ? 'multiple' : 'single';
     }
 
-    return verifyObject<IEditorPartOptions>(
-        {
-            wrapTabs: new BooleanVerifier(DEFAULT_EDITOR_PART_OPTIONS.wrapTabs),
-            scrollToSwitchTabs: new BooleanVerifier(DEFAULT_EDITOR_PART_OPTIONS.scrollToSwitchTabs),
-            highlightModifiedTabs: new BooleanVerifier(DEFAULT_EDITOR_PART_OPTIONS.highlightModifiedTabs),
-            tabActionReserveSpace: new BooleanVerifier(DEFAULT_EDITOR_PART_OPTIONS.tabActionReserveSpace),
-            tabActionCloseVisibility: new BooleanVerifier(DEFAULT_EDITOR_PART_OPTIONS.tabActionCloseVisibility),
-            tabActionUnpinVisibility: new BooleanVerifier(DEFAULT_EDITOR_PART_OPTIONS.tabActionUnpinVisibility),
-            showTabIndex: new BooleanVerifier(DEFAULT_EDITOR_PART_OPTIONS.showTabIndex),
-            alwaysShowEditorActions: new BooleanVerifier(DEFAULT_EDITOR_PART_OPTIONS.alwaysShowEditorActions),
-            pinnedTabsOnSeparateRow: new BooleanVerifier(DEFAULT_EDITOR_PART_OPTIONS.pinnedTabsOnSeparateRow),
-            focusRecentEditorAfterClose: new BooleanVerifier(DEFAULT_EDITOR_PART_OPTIONS.focusRecentEditorAfterClose),
-            showIcons: new BooleanVerifier(DEFAULT_EDITOR_PART_OPTIONS.showIcons),
-            enablePreview: new BooleanVerifier(DEFAULT_EDITOR_PART_OPTIONS.enablePreview),
-            enablePreviewFromQuickOpen: new BooleanVerifier(DEFAULT_EDITOR_PART_OPTIONS.enablePreviewFromQuickOpen),
-            enablePreviewFromCodeNavigation: new BooleanVerifier(
-                DEFAULT_EDITOR_PART_OPTIONS.enablePreviewFromCodeNavigation
-            ),
-            closeOnFileDelete: new BooleanVerifier(DEFAULT_EDITOR_PART_OPTIONS.closeOnFileDelete),
-            closeEmptyGroups: new BooleanVerifier(DEFAULT_EDITOR_PART_OPTIONS.closeEmptyGroups),
-            revealIfOpen: new BooleanVerifier(DEFAULT_EDITOR_PART_OPTIONS.revealIfOpen),
-            swipeToNavigate: new BooleanVerifier(DEFAULT_EDITOR_PART_OPTIONS.swipeToNavigate),
-            mouseBackForwardToNavigate: new BooleanVerifier(DEFAULT_EDITOR_PART_OPTIONS.mouseBackForwardToNavigate),
-            restoreViewState: new BooleanVerifier(DEFAULT_EDITOR_PART_OPTIONS.restoreViewState),
-            splitOnDragAndDrop: new BooleanVerifier(DEFAULT_EDITOR_PART_OPTIONS.splitOnDragAndDrop),
-            allowDropIntoGroup: new BooleanVerifier(DEFAULT_EDITOR_PART_OPTIONS.allowDropIntoGroup),
-            dragToOpenWindow: new BooleanVerifier(DEFAULT_EDITOR_PART_OPTIONS.dragToOpenWindow),
-            centeredLayoutFixedWidth: new BooleanVerifier(DEFAULT_EDITOR_PART_OPTIONS.centeredLayoutFixedWidth),
-            hasIcons: new BooleanVerifier(DEFAULT_EDITOR_PART_OPTIONS.hasIcons),
-
-            tabSizingFixedMinWidth: new NumberVerifier(DEFAULT_EDITOR_PART_OPTIONS.tabSizingFixedMinWidth),
-            tabSizingFixedMaxWidth: new NumberVerifier(DEFAULT_EDITOR_PART_OPTIONS.tabSizingFixedMaxWidth),
-
-            showTabs: new EnumVerifier(DEFAULT_EDITOR_PART_OPTIONS.showTabs, ['multiple', 'single', 'none']),
-            tabActionLocation: new EnumVerifier(DEFAULT_EDITOR_PART_OPTIONS.tabActionLocation, ['left', 'right']),
-            tabSizing: new EnumVerifier(DEFAULT_EDITOR_PART_OPTIONS.tabSizing, ['fit', 'shrink', 'fixed']),
-            pinnedTabSizing: new EnumVerifier(DEFAULT_EDITOR_PART_OPTIONS.pinnedTabSizing, [
-                'normal',
-                'compact',
-                'shrink'
-            ]),
-            tabHeight: new EnumVerifier(DEFAULT_EDITOR_PART_OPTIONS.tabHeight, ['default', 'compact']),
-            preventPinnedEditorClose: new EnumVerifier(DEFAULT_EDITOR_PART_OPTIONS.preventPinnedEditorClose, [
-                'keyboardAndMouse',
-                'keyboard',
-                'mouse',
-                'never'
-            ]),
-            titleScrollbarSizing: new EnumVerifier(DEFAULT_EDITOR_PART_OPTIONS.titleScrollbarSizing, [
-                'default',
-                'large'
-            ]),
-            titleScrollbarVisibility: new EnumVerifier(DEFAULT_EDITOR_PART_OPTIONS.titleScrollbarVisibility, [
-                'auto',
-                'visible',
-                'hidden'
-            ]),
-            openPositioning: new EnumVerifier(DEFAULT_EDITOR_PART_OPTIONS.openPositioning, [
-                'left',
-                'right',
-                'first',
-                'last'
-            ]),
-            openSideBySideDirection: new EnumVerifier(DEFAULT_EDITOR_PART_OPTIONS.openSideBySideDirection, [
-                'right',
-                'down'
-            ]),
-            labelFormat: new EnumVerifier(DEFAULT_EDITOR_PART_OPTIONS.labelFormat, [
-                'default',
-                'short',
-                'medium',
-                'long'
-            ]),
-            splitInGroupLayout: new EnumVerifier(DEFAULT_EDITOR_PART_OPTIONS.splitInGroupLayout, [
-                'vertical',
-                'horizontal'
-            ]),
-            splitSizing: new EnumVerifier(DEFAULT_EDITOR_PART_OPTIONS.splitSizing, ['distribute', 'split', 'auto']),
-            doubleClickTabToToggleEditorGroupSizes: new EnumVerifier(
-                DEFAULT_EDITOR_PART_OPTIONS.doubleClickTabToToggleEditorGroupSizes,
-                ['maximize', 'expand', 'off']
-            ),
-            editorActionsLocation: new EnumVerifier(DEFAULT_EDITOR_PART_OPTIONS.editorActionsLocation, [
-                'default',
-                'titleBar',
-                'hidden'
-            ]),
-            autoLockGroups: new SetVerifier<string>(DEFAULT_EDITOR_PART_OPTIONS.autoLockGroups),
-
-            limit: new ObjectVerifier<IEditorPartLimitOptions>(DEFAULT_EDITOR_PART_OPTIONS.limit, {
-                enabled: new BooleanVerifier(DEFAULT_EDITOR_PART_OPTIONS.limit.enabled),
-                value: new NumberVerifier(DEFAULT_EDITOR_PART_OPTIONS.limit.value),
-                perEditorGroup: new BooleanVerifier(DEFAULT_EDITOR_PART_OPTIONS.limit.perEditorGroup),
-                excludeDirty: new BooleanVerifier(DEFAULT_EDITOR_PART_OPTIONS.limit.excludeDirty)
-            }),
-            decorations: new ObjectVerifier<IEditorPartDecorationOptions>(DEFAULT_EDITOR_PART_OPTIONS.decorations, {
-                badges: new BooleanVerifier(DEFAULT_EDITOR_PART_OPTIONS.decorations.badges),
-                colors: new BooleanVerifier(DEFAULT_EDITOR_PART_OPTIONS.decorations.colors)
-            })
-        },
-        options
-    );
+    return editorPartOptions.parse(options);
 }
 
 /**

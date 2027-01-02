@@ -7,16 +7,7 @@ import { onUnexpectedError } from '@/base/common/errors.js';
 import { KeyCode, KeyMod } from '@/base/common/keyCodes.js';
 import { asyncTransaction, transaction } from '@/base/common/observable.js';
 import { splitLines } from '@/base/common/strings.js';
-import {
-    vBoolean,
-    vObj,
-    vOptionalProp,
-    vString,
-    vUnchecked,
-    vUndefined,
-    vUnion,
-    vWithJsonSchemaRef
-} from '@/base/common/validation.js';
+import * as z from 'zod/mini';
 import * as nls from '@/nls.js';
 import { CONTEXT_ACCESSIBILITY_MODE_ENABLED } from '@/platform/accessibility/common/accessibility.js';
 import { Action2, MenuId } from '@/platform/actions/common/actions.js';
@@ -95,14 +86,13 @@ export function inlineCompletionProviderGetMatcher(provider: InlineCompletionsPr
     return result;
 }
 
-const argsValidator = vUnion(
-    vObj({
-        showNoResultNotification: vOptionalProp(vBoolean()),
-        providerId: vOptionalProp(vWithJsonSchemaRef(providerIdSchemaUri, vString())),
-        explicit: vOptionalProp(vBoolean()),
-        changeHintData: vOptionalProp(vUnchecked())
-    }),
-    vUndefined()
+const triggerOptions = z.optional(
+    z.object({
+        showNoResultNotification: z.optional(z.boolean()),
+        providerId: z.optional(z.string()),
+        explicit: z.optional(z.boolean()),
+        changeHintData: z.optional(z.unknown())
+    })
 );
 
 export class TriggerInlineSuggestionAction extends EditorAction {
@@ -124,7 +114,15 @@ export class TriggerInlineSuggestionAction extends EditorAction {
                             'Options for triggering inline suggestions.'
                         ),
                         isOptional: true,
-                        schema: argsValidator.getJSONSchema()
+                        schema: {
+                            type: 'object',
+                            properties: {
+                                showNoResultNotification: { type: 'boolean' },
+                                providerId: { $ref: providerIdSchemaUri },
+                                explicit: { type: 'boolean' },
+                                changeHintData: {}
+                            }
+                        }
                     }
                 ]
             }
@@ -137,7 +135,7 @@ export class TriggerInlineSuggestionAction extends EditorAction {
 
         const controller = InlineCompletionsController.get(editor);
 
-        const validatedArgs = argsValidator.validateOrThrow(args);
+        const validatedArgs = triggerOptions.parse(args);
 
         const provider = validatedArgs?.providerId
             ? languageFeaturesService.inlineCompletionsProvider

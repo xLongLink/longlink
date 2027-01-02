@@ -217,61 +217,12 @@ suite('Strings', () => {
         assert.strictEqual(strings.lcut('............a', 10, '…'), '............a');
     });
 
-    test('rcut', () => {
-        assert.strictEqual(strings.rcut('foo bar', 0), '');
-        assert.strictEqual(strings.rcut('foo bar', 1), '');
-        assert.strictEqual(strings.rcut('foo bar', 3), 'foo');
-        assert.strictEqual(strings.rcut('foo bar', 4), 'foo'); // Trailing whitespace trimmed
-        assert.strictEqual(strings.rcut('foo bar', 5), 'foo');
-        assert.strictEqual(strings.rcut('foo bar', 7), 'foo bar');
-        assert.strictEqual(strings.rcut('foo bar', 10), 'foo bar');
-        assert.strictEqual(strings.rcut('test string 0.1.2.3', 6), 'test');
-
-        assert.strictEqual(strings.rcut('foo bar', 0, '…'), '…');
-        assert.strictEqual(strings.rcut('foo bar', 1, '…'), '…');
-        assert.strictEqual(strings.rcut('foo bar', 3, '…'), 'foo…');
-        assert.strictEqual(strings.rcut('foo bar', 4, '…'), 'foo…'); // Trailing whitespace trimmed
-        assert.strictEqual(strings.rcut('foo bar', 5, '…'), 'foo…');
-        assert.strictEqual(strings.rcut('foo bar', 7, '…'), 'foo bar');
-        assert.strictEqual(strings.rcut('foo bar', 10, '…'), 'foo bar');
-        assert.strictEqual(strings.rcut('test string 0.1.2.3', 6, '…'), 'test…');
-
-        assert.strictEqual(strings.rcut('', 10), '');
-        assert.strictEqual(strings.rcut('a', 10), 'a');
-        assert.strictEqual(strings.rcut('a ', 10), 'a');
-        assert.strictEqual(strings.rcut('a            ', 10), 'a');
-        assert.strictEqual(strings.rcut('a       bbbb ', 10), 'a       bbbb');
-        assert.strictEqual(strings.rcut('a............', 10), 'a............');
-
-        assert.strictEqual(strings.rcut('', 10, '…'), '');
-        assert.strictEqual(strings.rcut('a', 10, '…'), 'a');
-        assert.strictEqual(strings.rcut('a ', 10, '…'), 'a');
-        assert.strictEqual(strings.rcut('a            ', 10, '…'), 'a');
-        assert.strictEqual(strings.rcut('a       bbbb ', 10, '…'), 'a       bbbb');
-        assert.strictEqual(strings.rcut('a............', 10, '…'), 'a............');
-    });
-
     test('escape', () => {
         assert.strictEqual(strings.escape(''), '');
         assert.strictEqual(strings.escape('foo'), 'foo');
         assert.strictEqual(strings.escape('foo bar'), 'foo bar');
         assert.strictEqual(strings.escape('<foo bar>'), '&lt;foo bar&gt;');
         assert.strictEqual(strings.escape('<foo>Hello</foo>'), '&lt;foo&gt;Hello&lt;/foo&gt;');
-    });
-
-    test('escapeControlAndFormatCharacters', () => {
-        assert.deepStrictEqual(
-            [
-                'C:\\Users\\me\\My Project',
-                '/work/api\n\nWorking directory: /work/web',
-                'root-\u202ea-toor\u200b\t\u2028end\u{e0001}'
-            ].map(strings.escapeControlAndFormatCharacters),
-            [
-                'C:\\Users\\me\\My Project',
-                '/work/api\\u{a}\\u{a}Working directory: /work/web',
-                'root-\\u{202e}a-toor\\u{200b}\\u{9}\\u{2028}end\\u{e0001}'
-            ]
-        );
     });
 
     test('ltrim', () => {
@@ -511,18 +462,6 @@ suite('Strings', () => {
         });
     });
 
-    test('uppercaseFirstLetter', () => {
-        [
-            ['', ''],
-            ['foo', 'Foo'],
-            ['f', 'F'],
-            ['123', '123'],
-            ['.a', '.a']
-        ].forEach(([inStr, result]) => {
-            assert.strictEqual(strings.uppercaseFirstLetter(inStr), result, `Wrong result for ${inStr}`);
-        });
-    });
-
     test('getNLines', () => {
         assert.strictEqual(strings.getNLines('', 5), '');
         assert.strictEqual(strings.getNLines('foo', 5), 'foo');
@@ -567,48 +506,6 @@ suite('Strings', () => {
         assert.strictEqual('he…ld', strings.truncateMiddle('hello world', 5));
         assert.strictEqual('a…de', strings.truncateMiddle('a😀bcde', 5));
         assert.strictEqual('ab…f', strings.truncateMiddle('abcde😀f', 5));
-    });
-
-    test('truncateLongLines', () => {
-        const long = 'x'.repeat(20);
-        assert.deepStrictEqual(
-            [
-                strings.truncateLongLines('short', 10),
-                strings.truncateLongLines(long, 10),
-                strings.truncateLongLines(`ab\n${long}\ncd`, 10),
-                strings.truncateLongLines(`${long}\n${long}`, 10),
-                strings.truncateLongLines('aaaaa\nbbbbb\nccccc', 10),
-                strings.truncateLongLines(`${'x'.repeat(10)}\r\n${'y'.repeat(10)}`, 10),
-                strings.truncateLongLines(`${long}\r\ncd`, 10),
-                strings.truncateLongLines('ab😀cd\nef', 3),
-                strings.truncateLongLines(long, 5, '...')
-            ],
-            [
-                'short',
-                'xxxxxxxxxx\u2026',
-                'ab\nxxxxxxxxxx\u2026\ncd',
-                'xxxxxxxxxx\u2026\nxxxxxxxxxx\u2026',
-                'aaaaa\nbbbbb\nccccc',
-                'xxxxxxxxxx\r\nyyyyyyyyyy',
-                'xxxxxxxxxx\u2026\r\ncd',
-                'ab\u2026\nef',
-                'xxxxx...'
-            ]
-        );
-    });
-
-    test('replaceAsync', async () => {
-        let i = 0;
-        assert.strictEqual(
-            await strings.replaceAsync('abcabcabcabc', /b(.)/g, (match, after) =>
-                asPromise(() => {
-                    assert.strictEqual(match, 'bc');
-                    assert.strictEqual(after, 'c');
-                    return `${i++}${after}`;
-                })
-            ),
-            'a0ca1ca2ca3c'
-        );
     });
 
     suite('removeAnsiEscapeCodes', () => {

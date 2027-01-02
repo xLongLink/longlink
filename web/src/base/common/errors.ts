@@ -76,21 +76,6 @@ export function setUnexpectedErrorHandler(newUnexpectedErrorHandler: ErrorListen
 }
 
 /**
- * Returns if the error is a SIGPIPE error. SIGPIPE errors should generally be
- * logged at most once, to avoid a loop.
- *
- * @see https://github.com/microsoft/vscode-remote-release/issues/6481
- */
-export function isSigPipeError(e: unknown): e is Error {
-    if (!e || typeof e !== 'object') {
-        return false;
-    }
-
-    const cast = e as Record<string, string | undefined>;
-    return cast.code === 'EPIPE' && cast.syscall?.toUpperCase() === 'WRITE';
-}
-
-/**
  * This function should only be called with errors that indicate a bug in the product.
  * E.g. buggy extensions/invalid user-input/network issues should not be able to trigger this code path.
  * If they are, this indicates there is also a bug in the product.
@@ -314,10 +299,6 @@ export class NotSupportedError extends Error {
             this.message = message;
         }
     }
-}
-
-export class ExpectedError extends Error {
-    readonly isExpected = true;
 }
 
 /**
