@@ -80,7 +80,12 @@ export const zCurrentUser = z.object({
         'system',
         'light',
         'dark'
-    ])
+    ]),
+    preferences: z.record(z.string(), z.union([
+        z.boolean(),
+        z.number(),
+        z.string()
+    ])).optional()
 });
 
 /**
@@ -94,6 +99,60 @@ export const zDatabaseState = z.enum([
     'sleeping',
     'waking'
 ]);
+
+/**
+ * EditorPreferences
+ *
+ * Portable user overrides. Explicit null resets one setting to its default.
+ */
+export const zEditorPreferences = z.object({
+    'editor.tabSize': z.int().gte(1).lte(64).nullish(),
+    'editor.fontSize': z.number().gte(6).lte(100).nullish(),
+    'editor.fontFamily': z.string().max(512).nullish(),
+    'editor.lineHeight': z.number().gte(0).lte(150).nullish(),
+    'editor.minimap.enabled': z.boolean().nullish(),
+    'editor.insertSpaces': z.boolean().nullish(),
+    'editor.formatOnSave': z.boolean().nullish(),
+    'editor.formatOnType': z.boolean().nullish(),
+    'editor.formatOnPaste': z.boolean().nullish(),
+    'editor.mouseWheelZoom': z.boolean().nullish(),
+    'editor.detectIndentation': z.boolean().nullish(),
+    'editor.wordWrap': z.enum([
+        'off',
+        'on',
+        'wordWrapColumn',
+        'bounded'
+    ]).nullish(),
+    'editor.lineNumbers': z.enum([
+        'off',
+        'on',
+        'relative',
+        'interval'
+    ]).nullish(),
+    'editor.renderWhitespace': z.enum([
+        'none',
+        'boundary',
+        'selection',
+        'trailing',
+        'all'
+    ]).nullish(),
+    'files.trimTrailingWhitespace': z.boolean().nullish(),
+    'files.insertFinalNewline': z.boolean().nullish(),
+    'files.autoSaveDelay': z.int().gte(0).lte(86400000).nullish(),
+    'files.autoSave': z.enum([
+        'off',
+        'afterDelay',
+        'onFocusChange',
+        'onWindowChange'
+    ]).nullish(),
+    'window.zoomLevel': z.number().gte(-8).lte(8).nullish(),
+    'workbench.colorTheme': z.string().max(256).nullish(),
+    'workbench.iconTheme': z.string().max(256).nullish(),
+    'breadcrumbs.enabled': z.boolean().nullish(),
+    'workbench.statusBar.visible': z.boolean().nullish(),
+    'terminal.integrated.fontSize': z.int().gte(6).lte(100).nullish(),
+    'workbench.sideBar.location': z.enum(['left', 'right']).nullish()
+});
 
 /**
  * EmailPayload
@@ -672,7 +731,8 @@ export const zUserUpdate = z.object({
         'system',
         'light',
         'dark'
-    ]).nullish()
+    ]).nullish(),
+    preferences: zEditorPreferences.nullish()
 });
 
 /**

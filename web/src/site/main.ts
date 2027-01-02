@@ -1,28 +1,44 @@
 import { html, render } from 'lit';
 import { keyed } from 'lit/directives/keyed.js';
+import { createRef, ref } from 'lit/directives/ref.js';
 
 import { api, ApiError, read } from '@/lib/api';
 import { appearanceCacheKey, clearAppearanceCache } from '@/lib/appearance';
 import { zCurrentUser, zUserOrganizationMembership } from '@/lib/generated/platform-api-v1/zod.gen';
 import { navigation } from '@/site/layouts/navigation';
+import { fallbackAvatar } from '@/site/layouts/sidebar';
 import type { Session } from '@/workbench/browser/session';
-import '@/site/layouts/sidebar';
 import '@/site/workspaces/workspaces';
-import { createRef, ref } from 'lit/directives/ref.js';
-
 import { organization } from '@/site/dialogs/organization';
+import { profile } from '@/site/dialogs/profile';
+import { openSettings } from '@/site/dialogs/settings';
 import { signIn } from '@/site/dialogs/sign-in';
 import { message } from '@/site/forms';
 import type { EditorSidebar, SidebarModel } from '@/site/layouts/sidebar';
+import { Preferences } from '@/site/preferences';
 import type { WorkspaceHost, Workspaces } from '@/site/workspaces/workspaces';
 import '@/site/index.css';
 import '@vscode/codicons/dist/codicon.css';
 import '@/site/editor.css';
 
-const sidebar = createRef<EditorSidebar>();
-const organizationDialog = createRef<HTMLDialogElement>();
 const root = document.getElementById('root')!;
+const organizationDialog = createRef<HTMLDialogElement>();
+const sidebar = createRef<EditorSidebar>();
+const createOrganization = () => organizationDialog.value?.showModal();
 const account: Session['account'] = Object.assign(new EventTarget(), {
+    showMenu: (settings: () => void) => sidebar.value?.showMenu(settings),
+    renderProfile(container: HTMLElement) {
+        if (!user) return;
+        const id = user.id;
+        render(
+            profile(user, (updated) => {
+                if (user?.id !== id || updated.id !== id) return;
+                setUser(updated);
+                if (sidebar.value) sidebar.value.model = { ...sidebar.value.model, user: updated };
+            }),
+            container
+        );
+    },
     signIn: () => void signIn(() => route(true)),
     signOut: async () => {
         if (
@@ -30,6 +46,7 @@ const account: Session['account'] = Object.assign(new EventTarget(), {
             !confirm('Sign out and close all editors? Unsaved changes may be lost.')
         )
             return;
+        await preferences?.flush();
         await api('/api/v1/auth/logout', 'POST');
         setUser(null);
         history.replaceState(null, '', '/');
@@ -38,17 +55,29 @@ const account: Session['account'] = Object.assign(new EventTarget(), {
 });
 type User = ReturnType<typeof zCurrentUser.parse>;
 let user: User | null = null;
+let preferences: Preferences | undefined;
 let organizations: SidebarModel['organizations'] = [];
 let request: AbortController;
 let accountLoaded = false;
 
 function setUser(value: User | null) {
     if (!value) clearAppearanceCache();
-    if (user?.id !== value?.id) organizations = [];
+    if (user?.id !== value?.id) {
+        organizations = [];
+        preferences?.dispose();
+        preferences = value ? new Preferences(value.id, value.preferences ?? {}) : undefined;
+        account.preferences = preferences;
+    } else if (value?.preferences) {
+        preferences?.load(value.preferences);
+    }
     user = value;
     const avatar = value && URL.parse(value.avatar);
     account.user = value
-        ? { ...value, avatar: avatar && ['http:', 'https:'].includes(avatar.protocol) ? avatar.href : '' }
+        ? {
+              ...value,
+              fallbackAvatar: fallbackAvatar(value.name),
+              avatar: avatar && ['http:', 'https:'].includes(avatar.protocol) ? avatar.href : ''
+          }
         : undefined;
     account.dispatchEvent(new Event('change'));
     const theme = value?.theme ?? 'system';
@@ -65,17 +94,17 @@ function navigate(href: string, state?: string, replace = false) {
     void route();
 }
 
-function shell(error = false) {
-    const home = location.pathname === '/';
-    const requested =
-        location.pathname.match(/^\/orgs\/([^/]+)/)?.[1] ?? new URLSearchParams(location.search).get('organization');
+function shell(path: string, error = false) {
+    const home = path === '/';
+    const requested = home
+        ? new URLSearchParams(location.search).get('organization')
+        : path.match(/^\/orgs\/([^/]+)/)?.[1];
     const choices = [{ id: '', name: 'Your account' }, ...organizations];
     const id = organizations.find((org) => org.id === requested)?.id ?? '';
     const groups = navigation(id, user, location, organizations);
     const host: WorkspaceHost = {
         home,
         account,
-        groups,
         organizations: choices,
         organization: id,
         user: user?.id ?? '',
@@ -93,9 +122,10 @@ function shell(error = false) {
         groups,
         navigate,
         route: `${user?.id ?? ''}:${location.href}`,
+        createOrganization,
+        settings: () => openSettings(account),
         signIn: account.signIn,
-        signOut: account.signOut,
-        create: () => organizationDialog.value?.showModal()
+        signOut: account.signOut
     };
     render(
         html`<div class="editor-shell">
@@ -142,11 +172,22 @@ async function route(refresh = false) {
     if (path === '/editor') return navigate(`/${location.search}${location.hash}`, undefined, true);
     if (path === '/user/settings' && location.hash === '#organizations')
         return navigate('/user/organizations' + location.search, undefined, true);
+    if (path === '/user/settings') {
+        history.replaceState(null, '', '/');
+        await route();
+        if (user) openSettings(account);
+        else
+            await signIn(async () => {
+                await route(true);
+                if (user) openSettings(account);
+            });
+        return;
+    }
     const editor = isEditor(path);
     const home = path === '/';
     let target = root;
     if (editor && (!home || accountLoaded)) {
-        shell();
+        shell(path);
         if (!home) target = root.querySelector('main.settings')!;
     }
     if (!home || (editor && !accountLoaded && !root.childElementCount))
@@ -171,7 +212,7 @@ async function route(refresh = false) {
             organizations = rows.map((row) => row.organization);
         }
         accountLoaded = true;
-        shell();
+        shell(path);
         if (home) return;
         if (!user) {
             render(html`<button @click=${account.signIn}>Sign in</button>`, target);
@@ -181,6 +222,7 @@ async function route(refresh = false) {
         const { settings } = await import('@/site/routes/settings');
         signal.throwIfAborted();
         const page = await settings({
+            createOrganization,
             user,
             organizations,
             signal,
@@ -198,7 +240,7 @@ async function route(refresh = false) {
         if (signal.aborted) return;
         accountLoaded = false;
         if (error instanceof ApiError && error.status === 401) setUser(null);
-        if (editor) shell(home);
+        if (editor) shell(path, home);
         if (!home)
             render(
                 html`<p role="alert">${message(error)}</p>

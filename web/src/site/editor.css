@@ -210,7 +210,12 @@
     &:has(iframe[data-workspace]:not([hidden])) {
         grid-template-columns: minmax(0, 1fr);
         x-editor-sidebar {
-            display: none;
+            position: fixed;
+            visibility: hidden;
+            #editor-account:popover-open {
+                visibility: visible;
+                bottom: 68px;
+            }
         }
         .editor-content {
             container-type: normal;

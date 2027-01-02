@@ -1,5 +1,5 @@
 import { URI } from '@/base/common/uri.js';
-import type { Project, Session } from '@/workbench/browser/session.js';
+import type { Project, Session, SettingsSession } from '@/workbench/browser/session.js';
 import * as workbench from '@/workbench/browser/web.factory.js';
 import { workspaceTerminals } from '@/workbench/contrib/terminal/browser/workspaceTerminals.js';
 import { workspaceFiles } from '@/workbench/services/files/browser/workspaceFiles.js';
@@ -32,7 +32,17 @@ const defaults = {
     'files.autoSave': 'off'
 };
 
-export async function open(session: Session) {
+export async function open(session: Session | SettingsSession) {
+    if (!('project' in session)) {
+        document.body.classList.add('settings-only');
+        workbench.create(document.body, {
+            platformAccount: session.account,
+            closeSettings: session.close,
+            configurationDefaults: { ...defaults, 'workbench.startupEditor': 'none' }
+        });
+        await workbench.commands.executeCommand('workbench.action.openGlobalSettings', { jsonEditor: false });
+        return;
+    }
     const { project } = session;
     const remote = await connectWorkspace(project, session.connected);
     if (!remote) return;

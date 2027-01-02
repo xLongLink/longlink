@@ -162,19 +162,84 @@ test('the activity bar collapses to icons and keeps account actions accessible',
 test('workbench account navigation opens settings and returns to the live project', async () => {
     // Arrange
     const project = await connect(port, token);
-    await project.locator('[data-initials="EU"]').click();
-    expect(await project.getByText('Administration', { exact: true }).count()).toBe(0);
+    const avatar = project.locator('img.accounts-avatar');
+    await avatar.waitFor();
+    expect(await avatar.getAttribute('src')).toBe(await page.locator('[popovertarget="editor-account"] img').first().getAttribute('src'));
+    await project.locator('.action-label.has-avatar').click();
+    expect(await page.getByText('Administration', { exact: true }).count()).toBe(0);
 
     // Act
-    await project.getByRole('menuitem', { name: 'Personal settings', exact: true }).press('ArrowRight');
-    await project.getByRole('menuitem', { name: 'Account', exact: true }).press('Enter');
-    await page.getByLabel('Username').waitFor();
-    await page.getByRole('link', { name: 'Connected editors' }).click();
-    await page.getByRole('button', { name: new RegExp(`${port}.*Connected`) }).click();
+    await page.getByRole('button', { name: 'Settings', exact: true }).click();
+    await project.getByRole('button', { name: 'Account', exact: true }).click();
+    await project.getByLabel('Username').waitFor();
+    await project.getByLabel('Username').press('Escape');
+    await project.getByLabel('Username').waitFor({state:'hidden'});
 
     // Assert
     await project.getByRole('tab', { name: /^Explorer/ }).waitFor();
     expect(await page.locator('iframe[data-workspace]').count()).toBe(1);
+});
+
+test('account and editor settings share a dialog without a connected project', async () => {
+    // Arrange
+    const originalUrl = page.url();
+    await page.getByRole('button', {name:'Account', exact:true}).click();
+    await page.getByRole('button', {name:'Settings', exact:true}).click();
+    const dialog = page.frameLocator('iframe[title="Settings"]');
+    await dialog.getByRole('button', {name: 'Account', exact:true}).click();
+    await dialog.getByLabel('Username').waitFor();
+    expect(page.url()).toBe(originalUrl);
+    expect(await dialog.locator('.monaco-workbench').evaluate(node => getComputedStyle(node).backgroundColor)).toBe('rgba(0, 0, 0, 0)');
+    const saved = page.waitForRequest(request => request.url().endsWith('/api/v1/me') && request.method() === 'PATCH');
+
+    // Act
+    await dialog.getByLabel('Username').fill('Edited name');
+    await dialog.getByLabel('Username').press('Tab');
+    expect((await saved).postDataJSON()).toEqual({name: 'Edited name', theme: 'system'});
+    await dialog.getByRole('treeitem', {name: /^Commonly Used/}).first().click();
+
+    // Assert
+    await dialog.getByLabel('Username').waitFor({state:'hidden'});
+    await page.keyboard.press('Escape');
+    await page.locator('iframe[title="Settings"]').waitFor({state:'detached'});
+});
+
+test('editor settings load server overrides and patch only changed preferences', async () => {
+    // Arrange
+    const user = {
+        id: '00000000-0000-4000-8000-000000000001',
+        name: 'Editor User', email: 'editor@example.com', avatar: '', theme: 'system', administrator: false,
+        preferences: { 'editor.fontSize': 19, 'editor.wordWrap': 'on' }
+    };
+    await page.route('**/api/v1/me', route => route.fulfill({json: user}));
+    await page.reload();
+    await page.getByRole('button', { name: 'Account', exact: true }).click();
+    await page.getByRole('button', { name: 'Settings', exact: true }).click();
+    const dialog = page.frameLocator('iframe[title="Settings"]');
+    const size = dialog.locator('[data-key="editor.fontSize"] input').first();
+    expect(await size.inputValue()).toBe('19');
+
+    // Act
+    const saved = page.waitForRequest(request => request.url().endsWith('/api/v1/me') && request.method() === 'PATCH');
+    await size.fill('21');
+    await size.press('Tab');
+
+    // Assert
+    expect((await saved).postDataJSON()).toEqual({preferences: {'editor.fontSize': 21}});
+});
+
+test('account menu settings opens editor preferences in the active workspace', async () => {
+    // Arrange
+    const project = await connect(port, token);
+    await project.locator('.action-label.has-avatar').click();
+
+    // Act
+    await page.getByRole('button', { name: 'Settings', exact: true }).click();
+
+    // Assert
+    await project.getByText('Search settings', { exact: true }).waitFor();
+    await project.getByRole('button', { name: 'Account', exact: true }).waitFor();
+    expect(await page.locator('#editor-account:popover-open').count()).toBe(0);
 });
 
 test('switching organizations from the workbench keeps the original project scoped to its organization', async () => {
@@ -189,9 +254,8 @@ test('switching organizations from the workbench keeps the original project scop
     const project = await connect(port, token);
 
     // Act
-    await project.locator('[data-initials="EU"]').click();
-    await project.getByRole('menuitem', { name: 'Switch organization', exact: true }).hover();
-    await project.getByRole('menuitem', { name: 'Your account', exact: true }).click({ delay: 150 });
+    await project.getByRole('button', { name: 'Switch Project' }).click();
+    await selector.selectOption('');
 
     // Assert
     await page.getByText('No open editors', { exact: true }).waitFor();
@@ -204,15 +268,15 @@ test('switching organizations from the workbench keeps the original project scop
 test('signing out removes connected projects before showing the guest viewer', async () => {
     // Arrange
     const first = await connect(port, token);
-    await first.locator('[data-initials="EU"]').waitFor();
+    await first.locator('img.accounts-avatar').waitFor();
     await first.getByRole('button', { name: 'Switch Project' }).click();
     const second = await connect(other, `${token}-second`);
     await page.route('**/api/v1/auth/logout', (route) => route.fulfill({ status: 204 }));
     await page.route('**/api/v1/me', (route) => route.fulfill({ status: 401 }));
 
     // Act
-    await second.locator('[data-initials="EU"]').click();
-    await second.getByText('Sign Out', { exact: true }).click();
+    await second.locator('.action-label.has-avatar').click();
+    await page.getByRole('button', { name: 'Sign out' }).click();
 
     // Assert
     await page.getByRole('heading', { name: 'Document viewer' }).waitFor();
@@ -227,10 +291,10 @@ test('canceling sign out keeps unsaved work open', async () => {
     await page.keyboard.type('keep this');
     await project.locator('.view-lines').filter({ hasText: /keep\s+this/ }).first().waitFor();
     const prompt = page.waitForEvent('dialog');
-    await project.locator('[data-initials="EU"]').click();
+    await project.locator('.action-label.has-avatar').click();
 
     // Act
-    const signOut = project.getByText('Sign Out', { exact: true }).click();
+    const signOut = page.getByRole('button', { name: 'Sign out' }).click();
     const dialog = await prompt;
     await dialog.dismiss();
     await signOut;
@@ -597,9 +661,10 @@ test('launcher, Git commit, project switching and reconnect preserve a draft', a
     const firstEditor = page.getByRole('button', { name: new RegExp(`${port}.*Connected`) });
     await firstEditor.waitFor();
     await page.getByRole('button', { name: 'Account', exact: true }).click();
-    await page.getByRole('link', { name: 'Account', exact: true }).click();
-    await page.getByLabel('Username').waitFor();
-    await page.getByRole('link', { name: 'Connected editors' }).click();
+    await page.getByRole('button', { name: 'Settings', exact: true }).click();
+    await page.frameLocator('iframe[title="Settings"]').getByRole('button', { name: 'Account', exact: true }).click();
+    await page.frameLocator('iframe[title="Settings"]').getByLabel('Username').press('Escape');
+    await page.locator('iframe[title="Settings"]').waitFor({state:'detached'});
     await firstEditor.waitFor();
     const second = await connect(other, `${token}-second`);
     await second.getByRole('treeitem', { name: 'example.txt' }).dblclick();
