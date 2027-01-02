@@ -170,10 +170,9 @@ test('workbench account navigation opens settings and returns to the live projec
 
     // Act
     await page.getByRole('button', { name: 'Settings', exact: true }).click();
-    await project.getByRole('button', { name: 'Account', exact: true }).click();
-    await project.getByLabel('Username').waitFor();
-    await project.getByLabel('Username').press('Escape');
-    await project.getByLabel('Username').waitFor({state:'hidden'});
+    const dialog = page.getByRole('dialog', { name: 'Settings' });
+    await dialog.getByLabel('Username').press('Escape');
+    await dialog.waitFor({state:'detached'});
 
     // Assert
     await project.getByRole('tab', { name: /^Explorer/ }).waitFor();
@@ -185,23 +184,22 @@ test('account and editor settings share a dialog without a connected project', a
     const originalUrl = page.url();
     await page.getByRole('button', {name:'Account', exact:true}).click();
     await page.getByRole('button', {name:'Settings', exact:true}).click();
-    const dialog = page.frameLocator('iframe[title="Settings"]');
-    await dialog.getByRole('button', {name: 'Account', exact:true}).click();
+    const dialog = page.getByRole('dialog', { name: 'Settings' });
     await dialog.getByLabel('Username').waitFor();
     expect(page.url()).toBe(originalUrl);
-    expect(await dialog.locator('.monaco-workbench').evaluate(node => getComputedStyle(node).backgroundColor)).toBe('rgba(0, 0, 0, 0)');
+    expect(await page.locator('iframe').count()).toBe(0);
     const saved = page.waitForRequest(request => request.url().endsWith('/api/v1/me') && request.method() === 'PATCH');
 
     // Act
     await dialog.getByLabel('Username').fill('Edited name');
     await dialog.getByLabel('Username').press('Tab');
     expect((await saved).postDataJSON()).toEqual({name: 'Edited name', theme: 'system'});
-    await dialog.getByRole('treeitem', {name: /^Commonly Used/}).first().click();
+    await dialog.getByText('Editor', { exact: true }).click();
 
     // Assert
-    await dialog.getByLabel('Username').waitFor({state:'hidden'});
+    await dialog.getByLabel('Tab size').waitFor();
     await page.keyboard.press('Escape');
-    await page.locator('iframe[title="Settings"]').waitFor({state:'detached'});
+    await dialog.waitFor({state:'detached'});
 });
 
 test('editor settings load server overrides and patch only changed preferences', async () => {
@@ -215,8 +213,9 @@ test('editor settings load server overrides and patch only changed preferences',
     await page.reload();
     await page.getByRole('button', { name: 'Account', exact: true }).click();
     await page.getByRole('button', { name: 'Settings', exact: true }).click();
-    const dialog = page.frameLocator('iframe[title="Settings"]');
-    const size = dialog.locator('[data-key="editor.fontSize"] input').first();
+    const dialog = page.getByRole('dialog', { name: 'Settings' });
+    await dialog.getByText('Editor', { exact: true }).click();
+    const size = dialog.locator('details[open]').getByLabel('Font size');
     expect(await size.inputValue()).toBe('19');
 
     // Act
@@ -235,6 +234,7 @@ test('account menu settings opens editor preferences in the active workspace', a
 
     // Act
     await page.getByRole('button', { name: 'Settings', exact: true }).click();
+    await page.getByRole('button', { name: 'All editor settings' }).click();
 
     // Assert
     await project.getByText('Search settings', { exact: true }).waitFor();
@@ -662,9 +662,9 @@ test('launcher, Git commit, project switching and reconnect preserve a draft', a
     await firstEditor.waitFor();
     await page.getByRole('button', { name: 'Account', exact: true }).click();
     await page.getByRole('button', { name: 'Settings', exact: true }).click();
-    await page.frameLocator('iframe[title="Settings"]').getByRole('button', { name: 'Account', exact: true }).click();
-    await page.frameLocator('iframe[title="Settings"]').getByLabel('Username').press('Escape');
-    await page.locator('iframe[title="Settings"]').waitFor({state:'detached'});
+    const settings = page.getByRole('dialog', { name: 'Settings' });
+    await settings.getByLabel('Username').press('Escape');
+    await settings.waitFor({state:'detached'});
     await firstEditor.waitFor();
     const second = await connect(other, `${token}-second`);
     await second.getByRole('treeitem', { name: 'example.txt' }).dblclick();

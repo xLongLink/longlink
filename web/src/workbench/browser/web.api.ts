@@ -174,7 +174,6 @@ export interface IWorkbenchConstructionOptions {
     readonly workspaceProvider?: IWorkspaceProvider;
     readonly onReady?: Session['onReady'];
     readonly platformAccount?: Readonly<Session['account']>;
-    readonly closeSettings?: () => void;
     readonly workspaceChats?: {
         agent: boolean;
         request(change?: ChatRequest): Promise<WorkspaceChat[]>;

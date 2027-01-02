@@ -27,7 +27,7 @@ export interface SidebarModel {
     user: { id: string; name: string; email: string; avatar: string; administrator: boolean } | null;
     navigate(href: string): void;
     createOrganization(): void;
-    settings(): void;
+    settings(editorSettings?: () => void): void;
     signIn(): void;
     signOut(): Promise<void>;
 }
@@ -205,9 +205,9 @@ export class EditorSidebar extends LitElement {
                     ${this.links(accountLinks(new URL(this.model.href).pathname, user.administrator))}
                     <button
                         @click=${(event: MouseEvent) => {
-                            const settings = this.editorSettings ?? this.model.settings;
+                            const editorSettings = this.editorSettings;
                             (event.currentTarget as HTMLElement).closest<HTMLElement>('[popover]')?.hidePopover();
-                            settings();
+                            this.model.settings(editorSettings);
                         }}
                     >
                         <i aria-hidden="true" class="codicon codicon-settings-gear"></i>Settings

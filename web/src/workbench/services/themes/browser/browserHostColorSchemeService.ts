@@ -6,19 +6,26 @@
 import { addMatchMediaChangeListener } from '@/base/browser/browser.js';
 import { mainWindow } from '@/base/browser/window.js';
 import { Emitter, Event } from '@/base/common/event.js';
-import { Disposable } from '@/base/common/lifecycle.js';
+import { Disposable, toDisposable } from '@/base/common/lifecycle.js';
 import { InstantiationType, registerSingleton } from '@/platform/instantiation/common/extensions.js';
 
 import { IHostColorSchemeService } from '@/workbench/services/themes/common/hostColorSchemeService.js';
+import { IBrowserWorkbenchEnvironmentService } from '@/workbench/services/environment/browser/environmentService.js';
 
 export class BrowserHostColorSchemeService extends Disposable implements IHostColorSchemeService {
     declare readonly _serviceBrand: undefined;
 
     private readonly _onDidSchemeChangeEvent = this._register(new Emitter<void>());
 
-    constructor() {
+    constructor(@IBrowserWorkbenchEnvironmentService private readonly environment: IBrowserWorkbenchEnvironmentService) {
         super();
 
+        const account = environment.options?.platformAccount;
+        if (account) {
+            const changed = () => this._onDidSchemeChangeEvent.fire();
+            account.addEventListener('change', changed);
+            this._register(toDisposable(() => account.removeEventListener('change', changed)));
+        }
         this.registerListeners();
     }
 
@@ -36,6 +43,8 @@ export class BrowserHostColorSchemeService extends Disposable implements IHostCo
     }
 
     get dark(): boolean {
+        const theme = this.environment.options?.platformAccount?.user?.theme;
+        if (theme && theme !== 'system') return theme === 'dark';
         if (mainWindow.matchMedia(`(prefers-color-scheme: light)`).matches) {
             return false;
         } else if (mainWindow.matchMedia(`(prefers-color-scheme: dark)`).matches) {

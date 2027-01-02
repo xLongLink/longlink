@@ -13,7 +13,7 @@ export interface Page {
     organizations: { id: string; name: string }[];
     signal: AbortSignal;
     createOrganization(): void;
-    navigate(href: string): void;
+    navigate(href: string, options?: { refresh: boolean }): void;
     refresh(): Promise<void>;
 }
 

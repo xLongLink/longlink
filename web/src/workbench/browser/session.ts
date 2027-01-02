@@ -12,9 +12,9 @@ export interface Session {
     project: Project;
     account: EventTarget & {
         signIn(): void;
-        user?: { id: string; name: string; email: string; avatar: string; fallbackAvatar: string };
+        user?: { id: string; name: string; email: string; avatar: string; fallbackAvatar: string; theme: 'system' | 'light' | 'dark' };
         showMenu(settings: () => void): void;
-        preferences?: {
+        preferences?: EventTarget & {
             readonly values: Record<string, unknown>;
             readonly keys: readonly string[];
             change(key: string, value: unknown): void;
@@ -28,11 +28,6 @@ export interface Session {
     onReady?: (editor: { hasDirty(): boolean }) => void;
 }
 
-export interface SettingsSession {
-    account: Session['account'];
-    close(): void;
-}
-
 export interface WorkspaceWindow extends Window {
-    startWorkspace?: (session: Session | SettingsSession) => Promise<void>;
+    startWorkspace?: (session: Session) => Promise<void>;
 }
