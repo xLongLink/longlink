@@ -3,8 +3,7 @@ import { runtimeAssets, workbench, workers } from '@web/scripts/editor/workbench
 export default {
     entry: [
         'server.ts!',
-        'src/client.ts!',
-        'src/site/main.ts!',
+        'src/main.ts!',
         ...[workbench, ...workers].map((entry) => `src/${entry}.ts!`),
         'tests/**/*.ts',
         'scripts/**/*.ts'

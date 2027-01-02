@@ -66,13 +66,11 @@ test-ide: ide-deps
 	bun run --cwd ide test
 	bun run --cwd ide build
 
-test-editor: web-deps
-	bun run --cwd web typecheck
-	bun run --cwd web test:editor
+test-editor: test-web
 
 test-browser: ide-deps web-deps
 	bun run --cwd ide build
-	bun run --cwd web build:editor
+	bun run --cwd web build
 	bash web/tests/editor/browser.sh
 
 sdk-deps:

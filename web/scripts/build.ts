@@ -1,7 +1,8 @@
-import { cp, rm } from 'node:fs/promises';
+import { copyFile, cp, rm } from 'node:fs/promises';
 import path from 'node:path';
 
-import { buildEditor } from '@web/scripts/editor/build';
+import { copyRuntime } from '@web/scripts/editor/runtime';
+import { bundleToOutput } from '@web/scripts/editor/workbench/bundle';
 import { missing, pages } from '@web/scripts/pages';
 import { publish } from '@web/scripts/publish';
 import tailwind from 'bun-plugin-tailwind';
@@ -14,7 +15,7 @@ const directory = 'build/api';
 await rm(directory, { recursive: true, force: true });
 await cp('public', directory, { recursive: true });
 const { outputs } = await Bun.build({
-    entrypoints: ['src/site/main.ts'],
+    entrypoints: ['src/main.ts'],
     outdir: `${directory}/assets`,
     plugins: [tailwind],
     naming: '[name]-[hash].[ext]',
@@ -23,7 +24,8 @@ const { outputs } = await Bun.build({
     publicPath: '/assets/'
 });
 const entry = outputs.find((file) => file.kind === 'entry-point' && file.path.endsWith('.js'));
-if (!entry) throw new Error('Missing platform entry');
+if (!entry) throw new Error('Missing web entry');
+const script = `<script type="module" src="/assets/${path.basename(entry.path)}"></script>`;
 const styles = outputs
     .filter((file) => file.path.endsWith('.css'))
     .map((file) => `<link rel="stylesheet" href="/assets/${path.basename(file.path)}">`)
@@ -33,7 +35,7 @@ await Bun.write(
     `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>LongLink</title>
 <link rel="icon" href="/favicon.svg"><script>${appearanceBootstrap}</script>${styles}
-<script type="module" src="/assets/${path.basename(entry.path)}"></script></head><body><div id="root"></div></body></html>`
+${script}</head><body><div id="root"></div></body></html>`
 );
 await Bun.write(`${directory}/spa.json`, JSON.stringify(sitePaths));
 const urls = [`<url><loc>${siteUrl}/</loc></url>`];
@@ -47,5 +49,15 @@ await Bun.write(
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.join('\n')}</urlset>`
 );
 await Bun.write(`${directory}/robots.txt`, `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}/sitemap.xml\n`);
-await buildEditor(directory);
+const editor = `${directory}/editor`;
+await Bun.write(
+    `${editor}/workspace.html`,
+    `<!doctype html><html lang="en"><head><meta charset="utf-8">${script}</head><body></body></html>`
+);
+await Promise.all([
+    bundleToOutput(`${editor}/out`),
+    copyRuntime(editor),
+    copyFile('../LICENSE', `${editor}/LICENSE`),
+    copyFile('../ide/install.sh', `${directory}/install.sh`)
+]);
 await publish(directory, '../api/src/.static/web');

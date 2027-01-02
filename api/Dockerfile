@@ -7,11 +7,10 @@ RUN bun install --frozen-lockfile
 COPY --chown=bun:bun web/ ./
 COPY --chown=bun:bun LICENSE /repo/LICENSE
 COPY --chown=bun:bun ide/install.sh ide/protocol.json /repo/ide/
-RUN bun run typecheck
 ARG VERSION=v0.0.0
 ENV VERSION=${VERSION}
 ARG SITE_URL=https://www.longlink.dev
-RUN bun run build:api
+RUN bun run build
 
 FROM ghcr.io/astral-sh/uv:0.14.0@sha256:63f073253f2826c7776cfd6072c08003422c4ada0ed87c7edc734ad2358f2c7f AS uv
 

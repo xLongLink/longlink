@@ -5,9 +5,7 @@
     "license": "Apache-2.0",
     "type": "module",
     "scripts": {
-        "build": "bun run typecheck && bun run build:api",
-        "build:api": "bun scripts/build.ts",
-        "build:editor": "bun scripts/editor/build.ts",
+        "build": "bun run typecheck && bun scripts/build.ts",
         "audit:unused": "knip --production --include files,exports,dependencies --no-exit-code",
         "check": "bun lint --quiet && bun fmt --check",
         "typecheck": "bun run --bun tsc",
@@ -17,9 +15,6 @@
         "check:platform-api": "bun run generate:platform-api && git diff --exit-code -- ../api/openapi/v1.json src/lib/generated/platform-api-v1",
         "dev": "bun server.ts",
         "test": "bun test --parallel=4 .bun.test.ts",
-        "test:platform": "bun test --parallel=4 --path-ignore-patterns='**/tests/editor/**' .bun.test.ts",
-        "test:editor": "bun run --shell=bun test:editor:files",
-        "test:editor:files": "bun test --parallel=4 ./tests/editor/**/*.bun.test.ts",
         "test:components": "bun run --bun playwright test --config tests/editor/workbench/componentExplorer/playwright/playwright.config.ts"
     },
     "dependencies": {
