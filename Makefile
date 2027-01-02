@@ -1,4 +1,5 @@
-.PHONY: install apt check format build test up image down clear api stripe tunnel web web-deps sdk-deps sample sdk seed main editor ide ide-deps contract test-contract test-ide test-editor test-browser
+.PHONY: install apt check format build up image down clear api stripe tunnel web web-deps sdk-deps sample sdk seed main editor ide ide-deps contract
+.PHONY: test test-api test-web test-sdk test-contract test-ide test-editor test-browser
 
 # Keep user-installed development tools available across separate make invocations.
 export PATH := $(HOME)/.bun/bin:$(HOME)/.local/bin:$(PATH)
@@ -113,11 +114,17 @@ build:
 
 
 # Build required bundles and run all test suites.
-test: build
-	bun run --cwd ide test
-	cd api && uv run --locked --extra dev pytest --cov=main --cov=src --cov-report=term-missing
+test: test-ide test-api test-sdk test-web
+
+test-api: api/.env web-deps
+	bun run --cwd web build
+	cd api && uv run --locked --extra dev pytest tests -n 2 --dist=loadfile --durations=30 --cov=main --cov=src --cov-report=term-missing
+
+test-sdk: sdk-deps
 	cd sdk && bun test tests
-	cd web && bun run test
+
+test-web: web-deps
+	bun run --cwd web test
 
 
 # Create or reapply local resources in dependency order.

@@ -47,6 +47,9 @@ jobs:
         if: ${{ !cancelled() && needs.changes.outputs.api != 'false' }}
         runs-on: ubuntu-24.04
         timeout-minutes: 30
+        defaults:
+            run:
+                working-directory: api
 
         steps:
             - name: Checkout repository
@@ -69,23 +72,18 @@ jobs:
               run: bun install --frozen-lockfile
 
             - name: Install dependencies
-              working-directory: api
               run: uv sync --locked --extra dev
 
             - name: Check API formatting
-              working-directory: api
               run: uv run --locked ruff format --check .
 
             - name: Lint API
-              working-directory: api
               run: uv run --locked ruff check .
 
             - name: Run type checks
-              working-directory: api
               run: uv run --locked --extra dev ty check
 
-            - name: Test dependency updater
-              working-directory: api
+            - name: Test chart updater
               run: uv run --locked pytest ../.github/scripts
 
             - name: Set up Helm
@@ -104,8 +102,7 @@ jobs:
               working-directory: web
               run: bun run build:api
 
-            - name: Run tests
-              working-directory: api
+            - name: Run API tests with coverage
               run: uv run --locked pytest tests -n 2 --dist=loadfile --durations=30 --cov=main --cov=src --cov-report=term-missing
 
     # Build the production image independently so publishing cannot discover Docker-only failures.
