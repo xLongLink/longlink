@@ -2,6 +2,7 @@ from uuid import UUID, uuid4
 from typing import ClassVar
 from datetime import UTC
 from sqlmodel import Field
+from sqlalchemy import JSON, Column
 from src.identity import Profile
 from src.database.models.base import AuditTable
 
@@ -21,6 +22,7 @@ class User(AuditTable, table=True):
 
     # Appearance
     theme: str = Field(default="system", max_length=6)
+    preferences: dict[str, object] = Field(default_factory=dict, sa_column=Column(JSON, nullable=False))
 
     # Authentication
     password: str = Field(max_length=128)

@@ -3,6 +3,7 @@
 import { render } from 'lit';
 import { afterEach, expect, it, vi } from 'vitest';
 
+import { profile } from '@/site/dialogs/profile';
 import { auth } from '@/site/routes/auth';
 import { type Page, settings } from '@/site/routes/settings';
 
@@ -24,6 +25,7 @@ function page(): Page {
         user,
         organizations: [],
         signal: new AbortController().signal,
+        createOrganization: vi.fn(),
         navigate: vi.fn(),
         refresh: vi.fn(async () => {})
     };
@@ -180,15 +182,14 @@ it.each(['invoices', 'payment-methods'])(
 
 it('keeps a rejected account edit and retries it without sending unrelated user data', async () => {
     // Arrange
-    history.replaceState(null, '', '/user/settings');
-    const context = page();
+    const saved = vi.fn();
     const root = mount();
     const fetch = vi
         .fn()
         .mockResolvedValueOnce(Response.json({ detail: 'Name unavailable' }, { status: 409 }))
         .mockResolvedValueOnce(Response.json({ ...user, name: 'New' }));
     vi.stubGlobal('fetch', fetch);
-    render(await settings(context), root);
+    render(profile(user, saved), root);
     const input = root.querySelector('input')!;
     input.value = ' New ';
     const submit = root.querySelector('button')!;
@@ -196,10 +197,10 @@ it('keeps a rejected account edit and retries it without sending unrelated user 
     submit.click();
     await vi.waitFor(() => expect(root.textContent).toContain('Name unavailable'));
     expect(input.value).toBe(' New ');
-    expect(context.refresh).not.toHaveBeenCalled();
+    expect(saved).not.toHaveBeenCalled();
     submit.click();
     // Assert
-    await vi.waitFor(() => expect(context.refresh).toHaveBeenCalledOnce());
+    await vi.waitFor(() => expect(saved).toHaveBeenCalledWith({ ...user, name: 'New' }));
     expect(fetch).toHaveBeenLastCalledWith(
         '/api/v1/me',
         expect.objectContaining({ method: 'PATCH', body: JSON.stringify({ name: 'New', theme: 'system' }) })

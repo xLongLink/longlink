@@ -22,7 +22,7 @@ import { mainWindow } from '@/base/browser/window.js';
 import { ActionBar, ActionsOrientation } from '@/ui/base/actionbar/actionbar.js';
 import { IBaseActionViewItemOptions } from '@/ui/base/actionbar/actionViewItems.js';
 import { AnchorAlignment, AnchorAxisAlignment } from '@/ui/base/contextview/contextview.js';
-import { Action, IAction, Separator, SubmenuAction, toAction } from '@/base/common/actions.js';
+import { Action, IAction } from '@/base/common/actions.js';
 import { Codicon } from '@/base/common/codicons.js';
 import { KeyCode } from '@/base/common/keyCodes.js';
 import { Disposable, DisposableStore } from '@/base/common/lifecycle.js';
@@ -30,7 +30,8 @@ import { ThemeIcon } from '@/base/common/themables.js';
 import { isString } from '@/base/common/types.js';
 import { localize } from '@/nls.js';
 import { getActionBarActions } from '@/ui/base/actions/menuEntryActionViewItem.js';
-import { IMenu, IMenuService, MenuId } from '@/platform/actions/common/actions.js';
+import { IMenuService, MenuId } from '@/platform/actions/common/actions.js';
+import { ICommandService } from '@/platform/commands/common/commands.js';
 import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
 import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
 import { IContextMenuService } from '@/platform/contextview/browser/contextView.js';
@@ -130,6 +131,7 @@ export class AccountsActivityActionViewItem extends CompositeBarActionViewItem {
         @IHoverService hoverService: IHoverService,
         @IContextMenuService private readonly contextMenuService: IContextMenuService,
         @IMenuService private readonly menuService: IMenuService,
+        @ICommandService private readonly commandService: ICommandService,
         @IContextKeyService private readonly contextKeyService: IContextKeyService,
         @IUserDataProfileService private readonly userDataProfileService: IUserDataProfileService,
         @IConfigurationService configurationService: IConfigurationService,
@@ -257,10 +259,17 @@ export class AccountsActivityActionViewItem extends CompositeBarActionViewItem {
     }
 
     private run(): void {
+        if (this.platformAccount) {
+            this.platformAccount.showMenu(async () => {
+                mainWindow.focus();
+                await this.commandService.executeCommand('workbench.action.openGlobalSettings', { jsonEditor: false });
+            });
+            return;
+        }
         const disposables = new DisposableStore();
 
         const settings = disposables.add(this.menuService.createMenu(MenuId.GlobalActivity, this.contextKeyService));
-        const actions = this.resolveMainMenuActions(settings, disposables);
+        const actions = getActionBarActions(settings.getActions({ renderShortTitle: true })).secondary;
         const { anchorAlignment, anchorAxisAlignment } = this.contextMenuAlignmentOptions() ?? {
             anchorAlignment: undefined,
             anchorAxisAlignment: undefined
@@ -286,6 +295,11 @@ export class AccountsActivityActionViewItem extends CompositeBarActionViewItem {
         this.avatarImg.referrerPolicy = 'no-referrer';
         this.avatarImg.style.display = 'none';
         this.avatarImg.onerror = () => {
+            const fallback = this.platformAccount?.user?.fallbackAvatar;
+            if (fallback && this.avatarImg!.src !== fallback) {
+                this.avatarImg!.src = fallback;
+                return;
+            }
             this.avatarImg!.style.display = 'none';
             this.showInitials();
         };
@@ -316,66 +330,14 @@ export class AccountsActivityActionViewItem extends CompositeBarActionViewItem {
             const user = this.platformAccount?.user;
             if (user) {
                 this.label.classList.add('has-avatar');
-                this.avatarImg.style.display = user.avatar ? '' : 'none';
-                if (user.avatar) this.avatarImg.src = user.avatar;
-                else {
-                    this.avatarImg.removeAttribute('src');
-                    this.showInitials();
-                }
+                this.avatarImg.style.display = '';
+                this.avatarImg.src = user.avatar || user.fallbackAvatar;
                 return;
             }
         }
         this.avatarImg.removeAttribute('src');
         this.avatarImg.style.display = 'none';
         this.label.classList.remove('has-avatar');
-    }
-
-    private resolveMainMenuActions(settings: IMenu, disposables: DisposableStore): IAction[] {
-        let menus: IAction[] = [];
-
-        const account = this.platformAccount;
-        const navigation = account?.navigation;
-        if (navigation) {
-            const groups = navigation.groups.map(({ label, entries }) =>
-                new SubmenuAction(
-                    `platform.${label}`,
-                    label,
-                    entries.map(({ label, href }) => toAction({ id: href, label, run: () => navigation.open(href) }))
-                )
-            );
-            if (account.user) {
-                groups.push(
-                    new SubmenuAction(
-                        'platform.organizations',
-                        localize('switchOrganization', 'Switch organization'),
-                        navigation.organizations.map(({ name, href }) =>
-                            toAction({ id: href, label: name, run: () => navigation.open(href) })
-                        )
-                    )
-                );
-            }
-            menus = groups;
-        }
-        if (account?.user) {
-            menus = Separator.join(
-                [
-                    disposables.add(new Action('platform.name', account.user.name, undefined, false)),
-                    disposables.add(new Action('platform.email', account.user.email, undefined, false)),
-                    toAction({
-                        id: 'platform.logout',
-                        label: localize('platformSignOut', 'Sign Out'),
-                        run: () => account.signOut()
-                    })
-                ],
-                menus
-            );
-        } else if (account) {
-            menus = Separator.join(
-                [toAction({ id: 'platform.login', label: localize('platformSignIn', 'Sign in'), run: () => account.signIn() })],
-                menus
-            );
-        }
-        return Separator.join(menus, getActionBarActions(settings.getActions({ renderShortTitle: true })).secondary);
     }
 
     private updateProfileBadge(): void {
@@ -415,6 +377,7 @@ export class SimpleAccountActivityActionViewItem extends AccountsActivityActionV
         @IHoverService hoverService: IHoverService,
         @IContextMenuService contextMenuService: IContextMenuService,
         @IMenuService menuService: IMenuService,
+        @ICommandService commandService: ICommandService,
         @IContextKeyService contextKeyService: IContextKeyService,
         @IUserDataProfileService
         userDataProfileService: IUserDataProfileService,
@@ -439,6 +402,7 @@ export class SimpleAccountActivityActionViewItem extends AccountsActivityActionV
             hoverService,
             contextMenuService,
             menuService,
+            commandService,
             contextKeyService,
             userDataProfileService,
             configurationService,

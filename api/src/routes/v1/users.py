@@ -71,7 +71,11 @@ async def patch_me(session: auth.Session, payload: UserUpdate, user: auth.Curren
 
     """
     # Persist the authoritative profile; Solutions refresh it on the user's next request.
-    user.sqlmodel_update(payload.model_dump(exclude_none=True))
+    if payload.preferences is not None:
+        await session.refresh(user, attribute_names=["preferences"], with_for_update=True)
+        changes = payload.preferences.model_dump(by_alias=True, exclude_unset=True)
+        user.preferences = {key: value for key, value in (user.preferences | changes).items() if value is not None}
+    user.sqlmodel_update(payload.model_dump(exclude_none=True, exclude={"preferences"}))
     await session.commit()
 
     return user

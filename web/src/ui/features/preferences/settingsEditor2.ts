@@ -98,13 +98,13 @@ import {
     WORKSPACE_TRUST_SETTING_TAG
 } from '@/workbench/contrib/preferences/common/preferences.js';
 import {
-    settingsHeaderBorder,
     settingsSashBorder,
     settingsTextInputBorder
 } from '@/workbench/contrib/preferences/common/settingsEditorColorRegistry.js';
 import '@/ui/features/preferences/media/settingsEditor2.css';
 import { preferencesClearInputIcon, preferencesFilterIcon } from '@/workbench/contrib/preferences/browser/preferencesIcons.js';
-import { SettingsTarget, SettingsTargetsWidget } from '@/ui/features/preferences/preferencesWidgets.js';
+import type { SettingsTarget } from '@/ui/features/preferences/preferencesWidgets.js';
+import { IBrowserWorkbenchEnvironmentService } from '@/workbench/services/environment/browser/environmentService.js';
 import { ISettingOverrideClickEvent } from '@/ui/features/preferences/settingsEditorSettingIndicators.js';
 import { getCommonlyUsedData, ITOCEntry, tocData } from '@/workbench/contrib/preferences/browser/settingsLayout.js';
 import { SettingsSearchFilterDropdownMenuActionViewItem } from '@/ui/features/preferences/settingsSearchMenu.js';
@@ -243,7 +243,9 @@ export class SettingsEditor2 extends EditorPane {
     private searchWidget!: SuggestEnabledInputWithHistory;
     private countElement!: HTMLElement;
     private controlsElement!: HTMLElement;
-    private settingsTargetsWidget!: SettingsTargetsWidget;
+    private profile?: HTMLElement;
+    private accountButton?: HTMLButtonElement;
+    private closeSettings?: () => void;
 
     private splitView!: SplitView<number>;
 
@@ -575,6 +577,7 @@ export class SettingsEditor2 extends EditorPane {
                 // This event runs when the editor closes.
                 this.inputChangeListener.value = input.onWillDispose(() => {
                     this.searchWidget.setValue('');
+                    this.closeSettings?.();
                 });
 
                 // Init TOC selection
@@ -625,6 +628,7 @@ export class SettingsEditor2 extends EditorPane {
 
     override clearInput(): void {
         this.inSettingsEditorContextKey.set(false);
+        this.showProfile(false);
         super.clearInput();
     }
 
@@ -635,14 +639,21 @@ export class SettingsEditor2 extends EditorPane {
             return;
         }
 
-        this.layoutSplitView(dimension);
-
         const innerWidth = Math.min(this.headerContainer.clientWidth, dimension.width) - 24 * 2; // 24px padding on left and right;
         // minus padding inside inputbox, controls width, and extra padding before countElement
         const monacoWidth = innerWidth - 10 - this.controlsElement.clientWidth - 12;
         this.searchWidget.layout(new DOM.Dimension(monacoWidth, 20));
 
-        this.rootElement.classList.toggle('narrow-width', dimension.width < SettingsEditor2.NARROW_TOTAL_WIDTH);
+        const narrow = dimension.width < SettingsEditor2.NARROW_TOTAL_WIDTH;
+        this.rootElement.classList.toggle('narrow-width', narrow);
+        if (this.accountButton) {
+            const parent = narrow ? this.headerContainer : this.tocTreeContainer;
+            if (this.accountButton.parentElement !== parent) {
+                if (narrow) parent.append(this.accountButton);
+                else parent.prepend(this.accountButton);
+            }
+        }
+        this.layoutSplitView(dimension);
     }
 
     override focus(): void {
@@ -886,24 +897,6 @@ export class SettingsEditor2 extends EditorPane {
             })
         );
 
-        const headerControlsContainer = DOM.append(this.headerContainer, $('.settings-header-controls'));
-        headerControlsContainer.style.borderColor = asCssVariable(settingsHeaderBorder);
-
-        const targetWidgetContainer = DOM.append(headerControlsContainer, $('.settings-target-container'));
-        this.settingsTargetsWidget = this._register(
-            this.instantiationService.createInstance(SettingsTargetsWidget, targetWidgetContainer, {
-                userOnly: true
-            })
-        );
-        this._register(
-            DOM.addDisposableListener(targetWidgetContainer, DOM.EventType.KEY_DOWN, (e) => {
-                const event = new StandardKeyboardEvent(e);
-                if (event.keyCode === KeyCode.DownArrow) {
-                    this.focusSettings();
-                }
-            })
-        );
-
         this.controlsElement = DOM.append(this.searchContainer, DOM.$('.search-container-widgets'));
 
         this.countElement = DOM.append(this.controlsElement, DOM.$('.settings-count-widget.monaco-count-badge.long'));
@@ -1002,7 +995,7 @@ export class SettingsEditor2 extends EditorPane {
     }
 
     private async openSettingsFile(options?: ISettingsEditorOptions): Promise<IEditorPane | undefined> {
-        const currentSettingsTarget = this.settingsTargetsWidget.settingsTarget;
+        const currentSettingsTarget = this.viewState.settingsTarget;
 
         const openOptions: IOpenSettingsOptions = { jsonEditor: true, groupId: this.group.id, ...options };
         if (currentSettingsTarget === ConfigurationTarget.USER_LOCAL) {
@@ -1025,6 +1018,16 @@ export class SettingsEditor2 extends EditorPane {
         }
 
         return undefined;
+    }
+
+    private showProfile(visible: boolean): void {
+        if (!this.profile || !this.accountButton) return;
+        this.profile.hidden = !visible;
+        this.accountButton.setAttribute('aria-pressed', String(visible));
+        if (visible) {
+            this.tocTree.setSelection([]);
+            this.tocTree.setFocus([]);
+        }
     }
 
     private createBody(parent: HTMLElement): void {
@@ -1057,6 +1060,22 @@ export class SettingsEditor2 extends EditorPane {
 
         this.createTOC(this.tocTreeContainer);
         this.createSettingsTree(this.settingsTreeContainer);
+        const options = this.instantiationService.invokeFunction(accessor => accessor.get(IBrowserWorkbenchEnvironmentService).options);
+        this.closeSettings = options?.closeSettings;
+        const account = options?.platformAccount;
+        if (account?.user) {
+            const button = document.createElement('button');
+            button.className = 'account-category';
+            button.textContent = localize('accountSettings', 'Account');
+            this.accountButton = button;
+            this.tocTreeContainer.prepend(button);
+            this.profile = DOM.append(this.settingsTreeContainer, $('.account-settings'));
+            this.profile.hidden = true;
+            account.renderProfile(this.profile);
+            this._register(DOM.addDisposableListener(button, DOM.EventType.CLICK, () => {
+                this.showProfile(!!this.profile?.hidden);
+            }));
+        }
 
         this.splitView = this._register(
             new SplitView(this.bodyContainer, { orientation: Orientation.HORIZONTAL, proportionalLayout: true })
@@ -1074,7 +1093,7 @@ export class SettingsEditor2 extends EditorPane {
                 maximumSize: Number.POSITIVE_INFINITY,
                 layout: (width, _, height) => {
                     this.tocTreeContainer.style.width = `${width}px`;
-                    this.tocTree.layout(height, width);
+                    this.tocTree.layout(height === undefined ? height : Math.max(0, height - (this.accountButton?.offsetHeight ?? 0)), width);
                 }
             },
             startingWidth,
@@ -1158,6 +1177,7 @@ export class SettingsEditor2 extends EditorPane {
         this._register(
             this.tocTree.onDidChangeFocus((e) => {
                 const element: SettingsTreeGroupElement | null = e.elements?.[0] ?? null;
+                if (element && e.browserEvent) this.showProfile(false);
                 if (this.tocFocusedElement === element) {
                     return;
                 }
@@ -1340,7 +1360,7 @@ export class SettingsEditor2 extends EditorPane {
         const languageFilter = parsedQuery.languageFilter;
         // The change is written to the scope it was made in, also if the settings target changes before the change is written
         const destination: ISettingUpdateDestination = {
-            settingsTarget: this.settingsTargetsWidget.settingsTarget,
+            settingsTarget: this.viewState.settingsTarget,
             layoutResource: this.configurationService.layoutSettings?.resource
         };
         if (manualReset || (this.pendingSettingUpdate && this.pendingSettingUpdate.key !== key)) {
@@ -1923,13 +1943,16 @@ export class SettingsEditor2 extends EditorPane {
         }
 
         const query = this.searchWidget.getValue().trim();
+        const accountMatch = !!this.profile && query.length >= 2 &&
+            ['account', 'username', 'email', 'appearance', 'theme mode'].some(term => term.includes(query.toLowerCase()));
+        this.showProfile(accountMatch);
         this.viewState.query = query;
         if (query) {
             this.searchWidget.addToHistory();
             this.updateSearchPlaceholder();
             this.saveSearchHistory();
         }
-        await this.triggerSearch(query.replace(/\u203A/g, ' '), expandResults);
+        await this.triggerSearch(accountMatch ? '' : query.replace(/\u203A/g, ' '), expandResults);
     }
 
     private loadSearchHistory(): string[] {
@@ -2004,7 +2027,6 @@ export class SettingsEditor2 extends EditorPane {
             await this.onConfigUpdate();
         }
 
-        this.settingsTargetsWidget.updateLanguageFilterIndicators(this.viewState.languageFilter);
 
         if (query && query !== '@') {
             query = this.parseSettingFromJSON(query) || query;
@@ -2294,7 +2316,7 @@ export class SettingsEditor2 extends EditorPane {
         if (!this.isVisible()) {
             return;
         }
-        const listHeight = dimension.height - (72 + 11 + 14); /* header height + editor padding */
+        const listHeight = Math.max(0, dimension.height - this.headerContainer.offsetHeight - 25);
 
         this.splitView.el.style.height = `${listHeight}px`;
 

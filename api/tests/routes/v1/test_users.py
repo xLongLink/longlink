@@ -38,6 +38,7 @@ async def test_get_me_returns_authenticated_user_profile_and_separate_org_member
         "administrator": user.administrator,
         # Profile responses include the default personal appearance settings.
         "theme": "system",
+        "preferences": {},
     }
 
     assert organizations_response.status_code == HTTPStatus.OK
@@ -140,6 +141,7 @@ async def test_patch_me_ignores_privileged_fields_while_persisting_name(
         "avatar": user.avatar,
         "administrator": False,
         "theme": "system",
+        "preferences": {},
     }
     async with session_scope() as session:
         persisted_user = await session.get(User, user.id)
@@ -148,6 +150,29 @@ async def test_patch_me_ignores_privileged_fields_while_persisting_name(
         assert persisted_user.administrator is False
         assert persisted_user.password == original_password
         assert persisted_user.email == original_email
+
+
+async def test_preferences_merge_reset_and_isolation(clients: tuple[AsyncClient, AsyncClient, AsyncClient]) -> None:
+    """Persist only the caller's overrides and reset individual keys."""
+    # Arrange
+    client = clients[1]
+    initial = {"editor.fontSize": 17, "editor.wordWrap": "on"}
+    response = await client.patch("/api/v1/me", json={"preferences": initial})
+    assert response.json()["preferences"] == initial
+
+    # Act
+    await client.patch("/api/v1/me", json={"preferences": {"editor.wordWrap": None, "editor.formatOnSave": False}})
+    await client.patch("/api/v1/me", json={"theme": "dark"})
+    invalid = await client.patch("/api/v1/me", json={"preferences": {"editor.fontSize": "large"}})
+    unsupported = await client.patch("/api/v1/me", json={"preferences": {"terminal.integrated.env.linux": {"PATH": "/bin"}}})
+    current = await client.get("/api/v1/me")
+    other = await clients[0].get("/api/v1/me")
+
+    # Assert
+    assert invalid.status_code == HTTPStatus.UNPROCESSABLE_ENTITY
+    assert unsupported.status_code == HTTPStatus.UNPROCESSABLE_ENTITY
+    assert current.json()["preferences"] == {"editor.fontSize": 17, "editor.formatOnSave": False}
+    assert other.json()["preferences"] == {}
 
 
 async def test_patch_me_persists_without_organization_database_access(
@@ -180,6 +205,7 @@ async def test_patch_me_persists_without_organization_database_access(
         "administrator": user.administrator,
         # Name changes leave the saved theme intact.
         "theme": "dark",
+        "preferences": {},
     }
     async with session_scope() as session:
         persisted_user = await session.get(User, user.id)

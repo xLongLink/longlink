@@ -18,6 +18,109 @@
 	outline: none !important;
 }
 
+body.settings-only > .monaco-workbench,
+body.settings-only .monaco-workbench > .monaco-modal-editor-block {
+	background: transparent;
+}
+
+body.settings-only .monaco-workbench > .monaco-grid-view {
+	visibility: hidden;
+}
+
+body.settings-only .modal-editor-header .action-item:has(.codicon-open-in-product, .codicon-preferences-open-settings) {
+	display: none;
+}
+
+.settings-editor .account-category {
+	display: block;
+	width: 100%;
+	height: 22px;
+	padding: 0 0 0 54px;
+	pointer-events: auto;
+	text-align: left;
+	background: transparent;
+	color: var(--vscode-foreground);
+	font: inherit;
+	cursor: pointer;
+	border: none;
+}
+
+.settings-editor.narrow-width .account-category {
+	padding-left: 0;
+}
+
+.settings-editor .account-category[aria-pressed=true] {
+	font-weight: bold;
+}
+
+.settings-editor .account-category:hover {
+	background: var(--vscode-list-hoverBackground);
+}
+
+.settings-tree-container:has(> .account-settings:not([hidden])) > :not(.account-settings) {
+	display: none;
+}
+
+.settings-editor .account-settings {
+	height: 100%;
+	overflow: auto;
+	padding: 0 38px;
+	color: var(--vscode-foreground);
+}
+
+.account-settings h2 {
+	font-size: 26px;
+	font-weight: 600;
+	margin: 16px 0 8px;
+}
+
+.account-settings fieldset {
+	box-sizing: border-box;
+	display: grid;
+	max-width: 420px;
+	min-width: 0;
+	gap: 22px;
+	margin: 24px 0;
+	border: none;
+	padding: 0;
+}
+
+.account-settings label {
+	display: grid;
+	gap: 8px;
+	font-weight: 600;
+}
+
+.account-settings :is(input, select) {
+	box-sizing: border-box;
+	min-width: 0;
+	padding: 5px 8px;
+	border: 1px solid var(--vscode-input-border, transparent);
+	border-radius: 4px;
+	background: var(--vscode-input-background);
+	color: var(--vscode-input-foreground);
+	font: inherit;
+	font-weight: normal;
+}
+
+.account-settings form:not(:has([role=alert]:not(:empty))) button {
+	display: none;
+}
+
+.account-settings button {
+	justify-self: start;
+	background: var(--vscode-button-background);
+	color: var(--vscode-button-foreground);
+	border: none;
+	border-radius: 4px;
+	cursor: pointer;
+	padding: 6px 12px;
+}
+
+.account-settings [role=alert] {
+	color: var(--vscode-errorForeground);
+}
+
 /* header styling */
 .settings-editor > .settings-header {
 	box-sizing: border-box;

@@ -6,6 +6,25 @@ export function editorsPath(id: string) {
     return `/?organization=${encodeURIComponent(id)}`;
 }
 
+export function accountLinks(path: string, administrator: boolean) {
+    const links = [
+        {
+            label: 'Organizations',
+            icon: 'organization',
+            href: '/user/organizations',
+            current: path === '/user/organizations'
+        }
+    ];
+    if (administrator)
+        links.push({
+            label: 'Administration',
+            icon: 'shield',
+            href: '/admin/users',
+            current: path.startsWith('/admin/')
+        });
+    return links;
+}
+
 export function navigation(
     id: string,
     user: { administrator: boolean } | null | undefined,

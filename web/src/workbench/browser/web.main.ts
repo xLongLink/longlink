@@ -12,6 +12,8 @@ import { VSBuffer } from '@/base/common/buffer.js';
 import { toLocalISOString } from '@/base/common/date.js';
 import { onUnexpectedError, toError } from '@/base/common/errors.js';
 import { Event } from '@/base/common/event.js';
+import { parse, type ParseError } from '@/base/common/json.js';
+import { applyEdits, setProperty } from '@/base/common/jsonEdit.js';
 import { Disposable, DisposableStore, toDisposable } from '@/base/common/lifecycle.js';
 import { Schemas } from '@/base/common/network.js';
 import { mixin, safeStringify } from '@/base/common/objects.js';
@@ -25,6 +27,7 @@ import { IEditorWorkerService } from '@/editor/common/services/editorWorker.js';
 import { Categories } from '@/platform/action/common/actionCommonCategories.js';
 import { Action2, MenuId, registerAction2 } from '@/platform/actions/common/actions.js';
 import { ICommandService } from '@/platform/commands/common/commands.js';
+import { ConfigurationTarget } from '@/platform/configuration/common/configuration.js';
 import { IDefaultAccountService } from '@/platform/defaultAccount/common/defaultAccount.js';
 import { IDialogService } from '@/platform/dialogs/common/dialogs.js';
 import { IEncryptionService } from '@/platform/encryption/common/encryptionService.js';
@@ -411,6 +414,27 @@ export class BrowserMain extends Disposable {
 
         const userDataProfileService = new UserDataProfileService(userDataProfilesService.defaultProfile);
         serviceCollection.set(IUserDataProfileService, userDataProfileService);
+        const preferences = this.configuration.platformAccount?.preferences;
+        if (preferences) {
+            const resource = userDataProfilesService.defaultProfile.settingsResource;
+            try {
+                const text = await fileService.exists(resource) ? (await fileService.readFile(resource)).value.toString() : '{}';
+                const errors: ParseError[] = [];
+                const cached = parse(text, errors);
+                if (!errors.length && cached && typeof cached === 'object' && !Array.isArray(cached)) {
+                    let updated = text;
+                    for (const key of preferences.keys) {
+                        const value = preferences.values[key];
+                        if (Reflect.get(cached, key) !== value) {
+                            updated = applyEdits(updated, setProperty(updated, [key], value, { tabSize: 4, insertSpaces: true }));
+                        }
+                    }
+                    if (updated !== text) await fileService.writeFile(resource, VSBuffer.fromString(updated));
+                }
+            } catch (error) {
+                logService.error(toError(error));
+            }
+        }
 
         // Default Account
         const defaultAccountService = this._register(new DefaultAccountService());
@@ -440,6 +464,16 @@ export class BrowserMain extends Disposable {
             remoteAuthorityResolverService
         );
 
+        if (preferences) {
+            this._register(configurationService.onDidChangeConfiguration(event => {
+                if (event.source !== ConfigurationTarget.USER) return;
+                for (const key of event.affectedKeys) {
+                    if (!preferences.keys.includes(key)) continue;
+                    const { userLocalValue, defaultValue } = configurationService.inspect(key);
+                    preferences.change(key, userLocalValue === defaultValue ? undefined : userLocalValue);
+                }
+            }));
+        }
         return { serviceCollection, configurationService, logService };
     }
 
@@ -623,7 +657,8 @@ export class BrowserMain extends Disposable {
         const logsStore = 'vscode-logs-store';
         const handlesStore = 'vscode-filehandles-store';
         try {
-            indexedDB = await IndexedDB.create('vscode-web-db', 3, [userDataStore, logsStore, handlesStore]);
+            const userId = this.configuration.platformAccount?.user?.id;
+            indexedDB = await IndexedDB.create(userId ? `vscode-web-db:${userId}` : 'vscode-web-db', 3, [userDataStore, logsStore, handlesStore]);
 
             // Close onWillShutdown
             this.onWillShutdownDisposables.add(toDisposable(() => indexedDB?.close()));

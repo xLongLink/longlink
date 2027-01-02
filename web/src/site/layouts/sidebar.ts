@@ -4,14 +4,14 @@ import waves from '@dicebear/styles/waves.json' with { type: 'json' };
 import { html, LitElement, nothing } from 'lit';
 import { guard } from 'lit/directives/guard.js';
 
-import { editorsPath } from '@/site/layouts/navigation';
+import { accountLinks, editorsPath } from '@/site/layouts/navigation';
 import type { EditorList } from '@/site/workspaces/workspaces';
 import type { NavigationGroup } from '@/workbench/browser/session';
 
 const wavesStyle = new dicebear.Style(waves);
 const glyphsStyle = new dicebear.Style(glyphs);
 
-function fallbackAvatar(name: string) {
+export function fallbackAvatar(name: string) {
     const avatar = new dicebear.Avatar(glyphsStyle, { seed: name.trim() });
     return avatar.toDataUri();
 }
@@ -21,9 +21,10 @@ export interface SidebarModel {
     route: string;
     groups: NavigationGroup[];
     organizations: { id: string; name: string }[];
-    user?: { name: string; email: string; avatar: string } | null;
+    user: { id: string; name: string; email: string; avatar: string; administrator: boolean } | null;
     navigate(href: string): void;
-    create(): void;
+    createOrganization(): void;
+    settings(): void;
     signIn(): void;
     signOut(): Promise<void>;
 }
@@ -34,6 +35,23 @@ export class EditorSidebar extends LitElement {
     declare model: SidebarModel;
     private open = '';
     private logout: 'idle' | 'pending' | 'failed' = 'idle';
+
+    private editorSettings?: () => void;
+    private readonly dismissMenu = () => this.querySelector<HTMLElement>('#editor-account:popover-open')?.hidePopover();
+
+    showMenu(settings: () => void) {
+        const menu = this.querySelector<HTMLElement>('#editor-account');
+        if (!menu) return;
+        this.editorSettings = settings;
+        menu.showPopover();
+        menu.querySelector('a')?.focus();
+        window.addEventListener('blur', this.dismissMenu);
+    }
+
+    override disconnectedCallback() {
+        window.removeEventListener('blur', this.dismissMenu);
+        super.disconnectedCallback();
+    }
 
     protected override createRenderRoot() {
         return this;
@@ -95,8 +113,8 @@ export class EditorSidebar extends LitElement {
         `;
     }
 
-    private links(group: NavigationGroup) {
-        return group.entries.map(
+    private links(entries: NavigationGroup['entries']) {
+        return entries.map(
             ({ label, icon, href, current }) => html`
                 <a
                     href=${href}
@@ -126,7 +144,7 @@ export class EditorSidebar extends LitElement {
     }
 
     private profile() {
-        const { user, groups } = this.model;
+        const { user } = this.model;
         if (!user)
             return html`<button aria-label="Sign in" title="Sign in" @click=${this.model.signIn}>
                 <i aria-hidden="true" class="codicon codicon-account"></i>
@@ -135,14 +153,33 @@ export class EditorSidebar extends LitElement {
             <button title=${user.name} aria-label="Account" popovertarget="editor-account">
                 ${this.avatar(user.name, user.avatar)}
             </button>
-            <div id="editor-account" popover class="rounded-md border bg-popover p-1 text-popover-foreground shadow-lg">
+            <div
+                id="editor-account"
+                popover
+                class="rounded-md border bg-popover p-1 text-popover-foreground shadow-lg"
+                @beforetoggle=${(event: ToggleEvent) => {
+                    if (event.newState === 'closed') {
+                        this.editorSettings = undefined;
+                        window.removeEventListener('blur', this.dismissMenu);
+                    }
+                }}
+            >
                 <div class="mb-1 border-b px-3 py-2">
                     <div class="truncate font-medium">${user.name}</div>
                     <div class="truncate text-xs text-muted-foreground">${user.email}</div>
                 </div>
-                ${groups
-                    .filter((group) => group.label === 'Personal settings' || group.label === 'Administration')
-                    .map((group) => html`<div class="mb-1 border-b pb-1">${this.links(group)}</div>`)}
+                <div class="mb-1 border-b pb-1">
+                    ${this.links(accountLinks(location.pathname, user.administrator))}
+                    <button
+                        @click=${(event: MouseEvent) => {
+                            const settings = this.editorSettings ?? this.model.settings;
+                            (event.currentTarget as HTMLElement).closest<HTMLElement>('[popover]')?.hidePopover();
+                            settings();
+                        }}
+                    >
+                        <i aria-hidden="true" class="codicon codicon-settings-gear"></i>Settings
+                    </button>
+                </div>
                 ${this.logout === 'failed' ? html`<p role="alert" class="px-3 text-destructive">Sign out failed. Please try again.</p>` : nothing}
                 <button ?disabled=${this.logout === 'pending'} @click=${this.signOut}>
                     <i aria-hidden="true" class="codicon codicon-sign-out"></i>
@@ -208,12 +245,16 @@ export class EditorSidebar extends LitElement {
         }
         if (group.label !== 'Organizations')
             return html`<div class="px-3 leading-8 font-medium">${group.label}</div>
-                ${this.links(group)}`;
+                ${this.links(group.entries)}`;
         return html`
             <div class="flex items-center justify-between pl-3 leading-8 font-medium">
                 Organizations
                 <span
-                    ><button title="Create organization" aria-label="Create organization" @click=${this.model.create}>
+                    ><button
+                        title="Create organization"
+                        aria-label="Create organization"
+                        @click=${this.model.createOrganization}
+                    >
                         <i class="codicon codicon-add" aria-hidden="true"></i></button
                 ></span>
             </div>

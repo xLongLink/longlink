@@ -4,7 +4,7 @@ import { repeat } from 'lit/directives/repeat.js';
 
 import { editorsPath } from '@/site/layouts/navigation';
 import { discover } from '@/site/workspaces/discovery';
-import type { NavigationGroup, Project, Session } from '@/workbench/browser/session';
+import type { Project, Session } from '@/workbench/browser/session';
 
 import '@/site/dialogs/connection';
 import type { ConnectionFormModel } from '@/site/dialogs/connection';
@@ -22,7 +22,6 @@ export interface WorkspaceHost {
     connecting: boolean;
     organization: string;
     organizations: { id: string; name: string }[];
-    groups: NavigationGroup[];
     account: Session['account'];
     user: string;
     showEditors(model: EditorList): void;
@@ -34,7 +33,6 @@ export class Workspaces extends LitElement {
     static override properties = { host: { attribute: false } };
     declare host: WorkspaceHost;
     private editors = new Map<string, Workspace>();
-    private owner = '';
     private active?: Workspace;
     private recent = recentServers();
     private error = '';
@@ -45,22 +43,15 @@ export class Workspaces extends LitElement {
 
     protected override willUpdate(changes: Map<PropertyKey, unknown>) {
         if (!changes.has('host')) return;
-        const { account, groups, organizations, user } = this.host;
-        if (user !== this.owner) {
+        const { user } = this.host;
+        const previous = changes.get('host') as WorkspaceHost | undefined;
+        if (user !== previous?.user) {
             for (const editor of this.editors.values()) editor.dispose();
             this.editors.clear();
             this.active = undefined;
             this.error = '';
-            this.owner = user;
         }
-        account.navigation = {
-            groups,
-            organizations: organizations.map((org) => ({ name: org.name, href: editorsPath(org.id) })),
-            open: (href) => {
-                this.select();
-                this.host.navigate(href);
-            }
-        };
+        if (!this.host.home) this.active = undefined;
     }
 
     protected override createRenderRoot() {
@@ -68,7 +59,6 @@ export class Workspaces extends LitElement {
     }
 
     override disconnectedCallback() {
-        delete this.host.account.navigation;
         for (const editor of this.editors.values()) editor.dispose();
         super.disconnectedCallback();
     }
