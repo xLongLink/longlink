@@ -3,22 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import '@/ui/features/notebook/media/notebook.css';
-import '@/ui/features/notebook/media/notebookCellChat.css';
-import '@/ui/features/notebook/media/notebookCellEditorHint.css';
-import '@/ui/features/notebook/media/notebookCellInsertToolbar.css';
-import '@/ui/features/notebook/media/notebookCellStatusBar.css';
-import '@/ui/features/notebook/media/notebookCellTitleToolbar.css';
-import '@/ui/features/notebook/media/notebookFocusIndicator.css';
-import '@/ui/features/notebook/media/notebookToolbar.css';
-import '@/ui/features/notebook/media/notebookDnd.css';
-import '@/ui/features/notebook/media/notebookFolding.css';
-import '@/ui/features/notebook/media/notebookCellOutput.css';
-import '@/ui/features/notebook/media/notebookEditorStickyScroll.css';
-import '@/ui/features/notebook/media/notebookKernelActionViewItem.css';
-import '@/ui/features/notebook/media/notebookOutline.css';
-import '@/ui/features/notebook/media/notebookChatEditController.css';
-import '@/ui/features/notebook/media/notebookChatEditorOverlay.css';
+import '@/ui/features/notebook/media/widget.css';
 import * as DOM from '@/base/browser/dom.js';
 import * as domStylesheets from '@/base/browser/domStylesheets.js';
 import { IMouseWheelEvent, StandardMouseEvent } from '@/base/browser/mouseEvent.js';

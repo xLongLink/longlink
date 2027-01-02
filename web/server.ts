@@ -18,7 +18,7 @@ for (const path of sitePaths) {
     siteRoutes[`${route}/`] = site;
 }
 
-function editorRoutes() {
+export function editorRoutes() {
     const routes: Bun.Serve.Routes<undefined, string> = { '/editor/workspace.html': workspace };
     for (const [path, file] of runtimeFiles()) routes[`/editor/${path}`] = Bun.file(file);
     for (const path of getResourcePaths(source)) routes[`/editor/out/${path}`] = Bun.file(resolve(source, path));
