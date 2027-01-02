@@ -175,6 +175,7 @@ export interface IWorkbenchConstructionOptions {
     readonly onReady?: (editor: { hasDirty(): boolean }) => void;
     readonly sampleWorkspace?: boolean;
     readonly platformAccount?: Readonly<Session['account']>;
+    readonly closeSettings?: () => void;
     readonly workspaceChats?: {
         agent: boolean;
         request(change?: ChatRequest): Promise<WorkspaceChat[]>;

@@ -28,7 +28,7 @@ import { IStorageService, StorageScope, StorageTarget } from '@/platform/storage
 import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
 import { getIconsStyleSheet } from '@/platform/theme/browser/iconsStyleSheet.js';
 import { ISizeService } from '@/platform/theme/common/sizeService.js';
-import { ColorScheme, ThemeTypeSelector } from '@/platform/theme/common/theme.js';
+import { ColorScheme, isDark, ThemeTypeSelector } from '@/platform/theme/common/theme.js';
 import {
     Extensions as ThemingExtensions,
     IColorTheme,
@@ -631,6 +631,12 @@ export class WorkbenchThemeService extends Disposable implements IWorkbenchTheme
 
         this.currentColorTheme.clearCaches();
         this.currentColorTheme = newTheme;
+        if (settingsTarget !== 'preview' && newTheme.isLoaded && this.container.isConnected) {
+            this.environmentService.options?.platformAccount?.applyTheme?.(
+                isDark(newTheme.type) ? 'dark' : 'light',
+                id => newTheme.getColor(id)?.toString()
+            );
+        }
         if (!this.colorThemingParticipantChangeListener) {
             this.colorThemingParticipantChangeListener = themingRegistry.onThemingParticipantAdded((_) =>
                 this.updateDynamicCSSRules(this.currentColorTheme)

@@ -8,22 +8,28 @@
     --color-muted: var(--muted);
     --color-muted-foreground: var(--secondary);
     --color-primary: var(--primary);
-    --color-primary-foreground: white;
+    --color-primary-foreground: var(--primary-text);
     --color-destructive: light-dark(#b42318,#ff9990);
 }
 
 @layer base {
     :root {
         color-scheme: light dark;
-        --background: light-dark(white,#1f1f1f);
-        --card: light-dark(#f8f8f8,#252526);
-        --foreground: light-dark(#303030,#ccc);
-        --secondary: light-dark(#626262,#ababab);
-        --muted: light-dark(#e8e8e8,#383838);
-        --row-hover: light-dark(#eaeaea,#303031);
-        --border: light-dark(#dedede,#404040);
-        --primary: light-dark(#0066b8,#0078d4);
-        --ring: light-dark(#0066b8,#459bdf);
+        --background: light-dark(var(--light-background,white),var(--dark-background,#121314));
+        --card: light-dark(var(--light-card,#fafafd),var(--dark-card,#191a1b));
+        --activity: light-dark(var(--light-activity,var(--card)),var(--dark-activity,var(--card)));
+        --title: light-dark(var(--light-title,var(--card)),var(--dark-title,var(--card)));
+        --input: light-dark(var(--light-input,white),var(--dark-input,#191a1b));
+        --foreground: light-dark(var(--light-foreground,#202020),var(--dark-foreground,#bfbfbf));
+        --secondary: light-dark(var(--light-secondary,#606060),var(--dark-secondary,#8c8c8c));
+        --muted: light-dark(var(--light-muted,#dadada99),var(--dark-muted,#2c2d2e));
+        --row-hover: light-dark(var(--light-row-hover,#00000014),var(--dark-row-hover,#ffffff14));
+        --selection: light-dark(var(--light-selection,#00000014),var(--dark-selection,#ffffff21));
+        --selection-text: light-dark(var(--light-selection-text,#202020),var(--dark-selection-text,white));
+        --border: light-dark(var(--light-border,#e2e2e5),var(--dark-border,#2a2b2c));
+        --primary: light-dark(var(--light-primary,#0069cc),var(--dark-primary,#297aa0));
+        --primary-text: light-dark(var(--light-primary-text,white),var(--dark-primary-text,white));
+        --ring: light-dark(var(--light-ring,#0069cc),var(--dark-ring,#3994bc));
         font:
             13px/1.5 system-ui,
             sans-serif;
@@ -86,7 +92,7 @@
         select,
         textarea {
             min-width: 0;
-            background: var(--card);
+            background: var(--input);
             border: 1px solid var(--border);
             border-radius: 4px;
             padding: 6px 9px;
@@ -98,7 +104,7 @@
         button {
             padding: 6px 12px;
             background: var(--primary);
-            color: white;
+            color: var(--primary-text);
             width: fit-content;
             border-radius: 4px;
         }

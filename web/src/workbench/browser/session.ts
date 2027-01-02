@@ -108,6 +108,7 @@ export interface Session {
             theme: 'system' | 'light' | 'dark';
         };
         showMenu(settings: () => void): void;
+        applyTheme?(scheme: 'light' | 'dark', color: (id: string) => string | undefined): void;
         preferences?: EventTarget & {
             readonly values: Record<string, unknown>;
             readonly keys: readonly string[];
@@ -122,7 +123,8 @@ export interface Session {
 }
 
 export type SampleSession = Pick<Session, 'account'>;
+export type SettingsSession = Pick<Session, 'account' | 'close'>;
 
 export interface WorkspaceWindow extends Window {
-    startWorkspace?: (session: Session | SampleSession) => Promise<{ hasDirty(): boolean }>;
+    startWorkspace?: (session: Session | SampleSession | SettingsSession) => Promise<{ hasDirty(): boolean }>;
 }

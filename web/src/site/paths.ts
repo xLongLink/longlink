@@ -20,7 +20,8 @@ export function resolveRoute({ pathname, search, hash }: Pick<Location, 'pathnam
     const [action, name] = hash.split('/', 2);
     const connecting = home && action === '#connect';
     const server = connecting ? name : undefined;
-    return { path, pathname, home, editor, search, hash, requested, panel, connecting, server };
+    const workspace = home || path === '/user/organizations';
+    return { path, pathname, home, workspace, editor, search, hash, requested, panel, connecting, server };
 }
 
 export const sitePaths = [

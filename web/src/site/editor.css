@@ -1,5 +1,11 @@
 .editor-shell {
-    background: light-dark(#ddd, #484848);
+    background: var(--background);
+
+    > x-editor-sidebar,
+    > .editor-content {
+        outline: 1px solid var(--border);
+        outline-offset: -1px;
+    }
 
     x-editor-sidebar {
         > label {
@@ -76,7 +82,7 @@
         }
     }
     .editor-activities {
-        background: light-dark(#e8e8e8, #333);
+        background: var(--activity);
         > button,
         > div > :is(button, a) {
             display: grid;
@@ -124,11 +130,11 @@
             }
         }
         a[aria-current] {
-            background: light-dark(#e4e6f1, #37373d);
+            background: var(--muted);
         }
         &:focus-within a[aria-current] {
-            background: light-dark(#0060c0, #094771);
-            color: white;
+            background: var(--selection);
+            color: var(--selection-text);
         }
     }
     :is(#editor-options, #editor-account) :is(a, button):not(dialog *) {

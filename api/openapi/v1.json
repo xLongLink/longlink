@@ -2055,6 +2055,23 @@
             }
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/WorkstationCreate"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Workstation"
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -6010,6 +6027,22 @@
           "type"
         ],
         "title": "ValidationError"
+      },
+      "WorkstationCreate": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "Name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "title": "WorkstationCreate",
+        "description": "Name chosen by the workstation owner."
       }
     }
   }

@@ -245,6 +245,7 @@ export class SettingsEditor2 extends EditorPane {
     private controlsElement!: HTMLElement;
     private profile?: HTMLElement;
     private accountButton?: HTMLButtonElement;
+    private closeSettings?: () => void;
 
     private splitView!: SplitView<number>;
 
@@ -576,6 +577,7 @@ export class SettingsEditor2 extends EditorPane {
                 // This event runs when the editor closes.
                 this.inputChangeListener.value = input.onWillDispose(() => {
                     this.searchWidget.setValue('');
+                    this.closeSettings?.();
                 });
 
                 // Init TOC selection
@@ -1059,6 +1061,7 @@ export class SettingsEditor2 extends EditorPane {
         this.createTOC(this.tocTreeContainer);
         this.createSettingsTree(this.settingsTreeContainer);
         const options = this.instantiationService.invokeFunction(accessor => accessor.get(IBrowserWorkbenchEnvironmentService).options);
+        this.closeSettings = options?.closeSettings;
         const account = options?.platformAccount;
         if (account?.user) {
             const button = document.createElement('button');

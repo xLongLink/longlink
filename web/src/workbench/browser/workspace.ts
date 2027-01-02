@@ -2,7 +2,7 @@ import { windowOpenWithSuccess } from '@/base/browser/dom.js';
 import { Emitter } from '@/base/common/event.js';
 import { URI } from '@/base/common/uri.js';
 import { InMemoryFileSystemProvider } from '@/platform/files/common/inMemoryFilesystemProvider.js';
-import { type Project, recoveryClient, type SampleSession, type Session, workspaceId } from '@/workbench/browser/session.js';
+import { type Project, recoveryClient, type SampleSession, type Session, type SettingsSession, workspaceId } from '@/workbench/browser/session.js';
 import { registerSamplePreview } from '@/workbench/browser/samplePreview.js';
 import * as workbench from '@/workbench/browser/web.factory.js';
 import { workspaceTerminals } from '@/workbench/contrib/terminal/browser/workspaceTerminals.js';
@@ -70,7 +70,17 @@ Select **Toggle Preview** in the toolbar to edit this README or the landing page
     return { hasDirty };
 }
 
-export async function open(session: Session | SampleSession) {
+export async function open(session: Session | SampleSession | SettingsSession) {
+    if (!('project' in session) && 'close' in session) {
+        document.body.classList.add('settings-only');
+        const { hasDirty, commands } = await workbench.start(document.body, {
+            platformAccount: session.account,
+            closeSettings: session.close,
+            configurationDefaults: { ...defaults, 'workbench.startupEditor': 'none' }
+        });
+        await commands.executeCommand('workbench.action.openGlobalSettings', { jsonEditor: false });
+        return { hasDirty };
+    }
     if (!('project' in session)) return openSamples(session);
     const { project } = session;
     const id = workspaceId(project, session.account.user?.id);

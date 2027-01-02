@@ -1,8 +1,14 @@
 import { getGitCommitDate, getVersion } from '@web/scripts/metadata' with { type: 'macro' };
 
-import { type SampleSession, type Session, workbenchEntry, type WorkspaceWindow } from '@/workbench/browser/session';
+import {
+    type SampleSession,
+    type Session,
+    type SettingsSession,
+    workbenchEntry,
+    type WorkspaceWindow
+} from '@/workbench/browser/session';
 
-async function open(session: Session | SampleSession) {
+async function open(session: Session | SampleSession | SettingsSession) {
     const out = new URL('./out/', location.href).href;
     Object.assign(globalThis, { _VSCODE_FILE_ROOT: out });
     if (import.meta.hot) {

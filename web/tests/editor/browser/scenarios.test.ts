@@ -181,9 +181,10 @@ test('the activity bar separates paired servers from open projects', async () =>
     // Act
     await bar.getByRole('button', { name: 'Servers' }).click();
     await panel.getByText('Test workstation').click();
-    await page.getByRole('dialog', { name: 'Projects' }).waitFor();
+    await page.getByRole('main').getByRole('heading', { name: 'Test workstation' }).waitFor();
     await projectButton(port).waitFor();
-    await page.keyboard.press('Escape');
+    expect(await panel.getByRole('link', { name: /Test workstation/ }).getAttribute('aria-current')).toBe('page');
+    await page.goBack();
 
     // Assert
     await panel.getByRole('link', { name: 'Open project' }).waitFor();
@@ -287,11 +288,12 @@ test('switching workstation links aborts pending discovery and shows the request
     const aborted = page.waitForEvent('requestfailed', { predicate: failed => failed === request, timeout: 5000 });
 
     // Act
-    await page.evaluate(id => { location.hash = `#connect/${id}`; }, desktop);
+    await page.getByRole('link', { name: /Desktop/ }).click();
 
     // Assert
     await aborted;
-    await page.getByRole('dialog', { name: 'Projects' }).getByText('Desktop', { exact: true }).waitFor();
+    await page.getByRole('main').getByRole('heading', { name: 'Desktop' }).waitFor();
+    expect(await page.getByRole('dialog').count()).toBe(0);
     expect(await projectButton(port).isEnabled()).toBe(true);
     expect(await page.locator('iframe[data-workspace]').count()).toBe(0);
 });
@@ -332,6 +334,27 @@ test('workstation progress keeps projects disabled until the tunnel is online', 
     expect(await machines.evaluate(element => element.scrollWidth <= element.clientWidth)).toBe(true);
 });
 
+test('the Servers add action shows pairing without existing workstation controls', async () => {
+    // Arrange
+    await page.route('**/api/v1/workstations', route => route.fulfill({ json: [{
+        id: crypto.randomUUID(), name: 'Laptop', status: 'online', online: true, projects: []
+    }] }));
+    await page.route('**/api/v1/workstations/code', route => route.fulfill({ json: 'test-pairing-code' }));
+    await page.goto(server.url.href);
+    await page.getByRole('button', { name: 'Servers', exact: true }).click();
+    await page.getByText('Laptop', { exact: true }).waitFor();
+
+    // Act
+    await page.getByRole('link', { name: 'Add workstation' }).click();
+    const dialog = page.getByRole('dialog', { name: 'Add workstation' });
+    await dialog.getByLabel('Name').fill('Office');
+    await dialog.getByRole('button', { name: 'Create' }).click();
+
+    // Assert
+    await dialog.getByText('test-pairing-code').waitFor();
+    expect(await dialog.getByText('Laptop', { exact: true }).count()).toBe(0);
+});
+
 test('adding a workstation displays a private pairing code without manual credentials', async () => {
     // Arrange
     await page.route('**/api/v1/workstations', route => route.fulfill({ json: [] }));
@@ -343,10 +366,12 @@ test('adding a workstation displays a private pairing code without manual creden
     await page.getByRole('button', { name: 'Add workstation' }).click();
 
     // Assert
-    const dialog = page.getByRole('dialog', { name: 'Workstations' });
+    const dialog = page.getByRole('dialog', { name: 'Add workstation' });
+    await dialog.getByLabel('Name').fill('Desktop');
+    await dialog.getByRole('button', { name: 'Create' }).click();
     await dialog.getByText('test-pairing-code').waitFor();
     expect(await dialog.locator('input').count()).toBe(0);
-    expect(await dialog.evaluate(element => element.getBoundingClientRect().width)).toBe(390);
+    expect(await dialog.evaluate(element => element.getBoundingClientRect().width)).toBeCloseTo(Math.min(1400, page.viewportSize()!.width * 0.8), 1);
     await page.setViewportSize({ width: 320, height: 640 });
     expect(await dialog.evaluate(element => element.scrollWidth <= element.clientWidth)).toBe(true);
 });
@@ -390,9 +415,9 @@ test('workbench account navigation opens settings and returns to the live projec
 
     // Act
     await page.getByRole('button', { name: 'Settings', exact: true }).click();
-    const dialog = page.getByRole('dialog', { name: 'Settings' });
-    await dialog.getByLabel('Username').press('Escape');
-    await dialog.waitFor({state:'detached'});
+    await project.getByRole('button', { name: 'Account', exact: true }).click();
+    await project.getByLabel('Username').press('Escape');
+    await project.getByLabel('Username').waitFor({state:'hidden'});
 
     // Assert
     await project.getByRole('tab', { name: /^Explorer/ }).waitFor();
@@ -421,7 +446,11 @@ test('back from organizations restores the active editor without restarting the 
     // Act
     await project.locator('.action-label.has-avatar').click();
     await page.locator('#editor-account').getByRole('link', { name: 'Organizations', exact: true }).click();
-    await page.getByRole('heading', { name: 'Invitations' }).waitFor();
+    await page.getByRole('button', { name: 'Create organization' }).click();
+    const creation = page.getByRole('dialog', { name: 'Create organization' });
+    await creation.getByRole('button', { name: 'Cancel' }).click();
+    expect(await page.locator('main[data-editor-settings]').count()).toBe(0);
+    await line.waitFor();
     await page.goBack();
 
     // Assert
@@ -453,22 +482,33 @@ test('account and editor settings share a dialog without a connected project', a
     const originalUrl = page.url();
     await page.getByRole('button', {name:'Account', exact:true}).click();
     await page.getByRole('button', {name:'Settings', exact:true}).click();
-    const dialog = page.getByRole('dialog', { name: 'Settings' });
+    const dialog = page.frameLocator('iframe[title="Settings"]');
+    await dialog.getByRole('button', { name: 'Account', exact: true }).click();
     await dialog.getByLabel('Username').waitFor();
     expect(page.url()).toBe(originalUrl);
-    expect(await page.locator('iframe').count()).toBe(0);
+    expect(await page.locator('iframe[data-workspace]').count()).toBe(0);
+    const palette = await dialog.locator('.monaco-workbench').evaluate(element => {
+        const style = getComputedStyle(element);
+        const sample = document.createElement('span').style;
+        return ['--vscode-editor-background', '--vscode-sideBar-background'].map(key => {
+            sample.color = style.getPropertyValue(key);
+            return sample.color;
+        });
+    });
     const saved = page.waitForRequest(request => request.url().endsWith('/api/v1/me') && request.method() === 'PATCH');
 
     // Act
     await dialog.getByLabel('Username').fill('Edited name');
     await dialog.getByLabel('Username').press('Tab');
     expect((await saved).postDataJSON()).toEqual({name: 'Edited name', theme: 'system'});
-    await dialog.getByText('Editor', { exact: true }).click();
+    await dialog.getByRole('treeitem', { name: /^Commonly Used/ }).first().click();
 
     // Assert
-    await dialog.getByLabel('Tab size').waitFor();
+    await dialog.locator('[data-key="editor.fontSize"] input').first().waitFor();
     await page.keyboard.press('Escape');
-    await dialog.waitFor({state:'detached'});
+    await page.locator('iframe[title="Settings"]').waitFor({state:'detached'});
+    expect(await page.locator('.editor-content').evaluate(node => getComputedStyle(node).backgroundColor)).toBe(palette[0]);
+    expect(await page.locator('x-editor-sidebar').evaluate(node => getComputedStyle(node).backgroundColor)).toBe(palette[1]);
 });
 
 test('editor settings load server overrides and patch only changed preferences', async () => {
@@ -482,9 +522,8 @@ test('editor settings load server overrides and patch only changed preferences',
     await page.goto(server.url.href);
     await page.getByRole('button', { name: 'Account', exact: true }).click();
     await page.getByRole('button', { name: 'Settings', exact: true }).click();
-    const dialog = page.getByRole('dialog', { name: 'Settings' });
-    await dialog.getByText('Editor', { exact: true }).click();
-    const size = dialog.locator('details[open]').getByLabel('Font size');
+    const dialog = page.frameLocator('iframe[title="Settings"]');
+    const size = dialog.locator('[data-key="editor.fontSize"] input').first();
     expect(await size.inputValue()).toBe('19');
 
     // Act
@@ -505,7 +544,6 @@ test('account menu settings opens editor preferences in the active workspace', a
 
     // Act
     await page.getByRole('button', { name: 'Settings', exact: true }).click();
-    await page.getByRole('button', { name: 'All editor settings' }).click();
 
     // Assert
     await project.getByText('Search settings', { exact: true }).waitFor();
@@ -535,7 +573,7 @@ test('account navigation closes the menu and accepting an invitation reloads mem
     await page.getByRole('button', { name: 'Accept' }).click();
 
     // Assert
-    const link = page.locator('main').getByRole('link', { name: 'Acme' });
+    const link = page.locator('x-editor-sidebar').getByRole('link', { name: 'Acme' });
     expect(await link.getAttribute('href')).toBe(`/orgs/${organization.id}/settings`);
 });
 
@@ -578,11 +616,11 @@ test('overlapping acceptances refresh the organization list as well as the switc
 
     // Assert
     for (const { organization } of invitations) {
-        await page.locator('main').getByRole('link', { name: organization.name }).waitFor();
+        await page.locator('x-editor-sidebar').getByRole('link', { name: organization.name }).waitFor();
     }
     await page.route('**/api/v1/me/invitations', route => route.fulfill({ json: [] }));
     await remove.fulfill({ status: 204 });
-    await page.getByText('No invitations.').waitFor();
+    await page.getByRole('heading', { name: 'Invitations' }).waitFor({ state: 'hidden' });
     for (const action of [remove, ...await Promise.all(pending.map(item => item.promise))]) {
         owners.add(action.request().headers()['x-longlink-account']);
     }
@@ -615,7 +653,7 @@ test('detached invitation refreshes survive further navigation and ignore stale 
     const acceptSecond = await pendingSecond.promise;
 
     // Act
-    await page.locator('main').getByRole('link', { name: 'Existing' }).click();
+    await page.locator('x-editor-sidebar').getByRole('link', { name: 'Existing' }).click();
     const delayed = Promise.withResolvers<Route>();
     await page.route('**/api/v1/me/organizations', route => delayed.resolve(route), { times: 1 });
     await accept.fulfill({ status: 204 });
@@ -751,9 +789,8 @@ test('sign out can discard preferences after a failed sync', async () => {
     const account = page.getByRole('button', { name: 'Account', exact: true });
     await account.click();
     await page.getByRole('button', { name: 'Settings', exact: true }).click();
-    const settings = page.getByRole('dialog', { name: 'Settings' });
-    await settings.getByText('Editor', { exact: true }).click();
-    const size = settings.locator('details[open]').getByLabel('Font size');
+    const settings = page.frameLocator('iframe[title="Settings"]');
+    const size = settings.locator('[data-key="editor.fontSize"] input').first();
     await size.fill('23');
     await size.press('Tab');
     await page.keyboard.press('Escape');
@@ -997,7 +1034,7 @@ test('legacy organization settings replace the current entry and retain the quer
     });
 
     // Assert
-    await page.getByRole('heading', { name: 'Invitations' }).waitFor();
+    await page.getByRole('button', { name: 'Create organization' }).waitFor();
     expect(page.url()).toBe(new URL('/user/organizations?tab=teams', server.url).href);
     await page.goBack();
     expect(page.url()).toBe(server.url.href);
@@ -1068,7 +1105,9 @@ test('profile expiry in detached settings locks dirty editors', async () => {
     await page.route('**/api/v1/me', route => route.fulfill({ status: 401 }));
 
     // Act
-    const name = page.getByRole('dialog', { name: 'Settings' }).getByLabel('Username');
+    const project = page.frameLocator('iframe[data-workspace]');
+    await project.getByRole('button', { name: 'Account', exact: true }).click();
+    const name = project.getByLabel('Username');
     await name.fill('Changed name');
     await name.press('Tab');
 
@@ -1175,7 +1214,7 @@ test('a failed form can retry a stalled account check while editors are dirty', 
     await page.route('**/api/v1/me/invitations', route => route.fulfill({ json: [] }));
     await page.frameLocator('iframe[data-workspace]').locator('.action-label.has-avatar').click();
     await page.locator('#editor-account').getByRole('link', { name: 'Organizations', exact: true }).click();
-    await page.locator('main').getByRole('button', { name: 'Create organization' }).click();
+    await page.getByRole('button', { name: 'Create organization' }).click();
     const pending = Promise.withResolvers<Route>();
     await page.route('**/api/v1/me', route => route.fulfill({ status: 401 }));
     await page.route('**/api/v1/me', route => pending.resolve(route), { times: 1 });
@@ -1232,7 +1271,8 @@ test('only the latest overlapping focus can complete sign-in', async () => {
     } });
 
     // Assert
-    const settings = page.getByRole('dialog', { name: 'Settings' });
+    const settings = page.frameLocator('iframe[title="Settings"]');
+    await settings.getByRole('button', { name: 'Account', exact: true }).click();
     expect(await settings.getByLabel('Username').inputValue()).toBe('New User');
     expect(requests).toEqual(['/api/v1/me', '/api/v1/me', '/api/v1/me/organizations']);
 });
@@ -1681,9 +1721,10 @@ test('launcher, Git commit, project switching and reconnect preserve a draft', a
     await firstEditor.waitFor();
     await page.getByRole('button', { name: 'Account', exact: true }).click();
     await page.getByRole('button', { name: 'Settings', exact: true }).click();
-    const settings = page.getByRole('dialog', { name: 'Settings' });
+    const settings = page.frameLocator('iframe[title="Settings"]');
+    await settings.getByRole('button', { name: 'Account', exact: true }).click();
     await settings.getByLabel('Username').press('Escape');
-    await settings.waitFor({state:'detached'});
+    await page.locator('iframe[title="Settings"]').waitFor({state:'detached'});
     await firstEditor.waitFor();
     const second = await connect(other);
     await second.getByRole('treeitem', { name: 'example.txt' }).dblclick();

@@ -9,19 +9,14 @@
         invitations
     }: { page: Page; path: string; invitations: ReturnType<typeof schema.zUserOrganizationInvitation.parse>[] } =
         $props();
-    const { organizations, createOrganization, refresh } = page;
+    const { refresh } = page;
 </script>
 
-<h1>Organizations</h1>
-<button onclick={createOrganization}>Create organization</button>
-{#each organizations as org}
-    <a href={`/orgs/${org.id}/settings`}>{org.name}</a>
-{/each}
-<h2>Invitations</h2>
 {#if invitations.length}
+    <h2 class="mt-3 leading-8 font-medium">Invitations</h2>
     {#each invitations as { id, organization, role }}
-        <section>
-            {organization.name} · {role}
+        <section class="mb-3 flex flex-wrap gap-2">
+            <span class="w-full wrap-anywhere">{organization.name} · {role}</span>
             <Form
                 label="Accept"
                 question={`Join ${organization.name}?`}
@@ -40,5 +35,4 @@
             />
         </section>
     {/each}
-{:else}{'No invitations.'}
 {/if}

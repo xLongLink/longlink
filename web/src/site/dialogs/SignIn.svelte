@@ -3,6 +3,7 @@
 
     import { read } from '@/lib/api';
     import { zCurrentUser } from '@/lib/generated/platform-api-v1/zod.gen';
+    import DialogBody from '@/site/dialogs/DialogBody.svelte';
     import TitleBar from '@/site/dialogs/TitleBar.svelte';
 
     type User = ReturnType<typeof zCurrentUser.parse>;
@@ -49,13 +50,10 @@
         <span class="codicon codicon-screen-normal group-[:not([data-maximized])]:hidden!"></span>
     </button>
 </TitleBar>
-<div class="flex flex-1 overflow-auto p-6">
+<DialogBody illustration="team">
     <svelte:boundary>
         {#await import('@/site/routes/Auth.svelte') then { default: Auth }}
-            <div
-                class="settings m-auto w-full max-w-[360px] [&_h1]:text-[26px] [&_input]:bg-[light-dark(#eee,#3c3c3c)]"
-                {@attach ready}
-            >
+            <div class="settings m-auto w-full max-w-[360px] [&_h1]:text-[26px]" {@attach ready}>
                 {#if owner}
                     <p role="status">
                         {mismatch ? 'This is a different account.' : 'Your session has expired.'}
@@ -69,4 +67,4 @@
             <div class="settings m-auto w-full max-w-[360px]" role="alert">Could not open sign in.</div>
         {/snippet}
     </svelte:boundary>
-</div>
+</DialogBody>

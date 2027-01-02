@@ -30,6 +30,10 @@
         shell = next;
     }
     export function showPage({ content, directory }: SettingsPage) {
+        if (shell.model.route.workspace) {
+            shell = { ...shell, model: { ...shell.model, directory: content } };
+            return;
+        }
         shell = {
             ...shell,
             model: { ...shell.model, directory },
@@ -82,7 +86,7 @@
             {/if}
         </x-workspaces>
 
-        {#if !shell.model.route.home}
+        {#if !shell.model.route.workspace}
             <main
                 {@attach shell.page}
                 data-editor-settings

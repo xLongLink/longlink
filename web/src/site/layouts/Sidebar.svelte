@@ -26,8 +26,8 @@
     }
     let selected = $derived.by(() => {
         const browsing = path.startsWith('/admin/') && !hash;
-        if (!browsing && window.matchMedia('(max-width: 680px)').matches) return -1;
         if (path === '/user/organizations') return groups.findIndex((item) => item.kind === 'organizations');
+        if (!browsing && window.matchMedia('(max-width: 680px)').matches) return -1;
         const current = groups.findIndex((item) => item.entries.some((entry) => entry.current));
         return current < 0 ? groups.findIndex((item) => item.kind === 'projects') : current;
     });
@@ -56,7 +56,10 @@
 </script>
 
 {#snippet links(entries: NavigationGroup['entries'])}
-    {#each entries as { label, icon, href, current }}
+    {#each entries as { label, icon, href, current, section }}
+        {#if section}
+            <h2 class="px-3 leading-8 font-medium not-first:mt-3">{section}</h2>
+        {/if}
         <a {href} aria-current={current ? 'page' : undefined}>
             <i aria-hidden="true" class="codicon codicon-{icon}"></i>
             {label}
@@ -138,6 +141,10 @@
             aria-controls="editor-options"
             onclick={() => {
                 const entry = item.entries[0];
+                if (item.kind === 'organizations' && path !== '/user/organizations') {
+                    model.navigate('/user/organizations');
+                    return;
+                }
                 if (item.kind === 'admin' && !entry.current) {
                     model.navigate(entry.href);
                     return;
@@ -221,7 +228,7 @@
             {/await}
         {:else if group.kind === 'servers'}
             {#key user?.id}
-                <Servers href={group.entries[0].href} />
+                <Servers href={group.entries[0].href} selected={model.route.server} />
             {/key}
         {:else if group.kind === 'projects'}
             {@const [overview, connect] = group.entries}
@@ -279,8 +286,10 @@
             {:else}
                 <p class="px-3 py-2 text-muted-foreground">No organizations</p>
             {/if}
+            {#if model.directory}
+                <div class="px-3" {@attach model.directory}></div>
+            {/if}
         {:else}
-            <div class="px-3 leading-8 font-medium">{group.label}</div>
             {@render links(group.entries)}
         {/if}
     {/if}
