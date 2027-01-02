@@ -41,7 +41,7 @@ import {
     WorkspaceMergeEditorModeFactory
 } from '@/workbench/contrib/mergeEditor/browser/mergeEditorInputModel.js';
 import { MergeEditorTelemetry } from '@/workbench/contrib/mergeEditor/browser/telemetry.js';
-import { MergeEditorType } from '@/workbench/contrib/mergeEditor/browser/view/viewModel.js';
+import type { MergeEditorType } from '@/workbench/contrib/mergeEditor/browser/view/viewModel.js';
 
 export class MergeEditorInputData {
     constructor(

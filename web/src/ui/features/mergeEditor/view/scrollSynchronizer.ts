@@ -6,18 +6,18 @@
 import { ReentrancyBarrier } from '@/base/common/controlFlow.js';
 import { BugIndicatingError } from '@/base/common/errors.js';
 import { Disposable } from '@/base/common/lifecycle.js';
-import { derived, IObservable } from '@/base/common/observable.js';
+import { derived, type IObservable } from '@/base/common/observable.js';
 import { isDefined } from '@/base/common/types.js';
-import { CodeEditorWidget } from '@/ui/editor/widget/codeEditor/codeEditorWidget.js';
+import type { CodeEditorWidget } from '@/ui/editor/widget/codeEditor/codeEditorWidget.js';
 import { ScrollType } from '@/editor/common/editorCommon.js';
 
 import { DocumentLineRangeMap } from '@/workbench/contrib/mergeEditor/browser/model/mapping.js';
-import { BaseCodeEditorView } from '@/ui/features/mergeEditor/view/editors/baseCodeEditorView.js';
-import { CodeEditorView } from '@/ui/features/mergeEditor/view/editors/codeEditorView.js';
-import { InputCodeEditorView } from '@/ui/features/mergeEditor/view/editors/inputCodeEditorView.js';
-import { ResultCodeEditorView } from '@/ui/features/mergeEditor/view/editors/resultCodeEditorView.js';
-import { IMergeEditorLayout } from '@/ui/features/mergeEditor/view/mergeEditor.js';
-import { MergeEditorViewModel } from '@/workbench/contrib/mergeEditor/browser/view/viewModel.js';
+import type { BaseCodeEditorView } from '@/ui/features/mergeEditor/view/editors/baseCodeEditorView.js';
+import type { CodeEditorView } from '@/ui/features/mergeEditor/view/editors/codeEditorView.js';
+import type { InputCodeEditorView } from '@/ui/features/mergeEditor/view/editors/inputCodeEditorView.js';
+import type { ResultCodeEditorView } from '@/ui/features/mergeEditor/view/editors/resultCodeEditorView.js';
+import type { IMergeEditorLayout } from '@/ui/features/mergeEditor/view/mergeEditor.js';
+import type { MergeEditorViewModel } from '@/workbench/contrib/mergeEditor/browser/view/viewModel.js';
 
 export class ScrollSynchronizer extends Disposable {
     private get model() {

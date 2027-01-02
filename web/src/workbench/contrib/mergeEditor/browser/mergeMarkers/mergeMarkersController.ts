@@ -11,7 +11,7 @@ import { ICodeEditor } from '@/editor/browser/editorBrowser.js';
 import { ITextModel } from '@/editor/common/model.js';
 
 import { MergeEditorLineRange } from '@/workbench/contrib/mergeEditor/browser/model/lineRange.js';
-import { MergeEditorViewModel } from '@/workbench/contrib/mergeEditor/browser/view/viewModel.js';
+import type { MergeEditorViewModel } from '@/workbench/contrib/mergeEditor/browser/view/viewModel.js';
 
 export const conflictMarkers = { start: '<<<<<<<', end: '>>>>>>>' };
 

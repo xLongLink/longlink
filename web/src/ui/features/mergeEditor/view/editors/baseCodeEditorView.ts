@@ -16,7 +16,7 @@ import { IInstantiationService } from '@/platform/instantiation/common/instantia
 import { applyObservableDecorations } from '@/workbench/contrib/mergeEditor/browser/utils.js';
 import { handledConflictMinimapOverViewRulerColor, unhandledConflictMinimapOverViewRulerColor } from '@/workbench/contrib/mergeEditor/browser/view/colors.js';
 import { EditorGutter } from '@/ui/features/mergeEditor/view/editorGutter.js';
-import { MergeEditorViewModel } from '@/workbench/contrib/mergeEditor/browser/view/viewModel.js';
+import type { MergeEditorViewModel } from '@/workbench/contrib/mergeEditor/browser/view/viewModel.js';
 import { CodeEditorView, createSelectionsAutorun, TitleMenu } from '@/ui/features/mergeEditor/view/editors/codeEditorView.js';
 
 export class BaseCodeEditorView extends CodeEditorView {

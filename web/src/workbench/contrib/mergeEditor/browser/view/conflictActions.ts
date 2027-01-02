@@ -16,7 +16,7 @@ import { EditorOption } from '@/editor/common/config/editorOptions.js';
 import { EDITOR_FONT_DEFAULTS } from '@/editor/common/config/fontInfo.js';
 
 import { ModifiedBaseRange, ModifiedBaseRangeState, ModifiedBaseRangeStateKind } from '@/workbench/contrib/mergeEditor/browser/model/modifiedBaseRange.js';
-import { MergeEditorViewModel } from '@/workbench/contrib/mergeEditor/browser/view/viewModel.js';
+import type { MergeEditorViewModel } from '@/workbench/contrib/mergeEditor/browser/view/viewModel.js';
 
 export class ConflictActionsFactory extends Disposable {
     private readonly _styleClassName: string;
