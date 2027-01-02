@@ -38,7 +38,7 @@
         "jschardet": "3.1.4",
         "lit": "3.3.3",
         "monaco-editor": "0.58.0",
-        "vscode-oniguruma": "1.7.0",
+        "vscode-oniguruma": "2.0.1",
         "vscode-textmate": "^9.4.1",
         "zod": "^4.6.7"
     },
