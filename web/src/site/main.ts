@@ -1,51 +1,55 @@
-import { html, render } from 'lit';
-import { keyed } from 'lit/directives/keyed.js';
-import { createRef, ref } from 'lit/directives/ref.js';
+import { flushSync, mount, unmount } from 'svelte';
 
 import { api, ApiError, read } from '@/lib/api';
 import { appearanceCacheKey, clearAppearanceCache } from '@/lib/appearance';
 import { zCurrentUser, zUserOrganizationMembership } from '@/lib/generated/platform-api-v1/zod.gen';
-import { navigation } from '@/site/layouts/navigation';
-import { fallbackAvatar } from '@/site/layouts/sidebar';
-import type { Session } from '@/workbench/browser/session';
-import '@/site/workspaces/workspaces';
-import { organization } from '@/site/dialogs/organization';
-import { profile } from '@/site/dialogs/profile';
+import Profile from '@/site/dialogs/Profile.svelte';
 import { openSettings } from '@/site/dialogs/settings';
 import { signIn } from '@/site/dialogs/sign-in';
 import { message } from '@/site/forms';
-import type { EditorSidebar, SidebarModel } from '@/site/layouts/sidebar';
+import { navigation } from '@/site/layouts/navigation';
+import { fallbackAvatar } from '@/site/layouts/sidebar';
+import type { SidebarModel } from '@/site/layouts/sidebar';
 import { Preferences } from '@/site/preferences';
-import type { WorkspaceHost, Workspaces } from '@/site/workspaces/workspaces';
+import Shell from '@/site/Shell.svelte';
+import Status from '@/site/Status.svelte';
+import { render, view } from '@/site/view';
+import type { WorkspaceHost } from '@/site/workspaces/workspaces';
+import type { Session } from '@/workbench/browser/session';
 import '@/site/index.css';
 import '@vscode/codicons/dist/codicon.css';
 import '@/site/editor.css';
 
 const root = document.getElementById('root')!;
-const organizationDialog = createRef<HTMLDialogElement>();
-const sidebar = createRef<EditorSidebar>();
-const createOrganization = () => organizationDialog.value?.showModal();
+let app: ReturnType<typeof Shell> | undefined;
+const createOrganization = () => app?.createOrganization();
+function clearShell() {
+    if (!app) return;
+    const settings = root.querySelector<HTMLElement>('main.settings');
+    if (settings) render(undefined, settings);
+    void unmount(app);
+    app = undefined;
+}
 const account: Session['account'] = Object.assign(new EventTarget(), {
-    showMenu: (settings: () => void) => sidebar.value?.showMenu(settings),
+    showMenu: (settings: () => void) => app?.showMenu(settings),
     renderProfile(container: HTMLElement) {
         if (!user) return;
         const id = user.id;
         render(
-            profile(user, (updated) => {
-                if (user?.id !== id || updated.id !== id) return;
-                setUser(updated);
-                if (sidebar.value) sidebar.value.model = { ...sidebar.value.model, user: updated };
+            view(Profile, {
+                user,
+                saved: (updated: User) => {
+                    if (user?.id !== id || updated.id !== id) return;
+                    setUser(updated);
+                    app?.updateSidebar({ user: updated });
+                }
             }),
             container
         );
     },
     signIn: () => void signIn((verified) => route(true, verified)),
     signOut: async () => {
-        if (
-            root.querySelector<Workspaces>('x-workspaces')?.hasDirty &&
-            !confirm('Sign out and close all editors? Unsaved changes may be lost.')
-        )
-            return;
+        if (app?.hasDirty() && !confirm('Sign out and close all editors? Unsaved changes may be lost.')) return;
         await preferences?.flush();
         await api('/api/v1/auth/logout', 'POST');
         setUser(null);
@@ -105,7 +109,6 @@ function shell(path: string, error = false) {
     const host: WorkspaceHost = {
         home,
         account,
-        organizations: choices,
         organization: id,
         user: user?.id ?? '',
         navigate,
@@ -113,7 +116,7 @@ function shell(path: string, error = false) {
         viewer: location.hash === '#viewer',
         dismiss: () => navigate(location.pathname + location.search, undefined, true),
         showEditors: (model) => {
-            if (sidebar.value) sidebar.value.connections = model;
+            app?.showEditors(model);
         }
     };
     const model: SidebarModel = {
@@ -128,25 +131,20 @@ function shell(path: string, error = false) {
         signIn: account.signIn,
         signOut: account.signOut
     };
-    render(
-        html`<div class="editor-shell">
-            <x-editor-sidebar ${ref(sidebar)} .model=${model}></x-editor-sidebar>
-            <div class="editor-content">
-                ${error ? html`<button @click=${() => route()}>Unable to load account or organizations. Retry</button>` : null}
-                <x-workspaces .host=${host}></x-workspaces>
-                ${home ? null : html`<main data-editor-settings class="settings"></main>`}
-                ${
-                    user
-                        ? keyed(
-                              user.id,
-                              organization(organizationDialog, () => route(true))
-                          )
-                        : null
-                }
-            </div>
-        </div>`,
-        root
-    );
+    const state = { model, host, error };
+    if (!app) {
+        render(undefined, root);
+        app = mount(Shell, {
+            target: root,
+            props: { initial: state, retry: () => route(), refresh: () => route(true) }
+        });
+    } else {
+        if (home) {
+            const settings = root.querySelector<HTMLElement>('main.settings');
+            if (settings) render(undefined, settings);
+        }
+        flushSync(() => app?.update(state));
+    }
 }
 
 async function loadAccount(signal: AbortSignal) {
@@ -186,13 +184,14 @@ async function route(refresh = false, verified?: User) {
     }
     const editor = isEditor(path);
     const home = path === '/';
+    if (!editor) clearShell();
     let target = root;
     if (editor && (!home || accountLoaded)) {
         shell(path);
         if (!home) target = root.querySelector('main.settings')!;
     }
     if (!home || (editor && !accountLoaded && !root.childElementCount))
-        render(html`<p role="status">Loading…</p>`, target);
+        render(view(Status, { text: 'Loading…' }), target);
     try {
         if (home && accountLoaded && !refresh) return;
         if ((editor && (!accountLoaded || refresh)) || path === '/login') {
@@ -205,7 +204,7 @@ async function route(refresh = false, verified?: User) {
             const { auth } = await import('@/site/routes/auth');
             signal.throwIfAborted();
             const page = await auth(path, signal, user !== null);
-            if (!signal.aborted) render(html`<main class="settings auth">${page}</main>`, root);
+            if (!signal.aborted) render(view(Status, { page }), root);
             return;
         }
         if (user && !accountLoaded) {
@@ -219,7 +218,7 @@ async function route(refresh = false, verified?: User) {
         }
         if (home) return;
         if (!user) {
-            render(html`<button @click=${account.signIn}>Sign in</button>`, target);
+            render(view(Status, { text: 'Sign in', action: account.signIn }), target);
             await signIn((verified) => route(true, verified));
             return;
         }
@@ -227,7 +226,7 @@ async function route(refresh = false, verified?: User) {
         signal.throwIfAborted();
         const page = await settings(path, {
             showDirectory: (directory) => {
-                if (!signal.aborted && sidebar.value) sidebar.value.model = { ...sidebar.value.model, directory };
+                if (!signal.aborted) app?.updateSidebar({ directory });
             },
             createOrganization,
             user,
@@ -250,12 +249,7 @@ async function route(refresh = false, verified?: User) {
         accountLoaded = false;
         if (error instanceof ApiError && error.status === 401) setUser(null);
         if (editor) shell(path, home);
-        if (!home)
-            render(
-                html`<p role="alert">${message(error)}</p>
-                    <button @click=${() => route()}>Retry</button>`,
-                target
-            );
+        if (!home) render(view(Status, { text: message(error), retry: () => route() }), target);
     }
 }
 

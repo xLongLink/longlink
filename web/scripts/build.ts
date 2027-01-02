@@ -5,6 +5,7 @@ import { copyRuntime } from '@web/scripts/editor/runtime';
 import { bundleToOutput } from '@web/scripts/editor/workbench/bundle';
 import { missing, pages } from '@web/scripts/pages';
 import { publish } from '@web/scripts/publish';
+import svelte from '@web/scripts/svelte';
 import tailwind from 'bun-plugin-tailwind';
 
 import { appearanceBootstrap } from '@/lib/appearance';
@@ -17,7 +18,7 @@ await cp('public', directory, { recursive: true });
 const { outputs } = await Bun.build({
     entrypoints: ['src/main.ts'],
     outdir: `${directory}/assets`,
-    plugins: [tailwind],
+    plugins: [svelte, tailwind],
     naming: '[name]-[hash].[ext]',
     minify: true,
     splitting: true,

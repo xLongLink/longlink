@@ -83,7 +83,8 @@ export class BrowserPane extends EditorPane {
         const history = this.input.history;
         if (typeof target === 'number') history.move(target);
         else if (target) history.visit(target);
-        this.toolbar.history = history;
+        const { current, canGoBack, canGoForward } = history;
+        this.toolbar.history = { current, canGoBack, canGoForward };
         this.frame.src = history.current;
     }
 

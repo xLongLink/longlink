@@ -16,6 +16,7 @@ export class Workspace<T extends Session | SampleSession = Session> {
     ) {
         const frame = this.frame;
         frame.dataset.workspace = '';
+        frame.className = 'fixed inset-0 z-10 size-full border-0';
         frame.title =
             'project' in session
                 ? `${session.project.workspace.name} (${new URL(session.project.origin).host})`
@@ -27,14 +28,31 @@ export class Workspace<T extends Session | SampleSession = Session> {
         frame.onload = async () => {
             const generation = ++this.generation;
             this.ready = false;
+            this.online = false;
+            this.hasDirty = undefined;
             update();
             window.clearTimeout(this.timer);
             this.timer = timeout();
             const target = frame.contentWindow as WorkspaceWindow | null;
             if (!target?.startWorkspace) return fail('Could not load the workspace.');
             try {
+                const current =
+                    'project' in session
+                        ? {
+                              ...session,
+                              projects: () => {
+                                  if (generation === this.generation) session.projects();
+                              },
+                              close: () => {
+                                  if (generation === this.generation) session.close();
+                              },
+                              connected: (online: boolean) => {
+                                  if (generation === this.generation) session.connected(online);
+                              }
+                          }
+                        : session;
                 await target.startWorkspace({
-                    ...session,
+                    ...current,
                     onReady: ({ hasDirty }) => {
                         if (generation !== this.generation) return;
                         this.hasDirty = hasDirty;
@@ -48,6 +66,12 @@ export class Workspace<T extends Session | SampleSession = Session> {
                     fail(error instanceof Error ? error.message : 'Could not open the workspace.');
             }
         };
+    }
+
+    setVisible(visible: boolean) {
+        if (this.frame.hidden === !visible) return;
+        this.frame.hidden = !visible;
+        if (visible) this.frame.contentWindow?.focus();
     }
 
     dispose() {

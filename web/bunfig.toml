@@ -62,4 +62,7 @@ files = [
 rules = { "bun/format" = "off" }
 
 [serve.static]
-plugins = ["bun-plugin-tailwind"]
+plugins = ["bun-plugin-tailwind", "./scripts/svelte.ts"]
+
+[test]
+preload = ["./tests/svelte.ts"]

@@ -1,25 +1,8 @@
 .editor-shell {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: 4px;
-    height: 100dvh;
-    padding: 4px;
     background: light-dark(#ddd, #484848);
 
     x-editor-sidebar {
-        display: grid;
-        grid-template-columns: 44px clamp(196px, 19vw, 300px);
-        grid-template-rows: auto minmax(0, 1fr);
-        > nav {
-            grid-row: 2;
-        }
-        overflow: hidden;
-        border-radius: 8px;
-        background: var(--card);
         > label {
-            grid-column: 1/-1;
-            height: 64px;
-            padding: 0 16px;
             @supports (appearance: base-select) {
                 select,
                 select::picker(select) {
@@ -81,10 +64,6 @@
         place-items: center;
         width: 32px;
         height: 32px;
-        border-radius: 6px;
-        &.person {
-            border-radius: 50%;
-        }
         background: var(--muted);
         font-weight: 600;
         overflow: hidden;
@@ -135,7 +114,6 @@
         max-height: calc(100dvh - 56px);
     }
     #editor-options {
-        overflow: auto;
         a.organization-row {
             height: 34px;
             gap: 8px;
@@ -166,13 +144,6 @@
         }
     }
     .editor-content {
-        overflow: auto;
-        background: var(--background);
-        border-radius: 8px;
-        container-type: inline-size;
-        > x-workspaces {
-            display: contents;
-        }
         [data-workspace-loading] > span {
             mask: url('./workspaces/longlink-loader.svg') center / contain no-repeat;
         }
@@ -199,14 +170,6 @@
             .hljs-number {
                 color: light-dark(#ad4900, #ffb579);
             }
-        }
-        > x-workspaces > iframe[data-workspace] {
-            width: 100%;
-            height: 100%;
-            border: none;
-            position: fixed;
-            inset: 0;
-            z-index: 10;
         }
         > main,
         > x-workspaces > main {
