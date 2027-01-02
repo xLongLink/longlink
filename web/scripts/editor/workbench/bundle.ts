@@ -6,7 +6,7 @@
 import * as fs from 'fs';
 import * as path from 'path';
 
-import { getGitCommitDate } from '@web/scripts/editor/core/date';
+import { getGitCommitDate } from '@web/scripts/metadata';
 import { Transpiler } from 'bun';
 
 import { createNLSCollector, finalizeNLS, nlsPlugin, postProcessNLS } from '@web/scripts/editor/workbench/nls-plugin';

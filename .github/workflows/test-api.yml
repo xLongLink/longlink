@@ -100,7 +100,7 @@ jobs:
 
             - name: Build API web bundle
               working-directory: web
-              run: bun run build:api
+              run: bun run build
 
             - name: Run API tests with coverage
               run: uv run --locked pytest tests -n 2 --dist=loadfile --durations=30 --cov=main --cov=src --cov-report=term-missing

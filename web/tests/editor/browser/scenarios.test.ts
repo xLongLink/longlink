@@ -11,14 +11,16 @@ const port = Number(Bun.env.API_TEST_PORT);
 const other = Number(Bun.env.SECOND_TEST_PORT);
 const browser = await chromium.launch();
 const development = Bun.env.WEB_DEV === '1';
-const editor = development ? editorRoutes() : Object.fromEntries(
-    [...new Bun.Glob('**/*').scanSync('build/editor')].map(path => [`/editor/${path}`, Bun.file(`build/editor/${path}`)])
-);
+const output = '../api/src/.static/web';
+const routes = development ? { ...site.routes, ...editorRoutes() } : {
+    ...Object.fromEntries(Object.keys(site.routes).map(path => [path, Bun.file(`${output}/index.html`)])),
+    ...Object.fromEntries([...new Bun.Glob('**/*').scanSync(output)].map(path => [`/${path}`, Bun.file(`${output}/${path}`)]))
+};
 const server = Bun.serve<undefined, string>({
     ...site,
     development,
     port: Number(Bun.env.WEB_TEST_PORT),
-    routes: { ...site.routes, ...editor }
+    routes
 });
 let page: Page;
 const hostRequests: string[] = [];
@@ -566,7 +568,7 @@ test('a failed video preview can reopen the workspace file as text', async () =>
     });
     for (const file of ['index.html', 'fake.html']) {
         await page.route(`https://*.vscode-cdn.net/**/pre/${file}*`, route =>
-            route.fulfill({ path: `${development ? 'src' : 'build/editor/out'}/workbench/contrib/webview/browser/pre/${file}` })
+            route.fulfill({ path: `${development ? 'src' : `${output}/editor/out`}/workbench/contrib/webview/browser/pre/${file}` })
         );
     }
     await page.route('https://*.vscode-resource.vscode-cdn.net/**', route => route.abort());

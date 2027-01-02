@@ -37,10 +37,9 @@ jobs:
                           - '.github/workflows/test-web.yml'
                       editor:
                           - 'ide/**'
-                          - 'web/scripts/editor/**'
-                          - 'web/scripts/pages.ts'
+                          - 'web/scripts/**'
+                          - 'web/public/**'
                           - 'web/server.ts'
-                          - 'web/scripts/validators.ts'
                           - 'web/tests/editor/browser.sh'
                           - 'web/tests/editor/browser/**'
                           - 'web/src/base/**'
@@ -52,7 +51,6 @@ jobs:
                           - 'web/src/ui/**'
                           - 'web/src/*.ts'
                           - 'web/src/validators.js'
-                          - 'web/src/workspace.html'
                           - 'web/package.json'
                           - 'web/bun.lock'
                           - 'web/bunfig.toml'
@@ -105,7 +103,7 @@ jobs:
             - run: sudo apt-get update && sudo apt-get install -y ripgrep
             - run: bun install --cwd ide --frozen-lockfile
             - run: bun install --cwd web --frozen-lockfile
-            - run: bun run --cwd web build:editor
+            - run: bun run --cwd web build
             - run: web/node_modules/.bin/playwright install --with-deps chromium
             - name: Build and package the IDE for installation tests
               run: bash ide/package.sh linux-x64-baseline

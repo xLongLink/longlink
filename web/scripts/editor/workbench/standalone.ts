@@ -7,7 +7,7 @@ import * as path from 'path';
 
 import { build, type BuildConfig } from 'bun';
 import tailwind from 'bun-plugin-tailwind';
-import { getVersion } from '@web/scripts/editor/core/getVersion';
+import { getVersion } from '@web/scripts/metadata';
 import { workbench, workers } from '@web/scripts/editor/workbench/targets';
 
 export function compileBrowser(root: string, outdir: string, date: string, localization: Bun.BunPlugin) {

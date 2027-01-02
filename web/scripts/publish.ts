@@ -3,17 +3,12 @@ import path from 'node:path';
 
 export async function publish(source: string, destination: string): Promise<void> {
     await mkdir(path.dirname(destination), { recursive: true });
-    await replace(destination, (next) => rename(source, next));
-}
-
-/** Retains the previous build until staged assets can replace it. */
-async function replace(destination: string, prepare: (next: string) => Promise<void>): Promise<void> {
     const directory = await mkdtemp(path.join(path.dirname(destination), '.publish-'));
     const next = path.join(directory, 'next');
     const previous = path.join(directory, 'previous');
     let backedUp = false;
     try {
-        await prepare(next);
+        await rename(source, next);
         backedUp = await backup(destination, previous);
         await rename(next, destination);
     } catch (error) {

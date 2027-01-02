@@ -1,5 +1,4 @@
-import { getGitCommitDate } from '@web/scripts/editor/core/date' with { type: 'macro' };
-import { getVersion } from '@web/scripts/editor/core/getVersion' with { type: 'macro' };
+import { getGitCommitDate, getVersion } from '@web/scripts/metadata' with { type: 'macro' };
 
 import type { SampleSession, Session, WorkspaceWindow } from '@/workbench/browser/session';
 
@@ -31,22 +30,25 @@ async function open(session: Session | SampleSession) {
     await mod.open(session);
 }
 
-const workspace: WorkspaceWindow = window;
-workspace.startWorkspace = open;
-
-if (import.meta.hot) {
-    const state: { dirty?: () => boolean } = import.meta.hot.data;
-    const reload = () => {
-        if (!state.dirty?.()) location.reload();
-    };
-    import.meta.hot.accept(reload);
-    workspace.startWorkspace = async (session) => {
-        await open({
-            ...session,
-            onReady: (editor) => {
-                state.dirty = editor.hasDirty;
-                session.onReady?.(editor);
-            }
-        });
-    };
+if (location.pathname !== '/editor/workspace.html') {
+    await import('@/site/main');
+} else {
+    const workspace: WorkspaceWindow = window;
+    workspace.startWorkspace = open;
+    if (import.meta.hot) {
+        const state: { dirty?: () => boolean } = import.meta.hot.data;
+        const reload = () => {
+            if (!state.dirty?.()) location.reload();
+        };
+        import.meta.hot.accept(reload);
+        workspace.startWorkspace = async (session) => {
+            await open({
+                ...session,
+                onReady: (editor) => {
+                    state.dirty = editor.hasDirty;
+                    session.onReady?.(editor);
+                }
+            });
+        };
+    }
 }

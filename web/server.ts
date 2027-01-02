@@ -7,7 +7,6 @@ import { missing, pages } from '@web/scripts/pages';
 
 import site from '@/site/index.html';
 import { sitePaths } from '@/site/paths';
-import workspace from '@/workspace.html';
 
 const source = resolve(import.meta.dir, 'src');
 const documents = await pages();
@@ -19,7 +18,7 @@ for (const path of sitePaths) {
 }
 
 export function editorRoutes() {
-    const routes: Bun.Serve.Routes<undefined, string> = { '/editor/workspace.html': workspace };
+    const routes: Bun.Serve.Routes<undefined, string> = { '/editor/workspace.html': site };
     for (const [path, file] of runtimeFiles()) routes[`/editor/${path}`] = Bun.file(file);
     for (const path of getResourcePaths(source)) routes[`/editor/out/${path}`] = Bun.file(resolve(source, path));
     // Bun's file loader serves raw worker sources without resolving their imports.
