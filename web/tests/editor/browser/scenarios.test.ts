@@ -2,7 +2,7 @@ import { afterAll, afterEach, beforeEach, expect, test } from 'bun:test';
 
 import { chromium, type Page } from 'playwright';
 
-import site from '@web/server';
+import site, { editorRoutes } from '@web/server';
 
 const token = Bun.env.VSWORK_TOKEN!;
 const fixture = Bun.env.VSWORK_BROWSER_FIXTURE!;
@@ -10,15 +10,15 @@ if (!token || !fixture) throw new Error('Run bash web/tests/editor/browser.sh');
 const port = Number(Bun.env.API_TEST_PORT);
 const other = Number(Bun.env.SECOND_TEST_PORT);
 const browser = await chromium.launch();
-const editor = new Bun.Glob('**/*').scanSync('build/editor');
+const development = Bun.env.WEB_DEV === '1';
+const editor = development ? editorRoutes() : Object.fromEntries(
+    [...new Bun.Glob('**/*').scanSync('build/editor')].map(path => [`/editor/${path}`, Bun.file(`build/editor/${path}`)])
+);
 const server = Bun.serve<undefined, string>({
     ...site,
-    development: false,
+    development,
     port: Number(Bun.env.WEB_TEST_PORT),
-    routes: {
-        ...site.routes,
-        ...Object.fromEntries([...editor].map(path => [`/editor/${path}`, Bun.file(`build/editor/${path}`)]))
-    }
+    routes: { ...site.routes, ...editor }
 });
 let page: Page;
 const hostRequests: string[] = [];
@@ -79,6 +79,41 @@ async function connect(port: number, secret: string) {
     await explorer.waitFor();
     if ((await explorer.getAttribute('aria-selected')) !== 'true') await explorer.click();
     return project;
+}
+
+if (Bun.env.WEB_BENCH === '1') {
+    for (let run = 1; run <= 5; run++) {
+        test(`workspace startup ${run}`, async () => {
+            const workerRequests: string[] = [];
+            page.on('requestfinished', request => {
+                const url = new URL(request.url());
+                if (url.pathname.startsWith('/editor/out/') && /worker.*\.js$/i.test(url.pathname)) {
+                    workerRequests.push(`${url.pathname.split('/').pop()}: ${Math.round(request.timing().responseEnd)}ms`);
+                }
+            });
+            await page.addInitScript(() => performance.setResourceTimingBufferSize(1000));
+            const project = await connect(port, token);
+            await project.getByRole('treeitem', { name: 'example.txt' }).dblclick();
+            const line = project.locator('.view-lines .view-line').filter({ hasText: 'browser fixture' }).first();
+            await line.click();
+            await page.keyboard.press('Home');
+            await page.keyboard.type('x');
+            await line.filter({ hasText: 'xbrowser' }).waitFor({ timeout: 3000 });
+            const metrics = await line.evaluate(() => {
+                const resources = performance.getEntriesByType('resource') as PerformanceResourceTiming[];
+                const css = resources.filter(r => new URL(r.name).pathname.endsWith('.css'));
+                return {
+                    editMs: Math.round(performance.now()),
+                    requests: resources.length,
+                    bytes: resources.reduce((sum, r) => sum + r.transferSize, 0),
+                    css: css.length,
+                    cssMs: css.length ? Math.round(Math.max(...css.map(r => r.responseEnd)) - Math.min(...css.map(r => r.startTime))) : 0
+                };
+            });
+            console.log({ run, ...metrics, workerRequests });
+            await page.keyboard.press('Control+z');
+        });
+    }
 }
 
 test('recent servers survive invalid entries and forgetting a server persists across reloads', async () => {
@@ -343,7 +378,7 @@ test('a failed video preview can reopen the workspace file as text', async () =>
     });
     for (const file of ['index.html', 'fake.html']) {
         await page.route(`https://*.vscode-cdn.net/**/pre/${file}*`, route =>
-            route.fulfill({ path: `build/editor/out/workbench/contrib/webview/browser/pre/${file}` })
+            route.fulfill({ path: `${development ? 'src' : 'build/editor/out'}/workbench/contrib/webview/browser/pre/${file}` })
         );
     }
     await page.route('https://*.vscode-resource.vscode-cdn.net/**', route => route.abort());

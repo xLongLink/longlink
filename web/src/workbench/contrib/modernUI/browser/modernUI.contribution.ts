@@ -46,21 +46,8 @@ const MODERN_UI_PANE_HEADER_SIZE = 28;
 
 // Bundle the CSS for every Modern UI module. Styles remain inert until their
 // corresponding classes are toggled onto the workbench container(s) below.
-import '@/ui/features/modernUI/media/activityBar.css';
-import '@/ui/features/modernUI/media/commandCenter.css';
-import '@/ui/features/modernUI/media/editorBorder.css';
-import '@/ui/features/modernUI/media/fontRamp.css';
-import '@/ui/features/modernUI/media/keyboardFocusOnly.css';
-import '@/ui/features/modernUI/media/notificationsDialogs.css';
-import '@/ui/features/modernUI/media/padding.css';
-import '@/ui/features/modernUI/media/paneHeaders.css';
+import '@/ui/features/modernUI/media/modernUI.css';
 import '@/workbench/contrib/modernUI/browser/sidebarColors.js';
-import '@/ui/features/modernUI/media/roundedCorners.css';
-import '@/ui/features/modernUI/media/sashHandles.css';
-import '@/ui/features/modernUI/media/shadows.css';
-import '@/ui/features/modernUI/media/statusBar.css';
-import '@/ui/features/modernUI/media/suggestWidget.css';
-import '@/ui/features/modernUI/media/tabs.css';
 import '@/workbench/contrib/modernUI/browser/connectedEditorTabs.js';
 import '@/ui/features/modernUI/media/connectedPaneTabs.css';
 import '@/ui/features/modernUI/media/titlebar.css';
