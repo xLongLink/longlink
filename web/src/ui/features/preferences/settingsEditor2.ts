@@ -18,7 +18,7 @@ import { isCancellationError, onUnexpectedError } from '@/base/common/errors.js'
 import { Event } from '@/base/common/event.js';
 import { Iterable } from '@/base/common/iterator.js';
 import { KeyCode } from '@/base/common/keyCodes.js';
-import { DisposableStore, dispose, type IDisposable, MutableDisposable } from '@/base/common/lifecycle.js';
+import { DisposableStore, dispose, type IDisposable, MutableDisposable, toDisposable } from '@/base/common/lifecycle.js';
 import * as platform from '@/base/common/platform.js';
 import { isEqual } from '@/base/common/resources.js';
 import { StopWatch } from '@/base/common/stopwatch.js';
@@ -1068,7 +1068,8 @@ export class SettingsEditor2 extends EditorPane {
             this.tocTreeContainer.prepend(button);
             this.profile = DOM.append(this.settingsTreeContainer, $('.account-settings'));
             this.profile.hidden = true;
-            account.renderProfile(this.profile);
+            const disposeProfile = account.renderProfile(this.profile);
+            if (disposeProfile) this._register(toDisposable(disposeProfile));
             this._register(DOM.addDisposableListener(button, DOM.EventType.CLICK, () => {
                 this.showProfile(!!this.profile?.hidden);
             }));

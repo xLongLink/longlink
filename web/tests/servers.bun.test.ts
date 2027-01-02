@@ -54,8 +54,7 @@ test('a 401 clears devices before reconciliation and retries every 10 seconds fo
         .mockResolvedValueOnce(Response.json([device]))
         .mockResolvedValueOnce(new Response(null, { status: 401 }))
         .mockResolvedValueOnce(new Response(null, { status: 401 }))
-        .mockResolvedValueOnce(Response.json([]))
-        .mockResolvedValueOnce(new Response(null, { status: 401 }));
+        .mockResolvedValueOnce(Response.json([]));
     let latest: unknown;
     const reconciliations: unknown[] = [];
     const servers = createServers(
@@ -74,11 +73,10 @@ test('a 401 clears devices before reconciliation and retries every 10 seconds fo
     expect(fetch).toHaveBeenCalledTimes(2);
     await clock.tickAsync(1);
     expect(fetch).toHaveBeenCalledTimes(3);
-    expect(reconciliations).toHaveLength(1);
+    expect(reconciliations).toEqual([{ failed: true }, { failed: true }]);
     await clock.tickAsync(10000);
     expect(latest).toEqual({ servers: [], failed: false });
-    await clock.tickAsync(10000);
-    expect(reconciliations).toEqual([{ failed: true }, { failed: true }]);
+    expect(reconciliations).toHaveLength(2);
     close();
 });
 

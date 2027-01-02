@@ -5,43 +5,48 @@
 
 import assert from 'assert';
 import { suite, test } from 'node:test';
+import { setImmediate } from 'node:timers/promises';
 
-import { mapWithConcurrency } from '@web/scripts/editor/core/transpile.ts';
+import { forEachWithConcurrency } from '@web/scripts/editor/core/transpile.ts';
 
 suite('transpile', () => {
-    test('bounds concurrent work and preserves result order', async () => {
+    test('bounds concurrent work and processes every item once', async () => {
+        const completed: number[] = [];
         let active = 0;
         let maximumActive = 0;
 
-        const results = await mapWithConcurrency([0, 1, 2, 3, 4], 2, async (item) => {
+        await forEachWithConcurrency([0, 1, 2, 3, 4], async (item) => {
             active++;
             maximumActive = Math.max(maximumActive, active);
-            await new Promise((resolve) => {
-                setImmediate(resolve);
-            });
+            await setImmediate();
             active--;
-            return item * 2;
-        });
+            completed.push(item);
+        }, 2);
 
-        assert.deepStrictEqual({ maximumActive, results }, { maximumActive: 2, results: [0, 2, 4, 6, 8] });
+        assert.strictEqual(maximumActive, 2);
+        assert.deepStrictEqual(completed.sort(), [0, 1, 2, 3, 4]);
     });
 
-    test('propagates errors and stops scheduling work', async () => {
+    test('stops scheduling and drains active work before propagating the first error', async () => {
         const started: number[] = [];
+        let drained = false;
 
         await assert.rejects(
-            mapWithConcurrency([0, 1, 2, 3], 2, async (item) => {
+            forEachWithConcurrency([0, 1, 2, 3], async (item) => {
                 started.push(item);
                 if (item === 0) {
                     throw new Error('expected failure');
                 }
-                await new Promise((resolve) => {
-                    setImmediate(resolve);
-                });
-            }),
+                await setImmediate();
+                if (item === 1) {
+                    throw new Error('later failure');
+                }
+                drained = true;
+            }, 3),
             /expected failure/
         );
 
-        assert.deepStrictEqual(started, [0, 1]);
+        assert.deepStrictEqual(started, [0, 1, 2]);
+        assert.strictEqual(drained, true);
     });
 });

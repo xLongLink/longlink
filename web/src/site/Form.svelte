@@ -10,33 +10,34 @@
         children
     }: { submit: (data: FormData) => Promise<void>; label?: string; question?: string; children?: Snippet } = $props();
 
+    let pending = $state(false);
+    let failure = $state('');
+
     async function send(event: SubmitEvent) {
         event.preventDefault();
+        if (pending || (question && !confirm(question))) return;
         const target = event.currentTarget as HTMLFormElement;
-        const fields = target.querySelector('fieldset')!;
-        if (fields.disabled || (question && !confirm(question))) return;
         const data = new FormData(target, event.submitter);
-        const status = target.querySelector<HTMLElement>('[role=alert]')!;
-        status.textContent = '';
-        fields.disabled = true;
+        failure = '';
+        pending = true;
         try {
             await submit(data);
         } catch (error) {
-            status.textContent = message(error);
+            failure = message(error);
             if (error instanceof ApiError && error.status === 401 && target.isConnected)
                 target.dispatchEvent(new Event('unauthorized', { bubbles: true }));
         } finally {
-            fields.disabled = false;
+            pending = false;
         }
     }
 </script>
 
 <form onsubmit={send}>
-    <fieldset>
+    <fieldset disabled={pending}>
         {@render children?.()}
         {#if label}
             <button type="submit">{label}</button>
         {/if}
     </fieldset>
-    <p role="alert"></p>
+    <p role="alert">{failure}</p>
 </form>

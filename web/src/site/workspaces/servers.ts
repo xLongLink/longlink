@@ -25,7 +25,6 @@ export function createServers(currentUser: () => string, unauthorized: () => voi
 function poll(user: string, currentUser: () => string, unauthorized: () => void) {
     let request: AbortController | undefined;
     let refresh: ReturnType<typeof setTimeout> | undefined;
-    let reportedUnauthorized = false;
     const { subscribe, update, set } = writable<Snapshot>({ failed: false }, () => {
         void load();
         return stop;
@@ -34,7 +33,6 @@ function poll(user: string, currentUser: () => string, unauthorized: () => void)
     function stop() {
         request?.abort();
         request = undefined;
-        reportedUnauthorized = false;
         clearTimeout(refresh);
         set({ failed: false });
     }
@@ -55,13 +53,10 @@ function poll(user: string, currentUser: () => string, unauthorized: () => void)
         schedule();
         if (servers instanceof ApiError) {
             request = undefined;
-            if (reportedUnauthorized) return;
-            reportedUnauthorized = true;
             set({ failed: true });
             unauthorized();
             return;
         }
-        reportedUnauthorized = false;
         update((previous) => ({ servers: servers ?? previous.servers, failed: !servers }));
     }
 

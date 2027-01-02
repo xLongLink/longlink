@@ -1,4 +1,5 @@
 import { adminPages } from '@/site/admin';
+import { settingsPanel } from '@/site/routes/orgs/navigation';
 
 export type SiteRoute = ReturnType<typeof resolveRoute>;
 
@@ -8,10 +9,11 @@ export function resolveRoute({ pathname, search, hash }: Pick<Location, 'pathnam
     const requested = home
         ? new URLSearchParams(search).get('organization')
         : path.match(/^\/orgs\/([0-9a-f-]{36})\/settings$/i)?.[1];
+    const panel = !home && requested ? settingsPanel(hash) : undefined;
     const [action, name] = hash.split('/', 2);
     const connecting = home && action === '#connect';
     const server = connecting ? name : undefined;
-    return { path, home, search, hash, requested, connecting, server };
+    return { path, pathname, home, search, hash, requested, panel, connecting, server };
 }
 
 export const sitePaths = [

@@ -1,6 +1,6 @@
 import { adminPages } from '@/site/admin';
 import type { SiteRoute } from '@/site/paths';
-import { organizationGroups, settingsPanel } from '@/site/routes/orgs/navigation';
+import { organizationGroups } from '@/site/routes/orgs/navigation';
 import type { NavigationGroup } from '@/workbench/browser/session';
 
 export function editorsPath(id: string) {
@@ -27,7 +27,7 @@ export function accountLinks(path: string, administrator: boolean) {
 }
 
 export function navigation(
-    { path, home, requested, search, hash, connecting, server }: SiteRoute,
+    { path, home, requested, search, panel, connecting, server }: SiteRoute,
     user: { administrator: boolean } | null | undefined,
     organizations: { id: string; name: string }[]
 ) {
@@ -70,7 +70,6 @@ export function navigation(
     ];
     if (id) {
         const base = `/orgs/${encodeURIComponent(id)}/settings`;
-        const panel = home ? undefined : settingsPanel(hash);
         for (const group of organizationGroups) {
             groups.push({
                 label: group.label,

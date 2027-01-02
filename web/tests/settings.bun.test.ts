@@ -49,7 +49,7 @@ function sidebarFor(context: Page, sidebar = mount(), directory?: View) {
     const route = resolveRoute(location);
     const model: SidebarModel = {
         ...navigation(route, context.user, [organization]),
-        user: context.user,
+        user: { ...context.user, fallbackAvatar: '' },
         directory,
         route,
         organizations: [organization],
@@ -484,21 +484,61 @@ it('shows only the user selected from the administration sidebar', async () => {
     expect(main.textContent).not.toContain(first.email);
 });
 
-it('targets the selected organization when opening its settings from administration', async () => {
+it('keeps the captured member and panel when the URL changes before settings load', async () => {
     // Arrange
-    history.replaceState(null, '', `/admin/organizations#${other}`);
+    history.replaceState(null, '', `/orgs/${id}/settings?from=admin#members/${other}`);
+    const route = resolveRoute(location);
+    const root = mount();
+    vi.stubGlobal('fetch', async (path: string) =>
+        Response.json(
+            path === base
+                ? { organization, role: 'read' }
+                : [
+                      { user, role: 'owner' },
+                      { user: { ...user, id: other, name: 'Second' }, role: 'read' }
+                  ]
+        )
+    );
+
+    // Act
+    history.replaceState(null, '', `/orgs/${id}/settings#general`);
+    const model = navigation(route, user, [organization]);
+    render((await settings(route, page())).content, root);
+
+    // Assert
+    expect(model.groups.flatMap((group) => group.entries).find((entry) => entry.current)?.href).toBe(
+        `/orgs/${id}/settings?from=admin#members`
+    );
+    expect(root.querySelector('h1')?.textContent).toBe('Second');
+});
+
+it('keeps administration selection and pagination on the captured route during a delayed load', async () => {
+    // Arrange
+    history.replaceState(null, '', `/admin/organizations/?search=example&page=2#${other}`);
+    const route = resolveRoute(location);
     const context = page();
     context.user = { ...user, administrator: true };
     const sidebar = mount();
     const main = mount();
     const second = { ...organization, id: other, name: 'Second' };
-    vi.stubGlobal('fetch', async () => Response.json({ items: [organization, second], total: 2 }));
+    const pending = Promise.withResolvers<Response>();
+    const fetch = vi.fn(() => pending.promise);
+    vi.stubGlobal('fetch', fetch);
 
     // Act
-    await renderSettings(context, main, sidebar);
+    history.replaceState(null, '', `/admin/organizations#${other}`);
+    const loading = settings(route, context);
+    history.replaceState(null, '', `/admin/users#${id}`);
+    pending.resolve(Response.json({ items: [organization, second], total: 27 }));
+    const { content, directory } = await loading;
+    render(content, main);
+    render(directory!, sidebar);
+    sidebar.querySelector('button')!.click();
 
     // Assert
-    expect(sidebar.querySelectorAll('#editor-options a')).toHaveLength(2);
+    expect(fetch).toHaveBeenCalledWith('/api/v1/organizations?page=2&page_size=25&search=example', expect.anything());
+    expect(context.navigate).toHaveBeenCalledWith('/admin/organizations/?search=example&page=1');
+    expect(sidebar.querySelectorAll('a')).toHaveLength(2);
     expect(main.querySelector('h1')?.textContent).toBe(second.name);
     expect(main.querySelector('a')?.pathname).toBe(`/orgs/${other}/settings`);
     expect(main.textContent).not.toContain(organization.name);

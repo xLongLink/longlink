@@ -15,7 +15,7 @@ export function signIn(refresh: ComponentProps<typeof SignIn>['refresh'], lock?:
     if (lock) {
         dialog.oncancel = (event) => {
             event.preventDefault();
-            if (!confirm('Discard unsaved changes and close all editors?')) return;
+            if (!confirm('Close all editors? Unsaved edits may be lost.')) return;
             dialog.close();
             lock.discard();
         };

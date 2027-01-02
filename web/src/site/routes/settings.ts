@@ -19,14 +19,15 @@ export interface Page {
     refresh(scope?: 'account'): Promise<void>;
 }
 
-export async function settings({ path, home, requested }: SiteRoute, page: Page): Promise<SettingsPage> {
+export async function settings(route: SiteRoute, page: Page): Promise<SettingsPage> {
+    const { path, requested, panel, hash } = route;
     if (path === '/user/organizations') {
         const invitationsPath = '/api/v1/me/invitations';
         const invitations = await read(invitationsPath, schema.zUserOrganizationInvitation.array(), page.signal);
         return { content: view(Organizations, { page, path: invitationsPath, invitations }) };
     }
-    if (!home && requested) return await organization(requested, page);
+    if (requested && panel) return await organization(requested, panel, hash, page);
     const admin = adminPages.find((item) => path === `/admin/${item.path}`);
-    if (admin && page.user.administrator) return await administration(admin, page);
+    if (admin && page.user.administrator) return await administration(admin, route, page);
     return { content: view(Missing, {}) };
 }

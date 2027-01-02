@@ -9,7 +9,7 @@
     import Workspaces from '@/site/workspaces/Workspaces.svelte';
     type State = { model: SidebarModel; host: WorkspaceHost; error: boolean; page?: View };
     let { initial, refresh, retry }: { initial: State; refresh: () => Promise<void>; retry: () => void } = $props();
-    let shell = $state.raw(initial);
+    let shell = $state.raw<State & { locked?: boolean }>(initial);
     let container: HTMLDivElement;
     setServers(
         createServers(
@@ -19,7 +19,11 @@
     );
     let sidebar: ReturnType<typeof Sidebar>;
     let workspaces = $state.raw<ReturnType<typeof Workspaces>>();
-    let organization: ReturnType<typeof Organization>;
+    let organization = $state.raw<{ user: string }>();
+    export function lock() {
+        organization = undefined;
+        shell = { ...shell, locked: true, host: { ...shell.host, connecting: false } };
+    }
     export function update(next: State) {
         shell = next;
     }
@@ -38,10 +42,10 @@
         shell = { ...shell, model: { ...shell.model, user } };
     }
     export function createOrganization() {
-        organization?.show();
+        if (shell.model.user && !shell.locked) organization = { user: shell.model.user.id };
     }
     export function showMenu(settings: () => void) {
-        sidebar.showMenu(settings);
+        sidebar?.showMenu(settings);
     }
     export function hasDirty() {
         return workspaces?.hasDirty() ?? false;
@@ -49,11 +53,13 @@
 </script>
 
 <div bind:this={container} class="editor-shell grid h-dvh grid-cols-[auto_minmax(0,1fr)] gap-[4px] p-[4px]">
-    <x-editor-sidebar
-        class="grid grid-cols-[44px_clamp(196px,19vw,300px)] grid-rows-[auto_minmax(0,1fr)] overflow-hidden rounded-[8px] bg-popover"
-    >
-        <Sidebar bind:this={sidebar} model={shell.model} connections={workspaces?.connections} />
-    </x-editor-sidebar>
+    {#if !shell.locked}
+        <x-editor-sidebar
+            class="grid grid-cols-[44px_clamp(196px,19vw,300px)] grid-rows-[auto_minmax(0,1fr)] overflow-hidden rounded-[8px] bg-popover"
+        >
+            <Sidebar bind:this={sidebar} model={shell.model} connections={workspaces?.connections} />
+        </x-editor-sidebar>
+    {/if}
     <div class="editor-content @container overflow-auto rounded-[8px] bg-background">
         {#if shell.error}
             <button onclick={retry}>Unable to load account or organizations. Retry</button>
@@ -71,9 +77,9 @@
                 class="settings mx-auto max-w-[960px] px-[48px] py-[32px] [@media(max-width:680px)]:px-[14px] [@media(max-width:680px)]:py-[20px]"
             ></main>
         {/if}
-        {#if shell.model.user}
-            {#key shell.model.user.id}
-                <Organization bind:this={organization} {refresh} />
+        {#if organization && organization.user === shell.model.user?.id}
+            {#key organization}
+                <Organization {refresh} dismiss={() => (organization = undefined)} />
             {/key}
         {/if}
     </div>

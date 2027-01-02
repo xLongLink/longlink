@@ -1,6 +1,6 @@
 <script lang="ts">
     import type { listing } from '@/site/routes/administration';
-    let { label, prompt, search, go, rows, path, current, icon, index, total }: Awaited<ReturnType<typeof listing>> =
+    let { label, prompt, search, go, rows, route, current, icon, index, total }: Awaited<ReturnType<typeof listing>> =
         $props();
 </script>
 
@@ -24,7 +24,7 @@
 </form>
 {#each rows as { item, title }}
     <a
-        href={`/admin/${path}${location.search}#${item.id}`}
+        href={`${route.path}${route.search}#${item.id}`}
         title={'email' in item ? item.email : title}
         aria-current={item === current?.item ? 'page' : undefined}
     >

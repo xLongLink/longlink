@@ -6,10 +6,12 @@
 
     let {
         preferences,
+        renderProfile,
         editorSettings,
         dialog
     }: {
         preferences: NonNullable<Session['account']['preferences']>;
+        renderProfile: Session['account']['renderProfile'];
         editorSettings?: () => void;
         dialog: HTMLDialogElement;
     } = $props();
@@ -81,7 +83,7 @@
     <h1>Settings</h1>
     <button onclick={() => dialog.close()}>Close</button>
 </header>
-<section class="[&_form:has([role=alert]:empty)_button]:hidden"></section>
+<section class="[&_form:has([role=alert]:empty)_button]:hidden" {@attach renderProfile}></section>
 {#if editorSettings}
     <button
         onclick={() => {

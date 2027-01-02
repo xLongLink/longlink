@@ -6,7 +6,7 @@ import path from 'node:path';
 
 import { file, Glob, write } from 'bun';
 
-import { mapWithConcurrency, MAX_CONCURRENT_FILE_OPERATIONS, UTF8_BOM } from '@web/scripts/editor/core/transpile';
+import { forEachWithConcurrency, UTF8_BOM } from '@web/scripts/editor/core/transpile';
 import { runtimeAssets } from '@web/scripts/editor/workbench/targets';
 
 export function runtimeFiles(modules = path.resolve(import.meta.dir, '../../node_modules')) {
@@ -25,7 +25,7 @@ export function runtimeFiles(modules = path.resolve(import.meta.dir, '../../node
 }
 
 export async function copyRuntime(destination: string, modules?: string) {
-    await mapWithConcurrency([...runtimeFiles(modules)], MAX_CONCURRENT_FILE_OPERATIONS, async ([relative, source]) => {
+    await forEachWithConcurrency([...runtimeFiles(modules)], async ([relative, source]) => {
         const target = path.join(destination, relative);
         await mkdir(path.dirname(target), { recursive: true });
         // Strip the UTF-8 BOM without decoding binary assets.

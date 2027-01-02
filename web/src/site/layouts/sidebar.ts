@@ -19,7 +19,14 @@ export interface SidebarModel {
     route: SiteRoute;
     groups: NavigationGroup[];
     organizations: { id: string; name: string }[];
-    user: { id: string; name: string; email: string; avatar: string; administrator: boolean } | null;
+    user: {
+        id: string;
+        name: string;
+        email: string;
+        avatar: string;
+        fallbackAvatar: string;
+        administrator: boolean;
+    } | null;
     navigate(href: string): void;
     createOrganization(): void;
     settings(editorSettings?: () => void): void;

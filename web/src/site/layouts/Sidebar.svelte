@@ -12,6 +12,7 @@
     let { model, connections }: { model: SidebarModel; connections?: EditorList } = $props();
     let { id, user, groups, organizations } = $derived(model);
     let name = $derived(organizations.find((org) => org.id === id)?.name ?? 'Your account');
+    let fallback = $derived(user?.fallbackAvatar ?? fallbackAvatar(user?.name || 'Your account'));
     let { path, hash } = $derived(model.route);
     let menu: HTMLElement;
     let editorSettings: (() => void) | undefined;
@@ -64,13 +65,13 @@
         </a>
     {/each}
 {/snippet}
-{#snippet avatar(name: string, src?: string)}
+{#snippet avatar()}
     <span class="editor-avatar rounded-full" aria-hidden="true">
-        <img src={fallbackAvatar(name)} alt="" />
+        <img src={fallback} alt="" />
 
-        {#if src && /^https?:\/\//i.test(src)}
+        {#if user?.avatar}
             <img
-                {src}
+                src={user.avatar}
                 alt=""
                 referrerpolicy="no-referrer"
                 onerror={(event: Event) => ((event.currentTarget as HTMLImageElement).hidden = true)}
@@ -86,7 +87,7 @@
 {/snippet}
 {#snippet switcherAvatar(id: string, name: string)}
     {#if id}{@render orgAvatar(name)}
-    {:else}{@render avatar(user?.name || name, user?.avatar)}
+    {:else}{@render avatar()}
     {/if}
 {/snippet}
 {#if !path.startsWith('/admin/')}
@@ -152,7 +153,7 @@
     <div class="mt-auto">
         {#if user}
             <button title={user.name} aria-label="Account" popovertarget="editor-account">
-                {@render avatar(user.name, user.avatar)}
+                {@render avatar()}
             </button>
             <div
                 bind:this={menu}

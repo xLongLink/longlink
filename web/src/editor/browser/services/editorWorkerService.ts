@@ -34,6 +34,7 @@ import { EditorWorker } from '@/editor/common/services/editorWebWorker.js';
 import {
     DiffAlgorithmName,
     IEditorWorkerService,
+    workspaceResource,
     ILineChange,
     IStringDiffOptions,
     IStringEditFromDiff,
@@ -61,10 +62,6 @@ function canSyncModel(modelService: IModelService, resource: URI): boolean {
         return false;
     }
     return true;
-}
-
-function workspaceResource(uri: URI) {
-    return uri.scheme === 'vswork' || uri.scheme === 'vswork-git';
 }
 
 export class EditorWorkerService extends Disposable implements IEditorWorkerService {

@@ -30,22 +30,19 @@ function clearShell() {
     void unmount(app);
     app = undefined;
 }
-const account: Session['account'] = Object.assign(new EventTarget(), {
+const account: Session['account'] & { user?: { administrator: boolean } } = Object.assign(new EventTarget(), {
     showMenu: (settings: () => void) => app?.showMenu(settings),
     renderProfile(container: HTMLElement) {
         if (!user) return;
         const id = user.id;
-        render(
-            view(Profile, {
-                user,
-                saved: (updated: User) => {
-                    if (root.hidden || user?.id !== id || updated.id !== id) return;
-                    setUser(updated);
-                    app?.updateUser(updated);
-                }
-            }),
-            container
-        );
+        return view(Profile, {
+            user,
+            saved: (updated: User) => {
+                if (root.hidden || user?.id !== id || updated.id !== id) return;
+                setUser(updated);
+                app?.updateUser(account.user ?? null);
+            }
+        })(container);
     },
     signIn: () => signIn((verified) => route(true, verified)),
     signOut: async () => {
@@ -93,9 +90,9 @@ function setUser(value: User | null) {
     } catch {}
 }
 
-function navigate(href: string, state?: string, replace = false) {
-    if (replace) history.replaceState(state, '', href);
-    else history.pushState(state, '', href);
+function navigate(href: string, replace = false) {
+    if (replace) history.replaceState(null, '', href);
+    else history.pushState(null, '', href);
     void route();
 }
 
@@ -111,11 +108,11 @@ function shell(target: SiteRoute, page: View = loading, error = false) {
         navigate,
         connecting,
         server,
-        dismiss: () => navigate(location.pathname + location.search, undefined, true)
+        dismiss: () => navigate(location.pathname + location.search, true)
     };
     const model: SidebarModel = {
         id,
-        user,
+        user: account.user ?? null,
         organizations: choices,
         groups,
         navigate,
@@ -141,6 +138,7 @@ function lockEditors() {
     if (!user || !app?.hasDirty()) return false;
     request.abort();
     root.hidden = true;
+    flushSync(() => app?.lock());
     document.title = 'Sign in | LongLink';
     for (const dialog of document.querySelectorAll<HTMLDialogElement>('body > dialog[open]')) dialog.close();
     signIn(
@@ -160,12 +158,16 @@ function lockEditors() {
     return true;
 }
 
+let checkingAccount: AbortSignal | undefined;
 async function loadAccount(signal: AbortSignal) {
+    checkingAccount = signal;
     try {
-        return await read('/api/v1/me', zCurrentUser, signal);
+        return await read('/api/v1/me', zCurrentUser, AbortSignal.any([signal, AbortSignal.timeout(30000)]));
     } catch (error) {
         if (!(error instanceof ApiError && error.status === 401)) throw error;
         return null;
+    } finally {
+        if (checkingAccount === signal) checkingAccount = undefined;
     }
 }
 
@@ -183,9 +185,8 @@ async function route(refresh = false, verified?: User) {
     const { signal } = request;
     const target = resolveRoute(location);
     const { path, search, hash } = target;
-    if (path === '/editor') return navigate(`/${search}${hash}`, undefined, true);
-    if (path === '/user/settings' && hash === '#organizations')
-        return navigate('/user/organizations' + search, undefined, true);
+    if (path === '/editor') return navigate(`/${search}${hash}`, true);
+    if (path === '/user/settings' && hash === '#organizations') return navigate('/user/organizations' + search, true);
     if (path === '/user/settings') {
         history.replaceState(null, '', '/');
         const home = resolveRoute(location);
@@ -273,8 +274,10 @@ async function load(target: SiteRoute, signal: AbortSignal, refresh = false, ver
     }
 }
 
-root.addEventListener('unauthorized', () => {
-    if (user) void route(true);
+root.addEventListener('unauthorized', (event) => {
+    if (!user || root.hidden) return;
+    if (checkingAccount === request.signal && !(event.target instanceof HTMLFormElement)) return;
+    void route(true);
 });
 root.addEventListener('click', (event) => {
     if (event.defaultPrevented || event.button || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey)

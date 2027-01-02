@@ -18,6 +18,10 @@ import { UnicodeHighlighterOptions } from '@/editor/common/services/unicodeTextM
 
 export const IEditorWorkerService = createDecorator<IEditorWorkerService>('editorWorkerService');
 
+export function workspaceResource(uri: URI) {
+    return uri.scheme === 'vswork' || uri.scheme === 'vswork-git';
+}
+
 export type DiffAlgorithmName = 'legacy' | 'advanced' | 'advanced-external' | 'advanced-wasm';
 
 export interface IStringEditFromDiff {

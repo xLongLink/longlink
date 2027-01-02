@@ -6,7 +6,7 @@
 import * as fs from 'fs';
 import * as path from 'path';
 
-import { mapWithConcurrency, MAX_CONCURRENT_FILE_OPERATIONS } from '@web/scripts/editor/core/transpile';
+import { forEachWithConcurrency } from '@web/scripts/editor/core/transpile';
 import type { OptimizeOptions } from 'svgo';
 
 const svgOptions: OptimizeOptions = {
@@ -54,7 +54,7 @@ export async function optimizeSvgFiles(outDir: string): Promise<void> {
     let inputBytes = 0;
     let outputBytes = 0;
 
-    await mapWithConcurrency(files, MAX_CONCURRENT_FILE_OPERATIONS, async (filePath) => {
+    await forEachWithConcurrency(files, async (filePath) => {
         try {
             const input = await fs.promises.readFile(filePath);
             const result = optimize(input.toString('utf8'), { ...svgOptions, path: filePath });

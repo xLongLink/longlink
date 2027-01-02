@@ -19,7 +19,7 @@ export interface Session {
             readonly keys: readonly string[];
             change(key: string, value: unknown): void;
         };
-        renderProfile(container: HTMLElement): void;
+        renderProfile(container: HTMLElement): void | (() => void);
         signOut(): Promise<void>;
     };
     projects: () => void;

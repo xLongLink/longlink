@@ -59,7 +59,7 @@
                 {#if owner}
                     <p role="status">
                         {mismatch ? 'This is a different account.' : 'Your session has expired.'}
-                        Sign in with the original account to recover unsaved edits, or close this dialog to discard them.
+                        Sign in with the original account to resume editing. Closing the editors may lose unsaved changes.
                     </p>
                 {/if}
                 <Auth path="/login" {signal} {complete} />

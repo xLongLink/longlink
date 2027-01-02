@@ -47,7 +47,7 @@ export async function bundleToOutput(outDir: string) {
     report('localization messages');
 
     // Post-process and write all output files
-    const mangleStats: { file: string; result: ConvertPrivateFieldsResult }[] = [];
+    const mangleStats: { file: string; stats: Omit<ConvertPrivateFieldsResult, 'code'> }[] = [];
     const syntaxErrors: string[] = [];
     const parser = new Transpiler({ loader: 'js' });
     for (const files of buildResults) {
@@ -55,11 +55,11 @@ export async function bundleToOutput(outDir: string) {
             await fs.promises.mkdir(path.dirname(file.path), { recursive: true });
 
             if (typeof file.contents === 'string' && file.path.endsWith('.js')) {
-                const result = convertPrivateFields(file.contents, file.path);
-                if (result.editCount > 0) {
-                    mangleStats.push({ file: path.relative(outDirPath, file.path), result });
+                const { code, ...stats } = convertPrivateFields(file.contents, file.path);
+                if (stats.editCount > 0) {
+                    mangleStats.push({ file: path.relative(outDirPath, file.path), stats });
                 }
-                const content = indexMap.size ? postProcessNLS(result.code, indexMap) : result.code;
+                const content = indexMap.size ? postProcessNLS(code, indexMap) : code;
 
                 // Check the edited ESM in memory. Only diagnostics are needed.
                 if (content !== file.contents) {
@@ -95,14 +95,14 @@ export async function bundleToOutput(outDir: string) {
         let totalFields = 0;
         let totalEdits = 0;
         let totalElapsed = 0;
-        for (const { file, result } of mangleStats) {
+        for (const { file, stats } of mangleStats) {
             console.log(
-                `[mangle-privates] ${file}: ${result.classCount} classes, ${result.fieldCount} fields, ${result.editCount} edits, ${result.elapsed}ms`
+                `[mangle-privates] ${file}: ${stats.classCount} classes, ${stats.fieldCount} fields, ${stats.editCount} edits, ${stats.elapsed}ms`
             );
-            totalClasses += result.classCount;
-            totalFields += result.fieldCount;
-            totalEdits += result.editCount;
-            totalElapsed += result.elapsed;
+            totalClasses += stats.classCount;
+            totalFields += stats.fieldCount;
+            totalEdits += stats.editCount;
+            totalElapsed += stats.elapsed;
         }
         console.log(
             `[mangle-privates] Total: ${totalClasses} classes, ${totalFields} fields, ${totalEdits} edits, ${totalElapsed}ms`

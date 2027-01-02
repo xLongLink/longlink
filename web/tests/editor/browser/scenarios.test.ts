@@ -712,48 +712,107 @@ test('sign-in after leaving settings refreshes the current route without opening
     expect(await page.getByRole('dialog').count()).toBe(0);
 });
 
-async function expireDirtySession() {
+async function dirtySession() {
     await page.goto(server.url.href);
     const project = await connect(port);
     await project.getByRole('treeitem', { name: 'example.txt' }).dblclick();
     await project.locator('.view-line').filter({ hasText: 'browser fixture' }).first().click();
-    await page.keyboard.type('privateDraft');
+    await page.keyboard.insertText('privateDraft');
     const draft = project.locator('.view-lines').filter({ hasText: 'privateDraft' }).first();
     await draft.waitFor();
-    await page.route('**/api/v1/me', route => route.fulfill({ status: 401 }), { times: 1 });
     await page.route('**/api/v1/auth/oauth', route => route.fulfill({ json: { github: true, google: false } }));
-    await page.locator('#root').dispatchEvent('unauthorized');
-    await page.getByRole('dialog', { name: 'Sign in' }).getByLabel('Email').waitFor();
     return draft;
 }
 
 test('expired sign-in keeps drafts hidden until the original account returns', async () => {
     // Arrange
-    const draft = await expireDirtySession();
+    await page.clock.install();
+    const draft = await dirtySession();
+    await page.evaluate(() => { location.hash = '#connect'; });
+    const machines = page.getByRole('dialog', { name: 'Workstations' });
+    await machines.waitFor();
+    const url = page.url();
+    const requests = trackAccountRequests();
+    const slow = Promise.withResolvers<Route>();
+    await page.route('**/api/v1/workstations', route => route.fulfill({ status: 401 }), { times: 3 });
+    await page.route('**/api/v1/me', route => route.fulfill({ status: 401 }), { times: 1 });
+    await page.route('**/api/v1/me', route => slow.resolve(route), { times: 1 });
+
+    // Act
+    await page.clock.fastForward(11000);
+    const pending = await slow.promise;
+    const nextPoll = await page.locator('#root').evaluateHandle(root => ({
+        received: new Promise<void>(resolve => root.addEventListener('unauthorized', () => resolve(), { once: true }))
+    }));
+    await page.clock.fastForward(11000);
+    await nextPoll.evaluate(poll => poll.received);
+    await nextPoll.dispose();
+    await pending.fulfill({ status: 503 });
+    await page.getByText('Unable to load account or organizations. Retry').waitFor();
+    expect(requests).toEqual(['/api/v1/me']);
+    await page.clock.fastForward(11000);
+    await page.getByRole('dialog', { name: 'Sign in' }).getByLabel('Email').waitFor();
+    let polls = 0;
+    page.on('request', request => {
+        if (request.url().endsWith('/api/v1/workstations')) polls++;
+    });
     await page.route('**/api/v1/me', route => route.fulfill({ json: {
         id: '00000000-0000-4000-8000-000000000002',
         name: 'New User', email: 'new@example.com', avatar: '', theme: 'system', administrator: false
     } }), { times: 1 });
 
-    // Act
     await page.evaluate(() => window.dispatchEvent(new Event('focus')));
     await page.getByText('This is a different account.', { exact: false }).waitFor();
+    await page.clock.fastForward(21000);
     await page.locator('#root').dispatchEvent('unauthorized');
     page.once('dialog', dialog => dialog.dismiss());
     await page.keyboard.press('Escape');
 
     // Assert
+    expect(polls).toBe(0);
+    expect(await page.locator('x-editor-sidebar, dialog[aria-label="Workstations"]').count()).toBe(0);
     expect(await page.locator('iframe[data-workspace]').isVisible()).toBe(false);
     expect(await page.getByRole('dialog', { name: 'Sign in' }).count()).toBe(1);
     await page.evaluate(() => window.dispatchEvent(new Event('focus')));
+    await machines.getByRole('button', { name: 'View projects on Test workstation' }).waitFor();
+    expect(polls).toBe(1);
+    expect(page.url()).toBe(url);
+    await page.keyboard.press('Escape');
     await draft.waitFor();
     expect(await page.getByRole('dialog').count()).toBe(0);
 });
 
-test('closing expired sign-in discards drafts only after confirmation', async () => {
+test('a failed form can retry a stalled account check while editors are dirty', async () => {
     // Arrange
-    await expireDirtySession();
+    const draft = await dirtySession();
+    await page.route('**/api/v1/me/invitations', route => route.fulfill({ json: [] }));
+    await page.frameLocator('iframe[data-workspace]').locator('.action-label.has-avatar').click();
+    await page.locator('#editor-account').getByRole('link', { name: 'Organizations', exact: true }).click();
+    await page.locator('main').getByRole('button', { name: 'Create organization' }).click();
+    const pending = Promise.withResolvers<Route>();
     await page.route('**/api/v1/me', route => route.fulfill({ status: 401 }));
+    await page.route('**/api/v1/me', route => pending.resolve(route), { times: 1 });
+    await page.route('**/api/v1/organizations', route => route.fulfill({ status: 401 }));
+    const form = page.getByRole('dialog', { name: 'Create organization' });
+    await form.getByLabel('Name').fill('Example');
+    await page.locator('#root').dispatchEvent('unauthorized');
+    const stalled = await pending.promise;
+
+    // Act
+    await form.getByRole('button', { name: 'Create', exact: true }).click();
+
+    // Assert
+    await page.getByRole('dialog', { name: 'Sign in' }).waitFor();
+    await stalled.abort();
+    expect(await draft.isVisible()).toBe(false);
+});
+
+test('closing expired sign-in closes editors only after confirmation', async () => {
+    // Arrange
+    await dirtySession();
+    await page.route('**/api/v1/me', route => route.fulfill({ status: 401 }));
+    await page.locator('#root').dispatchEvent('unauthorized');
+    await page.getByRole('dialog', { name: 'Sign in' }).getByLabel('Email').waitFor();
     page.once('dialog', dialog => dialog.accept());
 
     // Act
