@@ -45,6 +45,35 @@ beforeEach(async () => {
         })
     );
     await page.route('**/api/v1/me/organizations', (route) => route.fulfill({ json: [] }));
+    const projects = [port, other].map(number => ({ name: `Project ${number}`, origin: `https://project-${number}.example` }));
+    await page.route('**/api/v1/workstations', route => route.fulfill({ json: [{
+        id: '00000000-0000-4000-8000-000000000002', name: 'Test workstation', online: true, projects
+    }] }));
+    await page.route('**/api/v1/workstations/*/access', route => route.fulfill({ json: 'ticket' }));
+    for (const [index, project] of projects.entries()) {
+        await page.route(`${project.origin}/v1/session`, route => route.fulfill({
+            headers: { 'Access-Control-Allow-Origin': server.url.origin }, json: index ? `${token}-second` : token
+        }));
+    }
+    // Forward the simulated tunnel origins to the two installed IDE processes.
+    await page.addInitScript(([first, second]) => {
+        function local(url: string) {
+            return url.replace(new RegExp(`^(https|wss)://project-(${first}|${second})\\.example/`),
+                (_, protocol, number) => `${protocol === 'wss' ? 'ws' : 'http'}://127.0.0.1:${number}/`);
+        }
+        window.fetch = new Proxy(window.fetch, {
+            apply(request, receiver, args) {
+                const url = String(args[0]);
+                if (!url.endsWith('/v1/session') && local(url) !== url) args[0] = local(url);
+                return Reflect.apply(request, receiver, args);
+            }
+        });
+        window.WebSocket = class extends WebSocket {
+            constructor(url: string | URL, protocols?: string | string[]) {
+                super(local(String(url)), protocols);
+            }
+        };
+    }, [port, other]);
 });
 
 afterEach(async () => {
@@ -67,14 +96,14 @@ function trackAccountRequests() {
     return requests;
 }
 
-async function connect(port: number, secret: string) {
-    const launcher = page.locator('.editor-content');
+function projectButton(number: number) {
+    return page.getByRole('button', { name: `Project ${number}`, exact: true });
+}
+
+async function connect(port: number) {
     await page.getByRole('link', { name: 'New connection' }).click();
-    await launcher.getByRole('dialog', { name: 'Connect to a server' }).waitFor();
-    await launcher.getByLabel('API address').fill(`http://127.0.0.1:${port}`);
-    await launcher.getByLabel('Access token').fill(secret);
-    await launcher.getByRole('button', { name: 'Connect', exact: true }).click();
-    const project = page.frameLocator(`iframe[title="project (127.0.0.1:${port})"]`);
+    await projectButton(port).click();
+    const project = page.frameLocator(`iframe[title="project (project-${port}.example)"]`);
     const explorer = project.getByRole('tab', { name: /^Explorer/ });
     await explorer.waitFor();
     if ((await explorer.getAttribute('aria-selected')) !== 'true') await explorer.click();
@@ -93,7 +122,7 @@ if (Bun.env.WEB_BENCH === '1') {
                 }
             });
             await page.addInitScript(() => performance.setResourceTimingBufferSize(1000));
-            const project = await connect(port, token);
+            const project = await connect(port);
             await project.getByRole('treeitem', { name: 'example.txt' }).dblclick();
             const line = project.locator('.view-lines .view-line').filter({ hasText: 'browser fixture' }).first();
             await line.click();
@@ -117,23 +146,23 @@ if (Bun.env.WEB_BENCH === '1') {
     }
 }
 
-test('recent servers survive invalid entries and forgetting a server persists across reloads', async () => {
+test('adding a workstation displays a private pairing code without manual credentials', async () => {
     // Arrange
+    await page.route('**/api/v1/workstations', route => route.fulfill({ json: [] }));
+    await page.route('**/api/v1/workstations/code', route => route.fulfill({ json: 'test-pairing-code' }));
     await page.goto(server.url.href);
-    await page.evaluate(() => {
-        const servers = ['bad address', 'https://work.example', 'https://work.example'];
-        localStorage.setItem('vswork.recentServers', JSON.stringify(servers));
-    });
-    await page.reload();
 
     // Act
     await page.getByRole('link', { name: 'New connection' }).click();
-    await page.getByRole('button', { name: 'Forget work.example' }).click();
-    await page.reload();
+    await page.getByRole('button', { name: 'Add workstation' }).click();
 
     // Assert
-    await page.getByRole('dialog', { name: 'Connect to a server' }).waitFor();
-    expect(await page.getByText('work.example').count()).toBe(0);
+    const dialog = page.getByRole('dialog', { name: 'Workstations' });
+    await dialog.getByText('test-pairing-code').waitFor();
+    expect(await dialog.locator('input').count()).toBe(0);
+    expect(await dialog.evaluate(element => element.getBoundingClientRect().width)).toBe(390);
+    await page.setViewportSize({ width: 320, height: 640 });
+    expect(await dialog.evaluate(element => element.scrollWidth <= element.clientWidth)).toBe(true);
 });
 
 test('the activity bar collapses to icons and keeps account actions accessible', async () => {
@@ -158,14 +187,14 @@ test('the activity bar collapses to icons and keeps account actions accessible',
     await page.setViewportSize({ width: 390, height: 720 });
     await editors.click();
     await options.getByRole('link', { name: 'New connection' }).click();
-    await page.getByLabel('API address').waitFor();
+    await projectButton(port).waitFor();
     expect(await editors.getAttribute('aria-expanded')).toBe('false');
 });
 
 test('workbench account navigation opens settings and returns to the live project', async () => {
     // Arrange
     await page.goto(server.url.href);
-    const project = await connect(port, token);
+    const project = await connect(port);
     const avatar = project.locator('img.accounts-avatar');
     await avatar.waitFor();
     expect(await avatar.getAttribute('src')).toBe(await page.locator('[popovertarget="editor-account"] img').first().getAttribute('src'));
@@ -181,6 +210,46 @@ test('workbench account navigation opens settings and returns to the live projec
     // Assert
     await project.getByRole('tab', { name: /^Explorer/ }).waitFor();
     expect(await page.locator('iframe[data-workspace]').count()).toBe(1);
+});
+
+test('back from organizations restores the active editor without restarting the session', async () => {
+    // Arrange
+    await page.goto(server.url.href);
+    const project = await connect(port);
+    await project.getByRole('treeitem', { name: 'example.txt' }).dblclick();
+    const line = project.locator('.view-lines .view-line').filter({ hasText: 'browser fixture' }).first();
+    await line.waitFor();
+    await page.route('**/api/v1/me/invitations', route => route.fulfill({ json: [] }));
+    const loads: string[] = [];
+    page.on('request', request => {
+        const path = new URL(request.url()).pathname;
+        if (['/editor/workspace.html', '/api/v1/me', '/api/v1/me/organizations'].includes(path)) loads.push(path);
+    });
+
+    // Act
+    await project.locator('.action-label.has-avatar').click();
+    await page.locator('#editor-account').getByRole('link', { name: 'Organizations', exact: true }).click();
+    await page.getByRole('heading', { name: 'Invitations' }).waitFor();
+    await page.goBack();
+
+    // Assert
+    await line.waitFor();
+    expect(loads).toEqual([]);
+});
+
+test('Explorer leaves space between file icons and filenames', async () => {
+    // Arrange
+    await page.goto(server.url.href);
+    const project = await connect(port);
+
+    // Act
+    const row = project.getByRole('treeitem', { name: 'example.txt' });
+    const icon = await row.locator('.monaco-icon-label').boundingBox();
+    const name = await row.locator('.label-name').boundingBox();
+
+    // Assert
+    if (!icon || !name) throw new Error('Missing Explorer file label');
+    expect(name.x - icon.x).toBeGreaterThan(16);
 });
 
 test('account and editor settings share a dialog without a connected project', async () => {
@@ -235,7 +304,7 @@ test('editor settings load server overrides and patch only changed preferences',
 test('account menu settings opens editor preferences in the active workspace', async () => {
     // Arrange
     await page.goto(server.url.href);
-    const project = await connect(port, token);
+    const project = await connect(port);
     await project.locator('.action-label.has-avatar').click();
 
     // Act
@@ -316,7 +385,7 @@ test('switching organizations from the workbench keeps the original project scop
     await selector.locator('option').filter({ hasText: 'Acme' }).waitFor({ state: 'attached' });
     expect((await selector.locator('option:checked').textContent())?.trim()).toBe('Your account');
     await selector.selectOption(organization.id);
-    const project = await connect(port, token);
+    const project = await connect(port);
 
     // Act
     await project.getByRole('button', { name: 'Switch Project' }).click();
@@ -333,10 +402,10 @@ test('switching organizations from the workbench keeps the original project scop
 test('signing out removes connected projects before showing the sample editor', async () => {
     // Arrange
     await page.goto(server.url.href);
-    const first = await connect(port, token);
+    const first = await connect(port);
     await first.locator('img.accounts-avatar').waitFor();
     await first.getByRole('button', { name: 'Switch Project' }).click();
-    const second = await connect(other, `${token}-second`);
+    const second = await connect(other);
     await page.route('**/api/v1/auth/logout', (route) => route.fulfill({ status: 204 }));
     await page.route('**/api/v1/me', (route) => route.fulfill({ status: 401 }));
 
@@ -355,7 +424,7 @@ test('signing out removes connected projects before showing the sample editor', 
 test('canceling sign out keeps unsaved work open', async () => {
     // Arrange
     await page.goto(server.url.href);
-    const project = await connect(port, token);
+    const project = await connect(port);
     await project.getByRole('treeitem', { name: 'example.txt' }).dblclick();
     await project.locator('.view-lines .view-line').filter({ hasText: 'browser fixture' }).first().click();
     await page.keyboard.type('keep this');
@@ -375,29 +444,24 @@ test('canceling sign out keeps unsaved work open', async () => {
     expect(await page.locator('x-document-viewer').count()).toBe(0);
 });
 
-test('a failed workspace load can be retried from recent servers', async () => {
+test('a failed workspace load can be retried from saved workstations', async () => {
     // Arrange
     await page.goto(server.url.href);
     await page.route('**/editor/workspace.html', route => route.fulfill({ contentType: 'text/html', body: '' }), { times: 1 });
     await page.getByRole('link', { name: 'New connection' }).click();
-    await page.getByLabel('API address').fill(`http://127.0.0.1:${port}`);
-    await page.getByLabel('Access token').fill(token);
 
     // Act
-    await page.getByRole('button', { name: 'Connect', exact: true }).click();
+    await projectButton(port).click();
     await page.getByRole('alert').filter({ hasText: 'Could not load the workspace' }).waitFor();
     await page.getByRole('link', { name: 'New connection' }).click();
-    await page.getByRole('button', { name: new RegExp(`${port}.*Sign in`) }).click();
-    expect(await page.getByLabel('Access token').inputValue()).toBe('');
-    await page.getByLabel('Access token').fill(token);
-    await page.getByRole('button', { name: 'Connect', exact: true }).click();
+    await projectButton(port).click();
 
     // Assert
     await page.frameLocator('iframe[data-workspace]').getByRole('tab', { name: /^Explorer/ }).waitFor();
     expect(await page.locator('iframe[data-workspace]').count()).toBe(1);
 });
 
-test('canceling discovery discards the pending connection and clears the token', async () => {
+test('canceling discovery discards the pending workstation connection', async () => {
     // Arrange
     await page.goto(server.url.href);
     const address = `http://127.0.0.1:${port}`;
@@ -405,11 +469,9 @@ test('canceling discovery discards the pending connection and clears the token',
     const pending = page.waitForRequest(discovery);
     await page.route(discovery, () => {});
     await page.getByRole('link', { name: 'New connection' }).click();
-    await page.getByLabel('API address').fill(address);
-    await page.getByLabel('Access token').fill('temporary');
 
     // Act
-    await page.getByRole('button', { name: 'Connect', exact: true }).click();
+    await projectButton(port).click();
     const request = await pending;
     const aborted = page.waitForEvent('requestfailed', (failed) => failed === request);
     await page.getByRole('button', { name: 'Cancel', exact: true }).click();
@@ -417,7 +479,7 @@ test('canceling discovery discards the pending connection and clears the token',
     await page.getByRole('link', { name: 'New connection' }).click();
 
     // Assert
-    expect(await page.getByLabel('Access token').inputValue()).toBe('');
+    await projectButton(port).waitFor();
     expect(await page.locator('iframe[data-workspace]').count()).toBe(0);
 });
 
@@ -531,7 +593,7 @@ test('a guest can sign in and connect an IDE to edit a project', async () => {
     await dialog.getByLabel('Email').fill('editor@example.com');
     await dialog.getByLabel('Password').fill('test');
     await dialog.getByRole('button', { name: 'Sign in' }).click();
-    const project = await connect(port, token);
+    const project = await connect(port);
 
     // Assert
     await project.getByRole('treeitem', { name: 'example.txt' }).waitFor();
@@ -542,17 +604,15 @@ test('signed-in users can retry a rejected connection without reloading the app'
     // Arrange
     await page.goto(server.url.href);
     await page.getByRole('link', { name: 'New connection' }).click();
-    await page.getByLabel('API address').fill(`http://127.0.0.1:${port}`);
 
     // Act
-    await page.getByLabel('Access token').fill('incorrect');
-    await page.getByRole('button', { name: 'Connect', exact: true }).click();
+    await page.route('**/api/v1/workstations/*/access', route => route.fulfill({ status: 403 }), { times: 1 });
+    await projectButton(port).click();
 
     // Assert
-    await page.getByRole('alert').filter({ hasText: 'Check your access token' }).waitFor();
+    await page.getByRole('alert').filter({ hasText: 'Could not open project' }).waitFor();
     if (await page.locator('iframe').count()) throw new Error('Rejected credentials started a workbench.');
-    await page.getByLabel('Access token').fill(token);
-    await page.getByRole('button', { name: 'Connect', exact: true }).click();
+    await projectButton(port).click();
     await page
         .frameLocator('iframe[data-workspace]')
         .getByRole('tab', { name: /^Explorer/ })
@@ -573,7 +633,7 @@ test('a failed video preview can reopen the workspace file as text', async () =>
     }
     await page.route('https://*.vscode-resource.vscode-cdn.net/**', route => route.abort());
     await Bun.write(`${fixture}/broken.webm`, 'unplayable video');
-    const project = await connect(port, token);
+    const project = await connect(port);
     await project.getByRole('treeitem', { name: 'broken.webm' }).dblclick();
     const preview = project.frameLocator('iframe.webview').frameLocator('iframe#active-frame');
     await preview.getByRole('link', { name: 'Open in Text Editor' }).click({ timeout: 10000 });
@@ -584,7 +644,7 @@ test('browser copy, cut and paste edit the draft without saving', async () => {
     await page.goto(server.url.href);
     const path = `${fixture}/clipboard.txt`;
     await Bun.write(path, 'alpha beta');
-    const project = await connect(port, token);
+    const project = await connect(port);
     await project.getByRole('treeitem', { name: 'clipboard.txt' }).dblclick();
     const line = project.locator('.view-lines .view-line').first();
     await line.click();
@@ -616,7 +676,7 @@ test('opening a notebook reads cell sources from the IDE without changing the fi
         ]
     }, null, 2);
     await Bun.write(path, notebook);
-    const project = await connect(port, token);
+    const project = await connect(port);
 
     // Act
     await project.getByRole('treeitem', { name: 'cells.ipynb' }).dblclick();
@@ -632,7 +692,7 @@ test('workspace drafts reach IDE recovery without saving the project file', asyn
     await page.goto(server.url.href);
     const path = `${fixture}/draft.txt`;
     await Bun.write(path, 'original');
-    const project = await connect(port, token);
+    const project = await connect(port);
     await project.getByRole('treeitem', { name: 'draft.txt' }).dblclick();
     await project.locator('.view-lines .view-line').filter({ hasText: 'original' }).first().click();
     const backup = page.waitForResponse(response =>
@@ -644,7 +704,7 @@ test('workspace drafts reach IDE recovery without saving the project file', asyn
     const response = await backup;
     expect(response.request().postDataBuffer()?.toString()).toContain('original unsaved');
     await page.reload();
-    const restored = await connect(port, token);
+    const restored = await connect(port);
     await restored.locator('.view-lines').filter({ hasText: /original\s+unsaved/ }).first().waitFor();
     expect(await Bun.file(path).text()).toBe('original');
     const saved = page.waitForResponse(response =>
@@ -662,7 +722,7 @@ test('merge actions apply the selected side and undo restores the unsaved confli
         `${fixture}/merge.txt`,
         '<<<<<<< HEAD\nlocal\n||||||| base\nancestor\n=======\nremote\n>>>>>>> other\n'
     );
-    const project = await connect(port, token);
+    const project = await connect(port);
     await project.getByRole('treeitem', { name: 'merge.txt' }).dblclick();
     const accept = project.getByText('Accept Both Changes', { exact: true }).first();
     await accept.click();
@@ -679,7 +739,7 @@ test('JSON and HTML diagnostics, lockfile suggestions and Emmet', async () => {
     await Bun.write(`${fixture}/invalid.json`, '{"broken":}');
     await Bun.write(`${fixture}/package.json`, '{"name":"example","dependencies":{"local-lib":""}}');
     await Bun.write(`${fixture}/package-lock.json`, '{"packages":{"node_modules/local-lib":{"version":"1.2.3"}}}');
-    const first = await connect(port, token);
+    const first = await connect(port);
     const example = first.getByRole('treeitem', { name: 'example.txt' });
     await example.waitFor();
     await first.getByRole('treeitem', { name: 'invalid.json' }).dblclick();
@@ -760,7 +820,7 @@ test('launcher, Git commit, project switching and reconnect preserve a draft', a
             }
         };
     });
-    const first = await connect(port, token);
+    const first = await connect(port);
     const example = first.getByRole('treeitem', { name: 'example.txt' });
     await example.waitFor();
     for (const folder of folders) await first.getByRole('treeitem', { name: folder, exact: true }).click();
@@ -805,7 +865,7 @@ test('launcher, Git commit, project switching and reconnect preserve a draft', a
     await settings.getByLabel('Username').press('Escape');
     await settings.waitFor({state:'detached'});
     await firstEditor.waitFor();
-    const second = await connect(other, `${token}-second`);
+    const second = await connect(other);
     await second.getByRole('treeitem', { name: 'example.txt' }).dblclick();
     await second
         .locator('.view-lines')
@@ -849,9 +909,9 @@ test('launcher, Git commit, project switching and reconnect preserve a draft', a
     page.once('dialog', (dialog) => dialog.accept());
     await page.keyboard.press('Enter');
     await page.getByRole('link', { name: 'New connection' }).click();
-    await launcher.getByRole('button', { name: new RegExp(`${other}.*Sign in`) }).waitFor();
+    await projectButton(other).waitFor();
     await page.keyboard.press('Escape');
-    if (await page.locator(`iframe[title*=":${other}"]`).count()) throw new Error('Disconnected session was retained.');
+    if (await page.locator(`iframe[title*="project-${other}.example"]`).count()) throw new Error('Disconnected session was retained.');
     if (await page.evaluate((secret) => JSON.stringify(localStorage).includes(secret), token)) {
         throw new Error('The launcher persisted credentials.');
     }
@@ -861,7 +921,7 @@ test('launcher, Git commit, project switching and reconnect preserve a draft', a
 
 test('terminal state survives a reload and appears in the process manager', async () => {
     await page.goto(server.url.href);
-    const first = await connect(port, token);
+    const first = await connect(port);
     const example = first.getByRole('treeitem', { name: 'example.txt' });
     await example.waitFor();
     await example.dblclick();
@@ -880,7 +940,7 @@ test('terminal state survives a reload and appears in the process manager', asyn
     await find.locator('.matchesCount').filter({ hasText: '1 of 1' }).waitFor();
     await page.keyboard.press('Escape');
     await page.reload();
-    await connect(port, token);
+    await connect(port);
     await shell('touch "restored-$VSWORK_TEST"');
     await first.getByRole('treeitem', { name: 'restored-retained' }).waitFor();
     await page.keyboard.press('F1');
@@ -905,7 +965,7 @@ test('terminal state survives a reload and appears in the process manager', asyn
 test('editor components support keyboard selection, dialog dismissal and tree navigation', async () => {
     // Arrange
     await page.goto(server.url.href);
-    const project = await connect(port, token);
+    const project = await connect(port);
     await project.locator('.monaco-workbench').first().evaluate(workbench => {
         const panel = document.createElement('div');
         const dropdown = Object.assign(document.createElement('x-dropdown'), {
@@ -961,7 +1021,7 @@ test('editor components support keyboard selection, dialog dismissal and tree na
 
 test('references and simple browser history', async () => {
     await page.goto(server.url.href);
-    const first = await connect(port, token);
+    const first = await connect(port);
     await first.getByRole('treeitem', { name: 'example.txt' }).dblclick();
     await first.locator('.view-lines .view-line').first().click();
     await page.keyboard.press('Control+Home');

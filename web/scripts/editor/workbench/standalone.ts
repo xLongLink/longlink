@@ -7,6 +7,7 @@ import * as path from 'path';
 
 import { build, type BuildConfig } from 'bun';
 import tailwind from 'bun-plugin-tailwind';
+import svelte from '@web/scripts/svelte';
 import { getVersion } from '@web/scripts/metadata';
 import { workbench, workers } from '@web/scripts/editor/workbench/targets';
 
@@ -56,7 +57,7 @@ export async function compileWorkbench(
         minify: true,
         entrypoints: [path.join(root, `${entry}.ts`)],
         target: 'browser',
-        plugins: [...plugins, assetPlugin, tailwind],
+        plugins: [...plugins, assetPlugin, svelte, tailwind],
         define,
         cssTarget: 'esnext'
     });

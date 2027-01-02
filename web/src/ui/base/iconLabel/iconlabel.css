@@ -12,6 +12,7 @@
 }
 
 .monaco-icon-label::before {
+	box-sizing: content-box;
 
 	/* svg icons rendered as background image */
 	background-size: 16px;

@@ -1,8 +1,7 @@
-import { html, render } from 'lit';
-
 import { read } from '@/lib/api';
 import { zCurrentUser } from '@/lib/generated/platform-api-v1/zod.gen';
-import { titleBar } from '@/site/dialogs/dialog';
+import SignIn from '@/site/dialogs/SignIn.svelte';
+import { render, view } from '@/site/view';
 
 type User = ReturnType<typeof zCurrentUser.parse>;
 
@@ -15,32 +14,11 @@ export async function signIn(refresh: (user?: User) => Promise<void>) {
     const { signal } = controller;
     dialog.onclose = () => {
         controller.abort();
+        render(undefined, body);
+        render(undefined, dialog);
         dialog.remove();
     };
-    render(
-        html`${titleBar(
-                'Account',
-                'account',
-                () => dialog.close(),
-                html`<button
-                    class="ml-auto grid size-8 cursor-pointer place-items-center rounded hover:bg-current/10"
-                    aria-label="Maximize"
-                    @click=${(event: MouseEvent) => {
-                        const maximized = dialog.toggleAttribute('data-maximized');
-                        (event.currentTarget as HTMLButtonElement).ariaLabel = maximized ? 'Restore' : 'Maximize';
-                    }}
-                >
-                    <span class="codicon codicon-screen-full group-data-maximized:hidden!"></span>
-                    <span class="codicon codicon-screen-normal group-[:not([data-maximized])]:hidden!"></span>
-                </button>`
-            )}
-            <div class="flex flex-1 overflow-auto p-6">
-                <div
-                    class="settings m-auto w-full max-w-[360px] [&_h1]:text-[26px] [&_input]:bg-[light-dark(#eee,#3c3c3c)]"
-                ></div>
-            </div>`,
-        dialog
-    );
+    render(view(SignIn, { dialog }), dialog);
     const body = dialog.querySelector<HTMLElement>('.settings')!;
     document.body.append(dialog);
     dialog.showModal();
@@ -68,6 +46,7 @@ export async function signIn(refresh: (user?: User) => Promise<void>) {
             { signal }
         );
     } catch {
-        render(html`<p role="alert">Could not open sign in.</p>`, body);
+        body.textContent = 'Could not open sign in.';
+        body.role = 'alert';
     }
 }

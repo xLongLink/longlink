@@ -1,5 +1,5 @@
 @import 'tailwindcss/utilities.css' source(none);
-@source './*.ts';
+@source './*.{ts,svelte}';
 
 @theme inline prefix(x) {
     --spacing: 4px;

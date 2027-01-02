@@ -43,6 +43,7 @@
 }
 
 .monaco-tl-twistie {
+	box-sizing: content-box;
 	font-size: 10px;
 	text-align: right;
 	padding-right: 6px;

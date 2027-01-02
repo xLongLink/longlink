@@ -1,7 +1,7 @@
 FROM oven/bun:1.5.0@sha256:01967713f1169462f5d7a800801b3371a1061262bb44b9425a9049cee5d8eed8 AS web-builder
 
 WORKDIR /repo/web
-RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates nodejs && rm -rf /var/lib/apt/lists/*
 COPY --chown=bun:bun web/package.json web/bun.lock web/bunfig.toml ./
 RUN bun install --frozen-lockfile
 COPY --chown=bun:bun web/ ./
@@ -10,7 +10,7 @@ COPY --chown=bun:bun ide/install.sh ide/protocol.json /repo/ide/
 ARG VERSION=v0.0.0
 ENV VERSION=${VERSION}
 ARG SITE_URL=https://www.longlink.dev
-RUN bun run build
+RUN PATH="/usr/bin:$PATH" bun run build
 
 FROM ghcr.io/astral-sh/uv:0.14.0@sha256:63f073253f2826c7776cfd6072c08003422c4ada0ed87c7edc734ad2358f2c7f AS uv
 

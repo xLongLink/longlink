@@ -1,0 +1,71 @@
+<script lang="ts">
+    import { onMount } from 'svelte';
+
+    import { api, read } from '@/lib/api';
+    import * as schema from '@/lib/generated/platform-api-v1/zod.gen';
+    import Actions from '@/site/dialogs/Actions.svelte';
+    import FormDialog from '@/site/dialogs/FormDialog.svelte';
+    import Form from '@/site/Form.svelte';
+    import { message } from '@/site/forms';
+    import { assignableRoleSchema } from '@/site/permissions';
+    let {
+        invitations,
+        allowAdmin,
+        signal,
+        dismiss
+    }: { invitations: string; allowAdmin: boolean; signal: AbortSignal; dismiss: () => void } = $props();
+    const roles = assignableRoleSchema.options.filter((value) => value !== 'admin' || allowAdmin);
+    onMount(() => {
+        dialog.addEventListener('close', dismiss);
+        dialog.showModal();
+        const current = dialog;
+        return () => current.removeEventListener('close', dismiss);
+    });
+    let dialog: HTMLDialogElement;
+    const close = () => dialog.close();
+</script>
+
+<FormDialog bind:dialog title="Invite member" icon="person-add">
+    <Form
+        submit={async (data) => {
+            await api(invitations, 'POST', Object.fromEntries(data));
+            close();
+        }}
+    >
+        <label>
+            Email
+            <input name="email" type="email" autofocus required />
+        </label>
+        <label>
+            Role
+            <select name="role">
+                {#each roles as value}
+                    <option selected={value === 'write'}>{value}</option>
+                {/each}
+            </select>
+        </label>
+        <Actions label="Send invitation" cancel={close} />
+    </Form>
+
+    {#await read(invitations, schema.zOrganizationInvitationResponse.array(), signal) then rows}
+        {#if rows.length}
+            <h2>Pending invitations</h2>
+        {/if}
+
+        {#each rows as row}
+            <section>
+                {row.email} · {row.role}
+                <Form
+                    label="Revoke"
+                    question={`Revoke invitation to ${row.email}?`}
+                    submit={async () => {
+                        await api(`${invitations}/${row.id}`, 'DELETE');
+                        close();
+                    }}
+                />
+            </section>
+        {/each}
+    {:catch error}
+        <p role="alert">{message(error)}</p>
+    {/await}
+</FormDialog>

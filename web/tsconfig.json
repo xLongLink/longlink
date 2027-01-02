@@ -1,4 +1,5 @@
 {
+    "contentMappers": [{ "package": "@sveltejs/ts-content-mapper" }],
     "compilerOptions": {
         "paths": { "@/*": ["./src/*"], "@web/*": ["./*"], "@ide/protocol.json": ["../ide/protocol.json"] },
         "target": "ES2024",
@@ -25,6 +26,7 @@
     "include": [
         "server.ts",
         "src/**/*.ts",
+        "src/**/*.svelte",
         "scripts",
         "tests/*.ts",
         "tests/lib",

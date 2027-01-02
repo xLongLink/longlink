@@ -1,16 +1,18 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost/"}
-import { render } from 'lit';
+import { tick } from 'svelte';
 import { afterEach, expect, it, vi } from 'vitest';
 
-import { profile } from '@/site/dialogs/profile';
+import Profile from '@/site/dialogs/Profile.svelte';
 import { openSettings } from '@/site/dialogs/settings';
 import { navigation } from '@/site/layouts/navigation';
-import { EditorSidebar } from '@/site/layouts/sidebar';
+import type { SidebarModel } from '@/site/layouts/sidebar';
+import Sidebar from '@/site/layouts/Sidebar.svelte';
 import { Preferences } from '@/site/preferences';
 import { auth } from '@/site/routes/auth';
 import { people } from '@/site/routes/orgs/people';
 import { type Page, settings } from '@/site/routes/settings';
+import { render, view } from '@/site/view';
 
 const id = '00000000-0000-4000-8000-000000000001';
 const other = '00000000-0000-4000-8000-000000000002';
@@ -43,8 +45,8 @@ function mount() {
 }
 
 function sidebarFor(context: Page) {
-    const sidebar = new EditorSidebar();
-    sidebar.model = {
+    const sidebar = mount();
+    const model: SidebarModel = {
         id,
         user,
         href: location.href,
@@ -56,10 +58,9 @@ function sidebarFor(context: Page) {
         signIn: vi.fn(),
         signOut: vi.fn(async () => {})
     };
-    context.showDirectory = (directory) => {
-        sidebar.model = { ...sidebar.model, directory };
-    };
-    document.body.append(sidebar);
+    context.showDirectory = (directory) =>
+        render(view(Sidebar, { model: { ...model, href: location.href, directory } }), sidebar);
+    render(view(Sidebar, { model }), sidebar);
     return sidebar;
 }
 
@@ -90,13 +91,13 @@ it('applies and resets an editor preference without starting a workspace', () =>
         .find((label) => label.textContent.includes('Tab size'))!
         .querySelector('input')!;
     size.value = '4';
-    size.dispatchEvent(new Event('change'));
+    size.dispatchEvent(new Event('change', { bubbles: true }));
 
     // Assert
     expect(dialog.querySelector('iframe')).toBeNull();
     expect(preferences.values['editor.tabSize']).toBe(4);
     size.value = '';
-    size.dispatchEvent(new Event('change'));
+    size.dispatchEvent(new Event('change', { bubbles: true }));
     expect(preferences.values['editor.tabSize']).toBeUndefined();
     expect(changed).toHaveBeenCalledTimes(2);
     dialog.close();
@@ -197,16 +198,16 @@ it('loads one member list for the People sidebar and detail on navigation', asyn
     const sidebar = sidebarFor(context);
     const root = mount();
     render(await settings(location.pathname, context), root);
-    await sidebar.updateComplete;
+    await tick();
     expect(sidebar.querySelector('#editor-options [aria-current]')?.textContent).toContain(user.name);
     expect(root.querySelector('h1')?.textContent).toBe(user.name);
 
     // Act
     const link = sidebar.querySelectorAll<HTMLAnchorElement>('#editor-options a')[1];
     history.pushState(null, '', link.href);
-    sidebar.model = { ...sidebar.model, href: location.href, directory: undefined };
+
     render(await settings(location.pathname, context), root);
-    await sidebar.updateComplete;
+    await tick();
 
     // Assert
     expect(fetch.mock.calls.map(([path]) => path)).toEqual([base, `${base}/members`, base, `${base}/members`]);
@@ -219,7 +220,7 @@ it('leaves sidebar link navigation to the root click handler', async () => {
     history.replaceState(null, '', `/orgs/${id}/settings#general`);
     const context = page();
     const sidebar = sidebarFor(context);
-    await sidebar.updateComplete;
+    await tick();
     const root = mount();
     root.append(sidebar);
     const links: string[] = [];
@@ -234,7 +235,7 @@ it('leaves sidebar link navigation to the root click handler', async () => {
     // Act
     sidebar.querySelector<HTMLElement>('#editor-options a[href$="#private-registries"] i')!.click();
     sidebar.querySelector<HTMLButtonElement>('button[aria-label=Editors]')!.click();
-    await sidebar.updateComplete;
+    await tick();
     sidebar.querySelector<HTMLAnchorElement>('a[aria-label="New connection"]')!.click();
 
     // Assert
@@ -262,7 +263,7 @@ it('retries standalone People and reloads pending invitations on each open', asy
         return Response.json([]);
     });
     const sidebar = sidebarFor(page());
-    await sidebar.updateComplete;
+    await tick();
     sidebar.querySelector<HTMLButtonElement>('button[aria-label=People]')!.click();
     const root = sidebar.querySelector('#editor-options')!;
     await vi.waitFor(() => expect(root.querySelector('[role=alert]')).not.toBeNull());
@@ -277,12 +278,14 @@ it('retries standalone People and reloads pending invitations on each open', asy
     expect(pending).not.toHaveBeenCalled();
     const invite = root.querySelector<HTMLButtonElement>('button[aria-label="Invite member"]')!;
     invite.click();
+    await tick();
     const dialog = root.querySelector('dialog')!;
     expect(dialog.open).toBe(true);
     await vi.waitFor(() => expect(dialog.textContent).toContain('Invitations unavailable'));
     dialog.querySelector<HTMLButtonElement>('button[type=button]')!.click();
     expect(dialog.open).toBe(false);
     invite.click();
+    await tick();
 
     // Assert
     expect(root.textContent).not.toContain('Invitations unavailable');
@@ -311,7 +314,7 @@ it.each(['members', 'general'])(
         });
         const context = page();
         const sidebar = sidebarFor(context);
-        await sidebar.updateComplete;
+        await tick();
         if (panel === 'members') render(await settings(location.pathname, context), mount());
         else sidebar.querySelector<HTMLButtonElement>('button[aria-label=People]')!.click();
         const invite = await vi.waitFor(() => {
@@ -322,11 +325,13 @@ it.each(['members', 'general'])(
 
         // Act
         invite.click();
+        await tick();
         const send = sidebar.querySelector('dialog')!;
         send.querySelector('input')!.value = email;
         send.querySelector<HTMLButtonElement>('button[type=submit]')!.click();
         await vi.waitFor(() => expect(send.open).toBe(false));
         invite.click();
+        await tick();
         const revoke = sidebar.querySelector('dialog')!;
         await vi.waitFor(() => expect(revoke.textContent).toContain(email));
         revoke.querySelector<HTMLButtonElement>('section button')!.click();
@@ -361,12 +366,14 @@ it('cancels pending invitations on close without cancelling a rapid reopen', asy
     render(directory, root);
     const invite = root.querySelector<HTMLButtonElement>('button[aria-label="Invite member"]')!;
     invite.click();
+    await tick();
     const first = root.querySelector('dialog')!;
     expect(signals[0].aborted).toBe(false);
 
     // Act
     first.querySelector<HTMLButtonElement>('button[type=button]')!.click();
     invite.click();
+    await tick();
     first.dispatchEvent(new Event('close'));
 
     // Assert
@@ -506,7 +513,7 @@ it('keeps a rejected account edit and retries it without sending unrelated user 
         .mockResolvedValueOnce(Response.json({ detail: 'Name unavailable' }, { status: 409 }))
         .mockResolvedValueOnce(Response.json({ ...user, name: 'New' }));
     vi.stubGlobal('fetch', fetch);
-    render(profile(user, saved), root);
+    render(view(Profile, { user, saved }), root);
     const input = root.querySelector('input')!;
     input.value = ' New ';
     const submit = root.querySelector('button')!;

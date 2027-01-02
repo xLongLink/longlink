@@ -8,7 +8,7 @@
         "build": "bun run typecheck && bun scripts/build.ts",
         "audit:unused": "knip --production --include files,exports,dependencies --no-exit-code",
         "check": "bun lint --quiet && bun fmt --check",
-        "typecheck": "bun run --bun tsc",
+        "typecheck": "tsc --runExternalCode",
         "export:platform-api": "uv --directory ../api run --env-file .env.sample python -m scripts.openapi",
         "format": "bun fmt",
         "generate:platform-api": "bun run export:platform-api && bun scripts/openapi.ts",
@@ -36,8 +36,8 @@
         "csv-parse": "^7.0.3",
         "highlight.js": "^11.13.0",
         "jschardet": "3.1.4",
-        "lit": "3.3.3",
         "monaco-editor": "0.58.0",
+        "svelte": "5",
         "vscode-oniguruma": "2.0.1",
         "vscode-textmate": "^9.4.1",
         "zod": "^4.6.7"
@@ -45,6 +45,7 @@
     "devDependencies": {
         "@floating-ui/core": "^1.8.1",
         "@hey-api/openapi-ts": "0.99.0",
+        "@sveltejs/ts-content-mapper": "^0.2.2",
         "@types/bun": "1.5.0",
         "@types/jsdom": "^21.1.0",
         "@types/markdown-it": "14.1.2",
