@@ -1,6 +1,6 @@
 import { afterAll, afterEach, beforeEach, expect, test } from 'bun:test';
 
-import { chromium, type Page } from 'playwright';
+import { chromium, type Page, type Route } from 'playwright';
 
 import site, { editorRoutes } from '@web/server';
 
@@ -30,16 +30,6 @@ beforeEach(async () => {
             hostRequests.push(request.url());
         }
     });
-    await page.addInitScript(() => {
-        window.WebSocket = class extends WebSocket {
-            constructor(url: string | URL, protocols?: string | string[]) {
-                super(url, protocols);
-                if (this.url.endsWith('/v1/workspace')) {
-                    window.addEventListener('testDisconnect', () => this.close(), { once: true });
-                }
-            }
-        };
-    });
     await page.route('**/api/v1/me', (route) =>
         route.fulfill({
             json: {
@@ -53,7 +43,6 @@ beforeEach(async () => {
         })
     );
     await page.route('**/api/v1/me/organizations', (route) => route.fulfill({ json: [] }));
-    await page.goto(server.url.href);
 });
 
 afterEach(async () => {
@@ -66,6 +55,15 @@ afterAll(async () => {
     await server.stop(true);
     await browser.close();
 });
+
+function trackAccountRequests() {
+    const requests: string[] = [];
+    page.on('request', request => {
+        const path = new URL(request.url()).pathname;
+        if (path === '/api/v1/me' || path === '/api/v1/me/organizations') requests.push(path);
+    });
+    return requests;
+}
 
 async function connect(port: number, secret: string) {
     const launcher = page.locator('.editor-content');
@@ -84,6 +82,7 @@ async function connect(port: number, secret: string) {
 if (Bun.env.WEB_BENCH === '1') {
     for (let run = 1; run <= 5; run++) {
         test(`workspace startup ${run}`, async () => {
+            await page.goto(server.url.href);
             const workerRequests: string[] = [];
             page.on('requestfinished', request => {
                 const url = new URL(request.url());
@@ -118,6 +117,7 @@ if (Bun.env.WEB_BENCH === '1') {
 
 test('recent servers survive invalid entries and forgetting a server persists across reloads', async () => {
     // Arrange
+    await page.goto(server.url.href);
     await page.evaluate(() => {
         const servers = ['bad address', 'https://work.example', 'https://work.example'];
         localStorage.setItem('vswork.recentServers', JSON.stringify(servers));
@@ -136,6 +136,7 @@ test('recent servers survive invalid entries and forgetting a server persists ac
 
 test('the activity bar collapses to icons and keeps account actions accessible', async () => {
     // Arrange
+    await page.goto(server.url.href);
     const bar = page.getByRole('navigation', { name: 'Activity bar' });
     const editors = bar.getByRole('button', { name: 'Editors', exact: true });
     const options = page.getByRole('navigation', { name: 'Editor options' });
@@ -161,6 +162,7 @@ test('the activity bar collapses to icons and keeps account actions accessible',
 
 test('workbench account navigation opens settings and returns to the live project', async () => {
     // Arrange
+    await page.goto(server.url.href);
     const project = await connect(port, token);
     const avatar = project.locator('img.accounts-avatar');
     await avatar.waitFor();
@@ -181,6 +183,7 @@ test('workbench account navigation opens settings and returns to the live projec
 
 test('account and editor settings share a dialog without a connected project', async () => {
     // Arrange
+    await page.goto(server.url.href);
     const originalUrl = page.url();
     await page.getByRole('button', {name:'Account', exact:true}).click();
     await page.getByRole('button', {name:'Settings', exact:true}).click();
@@ -210,7 +213,7 @@ test('editor settings load server overrides and patch only changed preferences',
         preferences: { 'editor.fontSize': 19, 'editor.wordWrap': 'on' }
     };
     await page.route('**/api/v1/me', route => route.fulfill({json: user}));
-    await page.reload();
+    await page.goto(server.url.href);
     await page.getByRole('button', { name: 'Account', exact: true }).click();
     await page.getByRole('button', { name: 'Settings', exact: true }).click();
     const dialog = page.getByRole('dialog', { name: 'Settings' });
@@ -229,6 +232,7 @@ test('editor settings load server overrides and patch only changed preferences',
 
 test('account menu settings opens editor preferences in the active workspace', async () => {
     // Arrange
+    await page.goto(server.url.href);
     const project = await connect(port, token);
     await project.locator('.action-label.has-avatar').click();
 
@@ -242,11 +246,70 @@ test('account menu settings opens editor preferences in the active workspace', a
     expect(await page.locator('#editor-account:popover-open').count()).toBe(0);
 });
 
+test('account navigation closes the menu and accepting an invitation reloads memberships', async () => {
+    // Arrange
+    const organization = { id: crypto.randomUUID(), name: 'Acme', status: 'running' };
+    const invitation = { id: crypto.randomUUID(), organization, role: 'read' };
+    let joined = false;
+    await page.route('**/api/v1/me/invitations', route => route.fulfill({ json: joined ? [] : [invitation] }));
+    await page.route(`**/api/v1/me/invitations/${invitation.id}/accept`, route => {
+        joined = true;
+        return route.fulfill({ status: 204 });
+    });
+    await page.route('**/api/v1/me/organizations', route => route.fulfill({ json: joined ? [invitation] : [] }));
+    await page.goto(server.url.href);
+    await page.getByRole('button', { name: 'Account', exact: true }).click();
+
+    // Act
+    await page.locator('#editor-account').getByRole('link', { name: 'Organizations' }).click();
+    await page.getByRole('heading', { name: 'Invitations' }).waitFor();
+    expect(await page.locator('#editor-account').isVisible()).toBe(false);
+    page.once('dialog', dialog => dialog.accept());
+    await page.getByRole('button', { name: 'Accept' }).click();
+
+    // Assert
+    const link = page.locator('main').getByRole('link', { name: 'Acme' });
+    expect(await link.getAttribute('href')).toBe(`/orgs/${organization.id}/settings`);
+});
+
+test('capacity polling and usage retries reuse the loaded account', async () => {
+    // Arrange
+    const organization = { id: crypto.randomUUID(), name: 'Acme', status: 'running' };
+    const base = `**/api/v1/organizations/${organization.id}`;
+    let polls = 0;
+    await page.clock.install();
+    await page.route(base, route => route.fulfill({ json: { organization, role: 'owner' } }));
+    await page.route(`${base}/usage`, route => route.fulfill({ json: {
+        status: ++polls === 1 ? 'creating' : 'running',
+        database_state: 'available', solutions: 0, max_solutions: 2,
+        stripe_enabled: true, has_payment_method: true,
+        compute_cpu_millicores: 500, database_cpu_millicores: 250,
+        compute_ram_bytes: 536870912, database_ram_bytes: 268435456,
+        database_storage_bytes: 1073741824, storage_bytes: 2147483648
+    } }));
+    await page.route(`${base}/database`, route => route.fulfill({ json: { space_used: 0, quota_bytes: 1073741824 } }));
+    await page.route(`${base}/storage`, route => polls === 2
+        ? route.fulfill({ status: 503 })
+        : route.fulfill({ json: { space_used: 0, quota_bytes: 2147483648 } }));
+    await page.goto(new URL(`/orgs/${organization.id}/settings#usage`, server.url).href);
+    await page.getByText('Applying capacity changes…').waitFor();
+    const requests = trackAccountRequests();
+
+    // Act
+    await page.clock.fastForward(5000);
+    await page.getByRole('button', { name: 'Usage unavailable. Retry' }).click();
+
+    // Assert
+    await page.getByText('0.000 / 2 GiB used').waitFor();
+    expect(polls).toBe(3);
+    expect(requests).toEqual([]);
+});
+
 test('switching organizations from the workbench keeps the original project scoped to its organization', async () => {
     // Arrange
     const organization = { id: '00000000-0000-4000-8000-000000000002', name: 'Acme', status: 'running' };
     await page.route('**/api/v1/me/organizations', route => route.fulfill({ json: [{ organization, role: 'owner' }] }));
-    await page.reload();
+    await page.goto(server.url.href);
     const selector = page.getByLabel('Switch organization');
     await selector.locator('option').filter({ hasText: 'Acme' }).waitFor({ state: 'attached' });
     expect((await selector.locator('option:checked').textContent())?.trim()).toBe('Your account');
@@ -267,6 +330,7 @@ test('switching organizations from the workbench keeps the original project scop
 
 test('signing out removes connected projects before showing the sample editor', async () => {
     // Arrange
+    await page.goto(server.url.href);
     const first = await connect(port, token);
     await first.locator('img.accounts-avatar').waitFor();
     await first.getByRole('button', { name: 'Switch Project' }).click();
@@ -288,6 +352,7 @@ test('signing out removes connected projects before showing the sample editor', 
 
 test('canceling sign out keeps unsaved work open', async () => {
     // Arrange
+    await page.goto(server.url.href);
     const project = await connect(port, token);
     await project.getByRole('treeitem', { name: 'example.txt' }).dblclick();
     await project.locator('.view-lines .view-line').filter({ hasText: 'browser fixture' }).first().click();
@@ -310,6 +375,7 @@ test('canceling sign out keeps unsaved work open', async () => {
 
 test('a failed workspace load can be retried from recent servers', async () => {
     // Arrange
+    await page.goto(server.url.href);
     await page.route('**/editor/workspace.html', route => route.fulfill({ contentType: 'text/html', body: '' }), { times: 1 });
     await page.getByRole('link', { name: 'New connection' }).click();
     await page.getByLabel('API address').fill(`http://127.0.0.1:${port}`);
@@ -331,6 +397,7 @@ test('a failed workspace load can be retried from recent servers', async () => {
 
 test('canceling discovery discards the pending connection and clears the token', async () => {
     // Arrange
+    await page.goto(server.url.href);
     const address = `http://127.0.0.1:${port}`;
     const discovery = `${address}/v1/workspace?chats`;
     const pending = page.waitForRequest(discovery);
@@ -396,6 +463,55 @@ test('guest preview switches between source and CSV and clears on reload', async
     expect(await page.locator('table').count()).toBe(0);
 });
 
+async function openSettingsAsGuest() {
+    const guest = (route: Route) => route.fulfill({ status: 401 });
+    await page.route('**/api/v1/me', guest);
+    await page.route('**/api/v1/auth/oauth', route => route.fulfill({ json: { github: true, google: false } }));
+    await page.goto(new URL('/user/settings', server.url).href);
+    await page.getByRole('dialog', { name: 'Sign in' }).getByLabel('Email').waitFor();
+    await page.unroute('**/api/v1/me', guest);
+}
+
+test('returning focus after sign-in loads the account and organizations once', async () => {
+    // Arrange
+    await openSettingsAsGuest();
+    const requests = trackAccountRequests();
+
+    // Act
+    await page.evaluate(() => window.dispatchEvent(new Event('focus')));
+
+    // Assert
+    await page.getByRole('dialog', { name: 'Settings' }).waitFor();
+    expect(requests).toEqual(['/api/v1/me', '/api/v1/me/organizations']);
+});
+
+test('only the latest overlapping focus can complete sign-in', async () => {
+    // Arrange
+    await openSettingsAsGuest();
+    const first = Promise.withResolvers<Route>();
+    const second = Promise.withResolvers<Route>();
+    const probes = [first, second];
+    await page.route('**/api/v1/me', route => probes.shift()!.resolve(route));
+    const requests = trackAccountRequests();
+
+    // Act
+    await page.evaluate(() => window.dispatchEvent(new Event('focus')));
+    const older = await first.promise;
+    await page.evaluate(() => window.dispatchEvent(new Event('focus')));
+    const latest = await second.promise;
+    await older.fallback();
+    await (await older.request().response())!.finished();
+    await latest.fulfill({ json: {
+        id: '00000000-0000-4000-8000-000000000002',
+        name: 'New User', email: 'new@example.com', avatar: '', theme: 'system', administrator: false
+    } });
+
+    // Assert
+    const settings = page.getByRole('dialog', { name: 'Settings' });
+    expect(await settings.getByLabel('Username').inputValue()).toBe('New User');
+    expect(requests).toEqual(['/api/v1/me', '/api/v1/me', '/api/v1/me/organizations']);
+});
+
 test('a guest can sign in and connect an IDE to edit a project', async () => {
     // Arrange
     let authenticated = false;
@@ -405,7 +521,7 @@ test('a guest can sign in and connect an IDE to edit a project', async () => {
         authenticated = true;
         return route.fulfill({ status: 204 });
     });
-    await page.reload();
+    await page.goto(server.url.href);
 
     // Act
     await page.frameLocator('iframe[title="Sample project"]').getByRole('button', { name: 'Sign in to connect an IDE' }).click();
@@ -422,6 +538,7 @@ test('a guest can sign in and connect an IDE to edit a project', async () => {
 
 test('signed-in users can retry a rejected connection without reloading the app', async () => {
     // Arrange
+    await page.goto(server.url.href);
     await page.getByRole('link', { name: 'New connection' }).click();
     await page.getByLabel('API address').fill(`http://127.0.0.1:${port}`);
 
@@ -441,6 +558,7 @@ test('signed-in users can retry a rejected connection without reloading the app'
 });
 
 test('a failed video preview can reopen the workspace file as text', async () => {
+    await page.goto(server.url.href);
     await page.addInitScript(() => {
         if (location.hostname.endsWith('.vscode-cdn.net') && location.pathname.endsWith('/pre/index.html')) {
             history.replaceState(null, '', location.href + '&disableServiceWorker=true');
@@ -461,6 +579,7 @@ test('a failed video preview can reopen the workspace file as text', async () =>
 });
 
 test('browser copy, cut and paste edit the draft without saving', async () => {
+    await page.goto(server.url.href);
     const path = `${fixture}/clipboard.txt`;
     await Bun.write(path, 'alpha beta');
     const project = await connect(port, token);
@@ -485,6 +604,7 @@ test('browser copy, cut and paste edit the draft without saving', async () => {
 
 test('opening a notebook reads cell sources from the IDE without changing the file', async () => {
     // Arrange
+    await page.goto(server.url.href);
     const path = `${fixture}/cells.ipynb`;
     const notebook = JSON.stringify({
         nbformat: 4, nbformat_minor: 5, metadata: {},
@@ -507,6 +627,7 @@ test('opening a notebook reads cell sources from the IDE without changing the fi
 });
 
 test('workspace drafts reach IDE recovery without saving the project file', async () => {
+    await page.goto(server.url.href);
     const path = `${fixture}/draft.txt`;
     await Bun.write(path, 'original');
     const project = await connect(port, token);
@@ -534,6 +655,7 @@ test('workspace drafts reach IDE recovery without saving the project file', asyn
 });
 
 test('merge actions apply the selected side and undo restores the unsaved conflict', async () => {
+    await page.goto(server.url.href);
     await Bun.write(
         `${fixture}/merge.txt`,
         '<<<<<<< HEAD\nlocal\n||||||| base\nancestor\n=======\nremote\n>>>>>>> other\n'
@@ -550,6 +672,7 @@ test('merge actions apply the selected side and undo restores the unsaved confli
 });
 
 test('JSON and HTML diagnostics, lockfile suggestions and Emmet', async () => {
+    await page.goto(server.url.href);
     await Bun.write(`${fixture}/page.html`, 'ul>li*2');
     await Bun.write(`${fixture}/invalid.json`, '{"broken":}');
     await Bun.write(`${fixture}/package.json`, '{"name":"example","dependencies":{"local-lib":""}}');
@@ -609,6 +732,7 @@ test('JSON and HTML diagnostics, lockfile suggestions and Emmet', async () => {
 });
 
 test('launcher, Git commit, project switching and reconnect preserve a draft', async () => {
+    await page.goto(server.url.href);
     const launcher = page.locator('.editor-content');
     await page.getByRole('link', { name: 'New connection' }).waitFor();
     expect(await launcher.innerText()).toBe('');
@@ -624,6 +748,16 @@ test('launcher, Git commit, project switching and reconnect preserve a draft', a
     await launcher.getByRole('dialog').waitFor({ state: 'detached' });
     const folders = ['src', 'lib'];
     for (const folder of folders) await Bun.write(`${fixture}/${folder}/initial.txt`, 'before');
+    await page.addInitScript(() => {
+        window.WebSocket = class extends WebSocket {
+            constructor(url: string | URL, protocols?: string | string[]) {
+                super(url, protocols);
+                if (this.url.endsWith('/v1/workspace')) {
+                    window.addEventListener('testDisconnect', () => this.close(), { once: true });
+                }
+            }
+        };
+    });
     const first = await connect(port, token);
     const example = first.getByRole('treeitem', { name: 'example.txt' });
     await example.waitFor();
@@ -724,6 +858,7 @@ test('launcher, Git commit, project switching and reconnect preserve a draft', a
 });
 
 test('terminal state survives a reload and appears in the process manager', async () => {
+    await page.goto(server.url.href);
     const first = await connect(port, token);
     const example = first.getByRole('treeitem', { name: 'example.txt' });
     await example.waitFor();
@@ -767,6 +902,7 @@ test('terminal state survives a reload and appears in the process manager', asyn
 
 test('editor components support keyboard selection, dialog dismissal and tree navigation', async () => {
     // Arrange
+    await page.goto(server.url.href);
     const project = await connect(port, token);
     await project.locator('.monaco-workbench').first().evaluate(workbench => {
         const panel = document.createElement('div');
@@ -822,6 +958,7 @@ test('editor components support keyboard selection, dialog dismissal and tree na
 });
 
 test('references and simple browser history', async () => {
+    await page.goto(server.url.href);
     const first = await connect(port, token);
     await first.getByRole('treeitem', { name: 'example.txt' }).dblclick();
     await first.locator('.view-lines .view-line').first().click();

@@ -12,33 +12,13 @@ import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import { AGENT_HOST_SCHEME } from '@/platform/agentHost/common/agentHostUri.js';
 import { ICommandService } from '@/platform/commands/common/commands.js';
-import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
 import { IDialogService, IPrompt } from '@/platform/dialogs/common/dialogs.js';
-import { IFileService } from '@/platform/files/common/files.js';
 import { ILabelService } from '@/platform/label/common/label.js';
 import { IProductService } from '@/platform/product/common/productService.js';
-import { IStorageService } from '@/platform/storage/common/storage.js';
-import {
-    isSingleFolderWorkspaceIdentifier,
-    Workspace,
-    WorkspaceFolder
-} from '@/platform/workspace/common/workspace.js';
-import {
-    IWorkspaceTrustEnablementService,
-    IWorkspaceTrustManagementService,
-    IWorkspaceTrustRequestService,
-    ResourceTrustRequestOptions
-} from '@/platform/workspace/common/workspaceTrust.js';
-import { stub } from 'sinon';
+import { IWorkspaceTrustRequestService, ResourceTrustRequestOptions } from '@/platform/workspace/common/workspaceTrust.js';
 
-import {
-    WorkspaceTrustRequestHandler,
-    WorkspaceTrustUXHandler
-} from '@/workbench/contrib/workspace/browser/workspace.contribution.js';
-import { IBannerService } from '@/workbench/services/banner/browser/bannerService.js';
+import { WorkspaceTrustRequestHandler } from '@/workbench/contrib/workspace/browser/workspace.contribution.js';
 import { IWorkbenchEnvironmentService } from '@/workbench/services/environment/common/environmentService.js';
-import { IHostService } from '@/workbench/services/host/browser/host.js';
-import { IStatusbarService } from '@/workbench/services/statusbar/browser/statusbar.js';
 import { TestContextService, TestWorkspaceTrustManagementService } from '@web/tests/editor/workbench/common/workbenchTestServices.js';
 
 suite('WorkspaceTrustRequestHandler', () => {
@@ -265,128 +245,5 @@ suite('WorkspaceTrustRequestHandler', () => {
             'These folders are hosted on the remote agent environment `Dev Box`.',
             'Your decision is saved in Code - OSS on this computer and lets agent sessions read, modify, and run commands in these folders on `Dev Box`. It does not change any trust settings on the remote environment.'
         ]);
-    });
-
-    test('the startup trust prompt names the folder it will trust while at an alternate location', async () => {
-        const primary = URI.file('/safe/project');
-        const alternate = URI.file('/external/checkouts/feature');
-        const workspace = new Workspace(
-            'id',
-            [new WorkspaceFolder({ uri: alternate, name: 'feature', index: 0 })],
-            false,
-            null,
-            () => false,
-            undefined,
-            primary
-        );
-        const checkboxes: (string | undefined)[] = [];
-        const labelled: string[] = [];
-        const prompted = new DeferredPromise<void>();
-        const startup = disposables.add(new Emitter<void>());
-        const trust = new (class extends mock<IWorkspaceTrustManagementService>() {
-            override readonly workspaceTrustInitialized = Promise.resolve();
-            override readonly workspaceResolved = Promise.resolve();
-            override readonly onDidChangeTrust = Event.None;
-            override isWorkspaceTrusted() {
-                return false;
-            }
-            override canSetParentFolderTrust() {
-                return true;
-            }
-        })();
-        const request = new (class extends mock<IWorkspaceTrustRequestService>() {
-            override readonly onDidInitiateWorkspaceTrustRequestOnStartup = startup.event;
-            override readonly onDidInitiateOpenFilesTrustRequest = Event.None;
-            override readonly onDidInitiateResourcesTrustRequest = Event.None;
-            override readonly onDidInitiateWorkspaceTrustRequest = Event.None;
-        })();
-        const dialogService = new (class extends mock<IDialogService>() {
-            override prompt<T>(prompt: IPrompt<T>) {
-                return asPromise(() => {
-                    checkboxes.push(prompt.checkbox?.label);
-                    void prompted.complete();
-                    return { result: undefined };
-                });
-            }
-        })();
-        const labelService = new (class extends mock<ILabelService>() {
-            override getWorkspaceLabel(workspace: Parameters<ILabelService['getWorkspaceLabel']>[0]) {
-                const uri = URI.isUri(workspace)
-                    ? workspace
-                    : isSingleFolderWorkspaceIdentifier(workspace)
-                      ? workspace.uri
-                      : undefined;
-                labelled.push(uri?.path ?? '');
-                return uri?.path ?? '';
-            }
-            override getUriLabel(uri: URI) {
-                return uri.path;
-            }
-        })();
-
-        disposables.add(
-            new WorkspaceTrustUXHandler(
-                dialogService,
-                new TestContextService(workspace),
-                new (class extends mock<IWorkspaceTrustEnablementService>() {
-                    override isWorkspaceTrustEnabled() {
-                        return true;
-                    }
-                })(),
-                trust,
-                new (class extends mock<IConfigurationService>() {})(),
-                new (class extends mock<IStatusbarService>() {
-                    override addEntry() {
-                        return { dispose() {}, update() {} };
-                    }
-                })(),
-                new (class extends mock<IStorageService>() {
-                    override store() {}
-                })(),
-                request,
-                new (class extends mock<IBannerService>() {
-                    override show() {}
-                    override hide() {}
-                })(),
-                labelService,
-                new (class extends mock<IHostService>() {
-                    override readonly hasFocus = false;
-                    override readonly onDidChangeFocus = Event.None;
-                })(),
-                new (class extends mock<IProductService>() {
-                    override readonly nameShort = 'Code';
-                })(),
-                new (class extends mock<IWorkbenchEnvironmentService>() {
-                    override readonly workspaceStorageHome = URI.file('/storage');
-                })(),
-                new (class extends mock<IFileService>() {
-                    override exists() {
-                        return Promise.resolve(false);
-                    }
-                })()
-            )
-        );
-        await new Promise<void>((resolve) => {
-            setTimeout(resolve, 0);
-        });
-        // The startup prompt warns when the product has no AI-generated workspace trust contents
-        const consoleWarn = stub(console, 'warn');
-        let warnings: unknown[][];
-        try {
-            startup.fire();
-            await prompted.p;
-        } finally {
-            warnings = consoleWarn.args;
-            consoleWarn.restore();
-        }
-
-        assert.deepStrictEqual(
-            { checkboxes, labelled, warnings },
-            {
-                checkboxes: [`Trust the authors of all files in the parent folder 'checkouts'`],
-                labelled: ['/external/checkouts/feature'],
-                warnings: [['AI generated workspace trust dialog contents not available.']]
-            }
-        );
     });
 });

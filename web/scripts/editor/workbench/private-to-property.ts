@@ -3,8 +3,6 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import type { RawSourceMap } from 'source-map';
-import * as vlq from 'source-map/lib/base64-vlq.js';
 import * as ts from 'typescript6';
 
 /**
@@ -54,20 +52,12 @@ interface Edit {
 // Private name → replacement name per class (identified by position in file)
 type ClassScope = Map<string, string>;
 
-export interface TextEdit {
-    readonly start: number;
-    readonly end: number;
-    readonly newText: string;
-}
-
 export interface ConvertPrivateFieldsResult {
     readonly code: string;
     readonly classCount: number;
     readonly fieldCount: number;
     readonly editCount: number;
     readonly elapsed: number;
-    /** Sorted edits applied to the original code, for source map adjustment. */
-    readonly edits: readonly TextEdit[];
 }
 
 /**
@@ -82,7 +72,7 @@ export function convertPrivateFields(code: string, filename: string): ConvertPri
     const t1 = Date.now();
     // Quick bail-out: if there are no `#` characters, nothing to do
     if (!code.includes('#')) {
-        return { code, classCount: 0, fieldCount: 0, editCount: 0, elapsed: Date.now() - t1, edits: [] };
+        return { code, classCount: 0, fieldCount: 0, editCount: 0, elapsed: Date.now() - t1 };
     }
 
     const sourceFile = ts.createSourceFile(filename, code, ts.ScriptTarget.ESNext, false, ts.ScriptKind.JS);
@@ -103,7 +93,7 @@ export function convertPrivateFields(code: string, filename: string): ConvertPri
     visit(sourceFile);
 
     if (edits.length === 0) {
-        return { code, classCount: 0, fieldCount: 0, editCount: 0, elapsed: Date.now() - t1, edits: [] };
+        return { code, classCount: 0, fieldCount: 0, editCount: 0, elapsed: Date.now() - t1 };
     }
 
     // Apply edits using substring concatenation (O(N+K), not O(N*K) like char-array splice)
@@ -121,8 +111,7 @@ export function convertPrivateFields(code: string, filename: string): ConvertPri
         classCount,
         fieldCount: fieldCount,
         editCount: edits.length,
-        elapsed: Date.now() - t1,
-        edits
+        elapsed: Date.now() - t1
     };
 
     // --- AST walking ---
@@ -252,149 +241,4 @@ export function convertPrivateFields(code: string, filename: string): ConvertPri
 function isIdentifierChar(ch: number): boolean {
     // a-z, A-Z, 0-9, _, $
     return (ch >= 97 && ch <= 122) || (ch >= 65 && ch <= 90) || (ch >= 48 && ch <= 57) || ch === 95 || ch === 36;
-}
-
-/**
- * Adjusts a source map to account for text edits applied to the generated JS.
- *
- * Each edit replaced a span `[start, end)` in the original generated JS with `newText`.
- * This shifts all subsequent columns on the same line. The source map's generated
- * columns are updated so they still point to the correct original positions.
- *
- * @param sourceMapJson The parsed source map JSON object.
- * @param originalCode The original generated JS (before edits were applied).
- * @param edits The sorted edits that were applied.
- * @returns A new source map JSON object with adjusted generated columns.
- */
-export function adjustSourceMap(
-    sourceMapJson: RawSourceMap,
-    originalCode: string,
-    edits: readonly TextEdit[]
-): RawSourceMap {
-    if (edits.length === 0) {
-        return sourceMapJson;
-    }
-
-    const oldLineStarts = buildLineStarts(originalCode);
-    const newLineStarts = buildLineStartsAfterEdits(originalCode, edits);
-    // Edits and generated positions are ordered. Only the first VLQ in each
-    // segment (the generated column delta) and line separators can change.
-    const { mappings } = sourceMapJson;
-    const parts: string[] = [];
-    const delta = { value: 0, rest: 0 };
-    let oldLine = 0;
-    let oldColumn = 0;
-    let newLine = 0;
-    let newColumn = 0;
-    let shift = 0;
-    let editIndex = 0;
-    let copied = 0;
-    for (let i = 0; i < mappings.length;) {
-        const separator = i;
-        const previousOldLine = oldLine;
-        while (mappings[i] === ',' || mappings[i] === ';') {
-            if (mappings[i++] === ';') {
-                oldLine++;
-                oldColumn = 0;
-            }
-        }
-        if (i === mappings.length) {
-            break;
-        }
-        vlq.decode(mappings, i, delta);
-        oldColumn += delta.value;
-        const offset = oldLineStarts[oldLine] + oldColumn;
-        while (editIndex < edits.length && edits[editIndex].end <= offset) {
-            const edit = edits[editIndex++];
-            shift += edit.newText.length - (edit.end - edit.start);
-        }
-        const adjusted = Math.min(offset, edits[editIndex]?.start ?? Infinity) + shift;
-        const previousLine = newLine;
-        while (newLineStarts[newLine + 1] <= adjusted) {
-            newLine++;
-        }
-        const lines = newLine - previousLine;
-        const column = adjusted - newLineStarts[newLine];
-        const change = column - (lines ? 0 : newColumn);
-        if (change !== delta.value || lines !== oldLine - previousOldLine) {
-            parts.push(
-                mappings.slice(copied, separator),
-                lines ? ';'.repeat(lines) : separator ? ',' : '',
-                vlq.encode(change)
-            );
-            copied = delta.rest;
-        }
-        newColumn = column;
-        i = delta.rest;
-        while (i < mappings.length && mappings[i] !== ',' && mappings[i] !== ';') {
-            i++;
-        }
-    }
-    parts.push(mappings.slice(copied));
-    return { ...sourceMapJson, mappings: parts.join('') };
-}
-
-function buildLineStarts(text: string): number[] {
-    const starts: number[] = [0];
-    let pos = 0;
-    while (true) {
-        const nl = text.indexOf('\n', pos);
-        if (nl === -1) {
-            break;
-        }
-        starts.push(nl + 1);
-        pos = nl + 1;
-    }
-    return starts;
-}
-
-/**
- * Compute line starts for the code that results from applying `edits` to
- * `originalCode`, without materialising the full new string.
- */
-function buildLineStartsAfterEdits(originalCode: string, edits: readonly TextEdit[]): number[] {
-    const starts: number[] = [0];
-    let oldPos = 0;
-    let newPos = 0;
-
-    for (const edit of edits) {
-        // Scan unchanged region [oldPos, edit.start) for newlines
-        let from = oldPos;
-        while (true) {
-            const nl = originalCode.indexOf('\n', from);
-            if (nl === -1 || nl >= edit.start) {
-                break;
-            }
-            starts.push(newPos + (nl - oldPos) + 1);
-            from = nl + 1;
-        }
-        newPos += edit.start - oldPos;
-
-        // Scan replacement text for newlines
-        let replFrom = 0;
-        while (true) {
-            const nl = edit.newText.indexOf('\n', replFrom);
-            if (nl === -1) {
-                break;
-            }
-            starts.push(newPos + nl + 1);
-            replFrom = nl + 1;
-        }
-        newPos += edit.newText.length;
-
-        oldPos = edit.end;
-    }
-
-    // Scan remaining unchanged text after last edit
-    let from = oldPos;
-    while (true) {
-        const nl = originalCode.indexOf('\n', from);
-        if (nl === -1) {
-            break;
-        }
-        starts.push(newPos + (nl - oldPos) + 1);
-        from = nl + 1;
-    }
-
-    return starts;
 }

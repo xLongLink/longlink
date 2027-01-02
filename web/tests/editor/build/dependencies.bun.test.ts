@@ -3,34 +3,42 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import assert from 'assert';
-import fs from 'fs';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { test } from 'node:test';
-import os from 'os';
-import path from 'path';
 
-import { getProductionDependencies } from '@web/scripts/editor/core/dependencies.ts';
+import { copyRuntime, runtimeFiles } from '@web/scripts/editor/runtime';
 
-test('flattens nested and linked packages and rejects conflicting sources', (t) => {
-    const root = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'vscode-package-')));
+test('copies linked browser assets and reports missing files', async (t) => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'editor-assets-'));
     t.after(() => fs.rmSync(root, { recursive: true, force: true }));
-    function install(folder: string, manifest: object) {
-        const dir = path.join(root, 'node_modules', folder);
-        fs.mkdirSync(dir, { recursive: true });
-        fs.writeFileSync(path.join(dir, 'package.json'), JSON.stringify(manifest));
-        return dir;
+    const modules = path.join(root, 'node_modules');
+    const output = path.join(root, 'out');
+    const installed = path.resolve(import.meta.dir, '../../../node_modules');
+    fs.mkdirSync(modules);
+    for (const name of ['@vscode', '@xterm', 'vscode-oniguruma', 'vscode-textmate']) {
+        fs.symlinkSync(path.join(installed, name), path.join(modules, name), 'junction');
     }
+    const linked = path.join(root, 'linked');
+    fs.mkdirSync(path.join(linked, 'dist'), { recursive: true });
+    fs.writeFileSync(path.join(linked, 'dist/jschardet.min.js'), '\uFEFFdetect()');
+    fs.writeFileSync(path.join(linked, 'dist/unused.js'), 'unused()');
+    fs.symlinkSync(linked, path.join(modules, 'jschardet'), 'junction');
 
-    const a = install('a', { dependencies: { b: '2' }, optionalDependencies: { missing: '1' } });
-    const b = install('a/node_modules/b', { dependencies: { a: '1' } });
-    const linked = install('.bun/pkg/node_modules/@scope/pkg', {});
-    fs.mkdirSync(path.join(root, 'node_modules/@scope'));
-    fs.symlinkSync(linked, path.join(root, 'node_modules/@scope/pkg'), 'junction');
-    install('tool', {});
+    await copyRuntime(output, modules);
 
-    assert.deepStrictEqual(new Map(getProductionDependencies(root, ['a', '@scope/pkg'])),
-        new Map([['a', a], ['b', b], ['@scope/pkg', linked]]));
-    assert.throws(() => getProductionDependencies(root, ['b']), /Missing dependency b/);
-    install('b', { version: '1' });
-    assert.throws(() => getProductionDependencies(root, ['a', 'b']), /Cannot package both .*node_modules\/b/);
+    assert.equal(fs.readFileSync(path.join(output, 'node_modules/jschardet/dist/jschardet.min.js'), 'utf8'), 'detect()');
+    assert.ok(!fs.existsSync(path.join(output, 'node_modules/jschardet/dist/unused.js')));
+    const files = runtimeFiles(modules);
+    assert.ok(!files.has('node_modules/@vscode/tree-sitter-wasm/wasm/tree-sitter-python.wasm'));
+    const diff = fs.readFileSync(path.join(installed, '@vscode/diff/dist/flatDiffResult.js'), 'utf8');
+    const wasm = diff.match(/diff_wasm_bg-[\w-]+\.wasm/)?.[0];
+    assert.ok(wasm);
+    const asset = `node_modules/@vscode/diff/dist/${wasm}`;
+    assert.deepEqual(fs.readFileSync(path.join(output, asset)), fs.readFileSync(files.get(asset)!));
+
+    fs.unlinkSync(path.join(linked, 'dist/jschardet.min.js'));
+    assert.throws(() => runtimeFiles(modules), /Missing runtime asset: jschardet\/dist\/jschardet.min.js/);
 });

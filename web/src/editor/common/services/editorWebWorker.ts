@@ -4,6 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { asPromise } from '@/base/common/async.js';
+import type { IDiffComputer } from '@vscode/diff';
 import { stringDiff } from '@/base/common/diff/diff.js';
 import { BugIndicatingError, onUnexpectedError } from '@/base/common/errors.js';
 import { IDisposable } from '@/base/common/lifecycle.js';
@@ -22,8 +23,8 @@ import { createDictionary } from '@/editor/common/dictionary.js';
 import { IDocumentDiffProviderOptions } from '@/editor/common/diff/documentDiffProvider.js';
 import {
     ExternalLinesDiffComputer,
-    getPackageDiffComputer,
-    IPackageDiffComputer
+    computePackageStringDiff,
+    getPackageDiffComputer
 } from '@/editor/common/diff/externalLinesDiffComputer.js';
 import { DiffComputer, IChange } from '@/editor/common/diff/legacyLinesDiffComputer.js';
 import { ILinesDiffComputer, ILinesDiffComputerOptions } from '@/editor/common/diff/linesDiffComputer.js';
@@ -36,16 +37,6 @@ import { computeLinks } from '@/editor/common/languages/linkComputer.js';
 import { BasicInplaceReplace } from '@/editor/common/languages/supports/inplaceReplaceSupport.js';
 import { EndOfLineSequence, ITextModel } from '@/editor/common/model.js';
 import { IMirrorTextModel, IModelChangedEvent } from '@/editor/common/model/mirrorTextModel.js';
-import {
-    computePackageStringDiff,
-    DiffTimingRecorder,
-    DiffTimings,
-    IDiffAlgorithmOptions,
-    IDiffTiming,
-    IResolvedPackageDiffComputer,
-    IStringDiffChange,
-    noPackageDiffComputer
-} from '@/editor/common/services/diffTiming.js';
 import {
     DiffAlgorithmName,
     IDiffComputationResult,
@@ -87,10 +78,8 @@ export class EditorWorker implements IDisposable, IWorkerTextModelSyncChannelSer
     _requestHandlerBrand: void = undefined;
 
     private readonly _workerTextModelSyncServer = new WorkerTextModelSyncServer();
-    private readonly _diffTimings = new DiffTimings();
-    private _packageDiffComputer: Promise<IPackageDiffComputer | undefined> | undefined;
-    private _loadedPackageDiffComputer: IPackageDiffComputer | undefined;
-    private _packageDiffComputerFailed = false;
+    private _packageDiffComputer: Promise<IDiffComputer | undefined> | undefined;
+    private _loadedPackageDiffComputer: IDiffComputer | undefined;
 
     dispose(): void {}
 
@@ -246,98 +235,51 @@ export class EditorWorker implements IDisposable, IWorkerTextModelSyncChannelSer
         originalUrl: string,
         modifiedUrl: string,
         ignoreTrimWhitespace: boolean,
-        options?: IDiffAlgorithmOptions
+        usePackage = false
     ): Promise<IChange[] | null> {
-        const resolved = options?.usePackage ? await this._resolvePackageDiffComputer() : noPackageDiffComputer;
+        const computer = usePackage ? await this._loadPackageDiffComputer() : undefined;
         const original = this._getModel(originalUrl);
         const modified = this._getModel(modifiedUrl);
         if (!original || !modified) {
             return null;
         }
 
-        const timing = options?.measureId !== undefined ? new DiffTimingRecorder() : undefined;
         const originalLines = original.getLinesContent();
         const modifiedLines = modified.getLinesContent();
 
-        let packageFailed = resolved.failed;
-        let diff: { changes: IChange[]; hitTimeout: boolean } | undefined;
-        if (resolved.computer) {
+        if (computer) {
             try {
-                const result = new ExternalLinesDiffComputer(resolved.computer.computer).computeDiff(
+                const result = new ExternalLinesDiffComputer(computer).computeDiff(
                     originalLines,
                     modifiedLines,
                     { ignoreTrimWhitespace, maxComputationTimeMs: 1000, computeMoves: false, extendToSubwords: false }
                 );
-                diff = { changes: result.changes.map(lineRangeMappingToChange), hitTimeout: result.hitTimeout };
+                return result.changes.map(lineRangeMappingToChange);
             } catch (e) {
                 onUnexpectedError(e);
-                packageFailed = true;
             }
         }
-        if (!diff) {
-            const result = new DiffComputer(originalLines, modifiedLines, {
-                shouldComputeCharChanges: false,
-                shouldPostProcessCharChanges: false,
-                shouldIgnoreTrimWhitespace: ignoreTrimWhitespace,
-                shouldMakePrettyDiff: true,
-                maxComputationTime: 1000
-            }).computeDiff();
-            diff = { changes: result.changes, hitTimeout: result.quitEarly };
-        }
-
-        if (timing && options?.measureId !== undefined) {
-            timing.addLinesDiff(originalLines, modifiedLines, diff.changes);
-            this._diffTimings.set(
-                options.measureId,
-                timing.finish('dirtyDiff', resolved, packageFailed, diff.hitTimeout)
-            );
-        }
-        return diff.changes;
+        return new DiffComputer(originalLines, modifiedLines, {
+            shouldComputeCharChanges: false,
+            shouldPostProcessCharChanges: false,
+            shouldIgnoreTrimWhitespace: ignoreTrimWhitespace,
+            shouldMakePrettyDiff: true,
+            maxComputationTime: 1000
+        }).computeDiff().changes;
     }
 
-    /**
-     * The timing of a call with {@link IDiffAlgorithmOptions.measureId}. Take it right after the call returned.
-     */
-    public $takeDiffTiming(measureId: number): IDiffTiming | undefined {
-        return this._diffTimings.take(measureId);
-    }
-
-    private async _resolvePackageDiffComputer(): Promise<IResolvedPackageDiffComputer> {
-        const sw = StopWatch.create();
-        const computer = await this._loadPackageDiffComputer();
-        return { computer, loadMs: sw.elapsed(), failed: this._packageDiffComputerFailed };
-    }
-
-    /**
-     * Does not wait for the package to load: the main thread gives minimal edits only a second.
-     * Until it has loaded, the old algorithm is used.
-     */
-    private _getLoadedPackageDiffComputer(): IResolvedPackageDiffComputer {
-        if (!this._loadedPackageDiffComputer) {
-            this._loadPackageDiffComputer()?.catch(onUnexpectedError);
-        }
-        return { computer: this._loadedPackageDiffComputer, loadMs: 0, failed: this._packageDiffComputerFailed };
-    }
-
-    private _loadPackageDiffComputer(): Promise<IPackageDiffComputer | undefined> {
-        if (!this._packageDiffComputer) {
-            this._packageDiffComputer = this._getPackageDiffComputer().then(
-                (computer) => {
-                    this._loadedPackageDiffComputer = computer;
-                    return computer;
-                },
-                () => {
-                    // The timings report the failure.
-                    this._packageDiffComputerFailed = true;
-                    return undefined;
-                }
-            );
-        }
-        return this._packageDiffComputer;
+    private _loadPackageDiffComputer(): Promise<IDiffComputer | undefined> {
+        return this._packageDiffComputer ??= this._getPackageDiffComputer().then(
+            (computer) => {
+                this._loadedPackageDiffComputer = computer;
+                return computer;
+            },
+            () => undefined
+        );
     }
 
     /** Overridden in tests. */
-    protected _getPackageDiffComputer(): Promise<IPackageDiffComputer> {
+    protected _getPackageDiffComputer(): Promise<IDiffComputer> {
         return getPackageDiffComputer();
     }
 
@@ -361,27 +303,26 @@ export class EditorWorker implements IDisposable, IWorkerTextModelSyncChannelSer
         modelUrl: string,
         edits: TextEdit[],
         pretty: boolean,
-        options?: IDiffAlgorithmOptions
+        usePackage = false
     ): Promise<TextEdit[]> {
         return asPromise(() => {
-            const resolved = options?.usePackage ? this._getLoadedPackageDiffComputer() : noPackageDiffComputer;
+            // Minimal edits have a one-second deadline. Use the legacy algorithm while the package loads.
+            if (usePackage && !this._packageDiffComputer) {
+                this._loadPackageDiffComputer().catch(onUnexpectedError);
+            }
+            let computer = usePackage ? this._loadedPackageDiffComputer : undefined;
             const model = this._getModel(modelUrl);
             if (!model) {
                 return edits;
             }
 
-            const timing = options?.measureId !== undefined ? new DiffTimingRecorder() : undefined;
-            let packageFailed = resolved.failed;
-            let timedOut = false;
-            const computeChanges = (original: string, modified: string): readonly IStringDiffChange[] => {
-                if (resolved.computer && !packageFailed) {
+            const computeChanges = (original: string, modified: string) => {
+                if (computer) {
                     try {
-                        const result = computePackageStringDiff(resolved.computer.computer, original, modified, 1000);
-                        timedOut ||= result.hitTimeout;
-                        return result.changes;
+                        return computePackageStringDiff(computer, original, modified, 1000);
                     } catch (e) {
                         onUnexpectedError(e);
-                        packageFailed = true;
+                        computer = undefined;
                     }
                 }
                 return stringDiff(original, modified, pretty);
@@ -445,7 +386,6 @@ export class EditorWorker implements IDisposable, IWorkerTextModelSyncChannelSer
 
                 // compute diff between original and edit.text
                 const changes = computeChanges(original, text);
-                timing?.addStringDiff(original, text, changes);
                 const editOffset = model.offsetAt(Range.lift(range).getStartPosition());
                 const newEdits: TextEdit[] = [];
                 let useOriginalEdit = false;
@@ -495,13 +435,6 @@ export class EditorWorker implements IDisposable, IWorkerTextModelSyncChannelSer
                     text: '',
                     range: { startLineNumber: 0, startColumn: 0, endLineNumber: 0, endColumn: 0 }
                 });
-            }
-
-            if (timing && options?.measureId !== undefined) {
-                this._diffTimings.set(
-                    options.measureId,
-                    timing.finish('minimalEdits', resolved, packageFailed, timedOut)
-                );
             }
 
             return result;

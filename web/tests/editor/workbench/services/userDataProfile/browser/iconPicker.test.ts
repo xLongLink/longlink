@@ -29,7 +29,6 @@ import {
     resolvePickableIcon
 } from '@/ui/workbench/services/userDataProfile/iconPicker.js';
 import { WorkbenchIconSelectBox } from '@/ui/workbench/services/userDataProfile/iconSelectBox.js';
-import { DEFAULT_ICON } from '@/workbench/services/userDataProfile/common/userDataProfileIcons.js';
 import { workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 import '@/ui/base/quickinput/media/quickInput.css';
 
@@ -366,12 +365,14 @@ suite('Shared IconPicker', () => {
 
     test('searches metadata through registered icon aliases', () => {
         const registry = getIconRegistry();
-        const alias = registry.registerIcon('test-profile-icon-alias', DEFAULT_ICON);
+        const icon = registry.registerIcon('test-settings-icon', Codicon.settingsGear);
+        disposables.add(toDisposable(() => registry.deregisterIcon(icon.id)));
+        const alias = registry.registerIcon('test-profile-icon-alias', icon);
         disposables.add(toDisposable(() => registry.deregisterIcon(alias.id)));
         const instantiationService = workbenchInstantiationService(undefined, disposables);
         const box = disposables.add(
             instantiationService.createInstance(WorkbenchIconSelectBox, {
-                icons: [DEFAULT_ICON, alias, { id: 'custom-icon' }],
+                icons: [icon, alias, { id: 'custom-icon' }],
                 inputBoxStyles: defaultInputBoxStyles
             })
         );
@@ -385,8 +386,8 @@ suite('Shared IconPicker', () => {
             );
         }
         assert.deepStrictEqual(results, [
-            [DEFAULT_ICON.id, alias.id],
-            [DEFAULT_ICON.id, alias.id],
+            [icon.id, alias.id],
+            [icon.id, alias.id],
             ['custom-icon'],
             []
         ]);

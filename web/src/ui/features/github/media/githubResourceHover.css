@@ -3,6 +3,35 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
+.github-resource-hover {
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	gap: var(--vscode-spacing-size80);
+	width: 420px;
+	max-width: min(420px, 70vw, 100%);
+	padding: var(--vscode-spacing-size120) var(--vscode-spacing-size160);
+	color: var(--vscode-editorHoverWidget-foreground);
+}
+
+.github-resource-hover.compact {
+	padding: var(--vscode-spacing-size80) var(--vscode-spacing-size120);
+}
+
+.github-resource-hover a {
+	color: var(--vscode-textLink-foreground);
+}
+
+.github-resource-hover a:hover,
+.github-resource-hover a:active {
+	color: var(--vscode-textLink-activeForeground);
+}
+
+.github-resource-hover :is(a, button):focus-visible {
+	outline: var(--vscode-strokeThickness) solid var(--vscode-focusBorder);
+	outline-offset: var(--vscode-spacing-size20);
+}
+
 :is(.sessions-issue-hover-header, .sessions-pr-hover-header, .sessions-commit-hover-header) {
 	display: flex;
 	align-items: baseline;

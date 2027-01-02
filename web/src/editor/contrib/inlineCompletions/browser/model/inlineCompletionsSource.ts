@@ -75,7 +75,6 @@ import {
     provideInlineCompletions,
     runWhenCancelled
 } from '@/editor/contrib/inlineCompletions/browser/model/provideInlineCompletions.js';
-import { RenameSymbolProcessor } from '@/editor/contrib/inlineCompletions/browser/model/renameSymbolProcessor.js';
 import { TextModelValueReference } from '@/editor/contrib/inlineCompletions/browser/model/textModelValueReference.js';
 
 export class InlineCompletionsSource extends Disposable {
@@ -127,7 +126,6 @@ export class InlineCompletionsSource extends Disposable {
     public readonly inlineCompletions = this._state.map(this, (v) => v.inlineCompletions);
     public readonly suggestWidgetInlineCompletions = this._state.map(this, (v) => v.suggestWidgetInlineCompletions);
 
-    private readonly _renameProcessor: RenameSymbolProcessor;
     private readonly _dataChannelTelemetryService: DataChannelForwardingTelemetryService;
 
     private _completionsEnabled: Record<string, boolean> | undefined = undefined;
@@ -177,8 +175,6 @@ export class InlineCompletionsSource extends Disposable {
                 'editor.inlineSuggest.logFetch.commandId'
             )
         );
-
-        this._renameProcessor = this._store.add(this._instantiationService.createInstance(RenameSymbolProcessor));
 
         this.clearOperationOnTextModelChange.recomputeInitiallyAndOnChange(this._store);
 
@@ -340,7 +336,7 @@ export class InlineCompletionsSource extends Disposable {
                 let shouldStopEarly = false;
                 let producedSuggestion = false;
 
-                const providerSuggestions: InlineSuggestionItem[] = [];
+                const suggestions: InlineSuggestionItem[] = [];
                 for await (const list of providerResult.lists) {
                     if (!list) {
                         continue;
@@ -391,7 +387,7 @@ export class InlineCompletionsSource extends Disposable {
                         }
 
                         item.addPerformanceMarker('itemCreated');
-                        providerSuggestions.push(i);
+                        suggestions.push(i);
                         // Stop after first visible inline completion
                         if (
                             !i.isInlineEdit &&
@@ -409,15 +405,7 @@ export class InlineCompletionsSource extends Disposable {
                     }
                 }
 
-                providerSuggestions.forEach((s) => s.addPerformanceMarker('providersResolved'));
-
-                const suggestions: InlineSuggestionItem[] = await Promise.all(
-                    providerSuggestions.map(async (s) => {
-                        return this._renameProcessor.proposeRenameRefactoring(this._textModel, s, context);
-                    })
-                );
-
-                suggestions.forEach((s) => s.addPerformanceMarker('renameProcessed'));
+                suggestions.forEach((s) => s.addPerformanceMarker('providersResolved'));
 
                 providerResult.cancelAndDispose({ kind: 'lostRace' });
 
@@ -451,7 +439,6 @@ export class InlineCompletionsSource extends Disposable {
                                 showRange: comp.showRange,
                                 warning: comp.warning,
                                 hint: comp.hint,
-                                supportsRename: comp.supportsRename,
                                 correlationId: comp.correlationId,
                                 jumpToPosition: comp.jumpToPosition
                             };

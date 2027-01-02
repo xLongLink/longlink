@@ -41,10 +41,8 @@
         "csv-parse": "^7.0.3",
         "highlight.js": "^11.13.0",
         "jschardet": "3.1.4",
-        "katex": "^0.16.47",
         "lit": "3.3.3",
         "monaco-editor": "0.58.0",
-        "socket.io-client": "^4.8.4",
         "vscode-oniguruma": "1.7.0",
         "vscode-textmate": "^9.4.1",
         "zod": "^4.6.7"
@@ -59,7 +57,6 @@
         "@types/node": "^26.6.12",
         "@types/semver": "^7.5.8",
         "@types/sinon": "^10.0.2",
-        "@types/source-map-support": "^0.5.10",
         "@types/svgo": "2.6.4",
         "@types/trusted-types": "^2.0.7",
         "@types/vscode-notebook-renderer": "^1.72.0",
@@ -82,14 +79,12 @@
         "semver": "7.8.5",
         "sinon": "^12.0.1",
         "source-map": "0.6.1",
-        "source-map-support": "^0.5.21",
         "svgo": "2.8.4",
         "tailwindcss": "^4.3.5",
         "typescript": "7.1.2",
         "typescript6": "npm:typescript@6.0.3",
         "vscode-languageserver-textdocument": "^1.0.16",
-        "vscode-languageserver-types": "^3.17.2",
-        "yaml": "^2.9.0"
+        "vscode-languageserver-types": "^3.17.2"
     },
     "packageManager": "bun@1.5.0"
 }

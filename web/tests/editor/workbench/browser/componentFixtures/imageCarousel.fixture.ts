@@ -25,15 +25,10 @@ import {
 } from '@web/tests/editor/workbench/browser/componentFixtures/fixtureUtils.js';
 import '@/ui/features/imageCarousel/media/imageCarousel.css';
 import { Schemas } from '@/base/common/network.js';
-import { IFileDialogService } from '@/platform/dialogs/common/dialogs.js';
 import { IFileService } from '@/platform/files/common/files.js';
 import { FileService } from '@/platform/files/common/fileService.js';
 import { NullLogService } from '@/platform/log/common/log.js';
 import { NullFileSystemProvider } from '@web/tests/editor/platform/files/common/nullFileSystemProvider.js';
-import {
-    ISharedWebContentExtractorService,
-    NullSharedWebContentExtractorService
-} from '@/platform/webContentExtractor/common/webContentExtractor.js';
 import { IWebWorkerService } from '@/platform/webWorker/browser/webWorkerService.js';
 
 import { IWebviewService } from '@/workbench/contrib/webview/browser/webview.js';
@@ -99,8 +94,6 @@ async function renderCarousel(
             disposableStore.add(fileService);
             defineInstance(IFileService, fileService);
             defineInstance(IWebviewService, new (class extends mock<IWebviewService>() {})());
-            defineInstance(IFileDialogService, new (class extends mock<IFileDialogService>() {})());
-            defineInstance(ISharedWebContentExtractorService, new NullSharedWebContentExtractorService());
             defineInstance(IWebWorkerService, new (class extends mock<IWebWorkerService>() {})());
         }
     });

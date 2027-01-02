@@ -27,7 +27,6 @@ import { MenuId } from '@/platform/actions/common/actions.js';
 import { IClipboardService } from '@/platform/clipboard/common/clipboardService.js';
 import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
 import { IContextMenuService } from '@/platform/contextview/browser/contextView.js';
-import { WebWorkerDescriptor } from '@/platform/webWorker/browser/webWorkerDescriptor.js';
 import { IWebWorkerService } from '@/platform/webWorker/browser/webWorkerService.js';
 
 import { IEditorPane } from '@/workbench/common/editor.js';
@@ -652,14 +651,10 @@ export async function encodeImageAsPng(
 
 /** Encodes in a worker to avoid delays from main-thread idle task scheduling. */
 async function encodeInWorker(bitmap: ImageBitmap, webWorkerService: IWebWorkerService): Promise<Uint8Array> {
-    const worker = webWorkerService.createWorkerClient<ImageEncoderWorker>(
-        new WebWorkerDescriptor({
-            esmModuleLocation: FileAccess.asBrowserUri(
-                'workbench/contrib/mediaPreview/browser/imageEncoderWorkerMain.js'
-            ),
-            label: 'ImageEncoderWorker'
-        })
-    );
+    const worker = webWorkerService.createWorkerClient<ImageEncoderWorker>({
+        esmModuleLocation: FileAccess.asBrowserUri('workbench/contrib/mediaPreview/browser/imageEncoderWorkerMain.js'),
+        label: 'ImageEncoderWorker'
+    });
     try {
         return new Uint8Array(await worker.proxy.$encodePng(bitmap));
     } finally {

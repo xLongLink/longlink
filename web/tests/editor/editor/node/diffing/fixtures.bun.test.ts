@@ -3,14 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import assert from 'assert';
-import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'fs';
+import * as externalDiff from '@vscode/diff';
+import { afterAll, beforeAll, describe, test } from 'bun:test';
+import assert from 'node:assert/strict';
+import * as fs from 'node:fs';
+import * as path from 'node:path';
 
-import { setUnexpectedErrorHandler } from '@/base/common/errors.js';
-import { FileAccess, nodeModulesPath } from '@/base/common/network.js';
-import { join } from '@/base/common/path.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-
+import { errorHandler, setUnexpectedErrorHandler } from '@/base/common/errors.js';
 import { TextEdit, TextReplacement } from '@/editor/common/core/edits/textEdit.js';
 import { Range } from '@/editor/common/core/range.js';
 import { AbstractText, ArrayText } from '@/editor/common/core/text/abstractText.js';
@@ -21,29 +20,29 @@ import { ILinesDiffComputer, LinesDiff } from '@/editor/common/diff/linesDiffCom
 import { DetailedLineRangeMapping, RangeMapping } from '@/editor/common/diff/rangeMapping.js';
 import { verifyLinesDiff } from '@/editor/common/diff/verifyLinesDiff.js';
 
-suite('diffing fixtures', () => {
-    ensureNoDisposablesAreLeakedInTestSuite();
-
-    setup(() => {
-        setUnexpectedErrorHandler((e) => {
-            throw e;
+describe('diffing fixtures', () => {
+    const previousHandler = errorHandler.getUnexpectedErrorHandler();
+    beforeAll(() => {
+        setUnexpectedErrorHandler((error) => {
+            throw error;
         });
     });
+    afterAll(() => setUnexpectedErrorHandler(previousHandler));
 
-    const fixturesSrcDir = join(FileAccess.appRoot.fsPath, 'web/tests/editor/node/diffing/fixtures');
-    const folders = readdirSync(fixturesSrcDir).sort();
+    const fixturesSrcDir = path.join(import.meta.dir, 'fixtures');
+    const folders = fs.readdirSync(fixturesSrcDir).sort();
 
     function readFixture(folder: string) {
-        const folderPath = join(fixturesSrcDir, folder);
-        const files = readdirSync(folderPath);
+        const folderPath = path.join(fixturesSrcDir, folder);
+        const files = fs.readdirSync(folderPath);
 
         const firstFileName = files.find((f) => f.startsWith('1.'))!;
         const secondFileName = files.find((f) => f.startsWith('2.'))!;
 
-        const firstContent = readFileSync(join(folderPath, firstFileName), 'utf8')
+        const firstContent = fs.readFileSync(path.join(folderPath, firstFileName), 'utf8')
             .replaceAll('\r\n', '\n')
             .replaceAll('\r', '\n');
-        const secondContent = readFileSync(join(folderPath, secondFileName), 'utf8')
+        const secondContent = fs.readFileSync(path.join(folderPath, secondFileName), 'utf8')
             .replaceAll('\r\n', '\n')
             .replaceAll('\r', '\n');
         return {
@@ -129,56 +128,10 @@ suite('diffing fixtures', () => {
             delete actualDiffingResult.moves;
         }
 
-        const expectedFilePath = join(folderPath, `${diffingAlgoName}.expected.diff.json`);
-        const invalidFilePath = join(folderPath, `${diffingAlgoName}.invalid.diff.json`);
-
-        const actualJsonStr = JSON.stringify(actualDiffingResult, null, '\t');
-
-        if (!existsSync(expectedFilePath)) {
-            // New test, create expected file
-            writeFileSync(expectedFilePath, actualJsonStr);
-            // Create invalid file so that this test fails on a re-run
-            writeFileSync(invalidFilePath, '');
-            throw new Error(
-                'No expected file! Expected and invalid files were written. Delete the invalid file to make the test pass.'
-            );
-        }
-        if (existsSync(invalidFilePath)) {
-            const invalidJsonStr = readFileSync(invalidFilePath, 'utf8');
-            if (invalidJsonStr === '') {
-                // Update expected file
-                writeFileSync(expectedFilePath, actualJsonStr);
-                throw new Error(`Delete the invalid ${invalidFilePath} file to make the test pass.`);
-            } else {
-                const expectedFileDiffResult: unknown = JSON.parse(invalidJsonStr);
-                try {
-                    assert.deepStrictEqual(actualDiffingResult, expectedFileDiffResult);
-                } catch (e) {
-                    writeFileSync(expectedFilePath, actualJsonStr);
-                    throw e;
-                }
-                // Test succeeded with the invalid file, restore expected file from invalid
-                writeFileSync(expectedFilePath, invalidJsonStr);
-                rmSync(invalidFilePath);
-            }
-        } else {
-            const expectedJsonStr = readFileSync(expectedFilePath, 'utf8');
-            const expectedFileDiffResult: unknown = JSON.parse(expectedJsonStr);
-            try {
-                assert.deepStrictEqual(actualDiffingResult, expectedFileDiffResult);
-            } catch (e) {
-                // Backup expected file
-                writeFileSync(invalidFilePath, expectedJsonStr);
-                // Update expected file
-                writeFileSync(expectedFilePath, actualJsonStr);
-                throw e;
-            }
-        }
+        const expectedFilePath = path.join(folderPath, `${diffingAlgoName}.expected.diff.json`);
+        const expected: unknown = JSON.parse(fs.readFileSync(expectedFilePath, 'utf8'));
+        assert.deepStrictEqual(actualDiffingResult, expected);
     }
-
-    test(`test`, () => {
-        runTest('invalid-diff-trimws', 'advanced');
-    });
 
     for (const folder of folders) {
         for (const diffingAlgoName of ['legacy', 'advanced'] as const) {
@@ -188,28 +141,11 @@ suite('diffing fixtures', () => {
         }
     }
 
-    function hasDiffFactory(value: unknown): value is Pick<typeof import('@vscode/diff'), 'createDiffComputer'> {
-        return (
-            !!value &&
-            typeof value === 'object' &&
-            'createDiffComputer' in value &&
-            typeof value.createDiffComputer === 'function'
-        );
-    }
-
-    async function loadExternalComputer(useWasm: boolean) {
-        // Import by file URL: the electron test runner cannot resolve this ESM-only package by name.
-        const externalModuleUrl = FileAccess.asFileUri(`${nodeModulesPath}/@vscode/diff/dist/index.js`).toString(true);
-        const externalModule: unknown = await import(externalModuleUrl);
-        assert.ok(hasDiffFactory(externalModule));
-        return createExternalLinesDiffComputer(externalModule, useWasm);
-    }
-
     test('all diff algorithms produce valid diffs on all fixtures', async () => {
         const algorithms: [string, ILinesDiffComputer][] = [
             ['advanced', new DefaultLinesDiffComputer()],
-            ['advanced-external', await loadExternalComputer(false)],
-            ['advanced-wasm', await loadExternalComputer(true)]
+            ['advanced-external', await createExternalLinesDiffComputer(externalDiff, false)],
+            ['advanced-wasm', await createExternalLinesDiffComputer(externalDiff, true)]
         ];
         const invalid: string[] = [];
         for (const folder of folders) {
@@ -238,7 +174,7 @@ suite('diffing fixtures', () => {
     // The TypeScript backend of @vscode/diff is a port of the built-in algorithm. Both must agree, so `advanced` can switch to it.
     test('@vscode/diff (TS) agrees with the built-in algorithm on all fixtures', async () => {
         const builtin = new DefaultLinesDiffComputer();
-        const external = await loadExternalComputer(false);
+        const external = await createExternalLinesDiffComputer(externalDiff, false);
         const format = (diff: LinesDiff) => [
             ...formatChanges(diff),
             ...diff.moves.map(
@@ -275,7 +211,7 @@ suite('diffing fixtures', () => {
     });
 
     test('@vscode/diff: ignoreTrimWhitespace hides only leading/trailing whitespace changes', async () => {
-        const external = await loadExternalComputer(false);
+        const external = await createExternalLinesDiffComputer(externalDiff, false);
         const original = ['if (a) {', '\tfoo();  ', '}', 'bar(x, y);', '  ', 'let a = 1;'];
         const modified = ['if (a) {', '    foo();', '}', 'bar(x,  y);', '\t', 'let  a = 2;'];
         const diff = external.computeDiff(original, modified, {

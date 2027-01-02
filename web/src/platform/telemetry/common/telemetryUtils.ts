@@ -8,13 +8,7 @@ import { localize } from '@/nls.js';
 import { IEnvironmentService } from '@/platform/environment/common/environment.js';
 import { LoggerGroup } from '@/platform/log/common/log.js';
 import { IProductService } from '@/platform/product/common/productService.js';
-import {
-    ICustomEndpointTelemetryService,
-    ITelemetryData,
-    ITelemetryEndpoint,
-    ITelemetryService,
-    TelemetryLevel
-} from '@/platform/telemetry/common/telemetry.js';
+import { ITelemetryService, TelemetryLevel } from '@/platform/telemetry/common/telemetry.js';
 
 /**
  * A special class used to denoting a telemetry value which should not be clean.
@@ -44,14 +38,6 @@ export class NullTelemetryServiceShape implements ITelemetryService {
 }
 
 export const NullTelemetryService = new NullTelemetryServiceShape();
-
-export class NullEndpointTelemetryService implements ICustomEndpointTelemetryService {
-    _serviceBrand: undefined;
-
-    publicLog(_endpoint: ITelemetryEndpoint, _eventName: string, _data?: ITelemetryData): void {}
-
-    publicLogError(_endpoint: ITelemetryEndpoint, _errorEventName: string, _data?: ITelemetryData): void {}
-}
 
 export const telemetryLogId = 'telemetry';
 export const TelemetryLogGroup: LoggerGroup = { id: telemetryLogId, name: localize('telemetryLogName', 'Telemetry') };

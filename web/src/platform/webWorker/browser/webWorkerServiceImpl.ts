@@ -4,7 +4,6 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { createTrustedTypesPolicy } from '@/base/browser/trustedTypes.js';
-import { coalesce } from '@/base/common/arrays.js';
 import { onUnexpectedError } from '@/base/common/errors.js';
 import { Emitter } from '@/base/common/event.js';
 import { Disposable, toDisposable } from '@/base/common/lifecycle.js';
@@ -12,35 +11,19 @@ import { COI } from '@/base/common/network.js';
 import { IWebWorker, IWebWorkerClient, Message, WebWorkerClient } from '@/base/common/worker/webWorker.js';
 import { getNLSLanguage, getNLSMessages } from '@/nls.js';
 
-import { WebWorkerDescriptor } from '@/platform/webWorker/browser/webWorkerDescriptor.js';
-import { IWebWorkerService } from '@/platform/webWorker/browser/webWorkerService.js';
+import { IWebWorkerService, WebWorkerDescriptor } from '@/platform/webWorker/browser/webWorkerService.js';
 
 export class WebWorkerService implements IWebWorkerService {
     private static _workerIdPool: number = 0;
     declare readonly _serviceBrand: undefined;
 
-    createWorkerClient<T extends object>(
-        workerDescriptor: WebWorkerDescriptor | Worker | Promise<Worker>
-    ): IWebWorkerClient<T> {
-        let worker: Worker | Promise<Worker>;
+    createWorkerClient<T extends object>(descriptor: WebWorkerDescriptor): IWebWorkerClient<T> {
         const id = ++WebWorkerService._workerIdPool;
-        if (workerDescriptor instanceof Worker || isPromiseLike<Worker>(workerDescriptor)) {
-            worker = Promise.resolve(workerDescriptor);
-        } else {
-            worker = this._createWorker(workerDescriptor);
-        }
-
-        return new WebWorkerClient<T>(new WebWorker(worker, id));
+        return new WebWorkerClient<T>(new WebWorker(this._createWorker(descriptor), id));
     }
 
-    protected _createWorker(descriptor: WebWorkerDescriptor): Promise<Worker> {
-        const workerRunnerUrl = this.getWorkerUrl(descriptor);
-
-        const workerUrlWithNls = getWorkerBootstrapUrl(
-            descriptor.label,
-            workerRunnerUrl,
-            this._getWorkerLoadingFailedErrorMessage(descriptor)
-        );
+    private _createWorker(descriptor: WebWorkerDescriptor): Promise<Worker> {
+        const workerUrlWithNls = getWorkerBootstrapUrl(descriptor.label, this.getWorkerUrl(descriptor));
         try {
             const worker = createBlobWorker(workerUrlWithNls, { name: descriptor.label, type: 'module' });
             return whenESMWorkerReady(worker).finally(() => URL.revokeObjectURL(workerUrlWithNls));
@@ -50,20 +33,9 @@ export class WebWorkerService implements IWebWorkerService {
         }
     }
 
-    protected _getWorkerLoadingFailedErrorMessage(_descriptor: WebWorkerDescriptor): string | undefined {
-        return undefined;
-    }
-
-    getWorkerUrl(descriptor: WebWorkerDescriptor): string {
-        if (!descriptor.esmModuleLocation) {
-            throw new Error('Missing esmModuleLocation in WebWorkerDescriptor');
-        }
-        const uri =
-            typeof descriptor.esmModuleLocation === 'function'
-                ? descriptor.esmModuleLocation()
-                : descriptor.esmModuleLocation;
-        const urlStr = uri.toString(true);
-        return urlStr;
+    getWorkerUrl({ esmModuleLocation }: WebWorkerDescriptor): string {
+        const uri = typeof esmModuleLocation === 'function' ? esmModuleLocation() : esmModuleLocation;
+        return uri.toString(true);
     }
 }
 
@@ -96,11 +68,7 @@ export function createBlobWorker(blobUrl: string, options?: WorkerOptions): Work
     return new BlobWorker(ttPolicy ? ttPolicy.createScriptURL(blobUrl) : blobUrl, { ...options, type: 'module' });
 }
 
-function getWorkerBootstrapUrl(
-    label: string,
-    workerScriptUrl: string,
-    workerLoadingFailedErrorMessage: string | undefined
-): string {
+function getWorkerBootstrapUrl(label: string, workerScriptUrl: string): string {
     if (
         /^((http:)|(https:)|(file:))/.test(workerScriptUrl) &&
         workerScriptUrl.substring(0, globalThis.origin.length) !== globalThis.origin
@@ -129,23 +97,15 @@ function getWorkerBootstrapUrl(
     // terminating characters (such as ' or ").
     const blob = new Blob(
         [
-            coalesce([
-                `/*${label}*/`,
-                `globalThis._VSCODE_NLS_MESSAGES = ${JSON.stringify(getNLSMessages())};`,
-                `globalThis._VSCODE_NLS_LANGUAGE = ${JSON.stringify(getNLSLanguage())};`,
-                `globalThis._VSCODE_FILE_ROOT = ${JSON.stringify(globalThis._VSCODE_FILE_ROOT)};`,
-                `const ttPolicy = globalThis.trustedTypes?.createPolicy('defaultWorkerFactory', { createScriptURL: value => value });`,
-                `globalThis.workerttPolicy = ttPolicy;`,
-
-                workerLoadingFailedErrorMessage ? 'try {' : '',
-                `await import(ttPolicy?.createScriptURL(${JSON.stringify(workerScriptUrl)}) ?? ${JSON.stringify(workerScriptUrl)});`,
-                workerLoadingFailedErrorMessage
-                    ? `} catch (err) { console.error(${JSON.stringify(workerLoadingFailedErrorMessage)}, err); throw err; }`
-                    : '',
-
-                `globalThis.postMessage({ type: 'vscode-worker-ready' });`,
-                `/*${label}*/`
-            ]).join('')
+            `/*${label}*/`,
+            `globalThis._VSCODE_NLS_MESSAGES = ${JSON.stringify(getNLSMessages())};`,
+            `globalThis._VSCODE_NLS_LANGUAGE = ${JSON.stringify(getNLSLanguage())};`,
+            `globalThis._VSCODE_FILE_ROOT = ${JSON.stringify(globalThis._VSCODE_FILE_ROOT)};`,
+            `const ttPolicy = globalThis.trustedTypes?.createPolicy('defaultWorkerFactory', { createScriptURL: value => value });`,
+            `globalThis.workerttPolicy = ttPolicy;`,
+            `await import(ttPolicy?.createScriptURL(${JSON.stringify(workerScriptUrl)}) ?? ${JSON.stringify(workerScriptUrl)});`,
+            `globalThis.postMessage({ type: 'vscode-worker-ready' });`,
+            `/*${label}*/`
         ],
         { type: 'application/javascript' }
     );
@@ -162,10 +122,6 @@ function whenESMWorkerReady(worker: Worker): Promise<Worker> {
         };
         worker.onerror = reject;
     });
-}
-
-function isPromiseLike<T>(obj: unknown): obj is PromiseLike<T> {
-    return !!obj && typeof (obj as PromiseLike<T>).then === 'function';
 }
 
 export class WebWorker extends Disposable implements IWebWorker {

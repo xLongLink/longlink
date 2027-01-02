@@ -14,7 +14,6 @@ import { ITextModel } from '@/editor/common/model.js';
 import { TextModel } from '@/editor/common/model/textModel.js';
 import { IEditorWorkerService } from '@/editor/common/services/editorWorker.js';
 import { IModelService } from '@/editor/common/services/model.js';
-import { WebWorkerDescriptor } from '@/platform/webWorker/browser/webWorkerDescriptor.js';
 import { IWebWorkerService } from '@/platform/webWorker/browser/webWorkerService.js';
 
 import { SnapshotContext } from '@/workbench/services/workingCopy/common/fileWorkingCopy.js';
@@ -349,14 +348,12 @@ class NotebookWorkerClient extends Disposable {
     private _getOrCreateWorker(): IWebWorkerClient<NotebookWorker> {
         if (!this._worker) {
             this._worker = this._register(
-                this._webWorkerService.createWorkerClient<NotebookWorker>(
-                    new WebWorkerDescriptor({
-                        esmModuleLocation: FileAccess.asBrowserUri(
-                            'workbench/contrib/notebook/common/services/notebookWebWorkerMain.js'
-                        ),
-                        label: 'NotebookEditorWorker'
-                    })
-                )
+                this._webWorkerService.createWorkerClient<NotebookWorker>({
+                    esmModuleLocation: FileAccess.asBrowserUri(
+                        'workbench/contrib/notebook/common/services/notebookWebWorkerMain.js'
+                    ),
+                    label: 'NotebookEditorWorker'
+                })
             );
         }
         return this._worker;

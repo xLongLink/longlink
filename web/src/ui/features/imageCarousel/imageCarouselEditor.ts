@@ -31,7 +31,7 @@ import { generateUuid } from '@/base/common/uuid.js';
 import { localize } from '@/nls.js';
 import { WorkbenchToolBar } from '@/ui/base/actions/toolbar.js';
 import { IContextKey, IContextKeyService, RawContextKey } from '@/platform/contextkey/common/contextkey.js';
-import { ConfirmResult, IFileDialogService } from '@/platform/dialogs/common/dialogs.js';
+import { ConfirmResult } from '@/platform/dialogs/common/dialogs.js';
 import { IEditorOptions } from '@/platform/editor/common/editor.js';
 import { IFileService } from '@/platform/files/common/files.js';
 import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
@@ -39,7 +39,6 @@ import { INotificationService } from '@/platform/notification/common/notificatio
 import { IStorageService } from '@/platform/storage/common/storage.js';
 import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
 import { IThemeService } from '@/platform/theme/common/themeService.js';
-import { ISharedWebContentExtractorService } from '@/platform/webContentExtractor/common/webContentExtractor.js';
 
 import { downloadFile } from '@/workbench/browser/download.js';
 import { EditorPane } from '@/ui/workbench/parts/editor/editorPane.js';
@@ -177,11 +176,8 @@ export class ImageCarouselEditor extends EditorPane implements IImageViewerEdito
         @IWebviewService private readonly _webviewService: IWebviewService,
         @IInstantiationService
         private readonly _instantiationService: IInstantiationService,
-        @IFileDialogService private readonly _fileDialogService: IFileDialogService,
         @INotificationService
         private readonly _notificationService: INotificationService,
-        @ISharedWebContentExtractorService
-        private readonly _webContentExtractorService: ISharedWebContentExtractorService,
         @IContextKeyService contextKeyService: IContextKeyService
     ) {
         super(ImageCarouselEditor.ID, group, telemetryService, themeService, storageService);
@@ -905,14 +901,7 @@ window.addEventListener("message",function(e){var m=e.data;if(m.type==="loadVide
             if (!source) {
                 throw new Error(localize('imageCarousel.missingImageData', 'The image has no data to download.'));
             }
-            const name = getDownloadName(image);
-            await downloadFile(
-                source,
-                name,
-                this._fileService,
-                this._fileDialogService,
-                this._webContentExtractorService
-            );
+            await downloadFile(source, getDownloadName(image), this._fileService);
         } catch (error) {
             this._notificationService.error(
                 localize(

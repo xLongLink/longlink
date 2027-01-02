@@ -1,4 +1,4 @@
-import { html } from 'lit';
+import { html, nothing } from 'lit';
 import type { Ref } from 'lit/directives/ref.js';
 import { until } from 'lit/directives/until.js';
 
@@ -12,8 +12,7 @@ export function invitation(
     dialog: Ref<HTMLDialogElement>,
     invitations: string,
     allowAdmin: boolean,
-    signal: AbortSignal,
-    refresh: () => void
+    signal: AbortSignal
 ) {
     const close = () => dialog.value?.close();
     const roles = assignableRoleSchema.options.filter((value) => value !== 'admin' || allowAdmin);
@@ -32,14 +31,13 @@ export function invitation(
             async (data) => {
                 await api(invitations, 'POST', Object.fromEntries(data));
                 close();
-                refresh();
             }
         )}
-        ${until(pendingInvitations(invitations, signal, refresh))}`
+        ${until(pendingInvitations(invitations, signal, close), nothing)}`
     );
 }
 
-async function pendingInvitations(invitations: string, signal: AbortSignal, refresh: () => void) {
+async function pendingInvitations(invitations: string, signal: AbortSignal, close: () => void) {
     try {
         const rows = await read(invitations, schema.zOrganizationInvitationResponse.array(), signal);
         return html` ${rows.length ? html`<h2>Pending invitations</h2>` : null}
@@ -51,7 +49,7 @@ async function pendingInvitations(invitations: string, signal: AbortSignal, refr
                         'Revoke',
                         async () => {
                             await api(`${invitations}/${row.id}`, 'DELETE');
-                            refresh();
+                            close();
                         },
                         `Revoke invitation to ${row.email}?`
                     )}

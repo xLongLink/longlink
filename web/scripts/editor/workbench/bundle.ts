@@ -37,14 +37,14 @@ export async function bundleToOutput(outDir: string) {
     }
 
     const nlsCollector = createNLSCollector();
-    const localization = nlsPlugin({ baseDir: root, collector: nlsCollector }, false);
+    const localization = nlsPlugin({ baseDir: root, collector: nlsCollector });
 
     const buildResults = await compileBrowser(root, outDirPath, buildDate, localization);
 
     report('entry points');
 
-    const { indexMap } = await finalizeNLS(nlsCollector, outDirPath);
-    report('localization metadata');
+    const indexMap = await finalizeNLS(nlsCollector, outDirPath);
+    report('localization messages');
 
     // Post-process and write all output files
     const mangleStats: { file: string; result: ConvertPrivateFieldsResult }[] = [];
@@ -54,15 +54,15 @@ export async function bundleToOutput(outDir: string) {
         for (const file of files) {
             await fs.promises.mkdir(path.dirname(file.path), { recursive: true });
 
-            if (file.path.endsWith('.js')) {
-                const result = convertPrivateFields(file.text, file.path);
+            if (typeof file.contents === 'string' && file.path.endsWith('.js')) {
+                const result = convertPrivateFields(file.contents, file.path);
                 if (result.editCount > 0) {
                     mangleStats.push({ file: path.relative(outDirPath, file.path), result });
                 }
-                const content = indexMap.size ? postProcessNLS(result.code, indexMap, false).code : result.code;
+                const content = indexMap.size ? postProcessNLS(result.code, indexMap) : result.code;
 
                 // Check the edited ESM in memory. Only diagnostics are needed.
-                if (content !== file.text) {
+                if (content !== file.contents) {
                     const relative = path.relative(outDirPath, file.path);
                     try {
                         // Enforce module syntax even when tree shaking removed all imports and exports.

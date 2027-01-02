@@ -49,7 +49,6 @@ import { IInstantiationService } from '@/platform/instantiation/common/instantia
 import { KeybindingWeight } from '@/platform/keybinding/common/keybindingsRegistry.js';
 import { IMarker, IMarkerData, IMarkerService, MarkerSeverity } from '@/platform/markers/common/markers.js';
 import { IQuickInputService, IQuickPickItem, QuickPickInput } from '@/platform/quickinput/common/quickInput.js';
-import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
 
 import { IWorkbenchContribution } from '@/workbench/common/contributions.js';
 import { EditorResourceAccessor, IEditorPane, IFileEditorInput, SideBySideEditor } from '@/workbench/common/editor.js';
@@ -57,12 +56,7 @@ import { EditorInput } from '@/workbench/common/editor/editorInput.js';
 import { SideBySideEditorInput } from '@/workbench/common/editor/sideBySideEditorInput.js';
 import { IEditorGroupsService, IEditorPart } from '@/workbench/services/editor/common/editorGroupsService.js';
 import { IEditorService } from '@/workbench/services/editor/common/editorService.js';
-import {
-    AutomaticLanguageDetectionLikelyWrongClassification,
-    AutomaticLanguageDetectionLikelyWrongId,
-    IAutomaticLanguageDetectionLikelyWrongData,
-    ILanguageDetectionService
-} from '@/workbench/services/languageDetection/common/languageDetectionWorkerService.js';
+import { ILanguageDetectionService } from '@/workbench/services/languageDetection/common/languageDetectionWorkerService.js';
 import { IPreferencesService } from '@/workbench/services/preferences/common/preferences.js';
 import {
     IStatusbarEntry,
@@ -1292,7 +1286,6 @@ export class ChangeLanguageAction extends Action2 {
         const textFileService = accessor.get(ITextFileService);
         const preferencesService = accessor.get(IPreferencesService);
         const configurationService = accessor.get(IConfigurationService);
-        const telemetryService = accessor.get(ITelemetryService);
 
         const activeTextEditorControl = getCodeEditor(editorService.activeTextEditorControl);
         if (!activeTextEditorControl) {
@@ -1403,7 +1396,6 @@ export class ChangeLanguageAction extends Action2 {
             if (languageSupport) {
                 // Find language
                 let languageSelection: ILanguageSelection | undefined;
-                let detectedLanguage: string | undefined;
                 if (pick === autoDetectLanguage) {
                     if (textModel) {
                         const resource = EditorResourceAccessor.getOriginalUri(activeEditor, {
@@ -1417,8 +1409,7 @@ export class ChangeLanguageAction extends Action2 {
                                     textModel.getLineContent(1)
                                 ) ?? undefined;
                             if (!languageId || languageId === 'unknown') {
-                                detectedLanguage = await languageDetectionService.detectLanguage(resource);
-                                languageId = detectedLanguage;
+                                languageId = await languageDetectionService.detectLanguage(resource);
                             }
                             if (languageId) {
                                 languageSelection = languageService.createById(languageId);
@@ -1427,84 +1418,11 @@ export class ChangeLanguageAction extends Action2 {
                     }
                 } else {
                     languageSelection = languageService.createById(pick.id);
-
-                    if (resource) {
-                        // fire and forget to not slow things down
-                        languageDetectionService
-                            .detectLanguage(resource)
-                            .then((detectedLanguageId) => {
-                                const chosenLanguageId =
-                                    languageService.getLanguageIdByLanguageName(pick.label) || 'unknown';
-                                if (
-                                    detectedLanguageId === currentLanguageId &&
-                                    currentLanguageId !== chosenLanguageId
-                                ) {
-                                    // If they didn't choose the detected language (which should also be the active language if automatic detection is enabled)
-                                    // then the automatic language detection was likely wrong and the user is correcting it. In this case, we want telemetry.
-                                    // Keep track of what model was preferred and length of input to help track down potential differences between the result quality across models and content size.
-                                    const modelPreference = configurationService.getValue<boolean>(
-                                        'workbench.editor.preferHistoryBasedLanguageDetection'
-                                    )
-                                        ? 'history'
-                                        : 'classic';
-                                    telemetryService.publicLog2<
-                                        IAutomaticLanguageDetectionLikelyWrongData,
-                                        AutomaticLanguageDetectionLikelyWrongClassification
-                                    >(AutomaticLanguageDetectionLikelyWrongId, {
-                                        currentLanguageId: currentLanguageName ?? 'unknown',
-                                        nextLanguageId: pick.label,
-                                        lineCount: textModel?.getLineCount() ?? -1,
-                                        modelPreference
-                                    });
-                                }
-                            })
-                            .catch(onUnexpectedError);
-                    }
                 }
 
                 // Change language
                 if (typeof languageSelection !== 'undefined') {
                     languageSupport.setLanguageId(languageSelection.languageId, ChangeLanguageAction.ID);
-
-                    if (resource?.scheme === Schemas.untitled) {
-                        // TODO@hediet: remove once `documentLanguageChanged` (see untitledDocumentTelemetry.ts) has enough data, it covers this event
-                        type SetUntitledDocumentLanguageEvent = { to: string; from: string; modelPreference: string };
-                        type SetUntitledDocumentLanguageClassification = {
-                            owner: 'TylerLeonhardt';
-                            comment: 'Helps understand what the automatic language detection does for untitled files';
-                            to: {
-                                classification: 'SystemMetaData';
-                                purpose: 'FeatureInsight';
-                                owner: 'TylerLeonhardt';
-                                comment: 'Help understand effectiveness of automatic language detection';
-                            };
-                            from: {
-                                classification: 'SystemMetaData';
-                                purpose: 'FeatureInsight';
-                                owner: 'TylerLeonhardt';
-                                comment: 'Help understand effectiveness of automatic language detection';
-                            };
-                            modelPreference: {
-                                classification: 'SystemMetaData';
-                                purpose: 'FeatureInsight';
-                                owner: 'TylerLeonhardt';
-                                comment: 'Help understand effectiveness of automatic language detection';
-                            };
-                        };
-                        const modelPreference = configurationService.getValue<boolean>(
-                            'workbench.editor.preferHistoryBasedLanguageDetection'
-                        )
-                            ? 'history'
-                            : 'classic';
-                        telemetryService.publicLog2<
-                            SetUntitledDocumentLanguageEvent,
-                            SetUntitledDocumentLanguageClassification
-                        >('setUntitledDocumentLanguage', {
-                            to: languageSelection.languageId,
-                            from: currentLanguageId ?? 'none',
-                            modelPreference
-                        });
-                    }
                 }
             }
 

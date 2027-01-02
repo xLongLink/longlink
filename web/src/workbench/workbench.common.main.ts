@@ -91,7 +91,6 @@ import '@/workbench/services/extensionManagement/browser/extensionEnablementServ
 import '@/workbench/services/extensionManagement/browser/builtinExtensionsScannerService.js';
 import '@/workbench/services/extensionManagement/common/extensionFeaturesManagemetService.js';
 import '@/workbench/services/notification/common/notificationService.js';
-import '@/workbench/services/userDataProfile/browser/userDataProfileImportExportService.js';
 import '@/workbench/services/userDataProfile/browser/userDataProfileManagement.js';
 import '@/workbench/services/terminal/common/embedderTerminalService.js';
 import '@/workbench/services/workingCopy/common/workingCopyService.js';
@@ -140,10 +139,6 @@ import {
     IAllowedExtensionsService,
     IGlobalExtensionEnablementService
 } from '@/platform/extensionManagement/common/extensionManagement.js';
-import {
-    ExtensionStorageService,
-    IExtensionStorageService
-} from '@/platform/extensionManagement/common/extensionStorage.js';
 import { InstantiationType, registerSingleton } from '@/platform/instantiation/common/extensions.js';
 import { IListService, ListService } from '@/platform/list/browser/listService.js';
 import { IMarkerService } from '@/platform/markers/common/markers.js';
@@ -154,7 +149,6 @@ import { WebWorkerService } from '@/platform/webWorker/browser/webWorkerServiceI
 
 registerSingleton(IAllowedExtensionsService, AllowedExtensionsService, InstantiationType.Delayed);
 registerSingleton(IGlobalExtensionEnablementService, GlobalExtensionEnablementService, InstantiationType.Delayed);
-registerSingleton(IExtensionStorageService, ExtensionStorageService, InstantiationType.Delayed);
 registerSingleton(IContextViewService, ContextViewService, InstantiationType.Delayed);
 registerSingleton(IListService, ListService, InstantiationType.Delayed);
 registerSingleton(IMarkerDecorationsService, MarkerDecorationsService, InstantiationType.Delayed);
@@ -174,9 +168,6 @@ import '@/workbench/services/accounts/browser/defaultAccount.js';
 
 // Account Policy Gate
 import '@/workbench/services/policies/browser/accountPolicyGate.contribution.js';
-
-// Policy Telemetry
-import '@/workbench/services/policies/browser/policyTelemetry.contribution.js';
 
 // Telemetry
 import '@/workbench/contrib/telemetry/browser/telemetry.contribution.js';
@@ -220,9 +211,6 @@ import '@/workbench/contrib/files/browser/files.contribution.js';
 // Bulk Edit
 import '@/workbench/contrib/bulkEdit/browser/bulkEditService.js';
 import '@/workbench/contrib/bulkEdit/browser/preview/bulkEdit.contribution.js';
-
-// Rename Symbol Tracker for Inline completions.
-import '@/workbench/contrib/inlineCompletions/browser/renameSymbolTrackerService.js';
 
 // Search
 import '@/workbench/contrib/search/browser/search.contribution.js';
