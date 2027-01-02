@@ -5,9 +5,12 @@ import { basename, isAbsolute, join } from 'node:path';
 import { Admission } from './admission';
 import { service } from './service';
 
-const directory = join(homedir(), '.config/longlink');
+const development = process.argv[2] === '--dev-workstation';
+const directory = join(homedir(), '.config/longlink', development ? 'development' : '');
 const file = join(directory, 'workstation.json');
-const api = 'https://www.longlink.dev/api/v1/workstations';
+const origin = development ? new URL(Bun.env.LONGLINK_API_URL ?? 'http://localhost:8000').origin : 'https://www.longlink.dev';
+const api = `${origin}/api/v1/workstations`;
+const web = development ? (Bun.env.WEB_ORIGIN ?? 'http://localhost:5173') : 'https://longlink.dev';
 
 async function configuration() {
     const data: unknown = await Bun.file(file).json();
@@ -23,7 +26,7 @@ async function unregister(token: string) {
         method: 'DELETE', redirect: 'error', signal: AbortSignal.timeout(8000),
         headers: { Authorization: `Bearer ${token}` }
     }).catch(() => undefined);
-    if (!result?.ok) console.error('Could not remove the registration. Remove it from your account at https://longlink.dev.');
+    if (!result?.ok) console.error(`Could not remove the registration. Remove it from your account at ${web}.`);
 }
 
 async function directories(paths: string[]) {
@@ -56,7 +59,7 @@ async function directories(paths: string[]) {
 async function pair(paths: string[]) {
     if (existsSync(file)) throw new Error('Already paired. Use longlink projects to change folders.');
     const roots = await directories(paths);
-    const code = prompt('Open https://longlink.dev → Connect to Server → Add workstation. Paste your code:')?.trim();
+    const code = prompt(`Open ${web} → Connect to Server → Add workstation. Paste your code:`)?.trim();
     if (!code) return;
     const response = await fetch(`${api}/pair`, {
         method: 'POST', redirect: 'error', signal: AbortSignal.timeout(10000),
@@ -73,13 +76,15 @@ async function pair(paths: string[]) {
     }
     mkdirSync(directory, { recursive: true, mode: 0o700 });
     writeFileSync(file, JSON.stringify({ token: registration.token, roots }), { mode: 0o600, flag: 'wx' });
-    service('start');
+    if (!development) service('start');
+    return true;
 }
 
 type Serve = (root: string, admission: Admission) => number | undefined;
 
-async function daemon(serve: Serve) {
-    const { token, roots } = await configuration();
+async function daemon(serve: Serve, workspace?: string) {
+    const { token, roots: saved } = await configuration();
+    const roots = workspace ? await directories([workspace]) : saved;
     const projects = roots.flatMap(root => {
         if (!statSync(root, { throwIfNoEntry: false })?.isDirectory() || realpathSync(root) !== root) {
             console.error('Skipping unavailable project:', root);
@@ -92,11 +97,16 @@ async function daemon(serve: Serve) {
     if (!projects.length) throw new Error('No configured projects are available.');
     const { create } = await import('@opentunnel/client');
     const connection = await create().tunnel.connect({
-        profile: 'longlink',
+        profile: development ? 'longlink-dev' : 'longlink',
         routes: Object.fromEntries(projects.map(project => [project.route, project.target]))
     });
     void connection.closed.then(() => process.exit(1));
-    const watchdog = setTimeout(() => process.exit(1), 60_000);
+    if (development) console.log(`OpenTunnel connected. Serving ${projects.length} project(s).`);
+    let online = false;
+    const watchdog = setTimeout(() => {
+        console.error('No successful heartbeat for 60 seconds. Stopping the workstation.');
+        process.exit(1);
+    }, 60_000);
     while (true) {
         if (connection.status().state !== 'connected') {
             await Bun.sleep(2000);
@@ -111,16 +121,48 @@ async function daemon(serve: Serve) {
             body: JSON.stringify(routes)
         }).catch(() => undefined);
         if (response?.status === 401) {
+            if (development) {
+                rmSync(file, { force: true });
+                console.error('Development pairing expired or revoked. Run make ide again to pair.');
+                process.exit(1);
+            }
             console.error('Workstation revoked. Disconnect before pairing again.');
             process.exit(0);
         }
-        if (response?.ok) watchdog.refresh();
+        if (response?.ok) {
+            watchdog.refresh();
+            if (development && !online) console.log(`Workstation online at ${web}. Press Ctrl+C to stop.`);
+            online = true;
+        } else if (development) {
+            console.error(`Heartbeat failed (${response?.status ?? 'unreachable'}). Retrying…`);
+            online = false;
+        }
         await Bun.sleep(15000);
     }
 }
 
 export async function workstation([command, ...args]: string[], serve: Serve) {
     switch (command) {
+        case '--dev-workstation': {
+            if (![origin, web].every(url => ['localhost', '127.0.0.1', '[::1]'].includes(new URL(url).hostname))) {
+                throw new Error('Development requires local API and web origins.');
+            }
+            Bun.env.WEB_ORIGIN = web;
+            const ready = await fetch(`${origin}/api/v1/readyz`, {
+                method: 'HEAD', redirect: 'error', signal: AbortSignal.timeout(5000)
+            }).catch(() => undefined);
+            if (!ready?.ok) throw new Error(`API unavailable at ${origin}. Start make api first.`);
+            const opencode = Bun.which('opencode');
+            console.log(`Local API connected. OpenCode ${opencode ? 'detected' : 'not installed'}.`);
+            if (existsSync(file)) {
+                console.log('Using saved development pairing.');
+                await daemon(serve, Bun.env.WORKSPACE);
+            } else {
+                const paths = Bun.env.WORKSPACE ? [Bun.env.WORKSPACE] : opencode ? ['.', '--opencode'] : ['.'];
+                if (await pair(paths)) await daemon(serve);
+            }
+            break;
+        }
         case 'connect':
             await pair(args);
             break;

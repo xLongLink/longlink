@@ -51,7 +51,7 @@ ide-deps:
 editor: web
 
 ide: ide-deps
-	WEB_ORIGIN="$${WEB_ORIGIN:-http://localhost:5173}" LIFECYCLE="$${LIFECYCLE:-managed}" bun ide/src/server.ts "$${WORKSPACE:-$(CURDIR)}"
+	WEB_ORIGIN="$${WEB_ORIGIN:-http://localhost:5173}" LONGLINK_API_URL="$${LONGLINK_API_URL:-http://localhost:8000}" bun ide/src/server.ts --dev-workstation
 
 contract: ide-deps web-deps
 	bun run --cwd ide contract
