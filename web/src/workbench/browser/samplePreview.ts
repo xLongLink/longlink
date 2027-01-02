@@ -12,7 +12,7 @@ import { IMarkdownRendererService } from '@/platform/markdown/browser/markdownRe
 import { ResourceContextKey } from '@/workbench/common/contextkeys.js';
 import { IEditorService } from '@/workbench/services/editor/common/editorService.js';
 import { previewHtml } from '@/workbench/browser/sampleHtml.js';
-import '@/workbench/browser/samplePreview.css';
+import '@/ui/workbench/media/samplePreview.css';
 
 export function registerSamplePreview(readme: URI, index: URI, signIn: { id: string; handler(): void }) {
     const id = 'longlink.samplePreview';
