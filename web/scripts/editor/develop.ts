@@ -1,6 +1,5 @@
-import { relative, resolve } from 'node:path';
+import { resolve } from 'node:path';
 
-import { buildBrowserLibraries } from '@web/scripts/editor/core/browserLibraries';
 import { getGitCommitDate } from '@web/scripts/editor/core/date';
 import { watchBuild } from '@web/scripts/editor/core/watchBuild';
 import { runtimeFiles } from '@web/scripts/editor/runtime';
@@ -9,15 +8,7 @@ import { compileBrowser } from '@web/scripts/editor/workbench/standalone';
 
 const source = resolve(import.meta.dir, '../../src');
 
-async function workspace() {
-    const { outputs } = await Bun.build({
-        entrypoints: [resolve(source, 'workspace.html')],
-        target: 'browser',
-        define: { VSWORK_DEV: 'true' }
-    });
-    return new Map(outputs.map((file) => [file.path.replace(/^\.\//, ''), file]));
-}
-
+// Workers and keyboard layouts load by fixed URL, outside Bun's HTML dependency graph.
 async function editor() {
     const bundles = await compileBrowser(source, 'out', false, false, getGitCommitDate());
     const files = new Map<string, Blob>();
@@ -28,76 +19,53 @@ async function editor() {
     return files;
 }
 
-export async function develop() {
-    const runtime = runtimeFiles();
+export function develop() {
     const clients = new Set<ReadableStreamDefaultController<string>>();
-    await buildBrowserLibraries();
-    let workspaceFiles: Awaited<ReturnType<typeof workspace>> | undefined;
     let bundles: Promise<Map<string, Blob>> | undefined;
     let resources = new Set(getResourcePaths(source));
 
-    async function fetch(request: Request, server: Bun.Server<undefined>) {
-        const url = new URL(request.url);
-        const { pathname } = url;
-        if (!pathname.startsWith('/editor/')) return new Response(null, { status: 404 });
-        const path = pathname.slice('/editor/'.length);
-        if (path === '__updates') {
-            server.timeout(request, 0);
-            let client: ReadableStreamDefaultController<string>;
-            const stream = new ReadableStream<string>({
-                start(controller) {
-                    client = controller;
-                    clients.add(controller);
-                    controller.enqueue(': connected\n\n');
-                },
-                cancel() {
-                    clients.delete(client);
-                }
-            });
-            return new Response(stream, {
-                headers: { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-store' }
-            });
-        }
-        let file: Blob | undefined;
-        if (path === 'out/nls.messages.js') {
-            return new Response('export {};', { headers: { 'Content-Type': 'text/javascript' } });
-        }
-        if (runtime.has(path)) {
-            file = Bun.file(runtime.get(path)!);
-        } else if (path.startsWith('out/') && resources.has(path.slice(4))) {
-            file = Bun.file(resolve(source, path.slice(4)));
-        } else if (path.startsWith('out/')) {
-            file = (
-                await (bundles ??= editor().catch((error) => {
-                    bundles = undefined;
-                    throw error;
-                }))
-            ).get(path);
-        } else {
-            workspaceFiles ??= await workspace();
-            file = workspaceFiles.get(path);
-        }
+    function updates(request: Request, server: Bun.Server<undefined>) {
+        server.timeout(request, 0);
+        let client: ReadableStreamDefaultController<string>;
+        const stream = new ReadableStream<string>({
+            start(controller) {
+                client = controller;
+                clients.add(controller);
+                controller.enqueue(': connected\n\n');
+            },
+            cancel() {
+                clients.delete(client);
+            }
+        });
+        return new Response(stream, {
+            headers: { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-store' }
+        });
+    }
+
+    async function output(request: Request) {
+        const path = new URL(request.url).pathname.slice('/editor/out/'.length);
+        if (resources.has(path)) return new Response(Bun.file(resolve(source, path)), {
+            headers: { 'Cache-Control': 'no-store' }
+        });
+        bundles ??= editor().catch((error) => {
+            bundles = undefined;
+            throw error;
+        });
+        const file = (await bundles).get(`out/${path}`);
         return file
             ? new Response(file, { headers: { 'Cache-Control': 'no-store' } })
             : new Response(null, { status: 404 });
     }
-    void watchBuild(source, async (changes) => {
-        if (!changes.length) return;
-        const files = changes.map((file) => relative(source, file).replaceAll('\\', '/'));
-        const isWorkbench = (file: string) => /^(vs|ui)\//.test(file);
-        const workbenchChanged = files.some(isWorkbench);
-        const clientChanged = files.some((file) => !file.includes('/') && /\.(ts|js|html)$/.test(file));
-        if (!workbenchChanged && !clientChanged) return;
-        const [nextClient, nextBundles] = await Promise.all([
-            clientChanged ? workspace() : undefined,
-            workbenchChanged && (bundles || clients.size) ? editor() : undefined
-        ]);
-        if (nextClient) workspaceFiles = nextClient;
-        if (nextBundles) bundles = Promise.resolve(nextBundles);
+
+    void watchBuild([resolve(source, 'vs'), resolve(source, 'ui')], async (files) => {
+        if (bundles) bundles = Promise.resolve(await editor());
         resources = new Set(getResourcePaths(source));
         const event = files.every((file) => file.endsWith('.css')) ? 'css' : 'reload';
         for (const client of clients) client.enqueue(`data: ${event}\n\n`);
         console.log(`[${event}] ${files.join(', ')}`);
     }).catch(console.error);
-    return fetch;
+    const dependencies = Object.fromEntries(
+        [...runtimeFiles()].map(([path, file]) => [`/editor/${path}`, Bun.file(file)])
+    );
+    return { ...dependencies, '/editor/__updates': updates, '/editor/out/*': output };
 }

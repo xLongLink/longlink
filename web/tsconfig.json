@@ -30,6 +30,5 @@
         "tests/editor/*.ts",
         "tests/editor/browser/*.ts",
         "tests/editor/workbench/componentExplorer/playwright/**/*.ts"
-    ],
-    "exclude": ["scripts/editor/core/monacoCore.js"]
+    ]
 }

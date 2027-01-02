@@ -3,14 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { statSync, watch } from 'node:fs';
+import { watch } from 'node:fs';
 import path from 'node:path';
 
 export async function watchBuild(
-    directory: string,
-    build: (changes: string[]) => void | Promise<unknown>,
-    accepts: (file: string, root: string) => boolean = () => true,
-    additionalPaths: readonly string[] = []
+    directories: readonly string[],
+    build: (changes: string[]) => Promise<void>
 ): Promise<void> {
     const pending = new Set<string>();
     let running = false;
@@ -42,31 +40,13 @@ export async function watchBuild(
     const { promise, reject } = Promise.withResolvers<void>();
     const controller = new AbortController();
     try {
-        for (const target of new Set([directory, ...additionalPaths].map((file) => path.resolve(file)))) {
-            const single = !statSync(target).isDirectory();
-            const root = single ? path.dirname(target) : target;
-            watch(root, { recursive: !single, signal: controller.signal }, (_, name) => {
-                if (!name || name.endsWith('.tsbuildinfo')) {
-                    return;
-                }
-                const parts = name.split(path.sep);
-                if (parts.includes('node_modules') || parts.includes('.git')) {
-                    return;
-                }
-                const file = path.join(root, name);
-                if (
-                    (!single || file === target) &&
-                    accepts(file, root) &&
-                    !statSync(file, { throwIfNoEntry: false })?.isDirectory()
-                ) {
-                    pending.add(file);
-                    if (!running) {
-                        schedule();
-                    }
-                }
+        for (const root of directories) {
+            watch(root, { recursive: true, signal: controller.signal }, (_, name) => {
+                if (!name || name.endsWith('.tsbuildinfo')) return;
+                pending.add(path.relative(process.cwd(), path.join(root, name)));
+                if (!running) schedule();
             }).on('error', reject);
         }
-        void run();
         await promise;
     } finally {
         clearTimeout(timer);
