@@ -45,6 +45,7 @@ export default {
         '/site.css': Bun.file('public/site.css'),
         '/install.sh': Bun.file('../ide/install.sh'),
         '/favicon.svg': Bun.file('public/favicon.svg'),
+        '/sample/index.html': Bun.file('public/sample/index.html'),
         '/index.html': (request: Request) => {
             const url = new URL(request.url);
             url.pathname = '/';

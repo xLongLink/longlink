@@ -147,30 +147,6 @@
         [data-workspace-loading] > span {
             mask: url('./workspaces/longlink-loader.svg') center / contain no-repeat;
         }
-        x-document-viewer {
-            display: block;
-            height: 100%;
-            .codicon-files {
-                font-size: 32px;
-            }
-            .hljs-comment {
-                color: var(--secondary);
-            }
-            .hljs-keyword,
-            .hljs-literal {
-                color: light-dark(#8235a2, #cf9fe6);
-            }
-            .hljs-attr,
-            .hljs-title {
-                color: var(--ring);
-            }
-            .hljs-string {
-                color: light-dark(#246c45, #95d3a5);
-            }
-            .hljs-number {
-                color: light-dark(#ad4900, #ffb579);
-            }
-        }
         > main,
         > x-workspaces > main {
             min-height: 100%;

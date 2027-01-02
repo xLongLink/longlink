@@ -28,7 +28,7 @@ export interface Session {
     onReady?: (editor: { hasDirty(): boolean }) => void;
 }
 
-export type SampleSession = Pick<Session, 'account' | 'onReady'> & { openViewer(): void };
+export type SampleSession = Pick<Session, 'account' | 'onReady'>;
 
 export interface WorkspaceWindow extends Window {
     startWorkspace?: (session: Session | SampleSession) => Promise<void>;

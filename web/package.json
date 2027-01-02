@@ -33,8 +33,6 @@
         "@xterm/addon-unicode11": "0.10.0-beta.334",
         "@xterm/addon-webgl": "0.20.0-beta.333",
         "@xterm/xterm": "6.1.0-beta.340",
-        "csv-parse": "^7.0.3",
-        "highlight.js": "^11.13.0",
         "jschardet": "3.1.4",
         "monaco-editor": "0.58.0",
         "svelte": "5",

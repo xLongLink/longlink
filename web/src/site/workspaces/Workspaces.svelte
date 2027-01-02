@@ -5,7 +5,6 @@
     import Connection from '@/site/dialogs/Connection.svelte';
     import { editorsPath } from '@/site/layouts/navigation';
     import { discover } from '@/site/workspaces/discovery';
-    import Viewer from '@/site/workspaces/Viewer.svelte';
     import { Workspace } from '@/site/workspaces/workspace';
     import type { WorkspaceHost } from '@/site/workspaces/workspaces';
     import type { Project, SampleSession, Session } from '@/workbench/browser/session';
@@ -22,16 +21,18 @@
     onDestroy(() => {
         for (const editor of editors.values()) editor.dispose();
     });
-    let sampling = $derived(host.home && !host.user && !host.viewer);
+    let sampling = $derived(host.home && !host.user);
+    let sampleError = $state('');
     $effect(() => {
-        if (!sampling) return;
+        if (!sampling) {
+            sampleError = '';
+            return;
+        }
+        if (sampleError) return;
         const account = untrack(() => host.account);
-        const workspace = new Workspace<SampleSession>(
-            '',
-            { account, openViewer: () => window.open('/#viewer', '_blank', 'noopener') },
-            update,
-            () => host.navigate('/#viewer')
-        );
+        const workspace = new Workspace<SampleSession>('', { account }, update, (message) => {
+            sampleError = message;
+        });
         sample = workspace;
         return () => {
             workspace.dispose();
@@ -116,7 +117,7 @@
         });
 
         if (host.home)
-            document.title = `${current?.frame.title ?? sample?.frame.title ?? (host.user ? 'Connected editors' : 'Document viewer')} | LongLink`;
+            document.title = host.user ? `${current?.frame.title ?? 'Connected editors'} | LongLink` : 'LongLink';
         sample?.setVisible(sample.ready);
         for (const editor of editors.values()) {
             editor.setVisible(editor === current && editor.ready);
@@ -131,10 +132,16 @@
 {#if sample}
     <div class="contents" use:frame={sample}></div>
 {/if}
-{#if host.home && !host.user && host.viewer}
-    <x-document-viewer>
-        <Viewer signIn={host.account.signIn} />
-    </x-document-viewer>
+{#if sampling && sampleError}
+    <div class="grid h-full place-content-center justify-items-center gap-4 p-6 text-center">
+        <p role="alert">{sampleError}</p>
+        <button
+            class="cursor-pointer rounded bg-primary px-4 py-2 text-primary-foreground"
+            onclick={() => (sampleError = '')}
+        >
+            Retry
+        </button>
+    </div>
 {/if}
 {#if host.home && host.user && !current}
     {#if host.connecting}

@@ -50,7 +50,7 @@ import {
     MODERN_ACTIVITY_BAR_INACTIVE_BACKGROUND
 } from '@/workbench/common/theme.js';
 import { IViewDescriptorService, ViewContainerLocation } from '@/workbench/common/views.js';
-import { IWorkbenchEnvironmentService } from '@/workbench/services/environment/common/environmentService.js';
+import { IBrowserWorkbenchEnvironmentService } from '@/workbench/services/environment/browser/environmentService.js';
 import { IExtensionService } from '@/workbench/services/extensions/common/extensions.js';
 import { IHostService } from '@/workbench/services/host/browser/host.js';
 import {
@@ -517,8 +517,8 @@ export class ActivityBarCompositeBar extends PaneCompositeBar {
         @IViewDescriptorService viewDescriptorService: IViewDescriptorService,
         @IViewsService viewService: IViewsService,
         @IContextKeyService contextKeyService: IContextKeyService,
-        @IWorkbenchEnvironmentService
-        environmentService: IWorkbenchEnvironmentService,
+        @IBrowserWorkbenchEnvironmentService
+        environmentService: IBrowserWorkbenchEnvironmentService,
         @IConfigurationService
         private readonly configurationService: IConfigurationService,
         @IMenuService private readonly menuService: IMenuService,
@@ -528,6 +528,7 @@ export class ActivityBarCompositeBar extends PaneCompositeBar {
             location,
             {
                 ...options,
+                sampleWorkspace: environmentService.options?.sampleWorkspace,
                 fillExtraContextMenuActions: (actions, e) => {
                     options.fillExtraContextMenuActions(actions, e);
                     this.fillContextMenuActions(actions, e);
@@ -546,7 +547,7 @@ export class ActivityBarCompositeBar extends PaneCompositeBar {
             configurationService
         );
 
-        if (globalActivities) {
+        if (globalActivities && !environmentService.options?.sampleWorkspace) {
             this.globalCompositeBar = this._register(
                 instantiationService.createInstance(
                     GlobalCompositeBar,
