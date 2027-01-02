@@ -21,7 +21,7 @@
         "@dicebear/core": "11.2.0",
         "@dicebear/styles": "11.2.0",
         "@vscode/codicons": "^0.0.46-54",
-        "@vscode/diff": "0.0.2-176",
+        "@vscode/diff": "0.0.2-188",
         "@vscode/iconv-lite-umd": "0.7.1",
         "@vscode/tree-sitter-wasm": "^0.3.1",
         "@xterm/addon-clipboard": "0.3.0-beta.338",
