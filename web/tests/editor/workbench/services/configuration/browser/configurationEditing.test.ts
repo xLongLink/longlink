@@ -35,7 +35,7 @@ import { FilePolicyService } from '@/platform/policy/common/filePolicyService.js
 import { Registry } from '@/platform/registry/common/platform.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 import { UriIdentityService } from '@/platform/uriIdentity/common/uriIdentityService.js';
-import { FileUserDataProvider } from '@/platform/userData/common/fileUserDataProvider.js';
+import { FileUserDataProvider } from '@web/tests/editor/platform/userData/common/fileUserDataProvider.js';
 import {
     InMemoryUserDataProfilesService,
     IUserDataProfilesService

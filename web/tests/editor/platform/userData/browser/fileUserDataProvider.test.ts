@@ -35,7 +35,7 @@ import { InMemoryFileSystemProvider } from '@/platform/files/common/inMemoryFile
 import { NullLogService } from '@/platform/log/common/log.js';
 import product from '@/platform/product/common/product.js';
 import { UriIdentityService } from '@/platform/uriIdentity/common/uriIdentityService.js';
-import { FileUserDataProvider } from '@/platform/userData/common/fileUserDataProvider.js';
+import { FileUserDataProvider } from '@web/tests/editor/platform/userData/common/fileUserDataProvider.js';
 import {
     IUserDataProfilesService,
     UserDataProfilesService

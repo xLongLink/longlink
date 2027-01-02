@@ -11,3 +11,23 @@ export const workers = [
     'workbench/contrib/mediaPreview/browser/imageEncoderWorkerMain',
     'workbench/services/textMate/browser/backgroundTokenization/worker/textMateTokenizationWorker.workerMain'
 ];
+
+export const runtimePackages = [
+    '@vscode/diff',
+    '@vscode/iconv-lite-umd',
+    '@vscode/tree-sitter-wasm',
+    '@xterm/addon-clipboard',
+    '@xterm/addon-image',
+    '@xterm/addon-ligatures',
+    '@xterm/addon-progress',
+    '@xterm/addon-search',
+    '@xterm/addon-serialize',
+    '@xterm/addon-unicode11',
+    '@xterm/addon-webgl',
+    '@xterm/xterm',
+    'jschardet',
+    'katex',
+    'socket.io-client',
+    'vscode-oniguruma',
+    'vscode-textmate'
+];
