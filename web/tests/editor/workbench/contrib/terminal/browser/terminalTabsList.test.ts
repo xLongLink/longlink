@@ -5,23 +5,23 @@
 
 import assert from 'assert';
 
-import { IContextMenuDelegate } from '@/vs/base/browser/contextmenu.js';
-import { $, append, isHTMLElement } from '@/vs/base/browser/dom.js';
-import { StandardMouseEvent } from '@/vs/base/browser/mouseEvent.js';
+import { IContextMenuDelegate } from '@/base/browser/contextmenu.js';
+import { $, append, isHTMLElement } from '@/base/browser/dom.js';
+import { StandardMouseEvent } from '@/base/browser/mouseEvent.js';
 import { IAnchor } from '@/ui/base/contextview/contextview.js';
 import { MenuContentAction } from '@/ui/base/menu/menu.js';
 import { SplitView } from '@/ui/base/splitview/splitview.js';
-import { asPromise } from '@/vs/base/common/async.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { Event } from '@/vs/base/common/event.js';
-import { DisposableStore, isDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { Schemas } from '@/vs/base/common/network.js';
-import { isLinux } from '@/vs/base/common/platform.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { asPromise } from '@/base/common/async.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { Event } from '@/base/common/event.js';
+import { DisposableStore, isDisposable, toDisposable } from '@/base/common/lifecycle.js';
+import { Schemas } from '@/base/common/network.js';
+import { isLinux } from '@/base/common/platform.js';
+import { URI } from '@/base/common/uri.js';
 import { mock, upcastDeepPartial } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IContextMenuMenuDelegate, IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
-import { IShellLaunchConfig } from '@/vs/platform/terminal/common/terminal.js';
+import { IContextMenuMenuDelegate, IContextMenuService } from '@/platform/contextview/browser/contextView.js';
+import { IShellLaunchConfig } from '@/platform/terminal/common/terminal.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 import { TestColorTheme } from '@web/tests/editor/platform/theme/common/testThemeService.js';
 import { spy } from 'sinon';
@@ -34,19 +34,19 @@ import {
     ITerminalGroupService,
     ITerminalInstance,
     ITerminalService
-} from '@/vs/workbench/contrib/terminal/browser/terminal.js';
-import { ITerminalAppearanceCustomization } from '@/vs/workbench/contrib/terminal/browser/terminalActions.js';
+} from '@/workbench/contrib/terminal/browser/terminal.js';
+import { ITerminalAppearanceCustomization } from '@/workbench/contrib/terminal/browser/terminalActions.js';
 import {
     getColorClass,
     getColorStyleContent,
     getStandardColors
-} from '@/vs/workbench/contrib/terminal/browser/terminalIcon.js';
+} from '@/workbench/contrib/terminal/browser/terminalIcon.js';
 import { TerminalTabbedView } from '@/ui/features/terminal/terminalTabbedView.js';
 import {
     TerminalTabList,
     TerminalTabsAccessibilityProvider
 } from '@/ui/features/terminal/terminalTabsList.js';
-import { ITerminalConfiguration } from '@/vs/workbench/contrib/terminal/common/terminal.js';
+import { ITerminalConfiguration } from '@/workbench/contrib/terminal/common/terminal.js';
 import { TestTerminalGroupService, workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 import '@/ui/features/terminal/media/terminal.css';
 

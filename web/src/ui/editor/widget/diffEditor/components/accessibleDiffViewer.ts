@@ -3,16 +3,16 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { addDisposableListener, addStandardDisposableListener, reset } from '@/vs/base/browser/dom.js';
-import { createTrustedTypesPolicy } from '@/vs/base/browser/trustedTypes.js';
+import { addDisposableListener, addStandardDisposableListener, reset } from '@/base/browser/dom.js';
+import { createTrustedTypesPolicy } from '@/base/browser/trustedTypes.js';
 import { ActionBar } from '@/ui/base/actionbar/actionbar.js';
 import { DomScrollableElement } from '@/ui/base/scrollbar/scrollableElement.js';
-import { forEachAdjacent, groupAdjacentBy } from '@/vs/base/common/arrays.js';
-import { asPromise } from '@/vs/base/common/async.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
-import { Disposable, DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { forEachAdjacent, groupAdjacentBy } from '@/base/common/arrays.js';
+import { asPromise } from '@/base/common/async.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { KeyCode, KeyMod } from '@/base/common/keyCodes.js';
+import { Disposable, DisposableStore, toDisposable } from '@/base/common/lifecycle.js';
 import {
     autorun,
     autorunWithStore,
@@ -22,32 +22,32 @@ import {
     observableValue,
     subtransaction,
     transaction
-} from '@/vs/base/common/observable.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import { localize } from '@/vs/nls.js';
+} from '@/base/common/observable.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import { localize } from '@/nls.js';
 import {
     AccessibilitySignal,
     IAccessibilitySignalService
-} from '@/vs/platform/accessibilitySignal/browser/accessibilitySignalService.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { registerIcon } from '@/vs/platform/theme/common/iconRegistry.js';
+} from '@/platform/accessibilitySignal/browser/accessibilitySignalService.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { registerIcon } from '@/platform/theme/common/iconRegistry.js';
 
-import { EditorFontLigatures, EditorOption, IComputedEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
-import { Position } from '@/vs/editor/common/core/position.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { LineRange } from '@/vs/editor/common/core/ranges/lineRange.js';
-import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
-import { DetailedLineRangeMapping, LineRangeMapping } from '@/vs/editor/common/diff/rangeMapping.js';
-import { ILanguageIdCodec } from '@/vs/editor/common/languages.js';
-import { ILanguageService } from '@/vs/editor/common/languages/language.js';
-import { ITextModel, TextModelResolvedOptions } from '@/vs/editor/common/model.js';
-import { LineTokens } from '@/vs/editor/common/tokens/lineTokens.js';
-import { RenderLineInput, renderViewLine2 } from '@/vs/editor/common/viewLayout/viewLineRenderer.js';
-import { ViewLineRenderingData } from '@/vs/editor/common/viewModel.js';
-import { applyFontInfo } from '@/vs/editor/browser/config/domFontInfo.js';
-import { applyStyle } from '@/vs/editor/browser/widget/diffEditor/utils.js';
+import { EditorFontLigatures, EditorOption, IComputedEditorOptions } from '@/editor/common/config/editorOptions.js';
+import { Position } from '@/editor/common/core/position.js';
+import { Range } from '@/editor/common/core/range.js';
+import { LineRange } from '@/editor/common/core/ranges/lineRange.js';
+import { OffsetRange } from '@/editor/common/core/ranges/offsetRange.js';
+import { DetailedLineRangeMapping, LineRangeMapping } from '@/editor/common/diff/rangeMapping.js';
+import { ILanguageIdCodec } from '@/editor/common/languages.js';
+import { ILanguageService } from '@/editor/common/languages/language.js';
+import { ITextModel, TextModelResolvedOptions } from '@/editor/common/model.js';
+import { LineTokens } from '@/editor/common/tokens/lineTokens.js';
+import { RenderLineInput, renderViewLine2 } from '@/editor/common/viewLayout/viewLineRenderer.js';
+import { ViewLineRenderingData } from '@/editor/common/viewModel.js';
+import { applyFontInfo } from '@/editor/browser/config/domFontInfo.js';
+import { applyStyle } from '@/editor/browser/widget/diffEditor/utils.js';
 import '@/ui/editor/widget/diffEditor/components/accessibleDiffViewer.css';
-import { toAction } from '@/vs/base/common/actions.js';
+import { toAction } from '@/base/common/actions.js';
 
 import { DiffEditorEditors } from '@/ui/editor/widget/diffEditor/components/diffEditorEditors.js';
 

@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { TimeoutTimer } from '@/vs/base/common/async.js';
-import { Disposable } from '@/vs/base/common/lifecycle.js';
-import { ScrollbarVisibility } from '@/vs/base/common/scrollable.js';
-import { FastDomNode } from '@/vs/base/browser/fastDomNode.js';
+import { TimeoutTimer } from '@/base/common/async.js';
+import { Disposable } from '@/base/common/lifecycle.js';
+import { ScrollbarVisibility } from '@/base/common/scrollable.js';
+import { FastDomNode } from '@/base/browser/fastDomNode.js';
 
 export class ScrollbarVisibilityController extends Disposable {
     private _visibility: ScrollbarVisibility;

@@ -11,22 +11,22 @@ import {
     EventType,
     getWindow,
     scheduleAtNextAnimationFrame
-} from '@/vs/base/browser/dom.js';
-import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { KeyCode } from '@/vs/base/common/keyCodes.js';
-import { Disposable, DisposableStore, MutableDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { hasKey } from '@/vs/base/common/types.js';
+} from '@/base/browser/dom.js';
+import { StandardKeyboardEvent } from '@/base/browser/keyboardEvent.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { KeyCode } from '@/base/common/keyCodes.js';
+import { Disposable, DisposableStore, MutableDisposable, toDisposable } from '@/base/common/lifecycle.js';
+import { hasKey } from '@/base/common/types.js';
 
 import type { IPartGridRect, PartGridLocation } from '@/ui/workbench/parts/partGrid/partGrid.js';
-import { getPartGridDropAt } from '@/vs/workbench/browser/parts/partGrid/partGridDnd.js';
+import { getPartGridDropAt } from '@/workbench/browser/parts/partGrid/partGridDnd.js';
 import { PART_GRID_MOTION_CLASS } from '@/ui/workbench/parts/partGrid/partGridMotion.js';
 import {
     IPartGridReflowCell,
     IPartGridReflowCellState,
     PART_GRID_REFLOW_DURATION,
     PartGridReflow
-} from '@/vs/workbench/browser/parts/partGrid/partGridReflow.js';
+} from '@/workbench/browser/parts/partGrid/partGridReflow.js';
 
 /**
  * How far, in pixels, the pointer moves before a card lifts, so that a

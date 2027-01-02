@@ -4,17 +4,17 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@/ui/editor/viewParts/viewCursors/viewCursors.css';
-import { getWindow, WindowIntervalTimer } from '@/vs/base/browser/dom.js';
-import { createFastDomNode, FastDomNode } from '@/vs/base/browser/fastDomNode.js';
-import { IntervalTimer, TimeoutTimer } from '@/vs/base/common/async.js';
-import { isHighContrast } from '@/vs/platform/theme/common/theme.js';
-import { registerThemingParticipant } from '@/vs/platform/theme/common/themeService.js';
+import { getWindow, WindowIntervalTimer } from '@/base/browser/dom.js';
+import { createFastDomNode, FastDomNode } from '@/base/browser/fastDomNode.js';
+import { IntervalTimer, TimeoutTimer } from '@/base/common/async.js';
+import { isHighContrast } from '@/platform/theme/common/theme.js';
+import { registerThemingParticipant } from '@/platform/theme/common/themeService.js';
 
 import {
     EditorOption,
     TextEditorCursorBlinkingStyle,
     TextEditorCursorStyle
-} from '@/vs/editor/common/config/editorOptions.js';
+} from '@/editor/common/config/editorOptions.js';
 import {
     editorCursorBackground,
     editorCursorForeground,
@@ -22,11 +22,11 @@ import {
     editorMultiCursorPrimaryForeground,
     editorMultiCursorSecondaryBackground,
     editorMultiCursorSecondaryForeground
-} from '@/vs/editor/common/core/editorColorRegistry.js';
-import { Position } from '@/vs/editor/common/core/position.js';
-import { CursorChangeReason } from '@/vs/editor/common/cursorEvents.js';
-import * as viewEvents from '@/vs/editor/common/viewEvents.js';
-import { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
+} from '@/editor/common/core/editorColorRegistry.js';
+import { Position } from '@/editor/common/core/position.js';
+import { CursorChangeReason } from '@/editor/common/cursorEvents.js';
+import * as viewEvents from '@/editor/common/viewEvents.js';
+import { ViewContext } from '@/editor/common/viewModel/viewContext.js';
 import { RenderingContext, RestrictedRenderingContext } from '@/ui/editor/view/renderingContext.js';
 import { ViewPart } from '@/ui/editor/view/viewPart.js';
 import { CursorPlurality, IViewCursorRenderData, ViewCursor } from '@/ui/editor/viewParts/viewCursors/viewCursor.js';

@@ -3,33 +3,33 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { isActiveDocument, reset } from '@/vs/base/browser/dom.js';
+import { isActiveDocument, reset } from '@/base/browser/dom.js';
 import { BaseActionViewItem, IBaseActionViewItemOptions } from '@/ui/base/actionbar/actionViewItems.js';
 import { IHoverDelegate } from '@/ui/base/hover/hoverDelegate.js';
 import { getDefaultHoverDelegate } from '@/ui/base/hover/hoverDelegateFactory.js';
 import { renderIcon } from '@/ui/base/iconLabel/iconLabels.js';
-import { IAction, SubmenuAction } from '@/vs/base/common/actions.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { autorun } from '@/vs/base/common/observable.js';
-import { localize } from '@/vs/nls.js';
+import { IAction, SubmenuAction } from '@/base/common/actions.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { autorun } from '@/base/common/observable.js';
+import { localize } from '@/nls.js';
 import { createActionViewItem } from '@/ui/base/actions/menuEntryActionViewItem.js';
 import {
     HiddenItemStrategy,
     MenuWorkbenchToolBar,
     WorkbenchToolBar
 } from '@/ui/base/actions/toolbar.js';
-import { MenuId, SubmenuItemAction } from '@/vs/platform/actions/common/actions.js';
-import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { IQuickInputService } from '@/vs/platform/quickinput/common/quickInput.js';
+import { MenuId, SubmenuItemAction } from '@/platform/actions/common/actions.js';
+import { IHoverService } from '@/platform/hover/browser/hover.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { IQuickInputService } from '@/platform/quickinput/common/quickInput.js';
 
-import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorGroupsService } from '@/workbench/services/editor/common/editorGroupsService.js';
 import { CommandCenterLabel } from '@/ui/workbench/parts/titlebar/commandCenterLabel.js';
-import { WindowTitle } from '@/vs/workbench/browser/parts/titlebar/windowTitle.js';
+import { WindowTitle } from '@/workbench/browser/parts/titlebar/windowTitle.js';
 
 export class CommandCenterControl {
     private readonly _disposables = new DisposableStore();

@@ -5,39 +5,39 @@
 
 import assert from 'assert';
 
-import { asPromise } from '@/vs/base/common/async.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { Event } from '@/vs/base/common/event.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { asPromise } from '@/base/common/async.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { Event } from '@/base/common/event.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
-import { LanguageFeaturesService } from '@/vs/editor/common/services/languageFeaturesService.js';
-import { IMarkerService } from '@/vs/platform/markers/common/markers.js';
-import { MarkerService } from '@/vs/platform/markers/common/markerService.js';
+import { ILanguageFeaturesService } from '@/editor/common/services/languageFeatures.js';
+import { LanguageFeaturesService } from '@/editor/common/services/languageFeaturesService.js';
+import { IMarkerService } from '@/platform/markers/common/markers.js';
+import { MarkerService } from '@/platform/markers/common/markerService.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
-import { IFileIconTheme, IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { IFileIconTheme, IThemeService } from '@/platform/theme/common/themeService.js';
 
-import { IEditorPaneSelectionChangeEvent } from '@/vs/workbench/common/editor.js';
+import { IEditorPaneSelectionChangeEvent } from '@/workbench/common/editor.js';
 import {
     NotebookCellOutline
 } from '@/ui/features/notebook/contrib/outline/notebookOutline.js';
-import { NotebookOutlineCreator } from '@/vs/workbench/contrib/notebook/browser/contrib/outline/notebookOutline.contribution.js';
+import { NotebookOutlineCreator } from '@/workbench/contrib/notebook/browser/contrib/outline/notebookOutline.contribution.js';
 import {
     IActiveNotebookEditor,
     INotebookEditorPane
-} from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+} from '@/workbench/contrib/notebook/browser/notebookBrowser.js';
 import {
     INotebookOutlineEntryFactory,
     NotebookOutlineEntryFactory
-} from '@/vs/workbench/contrib/notebook/browser/viewModel/notebookOutlineEntryFactory.js';
+} from '@/workbench/contrib/notebook/browser/viewModel/notebookOutlineEntryFactory.js';
 import {
     CellKind,
     IOutputDto,
     NotebookCellMetadata
-} from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
-import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
-import { OutlineTarget } from '@/vs/workbench/services/outline/browser/outline.js';
+} from '@/workbench/contrib/notebook/common/notebookCommon.js';
+import { IEditorService } from '@/workbench/services/editor/common/editorService.js';
+import { OutlineTarget } from '@/workbench/services/outline/browser/outline.js';
 import { setupInstantiationService, withTestNotebook } from '@web/tests/editor/workbench/contrib/notebook/browser/testNotebookEditor.js';
 
 suite('Notebook Outline', function () {

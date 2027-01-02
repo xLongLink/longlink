@@ -3,48 +3,48 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { isFirefox } from '@/vs/base/browser/browser.js';
-import { addDisposableListener, EventType, getWindow, getWindowById } from '@/vs/base/browser/dom.js';
-import { parentOriginHash } from '@/vs/base/browser/iframe.js';
-import { IMouseWheelEvent } from '@/vs/base/browser/mouseEvent.js';
-import { CodeWindow } from '@/vs/base/browser/window.js';
-import { ThrottledDelayer } from '@/vs/base/common/async.js';
-import { CancellationTokenSource } from '@/vs/base/common/cancellation.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { Lazy } from '@/vs/base/common/lazy.js';
+import { isFirefox } from '@/base/browser/browser.js';
+import { addDisposableListener, EventType, getWindow, getWindowById } from '@/base/browser/dom.js';
+import { parentOriginHash } from '@/base/browser/iframe.js';
+import { IMouseWheelEvent } from '@/base/browser/mouseEvent.js';
+import { CodeWindow } from '@/base/browser/window.js';
+import { ThrottledDelayer } from '@/base/common/async.js';
+import { CancellationTokenSource } from '@/base/common/cancellation.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { Lazy } from '@/base/common/lazy.js';
 import {
     Disposable,
     DisposableStore,
     IDisposable,
     MutableDisposable,
     toDisposable
-} from '@/vs/base/common/lifecycle.js';
-import { COI } from '@/vs/base/common/network.js';
-import { observableValue } from '@/vs/base/common/observable.js';
-import { listenStream } from '@/vs/base/common/stream.js';
-import { URI } from '@/vs/base/common/uri.js';
-import { generateUuid } from '@/vs/base/common/uuid.js';
-import { localize } from '@/vs/nls.js';
-import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
-import { MenuId } from '@/vs/platform/actions/common/actions.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
-import { ExtensionIdentifier } from '@/vs/platform/extensions/common/extensions.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { ILogService } from '@/vs/platform/log/common/log.js';
-import { INotificationService } from '@/vs/platform/notification/common/notification.js';
+} from '@/base/common/lifecycle.js';
+import { COI } from '@/base/common/network.js';
+import { observableValue } from '@/base/common/observable.js';
+import { listenStream } from '@/base/common/stream.js';
+import { URI } from '@/base/common/uri.js';
+import { generateUuid } from '@/base/common/uuid.js';
+import { localize } from '@/nls.js';
+import { IAccessibilityService } from '@/platform/accessibility/common/accessibility.js';
+import { MenuId } from '@/platform/actions/common/actions.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/platform/contextview/browser/contextView.js';
+import { ExtensionIdentifier } from '@/platform/extensions/common/extensions.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { ILogService } from '@/platform/log/common/log.js';
+import { INotificationService } from '@/platform/notification/common/notification.js';
 
-import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { IWorkbenchEnvironmentService } from '@/workbench/services/environment/common/environmentService.js';
 import {
     decodeAuthority,
     webviewGenericCspSource,
     webviewMouseActivityEvent,
     webviewRootResourceAuthority
-} from '@/vs/workbench/contrib/webview/common/webview.js';
-import { loadLocalResource, WebviewResourceResponse } from '@/vs/workbench/contrib/webview/browser/resourceLoading.js';
-import { WebviewThemeDataProvider } from '@/vs/workbench/contrib/webview/browser/themeing.js';
+} from '@/workbench/contrib/webview/common/webview.js';
+import { loadLocalResource, WebviewResourceResponse } from '@/workbench/contrib/webview/browser/resourceLoading.js';
+import { WebviewThemeDataProvider } from '@/workbench/contrib/webview/browser/themeing.js';
 import {
     areWebviewContentOptionsEqual,
     IWebviewElement,
@@ -53,9 +53,9 @@ import {
     WebviewInitInfo,
     WebviewMessageReceivedEvent,
     WebviewOptions
-} from '@/vs/workbench/contrib/webview/browser/webview.js';
+} from '@/workbench/contrib/webview/browser/webview.js';
 import { WebviewFindDelegate, WebviewFindWidget } from '@/ui/features/webview/webviewFindWidget.js';
-import { FromWebviewMessage, KeyEvent, ToWebviewMessage, WebViewDragEvent } from '@/vs/workbench/contrib/webview/browser/webviewMessages.js';
+import { FromWebviewMessage, KeyEvent, ToWebviewMessage, WebViewDragEvent } from '@/workbench/contrib/webview/browser/webviewMessages.js';
 
 interface WebviewContent {
     readonly html: string;

@@ -3,38 +3,38 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
 import '@/ui/features/interactive/media/interactive.css';
-import * as DOM from '@/vs/base/browser/dom.js';
-import * as domStylesheets from '@/vs/base/browser/domStylesheets.js';
+import * as DOM from '@/base/browser/dom.js';
+import * as domStylesheets from '@/base/browser/domStylesheets.js';
 import { ToolBar } from '@/ui/base/toolbar/toolbar.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { DisposableStore, MutableDisposable } from '@/vs/base/common/lifecycle.js';
-import { isEqual } from '@/vs/base/common/resources.js';
-import { EditorExtensionsRegistry } from '@/vs/editor/browser/editorExtensions.js';
-import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { DisposableStore, MutableDisposable } from '@/base/common/lifecycle.js';
+import { isEqual } from '@/base/common/resources.js';
+import { EditorExtensionsRegistry } from '@/editor/browser/editorExtensions.js';
+import { ICodeEditorService } from '@/editor/browser/services/codeEditorService.js';
 import { CodeEditorWidget } from '@/ui/editor/widget/codeEditor/codeEditorWidget.js';
-import { ICursorPositionChangedEvent } from '@/vs/editor/common/cursorEvents.js';
-import { ICodeEditorViewState, ICompositeCodeEditor } from '@/vs/editor/common/editorCommon.js';
-import { ILanguageService } from '@/vs/editor/common/languages/language.js';
-import { PLAINTEXT_LANGUAGE_ID } from '@/vs/editor/common/languages/modesRegistry.js';
-import { ITextResourceConfigurationService } from '@/vs/editor/common/services/textResourceConfiguration.js';
-import { ContextMenuController } from '@/vs/editor/contrib/contextmenu/browser/contextmenu.js';
-import { MarkerController } from '@/vs/editor/contrib/gotoError/browser/gotoError.js';
-import { ParameterHintsController } from '@/vs/editor/contrib/parameterHints/browser/parameterHints.js';
-import { SuggestController } from '@/vs/editor/contrib/suggest/browser/suggestController.js';
+import { ICursorPositionChangedEvent } from '@/editor/common/cursorEvents.js';
+import { ICodeEditorViewState, ICompositeCodeEditor } from '@/editor/common/editorCommon.js';
+import { ILanguageService } from '@/editor/common/languages/language.js';
+import { PLAINTEXT_LANGUAGE_ID } from '@/editor/common/languages/modesRegistry.js';
+import { ITextResourceConfigurationService } from '@/editor/common/services/textResourceConfiguration.js';
+import { ContextMenuController } from '@/editor/contrib/contextmenu/browser/contextmenu.js';
+import { MarkerController } from '@/editor/contrib/gotoError/browser/gotoError.js';
+import { ParameterHintsController } from '@/editor/contrib/parameterHints/browser/parameterHints.js';
+import { SuggestController } from '@/editor/contrib/suggest/browser/suggestController.js';
 import { createActionViewItem, getActionBarActions } from '@/ui/base/actions/menuEntryActionViewItem.js';
-import { IMenuService, MenuId } from '@/vs/platform/actions/common/actions.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
-import { ITextEditorOptions, TextEditorSelectionSource } from '@/vs/platform/editor/common/editor.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { IStorageService } from '@/vs/platform/storage/common/storage.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { IMenuService, MenuId } from '@/platform/actions/common/actions.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/platform/contextview/browser/contextView.js';
+import { ITextEditorOptions, TextEditorSelectionSource } from '@/platform/editor/common/editor.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { IStorageService } from '@/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
 
 import { EditorPane } from '@/ui/workbench/parts/editor/editorPane.js';
 import {
@@ -44,46 +44,46 @@ import {
     IEditorPaneScrollPosition,
     IEditorPaneSelectionChangeEvent,
     IEditorPaneWithScrolling
-} from '@/vs/workbench/common/editor.js';
-import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+} from '@/workbench/common/editor.js';
+import { EditorInput } from '@/workbench/common/editor/editorInput.js';
 import {
     GroupsOrder,
     IEditorGroup,
     IEditorGroupsService
-} from '@/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
-import { MenuPreventer } from '@/vs/workbench/contrib/codeEditor/browser/menuPreventer.js';
-import { SelectionClipboardContributionID } from '@/vs/workbench/contrib/codeEditor/browser/selectionClipboard.js';
-import { getSimpleEditorOptions } from '@/vs/workbench/contrib/codeEditor/browser/simpleEditorOptions.js';
+} from '@/workbench/services/editor/common/editorGroupsService.js';
+import { IExtensionService } from '@/workbench/services/extensions/common/extensions.js';
+import { MenuPreventer } from '@/workbench/contrib/codeEditor/browser/menuPreventer.js';
+import { SelectionClipboardContributionID } from '@/workbench/contrib/codeEditor/browser/selectionClipboard.js';
+import { getSimpleEditorOptions } from '@/workbench/contrib/codeEditor/browser/simpleEditorOptions.js';
 import {
     ExecutionStateCellStatusBarContrib,
     TimerCellStatusBarContrib
-} from '@/vs/workbench/contrib/notebook/browser/contrib/cellStatusBar/executionStatusBarItemController.js';
+} from '@/workbench/contrib/notebook/browser/contrib/cellStatusBar/executionStatusBarItemController.js';
 import { NotebookFindContrib } from '@/ui/features/notebook/contrib/find/notebookFindWidget.js';
 import {
     ICellViewModel,
     INotebookEditorOptions,
     INotebookEditorViewState
-} from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
-import { NotebookEditorExtensionsRegistry } from '@/vs/workbench/contrib/notebook/browser/notebookEditorExtensions.js';
+} from '@/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { NotebookEditorExtensionsRegistry } from '@/workbench/contrib/notebook/browser/notebookEditorExtensions.js';
 import { NotebookEditorWidget } from '@/ui/features/notebook/notebookEditorWidget.js';
-import { NotebookOptions } from '@/vs/workbench/contrib/notebook/browser/notebookOptions.js';
-import { IBorrowValue, INotebookEditorService } from '@/vs/workbench/contrib/notebook/browser/services/notebookEditorService.js';
-import { INTERACTIVE_WINDOW_EDITOR_ID } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
-import { NOTEBOOK_KERNEL } from '@/vs/workbench/contrib/notebook/common/notebookContextKeys.js';
+import { NotebookOptions } from '@/workbench/contrib/notebook/browser/notebookOptions.js';
+import { IBorrowValue, INotebookEditorService } from '@/workbench/contrib/notebook/browser/services/notebookEditorService.js';
+import { INTERACTIVE_WINDOW_EDITOR_ID } from '@/workbench/contrib/notebook/common/notebookCommon.js';
+import { NOTEBOOK_KERNEL } from '@/workbench/contrib/notebook/common/notebookContextKeys.js';
 import {
     INotebookExecutionStateService,
     NotebookExecutionType
-} from '@/vs/workbench/contrib/notebook/common/notebookExecutionStateService.js';
-import { INotebookKernelService } from '@/vs/workbench/contrib/notebook/common/notebookKernelService.js';
-import { INTERACTIVE_INPUT_CURSOR_BOUNDARY, ReplEditorSettings } from '@/vs/workbench/contrib/interactive/browser/interactiveCommon.js';
-import { InteractiveEditorInput } from '@/vs/workbench/contrib/interactive/browser/interactiveEditorInput.js';
+} from '@/workbench/contrib/notebook/common/notebookExecutionStateService.js';
+import { INotebookKernelService } from '@/workbench/contrib/notebook/common/notebookKernelService.js';
+import { INTERACTIVE_INPUT_CURSOR_BOUNDARY, ReplEditorSettings } from '@/workbench/contrib/interactive/browser/interactiveCommon.js';
+import { InteractiveEditorInput } from '@/workbench/contrib/interactive/browser/interactiveEditorInput.js';
 import '@/ui/features/interactive/interactiveEditor.css';
-import { deepClone } from '@/vs/base/common/objects.js';
-import { IEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
-import { ContentHoverController } from '@/vs/editor/contrib/hover/browser/contentHoverController.js';
-import { GlyphHoverController } from '@/vs/editor/contrib/hover/browser/glyphHoverController.js';
-import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
+import { deepClone } from '@/base/common/objects.js';
+import { IEditorOptions } from '@/editor/common/config/editorOptions.js';
+import { ContentHoverController } from '@/editor/contrib/hover/browser/contentHoverController.js';
+import { GlyphHoverController } from '@/editor/contrib/hover/browser/glyphHoverController.js';
+import { ServiceCollection } from '@/platform/instantiation/common/serviceCollection.js';
 
 import { ReplEditorControl } from '@/ui/features/replNotebook/replEditor.js';
 import { ReplInputHintContentWidget } from '@/ui/features/interactive/replInputHintContentWidget.js';

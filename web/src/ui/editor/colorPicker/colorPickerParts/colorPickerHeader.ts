@@ -4,15 +4,15 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@/ui/editor/colorPicker/colorPicker.css';
-import * as dom from '@/vs/base/browser/dom.js';
-import { Color } from '@/vs/base/common/color.js';
-import { Disposable } from '@/vs/base/common/lifecycle.js';
-import { localize } from '@/vs/nls.js';
-import { editorHoverBackground } from '@/vs/platform/theme/common/colorRegistry.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import * as dom from '@/base/browser/dom.js';
+import { Color } from '@/base/common/color.js';
+import { Disposable } from '@/base/common/lifecycle.js';
+import { localize } from '@/nls.js';
+import { editorHoverBackground } from '@/platform/theme/common/colorRegistry.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
 
-import { ColorPickerModel } from '@/vs/editor/contrib/colorPicker/browser/colorPickerModel.js';
-import { ColorPickerWidgetType } from '@/vs/editor/contrib/colorPicker/browser/colorPickerParticipantUtils.js';
+import { ColorPickerModel } from '@/editor/contrib/colorPicker/browser/colorPickerModel.js';
+import { ColorPickerWidgetType } from '@/editor/contrib/colorPicker/browser/colorPickerParticipantUtils.js';
 import { CloseButton } from '@/ui/editor/colorPicker/colorPickerParts/colorPickerCloseButton.js';
 
 const $ = dom.$;

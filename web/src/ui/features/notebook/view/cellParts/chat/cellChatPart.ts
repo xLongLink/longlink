@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { ICellViewModel, INotebookEditorDelegate } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { ICellViewModel, INotebookEditorDelegate } from '@/workbench/contrib/notebook/browser/notebookBrowser.js';
 import { CellContentPart } from '@/ui/features/notebook/view/cellPart.js';
 
 export class CellChatPart extends CellContentPart {

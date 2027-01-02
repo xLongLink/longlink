@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Color } from '@/vs/base/common/color.js';
+import { Color } from '@/base/common/color.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { Registry } from '@/vs/platform/registry/common/platform.js';
-import { Extensions, IColorRegistry } from '@/vs/platform/theme/common/colorRegistry.js';
+import { Registry } from '@/platform/registry/common/platform.js';
+import { Extensions, IColorRegistry } from '@/platform/theme/common/colorRegistry.js';
 
 suite('ColorRegistry', () => {
     if (process.env.VSCODE_COLOR_REGISTRY_EXPORT) {

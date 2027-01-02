@@ -3,39 +3,39 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@/vs/base/browser/dom.js';
+import * as dom from '@/base/browser/dom.js';
 import { HoverPosition } from '@/ui/base/hover/hoverWidget.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { LinkedText } from '@/vs/base/common/linkedText.js';
-import Severity from '@/vs/base/common/severity.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { DisposableStore, toDisposable } from '@/base/common/lifecycle.js';
+import { LinkedText } from '@/base/common/linkedText.js';
+import Severity from '@/base/common/severity.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
-import { IActiveCodeEditor, ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
-import { EditorType } from '@/vs/editor/common/editorCommon.js';
-import { ITextModel } from '@/vs/editor/common/model.js';
-import { nativeHoverDelegate } from '@/vs/platform/hover/browser/hover.js';
+import { IActiveCodeEditor, ICodeEditor } from '@/editor/browser/editorBrowser.js';
+import { EditorType } from '@/editor/common/editorCommon.js';
+import { ITextModel } from '@/editor/common/model.js';
+import { nativeHoverDelegate } from '@/platform/hover/browser/hover.js';
 import { HoverWidget } from '@/ui/base/hover/workbenchHoverWidget.js';
-import { getSingletonServiceDescriptors } from '@/vs/platform/instantiation/common/extensions.js';
+import { getSingletonServiceDescriptors } from '@/platform/instantiation/common/extensions.js';
 import {
     IMarkdownRendererService,
     MarkdownRendererService
-} from '@/vs/platform/markdown/browser/markdownRenderer.js';
+} from '@/platform/markdown/browser/markdownRenderer.js';
 
 import { StatusbarEntryItem } from '@/ui/workbench/parts/statusbar/statusbarItem.js';
-import { LanguageStatusContribution } from '@/vs/workbench/contrib/languageStatus/browser/languageStatus.js';
-import { IEditorGroupsService, IEditorPart } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { LanguageStatusContribution } from '@/workbench/contrib/languageStatus/browser/languageStatus.js';
+import { IEditorGroupsService, IEditorPart } from '@/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/workbench/services/editor/common/editorService.js';
 import {
     ILanguageStatus,
     ILanguageStatusService,
     LanguageStatusServiceImpl
-} from '@/vs/workbench/services/languageStatus/common/languageStatusService.js';
+} from '@/workbench/services/languageStatus/common/languageStatusService.js';
 import {
     IStatusbarEntry,
     IStatusbarEntryAccessor,
     IStatusbarService
-} from '@/vs/workbench/services/statusbar/browser/statusbar.js';
+} from '@/workbench/services/statusbar/browser/statusbar.js';
 import {
     ComponentFixtureContext,
     createEditorServices,

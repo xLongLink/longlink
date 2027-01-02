@@ -3,20 +3,20 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { $, append } from '@/vs/base/browser/dom.js';
+import { $, append } from '@/base/browser/dom.js';
 import { BaseActionViewItem } from '@/ui/base/actionbar/actionViewItems.js';
 import { ILabelRenderer } from '@/ui/base/dropdown/dropdown.js';
 import { getBaseLayerHoverDelegate } from '@/ui/base/hover/hoverDelegate2.js';
 import { getDefaultHoverDelegate } from '@/ui/base/hover/hoverDelegateFactory.js';
-import { IAction } from '@/vs/base/common/actions.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { IDisposable } from '@/vs/base/common/lifecycle.js';
+import { IAction } from '@/base/common/actions.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { IDisposable } from '@/base/common/lifecycle.js';
 
-import { IActionWidgetService } from '@/vs/platform/actionWidget/browser/actionWidget.js';
+import { IActionWidgetService } from '@/platform/actionWidget/browser/actionWidget.js';
 import { ActionWidgetDropdown, IActionWidgetDropdownOptions } from '@/ui/base/actionWidget/actionWidgetDropdown.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
 
 /**
  * Action view item for the custom action widget dropdown widget.

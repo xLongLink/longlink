@@ -7,18 +7,18 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { TextReplacement } from '@/vs/editor/common/core/edits/textEdit.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { TextEditInfo } from '@/vs/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/beforeEditPositionMapper.js';
-import { combineTextEditInfos } from '@/vs/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/combineTextEditInfos.js';
+import { TextReplacement } from '@/editor/common/core/edits/textEdit.js';
+import { Range } from '@/editor/common/core/range.js';
+import { TextEditInfo } from '@/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/beforeEditPositionMapper.js';
+import { combineTextEditInfos } from '@/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/combineTextEditInfos.js';
 import {
     lengthAdd,
     lengthToObj,
     lengthToPosition,
     positionToLength,
     toLength
-} from '@/vs/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/length.js';
-import { TextModel } from '@/vs/editor/common/model/textModel.js';
+} from '@/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/length.js';
+import { TextModel } from '@/editor/common/model/textModel.js';
 import { Random } from '@web/tests/editor/editor/common/core/random.js';
 import { createTextModel } from '@web/tests/editor/editor/common/testTextModel.js';
 

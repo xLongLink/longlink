@@ -5,11 +5,11 @@
 
 import assert from 'assert';
 
-import { timeout } from '@/vs/base/common/async.js';
-import { streamToBuffer, VSBuffer } from '@/vs/base/common/buffer.js';
-import { Schemas } from '@/vs/base/common/network.js';
-import { joinPath } from '@/vs/base/common/resources.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { timeout } from '@/base/common/async.js';
+import { streamToBuffer, VSBuffer } from '@/base/common/buffer.js';
+import { Schemas } from '@/base/common/network.js';
+import { joinPath } from '@/base/common/resources.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 import {
@@ -18,10 +18,10 @@ import {
     FileOperationEvent,
     FileSystemProviderCapabilities,
     IFileStat
-} from '@/vs/platform/files/common/files.js';
-import { FileService } from '@/vs/platform/files/common/fileService.js';
-import { InMemoryFileSystemProvider } from '@/vs/platform/files/common/inMemoryFilesystemProvider.js';
-import { NullLogService } from '@/vs/platform/log/common/log.js';
+} from '@/platform/files/common/files.js';
+import { FileService } from '@/platform/files/common/fileService.js';
+import { InMemoryFileSystemProvider } from '@/platform/files/common/inMemoryFilesystemProvider.js';
+import { NullLogService } from '@/platform/log/common/log.js';
 
 function getByName(root: IFileStat, name: string): IFileStat | undefined {
     if (root.children === undefined) {

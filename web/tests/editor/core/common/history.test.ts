@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 import assert from 'assert';
 
-import { HistoryNavigator, HistoryNavigator2 } from '@/vs/base/common/history.js';
+import { HistoryNavigator, HistoryNavigator2 } from '@/base/common/history.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 suite('History Navigator', () => {

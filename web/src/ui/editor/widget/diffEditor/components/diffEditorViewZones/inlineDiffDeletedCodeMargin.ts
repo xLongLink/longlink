@@ -3,25 +3,25 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { addStandardDisposableListener, getDomNodePagePosition } from '@/vs/base/browser/dom.js';
-import { Action } from '@/vs/base/common/actions.js';
-import { asPromise } from '@/vs/base/common/async.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { Disposable } from '@/vs/base/common/lifecycle.js';
-import { isIOS } from '@/vs/base/common/platform.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import { localize } from '@/vs/nls.js';
-import { IClipboardService } from '@/vs/platform/clipboard/common/clipboardService.js';
-import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { addStandardDisposableListener, getDomNodePagePosition } from '@/base/browser/dom.js';
+import { Action } from '@/base/common/actions.js';
+import { asPromise } from '@/base/common/async.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { Disposable } from '@/base/common/lifecycle.js';
+import { isIOS } from '@/base/common/platform.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import { localize } from '@/nls.js';
+import { IClipboardService } from '@/platform/clipboard/common/clipboardService.js';
+import { IContextMenuService } from '@/platform/contextview/browser/contextView.js';
 
-import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
-import { DetailedLineRangeMapping } from '@/vs/editor/common/diff/rangeMapping.js';
-import { EndOfLineSequence, ITextModel } from '@/vs/editor/common/model.js';
-import { IEditorMouseEvent, MouseTargetType } from '@/vs/editor/browser/editorBrowser.js';
+import { EditorOption } from '@/editor/common/config/editorOptions.js';
+import { DetailedLineRangeMapping } from '@/editor/common/diff/rangeMapping.js';
+import { EndOfLineSequence, ITextModel } from '@/editor/common/model.js';
+import { IEditorMouseEvent, MouseTargetType } from '@/editor/browser/editorBrowser.js';
 import { CodeEditorWidget } from '@/ui/editor/widget/codeEditor/codeEditorWidget.js';
 import { DiffEditorWidget } from '@/ui/editor/widget/diffEditor/diffEditorWidget.js';
-import { enableCopySelection } from '@/vs/editor/browser/widget/diffEditor/components/diffEditorViewZones/copySelection.js';
-import { RenderLinesResult } from '@/vs/editor/browser/widget/diffEditor/components/diffEditorViewZones/renderLines.js';
+import { enableCopySelection } from '@/editor/browser/widget/diffEditor/components/diffEditorViewZones/copySelection.js';
+import { RenderLinesResult } from '@/editor/browser/widget/diffEditor/components/diffEditorViewZones/renderLines.js';
 
 export class InlineDiffDeletedCodeMargin extends Disposable {
     private readonly _diffActions: HTMLElement;

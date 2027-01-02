@@ -5,39 +5,39 @@
 
 import assert from 'assert';
 
-import { $, addDisposableListener, append, DragAndDropObserver } from '@/vs/base/browser/dom.js';
-import { mainWindow } from '@/vs/base/browser/window.js';
-import { asPromise } from '@/vs/base/common/async.js';
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
-import { isMacintosh } from '@/vs/base/common/platform.js';
+import { $, addDisposableListener, append, DragAndDropObserver } from '@/base/browser/dom.js';
+import { mainWindow } from '@/base/browser/window.js';
+import { asPromise } from '@/base/common/async.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
+import { isMacintosh } from '@/base/common/platform.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ITreeViewsDnDService } from '@/vs/editor/common/services/treeViewsDndService.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
-import { LocalSelectionTransfer } from '@/vs/platform/dnd/browser/dnd.js';
+import { ITreeViewsDnDService } from '@/editor/common/services/treeViewsDndService.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IDialogService } from '@/platform/dialogs/common/dialogs.js';
+import { LocalSelectionTransfer } from '@/platform/dnd/browser/dnd.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 import { TestThemeService } from '@web/tests/editor/platform/theme/common/testThemeService.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
-import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
+import { IWorkspaceContextService } from '@/platform/workspace/common/workspace.js';
 
 import {
     DraggedEditorGroupIdentifier,
     DraggedEditorIdentifier,
     registerContentDropTarget,
     registerInputDropTarget
-} from '@/vs/workbench/browser/dnd.js';
+} from '@/workbench/browser/dnd.js';
 import {
     DEFAULT_EDITOR_MIN_DIMENSIONS,
     DEFAULT_EDITOR_PART_OPTIONS,
     GroupTransferKind,
     IEditorGroupsView,
     IEditorGroupView
-} from '@/vs/workbench/browser/parts/editor/editor.js';
+} from '@/workbench/browser/parts/editor/editor.js';
 import { EditorDropTarget } from '@/ui/workbench/parts/editor/editorDropTarget.js';
-import { EditorInputCapabilities, EditorInputWithOptions, GroupIdentifier } from '@/vs/workbench/common/editor.js';
-import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { EditorInputCapabilities, EditorInputWithOptions, GroupIdentifier } from '@/workbench/common/editor.js';
+import { EditorInput } from '@/workbench/common/editor/editorInput.js';
 import {
     GroupDirection,
     IEditorGroup,
@@ -45,8 +45,8 @@ import {
     IEditorPart,
     IMergeGroupOptions,
     MergeGroupMode
-} from '@/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+} from '@/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/workbench/services/editor/common/editorService.js';
 
 suite('EditorDropTarget', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

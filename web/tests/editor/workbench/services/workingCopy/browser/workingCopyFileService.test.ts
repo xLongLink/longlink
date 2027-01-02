@@ -5,21 +5,21 @@
 
 import assert from 'assert';
 
-import { asPromise, timeout } from '@/vs/base/common/async.js';
-import { VSBuffer } from '@/vs/base/common/buffer.js';
-import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { asPromise, timeout } from '@/base/common/async.js';
+import { VSBuffer } from '@/base/common/buffer.js';
+import { CancellationToken, CancellationTokenSource } from '@/base/common/cancellation.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite, toResource } from '@web/tests/editor/core/common/utils.js';
-import { FileOperation } from '@/vs/platform/files/common/files.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { FileOperation } from '@/platform/files/common/files.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
 
-import { TextFileEditorModel } from '@/vs/workbench/services/textfile/common/textFileEditorModel.js';
-import { TextFileEditorModelManager } from '@/vs/workbench/services/textfile/common/textFileEditorModelManager.js';
+import { TextFileEditorModel } from '@/workbench/services/textfile/common/textFileEditorModel.js';
+import { TextFileEditorModelManager } from '@/workbench/services/textfile/common/textFileEditorModelManager.js';
 import {
     ICopyOperation,
     WorkingCopyFileOperationCancellationError
-} from '@/vs/workbench/services/workingCopy/common/workingCopyFileService.js';
+} from '@/workbench/services/workingCopy/common/workingCopyFileService.js';
 import {
     ITestTextFileEditorModelManager,
     TestServiceAccessor,

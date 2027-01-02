@@ -5,8 +5,8 @@
 
 import assert from 'assert';
 
-import { asPromise } from '@/vs/base/common/async.js';
-import { autorun, observableValue, throttledObservable } from '@/vs/base/common/observable.js';
+import { asPromise } from '@/base/common/async.js';
+import { autorun, observableValue, throttledObservable } from '@/base/common/observable.js';
 import { runWithFakedTimers } from '@web/tests/editor/core/common/timeTravelScheduler.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 

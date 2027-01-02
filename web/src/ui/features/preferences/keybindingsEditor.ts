@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
 import '@/ui/features/preferences/media/keybindingsEditor.css';
-import * as DOM from '@/vs/base/browser/dom.js';
+import * as DOM from '@/base/browser/dom.js';
 import { ActionBar } from '@/ui/base/actionbar/actionbar.js';
 import { IActionViewItemOptions } from '@/ui/base/actionbar/actionViewItems.js';
 import { HighlightedLabel } from '@/ui/base/highlightedlabel/highlightedLabel.js';
@@ -17,36 +17,36 @@ import { IListAccessibilityProvider } from '@/ui/base/list/listWidget.js';
 import { ITableRenderer, ITableVirtualDelegate } from '@/ui/base/table/table.js';
 import { ToggleActionViewItem } from '@/ui/base/toggle/toggle.js';
 import { ToolBar } from '@/ui/base/toolbar/toolbar.js';
-import { Action, IAction, Separator } from '@/vs/base/common/actions.js';
-import { Delayer } from '@/vs/base/common/async.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { Disposable, DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { isIOS, OS } from '@/vs/base/common/platform.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import { isString } from '@/vs/base/common/types.js';
-import { localize } from '@/vs/nls.js';
-import { EditorExtensionsRegistry } from '@/vs/editor/browser/editorExtensions.js';
-import { CompletionItemKind } from '@/vs/editor/common/languages.js';
-import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
-import { isIMenuItem, MenuId, MenuRegistry } from '@/vs/platform/actions/common/actions.js';
-import { IClipboardService } from '@/vs/platform/clipboard/common/clipboardService.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKey, IContextKeyService, RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
-import { IEditorOptions } from '@/vs/platform/editor/common/editor.js';
-import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IKeybindingService, IUserFriendlyKeybinding } from '@/vs/platform/keybinding/common/keybinding.js';
-import { WorkbenchTable } from '@/vs/platform/list/browser/listService.js';
-import { INotificationService } from '@/vs/platform/notification/common/notification.js';
-import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { Action, IAction, Separator } from '@/base/common/actions.js';
+import { Delayer } from '@/base/common/async.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { Disposable, DisposableStore, toDisposable } from '@/base/common/lifecycle.js';
+import { isIOS, OS } from '@/base/common/platform.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import { isString } from '@/base/common/types.js';
+import { localize } from '@/nls.js';
+import { EditorExtensionsRegistry } from '@/editor/browser/editorExtensions.js';
+import { CompletionItemKind } from '@/editor/common/languages.js';
+import { IAccessibilityService } from '@/platform/accessibility/common/accessibility.js';
+import { isIMenuItem, MenuId, MenuRegistry } from '@/platform/actions/common/actions.js';
+import { IClipboardService } from '@/platform/clipboard/common/clipboardService.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextKey, IContextKeyService, RawContextKey } from '@/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/platform/contextview/browser/contextView.js';
+import { IEditorOptions } from '@/platform/editor/common/editor.js';
+import { IHoverService } from '@/platform/hover/browser/hover.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IKeybindingService, IUserFriendlyKeybinding } from '@/platform/keybinding/common/keybinding.js';
+import { WorkbenchTable } from '@/platform/list/browser/listService.js';
+import { INotificationService } from '@/platform/notification/common/notification.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
 import {
     defaultKeybindingLabelStyles,
     defaultToggleStyles,
     getInputBoxStyle
-} from '@/vs/platform/theme/browser/defaultStyles.js';
+} from '@/platform/theme/browser/defaultStyles.js';
 import {
     asCssVariable,
     badgeBackground,
@@ -64,28 +64,28 @@ import {
     listInactiveSelectionForeground,
     registerColor,
     tableOddRowsBackgroundColor
-} from '@/vs/platform/theme/common/colorRegistry.js';
+} from '@/platform/theme/common/colorRegistry.js';
 import {
     IColorTheme,
     ICssStyleCollector,
     IThemeService,
     registerThemingParticipant
-} from '@/vs/platform/theme/common/themeService.js';
+} from '@/platform/theme/common/themeService.js';
 
-import { registerNavigableContainer } from '@/vs/workbench/browser/actions/widgetNavigationCommands.js';
+import { registerNavigableContainer } from '@/workbench/browser/actions/widgetNavigationCommands.js';
 import { EditorPane } from '@/ui/workbench/parts/editor/editorPane.js';
-import { IEditorOpenContext } from '@/vs/workbench/common/editor.js';
-import { WORKBENCH_BACKGROUND } from '@/vs/workbench/common/theme.js';
-import { IEditorGroup } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
-import { IKeybindingEditingService } from '@/vs/workbench/services/keybinding/common/keybindingEditing.js';
-import { KeybindingsEditorInput } from '@/vs/workbench/services/preferences/browser/keybindingsEditorInput.js';
+import { IEditorOpenContext } from '@/workbench/common/editor.js';
+import { WORKBENCH_BACKGROUND } from '@/workbench/common/theme.js';
+import { IEditorGroup } from '@/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/workbench/services/editor/common/editorService.js';
+import { IKeybindingEditingService } from '@/workbench/services/keybinding/common/keybindingEditing.js';
+import { KeybindingsEditorInput } from '@/workbench/services/preferences/browser/keybindingsEditorInput.js';
 import {
     KEYBINDING_ENTRY_TEMPLATE_ID,
     KeybindingsEditorModel
-} from '@/vs/workbench/services/preferences/browser/keybindingsEditorModel.js';
-import { IKeybindingItemEntry, IKeybindingsEditorPane } from '@/vs/workbench/services/preferences/common/preferences.js';
-import { AccessibilityVerbositySettingId } from '@/vs/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
+} from '@/workbench/services/preferences/browser/keybindingsEditorModel.js';
+import { IKeybindingItemEntry, IKeybindingsEditorPane } from '@/workbench/services/preferences/common/preferences.js';
+import { AccessibilityVerbositySettingId } from '@/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
 import { SuggestEnabledInput } from '@/ui/features/codeEditor/suggestEnabledInput/suggestEnabledInput.js';
 import {
     CONTEXT_KEYBINDING_FOCUS,
@@ -105,8 +105,8 @@ import {
     KEYBINDINGS_EDITOR_COMMAND_RESET,
     KEYBINDINGS_EDITOR_COMMAND_SHOW_SIMILAR,
     KEYBINDINGS_EDITOR_COMMAND_SORTBY_PRECEDENCE
-} from '@/vs/workbench/contrib/preferences/common/preferences.js';
-import { settingsTextInputBorder } from '@/vs/workbench/contrib/preferences/common/settingsEditorColorRegistry.js';
+} from '@/workbench/contrib/preferences/common/preferences.js';
+import { settingsTextInputBorder } from '@/workbench/contrib/preferences/common/settingsEditorColorRegistry.js';
 import { DefineKeybindingWidget, KeybindingsSearchWidget } from '@/ui/features/preferences/keybindingWidgets.js';
 import {
     keybindingsAddIcon,
@@ -114,7 +114,7 @@ import {
     keybindingsRecordKeysIcon,
     keybindingsSortIcon,
     preferencesClearInputIcon
-} from '@/vs/workbench/contrib/preferences/browser/preferencesIcons.js';
+} from '@/workbench/contrib/preferences/browser/preferencesIcons.js';
 
 const $ = DOM.$;
 

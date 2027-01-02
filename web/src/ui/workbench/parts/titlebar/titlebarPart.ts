@@ -9,9 +9,9 @@ import {
     getZoomFactor,
     isWCOEnabled,
     onDidChangeFullscreen
-} from '@/vs/base/browser/browser.js';
-import { $, addDisposableListener, AnimationFrameScheduler, append, Dimension, EventHelper, EventType, getWindow, getWindowId, isAncestor, isHTMLElement, prepend, reset } from '@/vs/base/browser/dom.js';
-import { StandardMouseEvent } from '@/vs/base/browser/mouseEvent.js';
+} from '@/base/browser/browser.js';
+import { $, addDisposableListener, AnimationFrameScheduler, append, Dimension, EventHelper, EventType, getWindow, getWindowId, isAncestor, isHTMLElement, prepend, reset } from '@/base/browser/dom.js';
+import { StandardMouseEvent } from '@/base/browser/mouseEvent.js';
 import { ActionsOrientation, IActionViewItem, prepareActions } from '@/ui/base/actionbar/actionbar.js';
 import { IBaseActionViewItemOptions } from '@/ui/base/actionbar/actionViewItems.js';
 import { AnchorAlignment } from '@/ui/base/contextview/contextview.js';
@@ -19,15 +19,15 @@ import { IView } from '@/ui/base/grid/grid.js';
 import { IHoverDelegate } from '@/ui/base/hover/hoverDelegate.js';
 import { createInstantHoverDelegate } from '@/ui/base/hover/hoverDelegateFactory.js';
 import { HoverPosition } from '@/ui/base/hover/hoverWidget.js';
-import { CodeWindow, mainWindow } from '@/vs/base/browser/window.js';
-import { ActionRunner, IAction, Separator } from '@/vs/base/common/actions.js';
-import { Color } from '@/vs/base/common/color.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { ResolvedKeybinding } from '@/vs/base/common/keybindings.js';
-import { DisposableStore, IDisposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
-import { isLinux, isMacintosh, isWeb, isWindows } from '@/vs/base/common/platform.js';
-import { localize } from '@/vs/nls.js';
-import { IActionViewItemService } from '@/vs/platform/actions/browser/actionViewItemService.js';
+import { CodeWindow, mainWindow } from '@/base/browser/window.js';
+import { ActionRunner, IAction, Separator } from '@/base/common/actions.js';
+import { Color } from '@/base/common/color.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { ResolvedKeybinding } from '@/base/common/keybindings.js';
+import { DisposableStore, IDisposable, MutableDisposable } from '@/base/common/lifecycle.js';
+import { isLinux, isMacintosh, isWeb, isWindows } from '@/base/common/platform.js';
+import { localize } from '@/nls.js';
+import { IActionViewItemService } from '@/platform/actions/browser/actionViewItemService.js';
 import {
     createActionViewItem,
     fillInActionBarActions
@@ -37,18 +37,18 @@ import {
     MenuWorkbenchToolBar,
     WorkbenchToolBar
 } from '@/ui/base/actions/toolbar.js';
-import { IMenu, IMenuService, MenuId } from '@/vs/platform/actions/common/actions.js';
+import { IMenu, IMenuService, MenuId } from '@/platform/actions/common/actions.js';
 import {
     IConfigurationChangeEvent,
     IConfigurationService
-} from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { IStorageService } from '@/vs/platform/storage/common/storage.js';
-import { IColorTheme, IThemeService } from '@/vs/platform/theme/common/themeService.js';
+} from '@/platform/configuration/common/configuration.js';
+import { IContextKey, IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/platform/contextview/browser/contextView.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { ServiceCollection } from '@/platform/instantiation/common/serviceCollection.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { IStorageService } from '@/platform/storage/common/storage.js';
+import { IColorTheme, IThemeService } from '@/platform/theme/common/themeService.js';
 import {
     DEFAULT_CUSTOM_TITLEBAR_HEIGHT,
     getMenuBarVisibility,
@@ -62,11 +62,11 @@ import {
     TitleBarSetting,
     TitlebarStyle,
     WindowControlsStyle
-} from '@/vs/platform/window/common/window.js';
+} from '@/platform/window/common/window.js';
 
-import { ACCOUNTS_ACTIVITY_ID } from '@/vs/workbench/common/activity.js';
-import { IsCompactTitleBarContext } from '@/vs/workbench/common/contextkeys.js';
-import { IEditorCommandsContext, IEditorPartOptionsChangeEvent, IToolbarActions } from '@/vs/workbench/common/editor.js';
+import { ACCOUNTS_ACTIVITY_ID } from '@/workbench/common/activity.js';
+import { IsCompactTitleBarContext } from '@/workbench/common/contextkeys.js';
+import { IEditorCommandsContext, IEditorPartOptionsChangeEvent, IToolbarActions } from '@/workbench/common/editor.js';
 import {
     getModernUIShellBackground,
     TITLE_BAR_ACTIVE_BACKGROUND,
@@ -75,11 +75,11 @@ import {
     TITLE_BAR_INACTIVE_BACKGROUND,
     TITLE_BAR_INACTIVE_FOREGROUND,
     WORKBENCH_BACKGROUND
-} from '@/vs/workbench/common/theme.js';
-import { IEditorGroupsContainer, IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
-import { IBrowserWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/browser/environmentService.js';
-import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
+} from '@/workbench/common/theme.js';
+import { IEditorGroupsContainer, IEditorGroupsService } from '@/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/workbench/services/editor/common/editorService.js';
+import { IBrowserWorkbenchEnvironmentService } from '@/workbench/services/environment/browser/environmentService.js';
+import { IHostService } from '@/workbench/services/host/browser/host.js';
 import {
     ActivityBarPosition,
     EditorActionsLocation,
@@ -88,17 +88,17 @@ import {
     IWorkbenchLayoutService,
     LayoutSettings,
     Parts
-} from '@/vs/workbench/services/layout/browser/layoutService.js';
+} from '@/workbench/services/layout/browser/layoutService.js';
 import { WORKBENCH_MENU_MOTION_CLASS, workbenchMenuCloseAnimation } from '@/ui/workbench/actions/menuMotion.js';
 import { Part } from '@/ui/workbench/part.js';
-import { EDITOR_CORE_NAVIGATION_COMMANDS } from '@/vs/workbench/browser/parts/editor/editorCommands.js';
+import { EDITOR_CORE_NAVIGATION_COMMANDS } from '@/workbench/browser/parts/editor/editorCommands.js';
 import { EditorPane } from '@/ui/workbench/parts/editor/editorPane.js';
 import { EditorCommandsContextActionRunner } from '@/ui/workbench/parts/editor/editorTabsControl.js';
 import { SimpleAccountActivityActionViewItem } from '@/ui/workbench/parts/globalCompositeBar.js';
 import { CommandCenterControl } from '@/ui/workbench/parts/titlebar/commandCenterControl.js';
 import { CustomMenubarControl } from '@/ui/workbench/parts/titlebar/menubarControl.js';
-import { ACCOUNTS_ACTIVITY_TILE_ACTION, TitleBarLeadingActionsGroup } from '@/vs/workbench/browser/parts/titlebar/titlebarActions.js';
-import { WindowTitle } from '@/vs/workbench/browser/parts/titlebar/windowTitle.js';
+import { ACCOUNTS_ACTIVITY_TILE_ACTION, TitleBarLeadingActionsGroup } from '@/workbench/browser/parts/titlebar/titlebarActions.js';
+import { WindowTitle } from '@/workbench/browser/parts/titlebar/windowTitle.js';
 
 export interface ITitleVariable {
     readonly name: string;

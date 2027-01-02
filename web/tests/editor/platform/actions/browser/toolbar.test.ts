@@ -5,15 +5,15 @@
 
 import assert from 'assert';
 
-import { IContextMenuDelegate } from '@/vs/base/browser/contextmenu.js';
-import { $ } from '@/vs/base/browser/dom.js';
+import { IContextMenuDelegate } from '@/base/browser/contextmenu.js';
+import { $ } from '@/base/browser/dom.js';
 import { ActionViewItem } from '@/ui/base/actionbar/actionViewItems.js';
-import { IAction, Separator, toAction } from '@/vs/base/common/actions.js';
-import { Event } from '@/vs/base/common/event.js';
+import { IAction, Separator, toAction } from '@/base/common/actions.js';
+import { Event } from '@/base/common/event.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { IActionViewItemService } from '@/vs/platform/actions/browser/actionViewItemService.js';
+import { IActionViewItemService } from '@/platform/actions/browser/actionViewItemService.js';
 import {
     HiddenItemStrategy,
     IMenuWorkbenchToolBarOptions,
@@ -28,13 +28,13 @@ import {
     MenuId,
     MenuItemAction,
     SubmenuItemAction
-} from '@/vs/platform/actions/common/actions.js';
-import { ICommandService } from '@/vs/platform/commands/common/commands.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IContextMenuMenuDelegate, IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+} from '@/platform/actions/common/actions.js';
+import { ICommandService } from '@/platform/commands/common/commands.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IContextMenuMenuDelegate, IContextMenuService } from '@/platform/contextview/browser/contextView.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
 import { TestTelemetryService } from '@web/tests/editor/platform/telemetry/common/testTelemetryService.js';
 
 class TestWorkbenchToolBar extends WorkbenchToolBar {

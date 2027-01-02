@@ -6,20 +6,20 @@
 import assert from 'assert';
 
 import { Menu, unthemedMenuStyles } from '@/ui/base/menu/menu.js';
-import { mainWindow } from '@/vs/base/browser/window.js';
-import { asPromise } from '@/vs/base/common/async.js';
-import { Emitter } from '@/vs/base/common/event.js';
-import { isWeb } from '@/vs/base/common/platform.js';
+import { mainWindow } from '@/base/browser/window.js';
+import { asPromise } from '@/base/common/async.js';
+import { Emitter } from '@/base/common/event.js';
+import { isWeb } from '@/base/common/platform.js';
 import { upcastPartial } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import { TestCommandService } from '@web/tests/editor/editor/browser/editorTestServices.js';
-import { MenuId, MenuItemAction, SubmenuItemAction } from '@/vs/platform/actions/common/actions.js';
-import { MenuService } from '@/vs/platform/actions/common/menuService.js';
-import { ICommandService } from '@/vs/platform/commands/common/commands.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { ContextKeyService } from '@/vs/platform/contextkey/browser/contextKeyService.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { InMemoryStorageService } from '@/vs/platform/storage/common/storage.js';
+import { MenuId, MenuItemAction, SubmenuItemAction } from '@/platform/actions/common/actions.js';
+import { MenuService } from '@/platform/actions/common/menuService.js';
+import { ICommandService } from '@/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { ContextKeyService } from '@/platform/contextkey/browser/contextKeyService.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { InMemoryStorageService } from '@/platform/storage/common/storage.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 import { MockKeybindingService } from '@web/tests/editor/platform/keybinding/common/mockKeybindingService.js';
@@ -29,18 +29,18 @@ import {
     PanelVisibleContext,
     SecondarySideBarVisibleContext,
     SideBarVisibleContext
-} from '@/vs/workbench/common/contextkeys.js';
+} from '@/workbench/common/contextkeys.js';
 import {
     NamedLayoutsContribution,
     NamedLayoutsMenu,
     validateLayoutName
-} from '@/vs/workbench/contrib/namedLayouts/browser/namedLayouts.contribution.js';
+} from '@/workbench/contrib/namedLayouts/browser/namedLayouts.contribution.js';
 import {
     DEFAULT_NAMED_LAYOUT_ID,
     INamedLayout,
     INamedLayoutsService
-} from '@/vs/workbench/contrib/namedLayouts/browser/namedLayouts.js';
-import { LayoutSettings } from '@/vs/workbench/services/layout/browser/layoutService.js';
+} from '@/workbench/contrib/namedLayouts/browser/namedLayouts.js';
+import { LayoutSettings } from '@/workbench/services/layout/browser/layoutService.js';
 
 suite('NamedLayoutsContribution', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

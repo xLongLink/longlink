@@ -6,22 +6,22 @@
 import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { AccessibilitySupport, IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
-import { MenuId } from '@/vs/platform/actions/common/actions.js';
+import { AccessibilitySupport, IAccessibilityService } from '@/platform/accessibility/common/accessibility.js';
+import { MenuId } from '@/platform/actions/common/actions.js';
 import { TestAccessibilityService } from '@web/tests/editor/platform/accessibility/common/testAccessibilityService.js';
 
-import { EditorConfiguration, IEnvConfiguration } from '@/vs/editor/browser/config/editorConfiguration.js';
-import { migrateOptions } from '@/vs/editor/browser/config/migrateOptions.js';
-import { TabFocus } from '@/vs/editor/browser/config/tabFocus.js';
+import { EditorConfiguration, IEnvConfiguration } from '@/editor/browser/config/editorConfiguration.js';
+import { migrateOptions } from '@/editor/browser/config/migrateOptions.js';
+import { TabFocus } from '@/editor/browser/config/tabFocus.js';
 import {
     ConfigurationChangedEvent,
     EditorExperimentalGpuAcceleration,
     EditorOption,
     IEditorHoverOptions,
     IQuickSuggestionsOptions
-} from '@/vs/editor/common/config/editorOptions.js';
-import { EditorZoom } from '@/vs/editor/common/config/editorZoom.js';
-import { BareFontInfo, FontInfo } from '@/vs/editor/common/config/fontInfo.js';
+} from '@/editor/common/config/editorOptions.js';
+import { EditorZoom } from '@/editor/common/config/editorZoom.js';
+import { BareFontInfo, FontInfo } from '@/editor/common/config/fontInfo.js';
 import { TestConfiguration } from '@web/tests/editor/editor/browser/config/testConfiguration.js';
 
 suite('Common Editor Config', () => {

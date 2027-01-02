@@ -5,17 +5,17 @@
 
 import assert from 'assert';
 
-import { $, append } from '@/vs/base/browser/dom.js';
+import { $, append } from '@/base/browser/dom.js';
 import { Direction, Grid, Orientation } from '@/ui/base/grid/grid.js';
-import { mainWindow } from '@/vs/base/browser/window.js';
-import { Event } from '@/vs/base/common/event.js';
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { mainWindow } from '@/base/browser/window.js';
+import { Event } from '@/base/common/event.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { Layout } from '@/vs/workbench/browser/layout.js';
+import { Layout } from '@/workbench/browser/layout.js';
 import { Part, updateSashEndpoints } from '@/ui/workbench/part.js';
-import { PanelAlignment, Parts, Position } from '@/vs/workbench/services/layout/browser/layoutService.js';
+import { PanelAlignment, Parts, Position } from '@/workbench/services/layout/browser/layoutService.js';
 import '@/ui/workbench/media/floatingPanels.css';
 import '@/ui/workbench/parts/panel/media/panelpart.css';
 

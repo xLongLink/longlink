@@ -5,16 +5,16 @@
 
 import assert from 'assert';
 
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { UTF8_BOM_CHARACTER } from '@/vs/base/common/strings.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { UTF8_BOM_CHARACTER } from '@/base/common/strings.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
 
-import { Position } from '@/vs/editor/common/core/position.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { PLAINTEXT_LANGUAGE_ID } from '@/vs/editor/common/languages/modesRegistry.js';
-import { EndOfLinePreference } from '@/vs/editor/common/model.js';
-import { createTextBuffer, TextModel } from '@/vs/editor/common/model/textModel.js';
+import { Position } from '@/editor/common/core/position.js';
+import { Range } from '@/editor/common/core/range.js';
+import { PLAINTEXT_LANGUAGE_ID } from '@/editor/common/languages/modesRegistry.js';
+import { EndOfLinePreference } from '@/editor/common/model.js';
+import { createTextBuffer, TextModel } from '@/editor/common/model/textModel.js';
 import { createModelServices, createTextModel } from '@web/tests/editor/editor/common/testTextModel.js';
 
 function testGuessIndentation(

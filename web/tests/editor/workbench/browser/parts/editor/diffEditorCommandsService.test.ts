@@ -5,22 +5,22 @@
 
 import assert from 'assert';
 
-import { URI } from '@/vs/base/common/uri.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ICodeEditor, IDiffEditor } from '@/vs/editor/browser/editorBrowser.js';
-import { EditorType } from '@/vs/editor/common/editorCommon.js';
-import { ITextModel } from '@/vs/editor/common/model.js';
-import { ITextResourceConfigurationService } from '@/vs/editor/common/services/textResourceConfiguration.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { ICodeEditor, IDiffEditor } from '@/editor/browser/editorBrowser.js';
+import { EditorType } from '@/editor/common/editorCommon.js';
+import { ITextModel } from '@/editor/common/model.js';
+import { ITextResourceConfigurationService } from '@/editor/common/services/textResourceConfiguration.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
 
 import {
     DiffEditorCommandsService,
     FocusTextDiffEditorMode
-} from '@/vs/workbench/browser/parts/editor/diffEditorCommandsService.js';
+} from '@/workbench/browser/parts/editor/diffEditorCommandsService.js';
 import { TextDiffEditor } from '@/ui/workbench/parts/editor/textDiffEditor.js';
-import { IEditorPane, IVisibleEditorPane } from '@/vs/workbench/common/editor.js';
-import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IEditorPane, IVisibleEditorPane } from '@/workbench/common/editor.js';
+import { IEditorService } from '@/workbench/services/editor/common/editorService.js';
 
 suite('DiffEditorCommandsService', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

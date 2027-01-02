@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError, toError } from '@/vs/base/common/errors.js';
+import { onUnexpectedError, toError } from '@/base/common/errors.js';
 import '@/ui/workbench/parts/editor/media/editorgroupview.css';
 import {
     $,
@@ -21,48 +21,48 @@ import {
     isMouseEvent,
     show,
     trackFocus
-} from '@/vs/base/browser/dom.js';
-import { StandardMouseEvent } from '@/vs/base/browser/mouseEvent.js';
-import { EventType as TouchEventType, GestureEvent } from '@/vs/base/browser/touch.js';
+} from '@/base/browser/dom.js';
+import { StandardMouseEvent } from '@/base/browser/mouseEvent.js';
+import { EventType as TouchEventType, GestureEvent } from '@/base/browser/touch.js';
 import { ActionBar } from '@/ui/base/actionbar/actionbar.js';
 import { ProgressBar } from '@/ui/base/progressbar/progressbar.js';
 import { IBoundarySashes } from '@/ui/base/sash/sash.js';
-import { Separator, SubmenuAction } from '@/vs/base/common/actions.js';
-import { coalesce } from '@/vs/base/common/arrays.js';
-import { DeferredPromise, Promises, RunOnceWorker } from '@/vs/base/common/async.js';
-import { Emitter, Event, Relay } from '@/vs/base/common/event.js';
-import { hash } from '@/vs/base/common/hash.js';
-import { DisposableStore, MutableDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { Schemas } from '@/vs/base/common/network.js';
-import { isMacintosh } from '@/vs/base/common/platform.js';
-import { extname, isEqual } from '@/vs/base/common/resources.js';
-import { URI } from '@/vs/base/common/uri.js';
-import { localize } from '@/vs/nls.js';
-import { ITextModel } from '@/vs/editor/common/model.js';
-import { getMimeTypes } from '@/vs/editor/common/services/languagesAssociations.js';
-import { IModelService } from '@/vs/editor/common/services/model.js';
+import { Separator, SubmenuAction } from '@/base/common/actions.js';
+import { coalesce } from '@/base/common/arrays.js';
+import { DeferredPromise, Promises, RunOnceWorker } from '@/base/common/async.js';
+import { Emitter, Event, Relay } from '@/base/common/event.js';
+import { hash } from '@/base/common/hash.js';
+import { DisposableStore, MutableDisposable, toDisposable } from '@/base/common/lifecycle.js';
+import { Schemas } from '@/base/common/network.js';
+import { isMacintosh } from '@/base/common/platform.js';
+import { extname, isEqual } from '@/base/common/resources.js';
+import { URI } from '@/base/common/uri.js';
+import { localize } from '@/nls.js';
+import { ITextModel } from '@/editor/common/model.js';
+import { getMimeTypes } from '@/editor/common/services/languagesAssociations.js';
+import { IModelService } from '@/editor/common/services/model.js';
 import {
     getActionBarActions,
     PrimaryAndSecondaryActions
 } from '@/ui/base/actions/menuEntryActionViewItem.js';
-import { IMenuChangeEvent, IMenuService, MenuId } from '@/vs/platform/actions/common/actions.js';
-import { ICommandService } from '@/vs/platform/commands/common/commands.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
-import { ConfirmResult, IDialogService, IFileDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
-import { EditorActivation, IEditorOptions } from '@/vs/platform/editor/common/editor.js';
-import { FileSystemProviderCapabilities, IFileService } from '@/vs/platform/files/common/files.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { ILogService } from '@/vs/platform/log/common/log.js';
-import { IEditorProgressService } from '@/vs/platform/progress/common/progress.js';
-import { ITelemetryData, ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
-import { TelemetryTrustedValue } from '@/vs/platform/telemetry/common/telemetryUtils.js';
-import { defaultProgressBarStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
-import { contrastBorder, editorBackground } from '@/vs/platform/theme/common/colorRegistry.js';
-import { IThemeService, Themable } from '@/vs/platform/theme/common/themeService.js';
-import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
+import { IMenuChangeEvent, IMenuService, MenuId } from '@/platform/actions/common/actions.js';
+import { ICommandService } from '@/platform/commands/common/commands.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/platform/contextview/browser/contextView.js';
+import { ConfirmResult, IDialogService, IFileDialogService } from '@/platform/dialogs/common/dialogs.js';
+import { EditorActivation, IEditorOptions } from '@/platform/editor/common/editor.js';
+import { FileSystemProviderCapabilities, IFileService } from '@/platform/files/common/files.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { ServiceCollection } from '@/platform/instantiation/common/serviceCollection.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { ILogService } from '@/platform/log/common/log.js';
+import { IEditorProgressService } from '@/platform/progress/common/progress.js';
+import { ITelemetryData, ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
+import { TelemetryTrustedValue } from '@/platform/telemetry/common/telemetryUtils.js';
+import { defaultProgressBarStyles } from '@/platform/theme/browser/defaultStyles.js';
+import { contrastBorder, editorBackground } from '@/platform/theme/common/colorRegistry.js';
+import { IThemeService, Themable } from '@/platform/theme/common/themeService.js';
+import { IUriIdentityService } from '@/platform/uriIdentity/common/uriIdentity.js';
 
 import {
     ActiveCompareEditorCanSwapContext,
@@ -89,7 +89,7 @@ import {
     TextCompareEditorActiveContext,
     TextCompareEditorVisibleContext,
     TwoEditorsSelectedInGroupContext
-} from '@/vs/workbench/common/contextkeys.js';
+} from '@/workbench/common/contextkeys.js';
 import {
     CloseDirection,
     DEFAULT_EDITOR_ASSOCIATION,
@@ -112,8 +112,8 @@ import {
     SaveReason,
     SideBySideEditor,
     TEXT_DIFF_EDITOR_ID
-} from '@/vs/workbench/common/editor.js';
-import { DiffEditorInput } from '@/vs/workbench/common/editor/diffEditorInput.js';
+} from '@/workbench/common/editor.js';
+import { DiffEditorInput } from '@/workbench/common/editor/diffEditorInput.js';
 import {
     EditorGroupModel,
     IEditorOpenOptions,
@@ -122,15 +122,15 @@ import {
     isGroupEditorCloseEvent,
     isGroupEditorOpenEvent,
     isSerializedEditorGroupModel
-} from '@/vs/workbench/common/editor/editorGroupModel.js';
-import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
-import { SideBySideEditorInput } from '@/vs/workbench/common/editor/sideBySideEditorInput.js';
+} from '@/workbench/common/editor/editorGroupModel.js';
+import { EditorInput } from '@/workbench/common/editor/editorInput.js';
+import { SideBySideEditorInput } from '@/workbench/common/editor/sideBySideEditorInput.js';
 import {
     EDITOR_GROUP_EMPTY_BACKGROUND,
     EDITOR_GROUP_HEADER_BORDER,
     EDITOR_GROUP_HEADER_NO_TABS_BACKGROUND,
     EDITOR_GROUP_HEADER_TABS_BACKGROUND
-} from '@/vs/workbench/common/theme.js';
+} from '@/workbench/common/theme.js';
 import {
     GroupsOrder,
     IActiveEditorActions,
@@ -138,15 +138,15 @@ import {
     ICloseEditorOptions,
     ICloseEditorsFilter,
     IEditorReplacement
-} from '@/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IEditorResolverService } from '@/vs/workbench/services/editor/common/editorResolverService.js';
-import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+} from '@/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorResolverService } from '@/workbench/services/editor/common/editorResolverService.js';
+import { IEditorService } from '@/workbench/services/editor/common/editorService.js';
 import {
     AutoSaveMode,
     IFilesConfigurationService
-} from '@/vs/workbench/services/filesConfiguration/common/filesConfigurationService.js';
-import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
-import { EditorProgressIndicator } from '@/vs/workbench/services/progress/browser/progressIndicator.js';
+} from '@/workbench/services/filesConfiguration/common/filesConfigurationService.js';
+import { IHostService } from '@/workbench/services/host/browser/host.js';
+import { EditorProgressIndicator } from '@/workbench/services/progress/browser/progressIndicator.js';
 import {
     EditorServiceImpl,
     fillActiveEditorViewState,
@@ -159,14 +159,14 @@ import {
     IInternalEditorOpenOptions,
     IInternalEditorTitleControlOptions,
     IInternalMoveCopyOptions
-} from '@/vs/workbench/browser/parts/editor/editor.js';
+} from '@/workbench/browser/parts/editor/editor.js';
 import { EditorGroupWatermark } from '@/ui/workbench/parts/editor/editorGroupWatermark.js';
 import { EditorPane } from '@/ui/workbench/parts/editor/editorPane.js';
 import { EditorPanes } from '@/ui/workbench/parts/editor/editorPanes.js';
-import { getEditorTelemetryId } from '@/vs/workbench/browser/parts/editor/editorTelemetry.js';
+import { getEditorTelemetryId } from '@/workbench/browser/parts/editor/editorTelemetry.js';
 import { EditorTitleControl } from '@/ui/workbench/parts/editor/editorTitleControl.js';
-import { getEditorTransferVetoDetail } from '@/vs/workbench/browser/parts/editor/editorTransferVeto.js';
-import { createEditorTypeActions, getAvailableEditorTypes } from '@/vs/workbench/browser/parts/editor/editorTypePicker.js';
+import { getEditorTransferVetoDetail } from '@/workbench/browser/parts/editor/editorTransferVeto.js';
+import { createEditorTypeActions, getAvailableEditorTypes } from '@/workbench/browser/parts/editor/editorTypePicker.js';
 
 export class EditorGroupView extends Themable implements IEditorGroupView {
     //#region factory

@@ -11,30 +11,30 @@ import {
     isAncestorOfActiveElement,
     scheduleAtNextAnimationFrame,
     trackFocus
-} from '@/vs/base/browser/dom.js';
+} from '@/base/browser/dom.js';
 import { AriaRole } from '@/ui/base/aria/aria.js';
 import { IListAccessibilityProvider, IListOptions } from '@/ui/base/list/listWidget.js';
-import { Disposable, IDisposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
-import { assertReturnsAllDefined } from '@/vs/base/common/types.js';
-import { localize } from '@/vs/nls.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { WorkbenchList } from '@/vs/platform/list/browser/listService.js';
-import { withSeverityPrefix } from '@/vs/platform/notification/common/notification.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { Disposable, IDisposable, MutableDisposable } from '@/base/common/lifecycle.js';
+import { assertReturnsAllDefined } from '@/base/common/types.js';
+import { localize } from '@/nls.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextMenuService } from '@/platform/contextview/browser/contextView.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { WorkbenchList } from '@/platform/list/browser/listService.js';
+import { withSeverityPrefix } from '@/platform/notification/common/notification.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
 
-import { NotificationFocusedContext } from '@/vs/workbench/common/contextkeys.js';
-import { INotificationViewItem, NotificationsPosition } from '@/vs/workbench/common/notifications.js';
+import { NotificationFocusedContext } from '@/workbench/common/contextkeys.js';
+import { INotificationViewItem, NotificationsPosition } from '@/workbench/common/notifications.js';
 import {
     logNotificationExpansion,
     logNotificationShown,
     NotificationTelemetrySurface
-} from '@/vs/workbench/common/notificationTelemetry.js';
-import { NOTIFICATIONS_BACKGROUND } from '@/vs/workbench/common/theme.js';
-import { CopyNotificationMessageAction } from '@/vs/workbench/browser/parts/notifications/notificationsActions.js';
-import { NotificationActionRunner } from '@/vs/workbench/browser/parts/notifications/notificationsCommands.js';
+} from '@/workbench/common/notificationTelemetry.js';
+import { NOTIFICATIONS_BACKGROUND } from '@/workbench/common/theme.js';
+import { CopyNotificationMessageAction } from '@/workbench/browser/parts/notifications/notificationsActions.js';
+import { NotificationActionRunner } from '@/workbench/browser/parts/notifications/notificationsCommands.js';
 import { NotificationRenderer, NotificationsListDelegate } from '@/ui/workbench/parts/notifications/notificationsViewer.js';
 
 export interface INotificationsListOptions extends IListOptions<INotificationViewItem> {

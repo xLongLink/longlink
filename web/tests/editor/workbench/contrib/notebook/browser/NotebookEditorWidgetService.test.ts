@@ -5,26 +5,26 @@
 
 import assert from 'assert';
 
-import { asPromise } from '@/vs/base/common/async.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { asPromise } from '@/base/common/async.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 
-import { GroupIdentifier, IEditorCloseEvent, IEditorWillMoveEvent } from '@/vs/workbench/common/editor.js';
+import { GroupIdentifier, IEditorCloseEvent, IEditorWillMoveEvent } from '@/workbench/common/editor.js';
 import { NotebookEditorWidget } from '@/ui/features/notebook/notebookEditorWidget.js';
-import { NotebookEditorWidgetService } from '@/vs/workbench/contrib/notebook/browser/services/notebookEditorServiceImpl.js';
-import { NotebookEditorInput } from '@/vs/workbench/contrib/notebook/common/notebookEditorInput.js';
+import { NotebookEditorWidgetService } from '@/workbench/contrib/notebook/browser/services/notebookEditorServiceImpl.js';
+import { NotebookEditorInput } from '@/workbench/contrib/notebook/common/notebookEditorInput.js';
 import {
     IEditorGroup,
     IEditorGroupsService,
     IEditorPart
-} from '@/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+} from '@/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/workbench/services/editor/common/editorService.js';
 import { setupInstantiationService } from '@web/tests/editor/workbench/contrib/notebook/browser/testNotebookEditor.js';
 
 class TestNotebookEditorWidgetService extends NotebookEditorWidgetService {

@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { $, addDisposableListener, clearNode, EventHelper, EventType, isEventLike } from '@/vs/base/browser/dom.js';
-import { DomEmitter } from '@/vs/base/browser/event.js';
-import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
-import { EventType as GestureEventType, Gesture } from '@/vs/base/browser/touch.js';
+import { $, addDisposableListener, clearNode, EventHelper, EventType, isEventLike } from '@/base/browser/dom.js';
+import { DomEmitter } from '@/base/browser/event.js';
+import { StandardKeyboardEvent } from '@/base/browser/keyboardEvent.js';
+import { EventType as GestureEventType, Gesture } from '@/base/browser/touch.js';
 import { ActionBar } from '@/ui/base/actionbar/actionbar.js';
 import { ButtonBar, IButtonOptions } from '@/ui/base/button/button.js';
 import { DropdownMenuActionViewItem } from '@/ui/base/dropdown/dropdownActionViewItem.js';
@@ -14,35 +14,35 @@ import type { IManagedHover } from '@/ui/base/hover/hover.js';
 import { getDefaultHoverDelegate } from '@/ui/base/hover/hoverDelegateFactory.js';
 import { IListRenderer, IListVirtualDelegate } from '@/ui/base/list/list.js';
 import { ProgressBar } from '@/ui/base/progressbar/progressbar.js';
-import { Action, ActionRunner, IAction, IActionRunner, Separator, toAction } from '@/vs/base/common/actions.js';
-import { isNonEmptyArray } from '@/vs/base/common/arrays.js';
-import { asPromise } from '@/vs/base/common/async.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { handleAsync, onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { KeyCode } from '@/vs/base/common/keyCodes.js';
-import { Disposable, DisposableStore, dispose, markAsSingleton } from '@/vs/base/common/lifecycle.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import { URI } from '@/vs/base/common/uri.js';
-import { localize } from '@/vs/nls.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
-import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { Action, ActionRunner, IAction, IActionRunner, Separator, toAction } from '@/base/common/actions.js';
+import { isNonEmptyArray } from '@/base/common/arrays.js';
+import { asPromise } from '@/base/common/async.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { handleAsync, onUnexpectedError } from '@/base/common/errors.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { KeyCode } from '@/base/common/keyCodes.js';
+import { Disposable, DisposableStore, dispose, markAsSingleton } from '@/base/common/lifecycle.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import { URI } from '@/base/common/uri.js';
+import { localize } from '@/nls.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextMenuService } from '@/platform/contextview/browser/contextView.js';
+import { IHoverService } from '@/platform/hover/browser/hover.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
 import {
     INotificationService,
     isNotificationSource,
     NotificationsFilter,
     Severity
-} from '@/vs/platform/notification/common/notification.js';
+} from '@/platform/notification/common/notification.js';
 import {
     NotificationActionTelemetryId,
     withNotificationActionTelemetry
-} from '@/vs/platform/notification/common/notificationTelemetry.js';
-import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
-import { defaultButtonStyles, defaultProgressBarStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
+} from '@/platform/notification/common/notificationTelemetry.js';
+import { IOpenerService } from '@/platform/opener/common/opener.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
+import { defaultButtonStyles, defaultProgressBarStyles } from '@/platform/theme/browser/defaultStyles.js';
 
 import {
     ChoiceAction,
@@ -53,8 +53,8 @@ import {
     NotificationsSettings,
     NotificationViewItem,
     NotificationViewItemContentChangeKind
-} from '@/vs/workbench/common/notifications.js';
-import { logNotificationInteraction, NotificationTelemetrySurface } from '@/vs/workbench/common/notificationTelemetry.js';
+} from '@/workbench/common/notifications.js';
+import { logNotificationInteraction, NotificationTelemetrySurface } from '@/workbench/common/notificationTelemetry.js';
 import {
     ClearNotificationAction,
     CollapseNotificationAction,
@@ -62,8 +62,8 @@ import {
     ExpandNotificationAction,
     getNotificationCollapseIcon,
     getNotificationExpandIcon
-} from '@/vs/workbench/browser/parts/notifications/notificationsActions.js';
-import { NotificationActionRunner } from '@/vs/workbench/browser/parts/notifications/notificationsCommands.js';
+} from '@/workbench/browser/parts/notifications/notificationsActions.js';
+import { NotificationActionRunner } from '@/workbench/browser/parts/notifications/notificationsCommands.js';
 
 /** Default height (px) of a single notification row. */
 export const DEFAULT_NOTIFICATION_ROW_HEIGHT = 42;

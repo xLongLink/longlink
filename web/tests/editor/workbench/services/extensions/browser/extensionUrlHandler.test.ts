@@ -5,17 +5,17 @@
 
 import * as assert from 'assert';
 
-import { URI } from '@/vs/base/common/uri.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { getSingletonServiceDescriptors } from '@/vs/platform/instantiation/common/extensions.js';
-import { IOpenURLOptions, IURLHandler } from '@/vs/platform/url/common/url.js';
+import { getSingletonServiceDescriptors } from '@/platform/instantiation/common/extensions.js';
+import { IOpenURLOptions, IURLHandler } from '@/platform/url/common/url.js';
 import * as sinon from 'sinon';
 
 import {
     ExtensionUrlHandlerOverrideRegistry,
     IExtensionContributedURLHandler,
     IExtensionUrlHandler
-} from '@/vs/workbench/services/extensions/browser/extensionUrlHandler.js';
+} from '@/workbench/services/extensions/browser/extensionUrlHandler.js';
 
 suite('ExtensionUrlHandler', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

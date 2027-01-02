@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { ICodeEditor, IOverlayWidget, IOverlayWidgetPosition, OverlayWidgetPositionPreference } from '@/vs/editor/browser/editorBrowser.js';
+import { ICodeEditor, IOverlayWidget, IOverlayWidgetPosition, OverlayWidgetPositionPreference } from '@/editor/browser/editorBrowser.js';
 import { FloatingClickWidget } from '@/ui/base/actions/floatingMenu.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
 
 export class FloatingEditorClickWidget extends FloatingClickWidget implements IOverlayWidget {
     constructor(

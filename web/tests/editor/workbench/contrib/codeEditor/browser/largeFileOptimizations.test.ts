@@ -5,18 +5,18 @@
 
 import assert from 'assert';
 
-import { Event } from '@/vs/base/common/event.js';
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { Event } from '@/base/common/event.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { ICodeEditor } from '@/editor/browser/editorBrowser.js';
 import { createTextModel } from '@web/tests/editor/editor/common/testTextModel.js';
-import { InMemoryStorageService } from '@/vs/platform/storage/common/storage.js';
+import { InMemoryStorageService } from '@/platform/storage/common/storage.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 
-import { LargeFileOptimizationsWarner } from '@/vs/workbench/contrib/codeEditor/browser/largeFileOptimizations.js';
-import { NotificationService } from '@/vs/workbench/services/notification/common/notificationService.js';
+import { LargeFileOptimizationsWarner } from '@/workbench/contrib/codeEditor/browser/largeFileOptimizations.js';
+import { NotificationService } from '@/workbench/services/notification/common/notificationService.js';
 
 suite('LargeFileOptimizationsWarner', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

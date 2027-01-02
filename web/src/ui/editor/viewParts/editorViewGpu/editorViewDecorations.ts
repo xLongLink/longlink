@@ -4,12 +4,12 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { MOUSE_CURSOR_TEXT_CSS_CLASS_NAME } from '@/ui/base/mouseCursor/mouseCursor.js';
-import { mainWindow } from '@/vs/base/browser/window.js';
-import { Color, RGBA } from '@/vs/base/common/color.js';
+import { mainWindow } from '@/base/browser/window.js';
+import { Color, RGBA } from '@/base/common/color.js';
 
-import type { BareFontInfo } from '@/vs/editor/common/config/fontInfo.js';
-import type { ViewModelDecoration } from '@/vs/editor/common/viewModel/viewModelDecoration.js';
-import { applyFontInfo } from '@/vs/editor/browser/config/domFontInfo.js';
+import type { BareFontInfo } from '@/editor/common/config/fontInfo.js';
+import type { ViewModelDecoration } from '@/editor/common/viewModel/viewModelDecoration.js';
+import { applyFontInfo } from '@/editor/browser/config/domFontInfo.js';
 import type { ITextDecorationLines } from '@/ui/editor/viewParts/editorViewGpu/editorViewTextStyles.js';
 import type { DecorationInput, DecorationKindInput, DecorationStrokeStyle } from '@/ui/editor/viewParts/editorViewGpu/editorViewTypes.js';
 

@@ -5,32 +5,32 @@
 
 import assert from 'assert';
 
-import { Keybinding } from '@/vs/base/common/keybindings.js';
-import { OS } from '@/vs/base/common/platform.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { Keybinding } from '@/base/common/keybindings.js';
+import { OS } from '@/base/common/platform.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IModelService } from '@/vs/editor/common/services/model.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { USLayoutResolvedKeybinding } from '@/vs/platform/keybinding/common/usLayoutResolvedKeybinding.js';
-import { ILabelService } from '@/vs/platform/label/common/label.js';
+import { IModelService } from '@/editor/common/services/model.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { USLayoutResolvedKeybinding } from '@/platform/keybinding/common/usLayoutResolvedKeybinding.js';
+import { ILabelService } from '@/platform/label/common/label.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 
-import { INotebookEditorService } from '@/vs/workbench/contrib/notebook/browser/services/notebookEditorService.js';
-import { NotebookCompatibleFileMatch } from '@/vs/workbench/contrib/search/browser/notebookSearch/notebookSearchModel.js';
-import { INotebookFileInstanceMatch } from '@/vs/workbench/contrib/search/browser/notebookSearch/notebookSearchModelBase.js';
+import { INotebookEditorService } from '@/workbench/contrib/notebook/browser/services/notebookEditorService.js';
+import { NotebookCompatibleFileMatch } from '@/workbench/contrib/search/browser/notebookSearch/notebookSearchModel.js';
+import { INotebookFileInstanceMatch } from '@/workbench/contrib/search/browser/notebookSearch/notebookSearchModelBase.js';
 import {
     getElementToFocusAfterRemoved,
     getLastNodeFromSameType
-} from '@/vs/workbench/contrib/search/browser/searchActionsRemoveReplace.js';
-import { FolderMatchImpl } from '@/vs/workbench/contrib/search/browser/searchTreeModel/folderMatch.js';
-import { MatchImpl } from '@/vs/workbench/contrib/search/browser/searchTreeModel/match.js';
-import { SearchModelImpl } from '@/vs/workbench/contrib/search/browser/searchTreeModel/searchModel.js';
+} from '@/workbench/contrib/search/browser/searchActionsRemoveReplace.js';
+import { FolderMatchImpl } from '@/workbench/contrib/search/browser/searchTreeModel/folderMatch.js';
+import { MatchImpl } from '@/workbench/contrib/search/browser/searchTreeModel/match.js';
+import { SearchModelImpl } from '@/workbench/contrib/search/browser/searchTreeModel/searchModel.js';
 import {
     ISearchTreeFileMatch,
     ISearchTreeMatch,
     RenderableMatch
-} from '@/vs/workbench/contrib/search/browser/searchTreeModel/searchTreeCommon.js';
-import { IFileMatch, QueryType } from '@/vs/workbench/services/search/common/search.js';
+} from '@/workbench/contrib/search/browser/searchTreeModel/searchTreeCommon.js';
+import { IFileMatch, QueryType } from '@/workbench/services/search/common/search.js';
 import { MockObjectTree } from '@web/tests/editor/workbench/contrib/search/browser/mockSearchTree.js';
 import { createFileUriFromPathFromRoot, stubModelService, stubNotebookEditorService } from '@web/tests/editor/workbench/contrib/search/browser/searchTestCommon.js';
 

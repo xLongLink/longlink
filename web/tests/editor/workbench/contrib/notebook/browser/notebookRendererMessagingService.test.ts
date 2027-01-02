@@ -5,12 +5,12 @@
 
 import assert from 'assert';
 
-import { timeout } from '@/vs/base/common/async.js';
+import { timeout } from '@/base/common/async.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import { stub } from 'sinon';
 
-import { NotebookRendererMessagingService } from '@/vs/workbench/contrib/notebook/browser/services/notebookRendererMessagingServiceImpl.js';
-import { NullExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { NotebookRendererMessagingService } from '@/workbench/contrib/notebook/browser/services/notebookRendererMessagingServiceImpl.js';
+import { NullExtensionService } from '@/workbench/services/extensions/common/extensions.js';
 
 suite('NotebookRendererMessaging', () => {
     let extService: NullExtensionService;

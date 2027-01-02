@@ -3,23 +3,23 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { getActiveElement, isHTMLElement } from '@/vs/base/browser/dom.js';
+import { getActiveElement, isHTMLElement } from '@/base/browser/dom.js';
 import {
     CONTEXT_VIEW_MENU_MOTION_ANCESTOR_CLASSES,
     CONTEXT_VIEW_MENU_MOTION_CLOSE_ANIMATION_DURATION
 } from '@/ui/base/contextview/contextview.js';
 import { BaseDropdown, IActionProvider, IBaseDropdownOptions } from '@/ui/base/dropdown/dropdown.js';
 import { IListAccessibilityProvider } from '@/ui/base/list/listWidget.js';
-import { IAction } from '@/vs/base/common/actions.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { Event } from '@/vs/base/common/event.js';
-import { IMarkdownString } from '@/vs/base/common/htmlContent.js';
-import { ResolvedKeybinding } from '@/vs/base/common/keybindings.js';
-import { MutableDisposable } from '@/vs/base/common/lifecycle.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { IAction } from '@/base/common/actions.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { Event } from '@/base/common/event.js';
+import { IMarkdownString } from '@/base/common/htmlContent.js';
+import { ResolvedKeybinding } from '@/base/common/keybindings.js';
+import { MutableDisposable } from '@/base/common/lifecycle.js';
+import { ThemeIcon } from '@/base/common/themables.js';
 
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
 import {
     ActionListItemKind,
     IActionListCloseAnimation,
@@ -29,7 +29,7 @@ import {
     IActionListItemInlineToggle,
     IActionListOptions
 } from '@/ui/base/actionWidget/actionList.js';
-import { IActionWidgetService } from '@/vs/platform/actionWidget/browser/actionWidget.js';
+import { IActionWidgetService } from '@/platform/actionWidget/browser/actionWidget.js';
 import {
     ACTION_WIDGET_DROPDOWN_MOTION_CLASS,
     ACTION_WIDGET_DROPDOWN_MOTION_CLOSING_CLASS

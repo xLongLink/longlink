@@ -1,21 +1,21 @@
 /* SPDX-License-Identifier: MIT */
 
-import { $, append } from '@/vs/base/browser/dom.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { localize } from '@/vs/nls.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IEditorOptions } from '@/vs/platform/editor/common/editor.js';
-import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
-import { IStorageService } from '@/vs/platform/storage/common/storage.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { $, append } from '@/base/browser/dom.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { localize } from '@/nls.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IEditorOptions } from '@/platform/editor/common/editor.js';
+import { IOpenerService } from '@/platform/opener/common/opener.js';
+import { IStorageService } from '@/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
 import { BrowserToolbar } from '@/ui/index.js';
 
 import { EditorPane } from '@/ui/workbench/parts/editor/editorPane.js';
-import { EditorInputCapabilities, IEditorOpenContext } from '@/vs/workbench/common/editor.js';
-import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
-import { IEditorGroup } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
-import { BrowserHistory } from '@/vs/workbench/contrib/browserView/common/simpleBrowser.js';
+import { EditorInputCapabilities, IEditorOpenContext } from '@/workbench/common/editor.js';
+import { EditorInput } from '@/workbench/common/editor/editorInput.js';
+import { IEditorGroup } from '@/workbench/services/editor/common/editorGroupsService.js';
+import { BrowserHistory } from '@/workbench/contrib/browserView/common/simpleBrowser.js';
 import '@/ui/features/browserView/media/simpleBrowser.css';
 
 export const title = localize('browser', 'Simple Browser');

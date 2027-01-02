@@ -3,41 +3,41 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { $, Dimension, getWindow, scheduleAtNextAnimationFrame } from '@/vs/base/browser/dom.js';
-import { Action } from '@/vs/base/common/actions.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { Event } from '@/vs/base/common/event.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { Schemas } from '@/vs/base/common/network.js';
-import { basename, dirname } from '@/vs/base/common/resources.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import { URI } from '@/vs/base/common/uri.js';
-import { localize, localize2 } from '@/vs/nls.js';
+import { $, Dimension, getWindow, scheduleAtNextAnimationFrame } from '@/base/browser/dom.js';
+import { Action } from '@/base/common/actions.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { Event } from '@/base/common/event.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { Schemas } from '@/base/common/network.js';
+import { basename, dirname } from '@/base/common/resources.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import { URI } from '@/base/common/uri.js';
+import { localize, localize2 } from '@/nls.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { CodeEditorWidget } from '@/ui/editor/widget/codeEditor/codeEditorWidget.js';
-import { TreeViewsDnDService } from '@/vs/editor/common/services/treeViewsDnd.js';
-import { ITreeViewsDnDService } from '@/vs/editor/common/services/treeViewsDndService.js';
+import { TreeViewsDnDService } from '@/editor/common/services/treeViewsDnd.js';
+import { ITreeViewsDnDService } from '@/editor/common/services/treeViewsDndService.js';
 import { getActionBarActions } from '@/ui/base/actions/menuEntryActionViewItem.js';
-import { IMenuService, MenuId, MenuRegistry } from '@/vs/platform/actions/common/actions.js';
-import { MenuService } from '@/vs/platform/actions/common/menuService.js';
-import { ContextKeyService } from '@/vs/platform/contextkey/browser/contextKeyService.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IMenuService, MenuId, MenuRegistry } from '@/platform/actions/common/actions.js';
+import { MenuService } from '@/platform/actions/common/menuService.js';
+import { ContextKeyService } from '@/platform/contextkey/browser/contextKeyService.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { TestThemeService } from '@web/tests/editor/platform/theme/common/testThemeService.js';
 import { testWorkspace } from '@web/tests/editor/platform/workspace/common/testWorkspace.js';
-import { listErrorForeground, listWarningForeground } from '@/vs/platform/theme/common/colors/listColors.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
-import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
+import { listErrorForeground, listWarningForeground } from '@/platform/theme/common/colors/listColors.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
+import { IWorkspaceContextService } from '@/platform/workspace/common/workspace.js';
 
-import { BreadcrumbsService, IBreadcrumbsService } from '@/vs/workbench/browser/parts/editor/breadcrumbs.js';
+import { BreadcrumbsService, IBreadcrumbsService } from '@/workbench/browser/parts/editor/breadcrumbs.js';
 import {
     DEFAULT_EDITOR_PART_OPTIONS,
     IEditorGroupMenuIds,
     IEditorGroupsView,
     IEditorGroupView,
     IEditorPartsView
-} from '@/vs/workbench/browser/parts/editor/editor.js';
+} from '@/workbench/browser/parts/editor/editor.js';
 import { EditorTitleControl } from '@/ui/workbench/parts/editor/editorTitleControl.js';
 import {
     EditorInputCapabilities,
@@ -45,26 +45,26 @@ import {
     IEditorPartOptions,
     IToolbarActions,
     Verbosity
-} from '@/vs/workbench/common/editor.js';
-import { EditorGroupModel } from '@/vs/workbench/common/editor/editorGroupModel.js';
-import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+} from '@/workbench/common/editor.js';
+import { EditorGroupModel } from '@/workbench/common/editor/editorGroupModel.js';
+import { EditorInput } from '@/workbench/common/editor/editorInput.js';
 import {
     EDITOR_GROUP_HEADER_NO_TABS_BACKGROUND,
     EDITOR_GROUP_HEADER_TABS_BACKGROUND
-} from '@/vs/workbench/common/theme.js';
-import { DecorationsService } from '@/vs/workbench/services/decorations/browser/decorationsService.js';
+} from '@/workbench/common/theme.js';
+import { DecorationsService } from '@/workbench/services/decorations/browser/decorationsService.js';
 import {
     IDecorationData,
     IDecorationsProvider,
     IDecorationsService
-} from '@/vs/workbench/services/decorations/common/decorations.js';
-import '@/vs/workbench/services/themes/browser/modernTabColorCustomizations.js';
-import { LayoutSettings, ModernUIEditorTabStyle } from '@/vs/workbench/services/layout/browser/layoutService.js';
+} from '@/workbench/services/decorations/common/decorations.js';
+import '@/workbench/services/themes/browser/modernTabColorCustomizations.js';
+import { LayoutSettings, ModernUIEditorTabStyle } from '@/workbench/services/layout/browser/layoutService.js';
 import {
     INotebookDocumentService,
     NotebookDocumentWorkbenchService
-} from '@/vs/workbench/services/notebook/common/notebookDocumentService.js';
-import { IOutlineService } from '@/vs/workbench/services/outline/browser/outline.js';
+} from '@/workbench/services/notebook/common/notebookDocumentService.js';
+import { IOutlineService } from '@/workbench/services/outline/browser/outline.js';
 import { TestContextService } from '@web/tests/editor/workbench/common/workbenchTestServices.js';
 import { workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 import {
@@ -77,7 +77,7 @@ import {
 } from '@web/tests/editor/workbench/browser/componentFixtures/fixtureUtils.js';
 import '@/ui/features/modernUI/media/tabs.css';
 import '@/ui/features/modernUI/media/editorBorder.css';
-import '@/vs/workbench/contrib/modernUI/browser/connectedEditorTabs.js';
+import '@/workbench/contrib/modernUI/browser/connectedEditorTabs.js';
 
 // ============================================================================
 // Fixture editor input

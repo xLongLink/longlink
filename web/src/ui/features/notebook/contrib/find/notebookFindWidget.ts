@@ -3,34 +3,34 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as DOM from '@/vs/base/browser/dom.js';
-import { IKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import * as DOM from '@/base/browser/dom.js';
+import { IKeyboardEvent } from '@/base/browser/keyboardEvent.js';
 import { alert as alertFn } from '@/ui/base/aria/aria.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
-import { Lazy } from '@/vs/base/common/lazy.js';
-import { Disposable } from '@/vs/base/common/lifecycle.js';
-import * as strings from '@/vs/base/common/strings.js';
-import { localize } from '@/vs/nls.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { FindMatch } from '@/vs/editor/common/model.js';
-import { CONTEXT_FIND_WIDGET_VISIBLE, MATCHES_LIMIT } from '@/vs/editor/contrib/find/browser/findModel.js';
-import { FindReplaceState } from '@/vs/editor/contrib/find/browser/findState.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { KeyCode, KeyMod } from '@/base/common/keyCodes.js';
+import { Lazy } from '@/base/common/lazy.js';
+import { Disposable } from '@/base/common/lifecycle.js';
+import * as strings from '@/base/common/strings.js';
+import { localize } from '@/nls.js';
+import { Range } from '@/editor/common/core/range.js';
+import { FindMatch } from '@/editor/common/model.js';
+import { CONTEXT_FIND_WIDGET_VISIBLE, MATCHES_LIMIT } from '@/editor/contrib/find/browser/findModel.js';
+import { FindReplaceState } from '@/editor/contrib/find/browser/findState.js';
 import { NLS_MATCHES_LOCATION, NLS_NO_RESULTS } from '@/ui/editor/find/findWidget.js';
-import { FindWidgetSearchHistory } from '@/vs/editor/contrib/find/browser/findWidgetSearchHistory.js';
-import { ReplaceWidgetHistory } from '@/vs/editor/contrib/find/browser/replaceWidgetHistory.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IContextMenuService, IContextViewService } from '@/vs/platform/contextview/browser/contextView.js';
-import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IStorageService } from '@/vs/platform/storage/common/storage.js';
+import { FindWidgetSearchHistory } from '@/editor/contrib/find/browser/findWidgetSearchHistory.js';
+import { ReplaceWidgetHistory } from '@/editor/contrib/find/browser/replaceWidgetHistory.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextKey, IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IContextMenuService, IContextViewService } from '@/platform/contextview/browser/contextView.js';
+import { IHoverService } from '@/platform/hover/browser/hover.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IStorageService } from '@/platform/storage/common/storage.js';
 
-import { INotebookFindScope } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
-import { KEYBINDING_CONTEXT_NOTEBOOK_FIND_WIDGET_FOCUSED } from '@/vs/workbench/contrib/notebook/common/notebookContextKeys.js';
-import { CellEditState, ICellViewModel, INotebookEditor, INotebookEditorContribution } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
-import { NotebookFindFilters } from '@/vs/workbench/contrib/notebook/browser/contrib/find/findFilters.js';
-import { FindModel } from '@/vs/workbench/contrib/notebook/browser/contrib/find/findModel.js';
+import { INotebookFindScope } from '@/workbench/contrib/notebook/common/notebookCommon.js';
+import { KEYBINDING_CONTEXT_NOTEBOOK_FIND_WIDGET_FOCUSED } from '@/workbench/contrib/notebook/common/notebookContextKeys.js';
+import { CellEditState, ICellViewModel, INotebookEditor, INotebookEditorContribution } from '@/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { NotebookFindFilters } from '@/workbench/contrib/notebook/browser/contrib/find/findFilters.js';
+import { FindModel } from '@/workbench/contrib/notebook/browser/contrib/find/findModel.js';
 import { SimpleFindReplaceWidget } from '@/ui/features/notebook/contrib/find/notebookFindReplaceWidget.js';
 
 const FIND_HIDE_TRANSITION = 'find-hide-transition';

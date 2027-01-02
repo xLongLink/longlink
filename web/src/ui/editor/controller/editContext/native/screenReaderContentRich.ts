@@ -3,30 +3,30 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { addDisposableListener, getActiveWindow, isHTMLElement } from '@/vs/base/browser/dom.js';
-import { FastDomNode } from '@/vs/base/browser/fastDomNode.js';
-import { createTrustedTypesPolicy } from '@/vs/base/browser/trustedTypes.js';
-import { IME } from '@/vs/base/common/ime.js';
-import { Disposable, IDisposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
-import { AccessibilitySupport } from '@/vs/platform/accessibility/common/accessibility.js';
+import { addDisposableListener, getActiveWindow, isHTMLElement } from '@/base/browser/dom.js';
+import { FastDomNode } from '@/base/browser/fastDomNode.js';
+import { createTrustedTypesPolicy } from '@/base/browser/trustedTypes.js';
+import { IME } from '@/base/common/ime.js';
+import { Disposable, IDisposable, MutableDisposable } from '@/base/common/lifecycle.js';
+import { AccessibilitySupport } from '@/platform/accessibility/common/accessibility.js';
 
 import {
     EditorFontLigatures,
     EditorOption,
     FindComputedEditorOptionValueById,
     IComputedEditorOptions
-} from '@/vs/editor/common/config/editorOptions.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { Selection } from '@/vs/editor/common/core/selection.js';
-import { StringBuilder } from '@/vs/editor/common/core/stringBuilder.js';
-import { LineDecoration } from '@/vs/editor/common/viewLayout/lineDecorations.js';
-import { CharacterMapping, RenderLineInput, renderViewLine } from '@/vs/editor/common/viewLayout/viewLineRenderer.js';
-import { ISimpleModel } from '@/vs/editor/common/viewModel/screenReaderSimpleModel.js';
-import { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
+} from '@/editor/common/config/editorOptions.js';
+import { Range } from '@/editor/common/core/range.js';
+import { Selection } from '@/editor/common/core/selection.js';
+import { StringBuilder } from '@/editor/common/core/stringBuilder.js';
+import { LineDecoration } from '@/editor/common/viewLayout/lineDecorations.js';
+import { CharacterMapping, RenderLineInput, renderViewLine } from '@/editor/common/viewLayout/viewLineRenderer.js';
+import { ISimpleModel } from '@/editor/common/viewModel/screenReaderSimpleModel.js';
+import { ViewContext } from '@/editor/common/viewModel/viewContext.js';
 import { ViewController } from '@/ui/editor/view/viewController.js';
 import { getColumnOfNodeOffset } from '@/ui/editor/viewParts/viewLines/viewLine.js';
-import { IPagedScreenReaderStrategy } from '@/vs/editor/browser/controller/editContext/screenReaderUtils.js';
-import { IScreenReaderContent } from '@/vs/editor/browser/controller/editContext/native/screenReaderUtils.js';
+import { IPagedScreenReaderStrategy } from '@/editor/browser/controller/editContext/screenReaderUtils.js';
+import { IScreenReaderContent } from '@/editor/browser/controller/editContext/native/screenReaderUtils.js';
 
 const ttPolicy = createTrustedTypesPolicy('richScreenReaderContent', { createHTML: (value) => value });
 

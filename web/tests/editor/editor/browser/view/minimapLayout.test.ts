@@ -8,8 +8,8 @@ import assert from 'assert';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 import { MinimapLayout } from '@/ui/editor/viewParts/minimap/minimap.js';
-import { CustomLineHeightData } from '@/vs/editor/common/viewLayout/lineHeights.js';
-import { LinesLayout } from '@/vs/editor/common/viewLayout/linesLayout.js';
+import { CustomLineHeightData } from '@/editor/common/viewLayout/lineHeights.js';
+import { LinesLayout } from '@/editor/common/viewLayout/linesLayout.js';
 
 suite('MinimapLayout', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { URI } from '@/vs/base/common/uri.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 import {
@@ -14,7 +14,7 @@ import {
     getPatternLabel,
     isUrlApproved,
     IUrlApprovalSettings
-} from '@/vs/platform/url/common/urlApprovalPatterns.js';
+} from '@/platform/url/common/urlApprovalPatterns.js';
 
 suite('ChatUrlFetchingPatterns', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

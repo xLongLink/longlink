@@ -4,18 +4,18 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { IContextViewProvider } from '@/ui/base/contextview/contextview.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { URI } from '@/base/common/uri.js';
 import {
     CodeEditorWidget,
     ICodeEditorWidgetOptions
 } from '@/ui/editor/widget/codeEditor/codeEditorWidget.js';
-import { FindReplaceState } from '@/vs/editor/contrib/find/browser/findState.js';
+import { FindReplaceState } from '@/editor/contrib/find/browser/findState.js';
 import { FindWidget, IFindController } from '@/ui/editor/find/findWidget.js';
-import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { IAccessibilityService } from '@/platform/accessibility/common/accessibility.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IHoverService } from '@/platform/hover/browser/hover.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
 
 import {
     ComponentFixtureContext,

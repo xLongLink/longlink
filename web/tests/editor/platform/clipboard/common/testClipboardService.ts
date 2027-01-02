@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise } from '@/vs/base/common/async.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { asPromise } from '@/base/common/async.js';
+import { URI } from '@/base/common/uri.js';
 
-import { IClipboardService } from '@/vs/platform/clipboard/common/clipboardService.js';
+import { IClipboardService } from '@/platform/clipboard/common/clipboardService.js';
 
 export class TestClipboardService implements IClipboardService {
     readImage(): Promise<Uint8Array> {

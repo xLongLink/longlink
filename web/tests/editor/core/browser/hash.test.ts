@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { hash, hashAsync, StringSHA1 } from '@/vs/base/common/hash.js';
+import { hash, hashAsync, StringSHA1 } from '@/base/common/hash.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 suite('Hash', () => {

@@ -7,14 +7,14 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { FoldingMarkers } from '@/vs/editor/common/languages/languageConfiguration.js';
+import { FoldingMarkers } from '@/editor/common/languages/languageConfiguration.js';
 import {
     FoldingRegions,
     FoldRange,
     FoldSource,
     MAX_FOLDING_REGIONS
-} from '@/vs/editor/contrib/folding/browser/foldingRanges.js';
-import { computeRanges, RangesCollector } from '@/vs/editor/contrib/folding/browser/indentRangeProvider.js';
+} from '@/editor/contrib/folding/browser/foldingRanges.js';
+import { computeRanges, RangesCollector } from '@/editor/contrib/folding/browser/indentRangeProvider.js';
 import { createTextModel } from '@web/tests/editor/editor/common/testTextModel.js';
 
 const markers: FoldingMarkers = { start: /^#region$/, end: /^#endregion$/ };

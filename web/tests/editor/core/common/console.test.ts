@@ -5,8 +5,8 @@
 
 import assert from 'assert';
 
-import { getFirstFrame } from '@/vs/base/common/console.js';
-import { normalize } from '@/vs/base/common/path.js';
+import { getFirstFrame } from '@/base/common/console.js';
+import { normalize } from '@/base/common/path.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 suite('Console', () => {

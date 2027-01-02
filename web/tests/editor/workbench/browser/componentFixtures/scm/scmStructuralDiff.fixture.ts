@@ -5,22 +5,22 @@
 
 import { ObjectTree } from '@/ui/base/tree/objectTree.js';
 import { ITreeElement } from '@/ui/base/tree/tree.js';
-import { FuzzyScore } from '@/vs/base/common/filters.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { FuzzyScore } from '@/base/common/filters.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { StructuralDiffClassification, StructuralDiffNode, SymbolKind } from '@/vs/editor/common/languages.js';
-import { getListStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
+import { Range } from '@/editor/common/core/range.js';
+import { StructuralDiffClassification, StructuralDiffNode, SymbolKind } from '@/editor/common/languages.js';
+import { getListStyles } from '@/platform/theme/browser/defaultStyles.js';
 
 import { SCMStructuralDiffRenderer } from '@/ui/features/scm/scmStructuralDiffRenderer.js';
-import { ISCMResource } from '@/vs/workbench/contrib/scm/common/scm.js';
+import { ISCMResource } from '@/workbench/contrib/scm/common/scm.js';
 import {
     getSCMStructuralDiffAriaLabel,
     getSCMStructuralDiffLabel,
     SCMStructuralDiffElement,
     SCMStructuralDiffNode,
     SCMStructuralDiffStatus
-} from '@/vs/workbench/contrib/scm/common/scmStructuralDiff.js';
+} from '@/workbench/contrib/scm/common/scmStructuralDiff.js';
 import '@/ui/workbench/parts/views/media/views.css';
 import '@/ui/features/scm/media/scm.css';
 import {

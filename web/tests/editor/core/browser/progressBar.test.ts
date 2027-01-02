@@ -6,7 +6,7 @@
 import assert from 'assert';
 
 import { ProgressBar } from '@/ui/base/progressbar/progressbar.js';
-import { mainWindow } from '@/vs/base/browser/window.js';
+import { mainWindow } from '@/base/browser/window.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 suite('ProgressBar', () => {

@@ -5,25 +5,25 @@
 
 import assert from 'assert';
 
-import { $ } from '@/vs/base/browser/dom.js';
+import { $ } from '@/base/browser/dom.js';
 import { AsyncDataTree } from '@/ui/base/tree/asyncDataTree.js';
 import { ITreeNode } from '@/ui/base/tree/tree.js';
-import { asPromise } from '@/vs/base/common/async.js';
-import { constObservable } from '@/vs/base/common/observable.js';
-import { basename } from '@/vs/base/common/path.js';
-import { IResourceNode, ResourceTree } from '@/vs/base/common/resourceTree.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { asPromise } from '@/base/common/async.js';
+import { constObservable } from '@/base/common/observable.js';
+import { basename } from '@/base/common/path.js';
+import { IResourceNode, ResourceTree } from '@/base/common/resourceTree.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { SymbolKind } from '@/vs/editor/common/languages.js';
+import { Range } from '@/editor/common/core/range.js';
+import { SymbolKind } from '@/editor/common/languages.js';
 
 import {
     SCMHistoryTreeDataSource,
     SCMHistoryTreeIdentityProvider,
     SCMHistoryTreeSorter
 } from '@/ui/features/scm/scmHistoryViewPane.js';
-import { isSCMHistoryItemChangeViewModelTreeElement } from '@/vs/workbench/contrib/scm/browser/util.js';
+import { isSCMHistoryItemChangeViewModelTreeElement } from '@/workbench/contrib/scm/browser/util.js';
 import {
     ISCMHistoryItemChange,
     ISCMHistoryItemViewModel,
@@ -31,14 +31,14 @@ import {
     SCMHistoryItemChangeViewModelTreeElement,
     SCMHistoryItemLoadMoreTreeElement,
     SCMHistoryItemViewModelTreeElement
-} from '@/vs/workbench/contrib/scm/common/history.js';
-import { ISCMProvider, ISCMRepository, ViewMode } from '@/vs/workbench/contrib/scm/common/scm.js';
+} from '@/workbench/contrib/scm/common/history.js';
+import { ISCMProvider, ISCMRepository, ViewMode } from '@/workbench/contrib/scm/common/scm.js';
 import {
     isSCMStructuralDiffElement,
     SCMStructuralDiffElement,
     SCMStructuralDiffNode,
     StructuralDiffModel
-} from '@/vs/workbench/contrib/scm/common/scmStructuralDiff.js';
+} from '@/workbench/contrib/scm/common/scmStructuralDiff.js';
 
 type TreeElement =
     | SCMHistoryItemViewModelTreeElement

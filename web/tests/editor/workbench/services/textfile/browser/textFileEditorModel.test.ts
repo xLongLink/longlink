@@ -5,41 +5,41 @@
 
 import assert from 'assert';
 
-import { asPromise, DeferredPromise, timeout } from '@/vs/base/common/async.js';
-import { VSBuffer } from '@/vs/base/common/buffer.js';
-import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
-import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { Schemas } from '@/vs/base/common/network.js';
-import { isWeb } from '@/vs/base/common/platform.js';
-import { isEqual } from '@/vs/base/common/resources.js';
-import { assertReturnsDefined } from '@/vs/base/common/types.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { asPromise, DeferredPromise, timeout } from '@/base/common/async.js';
+import { VSBuffer } from '@/base/common/buffer.js';
+import { CancellationToken, CancellationTokenSource } from '@/base/common/cancellation.js';
+import { DisposableStore, toDisposable } from '@/base/common/lifecycle.js';
+import { Schemas } from '@/base/common/network.js';
+import { isWeb } from '@/base/common/platform.js';
+import { isEqual } from '@/base/common/resources.js';
+import { assertReturnsDefined } from '@/base/common/types.js';
+import { URI } from '@/base/common/uri.js';
 import {
     assertThrowsAsync,
     ensureNoDisposablesAreLeakedInTestSuite,
     toResource
 } from '@web/tests/editor/core/common/utils.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { EndOfLineSequence } from '@/vs/editor/common/model.js';
-import { createTextBufferFactory } from '@/vs/editor/common/model/textModel.js';
-import { computeStringDiffWithMetadata } from '@/vs/editor/common/services/editorWebWorker.js';
-import { IEditorWorkerService } from '@/vs/editor/common/services/editorWorker.js';
+import { Range } from '@/editor/common/core/range.js';
+import { EndOfLineSequence } from '@/editor/common/model.js';
+import { createTextBufferFactory } from '@/editor/common/model/textModel.js';
+import { computeStringDiffWithMetadata } from '@/editor/common/services/editorWebWorker.js';
+import { IEditorWorkerService } from '@/editor/common/services/editorWorker.js';
 import { TestEditorWorkerService } from '@web/tests/editor/editor/common/services/testEditorWorkerService.js';
 import {
     FileOperationError,
     FileOperationResult,
     NotModifiedSinceFileOperationError
-} from '@/vs/platform/files/common/files.js';
-import { FileService } from '@/vs/platform/files/common/fileService.js';
-import { InMemoryFileSystemProvider } from '@/vs/platform/files/common/inMemoryFilesystemProvider.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { NullLogService } from '@/vs/platform/log/common/log.js';
+} from '@/platform/files/common/files.js';
+import { FileService } from '@/platform/files/common/fileService.js';
+import { InMemoryFileSystemProvider } from '@/platform/files/common/inMemoryFilesystemProvider.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { NullLogService } from '@/platform/log/common/log.js';
 
-import { SaveReason, SaveSourceRegistry } from '@/vs/workbench/common/editor.js';
-import { BrowserTextFileService } from '@/vs/workbench/services/textfile/browser/browserTextFileService.js';
-import { UTF16be } from '@/vs/workbench/services/textfile/common/encoding.js';
-import { TextFileEditorModel } from '@/vs/workbench/services/textfile/common/textFileEditorModel.js';
-import { TextFileEditorModelManager } from '@/vs/workbench/services/textfile/common/textFileEditorModelManager.js';
+import { SaveReason, SaveSourceRegistry } from '@/workbench/common/editor.js';
+import { BrowserTextFileService } from '@/workbench/services/textfile/browser/browserTextFileService.js';
+import { UTF16be } from '@/workbench/services/textfile/common/encoding.js';
+import { TextFileEditorModel } from '@/workbench/services/textfile/common/textFileEditorModel.js';
+import { TextFileEditorModelManager } from '@/workbench/services/textfile/common/textFileEditorModelManager.js';
 import {
     EncodingMode,
     isTextFileEditorModel,
@@ -48,7 +48,7 @@ import {
     snapshotToString,
     TextFileEditorModelState,
     TextFileReconcileResult
-} from '@/vs/workbench/services/textfile/common/textfiles.js';
+} from '@/workbench/services/textfile/common/textfiles.js';
 import {
     createFileEditorInput,
     getLastResolvedFileStat,

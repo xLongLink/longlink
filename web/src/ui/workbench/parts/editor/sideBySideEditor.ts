@@ -4,28 +4,28 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@/ui/workbench/parts/editor/media/sidebysideeditor.css';
-import { $, clearNode, Dimension } from '@/vs/base/browser/dom.js';
+import { $, clearNode, Dimension } from '@/base/browser/dom.js';
 import { IBoundarySashes } from '@/ui/base/sash/sash.js';
 import { Orientation, Sizing, SplitView } from '@/ui/base/splitview/splitview.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { Emitter, Event, Relay } from '@/vs/base/common/event.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { isEqual } from '@/vs/base/common/resources.js';
-import { multibyteAwareBtoa } from '@/vs/base/common/strings.js';
-import { assertReturnsDefined } from '@/vs/base/common/types.js';
-import { URI } from '@/vs/base/common/uri.js';
-import { localize } from '@/vs/nls.js';
-import { ITextResourceConfigurationService } from '@/vs/editor/common/services/textResourceConfiguration.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { Emitter, Event, Relay } from '@/base/common/event.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { isEqual } from '@/base/common/resources.js';
+import { multibyteAwareBtoa } from '@/base/common/strings.js';
+import { assertReturnsDefined } from '@/base/common/types.js';
+import { URI } from '@/base/common/uri.js';
+import { localize } from '@/nls.js';
+import { ITextResourceConfigurationService } from '@/editor/common/services/textResourceConfiguration.js';
 import {
     IConfigurationChangeEvent,
     IConfigurationService
-} from '@/vs/platform/configuration/common/configuration.js';
-import { IEditorOptions } from '@/vs/platform/editor/common/editor.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { Registry } from '@/vs/platform/registry/common/platform.js';
-import { IStorageService } from '@/vs/platform/storage/common/storage.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+} from '@/platform/configuration/common/configuration.js';
+import { IEditorOptions } from '@/platform/editor/common/editor.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { Registry } from '@/platform/registry/common/platform.js';
+import { IStorageService } from '@/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
 
 import {
     EditorExtensions,
@@ -39,14 +39,14 @@ import {
     isEditorPaneWithSelection,
     SIDE_BY_SIDE_EDITOR_ID,
     SideBySideEditor as Side
-} from '@/vs/workbench/common/editor.js';
-import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
-import { SideBySideEditorInput } from '@/vs/workbench/common/editor/sideBySideEditorInput.js';
-import { SIDE_BY_SIDE_EDITOR_HORIZONTAL_BORDER, SIDE_BY_SIDE_EDITOR_VERTICAL_BORDER } from '@/vs/workbench/common/theme.js';
-import { IEditorGroup, IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
-import { IEditorPaneRegistry } from '@/vs/workbench/browser/editor.js';
-import { DEFAULT_EDITOR_MIN_DIMENSIONS } from '@/vs/workbench/browser/parts/editor/editor.js';
+} from '@/workbench/common/editor.js';
+import { EditorInput } from '@/workbench/common/editor/editorInput.js';
+import { SideBySideEditorInput } from '@/workbench/common/editor/sideBySideEditorInput.js';
+import { SIDE_BY_SIDE_EDITOR_HORIZONTAL_BORDER, SIDE_BY_SIDE_EDITOR_VERTICAL_BORDER } from '@/workbench/common/theme.js';
+import { IEditorGroup, IEditorGroupsService } from '@/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/workbench/services/editor/common/editorService.js';
+import { IEditorPaneRegistry } from '@/workbench/browser/editor.js';
+import { DEFAULT_EDITOR_MIN_DIMENSIONS } from '@/workbench/browser/parts/editor/editor.js';
 import { EditorPane } from '@/ui/workbench/parts/editor/editorPane.js';
 import { AbstractEditorWithViewState } from '@/ui/workbench/parts/editor/editorWithViewState.js';
 

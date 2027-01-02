@@ -5,9 +5,9 @@
 
 import assert from 'assert';
 
-import { Separator } from '@/vs/base/common/actions.js';
-import { Event } from '@/vs/base/common/event.js';
-import { generateUuid } from '@/vs/base/common/uuid.js';
+import { Separator } from '@/base/common/actions.js';
+import { Event } from '@/base/common/event.js';
+import { generateUuid } from '@/base/common/uuid.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import sinon from 'sinon';
 
@@ -19,10 +19,10 @@ import {
     MenuItemAction,
     MenuRegistry,
     SubmenuItemAction
-} from '@/vs/platform/actions/common/actions.js';
-import { getEnabledMenuItems, MenuService } from '@/vs/platform/actions/common/menuService.js';
-import { ContextKeyExpr, ContextKeyExpression } from '@/vs/platform/contextkey/common/contextkey.js';
-import { InMemoryStorageService } from '@/vs/platform/storage/common/storage.js';
+} from '@/platform/actions/common/actions.js';
+import { getEnabledMenuItems, MenuService } from '@/platform/actions/common/menuService.js';
+import { ContextKeyExpr, ContextKeyExpression } from '@/platform/contextkey/common/contextkey.js';
+import { InMemoryStorageService } from '@/platform/storage/common/storage.js';
 import { NullCommandService } from '@web/tests/editor/platform/commands/common/nullCommandService.js';
 import { MockContextKeyService, MockKeybindingService } from '@web/tests/editor/platform/keybinding/common/mockKeybindingService.js';
 

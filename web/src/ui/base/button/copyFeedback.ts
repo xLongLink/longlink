@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { RunOnceScheduler } from '@/vs/base/common/async.js';
-import { Disposable } from '@/vs/base/common/lifecycle.js';
-import { localize } from '@/vs/nls.js';
+import { RunOnceScheduler } from '@/base/common/async.js';
+import { Disposable } from '@/base/common/lifecycle.js';
+import { localize } from '@/nls.js';
 import { status } from '@/ui/base/aria/aria.js';
 
 /**

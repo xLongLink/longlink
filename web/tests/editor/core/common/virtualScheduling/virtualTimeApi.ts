@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IDisposable } from '@/vs/base/common/lifecycle.js';
+import { IDisposable } from '@/base/common/lifecycle.js';
 import { realTimeApi, TimeApi } from '@web/tests/editor/core/common/virtualScheduling/timeApi.js';
 import { ROOT_TRACE, TraceContext } from '@web/tests/editor/core/common/virtualScheduling/trace.js';
 import { VirtualClock } from '@web/tests/editor/core/common/virtualScheduling/virtualClock.js';

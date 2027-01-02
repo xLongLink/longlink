@@ -5,24 +5,24 @@
 
 import assert from 'assert';
 
-import { Event } from '@/vs/base/common/event.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { Event } from '@/base/common/event.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
-import { ExtensionIdentifier } from '@/vs/platform/extensions/common/extensions.js';
-import { IFileService } from '@/vs/platform/files/common/files.js';
-import { InMemoryStorageService, IStorageService } from '@/vs/platform/storage/common/storage.js';
+import { IAccessibilityService } from '@/platform/accessibility/common/accessibility.js';
+import { ExtensionIdentifier } from '@/platform/extensions/common/extensions.js';
+import { IFileService } from '@/platform/files/common/files.js';
+import { InMemoryStorageService, IStorageService } from '@/platform/storage/common/storage.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
-import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
+import { IUriIdentityService } from '@/platform/uriIdentity/common/uriIdentity.js';
 
-import { NotebookOutputRendererInfoStore, NotebookProviderInfoStore } from '@/vs/workbench/contrib/notebook/browser/services/notebookServiceImpl.js';
-import { NotebookOutputRendererInfo } from '@/vs/workbench/contrib/notebook/common/notebookOutputRenderer.js';
-import { INotebookEditorModelResolverService } from '@/vs/workbench/contrib/notebook/common/notebookEditorModelResolverService.js';
-import { NotebookProviderInfo } from '@/vs/workbench/contrib/notebook/common/notebookProvider.js';
-import { EditorResolverService } from '@/vs/workbench/services/editor/browser/editorResolverService.js';
-import { RegisteredEditorPriority } from '@/vs/workbench/services/editor/common/editorResolverService.js';
-import { IExtensionService, nullExtensionDescription } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { NotebookOutputRendererInfoStore, NotebookProviderInfoStore } from '@/workbench/contrib/notebook/browser/services/notebookServiceImpl.js';
+import { NotebookOutputRendererInfo } from '@/workbench/contrib/notebook/common/notebookOutputRenderer.js';
+import { INotebookEditorModelResolverService } from '@/workbench/contrib/notebook/common/notebookEditorModelResolverService.js';
+import { NotebookProviderInfo } from '@/workbench/contrib/notebook/common/notebookProvider.js';
+import { EditorResolverService } from '@/workbench/services/editor/browser/editorResolverService.js';
+import { RegisteredEditorPriority } from '@/workbench/services/editor/common/editorResolverService.js';
+import { IExtensionService, nullExtensionDescription } from '@/workbench/services/extensions/common/extensions.js';
 import { workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 
 suite('NotebookProviderInfoStore', function () {

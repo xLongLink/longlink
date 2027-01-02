@@ -5,12 +5,12 @@
 
 import assert from 'assert';
 
-import { asPromise } from '@/vs/base/common/async.js';
-import { posix, win32 } from '@/vs/base/common/path.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { asPromise } from '@/base/common/async.js';
+import { posix, win32 } from '@/base/common/path.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { AbstractPathService } from '@/vs/workbench/services/path/common/pathService.js';
+import { AbstractPathService } from '@/workbench/services/path/common/pathService.js';
 import { TestEnvironmentService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 import { TestContextService } from '@web/tests/editor/workbench/common/workbenchTestServices.js';
 

@@ -5,11 +5,11 @@
 
 import assert from 'assert';
 
-import { asPromise } from '@/vs/base/common/async.js';
-import { Event } from '@/vs/base/common/event.js';
+import { asPromise } from '@/base/common/async.js';
+import { Event } from '@/base/common/event.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { CellKind } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { CellKind } from '@/workbench/contrib/notebook/common/notebookCommon.js';
 import { withTestNotebook } from '@web/tests/editor/workbench/contrib/notebook/browser/testNotebookEditor.js';
 
 suite('CellDecorations', () => {

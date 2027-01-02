@@ -7,7 +7,7 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { getEditorTelemetryId } from '@/vs/workbench/browser/parts/editor/editorTelemetry.js';
+import { getEditorTelemetryId } from '@/workbench/browser/parts/editor/editorTelemetry.js';
 
 suite('EditorTelemetry', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

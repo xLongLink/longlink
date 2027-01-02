@@ -5,19 +5,19 @@
 
 import * as assert from 'assert';
 
-import { asPromise } from '@/vs/base/common/async.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { Schemas } from '@/vs/base/common/network.js';
-import { constObservable } from '@/vs/base/common/observable.js';
-import { hasKey } from '@/vs/base/common/types.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { asPromise } from '@/base/common/async.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { Schemas } from '@/base/common/network.js';
+import { constObservable } from '@/base/common/observable.js';
+import { hasKey } from '@/base/common/types.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ILanguageSelection, ILanguageService } from '@/vs/editor/common/languages/language.js';
-import { ITextModel } from '@/vs/editor/common/model.js';
-import { IModelService } from '@/vs/editor/common/services/model.js';
-import { isISubmenuItem, MenuId, MenuRegistry } from '@/vs/platform/actions/common/actions.js';
-import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ILanguageSelection, ILanguageService } from '@/editor/common/languages/language.js';
+import { ITextModel } from '@/editor/common/model.js';
+import { IModelService } from '@/editor/common/services/model.js';
+import { isISubmenuItem, MenuId, MenuRegistry } from '@/platform/actions/common/actions.js';
+import { ServicesAccessor } from '@/platform/instantiation/common/instantiation.js';
 
 import {
     OpenMultiDiffEditorLayoutDebugAction,
@@ -26,15 +26,15 @@ import {
     ToggleFileListAction,
     ViewFileListAsListAction,
     ViewFileListAsTreeAction
-} from '@/vs/workbench/contrib/multiDiffEditor/browser/actions.js';
-import { MultiDiffEditorFilesViewAndPositionMenu } from '@/vs/workbench/contrib/multiDiffEditor/common/multiDiffEditor.js';
+} from '@/workbench/contrib/multiDiffEditor/browser/actions.js';
+import { MultiDiffEditorFilesViewAndPositionMenu } from '@/workbench/contrib/multiDiffEditor/common/multiDiffEditor.js';
 import {
     AUX_WINDOW_GROUP,
     IEditorService,
     PreferredGroup,
     SIDE_GROUP
-} from '@/vs/workbench/services/editor/common/editorService.js';
-import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+} from '@/workbench/services/editor/common/editorService.js';
+import { IWorkbenchEnvironmentService } from '@/workbench/services/environment/common/environmentService.js';
 
 suite('MultiDiffEditor Actions', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

@@ -4,16 +4,16 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { ActionViewItem, IActionViewItemOptions } from '@/ui/base/actionbar/actionViewItems.js';
-import { Action, IAction } from '@/vs/base/common/actions.js';
-import { Event } from '@/vs/base/common/event.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { Action, IAction } from '@/base/common/actions.js';
+import { Event } from '@/base/common/event.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
 
-import { NotebookTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
-import { INotebookKernelHistoryService, INotebookKernelService } from '@/vs/workbench/contrib/notebook/common/notebookKernelService.js';
-import { INotebookEditor } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
-import { selectKernelIcon } from '@/vs/workbench/contrib/notebook/browser/notebookIcons.js';
-import { KernelPickerMRUStrategy } from '@/vs/workbench/contrib/notebook/browser/viewParts/notebookKernelQuickPickStrategy.js';
+import { NotebookTextModel } from '@/workbench/contrib/notebook/common/model/notebookTextModel.js';
+import { INotebookKernelHistoryService, INotebookKernelService } from '@/workbench/contrib/notebook/common/notebookKernelService.js';
+import { INotebookEditor } from '@/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { selectKernelIcon } from '@/workbench/contrib/notebook/browser/notebookIcons.js';
+import { KernelPickerMRUStrategy } from '@/workbench/contrib/notebook/browser/viewParts/notebookKernelQuickPickStrategy.js';
 
 export class NotebooKernelActionViewItem extends ActionViewItem {
     private _kernelLabel?: HTMLAnchorElement;

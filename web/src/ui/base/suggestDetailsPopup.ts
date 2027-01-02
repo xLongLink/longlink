@@ -3,10 +3,10 @@
 import type { Side } from '@/ui/base/floating.js';
 import { ResizableHTMLElement } from '@/ui/base/resizable/resizable.js';
 import { suggestDetailsLayout, type SuggestLayoutInfo } from '@/ui/base/suggestDetailsLayout.js';
-import * as dom from '@/vs/base/browser/dom.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import type { Event } from '@/vs/base/common/event.js';
-import { Disposable } from '@/vs/base/common/lifecycle.js';
+import * as dom from '@/base/browser/dom.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import type { Event } from '@/base/common/event.js';
+import { Disposable } from '@/base/common/lifecycle.js';
 
 interface DetailsContent {
     readonly domNode: HTMLElement;

@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { EventType, getWindow } from '@/vs/base/browser/dom.js';
+import { EventType, getWindow } from '@/base/browser/dom.js';
 import {
     CONTEXT_VIEW_CLOSE_ANIMATION_DURATION_VARIABLE,
     CONTEXT_VIEW_MENU_MOTION_CLASS,
@@ -15,11 +15,11 @@ import {
     contextViewMenuCloseAnimation
 } from '@/ui/base/contextview/contextview.js';
 import { Menu } from '@/ui/base/menu/menu.js';
-import { Action, SubmenuAction } from '@/vs/base/common/actions.js';
-import { Color, RGBA, getContrastRatio } from '@/vs/base/common/color.js';
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { Action, SubmenuAction } from '@/base/common/actions.js';
+import { Color, RGBA, getContrastRatio } from '@/base/common/color.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { defaultMenuStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
+import { defaultMenuStyles } from '@/platform/theme/browser/defaultStyles.js';
 
 import { append, createFrostedGlassOverlays, readColor, supportsGlass } from '@web/tests/editor/workbench/contrib/modernUI/browser/frostedGlassTestUtils.js';
 

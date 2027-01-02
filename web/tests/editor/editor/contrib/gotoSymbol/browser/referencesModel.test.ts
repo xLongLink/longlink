@@ -5,12 +5,12 @@
 
 import assert from 'assert';
 
-import { URI } from '@/vs/base/common/uri.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { Position } from '@/vs/editor/common/core/position.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { ReferencesModel } from '@/vs/editor/contrib/gotoSymbol/browser/referencesModel.js';
+import { Position } from '@/editor/common/core/position.js';
+import { Range } from '@/editor/common/core/range.js';
+import { ReferencesModel } from '@/editor/contrib/gotoSymbol/browser/referencesModel.js';
 
 suite('references', function () {
     ensureNoDisposablesAreLeakedInTestSuite();

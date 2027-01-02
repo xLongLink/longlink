@@ -5,24 +5,24 @@
 
 import assert from 'assert';
 
-import { asPromise, DeferredPromise } from '@/vs/base/common/async.js';
-import { createStringDataTransferItem, VSDataTransfer } from '@/vs/base/common/dataTransfer.js';
-import { HierarchicalKind } from '@/vs/base/common/hierarchicalKind.js';
-import { Mimes } from '@/vs/base/common/mime.js';
-import { isLinux, isNative } from '@/vs/base/common/platform.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { asPromise, DeferredPromise } from '@/base/common/async.js';
+import { createStringDataTransferItem, VSDataTransfer } from '@/base/common/dataTransfer.js';
+import { HierarchicalKind } from '@/base/common/hierarchicalKind.js';
+import { Mimes } from '@/base/common/mime.js';
+import { isLinux, isNative } from '@/base/common/platform.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IActionWidgetService } from '@/vs/platform/actionWidget/browser/actionWidget.js';
-import { IClipboardService } from '@/vs/platform/clipboard/common/clipboardService.js';
-import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IProgressService } from '@/vs/platform/progress/common/progress.js';
-import { IQuickInputService } from '@/vs/platform/quickinput/common/quickInput.js';
+import { IActionWidgetService } from '@/platform/actionWidget/browser/actionWidget.js';
+import { IClipboardService } from '@/platform/clipboard/common/clipboardService.js';
+import { createDecorator } from '@/platform/instantiation/common/instantiation.js';
+import { IProgressService } from '@/platform/progress/common/progress.js';
+import { IQuickInputService } from '@/platform/quickinput/common/quickInput.js';
 import sinon from 'sinon';
 
-import { IBulkEditService, ResourceEdit, ResourceTextEdit } from '@/vs/editor/browser/services/bulkEditService.js';
-import { DocumentPasteEditProvider, WorkspaceEdit } from '@/vs/editor/common/languages.js';
-import { CopyPasteController } from '@/vs/editor/contrib/dropOrPasteInto/browser/copyPasteController.js';
+import { IBulkEditService, ResourceEdit, ResourceTextEdit } from '@/editor/browser/services/bulkEditService.js';
+import { DocumentPasteEditProvider, WorkspaceEdit } from '@/editor/common/languages.js';
+import { CopyPasteController } from '@/editor/contrib/dropOrPasteInto/browser/copyPasteController.js';
 import { withAsyncTestCodeEditor } from '@web/tests/editor/editor/browser/testCodeEditor.js';
 
 suite('CopyPasteController - paste edit session', () => {

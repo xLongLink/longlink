@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { $, h, reset } from '@/vs/base/browser/dom.js';
+import { $, h, reset } from '@/base/browser/dom.js';
 import { renderLabelWithIcons } from '@/ui/base/iconLabel/iconLabels.js';
-import { autorun, IObservable } from '@/vs/base/common/observable.js';
-import { ICodeEditor, IViewZoneChangeAccessor } from '@/vs/editor/browser/editorBrowser.js';
+import { autorun, IObservable } from '@/base/common/observable.js';
+import { ICodeEditor, IViewZoneChangeAccessor } from '@/editor/browser/editorBrowser.js';
 import { FixedZoneWidget } from '@/ui/features/mergeEditor/view/fixedZoneWidget.js';
-import type { IContentWidgetAction } from '@/vs/workbench/contrib/mergeEditor/browser/view/conflictActions.js';
+import type { IContentWidgetAction } from '@/workbench/contrib/mergeEditor/browser/view/conflictActions.js';
 
 export class ActionsContentWidget extends FixedZoneWidget {
     private readonly _domNode = h('div.merge-editor-conflict-actions').root;

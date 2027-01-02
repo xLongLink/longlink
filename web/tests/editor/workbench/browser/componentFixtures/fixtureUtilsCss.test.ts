@@ -5,17 +5,17 @@
 
 import assert from 'assert';
 
-import { $ } from '@/vs/base/browser/dom.js';
-import { mainWindow } from '@/vs/base/browser/window.js';
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { $ } from '@/base/browser/dom.js';
+import { mainWindow } from '@/base/browser/window.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import '@/ui/editor/viewParts/currentLineHighlight/currentLineHighlight.js';
 import '@/ui/editor/widget/codeEditor/editor.css';
-import { ThemeTypeSelector } from '@/vs/platform/theme/common/theme.js';
-import { registerThemingParticipant } from '@/vs/platform/theme/common/themeService.js';
+import { ThemeTypeSelector } from '@/platform/theme/common/theme.js';
+import { registerThemingParticipant } from '@/platform/theme/common/themeService.js';
 
-import { ColorThemeData } from '@/vs/workbench/services/themes/common/colorThemeData.js';
-import type { IColorCustomizations } from '@/vs/workbench/services/themes/common/workbenchThemeService.js';
+import { ColorThemeData } from '@/workbench/services/themes/common/colorThemeData.js';
+import type { IColorCustomizations } from '@/workbench/services/themes/common/workbenchThemeService.js';
 import { getThemeStyleSheet } from '@web/tests/editor/workbench/browser/componentFixtures/fixtureUtilsCss.js';
 
 interface ThemeVariant {

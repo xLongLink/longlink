@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
 import '@/ui/workbench/parts/notifications/media/notificationsToasts.css';
 import {
     $,
@@ -18,28 +18,28 @@ import {
     isEditableElement,
     isHTMLElement,
     scheduleAtNextAnimationFrame
-} from '@/vs/base/browser/dom.js';
-import { mainWindow } from '@/vs/base/browser/window.js';
-import { IntervalCounter } from '@/vs/base/common/async.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { DisposableStore, dispose, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { ScrollbarVisibility } from '@/vs/base/common/scrollable.js';
-import { assertReturnsDefined } from '@/vs/base/common/types.js';
-import { localize } from '@/vs/nls.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+} from '@/base/browser/dom.js';
+import { mainWindow } from '@/base/browser/window.js';
+import { IntervalCounter } from '@/base/common/async.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { DisposableStore, dispose, IDisposable, toDisposable } from '@/base/common/lifecycle.js';
+import { ScrollbarVisibility } from '@/base/common/scrollable.js';
+import { assertReturnsDefined } from '@/base/common/types.js';
+import { localize } from '@/nls.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextKey, IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
 import {
     NotificationPriority,
     NotificationsFilter,
     Severity,
     withSeverityPrefix
-} from '@/vs/platform/notification/common/notification.js';
-import { asCssVariable } from '@/vs/platform/theme/common/colorRegistry.js';
-import { IThemeService, Themable } from '@/vs/platform/theme/common/themeService.js';
-import { DEFAULT_CUSTOM_TITLEBAR_HEIGHT } from '@/vs/platform/window/common/window.js';
+} from '@/platform/notification/common/notification.js';
+import { asCssVariable } from '@/platform/theme/common/colorRegistry.js';
+import { IThemeService, Themable } from '@/platform/theme/common/themeService.js';
+import { DEFAULT_CUSTOM_TITLEBAR_HEIGHT } from '@/platform/window/common/window.js';
 
-import { NotificationsToastsVisibleContext } from '@/vs/workbench/common/contextkeys.js';
+import { NotificationsToastsVisibleContext } from '@/workbench/common/contextkeys.js';
 import {
     getNotificationsPosition,
     INotificationChangeEvent,
@@ -49,18 +49,18 @@ import {
     NotificationsPosition,
     NotificationsSettings,
     NotificationViewItemContentChangeKind
-} from '@/vs/workbench/common/notifications.js';
-import { NOTIFICATIONS_BACKGROUND, NOTIFICATIONS_TOAST_BORDER } from '@/vs/workbench/common/theme.js';
-import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
-import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
-import { IWorkbenchLayoutService, Parts } from '@/vs/workbench/services/layout/browser/layoutService.js';
-import { ILifecycleService, LifecyclePhase } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
-import { INotificationsToastController } from '@/vs/workbench/browser/parts/notifications/notificationsCommands.js';
-import { getNotificationActivityBarColumnWidth, observeNotificationActivityBarColumn } from '@/vs/workbench/browser/parts/notifications/notificationsLayout.js';
+} from '@/workbench/common/notifications.js';
+import { NOTIFICATIONS_BACKGROUND, NOTIFICATIONS_TOAST_BORDER } from '@/workbench/common/theme.js';
+import { IEditorGroupsService } from '@/workbench/services/editor/common/editorGroupsService.js';
+import { IWorkbenchEnvironmentService } from '@/workbench/services/environment/common/environmentService.js';
+import { IHostService } from '@/workbench/services/host/browser/host.js';
+import { IWorkbenchLayoutService, Parts } from '@/workbench/services/layout/browser/layoutService.js';
+import { ILifecycleService, LifecyclePhase } from '@/workbench/services/lifecycle/common/lifecycle.js';
+import { INotificationsToastController } from '@/workbench/browser/parts/notifications/notificationsCommands.js';
+import { getNotificationActivityBarColumnWidth, observeNotificationActivityBarColumn } from '@/workbench/browser/parts/notifications/notificationsLayout.js';
 import { NotificationsList } from '@/ui/workbench/parts/notifications/notificationsList.js';
 import { onDidChangeNotificationRowHeight } from '@/ui/workbench/parts/notifications/notificationsViewer.js';
-import { PendingNotificationToasts } from '@/vs/workbench/browser/parts/notifications/pendingNotificationToasts.js';
+import { PendingNotificationToasts } from '@/workbench/browser/parts/notifications/pendingNotificationToasts.js';
 
 interface INotificationToast {
     readonly item: INotificationViewItem;

@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { DisposableStore, IDisposable } from '@/vs/base/common/lifecycle.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { DisposableStore, IDisposable } from '@/base/common/lifecycle.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
-import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { ILogService, NullLogService } from '@/vs/platform/log/common/log.js';
-import { INotificationService } from '@/vs/platform/notification/common/notification.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IDialogService } from '@/platform/dialogs/common/dialogs.js';
+import { IEnvironmentService } from '@/platform/environment/common/environment.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { ILogService, NullLogService } from '@/platform/log/common/log.js';
+import { INotificationService } from '@/platform/notification/common/notification.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { TestDialogService } from '@web/tests/editor/platform/dialogs/common/testDialogService.js';
 import {
@@ -21,31 +21,31 @@ import {
 } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 import { TestNotificationService } from '@web/tests/editor/platform/notification/common/testNotificationService.js';
 import { TestThemeService } from '@web/tests/editor/platform/theme/common/testThemeService.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
-import { IUndoRedoService } from '@/vs/platform/undoRedo/common/undoRedo.js';
-import { UndoRedoService } from '@/vs/platform/undoRedo/common/undoRedoService.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
+import { IUndoRedoService } from '@/platform/undoRedo/common/undoRedo.js';
+import { UndoRedoService } from '@/platform/undoRedo/common/undoRedoService.js';
 
-import { ILanguageService } from '@/vs/editor/common/languages/language.js';
-import { ILanguageConfigurationService } from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
-import { PLAINTEXT_LANGUAGE_ID } from '@/vs/editor/common/languages/modesRegistry.js';
+import { ILanguageService } from '@/editor/common/languages/language.js';
+import { ILanguageConfigurationService } from '@/editor/common/languages/languageConfigurationRegistry.js';
+import { PLAINTEXT_LANGUAGE_ID } from '@/editor/common/languages/modesRegistry.js';
 import {
     BracketPairColorizationOptions,
     DefaultEndOfLine,
     ITextBufferFactory,
     ITextModelCreationOptions
-} from '@/vs/editor/common/model.js';
-import { TextModel } from '@/vs/editor/common/model/textModel.js';
+} from '@/editor/common/model.js';
+import { TextModel } from '@/editor/common/model/textModel.js';
 import {
     ILanguageFeatureDebounceService,
     LanguageFeatureDebounceService
-} from '@/vs/editor/common/services/languageFeatureDebounce.js';
-import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
-import { LanguageFeaturesService } from '@/vs/editor/common/services/languageFeaturesService.js';
-import { LanguageService } from '@/vs/editor/common/services/languageService.js';
-import { IModelService } from '@/vs/editor/common/services/model.js';
-import { ModelService } from '@/vs/editor/common/services/modelService.js';
-import { ITextResourcePropertiesService } from '@/vs/editor/common/services/textResourceConfiguration.js';
-import { ITreeSitterLibraryService } from '@/vs/editor/common/services/treeSitter/treeSitterLibraryService.js';
+} from '@/editor/common/services/languageFeatureDebounce.js';
+import { ILanguageFeaturesService } from '@/editor/common/services/languageFeatures.js';
+import { LanguageFeaturesService } from '@/editor/common/services/languageFeaturesService.js';
+import { LanguageService } from '@/editor/common/services/languageService.js';
+import { IModelService } from '@/editor/common/services/model.js';
+import { ModelService } from '@/editor/common/services/modelService.js';
+import { ITextResourcePropertiesService } from '@/editor/common/services/textResourceConfiguration.js';
+import { ITreeSitterLibraryService } from '@/editor/common/services/treeSitter/treeSitterLibraryService.js';
 import { TestLanguageConfigurationService } from '@web/tests/editor/editor/common/modes/testLanguageConfigurationService.js';
 import { TestTextResourcePropertiesService } from '@web/tests/editor/editor/common/services/testTextResourcePropertiesService.js';
 import { TestTreeSitterLibraryService } from '@web/tests/editor/editor/common/services/testTreeSitterLibraryService.js';

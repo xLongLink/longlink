@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 import assert from 'assert';
 
-import * as objects from '@/vs/base/common/objects.js';
+import * as objects from '@/base/common/objects.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 const check = (one: unknown, other: unknown, msg: string) => {

@@ -3,47 +3,47 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@/vs/base/browser/dom.js';
+import * as dom from '@/base/browser/dom.js';
 import { IActionViewItem } from '@/ui/base/actionbar/actionbar.js';
 import { IBaseActionViewItemOptions } from '@/ui/base/actionbar/actionViewItems.js';
 import { IActionProvider } from '@/ui/base/dropdown/dropdown.js';
-import { IAction } from '@/vs/base/common/actions.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { handleAsync } from '@/vs/base/common/errors.js';
-import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { isLinux } from '@/vs/base/common/platform.js';
-import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
+import { IAction } from '@/base/common/actions.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { handleAsync } from '@/base/common/errors.js';
+import { DisposableStore, toDisposable } from '@/base/common/lifecycle.js';
+import { isLinux } from '@/base/common/platform.js';
+import { IAccessibilityService } from '@/platform/accessibility/common/accessibility.js';
 import {
     DropdownWithPrimaryActionViewItem,
     IDropdownWithPrimaryActionViewItemOptions
 } from '@/ui/base/actions/dropdownWithPrimaryActionViewItem.js';
-import { IMenu, IMenuService, MenuId, MenuItemAction } from '@/vs/platform/actions/common/actions.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
-import { IEditorOptions } from '@/vs/platform/editor/common/editor.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { INotificationService } from '@/vs/platform/notification/common/notification.js';
-import { IStorageService } from '@/vs/platform/storage/common/storage.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
-import { ITerminalProfile, TerminalLocation } from '@/vs/platform/terminal/common/terminal.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { IMenu, IMenuService, MenuId, MenuItemAction } from '@/platform/actions/common/actions.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/platform/contextview/browser/contextView.js';
+import { IEditorOptions } from '@/platform/editor/common/editor.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { INotificationService } from '@/platform/notification/common/notification.js';
+import { IStorageService } from '@/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
+import { ITerminalProfile, TerminalLocation } from '@/platform/terminal/common/terminal.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
 
 import { EditorPane } from '@/ui/workbench/parts/editor/editorPane.js';
-import { IEditorOpenContext } from '@/vs/workbench/common/editor.js';
-import { IEditorGroup } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
-import { ACTIVE_GROUP } from '@/vs/workbench/services/editor/common/editorService.js';
-import { IWorkbenchLayoutService, Parts } from '@/vs/workbench/services/layout/browser/layoutService.js';
-import { ITerminalProfileResolverService, ITerminalProfileService, TerminalCommandId } from '@/vs/workbench/contrib/terminal/common/terminal.js';
+import { IEditorOpenContext } from '@/workbench/common/editor.js';
+import { IEditorGroup } from '@/workbench/services/editor/common/editorGroupsService.js';
+import { ACTIVE_GROUP } from '@/workbench/services/editor/common/editorService.js';
+import { IWorkbenchLayoutService, Parts } from '@/workbench/services/layout/browser/layoutService.js';
+import { ITerminalProfileResolverService, ITerminalProfileService, TerminalCommandId } from '@/workbench/contrib/terminal/common/terminal.js';
 import {
     ITerminalConfigurationService,
     ITerminalEditorService,
     ITerminalService,
     terminalEditorId
-} from '@/vs/workbench/contrib/terminal/browser/terminal.js';
-import { openContextMenu } from '@/vs/workbench/contrib/terminal/browser/terminalContextMenu.js';
-import { TerminalEditorInput } from '@/vs/workbench/contrib/terminal/browser/terminalEditorInput.js';
-import { getTerminalActionBarArgs } from '@/vs/workbench/contrib/terminal/browser/terminalMenus.js';
+} from '@/workbench/contrib/terminal/browser/terminal.js';
+import { openContextMenu } from '@/workbench/contrib/terminal/browser/terminalContextMenu.js';
+import { TerminalEditorInput } from '@/workbench/contrib/terminal/browser/terminalEditorInput.js';
+import { getTerminalActionBarArgs } from '@/workbench/contrib/terminal/browser/terminalMenus.js';
 
 export class TerminalEditorDropdownWithPrimaryActionViewItem extends DropdownWithPrimaryActionViewItem {
     readonly actionDisposables = this._register(new DisposableStore());

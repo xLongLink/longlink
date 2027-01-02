@@ -7,13 +7,13 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { Range } from '@/vs/editor/common/core/range.js';
-import { DefaultEndOfLine } from '@/vs/editor/common/model.js';
+import { Range } from '@/editor/common/core/range.js';
+import { DefaultEndOfLine } from '@/editor/common/model.js';
 import {
     IValidatedEditOperation,
     PieceTreeTextBuffer
-} from '@/vs/editor/common/model/pieceTreeTextBuffer/pieceTreeTextBuffer.js';
-import { createTextBufferFactory } from '@/vs/editor/common/model/textModel.js';
+} from '@/editor/common/model/pieceTreeTextBuffer/pieceTreeTextBuffer.js';
+import { createTextBufferFactory } from '@/editor/common/model/textModel.js';
 
 suite('PieceTreeTextBuffer._getInverseEdits', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

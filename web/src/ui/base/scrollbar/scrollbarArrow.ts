@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { TimeoutTimer } from '@/vs/base/common/async.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import * as dom from '@/vs/base/browser/dom.js';
-import { GlobalPointerMoveMonitor } from '@/vs/base/browser/globalPointerMoveMonitor.js';
+import { TimeoutTimer } from '@/base/common/async.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import * as dom from '@/base/browser/dom.js';
+import { GlobalPointerMoveMonitor } from '@/base/browser/globalPointerMoveMonitor.js';
 import { Widget } from '@/ui/base/widget.js';
 
 /**

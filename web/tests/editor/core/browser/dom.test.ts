@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { asCssValueWithDefault } from '@/vs/base/browser/cssValue.js';
+import { asCssValueWithDefault } from '@/base/browser/cssValue.js';
 import {
     $,
     addDisposableListener,
@@ -34,11 +34,11 @@ import {
     SafeTriangle,
     trackAttributes,
     triggerUpload
-} from '@/vs/base/browser/dom.js';
-import { CodeWindow, ensureCodeWindow, isAuxiliaryWindow, mainWindow } from '@/vs/base/browser/window.js';
-import { DeferredPromise, timeout } from '@/vs/base/common/async.js';
-import { errorHandler, setUnexpectedErrorHandler } from '@/vs/base/common/errors.js';
-import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+} from '@/base/browser/dom.js';
+import { CodeWindow, ensureCodeWindow, isAuxiliaryWindow, mainWindow } from '@/base/browser/window.js';
+import { DeferredPromise, timeout } from '@/base/common/async.js';
+import { errorHandler, setUnexpectedErrorHandler } from '@/base/common/errors.js';
+import { DisposableStore, toDisposable } from '@/base/common/lifecycle.js';
 import { runWithFakedTimers } from '@web/tests/editor/core/common/timeTravelScheduler.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import { registerTestIframe } from '@web/tests/editor/core/browser/testWindow.js';

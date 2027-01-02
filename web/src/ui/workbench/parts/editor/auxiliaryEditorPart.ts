@@ -3,40 +3,40 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { compactWindowEmitter } from '@/vs/workbench/browser/parts/editor/auxiliaryEditorActions.js';
-import { $, hide, show } from '@/vs/base/browser/dom.js';
-import { mainWindow } from '@/vs/base/browser/window.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { DisposableStore, MutableDisposable } from '@/vs/base/common/lifecycle.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
-import { IStorageService } from '@/vs/platform/storage/common/storage.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { compactWindowEmitter } from '@/workbench/browser/parts/editor/auxiliaryEditorActions.js';
+import { $, hide, show } from '@/base/browser/dom.js';
+import { mainWindow } from '@/base/browser/window.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { DisposableStore, MutableDisposable } from '@/base/common/lifecycle.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { ServiceCollection } from '@/platform/instantiation/common/serviceCollection.js';
+import { IStorageService } from '@/platform/storage/common/storage.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
 
-import { IsAuxiliaryWindowContext } from '@/vs/workbench/common/contextkeys.js';
-import { EditorCloseContext } from '@/vs/workbench/common/editor.js';
+import { IsAuxiliaryWindowContext } from '@/workbench/common/contextkeys.js';
+import { EditorCloseContext } from '@/workbench/common/editor.js';
 import {
     IAuxiliaryWindowOpenOptions,
     IAuxiliaryWindowService
-} from '@/vs/workbench/services/auxiliaryWindow/browser/auxiliaryWindowService.js';
+} from '@/workbench/services/auxiliaryWindow/browser/auxiliaryWindowService.js';
 import {
     GroupActivationReason,
     GroupsOrder,
     IAuxiliaryEditorPart
-} from '@/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
-import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
+} from '@/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/workbench/services/editor/common/editorService.js';
+import { IHostService } from '@/workbench/services/host/browser/host.js';
 import {
     IWorkbenchLayoutService,
     Parts,
-} from '@/vs/workbench/services/layout/browser/layoutService.js';
-import { ILifecycleService } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
-import { IStatusbarService } from '@/vs/workbench/services/statusbar/browser/statusbar.js';
-import { WindowTitle } from '@/vs/workbench/browser/parts/titlebar/windowTitle.js';
-import { IEditorGroupView, IEditorPartsView } from '@/vs/workbench/browser/parts/editor/editor.js';
+} from '@/workbench/services/layout/browser/layoutService.js';
+import { ILifecycleService } from '@/workbench/services/lifecycle/common/lifecycle.js';
+import { IStatusbarService } from '@/workbench/services/statusbar/browser/statusbar.js';
+import { WindowTitle } from '@/workbench/browser/parts/titlebar/windowTitle.js';
+import { IEditorGroupView, IEditorPartsView } from '@/workbench/browser/parts/editor/editor.js';
 import { EditorPart, IEditorPartUIState } from '@/ui/workbench/parts/editor/editorPart.js';
 
 export interface IAuxiliaryEditorPartOpenOptions extends IAuxiliaryWindowOpenOptions {

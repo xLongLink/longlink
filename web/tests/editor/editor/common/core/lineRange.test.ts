@@ -7,7 +7,7 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { LineRange, LineRangeSet } from '@/vs/editor/common/core/ranges/lineRange.js';
+import { LineRange, LineRangeSet } from '@/editor/common/core/ranges/lineRange.js';
 
 suite('LineRange', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

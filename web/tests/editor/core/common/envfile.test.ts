@@ -5,7 +5,7 @@
 
 import * as assert from 'assert';
 
-import { parseEnvFile } from '@/vs/base/common/envfile.js';
+import { parseEnvFile } from '@/base/common/envfile.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 /*

@@ -1,0 +1,43 @@
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IFileService } from '@/platform/files/common/files.js';
+import { InstantiationType, registerSingleton } from '@/platform/instantiation/common/extensions.js';
+import { ILabelService } from '@/platform/label/common/label.js';
+import { ILogService } from '@/platform/log/common/log.js';
+import { IUriIdentityService } from '@/platform/uriIdentity/common/uriIdentity.js';
+
+import { IWorkbenchEnvironmentService } from '@/workbench/services/environment/common/environmentService.js';
+import { IWorkingCopyHistoryService } from '@/workbench/services/workingCopy/common/workingCopyHistory.js';
+import { IWorkingCopyHistoryModelOptions, WorkingCopyHistoryService } from '@/workbench/services/workingCopy/common/workingCopyHistoryService.js';
+
+export class BrowserWorkingCopyHistoryService extends WorkingCopyHistoryService {
+    constructor(
+        @IFileService fileService: IFileService,
+        @IWorkbenchEnvironmentService
+        environmentService: IWorkbenchEnvironmentService,
+        @IUriIdentityService uriIdentityService: IUriIdentityService,
+        @ILabelService labelService: ILabelService,
+        @ILogService logService: ILogService,
+        @IConfigurationService configurationService: IConfigurationService
+    ) {
+        super(
+            fileService,
+            environmentService,
+            uriIdentityService,
+            labelService,
+            logService,
+            configurationService
+        );
+    }
+
+    protected getModelOptions(): IWorkingCopyHistoryModelOptions {
+        return { flushOnChange: true /* because browsers support no long running shutdown */ };
+    }
+}
+
+// Register Service
+registerSingleton(IWorkingCopyHistoryService, BrowserWorkingCopyHistoryService, InstantiationType.Delayed);

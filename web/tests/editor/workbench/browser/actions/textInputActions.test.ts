@@ -5,22 +5,22 @@
 
 import assert from 'assert';
 
-import { IContextMenuDelegate } from '@/vs/base/browser/contextmenu.js';
-import { $ } from '@/vs/base/browser/dom.js';
-import { mainWindow } from '@/vs/base/browser/window.js';
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { IContextMenuDelegate } from '@/base/browser/contextmenu.js';
+import { $ } from '@/base/browser/dom.js';
+import { mainWindow } from '@/base/browser/window.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
 import { upcastPartial } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ContextMenuHandler } from '@/vs/platform/contextview/browser/contextMenuHandler.js';
-import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
-import { ContextViewService } from '@/vs/platform/contextview/browser/contextViewService.js';
-import { NullLogService } from '@/vs/platform/log/common/log.js';
-import { NullTelemetryService } from '@/vs/platform/telemetry/common/telemetryUtils.js';
+import { ContextMenuHandler } from '@/platform/contextview/browser/contextMenuHandler.js';
+import { IContextMenuService } from '@/platform/contextview/browser/contextView.js';
+import { ContextViewService } from '@/platform/contextview/browser/contextViewService.js';
+import { NullLogService } from '@/platform/log/common/log.js';
+import { NullTelemetryService } from '@/platform/telemetry/common/telemetryUtils.js';
 import { TestClipboardService } from '@web/tests/editor/platform/clipboard/common/testClipboardService.js';
 import { MockKeybindingService } from '@web/tests/editor/platform/keybinding/common/mockKeybindingService.js';
 import { TestNotificationService } from '@web/tests/editor/platform/notification/common/testNotificationService.js';
 
-import { createTextInputActions, TextInputActionsProvider } from '@/vs/workbench/browser/actions/textInputActions.js';
+import { createTextInputActions, TextInputActionsProvider } from '@/workbench/browser/actions/textInputActions.js';
 import { TestLayoutService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 
 suite('Text input actions', () => {

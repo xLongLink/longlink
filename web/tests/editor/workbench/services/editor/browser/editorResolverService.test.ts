@@ -5,18 +5,18 @@
 
 import assert from 'assert';
 
-import { asPromise, Barrier } from '@/vs/base/common/async.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { Schemas } from '@/vs/base/common/network.js';
-import { extname } from '@/vs/base/common/resources.js';
-import { format } from '@/vs/base/common/strings.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { asPromise, Barrier } from '@/base/common/async.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { Schemas } from '@/base/common/network.js';
+import { extname } from '@/base/common/resources.js';
+import { format } from '@/base/common/strings.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ContextKeyService } from '@/vs/platform/contextkey/browser/contextKeyService.js';
-import { ContextKeyExpr } from '@/vs/platform/contextkey/common/contextkey.js';
-import { FileOperationError, FileOperationResult } from '@/vs/platform/files/common/files.js';
-import { NotificationPriority } from '@/vs/platform/notification/common/notification.js';
-import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { ContextKeyService } from '@/platform/contextkey/browser/contextKeyService.js';
+import { ContextKeyExpr } from '@/platform/contextkey/common/contextkey.js';
+import { FileOperationError, FileOperationResult } from '@/platform/files/common/files.js';
+import { NotificationPriority } from '@/platform/notification/common/notification.js';
+import { Registry } from '@/platform/registry/common/platform.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import sinon from 'sinon';
 
@@ -25,11 +25,11 @@ import {
     ConfigurationMigration,
     Extensions as WorkbenchExtensions,
     IConfigurationMigrationRegistry
-} from '@/vs/workbench/common/configuration.js';
-import { DEFAULT_EDITOR_ASSOCIATION, IUntypedEditorInput } from '@/vs/workbench/common/editor.js';
-import { DiffEditorInput } from '@/vs/workbench/common/editor/diffEditorInput.js';
-import { EditorResolverService } from '@/vs/workbench/services/editor/browser/editorResolverService.js';
-import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+} from '@/workbench/common/configuration.js';
+import { DEFAULT_EDITOR_ASSOCIATION, IUntypedEditorInput } from '@/workbench/common/editor.js';
+import { DiffEditorInput } from '@/workbench/common/editor/diffEditorInput.js';
+import { EditorResolverService } from '@/workbench/services/editor/browser/editorResolverService.js';
+import { IEditorGroupsService } from '@/workbench/services/editor/common/editorGroupsService.js';
 import {
     diffEditorsAssociationsAgentsWindowDefault,
     diffEditorsAssociationsSettingId,
@@ -43,8 +43,8 @@ import {
     MarkdownDefaultEditorMode,
     RegisteredEditorPriority,
     ResolvedStatus
-} from '@/vs/workbench/services/editor/common/editorResolverService.js';
-import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+} from '@/workbench/services/editor/common/editorResolverService.js';
+import { IExtensionService } from '@/workbench/services/extensions/common/extensions.js';
 import {
     createEditorPart,
     ITestInstantiationService,

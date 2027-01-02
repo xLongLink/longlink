@@ -10,38 +10,38 @@ import {
     DragAndDropObserver,
     isEditableElement,
     isHTMLElement
-} from '@/vs/base/browser/dom.js';
+} from '@/base/browser/dom.js';
 import { applyDragImage } from '@/ui/base/dnd/dnd.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { Emitter } from '@/vs/base/common/event.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { Emitter } from '@/base/common/event.js';
 import {
     DisposableMap,
     DisposableStore,
     IDisposable,
     MutableDisposable,
     toDisposable
-} from '@/vs/base/common/lifecycle.js';
-import { LocalSelectionTransfer } from '@/vs/platform/dnd/browser/dnd.js';
-import { IEditorOptions } from '@/vs/platform/editor/common/editor.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
-import { Registry } from '@/vs/platform/registry/common/platform.js';
-import { IStorageService } from '@/vs/platform/storage/common/storage.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+} from '@/base/common/lifecycle.js';
+import { LocalSelectionTransfer } from '@/platform/dnd/browser/dnd.js';
+import { IEditorOptions } from '@/platform/editor/common/editor.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { ServiceCollection } from '@/platform/instantiation/common/serviceCollection.js';
+import { Registry } from '@/platform/registry/common/platform.js';
+import { IStorageService } from '@/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
 
-import { GroupModelChangeKind, IEditorOpenContext } from '@/vs/workbench/common/editor.js';
+import { GroupModelChangeKind, IEditorOpenContext } from '@/workbench/common/editor.js';
 import {
     getWindowMainPart,
     IEditorGroup,
     IEditorGroupsService
-} from '@/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
-import { DraggedEditorIdentifier, fillEditorsDragData } from '@/vs/workbench/browser/dnd.js';
-import { DEFAULT_EDITOR_MAX_DIMENSIONS, DEFAULT_EDITOR_MIN_DIMENSIONS, IEditorPaneTitleMenu } from '@/vs/workbench/browser/parts/editor/editor.js';
+} from '@/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/workbench/services/editor/common/editorService.js';
+import { DraggedEditorIdentifier, fillEditorsDragData } from '@/workbench/browser/dnd.js';
+import { DEFAULT_EDITOR_MAX_DIMENSIONS, DEFAULT_EDITOR_MIN_DIMENSIONS, IEditorPaneTitleMenu } from '@/workbench/browser/parts/editor/editor.js';
 import { EditorPane } from '@/ui/workbench/parts/editor/editorPane.js';
-import { ViewEditorInput } from '@/vs/workbench/browser/parts/editor/viewEditorInput.js';
-import { IViewEditorRegistry, IViewEditorView, ViewEditorExtensions } from '@/vs/workbench/browser/parts/editor/viewEditorRegistry.js';
+import { ViewEditorInput } from '@/workbench/browser/parts/editor/viewEditorInput.js';
+import { IViewEditorRegistry, IViewEditorView, ViewEditorExtensions } from '@/workbench/browser/parts/editor/viewEditorRegistry.js';
 
 /**
  * A view of a {@link ViewEditorPane} kept alive, out of the DOM, while its editor

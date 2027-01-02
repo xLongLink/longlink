@@ -4,15 +4,15 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { ProgressBar } from '@/ui/base/progressbar/progressbar.js';
-import { defaultProgressBarStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
+import { defaultProgressBarStyles } from '@/platform/theme/browser/defaultStyles.js';
 
-import { NotebookCellExecutionState } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { NotebookCellExecutionState } from '@/workbench/contrib/notebook/common/notebookCommon.js';
 import {
     ICellExecutionStateChangedEvent,
     INotebookExecutionStateService
-} from '@/vs/workbench/contrib/notebook/common/notebookExecutionStateService.js';
-import { ICellViewModel } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
-import { CellViewModelStateChangeEvent } from '@/vs/workbench/contrib/notebook/browser/notebookViewEvents.js';
+} from '@/workbench/contrib/notebook/common/notebookExecutionStateService.js';
+import { ICellViewModel } from '@/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { CellViewModelStateChangeEvent } from '@/workbench/contrib/notebook/browser/notebookViewEvents.js';
 import { CellContentPart } from '@/ui/features/notebook/view/cellPart.js';
 
 export class CellProgressBar extends CellContentPart {

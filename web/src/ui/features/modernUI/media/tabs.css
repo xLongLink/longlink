@@ -1130,7 +1130,7 @@
  *
  * `.monaco-decoration-itemColor` is the stable marker the resource label sets
  * next to the generated, per-color decoration class (DECORATION_LABEL_COLOR_CLASS
- * in vs/workbench/services/decorations/common/decorations.ts). Matching the
+ * in workbench/services/decorations/common/decorations.ts). Matching the
  * hashed class with `[class*="..."]` instead would make every class mutation in
  * the workbench pay style invalidation for these rules.
  */

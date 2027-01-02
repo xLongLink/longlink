@@ -5,12 +5,12 @@
 
 import assert from 'assert';
 
-import { asPromise } from '@/vs/base/common/async.js';
-import { Emitter } from '@/vs/base/common/event.js';
-import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { asPromise } from '@/base/common/async.js';
+import { Emitter } from '@/base/common/event.js';
+import { Disposable } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { CDPBrowserProxy } from '@/vs/platform/browserView/common/cdp/proxy.js';
+import { CDPBrowserProxy } from '@/platform/browserView/common/cdp/proxy.js';
 import {
     CDPBrowserVersion,
     CDPEvent,
@@ -20,7 +20,7 @@ import {
     ICDPConnection,
     ICDPSessionCreatedEvent,
     ICDPTarget
-} from '@/vs/platform/browserView/common/cdp/types.js';
+} from '@/platform/browserView/common/cdp/types.js';
 
 class TestConnection extends Disposable implements ICDPConnection {
     private readonly _onEvent = this._register(new Emitter<CDPEvent>());

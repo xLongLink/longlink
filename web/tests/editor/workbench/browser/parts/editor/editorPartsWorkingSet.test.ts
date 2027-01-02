@@ -5,13 +5,13 @@
 
 import assert from 'assert';
 
-import { DeferredPromise } from '@/vs/base/common/async.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { DeferredPromise } from '@/base/common/async.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { IAuxiliaryWindowService } from '@/vs/workbench/services/auxiliaryWindow/browser/auxiliaryWindowService.js';
-import { IEditorWorkingSet } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IAuxiliaryWindowService } from '@/workbench/services/auxiliaryWindow/browser/auxiliaryWindowService.js';
+import { IEditorWorkingSet } from '@/workbench/services/editor/common/editorGroupsService.js';
 import { createEditorParts, workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 
 suite('EditorParts - applying working set', () => {

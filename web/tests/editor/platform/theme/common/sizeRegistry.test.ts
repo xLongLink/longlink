@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 import {
@@ -20,7 +20,7 @@ import {
     sizeForAllThemes,
     sizeValueToCss,
     toolsPanelCornerRadius
-} from '@/vs/platform/theme/common/sizeRegistry.js';
+} from '@/platform/theme/common/sizeRegistry.js';
 // Import baseSizes to ensure base size tokens are registered
 import {
     bodyFontSize,
@@ -30,8 +30,8 @@ import {
     cornerRadiusMedium,
     cornerRadiusSmall,
     strokeThickness
-} from '@/vs/platform/theme/common/sizes/baseSizes.js';
-import { ColorScheme } from '@/vs/platform/theme/common/theme.js';
+} from '@/platform/theme/common/sizes/baseSizes.js';
+import { ColorScheme } from '@/platform/theme/common/theme.js';
 import { TestColorTheme } from '@web/tests/editor/platform/theme/common/testThemeService.js';
 
 suite('Size Registry', () => {

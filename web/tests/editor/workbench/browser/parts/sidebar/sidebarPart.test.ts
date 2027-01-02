@@ -6,13 +6,13 @@
 import assert from 'assert';
 
 import { Orientation, Sash } from '@/ui/base/sash/sash.js';
-import { Event } from '@/vs/base/common/event.js';
+import { Event } from '@/base/common/event.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 import { SidebarPart } from '@/ui/workbench/parts/sidebar/sidebarPart.js';
-import { IViewDescriptorService, ViewContainerLocation } from '@/vs/workbench/common/views.js';
-import { IWorkbenchLayoutService, Position } from '@/vs/workbench/services/layout/browser/layoutService.js';
+import { IViewDescriptorService, ViewContainerLocation } from '@/workbench/common/views.js';
+import { IWorkbenchLayoutService, Position } from '@/workbench/services/layout/browser/layoutService.js';
 import { TestLayoutService, workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 
 class TestSidebarLayoutService extends TestLayoutService {

@@ -3,36 +3,36 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { $, addDisposableListener } from '@/vs/base/browser/dom.js';
-import { ArrayQueue } from '@/vs/base/common/arrays.js';
-import { RunOnceScheduler } from '@/vs/base/common/async.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { autorun, derived, IObservable, observableFromEvent, observableValue } from '@/vs/base/common/observable.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import { assertReturnsDefined } from '@/vs/base/common/types.js';
-import { IClipboardService } from '@/vs/platform/clipboard/common/clipboardService.js';
-import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { $, addDisposableListener } from '@/base/browser/dom.js';
+import { ArrayQueue } from '@/base/common/arrays.js';
+import { RunOnceScheduler } from '@/base/common/async.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { Disposable, DisposableStore } from '@/base/common/lifecycle.js';
+import { autorun, derived, IObservable, observableFromEvent, observableValue } from '@/base/common/observable.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import { assertReturnsDefined } from '@/base/common/types.js';
+import { IClipboardService } from '@/platform/clipboard/common/clipboardService.js';
+import { IContextMenuService } from '@/platform/contextview/browser/contextView.js';
 
-import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
-import { Position } from '@/vs/editor/common/core/position.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { LineRange } from '@/vs/editor/common/core/ranges/lineRange.js';
-import { DetailedLineRangeMapping } from '@/vs/editor/common/diff/rangeMapping.js';
-import { ScrollType } from '@/vs/editor/common/editorCommon.js';
-import { ILineBreaksComputerContext } from '@/vs/editor/common/modelLineProjectionData.js';
-import { BackgroundTokenizationState } from '@/vs/editor/common/tokenizationTextModelPart.js';
-import { InlineDecoration, InlineDecorationType } from '@/vs/editor/common/viewModel/inlineDecorations.js';
-import { applyFontInfo } from '@/vs/editor/browser/config/domFontInfo.js';
+import { EditorOption } from '@/editor/common/config/editorOptions.js';
+import { Position } from '@/editor/common/core/position.js';
+import { Range } from '@/editor/common/core/range.js';
+import { LineRange } from '@/editor/common/core/ranges/lineRange.js';
+import { DetailedLineRangeMapping } from '@/editor/common/diff/rangeMapping.js';
+import { ScrollType } from '@/editor/common/editorCommon.js';
+import { ILineBreaksComputerContext } from '@/editor/common/modelLineProjectionData.js';
+import { BackgroundTokenizationState } from '@/editor/common/tokenizationTextModelPart.js';
+import { InlineDecoration, InlineDecorationType } from '@/editor/common/viewModel/inlineDecorations.js';
+import { applyFontInfo } from '@/editor/browser/config/domFontInfo.js';
 import { CodeEditorWidget } from '@/ui/editor/widget/codeEditor/codeEditorWidget.js';
-import { DiffEditorOptions } from '@/vs/editor/browser/widget/diffEditor/diffEditorOptions.js';
-import { DiffEditorViewModel, DiffMapping } from '@/vs/editor/browser/widget/diffEditor/diffEditorViewModel.js';
+import { DiffEditorOptions } from '@/editor/browser/widget/diffEditor/diffEditorOptions.js';
+import { DiffEditorViewModel, DiffMapping } from '@/editor/browser/widget/diffEditor/diffEditorViewModel.js';
 import { DiffEditorWidget } from '@/ui/editor/widget/diffEditor/diffEditorWidget.js';
-import { diffDeleteDecoration, diffRemoveIcon } from '@/vs/editor/browser/widget/diffEditor/registrations.contribution.js';
-import { animatedObservable, IObservableViewZone, joinCombine } from '@/vs/editor/browser/widget/diffEditor/utils.js';
+import { diffDeleteDecoration, diffRemoveIcon } from '@/editor/browser/widget/diffEditor/registrations.contribution.js';
+import { animatedObservable, IObservableViewZone, joinCombine } from '@/editor/browser/widget/diffEditor/utils.js';
 import { DiffEditorEditors } from '@/ui/editor/widget/diffEditor/components/diffEditorEditors.js';
 import { InlineDiffDeletedCodeMargin } from '@/ui/editor/widget/diffEditor/components/diffEditorViewZones/inlineDiffDeletedCodeMargin.js';
-import { LineSource, renderLines, RenderOptions } from '@/vs/editor/browser/widget/diffEditor/components/diffEditorViewZones/renderLines.js';
+import { LineSource, renderLines, RenderOptions } from '@/editor/browser/widget/diffEditor/components/diffEditorViewZones/renderLines.js';
 
 /**
  * Ensures both editors have the same height by aligning unchanged lines.

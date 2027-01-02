@@ -4,13 +4,13 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@/ui/editor/viewParts/selections/selections.css';
-import { editorSelectionForeground } from '@/vs/platform/theme/common/colorRegistry.js';
-import { registerThemingParticipant } from '@/vs/platform/theme/common/themeService.js';
+import { editorSelectionForeground } from '@/platform/theme/common/colorRegistry.js';
+import { registerThemingParticipant } from '@/platform/theme/common/themeService.js';
 
-import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import * as viewEvents from '@/vs/editor/common/viewEvents.js';
-import { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
+import { EditorOption } from '@/editor/common/config/editorOptions.js';
+import { Range } from '@/editor/common/core/range.js';
+import * as viewEvents from '@/editor/common/viewEvents.js';
+import { ViewContext } from '@/editor/common/viewModel/viewContext.js';
 import { DynamicViewOverlay } from '@/ui/editor/view/dynamicViewOverlay.js';
 import { HorizontalRange, LineVisibleRanges, RenderingContext } from '@/ui/editor/view/renderingContext.js';
 

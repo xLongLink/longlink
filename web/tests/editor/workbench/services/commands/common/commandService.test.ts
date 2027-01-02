@@ -4,14 +4,14 @@
  *--------------------------------------------------------------------------------------------*/
 import assert from 'assert';
 
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { CommandsRegistry } from '@/vs/platform/commands/common/commands.js';
-import { InstantiationService } from '@/vs/platform/instantiation/common/instantiationService.js';
-import { NullLogService } from '@/vs/platform/log/common/log.js';
+import { CommandsRegistry } from '@/platform/commands/common/commands.js';
+import { InstantiationService } from '@/platform/instantiation/common/instantiationService.js';
+import { NullLogService } from '@/platform/log/common/log.js';
 
-import { CommandService } from '@/vs/workbench/services/commands/common/commandService.js';
-import { NullExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { CommandService } from '@/workbench/services/commands/common/commandService.js';
+import { NullExtensionService } from '@/workbench/services/extensions/common/extensions.js';
 
 suite('CommandService', function () {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

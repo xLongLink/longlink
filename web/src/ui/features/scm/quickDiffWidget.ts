@@ -3,27 +3,27 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@/vs/base/browser/dom.js';
+import * as dom from '@/base/browser/dom.js';
 import { IActionBarOptions } from '@/ui/base/actionbar/actionbar.js';
 import { SelectActionViewItem } from '@/ui/base/actionbar/actionViewItems.js';
 import { ISelectOptionItem } from '@/ui/base/selectBox/selectBox.js';
-import { Action, ActionRunner, IAction } from '@/vs/base/common/actions.js';
-import { asPromise } from '@/vs/base/common/async.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { Color } from '@/vs/base/common/color.js';
-import { Event } from '@/vs/base/common/event.js';
-import { Iterable } from '@/vs/base/common/iterator.js';
-import { basename } from '@/vs/base/common/resources.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import * as nls from '@/vs/nls.js';
-import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
-import { EditorAction } from '@/vs/editor/browser/editorExtensions.js';
+import { Action, ActionRunner, IAction } from '@/base/common/actions.js';
+import { asPromise } from '@/base/common/async.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { Color } from '@/base/common/color.js';
+import { Event } from '@/base/common/event.js';
+import { Iterable } from '@/base/common/iterator.js';
+import { basename } from '@/base/common/resources.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import * as nls from '@/nls.js';
+import { ICodeEditor } from '@/editor/browser/editorBrowser.js';
+import { EditorAction } from '@/editor/browser/editorExtensions.js';
 import { EmbeddedDiffEditorWidget } from '@/ui/editor/widget/diffEditor/embeddedDiffEditorWidget.js';
-import { EditorOption, IDiffEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
-import { Position } from '@/vs/editor/common/core/position.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { IChange } from '@/vs/editor/common/diff/legacyLinesDiffComputer.js';
-import { ScrollType } from '@/vs/editor/common/editorCommon.js';
+import { EditorOption, IDiffEditorOptions } from '@/editor/common/config/editorOptions.js';
+import { Position } from '@/editor/common/core/position.js';
+import { Range } from '@/editor/common/core/range.js';
+import { IChange } from '@/editor/common/diff/legacyLinesDiffComputer.js';
+import { ScrollType } from '@/editor/common/editorCommon.js';
 import {
     peekViewBorder,
     peekViewTitleBackground,
@@ -32,20 +32,20 @@ import {
     PeekViewWidget
 } from '@/ui/editor/peekView/peekView.js';
 import { getFlatActionBarActions } from '@/ui/base/actions/menuEntryActionViewItem.js';
-import { IMenu, IMenuService, MenuId, MenuItemAction } from '@/vs/platform/actions/common/actions.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IContextViewService } from '@/vs/platform/contextview/browser/contextView.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { defaultSelectBoxStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
-import { editorBackground } from '@/vs/platform/theme/common/colorRegistry.js';
-import { gotoNextLocation, gotoPreviousLocation } from '@/vs/platform/theme/common/iconRegistry.js';
-import { IColorTheme, IThemeService } from '@/vs/platform/theme/common/themeService.js';
-import { hasNativeContextMenu } from '@/vs/platform/window/common/window.js';
+import { IMenu, IMenuService, MenuId, MenuItemAction } from '@/platform/actions/common/actions.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IContextViewService } from '@/platform/contextview/browser/contextView.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { defaultSelectBoxStyles } from '@/platform/theme/browser/defaultStyles.js';
+import { editorBackground } from '@/platform/theme/common/colorRegistry.js';
+import { gotoNextLocation, gotoPreviousLocation } from '@/platform/theme/common/iconRegistry.js';
+import { IColorTheme, IThemeService } from '@/platform/theme/common/themeService.js';
+import { hasNativeContextMenu } from '@/platform/window/common/window.js';
 
-import { getChangeHeight, getChangeType, getChangeTypeColor, getModifiedEndLineNumber, IQuickDiffService, QuickDiff } from '@/vs/workbench/contrib/scm/common/quickDiff.js';
-import { QuickDiffModel } from '@/vs/workbench/contrib/scm/browser/quickDiffModel.js';
+import { getChangeHeight, getChangeType, getChangeTypeColor, getModifiedEndLineNumber, IQuickDiffService, QuickDiff } from '@/workbench/contrib/scm/common/quickDiff.js';
+import { QuickDiffModel } from '@/workbench/contrib/scm/browser/quickDiffModel.js';
 
 export interface IQuickDiffSelectItem extends ISelectOptionItem {
     providerId: string;

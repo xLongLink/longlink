@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Color } from '@/vs/base/common/color.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Color } from '@/base/common/color.js';
+import { Emitter, Event } from '@/base/common/event.js';
 
-import { IconContribution } from '@/vs/platform/theme/common/iconRegistry.js';
-import { ColorScheme } from '@/vs/platform/theme/common/theme.js';
+import { IconContribution } from '@/platform/theme/common/iconRegistry.js';
+import { ColorScheme } from '@/platform/theme/common/theme.js';
 import {
     IColorTheme,
     IFileIconTheme,
@@ -15,7 +15,7 @@ import {
     IProductIconTheme,
     IThemeService,
     ITokenStyle
-} from '@/vs/platform/theme/common/themeService.js';
+} from '@/platform/theme/common/themeService.js';
 
 export class TestColorTheme implements IColorTheme {
     public readonly label = 'test';

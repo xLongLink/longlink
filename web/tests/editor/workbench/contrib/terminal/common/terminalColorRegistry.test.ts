@@ -5,18 +5,18 @@
 
 import assert from 'assert';
 
-import { Color } from '@/vs/base/common/color.js';
+import { Color } from '@/base/common/color.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { Registry } from '@/platform/registry/common/platform.js';
 import {
     ColorIdentifier,
     Extensions as ThemeingExtensions,
     IColorRegistry
-} from '@/vs/platform/theme/common/colorRegistry.js';
-import { ColorScheme } from '@/vs/platform/theme/common/theme.js';
-import { IColorTheme } from '@/vs/platform/theme/common/themeService.js';
+} from '@/platform/theme/common/colorRegistry.js';
+import { ColorScheme } from '@/platform/theme/common/theme.js';
+import { IColorTheme } from '@/platform/theme/common/themeService.js';
 
-import { ansiColorIdentifiers, registerColors } from '@/vs/workbench/contrib/terminal/common/terminalColorRegistry.js';
+import { ansiColorIdentifiers, registerColors } from '@/workbench/contrib/terminal/common/terminalColorRegistry.js';
 
 registerColors();
 

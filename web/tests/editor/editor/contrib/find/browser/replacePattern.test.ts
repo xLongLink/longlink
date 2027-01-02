@@ -5,14 +5,14 @@
 
 import assert from 'assert';
 
-import { buildReplaceStringWithCasePreserved } from '@/vs/base/common/search.js';
+import { buildReplaceStringWithCasePreserved } from '@/base/common/search.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 import {
     parseReplaceString,
     ReplacePattern,
     ReplacePiece
-} from '@/vs/editor/contrib/find/browser/replacePattern.js';
+} from '@/editor/contrib/find/browser/replacePattern.js';
 
 suite('Replace Pattern test', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

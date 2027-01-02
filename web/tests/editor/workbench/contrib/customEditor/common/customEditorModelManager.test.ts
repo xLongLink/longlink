@@ -5,13 +5,13 @@
 
 import assert from 'assert';
 
-import { DeferredPromise, timeout } from '@/vs/base/common/async.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { DeferredPromise, timeout } from '@/base/common/async.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { ICustomEditorModel } from '@/vs/workbench/contrib/customEditor/common/customEditor.js';
-import { CustomEditorModelManager } from '@/vs/workbench/contrib/customEditor/common/customEditorModelManager.js';
+import { ICustomEditorModel } from '@/workbench/contrib/customEditor/common/customEditor.js';
+import { CustomEditorModelManager } from '@/workbench/contrib/customEditor/common/customEditorModelManager.js';
 
 class TestCustomEditorModel extends mock<ICustomEditorModel>() {
     disposeCount = 0;

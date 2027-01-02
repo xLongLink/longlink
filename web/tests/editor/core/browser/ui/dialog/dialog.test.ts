@@ -5,14 +5,14 @@
 
 import assert from 'assert';
 
-import { $, append, getWindow } from '@/vs/base/browser/dom.js';
+import { $, append, getWindow } from '@/base/browser/dom.js';
 import { Button, unthemedButtonStyles } from '@/ui/base/button/button.js';
 import { Dialog, IDialogOptions, IDialogResult, IDialogStyles } from '@/ui/base/dialog/dialog.js';
 import { unthemedInboxStyles } from '@/ui/base/inputbox/inputBox.js';
 import { ICheckboxStyles } from '@/ui/base/toggle/toggle.js';
-import { timeout } from '@/vs/base/common/async.js';
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
-import { isMacintosh } from '@/vs/base/common/platform.js';
+import { timeout } from '@/base/common/async.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
+import { isMacintosh } from '@/base/common/platform.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 const unthemedDialogStyles: IDialogStyles = {

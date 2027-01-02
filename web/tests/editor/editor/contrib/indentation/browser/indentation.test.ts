@@ -5,30 +5,30 @@
 
 import assert from 'assert';
 
-import { DisposableStore, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { DisposableStore, IDisposable } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
+import { ServiceCollection } from '@/platform/instantiation/common/serviceCollection.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 
-import { Range } from '@/vs/editor/common/core/range.js';
-import { Selection } from '@/vs/editor/common/core/selection.js';
-import { TypeOperations } from '@/vs/editor/common/cursor/cursorTypeOperations.js';
-import { MetadataConsts, StandardTokenType } from '@/vs/editor/common/encodedTokenAttributes.js';
+import { Range } from '@/editor/common/core/range.js';
+import { Selection } from '@/editor/common/core/selection.js';
+import { TypeOperations } from '@/editor/common/cursor/cursorTypeOperations.js';
+import { MetadataConsts, StandardTokenType } from '@/editor/common/encodedTokenAttributes.js';
 import {
     EncodedTokenizationResult,
     IState,
     ITokenizationSupport,
     TokenizationRegistry
-} from '@/vs/editor/common/languages.js';
-import { ILanguageService } from '@/vs/editor/common/languages/language.js';
-import { ILanguageConfigurationService } from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
-import { NullState } from '@/vs/editor/common/languages/nullTokenize.js';
-import { LanguageService } from '@/vs/editor/common/services/languageService.js';
+} from '@/editor/common/languages.js';
+import { ILanguageService } from '@/editor/common/languages/language.js';
+import { ILanguageConfigurationService } from '@/editor/common/languages/languageConfigurationRegistry.js';
+import { NullState } from '@/editor/common/languages/nullTokenize.js';
+import { LanguageService } from '@/editor/common/services/languageService.js';
 import {
     AutoIndentOnPaste,
     IndentationToSpacesCommand,
     IndentationToTabsCommand
-} from '@/vs/editor/contrib/indentation/browser/indentation.js';
+} from '@/editor/contrib/indentation/browser/indentation.js';
 import { withTestCodeEditor } from '@web/tests/editor/editor/browser/testCodeEditor.js';
 import { testCommand } from '@web/tests/editor/editor/browser/testCommand.js';
 import {

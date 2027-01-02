@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@/vs/base/browser/dom.js';
-import { nativeHoverDelegate } from '@/vs/platform/hover/browser/hover.js';
+import * as dom from '@/base/browser/dom.js';
+import { nativeHoverDelegate } from '@/platform/hover/browser/hover.js';
 
 import { StatusbarEntryItem } from '@/ui/workbench/parts/statusbar/statusbarItem.js';
-import { IStatusbarEntry } from '@/vs/workbench/services/statusbar/browser/statusbar.js';
+import { IStatusbarEntry } from '@/workbench/services/statusbar/browser/statusbar.js';
 import {
     ComponentFixtureContext,
     createEditorServices,

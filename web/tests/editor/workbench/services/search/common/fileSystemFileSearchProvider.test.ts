@@ -5,25 +5,25 @@
 
 import assert from 'assert';
 
-import { DeferredPromise } from '@/vs/base/common/async.js';
-import { VSBuffer } from '@/vs/base/common/buffer.js';
-import { CancellationTokenSource } from '@/vs/base/common/cancellation.js';
-import { CancellationError } from '@/vs/base/common/errors.js';
-import { dirname, joinPath } from '@/vs/base/common/resources.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { DeferredPromise } from '@/base/common/async.js';
+import { VSBuffer } from '@/base/common/buffer.js';
+import { CancellationTokenSource } from '@/base/common/cancellation.js';
+import { CancellationError } from '@/base/common/errors.js';
+import { dirname, joinPath } from '@/base/common/resources.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { AGENT_HOST_SCHEME, fromAgentHostUri, toAgentHostUri } from '@/vs/platform/agentHost/common/agentHostUri.js';
+import { AGENT_HOST_SCHEME, fromAgentHostUri, toAgentHostUri } from '@/platform/agentHost/common/agentHostUri.js';
 import {
     createFileSystemProviderError,
     FileSystemProviderErrorCode,
     FileType
-} from '@/vs/platform/files/common/files.js';
-import { FileService } from '@/vs/platform/files/common/fileService.js';
-import { InMemoryFileSystemProvider } from '@/vs/platform/files/common/inMemoryFilesystemProvider.js';
-import { NullLogService } from '@/vs/platform/log/common/log.js';
+} from '@/platform/files/common/files.js';
+import { FileService } from '@/platform/files/common/fileService.js';
+import { InMemoryFileSystemProvider } from '@/platform/files/common/inMemoryFilesystemProvider.js';
+import { NullLogService } from '@/platform/log/common/log.js';
 
-import { FileSystemFileSearchProvider } from '@/vs/workbench/services/search/common/fileSystemFileSearchProvider.js';
-import { IFileQuery, QueryType } from '@/vs/workbench/services/search/common/search.js';
+import { FileSystemFileSearchProvider } from '@/workbench/services/search/common/fileSystemFileSearchProvider.js';
+import { IFileQuery, QueryType } from '@/workbench/services/search/common/search.js';
 
 suite('FileSystemFileSearchProvider', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

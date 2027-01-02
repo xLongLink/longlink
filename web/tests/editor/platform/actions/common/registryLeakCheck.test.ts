@@ -5,18 +5,18 @@
 
 import assert from 'assert';
 
-import { KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { OperatingSystem, OS } from '@/vs/base/common/platform.js';
+import { KeyCode, KeyMod } from '@/base/common/keyCodes.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { OperatingSystem, OS } from '@/base/common/platform.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { isIMenuItem, MenuId, MenuRegistry } from '@/vs/platform/actions/common/actions.js';
-import { CommandsRegistry } from '@/vs/platform/commands/common/commands.js';
+import { isIMenuItem, MenuId, MenuRegistry } from '@/platform/actions/common/actions.js';
+import { CommandsRegistry } from '@/platform/commands/common/commands.js';
 import {
     IKeybindingRule,
     KeybindingsRegistry,
     KeybindingWeight
-} from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
+} from '@/platform/keybinding/common/keybindingsRegistry.js';
 import { diffRegistrySnapshots, takeRegistrySnapshot } from '@web/tests/editor/platform/actions/common/registryLeakCheck.js';
 
 suite('Registry leak check', () => {

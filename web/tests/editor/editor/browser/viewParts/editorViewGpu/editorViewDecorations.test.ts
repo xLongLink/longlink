@@ -11,10 +11,10 @@ import {
     EditorViewDecorationResolver,
     parseContentStrings
 } from '@/ui/editor/viewParts/editorViewGpu/editorViewDecorations.js';
-import { createBareFontInfoFromRawSettings } from '@/vs/editor/common/config/fontInfoFromSettings.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { ModelDecorationOptions } from '@/vs/editor/common/model/textModel.js';
-import { ViewModelDecoration } from '@/vs/editor/common/viewModel/viewModelDecoration.js';
+import { createBareFontInfoFromRawSettings } from '@/editor/common/config/fontInfoFromSettings.js';
+import { Range } from '@/editor/common/core/range.js';
+import { ModelDecorationOptions } from '@/editor/common/model/textModel.js';
+import { ViewModelDecoration } from '@/editor/common/viewModel/viewModelDecoration.js';
 
 suite('EditorViewDecorationResolver', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

@@ -5,15 +5,15 @@
 
 import assert from 'assert';
 
-import { URI } from '@/vs/base/common/uri.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
-import { Position } from '@/vs/editor/common/core/position.js';
-import { Selection } from '@/vs/editor/common/core/selection.js';
-import { ITextModel } from '@/vs/editor/common/model.js';
-import { CodeEditorStateFlag, EditorState } from '@/vs/editor/contrib/editorState/browser/editorState.js';
+import { ICodeEditor } from '@/editor/browser/editorBrowser.js';
+import { Position } from '@/editor/common/core/position.js';
+import { Selection } from '@/editor/common/core/selection.js';
+import { ITextModel } from '@/editor/common/model.js';
+import { CodeEditorStateFlag, EditorState } from '@/editor/contrib/editorState/browser/editorState.js';
 
 interface IStubEditorState {
     model?: { uri?: URI; version?: number };

@@ -3,22 +3,22 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Action } from '@/vs/base/common/actions.js';
-import { asArray, distinct, equals, insertInto, range } from '@/vs/base/common/arrays.js';
-import { Delayer, disposableTimeout, timeout } from '@/vs/base/common/async.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Emitter, Event, EventBufferer, Relay } from '@/vs/base/common/event.js';
-import { FuzzyScore, fuzzyScore } from '@/vs/base/common/filters.js';
-import { KeyCode } from '@/vs/base/common/keyCodes.js';
-import { Disposable, DisposableStore, dispose, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { SetMap } from '@/vs/base/common/map.js';
-import { clamp } from '@/vs/base/common/numbers.js';
-import { isMacintosh } from '@/vs/base/common/platform.js';
-import { ScrollEvent } from '@/vs/base/common/scrollable.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import { asCssValueWithDefault } from '@/vs/base/browser/cssValue.js';
-import { IDragAndDropData } from '@/vs/base/browser/dnd.js';
+import { Action } from '@/base/common/actions.js';
+import { asArray, distinct, equals, insertInto, range } from '@/base/common/arrays.js';
+import { Delayer, disposableTimeout, timeout } from '@/base/common/async.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { Emitter, Event, EventBufferer, Relay } from '@/base/common/event.js';
+import { FuzzyScore, fuzzyScore } from '@/base/common/filters.js';
+import { KeyCode } from '@/base/common/keyCodes.js';
+import { Disposable, DisposableStore, dispose, IDisposable, toDisposable } from '@/base/common/lifecycle.js';
+import { SetMap } from '@/base/common/map.js';
+import { clamp } from '@/base/common/numbers.js';
+import { isMacintosh } from '@/base/common/platform.js';
+import { ScrollEvent } from '@/base/common/scrollable.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import { asCssValueWithDefault } from '@/base/browser/cssValue.js';
+import { IDragAndDropData } from '@/base/browser/dnd.js';
 import {
     $,
     addDisposableListener,
@@ -29,10 +29,10 @@ import {
     isActiveElement,
     isEditableElement,
     isKeyboardEvent
-} from '@/vs/base/browser/dom.js';
-import { createStyleSheet } from '@/vs/base/browser/domStylesheets.js';
-import { DomEmitter } from '@/vs/base/browser/event.js';
-import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+} from '@/base/browser/dom.js';
+import { createStyleSheet } from '@/base/browser/domStylesheets.js';
+import { DomEmitter } from '@/base/browser/event.js';
+import { StandardKeyboardEvent } from '@/base/browser/keyboardEvent.js';
 import { ActionBar } from '@/ui/base/actionbar/actionbar.js';
 import { IContextViewProvider } from '@/ui/base/contextview/contextview.js';
 import { FindInput } from '@/ui/base/findinput/findInput.js';
@@ -86,9 +86,9 @@ import {
     TreeVisibility
 } from '@/ui/base/tree/tree.js';
 import '@/ui/base/tree/media/tree.css';
-import { autorun, constObservable } from '@/vs/base/common/observable.js';
-import { localize } from '@/vs/nls.js';
-import { IMouseWheelEvent } from '@/vs/base/browser/mouseEvent.js';
+import { autorun, constObservable } from '@/base/common/observable.js';
+import { localize } from '@/nls.js';
+import { IMouseWheelEvent } from '@/base/browser/mouseEvent.js';
 import { alert } from '@/ui/base/aria/aria.js';
 import { type IHoverLifecycleOptions } from '@/ui/base/hover/hover.js';
 

@@ -12,26 +12,26 @@ import {
     getWindow,
     isAncestorOfActiveElement,
     isHTMLElement
-} from '@/vs/base/browser/dom.js';
-import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
-import { StandardMouseEvent } from '@/vs/base/browser/mouseEvent.js';
+} from '@/base/browser/dom.js';
+import { StandardKeyboardEvent } from '@/base/browser/keyboardEvent.js';
+import { StandardMouseEvent } from '@/base/browser/mouseEvent.js';
 import { IAnchor } from '@/ui/base/contextview/contextview.js';
-import { handleAsync, onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Emitter } from '@/vs/base/common/event.js';
-import { KeyCode } from '@/vs/base/common/keyCodes.js';
-import { Disposable, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { FileAccess } from '@/vs/base/common/network.js';
-import { clamp } from '@/vs/base/common/numbers.js';
-import { isMacintosh } from '@/vs/base/common/platform.js';
-import { MenuId } from '@/vs/platform/actions/common/actions.js';
-import { IClipboardService } from '@/vs/platform/clipboard/common/clipboardService.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
-import { WebWorkerDescriptor } from '@/vs/platform/webWorker/browser/webWorkerDescriptor.js';
-import { IWebWorkerService } from '@/vs/platform/webWorker/browser/webWorkerService.js';
+import { handleAsync, onUnexpectedError } from '@/base/common/errors.js';
+import { Emitter } from '@/base/common/event.js';
+import { KeyCode } from '@/base/common/keyCodes.js';
+import { Disposable, toDisposable } from '@/base/common/lifecycle.js';
+import { FileAccess } from '@/base/common/network.js';
+import { clamp } from '@/base/common/numbers.js';
+import { isMacintosh } from '@/base/common/platform.js';
+import { MenuId } from '@/platform/actions/common/actions.js';
+import { IClipboardService } from '@/platform/clipboard/common/clipboardService.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/platform/contextview/browser/contextView.js';
+import { WebWorkerDescriptor } from '@/platform/webWorker/browser/webWorkerDescriptor.js';
+import { IWebWorkerService } from '@/platform/webWorker/browser/webWorkerService.js';
 
-import { IEditorPane } from '@/vs/workbench/common/editor.js';
-import { ImageEncoderWorker } from '@/vs/workbench/contrib/mediaPreview/browser/imageEncoderWorker.js';
+import { IEditorPane } from '@/workbench/common/editor.js';
+import { ImageEncoderWorker } from '@/workbench/contrib/mediaPreview/browser/imageEncoderWorker.js';
 
 /**
  * Either a numeric zoom factor (`1` is the natural size) or `'fit'` to scale the image to fit
@@ -655,7 +655,7 @@ async function encodeInWorker(bitmap: ImageBitmap, webWorkerService: IWebWorkerS
     const worker = webWorkerService.createWorkerClient<ImageEncoderWorker>(
         new WebWorkerDescriptor({
             esmModuleLocation: FileAccess.asBrowserUri(
-                'vs/workbench/contrib/mediaPreview/browser/imageEncoderWorkerMain.js'
+                'workbench/contrib/mediaPreview/browser/imageEncoderWorkerMain.js'
             ),
             label: 'ImageEncoderWorker'
         })

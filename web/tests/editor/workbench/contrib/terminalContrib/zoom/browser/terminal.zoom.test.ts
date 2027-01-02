@@ -7,7 +7,7 @@ import { strictEqual } from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { clampTerminalFontSize } from '@/vs/workbench/contrib/terminalContrib/zoom/browser/terminal.zoom.contribution.js';
+import { clampTerminalFontSize } from '@/workbench/contrib/terminalContrib/zoom/browser/terminal.zoom.contribution.js';
 
 suite('Terminal Mouse Wheel Zoom', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

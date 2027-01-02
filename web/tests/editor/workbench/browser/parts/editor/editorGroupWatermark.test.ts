@@ -5,31 +5,31 @@
 
 import assert from 'assert';
 
-import { $, addDisposableListener, append, EventType } from '@/vs/base/browser/dom.js';
-import { asPromise } from '@/vs/base/common/async.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { KeyCodeChord, ResolvedKeybinding } from '@/vs/base/common/keybindings.js';
-import { KeyCode } from '@/vs/base/common/keyCodes.js';
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
-import { isMacintosh, isWeb, OS } from '@/vs/base/common/platform.js';
+import { $, addDisposableListener, append, EventType } from '@/base/browser/dom.js';
+import { asPromise } from '@/base/common/async.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { KeyCodeChord, ResolvedKeybinding } from '@/base/common/keybindings.js';
+import { KeyCode } from '@/base/common/keyCodes.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
+import { isMacintosh, isWeb, OS } from '@/base/common/platform.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { CommandsRegistry, ICommandService } from '@/vs/platform/commands/common/commands.js';
-import { ConfigurationTarget } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKeyChangeEvent, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { USLayoutResolvedKeybinding } from '@/vs/platform/keybinding/common/usLayoutResolvedKeybinding.js';
-import { INotificationService, NotificationMessage } from '@/vs/platform/notification/common/notification.js';
-import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+import { CommandsRegistry, ICommandService } from '@/platform/commands/common/commands.js';
+import { ConfigurationTarget } from '@/platform/configuration/common/configuration.js';
+import { IContextKeyChangeEvent, IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { USLayoutResolvedKeybinding } from '@/platform/keybinding/common/usLayoutResolvedKeybinding.js';
+import { INotificationService, NotificationMessage } from '@/platform/notification/common/notification.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/platform/storage/common/storage.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import {
     MockContextKeyService,
     MockKeybindingService
 } from '@web/tests/editor/platform/keybinding/common/mockKeybindingService.js';
 import { TestNotificationService } from '@web/tests/editor/platform/notification/common/testNotificationService.js';
-import { getIconRegistry } from '@/vs/platform/theme/common/iconRegistry.js';
-import { IWorkspaceContextService, WorkbenchState } from '@/vs/platform/workspace/common/workspace.js';
+import { getIconRegistry } from '@/platform/theme/common/iconRegistry.js';
+import { IWorkspaceContextService, WorkbenchState } from '@/platform/workspace/common/workspace.js';
 
 import { EditorGroupWatermark } from '@/ui/workbench/parts/editor/editorGroupWatermark.js';
 import { TestContextService } from '@web/tests/editor/workbench/common/workbenchTestServices.js';

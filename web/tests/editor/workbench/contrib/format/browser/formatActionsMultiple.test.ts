@@ -5,18 +5,18 @@
 
 import assert from 'assert';
 
-import { asPromise, DeferredPromise, timeout } from '@/vs/base/common/async.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { asPromise, DeferredPromise, timeout } from '@/base/common/async.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { Handler } from '@/vs/editor/common/editorCommon.js';
-import { DocumentFormattingEditProvider, TextEdit } from '@/vs/editor/common/languages.js';
-import { ITextModel } from '@/vs/editor/common/model.js';
-import { IEditorWorkerService } from '@/vs/editor/common/services/editorWorker.js';
-import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
-import { FormatOnType } from '@/vs/editor/contrib/format/browser/formatActions.js';
+import { Range } from '@/editor/common/core/range.js';
+import { Handler } from '@/editor/common/editorCommon.js';
+import { DocumentFormattingEditProvider, TextEdit } from '@/editor/common/languages.js';
+import { ITextModel } from '@/editor/common/model.js';
+import { IEditorWorkerService } from '@/editor/common/services/editorWorker.js';
+import { ILanguageFeaturesService } from '@/editor/common/services/languageFeatures.js';
+import { FormatOnType } from '@/editor/contrib/format/browser/formatActions.js';
 import {
     createTestCodeEditor,
     ITestCodeEditor,
@@ -24,14 +24,14 @@ import {
 } from '@web/tests/editor/editor/browser/testCodeEditor.js';
 import { TestEditorWorkerService } from '@web/tests/editor/editor/common/services/testEditorWorkerService.js';
 import { createTextModel } from '@web/tests/editor/editor/common/testTextModel.js';
-import { IAccessibilitySignalService } from '@/vs/platform/accessibilitySignal/browser/accessibilitySignalService.js';
-import { CommandsRegistry } from '@/vs/platform/commands/common/commands.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { ExtensionIdentifier } from '@/vs/platform/extensions/common/extensions.js';
-import { createDecorator } from '@/vs/platform/instantiation/common/instantiation.js';
-import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
+import { IAccessibilitySignalService } from '@/platform/accessibilitySignal/browser/accessibilitySignalService.js';
+import { CommandsRegistry } from '@/platform/commands/common/commands.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { ExtensionIdentifier } from '@/platform/extensions/common/extensions.js';
+import { createDecorator } from '@/platform/instantiation/common/instantiation.js';
+import { ServiceCollection } from '@/platform/instantiation/common/serviceCollection.js';
 import { MockContextKeyService } from '@web/tests/editor/platform/keybinding/common/mockKeybindingService.js';
-import '@/vs/workbench/contrib/format/browser/formatActionsMultiple.js';
+import '@/workbench/contrib/format/browser/formatActionsMultiple.js';
 
 const IEditorCancellationTokens = createDecorator<{ add(): () => void }>('IEditorCancelService');
 

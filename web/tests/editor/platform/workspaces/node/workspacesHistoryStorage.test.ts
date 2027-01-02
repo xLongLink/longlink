@@ -6,12 +6,12 @@
 import assert from 'assert';
 import { tmpdir } from 'os';
 
-import { join } from '@/vs/base/common/path.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { join } from '@/base/common/path.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { NullLogService } from '@/vs/platform/log/common/log.js';
-import { IWorkspaceIdentifier } from '@/vs/platform/workspace/common/workspace.js';
+import { NullLogService } from '@/platform/log/common/log.js';
+import { IWorkspaceIdentifier } from '@/platform/workspace/common/workspace.js';
 import {
     IRecentFolder,
     IRecentlyOpened,
@@ -19,7 +19,7 @@ import {
     isRecentFolder,
     restoreRecentlyOpened,
     toStoreData
-} from '@/vs/platform/workspaces/common/workspaces.js';
+} from '@/platform/workspaces/common/workspaces.js';
 
 suite('History Storage', () => {
     function toWorkspace(uri: URI): IWorkspaceIdentifier {

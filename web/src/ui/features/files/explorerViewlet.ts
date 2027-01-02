@@ -4,24 +4,24 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@/ui/features/files/media/explorerviewlet.css';
-import { isMouseEvent } from '@/vs/base/browser/dom.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { ILogService } from '@/vs/platform/log/common/log.js';
-import { IStorageService } from '@/vs/platform/storage/common/storage.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
-import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
+import { isMouseEvent } from '@/base/browser/dom.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextKey, IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/platform/contextview/browser/contextView.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { ILogService } from '@/platform/log/common/log.js';
+import { IStorageService } from '@/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
+import { IWorkspaceContextService } from '@/platform/workspace/common/workspace.js';
 
 import { ViewPane } from '@/ui/workbench/parts/views/viewPane.js';
 import { ViewPaneContainer } from '@/ui/workbench/parts/views/viewPaneContainer.js';
 import { IViewletViewOptions } from '@/ui/workbench/parts/views/viewsViewlet.js';
-import { IViewDescriptor, IViewDescriptorService } from '@/vs/workbench/common/views.js';
-import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
-import { IWorkbenchLayoutService } from '@/vs/workbench/services/layout/browser/layoutService.js';
-import { ExplorerViewletVisibleContext, IFilesConfiguration, VIEW_ID, VIEWLET_ID } from '@/vs/workbench/contrib/files/common/files.js';
+import { IViewDescriptor, IViewDescriptorService } from '@/workbench/common/views.js';
+import { IExtensionService } from '@/workbench/services/extensions/common/extensions.js';
+import { IWorkbenchLayoutService } from '@/workbench/services/layout/browser/layoutService.js';
+import { ExplorerViewletVisibleContext, IFilesConfiguration, VIEW_ID, VIEWLET_ID } from '@/workbench/contrib/files/common/files.js';
 import { ExplorerView } from '@/ui/features/files/views/explorerView.js';
 import { OpenEditorsView } from '@/ui/features/files/views/openEditorsView.js';
 

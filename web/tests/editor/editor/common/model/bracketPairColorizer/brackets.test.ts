@@ -5,15 +5,15 @@
 
 import assert from 'assert';
 
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { LanguageAgnosticBracketTokens } from '@/vs/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/brackets.js';
+import { LanguageAgnosticBracketTokens } from '@/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/brackets.js';
 import {
     DenseKeyProvider,
     SmallImmutableSet
-} from '@/vs/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/smallImmutableSet.js';
-import { Token, TokenKind } from '@/vs/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/tokenizer.js';
+} from '@/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/smallImmutableSet.js';
+import { Token, TokenKind } from '@/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/tokenizer.js';
 import { TestLanguageConfigurationService } from '@web/tests/editor/editor/common/modes/testLanguageConfigurationService.js';
 
 suite('Bracket Pair Colorizer - Brackets', () => {

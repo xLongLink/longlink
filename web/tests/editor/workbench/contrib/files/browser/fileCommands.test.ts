@@ -5,22 +5,22 @@
 
 import assert from 'assert';
 
-import { asPromise } from '@/vs/base/common/async.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { asPromise } from '@/base/common/async.js';
+import { URI } from '@/base/common/uri.js';
 import { upcastPartial } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { CommandsRegistry } from '@/vs/platform/commands/common/commands.js';
-import { IListService } from '@/vs/platform/list/browser/listService.js';
+import { CommandsRegistry } from '@/platform/commands/common/commands.js';
+import { IListService } from '@/platform/list/browser/listService.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
-import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
+import { IWorkspaceContextService } from '@/platform/workspace/common/workspace.js';
 
-import { REVEAL_IN_EXPLORER_COMMAND_ID } from '@/vs/workbench/contrib/files/browser/fileConstants.js';
-import { IExplorerService } from '@/vs/workbench/contrib/files/browser/files.js';
+import { REVEAL_IN_EXPLORER_COMMAND_ID } from '@/workbench/contrib/files/browser/fileConstants.js';
+import { IExplorerService } from '@/workbench/contrib/files/browser/files.js';
 import { ExplorerView } from '@/ui/features/files/views/explorerView.js';
-import { SESSIONS_FILES_VIEW_ID, VIEW_ID } from '@/vs/workbench/contrib/files/common/files.js';
-import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
-import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
-import '@/vs/workbench/contrib/files/browser/fileCommands.js';
+import { SESSIONS_FILES_VIEW_ID, VIEW_ID } from '@/workbench/contrib/files/common/files.js';
+import { IEditorService } from '@/workbench/services/editor/common/editorService.js';
+import { IViewsService } from '@/workbench/services/views/common/viewsService.js';
+import '@/workbench/contrib/files/browser/fileCommands.js';
 
 suite('Reveal in Explorer command', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

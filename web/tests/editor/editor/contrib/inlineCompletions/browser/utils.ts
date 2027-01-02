@@ -3,51 +3,51 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise, timeout } from '@/vs/base/common/async.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { BugIndicatingError } from '@/vs/base/common/errors.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { Disposable, DisposableStore, IReference } from '@/vs/base/common/lifecycle.js';
-import { autorun, derived } from '@/vs/base/common/observable.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { asPromise, timeout } from '@/base/common/async.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { BugIndicatingError } from '@/base/common/errors.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { Disposable, DisposableStore, IReference } from '@/base/common/lifecycle.js';
+import { autorun, derived } from '@/base/common/observable.js';
+import { URI } from '@/base/common/uri.js';
 import { buildHistoryFromTasks, renderSwimlanes } from '@web/tests/editor/core/common/executionGraph.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { runWithFakedTimers } from '@web/tests/editor/core/common/timeTravelScheduler.js';
 import { createTraceLogger, ITraceLogEntry, ITraceLogger } from '@web/tests/editor/core/common/virtualScheduling/index.js';
-import { IAccessibilitySignalService } from '@/vs/platform/accessibilitySignal/browser/accessibilitySignalService.js';
+import { IAccessibilitySignalService } from '@/platform/accessibilitySignal/browser/accessibilitySignalService.js';
 import {
     IDefaultAccountService,
     MANAGED_SETTINGS_FRESHNESS_NOT_REQUIRED
-} from '@/vs/platform/defaultAccount/common/defaultAccount.js';
-import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
-import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
+} from '@/platform/defaultAccount/common/defaultAccount.js';
+import { SyncDescriptor } from '@/platform/instantiation/common/descriptors.js';
+import { ServiceCollection } from '@/platform/instantiation/common/serviceCollection.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 
-import { CoreEditingCommands, CoreNavigationCommands } from '@/vs/editor/browser/coreCommands.js';
-import { IBulkEditService } from '@/vs/editor/browser/services/bulkEditService.js';
+import { CoreEditingCommands, CoreNavigationCommands } from '@/editor/browser/coreCommands.js';
+import { IBulkEditService } from '@/editor/browser/services/bulkEditService.js';
 import {
     IRenameSymbolTrackerService,
     NullRenameSymbolTrackerService
-} from '@/vs/editor/browser/services/renameSymbolTrackerService.js';
-import { TextEdit } from '@/vs/editor/common/core/edits/textEdit.js';
-import { Position } from '@/vs/editor/common/core/position.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { PositionOffsetTransformer } from '@/vs/editor/common/core/text/positionToOffset.js';
+} from '@/editor/browser/services/renameSymbolTrackerService.js';
+import { TextEdit } from '@/editor/common/core/edits/textEdit.js';
+import { Position } from '@/editor/common/core/position.js';
+import { Range } from '@/editor/common/core/range.js';
+import { PositionOffsetTransformer } from '@/editor/common/core/text/positionToOffset.js';
 import {
     IInlineCompletionChangeHint,
     InlineCompletion,
     InlineCompletionContext,
     InlineCompletions,
     InlineCompletionsProvider
-} from '@/vs/editor/common/languages.js';
-import { ITextModel } from '@/vs/editor/common/model.js';
-import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
-import { LanguageFeaturesService } from '@/vs/editor/common/services/languageFeaturesService.js';
-import { IModelService } from '@/vs/editor/common/services/model.js';
-import { IResolvedTextEditorModel, ITextModelService } from '@/vs/editor/common/services/resolverService.js';
-import { ViewModel } from '@/vs/editor/common/viewModel/viewModelImpl.js';
-import { InlineCompletionsController } from '@/vs/editor/contrib/inlineCompletions/browser/controller/inlineCompletionsController.js';
-import { InlineCompletionsModel } from '@/vs/editor/contrib/inlineCompletions/browser/model/inlineCompletionsModel.js';
+} from '@/editor/common/languages.js';
+import { ITextModel } from '@/editor/common/model.js';
+import { ILanguageFeaturesService } from '@/editor/common/services/languageFeatures.js';
+import { LanguageFeaturesService } from '@/editor/common/services/languageFeaturesService.js';
+import { IModelService } from '@/editor/common/services/model.js';
+import { IResolvedTextEditorModel, ITextModelService } from '@/editor/common/services/resolverService.js';
+import { ViewModel } from '@/editor/common/viewModel/viewModelImpl.js';
+import { InlineCompletionsController } from '@/editor/contrib/inlineCompletions/browser/controller/inlineCompletionsController.js';
+import { InlineCompletionsModel } from '@/editor/contrib/inlineCompletions/browser/model/inlineCompletionsModel.js';
 import { InlineSuggestionsView } from '@/ui/editor/inlineCompletions/view/inlineSuggestionsView.js';
 import {
     ITestCodeEditor,

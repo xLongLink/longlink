@@ -5,34 +5,34 @@
 
 import { deepStrictEqual, ok, strictEqual } from 'assert';
 
-import { importXterm } from '@/vs/workbench/contrib/terminal/browser/xterm/xtermAddonImporter.js';
-import { timeout } from '@/vs/base/common/async.js';
-import { Color, RGBA } from '@/vs/base/common/color.js';
-import { Emitter } from '@/vs/base/common/event.js';
-import { ImmortalReference, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { isMacintosh } from '@/vs/base/common/platform.js';
+import { importXterm } from '@/workbench/contrib/terminal/browser/xterm/xtermAddonImporter.js';
+import { timeout } from '@/base/common/async.js';
+import { Color, RGBA } from '@/base/common/color.js';
+import { Emitter } from '@/base/common/event.js';
+import { ImmortalReference, toDisposable } from '@/base/common/lifecycle.js';
+import { isMacintosh } from '@/base/common/platform.js';
 import { registerTestIframe } from '@web/tests/editor/core/browser/testWindow.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IConfigurationChangeEvent } from '@/vs/platform/configuration/common/configuration.js';
-import { ITerminalCommand, TerminalCapability } from '@/vs/platform/terminal/common/capabilities/capabilities.js';
-import { CommandDetectionCapability } from '@/vs/platform/terminal/common/capabilities/commandDetectionCapability.js';
-import { PartialCommandDetectionCapability } from '@/vs/platform/terminal/common/capabilities/partialCommandDetectionCapability.js';
-import { TerminalCapabilityStore } from '@/vs/platform/terminal/common/capabilities/terminalCapabilityStore.js';
-import { TerminalLocation } from '@/vs/platform/terminal/common/terminal.js';
+import { IConfigurationChangeEvent } from '@/platform/configuration/common/configuration.js';
+import { ITerminalCommand, TerminalCapability } from '@/platform/terminal/common/capabilities/capabilities.js';
+import { CommandDetectionCapability } from '@/platform/terminal/common/capabilities/commandDetectionCapability.js';
+import { PartialCommandDetectionCapability } from '@/platform/terminal/common/capabilities/partialCommandDetectionCapability.js';
+import { TerminalCapabilityStore } from '@/platform/terminal/common/capabilities/terminalCapabilityStore.js';
+import { TerminalLocation } from '@/platform/terminal/common/terminal.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 import { TestColorTheme, TestThemeService } from '@web/tests/editor/platform/theme/common/testThemeService.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
 import type { IDecoration, IDecorationOptions, Terminal } from '@xterm/xterm';
 import { stub } from 'sinon';
 
-import { MODERN_SIDE_BAR_BACKGROUND, PANEL_BACKGROUND, SIDE_BAR_BACKGROUND } from '@/vs/workbench/common/theme.js';
-import { IViewDescriptorService, ViewContainerLocation } from '@/vs/workbench/common/views.js';
-import { registerEdgeScrollbar } from '@/vs/workbench/contrib/modernUI/browser/edgeScrollbar.js';
-import { TerminalInstanceColorProvider } from '@/vs/workbench/contrib/terminal/browser/terminalInstance.js';
-import { XtermTerminal } from '@/vs/workbench/contrib/terminal/browser/xterm/xtermTerminal.js';
-import { ITerminalConfiguration } from '@/vs/workbench/contrib/terminal/common/terminal.js';
+import { MODERN_SIDE_BAR_BACKGROUND, PANEL_BACKGROUND, SIDE_BAR_BACKGROUND } from '@/workbench/common/theme.js';
+import { IViewDescriptorService, ViewContainerLocation } from '@/workbench/common/views.js';
+import { registerEdgeScrollbar } from '@/workbench/contrib/modernUI/browser/edgeScrollbar.js';
+import { TerminalInstanceColorProvider } from '@/workbench/contrib/terminal/browser/terminalInstance.js';
+import { XtermTerminal } from '@/workbench/contrib/terminal/browser/xterm/xtermTerminal.js';
+import { ITerminalConfiguration } from '@/workbench/contrib/terminal/common/terminal.js';
 import {
     registerColors,
     TERMINAL_BACKGROUND_COLOR,
@@ -42,10 +42,10 @@ import {
     TERMINAL_INACTIVE_SELECTION_BACKGROUND_COLOR,
     TERMINAL_SELECTION_BACKGROUND_COLOR,
     TERMINAL_SELECTION_FOREGROUND_COLOR
-} from '@/vs/workbench/contrib/terminal/common/terminalColorRegistry.js';
-import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
-import { LayoutSettings } from '@/vs/workbench/services/layout/browser/layoutService.js';
-import { ILifecycleService } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
+} from '@/workbench/contrib/terminal/common/terminalColorRegistry.js';
+import { IWorkbenchEnvironmentService } from '@/workbench/services/environment/common/environmentService.js';
+import { LayoutSettings } from '@/workbench/services/layout/browser/layoutService.js';
+import { ILifecycleService } from '@/workbench/services/lifecycle/common/lifecycle.js';
 import { workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 import { TestLifecycleService } from '@web/tests/editor/workbench/common/workbenchTestServices.js';
 import { TestViewDescriptorService, TestWebglAddon, TestXtermAddonImporter } from '@web/tests/editor/workbench/contrib/terminal/browser/xterm/xtermTestUtils.js';

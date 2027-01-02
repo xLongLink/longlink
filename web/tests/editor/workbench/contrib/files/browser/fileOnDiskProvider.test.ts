@@ -5,13 +5,13 @@
 
 import assert from 'assert';
 
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
 
-import { TextFileContentProvider } from '@/vs/workbench/contrib/files/common/files.js';
-import { snapshotToString } from '@/vs/workbench/services/textfile/common/textfiles.js';
+import { TextFileContentProvider } from '@/workbench/contrib/files/common/files.js';
+import { snapshotToString } from '@/workbench/services/textfile/common/textfiles.js';
 import { TestServiceAccessor, workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 
 suite('Files - FileOnDiskContentProvider', () => {

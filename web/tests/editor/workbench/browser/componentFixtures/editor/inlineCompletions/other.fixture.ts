@@ -3,19 +3,19 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { constObservable, IObservableWithChange } from '@/vs/base/common/observable.js';
-import { URI } from '@/vs/base/common/uri.js';
-import { EditorExtensionsRegistry } from '@/vs/editor/browser/editorExtensions.js';
-import { observableCodeEditor } from '@/vs/editor/browser/observableCodeEditor.js';
+import { constObservable, IObservableWithChange } from '@/base/common/observable.js';
+import { URI } from '@/base/common/uri.js';
+import { EditorExtensionsRegistry } from '@/editor/browser/editorExtensions.js';
+import { observableCodeEditor } from '@/editor/browser/observableCodeEditor.js';
 import {
     CodeEditorWidget,
     ICodeEditorWidgetOptions
 } from '@/ui/editor/widget/codeEditor/codeEditorWidget.js';
-import { IEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
-import { Position } from '@/vs/editor/common/core/position.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
-import { InlineCompletionsController } from '@/vs/editor/contrib/inlineCompletions/browser/controller/inlineCompletionsController.js';
+import { IEditorOptions } from '@/editor/common/config/editorOptions.js';
+import { Position } from '@/editor/common/core/position.js';
+import { Range } from '@/editor/common/core/range.js';
+import { ILanguageFeaturesService } from '@/editor/common/services/languageFeatures.js';
+import { InlineCompletionsController } from '@/editor/contrib/inlineCompletions/browser/controller/inlineCompletionsController.js';
 
 import {
     ComponentFixtureContext,
@@ -26,22 +26,22 @@ import {
     defineThemedFixtureGroup,
     registerWorkbenchServices
 } from '@web/tests/editor/workbench/browser/componentFixtures/fixtureUtils.js';
-import '@/vs/editor/contrib/inlineCompletions/browser/inlineCompletions.contribution.js';
+import '@/editor/contrib/inlineCompletions/browser/inlineCompletions.contribution.js';
 import {
     InlineCompletionsSource,
     InlineCompletionsState
-} from '@/vs/editor/contrib/inlineCompletions/browser/model/inlineCompletionsSource.js';
-import { InlineEditItem } from '@/vs/editor/contrib/inlineCompletions/browser/model/inlineSuggestionItem.js';
-import { TextModelValueReference } from '@/vs/editor/contrib/inlineCompletions/browser/model/textModelValueReference.js';
+} from '@/editor/contrib/inlineCompletions/browser/model/inlineCompletionsSource.js';
+import { InlineEditItem } from '@/editor/contrib/inlineCompletions/browser/model/inlineSuggestionItem.js';
+import { TextModelValueReference } from '@/editor/contrib/inlineCompletions/browser/model/textModelValueReference.js';
 import { GutterIndicatorMenuContent } from '@/ui/editor/inlineCompletions/view/inlineEdits/components/gutterIndicatorMenu.js';
 import { InlineSuggestionGutterMenuData } from '@/ui/editor/inlineCompletions/view/inlineEdits/components/gutterIndicatorView.js';
 import { JumpToView } from '@/ui/editor/inlineCompletions/view/inlineEdits/inlineEditsViews/jumpToView.js';
-import { IUserInteractionService } from '@/vs/platform/userInteraction/browser/userInteractionService.js';
+import { IUserInteractionService } from '@/platform/userInteraction/browser/userInteractionService.js';
 
 import '@/ui/editor/inlineCompletions/hintsWidget/inlineCompletionsHintsWidget.css';
 import '@/ui/editor/inlineCompletions/view/inlineEdits/view.css';
 import '@/ui/base/codicons/codiconStyles.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
 
 const SAMPLE_CODE = `function fibonacci(n: number): number {
 	if (n <= 1) return n;

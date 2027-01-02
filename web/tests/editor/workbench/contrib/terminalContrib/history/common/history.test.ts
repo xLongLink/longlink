@@ -5,17 +5,17 @@
 
 import { deepStrictEqual, ok, strictEqual } from 'assert';
 
-import { asPromise } from '@/vs/base/common/async.js';
-import { VSBuffer } from '@/vs/base/common/buffer.js';
-import { Schemas } from '@/vs/base/common/network.js';
-import { join } from '@/vs/base/common/path.js';
-import { isWindows } from '@/vs/base/common/platform.js';
-import { env } from '@/vs/base/common/process.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { asPromise } from '@/base/common/async.js';
+import { VSBuffer } from '@/base/common/buffer.js';
+import { Schemas } from '@/base/common/network.js';
+import { join } from '@/base/common/path.js';
+import { isWindows } from '@/base/common/platform.js';
+import { env } from '@/base/common/process.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ConfigurationTarget, IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IFileService } from '@/vs/platform/files/common/files.js';
-import { IStorageService } from '@/vs/platform/storage/common/storage.js';
+import { ConfigurationTarget, IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IFileService } from '@/platform/files/common/files.js';
+import { IStorageService } from '@/platform/storage/common/storage.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 
@@ -27,7 +27,7 @@ import {
     type ITerminalPersistedHistory,
     sanitizeFishHistoryCmd,
     TerminalPersistedHistory
-} from '@/vs/workbench/contrib/terminalContrib/history/common/history.js';
+} from '@/workbench/contrib/terminalContrib/history/common/history.js';
 import { TestStorageService } from '@web/tests/editor/workbench/common/workbenchTestServices.js';
 
 function getConfig(limit: number) {

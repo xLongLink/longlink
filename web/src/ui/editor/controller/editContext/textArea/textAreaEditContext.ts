@@ -4,39 +4,39 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@/ui/editor/controller/editContext/textArea/textAreaEditContext.css';
-import * as browser from '@/vs/base/browser/browser.js';
-import { $ } from '@/vs/base/browser/dom.js';
-import { createFastDomNode, FastDomNode } from '@/vs/base/browser/fastDomNode.js';
-import { IKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import * as browser from '@/base/browser/browser.js';
+import { $ } from '@/base/browser/dom.js';
+import { createFastDomNode, FastDomNode } from '@/base/browser/fastDomNode.js';
+import { IKeyboardEvent } from '@/base/browser/keyboardEvent.js';
 import { MOUSE_CURSOR_TEXT_CSS_CLASS_NAME } from '@/ui/base/mouseCursor/mouseCursor.js';
-import { Color } from '@/vs/base/common/color.js';
-import { IME } from '@/vs/base/common/ime.js';
-import * as platform from '@/vs/base/common/platform.js';
-import * as strings from '@/vs/base/common/strings.js';
-import * as nls from '@/vs/nls.js';
-import { AccessibilitySupport } from '@/vs/platform/accessibility/common/accessibility.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { Color } from '@/base/common/color.js';
+import { IME } from '@/base/common/ime.js';
+import * as platform from '@/base/common/platform.js';
+import * as strings from '@/base/common/strings.js';
+import * as nls from '@/nls.js';
+import { AccessibilitySupport } from '@/platform/accessibility/common/accessibility.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
 
 import {
     EditorOption,
     EditorOptions,
     IComputedEditorOptions,
     RenderLineNumbersType
-} from '@/vs/editor/common/config/editorOptions.js';
-import { FontInfo } from '@/vs/editor/common/config/fontInfo.js';
-import { Position } from '@/vs/editor/common/core/position.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { Selection } from '@/vs/editor/common/core/selection.js';
-import { getMapForWordSeparators, WordCharacterClass } from '@/vs/editor/common/core/wordCharacterClassifier.js';
-import { ScrollType } from '@/vs/editor/common/editorCommon.js';
-import { ColorId, ITokenPresentation } from '@/vs/editor/common/encodedTokenAttributes.js';
-import { TokenizationRegistry } from '@/vs/editor/common/languages.js';
-import { EndOfLinePreference } from '@/vs/editor/common/model.js';
-import * as viewEvents from '@/vs/editor/common/viewEvents.js';
-import { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
-import { applyFontInfo } from '@/vs/editor/browser/config/domFontInfo.js';
-import { IEditorAriaOptions } from '@/vs/editor/browser/editorBrowser.js';
+} from '@/editor/common/config/editorOptions.js';
+import { FontInfo } from '@/editor/common/config/fontInfo.js';
+import { Position } from '@/editor/common/core/position.js';
+import { Range } from '@/editor/common/core/range.js';
+import { Selection } from '@/editor/common/core/selection.js';
+import { getMapForWordSeparators, WordCharacterClass } from '@/editor/common/core/wordCharacterClassifier.js';
+import { ScrollType } from '@/editor/common/editorCommon.js';
+import { ColorId, ITokenPresentation } from '@/editor/common/encodedTokenAttributes.js';
+import { TokenizationRegistry } from '@/editor/common/languages.js';
+import { EndOfLinePreference } from '@/editor/common/model.js';
+import * as viewEvents from '@/editor/common/viewEvents.js';
+import { ViewContext } from '@/editor/common/viewModel/viewContext.js';
+import { applyFontInfo } from '@/editor/browser/config/domFontInfo.js';
+import { IEditorAriaOptions } from '@/editor/browser/editorBrowser.js';
 import {
     HorizontalPosition,
     LineVisibleRanges,
@@ -47,21 +47,21 @@ import { ViewController } from '@/ui/editor/view/viewController.js';
 import { PartFingerprint, PartFingerprints } from '@/ui/editor/view/viewPart.js';
 import { LineNumbersOverlay } from '@/ui/editor/viewParts/lineNumbers/lineNumbers.js';
 import { Margin } from '@/ui/editor/viewParts/margin/margin.js';
-import { AbstractEditContext } from '@/vs/editor/browser/controller/editContext/editContext.js';
+import { AbstractEditContext } from '@/editor/browser/controller/editContext/editContext.js';
 import {
     ariaLabelForScreenReaderContent,
     newlinecount,
     SimplePagedScreenReaderStrategy
-} from '@/vs/editor/browser/controller/editContext/screenReaderUtils.js';
+} from '@/editor/browser/controller/editContext/screenReaderUtils.js';
 import {
     ICompositionData,
     IPasteData,
     ITextAreaInputHost,
     TextAreaInput,
     TextAreaWrapper
-} from '@/vs/editor/browser/controller/editContext/textArea/textAreaEditContextInput.js';
-import { TextAreaEditContextRegistry } from '@/vs/editor/browser/controller/editContext/textArea/textAreaEditContextRegistry.js';
-import { _debugComposition, ITypeData, TextAreaState } from '@/vs/editor/browser/controller/editContext/textArea/textAreaEditContextState.js';
+} from '@/editor/browser/controller/editContext/textArea/textAreaEditContextInput.js';
+import { TextAreaEditContextRegistry } from '@/editor/browser/controller/editContext/textArea/textAreaEditContextRegistry.js';
+import { _debugComposition, ITypeData, TextAreaState } from '@/editor/browser/controller/editContext/textArea/textAreaEditContextState.js';
 
 export interface IVisibleRangeProvider {
     visibleRangeForPosition(position: Position): HorizontalPosition | null;

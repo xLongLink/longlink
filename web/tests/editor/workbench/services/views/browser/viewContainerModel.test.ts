@@ -5,19 +5,19 @@
 
 import assert from 'assert';
 
-import { move } from '@/vs/base/common/arrays.js';
-import { asPromise } from '@/vs/base/common/async.js';
-import { Event } from '@/vs/base/common/event.js';
-import { dispose, IDisposable } from '@/vs/base/common/lifecycle.js';
-import * as nls from '@/vs/nls.js';
+import { move } from '@/base/common/arrays.js';
+import { asPromise } from '@/base/common/async.js';
+import { Event } from '@/base/common/event.js';
+import { dispose, IDisposable } from '@/base/common/lifecycle.js';
+import * as nls from '@/nls.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { runWithFakedTimers } from '@web/tests/editor/core/common/timeTravelScheduler.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ContextKeyService } from '@/vs/platform/contextkey/browser/contextKeyService.js';
-import { ContextKeyExpr, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
-import { Registry } from '@/vs/platform/registry/common/platform.js';
-import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+import { ContextKeyService } from '@/platform/contextkey/browser/contextKeyService.js';
+import { ContextKeyExpr, IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { SyncDescriptor } from '@/platform/instantiation/common/descriptors.js';
+import { Registry } from '@/platform/registry/common/platform.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/platform/storage/common/storage.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 import * as sinon from 'sinon';
 
@@ -31,9 +31,9 @@ import {
     IViewsRegistry,
     ViewContainer,
     ViewContainerLocation
-} from '@/vs/workbench/common/views.js';
-import { ViewDescriptorService } from '@/vs/workbench/services/views/browser/viewDescriptorService.js';
-import { getViewsStateStorageId } from '@/vs/workbench/services/views/common/viewContainerModel.js';
+} from '@/workbench/common/views.js';
+import { ViewDescriptorService } from '@/workbench/services/views/browser/viewDescriptorService.js';
+import { getViewsStateStorageId } from '@/workbench/services/views/common/viewContainerModel.js';
 import { workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 
 const ViewContainerRegistry = Registry.as<IViewContainersRegistry>(ViewContainerExtensions.ViewContainersRegistry);

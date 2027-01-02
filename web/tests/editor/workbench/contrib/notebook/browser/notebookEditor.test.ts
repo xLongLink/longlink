@@ -5,47 +5,47 @@
 
 import assert from 'assert';
 
-import * as DOM from '@/vs/base/browser/dom.js';
-import { Event } from '@/vs/base/common/event.js';
-import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import * as DOM from '@/base/browser/dom.js';
+import { Event } from '@/base/common/event.js';
+import { DisposableStore, toDisposable } from '@/base/common/lifecycle.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { EDITOR_FONT_DEFAULTS } from '@/vs/editor/common/config/fontInfo.js';
-import { ICommandService } from '@/vs/platform/commands/common/commands.js';
-import { ConfigurationTarget } from '@/vs/platform/configuration/common/configuration.js';
-import { ContextKeyService } from '@/vs/platform/contextkey/browser/contextKeyService.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { NullLogService } from '@/vs/platform/log/common/log.js';
-import { IEditorProgressService } from '@/vs/platform/progress/common/progress.js';
+import { EDITOR_FONT_DEFAULTS } from '@/editor/common/config/fontInfo.js';
+import { ICommandService } from '@/platform/commands/common/commands.js';
+import { ConfigurationTarget } from '@/platform/configuration/common/configuration.js';
+import { ContextKeyService } from '@/platform/contextkey/browser/contextKeyService.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { NullLogService } from '@/platform/log/common/log.js';
+import { IEditorProgressService } from '@/platform/progress/common/progress.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
-import { ISizeService } from '@/vs/platform/theme/common/sizeService.js';
+import { ISizeService } from '@/platform/theme/common/sizeService.js';
 import * as sinon from 'sinon';
 
 import {
     expandCellRangesWithHiddenCells,
     INotebookEditor
-} from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+} from '@/workbench/contrib/notebook/browser/notebookBrowser.js';
 import { NotebookEditor } from '@/ui/features/notebook/notebookEditor.js';
 import {
     getDefaultNotebookCreationOptions,
     NotebookEditorWidget
 } from '@/ui/features/notebook/notebookEditorWidget.js';
-import { INotebookEditorService } from '@/vs/workbench/contrib/notebook/browser/services/notebookEditorService.js';
+import { INotebookEditorService } from '@/workbench/contrib/notebook/browser/services/notebookEditorService.js';
 import { ListViewInfoAccessor } from '@/ui/features/notebook/view/notebookCellList.js';
 import {
     FoldingModel,
     updateFoldingStateAtIndex
-} from '@/vs/workbench/contrib/notebook/browser/viewModel/foldingModel.js';
-import { CellKind, NotebookSetting } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
-import { INotebookExecutionService } from '@/vs/workbench/contrib/notebook/common/notebookExecutionService.js';
-import { INotebookExecutionStateService } from '@/vs/workbench/contrib/notebook/common/notebookExecutionStateService.js';
-import { INotebookKernelService } from '@/vs/workbench/contrib/notebook/common/notebookKernelService.js';
-import { INotebookLoggingService } from '@/vs/workbench/contrib/notebook/common/notebookLoggingService.js';
-import { INotebookRendererMessagingService } from '@/vs/workbench/contrib/notebook/common/notebookRendererMessagingService.js';
-import { INotebookService } from '@/vs/workbench/contrib/notebook/common/notebookService.js';
-import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IPreferencesService } from '@/vs/workbench/services/preferences/common/preferences.js';
+} from '@/workbench/contrib/notebook/browser/viewModel/foldingModel.js';
+import { CellKind, NotebookSetting } from '@/workbench/contrib/notebook/common/notebookCommon.js';
+import { INotebookExecutionService } from '@/workbench/contrib/notebook/common/notebookExecutionService.js';
+import { INotebookExecutionStateService } from '@/workbench/contrib/notebook/common/notebookExecutionStateService.js';
+import { INotebookKernelService } from '@/workbench/contrib/notebook/common/notebookKernelService.js';
+import { INotebookLoggingService } from '@/workbench/contrib/notebook/common/notebookLoggingService.js';
+import { INotebookRendererMessagingService } from '@/workbench/contrib/notebook/common/notebookRendererMessagingService.js';
+import { INotebookService } from '@/workbench/contrib/notebook/common/notebookService.js';
+import { IEditorGroupsService } from '@/workbench/services/editor/common/editorGroupsService.js';
+import { IPreferencesService } from '@/workbench/services/preferences/common/preferences.js';
 import { workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 import {
     createNotebookCellList,

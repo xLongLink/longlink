@@ -2,59 +2,59 @@
  *  Copyright (c) Microsoft Corporation. All rights reserved.
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
-import { registerOutputCategoryAction } from '@/vs/workbench/contrib/output/browser/outputCategoryAction.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { registerOutputCategoryAction } from '@/workbench/contrib/output/browser/outputCategoryAction.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
 import '@/ui/features/output/output.css';
-import { Dimension } from '@/vs/base/browser/dom.js';
-import { pushMany } from '@/vs/base/common/arrays.js';
-import { CancelablePromise, createCancelablePromise } from '@/vs/base/common/async.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
-import * as nls from '@/vs/nls.js';
-import { localize } from '@/vs/nls.js';
-import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { Dimension } from '@/base/browser/dom.js';
+import { pushMany } from '@/base/common/arrays.js';
+import { CancelablePromise, createCancelablePromise } from '@/base/common/async.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { Disposable, DisposableStore } from '@/base/common/lifecycle.js';
+import * as nls from '@/nls.js';
+import { localize } from '@/nls.js';
+import { ICodeEditor } from '@/editor/browser/editorBrowser.js';
 import {
     EditorContributionCtor,
     EditorContributionInstantiation,
     EditorExtensionsRegistry,
     IEditorContributionDescription
-} from '@/vs/editor/browser/editorExtensions.js';
+} from '@/editor/browser/editorExtensions.js';
 import { ICodeEditorWidgetOptions } from '@/ui/editor/widget/codeEditor/codeEditorWidget.js';
-import { IEditorOptions as ICodeEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { CursorChangeReason } from '@/vs/editor/common/cursorEvents.js';
-import { IEditorContribution, IEditorDecorationsCollection } from '@/vs/editor/common/editorCommon.js';
-import { IModelDeltaDecoration, ITextModel } from '@/vs/editor/common/model.js';
-import { ITextResourceConfigurationService } from '@/vs/editor/common/services/textResourceConfiguration.js';
-import { FindDecorations } from '@/vs/editor/contrib/find/browser/findDecorations.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
-import { ITextEditorOptions } from '@/vs/platform/editor/common/editor.js';
-import { IFileService } from '@/vs/platform/files/common/files.js';
-import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { LogLevel } from '@/vs/platform/log/common/log.js';
-import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
-import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { IEditorOptions as ICodeEditorOptions } from '@/editor/common/config/editorOptions.js';
+import { Range } from '@/editor/common/core/range.js';
+import { CursorChangeReason } from '@/editor/common/cursorEvents.js';
+import { IEditorContribution, IEditorDecorationsCollection } from '@/editor/common/editorCommon.js';
+import { IModelDeltaDecoration, ITextModel } from '@/editor/common/model.js';
+import { ITextResourceConfigurationService } from '@/editor/common/services/textResourceConfiguration.js';
+import { FindDecorations } from '@/editor/contrib/find/browser/findDecorations.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextKey, IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/platform/contextview/browser/contextView.js';
+import { ITextEditorOptions } from '@/platform/editor/common/editor.js';
+import { IFileService } from '@/platform/files/common/files.js';
+import { IHoverService } from '@/platform/hover/browser/hover.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { ServiceCollection } from '@/platform/instantiation/common/serviceCollection.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { LogLevel } from '@/platform/log/common/log.js';
+import { IOpenerService } from '@/platform/opener/common/opener.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
 
-import { computeEditorAriaLabel } from '@/vs/workbench/browser/editor.js';
+import { computeEditorAriaLabel } from '@/workbench/browser/editor.js';
 import { IEditorConfiguration } from '@/ui/workbench/parts/editor/textEditor.js';
 import { AbstractTextResourceEditor } from '@/ui/workbench/parts/editor/textResourceEditor.js';
 import { FilterViewPane, IViewPaneOptions } from '@/ui/workbench/parts/views/viewPane.js';
-import { ResourceContextKey } from '@/vs/workbench/common/contextkeys.js';
-import { IEditorOpenContext } from '@/vs/workbench/common/editor.js';
-import { TextResourceEditorInput } from '@/vs/workbench/common/editor/textResourceEditorInput.js';
-import { Memento } from '@/vs/workbench/common/memento.js';
-import { IViewDescriptorService } from '@/vs/workbench/common/views.js';
-import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
-import { CONTEXT_IN_OUTPUT, CONTEXT_OUTPUT_SCROLL_LOCK, ILogEntry, IOutputChannel, IOutputService, IOutputViewFilters, OUTPUT_FILTER_FOCUS_CONTEXT, OUTPUT_VIEW_ID } from '@/vs/workbench/services/output/common/output.js';
-import { Markers } from '@/vs/workbench/contrib/markers/common/markers.js';
+import { ResourceContextKey } from '@/workbench/common/contextkeys.js';
+import { IEditorOpenContext } from '@/workbench/common/editor.js';
+import { TextResourceEditorInput } from '@/workbench/common/editor/textResourceEditorInput.js';
+import { Memento } from '@/workbench/common/memento.js';
+import { IViewDescriptorService } from '@/workbench/common/views.js';
+import { IEditorGroupsService } from '@/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/workbench/services/editor/common/editorService.js';
+import { CONTEXT_IN_OUTPUT, CONTEXT_OUTPUT_SCROLL_LOCK, ILogEntry, IOutputChannel, IOutputService, IOutputViewFilters, OUTPUT_FILTER_FOCUS_CONTEXT, OUTPUT_VIEW_ID } from '@/workbench/services/output/common/output.js';
+import { Markers } from '@/workbench/contrib/markers/common/markers.js';
 
 interface IOutputViewState {
     filter?: string;

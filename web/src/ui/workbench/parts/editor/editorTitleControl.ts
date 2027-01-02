@@ -4,14 +4,14 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@/ui/workbench/parts/editor/media/editortitlecontrol.css';
-import { clearNode, Dimension } from '@/vs/base/browser/dom.js';
-import { DisposableStore, MutableDisposable } from '@/vs/base/common/lifecycle.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IThemeService, Themable } from '@/vs/platform/theme/common/themeService.js';
+import { clearNode, Dimension } from '@/base/browser/dom.js';
+import { DisposableStore, MutableDisposable } from '@/base/common/lifecycle.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IThemeService, Themable } from '@/platform/theme/common/themeService.js';
 
-import { IEditorPartOptions } from '@/vs/workbench/common/editor.js';
-import { IReadonlyEditorGroupModel } from '@/vs/workbench/common/editor/editorGroupModel.js';
-import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { IEditorPartOptions } from '@/workbench/common/editor.js';
+import { IReadonlyEditorGroupModel } from '@/workbench/common/editor/editorGroupModel.js';
+import { EditorInput } from '@/workbench/common/editor/editorInput.js';
 import {
     IEditorGroupMenuIds,
     IEditorGroupsView,
@@ -20,7 +20,7 @@ import {
     IEditorGroupViewOptions,
     IEditorPartsView,
     IInternalEditorOpenOptions
-} from '@/vs/workbench/browser/parts/editor/editor.js';
+} from '@/workbench/browser/parts/editor/editor.js';
 import { EditorHeaderControl } from '@/ui/workbench/parts/editor/editorHeaderControl.js';
 import { IEditorTabsControl } from '@/ui/workbench/parts/editor/editorTabsControl.js';
 import { MultiEditorTabsControl } from '@/ui/workbench/parts/editor/multiEditorTabsControl.js';

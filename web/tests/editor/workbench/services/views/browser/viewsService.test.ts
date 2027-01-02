@@ -5,28 +5,28 @@
 
 import assert from 'assert';
 
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
-import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { KeyCode, KeyMod } from '@/base/common/keyCodes.js';
+import { Disposable } from '@/base/common/lifecycle.js';
 import { upcastPartial } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ContextKeyService } from '@/vs/platform/contextkey/browser/contextKeyService.js';
-import { ContextKeyValue, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
-import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
-import { KeybindingsRegistry } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
-import { Registry } from '@/vs/platform/registry/common/platform.js';
-import { IStorageService } from '@/vs/platform/storage/common/storage.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
-import { NullTelemetryService } from '@/vs/platform/telemetry/common/telemetryUtils.js';
+import { ContextKeyService } from '@/platform/contextkey/browser/contextKeyService.js';
+import { ContextKeyValue, IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/platform/contextview/browser/contextView.js';
+import { SyncDescriptor } from '@/platform/instantiation/common/descriptors.js';
+import { KeybindingsRegistry } from '@/platform/keybinding/common/keybindingsRegistry.js';
+import { Registry } from '@/platform/registry/common/platform.js';
+import { IStorageService } from '@/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
+import { NullTelemetryService } from '@/platform/telemetry/common/telemetryUtils.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 import { TestThemeService } from '@web/tests/editor/platform/theme/common/testThemeService.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
-import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
+import { IWorkspaceContextService } from '@/platform/workspace/common/workspace.js';
 
-import { PaneCompositeRegistry } from '@/vs/workbench/browser/paneCompositeRegistry.js';
-import { getEnabledViewContainerContextKey, LayoutModeContext } from '@/vs/workbench/common/contextkeys.js';
+import { PaneCompositeRegistry } from '@/workbench/browser/paneCompositeRegistry.js';
+import { getEnabledViewContainerContextKey, LayoutModeContext } from '@/workbench/common/contextkeys.js';
 import {
     IView,
     IViewContainerModel,
@@ -34,12 +34,12 @@ import {
     IViewPaneContainer,
     ViewContainer,
     ViewContainerLocation
-} from '@/vs/workbench/common/views.js';
-import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
-import { IExtensionService, NullExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
-import { IWorkbenchLayoutService } from '@/vs/workbench/services/layout/browser/layoutService.js';
-import { IPaneCompositePartService } from '@/vs/workbench/services/panecomposite/browser/panecomposite.js';
-import { ViewsService } from '@/vs/workbench/services/views/browser/viewsService.js';
+} from '@/workbench/common/views.js';
+import { IEditorService } from '@/workbench/services/editor/common/editorService.js';
+import { IExtensionService, NullExtensionService } from '@/workbench/services/extensions/common/extensions.js';
+import { IWorkbenchLayoutService } from '@/workbench/services/layout/browser/layoutService.js';
+import { IPaneCompositePartService } from '@/workbench/services/panecomposite/browser/panecomposite.js';
+import { ViewsService } from '@/workbench/services/views/browser/viewsService.js';
 import { TestContextService, TestStorageService } from '@web/tests/editor/workbench/common/workbenchTestServices.js';
 
 const paneCompositesRegistryId = 'test.viewsService.paneComposites';

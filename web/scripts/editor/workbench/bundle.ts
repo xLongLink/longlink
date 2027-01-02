@@ -16,7 +16,7 @@ import { copyResources } from '@web/scripts/editor/workbench/resources';
 import { rewriteSourceMappingURL } from '@web/scripts/editor/workbench/source-map-url';
 import { compileBrowser } from '@web/scripts/editor/workbench/standalone';
 import { optimizeSvgFiles } from '@web/scripts/editor/workbench/svg';
-import { webScripts } from '@web/scripts/editor/workbench/targets';
+import { workers } from '@web/scripts/editor/workbench/targets';
 
 const root = path.resolve(import.meta.dirname, '../../../src');
 
@@ -175,5 +175,5 @@ export async function bundleToOutput(outDir: string, doMinify = true, sourceMapB
     await copyResources(root, outDirPath, doMinify, sourceMapBaseUrl);
     await optimizeSvgFiles(outDirPath, doMinify);
     report('validation and assets');
-    console.log(`[bundle:web] Done in ${Date.now() - start}ms (${webScripts.length + 1} bundles)`);
+    console.log(`[bundle:web] Done in ${Date.now() - start}ms (${workers.length + 1} bundles)`);
 }

@@ -3,17 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { AnchorAlignment, AnchorAxisAlignment, AnchorPosition, IRect, layout2d } from '@/vs/base/common/layout.js';
-import { Disposable, DisposableStore, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
-import * as platform from '@/vs/base/common/platform.js';
-import { OmitOptional } from '@/vs/base/common/types.js';
-import { getVisibleWCOTitlebarAreaRect } from '@/vs/base/browser/browser.js';
-import { BrowserFeatures } from '@/vs/base/browser/canIUse.js';
-import * as DOM from '@/vs/base/browser/dom.js';
-import { createStyleSheet } from '@/vs/base/browser/domStylesheets.js';
-import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
-import { StandardMouseEvent } from '@/vs/base/browser/mouseEvent.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { AnchorAlignment, AnchorAxisAlignment, AnchorPosition, IRect, layout2d } from '@/base/common/layout.js';
+import { Disposable, DisposableStore, IDisposable, toDisposable } from '@/base/common/lifecycle.js';
+import * as platform from '@/base/common/platform.js';
+import { OmitOptional } from '@/base/common/types.js';
+import { getVisibleWCOTitlebarAreaRect } from '@/base/browser/browser.js';
+import { BrowserFeatures } from '@/base/browser/canIUse.js';
+import * as DOM from '@/base/browser/dom.js';
+import { createStyleSheet } from '@/base/browser/domStylesheets.js';
+import { StandardKeyboardEvent } from '@/base/browser/keyboardEvent.js';
+import { StandardMouseEvent } from '@/base/browser/mouseEvent.js';
 import {
     avoidWindowControlsOverlay,
     IWindowControlsOverlayPosition,
@@ -23,7 +23,7 @@ import {
 } from '@/ui/base/contextview/windowControlsOverlay.js';
 import '@/ui/base/contextview/contextview.css';
 
-export { AnchorAlignment, AnchorAxisAlignment, AnchorPosition } from '@/vs/base/common/layout.js';
+export { AnchorAlignment, AnchorAxisAlignment, AnchorPosition } from '@/base/common/layout.js';
 
 export const enum ContextViewDOMPosition {
     ABSOLUTE = 1,

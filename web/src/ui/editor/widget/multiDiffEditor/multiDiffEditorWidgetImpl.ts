@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Dimension, h } from '@/vs/base/browser/dom.js';
-import { CancellationToken, cancelOnDispose } from '@/vs/base/common/cancellation.js';
-import { arrayEqualsC } from '@/vs/base/common/equals.js';
-import { BugIndicatingError, onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Disposable, DisposableStore, MutableDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { Dimension, h } from '@/base/browser/dom.js';
+import { CancellationToken, cancelOnDispose } from '@/base/common/cancellation.js';
+import { arrayEqualsC } from '@/base/common/equals.js';
+import { BugIndicatingError, onUnexpectedError } from '@/base/common/errors.js';
+import { Disposable, DisposableStore, MutableDisposable, toDisposable } from '@/base/common/lifecycle.js';
 import {
     autorun,
     autorunWithStore,
@@ -22,29 +22,29 @@ import {
     observableValue,
     transaction,
     waitForState
-} from '@/vs/base/common/observable.js';
-import { URI } from '@/vs/base/common/uri.js';
-import { localize } from '@/vs/nls.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { ContextKeyValue, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
-import { ILogService } from '@/vs/platform/log/common/log.js';
-import { bindContextKey, observableConfigValue } from '@/vs/platform/observable/common/platformObservableUtils.js';
+} from '@/base/common/observable.js';
+import { URI } from '@/base/common/uri.js';
+import { localize } from '@/nls.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { ContextKeyValue, IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { ServiceCollection } from '@/platform/instantiation/common/serviceCollection.js';
+import { ILogService } from '@/platform/log/common/log.js';
+import { bindContextKey, observableConfigValue } from '@/platform/observable/common/platformObservableUtils.js';
 
-import { IDiffEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
-import { Position } from '@/vs/editor/common/core/position.js';
-import { IRange, Range } from '@/vs/editor/common/core/range.js';
-import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
-import { ISelection, Selection } from '@/vs/editor/common/core/selection.js';
-import { DetailedLineRangeMapping, RangeMapping } from '@/vs/editor/common/diff/rangeMapping.js';
-import { IDiffEditor } from '@/vs/editor/common/editorCommon.js';
-import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
-import { IMultiDiffResourceId, MULTI_DIFF_EDITOR_SYNC_SPLIT_VIEW_SETTING } from '@/vs/editor/common/multiDiffEditor.js';
-import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { IDiffEditorOptions } from '@/editor/common/config/editorOptions.js';
+import { Position } from '@/editor/common/core/position.js';
+import { IRange, Range } from '@/editor/common/core/range.js';
+import { OffsetRange } from '@/editor/common/core/ranges/offsetRange.js';
+import { ISelection, Selection } from '@/editor/common/core/selection.js';
+import { DetailedLineRangeMapping, RangeMapping } from '@/editor/common/diff/rangeMapping.js';
+import { IDiffEditor } from '@/editor/common/editorCommon.js';
+import { EditorContextKeys } from '@/editor/common/editorContextKeys.js';
+import { IMultiDiffResourceId, MULTI_DIFF_EDITOR_SYNC_SPLIT_VIEW_SETTING } from '@/editor/common/multiDiffEditor.js';
+import { ICodeEditor } from '@/editor/browser/editorBrowser.js';
 import { allowsTrueInlineDiffRendering } from '@/ui/editor/widget/diffEditor/components/diffEditorViewZones/diffEditorViewZones.js';
-import { translatePosition } from '@/vs/editor/browser/widget/diffEditor/utils.js';
-import { ICompressedVirtualizedScrollLayout } from '@/vs/editor/browser/widget/multiDiffEditor/compressedVirtualizedScrollLayout.js';
+import { translatePosition } from '@/editor/browser/widget/diffEditor/utils.js';
+import { ICompressedVirtualizedScrollLayout } from '@/editor/browser/widget/multiDiffEditor/compressedVirtualizedScrollLayout.js';
 import {
     CompressedVirtualizedScrollView,
     ICompressedVirtualizedScrollItem,
@@ -56,14 +56,14 @@ import {
     DiffEditorItemTemplate,
     ISplitViewRatioSync
 } from '@/ui/editor/widget/multiDiffEditor/diffEditorItemTemplate.js';
-import { IDocumentDiffItem } from '@/vs/editor/browser/widget/multiDiffEditor/model.js';
-import { formatDiffItemKey, formatUri, ILoggedDiffItem, MultiDiffEditorLogger } from '@/vs/editor/browser/widget/multiDiffEditor/multiDiffEditorLogging.js';
-import { IMultiDiffEditorVariantConfiguration } from '@/vs/editor/browser/widget/multiDiffEditor/multiDiffEditorOptions.js';
-import { DocumentDiffItemViewModel, MultiDiffEditorViewModel } from '@/vs/editor/browser/widget/multiDiffEditor/multiDiffEditorViewModel.js';
+import { IDocumentDiffItem } from '@/editor/browser/widget/multiDiffEditor/model.js';
+import { formatDiffItemKey, formatUri, ILoggedDiffItem, MultiDiffEditorLogger } from '@/editor/browser/widget/multiDiffEditor/multiDiffEditorLogging.js';
+import { IMultiDiffEditorVariantConfiguration } from '@/editor/browser/widget/multiDiffEditor/multiDiffEditorOptions.js';
+import { DocumentDiffItemViewModel, MultiDiffEditorViewModel } from '@/editor/browser/widget/multiDiffEditor/multiDiffEditorViewModel.js';
 import { RevealOptions } from '@/ui/editor/widget/multiDiffEditor/multiDiffEditorWidget.js';
 import '@/ui/editor/widget/multiDiffEditor/style.css';
-import { ManagedVirtualizedItem, VirtualizedItemManager } from '@/vs/editor/browser/widget/multiDiffEditor/virtualizedItemManager.js';
-import { IWorkbenchUIElementFactory } from '@/vs/editor/browser/widget/multiDiffEditor/workbenchUIElementFactory.js';
+import { ManagedVirtualizedItem, VirtualizedItemManager } from '@/editor/browser/widget/multiDiffEditor/virtualizedItemManager.js';
+import { IWorkbenchUIElementFactory } from '@/editor/browser/widget/multiDiffEditor/workbenchUIElementFactory.js';
 
 export class MultiDiffEditorWidgetImpl extends Disposable {
     private readonly _scrollView;

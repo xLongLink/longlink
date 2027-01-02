@@ -5,12 +5,12 @@
 
 import assert from 'assert';
 
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { ViewEventHandler } from '@/vs/editor/common/viewEventHandler.js';
-import { VerticalRevealType, ViewRevealRangeRequestEvent } from '@/vs/editor/common/viewEvents.js';
-import { SelectionAnchorController } from '@/vs/editor/contrib/anchorSelect/browser/anchorSelect.js';
+import { ViewEventHandler } from '@/editor/common/viewEventHandler.js';
+import { VerticalRevealType, ViewRevealRangeRequestEvent } from '@/editor/common/viewEvents.js';
+import { SelectionAnchorController } from '@/editor/contrib/anchorSelect/browser/anchorSelect.js';
 import { createCodeEditorServices, instantiateTestCodeEditor } from '@web/tests/editor/editor/browser/testCodeEditor.js';
 import { instantiateTextModel } from '@web/tests/editor/editor/common/testTextModel.js';
 

@@ -8,7 +8,7 @@
  *
  * Mirrors the Agents window title-bar styling (see
  * src/vs/sessions/contrib/sessions/browser/media/sessionsTitleBarWidget.css and
- * src/vs/workbench/contrib/chat/browser/agentSessions/experiments/media/agenttitlebarstatuswidget.css):
+ * src/workbench/contrib/chat/browser/agentSessions/experiments/media/agenttitlebarstatuswidget.css):
  * the command center and agent-status input sit on a transparent background at
  * rest and only reveal the command-center active background/border on hover,
  * instead of carrying a solid fill the whole time.

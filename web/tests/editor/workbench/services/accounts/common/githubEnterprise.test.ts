@@ -5,9 +5,9 @@
 
 import assert from 'assert';
 
-import { URI } from '@/vs/base/common/uri.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ConfigurationTarget } from '@/vs/platform/configuration/common/configuration.js';
+import { ConfigurationTarget } from '@/platform/configuration/common/configuration.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import sinon from 'sinon';
 
@@ -17,7 +17,7 @@ import {
     getGitHubEnterpriseUri,
     gitHubEnterpriseUrisSetting,
     isValidGitHubEnterpriseUri
-} from '@/vs/workbench/services/accounts/common/githubEnterprise.js';
+} from '@/workbench/services/accounts/common/githubEnterprise.js';
 
 suite('GitHub Enterprise enrollment configuration', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

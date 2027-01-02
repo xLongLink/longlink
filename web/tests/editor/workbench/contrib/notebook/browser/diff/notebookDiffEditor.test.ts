@@ -5,33 +5,33 @@
 
 import assert from 'assert';
 
-import { mainWindow } from '@/vs/base/browser/window.js';
-import { asPromise, DeferredPromise } from '@/vs/base/common/async.js';
-import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
-import { Event } from '@/vs/base/common/event.js';
-import { Disposable, DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { ISettableObservable, observableValue } from '@/vs/base/common/observable.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { mainWindow } from '@/base/browser/window.js';
+import { asPromise, DeferredPromise } from '@/base/common/async.js';
+import { CancellationToken, CancellationTokenSource } from '@/base/common/cancellation.js';
+import { Event } from '@/base/common/event.js';
+import { Disposable, DisposableStore, toDisposable } from '@/base/common/lifecycle.js';
+import { ISettableObservable, observableValue } from '@/base/common/observable.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { spy, stub } from 'sinon';
 
-import { IDiffEditorHeightCalculatorService } from '@/vs/workbench/contrib/notebook/browser/diff/editorHeightCalculator.js';
-import { NotebookDiffEditorEventDispatcher } from '@/vs/workbench/contrib/notebook/browser/diff/eventDispatcher.js';
+import { IDiffEditorHeightCalculatorService } from '@/workbench/contrib/notebook/browser/diff/editorHeightCalculator.js';
+import { NotebookDiffEditorEventDispatcher } from '@/workbench/contrib/notebook/browser/diff/eventDispatcher.js';
 import { NotebookTextDiffEditor } from '@/ui/features/notebook/diff/notebookDiffEditor.js';
-import { NotebookDiffViewModel } from '@/vs/workbench/contrib/notebook/browser/diff/notebookDiffViewModel.js';
+import { NotebookDiffViewModel } from '@/workbench/contrib/notebook/browser/diff/notebookDiffViewModel.js';
 import {
     CellKind,
     INotebookDiffEditorModel,
     INotebookDiffResult,
     IResolvedNotebookEditorModel
-} from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
-import { NotebookDiffEditorInput } from '@/vs/workbench/contrib/notebook/common/notebookDiffEditorInput.js';
-import { INotebookService } from '@/vs/workbench/contrib/notebook/common/notebookService.js';
-import { INotebookEditorWorkerService } from '@/vs/workbench/contrib/notebook/common/services/notebookWorkerService.js';
+} from '@/workbench/contrib/notebook/common/notebookCommon.js';
+import { NotebookDiffEditorInput } from '@/workbench/contrib/notebook/common/notebookDiffEditorInput.js';
+import { INotebookService } from '@/workbench/contrib/notebook/common/notebookService.js';
+import { INotebookEditorWorkerService } from '@/workbench/contrib/notebook/common/services/notebookWorkerService.js';
 import { withTestNotebookDiffModel } from '@web/tests/editor/workbench/contrib/notebook/browser/testNotebookEditor.js';
 
 suite('NotebookTextDiffEditor', () => {

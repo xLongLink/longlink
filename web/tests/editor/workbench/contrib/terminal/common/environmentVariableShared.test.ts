@@ -9,11 +9,11 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/
 import {
     EnvironmentVariableMutatorType,
     IEnvironmentVariableMutator
-} from '@/vs/platform/terminal/common/environmentVariable.js';
+} from '@/platform/terminal/common/environmentVariable.js';
 import {
     deserializeEnvironmentVariableCollection,
     serializeEnvironmentVariableCollection
-} from '@/vs/platform/terminal/common/environmentVariableShared.js';
+} from '@/platform/terminal/common/environmentVariableShared.js';
 
 suite('EnvironmentVariable - deserializeEnvironmentVariableCollection', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

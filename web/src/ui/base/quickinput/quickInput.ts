@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@/vs/base/browser/dom.js';
-import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import * as dom from '@/base/browser/dom.js';
+import { StandardKeyboardEvent } from '@/base/browser/keyboardEvent.js';
 import { Button, IButtonStyles } from '@/ui/base/button/button.js';
 import { CountBadge, ICountBadgeStyles } from '@/ui/base/countBadge/countBadge.js';
 import { IHoverDelegate, IHoverDelegateOptions } from '@/ui/base/hover/hoverDelegate.js';
@@ -14,23 +14,23 @@ import { IListStyles } from '@/ui/base/list/listWidget.js';
 import { IProgressBarStyles, ProgressBar } from '@/ui/base/progressbar/progressbar.js';
 import { IToggleStyles, TriStateCheckbox } from '@/ui/base/toggle/toggle.js';
 import { ToolBar } from '@/ui/base/toolbar/toolbar.js';
-import { equals } from '@/vs/base/common/arrays.js';
-import { asPromise, TimeoutTimer } from '@/vs/base/common/async.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { Emitter, Event, EventBufferer } from '@/vs/base/common/event.js';
-import { KeyCode } from '@/vs/base/common/keyCodes.js';
-import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { isIOS } from '@/vs/base/common/platform.js';
-import Severity from '@/vs/base/common/severity.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { equals } from '@/base/common/arrays.js';
+import { asPromise, TimeoutTimer } from '@/base/common/async.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { Emitter, Event, EventBufferer } from '@/base/common/event.js';
+import { KeyCode } from '@/base/common/keyCodes.js';
+import { Disposable, DisposableStore } from '@/base/common/lifecycle.js';
+import { isIOS } from '@/base/common/platform.js';
+import Severity from '@/base/common/severity.js';
+import { ThemeIcon } from '@/base/common/themables.js';
 import '@/ui/base/quickinput/media/quickInput.css';
 import type { IHoverOptions } from '@/ui/base/hover/hover.js';
-import { observableValue } from '@/vs/base/common/observable.js';
-import { localize } from '@/vs/nls.js';
+import { observableValue } from '@/base/common/observable.js';
+import { localize } from '@/nls.js';
 
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { ContextKeyExpr, RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IHoverService, WorkbenchHoverDelegate } from '@/vs/platform/hover/browser/hover.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { ContextKeyExpr, RawContextKey } from '@/platform/contextkey/common/contextkey.js';
+import { IHoverService, WorkbenchHoverDelegate } from '@/platform/hover/browser/hover.js';
 import {
     IInputBox,
     IKeyMods,
@@ -52,7 +52,7 @@ import {
     QuickInputHideReason,
     QuickInputType,
     QuickPickFocus
-} from '@/vs/platform/quickinput/common/quickInput.js';
+} from '@/platform/quickinput/common/quickInput.js';
 import { QuickInputBox } from '@/ui/base/quickinput/quickInputBox.js';
 import { QuickInputList } from '@/ui/base/quickinput/quickInputList.js';
 import {
@@ -101,7 +101,7 @@ export interface IQuickInputOptions {
     linkOpenerDelegate(content: string): void;
     returnFocus(): void;
     /**
-     * @todo With IHover in vs/editor, can we depend on the service directly
+     * @todo With IHover in editor, can we depend on the service directly
      * instead of passing it through a hover delegate?
      */
     hoverDelegate: IHoverDelegate;

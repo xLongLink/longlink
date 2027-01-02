@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { registerWindow } from '@/vs/base/browser/dom.js';
-import { ensureCodeWindow } from '@/vs/base/browser/window.js';
-import { IDisposable } from '@/vs/base/common/lifecycle.js';
+import { registerWindow } from '@/base/browser/dom.js';
+import { ensureCodeWindow } from '@/base/browser/window.js';
+import { IDisposable } from '@/base/common/lifecycle.js';
 
 let nextTestWindowId = 100_000;
 

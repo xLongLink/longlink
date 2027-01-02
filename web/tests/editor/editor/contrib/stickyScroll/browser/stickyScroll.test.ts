@@ -4,35 +4,35 @@
  *--------------------------------------------------------------------------------------------*/
 import assert from 'assert';
 
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { runWithFakedTimers } from '@web/tests/editor/core/common/timeTravelScheduler.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
-import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
-import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
-import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
-import { ILogService, NullLogService } from '@/vs/platform/log/common/log.js';
+import { IContextMenuService } from '@/platform/contextview/browser/contextView.js';
+import { IEnvironmentService } from '@/platform/environment/common/environment.js';
+import { SyncDescriptor } from '@/platform/instantiation/common/descriptors.js';
+import { ServiceCollection } from '@/platform/instantiation/common/serviceCollection.js';
+import { ILogService, NullLogService } from '@/platform/log/common/log.js';
 
-import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
-import { DocumentSymbol, SymbolKind } from '@/vs/editor/common/languages.js';
-import { ILanguageConfigurationService } from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
+import { EditorOption } from '@/editor/common/config/editorOptions.js';
+import { DocumentSymbol, SymbolKind } from '@/editor/common/languages.js';
+import { ILanguageConfigurationService } from '@/editor/common/languages/languageConfigurationRegistry.js';
 import {
     ILanguageFeatureDebounceService,
     LanguageFeatureDebounceService
-} from '@/vs/editor/common/services/languageFeatureDebounce.js';
-import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
-import { LanguageFeaturesService } from '@/vs/editor/common/services/languageFeaturesService.js';
+} from '@/editor/common/services/languageFeatureDebounce.js';
+import { ILanguageFeaturesService } from '@/editor/common/services/languageFeatures.js';
+import { LanguageFeaturesService } from '@/editor/common/services/languageFeaturesService.js';
 import {
     IOutlineModelService,
     OutlineModelService
-} from '@/vs/editor/contrib/documentSymbols/browser/outlineModel.js';
-import { StickyScrollController } from '@/vs/editor/contrib/stickyScroll/browser/stickyScrollController.js';
+} from '@/editor/contrib/documentSymbols/browser/outlineModel.js';
+import { StickyScrollController } from '@/editor/contrib/stickyScroll/browser/stickyScrollController.js';
 import {
     StickyLineCandidate,
     StickyLineCandidateProvider
-} from '@/vs/editor/contrib/stickyScroll/browser/stickyScrollProvider.js';
+} from '@/editor/contrib/stickyScroll/browser/stickyScrollProvider.js';
 import { withAsyncTestCodeEditor } from '@web/tests/editor/editor/browser/testCodeEditor.js';
 import { TestLanguageConfigurationService } from '@web/tests/editor/editor/common/modes/testLanguageConfigurationService.js';
 import { createTextModel } from '@web/tests/editor/editor/common/testTextModel.js';

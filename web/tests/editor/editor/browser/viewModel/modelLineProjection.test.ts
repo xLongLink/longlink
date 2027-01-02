@@ -5,27 +5,27 @@
 
 import assert from 'assert';
 
-import { IDisposable } from '@/vs/base/common/lifecycle.js';
+import { IDisposable } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
-import { Position } from '@/vs/editor/common/core/position.js';
-import { IRange, Range } from '@/vs/editor/common/core/range.js';
-import { MetadataConsts } from '@/vs/editor/common/encodedTokenAttributes.js';
-import * as languages from '@/vs/editor/common/languages.js';
-import { NullState } from '@/vs/editor/common/languages/nullTokenize.js';
-import { EndOfLinePreference } from '@/vs/editor/common/model.js';
-import { TextModel } from '@/vs/editor/common/model/textModel.js';
-import { ModelLineProjectionData } from '@/vs/editor/common/modelLineProjectionData.js';
-import { IViewLineTokens } from '@/vs/editor/common/tokens/lineTokens.js';
-import { ViewLineData } from '@/vs/editor/common/viewModel.js';
+import { EditorOption } from '@/editor/common/config/editorOptions.js';
+import { Position } from '@/editor/common/core/position.js';
+import { IRange, Range } from '@/editor/common/core/range.js';
+import { MetadataConsts } from '@/editor/common/encodedTokenAttributes.js';
+import * as languages from '@/editor/common/languages.js';
+import { NullState } from '@/editor/common/languages/nullTokenize.js';
+import { EndOfLinePreference } from '@/editor/common/model.js';
+import { TextModel } from '@/editor/common/model/textModel.js';
+import { ModelLineProjectionData } from '@/editor/common/modelLineProjectionData.js';
+import { IViewLineTokens } from '@/editor/common/tokens/lineTokens.js';
+import { ViewLineData } from '@/editor/common/viewModel.js';
 import {
     createModelLineProjection,
     IModelLineProjection,
     ISimpleModel
-} from '@/vs/editor/common/viewModel/modelLineProjection.js';
-import { MonospaceLineBreaksComputerFactory } from '@/vs/editor/common/viewModel/monospaceLineBreaksComputer.js';
-import { ViewModelLinesFromProjectedModel } from '@/vs/editor/common/viewModel/viewModelLines.js';
+} from '@/editor/common/viewModel/modelLineProjection.js';
+import { MonospaceLineBreaksComputerFactory } from '@/editor/common/viewModel/monospaceLineBreaksComputer.js';
+import { ViewModelLinesFromProjectedModel } from '@/editor/common/viewModel/viewModelLines.js';
 import { createTextModel } from '@web/tests/editor/editor/common/testTextModel.js';
 import { TestConfiguration } from '@web/tests/editor/editor/browser/config/testConfiguration.js';
 

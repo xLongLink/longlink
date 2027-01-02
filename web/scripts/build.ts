@@ -7,14 +7,14 @@ import { publish } from '@web/scripts/publish';
 import tailwind from 'bun-plugin-tailwind';
 
 import { appearanceBootstrap } from '@/lib/appearance';
-import { adminPages } from '@/platform/admin';
-import { siteUrl } from '@/site';
+import { adminPages } from '@/site/admin';
+import { siteUrl } from '@/site/origin';
 
 const directory = 'build/api';
 await rm(directory, { recursive: true, force: true });
 await cp('public', directory, { recursive: true });
 const { outputs } = await Bun.build({
-    entrypoints: ['src/platform/main.ts'],
+    entrypoints: ['src/site/main.ts'],
     outdir: `${directory}/assets`,
     plugins: [tailwind],
     naming: '[name]-[hash].[ext]',

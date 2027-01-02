@@ -5,17 +5,17 @@
 
 import { deepStrictEqual, fail, strictEqual } from 'assert';
 
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Emitter } from '@/vs/base/common/event.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { Emitter } from '@/base/common/event.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import type { IConfigurationChangeEvent } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
+import type { IConfigurationChangeEvent } from '@/platform/configuration/common/configuration.js';
+import { IContextKey } from '@/platform/contextkey/common/contextkey.js';
+import { IDialogService } from '@/platform/dialogs/common/dialogs.js';
 import {
     type IShellLaunchConfig,
     TerminalLocation,
-} from '@/vs/platform/terminal/common/terminal.js';
+} from '@/platform/terminal/common/terminal.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { TestDialogService } from '@web/tests/editor/platform/dialogs/common/testDialogService.js';
 
@@ -23,9 +23,9 @@ import {
     ITerminalInstance,
     ITerminalInstanceService,
     ITerminalService
-} from '@/vs/workbench/contrib/terminal/browser/terminal.js';
-import { TerminalService } from '@/vs/workbench/contrib/terminal/browser/terminalService.js';
-import { TERMINAL_CONFIG_SECTION } from '@/vs/workbench/contrib/terminal/common/terminal.js';
+} from '@/workbench/contrib/terminal/browser/terminal.js';
+import { TerminalService } from '@/workbench/contrib/terminal/browser/terminalService.js';
+import { TERMINAL_CONFIG_SECTION } from '@/workbench/contrib/terminal/common/terminal.js';
 import { workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 
 suite('Workbench - TerminalService', () => {

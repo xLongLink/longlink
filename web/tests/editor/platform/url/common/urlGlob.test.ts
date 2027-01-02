@@ -5,10 +5,10 @@
 
 import assert from 'assert';
 
-import { URI } from '@/vs/base/common/uri.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { testUrlMatchesGlob } from '@/vs/platform/url/common/urlGlob.js';
+import { testUrlMatchesGlob } from '@/platform/url/common/urlGlob.js';
 
 suite('urlGlob', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

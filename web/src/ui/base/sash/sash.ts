@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Delayer } from '@/vs/base/common/async.js';
-import { memoize } from '@/vs/base/common/decorators.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { Disposable, DisposableStore, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { isMacintosh } from '@/vs/base/common/platform.js';
-import { $, addDisposableListener, append, EventHelper, EventLike, getWindow, isHTMLElement } from '@/vs/base/browser/dom.js';
-import { createStyleSheet } from '@/vs/base/browser/domStylesheets.js';
-import { DomEmitter } from '@/vs/base/browser/event.js';
-import { EventType, Gesture } from '@/vs/base/browser/touch.js';
+import { Delayer } from '@/base/common/async.js';
+import { memoize } from '@/base/common/decorators.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { Disposable, DisposableStore, IDisposable, toDisposable } from '@/base/common/lifecycle.js';
+import { isMacintosh } from '@/base/common/platform.js';
+import { $, addDisposableListener, append, EventHelper, EventLike, getWindow, isHTMLElement } from '@/base/browser/dom.js';
+import { createStyleSheet } from '@/base/browser/domStylesheets.js';
+import { DomEmitter } from '@/base/browser/event.js';
+import { EventType, Gesture } from '@/base/browser/touch.js';
 import '@/ui/base/sash/sash.css';
 
 /**

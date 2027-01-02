@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { ConstantStringHash, isStringInSample, stringHash } from '@/vs/base/common/hash.js';
+import { ConstantStringHash, isStringInSample, stringHash } from '@/base/common/hash.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 suite('isStringInSample', () => {

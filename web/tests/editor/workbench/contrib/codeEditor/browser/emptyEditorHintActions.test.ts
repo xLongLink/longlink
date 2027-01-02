@@ -5,37 +5,37 @@
 
 import assert from 'assert';
 
-import { asPromise, timeout } from '@/vs/base/common/async.js';
-import { Event } from '@/vs/base/common/event.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { asPromise, timeout } from '@/base/common/async.js';
+import { Event } from '@/base/common/event.js';
+import { URI } from '@/base/common/uri.js';
 import { upcastPartial } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import { createTestCodeEditor } from '@web/tests/editor/editor/browser/testCodeEditor.js';
 import { createTextModel } from '@web/tests/editor/editor/common/testTextModel.js';
-import { ICommandService } from '@/vs/platform/commands/common/commands.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { ContextKeyService } from '@/vs/platform/contextkey/browser/contextKeyService.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
-import { NullTelemetryService } from '@/vs/platform/telemetry/common/telemetryUtils.js';
+import { ICommandService } from '@/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { ContextKeyService } from '@/platform/contextkey/browser/contextKeyService.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
+import { NullTelemetryService } from '@/platform/telemetry/common/telemetryUtils.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 
-import { IVisibleEditorPane } from '@/vs/workbench/common/editor.js';
-import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { IVisibleEditorPane } from '@/workbench/common/editor.js';
+import { EditorInput } from '@/workbench/common/editor/editorInput.js';
 import { EmptyTextEditorHintContentWidget } from '@/ui/features/codeEditor/emptyTextEditorHint/emptyTextEditorHintContentWidget.js';
 import { EmptyEditorHintActionsWidget } from '@/ui/features/codeEditor/emptyTextEditorHint/emptyEditorHintActions.js';
 import {
     emptyEditorHintOpenInMarkdownEditorSetting,
     EmptyTextEditorHintContribution
-} from '@/vs/workbench/contrib/codeEditor/browser/emptyTextEditorHint/emptyTextEditorHintController.js';
-import { IEditorGroup } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+} from '@/workbench/contrib/codeEditor/browser/emptyTextEditorHint/emptyTextEditorHintController.js';
+import { IEditorGroup } from '@/workbench/services/editor/common/editorGroupsService.js';
 import {
     IEditorResolverService,
     RegisteredEditorInfo
-} from '@/vs/workbench/services/editor/common/editorResolverService.js';
-import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
-import { IUntitledDocumentTelemetryService } from '@/vs/workbench/services/untitled/common/untitledDocumentTelemetry.js';
+} from '@/workbench/services/editor/common/editorResolverService.js';
+import { IEditorService } from '@/workbench/services/editor/common/editorService.js';
+import { IUntitledDocumentTelemetryService } from '@/workbench/services/untitled/common/untitledDocumentTelemetry.js';
 import { workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 
 suite('EmptyEditorHintActionsWidget', () => {

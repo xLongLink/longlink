@@ -5,7 +5,7 @@
 
 import { spawnSync } from 'node:child_process';
 
-export function getVersion(root: string): string | undefined {
+export function getVersion(root = import.meta.dir): string | undefined {
     const version = process.env.BUILD_SOURCEVERSION?.trim();
     if (version && /^[0-9a-f]{40}$/i.test(version)) {
         return version;

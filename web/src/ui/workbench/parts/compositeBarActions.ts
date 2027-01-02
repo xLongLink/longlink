@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise } from '@/vs/base/common/async.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { asPromise } from '@/base/common/async.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
 import '@/ui/workbench/parts/media/paneCompositePart.css';
-import { DelayedDragHandler } from '@/vs/base/browser/dnd.js';
+import { DelayedDragHandler } from '@/base/browser/dnd.js';
 import {
     $,
     addDisposableListener,
@@ -17,33 +17,33 @@ import {
     getDomNodePagePosition,
     hide,
     show
-} from '@/vs/base/browser/dom.js';
+} from '@/base/browser/dom.js';
 import { BaseActionViewItem, IActionViewItemOptions } from '@/ui/base/actionbar/actionViewItems.js';
 import { HoverStyle } from '@/ui/base/hover/hover.js';
 import { HoverPosition } from '@/ui/base/hover/hoverWidget.js';
-import { Action, IAction, Separator } from '@/vs/base/common/actions.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { Color } from '@/vs/base/common/color.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { DisposableStore, MutableDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import { URI } from '@/vs/base/common/uri.js';
-import { localize } from '@/vs/nls.js';
-import { Action2, IAction2Options } from '@/vs/platform/actions/common/actions.js';
-import { createConfigureKeybindingAction } from '@/vs/platform/actions/common/menuService.js';
-import { ICommandService } from '@/vs/platform/commands/common/commands.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
-import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
-import { IInstantiationService, ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { badgeBackground, badgeForeground, contrastBorder } from '@/vs/platform/theme/common/colorRegistry.js';
-import { IColorTheme, IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { Action, IAction, Separator } from '@/base/common/actions.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { Color } from '@/base/common/color.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { DisposableStore, MutableDisposable, toDisposable } from '@/base/common/lifecycle.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import { URI } from '@/base/common/uri.js';
+import { localize } from '@/nls.js';
+import { Action2, IAction2Options } from '@/platform/actions/common/actions.js';
+import { createConfigureKeybindingAction } from '@/platform/actions/common/menuService.js';
+import { ICommandService } from '@/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextMenuService } from '@/platform/contextview/browser/contextView.js';
+import { IHoverService } from '@/platform/hover/browser/hover.js';
+import { IInstantiationService, ServicesAccessor } from '@/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { badgeBackground, badgeForeground, contrastBorder } from '@/platform/theme/common/colorRegistry.js';
+import { IColorTheme, IThemeService } from '@/platform/theme/common/themeService.js';
 
-import { ViewContainerLocation } from '@/vs/workbench/common/views.js';
-import { IActivity, IBadge, IconBadge, NumberBadge, ProgressBadge } from '@/vs/workbench/services/activity/common/activity.js';
-import { IPaneCompositePartService } from '@/vs/workbench/services/panecomposite/browser/panecomposite.js';
-import { Before2D, CompositeDragAndDropObserver, ICompositeDragAndDrop, toggleDropEffect } from '@/vs/workbench/browser/dnd.js';
+import { ViewContainerLocation } from '@/workbench/common/views.js';
+import { IActivity, IBadge, IconBadge, NumberBadge, ProgressBadge } from '@/workbench/services/activity/common/activity.js';
+import { IPaneCompositePartService } from '@/workbench/services/panecomposite/browser/panecomposite.js';
+import { Before2D, CompositeDragAndDropObserver, ICompositeDragAndDrop, toggleDropEffect } from '@/workbench/browser/dnd.js';
 
 export interface ICompositeBar {
     /**

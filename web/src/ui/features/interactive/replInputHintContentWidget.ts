@@ -3,28 +3,28 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@/vs/base/browser/dom.js';
+import * as dom from '@/base/browser/dom.js';
 import { status } from '@/ui/base/aria/aria.js';
 import { KeybindingLabel } from '@/ui/base/keybindingLabel/keybindingLabel.js';
-import { Event } from '@/vs/base/common/event.js';
-import { ResolvedKeybinding } from '@/vs/base/common/keybindings.js';
-import { Disposable } from '@/vs/base/common/lifecycle.js';
-import { OS } from '@/vs/base/common/platform.js';
-import { localize } from '@/vs/nls.js';
+import { Event } from '@/base/common/event.js';
+import { ResolvedKeybinding } from '@/base/common/keybindings.js';
+import { Disposable } from '@/base/common/lifecycle.js';
+import { OS } from '@/base/common/platform.js';
+import { localize } from '@/nls.js';
 import {
     ContentWidgetPositionPreference,
     ICodeEditor,
     IContentWidget,
     IContentWidgetPosition
-} from '@/vs/editor/browser/editorBrowser.js';
-import { ConfigurationChangedEvent, EditorOption } from '@/vs/editor/common/config/editorOptions.js';
-import { Position } from '@/vs/editor/common/core/position.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+} from '@/editor/browser/editorBrowser.js';
+import { ConfigurationChangedEvent, EditorOption } from '@/editor/common/config/editorOptions.js';
+import { Position } from '@/editor/common/core/position.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
 
-import { AccessibilityVerbositySettingId } from '@/vs/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
-import { AccessibilityCommandId } from '@/vs/workbench/contrib/accessibility/common/accessibilityCommands.js';
-import { ReplEditorSettings } from '@/vs/workbench/contrib/interactive/browser/interactiveCommon.js';
+import { AccessibilityVerbositySettingId } from '@/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
+import { AccessibilityCommandId } from '@/workbench/contrib/accessibility/common/accessibilityCommands.js';
+import { ReplEditorSettings } from '@/workbench/contrib/interactive/browser/interactiveCommon.js';
 
 export class ReplInputHintContentWidget extends Disposable implements IContentWidget {
     private static readonly ID = 'replInput.widget.emptyHint';

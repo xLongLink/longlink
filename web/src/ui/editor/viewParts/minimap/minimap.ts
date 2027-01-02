@@ -4,47 +4,47 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@/ui/editor/viewParts/minimap/minimap.css';
-import * as dom from '@/vs/base/browser/dom.js';
-import { createFastDomNode, FastDomNode } from '@/vs/base/browser/fastDomNode.js';
-import { DEFAULT_FONT_FAMILY } from '@/vs/base/browser/fonts.js';
-import { GlobalPointerMoveMonitor } from '@/vs/base/browser/globalPointerMoveMonitor.js';
-import { EventType, Gesture, GestureEvent } from '@/vs/base/browser/touch.js';
-import { RunOnceScheduler } from '@/vs/base/common/async.js';
-import { CharCode } from '@/vs/base/common/charCode.js';
-import { Color } from '@/vs/base/common/color.js';
-import type { Event } from '@/vs/base/common/event.js';
-import { createSingleCallFunction } from '@/vs/base/common/functional.js';
-import { Disposable, IDisposable } from '@/vs/base/common/lifecycle.js';
-import { LRUCache } from '@/vs/base/common/map.js';
-import * as platform from '@/vs/base/common/platform.js';
-import * as strings from '@/vs/base/common/strings.js';
+import * as dom from '@/base/browser/dom.js';
+import { createFastDomNode, FastDomNode } from '@/base/browser/fastDomNode.js';
+import { DEFAULT_FONT_FAMILY } from '@/base/browser/fonts.js';
+import { GlobalPointerMoveMonitor } from '@/base/browser/globalPointerMoveMonitor.js';
+import { EventType, Gesture, GestureEvent } from '@/base/browser/touch.js';
+import { RunOnceScheduler } from '@/base/common/async.js';
+import { CharCode } from '@/base/common/charCode.js';
+import { Color } from '@/base/common/color.js';
+import type { Event } from '@/base/common/event.js';
+import { createSingleCallFunction } from '@/base/common/functional.js';
+import { Disposable, IDisposable } from '@/base/common/lifecycle.js';
+import { LRUCache } from '@/base/common/map.js';
+import * as platform from '@/base/common/platform.js';
+import * as strings from '@/base/common/strings.js';
 import {
     editorForeground,
     minimapBackground,
     minimapForegroundOpacity,
     minimapSelection
-} from '@/vs/platform/theme/common/colorRegistry.js';
+} from '@/platform/theme/common/colorRegistry.js';
 
-import { IEditorConfiguration } from '@/vs/editor/common/config/editorConfiguration.js';
+import { IEditorConfiguration } from '@/editor/common/config/editorConfiguration.js';
 import {
     EditorLayoutInfoComputer,
     EditorOption,
     MINIMAP_GUTTER_WIDTH,
     RenderMinimap
-} from '@/vs/editor/common/config/editorOptions.js';
-import { RGBA8 } from '@/vs/editor/common/core/misc/rgba.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { Selection } from '@/vs/editor/common/core/selection.js';
-import { ScrollType } from '@/vs/editor/common/editorCommon.js';
-import { EditorTheme } from '@/vs/editor/common/editorTheme.js';
-import { ColorId } from '@/vs/editor/common/encodedTokenAttributes.js';
-import { MinimapPosition, MinimapSectionHeaderStyle, TextModelResolvedOptions } from '@/vs/editor/common/model.js';
-import { ModelDecorationMinimapOptions } from '@/vs/editor/common/model/textModel.js';
-import * as viewEvents from '@/vs/editor/common/viewEvents.js';
-import { IViewLayout, ViewLineData } from '@/vs/editor/common/viewModel.js';
-import { MinimapTokensColorTracker } from '@/vs/editor/common/viewModel/minimapTokensColorTracker.js';
-import { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
-import { ViewModelDecoration } from '@/vs/editor/common/viewModel/viewModelDecoration.js';
+} from '@/editor/common/config/editorOptions.js';
+import { RGBA8 } from '@/editor/common/core/misc/rgba.js';
+import { Range } from '@/editor/common/core/range.js';
+import { Selection } from '@/editor/common/core/selection.js';
+import { ScrollType } from '@/editor/common/editorCommon.js';
+import { EditorTheme } from '@/editor/common/editorTheme.js';
+import { ColorId } from '@/editor/common/encodedTokenAttributes.js';
+import { MinimapPosition, MinimapSectionHeaderStyle, TextModelResolvedOptions } from '@/editor/common/model.js';
+import { ModelDecorationMinimapOptions } from '@/editor/common/model/textModel.js';
+import * as viewEvents from '@/editor/common/viewEvents.js';
+import { IViewLayout, ViewLineData } from '@/editor/common/viewModel.js';
+import { MinimapTokensColorTracker } from '@/editor/common/viewModel/minimapTokensColorTracker.js';
+import { ViewContext } from '@/editor/common/viewModel/viewContext.js';
+import { ViewModelDecoration } from '@/editor/common/viewModel/viewModelDecoration.js';
 import { RenderingContext, RestrictedRenderingContext } from '@/ui/editor/view/renderingContext.js';
 import { ILine, RenderedLinesCollection } from '@/ui/editor/view/viewLayer.js';
 import { PartFingerprint, PartFingerprints, ViewPart } from '@/ui/editor/view/viewPart.js';

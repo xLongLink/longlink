@@ -1,8 +1,8 @@
 /* SPDX-License-Identifier: MIT */
 
+import { localize } from '@/nls.js';
 import { html, type TemplateResult } from '@/ui/base/lit.js';
 import { EditorElement } from '@/ui/element.js';
-import { localize } from '@/vs/nls.js';
 import '@/ui/icon.js';
 
 export class Dialog extends EditorElement {

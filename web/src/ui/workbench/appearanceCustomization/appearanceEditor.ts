@@ -3,34 +3,34 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as DOM from '@/vs/base/browser/dom.js';
+import * as DOM from '@/base/browser/dom.js';
 import { DomScrollableElement } from '@/ui/base/scrollbar/scrollableElement.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { toError } from '@/vs/base/common/errors.js';
-import { Emitter } from '@/vs/base/common/event.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { ScrollbarVisibility } from '@/vs/base/common/scrollable.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import { localize } from '@/vs/nls.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { toError } from '@/base/common/errors.js';
+import { Emitter } from '@/base/common/event.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { ScrollbarVisibility } from '@/base/common/scrollable.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import { localize } from '@/nls.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
 import {
     IEditorOptions,
     IModalEditorOptions,
     IModalEditorOptionsProvider
-} from '@/vs/platform/editor/common/editor.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { INotificationService } from '@/vs/platform/notification/common/notification.js';
-import { IStorageService } from '@/vs/platform/storage/common/storage.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+} from '@/platform/editor/common/editor.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { INotificationService } from '@/platform/notification/common/notification.js';
+import { IStorageService } from '@/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
 
-import { EditorInputCapabilities, IEditorOpenContext } from '@/vs/workbench/common/editor.js';
-import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
-import { IEditorGroup } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { EditorInputCapabilities, IEditorOpenContext } from '@/workbench/common/editor.js';
+import { EditorInput } from '@/workbench/common/editor/editorInput.js';
+import { IEditorGroup } from '@/workbench/services/editor/common/editorGroupsService.js';
 import { EditorPane } from '@/ui/workbench/parts/editor/editorPane.js';
-import { accessibilityHelpCommandId, appearanceCustomizationVerbositySettingKey } from '@/vs/workbench/browser/appearanceCustomization/appearanceCustomization.js';
-import { AppearanceCustomizationControl, IAppearanceCustomizationOptions } from '@/vs/workbench/browser/appearanceCustomization/appearanceCustomizationModel.js';
+import { accessibilityHelpCommandId, appearanceCustomizationVerbositySettingKey } from '@/workbench/browser/appearanceCustomization/appearanceCustomization.js';
+import { AppearanceCustomizationControl, IAppearanceCustomizationOptions } from '@/workbench/browser/appearanceCustomization/appearanceCustomizationModel.js';
 import { AppearanceEditorWidget, IAppearanceEditorState } from '@/ui/workbench/appearanceCustomization/appearanceEditorWidget.js';
 
 export interface IAppearanceEditorInputOptions {

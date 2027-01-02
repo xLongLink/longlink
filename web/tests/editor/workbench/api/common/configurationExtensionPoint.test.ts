@@ -5,27 +5,27 @@
 
 import assert from 'assert';
 
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import {
     Extensions as ConfigurationExtensions,
     IConfigurationRegistry
-} from '@/vs/platform/configuration/common/configurationRegistry.js';
-import { ExtensionIdentifier } from '@/vs/platform/extensions/common/extensions.js';
+} from '@/platform/configuration/common/configurationRegistry.js';
+import { ExtensionIdentifier } from '@/platform/extensions/common/extensions.js';
 import {
     Extensions as JSONExtensions,
     IJSONContributionRegistry
-} from '@/vs/platform/jsonschemas/common/jsonContributionRegistry.js';
-import { Registry } from '@/vs/platform/registry/common/platform.js';
-import { getColorRegistry, workbenchColorsSchemaId } from '@/vs/platform/theme/common/colorUtils.js';
-import { getIconRegistry, iconsSchemaId } from '@/vs/platform/theme/common/iconRegistry.js';
+} from '@/platform/jsonschemas/common/jsonContributionRegistry.js';
+import { Registry } from '@/platform/registry/common/platform.js';
+import { getColorRegistry, workbenchColorsSchemaId } from '@/platform/theme/common/colorUtils.js';
+import { getIconRegistry, iconsSchemaId } from '@/platform/theme/common/iconRegistry.js';
 
-import { workspaceConfigSchemaId } from '@/vs/workbench/api/common/configurationExtensionPoint.js';
-import { nullExtensionDescription } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { workspaceConfigSchemaId } from '@/workbench/api/common/configurationExtensionPoint.js';
+import { nullExtensionDescription } from '@/workbench/services/extensions/common/extensions.js';
 import {
     ExtensionMessageCollector,
     ExtensionsRegistry
-} from '@/vs/workbench/services/extensions/common/extensionsRegistry.js';
+} from '@/workbench/services/extensions/common/extensionsRegistry.js';
 
 suite('Configuration extension point', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

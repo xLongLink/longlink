@@ -5,50 +5,50 @@
 
 import assert from 'assert';
 
-import { DeferredPromise, timeout } from '@/vs/base/common/async.js';
-import { IStringDictionary } from '@/vs/base/common/collections.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { DeferredPromise, timeout } from '@/base/common/async.js';
+import { IStringDictionary } from '@/base/common/collections.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
 import { upcastPartial } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import {
     IConfigurationChangeEvent,
     IConfigurationService
-} from '@/vs/platform/configuration/common/configuration.js';
-import { ILogService, NullLogService } from '@/vs/platform/log/common/log.js';
+} from '@/platform/configuration/common/configuration.js';
+import { ILogService, NullLogService } from '@/platform/log/common/log.js';
 import {
     IStorageService,
     StorageScope,
     StorageTarget,
     WillSaveStateReason
-} from '@/vs/platform/storage/common/storage.js';
+} from '@/platform/storage/common/storage.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 
-import { IPaneComposite } from '@/vs/workbench/common/panecomposite.js';
-import { IViewDescriptorService, ViewContainer, ViewContainerLocation } from '@/vs/workbench/common/views.js';
-import { NAMED_LAYOUTS_ENABLED_SETTING } from '@/vs/workbench/contrib/namedLayouts/browser/namedLayouts.js';
+import { IPaneComposite } from '@/workbench/common/panecomposite.js';
+import { IViewDescriptorService, ViewContainer, ViewContainerLocation } from '@/workbench/common/views.js';
+import { NAMED_LAYOUTS_ENABLED_SETTING } from '@/workbench/contrib/namedLayouts/browser/namedLayouts.js';
 import {
     NamedLayoutsService,
     shareProfilePinnedViewContainersUnlessNamedLayoutActive
-} from '@/vs/workbench/contrib/namedLayouts/browser/namedLayoutsService.js';
-import { ILayoutSettings } from '@/vs/workbench/services/configuration/common/configuration.js';
+} from '@/workbench/contrib/namedLayouts/browser/namedLayoutsService.js';
+import { ILayoutSettings } from '@/workbench/services/configuration/common/configuration.js';
 import {
     EditorGroupLayout,
     GroupOrientation,
     IEditorGroupsService,
     IEditorPart
-} from '@/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+} from '@/workbench/services/editor/common/editorGroupsService.js';
+import { IExtensionService } from '@/workbench/services/extensions/common/extensions.js';
 import {
     IPartsLayoutState,
     IWorkbenchLayoutService,
     Position
-} from '@/vs/workbench/services/layout/browser/layoutService.js';
+} from '@/workbench/services/layout/browser/layoutService.js';
 import {
     IPaneCompositePartService,
     IPinnedViewContainerState
-} from '@/vs/workbench/services/panecomposite/browser/panecomposite.js';
+} from '@/workbench/services/panecomposite/browser/panecomposite.js';
 import { TestStorageService } from '@web/tests/editor/workbench/common/workbenchTestServices.js';
 
 suite('NamedLayoutsService', () => {

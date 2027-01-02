@@ -5,44 +5,44 @@
 
 import { deepStrictEqual } from 'assert';
 
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { Emitter } from '@/vs/base/common/event.js';
-import { isLinux, isWindows } from '@/vs/base/common/platform.js';
-import type { SingleOrMany } from '@/vs/base/common/types.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { Emitter } from '@/base/common/event.js';
+import { isLinux, isWindows } from '@/base/common/platform.js';
+import type { SingleOrMany } from '@/base/common/types.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import {
     ConfigurationTarget,
     type IConfigurationChangeEvent,
     IConfigurationService
-} from '@/vs/platform/configuration/common/configuration.js';
+} from '@/platform/configuration/common/configuration.js';
 import {
     IPickOptions,
     IQuickInputService,
     Omit,
     QuickPickInput
-} from '@/vs/platform/quickinput/common/quickInput.js';
+} from '@/platform/quickinput/common/quickInput.js';
 import {
     IExtensionTerminalProfile,
     ITerminalBackend,
     ITerminalProfile
-} from '@/vs/platform/terminal/common/terminal.js';
+} from '@/platform/terminal/common/terminal.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 import { TestThemeService } from '@web/tests/editor/platform/theme/common/testThemeService.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
 
-import { ITerminalInstanceService } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
+import { ITerminalInstanceService } from '@/workbench/contrib/terminal/browser/terminal.js';
 import {
     IProfileQuickPickItem,
     TerminalProfileQuickpick
-} from '@/vs/workbench/contrib/terminal/browser/terminalProfileQuickpick.js';
-import { TerminalProfileService } from '@/vs/workbench/contrib/terminal/browser/terminalProfileService.js';
-import { ITerminalConfiguration, ITerminalProfileService } from '@/vs/workbench/contrib/terminal/common/terminal.js';
-import { ITerminalContributionService } from '@/vs/workbench/contrib/terminal/common/terminalExtensionPoints.js';
-import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
-import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+} from '@/workbench/contrib/terminal/browser/terminalProfileQuickpick.js';
+import { TerminalProfileService } from '@/workbench/contrib/terminal/browser/terminalProfileService.js';
+import { ITerminalConfiguration, ITerminalProfileService } from '@/workbench/contrib/terminal/common/terminal.js';
+import { ITerminalContributionService } from '@/workbench/contrib/terminal/common/terminalExtensionPoints.js';
+import { IWorkbenchEnvironmentService } from '@/workbench/services/environment/common/environmentService.js';
+import { IExtensionService } from '@/workbench/services/extensions/common/extensions.js';
 import { workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 import { TestExtensionService } from '@web/tests/editor/workbench/common/workbenchTestServices.js';
 
@@ -118,7 +118,7 @@ class TestTerminalExtensionService extends TestExtensionService {
 class TestTerminalContributionService implements ITerminalContributionService {
     _serviceBrand: undefined;
     terminalProfiles: readonly IExtensionTerminalProfile[] = [];
-    terminalCompletionProviders: readonly import('@/vs/workbench/contrib/terminal/common/terminalExtensionPoints.js').IExtensionTerminalCompletionProvider[] =
+    terminalCompletionProviders: readonly import('@/workbench/contrib/terminal/common/terminalExtensionPoints.js').IExtensionTerminalCompletionProvider[] =
         [];
     private _onDidChangeTerminalCompletionProviders = new Emitter<void>();
     readonly onDidChangeTerminalCompletionProviders = this._onDidChangeTerminalCompletionProviders.event;

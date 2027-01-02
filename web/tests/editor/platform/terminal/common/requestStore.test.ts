@@ -7,9 +7,9 @@ import { fail, strictEqual } from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { ConsoleLogger, ILogService } from '@/vs/platform/log/common/log.js';
-import { LogService } from '@/vs/platform/log/common/logService.js';
-import { RequestStore } from '@/vs/platform/terminal/common/requestStore.js';
+import { ConsoleLogger, ILogService } from '@/platform/log/common/log.js';
+import { LogService } from '@/platform/log/common/logService.js';
+import { RequestStore } from '@/platform/terminal/common/requestStore.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 
 suite('RequestStore', () => {

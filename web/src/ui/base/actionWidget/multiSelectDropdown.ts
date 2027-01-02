@@ -3,16 +3,16 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@/vs/base/browser/dom.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { BugIndicatingError } from '@/vs/base/common/errors.js';
-import { Emitter } from '@/vs/base/common/event.js';
-import { AnchorPosition } from '@/vs/base/common/layout.js';
-import { Disposable, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { localize } from '@/vs/nls.js';
+import * as dom from '@/base/browser/dom.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { BugIndicatingError } from '@/base/common/errors.js';
+import { Emitter } from '@/base/common/event.js';
+import { AnchorPosition } from '@/base/common/layout.js';
+import { Disposable, toDisposable } from '@/base/common/lifecycle.js';
+import { localize } from '@/nls.js';
 
 import { ActionListItemKind, IActionListItem } from '@/ui/base/actionWidget/actionList.js';
-import { IActionWidgetService } from '@/vs/platform/actionWidget/browser/actionWidget.js';
+import { IActionWidgetService } from '@/platform/actionWidget/browser/actionWidget.js';
 
 export interface IMultiSelectDropdownItem {
     /** Unique across all sections. */

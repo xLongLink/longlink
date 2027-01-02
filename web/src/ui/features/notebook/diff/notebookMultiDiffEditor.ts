@@ -3,57 +3,57 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as DOM from '@/vs/base/browser/dom.js';
-import { PixelRatio } from '@/vs/base/browser/pixelRatio.js';
-import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { Schemas } from '@/vs/base/common/network.js';
-import { autorun, transaction } from '@/vs/base/common/observable.js';
-import type { URI } from '@/vs/base/common/uri.js';
-import { localize } from '@/vs/nls.js';
-import { FontMeasurements } from '@/vs/editor/browser/config/fontMeasurements.js';
+import * as DOM from '@/base/browser/dom.js';
+import { PixelRatio } from '@/base/browser/pixelRatio.js';
+import { CancellationToken, CancellationTokenSource } from '@/base/common/cancellation.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { Schemas } from '@/base/common/network.js';
+import { autorun, transaction } from '@/base/common/observable.js';
+import type { URI } from '@/base/common/uri.js';
+import { localize } from '@/nls.js';
+import { FontMeasurements } from '@/editor/browser/config/fontMeasurements.js';
 import type {
     DocumentDiffItemViewModel,
     MultiDiffEditorViewModel
-} from '@/vs/editor/browser/widget/multiDiffEditor/multiDiffEditorViewModel.js';
+} from '@/editor/browser/widget/multiDiffEditor/multiDiffEditorViewModel.js';
 import { MultiDiffEditorWidget } from '@/ui/editor/widget/multiDiffEditor/multiDiffEditorWidget.js';
 import {
     type IResourceLabel,
     IWorkbenchUIElementFactory,
     MultiDiffEditorItemLabelKind
-} from '@/vs/editor/browser/widget/multiDiffEditor/workbenchUIElementFactory.js';
-import { IEditorOptions as ICodeEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
-import { FontInfo } from '@/vs/editor/common/config/fontInfo.js';
-import { createBareFontInfoFromRawSettings } from '@/vs/editor/common/config/fontInfoFromSettings.js';
-import { IMultiDiffEditorOptions } from '@/vs/editor/common/multiDiffEditor.js';
-import { getIconClassesForLanguageId } from '@/vs/editor/common/services/getIconClasses.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IStorageService } from '@/vs/platform/storage/common/storage.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+} from '@/editor/browser/widget/multiDiffEditor/workbenchUIElementFactory.js';
+import { IEditorOptions as ICodeEditorOptions } from '@/editor/common/config/editorOptions.js';
+import { FontInfo } from '@/editor/common/config/fontInfo.js';
+import { createBareFontInfoFromRawSettings } from '@/editor/common/config/fontInfoFromSettings.js';
+import { IMultiDiffEditorOptions } from '@/editor/common/multiDiffEditor.js';
+import { getIconClassesForLanguageId } from '@/editor/common/services/getIconClasses.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextKey, IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IStorageService } from '@/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
 
 import { ResourceLabel } from '@/ui/workbench/labels.js';
 import { EditorPane } from '@/ui/workbench/parts/editor/editorPane.js';
-import { IEditorOpenContext } from '@/vs/workbench/common/editor.js';
-import { IEditorGroup } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
-import { INotebookDocumentService } from '@/vs/workbench/services/notebook/common/notebookDocumentService.js';
-import { CellUri, INotebookDiffEditorModel, NOTEBOOK_MULTI_DIFF_EDITOR_ID } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
-import { INotebookService } from '@/vs/workbench/contrib/notebook/common/notebookService.js';
-import { INotebookEditorWorkerService } from '@/vs/workbench/contrib/notebook/common/services/notebookWorkerService.js';
-import { NotebookOptions } from '@/vs/workbench/contrib/notebook/browser/notebookOptions.js';
-import { type IDiffElementViewModelBase } from '@/vs/workbench/contrib/notebook/browser/diff/diffElementViewModel.js';
-import { DiffEditorHeightCalculatorService } from '@/vs/workbench/contrib/notebook/browser/diff/editorHeightCalculator.js';
-import { NotebookDiffEditorEventDispatcher } from '@/vs/workbench/contrib/notebook/browser/diff/eventDispatcher.js';
+import { IEditorOpenContext } from '@/workbench/common/editor.js';
+import { IEditorGroup } from '@/workbench/services/editor/common/editorGroupsService.js';
+import { INotebookDocumentService } from '@/workbench/services/notebook/common/notebookDocumentService.js';
+import { CellUri, INotebookDiffEditorModel, NOTEBOOK_MULTI_DIFF_EDITOR_ID } from '@/workbench/contrib/notebook/common/notebookCommon.js';
+import { INotebookService } from '@/workbench/contrib/notebook/common/notebookService.js';
+import { INotebookEditorWorkerService } from '@/workbench/contrib/notebook/common/services/notebookWorkerService.js';
+import { NotebookOptions } from '@/workbench/contrib/notebook/browser/notebookOptions.js';
+import { type IDiffElementViewModelBase } from '@/workbench/contrib/notebook/browser/diff/diffElementViewModel.js';
+import { DiffEditorHeightCalculatorService } from '@/workbench/contrib/notebook/browser/diff/editorHeightCalculator.js';
+import { NotebookDiffEditorEventDispatcher } from '@/workbench/contrib/notebook/browser/diff/eventDispatcher.js';
 import {
     NOTEBOOK_DIFF_CELLS_COLLAPSED,
     NOTEBOOK_DIFF_HAS_UNCHANGED_CELLS,
     NOTEBOOK_DIFF_UNCHANGED_CELLS_HIDDEN
-} from '@/vs/workbench/contrib/notebook/browser/diff/notebookDiffEditorBrowser.js';
-import { NotebookDiffViewModel } from '@/vs/workbench/contrib/notebook/browser/diff/notebookDiffViewModel.js';
-import { NotebookMultiDiffEditorInput, NotebookMultiDiffEditorWidgetInput } from '@/vs/workbench/contrib/notebook/browser/diff/notebookMultiDiffEditorInput.js';
+} from '@/workbench/contrib/notebook/browser/diff/notebookDiffEditorBrowser.js';
+import { NotebookDiffViewModel } from '@/workbench/contrib/notebook/browser/diff/notebookDiffViewModel.js';
+import { NotebookMultiDiffEditorInput, NotebookMultiDiffEditorWidgetInput } from '@/workbench/contrib/notebook/browser/diff/notebookMultiDiffEditorInput.js';
 
 export class NotebookMultiTextDiffEditor extends EditorPane {
     private _multiDiffEditorWidget?: MultiDiffEditorWidget;

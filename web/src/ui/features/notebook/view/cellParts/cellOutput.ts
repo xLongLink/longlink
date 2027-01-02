@@ -3,27 +3,27 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as DOM from '@/vs/base/browser/dom.js';
-import { FastDomNode } from '@/vs/base/browser/fastDomNode.js';
-import { renderMarkdown } from '@/vs/base/browser/markdownRenderer.js';
-import { Action } from '@/vs/base/common/actions.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { IMarkdownString } from '@/vs/base/common/htmlContent.js';
-import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { MarshalledId } from '@/vs/base/common/marshallingIds.js';
-import { isTextStreamMime } from '@/vs/base/common/mime.js';
-import { autorun, observableValue } from '@/vs/base/common/observable.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import * as nls from '@/vs/nls.js';
+import * as DOM from '@/base/browser/dom.js';
+import { FastDomNode } from '@/base/browser/fastDomNode.js';
+import { renderMarkdown } from '@/base/browser/markdownRenderer.js';
+import { Action } from '@/base/common/actions.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { IMarkdownString } from '@/base/common/htmlContent.js';
+import { Disposable, DisposableStore } from '@/base/common/lifecycle.js';
+import { MarshalledId } from '@/base/common/marshallingIds.js';
+import { isTextStreamMime } from '@/base/common/mime.js';
+import { autorun, observableValue } from '@/base/common/observable.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import * as nls from '@/nls.js';
 import { getActionBarActions } from '@/ui/base/actions/menuEntryActionViewItem.js';
 import { WorkbenchToolBar } from '@/ui/base/actions/toolbar.js';
-import { IMenuService, MenuId } from '@/vs/platform/actions/common/actions.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
-import { IQuickInputService, IQuickPickItem } from '@/vs/platform/quickinput/common/quickInput.js';
+import { IMenuService, MenuId } from '@/platform/actions/common/actions.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IOpenerService } from '@/platform/opener/common/opener.js';
+import { IQuickInputService, IQuickPickItem } from '@/platform/quickinput/common/quickInput.js';
 
-import { NotebookTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
+import { NotebookTextModel } from '@/workbench/contrib/notebook/common/model/notebookTextModel.js';
 import {
     CellUri,
     IOrderedMimeType,
@@ -31,16 +31,16 @@ import {
     NotebookCellOutputsSplice,
     BUILTIN_OUTPUT_RENDERER,
     RENDERER_NOT_AVAILABLE
-} from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+} from '@/workbench/contrib/notebook/common/notebookCommon.js';
 import {
     NOTEBOOK_CELL_HAS_HIDDEN_OUTPUTS,
     NOTEBOOK_CELL_IS_FIRST_OUTPUT,
     NOTEBOOK_CELL_OUTPUT_MIMETYPE
-} from '@/vs/workbench/contrib/notebook/common/notebookContextKeys.js';
-import { INotebookExecutionStateService } from '@/vs/workbench/contrib/notebook/common/notebookExecutionStateService.js';
-import { INotebookKernel } from '@/vs/workbench/contrib/notebook/common/notebookKernelService.js';
-import { INotebookService } from '@/vs/workbench/contrib/notebook/common/notebookService.js';
-import { COPY_OUTPUT_COMMAND_ID } from '@/vs/workbench/contrib/notebook/browser/controller/cellOutputActions.js';
+} from '@/workbench/contrib/notebook/common/notebookContextKeys.js';
+import { INotebookExecutionStateService } from '@/workbench/contrib/notebook/common/notebookExecutionStateService.js';
+import { INotebookKernel } from '@/workbench/contrib/notebook/common/notebookKernelService.js';
+import { INotebookService } from '@/workbench/contrib/notebook/common/notebookService.js';
+import { COPY_OUTPUT_COMMAND_ID } from '@/workbench/contrib/notebook/browser/controller/cellOutputActions.js';
 import {
     ICellOutputViewModel,
     ICellViewModel,
@@ -48,12 +48,12 @@ import {
     INotebookEditorDelegate,
     renderMissingOutput,
     RenderOutputType
-} from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
-import { mimetypeIcon } from '@/vs/workbench/contrib/notebook/browser/notebookIcons.js';
-import { TEXT_BASED_MIMETYPES } from '@/vs/workbench/contrib/notebook/browser/viewModel/cellOutputTextHelper.js';
-import { CodeCellViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/codeCellViewModel.js';
+} from '@/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { mimetypeIcon } from '@/workbench/contrib/notebook/browser/notebookIcons.js';
+import { TEXT_BASED_MIMETYPES } from '@/workbench/contrib/notebook/browser/viewModel/cellOutputTextHelper.js';
+import { CodeCellViewModel } from '@/workbench/contrib/notebook/browser/viewModel/codeCellViewModel.js';
 import { CellContentPart } from '@/ui/features/notebook/view/cellPart.js';
-import { CodeCellRenderTemplate } from '@/vs/workbench/contrib/notebook/browser/view/notebookRenderingCommon.js';
+import { CodeCellRenderTemplate } from '@/workbench/contrib/notebook/browser/view/notebookRenderingCommon.js';
 
 interface IMimeTypeRenderer extends IQuickPickItem {
     index: number;

@@ -7,9 +7,9 @@ import assert from 'assert';
 
 import { IListRenderer, IListVirtualDelegate } from '@/ui/base/list/list.js';
 import { DefaultStyleController, List, unthemedListStyles } from '@/ui/base/list/listWidget.js';
-import { range } from '@/vs/base/common/arrays.js';
-import { timeout } from '@/vs/base/common/async.js';
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { range } from '@/base/common/arrays.js';
+import { timeout } from '@/base/common/async.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 suite('ListWidget', function () {

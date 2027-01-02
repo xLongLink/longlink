@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { $, append, Dimension, reset } from '@/vs/base/browser/dom.js';
-import { Disposable, DisposableStore, MutableDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { localize } from '@/vs/nls.js';
+import { $, append, Dimension, reset } from '@/base/browser/dom.js';
+import { Disposable, DisposableStore, MutableDisposable, toDisposable } from '@/base/common/lifecycle.js';
+import { localize } from '@/nls.js';
 import { MenuWorkbenchToolBar } from '@/ui/base/actions/toolbar.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
 
-import { EditorResourceAccessor, IEditorCommandsContext, SideBySideEditor } from '@/vs/workbench/common/editor.js';
+import { EditorResourceAccessor, IEditorCommandsContext, SideBySideEditor } from '@/workbench/common/editor.js';
 import { BreadcrumbsControl, BreadcrumbsControlFactory } from '@/ui/workbench/parts/editor/breadcrumbsControl.js';
-import { IEditorGroupMenuIds, IEditorGroupsView, IEditorGroupView, IEditorGroupViewOptions } from '@/vs/workbench/browser/parts/editor/editor.js';
+import { IEditorGroupMenuIds, IEditorGroupsView, IEditorGroupView, IEditorGroupViewOptions } from '@/workbench/browser/parts/editor/editor.js';
 
 export class EditorHeaderControl extends Disposable {
     static readonly DEFAULT_HEIGHT = 32;

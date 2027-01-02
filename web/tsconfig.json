@@ -2,6 +2,8 @@
     "compilerOptions": {
         "paths": { "@/*": ["./src/*"], "@web/*": ["./*"], "@ide/protocol.json": ["../ide/protocol.json"] },
         "target": "ES2023",
+        "experimentalDecorators": true,
+        "useDefineForClassFields": false,
         "lib": ["ES2023", "ES2024.Promise", "DOM", "DOM.Iterable", "ESNext.Disposable"],
         "module": "ESNext",
         "types": [],
@@ -19,18 +21,17 @@
     },
     "include": ["src", "scripts", "tests"],
     "exclude": [
-        "scripts/editor/core/monacoCore.js",
         "scripts/editor/workbench/seti",
         "scripts/validators.ts",
         "tests/editor",
-        "src/vs",
+        "src/base",
+        "src/editor",
+        "src/platform",
+        "src/workbench",
+        "src/nls.ts",
+        "src/amdX.ts",
         "src/ui",
         "src/client.ts",
-        "src/connection.ts",
-        "src/files.ts",
-        "src/git.ts",
-        "src/terminal.ts",
-        "src/validators.js",
-        "src/workbench.ts"
+        "src/validators.js"
     ]
 }

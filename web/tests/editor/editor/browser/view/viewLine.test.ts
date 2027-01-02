@@ -5,18 +5,18 @@
 
 import assert from 'assert';
 
-import { mainWindow } from '@/vs/base/browser/window.js';
+import { mainWindow } from '@/base/browser/window.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ColorScheme } from '@/vs/platform/theme/common/theme.js';
+import { ColorScheme } from '@/platform/theme/common/theme.js';
 
 import { DomReadingContext } from '@/ui/editor/viewParts/viewLines/domReadingContext.js';
 import { ViewLine } from '@/ui/editor/viewParts/viewLines/viewLine.js';
 import { ViewLineOptions } from '@/ui/editor/viewParts/viewLines/viewLineOptions.js';
-import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { StringBuilder } from '@/vs/editor/common/core/stringBuilder.js';
-import { IModelDeltaDecoration } from '@/vs/editor/common/model.js';
-import { ViewportData } from '@/vs/editor/common/viewLayout/viewLinesViewportData.js';
+import { EditorOption } from '@/editor/common/config/editorOptions.js';
+import { Range } from '@/editor/common/core/range.js';
+import { StringBuilder } from '@/editor/common/core/stringBuilder.js';
+import { IModelDeltaDecoration } from '@/editor/common/model.js';
+import { ViewportData } from '@/editor/common/viewLayout/viewLinesViewportData.js';
 import { testViewModel } from '@web/tests/editor/editor/browser/viewModel/testViewModel.js';
 
 suite('ViewLine', () => {

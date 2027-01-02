@@ -5,17 +5,17 @@
 
 import { strictEqual } from 'assert';
 
-import { Emitter } from '@/vs/base/common/event.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { Emitter } from '@/base/common/event.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import {
     ICwdDetectionCapability,
     TerminalCapability
-} from '@/vs/platform/terminal/common/capabilities/capabilities.js';
-import { TerminalCapabilityStore } from '@/vs/platform/terminal/common/capabilities/terminalCapabilityStore.js';
+} from '@/platform/terminal/common/capabilities/capabilities.js';
+import { TerminalCapabilityStore } from '@/platform/terminal/common/capabilities/terminalCapabilityStore.js';
 
-import { ITerminalInstance } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
-import { createInstanceCapabilityEventMultiplexer } from '@/vs/workbench/contrib/terminal/browser/terminalEvents.js';
+import { ITerminalInstance } from '@/workbench/contrib/terminal/browser/terminal.js';
+import { createInstanceCapabilityEventMultiplexer } from '@/workbench/contrib/terminal/browser/terminalEvents.js';
 
 // Mock implementations for testing
 class MockCwdDetectionCapability implements ICwdDetectionCapability {

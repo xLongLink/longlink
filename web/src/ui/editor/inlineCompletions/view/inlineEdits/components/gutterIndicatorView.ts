@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { n } from '@/vs/base/browser/dom.js';
+import { n } from '@/base/browser/dom.js';
 import { renderIcon } from '@/ui/base/iconLabel/iconLabels.js';
-import { assertNever } from '@/vs/base/common/assert.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { BugIndicatingError, handleAsync, onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { Disposable, DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { assertNever } from '@/base/common/assert.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { BugIndicatingError, handleAsync, onUnexpectedError } from '@/base/common/errors.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { Disposable, DisposableStore, toDisposable } from '@/base/common/lifecycle.js';
 import {
     autorun,
     constObservable,
@@ -20,29 +20,29 @@ import {
     observableFromEvent,
     observableValue,
     runOnChange
-} from '@/vs/base/common/observable.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import { localize } from '@/vs/nls.js';
-import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
-import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
-import { HoverService } from '@/vs/platform/hover/browser/hoverService.js';
+} from '@/base/common/observable.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import { localize } from '@/nls.js';
+import { IAccessibilityService } from '@/platform/accessibility/common/accessibility.js';
+import { IHoverService } from '@/platform/hover/browser/hover.js';
+import { HoverService } from '@/platform/hover/browser/hoverService.js';
 import { HoverWidget } from '@/ui/base/hover/workbenchHoverWidget.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { asCssVariable } from '@/vs/platform/theme/common/colorUtils.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
-import { IUserInteractionService } from '@/vs/platform/userInteraction/browser/userInteractionService.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { asCssVariable } from '@/platform/theme/common/colorUtils.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
+import { IUserInteractionService } from '@/platform/userInteraction/browser/userInteractionService.js';
 
-import { ObservableCodeEditor } from '@/vs/editor/browser/observableCodeEditor.js';
-import { EditorOption, RenderLineNumbersType } from '@/vs/editor/common/config/editorOptions.js';
-import { Rect } from '@/vs/editor/common/core/2d/rect.js';
-import { LineRange } from '@/vs/editor/common/core/ranges/lineRange.js';
-import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
-import { Command, IInlineCompletionModelInfo, InlineCompletionCommand } from '@/vs/editor/common/languages.js';
-import { StickyScrollController } from '@/vs/editor/contrib/stickyScroll/browser/stickyScrollController.js';
-import { InlineCompletionsModel } from '@/vs/editor/contrib/inlineCompletions/browser/model/inlineCompletionsModel.js';
-import { InlineSuggestAlternativeAction } from '@/vs/editor/contrib/inlineCompletions/browser/model/InlineSuggestAlternativeAction.js';
-import { InlineSuggestionItem } from '@/vs/editor/contrib/inlineCompletions/browser/model/inlineSuggestionItem.js';
-import { InlineEditTabAction } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsViewInterface.js';
+import { ObservableCodeEditor } from '@/editor/browser/observableCodeEditor.js';
+import { EditorOption, RenderLineNumbersType } from '@/editor/common/config/editorOptions.js';
+import { Rect } from '@/editor/common/core/2d/rect.js';
+import { LineRange } from '@/editor/common/core/ranges/lineRange.js';
+import { OffsetRange } from '@/editor/common/core/ranges/offsetRange.js';
+import { Command, IInlineCompletionModelInfo, InlineCompletionCommand } from '@/editor/common/languages.js';
+import { StickyScrollController } from '@/editor/contrib/stickyScroll/browser/stickyScrollController.js';
+import { InlineCompletionsModel } from '@/editor/contrib/inlineCompletions/browser/model/inlineCompletionsModel.js';
+import { InlineSuggestAlternativeAction } from '@/editor/contrib/inlineCompletions/browser/model/InlineSuggestAlternativeAction.js';
+import { InlineSuggestionItem } from '@/editor/contrib/inlineCompletions/browser/model/inlineSuggestionItem.js';
+import { InlineEditTabAction } from '@/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsViewInterface.js';
 import {
     getEditorBlendedColor,
     INLINE_EDITS_BORDER_RADIUS,
@@ -56,8 +56,8 @@ import {
     inlineEditIndicatorSuccessfulBackground,
     inlineEditIndicatorSuccessfulBorder,
     inlineEditIndicatorSuccessfulForeground
-} from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/theme.js';
-import { mapOutFalsy, rectToProps } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/utils/utils.js';
+} from '@/editor/contrib/inlineCompletions/browser/view/inlineEdits/theme.js';
+import { mapOutFalsy, rectToProps } from '@/editor/contrib/inlineCompletions/browser/view/inlineEdits/utils/utils.js';
 import { GutterIndicatorMenuContent } from '@/ui/editor/inlineCompletions/view/inlineEdits/components/gutterIndicatorMenu.js';
 
 /**

@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { isHTMLElement } from '@/vs/base/browser/dom.js';
+import { isHTMLElement } from '@/base/browser/dom.js';
 import { renderLabelWithIcons } from '@/ui/base/iconLabel/iconLabels.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 

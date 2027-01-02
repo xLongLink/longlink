@@ -3,21 +3,21 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Dimension } from '@/vs/base/browser/dom.js';
-import { Disposable } from '@/vs/base/common/lifecycle.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { Dimension } from '@/base/browser/dom.js';
+import { Disposable } from '@/base/common/lifecycle.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
 
-import { IEditorPartOptions } from '@/vs/workbench/common/editor.js';
-import { IReadonlyEditorGroupModel } from '@/vs/workbench/common/editor/editorGroupModel.js';
-import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
-import { StickyEditorGroupModel, UnstickyEditorGroupModel } from '@/vs/workbench/common/editor/filteredEditorGroupModel.js';
+import { IEditorPartOptions } from '@/workbench/common/editor.js';
+import { IReadonlyEditorGroupModel } from '@/workbench/common/editor/editorGroupModel.js';
+import { EditorInput } from '@/workbench/common/editor/editorInput.js';
+import { StickyEditorGroupModel, UnstickyEditorGroupModel } from '@/workbench/common/editor/filteredEditorGroupModel.js';
 import {
     IEditorGroupMenuIds,
     IEditorGroupsView,
     IEditorGroupView,
     IEditorPartsView,
     IInternalEditorOpenOptions
-} from '@/vs/workbench/browser/parts/editor/editor.js';
+} from '@/workbench/browser/parts/editor/editor.js';
 import { IEditorTabsControl } from '@/ui/workbench/parts/editor/editorTabsControl.js';
 import { IEditorTitleControlDimensions } from '@/ui/workbench/parts/editor/editorTitleControl.js';
 import { MultiEditorTabsControl } from '@/ui/workbench/parts/editor/multiEditorTabsControl.js';

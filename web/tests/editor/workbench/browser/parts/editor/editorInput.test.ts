@@ -5,12 +5,12 @@
 
 import assert from 'assert';
 
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { Schemas } from '@/vs/base/common/network.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { Schemas } from '@/base/common/network.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IResourceEditorInput, ITextResourceEditorInput } from '@/vs/platform/editor/common/editor.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IResourceEditorInput, ITextResourceEditorInput } from '@/platform/editor/common/editor.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
 
 import {
     DEFAULT_EDITOR_ASSOCIATION,
@@ -24,16 +24,16 @@ import {
     isResourceSideBySideEditorInput,
     isUntitledResourceEditorInput,
     IUntitledTextResourceEditorInput
-} from '@/vs/workbench/common/editor.js';
-import { DiffEditorInput } from '@/vs/workbench/common/editor/diffEditorInput.js';
-import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
-import { TextResourceEditorInput } from '@/vs/workbench/common/editor/textResourceEditorInput.js';
-import { FileEditorInput } from '@/vs/workbench/contrib/files/browser/editors/fileEditorInput.js';
+} from '@/workbench/common/editor.js';
+import { DiffEditorInput } from '@/workbench/common/editor/diffEditorInput.js';
+import { EditorInput } from '@/workbench/common/editor/editorInput.js';
+import { TextResourceEditorInput } from '@/workbench/common/editor/textResourceEditorInput.js';
+import { FileEditorInput } from '@/workbench/contrib/files/browser/editors/fileEditorInput.js';
 import {
     MergeEditorInput,
     MergeEditorInputData
-} from '@/vs/workbench/contrib/mergeEditor/browser/mergeEditorInput.js';
-import { UntitledTextEditorInput } from '@/vs/workbench/services/untitled/common/untitledTextEditorInput.js';
+} from '@/workbench/contrib/mergeEditor/browser/mergeEditorInput.js';
+import { UntitledTextEditorInput } from '@/workbench/services/untitled/common/untitledTextEditorInput.js';
 import { TestEditorInput, TestServiceAccessor, workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 
 suite('EditorInput', () => {

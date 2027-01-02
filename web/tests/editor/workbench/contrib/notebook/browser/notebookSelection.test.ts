@@ -5,19 +5,19 @@
 
 import assert from 'assert';
 
-import { asPromise } from '@/vs/base/common/async.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { asPromise } from '@/base/common/async.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { ILanguageService } from '@/editor/common/languages/language.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 
-import { runDeleteAction } from '@/vs/workbench/contrib/notebook/browser/controller/cellOperations.js';
-import { NotebookCellSelectionCollection } from '@/vs/workbench/contrib/notebook/browser/viewModel/cellSelectionCollection.js';
+import { runDeleteAction } from '@/workbench/contrib/notebook/browser/controller/cellOperations.js';
+import { NotebookCellSelectionCollection } from '@/workbench/contrib/notebook/browser/viewModel/cellSelectionCollection.js';
 import {
     FoldingModel,
     updateFoldingStateAtIndex
-} from '@/vs/workbench/contrib/notebook/browser/viewModel/foldingModel.js';
-import { CellEditType, CellKind, SelectionStateType } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+} from '@/workbench/contrib/notebook/browser/viewModel/foldingModel.js';
+import { CellEditType, CellKind, SelectionStateType } from '@/workbench/contrib/notebook/common/notebookCommon.js';
 import { createNotebookCellList, setupInstantiationService, TestCell, withTestNotebook } from '@web/tests/editor/workbench/contrib/notebook/browser/testNotebookEditor.js';
 
 suite('NotebookSelection', () => {

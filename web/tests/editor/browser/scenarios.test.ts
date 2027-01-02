@@ -2,7 +2,7 @@ import { afterAll, afterEach, beforeEach, expect, test } from 'bun:test';
 
 import { chromium, type Page } from 'playwright';
 
-import { serve } from '@web/tests/editor/browser/server';
+import site from '@web/server';
 
 const token = Bun.env.VSWORK_TOKEN!;
 const fixture = Bun.env.VSWORK_BROWSER_FIXTURE!;
@@ -10,7 +10,16 @@ if (!token || !fixture) throw new Error('Run bash web/tests/editor/browser.sh');
 const port = Number(Bun.env.API_TEST_PORT);
 const other = Number(Bun.env.SECOND_TEST_PORT);
 const browser = await chromium.launch();
-const server = serve(Number(Bun.env.WEB_TEST_PORT));
+const editor = new Bun.Glob('**/*').scanSync('build/editor');
+const server = Bun.serve<undefined, string>({
+    ...site,
+    development: false,
+    port: Number(Bun.env.WEB_TEST_PORT),
+    routes: {
+        ...site.routes,
+        ...Object.fromEntries([...editor].map(path => [`/editor/${path}`, Bun.file(`build/editor/${path}`)]))
+    }
+});
 let page: Page;
 const hostRequests: string[] = [];
 
@@ -334,7 +343,7 @@ test('a failed video preview can reopen the workspace file as text', async () =>
     });
     for (const file of ['index.html', 'fake.html']) {
         await page.route(`https://*.vscode-cdn.net/**/pre/${file}*`, route =>
-            route.fulfill({ path: `build/editor/out/vs/workbench/contrib/webview/browser/pre/${file}` })
+            route.fulfill({ path: `build/editor/out/workbench/contrib/webview/browser/pre/${file}` })
         );
     }
     await page.route('https://*.vscode-resource.vscode-cdn.net/**', route => route.abort());
@@ -367,6 +376,29 @@ test('browser copy, cut and paste edit the draft without saving', async () => {
     await page.keyboard.press('Control+v');
     await line.filter({ hasText: /betaalpha\s+betaalpha/ }).waitFor();
     expect(await Bun.file(path).text()).toBe('alpha beta');
+});
+
+test('opening a notebook reads cell sources from the IDE without changing the file', async () => {
+    // Arrange
+    const path = `${fixture}/cells.ipynb`;
+    const notebook = JSON.stringify({
+        nbformat: 4, nbformat_minor: 5, metadata: {},
+        cells: [
+            { id: 'intro', cell_type: 'markdown', metadata: {}, source: ['Notebook heading'] },
+            { id: 'example', cell_type: 'code', metadata: {}, execution_count: null, outputs: [], source: ['print(123)'] }
+        ]
+    }, null, 2);
+    await Bun.write(path, notebook);
+    const project = await connect(port, token);
+
+    // Act
+    await project.getByRole('treeitem', { name: 'cells.ipynb' }).dblclick();
+
+    // Assert
+    const editor = project.locator('.view-lines');
+    await editor.filter({ hasText: /Notebook\s+heading/ }).first().waitFor({ timeout: 10000 });
+    await editor.filter({ hasText: 'print(123)' }).first().waitFor({ timeout: 10000 });
+    expect(await Bun.file(path).text()).toBe(notebook);
 });
 
 test('workspace drafts reach IDE recovery without saving the project file', async () => {

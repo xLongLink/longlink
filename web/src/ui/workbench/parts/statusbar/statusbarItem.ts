@@ -12,29 +12,29 @@ import {
     hide,
     isPointerEvent,
     show
-} from '@/vs/base/browser/dom.js';
-import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
-import { EventType as TouchEventType, Gesture } from '@/vs/base/browser/touch.js';
+} from '@/base/browser/dom.js';
+import { StandardKeyboardEvent } from '@/base/browser/keyboardEvent.js';
+import { EventType as TouchEventType, Gesture } from '@/base/browser/touch.js';
 import { IManagedHover, IManagedHoverOptions } from '@/ui/base/hover/hover.js';
 import { IHoverDelegate } from '@/ui/base/hover/hoverDelegate.js';
 import { renderIcon, renderLabelWithIcons } from '@/ui/base/iconLabel/iconLabels.js';
 import { SimpleIconLabel } from '@/ui/base/iconLabel/simpleIconLabel.js';
-import { WorkbenchActionExecutedClassification, WorkbenchActionExecutedEvent } from '@/vs/base/common/actions.js';
-import { toErrorMessage } from '@/vs/base/common/errorMessage.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { isMarkdownString, markdownStringEqual } from '@/vs/base/common/htmlContent.js';
-import { KeyCode } from '@/vs/base/common/keyCodes.js';
-import { Disposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
-import { ThemeColor } from '@/vs/base/common/themables.js';
-import { assertReturnsDefined } from '@/vs/base/common/types.js';
-import { isThemeColor } from '@/vs/editor/common/editorCommon.js';
-import { Command } from '@/vs/editor/common/languages.js';
-import { ICommandService } from '@/vs/platform/commands/common/commands.js';
-import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
-import { INotificationService } from '@/vs/platform/notification/common/notification.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
-import { spinningLoading, syncing } from '@/vs/platform/theme/common/iconRegistry.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { WorkbenchActionExecutedClassification, WorkbenchActionExecutedEvent } from '@/base/common/actions.js';
+import { toErrorMessage } from '@/base/common/errorMessage.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { isMarkdownString, markdownStringEqual } from '@/base/common/htmlContent.js';
+import { KeyCode } from '@/base/common/keyCodes.js';
+import { Disposable, MutableDisposable } from '@/base/common/lifecycle.js';
+import { ThemeColor } from '@/base/common/themables.js';
+import { assertReturnsDefined } from '@/base/common/types.js';
+import { isThemeColor } from '@/editor/common/editorCommon.js';
+import { Command } from '@/editor/common/languages.js';
+import { ICommandService } from '@/platform/commands/common/commands.js';
+import { IHoverService } from '@/platform/hover/browser/hover.js';
+import { INotificationService } from '@/platform/notification/common/notification.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
+import { spinningLoading, syncing } from '@/platform/theme/common/iconRegistry.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
 
 import {
     IStatusbarEntry,
@@ -43,7 +43,7 @@ import {
     StatusbarEntryKinds,
     ToggleTooltipCommand,
     TooltipContent
-} from '@/vs/workbench/services/statusbar/browser/statusbar.js';
+} from '@/workbench/services/statusbar/browser/statusbar.js';
 
 export class StatusbarEntryItem extends Disposable {
     private readonly label: StatusBarCodiconLabel;

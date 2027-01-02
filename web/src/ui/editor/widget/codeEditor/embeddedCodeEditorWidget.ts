@@ -3,20 +3,20 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as objects from '@/vs/base/common/objects.js';
-import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
-import { ICommandService } from '@/vs/platform/commands/common/commands.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IInstantiationService, ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
-import { INotificationService } from '@/vs/platform/notification/common/notification.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
-import { IUserInteractionService } from '@/vs/platform/userInteraction/browser/userInteractionService.js';
+import * as objects from '@/base/common/objects.js';
+import { IAccessibilityService } from '@/platform/accessibility/common/accessibility.js';
+import { ICommandService } from '@/platform/commands/common/commands.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IInstantiationService, ServicesAccessor } from '@/platform/instantiation/common/instantiation.js';
+import { INotificationService } from '@/platform/notification/common/notification.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
+import { IUserInteractionService } from '@/platform/userInteraction/browser/userInteractionService.js';
 
-import { ConfigurationChangedEvent, IEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
-import { ILanguageConfigurationService } from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
-import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
-import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
-import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
+import { ConfigurationChangedEvent, IEditorOptions } from '@/editor/common/config/editorOptions.js';
+import { ILanguageConfigurationService } from '@/editor/common/languages/languageConfigurationRegistry.js';
+import { ILanguageFeaturesService } from '@/editor/common/services/languageFeatures.js';
+import { ICodeEditor } from '@/editor/browser/editorBrowser.js';
+import { ICodeEditorService } from '@/editor/browser/services/codeEditorService.js';
 import { CodeEditorWidget, ICodeEditorWidgetOptions } from '@/ui/editor/widget/codeEditor/codeEditorWidget.js';
 
 export class EmbeddedCodeEditorWidget extends CodeEditorWidget {

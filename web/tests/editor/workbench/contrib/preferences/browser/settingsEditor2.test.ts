@@ -5,27 +5,27 @@
 
 import assert from 'assert';
 
-import * as DOM from '@/vs/base/browser/dom.js';
+import * as DOM from '@/base/browser/dom.js';
 import { setARIAContainer } from '@/ui/base/aria/aria.js';
 import { SplitView } from '@/ui/base/splitview/splitview.js';
 import { ITreeElement } from '@/ui/base/tree/tree.js';
-import { asPromise, Delayer, timeout } from '@/vs/base/common/async.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { asPromise, Delayer, timeout } from '@/base/common/async.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { runWithFakedTimers } from '@web/tests/editor/core/common/timeTravelScheduler.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ConfigurationTarget } from '@/vs/platform/configuration/common/configuration.js';
+import { ConfigurationTarget } from '@/platform/configuration/common/configuration.js';
 import {
     ConfigurationScope,
     Extensions,
     IConfigurationNode,
     IConfigurationRegistry
-} from '@/vs/platform/configuration/common/configurationRegistry.js';
+} from '@/platform/configuration/common/configurationRegistry.js';
 import {
     IExtensionManagementService
-} from '@/vs/platform/extensionManagement/common/extensionManagement.js';
+} from '@/platform/extensionManagement/common/extensionManagement.js';
 import {
     COPILOT_SANDBOX_ALLOW_BYPASS_KEY,
     COPILOT_SANDBOX_ALLOW_DEV_TOOL_ACCESS_KEY,
@@ -36,10 +36,10 @@ import {
     COPILOT_SANDBOX_MCP_SERVERS_KEY,
     IManagedSettingsService,
     NullManagedSettingsService
-} from '@/vs/platform/policy/common/copilotManagedSettings.js';
-import { IEditorProgressService, IProgressRunner } from '@/vs/platform/progress/common/progress.js';
-import { Registry } from '@/vs/platform/registry/common/platform.js';
-import { AgentSandboxSettingId } from '@/vs/platform/sandbox/common/settings.js';
+} from '@/platform/policy/common/copilotManagedSettings.js';
+import { IEditorProgressService, IProgressRunner } from '@/platform/progress/common/progress.js';
+import { Registry } from '@/platform/registry/common/platform.js';
+import { AgentSandboxSettingId } from '@/platform/sandbox/common/settings.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import * as sinon from 'sinon';
 
@@ -58,22 +58,22 @@ import {
     SettingsTreeElement,
     SettingsTreeModel,
     SettingsTreeSettingElement
-} from '@/vs/workbench/contrib/preferences/browser/settingsTreeModels.js';
+} from '@/workbench/contrib/preferences/browser/settingsTreeModels.js';
 import { TOCTree, TOCTreeModel } from '@/ui/features/preferences/tocTree.js';
-import { IPreferencesSearchService } from '@/vs/workbench/contrib/preferences/common/preferences.js';
-import { ILayoutSettings } from '@/vs/workbench/services/configuration/common/configuration.js';
+import { IPreferencesSearchService } from '@/workbench/contrib/preferences/common/preferences.js';
+import { ILayoutSettings } from '@/workbench/services/configuration/common/configuration.js';
 import {
     IManagedSettingsPresentationService,
     ManagedSettingsPresentationService
-} from '@/vs/workbench/services/configuration/common/managedSettingsPresentation.js';
-import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+} from '@/workbench/services/configuration/common/managedSettingsPresentation.js';
+import { IEditorGroupsService } from '@/workbench/services/editor/common/editorGroupsService.js';
 import {
     IPreferencesService,
     ISetting,
     ISettingsGroup,
     SettingValueType
-} from '@/vs/workbench/services/preferences/common/preferences.js';
-import { Settings2EditorModel } from '@/vs/workbench/services/preferences/common/preferencesModels.js';
+} from '@/workbench/services/preferences/common/preferences.js';
+import { Settings2EditorModel } from '@/workbench/services/preferences/common/preferencesModels.js';
 import { workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 import { sandboxSettings } from '@web/tests/editor/workbench/contrib/preferences/browser/sandboxSettings.js';
 

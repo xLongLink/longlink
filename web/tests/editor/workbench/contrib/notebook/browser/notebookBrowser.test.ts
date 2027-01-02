@@ -7,9 +7,9 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { ICellViewModel } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
-import { CellKind } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
-import { ICellRange } from '@/vs/workbench/contrib/notebook/common/notebookRange.js';
+import { ICellViewModel } from '@/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { CellKind } from '@/workbench/contrib/notebook/common/notebookCommon.js';
+import { ICellRange } from '@/workbench/contrib/notebook/common/notebookRange.js';
 
 /**
  * Return a set of ranges for the cells matching the given predicate

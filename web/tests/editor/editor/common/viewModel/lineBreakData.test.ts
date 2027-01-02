@@ -7,9 +7,9 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { PositionAffinity } from '@/vs/editor/common/model.js';
-import { ModelDecorationInjectedTextOptions } from '@/vs/editor/common/model/textModel.js';
-import { ModelLineProjectionData } from '@/vs/editor/common/modelLineProjectionData.js';
+import { PositionAffinity } from '@/editor/common/model.js';
+import { ModelDecorationInjectedTextOptions } from '@/editor/common/model/textModel.js';
+import { ModelLineProjectionData } from '@/editor/common/modelLineProjectionData.js';
 
 suite('Editor ViewModel - LineBreakData', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

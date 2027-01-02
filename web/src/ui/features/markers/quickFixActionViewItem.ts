@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as DOM from '@/vs/base/browser/dom.js';
+import * as DOM from '@/base/browser/dom.js';
 import { ActionViewItem, IActionViewItemOptions } from '@/ui/base/actionbar/actionViewItems.js';
-import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { IContextMenuService } from '@/platform/contextview/browser/contextView.js';
 import '@/ui/features/markers/markersViewActions.css';
-import type { QuickFixAction } from '@/vs/workbench/contrib/markers/browser/markersViewActions.js';
+import type { QuickFixAction } from '@/workbench/contrib/markers/browser/markersViewActions.js';
 
 export class QuickFixActionViewItem extends ActionViewItem {
     constructor(

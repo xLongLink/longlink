@@ -5,10 +5,10 @@
 
 import assert from 'assert';
 
-import { DeferredPromise } from '@/vs/base/common/async.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { extUri } from '@/vs/base/common/resources.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { DeferredPromise } from '@/base/common/async.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { extUri } from '@/base/common/resources.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 import { SCMRevealQueue } from '@/ui/features/scm/scmViewPane.js';

@@ -4,23 +4,23 @@
  *--------------------------------------------------------------------------------------------*/
 import assert from 'assert';
 
-import { timeout } from '@/vs/base/common/async.js';
-import { KeyChord, KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
-import { Disposable } from '@/vs/base/common/lifecycle.js';
-import { OperatingSystem, OS } from '@/vs/base/common/platform.js';
-import Severity from '@/vs/base/common/severity.js';
+import { timeout } from '@/base/common/async.js';
+import { KeyChord, KeyCode, KeyMod } from '@/base/common/keyCodes.js';
+import { Disposable } from '@/base/common/lifecycle.js';
+import { OperatingSystem, OS } from '@/base/common/platform.js';
+import Severity from '@/base/common/severity.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { ICommandService } from '@/platform/commands/common/commands.js';
 import {
     ContextKeyExpr,
     ContextKeyExpression,
     IContext,
     IContextKeyService,
     IContextKeyServiceTarget
-} from '@/vs/platform/contextkey/common/contextkey.js';
-import { KeybindingResolver, ResolutionResult, ResultKind } from '@/vs/platform/keybinding/common/keybindingResolver.js';
-import { ResolvedKeybindingItem } from '@/vs/platform/keybinding/common/resolvedKeybindingItem.js';
+} from '@/platform/contextkey/common/contextkey.js';
+import { KeybindingResolver, ResolutionResult, ResultKind } from '@/platform/keybinding/common/keybindingResolver.js';
+import { ResolvedKeybindingItem } from '@/platform/keybinding/common/resolvedKeybindingItem.js';
 import {
     INotification,
     INotificationService,
@@ -28,7 +28,7 @@ import {
     IPromptOptions,
     IStatusMessageOptions,
     NoOpNotification
-} from '@/vs/platform/notification/common/notification.js';
+} from '@/platform/notification/common/notification.js';
 import { createContext } from '@web/tests/editor/platform/contextkey/common/testContext.js';
 import { createUSLayoutResolvedKeybinding, TestKeybindingService } from '@web/tests/editor/platform/keybinding/common/keybindingsTestUtils.js';
 

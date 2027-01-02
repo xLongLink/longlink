@@ -5,21 +5,21 @@
 
 import assert from 'assert';
 
-import { FastDomNode } from '@/vs/base/browser/fastDomNode.js';
-import { VSBuffer } from '@/vs/base/common/buffer.js';
-import { Event } from '@/vs/base/common/event.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { FastDomNode } from '@/base/browser/fastDomNode.js';
+import { VSBuffer } from '@/base/common/buffer.js';
+import { Event } from '@/base/common/event.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IMenu, IMenuService } from '@/vs/platform/actions/common/actions.js';
+import { IMenu, IMenuService } from '@/platform/actions/common/actions.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 
 import { CellOutputContainer } from '@/ui/features/notebook/view/cellParts/cellOutput.js';
-import { CodeCellRenderTemplate } from '@/vs/workbench/contrib/notebook/browser/view/notebookRenderingCommon.js';
-import { getAllOutputsText } from '@/vs/workbench/contrib/notebook/browser/viewModel/cellOutputTextHelper.js';
-import { CodeCellViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/codeCellViewModel.js';
-import { CellKind, INotebookRendererInfo, IOutputDto } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
-import { INotebookService } from '@/vs/workbench/contrib/notebook/common/notebookService.js';
+import { CodeCellRenderTemplate } from '@/workbench/contrib/notebook/browser/view/notebookRenderingCommon.js';
+import { getAllOutputsText } from '@/workbench/contrib/notebook/browser/viewModel/cellOutputTextHelper.js';
+import { CodeCellViewModel } from '@/workbench/contrib/notebook/browser/viewModel/codeCellViewModel.js';
+import { CellKind, INotebookRendererInfo, IOutputDto } from '@/workbench/contrib/notebook/common/notebookCommon.js';
+import { INotebookService } from '@/workbench/contrib/notebook/common/notebookService.js';
 import { setupInstantiationService, withTestNotebook } from '@web/tests/editor/workbench/contrib/notebook/browser/testNotebookEditor.js';
 
 suite('CellOutput', () => {

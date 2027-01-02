@@ -5,17 +5,17 @@
 
 import assert from 'assert';
 
-import { $, append, Dimension } from '@/vs/base/browser/dom.js';
-import { mainWindow } from '@/vs/base/browser/window.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { Event } from '@/vs/base/common/event.js';
-import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { $, append, Dimension } from '@/base/browser/dom.js';
+import { mainWindow } from '@/base/browser/window.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { Event } from '@/base/common/event.js';
+import { DisposableStore, toDisposable } from '@/base/common/lifecycle.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { IOverlayWebview } from '@/vs/workbench/contrib/webview/browser/webview.js';
+import { IOverlayWebview } from '@/workbench/contrib/webview/browser/webview.js';
 import { WebviewEditor } from '@/ui/features/webviewPanel/webviewEditor.js';
-import { WebviewInput } from '@/vs/workbench/contrib/webviewPanel/browser/webviewEditorInput.js';
+import { WebviewInput } from '@/workbench/contrib/webviewPanel/browser/webviewEditorInput.js';
 import { TestEditorGroupView, workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 
 suite('WebviewEditor', () => {

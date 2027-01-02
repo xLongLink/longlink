@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { BrowserFeatures } from '@/vs/base/browser/canIUse.js';
-import * as DOM from '@/vs/base/browser/dom.js';
-import * as domStylesheetsJs from '@/vs/base/browser/domStylesheets.js';
-import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
-import { renderAsPlaintext } from '@/vs/base/browser/markdownRenderer.js';
+import { BrowserFeatures } from '@/base/browser/canIUse.js';
+import * as DOM from '@/base/browser/dom.js';
+import * as domStylesheetsJs from '@/base/browser/domStylesheets.js';
+import { StandardKeyboardEvent } from '@/base/browser/keyboardEvent.js';
+import { renderAsPlaintext } from '@/base/browser/markdownRenderer.js';
 import * as aria from '@/ui/base/aria/aria.js';
 import { SimpleIconLabel } from '@/ui/base/iconLabel/simpleIconLabel.js';
 import { IInputOptions, InputBox } from '@/ui/base/inputbox/inputBox.js';
@@ -27,62 +27,62 @@ import {
     TreeFilterResult,
     TreeVisibility
 } from '@/ui/base/tree/tree.js';
-import { Action, IAction, Separator } from '@/vs/base/common/actions.js';
-import { distinct } from '@/vs/base/common/arrays.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { IJSONSchema } from '@/vs/base/common/jsonSchema.js';
-import { KeyCode } from '@/vs/base/common/keyCodes.js';
-import { Disposable, DisposableStore, isDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { isIOS } from '@/vs/base/common/platform.js';
-import { escapeRegExpCharacters } from '@/vs/base/common/strings.js';
-import { isDefined, isUndefinedOrNull } from '@/vs/base/common/types.js';
-import { URI } from '@/vs/base/common/uri.js';
-import { localize } from '@/vs/nls.js';
-import { ILanguageService } from '@/vs/editor/common/languages/language.js';
-import { IClipboardService } from '@/vs/platform/clipboard/common/clipboardService.js';
+import { Action, IAction, Separator } from '@/base/common/actions.js';
+import { distinct } from '@/base/common/arrays.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { IJSONSchema } from '@/base/common/jsonSchema.js';
+import { KeyCode } from '@/base/common/keyCodes.js';
+import { Disposable, DisposableStore, isDisposable, toDisposable } from '@/base/common/lifecycle.js';
+import { isIOS } from '@/base/common/platform.js';
+import { escapeRegExpCharacters } from '@/base/common/strings.js';
+import { isDefined, isUndefinedOrNull } from '@/base/common/types.js';
+import { URI } from '@/base/common/uri.js';
+import { localize } from '@/nls.js';
+import { ILanguageService } from '@/editor/common/languages/language.js';
+import { IClipboardService } from '@/platform/clipboard/common/clipboardService.js';
 import {
     ConfigurationTarget,
     getLanguageTagSettingPlainKey,
     IConfigurationService
-} from '@/vs/platform/configuration/common/configuration.js';
-import { ConfigurationScope } from '@/vs/platform/configuration/common/configurationRegistry.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IContextMenuService, IContextViewService } from '@/vs/platform/contextview/browser/contextView.js';
-import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { IListService, WorkbenchObjectTree } from '@/vs/platform/list/browser/listService.js';
-import { ILogService } from '@/vs/platform/log/common/log.js';
-import { IMarkdownRendererService } from '@/vs/platform/markdown/browser/markdownRenderer.js';
-import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
-import { IProductService } from '@/vs/platform/product/common/productService.js';
-import { getInputBoxStyle, getListStyles, getSelectBoxStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
-import { editorBackground, foreground } from '@/vs/platform/theme/common/colorRegistry.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
-import { IUserDataProfilesService } from '@/vs/platform/userDataProfile/common/userDataProfile.js';
-import { hasNativeContextMenu } from '@/vs/platform/window/common/window.js';
+} from '@/platform/configuration/common/configuration.js';
+import { ConfigurationScope } from '@/platform/configuration/common/configurationRegistry.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IContextMenuService, IContextViewService } from '@/platform/contextview/browser/contextView.js';
+import { IHoverService } from '@/platform/hover/browser/hover.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { IListService, WorkbenchObjectTree } from '@/platform/list/browser/listService.js';
+import { ILogService } from '@/platform/log/common/log.js';
+import { IMarkdownRendererService } from '@/platform/markdown/browser/markdownRenderer.js';
+import { IOpenerService } from '@/platform/opener/common/opener.js';
+import { IProductService } from '@/platform/product/common/productService.js';
+import { getInputBoxStyle, getListStyles, getSelectBoxStyles } from '@/platform/theme/browser/defaultStyles.js';
+import { editorBackground, foreground } from '@/platform/theme/common/colorRegistry.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
+import { IUserDataProfilesService } from '@/platform/userDataProfile/common/userDataProfile.js';
+import { hasNativeContextMenu } from '@/platform/window/common/window.js';
 
 import {
     APPLICATION_SCOPES,
     APPLY_ALL_PROFILES_SETTING,
     IWorkbenchConfigurationService
-} from '@/vs/workbench/services/configuration/common/configuration.js';
-import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
-import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+} from '@/workbench/services/configuration/common/configuration.js';
+import { IWorkbenchEnvironmentService } from '@/workbench/services/environment/common/environmentService.js';
+import { IExtensionService } from '@/workbench/services/extensions/common/extensions.js';
 import {
     ISetting,
     ISettingsGroup,
     SETTINGS_AUTHORITY,
     SettingValueType
-} from '@/vs/workbench/services/preferences/common/preferences.js';
-import { getInvalidTypeError } from '@/vs/workbench/services/preferences/common/preferencesValidation.js';
+} from '@/workbench/services/preferences/common/preferences.js';
+import { getInvalidTypeError } from '@/workbench/services/preferences/common/preferencesValidation.js';
 import {
     compareTwoNullableNumbers,
     LANGUAGE_SETTING_TAG,
     SETTINGS_EDITOR_COMMAND_SHOW_CONTEXT_MENU
-} from '@/vs/workbench/contrib/preferences/common/preferences.js';
+} from '@/workbench/contrib/preferences/common/preferences.js';
 import {
     settingsNumberInputBackground,
     settingsNumberInputBorder,
@@ -94,15 +94,15 @@ import {
     settingsTextInputBackground,
     settingsTextInputBorder,
     settingsTextInputForeground
-} from '@/vs/workbench/contrib/preferences/common/settingsEditorColorRegistry.js';
-import { settingsMoreActionIcon } from '@/vs/workbench/contrib/preferences/browser/preferencesIcons.js';
+} from '@/workbench/contrib/preferences/common/settingsEditorColorRegistry.js';
+import { settingsMoreActionIcon } from '@/workbench/contrib/preferences/browser/preferencesIcons.js';
 import { SettingsTarget } from '@/ui/features/preferences/preferencesWidgets.js';
 import {
     getIndicatorsLabelAriaLabel,
     ISettingOverrideClickEvent,
     SettingsTreeIndicatorsLabel
 } from '@/ui/features/preferences/settingsEditorSettingIndicators.js';
-import { ITOCEntry, ITOCFilter } from '@/vs/workbench/contrib/preferences/browser/settingsLayout.js';
+import { ITOCEntry, ITOCFilter } from '@/workbench/contrib/preferences/browser/settingsLayout.js';
 import {
     inspectSetting,
     ISettingsEditorViewState,
@@ -112,7 +112,7 @@ import {
     SettingsTreeGroupChild,
     SettingsTreeGroupElement,
     SettingsTreeSettingElement
-} from '@/vs/workbench/contrib/preferences/browser/settingsTreeModels.js';
+} from '@/workbench/contrib/preferences/browser/settingsTreeModels.js';
 import {
     ExcludeSettingWidget,
     IBoolObjectDataItem,

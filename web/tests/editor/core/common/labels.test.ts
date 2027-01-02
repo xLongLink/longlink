@@ -5,9 +5,9 @@
 
 import assert from 'assert';
 
-import * as labels from '@/vs/base/common/labels.js';
-import { isMacintosh, isWindows, OperatingSystem } from '@/vs/base/common/platform.js';
-import { URI } from '@/vs/base/common/uri.js';
+import * as labels from '@/base/common/labels.js';
+import { isMacintosh, isWindows, OperatingSystem } from '@/base/common/platform.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 suite('Labels', () => {

@@ -15,17 +15,17 @@ import {
     prepend,
     scheduleAtNextAnimationFrame,
     size
-} from '@/vs/base/browser/dom.js';
+} from '@/base/browser/dom.js';
 import { Grid, GridNode, ISerializableView, isGridBranchNode, IViewSize } from '@/ui/base/grid/grid.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { Disposable, IDisposable, MutableDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { assertReturnsDefined } from '@/vs/base/common/types.js';
-import { IStorageService } from '@/vs/platform/storage/common/storage.js';
-import { ISizeService } from '@/vs/platform/theme/common/sizeService.js';
-import { IColorTheme, IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { Disposable, IDisposable, MutableDisposable, toDisposable } from '@/base/common/lifecycle.js';
+import { assertReturnsDefined } from '@/base/common/types.js';
+import { IStorageService } from '@/platform/storage/common/storage.js';
+import { ISizeService } from '@/platform/theme/common/sizeService.js';
+import { IColorTheme, IThemeService } from '@/platform/theme/common/themeService.js';
 
-import { Component } from '@/vs/workbench/common/component.js';
-import { IWorkbenchLayoutService } from '@/vs/workbench/services/layout/browser/layoutService.js';
+import { Component } from '@/workbench/common/component.js';
+import { IWorkbenchLayoutService } from '@/workbench/services/layout/browser/layoutService.js';
 
 export interface IPartOptions {
     readonly hasTitle?: boolean;

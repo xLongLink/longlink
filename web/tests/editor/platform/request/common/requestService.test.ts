@@ -5,23 +5,23 @@
 
 import assert from 'assert';
 
-import { asPromise } from '@/vs/base/common/async.js';
-import { bufferToStream, streamToBuffer, VSBuffer } from '@/vs/base/common/buffer.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { CancellationError, isCancellationError } from '@/vs/base/common/errors.js';
-import { Event } from '@/vs/base/common/event.js';
-import { IRequestContext, IRequestOptions } from '@/vs/base/parts/request/common/request.js';
+import { asPromise } from '@/base/common/async.js';
+import { bufferToStream, streamToBuffer, VSBuffer } from '@/base/common/buffer.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { CancellationError, isCancellationError } from '@/base/common/errors.js';
+import { Event } from '@/base/common/event.js';
+import { IRequestContext, IRequestOptions } from '@/base/parts/request/common/request.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { ILogService, NullLogService } from '@/vs/platform/log/common/log.js';
+import { ILogService, NullLogService } from '@/platform/log/common/log.js';
 import {
     AbstractRequestService,
     AuthInfo,
     Credentials,
     IRequestCompleteEvent,
     NO_FETCH_TELEMETRY
-} from '@/vs/platform/request/common/request.js';
-import { RequestChannel, RequestChannelClient } from '@/vs/platform/request/common/requestIpc.js';
+} from '@/platform/request/common/request.js';
+import { RequestChannel, RequestChannelClient } from '@/platform/request/common/requestIpc.js';
 
 class TestLogService extends NullLogService {
     readonly traces: string[] = [];

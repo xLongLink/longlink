@@ -3,36 +3,36 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { ThrottledDelayer } from '@/vs/base/common/async.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { autorunWithStore, derived, observableFromEvent } from '@/vs/base/common/observable.js';
-import { themeColorFromId } from '@/vs/base/common/themables.js';
-import { ICodeEditor, IViewZone } from '@/vs/editor/browser/editorBrowser.js';
+import { ThrottledDelayer } from '@/base/common/async.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { DisposableStore, toDisposable } from '@/base/common/lifecycle.js';
+import { autorunWithStore, derived, observableFromEvent } from '@/base/common/observable.js';
+import { themeColorFromId } from '@/base/common/themables.js';
+import { ICodeEditor, IViewZone } from '@/editor/browser/editorBrowser.js';
 import {
     LineSource,
     renderLines,
     RenderOptions
-} from '@/vs/editor/browser/widget/diffEditor/components/diffEditorViewZones/renderLines.js';
+} from '@/editor/browser/widget/diffEditor/components/diffEditorViewZones/renderLines.js';
 import {
     diffAddDecoration,
     diffDeleteDecoration,
     diffWholeLineAddDecoration
-} from '@/vs/editor/browser/widget/diffEditor/registrations.contribution.js';
-import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { IDocumentDiff } from '@/vs/editor/common/diff/documentDiffProvider.js';
-import { DetailedLineRangeMapping } from '@/vs/editor/common/diff/rangeMapping.js';
+} from '@/editor/browser/widget/diffEditor/registrations.contribution.js';
+import { EditorOption } from '@/editor/common/config/editorOptions.js';
+import { Range } from '@/editor/common/core/range.js';
+import { IDocumentDiff } from '@/editor/common/diff/documentDiffProvider.js';
+import { DetailedLineRangeMapping } from '@/editor/common/diff/rangeMapping.js';
 import {
     IModelDeltaDecoration,
     ITextModel,
     MinimapPosition,
     OverviewRulerLane,
     TrackedRangeStickiness
-} from '@/vs/editor/common/model.js';
-import { ModelDecorationOptions } from '@/vs/editor/common/model/textModel.js';
-import { IEditorWorkerService } from '@/vs/editor/common/services/editorWorker.js';
-import { InlineDecoration, InlineDecorationType } from '@/vs/editor/common/viewModel/inlineDecorations.js';
+} from '@/editor/common/model.js';
+import { ModelDecorationOptions } from '@/editor/common/model/textModel.js';
+import { IEditorWorkerService } from '@/editor/common/services/editorWorker.js';
+import { InlineDecoration, InlineDecorationType } from '@/editor/common/viewModel/inlineDecorations.js';
 
 import {
     minimapGutterAddedBackground,
@@ -41,10 +41,10 @@ import {
     overviewRulerAddedForeground,
     overviewRulerDeletedForeground,
     overviewRulerModifiedForeground
-} from '@/vs/workbench/contrib/scm/common/quickDiff.js';
-import { NotebookCellTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookCellTextModel.js';
-import { INotebookEditor } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
-import { INotebookOriginalCellModelFactory } from '@/vs/workbench/contrib/notebook/browser/diff/inlineDiff/notebookOriginalCellModelFactory.js';
+} from '@/workbench/contrib/scm/common/quickDiff.js';
+import { NotebookCellTextModel } from '@/workbench/contrib/notebook/common/model/notebookCellTextModel.js';
+import { INotebookEditor } from '@/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { INotebookOriginalCellModelFactory } from '@/workbench/contrib/notebook/browser/diff/inlineDiff/notebookOriginalCellModelFactory.js';
 
 //TODO: allow client to set read-only - chateditsession should set read-only while making changes
 export class NotebookCellDiffDecorator extends DisposableStore {

@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { parentOriginHash } from '@/vs/base/browser/iframe.js';
+import { parentOriginHash } from '@/base/browser/iframe.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 suite('parentOriginHash', () => {

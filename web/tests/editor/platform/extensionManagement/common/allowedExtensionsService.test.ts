@@ -5,22 +5,22 @@
 
 import * as assert from 'assert';
 
-import { IStringDictionary } from '@/vs/base/common/collections.js';
-import { Event } from '@/vs/base/common/event.js';
-import { URI } from '@/vs/base/common/uri.js';
-import { generateUuid } from '@/vs/base/common/uuid.js';
+import { IStringDictionary } from '@/base/common/collections.js';
+import { Event } from '@/base/common/event.js';
+import { URI } from '@/base/common/uri.js';
+import { generateUuid } from '@/base/common/uuid.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { ConfigurationTarget } from '@/vs/platform/configuration/common/configuration.js';
-import { AllowedExtensionsService } from '@/vs/platform/extensionManagement/common/allowedExtensionsService.js';
+import { ConfigurationTarget } from '@/platform/configuration/common/configuration.js';
+import { AllowedExtensionsService } from '@/platform/extensionManagement/common/allowedExtensionsService.js';
 import {
     AllowedExtensionsConfigKey,
     IGalleryExtension,
     ILocalExtension
-} from '@/vs/platform/extensionManagement/common/extensionManagement.js';
-import { getGalleryExtensionId } from '@/vs/platform/extensionManagement/common/extensionManagementUtil.js';
-import { ExtensionType, IExtensionManifest, TargetPlatform } from '@/vs/platform/extensions/common/extensions.js';
-import { IProductService } from '@/vs/platform/product/common/productService.js';
+} from '@/platform/extensionManagement/common/extensionManagement.js';
+import { getGalleryExtensionId } from '@/platform/extensionManagement/common/extensionManagementUtil.js';
+import { ExtensionType, IExtensionManifest, TargetPlatform } from '@/platform/extensions/common/extensions.js';
+import { IProductService } from '@/platform/product/common/productService.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 
 suite('AllowedExtensionsService', () => {

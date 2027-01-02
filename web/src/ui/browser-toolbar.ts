@@ -1,15 +1,11 @@
 /* SPDX-License-Identifier: MIT */
 
+import { Codicon } from '@/base/common/codicons.js';
+import type { ThemeIcon } from '@/base/common/themables.js';
+import { localize } from '@/nls.js';
 import { html } from '@/ui/base/lit.js';
 import { EditorElement } from '@/ui/element.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import type { ThemeIcon } from '@/vs/base/common/themables.js';
-import { localize } from '@/vs/nls.js';
-import {
-    type BrowserHistory,
-    browserUrl,
-    invalidUrl
-} from '@/vs/workbench/contrib/browserView/common/simpleBrowser.js';
+import { type BrowserHistory, browserUrl, invalidUrl } from '@/workbench/contrib/browserView/common/simpleBrowser.js';
 import '@/ui/icon.js';
 import '@/ui/toolbar.js';
 

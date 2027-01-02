@@ -6,18 +6,18 @@
 import assert from 'assert';
 
 import { TreeVisibility } from '@/ui/base/tree/tree.js';
-import { asPromise } from '@/vs/base/common/async.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { asPromise } from '@/base/common/async.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { SymbolKind } from '@/vs/editor/common/languages.js';
-import { IEditorOptions } from '@/vs/platform/editor/common/editor.js';
+import { SymbolKind } from '@/editor/common/languages.js';
+import { IEditorOptions } from '@/platform/editor/common/editor.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 
 import {
     CustomEditorOutline,
     CustomEditorOutlineModel
-} from '@/vs/workbench/contrib/customEditor/browser/customEditorOutline.js';
-import { OutlineChangeEvent, OutlineTarget } from '@/vs/workbench/services/outline/browser/outline.js';
+} from '@/workbench/contrib/customEditor/browser/customEditorOutline.js';
+import { OutlineChangeEvent, OutlineTarget } from '@/workbench/services/outline/browser/outline.js';
 
 suite('CustomEditorOutline', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

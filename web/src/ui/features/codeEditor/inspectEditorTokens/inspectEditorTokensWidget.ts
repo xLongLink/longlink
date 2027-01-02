@@ -6,44 +6,44 @@
 import type { IGrammar, IToken, StateStack } from 'vscode-textmate';
 import type * as TreeSitter from '@vscode/tree-sitter-wasm';
 import '@/ui/features/codeEditor/inspectEditorTokens/inspectEditorTokens.css';
-import { toError } from '@/vs/base/common/errors.js';
-import * as dom from '@/vs/base/browser/dom.js';
-import { CancellationTokenSource } from '@/vs/base/common/cancellation.js';
-import { CharCode } from '@/vs/base/common/charCode.js';
-import { Color, getContrastRatio } from '@/vs/base/common/color.js';
-import { Disposable } from '@/vs/base/common/lifecycle.js';
-import * as nls from '@/vs/nls.js';
-import { ContentWidgetPositionPreference, IActiveCodeEditor, IContentWidget, IContentWidgetPosition } from '@/vs/editor/browser/editorBrowser.js';
-import { Position } from '@/vs/editor/common/core/position.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { ColorId, FontStyle, StandardTokenType, TokenMetadata } from '@/vs/editor/common/encodedTokenAttributes.js';
-import { SemanticTokens, SemanticTokensLegend } from '@/vs/editor/common/languages.js';
-import { ILanguageService } from '@/vs/editor/common/languages/language.js';
-import { ITextModel } from '@/vs/editor/common/model.js';
-import { TokenizationTextModelPart } from '@/vs/editor/common/model/tokens/tokenizationTextModelPart.js';
-import { TreeSitterSyntaxTokenBackend } from '@/vs/editor/common/model/tokens/treeSitter/treeSitterSyntaxTokenBackend.js';
-import { TreeSitterTree } from '@/vs/editor/common/model/tokens/treeSitter/treeSitterTree.js';
-import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+import { toError } from '@/base/common/errors.js';
+import * as dom from '@/base/browser/dom.js';
+import { CancellationTokenSource } from '@/base/common/cancellation.js';
+import { CharCode } from '@/base/common/charCode.js';
+import { Color, getContrastRatio } from '@/base/common/color.js';
+import { Disposable } from '@/base/common/lifecycle.js';
+import * as nls from '@/nls.js';
+import { ContentWidgetPositionPreference, IActiveCodeEditor, IContentWidget, IContentWidgetPosition } from '@/editor/browser/editorBrowser.js';
+import { Position } from '@/editor/common/core/position.js';
+import { Range } from '@/editor/common/core/range.js';
+import { ColorId, FontStyle, StandardTokenType, TokenMetadata } from '@/editor/common/encodedTokenAttributes.js';
+import { SemanticTokens, SemanticTokensLegend } from '@/editor/common/languages.js';
+import { ILanguageService } from '@/editor/common/languages/language.js';
+import { ITextModel } from '@/editor/common/model.js';
+import { TokenizationTextModelPart } from '@/editor/common/model/tokens/tokenizationTextModelPart.js';
+import { TreeSitterSyntaxTokenBackend } from '@/editor/common/model/tokens/treeSitter/treeSitterSyntaxTokenBackend.js';
+import { TreeSitterTree } from '@/editor/common/model/tokens/treeSitter/treeSitterTree.js';
+import { ILanguageFeaturesService } from '@/editor/common/services/languageFeatures.js';
 import {
     IEditorSemanticHighlightingOptions,
     SEMANTIC_HIGHLIGHTING_SETTING_ID
-} from '@/vs/editor/contrib/semanticTokens/common/semanticTokensConfig.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { INotificationService } from '@/vs/platform/notification/common/notification.js';
+} from '@/editor/contrib/semanticTokens/common/semanticTokensConfig.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { INotificationService } from '@/platform/notification/common/notification.js';
 import {
     SemanticTokenRule,
     TokenStyle,
     TokenStyleData
-} from '@/vs/platform/theme/common/tokenClassificationRegistry.js';
-import { ITextMateTokenizationService } from '@/vs/workbench/services/textMate/browser/textMateTokenizationFeature.js';
-import { findMatchingThemeRule } from '@/vs/workbench/services/textMate/common/TMHelper.js';
+} from '@/platform/theme/common/tokenClassificationRegistry.js';
+import { ITextMateTokenizationService } from '@/workbench/services/textMate/browser/textMateTokenizationFeature.js';
+import { findMatchingThemeRule } from '@/workbench/services/textMate/common/TMHelper.js';
 import {
     ColorThemeData,
     TextMateThemingRuleDefinitions,
     TokenStyleDefinition,
     TokenStyleDefinitions
-} from '@/vs/workbench/services/themes/common/colorThemeData.js';
-import { IWorkbenchThemeService } from '@/vs/workbench/services/themes/common/workbenchThemeService.js';
+} from '@/workbench/services/themes/common/colorThemeData.js';
+import { IWorkbenchThemeService } from '@/workbench/services/themes/common/workbenchThemeService.js';
 
 const $ = dom.$;
 

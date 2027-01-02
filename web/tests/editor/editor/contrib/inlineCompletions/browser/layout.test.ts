@@ -7,9 +7,9 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { Size2D } from '@/vs/editor/common/core/2d/size.js';
-import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
-import { getMaxTowerHeightInAvailableArea } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/utils/towersLayout.js';
+import { Size2D } from '@/editor/common/core/2d/size.js';
+import { OffsetRange } from '@/editor/common/core/ranges/offsetRange.js';
+import { getMaxTowerHeightInAvailableArea } from '@/editor/contrib/inlineCompletions/browser/view/inlineEdits/utils/towersLayout.js';
 
 suite('Layout - getMaxTowerHeightInAvailableArea', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

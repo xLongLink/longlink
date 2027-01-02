@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { importXterm } from '@/vs/workbench/contrib/terminal/browser/xterm/xtermAddonImporter.js';
+import { importXterm } from '@/workbench/contrib/terminal/browser/xterm/xtermAddonImporter.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ConfigurationTarget, IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IProductService } from '@/vs/platform/product/common/productService.js';
+import { ConfigurationTarget, IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IProductService } from '@/platform/product/common/productService.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 import { TestXtermLogger } from '@web/tests/editor/platform/terminal/common/terminalTestHelpers.js';
@@ -15,8 +15,8 @@ import type { Terminal } from '@xterm/xterm';
 import {
     ITerminalSimpleLink,
     TerminalBuiltinLinkType
-} from '@/vs/workbench/contrib/terminalContrib/links/browser/links.js';
-import { TerminalWordLinkDetector } from '@/vs/workbench/contrib/terminalContrib/links/browser/terminalWordLinkDetector.js';
+} from '@/workbench/contrib/terminalContrib/links/browser/links.js';
+import { TerminalWordLinkDetector } from '@/workbench/contrib/terminalContrib/links/browser/terminalWordLinkDetector.js';
 import { TestProductService } from '@web/tests/editor/workbench/common/workbenchTestServices.js';
 import { assertLinkHelper } from '@web/tests/editor/workbench/contrib/terminalContrib/links/browser/linkTestUtils.js';
 

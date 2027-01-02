@@ -3,25 +3,25 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { getWindowById } from '@/vs/base/browser/dom.js';
+import { getWindowById } from '@/base/browser/dom.js';
 import { IBoundarySashes } from '@/ui/base/sash/sash.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { indexOfPath } from '@/vs/base/common/extpath.js';
-import { Disposable, IDisposable } from '@/vs/base/common/lifecycle.js';
-import { LRUCache, Touch } from '@/vs/base/common/map.js';
-import { IExtUri, isEqual, joinPath } from '@/vs/base/common/resources.js';
-import { isEmptyObject } from '@/vs/base/common/types.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { indexOfPath } from '@/base/common/extpath.js';
+import { Disposable, IDisposable } from '@/base/common/lifecycle.js';
+import { LRUCache, Touch } from '@/base/common/map.js';
+import { IExtUri, isEqual, joinPath } from '@/base/common/resources.js';
+import { isEmptyObject } from '@/base/common/types.js';
+import { URI } from '@/base/common/uri.js';
 import {
     ITextResourceConfigurationChangeEvent,
     ITextResourceConfigurationService
-} from '@/vs/editor/common/services/textResourceConfiguration.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IEditorOptions } from '@/vs/platform/editor/common/editor.js';
-import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+} from '@/editor/common/services/textResourceConfiguration.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IEditorOptions } from '@/platform/editor/common/editor.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
 
 import {
     GroupIdentifier,
@@ -29,11 +29,11 @@ import {
     IEditorOpenContext,
     IEditorPane,
     isEditorInput
-} from '@/vs/workbench/common/editor.js';
-import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
-import { IEditorGroup, IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+} from '@/workbench/common/editor.js';
+import { EditorInput } from '@/workbench/common/editor/editorInput.js';
+import { IEditorGroup, IEditorGroupsService } from '@/workbench/services/editor/common/editorGroupsService.js';
 import { Composite } from '@/ui/workbench/composite.js';
-import { DEFAULT_EDITOR_MAX_DIMENSIONS, DEFAULT_EDITOR_MIN_DIMENSIONS, IEditorPaneTitleMenu } from '@/vs/workbench/browser/parts/editor/editor.js';
+import { DEFAULT_EDITOR_MAX_DIMENSIONS, DEFAULT_EDITOR_MIN_DIMENSIONS, IEditorPaneTitleMenu } from '@/workbench/browser/parts/editor/editor.js';
 
 /**
  * The base class of editors in the workbench. Editors register themselves for specific editor inputs.

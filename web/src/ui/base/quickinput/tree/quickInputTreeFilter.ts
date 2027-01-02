@@ -4,9 +4,9 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { ITreeFilter, ITreeFilterDataResult, TreeVisibility } from '@/ui/base/tree/tree.js';
-import { matchesFuzzyIconAware, parseLabelWithIcons } from '@/vs/base/common/iconLabels.js';
+import { matchesFuzzyIconAware, parseLabelWithIcons } from '@/base/common/iconLabels.js';
 
-import { IQuickTreeItem } from '@/vs/platform/quickinput/common/quickInput.js';
+import { IQuickTreeItem } from '@/platform/quickinput/common/quickInput.js';
 import { IQuickTreeFilterData } from '@/ui/base/quickinput/tree/quickInputTree.js';
 
 export class QuickInputTreeFilter implements ITreeFilter<IQuickTreeItem, IQuickTreeFilterData> {

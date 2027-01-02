@@ -5,25 +5,25 @@
 
 import { strictEqual } from 'assert';
 
-import { importXterm } from '@/vs/workbench/contrib/terminal/browser/xterm/xtermAddonImporter.js';
-import { IAction } from '@/vs/base/common/actions.js';
-import { Event } from '@/vs/base/common/event.js';
-import { isWindows } from '@/vs/base/common/platform.js';
-import { URI } from '@/vs/base/common/uri.js';
-import { generateUuid } from '@/vs/base/common/uuid.js';
+import { importXterm } from '@/workbench/contrib/terminal/browser/xterm/xtermAddonImporter.js';
+import { IAction } from '@/base/common/actions.js';
+import { Event } from '@/base/common/event.js';
+import { isWindows } from '@/base/common/platform.js';
+import { URI } from '@/base/common/uri.js';
+import { generateUuid } from '@/base/common/uuid.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import { TestCommandService } from '@web/tests/editor/editor/browser/editorTestServices.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { ContextMenuService } from '@/vs/platform/contextview/browser/contextMenuService.js';
-import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
-import { ILabelService } from '@/vs/platform/label/common/label.js';
-import { ILogService, NullLogService } from '@/vs/platform/log/common/log.js';
-import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
-import { IStorageService } from '@/vs/platform/storage/common/storage.js';
-import { ITerminalCommand, TerminalCapability } from '@/vs/platform/terminal/common/capabilities/capabilities.js';
-import { CommandDetectionCapability } from '@/vs/platform/terminal/common/capabilities/commandDetectionCapability.js';
-import { TerminalCapabilityStore } from '@/vs/platform/terminal/common/capabilities/terminalCapabilityStore.js';
-import { ITerminalOutputMatcher } from '@/vs/platform/terminal/common/terminal.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { ContextMenuService } from '@/platform/contextview/browser/contextMenuService.js';
+import { IContextMenuService } from '@/platform/contextview/browser/contextView.js';
+import { ILabelService } from '@/platform/label/common/label.js';
+import { ILogService, NullLogService } from '@/platform/log/common/log.js';
+import { IOpenerService } from '@/platform/opener/common/opener.js';
+import { IStorageService } from '@/platform/storage/common/storage.js';
+import { ITerminalCommand, TerminalCapability } from '@/platform/terminal/common/capabilities/capabilities.js';
+import { CommandDetectionCapability } from '@/platform/terminal/common/capabilities/commandDetectionCapability.js';
+import { TerminalCapabilityStore } from '@/platform/terminal/common/capabilities/terminalCapabilityStore.js';
+import { ITerminalOutputMatcher } from '@/platform/terminal/common/terminal.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 import { TestXtermLogger } from '@web/tests/editor/platform/terminal/common/terminalTestHelpers.js';
@@ -32,11 +32,11 @@ import type { Terminal } from '@xterm/xterm';
 import {
     ITerminalQuickFixOptions,
     ITerminalQuickFixService
-} from '@/vs/workbench/contrib/terminalContrib/quickFix/browser/quickFix.js';
+} from '@/workbench/contrib/terminalContrib/quickFix/browser/quickFix.js';
 import {
     getQuickFixesForCommand,
     TerminalQuickFixAddon
-} from '@/vs/workbench/contrib/terminalContrib/quickFix/browser/quickFixAddon.js';
+} from '@/workbench/contrib/terminalContrib/quickFix/browser/quickFixAddon.js';
 import {
     freePort,
     FreePortOutputRegex,
@@ -54,7 +54,7 @@ import {
     PwshGeneralErrorOutputRegex,
     pwshUnixCommandNotFoundError,
     PwshUnixCommandNotFoundErrorOutputRegex
-} from '@/vs/workbench/contrib/terminalContrib/quickFix/browser/terminalQuickFixBuiltinActions.js';
+} from '@/workbench/contrib/terminalContrib/quickFix/browser/terminalQuickFixBuiltinActions.js';
 import { TestStorageService } from '@web/tests/editor/workbench/common/workbenchTestServices.js';
 
 suite('QuickFixAddon', () => {

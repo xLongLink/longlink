@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Color } from '@/vs/base/common/color.js';
-import { Event } from '@/vs/base/common/event.js';
-import { DisposableStore, IDisposable } from '@/vs/base/common/lifecycle.js';
-import { $, IDomNodePagePosition } from '@/vs/base/browser/dom.js';
+import { Color } from '@/base/common/color.js';
+import { Event } from '@/base/common/event.js';
+import { DisposableStore, IDisposable } from '@/base/common/lifecycle.js';
+import { $, IDomNodePagePosition } from '@/base/browser/dom.js';
 import { IView, IViewSize } from '@/ui/base/grid/grid.js';
 import { IBoundarySashes } from '@/ui/base/sash/sash.js';
 import {

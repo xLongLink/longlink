@@ -5,18 +5,18 @@
 
 import assert from 'assert';
 
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ConfigurationTarget } from '@/vs/platform/configuration/common/configuration.js';
+import { ConfigurationTarget } from '@/platform/configuration/common/configuration.js';
 import {
     Extensions,
     IConfigurationNode,
     IConfigurationRegistry
-} from '@/vs/platform/configuration/common/configurationRegistry.js';
-import { Registry } from '@/vs/platform/registry/common/platform.js';
+} from '@/platform/configuration/common/configurationRegistry.js';
+import { Registry } from '@/platform/registry/common/platform.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 
-import { DefaultSettings } from '@/vs/workbench/services/preferences/common/preferencesModels.js';
+import { DefaultSettings } from '@/workbench/services/preferences/common/preferencesModels.js';
 
 suite('DefaultSettings', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

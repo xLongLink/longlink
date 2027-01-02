@@ -5,14 +5,14 @@
 
 import assert from 'assert';
 
-import * as async from '@/vs/base/common/async.js';
-import { CancellationTokenSource } from '@/vs/base/common/cancellation.js';
-import { isCancellationError, onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Event } from '@/vs/base/common/event.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { isWeb } from '@/vs/base/common/platform.js';
-import * as MicrotaskDelay from '@/vs/base/common/symbols.js';
-import { URI } from '@/vs/base/common/uri.js';
+import * as async from '@/base/common/async.js';
+import { CancellationTokenSource } from '@/base/common/cancellation.js';
+import { isCancellationError, onUnexpectedError } from '@/base/common/errors.js';
+import { Event } from '@/base/common/event.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { isWeb } from '@/base/common/platform.js';
+import * as MicrotaskDelay from '@/base/common/symbols.js';
+import { URI } from '@/base/common/uri.js';
 import { runWithFakedTimers } from '@web/tests/editor/core/common/timeTravelScheduler.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 

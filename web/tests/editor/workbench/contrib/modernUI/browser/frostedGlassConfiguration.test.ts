@@ -5,21 +5,21 @@
 
 import assert from 'assert';
 
-import { isNative } from '@/vs/base/common/platform.js';
+import { isNative } from '@/base/common/platform.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import {
     Extensions as ConfigurationExtensions,
     IConfigurationRegistry
-} from '@/vs/platform/configuration/common/configurationRegistry.js';
-import { Registry } from '@/vs/platform/registry/common/platform.js';
+} from '@/platform/configuration/common/configurationRegistry.js';
+import { Registry } from '@/platform/registry/common/platform.js';
 
 import {
     ConfigurationMigration,
     Extensions as WorkbenchConfigurationExtensions,
     IConfigurationMigrationRegistry
-} from '@/vs/workbench/common/configuration.js';
-import { LayoutSettings } from '@/vs/workbench/services/layout/browser/layoutService.js';
-import '@/vs/workbench/browser/workbench.contribution.js';
+} from '@/workbench/common/configuration.js';
+import { LayoutSettings } from '@/workbench/services/layout/browser/layoutService.js';
+import '@/workbench/browser/workbench.contribution.js';
 
 suite('FrostedGlassConfiguration', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

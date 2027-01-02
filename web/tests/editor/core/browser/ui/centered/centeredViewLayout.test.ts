@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { $ } from '@/vs/base/browser/dom.js';
+import { $ } from '@/base/browser/dom.js';
 import { CenteredViewLayout } from '@/ui/base/centered/centeredViewLayout.js';
 import { IView } from '@/ui/base/grid/grid.js';
 import { GridView, Orientation } from '@/ui/base/grid/gridview.js';

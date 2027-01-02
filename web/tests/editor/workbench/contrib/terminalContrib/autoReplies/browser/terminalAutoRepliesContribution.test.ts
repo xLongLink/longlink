@@ -5,25 +5,25 @@
 
 import assert from 'assert';
 
-import { asPromise, DeferredPromise, timeout } from '@/vs/base/common/async.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
+import { asPromise, DeferredPromise, timeout } from '@/base/common/async.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { Emitter, Event } from '@/base/common/event.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { runWithFakedTimers } from '@web/tests/editor/core/common/timeTravelScheduler.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ConfigurationTarget } from '@/vs/platform/configuration/common/configuration.js';
-import { ITerminalBackend } from '@/vs/platform/terminal/common/terminal.js';
+import { ConfigurationTarget } from '@/platform/configuration/common/configuration.js';
+import { ITerminalBackend } from '@/platform/terminal/common/terminal.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 
-import { ITerminalInstanceService } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
-import { TerminalAutoRepliesContribution } from '@/vs/workbench/contrib/terminalContrib/autoReplies/browser/terminal.autoReplies.contribution.js';
+import { ITerminalInstanceService } from '@/workbench/contrib/terminal/browser/terminal.js';
+import { TerminalAutoRepliesContribution } from '@/workbench/contrib/terminalContrib/autoReplies/browser/terminal.autoReplies.contribution.js';
 import {
     ILifecycleService,
     IWillShutdownEventJoiner,
     ShutdownReason,
     WillShutdownEvent,
     WillShutdownJoinerOrder
-} from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
+} from '@/workbench/services/lifecycle/common/lifecycle.js';
 
 suite('TerminalAutoRepliesContribution', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

@@ -8,8 +8,8 @@ import {
     IConfigurationNode,
     IConfigurationRegistry,
     IRegisteredConfigurationPropertySchema
-} from '@/vs/platform/configuration/common/configurationRegistry.js';
-import { Registry } from '@/vs/platform/registry/common/platform.js';
+} from '@/platform/configuration/common/configurationRegistry.js';
+import { Registry } from '@/platform/registry/common/platform.js';
 
 /**
  * A setting hidden with `included: false` that its configuration node no longer contains.

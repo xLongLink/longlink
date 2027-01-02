@@ -3,19 +3,19 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Dimension, getWindow } from '@/vs/base/browser/dom.js';
-import { mainWindow } from '@/vs/base/browser/window.js';
-import { VSBuffer } from '@/vs/base/common/buffer.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { Dimension, getWindow } from '@/base/browser/dom.js';
+import { mainWindow } from '@/base/browser/window.js';
+import { VSBuffer } from '@/base/common/buffer.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 
 import { ImageCarouselEditor } from '@/ui/features/imageCarousel/imageCarouselEditor.js';
-import { ImageCarouselEditorInput } from '@/vs/workbench/contrib/imageCarousel/browser/imageCarouselEditorInput.js';
+import { ImageCarouselEditorInput } from '@/workbench/contrib/imageCarousel/browser/imageCarouselEditorInput.js';
 import {
     ICarouselImage,
     IImageCarouselCollection
-} from '@/vs/workbench/contrib/imageCarousel/browser/imageCarouselTypes.js';
-import { IEditorGroup } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+} from '@/workbench/contrib/imageCarousel/browser/imageCarouselTypes.js';
+import { IEditorGroup } from '@/workbench/services/editor/common/editorGroupsService.js';
 import {
     ComponentFixtureContext,
     createEditorServices,
@@ -24,19 +24,19 @@ import {
     registerWorkbenchServices
 } from '@web/tests/editor/workbench/browser/componentFixtures/fixtureUtils.js';
 import '@/ui/features/imageCarousel/media/imageCarousel.css';
-import { Schemas } from '@/vs/base/common/network.js';
-import { IFileDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
-import { IFileService } from '@/vs/platform/files/common/files.js';
-import { FileService } from '@/vs/platform/files/common/fileService.js';
-import { NullLogService } from '@/vs/platform/log/common/log.js';
+import { Schemas } from '@/base/common/network.js';
+import { IFileDialogService } from '@/platform/dialogs/common/dialogs.js';
+import { IFileService } from '@/platform/files/common/files.js';
+import { FileService } from '@/platform/files/common/fileService.js';
+import { NullLogService } from '@/platform/log/common/log.js';
 import { NullFileSystemProvider } from '@web/tests/editor/platform/files/common/nullFileSystemProvider.js';
 import {
     ISharedWebContentExtractorService,
     NullSharedWebContentExtractorService
-} from '@/vs/platform/webContentExtractor/common/webContentExtractor.js';
-import { IWebWorkerService } from '@/vs/platform/webWorker/browser/webWorkerService.js';
+} from '@/platform/webContentExtractor/common/webContentExtractor.js';
+import { IWebWorkerService } from '@/platform/webWorker/browser/webWorkerService.js';
 
-import { IWebviewService } from '@/vs/workbench/contrib/webview/browser/webview.js';
+import { IWebviewService } from '@/workbench/contrib/webview/browser/webview.js';
 
 function createSolidPng(r: number, g: number, b: number, width: number = 64, height: number = 64): VSBuffer {
     const canvas = mainWindow.document.createElement('canvas');

@@ -3,16 +3,16 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { createFastDomNode, FastDomNode } from '@/vs/base/browser/fastDomNode.js';
-import { ArrayQueue } from '@/vs/base/common/arrays.js';
+import { createFastDomNode, FastDomNode } from '@/base/browser/fastDomNode.js';
+import { ArrayQueue } from '@/base/common/arrays.js';
 import '@/ui/editor/viewParts/glyphMargin/glyphMargin.css';
-import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
-import { Position } from '@/vs/editor/common/core/position.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { GlyphMarginLane } from '@/vs/editor/common/model.js';
-import * as viewEvents from '@/vs/editor/common/viewEvents.js';
-import { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
-import { IGlyphMarginWidget, IGlyphMarginWidgetPosition } from '@/vs/editor/browser/editorBrowser.js';
+import { EditorOption } from '@/editor/common/config/editorOptions.js';
+import { Position } from '@/editor/common/core/position.js';
+import { Range } from '@/editor/common/core/range.js';
+import { GlyphMarginLane } from '@/editor/common/model.js';
+import * as viewEvents from '@/editor/common/viewEvents.js';
+import { ViewContext } from '@/editor/common/viewModel/viewContext.js';
+import { IGlyphMarginWidget, IGlyphMarginWidgetPosition } from '@/editor/browser/editorBrowser.js';
 import { DynamicViewOverlay } from '@/ui/editor/view/dynamicViewOverlay.js';
 import { RenderingContext, RestrictedRenderingContext } from '@/ui/editor/view/renderingContext.js';
 import { ViewPart } from '@/ui/editor/view/viewPart.js';

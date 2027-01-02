@@ -4,9 +4,9 @@
  *--------------------------------------------------------------------------------------------*/
 import assert from 'assert';
 
-import { ResourceMap } from '@/vs/base/common/map.js';
-import { join } from '@/vs/base/common/path.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { ResourceMap } from '@/base/common/map.js';
+import { join } from '@/base/common/path.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 import {
@@ -15,16 +15,16 @@ import {
     ConfigurationModel,
     ConfigurationModelParser,
     mergeChanges
-} from '@/vs/platform/configuration/common/configurationModels.js';
+} from '@/platform/configuration/common/configurationModels.js';
 import {
     ConfigurationScope,
     Extensions,
     IConfigurationNode,
     IConfigurationRegistry
-} from '@/vs/platform/configuration/common/configurationRegistry.js';
-import { NullLogService } from '@/vs/platform/log/common/log.js';
-import { Registry } from '@/vs/platform/registry/common/platform.js';
-import { WorkspaceFolder } from '@/vs/platform/workspace/common/workspace.js';
+} from '@/platform/configuration/common/configurationRegistry.js';
+import { NullLogService } from '@/platform/log/common/log.js';
+import { Registry } from '@/platform/registry/common/platform.js';
+import { WorkspaceFolder } from '@/platform/workspace/common/workspace.js';
 import { Workspace } from '@web/tests/editor/platform/workspace/common/testWorkspace.js';
 
 suite('ConfigurationModelParser', () => {

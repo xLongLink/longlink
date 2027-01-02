@@ -3,19 +3,19 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { $ } from '@/vs/base/browser/dom.js';
+import { $ } from '@/base/browser/dom.js';
 import { IActionViewItemOptions } from '@/ui/base/actionbar/actionViewItems.js';
 import { Button } from '@/ui/base/button/button.js';
 import type { IManagedHoverContent, IManagedHoverOptions } from '@/ui/base/hover/hover.js';
-import { IAction } from '@/vs/base/common/actions.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { autorun, IObservable } from '@/vs/base/common/observable.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import { localize } from '@/vs/nls.js';
-import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
-import { FileKind, IFileService } from '@/vs/platform/files/common/files.js';
-import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
+import { IAction } from '@/base/common/actions.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { autorun, IObservable } from '@/base/common/observable.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import { localize } from '@/nls.js';
+import { IAccessibilityService } from '@/platform/accessibility/common/accessibility.js';
+import { FileKind, IFileService } from '@/platform/files/common/files.js';
+import { IHoverService } from '@/platform/hover/browser/hover.js';
 
 import {
     ChatPillActionViewItemBase,

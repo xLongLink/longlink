@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { n } from '@/vs/base/browser/dom.js';
+import { n } from '@/base/browser/dom.js';
 import { KeybindingLabel } from '@/ui/base/keybindingLabel/keybindingLabel.js';
-import { RunOnceScheduler } from '@/vs/base/common/async.js';
-import { ResolvedKeybinding } from '@/vs/base/common/keybindings.js';
-import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { RunOnceScheduler } from '@/base/common/async.js';
+import { ResolvedKeybinding } from '@/base/common/keybindings.js';
+import { Disposable } from '@/base/common/lifecycle.js';
 import {
     autorun,
     constObservable,
@@ -15,27 +15,27 @@ import {
     derived,
     IObservable,
     observableFromEvent
-} from '@/vs/base/common/observable.js';
-import { OS } from '@/vs/base/common/platform.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { defaultKeybindingLabelStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
-import { asCssVariable } from '@/vs/platform/theme/common/colorUtils.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+} from '@/base/common/observable.js';
+import { OS } from '@/base/common/platform.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { defaultKeybindingLabelStyles } from '@/platform/theme/browser/defaultStyles.js';
+import { asCssVariable } from '@/platform/theme/common/colorUtils.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
 
-import { ObservableCodeEditor } from '@/vs/editor/browser/observableCodeEditor.js';
-import { Rect } from '@/vs/editor/common/core/2d/rect.js';
-import { Position } from '@/vs/editor/common/core/position.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { IModelDeltaDecoration } from '@/vs/editor/common/model.js';
-import { inlineSuggestCommitId } from '@/vs/editor/contrib/inlineCompletions/browser/controller/commandIds.js';
+import { ObservableCodeEditor } from '@/editor/browser/observableCodeEditor.js';
+import { Rect } from '@/editor/common/core/2d/rect.js';
+import { Position } from '@/editor/common/core/position.js';
+import { Range } from '@/editor/common/core/range.js';
+import { IModelDeltaDecoration } from '@/editor/common/model.js';
+import { inlineSuggestCommitId } from '@/editor/contrib/inlineCompletions/browser/controller/commandIds.js';
 import {
     getEditorBlendedColor,
     inlineEditIndicatorPrimaryBackground,
     inlineEditIndicatorPrimaryBorder,
     inlineEditIndicatorPrimaryForeground
-} from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/theme.js';
-import { rectToProps } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/utils/utils.js';
+} from '@/editor/contrib/inlineCompletions/browser/view/inlineEdits/theme.js';
+import { rectToProps } from '@/editor/contrib/inlineCompletions/browser/view/inlineEdits/utils/utils.js';
 
 export class JumpToView extends Disposable {
     private readonly _style: 'label' | 'cursor';

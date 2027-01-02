@@ -1,8 +1,8 @@
-import { ChildNode, n, ObserverNode, ObserverNodeWithElement } from '@/vs/base/browser/dom.js';
+import { ChildNode, n, ObserverNode, ObserverNodeWithElement } from '@/base/browser/dom.js';
 import { renderIcon } from '@/ui/base/iconLabel/iconLabels.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { Event } from '@/vs/base/common/event.js';
-import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { Event } from '@/base/common/event.js';
+import { Disposable } from '@/base/common/lifecycle.js';
 import {
     autorun,
     constObservable,
@@ -12,45 +12,45 @@ import {
     IObservable,
     IReader,
     observableFromEvent
-} from '@/vs/base/common/observable.js';
-import { basename } from '@/vs/base/common/resources.js';
-import { FileKind } from '@/vs/platform/files/common/files.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+} from '@/base/common/observable.js';
+import { basename } from '@/base/common/resources.js';
+import { FileKind } from '@/platform/files/common/files.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
 import {
     asCssVariable,
     descriptionForeground,
     editorWidgetBackground
-} from '@/vs/platform/theme/common/colorRegistry.js';
-import { editorWidgetBorder } from '@/vs/platform/theme/common/colors/editorColors.js';
+} from '@/platform/theme/common/colorRegistry.js';
+import { editorWidgetBorder } from '@/platform/theme/common/colors/editorColors.js';
 /*---------------------------------------------------------------------------------------------
  *  Copyright (c) Microsoft Corporation. All rights reserved.
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
-import { ColorScheme } from '@/vs/platform/theme/common/theme.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { ColorScheme } from '@/platform/theme/common/theme.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
 
-import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
-import { observableCodeEditor } from '@/vs/editor/browser/observableCodeEditor.js';
+import { ICodeEditor } from '@/editor/browser/editorBrowser.js';
+import { observableCodeEditor } from '@/editor/browser/observableCodeEditor.js';
 import { HideUnchangedRegionsFeature } from '@/ui/editor/widget/diffEditor/features/hideUnchangedRegionsFeature.js';
-import { Point } from '@/vs/editor/common/core/2d/point.js';
-import { Rect } from '@/vs/editor/common/core/2d/rect.js';
-import { Size2D } from '@/vs/editor/common/core/2d/size.js';
-import { Position } from '@/vs/editor/common/core/position.js';
-import { LineRange } from '@/vs/editor/common/core/ranges/lineRange.js';
-import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
-import { DetailedLineRangeMapping } from '@/vs/editor/common/diff/rangeMapping.js';
-import { SymbolKinds } from '@/vs/editor/common/languages.js';
-import { ILanguageService } from '@/vs/editor/common/languages/language.js';
-import { ITextModel } from '@/vs/editor/common/model.js';
-import { getIconClasses } from '@/vs/editor/common/services/getIconClasses.js';
-import { IModelService } from '@/vs/editor/common/services/model.js';
-import { jumpToNextInlineEditId } from '@/vs/editor/contrib/inlineCompletions/browser/controller/commandIds.js';
-import { InlineCompletionEditorType } from '@/vs/editor/contrib/inlineCompletions/browser/model/provideInlineCompletions.js';
-import { TextModelValueReference } from '@/vs/editor/contrib/inlineCompletions/browser/model/textModelValueReference.js';
+import { Point } from '@/editor/common/core/2d/point.js';
+import { Rect } from '@/editor/common/core/2d/rect.js';
+import { Size2D } from '@/editor/common/core/2d/size.js';
+import { Position } from '@/editor/common/core/position.js';
+import { LineRange } from '@/editor/common/core/ranges/lineRange.js';
+import { OffsetRange } from '@/editor/common/core/ranges/offsetRange.js';
+import { DetailedLineRangeMapping } from '@/editor/common/diff/rangeMapping.js';
+import { SymbolKinds } from '@/editor/common/languages.js';
+import { ILanguageService } from '@/editor/common/languages/language.js';
+import { ITextModel } from '@/editor/common/model.js';
+import { getIconClasses } from '@/editor/common/services/getIconClasses.js';
+import { IModelService } from '@/editor/common/services/model.js';
+import { jumpToNextInlineEditId } from '@/editor/contrib/inlineCompletions/browser/controller/commandIds.js';
+import { InlineCompletionEditorType } from '@/editor/contrib/inlineCompletions/browser/model/provideInlineCompletions.js';
+import { TextModelValueReference } from '@/editor/contrib/inlineCompletions/browser/model/textModelValueReference.js';
 import { InlineSuggestionGutterMenuData, SimpleInlineSuggestModel } from '@/ui/editor/inlineCompletions/view/inlineEdits/components/gutterIndicatorView.js';
-import { IInlineEditsView, InlineEditTabAction } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsViewInterface.js';
-import { InlineEditWithChanges } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditWithChanges.js';
+import { IInlineEditsView, InlineEditTabAction } from '@/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsViewInterface.js';
+import { InlineEditWithChanges } from '@/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditWithChanges.js';
 import {
     getEditorBackgroundColor,
     getEditorBlendedColor,
@@ -58,17 +58,17 @@ import {
     inlineEditIndicatorSecondaryBackground,
     inlineEditIndicatorSuccessfulBackground,
     observeColor
-} from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/theme.js';
-import { distributeFlexBoxLayout } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/utils/flexBoxLayout.js';
-import { getContentSizeOfLines, rectToProps } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/utils/utils.js';
-import { debugLogHorizontalOffsetRanges, debugLogRects, debugView } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsViews/debugVisualization.js';
+} from '@/editor/contrib/inlineCompletions/browser/view/inlineEdits/theme.js';
+import { distributeFlexBoxLayout } from '@/editor/contrib/inlineCompletions/browser/view/inlineEdits/utils/flexBoxLayout.js';
+import { getContentSizeOfLines, rectToProps } from '@/editor/contrib/inlineCompletions/browser/view/inlineEdits/utils/utils.js';
+import { debugLogHorizontalOffsetRanges, debugLogRects, debugView } from '@/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsViews/debugVisualization.js';
 import { ILongDistancePreviewProps, LongDistancePreviewEditor } from '@/ui/editor/inlineCompletions/view/inlineEdits/inlineEditsViews/longDistanceHint/longDistancePreviewEditor.js';
 import {
     splitIntoContinuousLineRanges,
     WidgetLayoutConstants,
     WidgetOutline,
     WidgetPlacementContext
-} from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsViews/longDistanceHint/longDistnaceWidgetPlacement.js';
+} from '@/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsViews/longDistanceHint/longDistnaceWidgetPlacement.js';
 
 const BORDER_RADIUS = 6;
 const MAX_WIDGET_WIDTH = { EMPTY_SPACE: 425, OVERLAY: 375 };

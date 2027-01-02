@@ -5,14 +5,14 @@
 
 import assert from 'assert';
 
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import type { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
-import { EditorAction } from '@/vs/editor/browser/editorExtensions.js';
-import { Position } from '@/vs/editor/common/core/position.js';
-import { Selection } from '@/vs/editor/common/core/selection.js';
-import { ExpandLineSelectionAction } from '@/vs/editor/contrib/lineSelection/browser/lineSelection.js';
+import type { ICodeEditor } from '@/editor/browser/editorBrowser.js';
+import { EditorAction } from '@/editor/browser/editorExtensions.js';
+import { Position } from '@/editor/common/core/position.js';
+import { Selection } from '@/editor/common/core/selection.js';
+import { ExpandLineSelectionAction } from '@/editor/contrib/lineSelection/browser/lineSelection.js';
 import { withTestCodeEditor } from '@web/tests/editor/editor/browser/testCodeEditor.js';
 
 function executeAction(action: EditorAction, editor: ICodeEditor): void {

@@ -5,8 +5,8 @@
 
 import assert from 'assert';
 
-import { toAction } from '@/vs/base/common/actions.js';
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { toAction } from '@/base/common/actions.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import {
     INotification,
@@ -14,7 +14,7 @@ import {
     IPromptChoiceWithMenu,
     NotificationPriority,
     Severity
-} from '@/vs/platform/notification/common/notification.js';
+} from '@/platform/notification/common/notification.js';
 import {
     extensionNotificationTelemetry,
     ExtensionNotificationTelemetryId,
@@ -23,10 +23,10 @@ import {
     NotificationActionTelemetryId,
     NotificationTelemetryId,
     withNotificationActionTelemetry
-} from '@/vs/platform/notification/common/notificationTelemetry.js';
-import { InMemoryStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+} from '@/platform/notification/common/notificationTelemetry.js';
+import { InMemoryStorageService, StorageScope, StorageTarget } from '@/platform/storage/common/storage.js';
 
-import { ChoiceAction } from '@/vs/workbench/common/notifications.js';
+import { ChoiceAction } from '@/workbench/common/notifications.js';
 import {
     logNotificationAction,
     logNotificationExpansion,
@@ -36,8 +36,8 @@ import {
     NotificationInteractionEvent,
     NotificationShownClassification,
     NotificationShownEvent
-} from '@/vs/workbench/common/notificationTelemetry.js';
-import { NotificationService } from '@/vs/workbench/services/notification/common/notificationService.js';
+} from '@/workbench/common/notificationTelemetry.js';
+import { NotificationService } from '@/workbench/services/notification/common/notificationService.js';
 import { TestNotificationTelemetryService } from '@web/tests/editor/workbench/common/testNotificationTelemetry.js';
 
 suite('Notification telemetry contract', () => {

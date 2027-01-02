@@ -1,11 +1,13 @@
 import { expect, test } from 'bun:test';
 
-import { type FileRequest, WorkspaceError } from '@/connection';
-import { type Resource, workspaceFiles } from '@/files';
+import { URI } from '@/base/common/uri.js';
+import { FileChangeType } from '@/platform/files/common/files.js';
 import type { Operation, Reply } from '@/protocol';
+import { workspaceFiles } from '@/workbench/services/files/browser/workspaceFiles.js';
+import { type FileRequest, WorkspaceError } from '@/workbench/services/remote/browser/connection.js';
 
-function uri(path: string): Resource {
-    return { authority: 'server', path, with: (change) => uri(change.path) };
+function uri(path: string) {
+    return URI.from({ scheme: 'vswork', authority: 'server', path });
 }
 
 function setup(reply: (request: Operation) => Reply, file: (request: FileRequest) => { revision: string; data: Uint8Array<ArrayBuffer> } = () => { throw new Error('Unexpected file request'); }) {
@@ -14,26 +16,9 @@ function setup(reply: (request: Operation) => Reply, file: (request: FileRequest
         send: (request: Operation) => Promise.try(reply, request),
         file: (request: FileRequest) => Promise.try(file, request)
     };
-    const engine = {
-        Event: { None: undefined },
-        Emitter: class<T> {
-            event = undefined;
-            fire(value: T) {
-                events.push(value);
-            }
-        },
-        files: {
-            capabilities: 0,
-            file: 1,
-            directory: 2,
-            added: 1,
-            updated: 2,
-            deleted: 3,
-            errors: {},
-            createError: (message: string) => new Error(message)
-        }
-    };
-    return { ...workspaceFiles(engine, uri('/root'), () => socket), events, socket };
+    const files = workspaceFiles(uri('/root'), () => socket);
+    files.provider.onDidChangeFile(event => events.push(event));
+    return { ...files, events, socket };
 }
 
 test('symbol search resolves complete hits inside the workspace and skips oversized queries', async () => {
@@ -75,10 +60,10 @@ test('reconnect publishes the server delta only once the connection is active', 
     expect(events).toHaveLength(0);
     publish();
     expect(events[0]).toMatchObject([
-        { resource: { path: '/root/src/old' }, type: 3 },
-        { resource: { path: '/root/lib' }, type: 3 },
-        { resource: { path: '/root/lib/old' }, type: 3 },
-        { resource: { path: '/root/src/new' }, type: 1 }
+        { resource: { path: '/root/src/old' }, type: FileChangeType.DELETED },
+        { resource: { path: '/root/lib' }, type: FileChangeType.DELETED },
+        { resource: { path: '/root/lib/old' }, type: FileChangeType.DELETED },
+        { resource: { path: '/root/src/new' }, type: FileChangeType.ADDED }
     ]);
 });
 

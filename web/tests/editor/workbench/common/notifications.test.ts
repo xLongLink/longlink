@@ -5,19 +5,19 @@
 
 import assert from 'assert';
 
-import { Action } from '@/vs/base/common/actions.js';
-import { timeout } from '@/vs/base/common/async.js';
-import { createErrorWithActions } from '@/vs/base/common/errorMessage.js';
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { Action } from '@/base/common/actions.js';
+import { timeout } from '@/base/common/async.js';
+import { createErrorWithActions } from '@/base/common/errorMessage.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import {
     INotification,
     NotificationPriority,
     NotificationsFilter,
     Severity
-} from '@/vs/platform/notification/common/notification.js';
-import { legacyExtensionLinkParsing } from '@/vs/platform/notification/common/notificationLegacy.js';
-import { NotificationText } from '@/vs/platform/notification/common/notificationMessage.js';
+} from '@/platform/notification/common/notification.js';
+import { legacyExtensionLinkParsing } from '@/platform/notification/common/notificationLegacy.js';
+import { NotificationText } from '@/platform/notification/common/notificationMessage.js';
 
 import {
     INotificationChangeEvent,
@@ -28,7 +28,7 @@ import {
     NotificationViewItem,
     NotificationViewItemContentChangeKind,
     StatusMessageChangeType
-} from '@/vs/workbench/common/notifications.js';
+} from '@/workbench/common/notifications.js';
 
 suite('Notifications', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

@@ -3,40 +3,40 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { $, append, Dimension } from '@/vs/base/browser/dom.js';
-import { DEFAULT_FONT_FAMILY } from '@/vs/base/browser/fonts.js';
-import { IHistoryNavigationWidget } from '@/vs/base/browser/history.js';
+import { $, append, Dimension } from '@/base/browser/dom.js';
+import { DEFAULT_FONT_FAMILY } from '@/base/browser/fonts.js';
+import { IHistoryNavigationWidget } from '@/base/browser/history.js';
 import { Widget } from '@/ui/base/widget.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { HistoryNavigator } from '@/vs/base/common/history.js';
-import { KeyCode } from '@/vs/base/common/keyCodes.js';
-import { mixin } from '@/vs/base/common/objects.js';
-import { isMacintosh } from '@/vs/base/common/platform.js';
-import { isEqual } from '@/vs/base/common/resources.js';
-import { URI as uri } from '@/vs/base/common/uri.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { HistoryNavigator } from '@/base/common/history.js';
+import { KeyCode } from '@/base/common/keyCodes.js';
+import { mixin } from '@/base/common/objects.js';
+import { isMacintosh } from '@/base/common/platform.js';
+import { isEqual } from '@/base/common/resources.js';
+import { URI as uri } from '@/base/common/uri.js';
 import '@/ui/features/codeEditor/suggestEnabledInput/suggestEnabledInput.css';
-import { IEditorConstructionOptions } from '@/vs/editor/browser/config/editorConfiguration.js';
-import { EditorExtensionsRegistry } from '@/vs/editor/browser/editorExtensions.js';
+import { IEditorConstructionOptions } from '@/editor/browser/config/editorConfiguration.js';
+import { EditorExtensionsRegistry } from '@/editor/browser/editorExtensions.js';
 import { CodeEditorWidget } from '@/ui/editor/widget/codeEditor/codeEditorWidget.js';
-import { IEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
-import { EditOperation } from '@/vs/editor/common/core/editOperation.js';
-import { Position } from '@/vs/editor/common/core/position.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { ensureValidWordDefinition, getWordAtText } from '@/vs/editor/common/core/wordHelper.js';
-import * as languages from '@/vs/editor/common/languages.js';
-import { ITextModel } from '@/vs/editor/common/model.js';
-import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
-import { IModelService } from '@/vs/editor/common/services/model.js';
-import { ContextMenuController } from '@/vs/editor/contrib/contextmenu/browser/contextmenu.js';
-import { SuggestController } from '@/vs/editor/contrib/suggest/browser/suggestController.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IEditorOptions } from '@/editor/common/config/editorOptions.js';
+import { EditOperation } from '@/editor/common/core/editOperation.js';
+import { Position } from '@/editor/common/core/position.js';
+import { Range } from '@/editor/common/core/range.js';
+import { ensureValidWordDefinition, getWordAtText } from '@/editor/common/core/wordHelper.js';
+import * as languages from '@/editor/common/languages.js';
+import { ITextModel } from '@/editor/common/model.js';
+import { ILanguageFeaturesService } from '@/editor/common/services/languageFeatures.js';
+import { IModelService } from '@/editor/common/services/model.js';
+import { ContextMenuController } from '@/editor/contrib/contextmenu/browser/contextmenu.js';
+import { SuggestController } from '@/editor/contrib/suggest/browser/suggestController.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextKey, IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
 import {
     IHistoryNavigationContext,
     registerAndCreateHistoryNavigationContext
-} from '@/vs/platform/history/browser/historyNavigation.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
+} from '@/platform/history/browser/historyNavigation.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { ServiceCollection } from '@/platform/instantiation/common/serviceCollection.js';
 import {
     asCssVariable,
     asCssVariableWithDefault,
@@ -45,11 +45,11 @@ import {
     inputBorder,
     inputForeground,
     inputPlaceholderForeground
-} from '@/vs/platform/theme/common/colorRegistry.js';
+} from '@/platform/theme/common/colorRegistry.js';
 
-import { MenuPreventer } from '@/vs/workbench/contrib/codeEditor/browser/menuPreventer.js';
-import { SelectionClipboardContributionID } from '@/vs/workbench/contrib/codeEditor/browser/selectionClipboard.js';
-import { getSimpleEditorOptions, setupSimpleEditorSelectionStyling } from '@/vs/workbench/contrib/codeEditor/browser/simpleEditorOptions.js';
+import { MenuPreventer } from '@/workbench/contrib/codeEditor/browser/menuPreventer.js';
+import { SelectionClipboardContributionID } from '@/workbench/contrib/codeEditor/browser/selectionClipboard.js';
+import { getSimpleEditorOptions, setupSimpleEditorSelectionStyling } from '@/workbench/contrib/codeEditor/browser/simpleEditorOptions.js';
 
 export interface SuggestResultsProvider {
     /**

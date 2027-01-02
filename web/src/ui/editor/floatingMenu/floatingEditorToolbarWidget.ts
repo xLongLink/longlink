@@ -3,20 +3,20 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { h } from '@/vs/base/browser/dom.js';
-import { Separator } from '@/vs/base/common/actions.js';
-import { Disposable, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { autorun, derived, IObservable, observableFromEvent } from '@/vs/base/common/observable.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { h } from '@/base/browser/dom.js';
+import { Separator } from '@/base/common/actions.js';
+import { Disposable, toDisposable } from '@/base/common/lifecycle.js';
+import { autorun, derived, IObservable, observableFromEvent } from '@/base/common/observable.js';
+import { URI } from '@/base/common/uri.js';
 import {
     getActionBarActions,
     MenuEntryActionViewItem
 } from '@/ui/base/actions/menuEntryActionViewItem.js';
 import { HiddenItemStrategy, MenuWorkbenchToolBar } from '@/ui/base/actions/toolbar.js';
-import { IMenuService, MenuId, MenuItemAction } from '@/vs/platform/actions/common/actions.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { IMenuService, MenuId, MenuItemAction } from '@/platform/actions/common/actions.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
 
 export class FloatingEditorToolbarWidget extends Disposable {
     readonly element: HTMLElement;

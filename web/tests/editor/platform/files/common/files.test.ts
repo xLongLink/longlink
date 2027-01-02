@@ -5,12 +5,12 @@
 
 import assert from 'assert';
 
-import { isEqual, isEqualOrParent } from '@/vs/base/common/extpath.js';
-import { isLinux, isMacintosh, isWindows } from '@/vs/base/common/platform.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { isEqual, isEqualOrParent } from '@/base/common/extpath.js';
+import { isLinux, isMacintosh, isWindows } from '@/base/common/platform.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite, toResource } from '@web/tests/editor/core/common/utils.js';
 
-import { FileChangesEvent, FileChangeType, IFileChange, isParent } from '@/vs/platform/files/common/files.js';
+import { FileChangesEvent, FileChangeType, IFileChange, isParent } from '@/platform/files/common/files.js';
 
 suite('Files', () => {
     test('FileChangesEvent - basics', function () {

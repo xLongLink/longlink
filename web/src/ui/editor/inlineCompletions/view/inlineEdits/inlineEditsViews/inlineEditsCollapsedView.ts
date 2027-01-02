@@ -2,21 +2,21 @@
  *  Copyright (c) Microsoft Corporation. All rights reserved.
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
-import { n } from '@/vs/base/browser/dom.js';
-import { Event } from '@/vs/base/common/event.js';
-import { Disposable } from '@/vs/base/common/lifecycle.js';
-import { constObservable, derived, IObservable } from '@/vs/base/common/observable.js';
-import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
-import { asCssVariable } from '@/vs/platform/theme/common/colorUtils.js';
+import { n } from '@/base/browser/dom.js';
+import { Event } from '@/base/common/event.js';
+import { Disposable } from '@/base/common/lifecycle.js';
+import { constObservable, derived, IObservable } from '@/base/common/observable.js';
+import { IAccessibilityService } from '@/platform/accessibility/common/accessibility.js';
+import { asCssVariable } from '@/platform/theme/common/colorUtils.js';
 
-import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
-import { ObservableCodeEditor, observableCodeEditor } from '@/vs/editor/browser/observableCodeEditor.js';
-import { Point } from '@/vs/editor/common/core/2d/point.js';
-import { singleTextRemoveCommonPrefix } from '@/vs/editor/contrib/inlineCompletions/browser/model/singleTextEditHelpers.js';
-import { IInlineEditsView } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsViewInterface.js';
-import { InlineEditWithChanges } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditWithChanges.js';
-import { inlineEditIndicatorPrimaryBorder } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/theme.js';
-import { getEditorValidOverlayRect, PathBuilder, rectToProps } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/utils/utils.js';
+import { ICodeEditor } from '@/editor/browser/editorBrowser.js';
+import { ObservableCodeEditor, observableCodeEditor } from '@/editor/browser/observableCodeEditor.js';
+import { Point } from '@/editor/common/core/2d/point.js';
+import { singleTextRemoveCommonPrefix } from '@/editor/contrib/inlineCompletions/browser/model/singleTextEditHelpers.js';
+import { IInlineEditsView } from '@/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsViewInterface.js';
+import { InlineEditWithChanges } from '@/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditWithChanges.js';
+import { inlineEditIndicatorPrimaryBorder } from '@/editor/contrib/inlineCompletions/browser/view/inlineEdits/theme.js';
+import { getEditorValidOverlayRect, PathBuilder, rectToProps } from '@/editor/contrib/inlineCompletions/browser/view/inlineEdits/utils/utils.js';
 
 export class InlineEditsCollapsedView extends Disposable implements IInlineEditsView {
     readonly onDidClick = Event.None;

@@ -5,22 +5,22 @@
 
 import assert from 'assert';
 
-import { stripIcons } from '@/vs/base/common/iconLabels.js';
-import { ILink, LinkedText } from '@/vs/base/common/linkedText.js';
+import { stripIcons } from '@/base/common/iconLabels.js';
+import { ILink, LinkedText } from '@/base/common/linkedText.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 import {
     INotificationHandle,
     INotificationService,
     NotificationMessage
-} from '@/vs/platform/notification/common/notification.js';
+} from '@/platform/notification/common/notification.js';
 import {
     isLegacyExtensionLinkParsing,
     type LegacyExtensionLinkParsing,
     legacyExtensionLinkParsing
-} from '@/vs/platform/notification/common/notificationLegacy.js';
-import { NotificationText } from '@/vs/platform/notification/common/notificationMessage.js';
-import { IProgressOptions, IProgressStep } from '@/vs/platform/progress/common/progress.js';
+} from '@/platform/notification/common/notificationLegacy.js';
+import { NotificationText } from '@/platform/notification/common/notificationMessage.js';
+import { IProgressOptions, IProgressStep } from '@/platform/progress/common/progress.js';
 
 suite('NotificationText', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

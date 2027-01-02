@@ -8,7 +8,7 @@ import assert from 'assert';
 import { AnchorPosition, IContextViewProvider, IDelegate } from '@/ui/base/contextview/contextview.js';
 import { ISelectOptionItem, unthemedSelectBoxStyles } from '@/ui/base/selectBox/selectBox.js';
 import { SelectBoxList } from '@/ui/base/selectBox/selectBoxCustom.js';
-import { Disposable, IDisposable, MutableDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { Disposable, IDisposable, MutableDisposable, toDisposable } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 class TestContextViewProvider extends Disposable implements IContextViewProvider {

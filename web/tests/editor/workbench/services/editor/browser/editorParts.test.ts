@@ -5,40 +5,40 @@
 
 import assert from 'assert';
 
-import { mainWindow } from '@/vs/base/browser/window.js';
-import { asPromise, timeout } from '@/vs/base/common/async.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { DisposableStore, MutableDisposable } from '@/vs/base/common/lifecycle.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { mainWindow } from '@/base/browser/window.js';
+import { asPromise, timeout } from '@/base/common/async.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { DisposableStore, MutableDisposable } from '@/base/common/lifecycle.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { ContextKeyService } from '@/vs/platform/contextkey/browser/contextKeyService.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { ConfirmResult, IFileDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
-import { IEditorOptions } from '@/vs/platform/editor/common/editor.js';
-import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { InstantiationService } from '@/vs/platform/instantiation/common/instantiationService.js';
-import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
-import { Registry } from '@/vs/platform/registry/common/platform.js';
-import { IStorageService } from '@/vs/platform/storage/common/storage.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { ContextKeyService } from '@/platform/contextkey/browser/contextKeyService.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { ConfirmResult, IFileDialogService } from '@/platform/dialogs/common/dialogs.js';
+import { IEditorOptions } from '@/platform/editor/common/editor.js';
+import { SyncDescriptor } from '@/platform/instantiation/common/descriptors.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { InstantiationService } from '@/platform/instantiation/common/instantiationService.js';
+import { ServiceCollection } from '@/platform/instantiation/common/serviceCollection.js';
+import { Registry } from '@/platform/registry/common/platform.js';
+import { IStorageService } from '@/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { MockScopableContextKeyService } from '@web/tests/editor/platform/keybinding/common/mockKeybindingService.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
 
-import { EditorPaneDescriptor, IEditorPaneRegistry } from '@/vs/workbench/browser/editor.js';
+import { EditorPaneDescriptor, IEditorPaneRegistry } from '@/workbench/browser/editor.js';
 import { AuxiliaryEditorPartImpl } from '@/ui/workbench/parts/editor/auxiliaryEditorPart.js';
 import {
     IEditorGroupView,
     IEditorGroupViewOptions,
     IEditorPartsView
-} from '@/vs/workbench/browser/parts/editor/editor.js';
+} from '@/workbench/browser/parts/editor/editor.js';
 import { EditorPane } from '@/ui/workbench/parts/editor/editorPane.js';
 import { EditorPart } from '@/ui/workbench/parts/editor/editorPart.js';
-import { PART_GRID_CLASS } from '@/vs/workbench/browser/parts/editor/partGridClass.js';
-import { EditorGroupLockActionsHiddenContext } from '@/vs/workbench/common/contextkeys.js';
+import { PART_GRID_CLASS } from '@/workbench/browser/parts/editor/partGridClass.js';
+import { EditorGroupLockActionsHiddenContext } from '@/workbench/common/contextkeys.js';
 import {
     EditorCloseContext,
     EditorExtensions,
@@ -46,9 +46,9 @@ import {
     IEditorFactoryRegistry,
     IEditorOpenContext,
     IEditorSerializer
-} from '@/vs/workbench/common/editor.js';
-import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
-import { IAuxiliaryWindowService } from '@/vs/workbench/services/auxiliaryWindow/browser/auxiliaryWindowService.js';
+} from '@/workbench/common/editor.js';
+import { EditorInput } from '@/workbench/common/editor/editorInput.js';
+import { IAuxiliaryWindowService } from '@/workbench/services/auxiliaryWindow/browser/auxiliaryWindowService.js';
 import {
     GroupDirection,
     GroupsOrder,
@@ -57,11 +57,11 @@ import {
     IEditorPart,
     IEditorWorkingSet,
     IEditorWorkingSetOptions
-} from '@/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
-import { IWorkbenchLayoutService } from '@/vs/workbench/services/layout/browser/layoutService.js';
-import { UntitledTextEditorInput } from '@/vs/workbench/services/untitled/common/untitledTextEditorInput.js';
-import { IUntitledTextEditorService } from '@/vs/workbench/services/untitled/common/untitledTextEditorService.js';
+} from '@/workbench/services/editor/common/editorGroupsService.js';
+import { IHostService } from '@/workbench/services/host/browser/host.js';
+import { IWorkbenchLayoutService } from '@/workbench/services/layout/browser/layoutService.js';
+import { UntitledTextEditorInput } from '@/workbench/services/untitled/common/untitledTextEditorInput.js';
+import { IUntitledTextEditorService } from '@/workbench/services/untitled/common/untitledTextEditorService.js';
 import {
     createEditorParts,
     registerTestEditor,

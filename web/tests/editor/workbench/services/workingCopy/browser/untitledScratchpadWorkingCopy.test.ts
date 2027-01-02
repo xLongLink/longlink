@@ -5,17 +5,17 @@
 
 import assert from 'assert';
 
-import { bufferToStream, readableToBuffer, streamToBuffer, VSBuffer } from '@/vs/base/common/buffer.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { Schemas } from '@/vs/base/common/network.js';
-import { basename } from '@/vs/base/common/resources.js';
-import { consumeReadable, consumeStream, isReadable, isReadableStream } from '@/vs/base/common/stream.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { bufferToStream, readableToBuffer, streamToBuffer, VSBuffer } from '@/base/common/buffer.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { Schemas } from '@/base/common/network.js';
+import { basename } from '@/base/common/resources.js';
+import { consumeReadable, consumeStream, isReadable, isReadableStream } from '@/base/common/stream.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
 
-import { UntitledFileWorkingCopy } from '@/vs/workbench/services/workingCopy/common/untitledFileWorkingCopy.js';
+import { UntitledFileWorkingCopy } from '@/workbench/services/workingCopy/common/untitledFileWorkingCopy.js';
 import { TestServiceAccessor, workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 import {
     TestUntitledFileWorkingCopyModel,

@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IDisposable } from '@/vs/base/common/lifecycle.js';
-import { IDragAndDropData } from '@/vs/base/browser/dnd.js';
-import { IKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
-import { IMouseEvent } from '@/vs/base/browser/mouseEvent.js';
-import { GestureEvent } from '@/vs/base/browser/touch.js';
+import { IDisposable } from '@/base/common/lifecycle.js';
+import { IDragAndDropData } from '@/base/browser/dnd.js';
+import { IKeyboardEvent } from '@/base/browser/keyboardEvent.js';
+import { IMouseEvent } from '@/base/browser/mouseEvent.js';
+import { GestureEvent } from '@/base/browser/touch.js';
 import { ListViewTargetSector } from '@/ui/base/list/listView.js';
 
 export interface IListVirtualDelegate<T> {

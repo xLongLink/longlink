@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@/vs/base/browser/dom.js';
-import { StandardMouseEvent } from '@/vs/base/browser/mouseEvent.js';
-import { PixelRatio } from '@/vs/base/browser/pixelRatio.js';
+import * as dom from '@/base/browser/dom.js';
+import { StandardMouseEvent } from '@/base/browser/mouseEvent.js';
+import { PixelRatio } from '@/base/browser/pixelRatio.js';
 import {
     BreadcrumbsItem,
     BreadcrumbsWidget,
@@ -16,65 +16,65 @@ import { applyDragImage } from '@/ui/base/dnd/dnd.js';
 import { IManagedHover } from '@/ui/base/hover/hover.js';
 import { IHoverDelegate } from '@/ui/base/hover/hoverDelegate.js';
 import { getDefaultHoverDelegate } from '@/ui/base/hover/hoverDelegateFactory.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Emitter } from '@/vs/base/common/event.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { Emitter } from '@/base/common/event.js';
 import {
     combinedDisposable,
     DisposableStore,
     IDisposable,
     MutableDisposable,
     toDisposable
-} from '@/vs/base/common/lifecycle.js';
-import { Schemas } from '@/vs/base/common/network.js';
-import { basename, isEqual } from '@/vs/base/common/resources.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import { URI } from '@/vs/base/common/uri.js';
-import { localize } from '@/vs/nls.js';
-import { DocumentSymbol } from '@/vs/editor/common/languages.js';
-import { ITextModel } from '@/vs/editor/common/model.js';
-import { IModelService } from '@/vs/editor/common/services/model.js';
-import { OutlineElement } from '@/vs/editor/contrib/documentSymbols/browser/outlineModel.js';
-import { ICommandService } from '@/vs/platform/commands/common/commands.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKey, IContextKeyService, RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IContextMenuService, IContextViewService } from '@/vs/platform/contextview/browser/contextView.js';
-import { fillInSymbolsDragData, LocalSelectionTransfer } from '@/vs/platform/dnd/browser/dnd.js';
-import { FileKind, IFileService } from '@/vs/platform/files/common/files.js';
-import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
-import { IInstantiationService, ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
-import { InstantiationService } from '@/vs/platform/instantiation/common/instantiationService.js';
-import { ILabelService } from '@/vs/platform/label/common/label.js';
-import { IQuickInputService } from '@/vs/platform/quickinput/common/quickInput.js';
-import { defaultBreadcrumbsWidgetStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
-import { registerIcon } from '@/vs/platform/theme/common/iconRegistry.js';
+} from '@/base/common/lifecycle.js';
+import { Schemas } from '@/base/common/network.js';
+import { basename, isEqual } from '@/base/common/resources.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import { URI } from '@/base/common/uri.js';
+import { localize } from '@/nls.js';
+import { DocumentSymbol } from '@/editor/common/languages.js';
+import { ITextModel } from '@/editor/common/model.js';
+import { IModelService } from '@/editor/common/services/model.js';
+import { OutlineElement } from '@/editor/contrib/documentSymbols/browser/outlineModel.js';
+import { ICommandService } from '@/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextKey, IContextKeyService, RawContextKey } from '@/platform/contextkey/common/contextkey.js';
+import { IContextMenuService, IContextViewService } from '@/platform/contextview/browser/contextView.js';
+import { fillInSymbolsDragData, LocalSelectionTransfer } from '@/platform/dnd/browser/dnd.js';
+import { FileKind, IFileService } from '@/platform/files/common/files.js';
+import { IHoverService } from '@/platform/hover/browser/hover.js';
+import { IInstantiationService, ServicesAccessor } from '@/platform/instantiation/common/instantiation.js';
+import { InstantiationService } from '@/platform/instantiation/common/instantiationService.js';
+import { ILabelService } from '@/platform/label/common/label.js';
+import { IQuickInputService } from '@/platform/quickinput/common/quickInput.js';
+import { defaultBreadcrumbsWidgetStyles } from '@/platform/theme/browser/defaultStyles.js';
+import { registerIcon } from '@/platform/theme/common/iconRegistry.js';
 
-import { EditorResourceAccessor, IEditorPartOptions, SideBySideEditor } from '@/vs/workbench/common/editor.js';
+import { EditorResourceAccessor, IEditorPartOptions, SideBySideEditor } from '@/workbench/common/editor.js';
 import {
     hiddenEditorTypesSettingId,
     IEditorResolverService
-} from '@/vs/workbench/services/editor/common/editorResolverService.js';
+} from '@/workbench/services/editor/common/editorResolverService.js';
 import {
     ACTIVE_GROUP,
     ACTIVE_GROUP_TYPE,
     IEditorService,
     SIDE_GROUP,
     SIDE_GROUP_TYPE
-} from '@/vs/workbench/services/editor/common/editorService.js';
-import { DraggedEditorIdentifier, fillEditorsDragData } from '@/vs/workbench/browser/dnd.js';
+} from '@/workbench/services/editor/common/editorService.js';
+import { DraggedEditorIdentifier, fillEditorsDragData } from '@/workbench/browser/dnd.js';
 import { DEFAULT_LABELS_CONTAINER, ResourceLabels } from '@/ui/workbench/labels.js';
-import { BreadcrumbsConfig, IBreadcrumbsService } from '@/vs/workbench/browser/parts/editor/breadcrumbs.js';
-import { BreadcrumbsModel, FileElement, OutlineElement2 } from '@/vs/workbench/browser/parts/editor/breadcrumbsModel.js';
+import { BreadcrumbsConfig, IBreadcrumbsService } from '@/workbench/browser/parts/editor/breadcrumbs.js';
+import { BreadcrumbsModel, FileElement, OutlineElement2 } from '@/workbench/browser/parts/editor/breadcrumbsModel.js';
 import { BreadcrumbsFilePicker, BreadcrumbsOutlinePicker } from '@/ui/workbench/parts/editor/breadcrumbsPicker.js';
-import { IEditorGroupView } from '@/vs/workbench/browser/parts/editor/editor.js';
+import { IEditorGroupView } from '@/workbench/browser/parts/editor/editor.js';
 import {
     createEditorTypeActions,
     editorTypeDisplayLabel,
     getAvailableEditorTypes,
     IAvailableEditorTypes
-} from '@/vs/workbench/browser/parts/editor/editorTypePicker.js';
+} from '@/workbench/browser/parts/editor/editorTypePicker.js';
 import '@/ui/workbench/parts/editor/media/breadcrumbscontrol.css';
-import { ScrollbarVisibility } from '@/vs/base/common/scrollable.js';
+import { ScrollbarVisibility } from '@/base/common/scrollable.js';
 
 class OutlineItem extends BreadcrumbsItem {
     private readonly _disposables = new DisposableStore();

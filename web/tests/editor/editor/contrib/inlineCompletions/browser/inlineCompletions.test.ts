@@ -5,27 +5,27 @@
 
 import assert from 'assert';
 
-import { DeferredPromise, timeout } from '@/vs/base/common/async.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Event } from '@/vs/base/common/event.js';
-import { observableValue } from '@/vs/base/common/observable.js';
+import { DeferredPromise, timeout } from '@/base/common/async.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { Event } from '@/base/common/event.js';
+import { observableValue } from '@/base/common/observable.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IDataChannelService } from '@/vs/platform/dataChannel/common/dataChannel.js';
-import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IDataChannelService } from '@/platform/dataChannel/common/dataChannel.js';
+import { ServiceCollection } from '@/platform/instantiation/common/serviceCollection.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 
-import { Range } from '@/vs/editor/common/core/range.js';
-import { Selection } from '@/vs/editor/common/core/selection.js';
+import { Range } from '@/editor/common/core/range.js';
+import { Selection } from '@/editor/common/core/selection.js';
 import {
     InlineCompletions,
     InlineCompletionsProvider,
     InlineCompletionTriggerKind,
     ProviderId
-} from '@/vs/editor/common/languages.js';
-import { InlineCompletionsModel } from '@/vs/editor/contrib/inlineCompletions/browser/model/inlineCompletionsModel.js';
-import { InlineCompletionsSource } from '@/vs/editor/contrib/inlineCompletions/browser/model/inlineCompletionsSource.js';
-import { InlineCompletionEditorType } from '@/vs/editor/contrib/inlineCompletions/browser/model/provideInlineCompletions.js';
+} from '@/editor/common/languages.js';
+import { InlineCompletionsModel } from '@/editor/contrib/inlineCompletions/browser/model/inlineCompletionsModel.js';
+import { InlineCompletionsSource } from '@/editor/contrib/inlineCompletions/browser/model/inlineCompletionsSource.js';
+import { InlineCompletionEditorType } from '@/editor/contrib/inlineCompletions/browser/model/provideInlineCompletions.js';
 import { ITestCodeEditor } from '@web/tests/editor/editor/browser/testCodeEditor.js';
 import {
     IWithAsyncTestCodeEditorAndInlineCompletionsModel,

@@ -4,17 +4,17 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@/ui/workbench/parts/activitybar/media/menuActivityBar.css';
-import { $, addDisposableListener, append, EventHelper, EventType, getWindow } from '@/vs/base/browser/dom.js';
-import { StandardMouseEvent } from '@/vs/base/browser/mouseEvent.js';
+import { $, addDisposableListener, append, EventHelper, EventType, getWindow } from '@/base/browser/dom.js';
+import { StandardMouseEvent } from '@/base/browser/mouseEvent.js';
 import { ActionsOrientation, IActionViewItem } from '@/ui/base/actionbar/actionbar.js';
 import { IActionViewItemOptions } from '@/ui/base/actionbar/actionViewItems.js';
 import { HoverPosition } from '@/ui/base/hover/hoverWidget.js';
-import { ActionRunner, IAction, toAction } from '@/vs/base/common/actions.js';
-import { Event } from '@/vs/base/common/event.js';
-import { Disposable } from '@/vs/base/common/lifecycle.js';
-import { autorun, IObservable, observableSignal, observableValue } from '@/vs/base/common/observable.js';
-import { localize } from '@/vs/nls.js';
-import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
+import { ActionRunner, IAction, toAction } from '@/base/common/actions.js';
+import { Event } from '@/base/common/event.js';
+import { Disposable } from '@/base/common/lifecycle.js';
+import { autorun, IObservable, observableSignal, observableValue } from '@/base/common/observable.js';
+import { localize } from '@/nls.js';
+import { IAccessibilityService } from '@/platform/accessibility/common/accessibility.js';
 import {
     IMenuEntryActionViewItemOptions,
     MenuEntryActionViewItem
@@ -24,17 +24,17 @@ import {
     IMenuWorkbenchToolBarOptions,
     MenuWorkbenchToolBar
 } from '@/ui/base/actions/toolbar.js';
-import { IMenuService, MenuId, MenuItemAction, SubmenuItemAction } from '@/vs/platform/actions/common/actions.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
-import { WorkbenchHoverDelegate } from '@/vs/platform/hover/browser/hover.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { INotificationService } from '@/vs/platform/notification/common/notification.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { IMenuService, MenuId, MenuItemAction, SubmenuItemAction } from '@/platform/actions/common/actions.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/platform/contextview/browser/contextView.js';
+import { WorkbenchHoverDelegate } from '@/platform/hover/browser/hover.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { ServiceCollection } from '@/platform/instantiation/common/serviceCollection.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { INotificationService } from '@/platform/notification/common/notification.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
 
-import { IActivity, IBadge, NumberBadge } from '@/vs/workbench/services/activity/common/activity.js';
+import { IActivity, IBadge, NumberBadge } from '@/workbench/services/activity/common/activity.js';
 
 /** The activity reported for the entries of a {@link MenuActivityBar}, by the command of the entry. */
 export interface IMenuActivityBarActivities {

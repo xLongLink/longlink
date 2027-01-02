@@ -3,43 +3,43 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IPeekViewService } from '@/vs/editor/contrib/peekView/browser/peekViewService.js';
-import * as dom from '@/vs/base/browser/dom.js';
-import { IMouseEvent } from '@/vs/base/browser/mouseEvent.js';
+import { IPeekViewService } from '@/editor/contrib/peekView/browser/peekViewService.js';
+import * as dom from '@/base/browser/dom.js';
+import { IMouseEvent } from '@/base/browser/mouseEvent.js';
 import { Orientation } from '@/ui/base/sash/sash.js';
 import { Sizing, SplitView } from '@/ui/base/splitview/splitview.js';
-import { Color } from '@/vs/base/common/color.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { FuzzyScore } from '@/vs/base/common/filters.js';
-import { KeyCode } from '@/vs/base/common/keyCodes.js';
-import { DisposableStore, dispose, IDisposable, IReference } from '@/vs/base/common/lifecycle.js';
-import { Schemas } from '@/vs/base/common/network.js';
-import { basenameOrAuthority, dirname } from '@/vs/base/common/resources.js';
+import { Color } from '@/base/common/color.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { FuzzyScore } from '@/base/common/filters.js';
+import { KeyCode } from '@/base/common/keyCodes.js';
+import { DisposableStore, dispose, IDisposable, IReference } from '@/base/common/lifecycle.js';
+import { Schemas } from '@/base/common/network.js';
+import { basenameOrAuthority, dirname } from '@/base/common/resources.js';
 import '@/ui/editor/gotoSymbol/peek/referencesWidget.css';
-import { DataTransfers, IDragAndDropData } from '@/vs/base/browser/dnd.js';
+import { DataTransfers, IDragAndDropData } from '@/base/browser/dnd.js';
 import { ElementsDragAndDropData } from '@/ui/base/list/listView.js';
 import { ITreeDragAndDrop, ITreeDragOverReaction } from '@/ui/base/tree/tree.js';
-import * as nls from '@/vs/nls.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { ILabelService } from '@/vs/platform/label/common/label.js';
-import { IWorkbenchAsyncDataTreeOptions, WorkbenchAsyncDataTree } from '@/vs/platform/list/browser/listService.js';
-import { withSelection } from '@/vs/platform/opener/common/opener.js';
-import { IColorTheme, IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import * as nls from '@/nls.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { ILabelService } from '@/platform/label/common/label.js';
+import { IWorkbenchAsyncDataTreeOptions, WorkbenchAsyncDataTree } from '@/platform/list/browser/listService.js';
+import { withSelection } from '@/platform/opener/common/opener.js';
+import { IColorTheme, IThemeService } from '@/platform/theme/common/themeService.js';
 
-import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { ICodeEditor } from '@/editor/browser/editorBrowser.js';
 import { EmbeddedCodeEditorWidget } from '@/ui/editor/widget/codeEditor/embeddedCodeEditorWidget.js';
-import { IEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
-import { IRange, Range } from '@/vs/editor/common/core/range.js';
-import { ScrollType } from '@/vs/editor/common/editorCommon.js';
-import { Location } from '@/vs/editor/common/languages.js';
-import { PLAINTEXT_LANGUAGE_ID } from '@/vs/editor/common/languages/modesRegistry.js';
-import { IModelDeltaDecoration, TrackedRangeStickiness } from '@/vs/editor/common/model.js';
-import { ModelDecorationOptions, TextModel } from '@/vs/editor/common/model/textModel.js';
-import { ITextEditorModel, ITextModelService } from '@/vs/editor/common/services/resolverService.js';
+import { IEditorOptions } from '@/editor/common/config/editorOptions.js';
+import { IRange, Range } from '@/editor/common/core/range.js';
+import { ScrollType } from '@/editor/common/editorCommon.js';
+import { Location } from '@/editor/common/languages.js';
+import { PLAINTEXT_LANGUAGE_ID } from '@/editor/common/languages/modesRegistry.js';
+import { IModelDeltaDecoration, TrackedRangeStickiness } from '@/editor/common/model.js';
+import { ModelDecorationOptions, TextModel } from '@/editor/common/model/textModel.js';
+import { ITextEditorModel, ITextModelService } from '@/editor/common/services/resolverService.js';
 import * as peekView from '@/ui/editor/peekView/peekView.js';
-import { FileReferences, OneReference, ReferencesModel } from '@/vs/editor/contrib/gotoSymbol/browser/referencesModel.js';
+import { FileReferences, OneReference, ReferencesModel } from '@/editor/contrib/gotoSymbol/browser/referencesModel.js';
 import {
     AccessibilityProvider,
     DataSource,

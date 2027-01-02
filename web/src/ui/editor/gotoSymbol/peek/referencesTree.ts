@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@/vs/base/browser/dom.js';
-import { IKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import * as dom from '@/base/browser/dom.js';
+import { IKeyboardEvent } from '@/base/browser/keyboardEvent.js';
 import { CountBadge } from '@/ui/base/countBadge/countBadge.js';
 import { HighlightedLabel } from '@/ui/base/highlightedlabel/highlightedLabel.js';
 import { IconLabel } from '@/ui/base/iconLabel/iconLabel.js';
@@ -15,17 +15,17 @@ import {
 } from '@/ui/base/list/list.js';
 import { IListAccessibilityProvider } from '@/ui/base/list/listWidget.js';
 import { IAsyncDataSource, ITreeNode, ITreeRenderer } from '@/ui/base/tree/tree.js';
-import { createMatches, FuzzyScore, IMatch } from '@/vs/base/common/filters.js';
-import { Disposable } from '@/vs/base/common/lifecycle.js';
-import { basename, dirname } from '@/vs/base/common/resources.js';
-import { localize } from '@/vs/nls.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { ILabelService } from '@/vs/platform/label/common/label.js';
-import { defaultCountBadgeStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
+import { createMatches, FuzzyScore, IMatch } from '@/base/common/filters.js';
+import { Disposable } from '@/base/common/lifecycle.js';
+import { basename, dirname } from '@/base/common/resources.js';
+import { localize } from '@/nls.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { ILabelService } from '@/platform/label/common/label.js';
+import { defaultCountBadgeStyles } from '@/platform/theme/browser/defaultStyles.js';
 
-import { ITextModelService } from '@/vs/editor/common/services/resolverService.js';
-import { FileReferences, OneReference, ReferencesModel } from '@/vs/editor/contrib/gotoSymbol/browser/referencesModel.js';
+import { ITextModelService } from '@/editor/common/services/resolverService.js';
+import { FileReferences, OneReference, ReferencesModel } from '@/editor/contrib/gotoSymbol/browser/referencesModel.js';
 
 //#region data source
 

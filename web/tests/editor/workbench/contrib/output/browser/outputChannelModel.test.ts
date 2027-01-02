@@ -5,22 +5,22 @@
 
 import * as assert from 'assert';
 
-import { asPromise } from '@/vs/base/common/async.js';
-import { Emitter } from '@/vs/base/common/event.js';
-import { Disposable } from '@/vs/base/common/lifecycle.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { asPromise } from '@/base/common/async.js';
+import { Emitter } from '@/base/common/event.js';
+import { Disposable } from '@/base/common/lifecycle.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ILanguageService } from '@/vs/editor/common/languages/language.js';
-import { TextModel } from '@/vs/editor/common/model/textModel.js';
-import { IEditorWorkerService } from '@/vs/editor/common/services/editorWorker.js';
-import { IModelService } from '@/vs/editor/common/services/model.js';
-import { LogLevel } from '@/vs/platform/log/common/log.js';
+import { ILanguageService } from '@/editor/common/languages/language.js';
+import { TextModel } from '@/editor/common/model/textModel.js';
+import { IEditorWorkerService } from '@/editor/common/services/editorWorker.js';
+import { IModelService } from '@/editor/common/services/model.js';
+import { LogLevel } from '@/platform/log/common/log.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 
 import {
     AbstractFileOutputChannelModel,
     parseLogEntryAt
-} from '@/vs/workbench/contrib/output/common/outputChannelModel.js';
+} from '@/workbench/contrib/output/common/outputChannelModel.js';
 import { workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 
 suite('Logs Parsing', () => {

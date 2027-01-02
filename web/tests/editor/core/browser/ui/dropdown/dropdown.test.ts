@@ -5,15 +5,15 @@
 
 import assert from 'assert';
 
-import { IContextMenuDelegate, IContextMenuProvider } from '@/vs/base/browser/contextmenu.js';
-import { $ } from '@/vs/base/browser/dom.js';
+import { IContextMenuDelegate, IContextMenuProvider } from '@/base/browser/contextmenu.js';
+import { $ } from '@/base/browser/dom.js';
 import {
     CONTEXT_VIEW_MENU_MOTION_CLASS,
     contextViewMenuCloseAnimation,
     IContextViewCloseAnimation
 } from '@/ui/base/contextview/contextview.js';
 import { DropdownMenu } from '@/ui/base/dropdown/dropdown.js';
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 suite('DropdownMenu', () => {

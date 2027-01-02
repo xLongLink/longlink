@@ -3,26 +3,26 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Dimension } from '@/vs/base/browser/dom.js';
-import { disposableTimeout, timeout } from '@/vs/base/common/async.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { Event, ValueWithChangeEvent } from '@/vs/base/common/event.js';
-import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { URI } from '@/vs/base/common/uri.js';
-import { IDiffProviderFactoryService } from '@/vs/editor/browser/widget/diffEditor/diffProviderFactoryService.js';
-import { RefCounted } from '@/vs/editor/browser/widget/diffEditor/utils.js';
+import { Dimension } from '@/base/browser/dom.js';
+import { disposableTimeout, timeout } from '@/base/common/async.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { Event, ValueWithChangeEvent } from '@/base/common/event.js';
+import { DisposableStore, toDisposable } from '@/base/common/lifecycle.js';
+import { URI } from '@/base/common/uri.js';
+import { IDiffProviderFactoryService } from '@/editor/browser/widget/diffEditor/diffProviderFactoryService.js';
+import { RefCounted } from '@/editor/browser/widget/diffEditor/utils.js';
 import {
     DiffItemSource,
     IDocumentDiffItem,
     IMultiDiffEditorModel
-} from '@/vs/editor/browser/widget/multiDiffEditor/model.js';
+} from '@/editor/browser/widget/multiDiffEditor/model.js';
 import {
     IDocumentDiff,
     IDocumentDiffProvider,
     IDocumentDiffProviderOptions
-} from '@/vs/editor/common/diff/documentDiffProvider.js';
-import { linesDiffComputers } from '@/vs/editor/common/diff/linesDiffComputers.js';
-import { ITextModel } from '@/vs/editor/common/model.js';
+} from '@/editor/common/diff/documentDiffProvider.js';
+import { linesDiffComputers } from '@/editor/common/diff/linesDiffComputers.js';
+import { ITextModel } from '@/editor/common/model.js';
 
 import {
     ComponentFixtureContext,

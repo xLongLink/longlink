@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { ActionRunner, IAction, IActionRunner, IRunEvent, Separator } from '@/vs/base/common/actions.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Emitter } from '@/vs/base/common/event.js';
-import { KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
-import { Disposable, DisposableMap, DisposableStore, dispose, IDisposable } from '@/vs/base/common/lifecycle.js';
-import * as types from '@/vs/base/common/types.js';
-import * as DOM from '@/vs/base/browser/dom.js';
-import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import { ActionRunner, IAction, IActionRunner, IRunEvent, Separator } from '@/base/common/actions.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { Emitter } from '@/base/common/event.js';
+import { KeyCode, KeyMod } from '@/base/common/keyCodes.js';
+import { Disposable, DisposableMap, DisposableStore, dispose, IDisposable } from '@/base/common/lifecycle.js';
+import * as types from '@/base/common/types.js';
+import * as DOM from '@/base/browser/dom.js';
+import { StandardKeyboardEvent } from '@/base/browser/keyboardEvent.js';
 import { IHoverDelegate } from '@/ui/base/hover/hoverDelegate.js';
 import { createInstantHoverDelegate } from '@/ui/base/hover/hoverDelegateFactory.js';
 import { ActionViewItem, BaseActionViewItem, IActionViewItemOptions } from '@/ui/base/actionbar/actionViewItems.js';

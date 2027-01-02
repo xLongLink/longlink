@@ -5,23 +5,23 @@
 
 import assert from 'assert';
 
-import { SubmenuAction } from '@/vs/base/common/actions.js';
-import { asPromise } from '@/vs/base/common/async.js';
-import { Schemas } from '@/vs/base/common/network.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { SubmenuAction } from '@/base/common/actions.js';
+import { asPromise } from '@/base/common/async.js';
+import { Schemas } from '@/base/common/network.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { Selection } from '@/vs/editor/common/core/selection.js';
-import { ITextModel } from '@/vs/editor/common/model.js';
-import { IModelService } from '@/vs/editor/common/services/model.js';
-import { ICommandService } from '@/vs/platform/commands/common/commands.js';
-import { IEditorOptions, TextEditorSelectionRevealType } from '@/vs/platform/editor/common/editor.js';
+import { Selection } from '@/editor/common/core/selection.js';
+import { ITextModel } from '@/editor/common/model.js';
+import { IModelService } from '@/editor/common/services/model.js';
+import { ICommandService } from '@/platform/commands/common/commands.js';
+import { IEditorOptions, TextEditorSelectionRevealType } from '@/platform/editor/common/editor.js';
 
-import { IEditorGroupsView, IEditorGroupView } from '@/vs/workbench/browser/parts/editor/editor.js';
+import { IEditorGroupsView, IEditorGroupView } from '@/workbench/browser/parts/editor/editor.js';
 import {
     createEditorTypeActions,
     getAvailableEditorTypes
-} from '@/vs/workbench/browser/parts/editor/editorTypePicker.js';
+} from '@/workbench/browser/parts/editor/editorTypePicker.js';
 import { TextEditorPaneSelection } from '@/ui/workbench/parts/editor/textEditor.js';
 import {
     DEFAULT_EDITOR_ASSOCIATION,
@@ -30,8 +30,8 @@ import {
     IEditorPane,
     IEditorPaneSelection,
     IUntypedEditorInput
-} from '@/vs/workbench/common/editor.js';
-import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+} from '@/workbench/common/editor.js';
+import { EditorInput } from '@/workbench/common/editor/editorInput.js';
 import {
     EditorMatches,
     EditorMatchRuleSource,
@@ -39,8 +39,8 @@ import {
     IEditorResolverServiceGetEditorMatchesOptions,
     RegisteredEditorInfo,
     RegisteredEditorPriority
-} from '@/vs/workbench/services/editor/common/editorResolverService.js';
-import { IEditorService, PreferredGroup, SIDE_GROUP } from '@/vs/workbench/services/editor/common/editorService.js';
+} from '@/workbench/services/editor/common/editorResolverService.js';
+import { IEditorService, PreferredGroup, SIDE_GROUP } from '@/workbench/services/editor/common/editorService.js';
 
 suite('Editor Type Picker', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

@@ -2,9 +2,9 @@
  *  Copyright (c) Microsoft Corporation. All rights reserved.
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
-import { n } from '@/vs/base/browser/dom.js';
-import { Emitter } from '@/vs/base/common/event.js';
-import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { n } from '@/base/browser/dom.js';
+import { Emitter } from '@/base/common/event.js';
+import { Disposable } from '@/base/common/lifecycle.js';
 import {
     autorun,
     constObservable,
@@ -13,25 +13,25 @@ import {
     IObservable,
     IReader,
     observableValue
-} from '@/vs/base/common/observable.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+} from '@/base/common/observable.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
 
-import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
-import { ObservableCodeEditor, observableCodeEditor } from '@/vs/editor/browser/observableCodeEditor.js';
+import { ICodeEditor } from '@/editor/browser/editorBrowser.js';
+import { ObservableCodeEditor, observableCodeEditor } from '@/editor/browser/observableCodeEditor.js';
 import {
     LineSource,
     renderLines,
     RenderOptions
-} from '@/vs/editor/browser/widget/diffEditor/components/diffEditorViewZones/renderLines.js';
-import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
-import { Rect } from '@/vs/editor/common/core/2d/rect.js';
-import { LineRange } from '@/vs/editor/common/core/ranges/lineRange.js';
-import { InlineCompletionHintStyle } from '@/vs/editor/common/languages.js';
-import { ILanguageService } from '@/vs/editor/common/languages/language.js';
-import { LineTokens, TokenArray } from '@/vs/editor/common/tokens/lineTokens.js';
-import { InlineSuggestHint } from '@/vs/editor/contrib/inlineCompletions/browser/model/inlineSuggestionItem.js';
-import { InlineCompletionEditorType } from '@/vs/editor/contrib/inlineCompletions/browser/model/provideInlineCompletions.js';
-import { IInlineEditsView, InlineEditClickEvent, InlineEditTabAction } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsViewInterface.js';
+} from '@/editor/browser/widget/diffEditor/components/diffEditorViewZones/renderLines.js';
+import { EditorOption } from '@/editor/common/config/editorOptions.js';
+import { Rect } from '@/editor/common/core/2d/rect.js';
+import { LineRange } from '@/editor/common/core/ranges/lineRange.js';
+import { InlineCompletionHintStyle } from '@/editor/common/languages.js';
+import { ILanguageService } from '@/editor/common/languages/language.js';
+import { LineTokens, TokenArray } from '@/editor/common/tokens/lineTokens.js';
+import { InlineSuggestHint } from '@/editor/contrib/inlineCompletions/browser/model/inlineSuggestionItem.js';
+import { InlineCompletionEditorType } from '@/editor/contrib/inlineCompletions/browser/model/provideInlineCompletions.js';
+import { IInlineEditsView, InlineEditClickEvent, InlineEditTabAction } from '@/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsViewInterface.js';
 import {
     getEditorBackgroundColor,
     getEditorBlendedColor,
@@ -39,8 +39,8 @@ import {
     inlineEditIndicatorPrimaryBackground,
     inlineEditIndicatorSecondaryBackground,
     inlineEditIndicatorSuccessfulBackground
-} from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/theme.js';
-import { getContentRenderWidth, maxContentWidthInRange, rectToProps } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/utils/utils.js';
+} from '@/editor/contrib/inlineCompletions/browser/view/inlineEdits/theme.js';
+import { getContentRenderWidth, maxContentWidthInRange, rectToProps } from '@/editor/contrib/inlineCompletions/browser/view/inlineEdits/utils/utils.js';
 
 const MIN_END_OF_LINE_PADDING = 14;
 const PADDING_VERTICALLY = 0;

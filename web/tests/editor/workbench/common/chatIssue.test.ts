@@ -7,7 +7,7 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { computeAggregateIssueIcon, computeIssueIcon } from '@/vs/workbench/common/chatIssue.js';
+import { computeAggregateIssueIcon, computeIssueIcon } from '@/workbench/common/chatIssue.js';
 
 suite('Chat Issue Icons', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

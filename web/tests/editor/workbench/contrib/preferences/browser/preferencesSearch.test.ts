@@ -5,22 +5,22 @@
 
 import assert from 'assert';
 
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { TfIdfCalculator } from '@/vs/base/common/tfIdf.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { TfIdfCalculator } from '@/base/common/tfIdf.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 import * as sinon from 'sinon';
 
-import { PreferencesSearchService } from '@/vs/workbench/contrib/preferences/browser/preferencesSearch.js';
+import { PreferencesSearchService } from '@/workbench/contrib/preferences/browser/preferencesSearch.js';
 import {
     ISetting,
     ISettingsEditorModel,
     ISettingsGroup
-} from '@/vs/workbench/services/preferences/common/preferences.js';
-import { nullRange } from '@/vs/workbench/services/preferences/common/preferencesModels.js';
+} from '@/workbench/services/preferences/common/preferences.js';
+import { nullRange } from '@/workbench/services/preferences/common/preferencesModels.js';
 
 suite('PreferencesSearchService', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

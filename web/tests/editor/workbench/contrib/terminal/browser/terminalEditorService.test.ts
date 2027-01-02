@@ -5,26 +5,26 @@
 
 import { deepStrictEqual } from 'assert';
 
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { Schemas } from '@/vs/base/common/network.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { Schemas } from '@/base/common/network.js';
+import { URI } from '@/base/common/uri.js';
 import { upcastPartial } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
+import { SyncDescriptor } from '@/platform/instantiation/common/descriptors.js';
 
-import { EditorCloseContext, IEditorCloseEvent } from '@/vs/workbench/common/editor.js';
-import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
-import { ITerminalInstance, ITerminalInstanceService } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
-import { TerminalEditorInput } from '@/vs/workbench/contrib/terminal/browser/terminalEditorInput.js';
-import { TerminalEditorService } from '@/vs/workbench/contrib/terminal/browser/terminalEditorService.js';
-import { EditorService } from '@/vs/workbench/services/editor/browser/editorService.js';
+import { EditorCloseContext, IEditorCloseEvent } from '@/workbench/common/editor.js';
+import { EditorInput } from '@/workbench/common/editor/editorInput.js';
+import { ITerminalInstance, ITerminalInstanceService } from '@/workbench/contrib/terminal/browser/terminal.js';
+import { TerminalEditorInput } from '@/workbench/contrib/terminal/browser/terminalEditorInput.js';
+import { TerminalEditorService } from '@/workbench/contrib/terminal/browser/terminalEditorService.js';
+import { EditorService } from '@/workbench/services/editor/browser/editorService.js';
 import {
     GroupDirection,
     IEditorGroup,
     IEditorGroupsService
-} from '@/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+} from '@/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/workbench/services/editor/common/editorService.js';
 import {
     createEditorPart,
     registerTestEditor,

@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Color } from '@/vs/base/common/color.js';
-import { BugIndicatingError } from '@/vs/base/common/errors.js';
-import { IColorTheme } from '@/vs/platform/theme/common/themeService.js';
+import { Color } from '@/base/common/color.js';
+import { BugIndicatingError } from '@/base/common/errors.js';
+import { IColorTheme } from '@/platform/theme/common/themeService.js';
 
 import {
     editorBracketHighlightingForeground1,
@@ -26,9 +26,9 @@ import {
     editorBracketPairGuideBackground4,
     editorBracketPairGuideBackground5,
     editorBracketPairGuideBackground6
-} from '@/vs/editor/common/core/editorColorRegistry.js';
-import { BracketPairGuidesClassNames } from '@/vs/editor/common/model/guidesTextModelPart.js';
-import { IndentGuide } from '@/vs/editor/common/textModelGuides.js';
+} from '@/editor/common/core/editorColorRegistry.js';
+import { BracketPairGuidesClassNames } from '@/editor/common/model/guidesTextModelPart.js';
+import { IndentGuide } from '@/editor/common/textModelGuides.js';
 import { BracketGuideInput } from '@/ui/editor/viewParts/editorViewGpu/editorViewTypes.js';
 
 export class EditorViewBracketGuideColors {

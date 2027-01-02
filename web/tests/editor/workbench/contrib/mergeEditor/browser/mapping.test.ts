@@ -6,11 +6,11 @@
 import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { Position } from '@/vs/editor/common/core/position.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { TextLength } from '@/vs/editor/common/core/text/textLength.js';
+import { Position } from '@/editor/common/core/position.js';
+import { Range } from '@/editor/common/core/range.js';
+import { TextLength } from '@/editor/common/core/text/textLength.js';
 
-import { DocumentRangeMap, RangeMapping } from '@/vs/workbench/contrib/mergeEditor/browser/model/mapping.js';
+import { DocumentRangeMap, RangeMapping } from '@/workbench/contrib/mergeEditor/browser/model/mapping.js';
 
 suite('merge editor mapping', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

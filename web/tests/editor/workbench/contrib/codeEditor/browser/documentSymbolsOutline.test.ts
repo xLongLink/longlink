@@ -5,38 +5,38 @@
 
 import assert from 'assert';
 
-import { asPromise, Barrier, DeferredPromise, timeout } from '@/vs/base/common/async.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { asPromise, Barrier, DeferredPromise, timeout } from '@/base/common/async.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { Disposable, DisposableStore } from '@/base/common/lifecycle.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { Selection } from '@/vs/editor/common/core/selection.js';
-import { ICodeEditorViewState } from '@/vs/editor/common/editorCommon.js';
-import { DocumentSymbol, SymbolKind } from '@/vs/editor/common/languages.js';
-import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
-import { IMarkerDecorationsService } from '@/vs/editor/common/services/markerDecorations.js';
-import { ITextResourceConfigurationService } from '@/vs/editor/common/services/textResourceConfiguration.js';
+import { ICodeEditorService } from '@/editor/browser/services/codeEditorService.js';
+import { Range } from '@/editor/common/core/range.js';
+import { Selection } from '@/editor/common/core/selection.js';
+import { ICodeEditorViewState } from '@/editor/common/editorCommon.js';
+import { DocumentSymbol, SymbolKind } from '@/editor/common/languages.js';
+import { ILanguageFeaturesService } from '@/editor/common/services/languageFeatures.js';
+import { IMarkerDecorationsService } from '@/editor/common/services/markerDecorations.js';
+import { ITextResourceConfigurationService } from '@/editor/common/services/textResourceConfiguration.js';
 import {
     IOutlineModelService,
     OutlineElement,
     OutlineModelService
-} from '@/vs/editor/contrib/documentSymbols/browser/outlineModel.js';
+} from '@/editor/contrib/documentSymbols/browser/outlineModel.js';
 import { withAsyncTestCodeEditor } from '@web/tests/editor/editor/browser/testCodeEditor.js';
 import { createModelServices, instantiateTextModel } from '@web/tests/editor/editor/common/testTextModel.js';
-import { TextEditorSelectionRevealType } from '@/vs/platform/editor/common/editor.js';
+import { TextEditorSelectionRevealType } from '@/platform/editor/common/editor.js';
 import { stub } from 'sinon';
 
 import {
     codeEditorDocumentSymbolAdapter,
     customTextEditorDocumentSymbolAdapter
-} from '@/vs/workbench/contrib/codeEditor/browser/outline/documentSymbolEditor.js';
-import { DocumentSymbolsOutline } from '@/vs/workbench/contrib/codeEditor/browser/outline/documentSymbolsOutline.js';
-import { ICustomTextEditorNavigation } from '@/vs/workbench/contrib/customEditor/common/customTextEditorNavigation.js';
-import { IEditorService, SIDE_GROUP } from '@/vs/workbench/services/editor/common/editorService.js';
-import { OutlineTarget } from '@/vs/workbench/services/outline/browser/outline.js';
+} from '@/workbench/contrib/codeEditor/browser/outline/documentSymbolEditor.js';
+import { DocumentSymbolsOutline } from '@/workbench/contrib/codeEditor/browser/outline/documentSymbolsOutline.js';
+import { ICustomTextEditorNavigation } from '@/workbench/contrib/customEditor/common/customTextEditorNavigation.js';
+import { IEditorService, SIDE_GROUP } from '@/workbench/services/editor/common/editorService.js';
+import { OutlineTarget } from '@/workbench/services/outline/browser/outline.js';
 
 suite('DocumentSymbolsOutline adapters', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

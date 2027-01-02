@@ -5,15 +5,15 @@
 
 import * as assert from 'assert';
 
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { derivedHandleChanges, IObservable } from '@/vs/base/common/observable.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { derivedHandleChanges, IObservable } from '@/base/common/observable.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
-import { ObservableCodeEditor, observableCodeEditor } from '@/vs/editor/browser/observableCodeEditor.js';
-import { Position } from '@/vs/editor/common/core/position.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { ViewModel } from '@/vs/editor/common/viewModel/viewModelImpl.js';
+import { ICodeEditor } from '@/editor/browser/editorBrowser.js';
+import { ObservableCodeEditor, observableCodeEditor } from '@/editor/browser/observableCodeEditor.js';
+import { Position } from '@/editor/common/core/position.js';
+import { Range } from '@/editor/common/core/range.js';
+import { ViewModel } from '@/editor/common/viewModel/viewModelImpl.js';
 import { withTestCodeEditor } from '@web/tests/editor/editor/browser/testCodeEditor.js';
 
 suite('CodeEditorWidget', () => {

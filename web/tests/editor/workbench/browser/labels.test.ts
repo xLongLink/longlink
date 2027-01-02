@@ -5,20 +5,20 @@
 
 import assert from 'assert';
 
-import { $, append, getWindow } from '@/vs/base/browser/dom.js';
-import { mainWindow } from '@/vs/base/browser/window.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { $, append, getWindow } from '@/base/browser/dom.js';
+import { mainWindow } from '@/base/browser/window.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import { TestThemeService } from '@web/tests/editor/platform/theme/common/testThemeService.js';
-import { UnthemedProductIconTheme } from '@/vs/platform/theme/browser/iconsStyleSheet.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { UnthemedProductIconTheme } from '@/platform/theme/browser/iconsStyleSheet.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
 
 import { DEFAULT_LABELS_CONTAINER, ResourceLabels } from '@/ui/workbench/labels.js';
-import { DecorationsService } from '@/vs/workbench/services/decorations/browser/decorationsService.js';
-import { IDecorationData, IDecorationsService } from '@/vs/workbench/services/decorations/common/decorations.js';
+import { DecorationsService } from '@/workbench/services/decorations/browser/decorationsService.js';
+import { IDecorationData, IDecorationsService } from '@/workbench/services/decorations/common/decorations.js';
 import { workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 
 suite('Resource labels - text badges', () => {

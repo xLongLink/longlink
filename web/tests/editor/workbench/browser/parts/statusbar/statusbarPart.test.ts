@@ -5,19 +5,19 @@
 
 import assert from 'assert';
 
-import { $ } from '@/vs/base/browser/dom.js';
+import { $ } from '@/base/browser/dom.js';
 import { IManagedHoverOptions } from '@/ui/base/hover/hover.js';
-import { mainWindow } from '@/vs/base/browser/window.js';
-import { Emitter } from '@/vs/base/common/event.js';
+import { mainWindow } from '@/base/browser/window.js';
+import { Emitter } from '@/base/common/event.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ConfigurationTarget, IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { ContextKeyService } from '@/vs/platform/contextkey/browser/contextKeyService.js';
-import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
+import { ConfigurationTarget, IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { ContextKeyService } from '@/platform/contextkey/browser/contextKeyService.js';
+import { IHoverService } from '@/platform/hover/browser/hover.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 import { TestColorTheme, TestThemeService } from '@web/tests/editor/platform/theme/common/testThemeService.js';
-import { WorkbenchState } from '@/vs/platform/workspace/common/workspace.js';
+import { WorkbenchState } from '@/platform/workspace/common/workspace.js';
 
 import { StatusbarEntryItem } from '@/ui/workbench/parts/statusbar/statusbarItem.js';
 import { MainStatusbarPart } from '@/ui/workbench/parts/statusbar/statusbarPart.js';
@@ -27,9 +27,9 @@ import {
     STATUS_BAR_BACKGROUND,
     STATUS_BAR_INACTIVE_BACKGROUND,
     STATUS_BAR_NO_FOLDER_BACKGROUND
-} from '@/vs/workbench/common/theme.js';
-import { ActivityBarPosition, LayoutSettings } from '@/vs/workbench/services/layout/browser/layoutService.js';
-import { ShowTooltipCommand } from '@/vs/workbench/services/statusbar/browser/statusbar.js';
+} from '@/workbench/common/theme.js';
+import { ActivityBarPosition, LayoutSettings } from '@/workbench/services/layout/browser/layoutService.js';
+import { ShowTooltipCommand } from '@/workbench/services/statusbar/browser/statusbar.js';
 import { TestContextService, TestStorageService } from '@web/tests/editor/workbench/common/workbenchTestServices.js';
 import {
     TestContextMenuService,

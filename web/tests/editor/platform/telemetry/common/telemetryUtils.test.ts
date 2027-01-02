@@ -12,8 +12,8 @@ import {
     normalizeModelRouterTelemetryId,
     TelemetryConfiguration,
     TelemetryLevel
-} from '@/vs/platform/telemetry/common/telemetry.js';
-import { cleanData, cleanRemoteAuthority, getTelemetryLevel } from '@/vs/platform/telemetry/common/telemetryUtils.js';
+} from '@/platform/telemetry/common/telemetry.js';
+import { cleanData, cleanRemoteAuthority, getTelemetryLevel } from '@/platform/telemetry/common/telemetryUtils.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 
 suite('TelemetryUtils', () => {

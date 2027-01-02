@@ -5,14 +5,14 @@
 
 import { deepStrictEqual } from 'assert';
 
-import { importXterm } from '@/vs/workbench/contrib/terminal/browser/xterm/xtermAddonImporter.js';
-import { OperatingSystem } from '@/vs/base/common/platform.js';
+import { importXterm } from '@/workbench/contrib/terminal/browser/xterm/xtermAddonImporter.js';
+import { OperatingSystem } from '@/base/common/platform.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import { TestXtermLogger } from '@web/tests/editor/platform/terminal/common/terminalTestHelpers.js';
 import type { Terminal } from '@xterm/xterm';
 
-import { writeP } from '@/vs/workbench/contrib/terminal/browser/terminalTestHelpers.js';
-import { LineDataEventAddon } from '@/vs/workbench/contrib/terminal/browser/xterm/lineDataEventAddon.js';
+import { writeP } from '@/workbench/contrib/terminal/browser/terminalTestHelpers.js';
+import { LineDataEventAddon } from '@/workbench/contrib/terminal/browser/xterm/lineDataEventAddon.js';
 
 suite('LineDataEventAddon', () => {
     let xterm: Terminal;

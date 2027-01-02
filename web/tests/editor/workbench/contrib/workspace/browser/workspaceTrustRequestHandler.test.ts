@@ -5,40 +5,40 @@
 
 import assert from 'assert';
 
-import { asPromise, DeferredPromise } from '@/vs/base/common/async.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { asPromise, DeferredPromise } from '@/base/common/async.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { AGENT_HOST_SCHEME } from '@/vs/platform/agentHost/common/agentHostUri.js';
-import { ICommandService } from '@/vs/platform/commands/common/commands.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IDialogService, IPrompt } from '@/vs/platform/dialogs/common/dialogs.js';
-import { IFileService } from '@/vs/platform/files/common/files.js';
-import { ILabelService } from '@/vs/platform/label/common/label.js';
-import { IProductService } from '@/vs/platform/product/common/productService.js';
-import { IStorageService } from '@/vs/platform/storage/common/storage.js';
+import { AGENT_HOST_SCHEME } from '@/platform/agentHost/common/agentHostUri.js';
+import { ICommandService } from '@/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IDialogService, IPrompt } from '@/platform/dialogs/common/dialogs.js';
+import { IFileService } from '@/platform/files/common/files.js';
+import { ILabelService } from '@/platform/label/common/label.js';
+import { IProductService } from '@/platform/product/common/productService.js';
+import { IStorageService } from '@/platform/storage/common/storage.js';
 import {
     isSingleFolderWorkspaceIdentifier,
     Workspace,
     WorkspaceFolder
-} from '@/vs/platform/workspace/common/workspace.js';
+} from '@/platform/workspace/common/workspace.js';
 import {
     IWorkspaceTrustEnablementService,
     IWorkspaceTrustManagementService,
     IWorkspaceTrustRequestService,
     ResourceTrustRequestOptions
-} from '@/vs/platform/workspace/common/workspaceTrust.js';
+} from '@/platform/workspace/common/workspaceTrust.js';
 import { stub } from 'sinon';
 
 import {
     WorkspaceTrustRequestHandler,
     WorkspaceTrustUXHandler
-} from '@/vs/workbench/contrib/workspace/browser/workspace.contribution.js';
-import { IBannerService } from '@/vs/workbench/services/banner/browser/bannerService.js';
-import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
-import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
-import { IStatusbarService } from '@/vs/workbench/services/statusbar/browser/statusbar.js';
+} from '@/workbench/contrib/workspace/browser/workspace.contribution.js';
+import { IBannerService } from '@/workbench/services/banner/browser/bannerService.js';
+import { IWorkbenchEnvironmentService } from '@/workbench/services/environment/common/environmentService.js';
+import { IHostService } from '@/workbench/services/host/browser/host.js';
+import { IStatusbarService } from '@/workbench/services/statusbar/browser/statusbar.js';
 import { TestContextService, TestWorkspaceTrustManagementService } from '@web/tests/editor/workbench/common/workbenchTestServices.js';
 
 suite('WorkspaceTrustRequestHandler', () => {

@@ -5,17 +5,17 @@
 
 import assert from 'assert';
 
-import { Event } from '@/vs/base/common/event.js';
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { Event } from '@/base/common/event.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { IViewBadge, IViewDescriptorService, ViewContainerLocation } from '@/vs/workbench/common/views.js';
-import { IWebviewService } from '@/vs/workbench/contrib/webview/browser/webview.js';
+import { IViewBadge, IViewDescriptorService, ViewContainerLocation } from '@/workbench/common/views.js';
+import { IWebviewService } from '@/workbench/contrib/webview/browser/webview.js';
 import { WebviewViewPane } from '@/ui/features/webviewView/webviewViewPane.js';
-import { IWebviewViewService } from '@/vs/workbench/contrib/webviewView/browser/webviewViewService.js';
-import { IActivityService } from '@/vs/workbench/services/activity/common/activity.js';
-import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
+import { IWebviewViewService } from '@/workbench/contrib/webviewView/browser/webviewViewService.js';
+import { IActivityService } from '@/workbench/services/activity/common/activity.js';
+import { IViewsService } from '@/workbench/services/views/common/viewsService.js';
 import { TestViewsService, workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 
 class TestViewDescriptorService extends mock<IViewDescriptorService>() {

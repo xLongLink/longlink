@@ -5,25 +5,25 @@
 
 import assert from 'assert';
 
-import { DeferredPromise, timeout } from '@/vs/base/common/async.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { constObservable, observableValue } from '@/vs/base/common/observable.js';
+import { DeferredPromise, timeout } from '@/base/common/async.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { constObservable, observableValue } from '@/base/common/observable.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
+import { IAccessibilityService } from '@/platform/accessibility/common/accessibility.js';
 import { TestColorTheme } from '@web/tests/editor/platform/theme/common/testThemeService.js';
-import { getColorRegistry } from '@/vs/platform/theme/common/colorRegistry.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
-import { IUserInteractionService } from '@/vs/platform/userInteraction/browser/userInteractionService.js';
+import { getColorRegistry } from '@/platform/theme/common/colorRegistry.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
+import { IUserInteractionService } from '@/platform/userInteraction/browser/userInteractionService.js';
 import * as sinon from 'sinon';
 
-import { Position } from '@/vs/editor/common/core/position.js';
-import { TextModelValueReference } from '@/vs/editor/contrib/inlineCompletions/browser/model/textModelValueReference.js';
+import { Position } from '@/editor/common/core/position.js';
+import { TextModelValueReference } from '@/editor/contrib/inlineCompletions/browser/model/textModelValueReference.js';
 import {
     InlineSuggestionGutterMenuData,
     SimpleInlineSuggestModel
 } from '@/ui/editor/inlineCompletions/view/inlineEdits/components/gutterIndicatorView.js';
-import { InlineEditsOnboardingExperience } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsNewUsers.js';
-import { InlineEditTabAction } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsViewInterface.js';
+import { InlineEditsOnboardingExperience } from '@/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsNewUsers.js';
+import { InlineEditTabAction } from '@/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsViewInterface.js';
 import { LongDistancePreviewEditor } from '@/ui/editor/inlineCompletions/view/inlineEdits/inlineEditsViews/longDistanceHint/longDistancePreviewEditor.js';
 import { InlineSuggestionsView } from '@/ui/editor/inlineCompletions/view/inlineSuggestionsView.js';
 import {

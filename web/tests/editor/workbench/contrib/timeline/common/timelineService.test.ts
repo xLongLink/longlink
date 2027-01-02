@@ -6,11 +6,11 @@
 import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { NullLogService } from '@/vs/platform/log/common/log.js';
+import { NullLogService } from '@/platform/log/common/log.js';
 import { MockContextKeyService } from '@web/tests/editor/platform/keybinding/common/mockKeybindingService.js';
 
-import { TimelineProvidersChangeEvent } from '@/vs/workbench/contrib/timeline/common/timeline.js';
-import { TimelineService } from '@/vs/workbench/contrib/timeline/common/timelineService.js';
+import { TimelineProvidersChangeEvent } from '@/workbench/contrib/timeline/common/timeline.js';
+import { TimelineService } from '@/workbench/contrib/timeline/common/timelineService.js';
 
 suite('TimelineService', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

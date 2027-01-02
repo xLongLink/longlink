@@ -5,11 +5,11 @@
 
 import assert from 'assert';
 
-import { isLinux, isMacintosh, isWindows } from '@/vs/base/common/platform.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { isLinux, isMacintosh, isWindows } from '@/base/common/platform.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { OutputLinkComputer } from '@/vs/workbench/contrib/output/common/outputLinkComputer.js';
+import { OutputLinkComputer } from '@/workbench/contrib/output/common/outputLinkComputer.js';
 import { TestContextService } from '@web/tests/editor/workbench/common/workbenchTestServices.js';
 
 suite('OutputLinkProvider', () => {

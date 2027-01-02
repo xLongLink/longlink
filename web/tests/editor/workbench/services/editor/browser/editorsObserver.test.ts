@@ -5,21 +5,21 @@
 
 import assert from 'assert';
 
-import { timeout } from '@/vs/base/common/async.js';
-import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { timeout } from '@/base/common/async.js';
+import { DisposableStore, toDisposable } from '@/base/common/lifecycle.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { EditorActivation } from '@/vs/platform/editor/common/editor.js';
-import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { Registry } from '@/vs/platform/registry/common/platform.js';
-import { WillSaveStateReason } from '@/vs/platform/storage/common/storage.js';
+import { EditorActivation } from '@/platform/editor/common/editor.js';
+import { SyncDescriptor } from '@/platform/instantiation/common/descriptors.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { Registry } from '@/platform/registry/common/platform.js';
+import { WillSaveStateReason } from '@/platform/storage/common/storage.js';
 
 import { EditorPart } from '@/ui/workbench/parts/editor/editorPart.js';
-import { EditorsObserver } from '@/vs/workbench/browser/parts/editor/editorsObserver.js';
-import { EditorExtensions, EditorInputCapabilities, IEditorFactoryRegistry } from '@/vs/workbench/common/editor.js';
-import { SideBySideEditorInput } from '@/vs/workbench/common/editor/sideBySideEditorInput.js';
-import { GroupDirection, IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { EditorsObserver } from '@/workbench/browser/parts/editor/editorsObserver.js';
+import { EditorExtensions, EditorInputCapabilities, IEditorFactoryRegistry } from '@/workbench/common/editor.js';
+import { SideBySideEditorInput } from '@/workbench/common/editor/sideBySideEditorInput.js';
+import { GroupDirection, IEditorGroupsService } from '@/workbench/services/editor/common/editorGroupsService.js';
 import {
     createEditorPart,
     registerTestEditor,

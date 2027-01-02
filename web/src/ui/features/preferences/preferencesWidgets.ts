@@ -3,54 +3,54 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as DOM from '@/vs/base/browser/dom.js';
-import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import * as DOM from '@/base/browser/dom.js';
+import { StandardKeyboardEvent } from '@/base/browser/keyboardEvent.js';
 import { ActionBar, ActionsOrientation } from '@/ui/base/actionbar/actionbar.js';
 import { BaseActionViewItem, IActionViewItemOptions } from '@/ui/base/actionbar/actionViewItems.js';
 import type { IManagedHover } from '@/ui/base/hover/hover.js';
 import { getDefaultHoverDelegate } from '@/ui/base/hover/hoverDelegateFactory.js';
 import { HistoryInputBox, IHistoryInputOptions } from '@/ui/base/inputbox/inputBox.js';
 import { Widget } from '@/ui/base/widget.js';
-import { Action, IAction } from '@/vs/base/common/actions.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { MarkdownString } from '@/vs/base/common/htmlContent.js';
-import { KeyCode } from '@/vs/base/common/keyCodes.js';
-import { Disposable } from '@/vs/base/common/lifecycle.js';
-import { Schemas } from '@/vs/base/common/network.js';
-import { isEqual } from '@/vs/base/common/resources.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import { URI } from '@/vs/base/common/uri.js';
-import { localize } from '@/vs/nls.js';
-import { ICodeEditor, IEditorMouseEvent, MouseTargetType } from '@/vs/editor/browser/editorBrowser.js';
-import { IEditorDecorationsCollection } from '@/vs/editor/common/editorCommon.js';
-import { ILanguageService } from '@/vs/editor/common/languages/language.js';
-import { IModelDeltaDecoration, TrackedRangeStickiness } from '@/vs/editor/common/model.js';
-import { ConfigurationTarget } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IContextMenuService, IContextViewService } from '@/vs/platform/contextview/browser/contextView.js';
+import { Action, IAction } from '@/base/common/actions.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { MarkdownString } from '@/base/common/htmlContent.js';
+import { KeyCode } from '@/base/common/keyCodes.js';
+import { Disposable } from '@/base/common/lifecycle.js';
+import { Schemas } from '@/base/common/network.js';
+import { isEqual } from '@/base/common/resources.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import { URI } from '@/base/common/uri.js';
+import { localize } from '@/nls.js';
+import { ICodeEditor, IEditorMouseEvent, MouseTargetType } from '@/editor/browser/editorBrowser.js';
+import { IEditorDecorationsCollection } from '@/editor/common/editorCommon.js';
+import { ILanguageService } from '@/editor/common/languages/language.js';
+import { IModelDeltaDecoration, TrackedRangeStickiness } from '@/editor/common/model.js';
+import { ConfigurationTarget } from '@/platform/configuration/common/configuration.js';
+import { IContextKey, IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IContextMenuService, IContextViewService } from '@/platform/contextview/browser/contextView.js';
 import { ContextScopedHistoryInputBox } from '@/ui/base/history/contextScopedHistoryWidget.js';
 import { showHistoryKeybindingHint } from '@/ui/base/history/historyWidgetKeybindingHint.js';
-import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { ILabelService } from '@/vs/platform/label/common/label.js';
+import { IHoverService } from '@/platform/hover/browser/hover.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { ILabelService } from '@/platform/label/common/label.js';
 import {
     asCssVariable,
     badgeBackground,
     badgeForeground,
     contrastBorder
-} from '@/vs/platform/theme/common/colorRegistry.js';
+} from '@/platform/theme/common/colorRegistry.js';
 import {
     isWorkspaceFolder,
     IWorkspaceContextService,
     IWorkspaceFolder,
     WorkbenchState
-} from '@/vs/platform/workspace/common/workspace.js';
+} from '@/platform/workspace/common/workspace.js';
 
-import { IWorkbenchConfigurationService } from '@/vs/workbench/services/configuration/common/configuration.js';
-import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
-import { settingsEditIcon, settingsScopeDropDownIcon } from '@/vs/workbench/contrib/preferences/browser/preferencesIcons.js';
+import { IWorkbenchConfigurationService } from '@/workbench/services/configuration/common/configuration.js';
+import { IWorkbenchEnvironmentService } from '@/workbench/services/environment/common/environmentService.js';
+import { settingsEditIcon, settingsScopeDropDownIcon } from '@/workbench/contrib/preferences/browser/preferencesIcons.js';
 
 export class FolderSettingsActionViewItem extends BaseActionViewItem {
     private _folder: IWorkspaceFolder | null;

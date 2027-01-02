@@ -7,10 +7,10 @@ import assert from 'assert';
 
 import { IBoundarySashes } from '@/ui/base/sash/sash.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { Registry } from '@/platform/registry/common/platform.js';
 
 import { PaneComposite } from '@/ui/workbench/panecomposite.js';
-import { Extensions, PaneCompositeDescriptor, PaneCompositeRegistry } from '@/vs/workbench/browser/paneCompositeRegistry.js';
+import { Extensions, PaneCompositeDescriptor, PaneCompositeRegistry } from '@/workbench/browser/paneCompositeRegistry.js';
 
 suite('Viewlets', () => {
     class TestViewlet extends PaneComposite {

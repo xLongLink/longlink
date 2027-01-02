@@ -5,14 +5,14 @@
 
 import assert from 'assert';
 
-import { URI } from '@/vs/base/common/uri.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 import {
     getMimeTypes,
     registerConfiguredLanguageAssociation,
     registerPlatformLanguageAssociation
-} from '@/vs/editor/common/services/languagesAssociations.js';
+} from '@/editor/common/services/languagesAssociations.js';
 
 suite('LanguagesAssociations', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

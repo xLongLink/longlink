@@ -5,28 +5,28 @@
 
 import assert from 'assert';
 
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ILabelService } from '@/vs/platform/label/common/label.js';
+import { ILabelService } from '@/platform/label/common/label.js';
 import {
     IFolderLocationChangeEvent,
     IResolvedFolderLocation,
     IWorkspaceFolderLocationService
-} from '@/vs/platform/workspace/common/folderLocations.js';
+} from '@/platform/workspace/common/folderLocations.js';
 import {
     IWorkspaceContextService,
     IWorkspaceFolder,
     IWorkspaceFoldersChangeEvent,
     WorkbenchState
-} from '@/vs/platform/workspace/common/workspace.js';
+} from '@/platform/workspace/common/workspace.js';
 
-import { SESSIONS_FILES_VIEW_ID, VIEW_ID } from '@/vs/workbench/contrib/files/common/files.js';
+import { SESSIONS_FILES_VIEW_ID, VIEW_ID } from '@/workbench/contrib/files/common/files.js';
 import { FolderLocationTitleBadgeContribution } from '@/ui/features/workspaces/folderLocationTitleBadge.js';
-import { IActivityService, IViewTitleBadge } from '@/vs/workbench/services/activity/common/activity.js';
+import { IActivityService, IViewTitleBadge } from '@/workbench/services/activity/common/activity.js';
 
 suite('FolderLocationTitleBadgeContribution', () => {
     const ds = ensureNoDisposablesAreLeakedInTestSuite();

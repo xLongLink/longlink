@@ -7,7 +7,7 @@ import assert from 'assert';
 
 import sinon from 'sinon';
 
-import { $, getDomNodePagePosition, getWindow, isHTMLElement } from '@/vs/base/browser/dom.js';
+import { $, getDomNodePagePosition, getWindow, isHTMLElement } from '@/base/browser/dom.js';
 import {
     alignViewToDevicePixels,
     CONTEXT_VIEW_CLOSE_ANIMATION_DURATION_VARIABLE,
@@ -21,10 +21,10 @@ import {
     IDelegate,
     isContextViewFocused
 } from '@/ui/base/contextview/contextview.js';
-import { mainWindow } from '@/vs/base/browser/window.js';
-import { DeferredPromise, timeout } from '@/vs/base/common/async.js';
-import { errorHandler, setUnexpectedErrorHandler } from '@/vs/base/common/errors.js';
-import { DisposableStore, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { mainWindow } from '@/base/browser/window.js';
+import { DeferredPromise, timeout } from '@/base/common/async.js';
+import { errorHandler, setUnexpectedErrorHandler } from '@/base/common/errors.js';
+import { DisposableStore, IDisposable, toDisposable } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import { registerTestIframe, whenTestIframeLaidOut } from '@web/tests/editor/core/browser/testWindow.js';
 

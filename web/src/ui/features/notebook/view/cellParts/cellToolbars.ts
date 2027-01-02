@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as DOM from '@/vs/base/browser/dom.js';
+import * as DOM from '@/base/browser/dom.js';
 import { createInstantHoverDelegate } from '@/ui/base/hover/hoverDelegateFactory.js';
 import { ToolBar } from '@/ui/base/toolbar/toolbar.js';
-import { IAction } from '@/vs/base/common/actions.js';
-import { disposableTimeout } from '@/vs/base/common/async.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { MarshalledId } from '@/vs/base/common/marshallingIds.js';
+import { IAction } from '@/base/common/actions.js';
+import { disposableTimeout } from '@/base/common/async.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { MarshalledId } from '@/base/common/marshallingIds.js';
 import {
     createActionViewItem,
     getActionBarActions,
@@ -17,13 +17,13 @@ import {
     PrimaryAndSecondaryActions
 } from '@/ui/base/actions/menuEntryActionViewItem.js';
 import { WorkbenchToolBar } from '@/ui/base/actions/toolbar.js';
-import { IMenu, IMenuService, MenuId, MenuItemAction } from '@/vs/platform/actions/common/actions.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IMenu, IMenuService, MenuId, MenuItemAction } from '@/platform/actions/common/actions.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/platform/contextview/browser/contextView.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
 
-import { INotebookCellActionContext } from '@/vs/workbench/contrib/notebook/browser/controller/coreActions.js';
-import { ICellViewModel, INotebookEditorDelegate } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { INotebookCellActionContext } from '@/workbench/contrib/notebook/browser/controller/coreActions.js';
+import { ICellViewModel, INotebookEditorDelegate } from '@/workbench/contrib/notebook/browser/notebookBrowser.js';
 import { CellOverlayPart } from '@/ui/features/notebook/view/cellPart.js';
 import { CodiconActionViewItem } from '@/ui/features/notebook/view/cellParts/cellActionView.js';
 import { registerCellToolbarStickyScroll } from '@/ui/features/notebook/view/cellParts/cellToolbarStickyScroll.js';

@@ -3,21 +3,21 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
-import { IMouseWheelEvent } from '@/vs/base/browser/mouseEvent.js';
-import * as platform from '@/vs/base/common/platform.js';
-import { containsRTL } from '@/vs/base/common/strings.js';
+import { IKeyboardEvent } from '@/base/browser/keyboardEvent.js';
+import { IMouseWheelEvent } from '@/base/browser/mouseEvent.js';
+import * as platform from '@/base/common/platform.js';
+import { containsRTL } from '@/base/common/strings.js';
 
-import { IEditorConfiguration } from '@/vs/editor/common/config/editorConfiguration.js';
-import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
-import { Position } from '@/vs/editor/common/core/position.js';
-import { Selection } from '@/vs/editor/common/core/selection.js';
-import { StandardTokenType } from '@/vs/editor/common/encodedTokenAttributes.js';
-import { ITextModel } from '@/vs/editor/common/model.js';
-import { IViewModel } from '@/vs/editor/common/viewModel.js';
-import { CoreNavigationCommands, NavigationCommandRevealType } from '@/vs/editor/browser/coreCommands.js';
-import type { MoveCommandOptions } from '@/vs/editor/browser/coreNavigationCommands.js';
-import { IEditorMouseEvent, IPartialEditorMouseEvent } from '@/vs/editor/browser/editorBrowser.js';
+import { IEditorConfiguration } from '@/editor/common/config/editorConfiguration.js';
+import { EditorOption } from '@/editor/common/config/editorOptions.js';
+import { Position } from '@/editor/common/core/position.js';
+import { Selection } from '@/editor/common/core/selection.js';
+import { StandardTokenType } from '@/editor/common/encodedTokenAttributes.js';
+import { ITextModel } from '@/editor/common/model.js';
+import { IViewModel } from '@/editor/common/viewModel.js';
+import { CoreNavigationCommands, NavigationCommandRevealType } from '@/editor/browser/coreCommands.js';
+import type { MoveCommandOptions } from '@/editor/browser/coreNavigationCommands.js';
+import { IEditorMouseEvent, IPartialEditorMouseEvent } from '@/editor/browser/editorBrowser.js';
 import { ViewUserInputEvents } from '@/ui/editor/view/viewUserInputEvents.js';
 
 export interface IMouseDispatchData {

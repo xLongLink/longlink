@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { $ } from '@/vs/base/browser/dom.js';
+import { $ } from '@/base/browser/dom.js';
 import { ActionBar } from '@/ui/base/actionbar/actionbar.js';
 // UI Components
 import {
@@ -17,10 +17,10 @@ import { HighlightedLabel } from '@/ui/base/highlightedlabel/highlightedLabel.js
 import { InputBox, MessageType, unthemedInboxStyles } from '@/ui/base/inputbox/inputBox.js';
 import { ProgressBar } from '@/ui/base/progressbar/progressbar.js';
 import { Checkbox, Toggle, unthemedToggleStyles } from '@/ui/base/toggle/toggle.js';
-import { Action, Separator } from '@/vs/base/common/actions.js';
-import { asPromise } from '@/vs/base/common/async.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { Action, Separator } from '@/base/common/actions.js';
+import { asPromise } from '@/base/common/async.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { ThemeIcon } from '@/base/common/themables.js';
 
 import { ComponentFixtureContext, defineComponentFixture, defineThemedFixtureGroup } from '@web/tests/editor/workbench/browser/componentFixtures/fixtureUtils.js';
 
@@ -298,7 +298,7 @@ function renderInputBoxes({ container, disposableStore }: ComponentFixtureContex
     const filledInput = disposableStore.add(
         new InputBox(container, undefined, { placeholder: 'File path', inputBoxStyles: themedInputBoxStyles })
     );
-    filledInput.value = '/src/vs/editor/browser';
+    filledInput.value = '/src/editor/browser';
 
     // Input with info validation
     const infoInput = disposableStore.add(

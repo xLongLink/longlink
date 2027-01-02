@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { splice, tail } from '@/vs/base/common/arrays.js';
-import { Delayer } from '@/vs/base/common/async.js';
-import { LcsDiff } from '@/vs/base/common/diff/diff.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Emitter, Event, EventBufferer } from '@/vs/base/common/event.js';
-import { Iterable } from '@/vs/base/common/iterator.js';
-import { MicrotaskDelay } from '@/vs/base/common/symbols.js';
+import { splice, tail } from '@/base/common/arrays.js';
+import { Delayer } from '@/base/common/async.js';
+import { LcsDiff } from '@/base/common/diff/diff.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { Emitter, Event, EventBufferer } from '@/base/common/event.js';
+import { Iterable } from '@/base/common/iterator.js';
+import { MicrotaskDelay } from '@/base/common/symbols.js';
 import { IIdentityProvider } from '@/ui/base/list/list.js';
 import {
     ICollapseStateChangeEvent,

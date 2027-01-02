@@ -4,17 +4,17 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@/ui/editor/message/messageController.css';
-import { DisposableStore, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
-import * as dom from '@/vs/base/browser/dom.js';
+import { DisposableStore, IDisposable, toDisposable } from '@/base/common/lifecycle.js';
+import * as dom from '@/base/browser/dom.js';
 import {
     ContentWidgetPositionPreference,
     ICodeEditor,
     IContentWidget,
     IContentWidgetPosition
-} from '@/vs/editor/browser/editorBrowser.js';
-import { IPosition } from '@/vs/editor/common/core/position.js';
-import { ScrollType } from '@/vs/editor/common/editorCommon.js';
-import { PositionAffinity } from '@/vs/editor/common/model.js';
+} from '@/editor/browser/editorBrowser.js';
+import { IPosition } from '@/editor/common/core/position.js';
+import { ScrollType } from '@/editor/common/editorCommon.js';
+import { PositionAffinity } from '@/editor/common/model.js';
 
 export class MessageWidget implements IContentWidget {
     // Editor.IContentWidget.allowEditorOverflow

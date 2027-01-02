@@ -11,7 +11,7 @@ import {
     FindSectionHeaderOptions,
     findSectionHeaders,
     ISectionHeaderFinderTarget
-} from '@/vs/editor/common/services/findSectionHeaders.js';
+} from '@/editor/common/services/findSectionHeaders.js';
 
 class TestSectionHeaderFinderTarget implements ISectionHeaderFinderTarget {
     constructor(private readonly lines: string[]) {}

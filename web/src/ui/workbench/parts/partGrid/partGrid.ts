@@ -13,12 +13,12 @@ import {
     getWindow,
     isActiveElement,
     isHTMLElement
-} from '@/vs/base/browser/dom.js';
+} from '@/base/browser/dom.js';
 import {
     findOverlayAnchorAt,
     findOverlayAnchorOf,
     findOverlayAnchorUnderPointer
-} from '@/vs/base/browser/overlayLayoutElement.js';
+} from '@/base/browser/overlayLayoutElement.js';
 import { status } from '@/ui/base/aria/aria.js';
 import {
     Direction,
@@ -37,9 +37,9 @@ import {
     Sizing
 } from '@/ui/base/grid/grid.js';
 import { GridLocation, GridView } from '@/ui/base/grid/gridview.js';
-import { equals } from '@/vs/base/common/arrays.js';
-import { RunOnceScheduler } from '@/vs/base/common/async.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
+import { equals } from '@/base/common/arrays.js';
+import { RunOnceScheduler } from '@/base/common/async.js';
+import { Emitter, Event } from '@/base/common/event.js';
 import {
     Disposable,
     DisposableMap,
@@ -47,29 +47,29 @@ import {
     IDisposable,
     MutableDisposable,
     toDisposable
-} from '@/vs/base/common/lifecycle.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import { hasKey } from '@/vs/base/common/types.js';
-import { localize } from '@/vs/nls.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+} from '@/base/common/lifecycle.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import { hasKey } from '@/base/common/types.js';
+import { localize } from '@/nls.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
 
-import { EditorPartInPartGridContext } from '@/vs/workbench/common/contextkeys.js';
-import { EditorsOrder, IEditorIdentifier } from '@/vs/workbench/common/editor.js';
+import { EditorPartInPartGridContext } from '@/workbench/common/contextkeys.js';
+import { EditorsOrder, IEditorIdentifier } from '@/workbench/common/editor.js';
 import {
     GroupsOrder,
     IContentPart,
     IEditorGroup,
     IEditorGroupsService,
     IEditorPart
-} from '@/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IEditorGroupView } from '@/vs/workbench/browser/parts/editor/editor.js';
-import { getPartName } from '@/vs/workbench/browser/parts/editor/editorPartActions.js';
-import { PART_GRID_CLASS, PART_GRID_TOP_STRIP_CLASS } from '@/vs/workbench/browser/parts/editor/partGridClass.js';
+} from '@/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorGroupView } from '@/workbench/browser/parts/editor/editor.js';
+import { getPartName } from '@/workbench/browser/parts/editor/editorPartActions.js';
+import { PART_GRID_CLASS, PART_GRID_TOP_STRIP_CLASS } from '@/workbench/browser/parts/editor/partGridClass.js';
 import { PartGridCardDrag, PartGridCardDrop } from '@/ui/workbench/parts/partGrid/partGridCardDrag.js';
-import { getPartTitleDragSource, PART_GRID_NEW_PART_ID, PartGridDropTarget } from '@/vs/workbench/browser/parts/partGrid/partGridDnd.js';
+import { getPartTitleDragSource, PART_GRID_NEW_PART_ID, PartGridDropTarget } from '@/workbench/browser/parts/partGrid/partGridDnd.js';
 import { getGridEdgeInsets, IGridEdgeInsets, NO_GRID_EDGE_INSETS, updateGridGapSashes } from '@/ui/workbench/parts/partGrid/partGridGap.js';
 import { PartGridMotion } from '@/ui/workbench/parts/partGrid/partGridMotion.js';
-import { IPartGridReflowCell } from '@/vs/workbench/browser/parts/partGrid/partGridReflow.js';
+import { IPartGridReflowCell } from '@/workbench/browser/parts/partGrid/partGridReflow.js';
 
 /**
  * The class of the card of the part the pointer is over, also over what draws over the part, such as a webview, for its

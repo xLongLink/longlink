@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
 import '@/ui/workbench/parts/media/paneCompositePart.css';
 import {
     $,
@@ -16,36 +16,36 @@ import {
     prepend,
     scheduleAtNextAnimationFrame,
     trackFocus
-} from '@/vs/base/browser/dom.js';
-import { StandardMouseEvent } from '@/vs/base/browser/mouseEvent.js';
-import { EventType as GestureEventType, Gesture } from '@/vs/base/browser/touch.js';
+} from '@/base/browser/dom.js';
+import { StandardMouseEvent } from '@/base/browser/mouseEvent.js';
+import { EventType as GestureEventType, Gesture } from '@/base/browser/touch.js';
 import { ActionsOrientation } from '@/ui/base/actionbar/actionbar.js';
 import { IView } from '@/ui/base/grid/grid.js';
-import { IAction, SubmenuAction } from '@/vs/base/common/actions.js';
-import { DeferredPromise } from '@/vs/base/common/async.js';
-import { Event } from '@/vs/base/common/event.js';
-import { DisposableStore, IDisposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
-import { localize } from '@/vs/nls.js';
+import { IAction, SubmenuAction } from '@/base/common/actions.js';
+import { DeferredPromise } from '@/base/common/async.js';
+import { Event } from '@/base/common/event.js';
+import { DisposableStore, IDisposable, MutableDisposable } from '@/base/common/lifecycle.js';
+import { localize } from '@/nls.js';
 import { getActionBarActions } from '@/ui/base/actions/menuEntryActionViewItem.js';
 import { HiddenItemStrategy, MenuWorkbenchToolBar } from '@/ui/base/actions/toolbar.js';
-import { IMenuService, MenuId } from '@/vs/platform/actions/common/actions.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
-import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { INotificationService } from '@/vs/platform/notification/common/notification.js';
-import { IProgressIndicator } from '@/vs/platform/progress/common/progress.js';
-import { Registry } from '@/vs/platform/registry/common/platform.js';
-import { IStorageService } from '@/vs/platform/storage/common/storage.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { IMenuService, MenuId } from '@/platform/actions/common/actions.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextKey, IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/platform/contextview/browser/contextView.js';
+import { IHoverService } from '@/platform/hover/browser/hover.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { INotificationService } from '@/platform/notification/common/notification.js';
+import { IProgressIndicator } from '@/platform/progress/common/progress.js';
+import { Registry } from '@/platform/registry/common/platform.js';
+import { IStorageService } from '@/platform/storage/common/storage.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
 
-import { IComposite } from '@/vs/workbench/common/composite.js';
-import { IPaneComposite } from '@/vs/workbench/common/panecomposite.js';
-import { EDITOR_DRAG_AND_DROP_BACKGROUND } from '@/vs/workbench/common/theme.js';
-import { IViewDescriptorService, ViewContainerLocation } from '@/vs/workbench/common/views.js';
-import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { IComposite } from '@/workbench/common/composite.js';
+import { IPaneComposite } from '@/workbench/common/panecomposite.js';
+import { EDITOR_DRAG_AND_DROP_BACKGROUND } from '@/workbench/common/theme.js';
+import { IViewDescriptorService, ViewContainerLocation } from '@/workbench/common/views.js';
+import { IExtensionService } from '@/workbench/services/extensions/common/extensions.js';
 import {
     getFloatingOuterGutterEdges,
     getFloatingPaneCompositeHorizontalMargins,
@@ -54,12 +54,12 @@ import {
     IWorkbenchLayoutService,
     Parts,
     SINGLE_WINDOW_PARTS
-} from '@/vs/workbench/services/layout/browser/layoutService.js';
-import { IPinnedViewContainerState } from '@/vs/workbench/services/panecomposite/browser/panecomposite.js';
+} from '@/workbench/services/layout/browser/layoutService.js';
+import { IPinnedViewContainerState } from '@/workbench/services/panecomposite/browser/panecomposite.js';
 import { Composite } from '@/ui/workbench/composite.js';
-import { CompositeDragAndDropObserver, toggleDropEffect } from '@/vs/workbench/browser/dnd.js';
+import { CompositeDragAndDropObserver, toggleDropEffect } from '@/workbench/browser/dnd.js';
 import { PaneComposite } from '@/ui/workbench/panecomposite.js';
-import { PaneCompositeDescriptor, PaneCompositeRegistry } from '@/vs/workbench/browser/paneCompositeRegistry.js';
+import { PaneCompositeDescriptor, PaneCompositeRegistry } from '@/workbench/browser/paneCompositeRegistry.js';
 import { CompositePart, ICompositePartOptions, ICompositeTitleLabel } from '@/ui/workbench/parts/compositePart.js';
 import {
     getPinnedViewContainers,
@@ -68,7 +68,7 @@ import {
     PaneCompositeBar,
     setWindowPinnedViewContainers
 } from '@/ui/workbench/parts/paneCompositeBar.js';
-import { ViewsSubMenu } from '@/vs/workbench/browser/parts/views/viewMenuActions.js';
+import { ViewsSubMenu } from '@/workbench/browser/parts/views/viewMenuActions.js';
 import { ViewTitleBadgeWidget } from '@/ui/workbench/parts/views/viewTitleBadge.js';
 
 export enum CompositeBarPosition {

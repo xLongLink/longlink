@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { commonPrefixLength } from '@/vs/base/common/arrays.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { DisposableStore, dispose, IDisposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
-import { ScrollbarVisibility } from '@/vs/base/common/scrollable.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import * as dom from '@/vs/base/browser/dom.js';
-import * as domStylesheetsJs from '@/vs/base/browser/domStylesheets.js';
-import { IMouseEvent } from '@/vs/base/browser/mouseEvent.js';
+import { commonPrefixLength } from '@/base/common/arrays.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { DisposableStore, dispose, IDisposable, MutableDisposable } from '@/base/common/lifecycle.js';
+import { ScrollbarVisibility } from '@/base/common/scrollable.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import * as dom from '@/base/browser/dom.js';
+import * as domStylesheetsJs from '@/base/browser/domStylesheets.js';
+import { IMouseEvent } from '@/base/browser/mouseEvent.js';
 import { DomScrollableElement } from '@/ui/base/scrollbar/scrollableElement.js';
 import '@/ui/base/breadcrumbs/breadcrumbsWidget.css';
 

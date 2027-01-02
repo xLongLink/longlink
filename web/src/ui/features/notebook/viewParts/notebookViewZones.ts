@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { createFastDomNode, FastDomNode } from '@/vs/base/browser/fastDomNode.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { createFastDomNode, FastDomNode } from '@/base/browser/fastDomNode.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { Disposable } from '@/base/common/lifecycle.js';
 
-import { INotebookViewCellsUpdateEvent, INotebookViewZone, INotebookViewZoneChangeAccessor } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { INotebookViewCellsUpdateEvent, INotebookViewZone, INotebookViewZoneChangeAccessor } from '@/workbench/contrib/notebook/browser/notebookBrowser.js';
 import { NotebookCellListView } from '@/ui/features/notebook/view/notebookCellListView.js';
-import { ICoordinatesConverter } from '@/vs/workbench/contrib/notebook/browser/view/notebookRenderingCommon.js';
-import { CellViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/notebookViewModelImpl.js';
+import { ICoordinatesConverter } from '@/workbench/contrib/notebook/browser/view/notebookRenderingCommon.js';
+import { CellViewModel } from '@/workbench/contrib/notebook/browser/viewModel/notebookViewModelImpl.js';
 
 const invalidFunc = () => {
     throw new Error(`Invalid notebook view zone change accessor`);

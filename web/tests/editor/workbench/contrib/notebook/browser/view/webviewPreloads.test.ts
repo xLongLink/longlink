@@ -5,11 +5,11 @@
 
 import assert from 'assert';
 
-import { mainWindow } from '@/vs/base/browser/window.js';
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { mainWindow } from '@/base/browser/window.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { preloadsScriptStr } from '@/vs/workbench/contrib/notebook/browser/view/renderers/webviewPreloads.js';
+import { preloadsScriptStr } from '@/workbench/contrib/notebook/browser/view/renderers/webviewPreloads.js';
 
 interface IPostedWebviewMessage {
     __vscode_notebook_message: boolean;

@@ -5,12 +5,12 @@
 
 import assert from 'assert';
 
-import * as platform from '@/vs/base/common/platform.js';
-import { URI } from '@/vs/base/common/uri.js';
+import * as platform from '@/base/common/platform.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import { TestColorTheme, TestThemeService } from '@web/tests/editor/platform/theme/common/testThemeService.js';
 
-import { IDecorationRenderOptions } from '@/vs/editor/common/editorCommon.js';
+import { IDecorationRenderOptions } from '@/editor/common/editorCommon.js';
 import { TestCodeEditorService, TestGlobalStyleSheet } from '@web/tests/editor/editor/browser/editorTestServices.js';
 
 suite('Decoration Render Options', () => {

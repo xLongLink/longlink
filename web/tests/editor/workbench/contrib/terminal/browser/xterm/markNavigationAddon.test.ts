@@ -5,16 +5,16 @@
 
 import { strictEqual } from 'assert';
 
-import { importXterm } from '@/vs/workbench/contrib/terminal/browser/xterm/xtermAddonImporter.js';
+import { importXterm } from '@/workbench/contrib/terminal/browser/xterm/xtermAddonImporter.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { BufferMarkCapability } from '@/vs/platform/terminal/common/capabilities/bufferMarkCapability.js';
-import { TerminalCapability } from '@/vs/platform/terminal/common/capabilities/capabilities.js';
-import { TerminalCapabilityStore } from '@/vs/platform/terminal/common/capabilities/terminalCapabilityStore.js';
+import { BufferMarkCapability } from '@/platform/terminal/common/capabilities/bufferMarkCapability.js';
+import { TerminalCapability } from '@/platform/terminal/common/capabilities/capabilities.js';
+import { TerminalCapabilityStore } from '@/platform/terminal/common/capabilities/terminalCapabilityStore.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { TestXtermLogger } from '@web/tests/editor/platform/terminal/common/terminalTestHelpers.js';
 import type { IMarker, Terminal } from '@xterm/xterm';
 
-import { MarkNavigationAddon } from '@/vs/workbench/contrib/terminal/browser/xterm/markNavigationAddon.js';
+import { MarkNavigationAddon } from '@/workbench/contrib/terminal/browser/xterm/markNavigationAddon.js';
 import { workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 
 class TestBufferMarkCapability extends BufferMarkCapability {

@@ -3,16 +3,16 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@/vs/base/browser/dom.js';
+import * as dom from '@/base/browser/dom.js';
 import { IListVirtualDelegate } from '@/ui/base/list/list.js';
 import { IListAccessibilityProvider } from '@/ui/base/list/listWidget.js';
 import { ITreeNode, ITreeRenderer } from '@/ui/base/tree/tree.js';
-import { FuzzyScore } from '@/vs/base/common/filters.js';
-import { observableValue } from '@/vs/base/common/observable.js';
-import { ILocalizedString, localize, localize2 } from '@/vs/nls.js';
-import { WorkbenchObjectTree } from '@/vs/platform/list/browser/listService.js';
+import { FuzzyScore } from '@/base/common/filters.js';
+import { observableValue } from '@/base/common/observable.js';
+import { ILocalizedString, localize, localize2 } from '@/nls.js';
+import { WorkbenchObjectTree } from '@/platform/list/browser/listService.js';
 
-import { INotebookVariableElement } from '@/vs/workbench/contrib/notebook/browser/contrib/notebookVariables/notebookVariablesDataSource.js';
+import { INotebookVariableElement } from '@/workbench/contrib/notebook/browser/contrib/notebookVariables/notebookVariablesDataSource.js';
 
 const $ = dom.$;
 const MAX_VALUE_RENDER_LENGTH_IN_VIEWLET = 1024;

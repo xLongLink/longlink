@@ -5,9 +5,9 @@
 
 import assert from 'assert';
 
-import { $, append } from '@/vs/base/browser/dom.js';
-import { mainWindow } from '@/vs/base/browser/window.js';
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { $, append } from '@/base/browser/dom.js';
+import { mainWindow } from '@/base/browser/window.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import '@/ui/base/hover/hoverWidget.css';
 import '@/ui/base/hover/hover.css';

@@ -5,11 +5,11 @@
 
 import assert from 'assert';
 
-import { Emitter } from '@/vs/base/common/event.js';
-import { DisposableStore, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { Emitter } from '@/base/common/event.js';
+import { DisposableStore, IDisposable } from '@/base/common/lifecycle.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { TerminalCapabilityStore } from '@/vs/platform/terminal/common/capabilities/terminalCapabilityStore.js';
+import { TerminalCapabilityStore } from '@/platform/terminal/common/capabilities/terminalCapabilityStore.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 import type { Terminal as RawXtermTerminal } from '@xterm/xterm';
 
@@ -18,17 +18,17 @@ import {
     ITerminalExternalLinkProvider,
     ITerminalInstance,
     IXtermTerminal
-} from '@/vs/workbench/contrib/terminal/browser/terminal.js';
+} from '@/workbench/contrib/terminal/browser/terminal.js';
 import {
     IDetachedCompatibleTerminalContributionContext,
     ITerminalContributionContext
-} from '@/vs/workbench/contrib/terminal/browser/terminalExtensions.js';
+} from '@/workbench/contrib/terminal/browser/terminalExtensions.js';
 import { TerminalWidgetManager } from '@/ui/features/terminal/widgets/widgetManager.js';
-import { ITerminalProcessInfo, ITerminalProcessManager } from '@/vs/workbench/contrib/terminal/common/terminal.js';
-import { ITerminalLinkProviderService } from '@/vs/workbench/contrib/terminalContrib/links/browser/links.js';
-import { TerminalLinkContribution } from '@/vs/workbench/contrib/terminalContrib/links/browser/terminalLinkContribution.js';
-import { TerminalLinkManager } from '@/vs/workbench/contrib/terminalContrib/links/browser/terminalLinkManager.js';
-import { TerminalLinkResolver } from '@/vs/workbench/contrib/terminalContrib/links/browser/terminalLinkResolver.js';
+import { ITerminalProcessInfo, ITerminalProcessManager } from '@/workbench/contrib/terminal/common/terminal.js';
+import { ITerminalLinkProviderService } from '@/workbench/contrib/terminalContrib/links/browser/links.js';
+import { TerminalLinkContribution } from '@/workbench/contrib/terminalContrib/links/browser/terminalLinkContribution.js';
+import { TerminalLinkManager } from '@/workbench/contrib/terminalContrib/links/browser/terminalLinkManager.js';
+import { TerminalLinkResolver } from '@/workbench/contrib/terminalContrib/links/browser/terminalLinkResolver.js';
 
 function listenerCount<T>(emitter: Emitter<T>): number {
     return (emitter as unknown as { _size: number })._size ?? 0;

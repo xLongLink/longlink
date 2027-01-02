@@ -3,25 +3,25 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { $, append } from '@/vs/base/browser/dom.js';
+import { $, append } from '@/base/browser/dom.js';
 import { HoverStyle } from '@/ui/base/hover/hover.js';
 import { IconLabel } from '@/ui/base/iconLabel/iconLabel.js';
 import { ICompressibleTreeRenderer } from '@/ui/base/tree/objectTree.js';
 import { ITreeNode } from '@/ui/base/tree/tree.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { createMatches, FuzzyScore } from '@/vs/base/common/filters.js';
-import { DisposableStore, IDisposable } from '@/vs/base/common/lifecycle.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import { generateUuid } from '@/vs/base/common/uuid.js';
-import { localize } from '@/vs/nls.js';
-import { isDiffEditor } from '@/vs/editor/browser/editorBrowser.js';
-import { ScrollType } from '@/vs/editor/common/editorCommon.js';
-import { SymbolKinds } from '@/vs/editor/common/languages.js';
-import { IEditorOptions, TextEditorSelectionSource } from '@/vs/platform/editor/common/editor.js';
-import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { createMatches, FuzzyScore } from '@/base/common/filters.js';
+import { DisposableStore, IDisposable } from '@/base/common/lifecycle.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import { generateUuid } from '@/base/common/uuid.js';
+import { localize } from '@/nls.js';
+import { isDiffEditor } from '@/editor/browser/editorBrowser.js';
+import { ScrollType } from '@/editor/common/editorCommon.js';
+import { SymbolKinds } from '@/editor/common/languages.js';
+import { IEditorOptions, TextEditorSelectionSource } from '@/platform/editor/common/editor.js';
+import { IHoverService } from '@/platform/hover/browser/hover.js';
 
-import { DEFAULT_EDITOR_ASSOCIATION, IResourceDiffEditorInput } from '@/vs/workbench/common/editor.js';
-import { IEditorService, SIDE_GROUP } from '@/vs/workbench/services/editor/common/editorService.js';
+import { DEFAULT_EDITOR_ASSOCIATION, IResourceDiffEditorInput } from '@/workbench/common/editor.js';
+import { IEditorService, SIDE_GROUP } from '@/workbench/services/editor/common/editorService.js';
 import {
     getSCMStructuralDiffAriaLabel,
     getSCMStructuralDiffChange,
@@ -30,8 +30,8 @@ import {
     getSCMStructuralDiffTarget,
     SCMStructuralDiffElement,
     SCMStructuralDiffNode
-} from '@/vs/workbench/contrib/scm/common/scmStructuralDiff.js';
-import '@/vs/editor/contrib/symbolIcons/browser/symbolIcons.js';
+} from '@/workbench/contrib/scm/common/scmStructuralDiff.js';
+import '@/editor/contrib/symbolIcons/browser/symbolIcons.js';
 import '@/ui/features/scm/media/scmStructuralDiff.css';
 
 interface StructuralDiffTemplate extends IDisposable {

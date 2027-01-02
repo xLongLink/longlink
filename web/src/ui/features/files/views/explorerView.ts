@@ -3,67 +3,67 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { DelayedDragHandler } from '@/vs/base/browser/dnd.js';
-import * as DOM from '@/vs/base/browser/dom.js';
+import { DelayedDragHandler } from '@/base/browser/dnd.js';
+import * as DOM from '@/base/browser/dom.js';
 import { AbstractTreePart } from '@/ui/base/tree/abstractTree.js';
 import { IAsyncDataTreeViewState } from '@/ui/base/tree/asyncDataTree.js';
 import { ITreeContextMenuEvent, TreeVisibility } from '@/ui/base/tree/tree.js';
-import { WorkbenchActionExecutedClassification, WorkbenchActionExecutedEvent } from '@/vs/base/common/actions.js';
-import { Sequencer } from '@/vs/base/common/async.js';
-import { memoize } from '@/vs/base/common/decorators.js';
-import { handleAsync, onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Event } from '@/vs/base/common/event.js';
-import { FuzzyScore } from '@/vs/base/common/filters.js';
-import { IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { ResourceMap } from '@/vs/base/common/map.js';
-import * as perf from '@/vs/base/common/performance.js';
-import { URI } from '@/vs/base/common/uri.js';
-import * as nls from '@/vs/nls.js';
-import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
-import { MenuId } from '@/vs/platform/actions/common/actions.js';
-import { IClipboardService } from '@/vs/platform/clipboard/common/clipboardService.js';
-import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { WorkbenchActionExecutedClassification, WorkbenchActionExecutedEvent } from '@/base/common/actions.js';
+import { Sequencer } from '@/base/common/async.js';
+import { memoize } from '@/base/common/decorators.js';
+import { handleAsync, onUnexpectedError } from '@/base/common/errors.js';
+import { Event } from '@/base/common/event.js';
+import { FuzzyScore } from '@/base/common/filters.js';
+import { IDisposable, toDisposable } from '@/base/common/lifecycle.js';
+import { ResourceMap } from '@/base/common/map.js';
+import * as perf from '@/base/common/performance.js';
+import { URI } from '@/base/common/uri.js';
+import * as nls from '@/nls.js';
+import { IAccessibilityService } from '@/platform/accessibility/common/accessibility.js';
+import { MenuId } from '@/platform/actions/common/actions.js';
+import { IClipboardService } from '@/platform/clipboard/common/clipboardService.js';
+import { ICommandService } from '@/platform/commands/common/commands.js';
 import {
     IConfigurationChangeEvent,
     IConfigurationService
-} from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
-import { EditorOpenSource } from '@/vs/platform/editor/common/editor.js';
-import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
-import { FileSystemProviderCapabilities, IFileService } from '@/vs/platform/files/common/files.js';
-import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { ILabelService } from '@/vs/platform/label/common/label.js';
-import { WorkbenchCompressibleAsyncDataTree } from '@/vs/platform/list/browser/listService.js';
-import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
-import { IProgressService, ProgressLocation } from '@/vs/platform/progress/common/progress.js';
-import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
-import { IFileIconTheme, IThemeService } from '@/vs/platform/theme/common/themeService.js';
-import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
-import { IWorkspaceFolderLocationService } from '@/vs/platform/workspace/common/folderLocations.js';
+} from '@/platform/configuration/common/configuration.js';
+import { IContextKey, IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/platform/contextview/browser/contextView.js';
+import { EditorOpenSource } from '@/platform/editor/common/editor.js';
+import { IEnvironmentService } from '@/platform/environment/common/environment.js';
+import { FileSystemProviderCapabilities, IFileService } from '@/platform/files/common/files.js';
+import { IHoverService } from '@/platform/hover/browser/hover.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { ILabelService } from '@/platform/label/common/label.js';
+import { WorkbenchCompressibleAsyncDataTree } from '@/platform/list/browser/listService.js';
+import { IOpenerService } from '@/platform/opener/common/opener.js';
+import { IProgressService, ProgressLocation } from '@/platform/progress/common/progress.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
+import { IFileIconTheme, IThemeService } from '@/platform/theme/common/themeService.js';
+import { IUriIdentityService } from '@/platform/uriIdentity/common/uriIdentity.js';
+import { IWorkspaceFolderLocationService } from '@/platform/workspace/common/folderLocations.js';
 import {
     isUntitledWorkspace,
     IWorkspace,
     IWorkspaceContextService,
     WorkbenchState
-} from '@/vs/platform/workspace/common/workspace.js';
+} from '@/platform/workspace/common/workspace.js';
 
 import { ResourceLabels } from '@/ui/workbench/labels.js';
 import { IViewPaneOptions, ViewPane } from '@/ui/workbench/parts/views/viewPane.js';
-import { ResourceContextKey } from '@/vs/workbench/common/contextkeys.js';
-import { EditorResourceAccessor, SideBySideEditor } from '@/vs/workbench/common/editor.js';
-import { IViewDescriptorService } from '@/vs/workbench/common/views.js';
-import { IEditorResolverService } from '@/vs/workbench/services/editor/common/editorResolverService.js';
-import { ACTIVE_GROUP, IEditorService, SIDE_GROUP } from '@/vs/workbench/services/editor/common/editorService.js';
-import { IWorkbenchLayoutService } from '@/vs/workbench/services/layout/browser/layoutService.js';
-import { IWorkbenchThemeService } from '@/vs/workbench/services/themes/common/workbenchThemeService.js';
-import { ExplorerItem, NewExplorerItem } from '@/vs/workbench/contrib/files/common/explorerModel.js';
-import { ExplorerCompressedFirstFocusContext, ExplorerCompressedFocusContext, ExplorerCompressedLastFocusContext, ExplorerFocusedContext, ExplorerFolderContext, ExplorerResourceAvailableEditorIdsContext, ExplorerResourceCut, ExplorerResourceMoveableToTrash, ExplorerResourceParentReadOnlyContext, ExplorerResourceReadonlyContext, ExplorerRootContext, FilesExplorerFocusedContext, FoldersViewVisibleContext, IFilesConfiguration, ViewHasSomeCollapsibleRootItemContext } from '@/vs/workbench/contrib/files/common/files.js';
-import { FileCopiedContext, NEW_FILE_COMMAND_ID } from '@/vs/workbench/contrib/files/browser/fileActions.js';
-import { IExplorerService, IExplorerView } from '@/vs/workbench/contrib/files/browser/files.js';
+import { ResourceContextKey } from '@/workbench/common/contextkeys.js';
+import { EditorResourceAccessor, SideBySideEditor } from '@/workbench/common/editor.js';
+import { IViewDescriptorService } from '@/workbench/common/views.js';
+import { IEditorResolverService } from '@/workbench/services/editor/common/editorResolverService.js';
+import { ACTIVE_GROUP, IEditorService, SIDE_GROUP } from '@/workbench/services/editor/common/editorService.js';
+import { IWorkbenchLayoutService } from '@/workbench/services/layout/browser/layoutService.js';
+import { IWorkbenchThemeService } from '@/workbench/services/themes/common/workbenchThemeService.js';
+import { ExplorerItem, NewExplorerItem } from '@/workbench/contrib/files/common/explorerModel.js';
+import { ExplorerCompressedFirstFocusContext, ExplorerCompressedFocusContext, ExplorerCompressedLastFocusContext, ExplorerFocusedContext, ExplorerFolderContext, ExplorerResourceAvailableEditorIdsContext, ExplorerResourceCut, ExplorerResourceMoveableToTrash, ExplorerResourceParentReadOnlyContext, ExplorerResourceReadonlyContext, ExplorerRootContext, FilesExplorerFocusedContext, FoldersViewVisibleContext, IFilesConfiguration, ViewHasSomeCollapsibleRootItemContext } from '@/workbench/contrib/files/common/files.js';
+import { FileCopiedContext, NEW_FILE_COMMAND_ID } from '@/workbench/contrib/files/browser/fileActions.js';
+import { IExplorerService, IExplorerView } from '@/workbench/contrib/files/browser/files.js';
 import {
     ExplorerCompressionDelegate,
     ExplorerDataSource,

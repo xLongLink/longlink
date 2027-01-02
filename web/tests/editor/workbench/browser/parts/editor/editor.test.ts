@@ -5,35 +5,35 @@
 
 import assert from 'assert';
 
-import { mainWindow } from '@/vs/base/browser/window.js';
-import { DeferredPromise } from '@/vs/base/common/async.js';
-import { DisposableStore, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { Schemas } from '@/vs/base/common/network.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { mainWindow } from '@/base/browser/window.js';
+import { DeferredPromise } from '@/base/common/async.js';
+import { DisposableStore, IDisposable, toDisposable } from '@/base/common/lifecycle.js';
+import { Schemas } from '@/base/common/network.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite, toResource } from '@web/tests/editor/core/common/utils.js';
-import { Position } from '@/vs/editor/common/core/position.js';
-import { Selection } from '@/vs/editor/common/core/selection.js';
-import { ICodeEditorViewState, IDiffEditorViewState } from '@/vs/editor/common/editorCommon.js';
+import { Position } from '@/editor/common/core/position.js';
+import { Selection } from '@/editor/common/core/selection.js';
+import { ICodeEditorViewState, IDiffEditorViewState } from '@/editor/common/editorCommon.js';
 import {
     EditorResolution,
     IResourceEditorInput,
     ITextEditorOptions,
     TextEditorSelectionRevealType
-} from '@/vs/platform/editor/common/editor.js';
-import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+} from '@/platform/editor/common/editor.js';
+import { SyncDescriptor } from '@/platform/instantiation/common/descriptors.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 
-import { whenEditorClosed } from '@/vs/workbench/browser/editor.js';
+import { whenEditorClosed } from '@/workbench/browser/editor.js';
 import {
     DEFAULT_EDITOR_PART_OPTIONS,
     fillActiveEditorSelection,
     IEditorGroupViewOptions
-} from '@/vs/workbench/browser/parts/editor/editor.js';
+} from '@/workbench/browser/parts/editor/editor.js';
 import { EditorGroupView } from '@/ui/workbench/parts/editor/editorGroupView.js';
 import { TextEditorPaneSelection } from '@/ui/workbench/parts/editor/textEditor.js';
-import { ActiveEditorContext } from '@/vs/workbench/common/contextkeys.js';
+import { ActiveEditorContext } from '@/workbench/common/contextkeys.js';
 import {
     EditorInputCapabilities,
     EditorInputWithOptions,
@@ -56,14 +56,14 @@ import {
     isUntitledResourceEditorInput,
     IUntitledTextResourceEditorInput,
     SideBySideEditor
-} from '@/vs/workbench/common/editor.js';
-import { DiffEditorInput } from '@/vs/workbench/common/editor/diffEditorInput.js';
-import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
-import { SideBySideEditorInput } from '@/vs/workbench/common/editor/sideBySideEditorInput.js';
-import { EditorService } from '@/vs/workbench/services/editor/browser/editorService.js';
-import { IEditorGroup, IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
-import { UntitledTextEditorInput } from '@/vs/workbench/services/untitled/common/untitledTextEditorInput.js';
+} from '@/workbench/common/editor.js';
+import { DiffEditorInput } from '@/workbench/common/editor/diffEditorInput.js';
+import { EditorInput } from '@/workbench/common/editor/editorInput.js';
+import { SideBySideEditorInput } from '@/workbench/common/editor/sideBySideEditorInput.js';
+import { EditorService } from '@/workbench/services/editor/browser/editorService.js';
+import { IEditorGroup, IEditorGroupsService } from '@/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/workbench/services/editor/common/editorService.js';
+import { UntitledTextEditorInput } from '@/workbench/services/untitled/common/untitledTextEditorInput.js';
 import {
     createEditorPart,
     createEditorParts,

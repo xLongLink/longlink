@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { DataTransfers, IDragAndDropData } from '@/vs/base/browser/dnd.js';
-import * as DOM from '@/vs/base/browser/dom.js';
+import { DataTransfers, IDragAndDropData } from '@/base/browser/dnd.js';
+import * as DOM from '@/base/browser/dom.js';
 import { ActionBar } from '@/ui/base/actionbar/actionbar.js';
 import type { IHoverAction } from '@/ui/base/hover/hover.js';
 import { HoverPosition } from '@/ui/base/hover/hoverWidget.js';
@@ -21,45 +21,45 @@ import {
     NativeDragAndDropData
 } from '@/ui/base/list/listView.js';
 import { IListAccessibilityProvider } from '@/ui/base/list/listWidget.js';
-import { Action } from '@/vs/base/common/actions.js';
-import { disposableTimeout } from '@/vs/base/common/async.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { handleAsync, onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Emitter } from '@/vs/base/common/event.js';
-import { Disposable, DisposableStore, dispose, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { Schemas } from '@/vs/base/common/network.js';
-import Severity from '@/vs/base/common/severity.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import { isObject } from '@/vs/base/common/types.js';
-import { URI } from '@/vs/base/common/uri.js';
-import { localize } from '@/vs/nls.js';
+import { Action } from '@/base/common/actions.js';
+import { disposableTimeout } from '@/base/common/async.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { handleAsync, onUnexpectedError } from '@/base/common/errors.js';
+import { Emitter } from '@/base/common/event.js';
+import { Disposable, DisposableStore, dispose, IDisposable, toDisposable } from '@/base/common/lifecycle.js';
+import { Schemas } from '@/base/common/network.js';
+import Severity from '@/base/common/severity.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import { isObject } from '@/base/common/types.js';
+import { URI } from '@/base/common/uri.js';
+import { localize } from '@/nls.js';
 import { MenuEntryActionViewItem } from '@/ui/base/actions/menuEntryActionViewItem.js';
-import { MenuItemAction } from '@/vs/platform/actions/common/actions.js';
-import { ICommandService } from '@/vs/platform/commands/common/commands.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { CodeDataTransfers, containsDragType } from '@/vs/platform/dnd/browser/dnd.js';
-import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { IListService, WorkbenchList } from '@/vs/platform/list/browser/listService.js';
-import { IStorageService, StorageScope } from '@/vs/platform/storage/common/storage.js';
-import { TerminalLocation, TerminalSettingId } from '@/vs/platform/terminal/common/terminal.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { MenuItemAction } from '@/platform/actions/common/actions.js';
+import { ICommandService } from '@/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextKey, IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { CodeDataTransfers, containsDragType } from '@/platform/dnd/browser/dnd.js';
+import { IHoverService } from '@/platform/hover/browser/hover.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { IListService, WorkbenchList } from '@/platform/list/browser/listService.js';
+import { IStorageService, StorageScope } from '@/platform/storage/common/storage.js';
+import { TerminalLocation, TerminalSettingId } from '@/platform/terminal/common/terminal.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
 
 import { DEFAULT_LABELS_CONTAINER, IResourceLabel, ResourceLabels } from '@/ui/workbench/labels.js';
 import { InlineEditInputBox } from '@/ui/workbench/parts/views/inlineEditInputBox.js';
-import { IEditableData } from '@/vs/workbench/common/views.js';
+import { IEditableData } from '@/workbench/common/views.js';
 import {
     IDecorationData,
     IDecorationsProvider,
     IDecorationsService
-} from '@/vs/workbench/services/decorations/common/decorations.js';
-import { ILifecycleService } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
-import { TerminalCommandId } from '@/vs/workbench/contrib/terminal/common/terminal.js';
-import { TerminalContextKeys } from '@/vs/workbench/contrib/terminal/common/terminalContextKey.js';
-import { TerminalStorageKeys } from '@/vs/workbench/contrib/terminal/common/terminalStorageKeys.js';
-import { getTerminalAccessibleTitle, terminalStrings } from '@/vs/workbench/contrib/terminal/common/terminalStrings.js';
+} from '@/workbench/services/decorations/common/decorations.js';
+import { ILifecycleService } from '@/workbench/services/lifecycle/common/lifecycle.js';
+import { TerminalCommandId } from '@/workbench/contrib/terminal/common/terminal.js';
+import { TerminalContextKeys } from '@/workbench/contrib/terminal/common/terminalContextKey.js';
+import { TerminalStorageKeys } from '@/workbench/contrib/terminal/common/terminalStorageKeys.js';
+import { getTerminalAccessibleTitle, terminalStrings } from '@/workbench/contrib/terminal/common/terminalStrings.js';
 import {
     ITerminalConfigurationService,
     ITerminalEditingService,
@@ -67,12 +67,12 @@ import {
     ITerminalInstance,
     ITerminalService,
     TerminalDataTransfers
-} from '@/vs/workbench/contrib/terminal/browser/terminal.js';
-import { TerminalContextActionRunner } from '@/vs/workbench/contrib/terminal/browser/terminalContextMenu.js';
-import { getColorClass, getIconId, getUriClasses } from '@/vs/workbench/contrib/terminal/browser/terminalIcon.js';
-import { getColorForSeverity } from '@/vs/workbench/contrib/terminal/browser/terminalStatusList.js';
-import { getInstanceHoverInfo } from '@/vs/workbench/contrib/terminal/browser/terminalTooltip.js';
-import { getDroppedResource, getTerminalResourcesFromDragEvent } from '@/vs/workbench/contrib/terminal/browser/terminalUri.js';
+} from '@/workbench/contrib/terminal/browser/terminal.js';
+import { TerminalContextActionRunner } from '@/workbench/contrib/terminal/browser/terminalContextMenu.js';
+import { getColorClass, getIconId, getUriClasses } from '@/workbench/contrib/terminal/browser/terminalIcon.js';
+import { getColorForSeverity } from '@/workbench/contrib/terminal/browser/terminalStatusList.js';
+import { getInstanceHoverInfo } from '@/workbench/contrib/terminal/browser/terminalTooltip.js';
+import { getDroppedResource, getTerminalResourcesFromDragEvent } from '@/workbench/contrib/terminal/browser/terminalUri.js';
 
 const $ = DOM.$;
 

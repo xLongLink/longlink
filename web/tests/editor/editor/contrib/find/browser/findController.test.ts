@@ -5,30 +5,30 @@
 
 import assert from 'assert';
 
-import { asPromise, Delayer } from '@/vs/base/common/async.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import * as platform from '@/vs/base/common/platform.js';
+import { asPromise, Delayer } from '@/base/common/async.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import * as platform from '@/base/common/platform.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IClipboardService } from '@/vs/platform/clipboard/common/clipboardService.js';
-import { IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
-import { INotificationService } from '@/vs/platform/notification/common/notification.js';
+import { IClipboardService } from '@/platform/clipboard/common/clipboardService.js';
+import { IContextKey, IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IHoverService } from '@/platform/hover/browser/hover.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { ServiceCollection } from '@/platform/instantiation/common/serviceCollection.js';
+import { INotificationService } from '@/platform/notification/common/notification.js';
 import {
     InMemoryStorageService,
     IStorageService,
     StorageScope,
     StorageTarget
-} from '@/vs/platform/storage/common/storage.js';
+} from '@/platform/storage/common/storage.js';
 import { TestClipboardService } from '@web/tests/editor/platform/clipboard/common/testClipboardService.js';
 
-import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
-import { EditorAction } from '@/vs/editor/browser/editorExtensions.js';
-import { EditOperation } from '@/vs/editor/common/core/editOperation.js';
-import { Position } from '@/vs/editor/common/core/position.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { Selection } from '@/vs/editor/common/core/selection.js';
+import { ICodeEditor } from '@/editor/browser/editorBrowser.js';
+import { EditorAction } from '@/editor/browser/editorExtensions.js';
+import { EditOperation } from '@/editor/common/core/editOperation.js';
+import { Position } from '@/editor/common/core/position.js';
+import { Range } from '@/editor/common/core/range.js';
+import { Selection } from '@/editor/common/core/selection.js';
 import {
     CommonFindController,
     FindStartFocusAction,
@@ -39,9 +39,9 @@ import {
     StartFindReplaceAction,
     StartFindWithArgsAction,
     StartFindWithSelectionAction
-} from '@/vs/editor/contrib/find/browser/findController.js';
-import { CONTEXT_FIND_INPUT_FOCUSED } from '@/vs/editor/contrib/find/browser/findModel.js';
-import { INewFindReplaceState } from '@/vs/editor/contrib/find/browser/findState.js';
+} from '@/editor/contrib/find/browser/findController.js';
+import { CONTEXT_FIND_INPUT_FOCUSED } from '@/editor/contrib/find/browser/findModel.js';
+import { INewFindReplaceState } from '@/editor/contrib/find/browser/findState.js';
 import { withAsyncTestCodeEditor } from '@web/tests/editor/editor/browser/testCodeEditor.js';
 
 class TestFindController extends CommonFindController {

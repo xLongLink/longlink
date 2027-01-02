@@ -5,35 +5,35 @@
 
 // allow-any-unicode-comment-file
 
-import * as DOM from '@/vs/base/browser/dom.js';
-import { raceCancellation } from '@/vs/base/common/async.js';
-import { CancellationTokenSource } from '@/vs/base/common/cancellation.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Event } from '@/vs/base/common/event.js';
-import { Disposable, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { clamp } from '@/vs/base/common/numbers.js';
-import * as strings from '@/vs/base/common/strings.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import { localize } from '@/vs/nls.js';
-import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
-import { IDimension } from '@/vs/editor/common/core/2d/dimension.js';
-import { ILanguageService } from '@/vs/editor/common/languages/language.js';
-import { tokenizeToStringSync } from '@/vs/editor/common/languages/textToHtmlTokenizer.js';
-import { IReadonlyTextBuffer, ITextModel } from '@/vs/editor/common/model.js';
-import { CodeActionController } from '@/vs/editor/contrib/codeAction/browser/codeActionController.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import * as DOM from '@/base/browser/dom.js';
+import { raceCancellation } from '@/base/common/async.js';
+import { CancellationTokenSource } from '@/base/common/cancellation.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { Event } from '@/base/common/event.js';
+import { Disposable, IDisposable, toDisposable } from '@/base/common/lifecycle.js';
+import { clamp } from '@/base/common/numbers.js';
+import * as strings from '@/base/common/strings.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import { localize } from '@/nls.js';
+import { EditorOption } from '@/editor/common/config/editorOptions.js';
+import { IDimension } from '@/editor/common/core/2d/dimension.js';
+import { ILanguageService } from '@/editor/common/languages/language.js';
+import { tokenizeToStringSync } from '@/editor/common/languages/textToHtmlTokenizer.js';
+import { IReadonlyTextBuffer, ITextModel } from '@/editor/common/model.js';
+import { CodeActionController } from '@/editor/contrib/codeAction/browser/codeActionController.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
 
-import { INotebookExecutionStateService } from '@/vs/workbench/contrib/notebook/common/notebookExecutionStateService.js';
-import { INotebookLoggingService } from '@/vs/workbench/contrib/notebook/common/notebookLoggingService.js';
-import { CellFocusMode, EXPAND_CELL_INPUT_COMMAND_ID, IActiveNotebookEditorDelegate } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
-import { CodeCellViewModel, outputDisplayLimit } from '@/vs/workbench/contrib/notebook/browser/viewModel/codeCellViewModel.js';
+import { INotebookExecutionStateService } from '@/workbench/contrib/notebook/common/notebookExecutionStateService.js';
+import { INotebookLoggingService } from '@/workbench/contrib/notebook/common/notebookLoggingService.js';
+import { CellFocusMode, EXPAND_CELL_INPUT_COMMAND_ID, IActiveNotebookEditorDelegate } from '@/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { CodeCellViewModel, outputDisplayLimit } from '@/workbench/contrib/notebook/browser/viewModel/codeCellViewModel.js';
 import { CellPartsCollection } from '@/ui/features/notebook/view/cellPart.js';
-import { NotebookCellEditorPool } from '@/vs/workbench/contrib/notebook/browser/view/notebookCellEditorPool.js';
-import { CodeCellRenderTemplate, collapsedCellTTPolicy } from '@/vs/workbench/contrib/notebook/browser/view/notebookRenderingCommon.js';
-import { CellEditorOptions } from '@/vs/workbench/contrib/notebook/browser/view/cellParts/cellEditorOptions.js';
+import { NotebookCellEditorPool } from '@/workbench/contrib/notebook/browser/view/notebookCellEditorPool.js';
+import { CodeCellRenderTemplate, collapsedCellTTPolicy } from '@/workbench/contrib/notebook/browser/view/notebookRenderingCommon.js';
+import { CellEditorOptions } from '@/workbench/contrib/notebook/browser/view/cellParts/cellEditorOptions.js';
 import { CellOutputContainer } from '@/ui/features/notebook/view/cellParts/cellOutput.js';
 import { CollapsedCodeCellExecutionIcon } from '@/ui/features/notebook/view/cellParts/codeCellExecutionIcon.js';
 

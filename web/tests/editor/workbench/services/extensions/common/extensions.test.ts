@@ -5,19 +5,19 @@
 
 import assert from 'assert';
 
-import { URI } from '@/vs/base/common/uri.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import {
     ExtensionIdentifier,
     IExtensionDescription,
     TargetPlatform
-} from '@/vs/platform/extensions/common/extensions.js';
-import { ApiProposalName } from '@/vs/platform/extensions/common/extensionsApiProposals.js';
+} from '@/platform/extensions/common/extensions.js';
+import { ApiProposalName } from '@/platform/extensions/common/extensionsApiProposals.js';
 
 import {
     checkProposedApiEnabled,
     isProposedApiEnabled
-} from '@/vs/workbench/services/extensions/common/extensions.js';
+} from '@/workbench/services/extensions/common/extensions.js';
 
 suite('Proposed API checks', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

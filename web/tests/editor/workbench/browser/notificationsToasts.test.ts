@@ -5,12 +5,12 @@
 
 import assert from 'assert';
 
-import { Dimension, getWindow } from '@/vs/base/browser/dom.js';
-import { Event } from '@/vs/base/common/event.js';
-import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { Dimension, getWindow } from '@/base/browser/dom.js';
+import { Event } from '@/base/common/event.js';
+import { DisposableStore, toDisposable } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ConfigurationTarget, IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { Severity } from '@/vs/platform/notification/common/notification.js';
+import { ConfigurationTarget, IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { Severity } from '@/platform/notification/common/notification.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 
 import { NotificationsToasts } from '@/ui/workbench/parts/notifications/notificationsToasts.js';
@@ -18,7 +18,7 @@ import {
     DEFAULT_NOTIFICATION_ROW_HEIGHT,
     setNotificationRowHeight
 } from '@/ui/workbench/parts/notifications/notificationsViewer.js';
-import { NotificationsModel, NotificationsPosition, NotificationsSettings } from '@/vs/workbench/common/notifications.js';
+import { NotificationsModel, NotificationsPosition, NotificationsSettings } from '@/workbench/common/notifications.js';
 import { workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 
 suite('NotificationsToasts', () => {

@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise } from '@/vs/base/common/async.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { Disposable, IDisposable } from '@/vs/base/common/lifecycle.js';
-import { ReadableStreamEvents } from '@/vs/base/common/stream.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { asPromise } from '@/base/common/async.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { Disposable, IDisposable } from '@/base/common/lifecycle.js';
+import { ReadableStreamEvents } from '@/base/common/stream.js';
+import { URI } from '@/base/common/uri.js';
 
 import {
     FileSystemProviderCapabilities,
@@ -22,7 +22,7 @@ import {
     IFileWriteOptions,
     IStat,
     IWatchOptions
-} from '@/vs/platform/files/common/files.js';
+} from '@/platform/files/common/files.js';
 
 export class NullFileSystemProvider implements IFileSystemProvider {
     capabilities: FileSystemProviderCapabilities = FileSystemProviderCapabilities.Readonly;

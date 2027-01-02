@@ -3,50 +3,50 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as DOM from '@/vs/base/browser/dom.js';
+import * as DOM from '@/base/browser/dom.js';
 import { renderIcon, renderLabelWithIcons } from '@/ui/base/iconLabel/iconLabels.js';
 import { ToolBar } from '@/ui/base/toolbar/toolbar.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Emitter } from '@/vs/base/common/event.js';
-import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { Schemas } from '@/vs/base/common/network.js';
-import { localize } from '@/vs/nls.js';
-import { EditorExtensionsRegistry } from '@/vs/editor/browser/editorExtensions.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { Emitter } from '@/base/common/event.js';
+import { Disposable, DisposableStore } from '@/base/common/lifecycle.js';
+import { Schemas } from '@/base/common/network.js';
+import { localize } from '@/nls.js';
+import { EditorExtensionsRegistry } from '@/editor/browser/editorExtensions.js';
 import {
     CodeEditorWidget,
     ICodeEditorWidgetOptions
 } from '@/ui/editor/widget/codeEditor/codeEditorWidget.js';
 import { DiffEditorWidget } from '@/ui/editor/widget/diffEditor/diffEditorWidget.js';
-import { IDiffEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
-import * as editorCommon from '@/vs/editor/common/editorCommon.js';
-import { ILanguageService } from '@/vs/editor/common/languages/language.js';
-import { IModelService } from '@/vs/editor/common/services/model.js';
-import { ITextModelService } from '@/vs/editor/common/services/resolverService.js';
-import { ITextResourceConfigurationService } from '@/vs/editor/common/services/textResourceConfiguration.js';
-import { ContextMenuController } from '@/vs/editor/contrib/contextmenu/browser/contextmenu.js';
-import { SuggestController } from '@/vs/editor/contrib/suggest/browser/suggestController.js';
-import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
+import { IDiffEditorOptions } from '@/editor/common/config/editorOptions.js';
+import * as editorCommon from '@/editor/common/editorCommon.js';
+import { ILanguageService } from '@/editor/common/languages/language.js';
+import { IModelService } from '@/editor/common/services/model.js';
+import { ITextModelService } from '@/editor/common/services/resolverService.js';
+import { ITextResourceConfigurationService } from '@/editor/common/services/textResourceConfiguration.js';
+import { ContextMenuController } from '@/editor/contrib/contextmenu/browser/contextmenu.js';
+import { SuggestController } from '@/editor/contrib/suggest/browser/suggestController.js';
+import { IAccessibilityService } from '@/platform/accessibility/common/accessibility.js';
 import { getFlatActionBarActions } from '@/ui/base/actions/menuEntryActionViewItem.js';
 import { WorkbenchToolBar } from '@/ui/base/actions/toolbar.js';
-import { IMenu, IMenuService, MenuId, MenuItemAction } from '@/vs/platform/actions/common/actions.js';
-import { ICommandService } from '@/vs/platform/commands/common/commands.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { INotificationService } from '@/vs/platform/notification/common/notification.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { IMenu, IMenuService, MenuId, MenuItemAction } from '@/platform/actions/common/actions.js';
+import { ICommandService } from '@/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextKey, IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/platform/contextview/browser/contextView.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { INotificationService } from '@/platform/notification/common/notification.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
 
-import { AccessibilityVerbositySettingId } from '@/vs/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
-import { MenuPreventer } from '@/vs/workbench/contrib/codeEditor/browser/menuPreventer.js';
-import { SelectionClipboardContributionID } from '@/vs/workbench/contrib/codeEditor/browser/selectionClipboard.js';
-import { getFormattedMetadataJSON } from '@/vs/workbench/contrib/notebook/common/model/notebookCellTextModel.js';
-import { CellEditType, CellUri, NotebookCellMetadata } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
-import { collapsedIcon, expandedIcon } from '@/vs/workbench/contrib/notebook/browser/notebookIcons.js';
+import { AccessibilityVerbositySettingId } from '@/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
+import { MenuPreventer } from '@/workbench/contrib/codeEditor/browser/menuPreventer.js';
+import { SelectionClipboardContributionID } from '@/workbench/contrib/codeEditor/browser/selectionClipboard.js';
+import { getFormattedMetadataJSON } from '@/workbench/contrib/notebook/common/model/notebookCellTextModel.js';
+import { CellEditType, CellUri, NotebookCellMetadata } from '@/workbench/contrib/notebook/common/notebookCommon.js';
+import { collapsedIcon, expandedIcon } from '@/workbench/contrib/notebook/browser/notebookIcons.js';
 import { CodiconActionViewItem } from '@/ui/features/notebook/view/cellParts/cellActionView.js';
-import { fixedDiffEditorOptions, fixedEditorOptions, getEditorPadding } from '@/vs/workbench/contrib/notebook/browser/diff/diffCellEditorOptions.js';
+import { fixedDiffEditorOptions, fixedEditorOptions, getEditorPadding } from '@/workbench/contrib/notebook/browser/diff/diffCellEditorOptions.js';
 import { OutputContainer } from '@/ui/features/notebook/diff/diffElementOutputs.js';
 import {
     DiffElementCellViewModelBase,
@@ -60,8 +60,8 @@ import {
     PropertyFoldingState,
     SideBySideDiffElementViewModel,
     SingleSideDiffElementViewModel
-} from '@/vs/workbench/contrib/notebook/browser/diff/diffElementViewModel.js';
-import { DiffNestedCellViewModel } from '@/vs/workbench/contrib/notebook/browser/diff/diffNestedCellViewModel.js';
+} from '@/workbench/contrib/notebook/browser/diff/diffElementViewModel.js';
+import { DiffNestedCellViewModel } from '@/workbench/contrib/notebook/browser/diff/diffNestedCellViewModel.js';
 import {
     CellDiffPlaceholderRenderTemplate,
     CellDiffSideBySideRenderTemplate,
@@ -76,8 +76,8 @@ import {
     NOTEBOOK_DIFF_CELL_PROPERTY_EXPANDED,
     NOTEBOOK_DIFF_METADATA,
     NotebookDocumentDiffElementRenderTemplate
-} from '@/vs/workbench/contrib/notebook/browser/diff/notebookDiffEditorBrowser.js';
-import { getUnchangedRegionSettings } from '@/vs/workbench/contrib/notebook/browser/diff/unchangedEditorRegions.js';
+} from '@/workbench/contrib/notebook/browser/diff/notebookDiffEditorBrowser.js';
+import { getUnchangedRegionSettings } from '@/workbench/contrib/notebook/browser/diff/unchangedEditorRegions.js';
 
 export function getOptimizedNestedCodeEditorWidgetOptions(): ICodeEditorWidgetOptions {
     return {

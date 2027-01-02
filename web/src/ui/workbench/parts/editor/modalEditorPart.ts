@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise } from '@/vs/base/common/async.js';
-import { handleAsync, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { asPromise } from '@/base/common/async.js';
+import { handleAsync, onUnexpectedError } from '@/base/common/errors.js';
 import '@/ui/workbench/parts/editor/media/modalEditorPart.css';
 import {
     $,
@@ -21,32 +21,32 @@ import {
     isHTMLElement,
     setVisibility,
     show
-} from '@/vs/base/browser/dom.js';
-import { GlobalPointerMoveMonitor } from '@/vs/base/browser/globalPointerMoveMonitor.js';
-import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+} from '@/base/browser/dom.js';
+import { GlobalPointerMoveMonitor } from '@/base/browser/globalPointerMoveMonitor.js';
+import { StandardKeyboardEvent } from '@/base/browser/keyboardEvent.js';
 import { ActionBar, prepareActions } from '@/ui/base/actionbar/actionbar.js';
 import { Button } from '@/ui/base/button/button.js';
 import { createInstantHoverDelegate } from '@/ui/base/hover/hoverDelegateFactory.js';
 import { ResizableHTMLElement } from '@/ui/base/resizable/resizable.js';
 import { Orientation, Sash, SashState } from '@/ui/base/sash/sash.js';
-import { mainWindow } from '@/vs/base/browser/window.js';
-import { Action, Separator } from '@/vs/base/common/actions.js';
-import { equals } from '@/vs/base/common/arrays.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
-import { DisposableStore, MutableDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import { localize } from '@/vs/nls.js';
+import { mainWindow } from '@/base/browser/window.js';
+import { Action, Separator } from '@/base/common/actions.js';
+import { equals } from '@/base/common/arrays.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { KeyCode, KeyMod } from '@/base/common/keyCodes.js';
+import { DisposableStore, MutableDisposable, toDisposable } from '@/base/common/lifecycle.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import { localize } from '@/nls.js';
 import {
     HiddenItemStrategy,
     MenuWorkbenchToolBar,
     WorkbenchToolBar
 } from '@/ui/base/actions/toolbar.js';
-import { MenuId } from '@/vs/platform/actions/common/actions.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { MenuId } from '@/platform/actions/common/actions.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/platform/contextview/browser/contextView.js';
 import {
     canMoveModalEditorToEditorArea,
     IModalEditorNavigation,
@@ -54,13 +54,13 @@ import {
     IModalEditorSidebar,
     isModalEditorOptionsProvider,
     resolveModalEditorOptions
-} from '@/vs/platform/editor/common/editor.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { ResultKind } from '@/vs/platform/keybinding/common/keybindingResolver.js';
-import { IStorageService } from '@/vs/platform/storage/common/storage.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+} from '@/platform/editor/common/editor.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { ServiceCollection } from '@/platform/instantiation/common/serviceCollection.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { ResultKind } from '@/platform/keybinding/common/keybindingResolver.js';
+import { IStorageService } from '@/platform/storage/common/storage.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
 
 import {
     EditorPartModalCanMaximizeContext,
@@ -70,7 +70,7 @@ import {
     EditorPartModalNavigationContext,
     EditorPartModalSidebarContext,
     EditorPartModalSidebarVisibleContext
-} from '@/vs/workbench/common/contextkeys.js';
+} from '@/workbench/common/contextkeys.js';
 import {
     EditorCloseMethod,
     EditorInputCapabilities,
@@ -79,19 +79,19 @@ import {
     preventEditorClose,
     SideBySideEditor,
     Verbosity
-} from '@/vs/workbench/common/editor.js';
-import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
-import { GroupActivationReason, IModalEditorPart } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+} from '@/workbench/common/editor.js';
+import { EditorInput } from '@/workbench/common/editor/editorInput.js';
+import { GroupActivationReason, IModalEditorPart } from '@/workbench/services/editor/common/editorGroupsService.js';
 import {
     IEditorService,
     USE_MODAL_EDITOR_SETTING,
     UseModalEditorMode
-} from '@/vs/workbench/services/editor/common/editorService.js';
-import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
-import { IWorkbenchLayoutService, Parts } from '@/vs/workbench/services/layout/browser/layoutService.js';
+} from '@/workbench/services/editor/common/editorService.js';
+import { IHostService } from '@/workbench/services/host/browser/host.js';
+import { IWorkbenchLayoutService, Parts } from '@/workbench/services/layout/browser/layoutService.js';
 import { ResourceLabel } from '@/ui/workbench/labels.js';
-import { IEditorGroupView, IEditorPartsView } from '@/vs/workbench/browser/parts/editor/editor.js';
-import { CloseEditorTabAction } from '@/vs/workbench/browser/parts/editor/editorActions.js';
+import { IEditorGroupView, IEditorPartsView } from '@/workbench/browser/parts/editor/editor.js';
+import { CloseEditorTabAction } from '@/workbench/browser/parts/editor/editorActions.js';
 import {
     CLOSE_MODAL_EDITOR_COMMAND_ID,
     MOVE_MODAL_EDITOR_TO_MAIN_COMMAND_ID,
@@ -100,7 +100,7 @@ import {
     NAVIGATE_MODAL_EDITOR_PREVIOUS_COMMAND_ID,
     TOGGLE_MODAL_EDITOR_MAXIMIZED_COMMAND_ID,
     TOGGLE_MODAL_EDITOR_SIDEBAR_COMMAND_ID
-} from '@/vs/workbench/browser/parts/editor/editorCommands.js';
+} from '@/workbench/browser/parts/editor/editorCommands.js';
 import { EditorPart } from '@/ui/workbench/parts/editor/editorPart.js';
 import { EditorCommandsContextActionRunner } from '@/ui/workbench/parts/editor/editorTabsControl.js';
 

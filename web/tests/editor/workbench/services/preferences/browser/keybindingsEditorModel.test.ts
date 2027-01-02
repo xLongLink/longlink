@@ -5,23 +5,23 @@
 
 import assert from 'assert';
 
-import { KeyCodeChord } from '@/vs/base/common/keybindings.js';
-import { KeyCode } from '@/vs/base/common/keyCodes.js';
-import { OperatingSystem, OS } from '@/vs/base/common/platform.js';
-import * as uuid from '@/vs/base/common/uuid.js';
+import { KeyCodeChord } from '@/base/common/keybindings.js';
+import { KeyCode } from '@/base/common/keyCodes.js';
+import { OperatingSystem, OS } from '@/base/common/platform.js';
+import * as uuid from '@/base/common/uuid.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { Action2, MenuRegistry, registerAction2 } from '@/vs/platform/actions/common/actions.js';
-import { CommandsRegistry } from '@/vs/platform/commands/common/commands.js';
-import { ContextKeyExpr } from '@/vs/platform/contextkey/common/contextkey.js';
-import { ExtensionIdentifier, IExtensionDescription } from '@/vs/platform/extensions/common/extensions.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { ResolvedKeybindingItem } from '@/vs/platform/keybinding/common/resolvedKeybindingItem.js';
-import { USLayoutResolvedKeybinding } from '@/vs/platform/keybinding/common/usLayoutResolvedKeybinding.js';
+import { Action2, MenuRegistry, registerAction2 } from '@/platform/actions/common/actions.js';
+import { CommandsRegistry } from '@/platform/commands/common/commands.js';
+import { ContextKeyExpr } from '@/platform/contextkey/common/contextkey.js';
+import { ExtensionIdentifier, IExtensionDescription } from '@/platform/extensions/common/extensions.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { ResolvedKeybindingItem } from '@/platform/keybinding/common/resolvedKeybindingItem.js';
+import { USLayoutResolvedKeybinding } from '@/platform/keybinding/common/usLayoutResolvedKeybinding.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 
-import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
-import { KeybindingsEditorModel } from '@/vs/workbench/services/preferences/browser/keybindingsEditorModel.js';
-import { IKeybindingItemEntry } from '@/vs/workbench/services/preferences/common/preferences.js';
+import { IExtensionService } from '@/workbench/services/extensions/common/extensions.js';
+import { KeybindingsEditorModel } from '@/workbench/services/preferences/browser/keybindingsEditorModel.js';
+import { IKeybindingItemEntry } from '@/workbench/services/preferences/common/preferences.js';
 
 interface Modifiers {
     metaKey?: boolean;

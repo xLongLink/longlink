@@ -5,7 +5,7 @@
 
 import '@/ui/workbench/parts/activitybar/media/activitybarpart.css';
 import '@/ui/workbench/parts/activitybar/media/activityaction.css';
-import { onDidChangeFullscreen } from '@/vs/base/browser/browser.js';
+import { onDidChangeFullscreen } from '@/base/browser/browser.js';
 import {
     $,
     addDisposableListener,
@@ -14,26 +14,26 @@ import {
     Dimension,
     EventType,
     isAncestor
-} from '@/vs/base/browser/dom.js';
-import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
-import { GestureEvent } from '@/vs/base/browser/touch.js';
+} from '@/base/browser/dom.js';
+import { StandardKeyboardEvent } from '@/base/browser/keyboardEvent.js';
+import { GestureEvent } from '@/base/browser/touch.js';
 import { ActionsOrientation } from '@/ui/base/actionbar/actionbar.js';
 import { HoverPosition } from '@/ui/base/hover/hoverWidget.js';
-import { mainWindow } from '@/vs/base/browser/window.js';
-import { IAction, Separator, SubmenuAction, toAction } from '@/vs/base/common/actions.js';
-import { KeyCode } from '@/vs/base/common/keyCodes.js';
-import { DisposableStore, MutableDisposable } from '@/vs/base/common/lifecycle.js';
-import { assertReturnsDefined } from '@/vs/base/common/types.js';
-import { localize } from '@/vs/nls.js';
+import { mainWindow } from '@/base/browser/window.js';
+import { IAction, Separator, SubmenuAction, toAction } from '@/base/common/actions.js';
+import { KeyCode } from '@/base/common/keyCodes.js';
+import { DisposableStore, MutableDisposable } from '@/base/common/lifecycle.js';
+import { assertReturnsDefined } from '@/base/common/types.js';
+import { localize } from '@/nls.js';
 import { getContextMenuActions } from '@/ui/base/actions/menuEntryActionViewItem.js';
-import { IMenuService, MenuId } from '@/vs/platform/actions/common/actions.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IStorageService } from '@/vs/platform/storage/common/storage.js';
-import { activeContrastBorder, contrastBorder, focusBorder } from '@/vs/platform/theme/common/colorRegistry.js';
-import { IColorTheme, IThemeService, registerThemingParticipant } from '@/vs/platform/theme/common/themeService.js';
-import { getMenuBarVisibility, MenuSettings, TitleBarSetting } from '@/vs/platform/window/common/window.js';
+import { IMenuService, MenuId } from '@/platform/actions/common/actions.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IStorageService } from '@/platform/storage/common/storage.js';
+import { activeContrastBorder, contrastBorder, focusBorder } from '@/platform/theme/common/colorRegistry.js';
+import { IColorTheme, IThemeService, registerThemingParticipant } from '@/platform/theme/common/themeService.js';
+import { getMenuBarVisibility, MenuSettings, TitleBarSetting } from '@/platform/window/common/window.js';
 
 import {
     ACTIVITY_BAR_ACTIVE_BACKGROUND,
@@ -48,11 +48,11 @@ import {
     ACTIVITY_BAR_INACTIVE_FOREGROUND,
     MODERN_ACTIVITY_BAR_BACKGROUND,
     MODERN_ACTIVITY_BAR_INACTIVE_BACKGROUND
-} from '@/vs/workbench/common/theme.js';
-import { IViewDescriptorService, ViewContainerLocation } from '@/vs/workbench/common/views.js';
-import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
-import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
-import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
+} from '@/workbench/common/theme.js';
+import { IViewDescriptorService, ViewContainerLocation } from '@/workbench/common/views.js';
+import { IWorkbenchEnvironmentService } from '@/workbench/services/environment/common/environmentService.js';
+import { IExtensionService } from '@/workbench/services/extensions/common/extensions.js';
+import { IHostService } from '@/workbench/services/host/browser/host.js';
 import {
     ActivityBarPosition,
     FLOATING_PANEL_INNER_MARGIN,
@@ -65,9 +65,9 @@ import {
     LayoutSettings,
     Parts,
     Position
-} from '@/vs/workbench/services/layout/browser/layoutService.js';
-import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
-import { ToggleSidebarPositionAction, ToggleSidebarVisibilityAction } from '@/vs/workbench/browser/actions/layoutActions.js';
+} from '@/workbench/services/layout/browser/layoutService.js';
+import { IViewsService } from '@/workbench/services/views/common/viewsService.js';
+import { ToggleSidebarPositionAction, ToggleSidebarVisibilityAction } from '@/workbench/browser/actions/layoutActions.js';
 import { Part } from '@/ui/workbench/part.js';
 import { GlobalCompositeBar } from '@/ui/workbench/parts/globalCompositeBar.js';
 import { IPaneCompositeBarOptions, PaneCompositeBar } from '@/ui/workbench/parts/paneCompositeBar.js';

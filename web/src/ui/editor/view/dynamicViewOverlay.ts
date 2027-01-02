@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { ViewEventHandler } from '@/vs/editor/common/viewEventHandler.js';
+import { ViewEventHandler } from '@/editor/common/viewEventHandler.js';
 import { RenderingContext } from '@/ui/editor/view/renderingContext.js';
 
 export abstract class DynamicViewOverlay extends ViewEventHandler {

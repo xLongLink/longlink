@@ -5,23 +5,23 @@
 
 import assert from 'assert';
 
-import { asPromise } from '@/vs/base/common/async.js';
-import { IReference } from '@/vs/base/common/lifecycle.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { asPromise } from '@/base/common/async.js';
+import { IReference } from '@/base/common/lifecycle.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { FontInfo } from '@/vs/editor/common/config/fontInfo.js';
-import { DefaultLinesDiffComputer } from '@/vs/editor/common/diff/defaultLinesDiffComputer/defaultLinesDiffComputer.js';
-import { IDocumentDiff, IDocumentDiffProviderOptions } from '@/vs/editor/common/diff/documentDiffProvider.js';
-import { ITextModel } from '@/vs/editor/common/model.js';
-import { DiffAlgorithmName, IEditorWorkerService } from '@/vs/editor/common/services/editorWorker.js';
-import { IResolvedTextEditorModel, ITextModelService } from '@/vs/editor/common/services/resolverService.js';
+import { FontInfo } from '@/editor/common/config/fontInfo.js';
+import { DefaultLinesDiffComputer } from '@/editor/common/diff/defaultLinesDiffComputer/defaultLinesDiffComputer.js';
+import { IDocumentDiff, IDocumentDiffProviderOptions } from '@/editor/common/diff/documentDiffProvider.js';
+import { ITextModel } from '@/editor/common/model.js';
+import { DiffAlgorithmName, IEditorWorkerService } from '@/editor/common/services/editorWorker.js';
+import { IResolvedTextEditorModel, ITextModelService } from '@/editor/common/services/resolverService.js';
 import { createTextModel as createTextModelWithText } from '@web/tests/editor/editor/common/testTextModel.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 
-import { getEditorPadding } from '@/vs/workbench/contrib/notebook/browser/diff/diffCellEditorOptions.js';
-import { HeightOfHiddenLinesRegionInDiffEditor } from '@/vs/workbench/contrib/notebook/browser/diff/diffElementViewModel.js';
-import { DiffEditorHeightCalculatorService } from '@/vs/workbench/contrib/notebook/browser/diff/editorHeightCalculator.js';
+import { getEditorPadding } from '@/workbench/contrib/notebook/browser/diff/diffCellEditorOptions.js';
+import { HeightOfHiddenLinesRegionInDiffEditor } from '@/workbench/contrib/notebook/browser/diff/diffElementViewModel.js';
+import { DiffEditorHeightCalculatorService } from '@/workbench/contrib/notebook/browser/diff/editorHeightCalculator.js';
 
 suite('NotebookDiff EditorHeightCalculator', () => {
     ['Hide Unchanged Regions', 'Show Unchanged Regions'].forEach((suiteTitle) => {

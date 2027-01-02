@@ -5,33 +5,33 @@
 
 import assert from 'assert';
 
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Event } from '@/vs/base/common/event.js';
-import { Disposable, IDisposable } from '@/vs/base/common/lifecycle.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { Event } from '@/base/common/event.js';
+import { Disposable, IDisposable } from '@/base/common/lifecycle.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { RedoCommand, UndoCommand } from '@/vs/editor/browser/editorExtensions.js';
-import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
-import { ContextKeyValue } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IFileService } from '@/vs/platform/files/common/files.js';
-import { ILogService, NullLogService } from '@/vs/platform/log/common/log.js';
+import { RedoCommand, UndoCommand } from '@/editor/browser/editorExtensions.js';
+import { ICodeEditorService } from '@/editor/browser/services/codeEditorService.js';
+import { ContextKeyValue } from '@/platform/contextkey/common/contextkey.js';
+import { IFileService } from '@/platform/files/common/files.js';
+import { ILogService, NullLogService } from '@/platform/log/common/log.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 
-import { IVisibleEditorPane } from '@/vs/workbench/common/editor.js';
-import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
-import { CustomEditorInput } from '@/vs/workbench/contrib/customEditor/browser/customEditorInput.js';
-import { CustomEditorService } from '@/vs/workbench/contrib/customEditor/browser/customEditors.js';
+import { IVisibleEditorPane } from '@/workbench/common/editor.js';
+import { EditorInput } from '@/workbench/common/editor/editorInput.js';
+import { CustomEditorInput } from '@/workbench/contrib/customEditor/browser/customEditorInput.js';
+import { CustomEditorService } from '@/workbench/contrib/customEditor/browser/customEditors.js';
 import {
     CONTEXT_ACTIVE_CUSTOM_EDITOR_ID,
     ICustomEditorCompatibleInput
-} from '@/vs/workbench/contrib/customEditor/common/customEditor.js';
+} from '@/workbench/contrib/customEditor/common/customEditor.js';
 import {
     IEditorGroup,
     IEditorGroupContextKeyProvider,
     IEditorGroupsService
-} from '@/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+} from '@/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/workbench/services/editor/common/editorService.js';
 import { TestEditorInput } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 
 suite('CustomEditorService', () => {

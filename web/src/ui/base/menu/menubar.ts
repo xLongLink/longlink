@@ -3,22 +3,22 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { ActionRunner, IAction, IActionRunner, Separator, SubmenuAction } from '@/vs/base/common/actions.js';
-import { asArray } from '@/vs/base/common/arrays.js';
-import { RunOnceScheduler } from '@/vs/base/common/async.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { ResolvedKeybinding } from '@/vs/base/common/keybindings.js';
-import { KeyCode, KeyMod, ScanCode, ScanCodeUtils } from '@/vs/base/common/keyCodes.js';
-import { Disposable, DisposableStore, dispose, IDisposable } from '@/vs/base/common/lifecycle.js';
-import { isMacintosh } from '@/vs/base/common/platform.js';
-import * as strings from '@/vs/base/common/strings.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import * as browser from '@/vs/base/browser/browser.js';
-import * as DOM from '@/vs/base/browser/dom.js';
-import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
-import { StandardMouseEvent } from '@/vs/base/browser/mouseEvent.js';
-import { EventType, Gesture, GestureEvent } from '@/vs/base/browser/touch.js';
+import { ActionRunner, IAction, IActionRunner, Separator, SubmenuAction } from '@/base/common/actions.js';
+import { asArray } from '@/base/common/arrays.js';
+import { RunOnceScheduler } from '@/base/common/async.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { ResolvedKeybinding } from '@/base/common/keybindings.js';
+import { KeyCode, KeyMod, ScanCode, ScanCodeUtils } from '@/base/common/keyCodes.js';
+import { Disposable, DisposableStore, dispose, IDisposable } from '@/base/common/lifecycle.js';
+import { isMacintosh } from '@/base/common/platform.js';
+import * as strings from '@/base/common/strings.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import * as browser from '@/base/browser/browser.js';
+import * as DOM from '@/base/browser/dom.js';
+import { StandardKeyboardEvent } from '@/base/browser/keyboardEvent.js';
+import { StandardMouseEvent } from '@/base/browser/mouseEvent.js';
+import { EventType, Gesture, GestureEvent } from '@/base/browser/touch.js';
 import {
     cleanMnemonic,
     HorizontalDirection,
@@ -31,8 +31,8 @@ import {
     VerticalDirection
 } from '@/ui/base/menu/menu.js';
 import '@/ui/base/menu/menubar.css';
-import * as nls from '@/vs/nls.js';
-import { mainWindow } from '@/vs/base/browser/window.js';
+import * as nls from '@/nls.js';
+import { mainWindow } from '@/base/browser/window.js';
 
 const $ = DOM.$;
 
