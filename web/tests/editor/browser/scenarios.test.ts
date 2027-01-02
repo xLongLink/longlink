@@ -550,6 +550,22 @@ test('capacity polling and usage retries reuse the loaded account', async () => 
     expect(requests).toEqual([]);
 });
 
+test('mobile project links follow the selected organization', async () => {
+    // Arrange
+    const organization = { id: crypto.randomUUID(), name: 'Acme', status: 'running' };
+    await page.setViewportSize({ width: 390, height: 720 });
+    await page.route('**/api/v1/me/organizations', route => route.fulfill({ json: [{ organization, role: 'owner' }] }));
+    await page.goto(server.url.href);
+    await page.getByRole('button', { name: 'Projects', exact: true }).click();
+
+    // Act
+    await page.getByLabel('Switch organization').selectOption(organization.id);
+    await page.getByRole('link', { name: 'Open project' }).click();
+
+    // Assert
+    expect(page.url()).toBe(`${server.url.origin}/?organization=${organization.id}#connect`);
+});
+
 test('switching organizations from the workbench keeps the original project scoped to its organization', async () => {
     // Arrange
     const organization = { id: '00000000-0000-4000-8000-000000000002', name: 'Acme', status: 'running' };
@@ -700,21 +716,43 @@ test('returning focus after sign-in loads the account and organizations once', a
     expect(requests).toEqual(['/api/v1/me', '/api/v1/me/organizations']);
 });
 
-test('sign-in after leaving settings refreshes the current route without opening settings', async () => {
+test('sign-in after leaving settings refreshes the editor alias without reopening settings', async () => {
     // Arrange
     await openSettingsAsGuest();
     await page.evaluate(() => {
-        history.pushState(null, '', '/?tab=projects');
+        history.pushState(null, '', '/');
         window.dispatchEvent(new PopStateEvent('popstate'));
+        history.pushState(null, '', '/editor/?tab=projects#files');
     });
+    const requests = trackAccountRequests();
 
     // Act
     await page.evaluate(() => window.dispatchEvent(new Event('focus')));
 
     // Assert
     await page.getByRole('link', { name: 'Open project' }).waitFor();
-    expect(new URL(page.url()).search).toBe('?tab=projects');
+    expect(page.url()).toBe(new URL('/?tab=projects#files', server.url).href);
+    expect(requests).toEqual(['/api/v1/me', '/api/v1/me/organizations']);
     expect(await page.getByRole('dialog').count()).toBe(0);
+});
+
+test('legacy organization settings replace the current entry and retain the query', async () => {
+    // Arrange
+    await page.route('**/api/v1/me/invitations', route => route.fulfill({ json: [] }));
+    await page.goto(server.url.href);
+    await page.getByRole('link', { name: 'Open project' }).waitFor();
+
+    // Act
+    await page.evaluate(() => {
+        history.pushState(null, '', '/user/settings/?tab=teams#organizations');
+        window.dispatchEvent(new PopStateEvent('popstate'));
+    });
+
+    // Assert
+    await page.getByRole('heading', { name: 'Invitations' }).waitFor();
+    expect(page.url()).toBe(new URL('/user/organizations?tab=teams', server.url).href);
+    await page.goBack();
+    expect(page.url()).toBe(server.url.href);
 });
 
 async function dirtySession() {
@@ -728,6 +766,21 @@ async function dirtySession() {
     await page.route('**/api/v1/auth/oauth', route => route.fulfill({ json: { github: true, google: false } }));
     return draft;
 }
+
+test('account retry stays clickable above a ready sample workspace', async () => {
+    // Arrange
+    await page.route('**/api/v1/me', route => route.fulfill({ status: 503 }), { times: 1 });
+    await page.goto(server.url.href);
+    const sample = page.locator('iframe[title="Sample project"]');
+    await sample.waitFor();
+
+    // Act
+    await page.getByRole('button', { name: 'Unable to load account or organizations. Retry' }).click();
+
+    // Assert
+    await sample.waitFor({ state: 'detached' });
+    await page.getByRole('button', { name: 'Projects', exact: true }).waitFor();
+});
 
 test('expired sign-in keeps drafts hidden until the original account returns', async () => {
     // Arrange

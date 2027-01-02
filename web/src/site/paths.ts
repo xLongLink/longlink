@@ -4,7 +4,13 @@ import { settingsPanel } from '@/site/routes/orgs/navigation';
 export type SiteRoute = ReturnType<typeof resolveRoute>;
 
 export function resolveRoute({ pathname, search, hash }: Pick<Location, 'pathname' | 'search' | 'hash'>) {
-    const path = pathname.replace(/\/$/, '') || '/';
+    let path = pathname.replace(/\/$/, '') || '/';
+    if (path === '/editor') {
+        pathname = path = '/';
+    } else if (path === '/user/settings' && hash === '#organizations') {
+        pathname = path = '/user/organizations';
+        hash = '';
+    }
     const home = path === '/';
     const requested = home
         ? new URLSearchParams(search).get('organization')

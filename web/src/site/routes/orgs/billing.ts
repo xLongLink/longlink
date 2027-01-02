@@ -17,13 +17,7 @@ export async function billing(
     }
     if (panel === 'payment-methods' && !owner) return view(Cards, { base, page, owner });
     const usage = await read(`${base}/usage`, schema.zOrganizationUsage, page.signal);
-    if (panel === 'usage') {
-        if (usage.status === 'creating' || usage.database_state === 'waking') {
-            const timer = window.setTimeout(() => page.refresh(), 5000);
-            page.signal.addEventListener('abort', () => clearTimeout(timer), { once: true });
-        }
-        return view(Capacity, { base, usage, owner, page });
-    }
+    if (panel === 'usage') return view(Capacity, { base, usage, owner, page });
     const cards = usage.stripe_enabled
         ? await read(`${base}/cards`, schema.zPaymentCard.array(), page.signal)
         : undefined;

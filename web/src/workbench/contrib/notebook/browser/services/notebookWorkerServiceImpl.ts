@@ -5,23 +5,17 @@
 
 import { encodeBase64 } from '@/base/common/buffer.js';
 import { canceled, onUnexpectedError } from '@/base/common/errors.js';
-import { Disposable, DisposableStore, dispose, IDisposable, toDisposable } from '@/base/common/lifecycle.js';
-import { FileAccess, Schemas } from '@/base/common/network.js';
-import { isEqual } from '@/base/common/resources.js';
+import { Disposable, DisposableMap, DisposableStore, toDisposable } from '@/base/common/lifecycle.js';
+import { FileAccess } from '@/base/common/network.js';
 import { URI } from '@/base/common/uri.js';
-import { IWebWorkerClient, Proxied } from '@/base/common/worker/webWorker.js';
-import { ITextModel } from '@/editor/common/model.js';
-import { TextModel } from '@/editor/common/model/textModel.js';
+import { Proxied } from '@/base/common/worker/webWorker.js';
 import { IEditorWorkerService } from '@/editor/common/services/editorWorker.js';
-import { IModelService } from '@/editor/common/services/model.js';
 import { IWebWorkerService } from '@/platform/webWorker/browser/webWorkerService.js';
 
 import { SnapshotContext } from '@/workbench/services/workingCopy/common/fileWorkingCopy.js';
 import { NotebookCellTextModel } from '@/workbench/contrib/notebook/common/model/notebookCellTextModel.js';
 import type { NotebookTextModel } from '@/workbench/contrib/notebook/common/model/notebookTextModel.js';
 import {
-    CellUri,
-    createNotebookDictionary,
     IMainCellDto,
     INotebookDiffResult,
     NotebookCellsChangeType,
@@ -46,18 +40,20 @@ function snapshot(model: NotebookTextModel) {
 export class NotebookEditorWorkerServiceImpl extends Disposable implements INotebookEditorWorkerService {
     declare readonly _serviceBrand: undefined;
 
-    private readonly _workerManager: WorkerManager;
+    private client?: NotebookWorkerClient;
 
     constructor(
         @INotebookService private readonly notebookService: INotebookService,
         @IEditorWorkerService private readonly editorWorker: IEditorWorkerService,
-        @IModelService modelService: IModelService,
-        @IWebWorkerService webWorkerService: IWebWorkerService
+        @IWebWorkerService private readonly webWorkerService: IWebWorkerService
     ) {
         super();
-
-        this._workerManager = this._register(new WorkerManager(notebookService, modelService, webWorkerService));
     }
+
+    private get worker(): NotebookWorkerClient {
+        return this.client ??= this._register(new NotebookWorkerClient(this.notebookService, this.webWorkerService));
+    }
+
     canComputeDiff(original: URI, modified: URI): boolean {
         return !!this.notebookService.getNotebookTextModel(original) && !!this.notebookService.getNotebookTextModel(modified);
     }
@@ -85,84 +81,48 @@ export class NotebookEditorWorkerServiceImpl extends Disposable implements INote
                 }
             };
         }
-        return this._workerManager.withWorker().then((client) => {
-            return client.computeDiff(original, modified);
-        });
+        return this.worker.sync([original, modified]).$computeDiff(original.toString(), modified.toString());
     }
 
-    canPromptRecommendation(model: URI): Promise<boolean> {
-        return this._workerManager.withWorker().then((client) => {
-            return client.canPromptRecommendation(model);
-        });
+    async canPromptRecommendation(model: URI): Promise<boolean> {
+        return this.worker.sync([model]).$canPromptRecommendation(model.toString());
     }
 }
 
-class WorkerManager extends Disposable {
-    private _editorWorkerClient: NotebookWorkerClient | null;
-    // private _lastWorkerUsedTime: number;
+class NotebookWorkerClient extends Disposable {
+    private readonly _syncedModels = this._register(new DisposableMap<string>());
+    private readonly _proxy: Proxied<NotebookWorker>;
 
     constructor(
         private readonly _notebookService: INotebookService,
-        private readonly _modelService: IModelService,
-        private readonly _webWorkerService: IWebWorkerService
+        webWorkerService: IWebWorkerService
     ) {
         super();
-        this._editorWorkerClient = null;
-        // this._lastWorkerUsedTime = (new Date()).getTime();
+        const worker = this._register(
+            webWorkerService.createWorkerClient<NotebookWorker>({
+                esmModuleLocation: FileAccess.asBrowserUri(
+                    'workbench/contrib/notebook/common/services/notebookWebWorkerMain.js'
+                ),
+                label: 'NotebookEditorWorker'
+            })
+        );
+        this._proxy = worker.proxy;
     }
 
-    withWorker(): Promise<NotebookWorkerClient> {
-        // this._lastWorkerUsedTime = (new Date()).getTime();
-        if (!this._editorWorkerClient) {
-            this._editorWorkerClient = new NotebookWorkerClient(
-                this._notebookService,
-                this._modelService,
-                this._webWorkerService
-            );
-            this._register(this._editorWorkerClient);
-        }
-        return Promise.resolve(this._editorWorkerClient);
-    }
-}
-
-class NotebookEditorModelManager extends Disposable {
-    private _syncedModels: { [modelUrl: string]: IDisposable } = createNotebookDictionary();
-    private _syncedModelsLastUsedTime: { [modelUrl: string]: number } = createNotebookDictionary();
-
-    constructor(
-        private readonly _proxy: Proxied<NotebookWorker>,
-        private readonly _notebookService: INotebookService,
-        private readonly _modelService: IModelService
-    ) {
-        super();
-    }
-
-    public ensureSyncedResources(resources: URI[]): void {
+    sync(resources: URI[]): Proxied<NotebookWorker> {
         for (const resource of resources) {
-            const resourceStr = resource.toString();
-
-            if (!this._syncedModels[resourceStr]) {
-                this._beginModelSync(resource);
-            }
-            if (this._syncedModels[resourceStr]) {
-                this._syncedModelsLastUsedTime[resourceStr] = new Date().getTime();
-            }
+            const modelUrl = resource.toString();
+            if (this._syncedModels.has(modelUrl)) continue;
+            const model = this._notebookService.getNotebookTextModel(resource);
+            if (model) this._beginModelSync(modelUrl, model);
         }
+        return this._proxy;
     }
 
-    private _beginModelSync(resource: URI): void {
-        const model = this._notebookService
-            .listNotebookDocuments()
-            .find((document) => document.uri.toString() === resource.toString());
-        if (!model) {
-            return;
-        }
-
-        const modelUrl = resource.toString();
-
+    private _beginModelSync(modelUrl: string, model: NotebookTextModel): void {
         this._proxy
             .$acceptNewModel(
-                model.uri.toString(),
+                modelUrl,
                 model.metadata,
                 model.transientOptions.transientDocumentMetadata,
                 model.cells.map((cell) => ({
@@ -198,9 +158,7 @@ class NotebookEditorModelManager extends Disposable {
             };
         };
 
-        const cellHandlers = new Set<NotebookCellTextModel>();
         const addCellContentChangeHandler = (cell: NotebookCellTextModel) => {
-            cellHandlers.add(cell);
             toDispose.add(
                 cell.onDidChangeContent((e) => {
                     if (typeof e === 'object' && e.type === 'model') {
@@ -210,26 +168,7 @@ class NotebookEditorModelManager extends Disposable {
             );
         };
 
-        model.cells.forEach((cell) => addCellContentChangeHandler(cell));
-        // Possible some of the models have not yet been loaded.
-        // If all have been loaded, for all cells, then no need to listen to model add events.
-        if (model.cells.length !== cellHandlers.size) {
-            toDispose.add(
-                this._modelService.onModelAdded((textModel: ITextModel) => {
-                    if (textModel.uri.scheme !== Schemas.vscodeNotebookCell || !(textModel instanceof TextModel)) {
-                        return;
-                    }
-                    const cellUri = CellUri.parse(textModel.uri);
-                    if (!cellUri || !isEqual(cellUri.notebook, model.uri)) {
-                        return;
-                    }
-                    const cell = model.cells.find((cell) => cell.handle === cellUri.handle);
-                    if (cell) {
-                        addCellContentChangeHandler(cell);
-                    }
-                })
-            );
-        }
+        model.cells.forEach(addCellContentChangeHandler);
 
         toDispose.add(
             model.onDidChangeContent((event) => {
@@ -279,14 +218,14 @@ class NotebookEditorModelManager extends Disposable {
                 });
 
                 this._proxy
-                    .$acceptModelChanged(modelUrl.toString(), { rawEvents: dto, versionId: event.versionId })
+                    .$acceptModelChanged(modelUrl, { rawEvents: dto, versionId: event.versionId })
                     ?.catch(onUnexpectedError);
             })
         );
 
         toDispose.add(
             model.onWillDispose(() => {
-                this._stopModelSync(modelUrl);
+                this._syncedModels.deleteAndDispose(modelUrl);
             })
         );
         toDispose.add(
@@ -295,67 +234,6 @@ class NotebookEditorModelManager extends Disposable {
             })
         );
 
-        this._syncedModels[modelUrl] = toDispose;
-    }
-
-    private _stopModelSync(modelUrl: string): void {
-        const toDispose = this._syncedModels[modelUrl];
-        delete this._syncedModels[modelUrl];
-        delete this._syncedModelsLastUsedTime[modelUrl];
-        dispose(toDispose);
-    }
-}
-
-class NotebookWorkerClient extends Disposable {
-    private _worker: IWebWorkerClient<NotebookWorker> | null;
-    private _modelManager: NotebookEditorModelManager | null;
-
-    constructor(
-        private readonly _notebookService: INotebookService,
-        private readonly _modelService: IModelService,
-        private readonly _webWorkerService: IWebWorkerService
-    ) {
-        super();
-        this._worker = null;
-        this._modelManager = null;
-    }
-
-    computeDiff(original: URI, modified: URI) {
-        const proxy = this._ensureSyncedResources([original, modified]);
-        return proxy.$computeDiff(original.toString(), modified.toString());
-    }
-
-    canPromptRecommendation(modelUri: URI) {
-        const proxy = this._ensureSyncedResources([modelUri]);
-        return proxy.$canPromptRecommendation(modelUri.toString());
-    }
-
-    private _getOrCreateModelManager(proxy: Proxied<NotebookWorker>): NotebookEditorModelManager {
-        if (!this._modelManager) {
-            this._modelManager = this._register(
-                new NotebookEditorModelManager(proxy, this._notebookService, this._modelService)
-            );
-        }
-        return this._modelManager;
-    }
-
-    protected _ensureSyncedResources(resources: URI[]): Proxied<NotebookWorker> {
-        const proxy = this._getOrCreateWorker().proxy;
-        this._getOrCreateModelManager(proxy).ensureSyncedResources(resources);
-        return proxy;
-    }
-
-    private _getOrCreateWorker(): IWebWorkerClient<NotebookWorker> {
-        if (!this._worker) {
-            this._worker = this._register(
-                this._webWorkerService.createWorkerClient<NotebookWorker>({
-                    esmModuleLocation: FileAccess.asBrowserUri(
-                        'workbench/contrib/notebook/common/services/notebookWebWorkerMain.js'
-                    ),
-                    label: 'NotebookEditorWorker'
-                })
-            );
-        }
-        return this._worker;
+        this._syncedModels.set(modelUrl, toDispose);
     }
 }

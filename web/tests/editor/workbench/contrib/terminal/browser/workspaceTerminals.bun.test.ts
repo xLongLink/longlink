@@ -1,16 +1,20 @@
 import { expect, test, vi } from 'bun:test';
-import { JSDOM } from 'jsdom';
+import { Window } from 'happy-dom';
 import { workspaceTerminals } from '@/workbench/contrib/terminal/browser/workspaceTerminals.js';
 
 test('only the account that opened a terminal restores it in the same tab', async () => {
     // Arrange
     const origin = 'https://ide.example';
     const credentials = { workspace: 'project', token: 'ticket' };
-    const { window } = new JSDOM('', { url: 'https://app.example' });
+    const window = new Window({ url: 'https://app.example' });
     const legacy = `vswork.terminal:${origin}/project/old`;
     window.sessionStorage.setItem(legacy, '1');
     const process = { id: 'old', name: 'shell', pid: 42, attached: false, started: 1 };
-    const send = vi.fn(async () => ({ processes: [process] }));
+    const exited = { ...process, id: 'exited' };
+    const busy = { ...process, id: 'busy' };
+    const send = vi.fn(async () => ({
+        processes: [{ ...busy, attached: true }, { ...exited, exit: 0 }, process]
+    }));
     const open = (account: string | undefined) =>
         workspaceTerminals(origin, credentials, account, () => ({ send }), {
             async createTerminal({ createPty }) {
@@ -37,6 +41,9 @@ test('only the account that opened a terminal restores it in the same tab', asyn
         const first = open('alice');
         expect(first.restoring).toBe(false);
         await first.manager.attach(process);
+        await first.manager.attach(exited);
+        await first.manager.attach(busy);
+        await first.manager.attach({ ...process, id: 'missing' });
 
         // Act
         const other = open('bob');
@@ -51,6 +58,11 @@ test('only the account that opened a terminal restores it in the same tab', asyn
         expect(other.manager.canDetach(process.id)).toBe(false);
         expect(anonymous.manager.canDetach(process.id)).toBe(false);
         expect(returning.manager.canDetach(process.id)).toBe(true);
+        expect(returning.manager.canDetach('busy')).toBe(false);
+        expect(returning.manager.canDetach('exited')).toBe(false);
+        expect(returning.manager.canDetach('missing')).toBe(false);
+        expect(send).toHaveBeenCalledTimes(1);
+        expect(window.sessionStorage.length).toBe(3);
         expect(window.sessionStorage.getItem(legacy)).toBe('1');
     } finally {
         vi.unstubAllGlobals();

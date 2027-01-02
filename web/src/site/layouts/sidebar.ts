@@ -2,9 +2,10 @@ import * as dicebear from '@dicebear/core';
 import glyphs from '@dicebear/styles/glyphs.json' with { type: 'json' };
 import waves from '@dicebear/styles/waves.json' with { type: 'json' };
 
+import type { NavigationGroup } from '@/site/layouts/navigation';
 import type { SiteRoute } from '@/site/paths';
 import type { View } from '@/site/view';
-import type { NavigationGroup } from '@/workbench/browser/session';
+
 const wavesStyle = new dicebear.Style(waves);
 const glyphsStyle = new dicebear.Style(glyphs);
 

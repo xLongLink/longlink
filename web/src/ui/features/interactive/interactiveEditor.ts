@@ -354,18 +354,15 @@ export class InteractiveEditor extends EditorPane implements IEditorPaneWithScro
     }
 
     private _saveEditorViewState(input: EditorInput | undefined): void {
-        if (this._notebookWidget.value && input instanceof InteractiveEditorInput) {
-            if (this._notebookWidget.value.isDisposed) {
-                return;
-            }
-
-            const state = this._notebookWidget.value.getEditorViewState();
-            const editorState = this._codeEditorWidget.saveViewState();
-            this._editorMemento.saveEditorState(this.group, input.notebookEditorInput.resource, {
-                notebook: state,
-                input: editorState
-            });
+        const widget = this._notebookWidget.value;
+        if (input !== this.input || !(input instanceof InteractiveEditorInput) || !widget || widget.isDisposed) {
+            return;
         }
+
+        this._editorMemento.saveEditorState(this.group, input.notebookEditorInput.resource, {
+            notebook: widget.getEditorViewState(),
+            input: this._codeEditorWidget.saveViewState()
+        });
     }
 
     private _loadNotebookEditorViewState(input: InteractiveEditorInput): InteractiveEditorViewState | undefined {

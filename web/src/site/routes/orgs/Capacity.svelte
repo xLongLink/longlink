@@ -1,10 +1,20 @@
 <script lang="ts">
+    import { onMount } from 'svelte';
+
     import { api, read } from '@/lib/api';
     import * as schema from '@/lib/generated/platform-api-v1/zod.gen';
     import Form from '@/site/Form.svelte';
     import { type OrganizationUsage, sections } from '@/site/routes/orgs/capacity';
     import type { Page } from '@/site/routes/settings';
     let { base, usage, owner, page }: { base: string; usage: OrganizationUsage; owner: boolean; page: Page } = $props();
+
+    onMount(() => {
+        if (usage.status !== 'creating' && usage.database_state !== 'waking') return;
+        const timer = setTimeout(() => {
+            if (!page.signal.aborted) void page.refresh();
+        }, 5000);
+        return () => clearTimeout(timer);
+    });
 </script>
 
 <h1>Usage</h1>

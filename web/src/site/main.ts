@@ -182,18 +182,17 @@ function isEditor(path: string) {
 }
 
 async function route(refresh = false, verified?: User) {
+    const target = resolveRoute(location);
+    const { pathname, search, hash } = target;
+    if (pathname !== location.pathname) history.replaceState(null, '', pathname + search + hash);
     if (root.hidden) {
-        if (!isEditor(location.pathname)) history.replaceState(null, '', '/');
+        if (!isEditor(pathname)) history.replaceState(null, '', '/');
         return;
     }
     request?.abort();
     request = new AbortController();
     const { signal } = request;
-    const target = resolveRoute(location);
-    const { path, search, hash } = target;
-    if (path === '/editor') return navigate(`/${search}${hash}`, true);
-    if (path === '/user/settings' && hash === '#organizations') return navigate('/user/organizations' + search, true);
-    if (path === '/user/settings') {
+    if (target.path === '/user/settings') {
         history.replaceState(null, '', '/');
         const home = resolveRoute(location);
         await load(home, signal, refresh, verified);

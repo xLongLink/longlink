@@ -1,53 +1,32 @@
 <script lang="ts">
-    import { onDestroy, untrack } from 'svelte';
     import { SvelteMap } from 'svelte/reactivity';
 
     import Connection from '@/site/dialogs/Connection.svelte';
     import { editorsPath } from '@/site/layouts/navigation';
     import { discover, projectAccess } from '@/site/workspaces/discovery';
-    import { Workspace, type WorkspaceIdentity, type WorkspaceSession } from '@/site/workspaces/workspace';
+    import Frame from '@/site/workspaces/Frame.svelte';
     import type { AdvertisedProject, EditorList, WorkspaceHost } from '@/site/workspaces/workspaces';
-    import type { Project, SampleSession } from '@/workbench/browser/session';
+    import type { Project, Session } from '@/workbench/browser/session';
+
+    type WorkspaceIdentity = { organization: string; device: string; name: string };
+    type Workspace = {
+        identity: WorkspaceIdentity;
+        title: string;
+        session: Omit<Session, 'connected'>;
+        status: { online: boolean; hasDirty?: () => boolean };
+        fail(message: string): void;
+    };
     let { host }: { host: WorkspaceHost } = $props();
     const editors = new SvelteMap<string, Workspace>();
     let active = $state.raw<Workspace>();
-    let sample = $state.raw<Workspace<SampleSession>>();
     let error = $state('');
-    function createWorkspace<T extends WorkspaceSession | SampleSession>(
-        identity: WorkspaceIdentity | undefined,
-        session: T,
-        fail: (message: string) => void
-    ) {
-        const status = $state({ online: false, ready: false });
-        return new Workspace(identity, session, status, fail);
-    }
 
     export function hasDirty() {
-        return [...editors.values()].some((editor) => editor.hasDirty?.());
+        return [...editors.values()].some((editor) => editor.status.hasDirty?.());
     }
-    onDestroy(() => {
-        for (const editor of editors.values()) editor.dispose();
-    });
-    let sampling = $derived(host.home && !host.user);
-    let sampleError = $state('');
-    $effect(() => {
-        if (!sampling) {
-            sampleError = '';
-            return;
-        }
-        if (sampleError) return;
-        const account = untrack(() => host.account);
-        const workspace = createWorkspace<SampleSession>(undefined, { account }, (message) => {
-            sampleError = message;
-        });
-        sample = workspace;
-        return () => {
-            workspace.dispose();
-            sample = undefined;
-        };
-    });
+
     function visible(editor: Workspace) {
-        return editor.identity?.user === host.user && editor.identity.organization === host.organization;
+        return editor.identity.organization === host.organization;
     }
 
     function select(editor?: Workspace) {
@@ -60,7 +39,7 @@
         const { origin, authorize } = projectAccess(device, project);
         let editor = editors.get(origin);
         if (editor) {
-            if (!visible(editor) || editor.identity?.device !== device || editor.identity.name !== name) {
+            if (!visible(editor) || editor.identity.device !== device || editor.identity.name !== name) {
                 return 'This address is already in use. Close the open project before connecting to another one.';
             }
         } else {
@@ -70,7 +49,7 @@
             if (stale()) return;
             const workspace = await discover(origin, secret, signal);
             if (stale()) return;
-            editor = open({ user, organization, device, name }, { origin, secret, workspace, renew: authorize });
+            editor = open({ organization, device, name }, { origin, secret, workspace, renew: authorize });
             editors.set(origin, editor);
         }
         select(editor);
@@ -78,30 +57,32 @@
         return undefined;
     }
 
-    function open(identity: WorkspaceIdentity, project: Project) {
+    function open(identity: WorkspaceIdentity, project: Project): Workspace {
         const close = (message = '') => {
             if (editors.get(project.origin) !== editor) return;
-            editor.dispose();
             editors.delete(project.origin);
             if (active === editor) active = undefined;
             error = message;
         };
-        const session: WorkspaceSession = {
-            project,
-            account: host.account,
-            projects: () => select(),
-            close: () => {
-                if (confirm(`Close ${project.workspace.name}? Unsaved edits will be lost.`)) close();
+        const status = $state({ online: false });
+        const editor: Workspace = {
+            identity,
+            title: `${project.workspace.name} (${new URL(project.origin).host})`,
+            status,
+            fail: close,
+            session: {
+                project,
+                account: host.account,
+                projects: () => select(),
+                close: () => {
+                    if (confirm(`Close ${project.workspace.name}? Unsaved edits will be lost.`)) close();
+                }
             }
         };
-        const editor = createWorkspace(identity, session, close);
         return editor;
     }
 
-    let current = $derived(
-        host.home && host.user && !host.connecting && active && visible(active) ? active : undefined
-    );
-    let loading = $derived((current && !current.status.ready) || (sample && !sample.status.ready));
+    let current = $derived(host.home && !host.connecting && active && visible(active) ? active : undefined);
     const visibleEditors = $derived(
         [...editors.values()]
             .filter(visible)
@@ -124,32 +105,11 @@
     };
 
     $effect(() => {
-        if (host.home) document.title = host.user ? `${current?.frame.title ?? 'Projects'} | LongLink` : 'LongLink';
+        if (host.home) document.title = `${current?.title ?? 'Projects'} | LongLink`;
     });
-    function frame(node: HTMLElement, workspace: Workspace | Workspace<SampleSession>) {
-        node.append(workspace.frame);
-        $effect(() => {
-            workspace.setVisible((workspace === sample || workspace === current) && workspace.status.ready);
-        });
-        return { destroy: () => workspace.frame.remove() };
-    }
 </script>
 
-{#if sample}
-    <div class="contents" use:frame={sample}></div>
-{/if}
-{#if sampling && sampleError}
-    <div class="grid h-full place-content-center justify-items-center gap-4 p-6 text-center">
-        <p role="alert">{sampleError}</p>
-        <button
-            class="cursor-pointer rounded bg-primary px-4 py-2 text-primary-foreground"
-            onclick={() => (sampleError = '')}
-        >
-            Retry
-        </button>
-    </div>
-{/if}
-{#if host.home && host.user && !current}
+{#if host.home && !current}
     {#if host.connecting}
         {#key host.user + ':' + host.organization + ':' + host.server}
             <Connection {connect} server={host.server} cancel={host.dismiss} />
@@ -158,16 +118,6 @@
         <p role="alert" class="p-4 text-destructive">{error}</p>
     {/if}
 {/if}
-{#if loading}
-    <div
-        data-workspace-loading
-        class="fixed inset-0 z-10 grid place-items-center bg-background"
-        role="status"
-        aria-label="Loading LongLink"
-    >
-        <span class="size-20 bg-current"></span>
-    </div>
-{/if}
 {#each editors.values() as editor (editor)}
-    <div class="contents" use:frame={editor}></div>
+    <Frame {...editor} visible={editor === current} />
 {/each}

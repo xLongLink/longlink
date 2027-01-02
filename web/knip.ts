@@ -8,6 +8,6 @@ export default {
         'tests/**/*.ts',
         'scripts/**/*.ts'
     ],
-    project: ['src/**/*.{js,ts}!', 'server.ts!'],
+    project: ['src/**/*.{js,svelte,ts}!', 'server.ts!'],
     ignoreDependencies: Object.keys(runtimeAssets)
 };

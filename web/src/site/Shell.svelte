@@ -4,6 +4,7 @@
     import Sidebar from '@/site/layouts/Sidebar.svelte';
     import type { SettingsPage } from '@/site/routes/settings';
     import type { View } from '@/site/view';
+    import Guest from '@/site/workspaces/Guest.svelte';
     import { createServers, setServers } from '@/site/workspaces/servers';
     import type { WorkspaceHost } from '@/site/workspaces/workspaces';
     import Workspaces from '@/site/workspaces/Workspaces.svelte';
@@ -62,12 +63,21 @@
     {/if}
     <div class="editor-content @container overflow-auto rounded-[8px] bg-background">
         {#if shell.error}
-            <button onclick={retry}>Unable to load account or organizations. Retry</button>
+            <button
+                class="fixed right-4 bottom-10 z-20 max-w-[calc(100%-2rem)] cursor-pointer rounded border bg-popover px-4 py-2 text-popover-foreground shadow-lg"
+                onclick={retry}
+            >
+                Unable to load account or organizations. Retry
+            </button>
         {/if}
         <x-workspaces class="contents">
-            {#key shell.host.user}
-                <Workspaces bind:this={workspaces} host={shell.host} />
-            {/key}
+            {#if shell.host.user}
+                {#key shell.host.user}
+                    <Workspaces bind:this={workspaces} host={shell.host} />
+                {/key}
+            {:else if shell.host.home}
+                <Guest account={shell.host.account} />
+            {/if}
         </x-workspaces>
 
         {#if !shell.host.home}

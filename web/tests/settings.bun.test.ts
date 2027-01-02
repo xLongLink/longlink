@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 // @vitest-environment-options {"url":"http://localhost/"}
+import sinon from 'sinon';
 import { tick } from 'svelte';
 import { afterEach, expect, it, vi } from 'vitest';
 
@@ -626,17 +627,63 @@ it('blocks administration before making a privileged request', async () => {
     expect(fetch).not.toHaveBeenCalled();
 });
 
+const allocation = {
+    compute_cpu_millicores: 500,
+    compute_ram_bytes: 536870912,
+    database_cpu_millicores: 250,
+    database_ram_bytes: 268435456,
+    database_storage_bytes: 1073741824,
+    storage_bytes: 2147483648
+};
+const usage = {
+    ...allocation,
+    solutions: 0,
+    max_solutions: 2,
+    status: 'running',
+    database_state: 'available',
+    stripe_enabled: true,
+    has_payment_method: true
+};
+
+it.each([{ status: 'creating' }, { database_state: 'waking' }])(
+    'refreshes pending usage %j only while mounted on the active route',
+    async (pending) => {
+        // Arrange
+        history.replaceState(null, '', `/orgs/${id}/settings#usage`);
+        const controller = new AbortController();
+        const context = { ...page(), signal: controller.signal };
+        const root = mount();
+        vi.stubGlobal('fetch', (url: string) => {
+            if (url === base) return Response.json({ organization, role: 'owner' });
+            if (url === `${base}/usage`) return Response.json({ ...usage, ...pending });
+            return Response.json({ space_used: 10, quota_bytes: 100 });
+        });
+        const clock = sinon.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+        try {
+            // Act
+            await renderSettings(context, root);
+            clock.tick(4999);
+            expect(context.refresh).not.toHaveBeenCalled();
+            clock.tick(1);
+            expect(context.refresh).toHaveBeenCalledWith();
+
+            await renderSettings(context, root);
+            render(undefined, root);
+            clock.tick(5000);
+            await renderSettings(context, root);
+            controller.abort();
+            clock.tick(5000);
+            // Assert
+            expect(context.refresh).toHaveBeenCalledOnce();
+        } finally {
+            clock.restore();
+        }
+    }
+);
+
 it('edits compute capacity in display units while preserving database and storage allocations', async () => {
     // Arrange
     history.replaceState(null, '', `/orgs/${id}/settings#usage`);
-    const allocation = {
-        compute_cpu_millicores: 500,
-        compute_ram_bytes: 536870912,
-        database_cpu_millicores: 250,
-        database_ram_bytes: 268435456,
-        database_storage_bytes: 1073741824,
-        storage_bytes: 2147483648
-    };
     const context = page();
     const root = mount();
     let update: unknown;
@@ -648,15 +695,7 @@ it('edits compute capacity in display units while preserving database and storag
                 update = JSON.parse(String(options.body));
                 return new Response(null, { status: 204 });
             }
-            return Response.json({
-                ...allocation,
-                solutions: 0,
-                max_solutions: 2,
-                status: 'running',
-                database_state: 'available',
-                stripe_enabled: true,
-                has_payment_method: true
-            });
+            return Response.json(usage);
         }
         return Response.json({ space_used: 10, quota_bytes: 100 });
     });

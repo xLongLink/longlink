@@ -170,9 +170,10 @@ export function workspaceTerminals(
     async function restore() {
         if (!keys.length) return;
         const { processes } = await request();
+        const byId = new Map(processes.map(item => [item.id, item]));
         for (const key of keys) {
             const id = key.slice(prefix.length);
-            const item = processes.find((item) => item.id === id);
+            const item = byId.get(id);
             if (!item || item.exit !== undefined) remember(id, false);
             else if (!item.attached && !attached.has(id)) await attach(item);
         }

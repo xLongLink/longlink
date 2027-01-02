@@ -353,15 +353,15 @@ export class ReplEditor extends EditorPane implements IEditorPaneWithScrolling {
     }
 
     private _saveEditorViewState(input: EditorInput | undefined): void {
-        if (this._notebookWidget.value && input instanceof ReplEditorInput) {
-            if (this._notebookWidget.value.isDisposed) {
-                return;
-            }
-
-            const state = this._notebookWidget.value.getEditorViewState();
-            const editorState = this._codeEditorWidget.saveViewState();
-            this._editorMemento.saveEditorState(this.group, input.resource, { notebook: state, input: editorState });
+        const widget = this._notebookWidget.value;
+        if (input !== this.input || !(input instanceof ReplEditorInput) || !widget || widget.isDisposed) {
+            return;
         }
+
+        this._editorMemento.saveEditorState(this.group, input.resource, {
+            notebook: widget.getEditorViewState(),
+            input: this._codeEditorWidget.saveViewState()
+        });
     }
 
     private _loadNotebookEditorViewState(input: ReplEditorInput): InteractiveEditorViewState | undefined {

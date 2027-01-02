@@ -1,7 +1,13 @@
 import { adminPages } from '@/site/admin';
 import type { SiteRoute } from '@/site/paths';
 import { organizationGroups } from '@/site/routes/orgs/navigation';
-import type { NavigationGroup } from '@/workbench/browser/session';
+
+export interface NavigationGroup {
+    kind: 'admin' | 'projects' | 'servers' | 'organizations' | 'people' | 'links';
+    label: string;
+    icon: string;
+    entries: { label: string; href: string; icon: string; current: boolean }[];
+}
 
 export function editorsPath(id: string) {
     return `/?organization=${encodeURIComponent(id)}`;
@@ -33,7 +39,8 @@ export function navigation(
 ) {
     if (!user) return { id: '', groups: [] };
     if (user.administrator && path.startsWith('/admin/')) {
-        const groups = adminPages.map(({ path: page, label, icon }) => ({
+        const groups = adminPages.map<NavigationGroup>(({ path: page, label, icon }) => ({
+            kind: 'admin',
             label,
             icon,
             entries: [{ label, icon, href: `/admin/${page}`, current: path === `/admin/${page}` }]
@@ -43,6 +50,7 @@ export function navigation(
     const id = organizations.find((org) => org.id === requested)?.id ?? '';
     const groups: NavigationGroup[] = [
         {
+            kind: 'projects',
             label: 'Projects',
             icon: 'folder',
             entries: [
@@ -56,6 +64,7 @@ export function navigation(
             ]
         },
         {
+            kind: 'servers',
             label: 'Servers',
             icon: 'server',
             entries: [
@@ -72,6 +81,7 @@ export function navigation(
         const base = `/orgs/${encodeURIComponent(id)}/settings`;
         for (const group of organizationGroups) {
             groups.push({
+                kind: group.entries[0][0] === 'members' ? 'people' : 'links',
                 label: group.label,
                 icon: group.icon,
                 entries: group.entries.map(([value, label, icon]) => ({
@@ -84,6 +94,7 @@ export function navigation(
         }
     } else {
         groups.push({
+            kind: 'organizations',
             label: 'Organizations',
             icon: 'organization',
             entries: organizations.map((org) => ({

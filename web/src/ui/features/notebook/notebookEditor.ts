@@ -815,14 +815,12 @@ export class NotebookEditor extends EditorPane implements INotebookEditorPane, I
     }
 
     private _saveEditorViewState(input: EditorInput | undefined): void {
-        if (this._widget.value && input instanceof NotebookEditorInput) {
-            if (this._widget.value.isDisposed) {
-                return;
-            }
-
-            const state = this._widget.value.getEditorViewState();
-            this._editorMemento.saveEditorState(this.group, input.resource, state);
+        const widget = this._widget.value;
+        if (input !== this.input || !(input instanceof NotebookEditorInput) || !widget || widget.isDisposed) {
+            return;
         }
+
+        this._editorMemento.saveEditorState(this.group, input.resource, widget.getEditorViewState());
     }
 
     private _loadNotebookEditorViewState(input: NotebookEditorInput): INotebookEditorViewState | undefined {

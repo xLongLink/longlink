@@ -111,10 +111,16 @@ export abstract class AbstractEditorWithViewState<T extends object> extends Edit
             return; // we need a resource
         }
 
-        // If we are not tracking disposed editor view state
-        // make sure to clear the view state once the editor
-        // is disposed.
-        if (!this.tracksDisposedEditorViewState()) {
+        const trackDisposed = this.tracksDisposedEditorViewState();
+        if (input.isDisposed()) {
+            if (!trackDisposed) {
+                this.clearEditorViewState(resource, this.group);
+                this.editorViewStateDisposables?.deleteAndDispose(input);
+            }
+            return;
+        }
+
+        if (!trackDisposed) {
             if (!this.editorViewStateDisposables) {
                 this.editorViewStateDisposables = this._register(new DisposableMap<EditorInput, IDisposable>());
             }
@@ -130,21 +136,7 @@ export abstract class AbstractEditorWithViewState<T extends object> extends Edit
             }
         }
 
-        // Clear the editor view state if:
-        // - the editor view state should not be tracked for disposed editors
-        // - the user configured to not restore view state unless the editor is still opened in the group
-        if (
-            (input.isDisposed() && !this.tracksDisposedEditorViewState()) ||
-            (!this.shouldRestoreEditorViewState(input) && !this.group.contains(input))
-        ) {
-            this.clearEditorViewState(resource, this.group);
-            this.editorViewStateDisposables?.deleteAndDispose(input);
-        }
-
-        // Otherwise we save the view state
-        else if (!input.isDisposed()) {
-            this.saveEditorViewState(resource);
-        }
+        this.saveEditorViewState(resource);
     }
 
     private shouldRestoreEditorViewState(input: EditorInput, context?: IEditorOpenContext): boolean {

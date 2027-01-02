@@ -2,12 +2,6 @@ import type { Workspace } from '@/protocol.js';
 
 export type Project = { origin: string; secret: string; workspace: Workspace; renew?: () => Promise<string> };
 
-export interface NavigationGroup {
-    label: string;
-    icon: string;
-    entries: { label: string; href: string; icon: string; current?: boolean }[];
-}
-
 export interface Session {
     project: Project;
     account: EventTarget & {
