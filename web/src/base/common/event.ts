@@ -2124,7 +2124,7 @@ export interface IValueWithChangeEvent<T> {
 
 export class ValueWithChangeEvent<T> implements IValueWithChangeEvent<T> {
     public static const<T>(value: T): IValueWithChangeEvent<T> {
-        return new ConstValueWithChangeEvent(value);
+        return { value, onDidChange: Event.None };
     }
 
     private readonly _onDidChange = new Emitter<void>();
@@ -2144,12 +2144,6 @@ export class ValueWithChangeEvent<T> implements IValueWithChangeEvent<T> {
     }
 }
 
-class ConstValueWithChangeEvent<T> implements IValueWithChangeEvent<T> {
-    public readonly onDidChange: Event<void> = Event.None;
-
-    constructor(readonly value: T) {}
-}
-
 function addToDisposables(result: IDisposable, disposables: DisposableStore | IDisposable[] | undefined) {
     if (disposables instanceof DisposableStore) {
         disposables.add(result);
@@ -2161,7 +2155,9 @@ function addToDisposables(result: IDisposable, disposables: DisposableStore | ID
 function disposeAndRemove(result: IDisposable, disposables: DisposableStore | IDisposable[] | undefined) {
     if (disposables instanceof DisposableStore) {
         disposables.delete(result);
-    } else if (Array.isArray(disposables)) {
+        return;
+    }
+    if (Array.isArray(disposables)) {
         const index = disposables.indexOf(result);
         if (index !== -1) {
             disposables.splice(index, 1);

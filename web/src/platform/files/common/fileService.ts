@@ -35,7 +35,7 @@ import {
     peekStream,
     transform
 } from '@/base/common/stream.js';
-import { TernarySearchTree } from '@/base/common/ternarySearchTree.js';
+import { createUriTree, TernarySearchTree } from '@/base/common/ternarySearchTree.js';
 import { URI } from '@/base/common/uri.js';
 import { localize } from '@/nls.js';
 
@@ -338,11 +338,8 @@ export class FileService extends Disposable implements IFileService {
         return this.toFileStat(provider, resource, stat, undefined, !!resolveMetadata, (stat, siblings) => {
             // lazy trie to check for recursive resolving
             if (!trie) {
-                trie = TernarySearchTree.forUris<true>(() => !isPathCaseSensitive);
+                trie = createUriTree(resolveTo ?? [], !isPathCaseSensitive);
                 trie.set(resource, true);
-                if (resolveTo) {
-                    trie.fill(true, resolveTo);
-                }
             }
 
             // check for recursive resolving

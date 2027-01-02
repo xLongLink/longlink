@@ -16,7 +16,7 @@ import { sep } from '@/base/common/path.js';
 import { isWeb } from '@/base/common/platform.js';
 import { ReadableStreamEvents } from '@/base/common/stream.js';
 import { startsWithIgnoreCase } from '@/base/common/strings.js';
-import { TernarySearchTree } from '@/base/common/ternarySearchTree.js';
+import { createUriTree } from '@/base/common/ternarySearchTree.js';
 import { isNumber } from '@/base/common/types.js';
 import { URI } from '@/base/common/uri.js';
 import { localize } from '@/nls.js';
@@ -1134,26 +1134,9 @@ export class FileChangesEvent {
         }
     }
 
-    private readonly added = new Lazy(() => {
-        const added = TernarySearchTree.forUris<boolean>(() => this.ignorePathCasing);
-        added.fill(this.rawAdded.map((resource) => [resource, true]));
-
-        return added;
-    });
-
-    private readonly updated = new Lazy(() => {
-        const updated = TernarySearchTree.forUris<boolean>(() => this.ignorePathCasing);
-        updated.fill(this.rawUpdated.map((resource) => [resource, true]));
-
-        return updated;
-    });
-
-    private readonly deleted = new Lazy(() => {
-        const deleted = TernarySearchTree.forUris<boolean>(() => this.ignorePathCasing);
-        deleted.fill(this.rawDeleted.map((resource) => [resource, true]));
-
-        return deleted;
-    });
+    private readonly added = new Lazy(() => createUriTree(this.rawAdded, this.ignorePathCasing));
+    private readonly updated = new Lazy(() => createUriTree(this.rawUpdated, this.ignorePathCasing));
+    private readonly deleted = new Lazy(() => createUriTree(this.rawDeleted, this.ignorePathCasing));
 
     /**
      * Find out if the file change events match the provided resource.

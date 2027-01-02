@@ -5,29 +5,24 @@
 
 import { asPromise } from '@/base/common/async.js';
 import { onUnexpectedError } from '@/base/common/errors.js';
-import { Emitter, Event } from '@/base/common/event.js';
+import { Event } from '@/base/common/event.js';
 import {
     Disposable,
     DisposableMap,
     isDisposable,
-    MutableDisposable,
     toDisposable
 } from '@/base/common/lifecycle.js';
 import { IStorage, IStorageDatabase, Storage } from '@/base/parts/storage/common/storage.js';
 
 import { createDecorator } from '@/platform/instantiation/common/instantiation.js';
-import { IRemoteService } from '@/platform/ipc/common/services.js';
-import { ILogService } from '@/platform/log/common/log.js';
 import {
     AbstractStorageService,
-    isProfileUsingDefaultStorage,
     IStorageService,
     IStorageValueChangeEvent,
     StorageScope,
     StorageTarget
 } from '@/platform/storage/common/storage.js';
-import { ApplicationStorageDatabaseClient, ProfileStorageDatabaseClient } from '@/platform/storage/common/storageIpc.js';
-import { IUserDataProfile, IUserDataProfilesService, reviveProfile } from '@/platform/userDataProfile/common/userDataProfile.js';
+import { IUserDataProfile } from '@/platform/userDataProfile/common/userDataProfile.js';
 
 export interface IProfileStorageValueChanges {
     readonly profile: IUserDataProfile;
@@ -186,58 +181,6 @@ export abstract class AbstractUserDataProfileStorageService
     }
 
     protected abstract createStorageDatabase(profile: IUserDataProfile): Promise<IStorageDatabase>;
-}
-
-export class RemoteUserDataProfileStorageService
-    extends AbstractUserDataProfileStorageService
-    implements IUserDataProfileStorageService
-{
-    private readonly _onDidChange: Emitter<IProfileStorageChanges>;
-    readonly onDidChange: Event<IProfileStorageChanges>;
-
-    constructor(
-        persistStorages: boolean,
-        private readonly remoteService: IRemoteService,
-        userDataProfilesService: IUserDataProfilesService,
-        storageService: IStorageService,
-        logService: ILogService
-    ) {
-        super(persistStorages, storageService);
-
-        const channel = remoteService.getChannel('profileStorageListener');
-        const disposable = this._register(new MutableDisposable());
-        this._onDidChange = this._register(
-            new Emitter<IProfileStorageChanges>({
-                // Start listening to profile storage changes only when someone is listening
-                onWillAddFirstListener: () => {
-                    disposable.value = channel.listen<IProfileStorageChanges>('onDidChange')((e) => {
-                        logService.trace('profile storage changes', e);
-                        this._onDidChange.fire({
-                            targetChanges: e.targetChanges.map((profile) =>
-                                reviveProfile(profile, userDataProfilesService.profilesHome.scheme)
-                            ),
-                            valueChanges: e.valueChanges.map((e) => ({
-                                ...e,
-                                profile: reviveProfile(e.profile, userDataProfilesService.profilesHome.scheme)
-                            }))
-                        });
-                    });
-                },
-                // Stop listening to profile storage changes when no one is listening
-                onDidRemoveLastListener: () => (disposable.value = undefined)
-            })
-        );
-        this.onDidChange = this._onDidChange.event;
-    }
-
-    protected createStorageDatabase(profile: IUserDataProfile): Promise<IStorageDatabase> {
-        return asPromise(() => {
-            const storageChannel = this.remoteService.getChannel('storage');
-            return isProfileUsingDefaultStorage(profile)
-                ? new ApplicationStorageDatabaseClient(storageChannel)
-                : new ProfileStorageDatabaseClient(storageChannel, profile);
-        });
-    }
 }
 
 class StorageService extends AbstractStorageService {

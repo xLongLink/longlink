@@ -10,7 +10,6 @@ import {
     createMatches,
     emptyMatches,
     fuzzyScore,
-    fuzzyScoreGraceful,
     fuzzyScoreGracefulAggressive,
     FuzzyScorer,
     IFilter,
@@ -20,7 +19,6 @@ import {
     matchesContiguousSubString,
     matchesFuzzy,
     matchesPrefix,
-    matchesStrictPrefix,
     matchesSubString,
     matchesWords,
     or
@@ -92,18 +90,6 @@ describe('Filters', () => {
         filter = or(newFilter(0, false), newFilter(1, true));
         filterOk(filter, 'anything', 'anything');
         assert.deepStrictEqual(counters, [1, 1]);
-    });
-
-    test('PrefixFilter - case sensitive', function () {
-        filterNotOk(matchesStrictPrefix, '', '');
-        filterOk(matchesStrictPrefix, '', 'anything', []);
-        filterOk(matchesStrictPrefix, 'alpha', 'alpha', [{ start: 0, end: 5 }]);
-        filterOk(matchesStrictPrefix, 'alpha', 'alphasomething', [{ start: 0, end: 5 }]);
-        filterNotOk(matchesStrictPrefix, 'alpha', 'alp');
-        filterOk(matchesStrictPrefix, 'a', 'alpha', [{ start: 0, end: 1 }]);
-        filterNotOk(matchesStrictPrefix, 'x', 'alpha');
-        filterNotOk(matchesStrictPrefix, 'A', 'alpha');
-        filterNotOk(matchesStrictPrefix, 'AlPh', 'alPHA');
     });
 
     test('PrefixFilter - ignore case', function () {
@@ -649,6 +635,7 @@ describe('Filters', () => {
 
     test('Bad completion ranking changes valid variable name to class name when pressing "." #187055', function () {
         assertTopScore(fuzzyScore, 'a', 1, 'A', 'a');
+        assertTopScore(fuzzyScoreGracefulAggressive, 'a', 1, 'A', 'a');
         assertTopScore(fuzzyScore, 'A', 1, 'a', 'A');
         assertTopScore(fuzzyScore, 'theme', 1, 'Theme', 'theme');
     });
@@ -659,14 +646,11 @@ describe('Filters', () => {
         assertMatches('\t<', '\t</body>', '\t^</body>', fuzzyScore, { patternPos: 1 });
     });
 
-    test('fuzzyScoreGraceful', () => {
+    test('fuzzyScoreGracefulAggressive', () => {
         assertMatches('rlut', 'result', undefined, fuzzyScore);
-        assertMatches('rlut', 'result', '^res^u^l^t', fuzzyScoreGraceful);
 
         assertMatches('cno', 'console', '^co^ns^ole', fuzzyScore);
-        assertMatches('cno', 'console', '^co^ns^ole', fuzzyScoreGraceful);
         assertMatches('cno', 'console', '^c^o^nsole', fuzzyScoreGracefulAggressive);
-        assertMatches('cno', 'co_new', '^c^o_^new', fuzzyScoreGraceful);
         assertMatches('cno', 'co_new', '^c^o_^new', fuzzyScoreGracefulAggressive);
     });
 

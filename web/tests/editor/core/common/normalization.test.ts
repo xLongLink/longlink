@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { tryNormalizeToBase } from '@/base/common/normalization.js';
+import { tryNormalizeToBase } from '@/base/common/monacoCore.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 suite('Normalization', () => {

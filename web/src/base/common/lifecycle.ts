@@ -395,25 +395,21 @@ export function combinedDisposable(...disposables: IDisposable[]): IDisposable {
 }
 
 class FunctionDisposable implements IDisposable {
-    private _isDisposed: boolean;
-    private readonly _fn: () => void;
+    private _fn: (() => void) | undefined;
 
     constructor(fn: () => void) {
-        this._isDisposed = false;
         this._fn = fn;
         trackDisposable(this);
     }
 
     dispose() {
-        if (this._isDisposed) {
+        const fn = this._fn;
+        if (!fn) {
             return;
         }
-        if (!this._fn) {
-            throw new Error(`Unbound disposable context: Need to use an arrow function to preserve the value of this`);
-        }
-        this._isDisposed = true;
+        this._fn = undefined;
         markAsDisposed(this);
-        this._fn();
+        fn();
     }
 }
 

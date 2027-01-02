@@ -136,130 +136,17 @@ export const {
 
 //#endregion
 
-//#region External Focus Tracking
-
-/**
- * Information about external focus state, including the associated window.
- */
-export interface IExternalFocusInfo {
-    readonly hasFocus: boolean;
-    readonly window?: CodeWindow;
-}
-
-/**
- * A function that checks if a component outside the normal DOM tree has focus.
- * Returns focus info including which window the component is associated with.
- */
-export type ExternalFocusChecker = () => IExternalFocusInfo;
-
-/**
- * A registry for functions that check if a component outside the normal DOM tree has focus.
- * This is used to extend the concept of "window has focus" to include things like
- * Electron WebContentsViews (browser views) that exist outside the workbench DOM.
- */
-const externalFocusCheckers = new Set<ExternalFocusChecker>();
-
-/**
- * Register a function that checks if a component outside the DOM has focus.
- * This allows `hasExternalFocus` to detect when focus is in components like browser views,
- * and `getExternalFocusWindow` to determine which window the focused component belongs to.
- *
- * @param checker A function that returns focus info for the component
- * @returns A disposable to unregister the checker
- */
-export function registerExternalFocusChecker(checker: ExternalFocusChecker): IDisposable {
-    externalFocusCheckers.add(checker);
-
-    return toDisposable(() => {
-        externalFocusCheckers.delete(checker);
-    });
-}
-
-/**
- * Check if any registered external component has focus.
- * This is used to extend focus detection beyond the normal DOM to include
- * components like Electron WebContentsViews.
- *
- * @returns true if any registered external component has focus
- */
-export function hasExternalFocus(): boolean {
-    for (const checker of externalFocusCheckers) {
-        if (checker().hasFocus) {
-            return true;
-        }
-    }
-    return false;
-}
-
-/**
- * Get the window associated with a focused external component.
- * This is used to determine which window should receive UI like dialogs
- * when an external component (like a browser view) has focus.
- *
- * @returns The window of the focused external component, or undefined if none
- */
-export function getExternalFocusWindow(): CodeWindow | undefined {
-    for (const checker of externalFocusCheckers) {
-        const info = checker();
-        if (info.hasFocus && info.window) {
-            return info.window;
-        }
-    }
-    return undefined;
-}
-
-/**
- * Check if the application has focus in any window, either via the normal DOM or via an
- * external component like a browser view (which exists outside the document tree).
- *
- * @returns true if the application owns the current focus
- */
 export function hasAppFocus(): boolean {
     for (const { window } of getWindows()) {
         if (window.document.hasFocus()) {
             return true;
         }
     }
-    if (hasExternalFocus()) {
-        return true;
-    }
     return false;
 }
 
-//#endregion
-
 export function clearNode(node: HTMLElement): void {
-    while (node.firstChild) {
-        node.firstChild.remove();
-    }
-}
-
-class DomListener implements IDisposable {
-    private _handler: EventListener;
-    private _node: EventTarget;
-    private readonly _type: string;
-    private readonly _options: boolean | AddEventListenerOptions;
-
-    constructor(node: EventTarget, type: string, handler: EventListener, options?: boolean | AddEventListenerOptions) {
-        this._node = node;
-        this._type = type;
-        this._handler = handler;
-        this._options = options || false;
-        this._node.addEventListener(this._type, this._handler, this._options);
-    }
-
-    dispose(): void {
-        if (!this._handler) {
-            // Already disposed
-            return;
-        }
-
-        this._node.removeEventListener(this._type, this._handler, this._options);
-
-        // Prevent leakers from holding on to the dom or handler func
-        this._node = null!;
-        this._handler = null!;
-    }
+    node.replaceChildren();
 }
 
 type DomEventMap = Record<(typeof GestureType)[keyof typeof GestureType], GestureEvent> &
@@ -285,7 +172,9 @@ export function addDisposableListener(
     handler: EventListener,
     options?: boolean | AddEventListenerOptions
 ): IDisposable {
-    return new DomListener(node, type, handler, options);
+    const capture = typeof options === 'boolean' ? options : !!options?.capture;
+    node.addEventListener(type, handler, options);
+    return toDisposable(() => node.removeEventListener(type, handler, capture));
 }
 
 type StandardMouseType = 'click' | 'mousedown' | 'contextmenu';
@@ -1319,12 +1208,6 @@ export function getActiveDocument(): Document {
             .document;
     }
 
-    // Check if an external component (like browser view) has focus
-    const externalWindow = getExternalFocusWindow();
-    if (externalWindow) {
-        return externalWindow.document;
-    }
-
     return mainWindow.document;
 }
 
@@ -1417,20 +1300,12 @@ export function isHTMLAnchorElement(e: unknown): e is HTMLAnchorElement {
     return e instanceof HTMLAnchorElement || e instanceof getWindow(e as Node).HTMLAnchorElement;
 }
 
-export function isHTMLSpanElement(e: unknown): e is HTMLSpanElement {
-    return e instanceof HTMLSpanElement || e instanceof getWindow(e as Node).HTMLSpanElement;
-}
-
 export function isHTMLTextAreaElement(e: unknown): e is HTMLTextAreaElement {
     return e instanceof HTMLTextAreaElement || e instanceof getWindow(e as Node).HTMLTextAreaElement;
 }
 
 export function isHTMLInputElement(e: unknown): e is HTMLInputElement {
     return e instanceof HTMLInputElement || e instanceof getWindow(e as Node).HTMLInputElement;
-}
-
-export function isHTMLButtonElement(e: unknown): e is HTMLButtonElement {
-    return e instanceof HTMLButtonElement || e instanceof getWindow(e as Node).HTMLButtonElement;
 }
 
 export function isHTMLDivElement(e: unknown): e is HTMLDivElement {
@@ -1675,8 +1550,7 @@ export function prepend<T extends Node>(parent: HTMLElement, child: T): T {
  * Removes all children from `parent` and appends `children`
  */
 export function reset(parent: HTMLElement, ...children: Array<Node | string>): void {
-    parent.textContent = '';
-    append(parent, ...children);
+    parent.replaceChildren(...children);
 }
 
 const SELECTOR_REGEX = /([\w-]+)?(#([\w-]+))?((\.([\w-]+))*)/;
@@ -1793,43 +1667,6 @@ export function hide(...elements: HTMLElement[]): void {
     }
 }
 
-function findParentWithAttribute(node: Node | null, attribute: string): HTMLElement | null {
-    while (node && node.nodeType === node.ELEMENT_NODE) {
-        if (isHTMLElement(node) && node.hasAttribute(attribute)) {
-            return node;
-        }
-
-        node = node.parentNode;
-    }
-
-    return null;
-}
-
-export function removeTabIndexAndUpdateFocus(node: HTMLElement): void {
-    if (!node || !node.hasAttribute('tabIndex')) {
-        return;
-    }
-
-    // If we are the currently focused element and tabIndex is removed,
-    // standard DOM behavior is to move focus to the <body> element. We
-    // typically never want that, rather put focus to the closest element
-    // in the hierarchy of the parent DOM nodes.
-    if (node.ownerDocument.activeElement === node) {
-        const parentFocusable = findParentWithAttribute(node.parentElement, 'tabIndex');
-        parentFocusable?.focus();
-    }
-
-    node.removeAttribute('tabindex');
-}
-
-export function finalHandler<T extends Event>(fn: (event: T) => unknown): (event: T) => unknown {
-    return (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        fn(e);
-    };
-}
-
 export function domContentLoaded(targetWindow: Window): Promise<void> {
     return new Promise<void>((resolve) => {
         const readyState = targetWindow.document.readyState;
@@ -1899,86 +1736,6 @@ export function windowOpenPopup(url: string): void {
     mainWindow.open(url, '_blank', `width=${popupWidth},height=${popupHeight},top=${top},left=${left}`);
 }
 
-let reservedExternalWindow: Window | undefined;
-
-function isUsable(candidate: Window | undefined): candidate is Window {
-    return !!candidate && !candidate.closed;
-}
-
-/**
- * Opens a blank window now, for a later {@link windowOpenWithSuccess} to navigate.
- *
- * Browsers only allow `window.open` while a click's user activation is still live.
- * Sign-in shows a dialog, activates an extension and fetches an authorization URL
- * first, so by then the gesture has expired and the window is refused — fatal in an
- * installed web app (PWA), where there is no tab to fall back to.
- *
- * Callers must consume or {@link releaseReservedWindowForExternalOpen} the
- * reservation, or a blank window is left covering the app.
- *
- * @param targetWindow the window that was clicked; activation belongs to it.
- * @param placeholder already-translated text, since `base` cannot localize.
- */
-export function reserveWindowForExternalOpen(targetWindow: Window = mainWindow, placeholder?: string): void {
-    if (isUsable(reservedExternalWindow)) {
-        return;
-    }
-
-    reservedExternalWindow = targetWindow.open() ?? undefined;
-    if (!isUsable(reservedExternalWindow)) {
-        reservedExternalWindow = undefined;
-        return;
-    }
-
-    if (placeholder) {
-        showMessageInWindow(reservedExternalWindow, placeholder);
-    }
-}
-
-/** Uses `textContent` so the message cannot inject markup. */
-function showMessageInWindow(target: Window, message: string): void {
-    try {
-        const doc = target.document;
-        doc.title = message; // otherwise announced as `about:blank`
-        doc.documentElement.style.cssText = 'color-scheme:light dark';
-        doc.body.style.cssText =
-            'margin:0;height:100vh;display:flex;align-items:center;justify-content:center;background:Canvas;color:CanvasText;font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif';
-        doc.body.textContent = message;
-    } catch {
-        // the window may already have navigated
-    }
-}
-
-function takeReservedWindowForExternalOpen(): Window | undefined {
-    const reserved = reservedExternalWindow;
-    reservedExternalWindow = undefined;
-    return isUsable(reserved) ? reserved : undefined;
-}
-
-/**
- * Closes an unused reservation.
- *
- * @param fallbackMessage shown if the window refuses to close — an in-app browser
- * view on iOS may ignore `close()`, and a blank window covering the app is worse
- * than the problem this solves.
- */
-export function releaseReservedWindowForExternalOpen(fallbackMessage?: string): void {
-    const reserved = takeReservedWindowForExternalOpen();
-    if (!reserved) {
-        return;
-    }
-
-    try {
-        reserved.close();
-    } catch {
-        // the window may already have navigated
-    }
-
-    if (!reserved.closed && fallbackMessage) {
-        showMessageInWindow(reserved, fallbackMessage);
-    }
-}
-
 /**
  * Attempts to open a window and returns whether it succeeded. This technique is
  * not appropriate in certain contexts, like for example when the JS context is
@@ -1992,11 +1749,11 @@ export function releaseReservedWindowForExternalOpen(fallbackMessage?: string): 
  * @param url the url to open
  * @param noOpener whether or not to set the {@link window.opener} to null. You should leave the default
  * (true) unless you trust the url that is being opened.
- * @param targetWindow the window to open from when no window was reserved.
+ * @param targetWindow the window to open from.
  * @returns boolean indicating if the {@link window.open} call succeeded
  */
 export function windowOpenWithSuccess(url: string, noOpener = true, targetWindow: Window = mainWindow): boolean {
-    const newTab = takeReservedWindowForExternalOpen() ?? targetWindow.open();
+    const newTab = targetWindow.open();
     if (newTab) {
         if (noOpener) {
             // see `windowOpenNoOpener` for details on why this is important
@@ -2353,12 +2110,6 @@ export class ModifierKeyEmitter extends event.Emitter<IModifierKeyStatus> {
         super.dispose();
         this._subscriptions.dispose();
     }
-}
-
-export function getCookieValue(name: string): string | undefined {
-    const match = document.cookie.match('(^|[^;]+)\\s*' + name + '\\s*=\\s*([^;]+)'); // See https://stackoverflow.com/a/25490531
-
-    return match ? match.pop() : undefined;
 }
 
 export interface IDragAndDropObserverCallbacks {

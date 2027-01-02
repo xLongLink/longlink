@@ -18,7 +18,7 @@ import { hash } from '@/base/common/hash.js';
 import { DisposableStore, IDisposable, toDisposable } from '@/base/common/lifecycle.js';
 import { LinkedList } from '@/base/common/linkedList.js';
 import { isFalsyOrWhitespace } from '@/base/common/strings.js';
-import { TernarySearchTree } from '@/base/common/ternarySearchTree.js';
+import { createUriTree, TernarySearchTree } from '@/base/common/ternarySearchTree.js';
 import { ThemeIcon } from '@/base/common/themables.js';
 import { URI } from '@/base/common/uri.js';
 import { localize } from '@/nls.js';
@@ -252,14 +252,14 @@ class DecorationStyles {
 }
 
 class FileDecorationChangeEvent implements IResourceDecorationChangeEvent {
-    private readonly _data = TernarySearchTree.forUris<true>((_uri) => true); // events ignore all path casings
+    private readonly _data: TernarySearchTree<URI, boolean>;
 
     constructor(all: URI | URI[]) {
-        this._data.fill(true, asArray(all));
+        this._data = createUriTree(asArray(all), true);
     }
 
     affectsResource(uri: URI): boolean {
-        return this._data.hasElementOrSubtree(uri);
+        return this._data.has(uri);
     }
 }
 
