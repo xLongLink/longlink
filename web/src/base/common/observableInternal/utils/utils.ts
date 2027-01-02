@@ -25,12 +25,6 @@ export function observableFromPromise<T>(promise: Promise<T>): IObservable<{ val
     return observable;
 }
 
-export function signalFromObservable<T>(owner: DebugOwner | undefined, observable: IObservable<T>): IObservable<void> {
-    return derivedOpts({ owner, equalsFn: () => false }, (reader) => {
-        observable.read(reader);
-    });
-}
-
 /**
  * Creates an observable that debounces the input observable.
  */

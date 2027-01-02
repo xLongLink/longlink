@@ -7,7 +7,8 @@ import * as nls from '@/nls.js';
 import { toError } from '@/base/common/errors.js';
 import { Emitter, Event } from '@/base/common/event.js';
 import { Disposable, IDisposable } from '@/base/common/lifecycle.js';
-import { isLinux, isWindows } from '@/base/common/platform.js';
+
+export { getActionForAltMode, toAction } from '@/base/common/monacoCore.js';
 
 export interface ITelemetryData {
     readonly from?: string;
@@ -47,14 +48,6 @@ export interface IAction {
     /** Alternative action for this item. */
     readonly alt?: IAction;
     run(...args: unknown[]): unknown;
-}
-
-export function getActionForAltMode(
-    action: IAction,
-    modifiers: { readonly altKey?: boolean; readonly shiftKey?: boolean }
-): IAction {
-    const useAlternative = modifiers.altKey || ((isWindows || isLinux) && modifiers.shiftKey);
-    return useAlternative && action.enabled && action.alt?.enabled ? action.alt : action;
 }
 
 export interface IActionRunner extends IDisposable {
@@ -321,26 +314,4 @@ export class EmptySubmenuAction extends Action {
     constructor() {
         super(EmptySubmenuAction.ID, nls.localize('submenu.empty', '(empty)'), undefined, false);
     }
-}
-
-export function toAction(props: {
-    id: string;
-    label: string;
-    tooltip?: string;
-    enabled?: boolean;
-    checked?: boolean;
-    class?: string;
-    alt?: IAction;
-    run(...args: unknown[]): unknown;
-}): IAction {
-    return {
-        id: props.id,
-        label: props.label,
-        tooltip: props.tooltip ?? props.label,
-        class: props.class,
-        enabled: props.enabled ?? true,
-        checked: props.checked,
-        ...(props.alt ? { alt: props.alt } : {}),
-        run: async (...args: unknown[]) => await props.run(...args)
-    };
 }

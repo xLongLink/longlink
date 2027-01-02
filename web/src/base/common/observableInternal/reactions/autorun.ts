@@ -117,34 +117,6 @@ export function autorunDelta<T>(
     });
 }
 
-export function autorunIterableDelta<T>(
-    getValue: (reader: IReader) => Iterable<T>,
-    handler: (args: { addedValues: T[]; removedValues: T[] }) => void,
-    getUniqueIdentifier: (value: T) => unknown = (v) => v
-) {
-    const lastValues = new Map<unknown, T>();
-    return autorunOpts({ debugReferenceFn: getValue }, (reader) => {
-        const newValues = new Map<unknown, T>();
-        const removedValues = new Map(lastValues);
-        for (const value of getValue(reader)) {
-            const id = getUniqueIdentifier(value);
-            if (lastValues.has(id)) {
-                removedValues.delete(id);
-            } else {
-                newValues.set(id, value);
-                lastValues.set(id, value);
-            }
-        }
-        for (const id of removedValues.keys()) {
-            lastValues.delete(id);
-        }
-
-        if (newValues.size || removedValues.size) {
-            handler({ addedValues: [...newValues.values()], removedValues: [...removedValues.values()] });
-        }
-    });
-}
-
 /**
  * For each key-stable item in {@link items}, runs {@link setup} once when the
  * key is first observed and disposes the per-key {@link DisposableStore} when
@@ -224,40 +196,6 @@ export interface IReaderWithDispose extends IReaderWithStore, IDisposable {}
 /**
  * An autorun with a `dispose()` method on its `reader` which cancels the autorun.
  * It it safe to call `dispose()` synchronously.
- * @deprecated Use autorunSelfDisposable2
- */
-export function autorunSelfDisposable(
-    fn: (reader: IReaderWithDispose) => void,
-    debugLocation = DebugLocation.ofCaller()
-): IDisposable {
-    /* eslint-disable prefer-const -- `fn` can dispose the autorun while it first runs, before `ar` is assigned. */
-    let ar: IDisposable | undefined;
-    let disposed = false;
-
-    ar = autorun((reader) => {
-        fn({
-            delayedStore: reader.delayedStore,
-            store: reader.store,
-            readObservable: reader.readObservable.bind(reader),
-            dispose: () => {
-                ar?.dispose();
-                disposed = true;
-            }
-        });
-    }, debugLocation);
-    /* eslint-enable prefer-const */
-
-    if (disposed) {
-        ar.dispose();
-    }
-
-    return ar;
-}
-
-/**
- * An autorun with a `dispose()` method on its `reader` which cancels the autorun.
- * It it safe to call `dispose()` synchronously.
- * TODO@hediet/copilot: rename to delete autorunSelfDisposable, and rename autorunSelfDisposable2 to autorunSelfDisposable.
  */
 export function registerAutorunSelfDisposable(
     store: DisposableStore,

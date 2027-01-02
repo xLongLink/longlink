@@ -1,5 +1,6 @@
 import type { Uri } from 'monaco-editor';
 
+import type { IAction } from '@/base/common/actions.js';
 import type { CancellationToken } from '@/base/common/cancellation.js';
 import type { IContinueProcessingPredicate, IDiffChange, IDiffResult, ISequence } from '@/base/common/diff/diff.js';
 import type {
@@ -9,6 +10,7 @@ import type {
     ILayoutResult,
     IRect
 } from '@/base/common/layout.js';
+import type { IPreparedQuery, IPreparedQueryPiece } from '@/base/common/fuzzyScorer.js';
 import type { NormalizedTfIdfScore, TfIdfDocument, TfIdfScore } from '@/base/common/tfIdf.js';
 
 export {
@@ -62,6 +64,22 @@ export class DiffChange implements IDiffChange {
 
 export function getKoreanAltChars(code: number): ArrayLike<number> | undefined;
 export function tryNormalizeToBase(value: string): string;
+export function compareAnything(one: string, other: string, lookFor: string): number;
+export function compareByPrefix(one: string, other: string, lookFor: string): number;
+export function compareFileNames(one: string | null, other: string | null, caseSensitive?: boolean): number;
+
+export const ARRAY_HASH_SEED: number;
+export const OBJECT_HASH_SEED: number;
+export function hash<T>(obj: T extends ArrayBufferLike | ArrayBufferView ? never : T): number;
+export function doHash(obj: unknown, hashVal: number): number;
+export function numberHash(value: number, hashVal: number): number;
+export function stringHash(value: string, hashVal: number): number;
+export function prepareQuery(original: string): IPreparedQuery;
+export function pieceToQuery(piece: IPreparedQueryPiece | IPreparedQueryPiece[]): IPreparedQuery;
+export class StringSHA1 {
+    update(value: string): void;
+    digest(): string;
+}
 
 type ResourceKey = (resource: Uri) => string;
 export class ResourceMap<T> extends Map<Uri, T> {
@@ -309,3 +327,19 @@ export interface FuzzyScorer {
         options?: FuzzyScoreOptions
     ): FuzzyScore | undefined;
 }
+
+export function splitGlobAware(pattern: string, splitChar: string): string[];
+export function getActionForAltMode(
+    action: IAction,
+    modifiers: { readonly altKey?: boolean; readonly shiftKey?: boolean }
+): IAction;
+export function toAction(props: {
+    id: string;
+    label: string;
+    tooltip?: string;
+    enabled?: boolean;
+    checked?: boolean;
+    class?: string;
+    alt?: IAction;
+    run(...args: unknown[]): unknown;
+}): IAction;

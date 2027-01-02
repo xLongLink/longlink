@@ -3,12 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IObservable, IReader } from '@/base/common/observableInternal/base.js';
-import { CancellationError, CancellationToken, CancellationTokenSource } from '@/base/common/observableInternal/commonFacade/cancellation.js';
-import { IDisposable, strictEquals } from '@/base/common/observableInternal/commonFacade/deps.js';
-import { DebugLocation } from '@/base/common/observableInternal/debugLocation.js';
-import { DebugNameData } from '@/base/common/observableInternal/debugName.js';
-import { Derived } from '@/base/common/observableInternal/observables/derivedImpl.js';
+import { IObservable } from '@/base/common/observableInternal/base.js';
+import { CancellationError, CancellationToken } from '@/base/common/observableInternal/commonFacade/cancellation.js';
+import { IDisposable } from '@/base/common/observableInternal/commonFacade/deps.js';
 import { autorun } from '@/base/common/observableInternal/reactions/autorun.js';
 
 /**
@@ -83,36 +80,4 @@ export function waitForState<T>(
         pending.reject(error);
     }
     return pending.promise;
-}
-
-export function derivedWithCancellationToken<T>(
-    computeFn: (reader: IReader, cancellationToken: CancellationToken) => T
-): IObservable<T>;
-export function derivedWithCancellationToken<T>(
-    owner: object,
-    computeFn: (reader: IReader, cancellationToken: CancellationToken) => T
-): IObservable<T>;
-export function derivedWithCancellationToken<T>(
-    ...args:
-        | [computeFn: (reader: IReader, cancellationToken: CancellationToken) => T]
-        | [owner: object, computeFn: (reader: IReader, cancellationToken: CancellationToken) => T]
-): IObservable<T> {
-    const owner = args.length === 1 ? undefined : args[0];
-    const computeFn = args.length === 1 ? args[0] : args[1];
-
-    let cancellationTokenSource: CancellationTokenSource | undefined = undefined;
-    return new Derived(
-        new DebugNameData(owner, undefined, computeFn),
-        (r) => {
-            if (cancellationTokenSource) {
-                cancellationTokenSource.dispose(true);
-            }
-            cancellationTokenSource = new CancellationTokenSource();
-            return computeFn(r, cancellationTokenSource.token);
-        },
-        undefined,
-        () => cancellationTokenSource?.dispose(),
-        strictEquals,
-        DebugLocation.ofCaller()
-    );
 }

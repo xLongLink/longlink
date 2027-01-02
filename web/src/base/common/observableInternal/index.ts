@@ -13,9 +13,7 @@ export {
     autorunOpts,
     autorunWithStore,
     autorunWithStoreHandleChanges,
-    autorunIterableDelta,
     autorunPerKeyedItem,
-    autorunSelfDisposable,
     registerAutorunSelfDisposable
 } from '@/base/common/observableInternal/reactions/autorun.js';
 export {
@@ -34,8 +32,7 @@ export {
     derivedDisposable,
     derivedHandleChanges,
     derivedOpts,
-    derivedWithSetter,
-    derivedWithStore
+    derivedWithSetter
 } from '@/base/common/observableInternal/observables/derived.js';
 export { type IDerivedReader } from '@/base/common/observableInternal/observables/derivedImpl.js';
 export {
@@ -45,7 +42,7 @@ export {
     ObservableResolvedPromise,
     PromiseResult
 } from '@/base/common/observableInternal/utils/promise.js';
-export { derivedWithCancellationToken, waitForState } from '@/base/common/observableInternal/utils/utilsCancellation.js';
+export { waitForState } from '@/base/common/observableInternal/utils/utilsCancellation.js';
 export {
     debouncedObservable,
     debouncedObservable2,
@@ -55,7 +52,6 @@ export {
     mapObservableArrayCached,
     observableFromPromise,
     recomputeInitiallyAndOnChange,
-    signalFromObservable,
     throttledObservable,
     wasEventTriggeredRecently,
     isObservable
@@ -81,8 +77,6 @@ export { derivedConstOnceDefined, latestChangedValue } from '@/base/common/obser
 export { observableFromEvent } from '@/base/common/observableInternal/observables/observableFromEvent.js';
 export { observableValue } from '@/base/common/observableInternal/observables/observableValue.js';
 
-export { ObservableSet } from '@/base/common/observableInternal/set.js';
-export { ObservableMap } from '@/base/common/observableInternal/map.js';
 export { DebugLocation } from '@/base/common/observableInternal/debugLocation.js';
 
 import { env } from '@/base/common/process.js';

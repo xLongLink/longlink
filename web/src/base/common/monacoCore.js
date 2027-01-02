@@ -11,6 +11,10 @@ export { DiffChange } from 'monaco-editor/base/common/diff/diffChange.js';
 export { getKoreanAltChars } from 'monaco-editor/base/common/naturalLanguage/korean.js';
 export { tryNormalizeToBase } from 'monaco-editor/base/common/normalization.js';
 export { ResourceMap, ResourceSet } from 'monaco-editor/base/common/map.js';
+export { compareAnything, compareByPrefix, compareFileNames } from 'monaco-editor/base/common/comparers.js';
+export {
+    ARRAY_HASH_SEED, doHash, hash, numberHash, OBJECT_HASH_SEED, stringHash, StringSHA1
+} from 'monaco-editor/base/common/hash.js';
 export {
     ConfigKeysIterator, PathIterator, StringIterator, TernarySearchTree, UriIterator
 } from 'monaco-editor/base/common/ternarySearchTree.js';
@@ -31,3 +35,6 @@ export {
     commonPrefixLength, commonSuffixLength, isHighSurrogate, isLowSurrogate, computeCodePoint,
     isFullWidthCharacter, isEmojiImprecise
 } from 'monaco-editor/base/common/strings.js';
+export { prepareQuery, pieceToQuery } from 'monaco-editor/base/common/fuzzyScorer.js';
+export { splitGlobAware } from 'monaco-editor/base/common/glob.js';
+export { getActionForAltMode, toAction } from 'monaco-editor/base/common/actions.js';

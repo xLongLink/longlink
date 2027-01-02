@@ -24,7 +24,7 @@ import {
     type ITerminalCommand
 } from '@/platform/terminal/common/capabilities/capabilities.js';
 import { ISerializableEnvironmentVariableCollections } from '@/platform/terminal/common/environmentVariable.js';
-import { IGetTerminalLayoutInfoArgs, IProcessDetails, ISetTerminalLayoutInfoArgs } from '@/platform/terminal/common/terminalProcess.js';
+import { IProcessDetails } from '@/platform/terminal/common/terminalProcess.js';
 
 export const enum TerminalSettingPrefix {
     AutomationProfile = 'terminal.integrated.automationProfile.',
@@ -222,29 +222,6 @@ export enum TitleEventSource {
 export type ITerminalsLayoutInfo = IRawTerminalsLayoutInfo<IPtyHostAttachTarget | null>;
 export type ITerminalsLayoutInfoById = IRawTerminalsLayoutInfo<number>;
 
-export enum TerminalIpcChannels {
-    /**
-     * Communicates between the renderer process and shared process.
-     */
-    LocalPty = 'localPty',
-    /**
-     * Communicates between the shared process and the pty host process.
-     */
-    PtyHost = 'ptyHost',
-    /**
-     * Communicates between the renderer process and the pty host process.
-     */
-    PtyHostWindow = 'ptyHostWindow',
-    /**
-     * Deals with logging from the pty host process.
-     */
-    Logger = 'logger',
-    /**
-     * Enables the detection of unresponsive pty hosts.
-     */
-    Heartbeat = 'heartbeat'
-}
-
 export const enum ProcessPropertyType {
     Cwd = 'cwd',
     InitialCwd = 'initialCwd',
@@ -293,151 +270,6 @@ export interface IFixedTerminalDimensions {
 export interface ITerminalLaunchResult {
     injectedArgs: string[];
 }
-
-/**
- * A service that communicates with a pty host.
- */
-export interface IPtyService {
-    readonly _serviceBrand: undefined;
-
-    readonly onProcessData: Event<{ id: number; event: IProcessDataEvent | string }>;
-    readonly onProcessReady: Event<{ id: number; event: IProcessReadyEvent }>;
-    readonly onProcessReplay: Event<{ id: number; event: IPtyHostProcessReplayEvent }>;
-    readonly onProcessOrphanQuestion: Event<{ id: number }>;
-    readonly onDidRequestDetach: Event<{ requestId: number; workspaceId: string; instanceId: number }>;
-    readonly onDidChangeProperty: Event<{ id: number; property: IProcessProperty }>;
-    readonly onProcessExit: Event<{ id: number; event: number | undefined }>;
-
-    createProcess(
-        shellLaunchConfig: IShellLaunchConfig,
-        cwd: string,
-        cols: number,
-        rows: number,
-        unicodeVersion: '6' | '11',
-        env: IProcessEnvironment,
-        executableEnv: IProcessEnvironment,
-        options: ITerminalProcessOptions,
-        shouldPersist: boolean,
-        workspaceId: string,
-        workspaceName: string
-    ): Promise<number>;
-    /**
-     * Attaches to a persistent process, failing if `pid` is provided and differs from its process ID.
-     * Persistent process IDs restart with the pty host, so a saved ID can later belong to another process.
-     */
-    attachToProcess(id: number, pid?: number): Promise<void>;
-    detachFromProcess(id: number, forcePersist?: boolean): Promise<void>;
-    shutdownAll(): Promise<void>;
-
-    /**
-     * Lists all orphaned processes, ie. those without a connected frontend.
-     */
-    listProcesses(): Promise<IProcessDetails[]>;
-    getPerformanceMarks(): Promise<performance.PerformanceMark[]>;
-    /**
-     * Measures and returns the latency of the current and all other processes to the pty host.
-     */
-    getLatency(): Promise<IPtyHostLatencyMeasurement[]>;
-
-    start(id: number): Promise<ITerminalLaunchError | ITerminalLaunchResult | undefined>;
-    shutdown(id: number, immediate: boolean): Promise<void>;
-    input(id: number, data: string): Promise<void>;
-    sendSignal(id: number, signal: string): Promise<void>;
-    resize(id: number, cols: number, rows: number, pixelWidth?: number, pixelHeight?: number): Promise<void>;
-    clearBuffer(id: number): Promise<void>;
-    /**
-     * Sets the native handle (HWND) of the window hosting the terminal (Windows with conpty.dll only).
-     */
-    setParentWindow(id: number, handle: VSBuffer): Promise<void>;
-    getInitialCwd(id: number): Promise<string>;
-    getCwd(id: number): Promise<string>;
-    acknowledgeDataEvent(id: number, charCount: number): Promise<void>;
-    setNextCommandId(id: number, commandLine: string, commandId: string): Promise<void>;
-    setUnicodeVersion(id: number, version: '6' | '11'): Promise<void>;
-    processBinary(id: number, data: string): Promise<void>;
-    /** Confirm the process is _not_ an orphan. */
-    orphanQuestionReply(id: number): Promise<void>;
-    updateTitle(id: number, title: string, titleSource: TitleEventSource): Promise<void>;
-    updateIcon(id: number, userInitiated: boolean, icon: TerminalIcon, color?: string): Promise<void>;
-
-    getDefaultSystemShell(osOverride?: OperatingSystem): Promise<string>;
-    getEnvironment(): Promise<IProcessEnvironment>;
-    getWslPath(original: string, direction: 'unix-to-win' | 'win-to-unix'): Promise<string>;
-    getRevivedPtyNewId(workspaceId: string, id: number): Promise<number | undefined>;
-    setTerminalLayoutInfo(args: ISetTerminalLayoutInfoArgs): Promise<void>;
-    getTerminalLayoutInfo(args: IGetTerminalLayoutInfoArgs): Promise<ITerminalsLayoutInfo | undefined>;
-    reduceConnectionGraceTime(): Promise<void>;
-    requestDetachInstance(workspaceId: string, instanceId: number): Promise<IProcessDetails | undefined>;
-    acceptDetachInstanceReply(requestId: number, persistentProcessId?: number): Promise<void>;
-    freePortKillProcess(port: string): Promise<{ port: string; processId: string }>;
-    /**
-     * Serializes and returns terminal state.
-     * @param ids The persistent terminal IDs to serialize.
-     */
-    serializeTerminalState(ids: number[]): Promise<string>;
-    /**
-     * Revives a workspaces terminal processes, these can then be reconnected to using the normal
-     * flow for restoring terminals after reloading.
-     */
-    reviveTerminalProcesses(
-        workspaceId: string,
-        state: ISerializedTerminalState[],
-        dateTimeFormatLocate: string
-    ): Promise<void>;
-    refreshProperty<T extends ProcessPropertyType>(id: number, property: T): Promise<IProcessPropertyMap[T]>;
-    updateProperty<T extends ProcessPropertyType>(
-        id: number,
-        property: T,
-        value: IProcessPropertyMap[T]
-    ): Promise<void>;
-
-    // TODO: Make mandatory and remove impl from pty host service
-    refreshIgnoreProcessNames?(names: string[]): Promise<void>;
-
-    // #region Pty service contribution RPC calls
-
-    installAutoReply(match: string, reply: string, ownerId: string): Promise<void>;
-    uninstallAllAutoReplies(ownerId: string): Promise<void>;
-
-    // #endregion
-}
-export const IPtyService = createDecorator<IPtyService>('ptyService');
-
-export interface IPtyServiceContribution {
-    handleProcessReady(persistentProcessId: number, process: ITerminalChildProcess): void;
-    handleProcessDispose(persistentProcessId: number): void;
-    handleProcessInput(persistentProcessId: number, data: string): void;
-    handleProcessResize(
-        persistentProcessId: number,
-        cols: number,
-        rows: number,
-        pixelWidth?: number,
-        pixelHeight?: number
-    ): void;
-}
-
-export interface IPtyHostController {
-    readonly onPtyHostExit: Event<number | null>;
-    readonly onPtyHostStart: Event<void>;
-    readonly onPtyHostUnresponsive: Event<void>;
-    readonly onPtyHostResponsive: Event<void>;
-    readonly onPtyHostRequestResolveVariables: Event<IRequestResolveVariablesEvent>;
-
-    restartPtyHost(): Promise<void>;
-    acceptPtyHostResolvedVariables(requestId: number, resolved: string[]): Promise<void>;
-    getProfiles(
-        workspaceId: string,
-        profiles: unknown,
-        defaultProfile: unknown,
-        includeDetectedProfiles?: boolean
-    ): Promise<ITerminalProfile[]>;
-}
-
-/**
- * A service that communicates with a pty host controller (eg. main or server
- * process) and is able to launch and forward requests to the pty host.
- */
-export interface IPtyHostService extends IPtyService, IPtyHostController {}
 
 export interface IPtyHostLatencyMeasurement {
     label: string;
@@ -1281,15 +1113,6 @@ class TerminalBackendRegistry implements ITerminalBackendRegistry {
     }
 }
 Registry.add(TerminalExtensions.Backend, new TerminalBackendRegistry());
-
-export const ILocalPtyService = createDecorator<ILocalPtyService>('localPtyService');
-
-/**
- * A service responsible for communicating with the pty host process on Electron.
- *
- * **This service should only be used within the terminal component.**
- */
-export type ILocalPtyService = IPtyHostService;
 
 export const ITerminalLogService = createDecorator<ITerminalLogService>('terminalLogService');
 export interface ITerminalLogService extends ILogService {
