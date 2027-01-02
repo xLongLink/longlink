@@ -19,7 +19,7 @@ import { Codicon } from '@/base/common/codicons.js';
 import { onUnexpectedError } from '@/base/common/errors.js';
 import { KeyCode } from '@/base/common/keyCodes.js';
 import { Disposable, DisposableStore, MutableDisposable, toDisposable } from '@/base/common/lifecycle.js';
-import * as marked from '@/base/common/marked/marked.js';
+import * as marked from 'marked';
 import { Schemas } from '@/base/common/network.js';
 import { isMacintosh, isWindows } from '@/base/common/platform.js';
 import { ThemeIcon } from '@/base/common/themables.js';

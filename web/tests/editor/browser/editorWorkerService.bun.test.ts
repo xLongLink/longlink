@@ -3,6 +3,7 @@ import { Window } from 'happy-dom';
 import { CancellationToken, CancellationTokenSource } from '@/base/common/cancellation';
 import { isCancellationError } from '@/base/common/errors';
 import { Event } from '@/base/common/event';
+import { autorun } from '@/base/common/observable';
 import { URI } from '@/base/common/uri';
 import { Position } from '@/editor/common/core/position';
 import { Range } from '@/editor/common/core/range';
@@ -14,7 +15,9 @@ import { LanguageFeaturesService } from '@/editor/common/services/languageFeatur
 import type { IModelService } from '@/editor/common/services/model';
 import type { ITextResourceConfigurationService } from '@/editor/common/services/textResourceConfiguration';
 import { NullLogService } from '@/platform/log/common/log';
+import type { IConfigurationService } from '@/platform/configuration/common/configuration';
 import type { IWebWorkerService } from '@/platform/webWorker/browser/webWorkerService';
+import { Connection } from '@/workbench/services/remote/browser/connection';
 
 const window = new Window();
 vi.stubGlobal('window', window);
@@ -26,12 +29,15 @@ afterAll(() => {
     window.close();
 });
 const { EditorWorkerService } = await import('@/editor/browser/services/editorWorkerService');
+const { MergeDiffComputer } = await import('@/workbench/contrib/mergeEditor/browser/model/diffComputer');
 
 function model(resource: string, text: string) {
     return {
         uri: URI.parse(resource),
         getLanguageId: () => 'plaintext',
         getValue: () => text,
+        getValueInRange: () => text,
+        getOffsetAt: () => 0,
         getLinesContent: () => [text],
         getEOL: () => '\n',
         getWordAtPosition: () => null,
@@ -95,6 +101,64 @@ test.each(['edited', 'disposed', 'reconnected'])('cancels a superseded IDE diff:
     } finally {
         change?.mockRestore();
     }
+});
+
+test('oversized IDE comparisons finish early and preserve the requested edit', async () => {
+    setup();
+    const server = Bun.serve({
+        hostname: '127.0.0.1',
+        port: 0,
+        fetch(req, server) {
+            if (server.upgrade(req)) return;
+            return new Response(null, { status: 413 });
+        },
+        websocket: { message(ws) { ws.send('{"entries":[]}'); } }
+    });
+    const closed = Promise.withResolvers<void>();
+    const socket = new Connection(server.url.origin, { workspace: 'project', token: 'test' }, () => closed.resolve());
+    service.workspaceDiff = input => socket.diff(input);
+    const text = '界'.repeat(6 * 1024 * 1024);
+    using left = vi.spyOn(original, 'getValue');
+    using right = vi.spyOn(modified, 'getValue');
+    left.mockReturnValue(text);
+    right.mockReturnValue(text);
+    const edits = [{ range: new Range(1, 1, 1, 8), text: 'x'.repeat(16 * 1024 * 1024) }];
+    try {
+        await socket.initial;
+
+        const result = await diff();
+        const replacement = await service.computeMoreMinimalEdits(modified.uri, edits);
+
+        expect(result).toEqual({ identical: false, quitEarly: true, changes: [], moves: [] });
+        expect(replacement).toBe(edits);
+        expect(createWorkerClient).not.toHaveBeenCalled();
+    } finally {
+        socket.close();
+        await closed.promise;
+        await server.stop(true);
+    }
+});
+
+test('unsyncable models produce an incomplete comparison and no dirty diff', async () => {
+    setup();
+    service.workspaceDiff = mock(async () => undefined);
+    using large = vi.spyOn(modified, 'isTooLargeForSyncing');
+    large.mockReturnValue(true);
+
+    const merge = new MergeDiffComputer(service, {
+        getValue: () => 'advanced', onDidChangeConfiguration: Event.None
+    } as unknown as IConfigurationService);
+    let comparison!: ReturnType<typeof merge.computeDiff>;
+    const observer = autorun(reader => { comparison = merge.computeDiff(original, modified, reader); });
+    observer.dispose();
+    expect((await comparison).diffs).toBeNull();
+    const result = await diff();
+    const dirty = await service.computeDirtyDiff(original.uri, modified.uri, false);
+
+    expect(result).toMatchObject({ identical: false, quitEarly: true });
+    expect(dirty).toBeNull();
+    expect(service.workspaceDiff).not.toHaveBeenCalled();
+    expect(createWorkerClient).not.toHaveBeenCalled();
 });
 
 test('propagates IDE diff failures', async () => {

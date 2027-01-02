@@ -10,7 +10,7 @@ import { NullLogService } from '@/platform/log/common/log.js';
 import type { Operation, Reply } from '@/protocol';
 import { workspaceFiles } from '@/workbench/services/files/browser/workspaceFiles.js';
 import { type FileRequest, WorkspaceError } from '@/workbench/services/remote/browser/connection.js';
-import { fileBackupMeta, restoreFileMetadata } from '@/workbench/services/workingCopy/common/workingCopyBackup.js';
+import { fileBackupMeta, restoreFileMetadata, selectResolvedFileStat } from '@/workbench/services/workingCopy/common/workingCopyBackup.js';
 
 function uri(path: string) {
     return URI.from({ scheme: 'vswork', authority: 'server', path });
@@ -72,7 +72,9 @@ test('a recovered draft keeps its own revision across equal-size external edits 
     initial.dispose();
     disk = 'edit';
     lifetime.add(files.registerProvider(path.scheme, connect()));
-    const newer = await files.readFile(path);
+    const newer = await files.readFile(path, { etag: backup.etag });
+    expect(newer.value.toString()).toBe('edit');
+    expect(newer.revision).toBe('edit');
 
     const draft = VSBuffer.fromString('mine');
     const conflict = { fileOperationResult: FileOperationResult.FILE_MODIFIED_SINCE };
@@ -92,6 +94,37 @@ test('a recovered draft keeps its own revision across equal-size external edits 
     await expect(files.writeFile(path, VSBuffer.fromString('late'), newer)).rejects.toMatchObject(conflict);
     await files.writeFile(path, VSBuffer.fromString('next'), saved);
     expect(disk).toBe('next');
+});
+
+test('a save advances its revision across clock rollback unless a resolve replaced its baseline', async () => {
+    const path = uri('/root/file');
+    let mtime = 10;
+    let disk = 'base';
+    const { provider } = setup(
+        () => ({ directory: false, size: 4, mtime, ctime: 1 }),
+        request => {
+            if (request.op === 'bytes') return { data: new TextEncoder().encode(disk), revision: disk };
+            if (request.revision !== disk) throw new WorkspaceError('Conflict', 'ESTALE');
+            disk = new TextDecoder().decode(request.data);
+            return { data: new Uint8Array(), revision: disk };
+        }
+    );
+    using lifetime = new DisposableStore();
+    const files = lifetime.add(new FileService(new NullLogService()));
+    lifetime.add(files.registerProvider(path.scheme, provider));
+    const base = { ...(await files.readFile(path)), isFile: true, isDirectory: false, isSymbolicLink: false, children: undefined };
+
+    mtime = 5;
+    const saved = await files.writeFile(path, VSBuffer.fromString('mine'), base);
+    const current = selectResolvedFileStat(base, saved, base);
+    const next = await files.writeFile(path, VSBuffer.fromString('next'), current);
+    expect(disk).toBe('next');
+
+    disk = 'edit';
+    const resolved = { ...current, ...(await files.readFile(path, { etag: current.etag })) };
+    const afterLateSave = selectResolvedFileStat(resolved, next, current);
+    await files.writeFile(path, VSBuffer.fromString('last'), afterLateSave);
+    expect(disk).toBe('last');
 });
 
 test('cancelling a search aborts the request and skips further searches with the same token', async () => {

@@ -905,6 +905,10 @@ export class FileService extends Disposable implements IFileService {
         if (hasFileAtomicReadCapability(provider) && provider.enforceAtomicReadFile?.(resource)) {
             readFileOptions = { ...options, atomic: true };
         }
+        // Equal size and mtime do not establish that the provider's revision is unchanged.
+        if (provider.readFileWithRevision && readFileOptions?.etag) {
+            readFileOptions = { ...readFileOptions, etag: ETAG_DISABLED };
+        }
 
         // validate read operation
         const statPromise = this.validateReadFile(resource, readFileOptions).then(

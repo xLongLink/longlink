@@ -1,3 +1,4 @@
+import { Emitter } from '@/base/common/event.js';
 import { URI } from '@/base/common/uri.js';
 import { InMemoryFileSystemProvider } from '@/platform/files/common/inMemoryFilesystemProvider.js';
 import { type Project, recoveryClient, type SampleSession, type Session, workspaceId } from '@/workbench/browser/session.js';
@@ -98,7 +99,7 @@ export async function open(session: Session | SampleSession) {
             ...(terminals?.restoring && { 'terminal.integrated.hideOnStartup': 'whenEmpty' })
         },
         workspaceFileSystem: files.provider,
-        workspaceRecovery: { root: recoveryRoot, provider: recovery.provider },
+        workspaceRecovery: { root: recoveryRoot, provider: recovery.provider, onDidReconnect: remote.onDidReconnect },
         workspaceConfiguration: files.configuration,
         async workspaceDiff(input) {
             const socket = connection();
@@ -152,6 +153,7 @@ async function connectWorkspace(
         return active;
     }
     const files = workspaceFiles(folderUri, connection);
+    const reconnected = new Emitter<void>();
 
     let connecting: Promise<void> | undefined;
     let lastRetry = 0;
@@ -159,6 +161,7 @@ async function connectWorkspace(
     window.addEventListener('pagehide', (event) => {
         if (event.persisted) return;
         closed = true;
+        reconnected.dispose();
     });
     function reconnect() {
         if (active || closed) return Promise.resolve();
@@ -199,6 +202,7 @@ async function connectWorkspace(
             publish?.();
             for (const change of missed) files.onChange(...change);
             connected(true);
+            if (refresh) reconnected.fire();
         } catch (error) {
             socket.close();
             throw error;
@@ -217,5 +221,5 @@ async function connectWorkspace(
 
     await connect(false);
     if (closed) return;
-    return { folderUri, credentials, files, connection, reconnect, current: () => active };
+    return { folderUri, credentials, files, connection, reconnect, onDidReconnect: reconnected.event, current: () => active };
 }

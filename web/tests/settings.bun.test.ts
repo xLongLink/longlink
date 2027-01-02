@@ -681,6 +681,35 @@ it.each([{ status: 'creating' }, { database_state: 'waking' }])(
     }
 );
 
+it('retries only failed database usage with the active route signal and keeps the capacity draft', async () => {
+    // Arrange
+    history.replaceState(null, '', `/orgs/${id}/settings#usage`);
+    const context = page();
+    const root = mount();
+    const fetch = vi.fn((url: string) => {
+        if (url === base) return Response.json({ organization, role: 'owner' });
+        if (url === `${base}/usage`) return Response.json(usage);
+        if (url === `${base}/database`) return new Response(null, { status: 503 });
+        return Response.json({ space_used: 0, quota_bytes: 2147483648 });
+    });
+    vi.stubGlobal('fetch', fetch);
+    await renderSettings(context, root);
+    await vi.waitFor(() => expect(root.textContent).toContain('Usage unavailable. Retry'));
+    const selector = 'input[name=database_cpu_millicores]';
+    root.querySelector<HTMLInputElement>(selector)!.value = '1.25';
+    fetch.mockClear().mockReturnValueOnce(Response.json({ space_used: 0, quota_bytes: 1073741824 }));
+
+    // Act
+    root.querySelector<HTMLButtonElement>('section > button')!.click();
+
+    // Assert
+    await vi.waitFor(() => expect(root.textContent).toContain('0.000 / 1 GiB used'));
+    expect(fetch).toHaveBeenCalledOnce();
+    expect(fetch).toHaveBeenCalledWith(`${base}/database`, expect.objectContaining({ signal: context.signal }));
+    expect(context.refresh).not.toHaveBeenCalled();
+    expect(root.querySelector<HTMLInputElement>(selector)!.value).toBe('1.25');
+});
+
 it('edits compute capacity in display units while preserving database and storage allocations', async () => {
     // Arrange
     history.replaceState(null, '', `/orgs/${id}/settings#usage`);

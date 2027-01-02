@@ -54,6 +54,7 @@ import {
 } from '@/workbench/services/workingCopy/common/workingCopy.js';
 import {
     fileBackupMeta,
+    selectResolvedFileStat,
     IFileBackupMeta,
     IResolvedWorkingCopyBackup,
     IWorkingCopyBackupService,
@@ -700,7 +701,7 @@ export class StoredFileWorkingCopy<M extends IStoredFileWorkingCopyModel>
             isDirectory: false,
             isSymbolicLink: false,
             children: undefined
-        }, content.revision !== undefined);
+        });
 
         // Update existing model if we had been resolved
         if (this.isResolved()) {
@@ -1157,7 +1158,7 @@ export class StoredFileWorkingCopy<M extends IStoredFileWorkingCopyModel>
                                 }
                             }
 
-                            this.handleSaveSuccess(stat, versionId, options);
+                            this.handleSaveSuccess(stat, lastResolvedFileStat, versionId, options);
                         } catch (error) {
                             this.handleSaveError(error as Error, versionId, options);
                         }
@@ -1171,11 +1172,12 @@ export class StoredFileWorkingCopy<M extends IStoredFileWorkingCopyModel>
 
     private handleSaveSuccess(
         stat: IFileStatWithMetadata,
+        saveBase: IFileStatWithMetadata,
         versionId: number,
         options: IStoredFileWorkingCopySaveAsOptions
     ): void {
         // Updated resolved stat with updated stat
-        this.updateLastResolvedFileStat(stat);
+        this.updateLastResolvedFileStat(stat, saveBase);
 
         // Update dirty state unless working copy has changed meanwhile
         if (versionId === this.versionId) {
@@ -1406,31 +1408,9 @@ export class StoredFileWorkingCopy<M extends IStoredFileWorkingCopyModel>
         this._register(Event.once(handle.onDidClose)(() => listener.dispose()));
     }
 
-    private updateLastResolvedFileStat(newFileStat: IFileStatWithMetadata, resolvedRevision = false): void {
+    private updateLastResolvedFileStat(newFileStat: IFileStatWithMetadata, saveBase?: IFileStatWithMetadata): void {
         const oldReadonly = this.isReadonly();
-
-        // First resolve - just take
-        if (!this.lastResolvedFileStat || resolvedRevision) {
-            this.lastResolvedFileStat = newFileStat;
-        }
-
-        // Subsequent resolve - make sure that we only assign it if the mtime
-        // is equal or has advanced.
-        // This prevents race conditions from resolving and saving. If a save
-        // comes in late after a revert was called, the mtime could be out of
-        // sync.
-        else if (this.lastResolvedFileStat.mtime <= newFileStat.mtime) {
-            this.lastResolvedFileStat = newFileStat;
-        }
-
-        // In all other cases update only the readonly and locked flags
-        else {
-            this.lastResolvedFileStat = {
-                ...this.lastResolvedFileStat,
-                readonly: newFileStat.readonly,
-                locked: newFileStat.locked
-            };
-        }
+        this.lastResolvedFileStat = selectResolvedFileStat(this.lastResolvedFileStat, newFileStat, saveBase);
 
         // Signal that the readonly state changed
         if (this.isReadonly() !== oldReadonly) {

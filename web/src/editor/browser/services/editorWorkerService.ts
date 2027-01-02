@@ -152,7 +152,10 @@ export class EditorWorkerService extends Disposable implements IEditorWorkerServ
         const left = this._modelService.getModel(original);
         const right = this._modelService.getModel(modified);
         if (workspaceResource(original) && workspaceResource(modified)) {
-            if (!this.workspaceDiff || !left || !right || left.isTooLargeForSyncing() || right.isTooLargeForSyncing()) return null;
+            if (!this.workspaceDiff || !left || !right) return null;
+            if (left.isTooLargeForSyncing() || right.isTooLargeForSyncing()) {
+                return { identical: false, quitEarly: true, changes: [], moves: [] };
+            }
             const a = new StringText(left.getValue(EndOfLinePreference.LF));
             const b = new StringText(right.getValue(EndOfLinePreference.LF));
             const version = [left.getVersionId(), right.getVersionId()];
@@ -169,7 +172,7 @@ export class EditorWorkerService extends Disposable implements IEditorWorkerServ
             };
             const lines = (range: Range) => new LineRange(range.startLineNumber, range.endLineNumber + (range.endColumn === 1 ? 0 : 1));
             return {
-                identical: a.value === b.value,
+                identical: !result.quitEarly && a.value === b.value,
                 quitEarly: result.quitEarly,
                 changes: lineRangeMappingFromRangeMappings(result.changes.map(mapping), a, b),
                 moves: result.moves.map(move => {
@@ -233,7 +236,7 @@ export class EditorWorkerService extends Disposable implements IEditorWorkerServ
             const diff = await this.computeDiff(original, modified, {
                 ignoreTrimWhitespace, computeMoves: false, maxComputationTimeMs: 1000
             }, 'advanced');
-            return diff ? diff.changes.map(lineRangeMappingToChange) : null;
+            return diff && !diff.quitEarly ? diff.changes.map(lineRangeMappingToChange) : null;
         }
         const usePackage = useDiffPackage(this.configurationService, modified, 'dirtyDiff');
         const worker = await this._workerWithResources([original, modified]);

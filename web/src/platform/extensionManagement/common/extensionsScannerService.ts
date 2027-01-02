@@ -18,7 +18,7 @@ import * as objects from '@/base/common/objects.js';
 import * as path from '@/base/common/path.js';
 import * as platform from '@/base/common/platform.js';
 import { basename, isEqual, joinPath } from '@/base/common/resources.js';
-import * as semver from '@/base/common/semver/semver.js';
+import * as semver from 'semver';
 import Severity from '@/base/common/severity.js';
 import { URI } from '@/base/common/uri.js';
 import { localize } from '@/nls.js';

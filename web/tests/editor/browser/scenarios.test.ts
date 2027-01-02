@@ -588,20 +588,24 @@ test('capacity polling and usage retries reuse the loaded account', async () => 
         database_storage_bytes: 1073741824, storage_bytes: 2147483648
     } }));
     await page.route(`${base}/database`, route => route.fulfill({ json: { space_used: 0, quota_bytes: 1073741824 } }));
-    await page.route(`${base}/storage`, route => polls === 2
-        ? route.fulfill({ status: 503 })
-        : route.fulfill({ json: { space_used: 0, quota_bytes: 2147483648 } }));
+    await page.route(`${base}/storage`, route => route.fulfill({ json: { space_used: 0, quota_bytes: 2147483648 } }));
     await page.goto(new URL(`/orgs/${organization.id}/settings#usage`, server.url).href);
     await page.getByText('Applying capacity changes…').waitFor();
+    await page.getByText('0.000 / 2 GiB used').waitFor();
+    await page.route(`${base}/storage`, route => route.fulfill({ status: 503 }), { times: 1 });
     const requests = trackAccountRequests();
 
     // Act
     await page.clock.fastForward(5000);
+    await page.getByText('Edit capacity', { exact: true }).first().click();
+    const allocation = page.locator('details[open] input').first();
+    await allocation.fill('4');
     await page.getByRole('button', { name: 'Usage unavailable. Retry' }).click();
 
     // Assert
     await page.getByText('0.000 / 2 GiB used').waitFor();
-    expect(polls).toBe(3);
+    expect(polls).toBe(2);
+    expect(await allocation.inputValue()).toBe('4');
     expect(requests).toEqual([]);
 });
 
@@ -694,6 +698,31 @@ test('signing out removes connected projects before showing the sample editor', 
     expect(await page.locator('iframe[data-workspace]').count()).toBe(1);
     await sample.locator('.activitybar .codicon-info').waitFor();
     await sample.getByRole('treeitem', { name: 'favicon.svg' }).waitFor();
+});
+
+test('pending logout blocks editor input and a failure restores it', async () => {
+    // Arrange
+    const pending = Promise.withResolvers<Route>();
+    await page.route('**/api/v1/auth/logout', route => pending.resolve(route));
+    await page.goto(server.url.href);
+    const project = await connect(port);
+    await project.getByRole('treeitem', { name: 'example.txt' }).dblclick();
+    const line = project.locator('.view-lines .view-line').filter({ hasText: 'browser fixture' }).first();
+    await line.click();
+    await project.locator('.action-label.has-avatar').click();
+
+    // Act
+    await page.getByRole('button', { name: 'Sign out' }).click();
+    const logout = await pending.promise;
+    const frame = page.locator('iframe[data-workspace]');
+    expect(await frame.evaluate(el => document.elementFromPoint(el.getBoundingClientRect().right - 10, 100) === el)).toBe(false);
+    await logout.fulfill({ status: 503 });
+
+    // Assert
+    await line.click();
+    await page.keyboard.press('End');
+    await page.keyboard.insertText('stillEditing');
+    await project.locator('.view-lines').filter({ hasText: 'stillEditing' }).first().waitFor();
 });
 
 test('canceling sign out keeps unsaved work open', async () => {
@@ -888,9 +917,13 @@ test('canceling history navigation to login preserves the active draft', async (
     // Assert
     await page.waitForURL(url);
     expect(await draft.isVisible()).toBe(true);
-    page.once('dialog', dialog => dialog.accept());
-    await page.goBack();
-    await page.waitForURL('**/login');
+    await page.route('**/api/v1/me', route => route.fulfill({ status: 401 }));
+    const confirm = page.waitForEvent('dialog');
+    const retry = page.goBack();
+    await (await confirm).accept();
+    await retry;
+    await page.getByLabel('Password', { exact: true }).waitFor();
+    expect(new URL(page.url()).pathname).toBe('/login');
 });
 
 test('profile expiry in detached settings locks dirty editors', async () => {
@@ -1300,6 +1333,34 @@ test('workspace drafts reach IDE recovery without saving the project file', asyn
     await page.keyboard.press('Control+s');
     await saved;
     expect(await Bun.file(path).text()).toBe('original unsaved');
+});
+
+test('reconnecting backs up an offline edit without further typing or saving', async () => {
+    // Arrange
+    const draft = await dirtySession();
+    const project = page.frameLocator('iframe[data-workspace]');
+    await project.locator('body').evaluate(() => window.dispatchEvent(new Event('testDisconnect')));
+    const reconnect = project.getByRole('button', { name: 'Reconnect', exact: true });
+    await reconnect.waitFor();
+    await draft.click();
+    await page.keyboard.press('Control+End');
+    const failed = page.waitForEvent('console', message => message.text().includes('Workspace disconnected'));
+    await page.keyboard.insertText('offlineChange');
+    await failed;
+
+    // Act
+    const backup = page.waitForResponse(response =>
+        response.url().includes('/v1/recovery?') && response.request().method() === 'PUT' &&
+        response.ok() && !!response.request().postDataBuffer()?.toString().includes('offlineChange')
+    );
+    await reconnect.click();
+    await backup;
+
+    // Assert
+    expect(await Bun.file(`${fixture}/example.txt`).text()).not.toContain('offlineChange');
+    await page.reload();
+    const restored = await connect(port);
+    await restored.locator('.view-lines').filter({ hasText: 'offlineChange' }).first().waitFor();
 });
 
 test('saving a recovered draft detects an equal-length external edit', async () => {

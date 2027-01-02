@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 
-import type { Side } from '@/ui/base/floating.js';
+import type { Side } from '@floating-ui/core';
 import { ResizableHTMLElement } from '@/ui/base/resizable/resizable.js';
 import { suggestDetailsLayout, type SuggestLayoutInfo } from '@/ui/base/suggestDetailsLayout.js';
 import * as dom from '@/base/browser/dom.js';

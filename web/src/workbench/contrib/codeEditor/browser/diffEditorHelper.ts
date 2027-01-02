@@ -11,6 +11,7 @@ import { IDiffEditor } from '@/editor/browser/editorBrowser.js';
 import { registerDiffEditorContribution } from '@/editor/browser/editorExtensions.js';
 import { EmbeddedDiffEditorWidget } from '@/ui/editor/widget/diffEditor/embeddedDiffEditorWidget.js';
 import { IDiffEditorContribution } from '@/editor/common/editorCommon.js';
+import { workspaceResource } from '@/editor/common/services/editorWorker.js';
 import { ITextResourceConfigurationService } from '@/editor/common/services/textResourceConfiguration.js';
 import { AccessibleViewRegistry } from '@/platform/accessibility/browser/accessibleViewRegistry.js';
 import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
@@ -43,7 +44,7 @@ class DiffEditorHelperContribution extends Disposable implements IDiffEditorCont
                 (e) => this._diffEditor.onDidUpdateDiff(e),
                 () => /** @description diffEditor.diffComputationResult */ this._diffEditor.getDiffComputationResult()
             );
-            const onlyWhiteSpaceChange = computationResult.map((r) => r && !r.identical && r.changes2.length === 0);
+            const onlyWhiteSpaceChange = computationResult.map((r) => r && !r.quitEarly && !r.identical && r.changes2.length === 0);
 
             this._register(
                 autorun((reader) => {
@@ -79,6 +80,11 @@ class DiffEditorHelperContribution extends Disposable implements IDiffEditorCont
                     const diffComputationResult = this._diffEditor.getDiffComputationResult();
 
                     if (diffComputationResult && diffComputationResult.quitEarly) {
+                        const model = this._diffEditor.getModel();
+                        if (model && workspaceResource(model.original.uri) && workspaceResource(model.modified.uri)) {
+                            this._notificationService.warn(localize('incompleteWorkspaceDiff', 'The IDE could not finish comparing these files. The comparison may be incomplete.'));
+                            return;
+                        }
                         this._notificationService.prompt(
                             Severity.Warning,
                             localize(

@@ -58,6 +58,7 @@ import {
 } from '@/workbench/services/workingCopy/common/workingCopy.js';
 import {
     fileBackupMeta,
+    selectResolvedFileStat,
     IFileBackupMeta,
     IResolvedWorkingCopyBackup,
     IWorkingCopyBackupService,
@@ -722,7 +723,7 @@ export class TextFileEditorModel extends BaseTextEditorModel implements ITextFil
             isDirectory: false,
             isSymbolicLink: false,
             children: undefined
-        }, content.revision !== undefined);
+        });
 
         // Keep the original encoding to not loose it when saving
         const oldEncoding = this.contentEncoding;
@@ -1187,7 +1188,7 @@ export class TextFileEditorModel extends BaseTextEditorModel implements ITextFil
                                 }
                             );
 
-                            this.handleSaveSuccess(stat, versionId, options, savedContent);
+                            this.handleSaveSuccess(stat, lastResolvedFileStat, versionId, options, savedContent);
                         } catch (error) {
                             this.handleSaveError(error as Error, versionId, options);
                         }
@@ -1200,16 +1201,16 @@ export class TextFileEditorModel extends BaseTextEditorModel implements ITextFil
 
     private handleSaveSuccess(
         stat: IFileStatWithMetadata,
+        saveBase: IFileStatWithMetadata,
         versionId: number,
         options: ITextFileSaveAsOptions,
         savedContent: string | undefined
     ): void {
         // Updated resolved stat with updated stat
-        this.updateLastResolvedFileStat(stat);
-        this.lastResolvedContent =
-            this.resolvedContentRetainers > 0 && !this.isDisposed() && this.lastResolvedFileStat?.etag === stat.etag
-                ? savedContent
-                : undefined;
+        this.updateLastResolvedFileStat(stat, saveBase);
+        if (this.lastResolvedFileStat === stat) {
+            this.lastResolvedContent = this.resolvedContentRetainers > 0 && !this.isDisposed() ? savedContent : undefined;
+        }
 
         // Update dirty state unless model has changed meanwhile
         if (versionId === this.versionId) {
@@ -1272,29 +1273,9 @@ export class TextFileEditorModel extends BaseTextEditorModel implements ITextFil
         }
     }
 
-    private updateLastResolvedFileStat(newFileStat: IFileStatWithMetadata, resolvedRevision = false): void {
+    private updateLastResolvedFileStat(newFileStat: IFileStatWithMetadata, saveBase?: IFileStatWithMetadata): void {
         const oldReadonly = this.isReadonly();
-
-        // First resolve - just take
-        if (!this.lastResolvedFileStat || resolvedRevision) {
-            this.lastResolvedFileStat = newFileStat;
-        }
-
-        // Subsequent resolve - make sure that we only assign it if the mtime is equal or has advanced.
-        // This prevents race conditions from resolving and saving. If a save comes in late after a revert
-        // was called, the mtime could be out of sync.
-        else if (this.lastResolvedFileStat.mtime <= newFileStat.mtime) {
-            this.lastResolvedFileStat = newFileStat;
-        }
-
-        // In all other cases update only the readonly and locked flags
-        else {
-            this.lastResolvedFileStat = {
-                ...this.lastResolvedFileStat,
-                readonly: newFileStat.readonly,
-                locked: newFileStat.locked
-            };
-        }
+        this.lastResolvedFileStat = selectResolvedFileStat(this.lastResolvedFileStat, newFileStat, saveBase);
 
         // Signal that the readonly state changed
         if (this.isReadonly() !== oldReadonly) {

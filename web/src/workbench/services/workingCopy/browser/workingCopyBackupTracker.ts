@@ -7,6 +7,7 @@ import { ILogService } from '@/platform/log/common/log.js';
 
 import { IWorkbenchContribution } from '@/workbench/common/contributions.js';
 import { IEditorService } from '@/workbench/services/editor/common/editorService.js';
+import { IBrowserWorkbenchEnvironmentService } from '@/workbench/services/environment/browser/environmentService.js';
 import { IFilesConfigurationService } from '@/workbench/services/filesConfiguration/common/filesConfigurationService.js';
 import { ILifecycleService, ShutdownReason } from '@/workbench/services/lifecycle/common/lifecycle.js';
 import { IWorkingCopyBackupService } from '@/workbench/services/workingCopy/common/workingCopyBackup.js';
@@ -27,7 +28,8 @@ export class BrowserWorkingCopyBackupTracker extends WorkingCopyBackupTracker im
         @ILogService logService: ILogService,
         @IWorkingCopyEditorService
         workingCopyEditorService: IWorkingCopyEditorService,
-        @IEditorService editorService: IEditorService
+        @IEditorService editorService: IEditorService,
+        @IBrowserWorkbenchEnvironmentService environmentService: IBrowserWorkbenchEnvironmentService
     ) {
         super(
             workingCopyBackupService,
@@ -36,7 +38,8 @@ export class BrowserWorkingCopyBackupTracker extends WorkingCopyBackupTracker im
             lifecycleService,
             filesConfigurationService,
             workingCopyEditorService,
-            editorService
+            editorService,
+            environmentService?.options?.workspaceRecovery?.onDidReconnect
         );
     }
 

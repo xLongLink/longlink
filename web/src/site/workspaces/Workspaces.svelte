@@ -20,7 +20,7 @@
     const connecting = $derived(!locked && model.route.connecting);
     const editors = new SvelteMap<string, Workspace>();
     let active = $state.raw<Workspace>();
-    let error = $state('');
+    let error = $state.raw<{ organization: string; message: string }>();
 
     export function hasDirty() {
         return [...editors.values()].some((editor) => editor.status.hasDirty?.());
@@ -33,7 +33,7 @@
 
     function select(editor?: Workspace) {
         active = editor;
-        error = '';
+        error = undefined;
     }
 
     async function connect(device: string, project: AdvertisedProject, signal: AbortSignal) {
@@ -65,8 +65,9 @@
         const close = (message = '') => {
             if (editors.get(project.origin) !== editor) return;
             editors.delete(project.origin);
-            if (active === editor) active = undefined;
-            error = message;
+            if (active !== editor) return;
+            active = undefined;
+            error = message ? { organization: project.organization, message } : undefined;
         };
         const status = $state({ online: false });
         const editor: Workspace = {
@@ -114,11 +115,11 @@
 
 {#if model.route.home && !current}
     {#if connecting}
-        {#key host.user + ':' + model.id + ':' + model.route.server}
+        {#key model.id + ':' + model.route.server}
             <Connection {connect} server={model.route.server} cancel={host.dismiss} />
         {/key}
-    {:else if error}
-        <p role="alert" class="p-4 text-destructive">{error}</p>
+    {:else if error?.organization === model.id}
+        <p role="alert" class="p-4 text-destructive">{error.message}</p>
     {/if}
 {/if}
 {#each editors.values() as editor (editor)}

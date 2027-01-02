@@ -90,9 +90,10 @@ export class Connection {
 
     async diff(input: DiffRequest) {
         const limit = 16 * 1024 * 1024;
-        if (input.original.length + input.modified.length > limit) return undefined;
+        const unavailable = { quitEarly: true, changes: [], moves: [] };
+        if (input.original.length + input.modified.length > limit) return unavailable;
         const body = new Blob([JSON.stringify(input)], { type: 'application/json' });
-        if (body.size > limit) return undefined;
+        if (body.size > limit) return unavailable;
         const response = await this.http(new URL('/v1/diff', this.address), { method: 'POST', body });
         const result: unknown = await response.json();
         if (!isDiff(result)) throw new Error('Invalid document comparison.');

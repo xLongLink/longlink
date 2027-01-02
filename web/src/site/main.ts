@@ -58,25 +58,30 @@ const account: Session['account'] & { user?: { administrator: boolean } } = Obje
     signIn: () => signIn((verified) => route(true, verified)),
     signOut: async () => {
         const owner = user?.id;
-        if (!owner || root.hidden) return;
+        if (!owner || root.hidden || root.inert) return;
         if (app?.hasDirty() && !confirm('Sign out and close all editors? Unsaved changes may be lost.')) return;
+        root.inert = true;
         try {
-            await preferences?.flush();
-        } catch (error) {
+            try {
+                await preferences?.flush();
+            } catch (error) {
+                if (root.hidden || owner !== user?.id) return;
+                if (error instanceof ApiError && error.status === 401) return route(true);
+                if (!confirm('Could not save your editor preferences. Discard unsynced preferences and sign out?'))
+                    return;
+            }
             if (root.hidden || owner !== user?.id) return;
-            if (error instanceof ApiError && error.status === 401) return route(true);
-            if (!confirm('Could not save your editor preferences. Discard unsynced preferences and sign out?')) return;
-        }
-        if (root.hidden || owner !== user?.id) return;
-        try {
-            await api('/api/v1/auth/logout', 'POST', undefined, undefined, owner);
+            await api('/api/v1/auth/logout', 'POST', undefined, AbortSignal.timeout(15000), owner);
+            if (root.hidden || owner !== user?.id) return;
+            setUser(null);
+            history.replaceState(null, '', '/');
+            void route();
         } catch (error) {
             if (error instanceof ApiError && error.status === 401) return route(true);
             throw error;
+        } finally {
+            root.inert = false;
         }
-        setUser(null);
-        history.replaceState(null, '', '/');
-        void route();
     }
 });
 type User = ReturnType<typeof zCurrentUser.parse>;
@@ -215,7 +220,7 @@ async function route(refresh = false, verified?: User) {
         if (!isEditor(pathname)) history.replaceState(null, '', '/');
         return;
     }
-    if (isEditor(target.path)) editorUrl = pathname + search + hash;
+    if (isEditor(target.path)) editorUrl = target.path === '/user/settings' ? '/' : pathname + search + hash;
     else if (app?.hasDirty() && !confirm('Close all editors? Unsaved changes may be lost.')) {
         history.pushState(null, '', editorUrl);
         return;

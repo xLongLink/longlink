@@ -7,6 +7,7 @@
     import { type OrganizationUsage, sections } from '@/site/routes/orgs/capacity';
     import type { Page } from '@/site/routes/settings';
     let { base, usage, owner, page }: { base: string; usage: OrganizationUsage; owner: boolean; page: Page } = $props();
+    const attempts = $state<Record<string, number>>({});
 
     onMount(() => {
         if (usage.status !== 'creating' && usage.database_state !== 'waking') return;
@@ -38,17 +39,17 @@
             <p>
                 Database {usage.database_state}
             </p>
-        {:else}
-            {#if key !== 'compute'}
+        {:else if key !== 'compute'}
+            {#key attempts[key]}
                 {#await read(base + '/' + key, schema.zOrganizationByteUsage, page.signal)}Loading usage…
                 {:then usage}
                     <p>
                         {(usage.space_used / 1024 ** 3).toFixed(3)} / {usage.quota_bytes / 1024 ** 3} GiB used
                     </p>
                 {:catch}
-                    <button onclick={() => page.refresh()}>Usage unavailable. Retry</button>
+                    <button onclick={() => (attempts[key] = (attempts[key] ?? 0) + 1)}>Usage unavailable. Retry</button>
                 {/await}
-            {/if}
+            {/key}
         {/if}
 
         {#if editable}

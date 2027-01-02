@@ -5,12 +5,26 @@
 
 import { VSBufferReadable, VSBufferReadableStream } from '@/base/common/buffer.js';
 import { CancellationToken } from '@/base/common/cancellation.js';
-import { ETAG_DISABLED, type IBaseFileStatWithMetadata } from '@/platform/files/common/files.js';
+import { ETAG_DISABLED, type IBaseFileStatWithMetadata, type IFileStatWithMetadata } from '@/platform/files/common/files.js';
 import { createDecorator } from '@/platform/instantiation/common/instantiation.js';
 
 import { IWorkingCopyBackupMeta, IWorkingCopyIdentifier } from '@/workbench/services/workingCopy/common/workingCopy.js';
 
 export const IWorkingCopyBackupService = createDecorator<IWorkingCopyBackupService>('workingCopyBackupService');
+
+export function selectResolvedFileStat(
+    current: IFileStatWithMetadata | undefined,
+    incoming: IFileStatWithMetadata,
+    saveBase?: IFileStatWithMetadata
+): IFileStatWithMetadata {
+    if (!current) return incoming;
+    // A resolve can replace the save baseline while the write is in flight.
+    if (saveBase && current !== saveBase && (current.revision !== undefined || incoming.revision !== undefined)) {
+        return current;
+    }
+    if (incoming.revision !== undefined || incoming.mtime >= current.mtime) return incoming;
+    return { ...current, readonly: incoming.readonly, locked: incoming.locked };
+}
 
 export interface IFileBackupMeta extends IWorkingCopyBackupMeta {
     readonly mtime: number;

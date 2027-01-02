@@ -76,7 +76,8 @@ export class Preferences extends EventTarget {
     }
 
     private async persist(preferences: Record<string, unknown>, signal: AbortSignal) {
-        const response = await api('/api/v1/me', 'PATCH', { preferences }, signal, this.id);
+        const request = AbortSignal.any([signal, AbortSignal.timeout(15000)]);
+        const response = await api('/api/v1/me', 'PATCH', { preferences }, request, this.id);
         const updated = zCurrentUser.parse(await response.json());
         if (updated.id !== this.id) throw new Error('Unexpected account');
     }

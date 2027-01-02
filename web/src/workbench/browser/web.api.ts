@@ -189,7 +189,7 @@ export interface IWorkbenchConstructionOptions {
 
     /** Host-supplied storage for an API-backed workspace. */
     readonly workspaceFileSystem?: IFileSystemProvider;
-    readonly workspaceRecovery?: { root: URI; provider: IFileSystemProvider };
+    readonly workspaceRecovery?: { root: URI; provider: IFileSystemProvider; onDidReconnect: Event<void> };
     readonly workspaceConfiguration?: (folder: URI) => Promise<Record<string, Record<string, unknown>>>;
     readonly workspaceGit?: (
         op: GitRequest['action'],
