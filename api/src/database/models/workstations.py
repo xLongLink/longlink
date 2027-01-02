@@ -1,8 +1,10 @@
 from uuid import UUID, uuid4
-from typing import ClassVar
+from typing import Literal, ClassVar
 from sqlmodel import Field
-from sqlalchemy import JSON, Column
+from sqlalchemy import JSON, Column, String
 from src.database.models.base import PlatformModel
+
+TunnelStatus = Literal["connecting", "provisioning", "online"]
 
 
 class Workstation(PlatformModel, table=True):
@@ -15,4 +17,5 @@ class Workstation(PlatformModel, table=True):
     credential: str = Field(unique=True, max_length=64)
     name: str | None = Field(default=None, max_length=255)
     seen: int
+    status: TunnelStatus = Field(default="online", sa_column=Column(String(12), nullable=False))
     projects: list[dict[str, str]] = Field(default_factory=list, sa_column=Column(JSON, nullable=False))

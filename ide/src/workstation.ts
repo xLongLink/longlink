@@ -4,6 +4,8 @@ import { homedir, hostname } from 'node:os';
 import { basename, isAbsolute, join } from 'node:path';
 import { Admission } from './admission';
 import { service } from './service';
+import { connectTunnel } from './tunnel';
+import type { OpenTunnelConnection } from '@opentunnel/client';
 
 const development = process.argv[2] === '--dev-workstation';
 const directory = join(homedir(), '.config/longlink', development ? 'development' : '');
@@ -95,27 +97,36 @@ async function daemon(serve: Serve, workspace?: string) {
         return { admission, route, name: basename(root), target: `127.0.0.1:${serve(root, admission)}` };
     });
     if (!projects.length) throw new Error('No configured projects are available.');
-    const { create } = await import('@opentunnel/client');
-    const connection = await create().tunnel.connect({
-        profile: development ? 'longlink-dev' : 'longlink',
-        routes: Object.fromEntries(projects.map(project => [project.route, project.target]))
+    let connection: OpenTunnelConnection | undefined;
+    let phase: 'connecting' | 'provisioning' = 'connecting';
+    let reported = '';
+    let next = 0;
+    const targets = Object.fromEntries(projects.map(project => [project.route, project.target]));
+    void connectTunnel(development ? 'longlink-dev' : 'longlink', targets, status => {
+        phase = status;
+    }).then(tunnel => {
+        connection = tunnel;
+        console.log(`OpenTunnel connected. Serving ${projects.length} project(s).`);
+        return tunnel.closed;
+    }).then(() => process.exit(1)).catch((error: unknown) => {
+        console.error('OpenTunnel failed:', error instanceof Error ? error.message : 'Unknown error');
+        process.exit(1);
     });
-    void connection.closed.then(() => process.exit(1));
-    if (development) console.log(`OpenTunnel connected. Serving ${projects.length} project(s).`);
-    let online = false;
     const watchdog = setTimeout(() => {
         console.error('No successful heartbeat for 60 seconds. Stopping the workstation.');
         process.exit(1);
     }, 60_000);
     while (true) {
-        if (connection.status().state !== 'connected') {
-            await Bun.sleep(2000);
+        const urls = connection?.status().state === 'connected' ? connection.urls : undefined;
+        const status = urls ? 'online' : phase;
+        if (status === reported && Date.now() < next) {
+            await Bun.sleep(1000);
             continue;
         }
-        const routes = projects.map(({ name, route, admission }) => ({
-            name, origin: new URL(connection.urls[route]).origin, ticket: admission.issue()
-        }));
-        const response = await fetch(`${api}/heartbeat`, {
+        const routes = urls ? projects.map(({ name, route, admission }) => ({
+            name, origin: new URL(urls[route]).origin, ticket: admission.issue()
+        })) : [];
+        const response = await fetch(`${api}/heartbeat?status=${status}`, {
             method: 'PUT', redirect: 'error', signal: AbortSignal.timeout(8000),
             headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
             body: JSON.stringify(routes)
@@ -131,13 +142,12 @@ async function daemon(serve: Serve, workspace?: string) {
         }
         if (response?.ok) {
             watchdog.refresh();
-            if (development && !online) console.log(`Workstation online at ${web}. Press Ctrl+C to stop.`);
-            online = true;
+            if (development && status === 'online' && reported !== status) console.log(`Workstation online at ${web}. Press Ctrl+C to stop.`);
         } else if (development) {
             console.error(`Heartbeat failed (${response?.status ?? 'unreachable'}). Retrying…`);
-            online = false;
         }
-        await Bun.sleep(15000);
+        reported = status;
+        next = Date.now() + 15000;
     }
 }
 

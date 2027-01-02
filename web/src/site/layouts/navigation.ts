@@ -43,15 +43,32 @@ export function navigation(
     const home = path === '/';
     const groups: NavigationGroup[] = [
         {
-            label: 'Editors',
-            icon: 'vm',
+            label: 'Projects',
+            icon: 'folder',
             entries: [
-                { label: 'Connected editors', icon: 'vm', href: editorsPath(id), current: home && hash !== '#connect' },
                 {
-                    label: 'New connection',
+                    label: 'Projects',
+                    icon: 'folder',
+                    href: editorsPath(id),
+                    current: home && !hash.startsWith('#connect')
+                },
+                {
+                    label: 'Open project',
                     icon: 'add',
                     href: `${editorsPath(id)}#connect`,
                     current: home && hash === '#connect'
+                }
+            ]
+        },
+        {
+            label: 'Servers',
+            icon: 'server',
+            entries: [
+                {
+                    label: 'Manage servers',
+                    icon: 'add',
+                    href: `${editorsPath(id)}#connect/`,
+                    current: home && hash.startsWith('#connect/')
                 }
             ]
         }

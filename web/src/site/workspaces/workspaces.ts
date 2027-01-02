@@ -7,6 +7,7 @@ export interface EditorList {
 export interface WorkspaceHost {
     home: boolean;
     connecting: boolean;
+    server?: string;
     organization: string;
     account: Session['account'];
     user: string;

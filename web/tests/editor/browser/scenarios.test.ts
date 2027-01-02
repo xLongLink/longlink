@@ -47,7 +47,7 @@ beforeEach(async () => {
     await page.route('**/api/v1/me/organizations', (route) => route.fulfill({ json: [] }));
     const projects = [port, other].map(number => ({ name: `Project ${number}`, origin: `https://project-${number}.example` }));
     await page.route('**/api/v1/workstations', route => route.fulfill({ json: [{
-        id: '00000000-0000-4000-8000-000000000002', name: 'Test workstation', online: true, projects
+        id: '00000000-0000-4000-8000-000000000002', name: 'Test workstation', online: true, status: 'online', projects
     }] }));
     await page.route('**/api/v1/workstations/*/access', route => route.fulfill({ json: 'ticket' }));
     for (const [index, project] of projects.entries()) {
@@ -101,7 +101,8 @@ function projectButton(number: number) {
 }
 
 async function connect(port: number) {
-    await page.getByRole('link', { name: 'New connection' }).click();
+    await page.getByRole('link', { name: 'Open project' }).click();
+    await page.getByRole('button', { name: 'View projects on Test workstation' }).click();
     await projectButton(port).click();
     const project = page.frameLocator(`iframe[title="project (project-${port}.example)"]`);
     const explorer = project.getByRole('tab', { name: /^Explorer/ });
@@ -146,6 +147,62 @@ if (Bun.env.WEB_BENCH === '1') {
     }
 }
 
+test('the activity bar separates paired servers from open projects', async () => {
+    // Arrange
+    await page.goto(server.url.href);
+    const bar = page.getByRole('navigation', { name: 'Activity bar' });
+    const panel = page.getByRole('navigation', { name: 'Sidebar options' });
+    await panel.getByText('No open projects').waitFor();
+
+    // Act
+    await bar.getByRole('button', { name: 'Servers' }).click();
+    await panel.getByText('Test workstation').click();
+    await page.getByRole('dialog', { name: 'Projects' }).waitFor();
+    await projectButton(port).waitFor();
+    await page.keyboard.press('Escape');
+
+    // Assert
+    await panel.getByRole('link', { name: 'Open project' }).waitFor();
+    expect(await panel.getByText('Test workstation').count()).toBe(0);
+    expect(await bar.getByRole('button', { name: 'Projects' }).getAttribute('aria-expanded')).toBe('true');
+});
+
+test('workstation progress keeps projects disabled until the tunnel is online', async () => {
+    // Arrange
+    await page.clock.install();
+    let status = 'provisioning';
+    await page.route('**/api/v1/workstations', route => route.fulfill({ json: [{
+        id: '00000000-0000-4000-8000-000000000002', name: 'Laptop', status, online: status === 'online',
+        projects: [{ name: 'Notes', origin: 'https://notes.example' }]
+    }] }));
+    await page.goto(server.url.href);
+    await page.getByRole('link', { name: 'Open project' }).click();
+    const machines = page.getByRole('dialog', { name: 'Workstations' });
+    const laptop = machines.getByRole('button', { name: 'View projects on Laptop' });
+    await laptop.waitFor();
+    expect(await machines.getByText('Notes').count()).toBe(0);
+    await laptop.click();
+    const dialog = page.getByRole('dialog', { name: 'Projects' });
+    const notes = dialog.getByRole('button', { name: 'Notes' });
+    await dialog.getByText('provisioning', { exact: true }).waitFor();
+    expect(await notes.isDisabled()).toBe(true);
+
+    // Act
+    status = 'connecting';
+    await page.clock.fastForward(11000);
+    await dialog.getByText('connecting', { exact: true }).waitFor();
+    expect(await notes.isDisabled()).toBe(true);
+    status = 'online';
+    await page.clock.fastForward(11000);
+
+    // Assert
+    await dialog.getByText('online', { exact: true }).waitFor();
+    expect(await notes.isEnabled()).toBe(true);
+    await dialog.getByRole('button', { name: 'Back to workstations' }).click();
+    await laptop.waitFor();
+    expect(await machines.evaluate(element => element.scrollWidth <= element.clientWidth)).toBe(true);
+});
+
 test('adding a workstation displays a private pairing code without manual credentials', async () => {
     // Arrange
     await page.route('**/api/v1/workstations', route => route.fulfill({ json: [] }));
@@ -153,7 +210,7 @@ test('adding a workstation displays a private pairing code without manual creden
     await page.goto(server.url.href);
 
     // Act
-    await page.getByRole('link', { name: 'New connection' }).click();
+    await page.getByRole('link', { name: 'Open project' }).click();
     await page.getByRole('button', { name: 'Add workstation' }).click();
 
     // Assert
@@ -169,9 +226,9 @@ test('the activity bar collapses to icons and keeps account actions accessible',
     // Arrange
     await page.goto(server.url.href);
     const bar = page.getByRole('navigation', { name: 'Activity bar' });
-    const editors = bar.getByRole('button', { name: 'Editors', exact: true });
-    const options = page.getByRole('navigation', { name: 'Editor options' });
-    await options.getByRole('link', { name: 'New connection' }).waitFor();
+    const editors = bar.getByRole('button', { name: 'Projects', exact: true });
+    const options = page.getByRole('navigation', { name: 'Sidebar options' });
+    await options.getByRole('link', { name: 'Open project' }).waitFor();
 
     // Act
     await editors.click();
@@ -186,7 +243,8 @@ test('the activity bar collapses to icons and keeps account actions accessible',
     expect(await account.evaluate(button => button === document.activeElement)).toBe(true);
     await page.setViewportSize({ width: 390, height: 720 });
     await editors.click();
-    await options.getByRole('link', { name: 'New connection' }).click();
+    await options.getByRole('link', { name: 'Open project' }).click();
+    await page.getByRole('button', { name: 'View projects on Test workstation' }).click();
     await projectButton(port).waitFor();
     expect(await editors.getAttribute('aria-expanded')).toBe('false');
 });
@@ -392,7 +450,7 @@ test('switching organizations from the workbench keeps the original project scop
     await selector.selectOption('');
 
     // Assert
-    await page.getByText('No open editors', { exact: true }).waitFor();
+    await page.getByText('No open projects', { exact: true }).waitFor();
     expect(await selector.inputValue()).toBe('');
     await selector.selectOption(organization.id);
     await page.getByRole('button', { name: new RegExp(`${port}.*Connected`) }).click();
@@ -448,12 +506,14 @@ test('a failed workspace load can be retried from saved workstations', async () 
     // Arrange
     await page.goto(server.url.href);
     await page.route('**/editor/workspace.html', route => route.fulfill({ contentType: 'text/html', body: '' }), { times: 1 });
-    await page.getByRole('link', { name: 'New connection' }).click();
+    await page.getByRole('link', { name: 'Open project' }).click();
+    await page.getByRole('button', { name: 'View projects on Test workstation' }).click();
 
     // Act
     await projectButton(port).click();
     await page.getByRole('alert').filter({ hasText: 'Could not load the workspace' }).waitFor();
-    await page.getByRole('link', { name: 'New connection' }).click();
+    await page.getByRole('link', { name: 'Open project' }).click();
+    await page.getByRole('button', { name: 'View projects on Test workstation' }).click();
     await projectButton(port).click();
 
     // Assert
@@ -468,7 +528,8 @@ test('canceling discovery discards the pending workstation connection', async ()
     const discovery = `${address}/v1/workspace?chats`;
     const pending = page.waitForRequest(discovery);
     await page.route(discovery, () => {});
-    await page.getByRole('link', { name: 'New connection' }).click();
+    await page.getByRole('link', { name: 'Open project' }).click();
+    await page.getByRole('button', { name: 'View projects on Test workstation' }).click();
 
     // Act
     await projectButton(port).click();
@@ -476,7 +537,8 @@ test('canceling discovery discards the pending workstation connection', async ()
     const aborted = page.waitForEvent('requestfailed', (failed) => failed === request);
     await page.getByRole('button', { name: 'Cancel', exact: true }).click();
     await aborted;
-    await page.getByRole('link', { name: 'New connection' }).click();
+    await page.getByRole('link', { name: 'Open project' }).click();
+    await page.getByRole('button', { name: 'View projects on Test workstation' }).click();
 
     // Assert
     await projectButton(port).waitFor();
@@ -636,7 +698,8 @@ test('a guest can sign in and connect an IDE to edit a project', async () => {
 test('signed-in users can retry a rejected connection without reloading the app', async () => {
     // Arrange
     await page.goto(server.url.href);
-    await page.getByRole('link', { name: 'New connection' }).click();
+    await page.getByRole('link', { name: 'Open project' }).click();
+    await page.getByRole('button', { name: 'View projects on Test workstation' }).click();
 
     // Act
     await page.route('**/api/v1/workstations/*/access', route => route.fulfill({ status: 403 }), { times: 1 });
@@ -829,7 +892,7 @@ test('JSON and HTML diagnostics, lockfile suggestions and Emmet', async () => {
 test('launcher, Git commit, project switching and reconnect preserve a draft', async () => {
     await page.goto(server.url.href);
     const launcher = page.locator('.editor-content');
-    await page.getByRole('link', { name: 'New connection' }).waitFor();
+    await page.getByRole('link', { name: 'Open project' }).waitFor();
     expect(await launcher.innerText()).toBe('');
     if (await launcher.locator('iframe').count()) throw new Error('Editor started before opening a workspace.');
     const background = () => launcher.evaluate((el) => getComputedStyle(el).backgroundColor);
@@ -838,7 +901,7 @@ test('launcher, Git commit, project switching and reconnect preserve a draft', a
     if ((await background()) === dark) throw new Error('Projects did not follow the browser theme.');
     if (await launcher.getByRole('button', { name: 'Open Folder' }).count())
         throw new Error('Local project available.');
-    await page.getByRole('link', { name: 'New connection' }).click();
+    await page.getByRole('link', { name: 'Open project' }).click();
     await launcher.getByRole('button', { name: 'Cancel' }).click();
     await launcher.getByRole('dialog').waitFor({ state: 'detached' });
     const folders = ['src', 'lib'];
@@ -941,7 +1004,8 @@ test('launcher, Git commit, project switching and reconnect preserve a draft', a
     await second.locator('.quick-input-list .monaco-list-row').filter({ hasText: 'Disconnect' }).first().waitFor();
     page.once('dialog', (dialog) => dialog.accept());
     await page.keyboard.press('Enter');
-    await page.getByRole('link', { name: 'New connection' }).click();
+    await page.getByRole('link', { name: 'Open project' }).click();
+    await page.getByRole('button', { name: 'View projects on Test workstation' }).click();
     await projectButton(other).waitFor();
     await page.keyboard.press('Escape');
     if (await page.locator(`iframe[title*="project-${other}.example"]`).count()) throw new Error('Disconnected session was retained.');

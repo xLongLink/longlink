@@ -234,9 +234,9 @@ it('leaves sidebar link navigation to the root click handler', async () => {
 
     // Act
     sidebar.querySelector<HTMLElement>('#editor-options a[href$="#private-registries"] i')!.click();
-    sidebar.querySelector<HTMLButtonElement>('button[aria-label=Editors]')!.click();
+    sidebar.querySelector<HTMLButtonElement>('button[aria-label=Projects]')!.click();
     await tick();
-    sidebar.querySelector<HTMLAnchorElement>('a[aria-label="New connection"]')!.click();
+    sidebar.querySelector<HTMLAnchorElement>('a[aria-label="Open project"]')!.click();
 
     // Assert
     expect(links).toEqual(['#private-registries', '#connect']);

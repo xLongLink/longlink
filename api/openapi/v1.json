@@ -2208,6 +2208,21 @@
         "operationId": "heartbeat_api_v1_workstations_heartbeat_put",
         "parameters": [
           {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "connecting",
+                "provisioning",
+                "online"
+              ],
+              "type": "string",
+              "default": "online",
+              "title": "Status"
+            }
+          },
+          {
             "name": "authorization",
             "in": "header",
             "required": true,
@@ -3880,6 +3895,23 @@
             "type": "boolean",
             "title": "Online"
           },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "connecting",
+                  "provisioning",
+                  "online"
+                ]
+              },
+              {
+                "type": "string",
+                "const": "offline"
+              }
+            ],
+            "title": "Status"
+          },
           "projects": {
             "items": {
               "$ref": "#/components/schemas/Project"
@@ -3893,6 +3925,7 @@
           "id",
           "name",
           "online",
+          "status",
           "projects"
         ],
         "title": "Device",

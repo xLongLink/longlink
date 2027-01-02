@@ -53,3 +53,33 @@ async def test_disconnect_device(clients: tuple[AsyncClient, AsyncClient, AsyncC
 
     # Assert
     assert [device["name"] for device in remaining] == ["Laptop"]
+
+
+async def test_tunnel_status_controls_access(clients: tuple[AsyncClient, AsyncClient, AsyncClient]) -> None:
+    """Preserve known projects but withhold tickets until the tunnel is ready."""
+    # Arrange
+    owner, machine, _ = clients
+    path = "/api/v1/workstations"
+    code = (await owner.post(f"{path}/code")).json()
+    registration = await machine.post(f"{path}/pair", json={"code": code, "name": "Desktop"})
+    headers = {"Authorization": f"Bearer {registration.json()['token']}"}
+    project = {"name": "Notes", "origin": "https://notes.example.com"}
+    routes = [{**project, "ticket": "a" * 64}]
+    device = (await owner.get(path)).json()[0]
+    assert device["status"] == "offline"
+    access = f"{path}/{device['id']}/access"
+    await machine.put(f"{path}/heartbeat", headers=headers, json=routes)
+
+    # Act
+    for status in ("provisioning", "connecting"):
+        await machine.put(f"{path}/heartbeat?status={status}", headers=headers, json=[])
+        current = (await owner.get(path)).json()[0]
+        assert current["status"] == status
+        assert not current["online"]
+        assert current["projects"] == [project]
+        assert (await owner.post(access, json=project)).status_code == HTTPStatus.NOT_FOUND
+
+    # Assert
+    await machine.put(f"{path}/heartbeat?status=online", headers=headers, json=routes)
+    assert (await owner.get(path)).json()[0]["status"] == "online"
+    assert (await owner.post(access, json=project)).status_code == HTTPStatus.OK

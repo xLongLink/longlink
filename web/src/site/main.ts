@@ -112,7 +112,8 @@ function shell(path: string, error = false) {
         organization: id,
         user: user?.id ?? '',
         navigate,
-        connecting: location.hash === '#connect',
+        connecting: location.hash === '#connect' || location.hash.startsWith('#connect/'),
+        server: location.hash.split('/')[1],
         dismiss: () => navigate(location.pathname + location.search, undefined, true),
         showEditors: (model) => {
             app?.showEditors(model);
