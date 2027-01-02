@@ -7,8 +7,8 @@ import { publish } from '@web/scripts/publish';
 import tailwind from 'bun-plugin-tailwind';
 
 import { appearanceBootstrap } from '@/lib/appearance';
-import { adminPages } from '@/site/admin';
 import { siteUrl } from '@/site/origin';
+import { sitePaths } from '@/site/paths';
 
 const directory = 'build/api';
 await rm(directory, { recursive: true, force: true });
@@ -35,19 +35,7 @@ await Bun.write(
 <link rel="icon" href="/favicon.svg"><script>${appearanceBootstrap}</script>${styles}
 <script type="module" src="/assets/${path.basename(entry.path)}"></script></head><body><div id="root"></div></body></html>`
 );
-const routes = [
-    '/orgs/{organization}/settings',
-    '/user/organizations',
-    '/user/settings',
-    ...adminPages.map((page) => `/admin/${page.path}`),
-    '/login',
-    '/auth/register',
-    '/auth/verify-email',
-    '/auth/forgot-password',
-    '/auth/reset-password',
-    '/editor'
-];
-await Bun.write(`${directory}/spa.json`, JSON.stringify(routes));
+await Bun.write(`${directory}/spa.json`, JSON.stringify(sitePaths));
 const urls = [`<url><loc>${siteUrl}/</loc></url>`];
 for (const [url, body] of await pages()) {
     await Bun.write(`${directory}${url}/index.html`, body);
