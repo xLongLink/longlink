@@ -45,7 +45,7 @@ import {
 import { IWorkbenchEnvironmentService } from '@/workbench/services/environment/common/environmentService.js';
 
 export class BrowserWorkspacesService extends Disposable implements IWorkspacesService {
-    static readonly RECENTLY_OPENED_KEY = 'recently.opened';
+    private readonly recentKey: string;
 
     declare readonly _serviceBrand: undefined;
 
@@ -64,6 +64,7 @@ export class BrowserWorkspacesService extends Disposable implements IWorkspacesS
         private readonly uriIdentityService: IUriIdentityService
     ) {
         super();
+        this.recentKey = `recently.opened:${contextService.getWorkspace().id}`;
 
         // Opening a workspace should push it as most
         // recently used to the workspaces history
@@ -77,7 +78,7 @@ export class BrowserWorkspacesService extends Disposable implements IWorkspacesS
         this._register(
             this.storageService.onDidChangeValue(
                 StorageScope.APPLICATION,
-                BrowserWorkspacesService.RECENTLY_OPENED_KEY,
+                this.recentKey,
                 this._store
             )(() => this._onRecentlyOpenedChange.fire())
         );
@@ -122,7 +123,7 @@ export class BrowserWorkspacesService extends Disposable implements IWorkspacesS
     getRecentlyOpened(): Promise<IRecentlyOpened> {
         return asPromise(() => {
             const recentlyOpenedRaw = this.storageService.get(
-                BrowserWorkspacesService.RECENTLY_OPENED_KEY,
+                this.recentKey,
                 StorageScope.APPLICATION
             );
             if (recentlyOpenedRaw) {
@@ -203,17 +204,17 @@ export class BrowserWorkspacesService extends Disposable implements IWorkspacesS
     private saveRecentlyOpened(data: IRecentlyOpened): Promise<void> {
         return asPromise(() => {
             return this.storageService.store(
-                BrowserWorkspacesService.RECENTLY_OPENED_KEY,
+                this.recentKey,
                 JSON.stringify(toStoreData(data)),
                 StorageScope.APPLICATION,
-                StorageTarget.USER
+                StorageTarget.MACHINE
             );
         });
     }
 
     clearRecentlyOpened(): Promise<void> {
         return asPromise(() => {
-            this.storageService.remove(BrowserWorkspacesService.RECENTLY_OPENED_KEY, StorageScope.APPLICATION);
+            this.storageService.remove(this.recentKey, StorageScope.APPLICATION);
         });
     }
 

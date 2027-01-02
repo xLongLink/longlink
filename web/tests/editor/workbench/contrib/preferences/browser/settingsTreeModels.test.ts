@@ -23,7 +23,6 @@ import {
     IConfigurationNode,
     IConfigurationRegistry
 } from '@/platform/configuration/common/configurationRegistry.js';
-import { AgentNetworkDomainSettingId } from '@/platform/networkFilter/common/settings.js';
 import {
     COPILOT_SANDBOX_ALLOW_BYPASS_KEY,
     COPILOT_SANDBOX_ALLOW_DEV_TOOL_ACCESS_KEY,
@@ -75,7 +74,10 @@ import { LayoutSettings, ModernUIDensity } from '@/workbench/services/layout/bro
 import { ISetting, SettingMatchType } from '@/workbench/services/preferences/common/preferences.js';
 import { IUserDataProfileService } from '@/workbench/services/userDataProfile/common/userDataProfile.js';
 import { TestProductService, TestUserDataProfileService } from '@web/tests/editor/workbench/common/workbenchTestServices.js';
-import { networkSettings } from '@web/tests/editor/workbench/contrib/preferences/browser/networkSettings.js';
+import {
+    AgentNetworkDomainSettingId,
+    networkSettings
+} from '@web/tests/editor/workbench/contrib/preferences/browser/networkSettings.js';
 import { sandboxSettings } from '@web/tests/editor/workbench/contrib/preferences/browser/sandboxSettings.js';
 
 suite('SettingsTree managed default descriptions', () => {

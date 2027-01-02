@@ -10,7 +10,6 @@ import { getGitCommitDate } from '@web/scripts/metadata';
 import { Transpiler } from 'bun';
 
 import { createNLSCollector, finalizeNLS, nlsPlugin, postProcessNLS } from '@web/scripts/editor/workbench/nls-plugin';
-import { convertPrivateFields, type ConvertPrivateFieldsResult } from '@web/scripts/editor/workbench/private-to-property';
 import { copyResources } from '@web/scripts/editor/workbench/resources';
 import { compileBrowser } from '@web/scripts/editor/workbench/standalone';
 import { optimizeSvgFiles } from '@web/scripts/editor/workbench/svg';
@@ -47,39 +46,31 @@ export async function bundleToOutput(outDir: string) {
     report('localization messages');
 
     // Post-process and write all output files
-    const mangleStats: { file: string; stats: Omit<ConvertPrivateFieldsResult, 'code'> }[] = [];
     const syntaxErrors: string[] = [];
     const parser = new Transpiler({ loader: 'js' });
     for (const files of buildResults) {
         for (const file of files) {
             await fs.promises.mkdir(path.dirname(file.path), { recursive: true });
 
-            if (typeof file.contents === 'string' && file.path.endsWith('.js')) {
-                const { code, ...stats } = convertPrivateFields(file.contents, file.path);
-                if (stats.editCount > 0) {
-                    mangleStats.push({ file: path.relative(outDirPath, file.path), stats });
-                }
-                const content = indexMap.size ? postProcessNLS(code, indexMap) : code;
+            const content =
+                indexMap.size && typeof file.contents === 'string' && file.path.endsWith('.js')
+                    ? postProcessNLS(file.contents, indexMap)
+                    : file.contents;
 
-                // Check the edited ESM in memory. Only diagnostics are needed.
-                if (content !== file.contents) {
-                    const relative = path.relative(outDirPath, file.path);
-                    try {
-                        // Enforce module syntax even when tree shaking removed all imports and exports.
-                        parser.scan(`${content}\nexport {};`);
-                    } catch (error) {
-                        for (const diagnostic of error instanceof AggregateError ? error.errors : [error]) {
-                            const position = diagnostic instanceof BuildMessage && diagnostic.position;
-                            const location = position ? `:${position.line}:${position.column}` : '';
-                            syntaxErrors.push(`${relative}${location}: ${diagnostic}`);
-                        }
+            if (content !== file.contents) {
+                const relative = path.relative(outDirPath, file.path);
+                try {
+                    // Enforce module syntax even when tree shaking removed all imports and exports.
+                    parser.scan(`${content}\nexport {};`);
+                } catch (error) {
+                    for (const diagnostic of error instanceof AggregateError ? error.errors : [error]) {
+                        const position = diagnostic instanceof BuildMessage && diagnostic.position;
+                        const location = position ? `:${position.line}:${position.column}` : '';
+                        syntaxErrors.push(`${relative}${location}: ${diagnostic}`);
                     }
                 }
-                await fs.promises.writeFile(file.path, content);
-            } else {
-                // Write other files (assets, etc.) as-is
-                await fs.promises.writeFile(file.path, file.contents);
             }
+            await fs.promises.writeFile(file.path, content);
         }
     }
 
@@ -88,26 +79,6 @@ export async function bundleToOutput(outDir: string) {
     }
 
     report('post-processing');
-
-    // Log mangle-privates stats
-    if (mangleStats.length > 0) {
-        let totalClasses = 0;
-        let totalFields = 0;
-        let totalEdits = 0;
-        let totalElapsed = 0;
-        for (const { file, stats } of mangleStats) {
-            console.log(
-                `[mangle-privates] ${file}: ${stats.classCount} classes, ${stats.fieldCount} fields, ${stats.editCount} edits, ${stats.elapsed}ms`
-            );
-            totalClasses += stats.classCount;
-            totalFields += stats.fieldCount;
-            totalEdits += stats.editCount;
-            totalElapsed += stats.elapsed;
-        }
-        console.log(
-            `[mangle-privates] Total: ${totalClasses} classes, ${totalFields} fields, ${totalEdits} edits, ${totalElapsed}ms`
-        );
-    }
 
     await copyResources(root, outDirPath);
     await optimizeSvgFiles(outDirPath);

@@ -10,9 +10,16 @@ import {
     ConfigurationScope,
     IConfigurationPropertySchema
 } from '@/platform/configuration/common/configurationRegistry.js';
-import { AgentNetworkDomainSettingId } from '@/platform/networkFilter/common/settings.js';
 import { COPILOT_SANDBOX_ALLOWED_HOSTS_KEY } from '@/platform/policy/common/copilotManagedSettings.js';
 import { AgentSandboxSettingId } from '@/platform/sandbox/common/settings.js';
+
+export const AgentNetworkDomainSettingId = {
+    NetworkFilter: 'chat.agent.networkFilter',
+    AllowedNetworkDomains: 'chat.agent.sandbox.network.allowedDomains',
+    DeniedNetworkDomains: 'chat.agent.sandbox.network.deniedDomains'
+} as const;
+export type AgentNetworkDomainSettingId =
+    (typeof AgentNetworkDomainSettingId)[keyof typeof AgentNetworkDomainSettingId];
 
 export const networkSettings: Record<string, IConfigurationPropertySchema> = {
     [AgentNetworkDomainSettingId.AllowedNetworkDomains]: {

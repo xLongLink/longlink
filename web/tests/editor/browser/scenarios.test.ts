@@ -191,12 +191,12 @@ test('the activity bar separates paired servers from open projects', async () =>
     expect(await bar.getByRole('button', { name: 'Projects' }).getAttribute('aria-expanded')).toBe('true');
 });
 
-test('connect in new window opens the canonical home route directly', async () => {
+test.each(['VSWork: Connect in New Window', 'New Window'])('%s opens the canonical home route directly', async action => {
     // Arrange
     await page.goto(server.url.href);
     const project = await connect(port);
     await page.keyboard.press('F1');
-    await project.locator('.quick-input-widget input:visible').fill('>VSWork: Connect in New Window');
+    await project.locator('.quick-input-widget input:visible').fill(`>${action}`);
     const opened = page.context().waitForEvent('page');
 
     // Act
@@ -205,7 +205,7 @@ test('connect in new window opens the canonical home route directly', async () =
 
     // Assert
     try {
-        await next.waitForLoadState('domcontentloaded');
+        await next.waitForURL(server.url.href, { waitUntil: 'domcontentloaded' });
         expect(new URL(await next.evaluate(() => performance.getEntriesByType('navigation')[0].name)).pathname).toBe('/');
         expect(await next.evaluate(() => window.opener === null)).toBe(true);
     } finally {
@@ -427,7 +427,6 @@ test('back from organizations restores the active editor without restarting the 
     // Assert
     await line.waitFor();
     await selection.waitFor();
-    await line.click();
     await page.keyboard.press('Control+z');
     await project.locator('.view-lines .view-line').filter({ hasText: /^browser\s+fixture$/ }).first().waitFor();
     expect(loads).toEqual([]);
@@ -698,6 +697,11 @@ test('signing out removes connected projects before showing the sample editor', 
     expect(await page.locator('iframe[data-workspace]').count()).toBe(1);
     await sample.locator('.activitybar .codicon-info').waitFor();
     await sample.getByRole('treeitem', { name: 'favicon.svg' }).waitFor();
+    await sample.getByRole('tab', { name: 'index.html' }).click();
+    await page.keyboard.press('Control+r');
+    const recent = sample.locator('.quick-input-widget:visible');
+    await recent.waitFor();
+    expect(await recent.innerText()).not.toMatch(/project-\d+\.example|\bproject\b/i);
 });
 
 test('pending logout blocks editor input and a failure restores it', async () => {

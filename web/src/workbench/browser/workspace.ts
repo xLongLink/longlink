@@ -1,3 +1,4 @@
+import { windowOpenWithSuccess } from '@/base/browser/dom.js';
 import { Emitter } from '@/base/common/event.js';
 import { URI } from '@/base/common/uri.js';
 import { InMemoryFileSystemProvider } from '@/platform/files/common/inMemoryFilesystemProvider.js';
@@ -15,6 +16,11 @@ const defaults = {
     'workbench.layoutControl.enabled': false,
     'files.autoSave': 'off'
 };
+
+async function openWindow(workspace?: unknown, options?: { reuse?: boolean; payload?: object }) {
+    if (workspace || options?.reuse || options?.payload) return false;
+    return windowOpenWithSuccess('/');
+}
 
 async function openSamples(session: SampleSession) {
     const folderUri = URI.from({ scheme: 'vswork', authority: 'samples', path: '/longlink' });
@@ -54,7 +60,7 @@ Select **Toggle Preview** in the toolbar to edit this README or the landing page
             workspace: { folderUri },
             payload: [['openFile', index.toString()]],
             trusted: false,
-            open: () => Promise.resolve(false)
+            open: openWindow
         },
         workspaceFileSystem: files,
         configurationDefaults: { ...defaults, 'workbench.startupEditor': 'none' },
@@ -85,7 +91,7 @@ export async function open(session: Session | SampleSession) {
     const switchProject = { id: 'vswork.projects', label: 'Switch Project', handler: session.projects };
     const ready = workbench.start(document.body, {
         platformAccount: session.account,
-        workspaceProvider: { id, workspace: { folderUri }, trusted: false, open: () => Promise.resolve(false) },
+        workspaceProvider: { id, workspace: { folderUri }, trusted: false, open: openWindow },
         windowIndicator: {
             label: '$(multiple-windows)',
             tooltip: `${switchProject.label} — ${folderUri.authority}`,
@@ -122,7 +128,7 @@ export async function open(session: Session | SampleSession) {
             {
                 id: 'vswork.connect',
                 label: 'VSWork: Connect in New Window',
-                handler: () => window.open('/', '_blank', 'noopener')
+                handler: () => workbench.commands.executeCommand('workbench.action.newWindow')
             }
         ]
     });
