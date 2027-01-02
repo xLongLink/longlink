@@ -4,9 +4,9 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@/ui/editor/viewParts/linesDecorations/linesDecorations.css';
-import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
-import * as viewEvents from '@/vs/editor/common/viewEvents.js';
-import { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
+import { EditorOption } from '@/editor/common/config/editorOptions.js';
+import * as viewEvents from '@/editor/common/viewEvents.js';
+import { ViewContext } from '@/editor/common/viewModel/viewContext.js';
 import { RenderingContext } from '@/ui/editor/view/renderingContext.js';
 import { DecorationToRender, DedupOverlay } from '@/ui/editor/viewParts/glyphMargin/glyphMargin.js';
 

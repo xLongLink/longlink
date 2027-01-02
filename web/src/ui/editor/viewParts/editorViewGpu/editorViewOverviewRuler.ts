@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import type { Event } from '@/vs/base/common/event.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import type { Event } from '@/base/common/event.js';
 
 import type { IOverviewRulerPainter, IOverviewRulerPainterFrame } from '@/ui/editor/viewParts/overviewRuler/decorationsOverviewRuler.js';
 import { EditorViewSurface, type IEditorViewSurfaceHost, packColor, packCssColor } from '@/ui/editor/viewParts/editorViewGpu/editorViewSurfaces.js';

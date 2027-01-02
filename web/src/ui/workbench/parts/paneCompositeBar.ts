@@ -3,47 +3,47 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asCSSUrl } from '@/vs/base/browser/cssValue.js';
-import { Dimension, isMouseEvent } from '@/vs/base/browser/dom.js';
-import { createCSSRule } from '@/vs/base/browser/domStylesheets.js';
-import { GestureEvent } from '@/vs/base/browser/touch.js';
+import { asCSSUrl } from '@/base/browser/cssValue.js';
+import { Dimension, isMouseEvent } from '@/base/browser/dom.js';
+import { createCSSRule } from '@/base/browser/domStylesheets.js';
+import { GestureEvent } from '@/base/browser/touch.js';
 import { ActionsOrientation } from '@/ui/base/actionbar/actionbar.js';
-import { mainWindow } from '@/vs/base/browser/window.js';
-import { IAction, Separator, SubmenuAction, toAction } from '@/vs/base/common/actions.js';
-import { RunOnceScheduler } from '@/vs/base/common/async.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Event } from '@/vs/base/common/event.js';
-import { StringSHA1 } from '@/vs/base/common/hash.js';
+import { mainWindow } from '@/base/browser/window.js';
+import { IAction, Separator, SubmenuAction, toAction } from '@/base/common/actions.js';
+import { RunOnceScheduler } from '@/base/common/async.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { Event } from '@/base/common/event.js';
+import { StringSHA1 } from '@/base/common/hash.js';
 import {
     combinedDisposable,
     Disposable,
     DisposableMap,
     DisposableStore,
     IDisposable
-} from '@/vs/base/common/lifecycle.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import { hasKey, isString } from '@/vs/base/common/types.js';
-import { URI, UriComponents } from '@/vs/base/common/uri.js';
-import { localize } from '@/vs/nls.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { ContextKeyExpr, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
-import { IColorTheme } from '@/vs/platform/theme/common/themeService.js';
+} from '@/base/common/lifecycle.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import { hasKey, isString } from '@/base/common/types.js';
+import { URI, UriComponents } from '@/base/common/uri.js';
+import { localize } from '@/nls.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { ContextKeyExpr, IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/platform/storage/common/storage.js';
+import { IColorTheme } from '@/platform/theme/common/themeService.js';
 
 import {
     IViewContainerModel,
     IViewDescriptorService,
     ViewContainer,
     ViewContainerLocation
-} from '@/vs/workbench/common/views.js';
-import { IActivityService } from '@/vs/workbench/services/activity/common/activity.js';
-import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
-import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
-import { IWorkbenchLayoutService, LayoutSettings, Parts } from '@/vs/workbench/services/layout/browser/layoutService.js';
-import { IPinnedViewContainerState } from '@/vs/workbench/services/panecomposite/browser/panecomposite.js';
-import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
-import { Before2D, ICompositeDragAndDrop } from '@/vs/workbench/browser/dnd.js';
+} from '@/workbench/common/views.js';
+import { IActivityService } from '@/workbench/services/activity/common/activity.js';
+import { IWorkbenchEnvironmentService } from '@/workbench/services/environment/common/environmentService.js';
+import { IExtensionService } from '@/workbench/services/extensions/common/extensions.js';
+import { IWorkbenchLayoutService, LayoutSettings, Parts } from '@/workbench/services/layout/browser/layoutService.js';
+import { IPinnedViewContainerState } from '@/workbench/services/panecomposite/browser/panecomposite.js';
+import { IViewsService } from '@/workbench/services/views/common/viewsService.js';
+import { Before2D, ICompositeDragAndDrop } from '@/workbench/browser/dnd.js';
 import { CompositeBar, CompositeDragAndDrop, ICompositeBarItem } from '@/ui/workbench/parts/compositeBar.js';
 import {
     CompositeBarAction,

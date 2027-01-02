@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Event } from '@/vs/base/common/event.js';
+import { Event } from '@/base/common/event.js';
 
-import { AccessibilitySupport, IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
+import { AccessibilitySupport, IAccessibilityService } from '@/platform/accessibility/common/accessibility.js';
 
 export class TestAccessibilityService implements IAccessibilityService {
     declare readonly _serviceBrand: undefined;

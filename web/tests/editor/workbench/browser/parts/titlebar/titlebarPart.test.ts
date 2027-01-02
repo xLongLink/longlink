@@ -5,21 +5,21 @@
 
 import assert from 'assert';
 
-import { setFullscreen } from '@/vs/base/browser/browser.js';
-import { $, append } from '@/vs/base/browser/dom.js';
+import { setFullscreen } from '@/base/browser/browser.js';
+import { $, append } from '@/base/browser/dom.js';
 import { ActionViewItem } from '@/ui/base/actionbar/actionViewItems.js';
-import { CodeWindow, mainWindow } from '@/vs/base/browser/window.js';
-import { timeout } from '@/vs/base/common/async.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { isMacintosh, isWeb } from '@/vs/base/common/platform.js';
+import { CodeWindow, mainWindow } from '@/base/browser/window.js';
+import { timeout } from '@/base/common/async.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { DisposableStore, toDisposable } from '@/base/common/lifecycle.js';
+import { isMacintosh, isWeb } from '@/base/common/platform.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { runWithFakedTimers } from '@web/tests/editor/core/common/timeTravelScheduler.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import {
     IActionViewItemFactory,
     IActionViewItemService
-} from '@/vs/platform/actions/browser/actionViewItemService.js';
+} from '@/platform/actions/browser/actionViewItemService.js';
 import { WorkbenchToolBar } from '@/ui/base/actions/toolbar.js';
 import {
     IMenu,
@@ -28,35 +28,35 @@ import {
     MenuId,
     MenuRegistry,
     SubmenuItemAction
-} from '@/vs/platform/actions/common/actions.js';
-import { MenuService } from '@/vs/platform/actions/common/menuService.js';
+} from '@/platform/actions/common/actions.js';
+import { MenuService } from '@/platform/actions/common/menuService.js';
 import {
     IConfigurationChangeEvent,
     IConfigurationService
-} from '@/vs/platform/configuration/common/configuration.js';
-import { ContextKeyService } from '@/vs/platform/contextkey/browser/contextKeyService.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+} from '@/platform/configuration/common/configuration.js';
+import { ContextKeyService } from '@/platform/contextkey/browser/contextKeyService.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/platform/contextview/browser/contextView.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 import { TestColorTheme, TestThemeService } from '@web/tests/editor/platform/theme/common/testThemeService.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
-import { getMenuBarVisibility, hasNativeMenu } from '@/vs/platform/window/common/window.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
+import { getMenuBarVisibility, hasNativeMenu } from '@/platform/window/common/window.js';
 
 import { CustomMenubarControl } from '@/ui/workbench/parts/titlebar/menubarControl.js';
 import { BrowserTitlebarPart } from '@/ui/workbench/parts/titlebar/titlebarPart.js';
-import { WindowTitle } from '@/vs/workbench/browser/parts/titlebar/windowTitle.js';
-import { ACCOUNTS_ACTIVITY_ID } from '@/vs/workbench/common/activity.js';
-import { IEditorPartOptions } from '@/vs/workbench/common/editor.js';
+import { WindowTitle } from '@/workbench/browser/parts/titlebar/windowTitle.js';
+import { ACCOUNTS_ACTIVITY_ID } from '@/workbench/common/activity.js';
+import { IEditorPartOptions } from '@/workbench/common/editor.js';
 import {
     MODERN_UI_INACTIVE_SHELL_BACKGROUND,
     MODERN_UI_SHELL_BACKGROUND,
     TITLE_BAR_ACTIVE_BACKGROUND,
     TITLE_BAR_INACTIVE_BACKGROUND
-} from '@/vs/workbench/common/theme.js';
-import { IActivityService } from '@/vs/workbench/services/activity/common/activity.js';
-import { IEditorGroupsContainer } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
+} from '@/workbench/common/theme.js';
+import { IActivityService } from '@/workbench/services/activity/common/activity.js';
+import { IEditorGroupsContainer } from '@/workbench/services/editor/common/editorGroupsService.js';
+import { IHostService } from '@/workbench/services/host/browser/host.js';
 import {
     ActivityBarPosition,
     EditorActionsLocation,
@@ -65,7 +65,7 @@ import {
     IWorkbenchLayoutService,
     Parts,
     shouldShowCustomTitleBar
-} from '@/vs/workbench/services/layout/browser/layoutService.js';
+} from '@/workbench/services/layout/browser/layoutService.js';
 import { TestActivityService } from '@web/tests/editor/workbench/common/workbenchTestServices.js';
 import {
     TestContextMenuService,

@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@/vs/base/browser/dom.js';
-import { IKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
-import { IMouseEvent } from '@/vs/base/browser/mouseEvent.js';
+import * as dom from '@/base/browser/dom.js';
+import { IKeyboardEvent } from '@/base/browser/keyboardEvent.js';
+import { IMouseEvent } from '@/base/browser/mouseEvent.js';
 import { alert as alertFn } from '@/ui/base/aria/aria.js';
 import { IContextViewProvider } from '@/ui/base/contextview/contextview.js';
 import { FindInput } from '@/ui/base/findinput/findInput.js';
@@ -14,30 +14,30 @@ import { IMessage as InputBoxMessage } from '@/ui/base/inputbox/inputBox.js';
 import { ISashEvent, IVerticalSashLayoutProvider, Orientation, Sash } from '@/ui/base/sash/sash.js';
 import { Toggle } from '@/ui/base/toggle/toggle.js';
 import { Widget } from '@/ui/base/widget.js';
-import { Delayer, disposableTimeout } from '@/vs/base/common/async.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
-import { IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
-import * as platform from '@/vs/base/common/platform.js';
-import * as strings from '@/vs/base/common/strings.js';
+import { Delayer, disposableTimeout } from '@/base/common/async.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { KeyCode, KeyMod } from '@/base/common/keyCodes.js';
+import { IDisposable, toDisposable } from '@/base/common/lifecycle.js';
+import * as platform from '@/base/common/platform.js';
+import * as strings from '@/base/common/strings.js';
 import '@/ui/editor/find/findWidget.css';
 import { HoverStyle, type IHoverLifecycleOptions } from '@/ui/base/hover/hover.js';
-import { IHistory } from '@/vs/base/common/history.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import { assertReturnsDefined } from '@/vs/base/common/types.js';
-import * as nls from '@/vs/nls.js';
-import { AccessibilitySupport, IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IHistory } from '@/base/common/history.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import { assertReturnsDefined } from '@/base/common/types.js';
+import * as nls from '@/nls.js';
+import { AccessibilitySupport, IAccessibilityService } from '@/platform/accessibility/common/accessibility.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextKey, IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
 import {
     ContextScopedFindInput,
     ContextScopedReplaceInput
 } from '@/ui/base/history/contextScopedHistoryWidget.js';
 import { showHistoryKeybindingHint } from '@/ui/base/history/historyWidgetKeybindingHint.js';
-import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { defaultInputBoxStyles, defaultToggleStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
+import { IHoverService } from '@/platform/hover/browser/hover.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { defaultInputBoxStyles, defaultToggleStyles } from '@/platform/theme/browser/defaultStyles.js';
 import {
     asCssVariable,
     contrastBorder,
@@ -48,10 +48,10 @@ import {
     inputActiveOptionBackground,
     inputActiveOptionBorder,
     inputActiveOptionForeground
-} from '@/vs/platform/theme/common/colorRegistry.js';
-import { registerIcon, widgetClose } from '@/vs/platform/theme/common/iconRegistry.js';
-import { isHighContrast } from '@/vs/platform/theme/common/theme.js';
-import { registerThemingParticipant } from '@/vs/platform/theme/common/themeService.js';
+} from '@/platform/theme/common/colorRegistry.js';
+import { registerIcon, widgetClose } from '@/platform/theme/common/iconRegistry.js';
+import { isHighContrast } from '@/platform/theme/common/theme.js';
+import { registerThemingParticipant } from '@/platform/theme/common/themeService.js';
 
 import {
     ICodeEditor,
@@ -59,18 +59,18 @@ import {
     IOverlayWidgetPosition,
     IViewZone,
     OverlayWidgetPositionPreference
-} from '@/vs/editor/browser/editorBrowser.js';
-import { ConfigurationChangedEvent, EditorOption } from '@/vs/editor/common/config/editorOptions.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { Selection } from '@/vs/editor/common/core/selection.js';
+} from '@/editor/browser/editorBrowser.js';
+import { ConfigurationChangedEvent, EditorOption } from '@/editor/common/config/editorOptions.js';
+import { Range } from '@/editor/common/core/range.js';
+import { Selection } from '@/editor/common/core/selection.js';
 import {
     CONTEXT_FIND_INPUT_FOCUSED,
     CONTEXT_FIND_WIDGET_FOCUSED,
     CONTEXT_REPLACE_INPUT_FOCUSED,
     FIND_IDS,
     MATCHES_LIMIT
-} from '@/vs/editor/contrib/find/browser/findModel.js';
-import { FindReplaceState, FindReplaceStateChangedEvent } from '@/vs/editor/contrib/find/browser/findState.js';
+} from '@/editor/contrib/find/browser/findModel.js';
+import { FindReplaceState, FindReplaceStateChangedEvent } from '@/editor/contrib/find/browser/findState.js';
 
 const findCollapsedIcon = registerIcon(
     'find-collapsed',

@@ -5,15 +5,15 @@
 
 import assert from 'assert';
 
-import { VSBuffer } from '@/vs/base/common/buffer.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { Disposable, DisposableMap, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { VSBuffer } from '@/base/common/buffer.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { Disposable, DisposableMap, DisposableStore } from '@/base/common/lifecycle.js';
 import {
     ChannelClient,
     ChannelServer,
     IMessagePassingProtocol,
     ProxyChannel
-} from '@/vs/base/parts/ipc/common/ipc.js';
+} from '@/base/parts/ipc/common/ipc.js';
 import { upcastPartial } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
@@ -24,7 +24,7 @@ import {
     IBrowserViewService,
     reviveBrowserViewInfo,
     serializeBrowserViewInfo
-} from '@/vs/platform/browserView/common/browserView.js';
+} from '@/platform/browserView/common/browserView.js';
 
 class QueuedProtocol extends Disposable implements IMessagePassingProtocol {
     private readonly messages = this._register(new Emitter<VSBuffer>());

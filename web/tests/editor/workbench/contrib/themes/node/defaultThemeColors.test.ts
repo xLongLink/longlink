@@ -6,13 +6,13 @@
 import assert from 'assert';
 import * as fs from 'fs';
 
-import { Color, RGBA, getContrastRatio } from '@/vs/base/common/color.js';
-import { FileAccess } from '@/vs/base/common/network.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { Color, RGBA, getContrastRatio } from '@/base/common/color.js';
+import { FileAccess } from '@/base/common/network.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { editorRuler, ghostTextForeground } from '@/vs/editor/common/core/editorColorRegistry.js';
-import { IExtensionResourceLoaderService } from '@/vs/platform/extensionResourceLoader/common/extensionResourceLoader.js';
+import { editorRuler, ghostTextForeground } from '@/editor/common/core/editorColorRegistry.js';
+import { IExtensionResourceLoaderService } from '@/platform/extensionResourceLoader/common/extensionResourceLoader.js';
 import {
     editorBackground,
     editorFindMatch,
@@ -28,7 +28,7 @@ import {
     quickInputListFocusForeground,
     quickInputListFocusHighlightForeground,
     quickInputListFocusIconForeground
-} from '@/vs/platform/theme/common/colorRegistry.js';
+} from '@/platform/theme/common/colorRegistry.js';
 
 import {
     ACTIVITY_BAR_BADGE_BACKGROUND,
@@ -48,9 +48,9 @@ import {
     TAB_BORDER,
     TAB_DIVIDER,
     TAB_INACTIVE_FOREGROUND
-} from '@/vs/workbench/common/theme.js';
-import { ColorThemeData } from '@/vs/workbench/services/themes/common/colorThemeData.js';
-import { resolveTabDividerBorderCustomization } from '@/vs/workbench/services/themes/common/tabDividerColor.js';
+} from '@/workbench/common/theme.js';
+import { ColorThemeData } from '@/workbench/services/themes/common/colorThemeData.js';
+import { resolveTabDividerBorderCustomization } from '@/workbench/services/themes/common/tabDividerColor.js';
 
 suite('Default theme colors', () => {
     ensureNoDisposablesAreLeakedInTestSuite();
@@ -61,7 +61,7 @@ suite('Default theme colors', () => {
         extension = 'theme-defaults'
     ): Promise<ColorThemeData> {
         const theme = ColorThemeData.createUnloadedTheme(selector);
-        theme.location = FileAccess.asFileUri(`vs/workbench/services/themes/media/${extension}/themes/${name}`);
+        theme.location = FileAccess.asFileUri(`workbench/services/themes/media/${extension}/themes/${name}`);
         await theme.ensureLoaded(
             new (class extends mock<IExtensionResourceLoaderService>() {
                 override async readExtensionResource(resource: URI): Promise<string> {

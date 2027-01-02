@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { addDisposableListener, addStandardDisposableListener, EventType, h } from '@/vs/base/browser/dom.js';
-import { createFastDomNode } from '@/vs/base/browser/fastDomNode.js';
-import { IMouseWheelEvent } from '@/vs/base/browser/mouseEvent.js';
+import { addDisposableListener, addStandardDisposableListener, EventType, h } from '@/base/browser/dom.js';
+import { createFastDomNode } from '@/base/browser/fastDomNode.js';
+import { IMouseWheelEvent } from '@/base/browser/mouseEvent.js';
 import { ScrollbarState } from '@/ui/base/scrollbar/scrollbarState.js';
-import { Color } from '@/vs/base/common/color.js';
-import { Disposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { Color } from '@/base/common/color.js';
+import { Disposable, toDisposable } from '@/base/common/lifecycle.js';
 import {
     autorun,
     autorunWithStore,
@@ -16,7 +16,7 @@ import {
     IObservable,
     observableFromEvent,
     observableSignalFromEvent
-} from '@/vs/base/common/observable.js';
+} from '@/base/common/observable.js';
 import {
     defaultInsertColor,
     defaultRemoveColor,
@@ -24,17 +24,17 @@ import {
     diffOverviewRulerInserted,
     diffOverviewRulerRemoved,
     diffRemoved
-} from '@/vs/platform/theme/common/colorRegistry.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+} from '@/platform/theme/common/colorRegistry.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
 
-import { EditorLayoutInfo, EditorOption } from '@/vs/editor/common/config/editorOptions.js';
-import { Position } from '@/vs/editor/common/core/position.js';
-import { LineRange } from '@/vs/editor/common/core/ranges/lineRange.js';
-import { OverviewRulerZone } from '@/vs/editor/common/viewModel/overviewZoneManager.js';
+import { EditorLayoutInfo, EditorOption } from '@/editor/common/config/editorOptions.js';
+import { Position } from '@/editor/common/core/position.js';
+import { LineRange } from '@/editor/common/core/ranges/lineRange.js';
+import { OverviewRulerZone } from '@/editor/common/viewModel/overviewZoneManager.js';
 import { CodeEditorWidget } from '@/ui/editor/widget/codeEditor/codeEditorWidget.js';
 import { DiffEditorEditors } from '@/ui/editor/widget/diffEditor/components/diffEditorEditors.js';
-import { DiffEditorViewModel } from '@/vs/editor/browser/widget/diffEditor/diffEditorViewModel.js';
-import { appendRemoveOnDispose } from '@/vs/editor/browser/widget/diffEditor/utils.js';
+import { DiffEditorViewModel } from '@/editor/browser/widget/diffEditor/diffEditorViewModel.js';
+import { appendRemoveOnDispose } from '@/editor/browser/widget/diffEditor/utils.js';
 
 export class OverviewRulerFeature extends Disposable {
     private static readonly ONE_OVERVIEW_WIDTH = 15;

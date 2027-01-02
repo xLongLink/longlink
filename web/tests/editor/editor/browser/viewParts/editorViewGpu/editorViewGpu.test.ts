@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { mainWindow } from '@/vs/base/browser/window.js';
+import { mainWindow } from '@/base/browser/window.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 import { EditorViewDecorationResolver } from '@/ui/editor/viewParts/editorViewGpu/editorViewDecorations.js';
@@ -13,8 +13,8 @@ import {
     editorViewFontSmoothing,
     inlineDecorationMouseCursors
 } from '@/ui/editor/viewParts/editorViewGpu/editorViewGpu.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { InlineDecoration, InlineDecorationType } from '@/vs/editor/common/viewModel/inlineDecorations.js';
+import { Range } from '@/editor/common/core/range.js';
+import { InlineDecoration, InlineDecorationType } from '@/editor/common/viewModel/inlineDecorations.js';
 
 suite('editorViewFontSmoothing', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

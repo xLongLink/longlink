@@ -6,10 +6,10 @@
 import * as assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { FoldingRangeKind } from '@/vs/editor/common/languages.js';
+import { FoldingRangeKind } from '@/editor/common/languages.js';
 import { createTextModel } from '@web/tests/editor/editor/common/testTextModel.js';
 
-import { getGitCommitFoldingRanges } from '@/vs/workbench/contrib/scm/common/gitCommitFolding.js';
+import { getGitCommitFoldingRanges } from '@/workbench/contrib/scm/common/gitCommitFolding.js';
 
 suite('Git commit folding', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

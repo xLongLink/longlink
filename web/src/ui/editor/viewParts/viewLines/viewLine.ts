@@ -3,17 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as browser from '@/vs/base/browser/browser.js';
-import { createFastDomNode, FastDomNode } from '@/vs/base/browser/fastDomNode.js';
-import * as platform from '@/vs/base/common/platform.js';
-import * as strings from '@/vs/base/common/strings.js';
-import { isHighContrast } from '@/vs/platform/theme/common/theme.js';
+import * as browser from '@/base/browser/browser.js';
+import { createFastDomNode, FastDomNode } from '@/base/browser/fastDomNode.js';
+import * as platform from '@/base/common/platform.js';
+import * as strings from '@/base/common/strings.js';
+import { isHighContrast } from '@/platform/theme/common/theme.js';
 
-import { EditorFontLigatures } from '@/vs/editor/common/config/editorOptions.js';
-import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
-import { StringBuilder } from '@/vs/editor/common/core/stringBuilder.js';
-import { TextDirection } from '@/vs/editor/common/model.js';
-import { LineDecoration } from '@/vs/editor/common/viewLayout/lineDecorations.js';
+import { EditorFontLigatures } from '@/editor/common/config/editorOptions.js';
+import { OffsetRange } from '@/editor/common/core/ranges/offsetRange.js';
+import { StringBuilder } from '@/editor/common/core/stringBuilder.js';
+import { TextDirection } from '@/editor/common/model.js';
+import { LineDecoration } from '@/editor/common/viewLayout/lineDecorations.js';
 import {
     CharacterMapping,
     DomPosition,
@@ -21,10 +21,10 @@ import {
     RenderLineInput,
     renderViewLine,
     RenderWhitespace
-} from '@/vs/editor/common/viewLayout/viewLineRenderer.js';
-import { ViewportData } from '@/vs/editor/common/viewLayout/viewLinesViewportData.js';
-import { InlineDecorationType } from '@/vs/editor/common/viewModel/inlineDecorations.js';
-import { ViewGpuContext } from '@/vs/editor/browser/gpu/viewGpuContext.js';
+} from '@/editor/common/viewLayout/viewLineRenderer.js';
+import { ViewportData } from '@/editor/common/viewLayout/viewLinesViewportData.js';
+import { InlineDecorationType } from '@/editor/common/viewModel/inlineDecorations.js';
+import { ViewGpuContext } from '@/editor/browser/gpu/viewGpuContext.js';
 import { FloatHorizontalRange, VisibleRanges } from '@/ui/editor/view/renderingContext.js';
 import { IVisibleLine } from '@/ui/editor/view/viewLayer.js';
 import { DomReadingContext } from '@/ui/editor/viewParts/viewLines/domReadingContext.js';

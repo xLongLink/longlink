@@ -5,20 +5,20 @@
 
 import assert from 'assert';
 
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { Disposable } from '@/vs/base/common/lifecycle.js';
-import { isLinux, isWindows } from '@/vs/base/common/platform.js';
-import { isEqual } from '@/vs/base/common/resources.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { Disposable } from '@/base/common/lifecycle.js';
+import { isLinux, isWindows } from '@/base/common/platform.js';
+import { isEqual } from '@/base/common/resources.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { FileChangeFilter, FileChangesEvent, FileChangeType, IFileChange } from '@/vs/platform/files/common/files.js';
+import { FileChangeFilter, FileChangesEvent, FileChangeType, IFileChange } from '@/platform/files/common/files.js';
 import {
     coalesceEvents,
     isFiltered,
     parseWatcherPatterns,
     reviveFileChanges
-} from '@/vs/platform/files/common/watcher.js';
+} from '@/platform/files/common/watcher.js';
 
 class TestFileWatcher extends Disposable {
     private readonly _onDidFilesChange: Emitter<{ raw: IFileChange[]; event: FileChangesEvent }>;

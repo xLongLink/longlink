@@ -3,36 +3,36 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@/vs/base/browser/dom.js';
+import * as dom from '@/base/browser/dom.js';
 import * as aria from '@/ui/base/aria/aria.js';
 import { DomScrollableElement } from '@/ui/base/scrollbar/scrollableElement.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { Event } from '@/vs/base/common/event.js';
-import { IMarkdownString } from '@/vs/base/common/htmlContent.js';
-import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { escapeRegExpCharacters } from '@/vs/base/common/strings.js';
-import { assertReturnsDefined } from '@/vs/base/common/types.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { Event } from '@/base/common/event.js';
+import { IMarkdownString } from '@/base/common/htmlContent.js';
+import { Disposable, DisposableStore } from '@/base/common/lifecycle.js';
+import { escapeRegExpCharacters } from '@/base/common/strings.js';
+import { assertReturnsDefined } from '@/base/common/types.js';
 import '@/ui/editor/parameterHints/parameterHints.css';
-import { IRenderedMarkdown } from '@/vs/base/browser/markdownRenderer.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import * as nls from '@/vs/nls.js';
-import { IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IMarkdownRendererService } from '@/vs/platform/markdown/browser/markdownRenderer.js';
-import { listHighlightForeground, registerColor } from '@/vs/platform/theme/common/colorRegistry.js';
-import { registerIcon } from '@/vs/platform/theme/common/iconRegistry.js';
+import { IRenderedMarkdown } from '@/base/browser/markdownRenderer.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import * as nls from '@/nls.js';
+import { IContextKey, IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IMarkdownRendererService } from '@/platform/markdown/browser/markdownRenderer.js';
+import { listHighlightForeground, registerColor } from '@/platform/theme/common/colorRegistry.js';
+import { registerIcon } from '@/platform/theme/common/iconRegistry.js';
 
 import {
     ContentWidgetPositionPreference,
     ICodeEditor,
     IContentWidget,
     IContentWidgetPosition
-} from '@/vs/editor/browser/editorBrowser.js';
-import { getEditorMarkdownSanitizerConfig } from '@/vs/editor/browser/editorMarkdownSanitizer.js';
-import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
-import { EDITOR_FONT_DEFAULTS } from '@/vs/editor/common/config/fontInfo.js';
-import * as languages from '@/vs/editor/common/languages.js';
-import { ParameterHintsModel } from '@/vs/editor/contrib/parameterHints/browser/parameterHintsModel.js';
-import { Context } from '@/vs/editor/contrib/parameterHints/browser/provideSignatureHelp.js';
+} from '@/editor/browser/editorBrowser.js';
+import { getEditorMarkdownSanitizerConfig } from '@/editor/browser/editorMarkdownSanitizer.js';
+import { EditorOption } from '@/editor/common/config/editorOptions.js';
+import { EDITOR_FONT_DEFAULTS } from '@/editor/common/config/fontInfo.js';
+import * as languages from '@/editor/common/languages.js';
+import { ParameterHintsModel } from '@/editor/contrib/parameterHints/browser/parameterHintsModel.js';
+import { Context } from '@/editor/contrib/parameterHints/browser/provideSignatureHelp.js';
 
 const $ = dom.$;
 

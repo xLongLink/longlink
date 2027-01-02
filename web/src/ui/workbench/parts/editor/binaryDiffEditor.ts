@@ -3,17 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { localize } from '@/vs/nls.js';
-import { ITextResourceConfigurationService } from '@/vs/editor/common/services/textResourceConfiguration.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IStorageService } from '@/vs/platform/storage/common/storage.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { localize } from '@/nls.js';
+import { ITextResourceConfigurationService } from '@/editor/common/services/textResourceConfiguration.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IStorageService } from '@/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
 
-import { BINARY_DIFF_EDITOR_ID } from '@/vs/workbench/common/editor.js';
-import { IEditorGroup, IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { BINARY_DIFF_EDITOR_ID } from '@/workbench/common/editor.js';
+import { IEditorGroup, IEditorGroupsService } from '@/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/workbench/services/editor/common/editorService.js';
 import { BaseBinaryResourceEditor } from '@/ui/workbench/parts/editor/binaryEditor.js';
 import { SideBySideEditor } from '@/ui/workbench/parts/editor/sideBySideEditor.js';
 

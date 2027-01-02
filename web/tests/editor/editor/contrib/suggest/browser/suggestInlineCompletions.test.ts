@@ -5,17 +5,17 @@
 
 import assert from 'assert';
 
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { URI } from '@/vs/base/common/uri.js';
-import { generateUuid } from '@/vs/base/common/uuid.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { URI } from '@/base/common/uri.js';
+import { generateUuid } from '@/base/common/uuid.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
+import { ServiceCollection } from '@/platform/instantiation/common/serviceCollection.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 
-import { Position } from '@/vs/editor/common/core/position.js';
-import { Range } from '@/vs/editor/common/core/range.js';
+import { Position } from '@/editor/common/core/position.js';
+import { Range } from '@/editor/common/core/range.js';
 import {
     CompletionContext,
     CompletionItem,
@@ -25,12 +25,12 @@ import {
     InlineCompletionContext,
     InlineCompletionTriggerKind,
     ProviderResult
-} from '@/vs/editor/common/languages.js';
-import { ITextModel } from '@/vs/editor/common/model.js';
-import { TextModel } from '@/vs/editor/common/model/textModel.js';
-import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
-import { SuggestInlineCompletions } from '@/vs/editor/contrib/suggest/browser/suggestInlineCompletions.js';
-import { ISuggestMemoryService } from '@/vs/editor/contrib/suggest/browser/suggestMemory.js';
+} from '@/editor/common/languages.js';
+import { ITextModel } from '@/editor/common/model.js';
+import { TextModel } from '@/editor/common/model/textModel.js';
+import { ILanguageFeaturesService } from '@/editor/common/services/languageFeatures.js';
+import { SuggestInlineCompletions } from '@/editor/contrib/suggest/browser/suggestInlineCompletions.js';
+import { ISuggestMemoryService } from '@/editor/contrib/suggest/browser/suggestMemory.js';
 import {
     createCodeEditorServices,
     instantiateTestCodeEditor,

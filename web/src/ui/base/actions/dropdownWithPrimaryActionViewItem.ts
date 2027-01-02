@@ -3,25 +3,25 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as DOM from '@/vs/base/browser/dom.js';
-import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import * as DOM from '@/base/browser/dom.js';
+import { StandardKeyboardEvent } from '@/base/browser/keyboardEvent.js';
 import { ActionViewItem, BaseActionViewItem } from '@/ui/base/actionbar/actionViewItems.js';
 import { IContextViewCloseAnimation } from '@/ui/base/contextview/contextview.js';
 import { IActionProvider } from '@/ui/base/dropdown/dropdown.js';
 import { DropdownMenuActionViewItem } from '@/ui/base/dropdown/dropdownActionViewItem.js';
 import { IHoverDelegate } from '@/ui/base/hover/hoverDelegate.js';
-import { IAction, IActionRunner } from '@/vs/base/common/actions.js';
-import { Event } from '@/vs/base/common/event.js';
-import { ResolvedKeybinding } from '@/vs/base/common/keybindings.js';
-import { KeyCode } from '@/vs/base/common/keyCodes.js';
+import { IAction, IActionRunner } from '@/base/common/actions.js';
+import { Event } from '@/base/common/event.js';
+import { ResolvedKeybinding } from '@/base/common/keybindings.js';
+import { KeyCode } from '@/base/common/keyCodes.js';
 
-import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { INotificationService } from '@/vs/platform/notification/common/notification.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
-import { MenuItemAction } from '@/vs/platform/actions/common/actions.js';
+import { IAccessibilityService } from '@/platform/accessibility/common/accessibility.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/platform/contextview/browser/contextView.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { INotificationService } from '@/platform/notification/common/notification.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
+import { MenuItemAction } from '@/platform/actions/common/actions.js';
 import { MenuEntryActionViewItem } from '@/ui/base/actions/menuEntryActionViewItem.js';
 
 export interface IDropdownWithPrimaryActionViewItemOptions {

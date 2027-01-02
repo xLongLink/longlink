@@ -5,18 +5,18 @@
 
 import assert from 'assert';
 
-import { Event } from '@/vs/base/common/event.js';
-import { joinPath } from '@/vs/base/common/resources.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { Event } from '@/base/common/event.js';
+import { joinPath } from '@/base/common/resources.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { Extensions, IConfigurationRegistry } from '@/vs/platform/configuration/common/configurationRegistry.js';
-import { NullLogService } from '@/vs/platform/log/common/log.js';
-import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { Extensions, IConfigurationRegistry } from '@/platform/configuration/common/configurationRegistry.js';
+import { NullLogService } from '@/platform/log/common/log.js';
+import { Registry } from '@/platform/registry/common/platform.js';
 import { restoreConfigurationRegistryAfterSuite } from '@web/tests/editor/platform/configuration/common/configurationRegistryTestUtils.js';
 
-import { DefaultConfiguration } from '@/vs/workbench/services/configuration/browser/configuration.js';
-import { ConfigurationKey, IConfigurationCache } from '@/vs/workbench/services/configuration/common/configuration.js';
-import { BrowserWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/browser/environmentService.js';
+import { DefaultConfiguration } from '@/workbench/services/configuration/browser/configuration.js';
+import { ConfigurationKey, IConfigurationCache } from '@/workbench/services/configuration/common/configuration.js';
+import { BrowserWorkbenchEnvironmentService } from '@/workbench/services/environment/browser/environmentService.js';
 import { TestEnvironmentService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 import { TestProductService } from '@web/tests/editor/workbench/common/workbenchTestServices.js';
 

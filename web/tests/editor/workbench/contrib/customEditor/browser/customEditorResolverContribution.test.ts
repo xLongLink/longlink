@@ -5,25 +5,25 @@
 
 import assert from 'assert';
 
-import { URI } from '@/vs/base/common/uri.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { AccessibleViewType } from '@/vs/platform/accessibility/browser/accessibleView.js';
-import { AccessibleViewRegistry } from '@/vs/platform/accessibility/browser/accessibleViewRegistry.js';
-import { ContextKeyService } from '@/vs/platform/contextkey/browser/contextKeyService.js';
-import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+import { AccessibleViewType } from '@/platform/accessibility/browser/accessibleView.js';
+import { AccessibleViewRegistry } from '@/platform/accessibility/browser/accessibleViewRegistry.js';
+import { ContextKeyService } from '@/platform/contextkey/browser/contextKeyService.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/platform/storage/common/storage.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 
-import { Memento } from '@/vs/workbench/common/memento.js';
-import { CustomEditorResolverContribution } from '@/vs/workbench/contrib/customEditor/browser/customEditors.js';
+import { Memento } from '@/workbench/common/memento.js';
+import { CustomEditorResolverContribution } from '@/workbench/contrib/customEditor/browser/customEditors.js';
 import {
     CustomEditorCapabilities,
     ICustomEditorService
-} from '@/vs/workbench/contrib/customEditor/common/customEditor.js';
+} from '@/workbench/contrib/customEditor/common/customEditor.js';
 import {
     IEditorResolverService,
     RegisteredEditorPriority
-} from '@/vs/workbench/services/editor/common/editorResolverService.js';
+} from '@/workbench/services/editor/common/editorResolverService.js';
 import { workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 
 suite('CustomEditorResolverContribution', () => {

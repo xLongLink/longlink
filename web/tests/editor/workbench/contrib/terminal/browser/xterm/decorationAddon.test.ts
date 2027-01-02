@@ -5,20 +5,20 @@
 
 import { deepStrictEqual, notEqual, strictEqual, throws } from 'assert';
 
-import { importXterm } from '@/vs/workbench/contrib/terminal/browser/xterm/xtermAddonImporter.js';
-import { Action } from '@/vs/base/common/actions.js';
+import { importXterm } from '@/workbench/contrib/terminal/browser/xterm/xtermAddonImporter.js';
+import { Action } from '@/base/common/actions.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
-import { ITerminalCommand, TerminalCapability } from '@/vs/platform/terminal/common/capabilities/capabilities.js';
-import { CommandDetectionCapability } from '@/vs/platform/terminal/common/capabilities/commandDetectionCapability.js';
-import { TerminalCapabilityStore } from '@/vs/platform/terminal/common/capabilities/terminalCapabilityStore.js';
+import { IHoverService } from '@/platform/hover/browser/hover.js';
+import { ITerminalCommand, TerminalCapability } from '@/platform/terminal/common/capabilities/capabilities.js';
+import { CommandDetectionCapability } from '@/platform/terminal/common/capabilities/commandDetectionCapability.js';
+import { TerminalCapabilityStore } from '@/platform/terminal/common/capabilities/terminalCapabilityStore.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { TestXtermLogger } from '@web/tests/editor/platform/terminal/common/terminalTestHelpers.js';
 import type { IDecoration, IDecorationOptions, Terminal as RawXtermTerminal } from '@xterm/xterm';
 
-import { DecorationAddon } from '@/vs/workbench/contrib/terminal/browser/xterm/decorationAddon.js';
-import { getTerminalDecorationHoverContent } from '@/vs/workbench/contrib/terminal/browser/xterm/decorationStyles.js';
+import { DecorationAddon } from '@/workbench/contrib/terminal/browser/xterm/decorationAddon.js';
+import { getTerminalDecorationHoverContent } from '@/workbench/contrib/terminal/browser/xterm/decorationStyles.js';
 import { workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 
 suite('Terminal decoration hover content', () => {

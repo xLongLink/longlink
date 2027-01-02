@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { addDisposableListener, EventType, h } from '@/vs/base/browser/dom.js';
-import { IMouseWheelEvent } from '@/vs/base/browser/mouseEvent.js';
+import { addDisposableListener, EventType, h } from '@/base/browser/dom.js';
+import { IMouseWheelEvent } from '@/base/browser/mouseEvent.js';
 import { ActionsOrientation } from '@/ui/base/actionbar/actionbar.js';
 import { HoverPosition } from '@/ui/base/hover/hoverWidget.js';
 import { IBoundarySashes } from '@/ui/base/sash/sash.js';
-import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { Disposable } from '@/base/common/lifecycle.js';
 import {
     autorun,
     autorunWithStore,
@@ -18,27 +18,27 @@ import {
     IObservable,
     observableFromEvent,
     observableValue
-} from '@/vs/base/common/observable.js';
-import { URI } from '@/vs/base/common/uri.js';
+} from '@/base/common/observable.js';
+import { URI } from '@/base/common/uri.js';
 import { HiddenItemStrategy, MenuWorkbenchToolBar } from '@/ui/base/actions/toolbar.js';
-import { IMenuService, MenuId } from '@/vs/platform/actions/common/actions.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { WorkbenchHoverDelegate } from '@/vs/platform/hover/browser/hover.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IMenuService, MenuId } from '@/platform/actions/common/actions.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { WorkbenchHoverDelegate } from '@/platform/hover/browser/hover.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
 
-import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
-import { TextEdit } from '@/vs/editor/common/core/edits/textEdit.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { LineRange, LineRangeSet } from '@/vs/editor/common/core/ranges/lineRange.js';
-import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
-import { DetailedLineRangeMapping } from '@/vs/editor/common/diff/rangeMapping.js';
-import { TextModelText } from '@/vs/editor/common/model/textModelText.js';
-import { ActionRunnerWithContext } from '@/vs/editor/browser/widget/multiDiffEditor/utils.js';
+import { EditorOption } from '@/editor/common/config/editorOptions.js';
+import { TextEdit } from '@/editor/common/core/edits/textEdit.js';
+import { Range } from '@/editor/common/core/range.js';
+import { LineRange, LineRangeSet } from '@/editor/common/core/ranges/lineRange.js';
+import { OffsetRange } from '@/editor/common/core/ranges/offsetRange.js';
+import { DetailedLineRangeMapping } from '@/editor/common/diff/rangeMapping.js';
+import { TextModelText } from '@/editor/common/model/textModelText.js';
+import { ActionRunnerWithContext } from '@/editor/browser/widget/multiDiffEditor/utils.js';
 import { DiffEditorEditors } from '@/ui/editor/widget/diffEditor/components/diffEditorEditors.js';
 import { DiffEditorSash, SashLayout } from '@/ui/editor/widget/diffEditor/components/diffEditorSash.js';
-import { DiffEditorOptions } from '@/vs/editor/browser/widget/diffEditor/diffEditorOptions.js';
-import { DiffEditorViewModel } from '@/vs/editor/browser/widget/diffEditor/diffEditorViewModel.js';
-import { appendRemoveOnDispose, applyStyle, prependRemoveOnDispose } from '@/vs/editor/browser/widget/diffEditor/utils.js';
+import { DiffEditorOptions } from '@/editor/browser/widget/diffEditor/diffEditorOptions.js';
+import { DiffEditorViewModel } from '@/editor/browser/widget/diffEditor/diffEditorViewModel.js';
+import { appendRemoveOnDispose, applyStyle, prependRemoveOnDispose } from '@/editor/browser/widget/diffEditor/utils.js';
 import { EditorGutter, IGutterItemInfo, IGutterItemView } from '@/ui/editor/widget/diffEditor/utils/editorGutter.js';
 
 const emptyArr: never[] = [];

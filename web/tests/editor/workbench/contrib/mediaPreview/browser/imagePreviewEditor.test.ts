@@ -5,31 +5,31 @@
 
 import assert from 'assert';
 
-import { $ } from '@/vs/base/browser/dom.js';
-import { mainWindow } from '@/vs/base/browser/window.js';
-import { asPromise, DeferredPromise } from '@/vs/base/common/async.js';
-import { VSBuffer } from '@/vs/base/common/buffer.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { ResourceMap } from '@/vs/base/common/map.js';
-import { Schemas } from '@/vs/base/common/network.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { $ } from '@/base/browser/dom.js';
+import { mainWindow } from '@/base/browser/window.js';
+import { asPromise, DeferredPromise } from '@/base/common/async.js';
+import { VSBuffer } from '@/base/common/buffer.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { ResourceMap } from '@/base/common/map.js';
+import { Schemas } from '@/base/common/network.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IClipboardService } from '@/vs/platform/clipboard/common/clipboardService.js';
+import { IClipboardService } from '@/platform/clipboard/common/clipboardService.js';
 import {
     FileChangesEvent,
     FileChangeType,
     IFileContent,
     IFileService,
     IFileStatWithMetadata
-} from '@/vs/platform/files/common/files.js';
+} from '@/platform/files/common/files.js';
 import { TestClipboardService } from '@web/tests/editor/platform/clipboard/common/testClipboardService.js';
-import { IWebWorkerService } from '@/vs/platform/webWorker/browser/webWorkerService.js';
+import { IWebWorkerService } from '@/platform/webWorker/browser/webWorkerService.js';
 
 import { ImagePreviewEditor } from '@/ui/features/mediaPreview/imagePreviewEditor.js';
-import { ImagePreviewEditorInput } from '@/vs/workbench/contrib/mediaPreview/browser/imagePreviewEditorInput.js';
+import { ImagePreviewEditorInput } from '@/workbench/contrib/mediaPreview/browser/imagePreviewEditorInput.js';
 import { TestEditorGroupView, workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 import { TestFileService } from '@web/tests/editor/workbench/common/workbenchTestServices.js';
 

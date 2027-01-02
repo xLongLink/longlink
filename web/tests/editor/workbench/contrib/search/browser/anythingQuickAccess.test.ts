@@ -5,24 +5,24 @@
 
 import assert from 'assert';
 
-import { asPromise } from '@/vs/base/common/async.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { Schemas } from '@/vs/base/common/network.js';
-import { OperatingSystem, OS } from '@/vs/base/common/platform.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { asPromise } from '@/base/common/async.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { Schemas } from '@/base/common/network.js';
+import { OperatingSystem, OS } from '@/base/common/platform.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
-import { OpenerService } from '@/vs/editor/browser/services/openerService.js';
-import { IOutlineModelService } from '@/vs/editor/contrib/documentSymbols/browser/outlineModel.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { ViewColumn } from '@/vs/platform/editor/common/editor.js';
-import { INotificationService, NotificationMessage } from '@/vs/platform/notification/common/notification.js';
-import { IOpenerService, OpenOptions } from '@/vs/platform/opener/common/opener.js';
-import { TriggerAction } from '@/vs/platform/quickinput/browser/pickerQuickAccess.js';
-import { IQuickInputService, IQuickPickSeparator, NO_KEY_MODS } from '@/vs/platform/quickinput/common/quickInput.js';
+import { ICodeEditorService } from '@/editor/browser/services/codeEditorService.js';
+import { OpenerService } from '@/editor/browser/services/openerService.js';
+import { IOutlineModelService } from '@/editor/contrib/documentSymbols/browser/outlineModel.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { ViewColumn } from '@/platform/editor/common/editor.js';
+import { INotificationService, NotificationMessage } from '@/platform/notification/common/notification.js';
+import { IOpenerService, OpenOptions } from '@/platform/opener/common/opener.js';
+import { TriggerAction } from '@/platform/quickinput/browser/pickerQuickAccess.js';
+import { IQuickInputService, IQuickPickSeparator, NO_KEY_MODS } from '@/platform/quickinput/common/quickInput.js';
 import { NullCommandService } from '@web/tests/editor/platform/commands/common/nullCommandService.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
@@ -30,15 +30,15 @@ import { TestInstantiationService } from '@web/tests/editor/platform/instantiati
 import {
     IExternalUriOpenerService,
     ILinkHandler
-} from '@/vs/workbench/contrib/externalUriOpener/common/externalUriOpenerService.js';
+} from '@/workbench/contrib/externalUriOpener/common/externalUriOpenerService.js';
 import {
     AnythingQuickAccessProvider,
     IAnythingQuickPickItem
-} from '@/vs/workbench/contrib/search/browser/anythingQuickAccess.js';
-import { IAnythingQuickAccessProviderRunOptions } from '@/vs/workbench/contrib/search/common/search.js';
-import { IEditorGroup, IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IOutlineService } from '@/vs/workbench/services/outline/browser/outline.js';
-import { ISearchService } from '@/vs/workbench/services/search/common/search.js';
+} from '@/workbench/contrib/search/browser/anythingQuickAccess.js';
+import { IAnythingQuickAccessProviderRunOptions } from '@/workbench/contrib/search/common/search.js';
+import { IEditorGroup, IEditorGroupsService } from '@/workbench/services/editor/common/editorGroupsService.js';
+import { IOutlineService } from '@/workbench/services/outline/browser/outline.js';
+import { ISearchService } from '@/workbench/services/search/common/search.js';
 import { workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 
 suite('AnythingQuickAccess - links', () => {

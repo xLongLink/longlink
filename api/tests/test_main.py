@@ -305,7 +305,7 @@ def test_editor_loads_without_redirect() -> None:
 
     # Act
     page = client.get("/", follow_redirects=False)
-    workbench = client.get("/editor/out/vs/workbench/workbench.web.main.internal.js")
+    workbench = client.get("/editor/out/workbench/workbench.web.main.internal.js")
 
     # Assert
     assert page.status_code == HTTPStatus.OK

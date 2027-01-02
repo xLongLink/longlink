@@ -6,31 +6,31 @@
 import assert from 'assert';
 
 import { DomScrollableElement } from '@/ui/base/scrollbar/scrollableElement.js';
-import { mainWindow } from '@/vs/base/browser/window.js';
-import { asPromise, DeferredPromise, timeout } from '@/vs/base/common/async.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { errorHandler } from '@/vs/base/common/errors.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { normalizeDriveLetter } from '@/vs/base/common/labels.js';
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
-import { isWindows } from '@/vs/base/common/platform.js';
-import { basename } from '@/vs/base/common/resources.js';
-import { ScrollbarVisibility } from '@/vs/base/common/scrollable.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { mainWindow } from '@/base/browser/window.js';
+import { asPromise, DeferredPromise, timeout } from '@/base/common/async.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { errorHandler } from '@/base/common/errors.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { normalizeDriveLetter } from '@/base/common/labels.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
+import { isWindows } from '@/base/common/platform.js';
+import { basename } from '@/base/common/resources.js';
+import { ScrollbarVisibility } from '@/base/common/scrollable.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IFileDialogService, IOpenDialogOptions } from '@/vs/platform/dialogs/common/dialogs.js';
+import { IFileDialogService, IOpenDialogOptions } from '@/platform/dialogs/common/dialogs.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import {
     IWorkspaceTrustManagementService,
     IWorkspaceTrustUriInfo
-} from '@/vs/platform/workspace/common/workspaceTrust.js';
+} from '@/platform/workspace/common/workspaceTrust.js';
 
 import {
     WorkspaceTrustEditor,
     WorkspaceTrustedUrisTable
 } from '@/ui/features/workspace/workspaceTrustEditor.js';
-import { IWorkbenchConfigurationService } from '@/vs/workbench/services/configuration/common/configuration.js';
-import { WorkspaceTrustEditorInput } from '@/vs/workbench/services/workspaces/browser/workspaceTrustEditorInput.js';
+import { IWorkbenchConfigurationService } from '@/workbench/services/configuration/common/configuration.js';
+import { WorkspaceTrustEditorInput } from '@/workbench/services/workspaces/browser/workspaceTrustEditorInput.js';
 import {
     TestEditorGroupView,
     TestFileDialogService,

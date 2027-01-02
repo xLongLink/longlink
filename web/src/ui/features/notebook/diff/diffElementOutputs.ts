@@ -3,23 +3,23 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as DOM from '@/vs/base/browser/dom.js';
-import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
-import { handleAsync } from '@/vs/base/common/errors.js';
-import { KeyCode } from '@/vs/base/common/keyCodes.js';
-import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import * as nls from '@/vs/nls.js';
-import { IQuickInputService, IQuickPickItem } from '@/vs/platform/quickinput/common/quickInput.js';
+import * as DOM from '@/base/browser/dom.js';
+import { StandardKeyboardEvent } from '@/base/browser/keyboardEvent.js';
+import { handleAsync } from '@/base/common/errors.js';
+import { KeyCode } from '@/base/common/keyCodes.js';
+import { Disposable, DisposableStore } from '@/base/common/lifecycle.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import * as nls from '@/nls.js';
+import { IQuickInputService, IQuickPickItem } from '@/platform/quickinput/common/quickInput.js';
 
-import { NotebookTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
-import { NotebookCellOutputsSplice } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
-import { INotebookService } from '@/vs/workbench/contrib/notebook/common/notebookService.js';
-import { ICellOutputViewModel, IInsetRenderOutput, renderMissingOutput, RenderOutputType } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
-import { mimetypeIcon } from '@/vs/workbench/contrib/notebook/browser/notebookIcons.js';
-import { DiffElementCellViewModelBase, SideBySideDiffElementViewModel } from '@/vs/workbench/contrib/notebook/browser/diff/diffElementViewModel.js';
-import { DiffNestedCellViewModel } from '@/vs/workbench/contrib/notebook/browser/diff/diffNestedCellViewModel.js';
-import { DiffSide, INotebookTextDiffEditor } from '@/vs/workbench/contrib/notebook/browser/diff/notebookDiffEditorBrowser.js';
+import { NotebookTextModel } from '@/workbench/contrib/notebook/common/model/notebookTextModel.js';
+import { NotebookCellOutputsSplice } from '@/workbench/contrib/notebook/common/notebookCommon.js';
+import { INotebookService } from '@/workbench/contrib/notebook/common/notebookService.js';
+import { ICellOutputViewModel, IInsetRenderOutput, renderMissingOutput, RenderOutputType } from '@/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { mimetypeIcon } from '@/workbench/contrib/notebook/browser/notebookIcons.js';
+import { DiffElementCellViewModelBase, SideBySideDiffElementViewModel } from '@/workbench/contrib/notebook/browser/diff/diffElementViewModel.js';
+import { DiffNestedCellViewModel } from '@/workbench/contrib/notebook/browser/diff/diffNestedCellViewModel.js';
+import { DiffSide, INotebookTextDiffEditor } from '@/workbench/contrib/notebook/browser/diff/notebookDiffEditorBrowser.js';
 
 interface IMimeTypeRenderer extends IQuickPickItem {
     index: number;

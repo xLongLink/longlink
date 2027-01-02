@@ -3,17 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Emitter } from '@/vs/base/common/event.js';
+import { Emitter } from '@/base/common/event.js';
 import { upcastPartial } from '@web/tests/editor/core/common/mock.js';
 import type { IWebglAddonOptions, WebglAddon } from '@xterm/addon-webgl';
 import type { IEvent } from '@xterm/xterm';
 
-import { IViewDescriptor, IViewDescriptorService, ViewContainerLocation } from '@/vs/workbench/common/views.js';
+import { IViewDescriptor, IViewDescriptorService, ViewContainerLocation } from '@/workbench/common/views.js';
 import {
     type IXtermAddonNameToCtor,
     XtermAddonImporter
-} from '@/vs/workbench/contrib/terminal/browser/xterm/xtermAddonImporter.js';
-import { TERMINAL_VIEW_ID } from '@/vs/workbench/contrib/terminal/common/terminal.js';
+} from '@/workbench/contrib/terminal/browser/xterm/xtermAddonImporter.js';
+import { TERMINAL_VIEW_ID } from '@/workbench/contrib/terminal/common/terminal.js';
 
 export class TestViewDescriptorService implements Partial<IViewDescriptorService> {
     private _location = ViewContainerLocation.Panel;

@@ -5,24 +5,24 @@
 
 import assert from 'assert';
 
-import { asPromise, AsyncIterableProducer, DeferredPromise } from '@/vs/base/common/async.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { Event } from '@/vs/base/common/event.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { asPromise, AsyncIterableProducer, DeferredPromise } from '@/base/common/async.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { Event } from '@/base/common/event.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { PLAINTEXT_LANGUAGE_ID } from '@/vs/editor/common/languages/modesRegistry.js';
-import { IMenu, IMenuService } from '@/vs/platform/actions/common/actions.js';
-import { ExtensionIdentifier } from '@/vs/platform/extensions/common/extensions.js';
+import { PLAINTEXT_LANGUAGE_ID } from '@/editor/common/languages/modesRegistry.js';
+import { IMenu, IMenuService } from '@/platform/actions/common/actions.js';
+import { ExtensionIdentifier } from '@/platform/extensions/common/extensions.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 
-import { insertCellAtIndex } from '@/vs/workbench/contrib/notebook/browser/controller/cellOperations.js';
-import { NotebookExecutionService } from '@/vs/workbench/contrib/notebook/browser/services/notebookExecutionServiceImpl.js';
-import { NotebookExecutionStateService } from '@/vs/workbench/contrib/notebook/browser/services/notebookExecutionStateServiceImpl.js';
-import { NotebookKernelService } from '@/vs/workbench/contrib/notebook/browser/services/notebookKernelServiceImpl.js';
-import { NotebookViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/notebookViewModelImpl.js';
-import { NotebookTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
+import { insertCellAtIndex } from '@/workbench/contrib/notebook/browser/controller/cellOperations.js';
+import { NotebookExecutionService } from '@/workbench/contrib/notebook/browser/services/notebookExecutionServiceImpl.js';
+import { NotebookExecutionStateService } from '@/workbench/contrib/notebook/browser/services/notebookExecutionStateServiceImpl.js';
+import { NotebookKernelService } from '@/workbench/contrib/notebook/browser/services/notebookKernelServiceImpl.js';
+import { NotebookViewModel } from '@/workbench/contrib/notebook/browser/viewModel/notebookViewModelImpl.js';
+import { NotebookTextModel } from '@/workbench/contrib/notebook/common/model/notebookTextModel.js';
 import {
     CellEditType,
     CellKind,
@@ -30,22 +30,22 @@ import {
     IOutputDto,
     NotebookCellMetadata,
     NotebookExecutionState
-} from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+} from '@/workbench/contrib/notebook/common/notebookCommon.js';
 import {
     CellExecutionUpdateType,
     INotebookExecutionService
-} from '@/vs/workbench/contrib/notebook/common/notebookExecutionService.js';
+} from '@/workbench/contrib/notebook/common/notebookExecutionService.js';
 import {
     INotebookExecutionStateService,
     NotebookExecutionType
-} from '@/vs/workbench/contrib/notebook/common/notebookExecutionStateService.js';
+} from '@/workbench/contrib/notebook/common/notebookExecutionStateService.js';
 import {
     INotebookKernel,
     INotebookKernelService,
     VariablesResult
-} from '@/vs/workbench/contrib/notebook/common/notebookKernelService.js';
-import { INotebookLoggingService } from '@/vs/workbench/contrib/notebook/common/notebookLoggingService.js';
-import { INotebookService } from '@/vs/workbench/contrib/notebook/common/notebookService.js';
+} from '@/workbench/contrib/notebook/common/notebookKernelService.js';
+import { INotebookLoggingService } from '@/workbench/contrib/notebook/common/notebookLoggingService.js';
+import { INotebookService } from '@/workbench/contrib/notebook/common/notebookService.js';
 import { setupInstantiationService, withTestNotebook as _withTestNotebook } from '@web/tests/editor/workbench/contrib/notebook/browser/testNotebookEditor.js';
 
 suite('NotebookExecutionStateService', () => {

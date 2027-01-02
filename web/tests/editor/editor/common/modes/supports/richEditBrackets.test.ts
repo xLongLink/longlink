@@ -7,8 +7,8 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { Range } from '@/vs/editor/common/core/range.js';
-import { BracketsUtils } from '@/vs/editor/common/languages/supports/richEditBrackets.js';
+import { Range } from '@/editor/common/core/range.js';
+import { BracketsUtils } from '@/editor/common/languages/supports/richEditBrackets.js';
 
 suite('richEditBrackets', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

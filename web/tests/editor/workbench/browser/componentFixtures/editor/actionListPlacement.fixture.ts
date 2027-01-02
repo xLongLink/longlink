@@ -3,20 +3,20 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@/vs/base/browser/dom.js';
+import * as dom from '@/base/browser/dom.js';
 import { Button } from '@/ui/base/button/button.js';
-import { toAction } from '@/vs/base/common/actions.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { Event } from '@/vs/base/common/event.js';
-import { AnchorPosition } from '@/vs/base/common/layout.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { toAction } from '@/base/common/actions.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { Event } from '@/base/common/event.js';
+import { AnchorPosition } from '@/base/common/layout.js';
+import { ThemeIcon } from '@/base/common/themables.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ActionListItemKind, IActionListItem } from '@/ui/base/actionWidget/actionList.js';
-import { ActionWidgetService } from '@/vs/platform/actionWidget/browser/actionWidget.js';
-import { IContextViewService } from '@/vs/platform/contextview/browser/contextView.js';
-import { ContextViewService } from '@/vs/platform/contextview/browser/contextViewService.js';
-import { ILayoutService } from '@/vs/platform/layout/browser/layoutService.js';
-import { defaultButtonStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
+import { ActionWidgetService } from '@/platform/actionWidget/browser/actionWidget.js';
+import { IContextViewService } from '@/platform/contextview/browser/contextView.js';
+import { ContextViewService } from '@/platform/contextview/browser/contextViewService.js';
+import { ILayoutService } from '@/platform/layout/browser/layoutService.js';
+import { defaultButtonStyles } from '@/platform/theme/browser/defaultStyles.js';
 
 import { createPullRequestResourceHover } from '@/ui/features/github/githubResourceHover.js';
 import { createEditorServices, defineComponentFixture, defineThemedFixtureGroup } from '@web/tests/editor/workbench/browser/componentFixtures/fixtureUtils.js';

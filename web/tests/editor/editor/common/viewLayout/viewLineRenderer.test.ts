@@ -5,15 +5,15 @@
 
 import assert from 'assert';
 
-import { CharCode } from '@/vs/base/common/charCode.js';
-import * as strings from '@/vs/base/common/strings.js';
+import { CharCode } from '@/base/common/charCode.js';
+import * as strings from '@/base/common/strings.js';
 import { assertSnapshot } from '@web/tests/editor/core/common/snapshot.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
-import { MetadataConsts } from '@/vs/editor/common/encodedTokenAttributes.js';
-import { IViewLineTokens } from '@/vs/editor/common/tokens/lineTokens.js';
-import { LineDecoration } from '@/vs/editor/common/viewLayout/lineDecorations.js';
+import { OffsetRange } from '@/editor/common/core/ranges/offsetRange.js';
+import { MetadataConsts } from '@/editor/common/encodedTokenAttributes.js';
+import { IViewLineTokens } from '@/editor/common/tokens/lineTokens.js';
+import { LineDecoration } from '@/editor/common/viewLayout/lineDecorations.js';
 import {
     CharacterMapping,
     DomPosition,
@@ -21,8 +21,8 @@ import {
     RenderLineInput,
     RenderLineOutput2,
     renderViewLine2 as renderViewLine
-} from '@/vs/editor/common/viewLayout/viewLineRenderer.js';
-import { InlineDecorationType } from '@/vs/editor/common/viewModel/inlineDecorations.js';
+} from '@/editor/common/viewLayout/viewLineRenderer.js';
+import { InlineDecorationType } from '@/editor/common/viewModel/inlineDecorations.js';
 import { TestLineToken, TestLineTokens } from '@web/tests/editor/editor/common/core/testLineToken.js';
 
 const HTML_EXTENSION = { extension: 'html' };

@@ -1,16 +1,16 @@
-import { $, append } from '@/vs/base/browser/dom.js';
-import { toAction } from '@/vs/base/common/actions.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import { localize, localize2 } from '@/vs/nls.js';
-import { IDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
-import { IInstantiationService, ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
-import { WorkbenchList } from '@/vs/platform/list/browser/listService.js';
-import { IQuickInputService } from '@/vs/platform/quickinput/common/quickInput.js';
+import { $, append } from '@/base/browser/dom.js';
+import { toAction } from '@/base/common/actions.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import { localize, localize2 } from '@/nls.js';
+import { IDialogService } from '@/platform/dialogs/common/dialogs.js';
+import { IInstantiationService, ServicesAccessor } from '@/platform/instantiation/common/instantiation.js';
+import { WorkbenchList } from '@/platform/list/browser/listService.js';
+import { IQuickInputService } from '@/platform/quickinput/common/quickInput.js';
 import { ViewPane } from '@/ui/workbench/parts/views/viewPane.js';
-import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IEditorService } from '@/workbench/services/editor/common/editorService.js';
 import { ChatInput } from '@/ui/features/chats/chatEditor.js';
-import { Chat, IChats, title } from '@/vs/workbench/contrib/chats/browser/chats.js';
+import { Chat, IChats, title } from '@/workbench/contrib/chats/browser/chats.js';
 
 export const viewId = 'vswork.chatList';
 export const name = localize2('chats', 'Chats');

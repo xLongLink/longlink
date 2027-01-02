@@ -5,16 +5,16 @@
 
 import assert from 'assert';
 
-import { IObservable, observableValue } from '@/vs/base/common/observable.js';
+import { IObservable, observableValue } from '@/base/common/observable.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ILogService, NullLogService } from '@/vs/platform/log/common/log.js';
+import { ILogService, NullLogService } from '@/platform/log/common/log.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 import * as sinon from 'sinon';
 
 import {
     UserAttentionService,
     UserAttentionServiceEnv
-} from '@/vs/workbench/services/userAttention/browser/userAttentionBrowser.js';
+} from '@/workbench/services/userAttention/browser/userAttentionBrowser.js';
 
 suite('UserAttentionService', () => {
     let userAttentionService: UserAttentionService;

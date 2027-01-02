@@ -9,14 +9,14 @@ import { build, type BuildConfig } from 'bun';
 import tailwind from 'bun-plugin-tailwind';
 import type { RawSourceMap } from 'source-map';
 import { getVersion } from '@web/scripts/editor/core/getVersion';
-import { webScripts, workbench } from '@web/scripts/editor/workbench/targets';
+import { workbench, workers } from '@web/scripts/editor/workbench/targets';
 
 export function compileBrowser(root: string, outdir: string, minify: boolean, sourceMaps: boolean, date: string, plugins: Bun.BunPlugin[] = []) {
     const define = { VSWORK_BUILD: JSON.stringify({ commit: getVersion(root), date }) };
     return Promise.all([
         compileLocalizedScripts(outdir, sourceMaps, {
             root, target: 'browser', minify, plugins, define,
-            entrypoints: webScripts.map(entry => path.join(root, `${entry}.ts`))
+            entrypoints: workers.map(entry => path.join(root, `${entry}.ts`))
         }),
         compileWorkbench(workbench, root, outdir, minify, sourceMaps, plugins, define)
     ]);
@@ -42,8 +42,8 @@ export async function compileWorkbench(
         setup(builder) {
             builder.onResolve({ filter: /\.(png|svg|ttf|sh)$/ }, (args) => {
                 const source =
-                    args.path === './codicon.ttf' && path.basename(args.importer) === 'codicon.css'
-                        ? require.resolve('@vscode/codicons/dist/codicon.ttf')
+                    args.path === '@vscode/codicons/dist/codicon.ttf'
+                        ? require.resolve(args.path)
                         : path.resolve(path.dirname(args.importer), args.path);
                 const name = path.basename(source);
                 if (assets.has(name) && assets.get(name) !== source) {

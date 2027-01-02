@@ -5,15 +5,15 @@
 
 import assert from 'assert';
 
-import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { Disposable, DisposableStore } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 
-import { ColorId, FontStyle, MetadataConsts } from '@/vs/editor/common/encodedTokenAttributes.js';
-import { EncodedTokenizationResult, IState, TokenizationRegistry } from '@/vs/editor/common/languages.js';
-import { ILanguageService } from '@/vs/editor/common/languages/language.js';
-import { _tokenizeToString, tokenizeLineToHTML } from '@/vs/editor/common/languages/textToHtmlTokenizer.js';
-import { LanguageIdCodec } from '@/vs/editor/common/services/languagesRegistry.js';
+import { ColorId, FontStyle, MetadataConsts } from '@/editor/common/encodedTokenAttributes.js';
+import { EncodedTokenizationResult, IState, TokenizationRegistry } from '@/editor/common/languages.js';
+import { ILanguageService } from '@/editor/common/languages/language.js';
+import { _tokenizeToString, tokenizeLineToHTML } from '@/editor/common/languages/textToHtmlTokenizer.js';
+import { LanguageIdCodec } from '@/editor/common/services/languagesRegistry.js';
 import { TestLineToken, TestLineTokens } from '@web/tests/editor/editor/common/core/testLineToken.js';
 import { createModelServices } from '@web/tests/editor/editor/common/testTextModel.js';
 

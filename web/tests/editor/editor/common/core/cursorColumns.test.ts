@@ -6,7 +6,7 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { CursorColumns } from '@/vs/editor/common/core/cursorColumns.js';
+import { CursorColumns } from '@/editor/common/core/cursorColumns.js';
 
 suite('CursorColumns', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

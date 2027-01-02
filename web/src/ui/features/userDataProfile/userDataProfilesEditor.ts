@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise } from '@/vs/base/common/async.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { asPromise } from '@/base/common/async.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
 import '@/ui/features/userDataProfile/media/userDataProfilesEditor.css';
 import {
     $,
@@ -16,9 +16,9 @@ import {
     EventType,
     IDomPosition,
     trackFocus
-} from '@/vs/base/browser/dom.js';
-import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
-import { renderMarkdown } from '@/vs/base/browser/markdownRenderer.js';
+} from '@/base/browser/dom.js';
+import { StandardKeyboardEvent } from '@/base/browser/keyboardEvent.js';
+import { renderMarkdown } from '@/base/browser/markdownRenderer.js';
 import { ActionBar } from '@/ui/base/actionbar/actionbar.js';
 import { Button, ButtonBar, ButtonWithDropdown } from '@/ui/base/button/button.js';
 import { DropdownMenuActionViewItem } from '@/ui/base/dropdown/dropdownActionViewItem.js';
@@ -45,41 +45,41 @@ import {
     Separator,
     SubmenuAction,
     toAction
-} from '@/vs/base/common/actions.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { hasDriveLetter } from '@/vs/base/common/extpath.js';
-import { MarkdownString } from '@/vs/base/common/htmlContent.js';
-import { KeyCode } from '@/vs/base/common/keyCodes.js';
-import { normalizeDriveLetter } from '@/vs/base/common/labels.js';
+} from '@/base/common/actions.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { hasDriveLetter } from '@/base/common/extpath.js';
+import { MarkdownString } from '@/base/common/htmlContent.js';
+import { KeyCode } from '@/base/common/keyCodes.js';
+import { normalizeDriveLetter } from '@/base/common/labels.js';
 import {
     Disposable,
     DisposableStore,
     IDisposable,
     MutableDisposable,
     toDisposable
-} from '@/vs/base/common/lifecycle.js';
-import { Schemas } from '@/vs/base/common/network.js';
-import { posix, win32 } from '@/vs/base/common/path.js';
-import { basename } from '@/vs/base/common/resources.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import { isString, isUndefined } from '@/vs/base/common/types.js';
-import { URI } from '@/vs/base/common/uri.js';
-import { localize } from '@/vs/nls.js';
+} from '@/base/common/lifecycle.js';
+import { Schemas } from '@/base/common/network.js';
+import { posix, win32 } from '@/base/common/path.js';
+import { basename } from '@/base/common/resources.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import { isString, isUndefined } from '@/base/common/types.js';
+import { URI } from '@/base/common/uri.js';
+import { localize } from '@/nls.js';
 import { WorkbenchToolBar } from '@/ui/base/actions/toolbar.js';
-import { IContextMenuService, IContextViewService } from '@/vs/platform/contextview/browser/contextView.js';
-import { IFileDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
-import { IEditorOptions } from '@/vs/platform/editor/common/editor.js';
-import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
-import { IHoverService, WorkbenchHoverDelegate } from '@/vs/platform/hover/browser/hover.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { ILabelService } from '@/vs/platform/label/common/label.js';
-import { WorkbenchAsyncDataTree, WorkbenchList, WorkbenchTable } from '@/vs/platform/list/browser/listService.js';
-import { IEditorProgressService } from '@/vs/platform/progress/common/progress.js';
-import { IQuickInputService, IQuickPickItem } from '@/vs/platform/quickinput/common/quickInput.js';
-import { IStorageService } from '@/vs/platform/storage/common/storage.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { IContextMenuService, IContextViewService } from '@/platform/contextview/browser/contextView.js';
+import { IFileDialogService } from '@/platform/dialogs/common/dialogs.js';
+import { IEditorOptions } from '@/platform/editor/common/editor.js';
+import { IEnvironmentService } from '@/platform/environment/common/environment.js';
+import { IHoverService, WorkbenchHoverDelegate } from '@/platform/hover/browser/hover.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { ILabelService } from '@/platform/label/common/label.js';
+import { WorkbenchAsyncDataTree, WorkbenchList, WorkbenchTable } from '@/platform/list/browser/listService.js';
+import { IEditorProgressService } from '@/platform/progress/common/progress.js';
+import { IQuickInputService, IQuickPickItem } from '@/platform/quickinput/common/quickInput.js';
+import { IStorageService } from '@/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
 import {
     defaultButtonStyles,
     defaultCheckboxStyles,
@@ -87,16 +87,16 @@ import {
     defaultSelectBoxStyles,
     getInputBoxStyle,
     getListStyles
-} from '@/vs/platform/theme/browser/defaultStyles.js';
-import { editorBackground, foreground, registerColor } from '@/vs/platform/theme/common/colorRegistry.js';
-import { registerIcon } from '@/vs/platform/theme/common/iconRegistry.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
-import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
+} from '@/platform/theme/browser/defaultStyles.js';
+import { editorBackground, foreground, registerColor } from '@/platform/theme/common/colorRegistry.js';
+import { registerIcon } from '@/platform/theme/common/iconRegistry.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
+import { IUriIdentityService } from '@/platform/uriIdentity/common/uriIdentity.js';
 import {
     IUserDataProfile,
     IUserDataProfilesService,
     ProfileResourceType
-} from '@/vs/platform/userDataProfile/common/userDataProfile.js';
+} from '@/platform/userDataProfile/common/userDataProfile.js';
 
 import { DEFAULT_LABELS_CONTAINER, IResourceLabel, ResourceLabels } from '@/ui/workbench/labels.js';
 import { EditorPane } from '@/ui/workbench/parts/editor/editorPane.js';
@@ -105,10 +105,10 @@ import {
     IEditorOpenContext,
     IEditorSerializer,
     IUntypedEditorInput
-} from '@/vs/workbench/common/editor.js';
-import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
-import { PANEL_BORDER } from '@/vs/workbench/common/theme.js';
-import { IEditorGroup } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+} from '@/workbench/common/editor.js';
+import { EditorInput } from '@/workbench/common/editor/editorInput.js';
+import { PANEL_BORDER } from '@/workbench/common/theme.js';
+import { IEditorGroup } from '@/workbench/services/editor/common/editorGroupsService.js';
 import { WorkbenchIconSelectBox } from '@/ui/workbench/services/userDataProfile/iconSelectBox.js';
 import {
     defaultUserDataProfileIcon,
@@ -116,10 +116,10 @@ import {
     IUserDataProfileManagementService,
     IUserDataProfileService,
     PROFILE_FILTER
-} from '@/vs/workbench/services/userDataProfile/common/userDataProfile.js';
-import { DEFAULT_ICON, ICONS } from '@/vs/workbench/services/userDataProfile/common/userDataProfileIcons.js';
-import { settingsTextInputBorder } from '@/vs/workbench/contrib/preferences/common/settingsEditorColorRegistry.js';
-import { IUserDataProfilesEditor } from '@/vs/workbench/contrib/userDataProfile/common/userDataProfile.js';
+} from '@/workbench/services/userDataProfile/common/userDataProfile.js';
+import { DEFAULT_ICON, ICONS } from '@/workbench/services/userDataProfile/common/userDataProfileIcons.js';
+import { settingsTextInputBorder } from '@/workbench/contrib/preferences/common/settingsEditorColorRegistry.js';
+import { IUserDataProfilesEditor } from '@/workbench/contrib/userDataProfile/common/userDataProfile.js';
 import {
     AbstractUserDataProfileElement,
     IProfileChildElement,
@@ -130,7 +130,7 @@ import {
     NewProfileElement,
     UserDataProfileElement,
     UserDataProfilesEditorModel
-} from '@/vs/workbench/contrib/userDataProfile/browser/userDataProfilesEditorModel.js';
+} from '@/workbench/contrib/userDataProfile/browser/userDataProfilesEditorModel.js';
 
 const editIcon = registerIcon(
     'profiles-editor-edit-folder',

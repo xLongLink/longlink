@@ -5,28 +5,28 @@
 
 import assert from 'assert';
 
-import { asPromise, DeferredPromise } from '@/vs/base/common/async.js';
-import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { asPromise, DeferredPromise } from '@/base/common/async.js';
+import { CancellationToken, CancellationTokenSource } from '@/base/common/cancellation.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
-import { NullLogService } from '@/vs/platform/log/common/log.js';
-import { IMarker, MarkerSeverity } from '@/vs/platform/markers/common/markers.js';
+import { IEnvironmentService } from '@/platform/environment/common/environment.js';
+import { NullLogService } from '@/platform/log/common/log.js';
+import { IMarker, MarkerSeverity } from '@/platform/markers/common/markers.js';
 
-import { Range } from '@/vs/editor/common/core/range.js';
-import { DocumentSymbol, SymbolKind } from '@/vs/editor/common/languages.js';
-import { LanguageFeatureDebounceService } from '@/vs/editor/common/services/languageFeatureDebounce.js';
-import { LanguageFeaturesService } from '@/vs/editor/common/services/languageFeaturesService.js';
-import { IModelService } from '@/vs/editor/common/services/model.js';
+import { Range } from '@/editor/common/core/range.js';
+import { DocumentSymbol, SymbolKind } from '@/editor/common/languages.js';
+import { LanguageFeatureDebounceService } from '@/editor/common/services/languageFeatureDebounce.js';
+import { LanguageFeaturesService } from '@/editor/common/services/languageFeaturesService.js';
+import { IModelService } from '@/editor/common/services/model.js';
 import {
     OutlineElement,
     OutlineGroup,
     OutlineModel,
     OutlineModelService
-} from '@/vs/editor/contrib/documentSymbols/browser/outlineModel.js';
+} from '@/editor/contrib/documentSymbols/browser/outlineModel.js';
 import { createModelServices, createTextModel } from '@web/tests/editor/editor/common/testTextModel.js';
 
 suite('OutlineModel', function () {

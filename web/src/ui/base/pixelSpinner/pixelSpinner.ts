@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { IDisposable } from '@/vs/base/common/lifecycle.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import { pauseCSSAnimationsWhenHidden } from '@/vs/base/browser/animationSync.js';
-import { h } from '@/vs/base/browser/dom.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { IDisposable } from '@/base/common/lifecycle.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import { pauseCSSAnimationsWhenHidden } from '@/base/browser/animationSync.js';
+import { h } from '@/base/browser/dom.js';
 import '@/ui/base/pixelSpinner/pixelSpinner.css';
 
 /**

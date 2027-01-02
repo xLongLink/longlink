@@ -5,16 +5,16 @@
 
 import assert from 'assert';
 
-import { $, append } from '@/vs/base/browser/dom.js';
-import { mainWindow } from '@/vs/base/browser/window.js';
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { $, append } from '@/base/browser/dom.js';
+import { mainWindow } from '@/base/browser/window.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 import {
     SearchEditorModel,
     searchEditorModelFactory
-} from '@/vs/workbench/contrib/searchEditor/browser/searchEditorModel.js';
+} from '@/workbench/contrib/searchEditor/browser/searchEditorModel.js';
 import '@/ui/features/searchEditor/media/searchEditor.css';
 
 suite('SearchEditorModel', () => {

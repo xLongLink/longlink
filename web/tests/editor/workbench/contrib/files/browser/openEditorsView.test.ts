@@ -7,11 +7,11 @@ import assert from 'assert';
 
 import { IListRenderer, IListVirtualDelegate } from '@/ui/base/list/list.js';
 import { List } from '@/ui/base/list/listWidget.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 import { findFirstDirtyEditor } from '@/ui/features/files/views/openEditorsView.js';
-import { OpenEditor } from '@/vs/workbench/contrib/files/common/files.js';
+import { OpenEditor } from '@/workbench/contrib/files/common/files.js';
 import { TestEditorGroupView, TestEditorInput } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 
 suite('Files - OpenEditorsView', () => {

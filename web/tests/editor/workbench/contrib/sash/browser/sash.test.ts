@@ -5,23 +5,23 @@
 
 import assert from 'assert';
 
-import { $, append, getWindow, registerWindow, trackAttributes } from '@/vs/base/browser/dom.js';
-import { ensureCodeWindow } from '@/vs/base/browser/window.js';
-import { timeout } from '@/vs/base/common/async.js';
-import { Emitter } from '@/vs/base/common/event.js';
-import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { $, append, getWindow, registerWindow, trackAttributes } from '@/base/browser/dom.js';
+import { ensureCodeWindow } from '@/base/browser/window.js';
+import { timeout } from '@/base/common/async.js';
+import { Emitter } from '@/base/common/event.js';
+import { DisposableStore, toDisposable } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import { runWithFakedTimers } from '@web/tests/editor/core/common/virtualScheduling/index.js';
-import { ConfigurationTarget, IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { Extensions, IConfigurationRegistry } from '@/vs/platform/configuration/common/configurationRegistry.js';
-import { ILayoutService } from '@/vs/platform/layout/browser/layoutService.js';
-import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { ConfigurationTarget, IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { Extensions, IConfigurationRegistry } from '@/platform/configuration/common/configurationRegistry.js';
+import { ILayoutService } from '@/platform/layout/browser/layoutService.js';
+import { Registry } from '@/platform/registry/common/platform.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 
-import { SASH_GRIPPERS_HIDDEN_ATTRIBUTE, SashGrippersController } from '@/vs/workbench/contrib/sash/browser/sash.js';
-import { webviewMouseActivityEvent } from '@/vs/workbench/contrib/webview/common/webview.js';
+import { SASH_GRIPPERS_HIDDEN_ATTRIBUTE, SashGrippersController } from '@/workbench/contrib/sash/browser/sash.js';
+import { webviewMouseActivityEvent } from '@/workbench/contrib/webview/common/webview.js';
 import { TestLayoutService, workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
-import '@/vs/workbench/contrib/sash/browser/sash.contribution.js';
+import '@/workbench/contrib/sash/browser/sash.contribution.js';
 import '@/ui/workbench/media/style.css';
 import '@/ui/features/modernUI/media/sashHandles.css';
 

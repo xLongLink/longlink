@@ -3,20 +3,20 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as DOM from '@/vs/base/browser/dom.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { MutableDisposable } from '@/vs/base/common/lifecycle.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import { localize } from '@/vs/nls.js';
+import * as DOM from '@/base/browser/dom.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { MutableDisposable } from '@/base/common/lifecycle.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import { localize } from '@/nls.js';
 
-import { CellKind, NotebookCellExecutionState } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
-import { INotebookExecutionStateService } from '@/vs/workbench/contrib/notebook/common/notebookExecutionStateService.js';
-import { ICellRange } from '@/vs/workbench/contrib/notebook/common/notebookRange.js';
-import { FoldingController } from '@/vs/workbench/contrib/notebook/browser/controller/foldingController.js';
-import { CellEditState, CellFoldingState, INotebookEditor } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
-import { executingStateIcon } from '@/vs/workbench/contrib/notebook/browser/notebookIcons.js';
-import { MarkupCellViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/markupCellViewModel.js';
+import { CellKind, NotebookCellExecutionState } from '@/workbench/contrib/notebook/common/notebookCommon.js';
+import { INotebookExecutionStateService } from '@/workbench/contrib/notebook/common/notebookExecutionStateService.js';
+import { ICellRange } from '@/workbench/contrib/notebook/common/notebookRange.js';
+import { FoldingController } from '@/workbench/contrib/notebook/browser/controller/foldingController.js';
+import { CellEditState, CellFoldingState, INotebookEditor } from '@/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { executingStateIcon } from '@/workbench/contrib/notebook/browser/notebookIcons.js';
+import { MarkupCellViewModel } from '@/workbench/contrib/notebook/browser/viewModel/markupCellViewModel.js';
 import { CellContentPart } from '@/ui/features/notebook/view/cellPart.js';
 
 export class FoldedCellHint extends CellContentPart {

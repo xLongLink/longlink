@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
 import '@/ui/features/scm/media/scm.css';
 import {
     $,
@@ -13,49 +13,49 @@ import {
     DisposableResizeObserver,
     getWindow,
     trackFocus
-} from '@/vs/base/browser/dom.js';
-import { DEFAULT_FONT_FAMILY } from '@/vs/base/browser/fonts.js';
+} from '@/base/browser/dom.js';
+import { DEFAULT_FONT_FAMILY } from '@/base/browser/fonts.js';
 import { ActionBar } from '@/ui/base/actionbar/actionbar.js';
 import { AnchorAlignment } from '@/ui/base/contextview/contextview.js';
-import { Action, ActionRunner, IAction } from '@/vs/base/common/actions.js';
-import { ThrottledDelayer } from '@/vs/base/common/async.js';
-import { CancellationTokenSource } from '@/vs/base/common/cancellation.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { KeyCode } from '@/vs/base/common/keyCodes.js';
-import { Disposable, DisposableStore, MutableDisposable } from '@/vs/base/common/lifecycle.js';
-import { clamp } from '@/vs/base/common/numbers.js';
-import { autorun, runOnChange } from '@/vs/base/common/observable.js';
-import * as platform from '@/vs/base/common/platform.js';
-import { format } from '@/vs/base/common/strings.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import { localize } from '@/vs/nls.js';
-import { IEditorConstructionOptions } from '@/vs/editor/browser/config/editorConfiguration.js';
-import { EditorExtensionsRegistry } from '@/vs/editor/browser/editorExtensions.js';
+import { Action, ActionRunner, IAction } from '@/base/common/actions.js';
+import { ThrottledDelayer } from '@/base/common/async.js';
+import { CancellationTokenSource } from '@/base/common/cancellation.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { KeyCode } from '@/base/common/keyCodes.js';
+import { Disposable, DisposableStore, MutableDisposable } from '@/base/common/lifecycle.js';
+import { clamp } from '@/base/common/numbers.js';
+import { autorun, runOnChange } from '@/base/common/observable.js';
+import * as platform from '@/base/common/platform.js';
+import { format } from '@/base/common/strings.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import { localize } from '@/nls.js';
+import { IEditorConstructionOptions } from '@/editor/browser/config/editorConfiguration.js';
+import { EditorExtensionsRegistry } from '@/editor/browser/editorExtensions.js';
 import {
     CodeEditorWidget,
     ICodeEditorWidgetOptions
 } from '@/ui/editor/widget/codeEditor/codeEditorWidget.js';
-import { EditorOption, EditorOptions, IEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
-import { EditOperation } from '@/vs/editor/common/core/editOperation.js';
-import { Selection } from '@/vs/editor/common/core/selection.js';
-import { ITextModel } from '@/vs/editor/common/model.js';
-import { IModelService } from '@/vs/editor/common/services/model.js';
-import { CodeActionController } from '@/vs/editor/contrib/codeAction/browser/codeActionController.js';
-import { ColorDetector } from '@/vs/editor/contrib/colorPicker/browser/colorDetector.js';
-import { ContextMenuController } from '@/vs/editor/contrib/contextmenu/browser/contextmenu.js';
-import { DragAndDropController } from '@/vs/editor/contrib/dnd/browser/dnd.js';
-import { CopyPasteController } from '@/vs/editor/contrib/dropOrPasteInto/browser/copyPasteController.js';
-import { DropIntoEditorController } from '@/vs/editor/contrib/dropOrPasteInto/browser/dropIntoEditorController.js';
-import { FormatOnType } from '@/vs/editor/contrib/format/browser/formatActions.js';
-import { ContentHoverController } from '@/vs/editor/contrib/hover/browser/contentHoverController.js';
-import { GlyphHoverController } from '@/vs/editor/contrib/hover/browser/glyphHoverController.js';
-import { InlineCompletionsController } from '@/vs/editor/contrib/inlineCompletions/browser/controller/inlineCompletionsController.js';
-import { LinkDetector } from '@/vs/editor/contrib/links/browser/links.js';
-import { MessageController } from '@/vs/editor/contrib/message/browser/messageController.js';
-import { PlaceholderTextContribution } from '@/vs/editor/contrib/placeholderText/browser/placeholderTextContribution.js';
-import { SuggestController } from '@/vs/editor/contrib/suggest/browser/suggestController.js';
-import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
+import { EditorOption, EditorOptions, IEditorOptions } from '@/editor/common/config/editorOptions.js';
+import { EditOperation } from '@/editor/common/core/editOperation.js';
+import { Selection } from '@/editor/common/core/selection.js';
+import { ITextModel } from '@/editor/common/model.js';
+import { IModelService } from '@/editor/common/services/model.js';
+import { CodeActionController } from '@/editor/contrib/codeAction/browser/codeActionController.js';
+import { ColorDetector } from '@/editor/contrib/colorPicker/browser/colorDetector.js';
+import { ContextMenuController } from '@/editor/contrib/contextmenu/browser/contextmenu.js';
+import { DragAndDropController } from '@/editor/contrib/dnd/browser/dnd.js';
+import { CopyPasteController } from '@/editor/contrib/dropOrPasteInto/browser/copyPasteController.js';
+import { DropIntoEditorController } from '@/editor/contrib/dropOrPasteInto/browser/dropIntoEditorController.js';
+import { FormatOnType } from '@/editor/contrib/format/browser/formatActions.js';
+import { ContentHoverController } from '@/editor/contrib/hover/browser/contentHoverController.js';
+import { GlyphHoverController } from '@/editor/contrib/hover/browser/glyphHoverController.js';
+import { InlineCompletionsController } from '@/editor/contrib/inlineCompletions/browser/controller/inlineCompletionsController.js';
+import { LinkDetector } from '@/editor/contrib/links/browser/links.js';
+import { MessageController } from '@/editor/contrib/message/browser/messageController.js';
+import { PlaceholderTextContribution } from '@/editor/contrib/placeholderText/browser/placeholderTextContribution.js';
+import { SuggestController } from '@/editor/contrib/suggest/browser/suggestController.js';
+import { IAccessibilityService } from '@/platform/accessibility/common/accessibility.js';
 import { DropdownWithPrimaryActionViewItem } from '@/ui/base/actions/dropdownWithPrimaryActionViewItem.js';
 import {
     createActionViewItem,
@@ -66,33 +66,33 @@ import {
     IMenuWorkbenchToolBarOptions,
     WorkbenchToolBar
 } from '@/ui/base/actions/toolbar.js';
-import { IMenuService, MenuId, MenuItemAction } from '@/vs/platform/actions/common/actions.js';
-import { ICommandService } from '@/vs/platform/commands/common/commands.js';
-import { ConfigurationTarget, IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKey, IContextKeyService, RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IMenuService, MenuId, MenuItemAction } from '@/platform/actions/common/actions.js';
+import { ICommandService } from '@/platform/commands/common/commands.js';
+import { ConfigurationTarget, IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextKey, IContextKeyService, RawContextKey } from '@/platform/contextkey/common/contextkey.js';
 import {
     IContextMenuService,
     IContextViewService,
     IOpenContextView
-} from '@/vs/platform/contextview/browser/contextView.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { IMarkdownRendererService, openLinkFromMarkdown } from '@/vs/platform/markdown/browser/markdownRenderer.js';
-import { observableConfigValue } from '@/vs/platform/observable/common/platformObservableUtils.js';
-import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
-import product from '@/vs/platform/product/common/product.js';
-import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+} from '@/platform/contextview/browser/contextView.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { ServiceCollection } from '@/platform/instantiation/common/serviceCollection.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { IMarkdownRendererService, openLinkFromMarkdown } from '@/platform/markdown/browser/markdownRenderer.js';
+import { observableConfigValue } from '@/platform/observable/common/platformObservableUtils.js';
+import { IOpenerService } from '@/platform/opener/common/opener.js';
+import product from '@/platform/product/common/product.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
 
-import { AccessibilityVerbositySettingId } from '@/vs/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
-import { AccessibilityCommandId } from '@/vs/workbench/contrib/accessibility/common/accessibilityCommands.js';
-import { MenuPreventer } from '@/vs/workbench/contrib/codeEditor/browser/menuPreventer.js';
-import { SelectionClipboardContributionID } from '@/vs/workbench/contrib/codeEditor/browser/selectionClipboard.js';
+import { AccessibilityVerbositySettingId } from '@/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
+import { AccessibilityCommandId } from '@/workbench/contrib/accessibility/common/accessibilityCommands.js';
+import { MenuPreventer } from '@/workbench/contrib/codeEditor/browser/menuPreventer.js';
+import { SelectionClipboardContributionID } from '@/workbench/contrib/codeEditor/browser/selectionClipboard.js';
 import {
     getSimpleEditorOptions,
     setupSimpleEditorSelectionStyling
-} from '@/vs/workbench/contrib/codeEditor/browser/simpleEditorOptions.js';
+} from '@/workbench/contrib/codeEditor/browser/simpleEditorOptions.js';
 import {
     IInputValidation,
     InputValidationType,
@@ -100,7 +100,7 @@ import {
     ISCMInputValueProviderContext,
     ISCMViewService,
     SCMInputChangeReason
-} from '@/vs/workbench/contrib/scm/common/scm.js';
+} from '@/workbench/contrib/scm/common/scm.js';
 
 export const SCMInputContextKeys = {
     SCMInputHasValidationMessage: new RawContextKey<boolean>('scmInputHasValidationMessage', false)

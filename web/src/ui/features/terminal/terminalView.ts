@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as cssJs from '@/vs/base/browser/cssValue.js';
-import * as dom from '@/vs/base/browser/dom.js';
-import * as domStylesheetsJs from '@/vs/base/browser/domStylesheets.js';
+import * as cssJs from '@/base/browser/cssValue.js';
+import * as dom from '@/base/browser/dom.js';
+import * as domStylesheetsJs from '@/base/browser/domStylesheets.js';
 import { IActionViewItem } from '@/ui/base/actionbar/actionbar.js';
 import {
     ActionViewItem,
@@ -15,9 +15,9 @@ import {
 import { IHoverDelegate, IHoverDelegateOptions } from '@/ui/base/hover/hoverDelegate.js';
 import { renderLabelWithIcons } from '@/ui/base/iconLabel/iconLabels.js';
 import { ISelectOptionItem, SeparatorSelectOption } from '@/ui/base/selectBox/selectBox.js';
-import { Action, IAction } from '@/vs/base/common/actions.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Event } from '@/vs/base/common/event.js';
+import { Action, IAction } from '@/base/common/actions.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { Event } from '@/base/common/event.js';
 import {
     DisposableMap,
     DisposableStore,
@@ -25,42 +25,42 @@ import {
     IDisposable,
     MutableDisposable,
     toDisposable
-} from '@/vs/base/common/lifecycle.js';
-import { MicrotaskDelay } from '@/vs/base/common/symbols.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import { hasKey } from '@/vs/base/common/types.js';
-import { URI } from '@/vs/base/common/uri.js';
-import * as nls from '@/vs/nls.js';
-import { ServicesAccessor } from '@/vs/editor/browser/editorExtensions.js';
-import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
+} from '@/base/common/lifecycle.js';
+import { MicrotaskDelay } from '@/base/common/symbols.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import { hasKey } from '@/base/common/types.js';
+import { URI } from '@/base/common/uri.js';
+import * as nls from '@/nls.js';
+import { ServicesAccessor } from '@/editor/browser/editorExtensions.js';
+import { IAccessibilityService } from '@/platform/accessibility/common/accessibility.js';
 import { DropdownWithPrimaryActionViewItem } from '@/ui/base/actions/dropdownWithPrimaryActionViewItem.js';
 import {
     getFlatContextMenuActions,
     MenuEntryActionViewItem
 } from '@/ui/base/actions/menuEntryActionViewItem.js';
-import { IMenu, IMenuService, MenuId, MenuItemAction } from '@/vs/platform/actions/common/actions.js';
-import { ICommandService } from '@/vs/platform/commands/common/commands.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IContextMenuService, IContextViewService } from '@/vs/platform/contextview/browser/contextView.js';
-import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { INotificationService, IPromptChoice, Severity } from '@/vs/platform/notification/common/notification.js';
-import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
-import { IStorageService } from '@/vs/platform/storage/common/storage.js';
-import { TerminalCapability } from '@/vs/platform/terminal/common/capabilities/capabilities.js';
-import { ITerminalProfile, TerminalLocation, TerminalSettingId } from '@/vs/platform/terminal/common/terminal.js';
-import { defaultSelectBoxStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
-import { asCssVariable, selectBorder } from '@/vs/platform/theme/common/colorRegistry.js';
-import { isDark } from '@/vs/platform/theme/common/theme.js';
-import { IThemeService, Themable } from '@/vs/platform/theme/common/themeService.js';
-import { hasNativeContextMenu } from '@/vs/platform/window/common/window.js';
+import { IMenu, IMenuService, MenuId, MenuItemAction } from '@/platform/actions/common/actions.js';
+import { ICommandService } from '@/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextKey, IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IContextMenuService, IContextViewService } from '@/platform/contextview/browser/contextView.js';
+import { IHoverService } from '@/platform/hover/browser/hover.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { INotificationService, IPromptChoice, Severity } from '@/platform/notification/common/notification.js';
+import { IOpenerService } from '@/platform/opener/common/opener.js';
+import { IStorageService } from '@/platform/storage/common/storage.js';
+import { TerminalCapability } from '@/platform/terminal/common/capabilities/capabilities.js';
+import { ITerminalProfile, TerminalLocation, TerminalSettingId } from '@/platform/terminal/common/terminal.js';
+import { defaultSelectBoxStyles } from '@/platform/theme/browser/defaultStyles.js';
+import { asCssVariable, selectBorder } from '@/platform/theme/common/colorRegistry.js';
+import { isDark } from '@/platform/theme/common/theme.js';
+import { IThemeService, Themable } from '@/platform/theme/common/themeService.js';
+import { hasNativeContextMenu } from '@/platform/window/common/window.js';
 
 import { IViewPaneOptions, ViewPane } from '@/ui/workbench/parts/views/viewPane.js';
-import { IViewDescriptorService } from '@/vs/workbench/common/views.js';
-import { ITerminalProfileResolverService, ITerminalProfileService, TerminalCommandId } from '@/vs/workbench/contrib/terminal/common/terminal.js';
-import { TerminalContextKeys } from '@/vs/workbench/contrib/terminal/common/terminalContextKey.js';
+import { IViewDescriptorService } from '@/workbench/common/views.js';
+import { ITerminalProfileResolverService, ITerminalProfileService, TerminalCommandId } from '@/workbench/contrib/terminal/common/terminal.js';
+import { TerminalContextKeys } from '@/workbench/contrib/terminal/common/terminalContextKey.js';
 import {
     ICreateTerminalOptions,
     ITerminalConfigurationService,
@@ -69,14 +69,14 @@ import {
     ITerminalService,
     TerminalConnectionState,
     TerminalDataTransfers
-} from '@/vs/workbench/contrib/terminal/browser/terminal.js';
-import { ITerminalAppearanceCustomization, switchTerminalShowTabsTitle } from '@/vs/workbench/contrib/terminal/browser/terminalActions.js';
-import { InstanceContext, TerminalContextActionRunner, withTerminalAppearanceActions } from '@/vs/workbench/contrib/terminal/browser/terminalContextMenu.js';
-import { getColorClass, getUriClasses } from '@/vs/workbench/contrib/terminal/browser/terminalIcon.js';
-import { getTerminalActionBarArgs } from '@/vs/workbench/contrib/terminal/browser/terminalMenus.js';
-import { getColorForSeverity } from '@/vs/workbench/contrib/terminal/browser/terminalStatusList.js';
+} from '@/workbench/contrib/terminal/browser/terminal.js';
+import { ITerminalAppearanceCustomization, switchTerminalShowTabsTitle } from '@/workbench/contrib/terminal/browser/terminalActions.js';
+import { InstanceContext, TerminalContextActionRunner, withTerminalAppearanceActions } from '@/workbench/contrib/terminal/browser/terminalContextMenu.js';
+import { getColorClass, getUriClasses } from '@/workbench/contrib/terminal/browser/terminalIcon.js';
+import { getTerminalActionBarArgs } from '@/workbench/contrib/terminal/browser/terminalMenus.js';
+import { getColorForSeverity } from '@/workbench/contrib/terminal/browser/terminalStatusList.js';
 import { TerminalTabbedView } from '@/ui/features/terminal/terminalTabbedView.js';
-import { getInstanceHoverInfo } from '@/vs/workbench/contrib/terminal/browser/terminalTooltip.js';
+import { getInstanceHoverInfo } from '@/workbench/contrib/terminal/browser/terminalTooltip.js';
 
 export class TerminalViewPane extends ViewPane {
     private _parentDomElement: HTMLElement | undefined;

@@ -3,47 +3,47 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Dimension } from '@/vs/base/browser/dom.js';
+import { Dimension } from '@/base/browser/dom.js';
 import { IBoundarySashes } from '@/ui/base/sash/sash.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { onUnexpectedError, toError } from '@/vs/base/common/errors.js';
-import { deepClone } from '@/vs/base/common/objects.js';
-import { isEqual } from '@/vs/base/common/resources.js';
-import { StopWatch } from '@/vs/base/common/stopwatch.js';
-import { multibyteAwareBtoa } from '@/vs/base/common/strings.js';
-import { assertReturnsDefined, isObject } from '@/vs/base/common/types.js';
-import { URI } from '@/vs/base/common/uri.js';
-import { localize } from '@/vs/nls.js';
-import { ICodeEditor, IDiffEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { onUnexpectedError, toError } from '@/base/common/errors.js';
+import { deepClone } from '@/base/common/objects.js';
+import { isEqual } from '@/base/common/resources.js';
+import { StopWatch } from '@/base/common/stopwatch.js';
+import { multibyteAwareBtoa } from '@/base/common/strings.js';
+import { assertReturnsDefined, isObject } from '@/base/common/types.js';
+import { URI } from '@/base/common/uri.js';
+import { localize } from '@/nls.js';
+import { ICodeEditor, IDiffEditor } from '@/editor/browser/editorBrowser.js';
 import { DiffEditorWidget } from '@/ui/editor/widget/diffEditor/diffEditorWidget.js';
 import {
     IDiffEditorOptions,
     IEditorOptions as ICodeEditorOptions
-} from '@/vs/editor/common/config/editorOptions.js';
+} from '@/editor/common/config/editorOptions.js';
 import {
     IDiffEditorModel,
     IDiffEditorViewModel,
     IDiffEditorViewState,
     ScrollType
-} from '@/vs/editor/common/editorCommon.js';
+} from '@/editor/common/editorCommon.js';
 import {
     ITextResourceConfigurationChangeEvent,
     ITextResourceConfigurationService
-} from '@/vs/editor/common/services/textResourceConfiguration.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { EditorActivation, ITextEditorOptions } from '@/vs/platform/editor/common/editor.js';
+} from '@/editor/common/services/textResourceConfiguration.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { EditorActivation, ITextEditorOptions } from '@/platform/editor/common/editor.js';
 import {
     ByteSize,
     FileOperationError,
     FileOperationResult,
     IFileService,
     TooLargeFileOperationError
-} from '@/vs/platform/files/common/files.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { Registry } from '@/vs/platform/registry/common/platform.js';
-import { IStorageService } from '@/vs/platform/storage/common/storage.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+} from '@/platform/files/common/files.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { Registry } from '@/platform/registry/common/platform.js';
+import { IStorageService } from '@/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
 
 import {
     createTooLargeFileError,
@@ -55,16 +55,16 @@ import {
     isTextEditorViewState,
     ITextDiffEditorPane,
     TEXT_DIFF_EDITOR_ID
-} from '@/vs/workbench/common/editor.js';
-import { DiffEditorInput } from '@/vs/workbench/common/editor/diffEditorInput.js';
-import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
-import { applyTextEditorOptions } from '@/vs/workbench/common/editor/editorOptions.js';
-import { TextDiffEditorModel } from '@/vs/workbench/common/editor/textDiffEditorModel.js';
-import { IEditorGroup, IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IEditorResolverService } from '@/vs/workbench/services/editor/common/editorResolverService.js';
-import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
-import { IPreferencesService } from '@/vs/workbench/services/preferences/common/preferences.js';
-import { TextFileOperationError, TextFileOperationResult } from '@/vs/workbench/services/textfile/common/textfiles.js';
+} from '@/workbench/common/editor.js';
+import { DiffEditorInput } from '@/workbench/common/editor/diffEditorInput.js';
+import { EditorInput } from '@/workbench/common/editor/editorInput.js';
+import { applyTextEditorOptions } from '@/workbench/common/editor/editorOptions.js';
+import { TextDiffEditorModel } from '@/workbench/common/editor/textDiffEditorModel.js';
+import { IEditorGroup, IEditorGroupsService } from '@/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorResolverService } from '@/workbench/services/editor/common/editorResolverService.js';
+import { IEditorService } from '@/workbench/services/editor/common/editorService.js';
+import { IPreferencesService } from '@/workbench/services/preferences/common/preferences.js';
+import { TextFileOperationError, TextFileOperationResult } from '@/workbench/services/textfile/common/textfiles.js';
 import { AbstractTextEditor, IEditorConfiguration } from '@/ui/workbench/parts/editor/textEditor.js';
 
 /**

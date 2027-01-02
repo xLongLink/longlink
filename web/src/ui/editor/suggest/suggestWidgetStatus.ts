@@ -3,17 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@/vs/base/browser/dom.js';
+import * as dom from '@/base/browser/dom.js';
 import { ActionBar, IActionViewItemProvider } from '@/ui/base/actionbar/actionbar.js';
-import { IAction } from '@/vs/base/common/actions.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { IAction } from '@/base/common/actions.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
 import {
     MenuEntryActionViewItem,
     TextOnlyMenuEntryActionViewItem
 } from '@/ui/base/actions/menuEntryActionViewItem.js';
-import { IMenuService, MenuId, MenuItemAction } from '@/vs/platform/actions/common/actions.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IMenuService, MenuId, MenuItemAction } from '@/platform/actions/common/actions.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
 
 export interface ISuggestWidgetStatusOptions {
     /**

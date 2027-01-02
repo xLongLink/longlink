@@ -5,38 +5,38 @@
 
 import assert from 'assert';
 
-import { DeferredPromise } from '@/vs/base/common/async.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { Event } from '@/vs/base/common/event.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { DeferredPromise } from '@/base/common/async.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { Event } from '@/base/common/event.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { URI } from '@/base/common/uri.js';
 import { upcastPartial } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite, toResource } from '@web/tests/editor/core/common/utils.js';
-import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
-import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { ISelection, Selection } from '@/vs/editor/common/core/selection.js';
-import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { Progress } from '@/vs/platform/progress/common/progress.js';
+import { ICodeEditor } from '@/editor/browser/editorBrowser.js';
+import { ICodeEditorService } from '@/editor/browser/services/codeEditorService.js';
+import { Range } from '@/editor/common/core/range.js';
+import { ISelection, Selection } from '@/editor/common/core/selection.js';
+import { ILanguageFeaturesService } from '@/editor/common/services/languageFeatures.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { Progress } from '@/platform/progress/common/progress.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
-import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
+import { IUriIdentityService } from '@/platform/uriIdentity/common/uriIdentity.js';
 
 import { SideBySideEditor } from '@/ui/workbench/parts/editor/sideBySideEditor.js';
-import { IVisibleEditorPane, SaveReason } from '@/vs/workbench/common/editor.js';
+import { IVisibleEditorPane, SaveReason } from '@/workbench/common/editor.js';
 import {
     CodeActionOnSaveParticipant,
     FinalNewLineParticipant,
     TrimFinalNewLinesParticipant,
     TrimWhitespaceParticipant
-} from '@/vs/workbench/contrib/codeEditor/browser/saveParticipants.js';
-import { CustomEditorInput } from '@/vs/workbench/contrib/customEditor/browser/customEditorInput.js';
-import { ICustomTextEditorNavigation } from '@/vs/workbench/contrib/customEditor/common/customTextEditorNavigation.js';
-import { IOverlayWebview } from '@/vs/workbench/contrib/webview/browser/webview.js';
-import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
-import { TextFileEditorModel } from '@/vs/workbench/services/textfile/common/textFileEditorModel.js';
-import { TextFileEditorModelManager } from '@/vs/workbench/services/textfile/common/textFileEditorModelManager.js';
-import { IResolvedTextFileEditorModel, snapshotToString } from '@/vs/workbench/services/textfile/common/textfiles.js';
+} from '@/workbench/contrib/codeEditor/browser/saveParticipants.js';
+import { CustomEditorInput } from '@/workbench/contrib/customEditor/browser/customEditorInput.js';
+import { ICustomTextEditorNavigation } from '@/workbench/contrib/customEditor/common/customTextEditorNavigation.js';
+import { IOverlayWebview } from '@/workbench/contrib/webview/browser/webview.js';
+import { IEditorService } from '@/workbench/services/editor/common/editorService.js';
+import { TextFileEditorModel } from '@/workbench/services/textfile/common/textFileEditorModel.js';
+import { TextFileEditorModelManager } from '@/workbench/services/textfile/common/textFileEditorModelManager.js';
+import { IResolvedTextFileEditorModel, snapshotToString } from '@/workbench/services/textfile/common/textfiles.js';
 import { TestServiceAccessor, workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 
 suite('Save Participants', function () {

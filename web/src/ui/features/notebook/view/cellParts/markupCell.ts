@@ -3,30 +3,30 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as DOM from '@/vs/base/browser/dom.js';
-import * as domSanitize from '@/vs/base/browser/domSanitize.js';
+import * as DOM from '@/base/browser/dom.js';
+import * as domSanitize from '@/base/browser/domSanitize.js';
 import { renderIcon } from '@/ui/base/iconLabel/iconLabels.js';
-import { disposableTimeout, raceCancellation } from '@/vs/base/common/async.js';
-import { CancellationTokenSource } from '@/vs/base/common/cancellation.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Disposable, DisposableStore, MutableDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import { localize } from '@/vs/nls.js';
-import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { disposableTimeout, raceCancellation } from '@/base/common/async.js';
+import { CancellationTokenSource } from '@/base/common/cancellation.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { Disposable, DisposableStore, MutableDisposable, toDisposable } from '@/base/common/lifecycle.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import { localize } from '@/nls.js';
+import { ICodeEditor } from '@/editor/browser/editorBrowser.js';
 import { CodeEditorWidget } from '@/ui/editor/widget/codeEditor/codeEditorWidget.js';
-import { IEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
-import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
-import { ILanguageService } from '@/vs/editor/common/languages/language.js';
-import { tokenizeToStringSync } from '@/vs/editor/common/languages/textToHtmlTokenizer.js';
-import { IReadonlyTextBuffer } from '@/vs/editor/common/model.js';
-import { WordHighlighterContribution } from '@/vs/editor/contrib/wordHighlighter/browser/wordHighlighter.js';
-import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { IEditorOptions } from '@/editor/common/config/editorOptions.js';
+import { EditorContextKeys } from '@/editor/common/editorContextKeys.js';
+import { ILanguageService } from '@/editor/common/languages/language.js';
+import { tokenizeToStringSync } from '@/editor/common/languages/textToHtmlTokenizer.js';
+import { IReadonlyTextBuffer } from '@/editor/common/model.js';
+import { WordHighlighterContribution } from '@/editor/contrib/wordHighlighter/browser/wordHighlighter.js';
+import { IAccessibilityService } from '@/platform/accessibility/common/accessibility.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { ServiceCollection } from '@/platform/instantiation/common/serviceCollection.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
 
 import {
     CellEditState,
@@ -35,11 +35,11 @@ import {
     EXPAND_CELL_INPUT_COMMAND_ID,
     IActiveNotebookEditorDelegate,
     ICellViewModel
-} from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
-import { collapsedIcon, expandedIcon } from '@/vs/workbench/contrib/notebook/browser/notebookIcons.js';
-import { MarkupCellViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/markupCellViewModel.js';
-import { collapsedCellTTPolicy, MarkdownCellRenderTemplate } from '@/vs/workbench/contrib/notebook/browser/view/notebookRenderingCommon.js';
-import { CellEditorOptions, cellEditorViewBackgrounds } from '@/vs/workbench/contrib/notebook/browser/view/cellParts/cellEditorOptions.js';
+} from '@/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { collapsedIcon, expandedIcon } from '@/workbench/contrib/notebook/browser/notebookIcons.js';
+import { MarkupCellViewModel } from '@/workbench/contrib/notebook/browser/viewModel/markupCellViewModel.js';
+import { collapsedCellTTPolicy, MarkdownCellRenderTemplate } from '@/workbench/contrib/notebook/browser/view/notebookRenderingCommon.js';
+import { CellEditorOptions, cellEditorViewBackgrounds } from '@/workbench/contrib/notebook/browser/view/cellParts/cellEditorOptions.js';
 import { CellEditorOverflowWidgets } from '@/ui/features/notebook/view/cellParts/cellEditorOverflowWidgets.js';
 
 export class MarkupCell extends Disposable {

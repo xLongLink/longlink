@@ -4,17 +4,17 @@ import assert from 'assert';
  *  Copyright (c) Microsoft Corporation. All rights reserved.
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { CoreEditingCommands } from '@/vs/editor/browser/coreCommands.js';
-import type { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
-import { EditorAction } from '@/vs/editor/browser/editorExtensions.js';
-import { Position } from '@/vs/editor/common/core/position.js';
-import { Selection } from '@/vs/editor/common/core/selection.js';
-import { Handler } from '@/vs/editor/common/editorCommon.js';
-import { ITextModel } from '@/vs/editor/common/model.js';
-import { ViewModel } from '@/vs/editor/common/viewModel/viewModelImpl.js';
+import { CoreEditingCommands } from '@/editor/browser/coreCommands.js';
+import type { ICodeEditor } from '@/editor/browser/editorBrowser.js';
+import { EditorAction } from '@/editor/browser/editorExtensions.js';
+import { Position } from '@/editor/common/core/position.js';
+import { Selection } from '@/editor/common/core/selection.js';
+import { Handler } from '@/editor/common/editorCommon.js';
+import { ITextModel } from '@/editor/common/model.js';
+import { ViewModel } from '@/editor/common/viewModel/viewModelImpl.js';
 import {
     CamelCaseAction,
     DeleteAllLeftAction,
@@ -35,7 +35,7 @@ import {
     TitleCaseAction,
     TransposeAction,
     UpperCaseAction
-} from '@/vs/editor/contrib/linesOperations/browser/linesOperations.js';
+} from '@/editor/contrib/linesOperations/browser/linesOperations.js';
 import { withTestCodeEditor } from '@web/tests/editor/editor/browser/testCodeEditor.js';
 import { createTextModel } from '@web/tests/editor/editor/common/testTextModel.js';
 

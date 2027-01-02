@@ -4,12 +4,12 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@/ui/editor/viewParts/indentGuides/indentGuides.css';
-import { ArrayQueue } from '@/vs/base/common/arrays.js';
-import { Color } from '@/vs/base/common/color.js';
-import { isDefined } from '@/vs/base/common/types.js';
-import { registerThemingParticipant } from '@/vs/platform/theme/common/themeService.js';
+import { ArrayQueue } from '@/base/common/arrays.js';
+import { Color } from '@/base/common/color.js';
+import { isDefined } from '@/base/common/types.js';
+import { registerThemingParticipant } from '@/platform/theme/common/themeService.js';
 
-import { EditorOption, InternalGuidesOptions } from '@/vs/editor/common/config/editorOptions.js';
+import { EditorOption, InternalGuidesOptions } from '@/editor/common/config/editorOptions.js';
 import {
     editorActiveIndentGuide1,
     editorActiveIndentGuide2,
@@ -41,12 +41,12 @@ import {
     editorIndentGuide4,
     editorIndentGuide5,
     editorIndentGuide6
-} from '@/vs/editor/common/core/editorColorRegistry.js';
-import { Position } from '@/vs/editor/common/core/position.js';
-import { BracketPairGuidesClassNames } from '@/vs/editor/common/model/guidesTextModelPart.js';
-import { HorizontalGuidesState, IndentGuide } from '@/vs/editor/common/textModelGuides.js';
-import * as viewEvents from '@/vs/editor/common/viewEvents.js';
-import { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
+} from '@/editor/common/core/editorColorRegistry.js';
+import { Position } from '@/editor/common/core/position.js';
+import { BracketPairGuidesClassNames } from '@/editor/common/model/guidesTextModelPart.js';
+import { HorizontalGuidesState, IndentGuide } from '@/editor/common/textModelGuides.js';
+import * as viewEvents from '@/editor/common/viewEvents.js';
+import { ViewContext } from '@/editor/common/viewModel/viewContext.js';
 import { DynamicViewOverlay } from '@/ui/editor/view/dynamicViewOverlay.js';
 import { RenderingContext } from '@/ui/editor/view/renderingContext.js';
 

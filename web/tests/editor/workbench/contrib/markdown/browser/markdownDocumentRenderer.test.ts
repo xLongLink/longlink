@@ -5,12 +5,12 @@
 import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { ILanguageService } from '@/editor/common/languages/language.js';
 import { createCodeEditorServices } from '@web/tests/editor/editor/browser/testCodeEditor.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 
 import { renderMarkdownDocument } from '@/ui/features/markdown/markdownDocumentRenderer.js';
-import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { IExtensionService } from '@/workbench/services/extensions/common/extensions.js';
 
 suite('Markdown Document Renderer Test', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

@@ -3,20 +3,20 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as arrays from '@/vs/base/common/arrays.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { KeyCode, KeyCodeUtils } from '@/vs/base/common/keyCodes.js';
-import { Disposable, DisposableStore, IDisposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
-import { isMacintosh } from '@/vs/base/common/platform.js';
-import { ScrollbarVisibility } from '@/vs/base/common/scrollable.js';
-import { localize } from '@/vs/nls.js';
-import * as cssJs from '@/vs/base/browser/cssValue.js';
-import * as dom from '@/vs/base/browser/dom.js';
-import * as domStylesheetsJs from '@/vs/base/browser/domStylesheets.js';
-import { DomEmitter } from '@/vs/base/browser/event.js';
-import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
-import { IRenderedMarkdown, MarkdownActionHandler, renderMarkdown } from '@/vs/base/browser/markdownRenderer.js';
+import * as arrays from '@/base/common/arrays.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { KeyCode, KeyCodeUtils } from '@/base/common/keyCodes.js';
+import { Disposable, DisposableStore, IDisposable, MutableDisposable } from '@/base/common/lifecycle.js';
+import { isMacintosh } from '@/base/common/platform.js';
+import { ScrollbarVisibility } from '@/base/common/scrollable.js';
+import { localize } from '@/nls.js';
+import * as cssJs from '@/base/browser/cssValue.js';
+import * as dom from '@/base/browser/dom.js';
+import * as domStylesheetsJs from '@/base/browser/domStylesheets.js';
+import { DomEmitter } from '@/base/browser/event.js';
+import { StandardKeyboardEvent } from '@/base/browser/keyboardEvent.js';
+import { IRenderedMarkdown, MarkdownActionHandler, renderMarkdown } from '@/base/browser/markdownRenderer.js';
 import { AnchorPosition, IContextViewProvider } from '@/ui/base/contextview/contextview.js';
 import type { IHoverWidget, IManagedHover } from '@/ui/base/hover/hover.js';
 import { getBaseLayerHoverDelegate } from '@/ui/base/hover/hoverDelegate2.js';

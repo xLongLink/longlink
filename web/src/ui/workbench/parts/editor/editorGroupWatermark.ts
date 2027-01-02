@@ -3,42 +3,42 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { $, append, clearNode, h } from '@/vs/base/browser/dom.js';
+import { $, append, clearNode, h } from '@/base/browser/dom.js';
 import { ActionBar, ActionsOrientation } from '@/ui/base/actionbar/actionbar.js';
 import { BaseActionViewItem } from '@/ui/base/actionbar/actionViewItems.js';
 import { renderIcon } from '@/ui/base/iconLabel/iconLabels.js';
 import { KeybindingLabel } from '@/ui/base/keybindingLabel/keybindingLabel.js';
-import { Action, IAction } from '@/vs/base/common/actions.js';
-import { coalesce, shuffle } from '@/vs/base/common/arrays.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { isCancellationError } from '@/vs/base/common/errors.js';
-import { ResolvedKeybinding } from '@/vs/base/common/keybindings.js';
-import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { isMacintosh, isWeb, OS } from '@/vs/base/common/platform.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import { localize } from '@/vs/nls.js';
+import { Action, IAction } from '@/base/common/actions.js';
+import { coalesce, shuffle } from '@/base/common/arrays.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { isCancellationError } from '@/base/common/errors.js';
+import { ResolvedKeybinding } from '@/base/common/keybindings.js';
+import { Disposable, DisposableStore } from '@/base/common/lifecycle.js';
+import { isMacintosh, isWeb, OS } from '@/base/common/platform.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import { localize } from '@/nls.js';
 import { HiddenItemStrategy, MenuWorkbenchToolBar } from '@/ui/base/actions/toolbar.js';
-import { MenuId } from '@/vs/platform/actions/common/actions.js';
-import { CommandsRegistry, ICommandService } from '@/vs/platform/commands/common/commands.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { MenuId } from '@/platform/actions/common/actions.js';
+import { CommandsRegistry, ICommandService } from '@/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
 import {
     ContextKeyExpr,
     ContextKeyExpression,
     IContextKeyService
-} from '@/vs/platform/contextkey/common/contextkey.js';
-import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { INotificationService } from '@/vs/platform/notification/common/notification.js';
+} from '@/platform/contextkey/common/contextkey.js';
+import { IHoverService } from '@/platform/hover/browser/hover.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { INotificationService } from '@/platform/notification/common/notification.js';
 import {
     IStorageService,
     StorageScope,
     StorageTarget,
     WillSaveStateReason
-} from '@/vs/platform/storage/common/storage.js';
-import { defaultKeybindingLabelStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
-import { registerIcon } from '@/vs/platform/theme/common/iconRegistry.js';
-import { IWorkspaceContextService, WorkbenchState } from '@/vs/platform/workspace/common/workspace.js';
+} from '@/platform/storage/common/storage.js';
+import { defaultKeybindingLabelStyles } from '@/platform/theme/browser/defaultStyles.js';
+import { registerIcon } from '@/platform/theme/common/iconRegistry.js';
+import { IWorkspaceContextService, WorkbenchState } from '@/platform/workspace/common/workspace.js';
 
 interface WatermarkEntry {
     readonly id: string;

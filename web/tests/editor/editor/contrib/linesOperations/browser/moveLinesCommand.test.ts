@@ -2,16 +2,16 @@
  *  Copyright (c) Microsoft Corporation. All rights reserved.
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
-import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { Disposable, DisposableStore } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { EditorAutoIndentStrategy } from '@/vs/editor/common/config/editorOptions.js';
-import { Selection } from '@/vs/editor/common/core/selection.js';
-import { ILanguageService } from '@/vs/editor/common/languages/language.js';
-import { IndentationRule } from '@/vs/editor/common/languages/languageConfiguration.js';
-import { ILanguageConfigurationService } from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
-import { LanguageService } from '@/vs/editor/common/services/languageService.js';
-import { MoveLinesCommand } from '@/vs/editor/contrib/linesOperations/browser/moveLinesCommand.js';
+import { EditorAutoIndentStrategy } from '@/editor/common/config/editorOptions.js';
+import { Selection } from '@/editor/common/core/selection.js';
+import { ILanguageService } from '@/editor/common/languages/language.js';
+import { IndentationRule } from '@/editor/common/languages/languageConfiguration.js';
+import { ILanguageConfigurationService } from '@/editor/common/languages/languageConfigurationRegistry.js';
+import { LanguageService } from '@/editor/common/services/languageService.js';
+import { MoveLinesCommand } from '@/editor/contrib/linesOperations/browser/moveLinesCommand.js';
 import { testCommand } from '@web/tests/editor/editor/browser/testCommand.js';
 import { TestLanguageConfigurationService } from '@web/tests/editor/editor/common/modes/testLanguageConfigurationService.js';
 

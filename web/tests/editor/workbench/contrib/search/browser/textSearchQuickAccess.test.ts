@@ -5,30 +5,30 @@
 
 import assert from 'assert';
 
-import { DeferredPromise, raceCancellationError } from '@/vs/base/common/async.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { ResourceSet } from '@/vs/base/common/map.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { DeferredPromise, raceCancellationError } from '@/base/common/async.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { ResourceSet } from '@/base/common/map.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IPickerQuickAccessItem } from '@/vs/platform/quickinput/browser/pickerQuickAccess.js';
-import { IQuickPick, IQuickPickSeparator } from '@/vs/platform/quickinput/common/quickInput.js';
+import { IPickerQuickAccessItem } from '@/platform/quickinput/browser/pickerQuickAccess.js';
+import { IQuickPick, IQuickPickSeparator } from '@/platform/quickinput/common/quickInput.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
-import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
+import { IWorkspaceContextService } from '@/platform/workspace/common/workspace.js';
 import * as sinon from 'sinon';
 
-import { INotebookEditorService } from '@/vs/workbench/contrib/notebook/browser/services/notebookEditorService.js';
-import { INotebookService } from '@/vs/workbench/contrib/notebook/common/notebookService.js';
-import { TextSearchQuickAccess } from '@/vs/workbench/contrib/search/browser/quickTextSearch/textSearchQuickAccess.js';
-import { INotebookSearchService } from '@/vs/workbench/contrib/search/common/notebookSearch.js';
+import { INotebookEditorService } from '@/workbench/contrib/notebook/browser/services/notebookEditorService.js';
+import { INotebookService } from '@/workbench/contrib/notebook/common/notebookService.js';
+import { TextSearchQuickAccess } from '@/workbench/contrib/search/browser/quickTextSearch/textSearchQuickAccess.js';
+import { INotebookSearchService } from '@/workbench/contrib/search/common/notebookSearch.js';
 import {
     ISearchComplete,
     ISearchService,
     OneLineRange,
     TextSearchMatch
-} from '@/vs/workbench/services/search/common/search.js';
-import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
+} from '@/workbench/services/search/common/search.js';
+import { IViewsService } from '@/workbench/services/views/common/viewsService.js';
 import { workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 
 suite('TextSearchQuickAccess', () => {

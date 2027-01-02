@@ -5,32 +5,32 @@
 
 import assert from 'assert';
 
-import { timeout } from '@/vs/base/common/async.js';
-import { bufferToStream, VSBuffer } from '@/vs/base/common/buffer.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { isWeb } from '@/vs/base/common/platform.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { timeout } from '@/base/common/async.js';
+import { bufferToStream, VSBuffer } from '@/base/common/buffer.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { isWeb } from '@/base/common/platform.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import {
     FileChangesEvent,
     FileChangeType,
     FileOperationError,
     FileOperationResult
-} from '@/vs/platform/files/common/files.js';
-import { InMemoryFileSystemProvider } from '@/vs/platform/files/common/inMemoryFilesystemProvider.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+} from '@/platform/files/common/files.js';
+import { InMemoryFileSystemProvider } from '@/platform/files/common/inMemoryFilesystemProvider.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
 
 import {
     IStoredFileWorkingCopy,
     IStoredFileWorkingCopyModel
-} from '@/vs/workbench/services/workingCopy/common/storedFileWorkingCopy.js';
+} from '@/workbench/services/workingCopy/common/storedFileWorkingCopy.js';
 import {
     IStoredFileWorkingCopyManager,
     IStoredFileWorkingCopySaveEvent,
     StoredFileWorkingCopyManager
-} from '@/vs/workbench/services/workingCopy/common/storedFileWorkingCopyManager.js';
+} from '@/workbench/services/workingCopy/common/storedFileWorkingCopyManager.js';
 import {
     TestServiceAccessor,
     TestWillShutdownEvent,

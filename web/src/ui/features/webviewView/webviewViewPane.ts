@@ -3,39 +3,39 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { addDisposableListener, EventType, findParentWithClass, getWindow } from '@/vs/base/browser/dom.js';
-import { CancellationTokenSource } from '@/vs/base/common/cancellation.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Emitter } from '@/vs/base/common/event.js';
-import { DisposableStore, IDisposable, MutableDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { MenuId } from '@/vs/platform/actions/common/actions.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
-import { ExtensionIdentifier } from '@/vs/platform/extensions/common/extensions.js';
-import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
-import { IProgressService } from '@/vs/platform/progress/common/progress.js';
-import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { addDisposableListener, EventType, findParentWithClass, getWindow } from '@/base/browser/dom.js';
+import { CancellationTokenSource } from '@/base/common/cancellation.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { Emitter } from '@/base/common/event.js';
+import { DisposableStore, IDisposable, MutableDisposable, toDisposable } from '@/base/common/lifecycle.js';
+import { MenuId } from '@/platform/actions/common/actions.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/platform/contextview/browser/contextView.js';
+import { ExtensionIdentifier } from '@/platform/extensions/common/extensions.js';
+import { IHoverService } from '@/platform/hover/browser/hover.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { IOpenerService } from '@/platform/opener/common/opener.js';
+import { IProgressService } from '@/platform/progress/common/progress.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/platform/storage/common/storage.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
 
 import { ViewPane, ViewPaneShowActions } from '@/ui/workbench/parts/views/viewPane.js';
 import { IViewletViewOptions } from '@/ui/workbench/parts/views/viewsViewlet.js';
-import { Memento } from '@/vs/workbench/common/memento.js';
-import { IViewBadge, IViewDescriptorService } from '@/vs/workbench/common/views.js';
-import { IActivityService, NumberBadge } from '@/vs/workbench/services/activity/common/activity.js';
-import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
-import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
+import { Memento } from '@/workbench/common/memento.js';
+import { IViewBadge, IViewDescriptorService } from '@/workbench/common/views.js';
+import { IActivityService, NumberBadge } from '@/workbench/services/activity/common/activity.js';
+import { IExtensionService } from '@/workbench/services/extensions/common/extensions.js';
+import { IViewsService } from '@/workbench/services/views/common/viewsService.js';
 import {
     ExtensionKeyedWebviewOriginStore,
     IOverlayWebview,
     IWebviewService,
     WebviewContentPurpose
-} from '@/vs/workbench/contrib/webview/browser/webview.js';
-import { WebviewWindowDragMonitor } from '@/vs/workbench/contrib/webview/browser/webviewWindowDragMonitor.js';
-import { IWebviewViewService, WebviewView } from '@/vs/workbench/contrib/webviewView/browser/webviewViewService.js';
+} from '@/workbench/contrib/webview/browser/webview.js';
+import { WebviewWindowDragMonitor } from '@/workbench/contrib/webview/browser/webviewWindowDragMonitor.js';
+import { IWebviewViewService, WebviewView } from '@/workbench/contrib/webviewView/browser/webviewViewService.js';
 
 const storageKeys = { webviewState: 'webviewState' } as const;
 

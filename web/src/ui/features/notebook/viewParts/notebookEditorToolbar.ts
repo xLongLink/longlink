@@ -3,17 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as DOM from '@/vs/base/browser/dom.js';
-import { StandardMouseEvent } from '@/vs/base/browser/mouseEvent.js';
+import * as DOM from '@/base/browser/dom.js';
+import { StandardMouseEvent } from '@/base/browser/mouseEvent.js';
 import { IActionViewItem, IActionViewItemProvider } from '@/ui/base/actionbar/actionbar.js';
 import { IActionViewItemOptions } from '@/ui/base/actionbar/actionViewItems.js';
 import { DomScrollableElement } from '@/ui/base/scrollbar/scrollableElement.js';
 import { ToolBar } from '@/ui/base/toolbar/toolbar.js';
-import { IAction, Separator } from '@/vs/base/common/actions.js';
-import { disposableTimeout } from '@/vs/base/common/async.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { Disposable, IDisposable } from '@/vs/base/common/lifecycle.js';
-import { ScrollbarVisibility } from '@/vs/base/common/scrollable.js';
+import { IAction, Separator } from '@/base/common/actions.js';
+import { disposableTimeout } from '@/base/common/async.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { Disposable, IDisposable } from '@/base/common/lifecycle.js';
+import { ScrollbarVisibility } from '@/base/common/scrollable.js';
 import {
     MenuEntryActionViewItem,
     SubmenuEntryActionViewItem
@@ -29,19 +29,19 @@ import {
     MenuId,
     MenuItemAction,
     SubmenuItemAction
-} from '@/vs/platform/actions/common/actions.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
-import { WorkbenchHoverDelegate } from '@/vs/platform/hover/browser/hover.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+} from '@/platform/actions/common/actions.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/platform/contextview/browser/contextView.js';
+import { WorkbenchHoverDelegate } from '@/platform/hover/browser/hover.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
 
-import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
-import { NOTEBOOK_EDITOR_ID, NotebookSetting } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
-import { SELECT_KERNEL_ID } from '@/vs/workbench/contrib/notebook/browser/controller/coreActions.js';
-import { INotebookEditorDelegate } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
-import { NotebookOptions } from '@/vs/workbench/contrib/notebook/browser/notebookOptions.js';
+import { IEditorService } from '@/workbench/services/editor/common/editorService.js';
+import { NOTEBOOK_EDITOR_ID, NotebookSetting } from '@/workbench/contrib/notebook/common/notebookCommon.js';
+import { SELECT_KERNEL_ID } from '@/workbench/contrib/notebook/browser/controller/coreActions.js';
+import { INotebookEditorDelegate } from '@/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { NotebookOptions } from '@/workbench/contrib/notebook/browser/notebookOptions.js';
 import { ActionViewWithLabel, UnifiedSubmenuActionView } from '@/ui/features/notebook/view/cellParts/cellActionView.js';
 import { NotebooKernelActionViewItem } from '@/ui/features/notebook/viewParts/notebookKernelView.js';
 

@@ -5,25 +5,25 @@
 
 import assert from 'assert';
 
-import { asPromise } from '@/vs/base/common/async.js';
-import { VSBuffer } from '@/vs/base/common/buffer.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { asPromise } from '@/base/common/async.js';
+import { VSBuffer } from '@/base/common/buffer.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IFileContent, IFileService, IFileStat } from '@/vs/platform/files/common/files.js';
-import { INotificationService } from '@/vs/platform/notification/common/notification.js';
+import { IFileContent, IFileService, IFileStat } from '@/platform/files/common/files.js';
+import { INotificationService } from '@/platform/notification/common/notification.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
-import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
+import { IWorkspaceContextService } from '@/platform/workspace/common/workspace.js';
 
-import { IExplorerService } from '@/vs/workbench/contrib/files/browser/files.js';
-import { ExplorerItem } from '@/vs/workbench/contrib/files/common/explorerModel.js';
-import { ImageCarouselEditorInput } from '@/vs/workbench/contrib/imageCarousel/browser/imageCarouselEditorInput.js';
-import { IEditorService, MODAL_GROUP } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IExplorerService } from '@/workbench/contrib/files/browser/files.js';
+import { ExplorerItem } from '@/workbench/contrib/files/common/explorerModel.js';
+import { ImageCarouselEditorInput } from '@/workbench/contrib/imageCarousel/browser/imageCarouselEditorInput.js';
+import { IEditorService, MODAL_GROUP } from '@/workbench/services/editor/common/editorService.js';
 import { workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 import { createFileStat, NullFilesConfigurationService } from '@web/tests/editor/workbench/common/workbenchTestServices.js';
 
 // Importing the contribution registers the actions
-import '@/vs/workbench/contrib/imageCarousel/browser/imageCarousel.contribution.js';
+import '@/workbench/contrib/imageCarousel/browser/imageCarousel.contribution.js';
 
 function createExplorerItem(
     path: string,
@@ -135,7 +135,7 @@ suite('OpenImagesInCarouselFromExplorerAction', () => {
         stubExplorerService([imageItem]);
         stubEditorService();
 
-        const { CommandsRegistry } = await import('@/vs/platform/commands/common/commands.js');
+        const { CommandsRegistry } = await import('@/platform/commands/common/commands.js');
         const command = CommandsRegistry.getCommand('workbench.action.openImagesInCarousel');
         assert.ok(command, 'Command should be registered');
 
@@ -180,7 +180,7 @@ suite('OpenImagesInCarouselFromExplorerAction', () => {
         stubExplorerService([folderItem]);
         stubEditorService();
 
-        const { CommandsRegistry } = await import('@/vs/platform/commands/common/commands.js');
+        const { CommandsRegistry } = await import('@/platform/commands/common/commands.js');
         const command = CommandsRegistry.getCommand('workbench.action.openImagesInCarousel');
         assert.ok(command);
 
@@ -212,7 +212,7 @@ suite('OpenImagesInCarouselFromExplorerAction', () => {
         stubExplorerService([img1, img2, txtFile]);
         stubEditorService();
 
-        const { CommandsRegistry } = await import('@/vs/platform/commands/common/commands.js');
+        const { CommandsRegistry } = await import('@/platform/commands/common/commands.js');
         const command = CommandsRegistry.getCommand('workbench.action.openImagesInCarousel');
         assert.ok(command);
 
@@ -248,7 +248,7 @@ suite('OpenImagesInCarouselFromExplorerAction', () => {
         stubExplorerService([]);
         stubEditorService();
 
-        const { CommandsRegistry } = await import('@/vs/platform/commands/common/commands.js');
+        const { CommandsRegistry } = await import('@/platform/commands/common/commands.js');
         const command = CommandsRegistry.getCommand('workbench.action.openImagesInCarousel');
         assert.ok(command);
 
@@ -286,7 +286,7 @@ suite('OpenImagesInCarouselFromExplorerAction', () => {
         stubExplorerService([]);
         stubEditorService();
 
-        const { CommandsRegistry } = await import('@/vs/platform/commands/common/commands.js');
+        const { CommandsRegistry } = await import('@/platform/commands/common/commands.js');
         const command = CommandsRegistry.getCommand('workbench.action.openImagesInCarousel');
         assert.ok(command);
 
@@ -314,7 +314,7 @@ suite('OpenImagesInCarouselFromExplorerAction', () => {
         stubEditorService();
         stubNotificationService();
 
-        const { CommandsRegistry } = await import('@/vs/platform/commands/common/commands.js');
+        const { CommandsRegistry } = await import('@/platform/commands/common/commands.js');
         const command = CommandsRegistry.getCommand('workbench.action.openImagesInCarousel');
         assert.ok(command);
 
@@ -342,7 +342,7 @@ suite('OpenImagesInCarouselFromExplorerAction', () => {
         stubEditorService();
         stubNotificationService();
 
-        const { CommandsRegistry } = await import('@/vs/platform/commands/common/commands.js');
+        const { CommandsRegistry } = await import('@/platform/commands/common/commands.js');
         const command = CommandsRegistry.getCommand('workbench.action.openImagesInCarousel');
         assert.ok(command);
 
@@ -363,7 +363,7 @@ suite('OpenImagesInCarouselFromExplorerAction', () => {
         stubEditorService();
         stubNotificationService();
 
-        const { CommandsRegistry } = await import('@/vs/platform/commands/common/commands.js');
+        const { CommandsRegistry } = await import('@/platform/commands/common/commands.js');
         const command = CommandsRegistry.getCommand('workbench.action.openImagesInCarousel');
         assert.ok(command);
 
@@ -399,7 +399,7 @@ suite('OpenImagesInCarouselFromExplorerAction', () => {
         stubEditorService();
         stubNotificationService();
 
-        const { CommandsRegistry } = await import('@/vs/platform/commands/common/commands.js');
+        const { CommandsRegistry } = await import('@/platform/commands/common/commands.js');
         const command = CommandsRegistry.getCommand('workbench.action.openImagesInCarousel');
         assert.ok(command);
 
@@ -433,7 +433,7 @@ suite('OpenImagesInCarouselFromExplorerAction', () => {
         stubExplorerService([folderItem]);
         stubEditorService();
 
-        const { CommandsRegistry } = await import('@/vs/platform/commands/common/commands.js');
+        const { CommandsRegistry } = await import('@/platform/commands/common/commands.js');
         const command = CommandsRegistry.getCommand('workbench.action.openImagesInCarousel');
         assert.ok(command);
 
@@ -467,7 +467,7 @@ suite('OpenImagesInCarouselFromExplorerAction', () => {
         stubExplorerService([videoItem]);
         stubEditorService();
 
-        const { CommandsRegistry } = await import('@/vs/platform/commands/common/commands.js');
+        const { CommandsRegistry } = await import('@/platform/commands/common/commands.js');
         const command = CommandsRegistry.getCommand('workbench.action.openImagesInCarousel');
         assert.ok(command);
 

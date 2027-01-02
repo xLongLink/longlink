@@ -5,18 +5,18 @@
 
 import assert from 'assert';
 
-import { VSBuffer } from '@/vs/base/common/buffer.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { Disposable } from '@/vs/base/common/lifecycle.js';
-import { ManagedSettingsData } from '@/vs/base/common/policy.js';
-import { URI } from '@/vs/base/common/uri.js';
-import { IChannel } from '@/vs/base/parts/ipc/common/ipc.js';
+import { VSBuffer } from '@/base/common/buffer.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { Disposable } from '@/base/common/lifecycle.js';
+import { ManagedSettingsData } from '@/base/common/policy.js';
+import { URI } from '@/base/common/uri.js';
+import { IChannel } from '@/base/parts/ipc/common/ipc.js';
 import { runWithFakedTimers } from '@web/tests/editor/core/common/timeTravelScheduler.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { FileService } from '@/vs/platform/files/common/fileService.js';
-import { InMemoryFileSystemProvider } from '@/vs/platform/files/common/inMemoryFilesystemProvider.js';
-import { NullLogService } from '@/vs/platform/log/common/log.js';
+import { FileService } from '@/platform/files/common/fileService.js';
+import { InMemoryFileSystemProvider } from '@/platform/files/common/inMemoryFilesystemProvider.js';
+import { NullLogService } from '@/platform/log/common/log.js';
 import {
     COPILOT_ALLOW_MANAGED_HOOKS_ONLY_KEY,
     COPILOT_ALLOW_MANAGED_MCP_SERVERS_ONLY_KEY,
@@ -31,9 +31,9 @@ import {
     normalizeManagedSettings,
     pickManagedSettings,
     RawManagedSettingsData
-} from '@/vs/platform/policy/common/copilotManagedSettings.js';
-import { FileManagedSettingsChannelClient } from '@/vs/platform/policy/common/fileManagedSettingsIpc.js';
-import { FileManagedSettingsService } from '@/vs/platform/policy/common/fileManagedSettingsService.js';
+} from '@/platform/policy/common/copilotManagedSettings.js';
+import { FileManagedSettingsChannelClient } from '@/platform/policy/common/fileManagedSettingsIpc.js';
+import { FileManagedSettingsService } from '@/platform/policy/common/fileManagedSettingsService.js';
 
 suite('normalizeManagedSettings', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

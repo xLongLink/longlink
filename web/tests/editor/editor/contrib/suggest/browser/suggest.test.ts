@@ -4,17 +4,17 @@ import assert from 'assert';
  *  Copyright (c) Microsoft Corporation. All rights reserved.
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { IDisposable } from '@/vs/base/common/lifecycle.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { IDisposable } from '@/base/common/lifecycle.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { Position } from '@/vs/editor/common/core/position.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { LanguageFeatureRegistry } from '@/vs/editor/common/languageFeatureRegistry.js';
-import { CompletionItemKind, CompletionItemProvider } from '@/vs/editor/common/languages.js';
-import { TextModel } from '@/vs/editor/common/model/textModel.js';
-import { CompletionOptions, provideSuggestionItems } from '@/vs/editor/contrib/suggest/browser/suggest.js';
+import { Position } from '@/editor/common/core/position.js';
+import { Range } from '@/editor/common/core/range.js';
+import { LanguageFeatureRegistry } from '@/editor/common/languageFeatureRegistry.js';
+import { CompletionItemKind, CompletionItemProvider } from '@/editor/common/languages.js';
+import { TextModel } from '@/editor/common/model/textModel.js';
+import { CompletionOptions, provideSuggestionItems } from '@/editor/contrib/suggest/browser/suggest.js';
 import { createTextModel } from '@web/tests/editor/editor/common/testTextModel.js';
 
 suite('Suggest', function () {

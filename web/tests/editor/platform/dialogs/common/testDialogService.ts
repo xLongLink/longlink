@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise } from '@/vs/base/common/async.js';
-import { Event } from '@/vs/base/common/event.js';
-import Severity from '@/vs/base/common/severity.js';
+import { asPromise } from '@/base/common/async.js';
+import { Event } from '@/base/common/event.js';
+import Severity from '@/base/common/severity.js';
 
 import {
     IConfirmation,
@@ -18,7 +18,7 @@ import {
     IPromptResultWithCancel,
     IPromptWithCustomCancel,
     IPromptWithDefaultCancel
-} from '@/vs/platform/dialogs/common/dialogs.js';
+} from '@/platform/dialogs/common/dialogs.js';
 
 export class TestDialogService implements IDialogService {
     declare readonly _serviceBrand: undefined;

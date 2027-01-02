@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { Disposable, DisposableStore, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { Disposable, DisposableStore, IDisposable } from '@/base/common/lifecycle.js';
 import { Embedding, nextMacrotask } from '@web/tests/editor/core/common/virtualScheduling/embedding.js';
 import { TimeApi } from '@web/tests/editor/core/common/virtualScheduling/timeApi.js';
 import { ROOT_TRACE, TraceContext } from '@web/tests/editor/core/common/virtualScheduling/trace.js';

@@ -3,57 +3,57 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as DOM from '@/vs/base/browser/dom.js';
-import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import * as DOM from '@/base/browser/dom.js';
+import { StandardKeyboardEvent } from '@/base/browser/keyboardEvent.js';
 import { alert } from '@/ui/base/aria/aria.js';
-import { Delayer, RunOnceScheduler } from '@/vs/base/common/async.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { handleAsync, onUnexpectedError } from '@/vs/base/common/errors.js';
-import { KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
-import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { assertReturnsDefined } from '@/vs/base/common/types.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { Delayer, RunOnceScheduler } from '@/base/common/async.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { handleAsync, onUnexpectedError } from '@/base/common/errors.js';
+import { KeyCode, KeyMod } from '@/base/common/keyCodes.js';
+import { DisposableStore, toDisposable } from '@/base/common/lifecycle.js';
+import { assertReturnsDefined } from '@/base/common/types.js';
+import { URI } from '@/base/common/uri.js';
 import '@/ui/features/searchEditor/media/searchEditor.css';
 import { getDefaultHoverDelegate } from '@/ui/base/hover/hoverDelegateFactory.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import { localize } from '@/vs/nls.js';
-import { EditorExtensionsRegistry, IEditorContributionDescription } from '@/vs/editor/browser/editorExtensions.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import { localize } from '@/nls.js';
+import { EditorExtensionsRegistry, IEditorContributionDescription } from '@/editor/browser/editorExtensions.js';
 import { ICodeEditorWidgetOptions } from '@/ui/editor/widget/codeEditor/codeEditorWidget.js';
-import { Position } from '@/vs/editor/common/core/position.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { Selection } from '@/vs/editor/common/core/selection.js';
-import { ICodeEditorViewState } from '@/vs/editor/common/editorCommon.js';
-import { IModelService } from '@/vs/editor/common/services/model.js';
-import { ITextResourceConfigurationService } from '@/vs/editor/common/services/textResourceConfiguration.js';
-import { ReferencesController } from '@/vs/editor/contrib/gotoSymbol/browser/peek/referencesController.js';
-import { UnusualLineTerminatorsDetector } from '@/vs/editor/contrib/unusualLineTerminators/browser/unusualLineTerminators.js';
-import { ICommandService } from '@/vs/platform/commands/common/commands.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IContextViewService } from '@/vs/platform/contextview/browser/contextView.js';
-import { IEditorOptions } from '@/vs/platform/editor/common/editor.js';
-import { IFileService } from '@/vs/platform/files/common/files.js';
-import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
-import { ILabelService } from '@/vs/platform/label/common/label.js';
-import { ILogService } from '@/vs/platform/log/common/log.js';
-import { INotificationService } from '@/vs/platform/notification/common/notification.js';
-import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
-import { IEditorProgressService, LongRunningOperation } from '@/vs/platform/progress/common/progress.js';
-import { IStorageService } from '@/vs/platform/storage/common/storage.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
-import { defaultToggleStyles, getInputBoxStyle } from '@/vs/platform/theme/browser/defaultStyles.js';
-import { inputBorder, registerColor } from '@/vs/platform/theme/common/colorRegistry.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
-import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
+import { Position } from '@/editor/common/core/position.js';
+import { Range } from '@/editor/common/core/range.js';
+import { Selection } from '@/editor/common/core/selection.js';
+import { ICodeEditorViewState } from '@/editor/common/editorCommon.js';
+import { IModelService } from '@/editor/common/services/model.js';
+import { ITextResourceConfigurationService } from '@/editor/common/services/textResourceConfiguration.js';
+import { ReferencesController } from '@/editor/contrib/gotoSymbol/browser/peek/referencesController.js';
+import { UnusualLineTerminatorsDetector } from '@/editor/contrib/unusualLineTerminators/browser/unusualLineTerminators.js';
+import { ICommandService } from '@/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextKey, IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IContextViewService } from '@/platform/contextview/browser/contextView.js';
+import { IEditorOptions } from '@/platform/editor/common/editor.js';
+import { IFileService } from '@/platform/files/common/files.js';
+import { IHoverService } from '@/platform/hover/browser/hover.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { ServiceCollection } from '@/platform/instantiation/common/serviceCollection.js';
+import { ILabelService } from '@/platform/label/common/label.js';
+import { ILogService } from '@/platform/log/common/log.js';
+import { INotificationService } from '@/platform/notification/common/notification.js';
+import { IOpenerService } from '@/platform/opener/common/opener.js';
+import { IEditorProgressService, LongRunningOperation } from '@/platform/progress/common/progress.js';
+import { IStorageService } from '@/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
+import { defaultToggleStyles, getInputBoxStyle } from '@/platform/theme/browser/defaultStyles.js';
+import { inputBorder, registerColor } from '@/platform/theme/common/colorRegistry.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
+import { IWorkspaceContextService } from '@/platform/workspace/common/workspace.js';
 
 import { AbstractTextCodeEditor } from '@/ui/workbench/parts/editor/textCodeEditor.js';
-import { EditorInputCapabilities, IEditorOpenContext } from '@/vs/workbench/common/editor.js';
-import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
-import { IEditorGroup, IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
-import { ITextQueryBuilderOptions, QueryBuilder } from '@/vs/workbench/services/search/common/queryBuilder.js';
+import { EditorInputCapabilities, IEditorOpenContext } from '@/workbench/common/editor.js';
+import { EditorInput } from '@/workbench/common/editor/editorInput.js';
+import { IEditorGroup, IEditorGroupsService } from '@/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/workbench/services/editor/common/editorService.js';
+import { ITextQueryBuilderOptions, QueryBuilder } from '@/workbench/services/search/common/queryBuilder.js';
 import {
     DEFAULT_MAX_SEARCH_RESULTS,
     IPatternInfo,
@@ -61,19 +61,19 @@ import {
     ISearchConfigurationProperties,
     ITextQuery,
     SearchSortOrder
-} from '@/vs/workbench/services/search/common/search.js';
-import { TextSearchCompleteMessage } from '@/vs/workbench/services/search/common/searchExtTypes.js';
+} from '@/workbench/services/search/common/search.js';
+import { TextSearchCompleteMessage } from '@/workbench/services/search/common/searchExtTypes.js';
 import { ExcludePatternInputWidget, IncludePatternInputWidget } from '@/ui/features/search/patternInputWidget.js';
-import { searchDetailsIcon } from '@/vs/workbench/contrib/search/browser/searchIcons.js';
+import { searchDetailsIcon } from '@/workbench/contrib/search/browser/searchIcons.js';
 import { renderSearchMessage } from '@/ui/features/search/searchMessage.js';
-import { SearchModelImpl } from '@/vs/workbench/contrib/search/browser/searchTreeModel/searchModel.js';
-import { ISearchResult } from '@/vs/workbench/contrib/search/browser/searchTreeModel/searchTreeCommon.js';
+import { SearchModelImpl } from '@/workbench/contrib/search/browser/searchTreeModel/searchModel.js';
+import { ISearchResult } from '@/workbench/contrib/search/browser/searchTreeModel/searchTreeCommon.js';
 import { SearchWidget } from '@/ui/features/search/searchWidget.js';
-import { SearchContext } from '@/vs/workbench/contrib/search/common/constants.js';
-import { getOutOfWorkspaceEditorResources } from '@/vs/workbench/contrib/search/common/search.js';
-import { FILE_LINE_REGEX, InSearchEditor, RESULT_LINE_REGEX, SearchConfiguration, SearchEditorID, SearchEditorInputTypeId } from '@/vs/workbench/contrib/searchEditor/browser/constants.js';
-import type { SearchEditorInput } from '@/vs/workbench/contrib/searchEditor/browser/searchEditorInput.js';
-import { serializeSearchResultForEditor } from '@/vs/workbench/contrib/searchEditor/browser/searchEditorSerialization.js';
+import { SearchContext } from '@/workbench/contrib/search/common/constants.js';
+import { getOutOfWorkspaceEditorResources } from '@/workbench/contrib/search/common/search.js';
+import { FILE_LINE_REGEX, InSearchEditor, RESULT_LINE_REGEX, SearchConfiguration, SearchEditorID, SearchEditorInputTypeId } from '@/workbench/contrib/searchEditor/browser/constants.js';
+import type { SearchEditorInput } from '@/workbench/contrib/searchEditor/browser/searchEditorInput.js';
+import { serializeSearchResultForEditor } from '@/workbench/contrib/searchEditor/browser/searchEditorSerialization.js';
 
 const DEFAULT_QUERY_EDITOR_LAYOUT_OFFSET = 28;
 

@@ -5,16 +5,16 @@
 
 import assert from 'assert';
 
-import { $, append, Dimension } from '@/vs/base/browser/dom.js';
+import { $, append, Dimension } from '@/base/browser/dom.js';
 import { PaneView } from '@/ui/base/splitview/paneview.js';
-import { mainWindow } from '@/vs/base/browser/window.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { Event } from '@/vs/base/common/event.js';
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { mainWindow } from '@/base/browser/window.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { Event } from '@/base/common/event.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
-import { IConstructorSignature } from '@/vs/platform/instantiation/common/instantiation.js';
+import { SyncDescriptor } from '@/platform/instantiation/common/descriptors.js';
+import { IConstructorSignature } from '@/platform/instantiation/common/instantiation.js';
 import { spy } from 'sinon';
 
 import { IViewPaneOptions, ViewPane } from '@/ui/workbench/parts/views/viewPane.js';
@@ -24,11 +24,11 @@ import {
     IViewDescriptorService,
     ViewContainer,
     ViewContainerLocation
-} from '@/vs/workbench/common/views.js';
-import { ActivityService } from '@/vs/workbench/services/activity/browser/activityService.js';
-import { IActivityService } from '@/vs/workbench/services/activity/common/activity.js';
-import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
-import { IWorkbenchLayoutService, Position } from '@/vs/workbench/services/layout/browser/layoutService.js';
+} from '@/workbench/common/views.js';
+import { ActivityService } from '@/workbench/services/activity/browser/activityService.js';
+import { IActivityService } from '@/workbench/services/activity/common/activity.js';
+import { IExtensionService } from '@/workbench/services/extensions/common/extensions.js';
+import { IWorkbenchLayoutService, Position } from '@/workbench/services/layout/browser/layoutService.js';
 import { TestLayoutService, workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 
 suite('ViewPaneContainer', () => {

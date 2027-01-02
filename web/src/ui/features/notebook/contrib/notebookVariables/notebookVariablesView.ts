@@ -4,43 +4,43 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { ITreeContextMenuEvent } from '@/ui/base/tree/tree.js';
-import { RunOnceScheduler } from '@/vs/base/common/async.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import type { FuzzyScore } from '@/vs/base/common/filters.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { RunOnceScheduler } from '@/base/common/async.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import type { FuzzyScore } from '@/base/common/filters.js';
+import { URI } from '@/base/common/uri.js';
 import { getFlatContextMenuActions } from '@/ui/base/actions/menuEntryActionViewItem.js';
-import { IMenuService, MenuId } from '@/vs/platform/actions/common/actions.js';
-import { ICommandService } from '@/vs/platform/commands/common/commands.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
-import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { WorkbenchAsyncDataTree } from '@/vs/platform/list/browser/listService.js';
-import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
-import { IQuickInputService } from '@/vs/platform/quickinput/common/quickInput.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { IMenuService, MenuId } from '@/platform/actions/common/actions.js';
+import { ICommandService } from '@/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/platform/contextview/browser/contextView.js';
+import { IHoverService } from '@/platform/hover/browser/hover.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { WorkbenchAsyncDataTree } from '@/platform/list/browser/listService.js';
+import { IOpenerService } from '@/platform/opener/common/opener.js';
+import { IQuickInputService } from '@/platform/quickinput/common/quickInput.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
 
 import { IViewPaneOptions, ViewPane } from '@/ui/workbench/parts/views/viewPane.js';
-import { IEditorCloseEvent, IEditorPane } from '@/vs/workbench/common/editor.js';
-import { IViewDescriptorService } from '@/vs/workbench/common/views.js';
-import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
-import { NotebookTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
-import { isCompositeNotebookEditorInput } from '@/vs/workbench/contrib/notebook/common/notebookEditorInput.js';
+import { IEditorCloseEvent, IEditorPane } from '@/workbench/common/editor.js';
+import { IViewDescriptorService } from '@/workbench/common/views.js';
+import { IEditorService } from '@/workbench/services/editor/common/editorService.js';
+import { NotebookTextModel } from '@/workbench/contrib/notebook/common/model/notebookTextModel.js';
+import { isCompositeNotebookEditorInput } from '@/workbench/contrib/notebook/common/notebookEditorInput.js';
 import {
     ICellExecutionStateChangedEvent,
     IExecutionStateChangedEvent,
     INotebookExecutionStateService
-} from '@/vs/workbench/contrib/notebook/common/notebookExecutionStateService.js';
-import { INotebookKernelService } from '@/vs/workbench/contrib/notebook/common/notebookKernelService.js';
-import { getNotebookEditorFromEditorPane } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+} from '@/workbench/contrib/notebook/common/notebookExecutionStateService.js';
+import { INotebookKernelService } from '@/workbench/contrib/notebook/common/notebookKernelService.js';
+import { getNotebookEditorFromEditorPane } from '@/workbench/contrib/notebook/browser/notebookBrowser.js';
 import {
     IEmptyScope,
     INotebookScope,
     INotebookVariableElement,
     NotebookVariableDataSource
-} from '@/vs/workbench/contrib/notebook/browser/contrib/notebookVariables/notebookVariablesDataSource.js';
+} from '@/workbench/contrib/notebook/browser/contrib/notebookVariables/notebookVariablesDataSource.js';
 import {
     NOTEBOOK_TITLE,
     NotebookVariableAccessibilityProvider,

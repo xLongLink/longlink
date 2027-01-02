@@ -5,49 +5,49 @@
 
 import assert from 'assert';
 
-import { asPromise, DeferredPromise, timeout } from '@/vs/base/common/async.js';
-import { VSBuffer } from '@/vs/base/common/buffer.js';
-import { errorHandler, onUnexpectedError, setUnexpectedErrorHandler } from '@/vs/base/common/errors.js';
-import { Event } from '@/vs/base/common/event.js';
-import { hash } from '@/vs/base/common/hash.js';
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
-import { Schemas } from '@/vs/base/common/network.js';
-import { isMacintosh } from '@/vs/base/common/platform.js';
-import { PolicyCategory } from '@/vs/base/common/policy.js';
-import { basename, dirname, joinPath } from '@/vs/base/common/resources.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { asPromise, DeferredPromise, timeout } from '@/base/common/async.js';
+import { VSBuffer } from '@/base/common/buffer.js';
+import { errorHandler, onUnexpectedError, setUnexpectedErrorHandler } from '@/base/common/errors.js';
+import { Event } from '@/base/common/event.js';
+import { hash } from '@/base/common/hash.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
+import { Schemas } from '@/base/common/network.js';
+import { isMacintosh } from '@/base/common/platform.js';
+import { PolicyCategory } from '@/base/common/policy.js';
+import { basename, dirname, joinPath } from '@/base/common/resources.js';
+import { URI } from '@/base/common/uri.js';
 import { runWithFakedTimers } from '@web/tests/editor/core/common/timeTravelScheduler.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ITextModelService } from '@/vs/editor/common/services/resolverService.js';
+import { ITextModelService } from '@/editor/common/services/resolverService.js';
 import {
     ConfigurationTarget,
     IConfigurationChangeEvent,
     IConfigurationService,
     IConfigurationUpdateOptions
-} from '@/vs/platform/configuration/common/configuration.js';
+} from '@/platform/configuration/common/configuration.js';
 import {
     ConfigurationScope,
     Extensions as ConfigurationExtensions,
     IConfigurationNode,
     IConfigurationRegistry,
     keyFromOverrideIdentifiers
-} from '@/vs/platform/configuration/common/configurationRegistry.js';
-import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
-import { IFileService } from '@/vs/platform/files/common/files.js';
-import { FileService } from '@/vs/platform/files/common/fileService.js';
-import { InMemoryFileSystemProvider } from '@/vs/platform/files/common/inMemoryFilesystemProvider.js';
-import { NullLogService } from '@/vs/platform/log/common/log.js';
-import { FilePolicyService } from '@/vs/platform/policy/common/filePolicyService.js';
-import { NullPolicyService } from '@/vs/platform/policy/common/policy.js';
-import { Registry } from '@/vs/platform/registry/common/platform.js';
+} from '@/platform/configuration/common/configurationRegistry.js';
+import { IEnvironmentService } from '@/platform/environment/common/environment.js';
+import { IFileService } from '@/platform/files/common/files.js';
+import { FileService } from '@/platform/files/common/fileService.js';
+import { InMemoryFileSystemProvider } from '@/platform/files/common/inMemoryFilesystemProvider.js';
+import { NullLogService } from '@/platform/log/common/log.js';
+import { FilePolicyService } from '@/platform/policy/common/filePolicyService.js';
+import { NullPolicyService } from '@/platform/policy/common/policy.js';
+import { Registry } from '@/platform/registry/common/platform.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
-import { UriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentityService.js';
-import { FileUserDataProvider } from '@/vs/platform/userData/common/fileUserDataProvider.js';
+import { UriIdentityService } from '@/platform/uriIdentity/common/uriIdentityService.js';
+import { FileUserDataProvider } from '@/platform/userData/common/fileUserDataProvider.js';
 import {
     IUserDataProfilesService,
     toUserDataProfile,
     UserDataProfilesService
-} from '@/vs/platform/userDataProfile/common/userDataProfile.js';
+} from '@/platform/userDataProfile/common/userDataProfile.js';
 import {
     IAnyWorkspaceIdentifier,
     ISingleFolderWorkspaceIdentifier,
@@ -56,30 +56,30 @@ import {
     IWorkspaceIdentifier,
     WorkbenchMode,
     WorkbenchState
-} from '@/vs/platform/workspace/common/workspace.js';
+} from '@/platform/workspace/common/workspace.js';
 import * as sinon from 'sinon';
 
-import { WorkspaceService } from '@/vs/workbench/services/configuration/browser/configurationService.js';
+import { WorkspaceService } from '@/workbench/services/configuration/browser/configurationService.js';
 import {
     APPLY_ALL_PROFILES_SETTING,
     IConfigurationCache
-} from '@/vs/workbench/services/configuration/common/configuration.js';
-import { ConfigurationEditingErrorCode } from '@/vs/workbench/services/configuration/common/configurationEditing.js';
-import { IJSONEditingService } from '@/vs/workbench/services/configuration/common/jsonEditing.js';
-import { JSONEditingService } from '@/vs/workbench/services/configuration/common/jsonEditingService.js';
+} from '@/workbench/services/configuration/common/configuration.js';
+import { ConfigurationEditingErrorCode } from '@/workbench/services/configuration/common/configurationEditing.js';
+import { IJSONEditingService } from '@/workbench/services/configuration/common/jsonEditing.js';
+import { JSONEditingService } from '@/workbench/services/configuration/common/jsonEditingService.js';
 import {
     BrowserWorkbenchEnvironmentService,
     IBrowserWorkbenchEnvironmentService
-} from '@/vs/workbench/services/environment/browser/environmentService.js';
-import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+} from '@/workbench/services/environment/browser/environmentService.js';
+import { IWorkbenchEnvironmentService } from '@/workbench/services/environment/common/environmentService.js';
 import {
     IKeybindingEditingService,
     KeybindingsEditingService
-} from '@/vs/workbench/services/keybinding/common/keybindingEditing.js';
-import { ITextFileService } from '@/vs/workbench/services/textfile/common/textfiles.js';
-import { TextModelResolverService } from '@/vs/workbench/services/textmodelResolver/common/textModelResolverService.js';
-import { IUserDataProfileService } from '@/vs/workbench/services/userDataProfile/common/userDataProfile.js';
-import { UserDataProfileService } from '@/vs/workbench/services/userDataProfile/common/userDataProfileService.js';
+} from '@/workbench/services/keybinding/common/keybindingEditing.js';
+import { ITextFileService } from '@/workbench/services/textfile/common/textfiles.js';
+import { TextModelResolverService } from '@/workbench/services/textmodelResolver/common/textModelResolverService.js';
+import { IUserDataProfileService } from '@/workbench/services/userDataProfile/common/userDataProfile.js';
+import { UserDataProfileService } from '@/workbench/services/userDataProfile/common/userDataProfileService.js';
 import {
     TestEnvironmentService,
     TestTextFileService,

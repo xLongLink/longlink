@@ -5,53 +5,53 @@
 
 import assert from 'assert';
 
-import { $, append, getWindow } from '@/vs/base/browser/dom.js';
+import { $, append, getWindow } from '@/base/browser/dom.js';
 import { CountBadge } from '@/ui/base/countBadge/countBadge.js';
 import { IDelayedHoverAtMouseOptions } from '@/ui/base/hover/hover.js';
 import { AsyncDataTree } from '@/ui/base/tree/asyncDataTree.js';
 import { ITreeNode } from '@/ui/base/tree/tree.js';
-import { mainWindow } from '@/vs/base/browser/window.js';
-import { asPromise, DeferredPromise } from '@/vs/base/common/async.js';
-import { Event } from '@/vs/base/common/event.js';
-import { FuzzyScore } from '@/vs/base/common/filters.js';
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
-import { observableValue } from '@/vs/base/common/observable.js';
-import { isMacintosh, isWindows } from '@/vs/base/common/platform.js';
-import { ResourceTree } from '@/vs/base/common/resourceTree.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { mainWindow } from '@/base/browser/window.js';
+import { asPromise, DeferredPromise } from '@/base/common/async.js';
+import { Event } from '@/base/common/event.js';
+import { FuzzyScore } from '@/base/common/filters.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
+import { observableValue } from '@/base/common/observable.js';
+import { isMacintosh, isWindows } from '@/base/common/platform.js';
+import { ResourceTree } from '@/base/common/resourceTree.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ICodeEditor, IDiffEditor } from '@/vs/editor/browser/editorBrowser.js';
-import { IRange, Range } from '@/vs/editor/common/core/range.js';
-import { ISelection, Selection } from '@/vs/editor/common/core/selection.js';
-import { EditorType, ScrollType } from '@/vs/editor/common/editorCommon.js';
-import { StructuralDiffClassification, StructuralDiffProvider, SymbolKind } from '@/vs/editor/common/languages.js';
-import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
-import { LanguageFeaturesService } from '@/vs/editor/common/services/languageFeaturesService.js';
-import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
-import { isICommandActionToggleInfo } from '@/vs/platform/action/common/action.js';
-import { isIMenuItem, MenuId, MenuRegistry } from '@/vs/platform/actions/common/actions.js';
-import { CommandsRegistry, ICommandService } from '@/vs/platform/commands/common/commands.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { ContextKeyService } from '@/vs/platform/contextkey/browser/contextKeyService.js';
-import { IEditorOptions } from '@/vs/platform/editor/common/editor.js';
-import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { ILabelService } from '@/vs/platform/label/common/label.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { ICodeEditor, IDiffEditor } from '@/editor/browser/editorBrowser.js';
+import { IRange, Range } from '@/editor/common/core/range.js';
+import { ISelection, Selection } from '@/editor/common/core/selection.js';
+import { EditorType, ScrollType } from '@/editor/common/editorCommon.js';
+import { StructuralDiffClassification, StructuralDiffProvider, SymbolKind } from '@/editor/common/languages.js';
+import { ILanguageFeaturesService } from '@/editor/common/services/languageFeatures.js';
+import { LanguageFeaturesService } from '@/editor/common/services/languageFeaturesService.js';
+import { IAccessibilityService } from '@/platform/accessibility/common/accessibility.js';
+import { isICommandActionToggleInfo } from '@/platform/action/common/action.js';
+import { isIMenuItem, MenuId, MenuRegistry } from '@/platform/actions/common/actions.js';
+import { CommandsRegistry, ICommandService } from '@/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { ContextKeyService } from '@/platform/contextkey/browser/contextKeyService.js';
+import { IEditorOptions } from '@/platform/editor/common/editor.js';
+import { IHoverService } from '@/platform/hover/browser/hover.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { ILabelService } from '@/platform/label/common/label.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { NullHoverService } from '@web/tests/editor/platform/hover/browser/nullHoverService.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
-import { getCountBadgeStyle } from '@/vs/platform/theme/browser/defaultStyles.js';
+import { getCountBadgeStyle } from '@/platform/theme/browser/defaultStyles.js';
 
 import { DEFAULT_LABELS_CONTAINER, ResourceLabels } from '@/ui/workbench/labels.js';
-import { DEFAULT_EDITOR_ASSOCIATION, ITextDiffEditorPane, IUntypedEditorInput } from '@/vs/workbench/common/editor.js';
-import { SCMAccessibilityHelp } from '@/vs/workbench/contrib/scm/browser/scmAccessibilityHelp.js';
+import { DEFAULT_EDITOR_ASSOCIATION, ITextDiffEditorPane, IUntypedEditorInput } from '@/workbench/common/editor.js';
+import { SCMAccessibilityHelp } from '@/workbench/contrib/scm/browser/scmAccessibilityHelp.js';
 import {
     openSCMStructuralDiff,
     SCMStructuralDiffRenderer
 } from '@/ui/features/scm/scmStructuralDiffRenderer.js';
-import { ContextKeys } from '@/vs/workbench/contrib/scm/browser/scmViewActions.js';
+import { ContextKeys } from '@/workbench/contrib/scm/browser/scmViewActions.js';
 import {
     getSCMTreeTwistieCssClass,
     isSCMTreeElementCollapsedByDefault,
@@ -69,16 +69,16 @@ import {
     ISCMResourceGroup,
     ISCMViewService,
     ViewMode
-} from '@/vs/workbench/contrib/scm/common/scm.js';
+} from '@/workbench/contrib/scm/common/scm.js';
 import {
     SCMStructuralDiffElement,
     SCMStructuralDiffModel,
     SCMStructuralDiffNode
-} from '@/vs/workbench/contrib/scm/common/scmStructuralDiff.js';
-import { DecorationsService } from '@/vs/workbench/services/decorations/browser/decorationsService.js';
-import { IDecorationsService } from '@/vs/workbench/services/decorations/common/decorations.js';
-import { IEditorService, PreferredGroup, SIDE_GROUP } from '@/vs/workbench/services/editor/common/editorService.js';
-import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
+} from '@/workbench/contrib/scm/common/scmStructuralDiff.js';
+import { DecorationsService } from '@/workbench/services/decorations/browser/decorationsService.js';
+import { IDecorationsService } from '@/workbench/services/decorations/common/decorations.js';
+import { IEditorService, PreferredGroup, SIDE_GROUP } from '@/workbench/services/editor/common/editorService.js';
+import { IViewsService } from '@/workbench/services/views/common/viewsService.js';
 import { workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 import '@/ui/features/modernUI/media/fontRamp.css';
 import '@/ui/features/modernUI/media/padding.css';

@@ -6,18 +6,18 @@
 import assert from 'assert';
 
 import { Direction } from '@/ui/base/grid/grid.js';
-import { asPromise } from '@/vs/base/common/async.js';
+import { asPromise } from '@/base/common/async.js';
 import { upcastPartial } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { CommandsRegistry, ICommandService } from '@/vs/platform/commands/common/commands.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { CommandsRegistry, ICommandService } from '@/platform/commands/common/commands.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 
-import { NAVIGATE_VIEW_COMMANDS } from '@/vs/workbench/browser/actions/navigationActions.js';
-import { ViewContainerLocation } from '@/vs/workbench/common/views.js';
-import { IEditorGroup, IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IWorkbenchLayoutService, Parts } from '@/vs/workbench/services/layout/browser/layoutService.js';
-import { IPaneCompositePartService } from '@/vs/workbench/services/panecomposite/browser/panecomposite.js';
+import { NAVIGATE_VIEW_COMMANDS } from '@/workbench/browser/actions/navigationActions.js';
+import { ViewContainerLocation } from '@/workbench/common/views.js';
+import { IEditorGroup, IEditorGroupsService } from '@/workbench/services/editor/common/editorGroupsService.js';
+import { IWorkbenchLayoutService, Parts } from '@/workbench/services/layout/browser/layoutService.js';
+import { IPaneCompositePartService } from '@/workbench/services/panecomposite/browser/panecomposite.js';
 
 suite('Navigate to the view on the left or right', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

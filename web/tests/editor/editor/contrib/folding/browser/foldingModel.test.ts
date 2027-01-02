@@ -4,16 +4,16 @@
  *--------------------------------------------------------------------------------------------*/
 import assert from 'assert';
 
-import { escapeRegExpCharacters } from '@/vs/base/common/strings.js';
+import { escapeRegExpCharacters } from '@/base/common/strings.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { EditOperation } from '@/vs/editor/common/core/editOperation.js';
-import { Position } from '@/vs/editor/common/core/position.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { Selection } from '@/vs/editor/common/core/selection.js';
-import { IModelDecorationsChangeAccessor, ITextModel, TrackedRangeStickiness } from '@/vs/editor/common/model.js';
-import { ModelDecorationOptions } from '@/vs/editor/common/model/textModel.js';
-import { toSelectedLines } from '@/vs/editor/contrib/folding/browser/folding.js';
+import { EditOperation } from '@/editor/common/core/editOperation.js';
+import { Position } from '@/editor/common/core/position.js';
+import { Range } from '@/editor/common/core/range.js';
+import { Selection } from '@/editor/common/core/selection.js';
+import { IModelDecorationsChangeAccessor, ITextModel, TrackedRangeStickiness } from '@/editor/common/model.js';
+import { ModelDecorationOptions } from '@/editor/common/model/textModel.js';
+import { toSelectedLines } from '@/editor/contrib/folding/browser/folding.js';
 import {
     FoldingModel,
     getNextFoldLine,
@@ -25,14 +25,14 @@ import {
     setCollapseStateLevelsDown,
     setCollapseStateLevelsUp,
     setCollapseStateUp
-} from '@/vs/editor/contrib/folding/browser/foldingModel.js';
+} from '@/editor/contrib/folding/browser/foldingModel.js';
 import {
     FoldingRegion,
     FoldingRegions,
     FoldRange,
     FoldSource
-} from '@/vs/editor/contrib/folding/browser/foldingRanges.js';
-import { computeRanges } from '@/vs/editor/contrib/folding/browser/indentRangeProvider.js';
+} from '@/editor/contrib/folding/browser/foldingRanges.js';
+import { computeRanges } from '@/editor/contrib/folding/browser/indentRangeProvider.js';
 import { createTextModel } from '@web/tests/editor/editor/common/testTextModel.js';
 
 interface ExpectedRegion {

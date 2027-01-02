@@ -5,14 +5,14 @@
 
 import { deepEqual, deepStrictEqual, strictEqual } from 'assert';
 
-import { importXterm } from '@/vs/workbench/contrib/terminal/browser/xterm/xtermAddonImporter.js';
-import { Emitter } from '@/vs/base/common/event.js';
+import { importXterm } from '@/workbench/contrib/terminal/browser/xterm/xtermAddonImporter.js';
+import { Emitter } from '@/base/common/event.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { PartialCommandDetectionCapability } from '@/vs/platform/terminal/common/capabilities/partialCommandDetectionCapability.js';
+import { PartialCommandDetectionCapability } from '@/platform/terminal/common/capabilities/partialCommandDetectionCapability.js';
 import { TestXtermLogger } from '@web/tests/editor/platform/terminal/common/terminalTestHelpers.js';
 import type { IMarker, Terminal } from '@xterm/xterm';
 
-import { writeP } from '@/vs/workbench/contrib/terminal/browser/terminalTestHelpers.js';
+import { writeP } from '@/workbench/contrib/terminal/browser/terminalTestHelpers.js';
 
 suite('PartialCommandDetectionCapability', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

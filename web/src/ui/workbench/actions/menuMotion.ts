@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IContextMenuDelegate } from '@/vs/base/browser/contextmenu.js';
+import { IContextMenuDelegate } from '@/base/browser/contextmenu.js';
 import {
     CONTEXT_VIEW_MENU_MOTION_ANCESTOR_CLASSES,
     CONTEXT_VIEW_MENU_MOTION_CLASS,

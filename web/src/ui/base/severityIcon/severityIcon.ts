@@ -4,9 +4,9 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@/ui/base/severityIcon/media/severityIcon.css';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import Severity from '@/vs/base/common/severity.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { Codicon } from '@/base/common/codicons.js';
+import Severity from '@/base/common/severity.js';
+import { ThemeIcon } from '@/base/common/themables.js';
 
 export const SeverityIcon = {
     className(severity: Severity): string {

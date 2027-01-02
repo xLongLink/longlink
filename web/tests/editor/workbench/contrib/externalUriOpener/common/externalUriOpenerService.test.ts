@@ -5,23 +5,23 @@
 
 import assert from 'assert';
 
-import { asPromise, AsyncIterableObject } from '@/vs/base/common/async.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { CancellationError } from '@/vs/base/common/errors.js';
-import { Disposable } from '@/vs/base/common/lifecycle.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { asPromise, AsyncIterableObject } from '@/base/common/async.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { CancellationError } from '@/base/common/errors.js';
+import { Disposable } from '@/base/common/lifecycle.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ExternalUriOpenerPriority } from '@/vs/editor/common/languages.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { ViewColumn } from '@/vs/platform/editor/common/editor.js';
-import { ILogService, NullLogService } from '@/vs/platform/log/common/log.js';
-import { IOpenerService, OpenOptions } from '@/vs/platform/opener/common/opener.js';
+import { ExternalUriOpenerPriority } from '@/editor/common/languages.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { ViewColumn } from '@/platform/editor/common/editor.js';
+import { ILogService, NullLogService } from '@/platform/log/common/log.js';
+import { IOpenerService, OpenOptions } from '@/platform/opener/common/opener.js';
 import {
     IPickOptions,
     IQuickInputService,
     IQuickPickItem,
     QuickPickInput
-} from '@/vs/platform/quickinput/common/quickInput.js';
+} from '@/platform/quickinput/common/quickInput.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 
@@ -30,7 +30,7 @@ import {
     IExternalOpenerProvider,
     IExternalUriOpener,
     ILinkHandler
-} from '@/vs/workbench/contrib/externalUriOpener/common/externalUriOpenerService.js';
+} from '@/workbench/contrib/externalUriOpener/common/externalUriOpenerService.js';
 
 class MockQuickInputService implements Partial<IQuickInputService> {
     constructor(private readonly pickIndex: number) {}

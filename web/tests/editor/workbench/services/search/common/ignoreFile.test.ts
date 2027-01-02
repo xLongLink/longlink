@@ -7,7 +7,7 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { IgnoreFile } from '@/vs/workbench/services/search/common/ignoreFile.js';
+import { IgnoreFile } from '@/workbench/services/search/common/ignoreFile.js';
 
 function runAssert(
     input: string,
@@ -377,7 +377,7 @@ suite('Parsing .gitignore files', () => {
 			extensions/**/dist/
 			/out*/
 			/extensions/**/out/
-			src/vs/server
+			src/server
 			resources/server
 			build/node_modules
 			coverage/

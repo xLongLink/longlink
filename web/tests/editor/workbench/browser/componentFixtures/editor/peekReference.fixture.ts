@@ -3,24 +3,24 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IPeekViewService } from '@/vs/editor/contrib/peekView/browser/peekViewService.js';
-import { asPromise } from '@/vs/base/common/async.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Emitter } from '@/vs/base/common/event.js';
-import { IReference } from '@/vs/base/common/lifecycle.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { IPeekViewService } from '@/editor/contrib/peekView/browser/peekViewService.js';
+import { asPromise } from '@/base/common/async.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { Emitter } from '@/base/common/event.js';
+import { IReference } from '@/base/common/lifecycle.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
-import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { ICodeEditor } from '@/editor/browser/editorBrowser.js';
 import {
     CodeEditorWidget,
     ICodeEditorWidgetOptions
 } from '@/ui/editor/widget/codeEditor/codeEditorWidget.js';
-import { ITextModel } from '@/vs/editor/common/model.js';
-import { IResolvedTextEditorModel, ITextModelService } from '@/vs/editor/common/services/resolverService.js';
+import { ITextModel } from '@/editor/common/model.js';
+import { IResolvedTextEditorModel, ITextModelService } from '@/editor/common/services/resolverService.js';
 import { LayoutData, ReferenceWidget } from '@/ui/editor/gotoSymbol/peek/referencesWidget.js';
-import { ReferencesModel } from '@/vs/editor/contrib/gotoSymbol/browser/referencesModel.js';
+import { ReferencesModel } from '@/editor/contrib/gotoSymbol/browser/referencesModel.js';
 import * as peekView from '@/ui/editor/peekView/peekView.js';
-import { IListService, ListService } from '@/vs/platform/list/browser/listService.js';
+import { IListService, ListService } from '@/platform/list/browser/listService.js';
 
 import {
     ComponentFixtureContext,

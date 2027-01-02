@@ -5,12 +5,12 @@
 
 import assert from 'assert';
 
-import { ISingleEditOperation } from '@/vs/editor/common/core/editOperation.js';
-import { Position } from '@/vs/editor/common/core/position.js';
-import { EndOfLinePreference, EndOfLineSequence } from '@/vs/editor/common/model.js';
-import { MirrorTextModel } from '@/vs/editor/common/model/mirrorTextModel.js';
-import { TextModel } from '@/vs/editor/common/model/textModel.js';
-import { IModelContentChangedEvent } from '@/vs/editor/common/textModelEvents.js';
+import { ISingleEditOperation } from '@/editor/common/core/editOperation.js';
+import { Position } from '@/editor/common/core/position.js';
+import { EndOfLinePreference, EndOfLineSequence } from '@/editor/common/model.js';
+import { MirrorTextModel } from '@/editor/common/model/mirrorTextModel.js';
+import { TextModel } from '@/editor/common/model/textModel.js';
+import { IModelContentChangedEvent } from '@/editor/common/textModelEvents.js';
 import { createTextModel } from '@web/tests/editor/editor/common/testTextModel.js';
 
 export function testApplyEditsWithSyncedModels(

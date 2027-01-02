@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@/vs/base/browser/dom.js';
-import { IKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import * as dom from '@/base/browser/dom.js';
+import { IKeyboardEvent } from '@/base/browser/keyboardEvent.js';
 import { ActionBar } from '@/ui/base/actionbar/actionbar.js';
 import { Button, IButtonOptions } from '@/ui/base/button/button.js';
 import { IFindInputOptions } from '@/ui/base/findinput/findInput.js';
@@ -13,41 +13,41 @@ import { getDefaultHoverDelegate } from '@/ui/base/hover/hoverDelegateFactory.js
 import { IInputBoxStyles, IMessage, InputBox } from '@/ui/base/inputbox/inputBox.js';
 import { IToggleStyles, Toggle } from '@/ui/base/toggle/toggle.js';
 import { Widget } from '@/ui/base/widget.js';
-import { Action } from '@/vs/base/common/actions.js';
-import { Delayer, disposableTimeout } from '@/vs/base/common/async.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
-import { IDisposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
-import { isMacintosh } from '@/vs/base/common/platform.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import * as nls from '@/vs/nls.js';
-import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
-import { IClipboardService } from '@/vs/platform/clipboard/common/clipboardService.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IContextMenuService, IContextViewService } from '@/vs/platform/contextview/browser/contextView.js';
+import { Action } from '@/base/common/actions.js';
+import { Delayer, disposableTimeout } from '@/base/common/async.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { KeyCode, KeyMod } from '@/base/common/keyCodes.js';
+import { IDisposable, MutableDisposable } from '@/base/common/lifecycle.js';
+import { isMacintosh } from '@/base/common/platform.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import * as nls from '@/nls.js';
+import { IAccessibilityService } from '@/platform/accessibility/common/accessibility.js';
+import { IClipboardService } from '@/platform/clipboard/common/clipboardService.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextKey, IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IContextMenuService, IContextViewService } from '@/platform/contextview/browser/contextView.js';
 import { ContextScopedReplaceInput } from '@/ui/base/history/contextScopedHistoryWidget.js';
 import { showHistoryKeybindingHint } from '@/ui/base/history/historyWidgetKeybindingHint.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { defaultInputBoxStyles, defaultToggleStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { defaultInputBoxStyles, defaultToggleStyles } from '@/platform/theme/browser/defaultStyles.js';
 
-import { GroupModelChangeKind } from '@/vs/workbench/common/editor.js';
-import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
-import { ISearchConfigurationProperties } from '@/vs/workbench/services/search/common/search.js';
-import { NotebookFindFilters } from '@/vs/workbench/contrib/notebook/browser/contrib/find/findFilters.js';
-import { NotebookFindScopeType } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
-import { NotebookEditorInput } from '@/vs/workbench/contrib/notebook/common/notebookEditorInput.js';
-import { ToggleSearchEditorContextLinesCommandId } from '@/vs/workbench/contrib/searchEditor/browser/constants.js';
-import * as Constants from '@/vs/workbench/contrib/search/common/constants.js';
-import { SearchFindInput } from '@/vs/workbench/contrib/search/browser/searchFindInput.js';
+import { GroupModelChangeKind } from '@/workbench/common/editor.js';
+import { IEditorService } from '@/workbench/services/editor/common/editorService.js';
+import { ISearchConfigurationProperties } from '@/workbench/services/search/common/search.js';
+import { NotebookFindFilters } from '@/workbench/contrib/notebook/browser/contrib/find/findFilters.js';
+import { NotebookFindScopeType } from '@/workbench/contrib/notebook/common/notebookCommon.js';
+import { NotebookEditorInput } from '@/workbench/contrib/notebook/common/notebookEditorInput.js';
+import { ToggleSearchEditorContextLinesCommandId } from '@/workbench/contrib/searchEditor/browser/constants.js';
+import * as Constants from '@/workbench/contrib/search/common/constants.js';
+import { SearchFindInput } from '@/workbench/contrib/search/browser/searchFindInput.js';
 import {
     searchHideReplaceIcon,
     searchReplaceAllIcon,
     searchShowContextIcon,
     searchShowReplaceIcon
-} from '@/vs/workbench/contrib/search/browser/searchIcons.js';
+} from '@/workbench/contrib/search/browser/searchIcons.js';
 
 /** Specified in searchview.css */
 const SingleLineInputHeight = 26;

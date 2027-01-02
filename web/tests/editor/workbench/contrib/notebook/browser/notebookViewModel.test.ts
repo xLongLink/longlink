@@ -5,39 +5,39 @@
 
 import assert from 'assert';
 
-import { mainWindow } from '@/vs/base/browser/window.js';
-import { asPromise } from '@/vs/base/common/async.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { mainWindow } from '@/base/browser/window.js';
+import { asPromise } from '@/base/common/async.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IBulkEditService } from '@/vs/editor/browser/services/bulkEditService.js';
-import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
-import { ILanguageService } from '@/vs/editor/common/languages/language.js';
-import { TrackedRangeStickiness } from '@/vs/editor/common/model.js';
-import { IModelService } from '@/vs/editor/common/services/model.js';
-import { ITextModelService } from '@/vs/editor/common/services/resolverService.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IBulkEditService } from '@/editor/browser/services/bulkEditService.js';
+import { ICodeEditorService } from '@/editor/browser/services/codeEditorService.js';
+import { ILanguageService } from '@/editor/common/languages/language.js';
+import { TrackedRangeStickiness } from '@/editor/common/model.js';
+import { IModelService } from '@/editor/common/services/model.js';
+import { ITextModelService } from '@/editor/common/services/resolverService.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 import { TestThemeService } from '@web/tests/editor/platform/theme/common/testThemeService.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
-import { IUndoRedoService } from '@/vs/platform/undoRedo/common/undoRedo.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
+import { IUndoRedoService } from '@/platform/undoRedo/common/undoRedo.js';
 
 import {
     insertCellAtIndex,
     runDeleteAction
-} from '@/vs/workbench/contrib/notebook/browser/controller/cellOperations.js';
-import { IBaseCellEditorOptions } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
-import { NotebookOptions } from '@/vs/workbench/contrib/notebook/browser/notebookOptions.js';
-import { NotebookEventDispatcher } from '@/vs/workbench/contrib/notebook/browser/viewModel/eventDispatcher.js';
-import { NotebookViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/notebookViewModelImpl.js';
-import { ViewContext } from '@/vs/workbench/contrib/notebook/browser/viewModel/viewContext.js';
-import { NotebookTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
-import { CellKind, diff } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
-import { INotebookExecutionStateService } from '@/vs/workbench/contrib/notebook/common/notebookExecutionStateService.js';
-import { INotebookLoggingService } from '@/vs/workbench/contrib/notebook/common/notebookLoggingService.js';
-import { ICellRange } from '@/vs/workbench/contrib/notebook/common/notebookRange.js';
-import { ILanguageDetectionService } from '@/vs/workbench/services/languageDetection/common/languageDetectionWorkerService.js';
+} from '@/workbench/contrib/notebook/browser/controller/cellOperations.js';
+import { IBaseCellEditorOptions } from '@/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { NotebookOptions } from '@/workbench/contrib/notebook/browser/notebookOptions.js';
+import { NotebookEventDispatcher } from '@/workbench/contrib/notebook/browser/viewModel/eventDispatcher.js';
+import { NotebookViewModel } from '@/workbench/contrib/notebook/browser/viewModel/notebookViewModelImpl.js';
+import { ViewContext } from '@/workbench/contrib/notebook/browser/viewModel/viewContext.js';
+import { NotebookTextModel } from '@/workbench/contrib/notebook/common/model/notebookTextModel.js';
+import { CellKind, diff } from '@/workbench/contrib/notebook/common/notebookCommon.js';
+import { INotebookExecutionStateService } from '@/workbench/contrib/notebook/common/notebookExecutionStateService.js';
+import { INotebookLoggingService } from '@/workbench/contrib/notebook/common/notebookLoggingService.js';
+import { ICellRange } from '@/workbench/contrib/notebook/common/notebookRange.js';
+import { ILanguageDetectionService } from '@/workbench/services/languageDetection/common/languageDetectionWorkerService.js';
 import { NotebookEditorTestModel, setupInstantiationService, withTestNotebook } from '@web/tests/editor/workbench/contrib/notebook/browser/testNotebookEditor.js';
 
 suite('NotebookViewModel', () => {

@@ -1,19 +1,19 @@
 import '@/ui/features/chats/chat.css';
-import { $, append } from '@/vs/base/browser/dom.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { MutableDisposable } from '@/vs/base/common/lifecycle.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import { localize } from '@/vs/nls.js';
-import { IEditorOptions } from '@/vs/platform/editor/common/editor.js';
-import { IStorageService } from '@/vs/platform/storage/common/storage.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { $, append } from '@/base/browser/dom.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { MutableDisposable } from '@/base/common/lifecycle.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import { localize } from '@/nls.js';
+import { IEditorOptions } from '@/platform/editor/common/editor.js';
+import { IStorageService } from '@/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
 import { EditorPane } from '@/ui/workbench/parts/editor/editorPane.js';
-import { IEditorOpenContext } from '@/vs/workbench/common/editor.js';
-import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
-import { IEditorGroup } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
-import { Chat, Chats, IChats, title } from '@/vs/workbench/contrib/chats/browser/chats.js';
+import { IEditorOpenContext } from '@/workbench/common/editor.js';
+import { EditorInput } from '@/workbench/common/editor/editorInput.js';
+import { IEditorGroup } from '@/workbench/services/editor/common/editorGroupsService.js';
+import { Chat, Chats, IChats, title } from '@/workbench/contrib/chats/browser/chats.js';
 
 export class ChatInput extends EditorInput {
     static readonly ID = 'vswork.chatInput';

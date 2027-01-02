@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@/vs/base/browser/dom.js';
+import * as dom from '@/base/browser/dom.js';
 import { Button, IButtonStyles } from '@/ui/base/button/button.js';
-import { getErrorMessage } from '@/vs/base/common/errors.js';
-import { ValueWithChangeEvent } from '@/vs/base/common/event.js';
-import { Disposable, DisposableStore, MutableDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { getErrorMessage } from '@/base/common/errors.js';
+import { ValueWithChangeEvent } from '@/base/common/event.js';
+import { Disposable, DisposableStore, MutableDisposable, toDisposable } from '@/base/common/lifecycle.js';
 import {
     autorun,
     autorunWithStore,
@@ -17,24 +17,24 @@ import {
     ITransaction,
     observableValue,
     transaction
-} from '@/vs/base/common/observable.js';
+} from '@/base/common/observable.js';
 import {
     computeCompressedVirtualizedScrollLayout,
     ICompressedVirtualizedScrollLayout
-} from '@/vs/editor/browser/widget/multiDiffEditor/compressedVirtualizedScrollLayout.js';
+} from '@/editor/browser/widget/multiDiffEditor/compressedVirtualizedScrollLayout.js';
 import {
     CompressedVirtualizedScrollView,
     ICompressedVirtualizedScrollViewContext
 } from '@/ui/editor/widget/multiDiffEditor/compressedVirtualizedScrollView.js';
-import { IMultiDiffEditorModel } from '@/vs/editor/browser/widget/multiDiffEditor/model.js';
+import { IMultiDiffEditorModel } from '@/editor/browser/widget/multiDiffEditor/model.js';
 import {
     IVirtualizedItemBindingContext,
     ManagedVirtualizedItem,
     VirtualizedItemBinding,
     VirtualizedItemManager,
     VirtualizedItemTemplate
-} from '@/vs/editor/browser/widget/multiDiffEditor/virtualizedItemManager.js';
-import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
+} from '@/editor/browser/widget/multiDiffEditor/virtualizedItemManager.js';
+import { OffsetRange } from '@/editor/common/core/ranges/offsetRange.js';
 import { TestDiffProviderFactoryService } from '@web/tests/editor/editor/browser/diff/testDiffProviderFactoryService.js';
 
 import {

@@ -5,28 +5,28 @@
 
 import assert from 'assert';
 
-import { asPromise, DeferredPromise, timeout } from '@/vs/base/common/async.js';
+import { asPromise, DeferredPromise, timeout } from '@/base/common/async.js';
 import {
     IDefaultAccount,
     IDefaultAccountAuthenticationProvider,
     IPolicyData
-} from '@/vs/base/common/defaultAccount.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { Disposable } from '@/vs/base/common/lifecycle.js';
-import { ManagedSettingsData, PolicyCategory } from '@/vs/base/common/policy.js';
+} from '@/base/common/defaultAccount.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { Disposable } from '@/base/common/lifecycle.js';
+import { ManagedSettingsData, PolicyCategory } from '@/base/common/policy.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import {
     Extensions,
     IConfigurationNode,
     IConfigurationRegistry
-} from '@/vs/platform/configuration/common/configurationRegistry.js';
-import { DefaultConfiguration, PolicyConfiguration } from '@/vs/platform/configuration/common/configurations.js';
+} from '@/platform/configuration/common/configurationRegistry.js';
+import { DefaultConfiguration, PolicyConfiguration } from '@/platform/configuration/common/configurations.js';
 import {
     IDefaultAccountProvider,
     IDefaultAccountService,
     MANAGED_SETTINGS_FRESHNESS_NOT_REQUIRED
-} from '@/vs/platform/defaultAccount/common/defaultAccount.js';
-import { NullLogService } from '@/vs/platform/log/common/log.js';
+} from '@/platform/defaultAccount/common/defaultAccount.js';
+import { NullLogService } from '@/platform/log/common/log.js';
 import {
     COPILOT_ALLOWED_HARNESSES_KEY,
     COPILOT_AUTO_TIER_KEY,
@@ -51,24 +51,24 @@ import {
     requiresCopilotAgentHost,
     TemporaryDefaultToLocalHarnessSettingId,
     thirdPartyAgentEnabledValue
-} from '@/vs/platform/policy/common/copilotManagedSettings.js';
+} from '@/platform/policy/common/copilotManagedSettings.js';
 import {
     IManagedSettingsFreshness,
     ManagedSettingsFreshnessFailure,
     ManagedSettingsFreshnessState
-} from '@/vs/platform/policy/common/managedSettingsFreshness.js';
+} from '@/platform/policy/common/managedSettingsFreshness.js';
 import {
     AbstractPolicyService,
     IPolicyService,
     PolicyDefinition,
     PolicyValue,
     PolicyValueSource
-} from '@/vs/platform/policy/common/policy.js';
-import { Registry } from '@/vs/platform/registry/common/platform.js';
+} from '@/platform/policy/common/policy.js';
+import { Registry } from '@/platform/registry/common/platform.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 
-import { DefaultAccountService } from '@/vs/workbench/services/accounts/browser/defaultAccount.js';
-import { adaptManagedSettings } from '@/vs/workbench/services/accounts/browser/managedSettings.js';
+import { DefaultAccountService } from '@/workbench/services/accounts/browser/defaultAccount.js';
+import { adaptManagedSettings } from '@/workbench/services/accounts/browser/managedSettings.js';
 import {
     AccountPolicyGateState,
     AccountPolicyGateUnsatisfiedReason,
@@ -76,7 +76,7 @@ import {
     APPROVED_ACCOUNT_ORGANIZATIONS_POLICY_NAME,
     IAccountPolicyGateInfo,
     whenAccountPolicySettled
-} from '@/vs/workbench/services/policies/common/accountPolicyService.js';
+} from '@/workbench/services/policies/common/accountPolicyService.js';
 
 const BASE_DEFAULT_ACCOUNT: IDefaultAccount = {
     authenticationProvider: { id: 'github', name: 'GitHub', enterprise: false },

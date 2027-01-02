@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { URI } from '@/vs/base/common/uri.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 import {
@@ -13,7 +13,7 @@ import {
     isLocalhostAuthority,
     isURLDomainTrusted,
     normalizeURL
-} from '@/vs/platform/url/common/trustedDomains.js';
+} from '@/platform/url/common/trustedDomains.js';
 
 suite('trustedDomains', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

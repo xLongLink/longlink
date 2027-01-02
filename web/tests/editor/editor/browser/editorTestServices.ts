@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise } from '@/vs/base/common/async.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { CommandsRegistry, ICommandEvent, ICommandService } from '@/vs/platform/commands/common/commands.js';
-import { IResourceEditorInput } from '@/vs/platform/editor/common/editor.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { asPromise } from '@/base/common/async.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { CommandsRegistry, ICommandEvent, ICommandService } from '@/platform/commands/common/commands.js';
+import { IResourceEditorInput } from '@/platform/editor/common/editor.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
 
-import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
-import { AbstractCodeEditorService, GlobalStyleSheet } from '@/vs/editor/browser/services/abstractCodeEditorService.js';
+import { ICodeEditor } from '@/editor/browser/editorBrowser.js';
+import { AbstractCodeEditorService, GlobalStyleSheet } from '@/editor/browser/services/abstractCodeEditorService.js';
 
 export class TestCodeEditorService extends AbstractCodeEditorService {
     public readonly globalStyleSheet = new TestGlobalStyleSheet();

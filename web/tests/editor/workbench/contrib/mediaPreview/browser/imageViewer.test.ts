@@ -5,21 +5,21 @@
 
 import assert from 'assert';
 
-import { $ } from '@/vs/base/browser/dom.js';
+import { $ } from '@/base/browser/dom.js';
 import { IAnchor } from '@/ui/base/contextview/contextview.js';
-import { mainWindow } from '@/vs/base/browser/window.js';
-import { IWebWorkerClient, Proxied } from '@/vs/base/common/worker/webWorker.js';
+import { mainWindow } from '@/base/browser/window.js';
+import { IWebWorkerClient, Proxied } from '@/base/common/worker/webWorker.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IClipboardService } from '@/vs/platform/clipboard/common/clipboardService.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IContextMenuMenuDelegate, IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { IClipboardService } from '@/platform/clipboard/common/clipboardService.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IContextMenuMenuDelegate, IContextMenuService } from '@/platform/contextview/browser/contextView.js';
 import { TestClipboardService } from '@web/tests/editor/platform/clipboard/common/testClipboardService.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 import { MockContextKeyService } from '@web/tests/editor/platform/keybinding/common/mockKeybindingService.js';
-import { IWebWorkerService } from '@/vs/platform/webWorker/browser/webWorkerService.js';
+import { IWebWorkerService } from '@/platform/webWorker/browser/webWorkerService.js';
 
-import { ImageEncoderWorker } from '@/vs/workbench/contrib/mediaPreview/browser/imageEncoderWorker.js';
+import { ImageEncoderWorker } from '@/workbench/contrib/mediaPreview/browser/imageEncoderWorker.js';
 import {
     getNextZoomLevel,
     getPreviousZoomLevel,

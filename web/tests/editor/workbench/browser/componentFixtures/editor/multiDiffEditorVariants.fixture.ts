@@ -3,19 +3,19 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Dimension } from '@/vs/base/browser/dom.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { ValueWithChangeEvent } from '@/vs/base/common/event.js';
-import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { transaction } from '@/vs/base/common/observable.js';
-import { RefCounted } from '@/vs/editor/browser/widget/diffEditor/utils.js';
-import { IDocumentDiffItem, IMultiDiffEditorModel } from '@/vs/editor/browser/widget/multiDiffEditor/model.js';
-import { IDiffEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
-import { DocumentSymbol, SymbolKind } from '@/vs/editor/common/languages.js';
-import { ITextModel } from '@/vs/editor/common/model.js';
-import type { MultiDiffEditorVariant } from '@/vs/editor/common/multiDiffEditor.js';
-import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
-import { IOutlineModelService } from '@/vs/editor/contrib/documentSymbols/browser/outlineModel.js';
+import { Dimension } from '@/base/browser/dom.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { ValueWithChangeEvent } from '@/base/common/event.js';
+import { DisposableStore, toDisposable } from '@/base/common/lifecycle.js';
+import { transaction } from '@/base/common/observable.js';
+import { RefCounted } from '@/editor/browser/widget/diffEditor/utils.js';
+import { IDocumentDiffItem, IMultiDiffEditorModel } from '@/editor/browser/widget/multiDiffEditor/model.js';
+import { IDiffEditorOptions } from '@/editor/common/config/editorOptions.js';
+import { DocumentSymbol, SymbolKind } from '@/editor/common/languages.js';
+import { ITextModel } from '@/editor/common/model.js';
+import type { MultiDiffEditorVariant } from '@/editor/common/multiDiffEditor.js';
+import { ILanguageFeaturesService } from '@/editor/common/services/languageFeatures.js';
+import { IOutlineModelService } from '@/editor/contrib/documentSymbols/browser/outlineModel.js';
 import { TestDiffProviderFactoryService } from '@web/tests/editor/editor/browser/diff/testDiffProviderFactoryService.js';
 import { z } from 'zod';
 
@@ -28,7 +28,7 @@ import {
     createMultiDiffEditorFixtureWidget
 } from '@web/tests/editor/workbench/browser/componentFixtures/editor/multiDiffEditorFixtureUtils.js';
 
-import '@/vs/editor/contrib/diffEditorBreadcrumbs/browser/contribution.js';
+import '@/editor/contrib/diffEditorBreadcrumbs/browser/contribution.js';
 
 const breadcrumbRangeSchema = z.object({
     startLineNumber: z.number().int().positive(),

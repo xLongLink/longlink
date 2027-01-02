@@ -5,12 +5,12 @@
 
 import { deepStrictEqual, strictEqual } from 'assert';
 
-import { asPromise } from '@/vs/base/common/async.js';
-import { IStringDictionary } from '@/vs/base/common/collections.js';
-import { isWindows, OperatingSystem } from '@/vs/base/common/platform.js';
-import { URI as Uri } from '@/vs/base/common/uri.js';
+import { asPromise } from '@/base/common/async.js';
+import { IStringDictionary } from '@/base/common/collections.js';
+import { isWindows, OperatingSystem } from '@/base/common/platform.js';
+import { URI as Uri } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { GeneralShellType, PosixShellType, WindowsShellType } from '@/vs/platform/terminal/common/terminal.js';
+import { GeneralShellType, PosixShellType, WindowsShellType } from '@/platform/terminal/common/terminal.js';
 import { testWorkspace } from '@web/tests/editor/platform/workspace/common/testWorkspace.js';
 
 import {
@@ -23,7 +23,7 @@ import {
     mergeEnvironments,
     preparePathForShell,
     shouldSetLangEnvVariable
-} from '@/vs/workbench/contrib/terminal/common/terminalEnvironment.js';
+} from '@/workbench/contrib/terminal/common/terminalEnvironment.js';
 import { TestContextService, TestHistoryService } from '@web/tests/editor/workbench/common/workbenchTestServices.js';
 
 const wslPathBackend = {

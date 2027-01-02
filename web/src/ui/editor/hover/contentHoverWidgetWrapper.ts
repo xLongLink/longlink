@@ -3,26 +3,26 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@/vs/base/browser/dom.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Emitter } from '@/vs/base/common/event.js';
-import { KeyCode } from '@/vs/base/common/keyCodes.js';
-import { Disposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
-import { IClipboardService } from '@/vs/platform/clipboard/common/clipboardService.js';
-import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import * as dom from '@/base/browser/dom.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { Emitter } from '@/base/common/event.js';
+import { KeyCode } from '@/base/common/keyCodes.js';
+import { Disposable, MutableDisposable } from '@/base/common/lifecycle.js';
+import { IClipboardService } from '@/platform/clipboard/common/clipboardService.js';
+import { IHoverService } from '@/platform/hover/browser/hover.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
 
-import { ICodeEditor, IEditorMouseEvent, MouseTargetType } from '@/vs/editor/browser/editorBrowser.js';
-import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { TokenizationRegistry } from '@/vs/editor/common/languages.js';
-import { HoverVerbosityAction } from '@/vs/editor/common/languages.js';
-import { ContentHoverComputer, ContentHoverComputerOptions } from '@/vs/editor/contrib/hover/browser/contentHoverComputer.js';
+import { ICodeEditor, IEditorMouseEvent, MouseTargetType } from '@/editor/browser/editorBrowser.js';
+import { EditorOption } from '@/editor/common/config/editorOptions.js';
+import { Range } from '@/editor/common/core/range.js';
+import { TokenizationRegistry } from '@/editor/common/languages.js';
+import { HoverVerbosityAction } from '@/editor/common/languages.js';
+import { ContentHoverComputer, ContentHoverComputerOptions } from '@/editor/contrib/hover/browser/contentHoverComputer.js';
 import { RenderedContentHover } from '@/ui/editor/hover/contentHoverRendered.js';
-import { ContentHoverResult } from '@/vs/editor/contrib/hover/browser/contentHoverTypes.js';
+import { ContentHoverResult } from '@/editor/contrib/hover/browser/contentHoverTypes.js';
 import { ContentHoverWidget } from '@/ui/editor/hover/contentHoverWidget.js';
-import { HoverOperation, HoverResult, HoverStartMode, HoverStartSource } from '@/vs/editor/contrib/hover/browser/hoverOperation.js';
+import { HoverOperation, HoverResult, HoverStartMode, HoverStartSource } from '@/editor/contrib/hover/browser/hoverOperation.js';
 import {
     HoverAnchor,
     HoverParticipantRegistry,
@@ -31,8 +31,8 @@ import {
     IEditorHoverParticipant,
     IHoverPart,
     IHoverWidget
-} from '@/vs/editor/contrib/hover/browser/hoverTypes.js';
-import { isMousePositionWithinElement } from '@/vs/editor/contrib/hover/browser/hoverUtils.js';
+} from '@/editor/contrib/hover/browser/hoverTypes.js';
+import { isMousePositionWithinElement } from '@/editor/contrib/hover/browser/hoverUtils.js';
 
 export class ContentHoverWidgetWrapper extends Disposable implements IHoverWidget {
     private _currentResult: ContentHoverResult | null = null;

@@ -5,19 +5,19 @@
 
 import assert from 'assert';
 
-import { asPromise } from '@/vs/base/common/async.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { asPromise } from '@/base/common/async.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { ILogService, NullLogService } from '@/vs/platform/log/common/log.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { ILogService, NullLogService } from '@/platform/log/common/log.js';
 import {
     AbstractCommandsQuickAccessProvider,
     ICommandQuickPick
-} from '@/vs/platform/quickinput/browser/commandsQuickAccess.js';
-import { InMemoryStorageService, IStorageService } from '@/vs/platform/storage/common/storage.js';
-import { NullTelemetryService } from '@/vs/platform/telemetry/common/telemetryUtils.js';
+} from '@/platform/quickinput/browser/commandsQuickAccess.js';
+import { InMemoryStorageService, IStorageService } from '@/platform/storage/common/storage.js';
+import { NullTelemetryService } from '@/platform/telemetry/common/telemetryUtils.js';
 import { NullCommandService } from '@web/tests/editor/platform/commands/common/nullCommandService.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { TestDialogService } from '@web/tests/editor/platform/dialogs/common/testDialogService.js';

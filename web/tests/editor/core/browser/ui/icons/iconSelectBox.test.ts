@@ -5,12 +5,12 @@
 
 import assert from 'assert';
 
-import { $, append, Dimension } from '@/vs/base/browser/dom.js';
+import { $, append, Dimension } from '@/base/browser/dom.js';
 import { IconSelectBox } from '@/ui/base/icons/iconSelectBox.js';
 import { unthemedInboxStyles } from '@/ui/base/inputbox/inputBox.js';
-import { mainWindow } from '@/vs/base/browser/window.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { mainWindow } from '@/base/browser/window.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 suite('IconSelectBox', () => {

@@ -3,25 +3,25 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { getActiveWindow } from '@/vs/base/browser/dom.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Event } from '@/vs/base/common/event.js';
-import { IReference, MutableDisposable } from '@/vs/base/common/lifecycle.js';
-import type { IObservable } from '@/vs/base/common/observable.js';
+import { getActiveWindow } from '@/base/browser/dom.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { Event } from '@/base/common/event.js';
+import { IReference, MutableDisposable } from '@/base/common/lifecycle.js';
+import type { IObservable } from '@/base/common/observable.js';
 
-import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
-import { ViewEventHandler } from '@/vs/editor/common/viewEventHandler.js';
-import type { ViewScrollChangedEvent } from '@/vs/editor/common/viewEvents.js';
-import type { ViewportData } from '@/vs/editor/common/viewLayout/viewLinesViewportData.js';
-import type { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
-import { GPULifecycle } from '@/vs/editor/browser/gpu/gpuDisposable.js';
-import { observeDevicePixelDimensions, quadVertices } from '@/vs/editor/browser/gpu/gpuUtils.js';
+import { EditorOption } from '@/editor/common/config/editorOptions.js';
+import { ViewEventHandler } from '@/editor/common/viewEventHandler.js';
+import type { ViewScrollChangedEvent } from '@/editor/common/viewEvents.js';
+import type { ViewportData } from '@/editor/common/viewLayout/viewLinesViewportData.js';
+import type { ViewContext } from '@/editor/common/viewModel/viewContext.js';
+import { GPULifecycle } from '@/editor/browser/gpu/gpuDisposable.js';
+import { observeDevicePixelDimensions, quadVertices } from '@/editor/browser/gpu/gpuUtils.js';
 import {
     createObjectCollectionBuffer,
     type IObjectCollectionBuffer,
     type IObjectCollectionBufferEntry
-} from '@/vs/editor/browser/gpu/objectCollectionBuffer.js';
-import { RectangleRendererBindingId, rectangleRendererWgsl } from '@/vs/editor/browser/gpu/rectangleRenderer.wgsl.js';
+} from '@/editor/browser/gpu/objectCollectionBuffer.js';
+import { RectangleRendererBindingId, rectangleRendererWgsl } from '@/editor/browser/gpu/rectangleRenderer.wgsl.js';
 
 export type RectangleRendererEntrySpec = [
     { name: 'x' },

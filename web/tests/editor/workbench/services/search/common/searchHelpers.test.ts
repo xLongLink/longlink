@@ -6,19 +6,19 @@
 import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { FindMatch, ITextModel } from '@/vs/editor/common/model.js';
+import { Range } from '@/editor/common/core/range.js';
+import { FindMatch, ITextModel } from '@/editor/common/model.js';
 
 import {
     ISearchRange,
     ITextQuery,
     ITextSearchResult,
     QueryType
-} from '@/vs/workbench/services/search/common/search.js';
+} from '@/workbench/services/search/common/search.js';
 import {
     editorMatchesToTextSearchResults,
     getTextSearchMatchWithModelContext
-} from '@/vs/workbench/services/search/common/searchHelpers.js';
+} from '@/workbench/services/search/common/searchHelpers.js';
 
 suite('SearchHelpers', () => {
     suite('editorMatchesToTextSearchResults', () => {

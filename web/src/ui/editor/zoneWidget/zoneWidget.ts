@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@/vs/base/browser/dom.js';
-import * as domStylesheetsJs from '@/vs/base/browser/domStylesheets.js';
+import * as dom from '@/base/browser/dom.js';
+import * as domStylesheetsJs from '@/base/browser/domStylesheets.js';
 import {
     IHorizontalSashLayoutProvider,
     ISashEvent,
@@ -12,10 +12,10 @@ import {
     Sash,
     SashState
 } from '@/ui/base/sash/sash.js';
-import { Color, RGBA } from '@/vs/base/common/color.js';
-import { IdGenerator } from '@/vs/base/common/idGenerator.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import * as objects from '@/vs/base/common/objects.js';
+import { Color, RGBA } from '@/base/common/color.js';
+import { IdGenerator } from '@/base/common/idGenerator.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import * as objects from '@/base/common/objects.js';
 import '@/ui/editor/zoneWidget/zoneWidget.css';
 import {
     ICodeEditor,
@@ -23,13 +23,13 @@ import {
     IOverlayWidgetPosition,
     IViewZone,
     IViewZoneChangeAccessor
-} from '@/vs/editor/browser/editorBrowser.js';
-import { EditorLayoutInfo, EditorOption } from '@/vs/editor/common/config/editorOptions.js';
-import { IPosition, Position } from '@/vs/editor/common/core/position.js';
-import { IRange, Range } from '@/vs/editor/common/core/range.js';
-import { IEditorDecorationsCollection, ScrollType } from '@/vs/editor/common/editorCommon.js';
-import { TrackedRangeStickiness } from '@/vs/editor/common/model.js';
-import { ModelDecorationOptions } from '@/vs/editor/common/model/textModel.js';
+} from '@/editor/browser/editorBrowser.js';
+import { EditorLayoutInfo, EditorOption } from '@/editor/common/config/editorOptions.js';
+import { IPosition, Position } from '@/editor/common/core/position.js';
+import { IRange, Range } from '@/editor/common/core/range.js';
+import { IEditorDecorationsCollection, ScrollType } from '@/editor/common/editorCommon.js';
+import { TrackedRangeStickiness } from '@/editor/common/model.js';
+import { ModelDecorationOptions } from '@/editor/common/model/textModel.js';
 
 export interface IOptions {
     showFrame?: boolean;

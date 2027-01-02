@@ -5,25 +5,25 @@
 
 import assert from 'assert';
 
-import { Schemas } from '@/vs/base/common/network.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { Schemas } from '@/base/common/network.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ILanguageService } from '@/vs/editor/common/languages/language.js';
-import { ITextModel } from '@/vs/editor/common/model.js';
-import { IModelService } from '@/vs/editor/common/services/model.js';
-import { ITextModelService } from '@/vs/editor/common/services/resolverService.js';
-import { IMarkerService } from '@/vs/platform/markers/common/markers.js';
-import { ITerminalCapabilityStore } from '@/vs/platform/terminal/common/capabilities/capabilities.js';
-import { TerminalCapabilityStore } from '@/vs/platform/terminal/common/capabilities/terminalCapabilityStore.js';
-import { GeneralShellType } from '@/vs/platform/terminal/common/terminal.js';
+import { ILanguageService } from '@/editor/common/languages/language.js';
+import { ITextModel } from '@/editor/common/model.js';
+import { IModelService } from '@/editor/common/services/model.js';
+import { ITextModelService } from '@/editor/common/services/resolverService.js';
+import { IMarkerService } from '@/platform/markers/common/markers.js';
+import { ITerminalCapabilityStore } from '@/platform/terminal/common/capabilities/capabilities.js';
+import { TerminalCapabilityStore } from '@/platform/terminal/common/capabilities/terminalCapabilityStore.js';
+import { GeneralShellType } from '@/platform/terminal/common/terminal.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 import * as sinon from 'sinon';
 
 import {
     createTerminalLanguageVirtualUri,
     LspTerminalModelContentProvider
-} from '@/vs/workbench/contrib/terminalContrib/suggest/browser/lspTerminalModelContentProvider.js';
-import { VSCODE_LSP_TERMINAL_PROMPT_TRACKER } from '@/vs/workbench/contrib/terminalContrib/suggest/browser/lspTerminalUtil.js';
+} from '@/workbench/contrib/terminalContrib/suggest/browser/lspTerminalModelContentProvider.js';
+import { VSCODE_LSP_TERMINAL_PROMPT_TRACKER } from '@/workbench/contrib/terminalContrib/suggest/browser/lspTerminalUtil.js';
 
 suite('LspTerminalModelContentProvider', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

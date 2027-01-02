@@ -3,23 +3,23 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { importXterm } from '@/vs/workbench/contrib/terminal/browser/xterm/xtermAddonImporter.js';
-import { asPromise } from '@/vs/base/common/async.js';
-import { OperatingSystem } from '@/vs/base/common/platform.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { importXterm } from '@/workbench/contrib/terminal/browser/xterm/xtermAddonImporter.js';
+import { asPromise } from '@/base/common/async.js';
+import { OperatingSystem } from '@/base/common/platform.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IFileService } from '@/vs/platform/files/common/files.js';
-import { NullLogService } from '@/vs/platform/log/common/log.js';
-import { ITerminalLogService } from '@/vs/platform/terminal/common/terminal.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IFileService } from '@/platform/files/common/files.js';
+import { NullLogService } from '@/platform/log/common/log.js';
+import { ITerminalLogService } from '@/platform/terminal/common/terminal.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 import { TestXtermLogger } from '@web/tests/editor/platform/terminal/common/terminalTestHelpers.js';
 import type { Terminal } from '@xterm/xterm';
 
-import { TerminalBuiltinLinkType } from '@/vs/workbench/contrib/terminalContrib/links/browser/links.js';
-import { TerminalLinkResolver } from '@/vs/workbench/contrib/terminalContrib/links/browser/terminalLinkResolver.js';
-import { TerminalUriLinkDetector } from '@/vs/workbench/contrib/terminalContrib/links/browser/terminalUriLinkDetector.js';
+import { TerminalBuiltinLinkType } from '@/workbench/contrib/terminalContrib/links/browser/links.js';
+import { TerminalLinkResolver } from '@/workbench/contrib/terminalContrib/links/browser/terminalLinkResolver.js';
+import { TerminalUriLinkDetector } from '@/workbench/contrib/terminalContrib/links/browser/terminalUriLinkDetector.js';
 import { createFileStat } from '@web/tests/editor/workbench/common/workbenchTestServices.js';
 import { assertLinkHelper } from '@web/tests/editor/workbench/contrib/terminalContrib/links/browser/linkTestUtils.js';
 

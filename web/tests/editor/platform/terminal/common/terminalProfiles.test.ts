@@ -5,11 +5,11 @@
 
 import { deepStrictEqual } from 'assert';
 
-import { Codicon } from '@/vs/base/common/codicons.js';
+import { Codicon } from '@/base/common/codicons.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { ITerminalProfile } from '@/vs/platform/terminal/common/terminal.js';
-import { createProfileSchemaEnums } from '@/vs/platform/terminal/common/terminalProfiles.js';
+import { ITerminalProfile } from '@/platform/terminal/common/terminal.js';
+import { createProfileSchemaEnums } from '@/platform/terminal/common/terminalProfiles.js';
 
 suite('terminalProfiles', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

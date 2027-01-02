@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
 import '@/ui/workbench/media/animatedCounterWidget.css';
-import * as dom from '@/vs/base/browser/dom.js';
-import { Throttler } from '@/vs/base/common/async.js';
-import { Disposable } from '@/vs/base/common/lifecycle.js';
-import { autorun, IObservable } from '@/vs/base/common/observable.js';
-import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
+import * as dom from '@/base/browser/dom.js';
+import { Throttler } from '@/base/common/async.js';
+import { Disposable } from '@/base/common/lifecycle.js';
+import { autorun, IObservable } from '@/base/common/observable.js';
+import { IAccessibilityService } from '@/platform/accessibility/common/accessibility.js';
 
 export interface IAnimatedCounterWidgetOptions {
     readonly prefix?: string;

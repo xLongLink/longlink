@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { toUint8 } from '@/vs/base/common/uint.js';
+import { toUint8 } from '@/base/common/uint.js';
 
 import { MinimapCharRenderer } from '@/ui/editor/viewParts/minimap/minimapCharRenderer.js';
 import { allCharCodes, Constants } from '@/ui/editor/viewParts/minimap/minimapCharSheet.js';

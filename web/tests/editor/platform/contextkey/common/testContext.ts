@@ -1,4 +1,4 @@
-import type { ContextKeyValue, IContext } from '@/vs/platform/contextkey/common/contextkey.js';
+import type { ContextKeyValue, IContext } from '@/platform/contextkey/common/contextkey.js';
 
 export function createContext(ctx: Record<string, ContextKeyValue>): IContext {
     function getValue<T extends ContextKeyValue>(key: string): T | undefined;

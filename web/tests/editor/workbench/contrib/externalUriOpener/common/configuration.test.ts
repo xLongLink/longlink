@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 import {
@@ -13,7 +13,7 @@ import {
     externalUriOpenersSettingId,
     registerBuiltInExternalUriOpener,
     updateContributedOpeners
-} from '@/vs/workbench/contrib/externalUriOpener/common/configuration.js';
+} from '@/workbench/contrib/externalUriOpener/common/configuration.js';
 
 suite('External URI opener configuration', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

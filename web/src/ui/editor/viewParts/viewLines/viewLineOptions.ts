@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import type { ColorScheme } from '@/vs/platform/theme/common/theme.js';
+import type { ColorScheme } from '@/platform/theme/common/theme.js';
 
-import type { IEditorConfiguration } from '@/vs/editor/common/config/editorConfiguration.js';
-import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import type { IEditorConfiguration } from '@/editor/common/config/editorConfiguration.js';
+import { EditorOption } from '@/editor/common/config/editorOptions.js';
 
 export class ViewLineOptions {
     public readonly themeType: ColorScheme;

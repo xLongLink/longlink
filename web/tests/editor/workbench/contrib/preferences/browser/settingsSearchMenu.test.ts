@@ -5,11 +5,11 @@
 
 import assert from 'assert';
 
-import { Action, Separator } from '@/vs/base/common/actions.js';
+import { Action, Separator } from '@/base/common/actions.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import { CodeEditorWidget } from '@/ui/editor/widget/codeEditor/codeEditorWidget.js';
-import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { IContextMenuService } from '@/platform/contextview/browser/contextView.js';
 
 import { SuggestEnabledInput } from '@/ui/features/codeEditor/suggestEnabledInput/suggestEnabledInput.js';
 import { SettingsSearchFilterDropdownMenuActionViewItem } from '@/ui/features/preferences/settingsSearchMenu.js';

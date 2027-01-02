@@ -3,21 +3,21 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
 import '@/ui/features/codeEditor/find/simpleFindWidget.css';
-import * as dom from '@/vs/base/browser/dom.js';
+import * as dom from '@/base/browser/dom.js';
 import { status } from '@/ui/base/aria/aria.js';
 import { FindInput } from '@/ui/base/findinput/findInput.js';
 import type { IHoverLifecycleOptions } from '@/ui/base/hover/hover.js';
 import { IMessage as InputBoxMessage } from '@/ui/base/inputbox/inputBox.js';
 import { ISashEvent, IVerticalSashLayoutProvider, Orientation, Sash } from '@/ui/base/sash/sash.js';
 import { Widget } from '@/ui/base/widget.js';
-import { Delayer, disposableTimeout, TimeoutTimer } from '@/vs/base/common/async.js';
-import { KeyCode } from '@/vs/base/common/keyCodes.js';
-import { IDisposable } from '@/vs/base/common/lifecycle.js';
-import * as strings from '@/vs/base/common/strings.js';
-import * as nls from '@/vs/nls.js';
-import { FindReplaceState, INewFindReplaceState } from '@/vs/editor/contrib/find/browser/findState.js';
+import { Delayer, disposableTimeout, TimeoutTimer } from '@/base/common/async.js';
+import { KeyCode } from '@/base/common/keyCodes.js';
+import { IDisposable } from '@/base/common/lifecycle.js';
+import * as strings from '@/base/common/strings.js';
+import * as nls from '@/nls.js';
+import { FindReplaceState, INewFindReplaceState } from '@/editor/contrib/find/browser/findState.js';
 import {
     findNextMatchIcon,
     findPreviousMatchIcon,
@@ -25,18 +25,18 @@ import {
     NLS_NO_RESULTS,
     SimpleButton
 } from '@/ui/editor/find/findWidget.js';
-import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IContextViewService } from '@/vs/platform/contextview/browser/contextView.js';
+import { IAccessibilityService } from '@/platform/accessibility/common/accessibility.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IContextViewService } from '@/platform/contextview/browser/contextView.js';
 import { ContextScopedFindInput } from '@/ui/base/history/contextScopedHistoryWidget.js';
 import { showHistoryKeybindingHint } from '@/ui/base/history/historyWidgetKeybindingHint.js';
-import type { IHoverService } from '@/vs/platform/hover/browser/hover.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { defaultInputBoxStyles, defaultToggleStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
-import { registerColor } from '@/vs/platform/theme/common/colorRegistry.js';
-import { widgetClose } from '@/vs/platform/theme/common/iconRegistry.js';
-import { registerThemingParticipant } from '@/vs/platform/theme/common/themeService.js';
+import type { IHoverService } from '@/platform/hover/browser/hover.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { defaultInputBoxStyles, defaultToggleStyles } from '@/platform/theme/browser/defaultStyles.js';
+import { registerColor } from '@/platform/theme/common/colorRegistry.js';
+import { widgetClose } from '@/platform/theme/common/iconRegistry.js';
+import { registerThemingParticipant } from '@/platform/theme/common/themeService.js';
 
 const NLS_FIND_INPUT_LABEL = nls.localize('label.find', 'Find');
 const NLS_FIND_INPUT_PLACEHOLDER = nls.localize('placeholder.find', 'Find');

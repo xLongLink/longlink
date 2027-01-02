@@ -3,26 +3,26 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { $, addDisposableListener, EventHelper, EventType, getWindow, isAncestor } from '@/vs/base/browser/dom.js';
+import { $, addDisposableListener, EventHelper, EventType, getWindow, isAncestor } from '@/base/browser/dom.js';
 import { DropdownMenuActionViewItem } from '@/ui/base/dropdown/dropdownActionViewItem.js';
-import { IAction, Separator, toAction } from '@/vs/base/common/actions.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { Emitter } from '@/vs/base/common/event.js';
-import { ResolvedKeybinding } from '@/vs/base/common/keybindings.js';
-import { Disposable, DisposableStore, MutableDisposable } from '@/vs/base/common/lifecycle.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import { localize } from '@/vs/nls.js';
+import { IAction, Separator, toAction } from '@/base/common/actions.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { Emitter } from '@/base/common/event.js';
+import { ResolvedKeybinding } from '@/base/common/keybindings.js';
+import { Disposable, DisposableStore, MutableDisposable } from '@/base/common/lifecycle.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import { localize } from '@/nls.js';
 import { getFlatActionBarActions } from '@/ui/base/actions/menuEntryActionViewItem.js';
 import { WorkbenchToolBar } from '@/ui/base/actions/toolbar.js';
-import { IMenuService, MenuId } from '@/vs/platform/actions/common/actions.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IContextMenuService, IContextViewService } from '@/vs/platform/contextview/browser/contextView.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { IMenuService, MenuId } from '@/platform/actions/common/actions.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IContextMenuService, IContextViewService } from '@/platform/contextview/browser/contextView.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
 
-import { IEditorCommandsContext } from '@/vs/workbench/common/editor.js';
+import { IEditorCommandsContext } from '@/workbench/common/editor.js';
 import '@/ui/workbench/parts/editor/media/editorAddTabControl.css';
 
 const addTabActionId = 'editor.tabs.addTab';

@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
 import '@/ui/features/files/views/media/openeditors.css';
-import { DataTransfers, IDragAndDropData } from '@/vs/base/browser/dnd.js';
-import * as dom from '@/vs/base/browser/dom.js';
-import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
-import { EventType as TouchEventType, Gesture } from '@/vs/base/browser/touch.js';
+import { DataTransfers, IDragAndDropData } from '@/base/browser/dnd.js';
+import * as dom from '@/base/browser/dom.js';
+import { StandardKeyboardEvent } from '@/base/browser/keyboardEvent.js';
+import { EventType as TouchEventType, Gesture } from '@/base/browser/touch.js';
 import { ActionBar } from '@/ui/base/actionbar/actionbar.js';
 import { getDefaultHoverDelegate } from '@/ui/base/hover/hoverDelegateFactory.js';
 import {
@@ -27,52 +27,52 @@ import {
 } from '@/ui/base/list/listView.js';
 import { IListAccessibilityProvider } from '@/ui/base/list/listWidget.js';
 import { Orientation } from '@/ui/base/splitview/splitview.js';
-import { mainWindow } from '@/vs/base/browser/window.js';
+import { mainWindow } from '@/base/browser/window.js';
 import {
     ActionRunner,
     IAction,
     WorkbenchActionExecutedClassification,
     WorkbenchActionExecutedEvent
-} from '@/vs/base/common/actions.js';
-import { RunOnceScheduler } from '@/vs/base/common/async.js';
-import { compareFileNamesDefault } from '@/vs/base/common/comparers.js';
-import { memoize } from '@/vs/base/common/decorators.js';
-import { KeyCode } from '@/vs/base/common/keyCodes.js';
-import { DisposableMap, dispose, IDisposable } from '@/vs/base/common/lifecycle.js';
-import { Schemas } from '@/vs/base/common/network.js';
-import { extUriIgnorePathCase } from '@/vs/base/common/resources.js';
-import * as nls from '@/vs/nls.js';
-import { ILocalizedString } from '@/vs/platform/action/common/action.js';
-import { MenuId } from '@/vs/platform/actions/common/actions.js';
+} from '@/base/common/actions.js';
+import { RunOnceScheduler } from '@/base/common/async.js';
+import { compareFileNamesDefault } from '@/base/common/comparers.js';
+import { memoize } from '@/base/common/decorators.js';
+import { KeyCode } from '@/base/common/keyCodes.js';
+import { DisposableMap, dispose, IDisposable } from '@/base/common/lifecycle.js';
+import { Schemas } from '@/base/common/network.js';
+import { extUriIgnorePathCase } from '@/base/common/resources.js';
+import * as nls from '@/nls.js';
+import { ILocalizedString } from '@/platform/action/common/action.js';
+import { MenuId } from '@/platform/actions/common/actions.js';
 import {
     IConfigurationChangeEvent,
     IConfigurationService
-} from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
-import { CodeDataTransfers, containsDragType } from '@/vs/platform/dnd/browser/dnd.js';
-import { IFileService } from '@/vs/platform/files/common/files.js';
-import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { WorkbenchList } from '@/vs/platform/list/browser/listService.js';
-import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+} from '@/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/platform/contextview/browser/contextView.js';
+import { CodeDataTransfers, containsDragType } from '@/platform/dnd/browser/dnd.js';
+import { IFileService } from '@/platform/files/common/files.js';
+import { IHoverService } from '@/platform/hover/browser/hover.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { WorkbenchList } from '@/platform/list/browser/listService.js';
+import { IOpenerService } from '@/platform/opener/common/opener.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
 import {
     asCssVariable,
     badgeBackground,
     badgeForeground,
     contrastBorder
-} from '@/vs/platform/theme/common/colorRegistry.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+} from '@/platform/theme/common/colorRegistry.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
 
-import { fillEditorsDragData, ResourcesDropHandler } from '@/vs/workbench/browser/dnd.js';
+import { fillEditorsDragData, ResourcesDropHandler } from '@/workbench/browser/dnd.js';
 import { IResourceLabel, ResourceLabels } from '@/ui/workbench/labels.js';
-import { CloseEditorAction, UnpinEditorAction } from '@/vs/workbench/browser/parts/editor/editorActions.js';
+import { CloseEditorAction, UnpinEditorAction } from '@/workbench/browser/parts/editor/editorActions.js';
 import { EditorGroupView } from '@/ui/workbench/parts/editor/editorGroupView.js';
 import { ViewPane } from '@/ui/workbench/parts/views/viewPane.js';
 import { IViewletViewOptions } from '@/ui/workbench/parts/views/viewsViewlet.js';
-import { ResourceContextKey } from '@/vs/workbench/common/contextkeys.js';
+import { ResourceContextKey } from '@/workbench/common/contextkeys.js';
 import {
     EditorCloseMethod,
     EditorResourceAccessor,
@@ -81,21 +81,21 @@ import {
     preventEditorClose,
     SideBySideEditor,
     Verbosity
-} from '@/vs/workbench/common/editor.js';
-import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
-import { IViewDescriptorService } from '@/vs/workbench/common/views.js';
-import { GroupsOrder, IEditorGroup, IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IFilesConfigurationService } from '@/vs/workbench/services/filesConfiguration/common/filesConfigurationService.js';
-import { IWorkingCopy, WorkingCopyCapabilities } from '@/vs/workbench/services/workingCopy/common/workingCopy.js';
-import { IWorkingCopyService } from '@/vs/workbench/services/workingCopy/common/workingCopyService.js';
+} from '@/workbench/common/editor.js';
+import { EditorInput } from '@/workbench/common/editor/editorInput.js';
+import { IViewDescriptorService } from '@/workbench/common/views.js';
+import { GroupsOrder, IEditorGroup, IEditorGroupsService } from '@/workbench/services/editor/common/editorGroupsService.js';
+import { IFilesConfigurationService } from '@/workbench/services/filesConfiguration/common/filesConfigurationService.js';
+import { IWorkingCopy, WorkingCopyCapabilities } from '@/workbench/services/workingCopy/common/workingCopy.js';
+import { IWorkingCopyService } from '@/workbench/services/workingCopy/common/workingCopyService.js';
 import {
     ExplorerFocusedContext,
     IFilesConfiguration,
     OpenEditor,
     OpenEditorsFocusedContext
-} from '@/vs/workbench/contrib/files/common/files.js';
-import { CloseGroupAction, SaveAllInGroupAction } from '@/vs/workbench/contrib/files/browser/fileActions.js';
-import { OpenEditorsDirtyEditorContext, OpenEditorsGroupContext, OpenEditorsReadonlyEditorContext, OpenEditorsSelectedFileOrUntitledContext } from '@/vs/workbench/contrib/files/browser/fileConstants.js';
+} from '@/workbench/contrib/files/common/files.js';
+import { CloseGroupAction, SaveAllInGroupAction } from '@/workbench/contrib/files/browser/fileActions.js';
+import { OpenEditorsDirtyEditorContext, OpenEditorsGroupContext, OpenEditorsReadonlyEditorContext, OpenEditorsSelectedFileOrUntitledContext } from '@/workbench/contrib/files/browser/fileConstants.js';
 
 const $ = dom.$;
 

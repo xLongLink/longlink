@@ -5,29 +5,29 @@
 
 import { strictEqual } from 'assert';
 
-import { importXterm } from '@/vs/workbench/contrib/terminal/browser/xterm/xtermAddonImporter.js';
-import { asPromise, timeout } from '@/vs/base/common/async.js';
-import { isWindows, OperatingSystem } from '@/vs/base/common/platform.js';
-import { format } from '@/vs/base/common/strings.js';
-import { isString } from '@/vs/base/common/types.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { importXterm } from '@/workbench/contrib/terminal/browser/xterm/xtermAddonImporter.js';
+import { asPromise, timeout } from '@/base/common/async.js';
+import { isWindows, OperatingSystem } from '@/base/common/platform.js';
+import { format } from '@/base/common/strings.js';
+import { isString } from '@/base/common/types.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IFileService } from '@/vs/platform/files/common/files.js';
-import { NullLogService } from '@/vs/platform/log/common/log.js';
-import { TerminalCapabilityStore } from '@/vs/platform/terminal/common/capabilities/terminalCapabilityStore.js';
-import { ITerminalLogService } from '@/vs/platform/terminal/common/terminal.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IFileService } from '@/platform/files/common/files.js';
+import { NullLogService } from '@/platform/log/common/log.js';
+import { TerminalCapabilityStore } from '@/platform/terminal/common/capabilities/terminalCapabilityStore.js';
+import { ITerminalLogService } from '@/platform/terminal/common/terminal.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 import { TestXtermLogger } from '@web/tests/editor/platform/terminal/common/terminalTestHelpers.js';
-import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
-import { UriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentityService.js';
-import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
+import { IUriIdentityService } from '@/platform/uriIdentity/common/uriIdentity.js';
+import { UriIdentityService } from '@/platform/uriIdentity/common/uriIdentityService.js';
+import { IWorkspaceContextService } from '@/platform/workspace/common/workspace.js';
 import type { Terminal } from '@xterm/xterm';
 
-import { TerminalBuiltinLinkType } from '@/vs/workbench/contrib/terminalContrib/links/browser/links.js';
-import { TerminalLinkResolver } from '@/vs/workbench/contrib/terminalContrib/links/browser/terminalLinkResolver.js';
-import { TerminalLocalLinkDetector } from '@/vs/workbench/contrib/terminalContrib/links/browser/terminalLocalLinkDetector.js';
+import { TerminalBuiltinLinkType } from '@/workbench/contrib/terminalContrib/links/browser/links.js';
+import { TerminalLinkResolver } from '@/workbench/contrib/terminalContrib/links/browser/terminalLinkResolver.js';
+import { TerminalLocalLinkDetector } from '@/workbench/contrib/terminalContrib/links/browser/terminalLocalLinkDetector.js';
 import { TestContextService } from '@web/tests/editor/workbench/common/workbenchTestServices.js';
 import { assertLinkHelper, TestFileService } from '@web/tests/editor/workbench/contrib/terminalContrib/links/browser/linkTestUtils.js';
 

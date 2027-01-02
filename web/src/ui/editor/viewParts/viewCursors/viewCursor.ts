@@ -3,17 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@/vs/base/browser/dom.js';
-import { createFastDomNode, FastDomNode } from '@/vs/base/browser/fastDomNode.js';
+import * as dom from '@/base/browser/dom.js';
+import { createFastDomNode, FastDomNode } from '@/base/browser/fastDomNode.js';
 import { MOUSE_CURSOR_TEXT_CSS_CLASS_NAME } from '@/ui/base/mouseCursor/mouseCursor.js';
-import * as strings from '@/vs/base/common/strings.js';
+import * as strings from '@/base/common/strings.js';
 
-import { EditorOption, TextEditorCursorStyle } from '@/vs/editor/common/config/editorOptions.js';
-import { Position } from '@/vs/editor/common/core/position.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import * as viewEvents from '@/vs/editor/common/viewEvents.js';
-import { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
-import { applyFontInfo } from '@/vs/editor/browser/config/domFontInfo.js';
+import { EditorOption, TextEditorCursorStyle } from '@/editor/common/config/editorOptions.js';
+import { Position } from '@/editor/common/core/position.js';
+import { Range } from '@/editor/common/core/range.js';
+import * as viewEvents from '@/editor/common/viewEvents.js';
+import { ViewContext } from '@/editor/common/viewModel/viewContext.js';
+import { applyFontInfo } from '@/editor/browser/config/domFontInfo.js';
 import { RenderingContext, RestrictedRenderingContext } from '@/ui/editor/view/renderingContext.js';
 
 export interface IViewCursorRenderData {

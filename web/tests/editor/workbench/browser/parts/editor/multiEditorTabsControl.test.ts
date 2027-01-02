@@ -5,8 +5,8 @@
 
 import assert from 'assert';
 
-import { isSafari } from '@/vs/base/browser/browser.js';
-import { IContextMenuDelegate } from '@/vs/base/browser/contextmenu.js';
+import { isSafari } from '@/base/browser/browser.js';
+import { IContextMenuDelegate } from '@/base/browser/contextmenu.js';
 import {
     $,
     Dimension,
@@ -14,40 +14,40 @@ import {
     ModifierKeyEmitter,
     reset,
     scheduleAtNextAnimationFrame
-} from '@/vs/base/browser/dom.js';
+} from '@/base/browser/dom.js';
 import { Menu } from '@/ui/base/menu/menu.js';
-import { mainWindow } from '@/vs/base/browser/window.js';
-import { Action } from '@/vs/base/common/actions.js';
-import { asPromise, timeout } from '@/vs/base/common/async.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { mainWindow } from '@/base/browser/window.js';
+import { Action } from '@/base/common/actions.js';
+import { asPromise, timeout } from '@/base/common/async.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { DisposableStore, toDisposable } from '@/base/common/lifecycle.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { TreeViewsDnDService } from '@/vs/editor/common/services/treeViewsDnd.js';
-import { ITreeViewsDnDService } from '@/vs/editor/common/services/treeViewsDndService.js';
+import { TreeViewsDnDService } from '@/editor/common/services/treeViewsDnd.js';
+import { ITreeViewsDnDService } from '@/editor/common/services/treeViewsDndService.js';
 import {
     IMenu,
     IMenuActionOptions,
     IMenuService,
     MenuId,
     MenuItemAction
-} from '@/vs/platform/actions/common/actions.js';
-import { ICommandService } from '@/vs/platform/commands/common/commands.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+} from '@/platform/actions/common/actions.js';
+import { ICommandService } from '@/platform/commands/common/commands.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
 import {
     IContextMenuMenuDelegate,
     IContextMenuService,
     IContextViewService
-} from '@/vs/platform/contextview/browser/contextView.js';
-import { IModalEditorOptions, IModalEditorOptionsProvider } from '@/vs/platform/editor/common/editor.js';
-import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+} from '@/platform/contextview/browser/contextView.js';
+import { IModalEditorOptions, IModalEditorOptionsProvider } from '@/platform/editor/common/editor.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
 import { CapturingTelemetryService } from '@web/tests/editor/platform/telemetry/common/testTelemetryService.js';
 import { TestColorTheme, TestThemeService } from '@web/tests/editor/platform/theme/common/testThemeService.js';
-import { defaultMenuStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
-import { ColorScheme } from '@/vs/platform/theme/common/theme.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { defaultMenuStyles } from '@/platform/theme/browser/defaultStyles.js';
+import { ColorScheme } from '@/platform/theme/common/theme.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
 import { stub } from 'sinon';
 
 import {
@@ -56,14 +56,14 @@ import {
     IEditorGroupsView,
     IEditorGroupView,
     IEditorPartsView
-} from '@/vs/workbench/browser/parts/editor/editor.js';
+} from '@/workbench/browser/parts/editor/editor.js';
 import { EditorAddTabControl } from '@/ui/workbench/parts/editor/editorAddTabControl.js';
 import {
     IEditorTabContextMenuAdapter,
     IEditorTabContextMenuContext,
     registerEditorTabContextMenuAdapter
-} from '@/vs/workbench/browser/parts/editor/editorTabContextMenu.js';
-import { IEditorTransferVeto } from '@/vs/workbench/browser/parts/editor/editorTransferVeto.js';
+} from '@/workbench/browser/parts/editor/editorTabContextMenu.js';
+import { IEditorTransferVeto } from '@/workbench/browser/parts/editor/editorTransferVeto.js';
 import { MultiEditorTabsControl } from '@/ui/workbench/parts/editor/multiEditorTabsControl.js';
 import { MultiRowEditorControl } from '@/ui/workbench/parts/editor/multiRowEditorTabsControl.js';
 import {
@@ -72,17 +72,17 @@ import {
     IEditorCommandsContext,
     IEditorPartOptions,
     Verbosity
-} from '@/vs/workbench/common/editor.js';
-import { EditorGroupModel } from '@/vs/workbench/common/editor/editorGroupModel.js';
-import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
-import { DecorationsService } from '@/vs/workbench/services/decorations/browser/decorationsService.js';
-import { IDecorationsService } from '@/vs/workbench/services/decorations/common/decorations.js';
-import { IAuxiliaryEditorPart, IEditorGroup } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
+} from '@/workbench/common/editor.js';
+import { EditorGroupModel } from '@/workbench/common/editor/editorGroupModel.js';
+import { EditorInput } from '@/workbench/common/editor/editorInput.js';
+import { DecorationsService } from '@/workbench/services/decorations/browser/decorationsService.js';
+import { IDecorationsService } from '@/workbench/services/decorations/common/decorations.js';
+import { IAuxiliaryEditorPart, IEditorGroup } from '@/workbench/services/editor/common/editorGroupsService.js';
+import { IHostService } from '@/workbench/services/host/browser/host.js';
 import {
     INotebookDocumentService,
     NotebookDocumentWorkbenchService
-} from '@/vs/workbench/services/notebook/common/notebookDocumentService.js';
+} from '@/workbench/services/notebook/common/notebookDocumentService.js';
 import {
     createEditorPart,
     TestFileEditorInput,
@@ -91,7 +91,7 @@ import {
     workbenchInstantiationService
 } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 import '@/ui/features/modernUI/media/tabs.css';
-import '@/vs/workbench/contrib/modernUI/browser/connectedEditorTabs.js';
+import '@/workbench/contrib/modernUI/browser/connectedEditorTabs.js';
 
 suite('MultiEditorTabsControl', () => {
     // WebKit mispositions RTL sticky Add controls: https://bugs.webkit.org/show_bug.cgi?id=203120

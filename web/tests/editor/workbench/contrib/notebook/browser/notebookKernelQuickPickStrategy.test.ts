@@ -5,18 +5,18 @@
 
 import assert from 'assert';
 
-import { asPromise, DeferredPromise, timeout } from '@/vs/base/common/async.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { Disposable } from '@/vs/base/common/lifecycle.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { asPromise, DeferredPromise, timeout } from '@/base/common/async.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { Disposable } from '@/base/common/lifecycle.js';
+import { URI } from '@/base/common/uri.js';
 import { mock, upcastPartial } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IMenu, IMenuService } from '@/vs/platform/actions/common/actions.js';
-import { ICommandService } from '@/vs/platform/commands/common/commands.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { ILabelService } from '@/vs/platform/label/common/label.js';
-import { NullLogService } from '@/vs/platform/log/common/log.js';
-import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
+import { IMenu, IMenuService } from '@/platform/actions/common/actions.js';
+import { ICommandService } from '@/platform/commands/common/commands.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { ILabelService } from '@/platform/label/common/label.js';
+import { NullLogService } from '@/platform/log/common/log.js';
+import { IOpenerService } from '@/platform/opener/common/opener.js';
 import {
     IQuickInputHideEvent,
     IQuickInputService,
@@ -25,16 +25,16 @@ import {
     IQuickPickItem,
     QuickInputHideReason,
     QuickPickInput
-} from '@/vs/platform/quickinput/common/quickInput.js';
+} from '@/platform/quickinput/common/quickInput.js';
 
-import { IActiveNotebookEditor } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
-import { NotebookKernelService } from '@/vs/workbench/contrib/notebook/browser/services/notebookKernelServiceImpl.js';
-import { KernelPickerMRUStrategy } from '@/vs/workbench/contrib/notebook/browser/viewParts/notebookKernelQuickPickStrategy.js';
-import { NotebookTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
-import { INotebookKernelSourceAction } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
-import { INotebookKernelHistoryService } from '@/vs/workbench/contrib/notebook/common/notebookKernelService.js';
-import { INotebookService } from '@/vs/workbench/contrib/notebook/common/notebookService.js';
-import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { IActiveNotebookEditor } from '@/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { NotebookKernelService } from '@/workbench/contrib/notebook/browser/services/notebookKernelServiceImpl.js';
+import { KernelPickerMRUStrategy } from '@/workbench/contrib/notebook/browser/viewParts/notebookKernelQuickPickStrategy.js';
+import { NotebookTextModel } from '@/workbench/contrib/notebook/common/model/notebookTextModel.js';
+import { INotebookKernelSourceAction } from '@/workbench/contrib/notebook/common/notebookCommon.js';
+import { INotebookKernelHistoryService } from '@/workbench/contrib/notebook/common/notebookKernelService.js';
+import { INotebookService } from '@/workbench/contrib/notebook/common/notebookService.js';
+import { IExtensionService } from '@/workbench/services/extensions/common/extensions.js';
 import { TestStorageService } from '@web/tests/editor/workbench/common/workbenchTestServices.js';
 
 class RecordingQuickPick<T extends IQuickPickItem> extends Disposable {

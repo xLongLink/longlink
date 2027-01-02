@@ -3,38 +3,38 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
 import '@/ui/editor/colorPicker/colorPicker.css';
-import * as dom from '@/vs/base/browser/dom.js';
-import { Emitter } from '@/vs/base/common/event.js';
-import { Disposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
-import { IContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import * as dom from '@/base/browser/dom.js';
+import { Emitter } from '@/base/common/event.js';
+import { Disposable, MutableDisposable } from '@/base/common/lifecycle.js';
+import { IContextKey } from '@/platform/contextkey/common/contextkey.js';
+import { IHoverService } from '@/platform/hover/browser/hover.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
 
 import {
     ContentWidgetPositionPreference,
     ICodeEditor,
     IContentWidget,
     IContentWidgetPosition
-} from '@/vs/editor/browser/editorBrowser.js';
-import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
-import { Position } from '@/vs/editor/common/core/position.js';
-import { IRange } from '@/vs/editor/common/core/range.js';
-import { IColorInformation } from '@/vs/editor/common/languages.js';
-import { PositionAffinity } from '@/vs/editor/common/model.js';
-import { IEditorWorkerService } from '@/vs/editor/common/services/editorWorker.js';
-import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+} from '@/editor/browser/editorBrowser.js';
+import { EditorOption } from '@/editor/common/config/editorOptions.js';
+import { Position } from '@/editor/common/core/position.js';
+import { IRange } from '@/editor/common/core/range.js';
+import { IColorInformation } from '@/editor/common/languages.js';
+import { PositionAffinity } from '@/editor/common/model.js';
+import { IEditorWorkerService } from '@/editor/common/services/editorWorker.js';
+import { ILanguageFeaturesService } from '@/editor/common/services/languageFeatures.js';
 import { EditorHoverStatusBar } from '@/ui/editor/hover/contentHoverStatusBar.js';
-import { IEditorHoverRenderContext } from '@/vs/editor/contrib/hover/browser/hoverTypes.js';
+import { IEditorHoverRenderContext } from '@/editor/contrib/hover/browser/hoverTypes.js';
 import { InsertButton } from '@/ui/editor/colorPicker/colorPickerParts/colorPickerInsertButton.js';
-import { DefaultDocumentColorProvider } from '@/vs/editor/contrib/colorPicker/browser/defaultDocumentColorProvider.js';
+import { DefaultDocumentColorProvider } from '@/editor/contrib/colorPicker/browser/defaultDocumentColorProvider.js';
 import {
     StandaloneColorPickerHover,
     StandaloneColorPickerParticipant,
     StandaloneColorPickerRenderedParts
-} from '@/vs/editor/contrib/colorPicker/browser/standaloneColorPicker/standaloneColorPickerParticipant.js';
+} from '@/editor/contrib/colorPicker/browser/standaloneColorPicker/standaloneColorPickerParticipant.js';
 
 class StandaloneColorPickerResult {
     // The color picker result consists of: an array of color results and a boolean indicating if the color was found in the editor

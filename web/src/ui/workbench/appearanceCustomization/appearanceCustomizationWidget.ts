@@ -3,43 +3,43 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { hexInputFocused } from '@/vs/workbench/browser/appearanceCustomization/appearanceKeybindings.js';
-import * as dom from '@/vs/base/browser/dom.js';
-import { PixelRatio } from '@/vs/base/browser/pixelRatio.js';
+import { hexInputFocused } from '@/workbench/browser/appearanceCustomization/appearanceKeybindings.js';
+import * as dom from '@/base/browser/dom.js';
+import { PixelRatio } from '@/base/browser/pixelRatio.js';
 import { status } from '@/ui/base/aria/aria.js';
 import { HoverStyle } from '@/ui/base/hover/hover.js';
 import { renderIcon } from '@/ui/base/iconLabel/iconLabels.js';
 import { IconSelectBox, IIconSelectBoxOptions } from '@/ui/base/icons/iconSelectBox.js';
 import { InputBox } from '@/ui/base/inputbox/inputBox.js';
 import { IMenuContent, IMenuContentDelegate } from '@/ui/base/menu/menu.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { Color, HSVA, getContrastRatio } from '@/vs/base/common/color.js';
-import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import { generateUuid } from '@/vs/base/common/uuid.js';
-import { localize } from '@/vs/nls.js';
-import { ColorPickerModel } from '@/vs/editor/contrib/colorPicker/browser/colorPickerModel.js';
-import { ColorPickerWidgetType } from '@/vs/editor/contrib/colorPicker/browser/colorPickerParticipantUtils.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { Color, HSVA, getContrastRatio } from '@/base/common/color.js';
+import { Disposable, DisposableStore } from '@/base/common/lifecycle.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import { generateUuid } from '@/base/common/uuid.js';
+import { localize } from '@/nls.js';
+import { ColorPickerModel } from '@/editor/contrib/colorPicker/browser/colorPickerModel.js';
+import { ColorPickerWidgetType } from '@/editor/contrib/colorPicker/browser/colorPickerParticipantUtils.js';
 import { ColorPickerWidget } from '@/ui/editor/colorPicker/colorPickerWidget.js';
-import { AccessibleViewType } from '@/vs/platform/accessibility/browser/accessibleView.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
-import { defaultInputBoxStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
-import { asCssVariable } from '@/vs/platform/theme/common/colorRegistry.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { AccessibleViewType } from '@/platform/accessibility/browser/accessibleView.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IHoverService } from '@/platform/hover/browser/hover.js';
+import { defaultInputBoxStyles } from '@/platform/theme/browser/defaultStyles.js';
+import { asCssVariable } from '@/platform/theme/common/colorRegistry.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
 
 import {
     getAppearanceIconKind,
     normalizeHexColor,
     toSingleEmoji
-} from '@/vs/workbench/common/appearanceCustomization/appearanceValue.js';
+} from '@/workbench/common/appearanceCustomization/appearanceValue.js';
 import { getPickableIcons, resolvePickableIcon } from '@/ui/workbench/services/userDataProfile/iconPicker.js';
 import { getCodiconSearchTerms } from '@/ui/workbench/services/userDataProfile/iconSelectBox.js';
 import {
     AppearanceCustomizationModel,
     AppearanceCustomizationProperty,
     mixedAppearanceValue
-} from '@/vs/workbench/browser/appearanceCustomization/appearanceCustomizationModel.js';
+} from '@/workbench/browser/appearanceCustomization/appearanceCustomizationModel.js';
 import '@/ui/workbench/appearanceCustomization/appearanceCustomization.css';
 
 export interface IAppearanceCustomizationDelegate {

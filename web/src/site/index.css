@@ -1,0 +1,149 @@
+@import 'tailwindcss' source(none);
+@source './';
+
+@theme inline {
+    --color-background: var(--background);
+    --color-popover: var(--card);
+    --color-popover-foreground: var(--foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--secondary);
+    --color-primary: var(--primary);
+    --color-primary-foreground: white;
+    --color-destructive: light-dark(#b42318,#ff9990);
+}
+
+@layer base {
+    :root {
+        color-scheme: light dark;
+        --background: light-dark(white,#1f1f1f);
+        --card: light-dark(#f8f8f8,#252526);
+        --foreground: light-dark(#303030,#ccc);
+        --secondary: light-dark(#626262,#ababab);
+        --muted: light-dark(#e8e8e8,#383838);
+        --row-hover: light-dark(#eaeaea,#303031);
+        --border: light-dark(#dedede,#404040);
+        --primary: light-dark(#0066b8,#0078d4);
+        --ring: light-dark(#0066b8,#459bdf);
+        font:
+            13px/1.5 system-ui,
+            sans-serif;
+        color: var(--foreground);
+        background: var(--background);
+    }
+    :root[data-theme='light'] {
+        color-scheme: light;
+    }
+    :root[data-theme='dark'] {
+        color-scheme: dark;
+    }
+    * {
+        border-color: var(--border);
+    }
+    [data-editor-settings] {
+        max-width: 960px;
+        margin-inline: auto;
+        padding: 32px 48px;
+        @media (max-width: 680px) {
+            padding: 20px 14px;
+        }
+    }
+    .settings {
+        overflow-wrap: anywhere;
+        h1 {
+            font-size: 1.45rem;
+            font-weight: 600;
+        }
+        h2 {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        a {
+            color: var(--ring);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+        > * + *,
+        section > * + *,
+        details > * + * {
+            margin-top: 14px;
+        }
+        > a {
+            display: block;
+            width: fit-content;
+        }
+        section {
+            border-top: 1px solid var(--border);
+            padding-block: 16px;
+        }
+        label:not(:has(input[type='checkbox'])) {
+            display: grid;
+            gap: 5px;
+        }
+        label:has(input[type='checkbox']) {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        fieldset {
+            display: grid;
+            gap: 14px;
+            max-width: 440px;
+            min-width: 0;
+        }
+        input:not([type='checkbox']),
+        select,
+        textarea {
+            min-width: 0;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 6px 9px;
+        }
+        button,
+        summary {
+            cursor: pointer;
+        }
+        button {
+            padding: 6px 12px;
+            background: var(--primary);
+            color: white;
+            width: fit-content;
+            border-radius: 4px;
+        }
+        button:hover {
+            filter: brightness(1.1);
+        }
+        button:disabled,
+        fieldset:disabled {
+            opacity: 0.6;
+        }
+        [role='alert'] {
+            color: light-dark(#b42318, #ff9990);
+            margin-top: 8px;
+        }
+        [role='alert']:empty {
+            display: none;
+        }
+        dt {
+            font-weight: 600;
+            margin-top: 8px;
+        }
+    }
+    dialog.settings,
+    .auth {
+        width: min(390px, 94vw);
+        background: var(--background);
+        color: inherit;
+        padding: 24px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        margin: auto;
+    }
+    dialog::backdrop {
+        background: #0006;
+    }
+    .auth {
+        margin-top: 10vh;
+        font-size: 15px;
+    }
+}

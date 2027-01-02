@@ -5,34 +5,34 @@
 
 import assert from 'assert';
 
-import { asPromise } from '@/vs/base/common/async.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { isLinux } from '@/vs/base/common/platform.js';
+import { asPromise } from '@/base/common/async.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { isLinux } from '@/base/common/platform.js';
 import { upcastPartial } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { MenuItemAction } from '@/vs/platform/actions/common/actions.js';
-import { ICommandService } from '@/vs/platform/commands/common/commands.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { ITerminalProfile, TerminalLocation } from '@/vs/platform/terminal/common/terminal.js';
+import { MenuItemAction } from '@/platform/actions/common/actions.js';
+import { ICommandService } from '@/platform/commands/common/commands.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { ITerminalProfile, TerminalLocation } from '@/platform/terminal/common/terminal.js';
 
 import {
     ITerminalConfigurationService,
     ITerminalEditorService,
     ITerminalInstance,
     ITerminalService
-} from '@/vs/workbench/contrib/terminal/browser/terminal.js';
+} from '@/workbench/contrib/terminal/browser/terminal.js';
 import {
     TerminalEditor,
     TerminalEditorDropdownWithPrimaryActionViewItem
 } from '@/ui/features/terminal/terminalEditor.js';
-import { TerminalEditorInput } from '@/vs/workbench/contrib/terminal/browser/terminalEditorInput.js';
+import { TerminalEditorInput } from '@/workbench/contrib/terminal/browser/terminalEditorInput.js';
 import {
     ITerminalProfileResolverService,
     ITerminalProfileService,
     TerminalCommandId
-} from '@/vs/workbench/contrib/terminal/common/terminal.js';
+} from '@/workbench/contrib/terminal/common/terminal.js';
 import { TestEditorGroupView, workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 
 suite('TerminalEditor', () => {

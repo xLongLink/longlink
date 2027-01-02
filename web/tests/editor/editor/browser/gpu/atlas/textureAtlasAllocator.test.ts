@@ -5,17 +5,17 @@
 
 import { deepStrictEqual, strictEqual, throws } from 'assert';
 
-import { BugIndicatingError } from '@/vs/base/common/errors.js';
+import { BugIndicatingError } from '@/base/common/errors.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import type { ITextureAtlasAllocator } from '@/vs/editor/browser/gpu/atlas/atlas.js';
-import { TextureAtlasShelfAllocator } from '@/vs/editor/browser/gpu/atlas/textureAtlasShelfAllocator.js';
+import type { ITextureAtlasAllocator } from '@/editor/browser/gpu/atlas/atlas.js';
+import { TextureAtlasShelfAllocator } from '@/editor/browser/gpu/atlas/textureAtlasShelfAllocator.js';
 import {
     TextureAtlasSlabAllocator,
     type TextureAtlasSlabAllocatorOptions
-} from '@/vs/editor/browser/gpu/atlas/textureAtlasSlabAllocator.js';
-import { ensureNonNullable } from '@/vs/editor/browser/gpu/gpuUtils.js';
-import type { IRasterizedGlyph } from '@/vs/editor/browser/gpu/raster/raster.js';
+} from '@/editor/browser/gpu/atlas/textureAtlasSlabAllocator.js';
+import { ensureNonNullable } from '@/editor/browser/gpu/gpuUtils.js';
+import type { IRasterizedGlyph } from '@/editor/browser/gpu/raster/raster.js';
 import { assertIsValidGlyph } from '@web/tests/editor/editor/browser/gpu/atlas/testUtil.js';
 
 const blackArr = [0x00, 0x00, 0x00, 0xff];

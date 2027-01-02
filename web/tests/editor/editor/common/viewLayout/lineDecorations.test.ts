@@ -7,13 +7,13 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { Range } from '@/vs/editor/common/core/range.js';
+import { Range } from '@/editor/common/core/range.js';
 import {
     DecorationSegment,
     LineDecoration,
     LineDecorationsNormalizer
-} from '@/vs/editor/common/viewLayout/lineDecorations.js';
-import { InlineDecoration, InlineDecorationType } from '@/vs/editor/common/viewModel/inlineDecorations.js';
+} from '@/editor/common/viewLayout/lineDecorations.js';
+import { InlineDecoration, InlineDecorationType } from '@/editor/common/viewModel/inlineDecorations.js';
 
 suite('Editor ViewLayout - ViewLineParts', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

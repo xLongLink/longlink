@@ -11,32 +11,32 @@ import {
     EventType,
     getWindow,
     isAncestor
-} from '@/vs/base/browser/dom.js';
-import { StandardMouseEvent } from '@/vs/base/browser/mouseEvent.js';
-import { EventType as TouchEventType, Gesture } from '@/vs/base/browser/touch.js';
+} from '@/base/browser/dom.js';
+import { StandardMouseEvent } from '@/base/browser/mouseEvent.js';
+import { EventType as TouchEventType, Gesture } from '@/base/browser/touch.js';
 import { IActionViewItem } from '@/ui/base/actionbar/actionbar.js';
 import { IBoundarySashes, Orientation } from '@/ui/base/sash/sash.js';
 import { IPaneViewOptions, PaneView } from '@/ui/base/splitview/paneview.js';
-import { IAction } from '@/vs/base/common/actions.js';
-import { RunOnceScheduler } from '@/vs/base/common/async.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { combinedDisposable, DisposableStore, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { assertReturnsDefined } from '@/vs/base/common/types.js';
+import { IAction } from '@/base/common/actions.js';
+import { RunOnceScheduler } from '@/base/common/async.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { combinedDisposable, DisposableStore, IDisposable, toDisposable } from '@/base/common/lifecycle.js';
+import { assertReturnsDefined } from '@/base/common/types.js';
 import '@/ui/workbench/parts/views/media/paneviewlet.css';
 import { IBaseActionViewItemOptions } from '@/ui/base/actionbar/actionViewItems.js';
 import { createActionViewItem } from '@/ui/base/actions/menuEntryActionViewItem.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { ILogService } from '@/vs/platform/log/common/log.js';
-import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
-import { activeContrastBorder, asCssVariable } from '@/vs/platform/theme/common/colorRegistry.js';
-import { IThemeService, Themable } from '@/vs/platform/theme/common/themeService.js';
-import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextMenuService } from '@/platform/contextview/browser/contextView.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { ILogService } from '@/platform/log/common/log.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
+import { activeContrastBorder, asCssVariable } from '@/platform/theme/common/colorRegistry.js';
+import { IThemeService, Themable } from '@/platform/theme/common/themeService.js';
+import { IWorkspaceContextService } from '@/platform/workspace/common/workspace.js';
 
-import { Component } from '@/vs/workbench/common/component.js';
+import { Component } from '@/workbench/common/component.js';
 import {
     PANEL_SECTION_BORDER,
     PANEL_SECTION_DRAG_AND_DROP_BACKGROUND,
@@ -47,9 +47,9 @@ import {
     SIDE_BAR_SECTION_HEADER_BACKGROUND,
     SIDE_BAR_SECTION_HEADER_BORDER,
     SIDE_BAR_SECTION_HEADER_FOREGROUND
-} from '@/vs/workbench/common/theme.js';
-import { IAddedViewDescriptorRef, ICustomViewDescriptor, IView, IViewContainerModel, IViewDescriptor, IViewDescriptorRef, IViewDescriptorService, IViewPaneContainer, ViewContainer, ViewContainerLocation } from '@/vs/workbench/common/views.js';
-import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+} from '@/workbench/common/theme.js';
+import { IAddedViewDescriptorRef, ICustomViewDescriptor, IView, IViewContainerModel, IViewDescriptor, IViewDescriptorRef, IViewDescriptorService, IViewPaneContainer, ViewContainer, ViewContainerLocation } from '@/workbench/common/views.js';
+import { IExtensionService } from '@/workbench/services/extensions/common/extensions.js';
 import {
     COMPACT_FLOATING_PANEL_MARGIN,
     FLOATING_PANEL_MARGIN,
@@ -57,9 +57,9 @@ import {
     IWorkbenchLayoutService,
     LayoutSettings,
     Position
-} from '@/vs/workbench/services/layout/browser/layoutService.js';
-import { CompositeDragAndDropObserver, toggleDropEffect } from '@/vs/workbench/browser/dnd.js';
-import { ViewContainerMenuActions } from '@/vs/workbench/browser/parts/views/viewMenuActions.js';
+} from '@/workbench/services/layout/browser/layoutService.js';
+import { CompositeDragAndDropObserver, toggleDropEffect } from '@/workbench/browser/dnd.js';
+import { ViewContainerMenuActions } from '@/workbench/browser/parts/views/viewMenuActions.js';
 import { ViewPane } from '@/ui/workbench/parts/views/viewPane.js';
 import { IViewletViewOptions } from '@/ui/workbench/parts/views/viewsViewlet.js';
 

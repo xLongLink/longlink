@@ -12,7 +12,7 @@ import {
     getTerminalResourcesFromDragEvent,
     getTerminalUri,
     IPartialDragEvent
-} from '@/vs/workbench/contrib/terminal/browser/terminalUri.js';
+} from '@/workbench/contrib/terminal/browser/terminalUri.js';
 
 function fakeDragEvent(data: string): IPartialDragEvent {
     return {

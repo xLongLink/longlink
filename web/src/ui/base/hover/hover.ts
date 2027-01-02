@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import type { CancellationToken } from '@/vs/base/common/cancellation.js';
-import type { IMarkdownString } from '@/vs/base/common/htmlContent.js';
-import type { AnchorAlignment } from '@/vs/base/common/layout.js';
-import type { IDisposable } from '@/vs/base/common/lifecycle.js';
+import type { CancellationToken } from '@/base/common/cancellation.js';
+import type { IMarkdownString } from '@/base/common/htmlContent.js';
+import type { AnchorAlignment } from '@/base/common/layout.js';
+import type { IDisposable } from '@/base/common/lifecycle.js';
 import type { IHoverDelegate } from '@/ui/base/hover/hoverDelegate.js';
 import type { HoverPosition } from '@/ui/base/hover/hoverWidget.js';
 

@@ -3,42 +3,42 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { $, append } from '@/vs/base/browser/dom.js';
+import { $, append } from '@/base/browser/dom.js';
 import { CountBadge } from '@/ui/base/countBadge/countBadge.js';
 import { ITreeNode } from '@/ui/base/tree/tree.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { Event } from '@/vs/base/common/event.js';
-import { FuzzyScore } from '@/vs/base/common/filters.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import * as resourceUtils from '@/vs/base/common/resources.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { Event } from '@/base/common/event.js';
+import { FuzzyScore } from '@/base/common/filters.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import * as resourceUtils from '@/base/common/resources.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { StructuralDiffClassification, SymbolKind } from '@/vs/editor/common/languages.js';
-import { FileKind } from '@/vs/platform/files/common/files.js';
+import { Range } from '@/editor/common/core/range.js';
+import { StructuralDiffClassification, SymbolKind } from '@/editor/common/languages.js';
+import { FileKind } from '@/platform/files/common/files.js';
 import { TestThemeService } from '@web/tests/editor/platform/theme/common/testThemeService.js';
-import { getCountBadgeStyle } from '@/vs/platform/theme/browser/defaultStyles.js';
-import { UnthemedProductIconTheme } from '@/vs/platform/theme/browser/iconsStyleSheet.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
-import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
+import { getCountBadgeStyle } from '@/platform/theme/browser/defaultStyles.js';
+import { UnthemedProductIconTheme } from '@/platform/theme/browser/iconsStyleSheet.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
+import { IUriIdentityService } from '@/platform/uriIdentity/common/uriIdentity.js';
 
 import { DEFAULT_LABELS_CONTAINER, ResourceLabels } from '@/ui/workbench/labels.js';
 import '@/ui/features/scm/media/scm.css';
 import { SCMStructuralDiffRenderer } from '@/ui/features/scm/scmStructuralDiffRenderer.js';
-import { ISCMResource } from '@/vs/workbench/contrib/scm/common/scm.js';
+import { ISCMResource } from '@/workbench/contrib/scm/common/scm.js';
 import {
     SCMStructuralDiffElement,
     SCMStructuralDiffNode
-} from '@/vs/workbench/contrib/scm/common/scmStructuralDiff.js';
-import { DecorationsService } from '@/vs/workbench/services/decorations/browser/decorationsService.js';
+} from '@/workbench/contrib/scm/common/scmStructuralDiff.js';
+import { DecorationsService } from '@/workbench/services/decorations/browser/decorationsService.js';
 import {
     IDecorationData,
     IDecorationsProvider,
     IDecorationsService
-} from '@/vs/workbench/services/decorations/common/decorations.js';
-import { INotebookDocumentService } from '@/vs/workbench/services/notebook/common/notebookDocumentService.js';
-import { ITextFileService } from '@/vs/workbench/services/textfile/common/textfiles.js';
+} from '@/workbench/services/decorations/common/decorations.js';
+import { INotebookDocumentService } from '@/workbench/services/notebook/common/notebookDocumentService.js';
+import { ITextFileService } from '@/workbench/services/textfile/common/textfiles.js';
 import {
     ComponentFixtureContext,
     createEditorServices,

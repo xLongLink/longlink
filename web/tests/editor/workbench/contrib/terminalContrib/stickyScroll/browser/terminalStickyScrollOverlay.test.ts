@@ -5,29 +5,29 @@
 
 import { deepStrictEqual, ok } from 'assert';
 
-import { $, getWindow } from '@/vs/base/browser/dom.js';
+import { $, getWindow } from '@/base/browser/dom.js';
 import { Orientation, SplitView } from '@/ui/base/splitview/splitview.js';
-import { Event } from '@/vs/base/common/event.js';
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { Event } from '@/base/common/event.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import {
     ICommandDetectionCapability,
     ITerminalCommand,
     TerminalCapability
-} from '@/vs/platform/terminal/common/capabilities/capabilities.js';
-import { TerminalCapabilityStore } from '@/vs/platform/terminal/common/capabilities/terminalCapabilityStore.js';
-import { TerminalLocation } from '@/vs/platform/terminal/common/terminal.js';
+} from '@/platform/terminal/common/capabilities/capabilities.js';
+import { TerminalCapabilityStore } from '@/platform/terminal/common/capabilities/terminalCapabilityStore.js';
+import { TerminalLocation } from '@/platform/terminal/common/terminal.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { TestXtermLogger } from '@web/tests/editor/platform/terminal/common/terminalTestHelpers.js';
 import type { Terminal } from '@xterm/xterm';
 import { SinonFakeTimersConfig, useFakeTimers } from 'sinon';
 
-import { IViewDescriptorService, ViewContainerLocation } from '@/vs/workbench/common/views.js';
-import { ITerminalInstance, IXtermTerminal } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
-import { ITerminalContributionContext } from '@/vs/workbench/contrib/terminal/browser/terminalExtensions.js';
-import { importXterm, XtermAddonImporter } from '@/vs/workbench/contrib/terminal/browser/xterm/xtermAddonImporter.js';
-import { TerminalStickyScrollContribution } from '@/vs/workbench/contrib/terminalContrib/stickyScroll/browser/terminalStickyScrollContribution.js';
+import { IViewDescriptorService, ViewContainerLocation } from '@/workbench/common/views.js';
+import { ITerminalInstance, IXtermTerminal } from '@/workbench/contrib/terminal/browser/terminal.js';
+import { ITerminalContributionContext } from '@/workbench/contrib/terminal/browser/terminalExtensions.js';
+import { importXterm, XtermAddonImporter } from '@/workbench/contrib/terminal/browser/xterm/xtermAddonImporter.js';
+import { TerminalStickyScrollContribution } from '@/workbench/contrib/terminalContrib/stickyScroll/browser/terminalStickyScrollContribution.js';
 import { workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 import '@/ui/features/terminal/media/terminal.css';
 import '@/ui/features/terminal/media/xterm.css';

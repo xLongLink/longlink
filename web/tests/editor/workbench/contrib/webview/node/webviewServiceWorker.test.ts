@@ -6,9 +6,9 @@
 import assert from 'assert';
 import { readFileSync } from 'fs';
 
-import { asPromise, Barrier, raceTimeout, timeout } from '@/vs/base/common/async.js';
-import { FileAccess } from '@/vs/base/common/network.js';
-import { join } from '@/vs/base/common/path.js';
+import { asPromise, Barrier, raceTimeout, timeout } from '@/base/common/async.js';
+import { FileAccess } from '@/base/common/network.js';
+import { join } from '@/base/common/path.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import { runWithFakedTimers } from '@web/tests/editor/core/common/virtualScheduling/index.js';
 
@@ -20,7 +20,7 @@ suite('Webview service worker', () => {
     function readWorkerSource(): string {
         const script = join(
             FileAccess.appRoot.fsPath,
-            'web/src/vs/workbench/contrib/webview/browser/pre/service-worker.js'
+            'web/src/workbench/contrib/webview/browser/pre/service-worker.js'
         );
         return readFileSync(script, 'utf8');
     }

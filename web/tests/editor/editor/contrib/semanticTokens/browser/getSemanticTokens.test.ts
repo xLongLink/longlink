@@ -5,21 +5,21 @@
 
 import assert from 'assert';
 
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { canceled } from '@/vs/base/common/errors.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { canceled } from '@/base/common/errors.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { LanguageFeatureRegistry } from '@/vs/editor/common/languageFeatureRegistry.js';
+import { LanguageFeatureRegistry } from '@/editor/common/languageFeatureRegistry.js';
 import {
     DocumentSemanticTokensProvider,
     ProviderResult,
     SemanticTokens,
     SemanticTokensEdits,
     SemanticTokensLegend
-} from '@/vs/editor/common/languages.js';
-import { ITextModel } from '@/vs/editor/common/model.js';
-import { getDocumentSemanticTokens } from '@/vs/editor/contrib/semanticTokens/common/getSemanticTokens.js';
+} from '@/editor/common/languages.js';
+import { ITextModel } from '@/editor/common/model.js';
+import { getDocumentSemanticTokens } from '@/editor/contrib/semanticTokens/common/getSemanticTokens.js';
 import { createTextModel } from '@web/tests/editor/editor/common/testTextModel.js';
 
 suite('getSemanticTokens', () => {

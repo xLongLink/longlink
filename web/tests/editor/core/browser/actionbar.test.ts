@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { $, append } from '@/vs/base/browser/dom.js';
+import { $, append } from '@/base/browser/dom.js';
 import { ActionBar, prepareActions } from '@/ui/base/actionbar/actionbar.js';
 import { ActionViewItem } from '@/ui/base/actionbar/actionViewItems.js';
 import {
@@ -13,8 +13,8 @@ import {
     ToggleActionViewItem,
     unthemedToggleStyles
 } from '@/ui/base/toggle/toggle.js';
-import { Action, Separator } from '@/vs/base/common/actions.js';
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { Action, Separator } from '@/base/common/actions.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 suite('Actionbar', () => {

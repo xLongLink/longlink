@@ -3,54 +3,54 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as DOM from '@/vs/base/browser/dom.js';
+import * as DOM from '@/base/browser/dom.js';
 import { IListRenderer, IListVirtualDelegate } from '@/ui/base/list/list.js';
-import { mainWindow } from '@/vs/base/browser/window.js';
-import { asPromise } from '@/vs/base/common/async.js';
-import { VSBuffer } from '@/vs/base/common/buffer.js';
-import { NotImplementedError } from '@/vs/base/common/errors.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { ResourceMap } from '@/vs/base/common/map.js';
-import { Mimes } from '@/vs/base/common/mime.js';
-import { URI } from '@/vs/base/common/uri.js';
-import { generateUuid } from '@/vs/base/common/uuid.js';
+import { mainWindow } from '@/base/browser/window.js';
+import { asPromise } from '@/base/common/async.js';
+import { VSBuffer } from '@/base/common/buffer.js';
+import { NotImplementedError } from '@/base/common/errors.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { ResourceMap } from '@/base/common/map.js';
+import { Mimes } from '@/base/common/mime.js';
+import { URI } from '@/base/common/uri.js';
+import { generateUuid } from '@/base/common/uuid.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { runWithFakedTimers } from '@web/tests/editor/core/common/timeTravelScheduler.js';
-import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
-import { EditorFontLigatures, EditorFontVariations } from '@/vs/editor/common/config/editorOptions.js';
-import { FontInfo } from '@/vs/editor/common/config/fontInfo.js';
-import { ILanguageService } from '@/vs/editor/common/languages/language.js';
-import { ILanguageConfigurationService } from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
-import { DefaultEndOfLine } from '@/vs/editor/common/model.js';
-import { LanguageService } from '@/vs/editor/common/services/languageService.js';
-import { IModelService } from '@/vs/editor/common/services/model.js';
-import { ModelService } from '@/vs/editor/common/services/modelService.js';
-import { ITextModelService } from '@/vs/editor/common/services/resolverService.js';
-import { ITextResourcePropertiesService } from '@/vs/editor/common/services/textResourceConfiguration.js';
+import { ICodeEditorService } from '@/editor/browser/services/codeEditorService.js';
+import { EditorFontLigatures, EditorFontVariations } from '@/editor/common/config/editorOptions.js';
+import { FontInfo } from '@/editor/common/config/fontInfo.js';
+import { ILanguageService } from '@/editor/common/languages/language.js';
+import { ILanguageConfigurationService } from '@/editor/common/languages/languageConfigurationRegistry.js';
+import { DefaultEndOfLine } from '@/editor/common/model.js';
+import { LanguageService } from '@/editor/common/services/languageService.js';
+import { IModelService } from '@/editor/common/services/model.js';
+import { ModelService } from '@/editor/common/services/modelService.js';
+import { ITextModelService } from '@/editor/common/services/resolverService.js';
+import { ITextResourcePropertiesService } from '@/editor/common/services/textResourceConfiguration.js';
 import { TestCodeEditorService } from '@web/tests/editor/editor/browser/editorTestServices.js';
 import { TestLanguageConfigurationService } from '@web/tests/editor/editor/common/modes/testLanguageConfigurationService.js';
-import { IClipboardService } from '@/vs/platform/clipboard/common/clipboardService.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { ContextKeyService } from '@/vs/platform/contextkey/browser/contextKeyService.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { ILayoutService } from '@/vs/platform/layout/browser/layoutService.js';
-import { IListService, ListService } from '@/vs/platform/list/browser/listService.js';
-import { ILogService, NullLogService } from '@/vs/platform/log/common/log.js';
-import { IStorageService } from '@/vs/platform/storage/common/storage.js';
+import { IClipboardService } from '@/platform/clipboard/common/clipboardService.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { ContextKeyService } from '@/platform/contextkey/browser/contextKeyService.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { ILayoutService } from '@/platform/layout/browser/layoutService.js';
+import { IListService, ListService } from '@/platform/list/browser/listService.js';
+import { ILogService, NullLogService } from '@/platform/log/common/log.js';
+import { IStorageService } from '@/platform/storage/common/storage.js';
 import { TestClipboardService } from '@web/tests/editor/platform/clipboard/common/testClipboardService.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 import { MockKeybindingService } from '@web/tests/editor/platform/keybinding/common/mockKeybindingService.js';
 import { TestThemeService } from '@web/tests/editor/platform/theme/common/testThemeService.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
-import { IUndoRedoService } from '@/vs/platform/undoRedo/common/undoRedo.js';
-import { UndoRedoService } from '@/vs/platform/undoRedo/common/undoRedoService.js';
-import { IWorkspaceTrustRequestService } from '@/vs/platform/workspace/common/workspaceTrust.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
+import { IUndoRedoService } from '@/platform/undoRedo/common/undoRedo.js';
+import { UndoRedoService } from '@/platform/undoRedo/common/undoRedoService.js';
+import { IWorkspaceTrustRequestService } from '@/platform/workspace/common/workspaceTrust.js';
 
-import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
-import { EditorModel } from '@/vs/workbench/common/editor/editorModel.js';
+import { EditorInput } from '@/workbench/common/editor/editorInput.js';
+import { EditorModel } from '@/workbench/common/editor/editorModel.js';
 import {
     CellFindMatchWithIndex,
     CellFocusMode,
@@ -58,35 +58,35 @@ import {
     IBaseCellEditorOptions,
     ICellViewModel,
     INotebookEditorDelegate
-} from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
-import { NotebookOptions } from '@/vs/workbench/contrib/notebook/browser/notebookOptions.js';
+} from '@/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { NotebookOptions } from '@/workbench/contrib/notebook/browser/notebookOptions.js';
 import {
     NotebookCellStateChangedEvent,
     NotebookLayoutInfo
-} from '@/vs/workbench/contrib/notebook/browser/notebookViewEvents.js';
-import { NotebookCellStatusBarService } from '@/vs/workbench/contrib/notebook/browser/services/notebookCellStatusBarServiceImpl.js';
+} from '@/workbench/contrib/notebook/browser/notebookViewEvents.js';
+import { NotebookCellStatusBarService } from '@/workbench/contrib/notebook/browser/services/notebookCellStatusBarServiceImpl.js';
 import {
     ListViewInfoAccessor,
     NotebookCellList
 } from '@/ui/features/notebook/view/notebookCellList.js';
-import { BaseCellRenderTemplate } from '@/vs/workbench/contrib/notebook/browser/view/notebookRenderingCommon.js';
-import { NotebookEventDispatcher } from '@/vs/workbench/contrib/notebook/browser/viewModel/eventDispatcher.js';
+import { BaseCellRenderTemplate } from '@/workbench/contrib/notebook/browser/view/notebookRenderingCommon.js';
+import { NotebookEventDispatcher } from '@/workbench/contrib/notebook/browser/viewModel/eventDispatcher.js';
 import {
     INotebookCellOutlineDataSourceFactory,
     NotebookCellOutlineDataSourceFactory
-} from '@/vs/workbench/contrib/notebook/browser/viewModel/notebookOutlineDataSourceFactory.js';
+} from '@/workbench/contrib/notebook/browser/viewModel/notebookOutlineDataSourceFactory.js';
 import {
     INotebookOutlineEntryFactory,
     NotebookOutlineEntryFactory
-} from '@/vs/workbench/contrib/notebook/browser/viewModel/notebookOutlineEntryFactory.js';
+} from '@/workbench/contrib/notebook/browser/viewModel/notebookOutlineEntryFactory.js';
 import {
     CellViewModel,
     NotebookViewModel
-} from '@/vs/workbench/contrib/notebook/browser/viewModel/notebookViewModelImpl.js';
-import { ViewContext } from '@/vs/workbench/contrib/notebook/browser/viewModel/viewContext.js';
-import { NotebookCellTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookCellTextModel.js';
-import { NotebookTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
-import { INotebookCellStatusBarService } from '@/vs/workbench/contrib/notebook/common/notebookCellStatusBarService.js';
+} from '@/workbench/contrib/notebook/browser/viewModel/notebookViewModelImpl.js';
+import { ViewContext } from '@/workbench/contrib/notebook/browser/viewModel/viewContext.js';
+import { NotebookCellTextModel } from '@/workbench/contrib/notebook/common/model/notebookCellTextModel.js';
+import { NotebookTextModel } from '@/workbench/contrib/notebook/common/model/notebookTextModel.js';
+import { INotebookCellStatusBarService } from '@/workbench/contrib/notebook/common/notebookCellStatusBarService.js';
 import {
     CellKind,
     CellUri,
@@ -99,7 +99,7 @@ import {
     NotebookCellExecutionState,
     NotebookCellMetadata,
     SelectionStateType
-} from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+} from '@/workbench/contrib/notebook/common/notebookCommon.js';
 import {
     ICellExecuteUpdate,
     ICellExecutionComplete,
@@ -109,13 +109,13 @@ import {
     INotebookExecution,
     INotebookExecutionStateService,
     INotebookFailStateChangedEvent
-} from '@/vs/workbench/contrib/notebook/common/notebookExecutionStateService.js';
-import { INotebookLoggingService } from '@/vs/workbench/contrib/notebook/common/notebookLoggingService.js';
-import { ICellRange } from '@/vs/workbench/contrib/notebook/common/notebookRange.js';
-import { ILanguageDetectionService } from '@/vs/workbench/services/languageDetection/common/languageDetectionWorkerService.js';
-import { IOutlineService } from '@/vs/workbench/services/outline/browser/outline.js';
-import { TextModelResolverService } from '@/vs/workbench/services/textmodelResolver/common/textModelResolverService.js';
-import { IWorkingCopySaveEvent } from '@/vs/workbench/services/workingCopy/common/workingCopy.js';
+} from '@/workbench/contrib/notebook/common/notebookExecutionStateService.js';
+import { INotebookLoggingService } from '@/workbench/contrib/notebook/common/notebookLoggingService.js';
+import { ICellRange } from '@/workbench/contrib/notebook/common/notebookRange.js';
+import { ILanguageDetectionService } from '@/workbench/services/languageDetection/common/languageDetectionWorkerService.js';
+import { IOutlineService } from '@/workbench/services/outline/browser/outline.js';
+import { TextModelResolverService } from '@/workbench/services/textmodelResolver/common/textModelResolverService.js';
+import { IWorkingCopySaveEvent } from '@/workbench/services/workingCopy/common/workingCopy.js';
 import { TestLayoutService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 import {
     TestStorageService,

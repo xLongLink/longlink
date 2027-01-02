@@ -5,21 +5,21 @@
 
 import assert from 'assert';
 
-import * as DOM from '@/vs/base/browser/dom.js';
-import { asPromise } from '@/vs/base/common/async.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import * as resources from '@/vs/base/common/resources.js';
-import { URI } from '@/vs/base/common/uri.js';
+import * as DOM from '@/base/browser/dom.js';
+import { asPromise } from '@/base/common/async.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import * as resources from '@/base/common/resources.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { runWithFakedTimers } from '@web/tests/editor/core/common/timeTravelScheduler.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import { TestThemeService } from '@web/tests/editor/platform/theme/common/testThemeService.js';
-import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
+import { IUriIdentityService } from '@/platform/uriIdentity/common/uriIdentity.js';
 
-import { DecorationsService } from '@/vs/workbench/services/decorations/browser/decorationsService.js';
-import { IDecorationData, IDecorationsProvider } from '@/vs/workbench/services/decorations/common/decorations.js';
+import { DecorationsService } from '@/workbench/services/decorations/browser/decorationsService.js';
+import { IDecorationData, IDecorationsProvider } from '@/workbench/services/decorations/common/decorations.js';
 
 suite('DecorationsService', function () {
     let service: DecorationsService;

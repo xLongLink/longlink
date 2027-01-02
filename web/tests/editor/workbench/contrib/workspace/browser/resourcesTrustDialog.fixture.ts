@@ -4,30 +4,30 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { Dialog } from '@/ui/base/dialog/dialog.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
-import { ICommandService } from '@/vs/platform/commands/common/commands.js';
-import { IDialogService, IPrompt } from '@/vs/platform/dialogs/common/dialogs.js';
-import { ILabelService } from '@/vs/platform/label/common/label.js';
+import { ICommandService } from '@/platform/commands/common/commands.js';
+import { IDialogService, IPrompt } from '@/platform/dialogs/common/dialogs.js';
+import { ILabelService } from '@/platform/label/common/label.js';
 import {
     IMarkdownRendererService,
     MarkdownRendererService
-} from '@/vs/platform/markdown/browser/markdownRenderer.js';
-import { IProductService } from '@/vs/platform/product/common/productService.js';
+} from '@/platform/markdown/browser/markdownRenderer.js';
+import { IProductService } from '@/platform/product/common/productService.js';
 import {
     defaultButtonStyles,
     defaultCheckboxStyles,
     defaultDialogStyles,
     defaultInputBoxStyles
-} from '@/vs/platform/theme/browser/defaultStyles.js';
+} from '@/platform/theme/browser/defaultStyles.js';
 import {
     IWorkspaceTrustRequestService,
     ResourceTrustRequestOptions
-} from '@/vs/platform/workspace/common/workspaceTrust.js';
+} from '@/platform/workspace/common/workspaceTrust.js';
 
-import { WorkspaceTrustRequestHandler } from '@/vs/workbench/contrib/workspace/browser/workspace.contribution.js';
-import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+import { WorkspaceTrustRequestHandler } from '@/workbench/contrib/workspace/browser/workspace.contribution.js';
+import { IWorkbenchEnvironmentService } from '@/workbench/services/environment/common/environmentService.js';
 import {
     ComponentFixtureContext,
     createEditorServices,

@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { PICK_REPOSITORY_ACTION_ID, PICK_HISTORY_ITEM_REFS_ACTION_ID, registerHistoryItemRefActions } from '@/vs/workbench/contrib/scm/browser/scmHistoryActions.js';
+import { PICK_REPOSITORY_ACTION_ID, PICK_HISTORY_ITEM_REFS_ACTION_ID, registerHistoryItemRefActions } from '@/workbench/contrib/scm/browser/scmHistoryActions.js';
 import '@/ui/features/scm/media/scm.css';
-import { IDragAndDropData } from '@/vs/base/browser/dnd.js';
-import { $, append, h, reset } from '@/vs/base/browser/dom.js';
+import { IDragAndDropData } from '@/base/browser/dnd.js';
+import { $, append, h, reset } from '@/base/browser/dom.js';
 import { IActionViewItem } from '@/ui/base/actionbar/actionbar.js';
 import { ActionViewItem } from '@/ui/base/actionbar/actionViewItems.js';
 import { IDropdownMenuActionViewItemOptions } from '@/ui/base/dropdown/dropdownActionViewItem.js';
@@ -31,18 +31,18 @@ import {
     ITreeNode,
     ITreeSorter
 } from '@/ui/base/tree/tree.js';
-import { ActionRunner, IAction, IActionRunner } from '@/vs/base/common/actions.js';
-import { delta, groupBy } from '@/vs/base/common/arrays.js';
-import { Sequencer, Throttler } from '@/vs/base/common/async.js';
-import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { compareFileNames, comparePaths } from '@/vs/base/common/comparers.js';
-import { handleAsync, onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Event } from '@/vs/base/common/event.js';
-import { createMatches, FuzzyScore, IMatch } from '@/vs/base/common/filters.js';
-import { MarkdownString } from '@/vs/base/common/htmlContent.js';
-import { stripIcons } from '@/vs/base/common/iconLabels.js';
-import { Iterable } from '@/vs/base/common/iterator.js';
+import { ActionRunner, IAction, IActionRunner } from '@/base/common/actions.js';
+import { delta, groupBy } from '@/base/common/arrays.js';
+import { Sequencer, Throttler } from '@/base/common/async.js';
+import { CancellationToken, CancellationTokenSource } from '@/base/common/cancellation.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { compareFileNames, comparePaths } from '@/base/common/comparers.js';
+import { handleAsync, onUnexpectedError } from '@/base/common/errors.js';
+import { Event } from '@/base/common/event.js';
+import { createMatches, FuzzyScore, IMatch } from '@/base/common/filters.js';
+import { MarkdownString } from '@/base/common/htmlContent.js';
+import { stripIcons } from '@/base/common/iconLabels.js';
+import { Iterable } from '@/base/common/iterator.js';
 import {
     combinedDisposable,
     Disposable,
@@ -50,8 +50,8 @@ import {
     IDisposable,
     MutableDisposable,
     toDisposable
-} from '@/vs/base/common/lifecycle.js';
-import { clamp } from '@/vs/base/common/numbers.js';
+} from '@/base/common/lifecycle.js';
+import { clamp } from '@/base/common/numbers.js';
 import {
     autorun,
     constObservable,
@@ -64,54 +64,54 @@ import {
     observableValue,
     runOnChange,
     waitForState
-} from '@/vs/base/common/observable.js';
-import { basename } from '@/vs/base/common/path.js';
-import { isEqual } from '@/vs/base/common/resources.js';
-import { IResourceNode, ResourceTree } from '@/vs/base/common/resourceTree.js';
-import { compare } from '@/vs/base/common/strings.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import { Mutable } from '@/vs/base/common/types.js';
-import { URI, UriComponents } from '@/vs/base/common/uri.js';
-import { localize } from '@/vs/nls.js';
+} from '@/base/common/observable.js';
+import { basename } from '@/base/common/path.js';
+import { isEqual } from '@/base/common/resources.js';
+import { IResourceNode, ResourceTree } from '@/base/common/resourceTree.js';
+import { compare } from '@/base/common/strings.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import { Mutable } from '@/base/common/types.js';
+import { URI, UriComponents } from '@/base/common/uri.js';
+import { localize } from '@/nls.js';
 import {
     getActionBarActions,
     getFlatContextMenuActions
 } from '@/ui/base/actions/menuEntryActionViewItem.js';
 import { WorkbenchToolBar } from '@/ui/base/actions/toolbar.js';
-import { IMenuService, MenuId } from '@/vs/platform/actions/common/actions.js';
-import { ICommandService } from '@/vs/platform/commands/common/commands.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
-import { CodeDataTransfers } from '@/vs/platform/dnd/browser/dnd.js';
-import { IResourceEditorInput } from '@/vs/platform/editor/common/editor.js';
-import { FileKind } from '@/vs/platform/files/common/files.js';
-import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { ILabelService } from '@/vs/platform/label/common/label.js';
-import { IOpenEvent, WorkbenchCompressibleAsyncDataTree } from '@/vs/platform/list/browser/listService.js';
-import { IMarkdownRendererService } from '@/vs/platform/markdown/browser/markdownRenderer.js';
-import { observableConfigValue } from '@/vs/platform/observable/common/platformObservableUtils.js';
-import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
-import { IProgressService } from '@/vs/platform/progress/common/progress.js';
+import { IMenuService, MenuId } from '@/platform/actions/common/actions.js';
+import { ICommandService } from '@/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextKey, IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/platform/contextview/browser/contextView.js';
+import { CodeDataTransfers } from '@/platform/dnd/browser/dnd.js';
+import { IResourceEditorInput } from '@/platform/editor/common/editor.js';
+import { FileKind } from '@/platform/files/common/files.js';
+import { IHoverService } from '@/platform/hover/browser/hover.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { ILabelService } from '@/platform/label/common/label.js';
+import { IOpenEvent, WorkbenchCompressibleAsyncDataTree } from '@/platform/list/browser/listService.js';
+import { IMarkdownRendererService } from '@/platform/markdown/browser/markdownRenderer.js';
+import { observableConfigValue } from '@/platform/observable/common/platformObservableUtils.js';
+import { IOpenerService } from '@/platform/opener/common/opener.js';
+import { IProgressService } from '@/platform/progress/common/progress.js';
 import {
     IQuickInputService,
     IQuickPickItem,
     IQuickPickSeparator
-} from '@/vs/platform/quickinput/common/quickInput.js';
-import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
-import { asCssVariable, ColorIdentifier } from '@/vs/platform/theme/common/colorRegistry.js';
-import { IFileIconTheme, IThemeService } from '@/vs/platform/theme/common/themeService.js';
+} from '@/platform/quickinput/common/quickInput.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
+import { asCssVariable, ColorIdentifier } from '@/platform/theme/common/colorRegistry.js';
+import { IFileIconTheme, IThemeService } from '@/platform/theme/common/themeService.js';
 
 import { IResourceLabel, ResourceLabels } from '@/ui/workbench/labels.js';
 import { IViewPaneOptions, ViewPane, ViewPaneShowActions } from '@/ui/workbench/parts/views/viewPane.js';
-import { IResourceDiffEditorInput, isResourceDiffEditorInput } from '@/vs/workbench/common/editor.js';
-import { IViewDescriptorService, ViewContainerLocation } from '@/vs/workbench/common/views.js';
-import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
-import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
-import { ScmHistoryItemResolver } from '@/vs/workbench/contrib/multiDiffEditor/browser/scmMultiDiffSourceResolver.js';
+import { IResourceDiffEditorInput, isResourceDiffEditorInput } from '@/workbench/common/editor.js';
+import { IViewDescriptorService, ViewContainerLocation } from '@/workbench/common/views.js';
+import { IEditorService } from '@/workbench/services/editor/common/editorService.js';
+import { IExtensionService } from '@/workbench/services/extensions/common/extensions.js';
+import { ScmHistoryItemResolver } from '@/workbench/contrib/multiDiffEditor/browser/scmMultiDiffSourceResolver.js';
 import {
     ISCMHistoryItem,
     ISCMHistoryItemChange,
@@ -124,7 +124,7 @@ import {
     SCMHistoryItemViewModelTreeElement,
     SCMIncomingHistoryItemId,
     SCMOutgoingHistoryItemId
-} from '@/vs/workbench/contrib/scm/common/history.js';
+} from '@/workbench/contrib/scm/common/history.js';
 import {
     HISTORY_VIEW_PANE_ID,
     ISCMProvider,
@@ -132,7 +132,7 @@ import {
     ISCMService,
     ISCMViewService,
     ViewMode
-} from '@/vs/workbench/contrib/scm/common/scm.js';
+} from '@/workbench/contrib/scm/common/scm.js';
 import {
     getSCMStructuralDiffAriaLabel,
     getSCMStructuralDiffLabel,
@@ -140,7 +140,7 @@ import {
     IStructuralDiffResourceAdapter,
     SCMStructuralDiffElement,
     StructuralDiffModel
-} from '@/vs/workbench/contrib/scm/common/scmStructuralDiff.js';
+} from '@/workbench/contrib/scm/common/scmStructuralDiff.js';
 import {
     getHistoryItemIndex,
     historyItemHoverDefaultLabelBackground,
@@ -151,12 +151,12 @@ import {
     SWIMLANE_WIDTH,
     toHistoryItemHoverContent,
     toISCMHistoryItemViewModelArray
-} from '@/vs/workbench/contrib/scm/browser/scmHistory.js';
+} from '@/workbench/contrib/scm/browser/scmHistory.js';
 import { openStructuralDiff, SCMStructuralDiffRenderer } from '@/ui/features/scm/scmStructuralDiffRenderer.js';
-import { ContextKeys } from '@/vs/workbench/contrib/scm/browser/scmViewActions.js';
+import { ContextKeys } from '@/workbench/contrib/scm/browser/scmViewActions.js';
 import { shouldAlignSCMTreeIconsAndTwisties } from '@/ui/features/scm/scmViewPane.js';
 
-import { getProviderKey, isSCMHistoryItemChangeNode, isSCMHistoryItemChangeViewModelTreeElement, isSCMHistoryItemLoadMoreTreeElement, isSCMHistoryItemViewModelTreeElement, isSCMRepository } from '@/vs/workbench/contrib/scm/browser/util.js';
+import { getProviderKey, isSCMHistoryItemChangeNode, isSCMHistoryItemChangeViewModelTreeElement, isSCMHistoryItemLoadMoreTreeElement, isSCMHistoryItemViewModelTreeElement, isSCMRepository } from '@/workbench/contrib/scm/browser/util.js';
 
 type HistoryItemStructuralChange = SCMStructuralDiffElement<SCMHistoryItemChangeViewModelTreeElement>;
 

@@ -5,17 +5,17 @@
 
 import assert from 'assert';
 
-import { Event } from '@/vs/base/common/event.js';
+import { Event } from '@/base/common/event.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 
-import { IHostColorSchemeService } from '@/vs/workbench/services/themes/common/hostColorSchemeService.js';
-import { ThemeConfiguration } from '@/vs/workbench/services/themes/common/themeConfiguration.js';
+import { IHostColorSchemeService } from '@/workbench/services/themes/common/hostColorSchemeService.js';
+import { ThemeConfiguration } from '@/workbench/services/themes/common/themeConfiguration.js';
 import {
     migrateThemeSettingsId,
     ThemeSettingDefaults,
     ThemeSettings
-} from '@/vs/workbench/services/themes/common/workbenchThemeService.js';
+} from '@/workbench/services/themes/common/workbenchThemeService.js';
 
 class TestHostColorSchemeService implements IHostColorSchemeService {
     declare readonly _serviceBrand: undefined;

@@ -3,20 +3,20 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { IDisposable, toDisposable } from '@/base/common/lifecycle.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
-import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
-import { Registry } from '@/vs/platform/registry/common/platform.js';
-import { getIconsStyleSheet } from '@/vs/platform/theme/browser/iconsStyleSheet.js';
+import { IEnvironmentService } from '@/platform/environment/common/environment.js';
+import { Registry } from '@/platform/registry/common/platform.js';
+import { getIconsStyleSheet } from '@/platform/theme/browser/iconsStyleSheet.js';
 import {
     Extensions as ThemingExtensions,
     IThemingParticipant,
     IThemingRegistry
-} from '@/vs/platform/theme/common/themeService.js';
+} from '@/platform/theme/common/themeService.js';
 
-import { registerColors as registerTerminalAnsiColors } from '@/vs/workbench/contrib/terminal/common/terminalColorRegistry.js';
-import { generateColorThemeCSS } from '@/vs/workbench/services/themes/browser/colorThemeCss.js';
-import { ColorThemeData } from '@/vs/workbench/services/themes/common/colorThemeData.js';
+import { registerColors as registerTerminalAnsiColors } from '@/workbench/contrib/terminal/common/terminalColorRegistry.js';
+import { generateColorThemeCSS } from '@/workbench/services/themes/browser/colorThemeCss.js';
+import { ColorThemeData } from '@/workbench/services/themes/common/colorThemeData.js';
 
 // Register shared product tokens before generating and caching any fixture theme CSS.
 

@@ -3,21 +3,21 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { addDisposableListener, EventType, h } from '@/vs/base/browser/dom.js';
+import { addDisposableListener, EventType, h } from '@/base/browser/dom.js';
 import { renderIcon } from '@/ui/base/iconLabel/iconLabels.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { Disposable, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { autorunWithStore, derived, IObservable } from '@/vs/base/common/observable.js';
-import { localize } from '@/vs/nls.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { Disposable, toDisposable } from '@/base/common/lifecycle.js';
+import { autorunWithStore, derived, IObservable } from '@/base/common/observable.js';
+import { localize } from '@/nls.js';
 
-import { Range } from '@/vs/editor/common/core/range.js';
-import { LineRange, LineRangeSet } from '@/vs/editor/common/core/ranges/lineRange.js';
-import { LineRangeMapping, RangeMapping } from '@/vs/editor/common/diff/rangeMapping.js';
-import { GlyphMarginLane } from '@/vs/editor/common/model.js';
-import { IGlyphMarginWidget, IGlyphMarginWidgetPosition } from '@/vs/editor/browser/editorBrowser.js';
+import { Range } from '@/editor/common/core/range.js';
+import { LineRange, LineRangeSet } from '@/editor/common/core/ranges/lineRange.js';
+import { LineRangeMapping, RangeMapping } from '@/editor/common/diff/rangeMapping.js';
+import { GlyphMarginLane } from '@/editor/common/model.js';
+import { IGlyphMarginWidget, IGlyphMarginWidgetPosition } from '@/editor/browser/editorBrowser.js';
 import { DiffEditorEditors } from '@/ui/editor/widget/diffEditor/components/diffEditorEditors.js';
-import { DiffEditorOptions } from '@/vs/editor/browser/widget/diffEditor/diffEditorOptions.js';
-import { DiffEditorViewModel } from '@/vs/editor/browser/widget/diffEditor/diffEditorViewModel.js';
+import { DiffEditorOptions } from '@/editor/browser/widget/diffEditor/diffEditorOptions.js';
+import { DiffEditorViewModel } from '@/editor/browser/widget/diffEditor/diffEditorViewModel.js';
 import { DiffEditorWidget } from '@/ui/editor/widget/diffEditor/diffEditorWidget.js';
 
 const emptyArr: never[] = [];

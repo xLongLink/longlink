@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Emitter } from '@/vs/base/common/event.js';
-import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { Emitter } from '@/base/common/event.js';
+import { Disposable } from '@/base/common/lifecycle.js';
 
-import { IMeteredConnectionService } from '@/vs/platform/meteredConnection/common/meteredConnection.js';
+import { IMeteredConnectionService } from '@/platform/meteredConnection/common/meteredConnection.js';
 
 export class TestMeteredConnectionService extends Disposable implements IMeteredConnectionService {
     declare readonly _serviceBrand: undefined;

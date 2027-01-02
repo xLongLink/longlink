@@ -6,10 +6,10 @@
 import { IActionViewItem } from '@/ui/base/actionbar/actionbar.js';
 import { IBaseActionViewItemOptions } from '@/ui/base/actionbar/actionViewItems.js';
 import { IToolBarResponsiveBehaviorOptions } from '@/ui/base/toolbar/toolbar.js';
-import { Action, IAction } from '@/vs/base/common/actions.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { Event } from '@/vs/base/common/event.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { Action, IAction } from '@/base/common/actions.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { Event } from '@/base/common/event.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
 import {
     IMenuCreateOptions,
     IMenuService,
@@ -17,17 +17,17 @@ import {
     MenuItemAction,
     MenuRegistry,
     SubmenuItemAction
-} from '@/vs/platform/actions/common/actions.js';
-import { MenuService } from '@/vs/platform/actions/common/menuService.js';
-import { ContextKeyService } from '@/vs/platform/contextkey/browser/contextKeyService.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+} from '@/platform/actions/common/actions.js';
+import { MenuService } from '@/platform/actions/common/menuService.js';
+import { ContextKeyService } from '@/platform/contextkey/browser/contextKeyService.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
 import { MockKeybindingService } from '@web/tests/editor/platform/keybinding/common/mockKeybindingService.js';
 
 import { AuxiliaryBarPart } from '@/ui/workbench/parts/auxiliarybar/auxiliaryBarPart.js';
-import { IComposite } from '@/vs/workbench/common/composite.js';
-import { IViewDescriptorService } from '@/vs/workbench/common/views.js';
-import { ViewDescriptorService } from '@/vs/workbench/services/views/browser/viewDescriptorService.js';
+import { IComposite } from '@/workbench/common/composite.js';
+import { IViewDescriptorService } from '@/workbench/common/views.js';
+import { ViewDescriptorService } from '@/workbench/services/views/browser/viewDescriptorService.js';
 import { workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 
 const newChatMenu = MenuId.for('test.auxiliaryBar.newChat');

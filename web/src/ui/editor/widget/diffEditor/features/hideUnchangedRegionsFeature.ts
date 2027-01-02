@@ -4,11 +4,11 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { ViewZoneOverlayWidget } from '@/ui/editor/widget/diffEditor/overlayWidgets.js';
-import { $, addDisposableListener, EventType, getWindow, h, reset } from '@/vs/base/browser/dom.js';
+import { $, addDisposableListener, EventType, getWindow, h, reset } from '@/base/browser/dom.js';
 import { renderIcon, renderLabelWithIcons } from '@/ui/base/iconLabel/iconLabels.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { MarkdownString } from '@/vs/base/common/htmlContent.js';
-import { Disposable, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { MarkdownString } from '@/base/common/htmlContent.js';
+import { Disposable, IDisposable } from '@/base/common/lifecycle.js';
 import {
     autorun,
     derived,
@@ -17,31 +17,31 @@ import {
     IReader,
     observableValue,
     transaction
-} from '@/vs/base/common/observable.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import { isDefined } from '@/vs/base/common/types.js';
-import { localize } from '@/vs/nls.js';
-import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+} from '@/base/common/observable.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import { isDefined } from '@/base/common/types.js';
+import { localize } from '@/nls.js';
+import { IHoverService } from '@/platform/hover/browser/hover.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
 
-import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
-import { Position } from '@/vs/editor/common/core/position.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { LineRange } from '@/vs/editor/common/core/ranges/lineRange.js';
-import { CursorChangeReason } from '@/vs/editor/common/cursorEvents.js';
-import { SymbolKind, SymbolKinds } from '@/vs/editor/common/languages.js';
-import { IModelDecorationOptions, IModelDeltaDecoration, ITextModel } from '@/vs/editor/common/model.js';
-import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
-import { observableCodeEditor } from '@/vs/editor/browser/observableCodeEditor.js';
+import { EditorOption } from '@/editor/common/config/editorOptions.js';
+import { Position } from '@/editor/common/core/position.js';
+import { Range } from '@/editor/common/core/range.js';
+import { LineRange } from '@/editor/common/core/ranges/lineRange.js';
+import { CursorChangeReason } from '@/editor/common/cursorEvents.js';
+import { SymbolKind, SymbolKinds } from '@/editor/common/languages.js';
+import { IModelDecorationOptions, IModelDeltaDecoration, ITextModel } from '@/editor/common/model.js';
+import { ICodeEditor } from '@/editor/browser/editorBrowser.js';
+import { observableCodeEditor } from '@/editor/browser/observableCodeEditor.js';
 import { DiffEditorEditors } from '@/ui/editor/widget/diffEditor/components/diffEditorEditors.js';
-import { DiffEditorOptions, DiffEditorVariant } from '@/vs/editor/browser/widget/diffEditor/diffEditorOptions.js';
-import { DiffEditorViewModel, RevealPreference, UnchangedRegion } from '@/vs/editor/browser/widget/diffEditor/diffEditorViewModel.js';
+import { DiffEditorOptions, DiffEditorVariant } from '@/editor/browser/widget/diffEditor/diffEditorOptions.js';
+import { DiffEditorViewModel, RevealPreference, UnchangedRegion } from '@/editor/browser/widget/diffEditor/diffEditorViewModel.js';
 import {
     applyObservableDecorations,
     applyStyle,
     IObservableViewZone,
     PlaceholderViewZone
-} from '@/vs/editor/browser/widget/diffEditor/utils.js';
+} from '@/editor/browser/widget/diffEditor/utils.js';
 
 /**
  * Make sure to add the view zones to the editor!

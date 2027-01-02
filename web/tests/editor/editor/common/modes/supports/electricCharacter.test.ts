@@ -7,12 +7,12 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { StandardTokenType } from '@/vs/editor/common/encodedTokenAttributes.js';
+import { StandardTokenType } from '@/editor/common/encodedTokenAttributes.js';
 import {
     BracketElectricCharacterSupport,
     IElectricAction
-} from '@/vs/editor/common/languages/supports/electricCharacter.js';
-import { RichEditBrackets } from '@/vs/editor/common/languages/supports/richEditBrackets.js';
+} from '@/editor/common/languages/supports/electricCharacter.js';
+import { RichEditBrackets } from '@/editor/common/languages/supports/richEditBrackets.js';
 import { createFakeScopedLineTokens, TokenText } from '@web/tests/editor/editor/common/modesTestUtils.js';
 
 const fakeLanguageId = 'test';

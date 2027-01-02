@@ -4,34 +4,34 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@/ui/features/preferences/media/preferencesEditor.css';
-import * as DOM from '@/vs/base/browser/dom.js';
+import * as DOM from '@/base/browser/dom.js';
 import { ActionBar, ActionsOrientation } from '@/ui/base/actionbar/actionbar.js';
-import { Action } from '@/vs/base/common/actions.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { Event } from '@/vs/base/common/event.js';
-import { MutableDisposable } from '@/vs/base/common/lifecycle.js';
-import { localize } from '@/vs/nls.js';
-import { IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IEditorOptions } from '@/vs/platform/editor/common/editor.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { Registry } from '@/vs/platform/registry/common/platform.js';
-import { IStorageService } from '@/vs/platform/storage/common/storage.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
-import { getInputBoxStyle } from '@/vs/platform/theme/browser/defaultStyles.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { Action } from '@/base/common/actions.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { Event } from '@/base/common/event.js';
+import { MutableDisposable } from '@/base/common/lifecycle.js';
+import { localize } from '@/nls.js';
+import { IContextKey, IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IEditorOptions } from '@/platform/editor/common/editor.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { Registry } from '@/platform/registry/common/platform.js';
+import { IStorageService } from '@/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
+import { getInputBoxStyle } from '@/platform/theme/browser/defaultStyles.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
 
 import { EditorPane } from '@/ui/workbench/parts/editor/editorPane.js';
-import { IEditorOpenContext } from '@/vs/workbench/common/editor.js';
-import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
-import { IEditorGroup } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
-import { CONTEXT_PREFERENCES_SEARCH_FOCUS } from '@/vs/workbench/contrib/preferences/common/preferences.js';
-import { settingsTextInputBorder } from '@/vs/workbench/contrib/preferences/common/settingsEditorColorRegistry.js';
+import { IEditorOpenContext } from '@/workbench/common/editor.js';
+import { EditorInput } from '@/workbench/common/editor/editorInput.js';
+import { IEditorGroup } from '@/workbench/services/editor/common/editorGroupsService.js';
+import { CONTEXT_PREFERENCES_SEARCH_FOCUS } from '@/workbench/contrib/preferences/common/preferences.js';
+import { settingsTextInputBorder } from '@/workbench/contrib/preferences/common/settingsEditorColorRegistry.js';
 import {
     Extensions,
     IPreferencesEditorPane,
     IPreferencesEditorPaneDescriptor,
     IPreferencesEditorPaneRegistry
-} from '@/vs/workbench/contrib/preferences/browser/preferencesEditorRegistry.js';
+} from '@/workbench/contrib/preferences/browser/preferencesEditorRegistry.js';
 import { SearchWidget } from '@/ui/features/preferences/preferencesWidgets.js';
 
 class PreferenceTabAction extends Action {

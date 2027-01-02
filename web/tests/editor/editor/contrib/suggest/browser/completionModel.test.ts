@@ -6,12 +6,12 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { EditorOptions } from '@/vs/editor/common/config/editorOptions.js';
-import { IPosition } from '@/vs/editor/common/core/position.js';
-import * as languages from '@/vs/editor/common/languages.js';
-import { CompletionModel } from '@/vs/editor/contrib/suggest/browser/completionModel.js';
-import { CompletionItem, defaultComparator } from '@/vs/editor/contrib/suggest/browser/suggest.js';
-import { WordDistance } from '@/vs/editor/contrib/suggest/browser/wordDistance.js';
+import { EditorOptions } from '@/editor/common/config/editorOptions.js';
+import { IPosition } from '@/editor/common/core/position.js';
+import * as languages from '@/editor/common/languages.js';
+import { CompletionModel } from '@/editor/contrib/suggest/browser/completionModel.js';
+import { CompletionItem, defaultComparator } from '@/editor/contrib/suggest/browser/suggest.js';
+import { WordDistance } from '@/editor/contrib/suggest/browser/wordDistance.js';
 
 export function createSuggestItem(
     label: string | languages.CompletionItemLabel,

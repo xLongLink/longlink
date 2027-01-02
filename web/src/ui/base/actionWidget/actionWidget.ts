@@ -9,12 +9,12 @@ import {
     ACTION_WIDGET_ANIMATED_CLASS,
     ACTION_WIDGET_DROPDOWN_MOTION_CLASS
 } from '@/ui/base/actionWidget/actionWidgetMotion.js';
-import * as dom from '@/vs/base/browser/dom.js';
-import { IAction } from '@/vs/base/common/actions.js';
-import { disposableTimeout } from '@/vs/base/common/async.js';
-import { KeyCode } from '@/vs/base/common/keyCodes.js';
-import { DisposableStore, IDisposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
-import type { IContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
+import * as dom from '@/base/browser/dom.js';
+import { IAction } from '@/base/common/actions.js';
+import { disposableTimeout } from '@/base/common/async.js';
+import { KeyCode } from '@/base/common/keyCodes.js';
+import { DisposableStore, IDisposable, MutableDisposable } from '@/base/common/lifecycle.js';
+import type { IContextKey } from '@/platform/contextkey/common/contextkey.js';
 
 export function renderActionWidget(
     element: HTMLElement,

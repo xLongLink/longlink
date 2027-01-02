@@ -4,22 +4,22 @@
  *--------------------------------------------------------------------------------------------*/
 import assert from 'assert';
 
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { Event } from '@/vs/base/common/event.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { Event } from '@/base/common/event.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { Position } from '@/vs/editor/common/core/position.js';
-import { IRange, Range } from '@/vs/editor/common/core/range.js';
-import { LanguageFeatureRegistry } from '@/vs/editor/common/languageFeatureRegistry.js';
-import { SelectionRangeProvider } from '@/vs/editor/common/languages.js';
-import { ILanguageSelection, ILanguageService } from '@/vs/editor/common/languages/language.js';
-import { ILanguageConfigurationService } from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
-import { IModelService } from '@/vs/editor/common/services/model.js';
-import { BracketSelectionRangeProvider } from '@/vs/editor/contrib/smartSelect/browser/bracketSelections.js';
-import { provideSelectionRanges } from '@/vs/editor/contrib/smartSelect/browser/smartSelect.js';
-import { WordSelectionRangeProvider } from '@/vs/editor/contrib/smartSelect/browser/wordSelections.js';
+import { Position } from '@/editor/common/core/position.js';
+import { IRange, Range } from '@/editor/common/core/range.js';
+import { LanguageFeatureRegistry } from '@/editor/common/languageFeatureRegistry.js';
+import { SelectionRangeProvider } from '@/editor/common/languages.js';
+import { ILanguageSelection, ILanguageService } from '@/editor/common/languages/language.js';
+import { ILanguageConfigurationService } from '@/editor/common/languages/languageConfigurationRegistry.js';
+import { IModelService } from '@/editor/common/services/model.js';
+import { BracketSelectionRangeProvider } from '@/editor/contrib/smartSelect/browser/bracketSelections.js';
+import { provideSelectionRanges } from '@/editor/contrib/smartSelect/browser/smartSelect.js';
+import { WordSelectionRangeProvider } from '@/editor/contrib/smartSelect/browser/wordSelections.js';
 import { javascriptOnEnterRules } from '@web/tests/editor/editor/common/modes/supports/onEnterRules.js';
 import { createModelServices } from '@web/tests/editor/editor/common/testTextModel.js';
 

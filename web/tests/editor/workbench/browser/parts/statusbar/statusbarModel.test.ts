@@ -10,8 +10,8 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/
 import {
     IStatusbarViewModelEntry,
     StatusbarViewModel
-} from '@/vs/workbench/browser/parts/statusbar/statusbarModel.js';
-import { StatusbarAlignment } from '@/vs/workbench/services/statusbar/browser/statusbar.js';
+} from '@/workbench/browser/parts/statusbar/statusbarModel.js';
+import { StatusbarAlignment } from '@/workbench/services/statusbar/browser/statusbar.js';
 import { TestStorageService } from '@web/tests/editor/workbench/common/workbenchTestServices.js';
 
 suite('Workbench status bar model', () => {

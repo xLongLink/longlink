@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@/ui/editor/viewParts/editorViewGpu/editorViewGpu.css';
-import { resolveAmdNodeModulePath } from '@/vs/amdX.js';
+import { resolveAmdNodeModulePath } from '@/amdX.js';
 import {
     addDisposableListener,
     EventType,
@@ -12,23 +12,23 @@ import {
     getWindow,
     onDidUnregisterWindow,
     WindowIntervalTimer
-} from '@/vs/base/browser/dom.js';
-import { createFastDomNode, type FastDomNode } from '@/vs/base/browser/fastDomNode.js';
-import { equals } from '@/vs/base/common/arrays.js';
-import { Color } from '@/vs/base/common/color.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Emitter, type Event } from '@/vs/base/common/event.js';
-import { type IDisposable, markAsSingleton, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { localize } from '@/vs/nls.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+} from '@/base/browser/dom.js';
+import { createFastDomNode, type FastDomNode } from '@/base/browser/fastDomNode.js';
+import { equals } from '@/base/common/arrays.js';
+import { Color } from '@/base/common/color.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { Emitter, type Event } from '@/base/common/event.js';
+import { type IDisposable, markAsSingleton, toDisposable } from '@/base/common/lifecycle.js';
+import { localize } from '@/nls.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
 import {
     editorBackground,
     editorForeground,
     editorInactiveSelection,
     editorSelectionBackground,
     editorSelectionForeground
-} from '@/vs/platform/theme/common/colorRegistry.js';
-import { isHighContrast } from '@/vs/platform/theme/common/theme.js';
+} from '@/platform/theme/common/colorRegistry.js';
+import { isHighContrast } from '@/platform/theme/common/theme.js';
 
 import {
     EditorFontLigatures,
@@ -37,7 +37,7 @@ import {
     RenderLineNumbersType,
     TextEditorCursorBlinkingStyle,
     TextEditorCursorStyle
-} from '@/vs/editor/common/config/editorOptions.js';
+} from '@/editor/common/config/editorOptions.js';
 import {
     editorActiveIndentGuide1,
     editorActiveIndentGuide2,
@@ -66,22 +66,22 @@ import {
     editorMultiCursorSecondaryBackground,
     editorMultiCursorSecondaryForeground,
     editorWhitespaces
-} from '@/vs/editor/common/core/editorColorRegistry.js';
-import { Position } from '@/vs/editor/common/core/position.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { TokenizationRegistry } from '@/vs/editor/common/languages.js';
-import { HorizontalGuidesState } from '@/vs/editor/common/textModelGuides.js';
-import type { IViewLineTokens } from '@/vs/editor/common/tokens/lineTokens.js';
-import type * as viewEvents from '@/vs/editor/common/viewEvents.js';
-import { ViewEventType } from '@/vs/editor/common/viewEvents.js';
-import { LineDecoration, LineDecorationsNormalizer } from '@/vs/editor/common/viewLayout/lineDecorations.js';
-import type { ViewLineData, ViewLineRenderingData } from '@/vs/editor/common/viewModel.js';
-import { InlineDecoration, InlineDecorationType } from '@/vs/editor/common/viewModel/inlineDecorations.js';
-import type { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
-import type { ViewModelDecoration } from '@/vs/editor/common/viewModel/viewModelDecoration.js';
-import type { IViewLineHitTestProvider } from '@/vs/editor/browser/controller/mouseHandler.js';
-import { type CoordinatesRelativeToEditor, EditorMouseEvent } from '@/vs/editor/browser/editorDom.js';
-import { observeDevicePixelDimensions } from '@/vs/editor/browser/gpu/gpuUtils.js';
+} from '@/editor/common/core/editorColorRegistry.js';
+import { Position } from '@/editor/common/core/position.js';
+import { Range } from '@/editor/common/core/range.js';
+import { TokenizationRegistry } from '@/editor/common/languages.js';
+import { HorizontalGuidesState } from '@/editor/common/textModelGuides.js';
+import type { IViewLineTokens } from '@/editor/common/tokens/lineTokens.js';
+import type * as viewEvents from '@/editor/common/viewEvents.js';
+import { ViewEventType } from '@/editor/common/viewEvents.js';
+import { LineDecoration, LineDecorationsNormalizer } from '@/editor/common/viewLayout/lineDecorations.js';
+import type { ViewLineData, ViewLineRenderingData } from '@/editor/common/viewModel.js';
+import { InlineDecoration, InlineDecorationType } from '@/editor/common/viewModel/inlineDecorations.js';
+import type { ViewContext } from '@/editor/common/viewModel/viewContext.js';
+import type { ViewModelDecoration } from '@/editor/common/viewModel/viewModelDecoration.js';
+import type { IViewLineHitTestProvider } from '@/editor/browser/controller/mouseHandler.js';
+import { type CoordinatesRelativeToEditor, EditorMouseEvent } from '@/editor/browser/editorDom.js';
+import { observeDevicePixelDimensions } from '@/editor/browser/gpu/gpuUtils.js';
 import {
     HorizontalPosition,
     HorizontalRange,

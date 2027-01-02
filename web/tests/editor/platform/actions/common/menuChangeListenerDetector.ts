@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { MenuRegistry } from '@/vs/platform/actions/common/actions.js';
+import { MenuRegistry } from '@/platform/actions/common/actions.js';
 
 /** The number of listeners of `MenuRegistry.onDidChangeMenu`. */
 export function getMenuChangeListenerCount(): number {

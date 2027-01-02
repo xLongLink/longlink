@@ -5,10 +5,10 @@
 
 import { TestThemeService } from '@web/tests/editor/platform/theme/common/testThemeService.js';
 
-import { IEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
-import { TextModel } from '@/vs/editor/common/model/textModel.js';
-import { MonospaceLineBreaksComputerFactory } from '@/vs/editor/common/viewModel/monospaceLineBreaksComputer.js';
-import { ViewModel } from '@/vs/editor/common/viewModel/viewModelImpl.js';
+import { IEditorOptions } from '@/editor/common/config/editorOptions.js';
+import { TextModel } from '@/editor/common/model/textModel.js';
+import { MonospaceLineBreaksComputerFactory } from '@/editor/common/viewModel/monospaceLineBreaksComputer.js';
+import { ViewModel } from '@/editor/common/viewModel/viewModelImpl.js';
 import { TestLanguageConfigurationService } from '@web/tests/editor/editor/common/modes/testLanguageConfigurationService.js';
 import { createTextModel } from '@web/tests/editor/editor/common/testTextModel.js';
 import { TestConfiguration } from '@web/tests/editor/editor/browser/config/testConfiguration.js';

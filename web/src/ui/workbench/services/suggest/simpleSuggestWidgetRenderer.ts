@@ -3,22 +3,22 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { $, append, show } from '@/vs/base/browser/dom.js';
+import { $, append, show } from '@/base/browser/dom.js';
 import { IconLabel, IIconLabelValueOptions } from '@/ui/base/iconLabel/iconLabel.js';
 import { IListRenderer } from '@/ui/base/list/list.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { createMatches } from '@/vs/base/common/filters.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import { URI } from '@/vs/base/common/uri.js';
-import { ILanguageService } from '@/vs/editor/common/languages/language.js';
-import { getIconClasses } from '@/vs/editor/common/services/getIconClasses.js';
-import { IModelService } from '@/vs/editor/common/services/model.js';
-import { FileKind } from '@/vs/platform/files/common/files.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { createMatches } from '@/base/common/filters.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import { URI } from '@/base/common/uri.js';
+import { ILanguageService } from '@/editor/common/languages/language.js';
+import { getIconClasses } from '@/editor/common/services/getIconClasses.js';
+import { IModelService } from '@/editor/common/services/model.js';
+import { FileKind } from '@/platform/files/common/files.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
 
-import { SimpleCompletionItem } from '@/vs/workbench/services/suggest/browser/simpleCompletionItem.js';
+import { SimpleCompletionItem } from '@/workbench/services/suggest/browser/simpleCompletionItem.js';
 
 export function getAriaId(index: number): string {
     return `simple-suggest-aria-id-${index}`;

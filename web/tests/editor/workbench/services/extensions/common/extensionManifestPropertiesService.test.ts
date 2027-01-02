@@ -5,30 +5,30 @@
 
 import assert from 'assert';
 
-import { isWeb } from '@/vs/base/common/platform.js';
+import { isWeb } from '@/base/common/platform.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import {
     IConfigurationOverrides,
     IConfigurationService,
     IConfigurationValue
-} from '@/vs/platform/configuration/common/configuration.js';
+} from '@/platform/configuration/common/configuration.js';
 import {
     Extensions as ConfigurationExtensions,
     IConfigurationRegistry
-} from '@/vs/platform/configuration/common/configurationRegistry.js';
+} from '@/platform/configuration/common/configurationRegistry.js';
 import {
     EXTENSIONS_AGENTS_WINDOW_AUTO_ENABLE,
     EXTENSIONS_AGENTS_WINDOW_AUTO_ENABLE_EXTENSIONS,
     EXTENSIONS_AGENTS_WINDOW_MANAGEMENT,
     ExtensionUntrustedWorkspaceSupportType,
     IExtensionManifest
-} from '@/vs/platform/extensions/common/extensions.js';
-import { NullLogService } from '@/vs/platform/log/common/log.js';
-import { IProductService } from '@/vs/platform/product/common/productService.js';
-import { Registry } from '@/vs/platform/registry/common/platform.js';
+} from '@/platform/extensions/common/extensions.js';
+import { NullLogService } from '@/platform/log/common/log.js';
+import { IProductService } from '@/platform/product/common/productService.js';
+import { Registry } from '@/platform/registry/common/platform.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
-import { IWorkspaceTrustEnablementService } from '@/vs/platform/workspace/common/workspaceTrust.js';
+import { IWorkspaceTrustEnablementService } from '@/platform/workspace/common/workspaceTrust.js';
 
 import {
     ExtensionManifestPropertiesService,
@@ -36,7 +36,7 @@ import {
     getSessionsWindowMissingFeatures,
     getSessionsWindowSuggestedContributions,
     SessionsWindowMissingFeature
-} from '@/vs/workbench/services/extensions/common/extensionManifestPropertiesService.js';
+} from '@/workbench/services/extensions/common/extensionManifestPropertiesService.js';
 import { TestProductService, TestWorkspaceTrustEnablementService } from '@web/tests/editor/workbench/common/workbenchTestServices.js';
 
 function getExtensionManifest(properties: object = {}): IExtensionManifest {

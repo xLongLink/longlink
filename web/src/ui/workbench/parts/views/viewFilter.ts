@@ -3,36 +3,36 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { viewFilterMenu, viewFilterSubmenu } from '@/vs/workbench/browser/parts/views/viewMenuActions.js';
-import * as DOM from '@/vs/base/browser/dom.js';
-import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import { viewFilterMenu, viewFilterSubmenu } from '@/workbench/browser/parts/views/viewMenuActions.js';
+import * as DOM from '@/base/browser/dom.js';
+import { StandardKeyboardEvent } from '@/base/browser/keyboardEvent.js';
 import { IActionViewItemOptions } from '@/ui/base/actionbar/actionViewItems.js';
 import { HistoryInputBox } from '@/ui/base/inputbox/inputBox.js';
 import { Widget } from '@/ui/base/widget.js';
-import { IAction } from '@/vs/base/common/actions.js';
-import { Delayer, disposableTimeout } from '@/vs/base/common/async.js';
-import { Emitter } from '@/vs/base/common/event.js';
-import { KeyCode } from '@/vs/base/common/keyCodes.js';
-import { IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { localize } from '@/vs/nls.js';
-import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
+import { IAction } from '@/base/common/actions.js';
+import { Delayer, disposableTimeout } from '@/base/common/async.js';
+import { Emitter } from '@/base/common/event.js';
+import { KeyCode } from '@/base/common/keyCodes.js';
+import { IDisposable, toDisposable } from '@/base/common/lifecycle.js';
+import { localize } from '@/nls.js';
+import { IAccessibilityService } from '@/platform/accessibility/common/accessibility.js';
 import { SubmenuEntryActionViewItem } from '@/ui/base/actions/menuEntryActionViewItem.js';
 import { HiddenItemStrategy, MenuWorkbenchToolBar } from '@/ui/base/actions/toolbar.js';
-import { SubmenuItemAction } from '@/vs/platform/actions/common/actions.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKey, IContextKeyService, RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IContextViewService } from '@/vs/platform/contextview/browser/contextView.js';
+import { SubmenuItemAction } from '@/platform/actions/common/actions.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextKey, IContextKeyService, RawContextKey } from '@/platform/contextkey/common/contextkey.js';
+import { IContextViewService } from '@/platform/contextview/browser/contextView.js';
 import { ContextScopedHistoryInputBox } from '@/ui/base/history/contextScopedHistoryWidget.js';
 import { showHistoryKeybindingHint } from '@/ui/base/history/historyWidgetKeybindingHint.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { defaultInputBoxStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { defaultInputBoxStyles } from '@/platform/theme/browser/defaultStyles.js';
 import {
     asCssVariable,
     badgeBackground,
     badgeForeground,
     contrastBorder
-} from '@/vs/platform/theme/common/colorRegistry.js';
+} from '@/platform/theme/common/colorRegistry.js';
 
 class MoreFiltersActionViewItem extends SubmenuEntryActionViewItem {
     private _checked: boolean = false;

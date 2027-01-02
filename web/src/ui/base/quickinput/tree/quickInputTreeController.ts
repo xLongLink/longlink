@@ -3,24 +3,24 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@/vs/base/browser/dom.js';
+import * as dom from '@/base/browser/dom.js';
 import { IHoverDelegate } from '@/ui/base/hover/hoverDelegate.js';
 import { IIdentityProvider } from '@/ui/base/list/list.js';
 import { Checkbox } from '@/ui/base/toggle/toggle.js';
 import { RenderIndentGuides } from '@/ui/base/tree/abstractTree.js';
 import { IObjectTreeElement, ObjectTreeElementCollapseState } from '@/ui/base/tree/tree.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { Disposable } from '@/base/common/lifecycle.js';
 
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { WorkbenchObjectTree } from '@/vs/platform/list/browser/listService.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { WorkbenchObjectTree } from '@/platform/list/browser/listService.js';
 import {
     IQuickTreeCheckboxEvent,
     IQuickTreeItem,
     IQuickTreeItemButtonEvent,
     QuickPickFocus
-} from '@/vs/platform/quickinput/common/quickInput.js';
+} from '@/platform/quickinput/common/quickInput.js';
 import { IQuickInputStyles } from '@/ui/base/quickinput/quickInput.js';
 import { QuickInputTreeDelegate } from '@/ui/base/quickinput/tree/quickInputDelegate.js';
 import { getParentNodeState, IQuickTreeFilterData } from '@/ui/base/quickinput/tree/quickInputTree.js';

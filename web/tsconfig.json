@@ -23,6 +23,7 @@
         "noUncheckedSideEffectImports": true
     },
     "include": [
+        "server.ts",
         "src/**/*.ts",
         "scripts",
         "tests/*.ts",

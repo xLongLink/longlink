@@ -5,9 +5,9 @@
 
 import assert from 'assert';
 
-import { $ } from '@/vs/base/browser/dom.js';
-import { renderFormattedText, renderText } from '@/vs/base/browser/formattedTextRenderer.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { $ } from '@/base/browser/dom.js';
+import { renderFormattedText, renderText } from '@/base/browser/formattedTextRenderer.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 suite('FormattedTextRenderer', () => {

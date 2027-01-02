@@ -4,10 +4,10 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@/ui/workbench/parts/editor/media/singleeditortabscontrol.css';
-import { Dimension } from '@/vs/base/browser/dom.js';
+import { Dimension } from '@/base/browser/dom.js';
 
-import { IToolbarActions } from '@/vs/workbench/common/editor.js';
-import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { IToolbarActions } from '@/workbench/common/editor.js';
+import { EditorInput } from '@/workbench/common/editor/editorInput.js';
 import { EditorTabsControl } from '@/ui/workbench/parts/editor/editorTabsControl.js';
 import { IEditorTitleControlDimensions } from '@/ui/workbench/parts/editor/editorTitleControl.js';
 

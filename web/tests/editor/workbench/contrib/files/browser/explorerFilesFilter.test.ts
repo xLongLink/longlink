@@ -6,29 +6,29 @@
 import assert from 'assert';
 
 import { TreeVisibility } from '@/ui/base/tree/tree.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { IExpression } from '@/vs/base/common/glob.js';
-import { Lazy } from '@/vs/base/common/lazy.js';
-import { joinPath } from '@/vs/base/common/resources.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { IExpression } from '@/base/common/glob.js';
+import { Lazy } from '@/base/common/lazy.js';
+import { joinPath } from '@/base/common/resources.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
 import {
     FileChangesEvent,
     FileChangeType,
     FileSystemProviderCapabilities,
     IFileService
-} from '@/vs/platform/files/common/files.js';
-import { FileService } from '@/vs/platform/files/common/fileService.js';
-import { InMemoryFileSystemProvider } from '@/vs/platform/files/common/inMemoryFilesystemProvider.js';
-import { NullLogService } from '@/vs/platform/log/common/log.js';
+} from '@/platform/files/common/files.js';
+import { FileService } from '@/platform/files/common/fileService.js';
+import { InMemoryFileSystemProvider } from '@/platform/files/common/inMemoryFilesystemProvider.js';
+import { NullLogService } from '@/platform/log/common/log.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
-import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
-import { UriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentityService.js';
-import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
+import { IUriIdentityService } from '@/platform/uriIdentity/common/uriIdentity.js';
+import { UriIdentityService } from '@/platform/uriIdentity/common/uriIdentityService.js';
+import { IWorkspaceContextService } from '@/platform/workspace/common/workspace.js';
 
-import { IExplorerService } from '@/vs/workbench/contrib/files/browser/files.js';
+import { IExplorerService } from '@/workbench/contrib/files/browser/files.js';
 import { FilesFilter } from '@/ui/features/files/views/explorerViewer.js';
-import { ExplorerItem } from '@/vs/workbench/contrib/files/common/explorerModel.js';
+import { ExplorerItem } from '@/workbench/contrib/files/common/explorerModel.js';
 import { workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 import { NullFilesConfigurationService, TestFileService } from '@web/tests/editor/workbench/common/workbenchTestServices.js';
 

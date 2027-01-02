@@ -5,11 +5,11 @@
 
 import assert from 'assert';
 
-import { timeout } from '@/vs/base/common/async.js';
-import { IDisposable } from '@/vs/base/common/lifecycle.js';
+import { timeout } from '@/base/common/async.js';
+import { IDisposable } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { CompositeDragAndDropObserver } from '@/vs/workbench/browser/dnd.js';
+import { CompositeDragAndDropObserver } from '@/workbench/browser/dnd.js';
 
 suite('CompositeDragAndDropObserver', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

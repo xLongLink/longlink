@@ -3,19 +3,19 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { createFastDomNode, FastDomNode } from '@/vs/base/browser/fastDomNode.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { createFastDomNode, FastDomNode } from '@/base/browser/fastDomNode.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
 
-import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
-import { Position } from '@/vs/editor/common/core/position.js';
-import * as viewEvents from '@/vs/editor/common/viewEvents.js';
+import { EditorOption } from '@/editor/common/config/editorOptions.js';
+import { Position } from '@/editor/common/core/position.js';
+import * as viewEvents from '@/editor/common/viewEvents.js';
 import {
     IEditorWhitespace,
     IViewWhitespaceViewportData,
     IWhitespaceChangeAccessor
-} from '@/vs/editor/common/viewModel.js';
-import { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
-import { IViewZone, IViewZoneChangeAccessor } from '@/vs/editor/browser/editorBrowser.js';
+} from '@/editor/common/viewModel.js';
+import { ViewContext } from '@/editor/common/viewModel/viewContext.js';
+import { IViewZone, IViewZoneChangeAccessor } from '@/editor/browser/editorBrowser.js';
 import { RenderingContext, RestrictedRenderingContext } from '@/ui/editor/view/renderingContext.js';
 import { ViewPart } from '@/ui/editor/view/viewPart.js';
 

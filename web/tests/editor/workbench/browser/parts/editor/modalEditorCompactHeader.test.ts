@@ -5,14 +5,14 @@
 
 import assert from 'assert';
 
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import {
     canMoveModalEditorToEditorArea,
     IModalEditorOptions,
     IModalEditorOptionsProvider,
     isModalEditorOptionsProvider
-} from '@/vs/platform/editor/common/editor.js';
+} from '@/platform/editor/common/editor.js';
 
 const MODAL_HEADER_HEIGHT = 33; // matches fallback in modalEditorPart.ts
 

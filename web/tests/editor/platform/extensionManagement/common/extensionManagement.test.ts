@@ -6,13 +6,13 @@ import assert from 'assert';
  *--------------------------------------------------------------------------------------------*/
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { EXTENSION_IDENTIFIER_PATTERN, EXTENSION_PUBLISHER_IDENTIFIER_PATTERN, ExtensionBlockingOrigin, ExtensionBlockingScope } from '@/vs/platform/extensionManagement/common/extensionManagement.js';
+import { EXTENSION_IDENTIFIER_PATTERN, EXTENSION_PUBLISHER_IDENTIFIER_PATTERN, ExtensionBlockingOrigin, ExtensionBlockingScope } from '@/platform/extensionManagement/common/extensionManagement.js';
 import {
     ExtensionKey,
     getExtensionBlockedMessage
-} from '@/vs/platform/extensionManagement/common/extensionManagementUtil.js';
-import { TargetPlatform } from '@/vs/platform/extensions/common/extensions.js';
-import product from '@/vs/platform/product/common/product.js';
+} from '@/platform/extensionManagement/common/extensionManagementUtil.js';
+import { TargetPlatform } from '@/platform/extensions/common/extensions.js';
+import product from '@/platform/product/common/product.js';
 
 suite('Extension Identifier Pattern', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

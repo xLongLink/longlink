@@ -8,15 +8,15 @@ import assert from 'assert';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import { TestColorTheme } from '@web/tests/editor/platform/theme/common/testThemeService.js';
 
-import { IPointerHandlerHelper } from '@/vs/editor/browser/controller/mouseHandler.js';
-import { MouseTargetFactory, PointerHandlerLastRenderData } from '@/vs/editor/browser/controller/mouseTarget.js';
-import { MouseTargetType } from '@/vs/editor/browser/editorBrowser.js';
-import { CoordinatesRelativeToEditor, EditorPagePosition, PageCoordinates } from '@/vs/editor/browser/editorDom.js';
+import { IPointerHandlerHelper } from '@/editor/browser/controller/mouseHandler.js';
+import { MouseTargetFactory, PointerHandlerLastRenderData } from '@/editor/browser/controller/mouseTarget.js';
+import { MouseTargetType } from '@/editor/browser/editorBrowser.js';
+import { CoordinatesRelativeToEditor, EditorPagePosition, PageCoordinates } from '@/editor/browser/editorDom.js';
 import { PartFingerprint, PartFingerprints } from '@/ui/editor/view/viewPart.js';
-import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
-import { Position } from '@/vs/editor/common/core/position.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
+import { EditorOption } from '@/editor/common/config/editorOptions.js';
+import { Position } from '@/editor/common/core/position.js';
+import { Range } from '@/editor/common/core/range.js';
+import { ViewContext } from '@/editor/common/viewModel/viewContext.js';
 import { testViewModel } from '@web/tests/editor/editor/browser/viewModel/testViewModel.js';
 
 suite('MouseTargetFactory', () => {

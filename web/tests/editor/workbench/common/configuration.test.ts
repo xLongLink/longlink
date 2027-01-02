@@ -5,19 +5,19 @@
 
 import assert from 'assert';
 
-import { DeferredPromise, timeout } from '@/vs/base/common/async.js';
-import { Event } from '@/vs/base/common/event.js';
+import { DeferredPromise, timeout } from '@/base/common/async.js';
+import { Event } from '@/base/common/event.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import {
     ConfigurationTarget,
     IConfigurationOverrides,
     IConfigurationValue
-} from '@/vs/platform/configuration/common/configuration.js';
-import { Registry } from '@/vs/platform/registry/common/platform.js';
+} from '@/platform/configuration/common/configuration.js';
+import { Registry } from '@/platform/registry/common/platform.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { testIWorkspace } from '@web/tests/editor/platform/workspace/common/testWorkspace.js';
-import { IWorkspaceContextService, WorkbenchState } from '@/vs/platform/workspace/common/workspace.js';
+import { IWorkspaceContextService, WorkbenchState } from '@/platform/workspace/common/workspace.js';
 
 import {
     ConfigurationKeyValuePairs,
@@ -25,7 +25,7 @@ import {
     ConfigurationMigrationWorkbenchContribution,
     Extensions,
     IConfigurationMigrationRegistry
-} from '@/vs/workbench/common/configuration.js';
+} from '@/workbench/common/configuration.js';
 import { TestContextService } from '@web/tests/editor/workbench/common/workbenchTestServices.js';
 
 suite('ConfigurationMigrationWorkbenchContribution', () => {

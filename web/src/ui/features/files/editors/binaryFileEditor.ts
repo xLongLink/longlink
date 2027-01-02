@@ -3,26 +3,26 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { localize } from '@/vs/nls.js';
-import { IEditorOptions } from '@/vs/platform/editor/common/editor.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IStorageService } from '@/vs/platform/storage/common/storage.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { localize } from '@/nls.js';
+import { IEditorOptions } from '@/platform/editor/common/editor.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IStorageService } from '@/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
 
 import { BaseBinaryResourceEditor } from '@/ui/workbench/parts/editor/binaryEditor.js';
-import { isEditorInputWithOptions } from '@/vs/workbench/common/editor.js';
-import { DiffEditorInput } from '@/vs/workbench/common/editor/diffEditorInput.js';
-import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
-import { OpenWithEditorPicker } from '@/vs/workbench/services/editor/browser/openWithEditorPicker.js';
-import { IEditorGroup } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { isEditorInputWithOptions } from '@/workbench/common/editor.js';
+import { DiffEditorInput } from '@/workbench/common/editor/diffEditorInput.js';
+import { EditorInput } from '@/workbench/common/editor/editorInput.js';
+import { OpenWithEditorPicker } from '@/workbench/services/editor/browser/openWithEditorPicker.js';
+import { IEditorGroup } from '@/workbench/services/editor/common/editorGroupsService.js';
 import {
     IEditorResolverService,
     ResolvedEditor,
     ResolvedStatus
-} from '@/vs/workbench/services/editor/common/editorResolverService.js';
-import { BINARY_FILE_EDITOR_ID, BINARY_TEXT_FILE_MODE } from '@/vs/workbench/contrib/files/common/files.js';
-import { FileEditorInput } from '@/vs/workbench/contrib/files/browser/editors/fileEditorInput.js';
+} from '@/workbench/services/editor/common/editorResolverService.js';
+import { BINARY_FILE_EDITOR_ID, BINARY_TEXT_FILE_MODE } from '@/workbench/contrib/files/common/files.js';
+import { FileEditorInput } from '@/workbench/contrib/files/browser/editors/fileEditorInput.js';
 
 /**
  * An implementation of editor for binary files that cannot be displayed.

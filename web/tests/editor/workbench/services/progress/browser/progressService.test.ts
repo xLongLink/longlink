@@ -5,44 +5,44 @@
 
 import assert from 'assert';
 
-import { DeferredPromise, timeout } from '@/vs/base/common/async.js';
-import { Disposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { DeferredPromise, timeout } from '@/base/common/async.js';
+import { Disposable, toDisposable } from '@/base/common/lifecycle.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import { runWithFakedTimers } from '@web/tests/editor/core/common/virtualScheduling/index.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { ILayoutService } from '@/vs/platform/layout/browser/layoutService.js';
-import { INotificationService } from '@/vs/platform/notification/common/notification.js';
-import { legacyExtensionLinkParsing } from '@/vs/platform/notification/common/notificationLegacy.js';
-import { NotificationText } from '@/vs/platform/notification/common/notificationMessage.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { ILayoutService } from '@/platform/layout/browser/layoutService.js';
+import { INotificationService } from '@/platform/notification/common/notification.js';
+import { legacyExtensionLinkParsing } from '@/platform/notification/common/notificationLegacy.js';
+import { NotificationText } from '@/platform/notification/common/notificationMessage.js';
 import {
     extensionNotificationTelemetry,
     NotificationTelemetryId
-} from '@/vs/platform/notification/common/notificationTelemetry.js';
+} from '@/platform/notification/common/notificationTelemetry.js';
 import {
     IProgress,
     IProgressIndicator,
     IProgressRunner,
     IProgressStep,
     ProgressLocation
-} from '@/vs/platform/progress/common/progress.js';
-import { InMemoryStorageService } from '@/vs/platform/storage/common/storage.js';
+} from '@/platform/progress/common/progress.js';
+import { InMemoryStorageService } from '@/platform/storage/common/storage.js';
 
-import { NotificationActionRunner } from '@/vs/workbench/browser/parts/notifications/notificationsCommands.js';
-import { logNotificationShown } from '@/vs/workbench/common/notificationTelemetry.js';
-import { IViewDescriptor, IViewDescriptorService } from '@/vs/workbench/common/views.js';
-import { IActivityService } from '@/vs/workbench/services/activity/common/activity.js';
-import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
-import { NotificationService } from '@/vs/workbench/services/notification/common/notificationService.js';
-import { IPaneCompositePartService } from '@/vs/workbench/services/panecomposite/browser/panecomposite.js';
-import { ProgressService } from '@/vs/workbench/services/progress/browser/progressService.js';
+import { NotificationActionRunner } from '@/workbench/browser/parts/notifications/notificationsCommands.js';
+import { logNotificationShown } from '@/workbench/common/notificationTelemetry.js';
+import { IViewDescriptor, IViewDescriptorService } from '@/workbench/common/views.js';
+import { IActivityService } from '@/workbench/services/activity/common/activity.js';
+import { IHostService } from '@/workbench/services/host/browser/host.js';
+import { NotificationService } from '@/workbench/services/notification/common/notificationService.js';
+import { IPaneCompositePartService } from '@/workbench/services/panecomposite/browser/panecomposite.js';
+import { ProgressService } from '@/workbench/services/progress/browser/progressService.js';
 import {
     IStatusbarEntry,
     IStatusbarEntryAccessor,
     IStatusbarService
-} from '@/vs/workbench/services/statusbar/browser/statusbar.js';
-import { IUserActivityService } from '@/vs/workbench/services/userActivity/common/userActivityService.js';
-import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
+} from '@/workbench/services/statusbar/browser/statusbar.js';
+import { IUserActivityService } from '@/workbench/services/userActivity/common/userActivityService.js';
+import { IViewsService } from '@/workbench/services/views/common/viewsService.js';
 import { TestNotificationTelemetryService } from '@web/tests/editor/workbench/common/testNotificationTelemetry.js';
 
 suite('ProgressService notification messages', () => {

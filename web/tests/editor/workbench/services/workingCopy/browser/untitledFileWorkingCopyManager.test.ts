@@ -5,18 +5,18 @@
 
 import assert from 'assert';
 
-import { bufferToStream, VSBuffer } from '@/vs/base/common/buffer.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { Schemas } from '@/vs/base/common/network.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { bufferToStream, VSBuffer } from '@/base/common/buffer.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { Schemas } from '@/base/common/network.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
 
 import {
     FileWorkingCopyManager,
     IFileWorkingCopyManager
-} from '@/vs/workbench/services/workingCopy/common/fileWorkingCopyManager.js';
-import { NO_TYPE_ID, WorkingCopyCapabilities } from '@/vs/workbench/services/workingCopy/common/workingCopy.js';
+} from '@/workbench/services/workingCopy/common/fileWorkingCopyManager.js';
+import { NO_TYPE_ID, WorkingCopyCapabilities } from '@/workbench/services/workingCopy/common/workingCopy.js';
 import {
     TestInMemoryFileSystemProvider,
     TestServiceAccessor,

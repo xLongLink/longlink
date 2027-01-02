@@ -5,8 +5,8 @@
 
 import assert from 'assert';
 
-import { IResourceNode, ResourceTree } from '@/vs/base/common/resourceTree.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { IResourceNode, ResourceTree } from '@/base/common/resourceTree.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 suite('ResourceTree', function () {

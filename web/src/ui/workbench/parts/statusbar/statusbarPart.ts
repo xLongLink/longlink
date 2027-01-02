@@ -4,35 +4,35 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@/ui/workbench/parts/statusbar/media/statusbarpart.css';
-import { $, addDisposableListener, clearNode, EventHelper, EventType, getWindow, isHTMLElement } from '@/vs/base/browser/dom.js';
-import { createStyleSheet } from '@/vs/base/browser/domStylesheets.js';
-import { StandardMouseEvent } from '@/vs/base/browser/mouseEvent.js';
-import { EventType as TouchEventType, Gesture, GestureEvent } from '@/vs/base/browser/touch.js';
+import { $, addDisposableListener, clearNode, EventHelper, EventType, getWindow, isHTMLElement } from '@/base/browser/dom.js';
+import { createStyleSheet } from '@/base/browser/domStylesheets.js';
+import { StandardMouseEvent } from '@/base/browser/mouseEvent.js';
+import { EventType as TouchEventType, Gesture, GestureEvent } from '@/base/browser/touch.js';
 import { IView } from '@/ui/base/grid/grid.js';
 import {
     isManagedHoverTooltipHTMLElement,
     isManagedHoverTooltipMarkdownString
 } from '@/ui/base/hover/hover.js';
-import { CodeWindow, mainWindow } from '@/vs/base/browser/window.js';
-import { IAction, Separator, toAction } from '@/vs/base/common/actions.js';
-import { equals } from '@/vs/base/common/arrays.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { hash } from '@/vs/base/common/hash.js';
-import { DisposableStore, disposeIfDisposable, IDisposable, MutableDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { assertReturnsDefined } from '@/vs/base/common/types.js';
-import { localize } from '@/vs/nls.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
-import { WorkbenchHoverDelegate } from '@/vs/platform/hover/browser/hover.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IStorageService } from '@/vs/platform/storage/common/storage.js';
-import { activeContrastBorder, ColorIdentifier, contrastBorder } from '@/vs/platform/theme/common/colorRegistry.js';
-import { isHighContrast } from '@/vs/platform/theme/common/theme.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
-import { IWorkspaceContextService, WorkbenchState } from '@/vs/platform/workspace/common/workspace.js';
+import { CodeWindow, mainWindow } from '@/base/browser/window.js';
+import { IAction, Separator, toAction } from '@/base/common/actions.js';
+import { equals } from '@/base/common/arrays.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { hash } from '@/base/common/hash.js';
+import { DisposableStore, disposeIfDisposable, IDisposable, MutableDisposable, toDisposable } from '@/base/common/lifecycle.js';
+import { assertReturnsDefined } from '@/base/common/types.js';
+import { localize } from '@/nls.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/platform/contextview/browser/contextView.js';
+import { WorkbenchHoverDelegate } from '@/platform/hover/browser/hover.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IStorageService } from '@/platform/storage/common/storage.js';
+import { activeContrastBorder, ColorIdentifier, contrastBorder } from '@/platform/theme/common/colorRegistry.js';
+import { isHighContrast } from '@/platform/theme/common/theme.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
+import { IWorkspaceContextService, WorkbenchState } from '@/platform/workspace/common/workspace.js';
 
-import { StatusBarFocused } from '@/vs/workbench/common/contextkeys.js';
+import { StatusBarFocused } from '@/workbench/common/contextkeys.js';
 import {
     getModernUIShellBackground,
     STATUS_BAR_BACKGROUND,
@@ -46,24 +46,24 @@ import {
     STATUS_BAR_NO_FOLDER_BACKGROUND,
     STATUS_BAR_NO_FOLDER_BORDER,
     STATUS_BAR_NO_FOLDER_FOREGROUND
-} from '@/vs/workbench/common/theme.js';
-import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
+} from '@/workbench/common/theme.js';
+import { IHostService } from '@/workbench/services/host/browser/host.js';
 import {
     ActivityBarPosition,
     IWorkbenchLayoutService,
     LayoutSettings,
     Parts
-} from '@/vs/workbench/services/layout/browser/layoutService.js';
-import { isStatusbarEntryLocation, isStatusbarEntryPriority, IStatusbarEntry, IStatusbarEntryAccessor, IStatusbarEntryLocation, IStatusbarEntryPriority, IStatusbarStyleOverride, StatusbarAlignment } from '@/vs/workbench/services/statusbar/browser/statusbar.js';
-import { ToggleStatusbarVisibilityAction } from '@/vs/workbench/browser/actions/layoutActions.js';
+} from '@/workbench/services/layout/browser/layoutService.js';
+import { isStatusbarEntryLocation, isStatusbarEntryPriority, IStatusbarEntry, IStatusbarEntryAccessor, IStatusbarEntryLocation, IStatusbarEntryPriority, IStatusbarStyleOverride, StatusbarAlignment } from '@/workbench/services/statusbar/browser/statusbar.js';
+import { ToggleStatusbarVisibilityAction } from '@/workbench/browser/actions/layoutActions.js';
 import { Part } from '@/ui/workbench/part.js';
 import {
     HideStatusbarEntryAction,
     ManageExtensionAction,
     ToggleStatusbarEntryVisibilityAction
-} from '@/vs/workbench/browser/parts/statusbar/statusbarActions.js';
+} from '@/workbench/browser/parts/statusbar/statusbarActions.js';
 import { StatusbarEntryItem } from '@/ui/workbench/parts/statusbar/statusbarItem.js';
-import { IStatusbarViewModelEntry, StatusbarViewModel } from '@/vs/workbench/browser/parts/statusbar/statusbarModel.js';
+import { IStatusbarViewModelEntry, StatusbarViewModel } from '@/workbench/browser/parts/statusbar/statusbarModel.js';
 
 export interface IStatusbarEntryContainer extends IDisposable {
     /**

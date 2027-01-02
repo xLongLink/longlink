@@ -5,23 +5,23 @@
 
 import assert from 'assert';
 
-import { addDisposableListener } from '@/vs/base/browser/dom.js';
-import { fillInIncompleteTokens, renderAsPlaintext, renderMarkdown } from '@/vs/base/browser/markdownRenderer.js';
-import { mainWindow } from '@/vs/base/browser/window.js';
-import { asPromise, DeferredPromise } from '@/vs/base/common/async.js';
-import { errorHandler } from '@/vs/base/common/errors.js';
+import { addDisposableListener } from '@/base/browser/dom.js';
+import { fillInIncompleteTokens, renderAsPlaintext, renderMarkdown } from '@/base/browser/markdownRenderer.js';
+import { mainWindow } from '@/base/browser/window.js';
+import { asPromise, DeferredPromise } from '@/base/common/async.js';
+import { errorHandler } from '@/base/common/errors.js';
 import {
     escapeMarkdownLinkText,
     IMarkdownString,
     MarkdownString,
     removeMarkdownEscapes
-} from '@/vs/base/common/htmlContent.js';
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
-import * as marked from '@/vs/base/common/marked/marked.js';
-import { parse } from '@/vs/base/common/marshalling.js';
-import { FileAccess } from '@/vs/base/common/network.js';
-import { isWeb } from '@/vs/base/common/platform.js';
-import { URI } from '@/vs/base/common/uri.js';
+} from '@/base/common/htmlContent.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
+import * as marked from '@/base/common/marked/marked.js';
+import { parse } from '@/base/common/marshalling.js';
+import { FileAccess } from '@/base/common/network.js';
+import { isWeb } from '@/base/common/platform.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 function strToNode(str: string): HTMLElement {

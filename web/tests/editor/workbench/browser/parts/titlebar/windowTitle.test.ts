@@ -5,31 +5,31 @@
 
 import assert from 'assert';
 
-import { mainWindow } from '@/vs/base/browser/window.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
+import { mainWindow } from '@/base/browser/window.js';
+import { Emitter, Event } from '@/base/common/event.js';
 
 import '@/ui/workbench/media/style.css';
 import '@/ui/workbench/parts/titlebar/media/titlebarpart.css';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { Workspace as DerivedIdentityWorkspace } from '@web/tests/editor/platform/workspace/common/testWorkspace.js';
-import { IUserDataProfile } from '@/vs/platform/userDataProfile/common/userDataProfile.js';
+import { IUserDataProfile } from '@/platform/userDataProfile/common/userDataProfile.js';
 import {
     IFolderLocationChangeEvent,
     IResolvedFolderLocation,
     IWorkspaceFolderLocationService
-} from '@/vs/platform/workspace/common/folderLocations.js';
-import { IWorkspaceContextService, Workspace, WorkspaceFolder } from '@/vs/platform/workspace/common/workspace.js';
+} from '@/platform/workspace/common/folderLocations.js';
+import { IWorkspaceContextService, Workspace, WorkspaceFolder } from '@/platform/workspace/common/workspace.js';
 
-import { defaultWindowTitle, WindowTitle } from '@/vs/workbench/browser/parts/titlebar/windowTitle.js';
-import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
-import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
-import { IUserDataProfileService } from '@/vs/workbench/services/userDataProfile/common/userDataProfile.js';
-import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
+import { defaultWindowTitle, WindowTitle } from '@/workbench/browser/parts/titlebar/windowTitle.js';
+import { EditorInput } from '@/workbench/common/editor/editorInput.js';
+import { IEditorService } from '@/workbench/services/editor/common/editorService.js';
+import { IUserDataProfileService } from '@/workbench/services/userDataProfile/common/userDataProfile.js';
+import { IViewsService } from '@/workbench/services/views/common/viewsService.js';
 import { TestContextService } from '@web/tests/editor/workbench/common/workbenchTestServices.js';
 import { TestViewsService, workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 

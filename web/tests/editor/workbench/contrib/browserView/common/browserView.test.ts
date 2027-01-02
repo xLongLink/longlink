@@ -5,8 +5,8 @@
 
 import assert from 'assert';
 
-import { Event } from '@/vs/base/common/event.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { Event } from '@/base/common/event.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
 import { upcastPartial } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import {
@@ -15,17 +15,17 @@ import {
     IBrowserViewAudience,
     IBrowserViewService,
     IBrowserViewState
-} from '@/vs/platform/browserView/common/browserView.js';
-import { ILogService } from '@/vs/platform/log/common/log.js';
-import { IStorageService } from '@/vs/platform/storage/common/storage.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+} from '@/platform/browserView/common/browserView.js';
+import { ILogService } from '@/platform/log/common/log.js';
+import { IStorageService } from '@/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
 
 import {
     BrowserViewModel,
     createBrowserViewEventEmitters,
     normalizeBrowserViewUrl
-} from '@/vs/workbench/contrib/browserView/common/browserView.js';
-import { IBrowserZoomService } from '@/vs/workbench/contrib/browserView/common/browserZoomService.js';
+} from '@/workbench/contrib/browserView/common/browserView.js';
+import { IBrowserZoomService } from '@/workbench/contrib/browserView/common/browserZoomService.js';
 
 suite('BrowserViewModel', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

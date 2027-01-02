@@ -6,9 +6,9 @@
 import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { LengthEdit, LengthReplacement } from '@/vs/editor/common/core/edits/lengthEdit.js';
+import { LengthEdit, LengthReplacement } from '@/editor/common/core/edits/lengthEdit.js';
 
-import { MonotonousIndexTransformer } from '@/vs/workbench/services/textMate/browser/indexTransformer.js';
+import { MonotonousIndexTransformer } from '@/workbench/services/textMate/browser/indexTransformer.js';
 
 suite('array operation', () => {
     function seq(start: number, end: number) {

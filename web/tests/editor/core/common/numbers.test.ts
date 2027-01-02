@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { formatTokenCount, isPointWithinTriangle } from '@/vs/base/common/numbers.js';
+import { formatTokenCount, isPointWithinTriangle } from '@/base/common/numbers.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 suite('isPointWithinTriangle', () => {

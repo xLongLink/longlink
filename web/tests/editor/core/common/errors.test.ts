@@ -5,13 +5,13 @@
 
 import assert from 'assert';
 
-import { toErrorMessage } from '@/vs/base/common/errorMessage.js';
+import { toErrorMessage } from '@/base/common/errorMessage.js';
 import {
     getErrorCode,
     transformErrorForSerialization,
     transformErrorFromSerialization
-} from '@/vs/base/common/errors.js';
-import { assertType } from '@/vs/base/common/types.js';
+} from '@/base/common/errors.js';
+import { assertType } from '@/base/common/types.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 suite('Errors', () => {

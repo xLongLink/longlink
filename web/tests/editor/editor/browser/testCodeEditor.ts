@@ -3,33 +3,33 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise } from '@/vs/base/common/async.js';
-import { DisposableStore, IDisposable, isDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { asPromise } from '@/base/common/async.js';
+import { DisposableStore, IDisposable, isDisposable, toDisposable } from '@/base/common/lifecycle.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
-import { AccessibilitySupport, IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
-import { MenuId } from '@/vs/platform/actions/common/actions.js';
-import { IClipboardService } from '@/vs/platform/clipboard/common/clipboardService.js';
-import { ICommandService } from '@/vs/platform/commands/common/commands.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IDataChannelService, NullDataChannelService } from '@/vs/platform/dataChannel/common/dataChannel.js';
-import { IDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
-import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
-import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
-import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
+import { AccessibilitySupport, IAccessibilityService } from '@/platform/accessibility/common/accessibility.js';
+import { MenuId } from '@/platform/actions/common/actions.js';
+import { IClipboardService } from '@/platform/clipboard/common/clipboardService.js';
+import { ICommandService } from '@/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IDataChannelService, NullDataChannelService } from '@/platform/dataChannel/common/dataChannel.js';
+import { IDialogService } from '@/platform/dialogs/common/dialogs.js';
+import { IEnvironmentService } from '@/platform/environment/common/environment.js';
+import { IHoverService } from '@/platform/hover/browser/hover.js';
+import { SyncDescriptor } from '@/platform/instantiation/common/descriptors.js';
 import {
     BrandedService,
     IInstantiationService,
     ServiceIdentifier,
     ServicesAccessor
-} from '@/vs/platform/instantiation/common/instantiation.js';
-import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { ILoggerService, ILogService, NullLoggerService, NullLogService } from '@/vs/platform/log/common/log.js';
-import { INotificationService } from '@/vs/platform/notification/common/notification.js';
-import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
-import { NullTelemetryServiceShape } from '@/vs/platform/telemetry/common/telemetryUtils.js';
+} from '@/platform/instantiation/common/instantiation.js';
+import { ServiceCollection } from '@/platform/instantiation/common/serviceCollection.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { ILoggerService, ILogService, NullLoggerService, NullLogService } from '@/platform/log/common/log.js';
+import { INotificationService } from '@/platform/notification/common/notification.js';
+import { IOpenerService } from '@/platform/opener/common/opener.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
+import { NullTelemetryServiceShape } from '@/platform/telemetry/common/telemetryUtils.js';
 import { TestAccessibilityService } from '@web/tests/editor/platform/accessibility/common/testAccessibilityService.js';
 import { TestClipboardService } from '@web/tests/editor/platform/clipboard/common/testClipboardService.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
@@ -43,43 +43,43 @@ import {
 import { TestNotificationService } from '@web/tests/editor/platform/notification/common/testNotificationService.js';
 import { NullOpenerService } from '@web/tests/editor/platform/opener/common/nullOpenerService.js';
 import { TestThemeService } from '@web/tests/editor/platform/theme/common/testThemeService.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
-import { IUndoRedoService } from '@/vs/platform/undoRedo/common/undoRedo.js';
-import { UndoRedoService } from '@/vs/platform/undoRedo/common/undoRedoService.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
+import { IUndoRedoService } from '@/platform/undoRedo/common/undoRedo.js';
+import { UndoRedoService } from '@/platform/undoRedo/common/undoRedoService.js';
 import {
     IUserInteractionService,
     MockUserInteractionService
-} from '@/vs/platform/userInteraction/browser/userInteractionService.js';
+} from '@/platform/userInteraction/browser/userInteractionService.js';
 
-import { EditorConfiguration } from '@/vs/editor/browser/config/editorConfiguration.js';
-import { IActiveCodeEditor, ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
-import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
+import { EditorConfiguration } from '@/editor/browser/config/editorConfiguration.js';
+import { IActiveCodeEditor, ICodeEditor } from '@/editor/browser/editorBrowser.js';
+import { ICodeEditorService } from '@/editor/browser/services/codeEditorService.js';
 import {
     IInlineCompletionsService,
     InlineCompletionsService
-} from '@/vs/editor/browser/services/inlineCompletionsService.js';
-import { View } from '@/vs/editor/browser/view.js';
+} from '@/editor/browser/services/inlineCompletionsService.js';
+import { View } from '@/editor/browser/view.js';
 import { CodeEditorWidget, ICodeEditorWidgetOptions } from '@/ui/editor/widget/codeEditor/codeEditorWidget.js';
-import * as editorOptions from '@/vs/editor/common/config/editorOptions.js';
-import { IEditorContribution } from '@/vs/editor/common/editorCommon.js';
-import { ILanguageService } from '@/vs/editor/common/languages/language.js';
-import { ILanguageConfigurationService } from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
-import { ITextBufferFactory, ITextModel } from '@/vs/editor/common/model.js';
-import { IEditorWorkerService } from '@/vs/editor/common/services/editorWorker.js';
-import { InMemoryTextModelService } from '@/vs/editor/common/services/inMemoryTextModelService.js';
+import * as editorOptions from '@/editor/common/config/editorOptions.js';
+import { IEditorContribution } from '@/editor/common/editorCommon.js';
+import { ILanguageService } from '@/editor/common/languages/language.js';
+import { ILanguageConfigurationService } from '@/editor/common/languages/languageConfigurationRegistry.js';
+import { ITextBufferFactory, ITextModel } from '@/editor/common/model.js';
+import { IEditorWorkerService } from '@/editor/common/services/editorWorker.js';
+import { InMemoryTextModelService } from '@/editor/common/services/inMemoryTextModelService.js';
 import {
     ILanguageFeatureDebounceService,
     LanguageFeatureDebounceService
-} from '@/vs/editor/common/services/languageFeatureDebounce.js';
-import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
-import { LanguageFeaturesService } from '@/vs/editor/common/services/languageFeaturesService.js';
-import { LanguageService } from '@/vs/editor/common/services/languageService.js';
-import { IModelService } from '@/vs/editor/common/services/model.js';
-import { ModelService } from '@/vs/editor/common/services/modelService.js';
-import { ITextModelService } from '@/vs/editor/common/services/resolverService.js';
-import { ITextResourcePropertiesService } from '@/vs/editor/common/services/textResourceConfiguration.js';
-import { ITreeSitterLibraryService } from '@/vs/editor/common/services/treeSitter/treeSitterLibraryService.js';
-import { ViewModel } from '@/vs/editor/common/viewModel/viewModelImpl.js';
+} from '@/editor/common/services/languageFeatureDebounce.js';
+import { ILanguageFeaturesService } from '@/editor/common/services/languageFeatures.js';
+import { LanguageFeaturesService } from '@/editor/common/services/languageFeaturesService.js';
+import { LanguageService } from '@/editor/common/services/languageService.js';
+import { IModelService } from '@/editor/common/services/model.js';
+import { ModelService } from '@/editor/common/services/modelService.js';
+import { ITextModelService } from '@/editor/common/services/resolverService.js';
+import { ITextResourcePropertiesService } from '@/editor/common/services/textResourceConfiguration.js';
+import { ITreeSitterLibraryService } from '@/editor/common/services/treeSitter/treeSitterLibraryService.js';
+import { ViewModel } from '@/editor/common/viewModel/viewModelImpl.js';
 import { TestLanguageConfigurationService } from '@web/tests/editor/editor/common/modes/testLanguageConfigurationService.js';
 import { TestEditorWorkerService } from '@web/tests/editor/editor/common/services/testEditorWorkerService.js';
 import { TestTextResourcePropertiesService } from '@web/tests/editor/editor/common/services/testTextResourcePropertiesService.js';

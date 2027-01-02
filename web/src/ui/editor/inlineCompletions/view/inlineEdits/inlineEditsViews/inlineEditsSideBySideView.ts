@@ -2,10 +2,10 @@
  *  Copyright (c) Microsoft Corporation. All rights reserved.
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
-import { $, getWindow, n } from '@/vs/base/browser/dom.js';
-import { Color } from '@/vs/base/common/color.js';
-import { Emitter } from '@/vs/base/common/event.js';
-import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { $, getWindow, n } from '@/base/browser/dom.js';
+import { Color } from '@/base/common/color.js';
+import { Emitter } from '@/base/common/event.js';
+import { Disposable } from '@/base/common/lifecycle.js';
 import {
     autorun,
     constObservable,
@@ -14,25 +14,25 @@ import {
     IObservable,
     IReader,
     observableFromEvent
-} from '@/vs/base/common/observable.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { asCssVariable } from '@/vs/platform/theme/common/colorUtils.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
-import { IUserInteractionService } from '@/vs/platform/userInteraction/browser/userInteractionService.js';
+} from '@/base/common/observable.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { asCssVariable } from '@/platform/theme/common/colorUtils.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
+import { IUserInteractionService } from '@/platform/userInteraction/browser/userInteractionService.js';
 
-import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
-import { observableCodeEditor } from '@/vs/editor/browser/observableCodeEditor.js';
+import { ICodeEditor } from '@/editor/browser/editorBrowser.js';
+import { observableCodeEditor } from '@/editor/browser/observableCodeEditor.js';
 import { EmbeddedCodeEditorWidget } from '@/ui/editor/widget/codeEditor/embeddedCodeEditorWidget.js';
-import { Rect } from '@/vs/editor/common/core/2d/rect.js';
-import { Position } from '@/vs/editor/common/core/position.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
-import { ITextModel } from '@/vs/editor/common/model.js';
-import { StickyScrollController } from '@/vs/editor/contrib/stickyScroll/browser/stickyScrollController.js';
-import { InlineCompletionContextKeys } from '@/vs/editor/contrib/inlineCompletions/browser/controller/inlineCompletionContextKeys.js';
-import { InlineCompletionEditorType } from '@/vs/editor/contrib/inlineCompletions/browser/model/provideInlineCompletions.js';
-import { IInlineEditsView, InlineEditClickEvent, InlineEditTabAction } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsViewInterface.js';
-import { InlineEditWithChanges } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditWithChanges.js';
+import { Rect } from '@/editor/common/core/2d/rect.js';
+import { Position } from '@/editor/common/core/position.js';
+import { Range } from '@/editor/common/core/range.js';
+import { OffsetRange } from '@/editor/common/core/ranges/offsetRange.js';
+import { ITextModel } from '@/editor/common/model.js';
+import { StickyScrollController } from '@/editor/contrib/stickyScroll/browser/stickyScrollController.js';
+import { InlineCompletionContextKeys } from '@/editor/contrib/inlineCompletions/browser/controller/inlineCompletionContextKeys.js';
+import { InlineCompletionEditorType } from '@/editor/contrib/inlineCompletions/browser/model/provideInlineCompletions.js';
+import { IInlineEditsView, InlineEditClickEvent, InlineEditTabAction } from '@/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsViewInterface.js';
+import { InlineEditWithChanges } from '@/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditWithChanges.js';
 import {
     getEditorBackgroundColor,
     getEditorBlendedColor,
@@ -41,7 +41,7 @@ import {
     INLINE_EDITS_BORDER_RADIUS,
     modifiedBackgroundColor,
     originalBackgroundColor
-} from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/theme.js';
+} from '@/editor/contrib/inlineCompletions/browser/view/inlineEdits/theme.js';
 import {
     getContentRenderWidth,
     getOffsetForPos,
@@ -49,7 +49,7 @@ import {
     maxContentWidthInRange,
     observeEditorBoundingClientRect,
     PathBuilder
-} from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/utils/utils.js';
+} from '@/editor/contrib/inlineCompletions/browser/view/inlineEdits/utils/utils.js';
 
 const HORIZONTAL_PADDING = 0;
 const VERTICAL_PADDING = 0;

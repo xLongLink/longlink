@@ -3,26 +3,26 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@/vs/base/browser/dom.js';
+import * as dom from '@/base/browser/dom.js';
 import { LayoutPriority, Orientation, Sizing, SplitView } from '@/ui/base/splitview/splitview.js';
-import { Action, IAction, Separator } from '@/vs/base/common/actions.js';
-import { handleAsync, onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Event } from '@/vs/base/common/event.js';
-import { Disposable, dispose, IDisposable } from '@/vs/base/common/lifecycle.js';
-import { isLinux } from '@/vs/base/common/platform.js';
-import { localize } from '@/vs/nls.js';
-import { IMenu, IMenuService, MenuId } from '@/vs/platform/actions/common/actions.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
-import { containsDragType } from '@/vs/platform/dnd/browser/dnd.js';
-import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
-import { TerminalSettingId } from '@/vs/platform/terminal/common/terminal.js';
+import { Action, IAction, Separator } from '@/base/common/actions.js';
+import { handleAsync, onUnexpectedError } from '@/base/common/errors.js';
+import { Event } from '@/base/common/event.js';
+import { Disposable, dispose, IDisposable } from '@/base/common/lifecycle.js';
+import { isLinux } from '@/base/common/platform.js';
+import { localize } from '@/nls.js';
+import { IMenu, IMenuService, MenuId } from '@/platform/actions/common/actions.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextKey, IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/platform/contextview/browser/contextView.js';
+import { containsDragType } from '@/platform/dnd/browser/dnd.js';
+import { IHoverService } from '@/platform/hover/browser/hover.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/platform/storage/common/storage.js';
+import { TerminalSettingId } from '@/platform/terminal/common/terminal.js';
 
-import { TerminalContextKeys } from '@/vs/workbench/contrib/terminal/common/terminalContextKey.js';
-import { TerminalStorageKeys } from '@/vs/workbench/contrib/terminal/common/terminalStorageKeys.js';
+import { TerminalContextKeys } from '@/workbench/contrib/terminal/common/terminalContextKey.js';
+import { TerminalStorageKeys } from '@/workbench/contrib/terminal/common/terminalStorageKeys.js';
 import {
     ITerminalConfigurationService,
     ITerminalGroupService,
@@ -30,12 +30,12 @@ import {
     ITerminalService,
     TerminalConnectionState,
     TerminalDataTransfers
-} from '@/vs/workbench/contrib/terminal/browser/terminal.js';
-import { ITerminalAppearanceCustomization } from '@/vs/workbench/contrib/terminal/browser/terminalActions.js';
-import { openContextMenu } from '@/vs/workbench/contrib/terminal/browser/terminalContextMenu.js';
+} from '@/workbench/contrib/terminal/browser/terminal.js';
+import { ITerminalAppearanceCustomization } from '@/workbench/contrib/terminal/browser/terminalActions.js';
+import { openContextMenu } from '@/workbench/contrib/terminal/browser/terminalContextMenu.js';
 import { TerminalTabList, TerminalTabsListSizes } from '@/ui/features/terminal/terminalTabsList.js';
-import { getInstanceHoverInfo } from '@/vs/workbench/contrib/terminal/browser/terminalTooltip.js';
-import { getTerminalResourcesFromDragEvent } from '@/vs/workbench/contrib/terminal/browser/terminalUri.js';
+import { getInstanceHoverInfo } from '@/workbench/contrib/terminal/browser/terminalTooltip.js';
+import { getTerminalResourcesFromDragEvent } from '@/workbench/contrib/terminal/browser/terminalUri.js';
 
 const $ = dom.$;
 

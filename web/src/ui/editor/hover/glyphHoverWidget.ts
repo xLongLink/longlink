@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@/vs/base/browser/dom.js';
+import * as dom from '@/base/browser/dom.js';
 import { HoverWidget } from '@/ui/base/hover/hoverWidget.js';
-import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { IMarkdownRendererService } from '@/vs/platform/markdown/browser/markdownRenderer.js';
+import { Disposable, DisposableStore } from '@/base/common/lifecycle.js';
+import { IMarkdownRendererService } from '@/platform/markdown/browser/markdownRenderer.js';
 
 import {
     ICodeEditor,
@@ -14,18 +14,18 @@ import {
     IOverlayWidget,
     IOverlayWidgetPosition,
     MouseTargetType
-} from '@/vs/editor/browser/editorBrowser.js';
-import { getEditorMarkdownSanitizerConfig } from '@/vs/editor/browser/editorMarkdownSanitizer.js';
-import { ConfigurationChangedEvent, EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+} from '@/editor/browser/editorBrowser.js';
+import { getEditorMarkdownSanitizerConfig } from '@/editor/browser/editorMarkdownSanitizer.js';
+import { ConfigurationChangedEvent, EditorOption } from '@/editor/common/config/editorOptions.js';
 import {
     GlyphHoverComputer,
     GlyphHoverComputerOptions,
     IHoverMessage,
     LaneOrLineNumber
-} from '@/vs/editor/contrib/hover/browser/glyphHoverComputer.js';
-import { HoverOperation, HoverResult, HoverStartMode } from '@/vs/editor/contrib/hover/browser/hoverOperation.js';
-import { IHoverWidget } from '@/vs/editor/contrib/hover/browser/hoverTypes.js';
-import { isMousePositionWithinElement } from '@/vs/editor/contrib/hover/browser/hoverUtils.js';
+} from '@/editor/contrib/hover/browser/glyphHoverComputer.js';
+import { HoverOperation, HoverResult, HoverStartMode } from '@/editor/contrib/hover/browser/hoverOperation.js';
+import { IHoverWidget } from '@/editor/contrib/hover/browser/hoverTypes.js';
+import { isMousePositionWithinElement } from '@/editor/contrib/hover/browser/hoverUtils.js';
 
 const $ = dom.$;
 

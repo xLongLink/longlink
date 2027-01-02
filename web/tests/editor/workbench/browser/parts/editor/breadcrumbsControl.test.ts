@@ -5,42 +5,42 @@
 
 import assert from 'assert';
 
-import { Dimension } from '@/vs/base/browser/dom.js';
+import { Dimension } from '@/base/browser/dom.js';
 import { BreadcrumbsWidget } from '@/ui/base/breadcrumbs/breadcrumbsWidget.js';
-import { mainWindow } from '@/vs/base/browser/window.js';
-import { asPromise, DeferredPromise, timeout } from '@/vs/base/common/async.js';
-import { Event } from '@/vs/base/common/event.js';
-import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { Schemas } from '@/vs/base/common/network.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { mainWindow } from '@/base/browser/window.js';
+import { asPromise, DeferredPromise, timeout } from '@/base/common/async.js';
+import { Event } from '@/base/common/event.js';
+import { DisposableStore, toDisposable } from '@/base/common/lifecycle.js';
+import { Schemas } from '@/base/common/network.js';
+import { URI } from '@/base/common/uri.js';
 import { mock, upcastPartial } from '@web/tests/editor/core/common/mock.js';
 import { runWithFakedTimers } from '@web/tests/editor/core/common/timeTravelScheduler.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { CommandsRegistry } from '@/vs/platform/commands/common/commands.js';
-import { IConfigurationChangeEvent } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextViewService } from '@/vs/platform/contextview/browser/contextView.js';
-import { IFileService, IFileStatWithMetadata } from '@/vs/platform/files/common/files.js';
-import { IQuickAccessController } from '@/vs/platform/quickinput/common/quickAccess.js';
-import { IQuickInputService } from '@/vs/platform/quickinput/common/quickInput.js';
+import { CommandsRegistry } from '@/platform/commands/common/commands.js';
+import { IConfigurationChangeEvent } from '@/platform/configuration/common/configuration.js';
+import { IContextViewService } from '@/platform/contextview/browser/contextView.js';
+import { IFileService, IFileStatWithMetadata } from '@/platform/files/common/files.js';
+import { IQuickAccessController } from '@/platform/quickinput/common/quickAccess.js';
+import { IQuickInputService } from '@/platform/quickinput/common/quickInput.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { restore, SinonSpy, spy, stub } from 'sinon';
 
-import { BreadcrumbsService, IBreadcrumbsService } from '@/vs/workbench/browser/parts/editor/breadcrumbs.js';
+import { BreadcrumbsService, IBreadcrumbsService } from '@/workbench/browser/parts/editor/breadcrumbs.js';
 import {
     BreadcrumbsControl,
     BreadcrumbsControlFactory,
     IBreadcrumbsControlOptions
 } from '@/ui/workbench/parts/editor/breadcrumbsControl.js';
 import { BreadcrumbsPicker } from '@/ui/workbench/parts/editor/breadcrumbsPicker.js';
-import { IEditorGroupsView, IEditorGroupView } from '@/vs/workbench/browser/parts/editor/editor.js';
-import { IEditorPartOptions, IVisibleEditorPane } from '@/vs/workbench/common/editor.js';
-import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
-import { ACTIVE_GROUP, IEditorService, SIDE_GROUP } from '@/vs/workbench/services/editor/common/editorService.js';
-import { IOutline, IOutlineService } from '@/vs/workbench/services/outline/browser/outline.js';
+import { IEditorGroupsView, IEditorGroupView } from '@/workbench/browser/parts/editor/editor.js';
+import { IEditorPartOptions, IVisibleEditorPane } from '@/workbench/common/editor.js';
+import { IEditorGroupsService } from '@/workbench/services/editor/common/editorGroupsService.js';
+import { ACTIVE_GROUP, IEditorService, SIDE_GROUP } from '@/workbench/services/editor/common/editorService.js';
+import { IOutline, IOutlineService } from '@/workbench/services/outline/browser/outline.js';
 import {
     IWorkspaceFolderLabelService,
     WorkspaceFolderLabelService
-} from '@/vs/workbench/services/workspaces/common/workspaceFolderLabelService.js';
+} from '@/workbench/services/workspaces/common/workspaceFolderLabelService.js';
 import { createFileStat, TestFileService } from '@web/tests/editor/workbench/common/workbenchTestServices.js';
 import { TestFileEditorInput, workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 

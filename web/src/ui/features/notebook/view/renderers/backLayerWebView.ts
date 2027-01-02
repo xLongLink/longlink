@@ -3,62 +3,62 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { getWindow } from '@/vs/base/browser/dom.js';
-import { IMouseWheelEvent } from '@/vs/base/browser/mouseEvent.js';
-import { CodeWindow } from '@/vs/base/browser/window.js';
-import { WorkbenchActionExecutedClassification, WorkbenchActionExecutedEvent } from '@/vs/base/common/actions.js';
-import { coalesce } from '@/vs/base/common/arrays.js';
-import { DeferredPromise, runWhenGlobalIdle } from '@/vs/base/common/async.js';
-import { decodeBase64 } from '@/vs/base/common/buffer.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { IDisposable } from '@/vs/base/common/lifecycle.js';
-import { getExtensionForMimeType, isTextStreamMime } from '@/vs/base/common/mime.js';
-import { FileAccess, matchesScheme, matchesSomeScheme, Schemas } from '@/vs/base/common/network.js';
-import { equals } from '@/vs/base/common/objects.js';
-import * as osPath from '@/vs/base/common/path.js';
-import { isMacintosh, isWeb } from '@/vs/base/common/platform.js';
-import { dirname, extname, isEqual, joinPath } from '@/vs/base/common/resources.js';
-import { URI } from '@/vs/base/common/uri.js';
-import * as UUID from '@/vs/base/common/uuid.js';
-import * as nls from '@/vs/nls.js';
-import { TokenizationRegistry } from '@/vs/editor/common/languages.js';
-import { ILanguageService } from '@/vs/editor/common/languages/language.js';
-import { generateTokensCSSForColorMap } from '@/vs/editor/common/languages/supports/tokenization.js';
-import { tokenizeToString } from '@/vs/editor/common/languages/textToHtmlTokenizer.js';
-import { MenuId } from '@/vs/platform/actions/common/actions.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
-import { IFileDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
-import { EditorOpenSource, ITextEditorOptions } from '@/vs/platform/editor/common/editor.js';
-import { IFileService } from '@/vs/platform/files/common/files.js';
-import { extractSelection, IOpenerService } from '@/vs/platform/opener/common/opener.js';
-import { IStorageService } from '@/vs/platform/storage/common/storage.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
-import { editorFindMatch, editorFindMatchHighlight } from '@/vs/platform/theme/common/colorRegistry.js';
-import { IThemeService, Themable } from '@/vs/platform/theme/common/themeService.js';
-import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
-import { IWorkspaceTrustManagementService } from '@/vs/platform/workspace/common/workspaceTrust.js';
+import { getWindow } from '@/base/browser/dom.js';
+import { IMouseWheelEvent } from '@/base/browser/mouseEvent.js';
+import { CodeWindow } from '@/base/browser/window.js';
+import { WorkbenchActionExecutedClassification, WorkbenchActionExecutedEvent } from '@/base/common/actions.js';
+import { coalesce } from '@/base/common/arrays.js';
+import { DeferredPromise, runWhenGlobalIdle } from '@/base/common/async.js';
+import { decodeBase64 } from '@/base/common/buffer.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { IDisposable } from '@/base/common/lifecycle.js';
+import { getExtensionForMimeType, isTextStreamMime } from '@/base/common/mime.js';
+import { FileAccess, matchesScheme, matchesSomeScheme, Schemas } from '@/base/common/network.js';
+import { equals } from '@/base/common/objects.js';
+import * as osPath from '@/base/common/path.js';
+import { isMacintosh, isWeb } from '@/base/common/platform.js';
+import { dirname, extname, isEqual, joinPath } from '@/base/common/resources.js';
+import { URI } from '@/base/common/uri.js';
+import * as UUID from '@/base/common/uuid.js';
+import * as nls from '@/nls.js';
+import { TokenizationRegistry } from '@/editor/common/languages.js';
+import { ILanguageService } from '@/editor/common/languages/language.js';
+import { generateTokensCSSForColorMap } from '@/editor/common/languages/supports/tokenization.js';
+import { tokenizeToString } from '@/editor/common/languages/textToHtmlTokenizer.js';
+import { MenuId } from '@/platform/actions/common/actions.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/platform/contextview/browser/contextView.js';
+import { IFileDialogService } from '@/platform/dialogs/common/dialogs.js';
+import { EditorOpenSource, ITextEditorOptions } from '@/platform/editor/common/editor.js';
+import { IFileService } from '@/platform/files/common/files.js';
+import { extractSelection, IOpenerService } from '@/platform/opener/common/opener.js';
+import { IStorageService } from '@/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
+import { editorFindMatch, editorFindMatchHighlight } from '@/platform/theme/common/colorRegistry.js';
+import { IThemeService, Themable } from '@/platform/theme/common/themeService.js';
+import { IWorkspaceContextService } from '@/platform/workspace/common/workspace.js';
+import { IWorkspaceTrustManagementService } from '@/platform/workspace/common/workspaceTrust.js';
 
-import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
-import { IEditorGroup, IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
-import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
-import { IPathService } from '@/vs/workbench/services/path/common/pathService.js';
+import { EditorInput } from '@/workbench/common/editor/editorInput.js';
+import { IEditorGroup, IEditorGroupsService } from '@/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/workbench/services/editor/common/editorService.js';
+import { IWorkbenchEnvironmentService } from '@/workbench/services/environment/common/environmentService.js';
+import { IPathService } from '@/workbench/services/path/common/pathService.js';
 import {
     IWebviewElement,
     IWebviewService,
     WebviewContentPurpose,
     WebviewOriginStore
-} from '@/vs/workbench/contrib/webview/browser/webview.js';
-import { WebviewWindowDragMonitor } from '@/vs/workbench/contrib/webview/browser/webviewWindowDragMonitor.js';
-import { asWebviewUri, webviewGenericCspSource } from '@/vs/workbench/contrib/webview/common/webview.js';
-import { BUILTIN_OUTPUT_RENDERER, CellUri, ICellOutput, INotebookRendererInfo, RendererMessagingSpec } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
-import { INotebookKernel } from '@/vs/workbench/contrib/notebook/common/notebookKernelService.js';
-import { INotebookLoggingService } from '@/vs/workbench/contrib/notebook/common/notebookLoggingService.js';
-import { IScopedRendererMessaging } from '@/vs/workbench/contrib/notebook/common/notebookRendererMessagingService.js';
-import { INotebookService } from '@/vs/workbench/contrib/notebook/common/notebookService.js';
+} from '@/workbench/contrib/webview/browser/webview.js';
+import { WebviewWindowDragMonitor } from '@/workbench/contrib/webview/browser/webviewWindowDragMonitor.js';
+import { asWebviewUri, webviewGenericCspSource } from '@/workbench/contrib/webview/common/webview.js';
+import { BUILTIN_OUTPUT_RENDERER, CellUri, ICellOutput, INotebookRendererInfo, RendererMessagingSpec } from '@/workbench/contrib/notebook/common/notebookCommon.js';
+import { INotebookKernel } from '@/workbench/contrib/notebook/common/notebookKernelService.js';
+import { INotebookLoggingService } from '@/workbench/contrib/notebook/common/notebookLoggingService.js';
+import { IScopedRendererMessaging } from '@/workbench/contrib/notebook/common/notebookRendererMessagingService.js';
+import { INotebookService } from '@/workbench/contrib/notebook/common/notebookService.js';
 import {
     CellEditState,
     ICellOutputViewModel,
@@ -72,9 +72,9 @@ import {
     INotebookEditorCreationOptions,
     INotebookWebviewMessage,
     RenderOutputType
-} from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
-import { getOutputStreamText, getOutputText, TEXT_BASED_MIMETYPES } from '@/vs/workbench/contrib/notebook/browser/viewModel/cellOutputTextHelper.js';
-import { MarkupCellViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/markupCellViewModel.js';
+} from '@/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { getOutputStreamText, getOutputText, TEXT_BASED_MIMETYPES } from '@/workbench/contrib/notebook/browser/viewModel/cellOutputTextHelper.js';
+import { MarkupCellViewModel } from '@/workbench/contrib/notebook/browser/viewModel/markupCellViewModel.js';
 import { NOTEBOOK_WEBVIEW_BOUNDARY } from '@/ui/features/notebook/view/notebookCellList.js';
 import {
     FromWebviewMessage,
@@ -90,9 +90,9 @@ import {
     RendererMetadata,
     StaticPreloadMetadata,
     ToWebviewMessage
-} from '@/vs/workbench/contrib/notebook/browser/view/renderers/webviewMessages.js';
-import { preloadsScriptStr } from '@/vs/workbench/contrib/notebook/browser/view/renderers/webviewPreloads.js';
-import { transformWebviewThemeVars } from '@/vs/workbench/contrib/notebook/browser/view/renderers/webviewThemeMapping.js';
+} from '@/workbench/contrib/notebook/browser/view/renderers/webviewMessages.js';
+import { preloadsScriptStr } from '@/workbench/contrib/notebook/browser/view/renderers/webviewPreloads.js';
+import { transformWebviewThemeVars } from '@/workbench/contrib/notebook/browser/view/renderers/webviewThemeMapping.js';
 
 const LINE_COLUMN_REGEX = /:([\d]+)(?::([\d]+))?$/;
 const LineQueryRegex = /line=(\d+)$/;
@@ -652,7 +652,7 @@ export class BackLayerWebView<T extends ICommonCellInfo> extends Themable {
             return []; // script is inlined
         }
 
-        return [dirname(FileAccess.asFileUri('vs/nls.js'))];
+        return [dirname(FileAccess.asFileUri('nls.js'))];
     }
 
     private _initialize(content: string, targetWindow: CodeWindow): Promise<void> {

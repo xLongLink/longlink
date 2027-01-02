@@ -5,25 +5,25 @@
 
 import assert from 'assert';
 
-import { asPromise } from '@/vs/base/common/async.js';
+import { asPromise } from '@/base/common/async.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { USUAL_WORD_SEPARATORS } from '@/vs/editor/common/core/wordHelper.js';
-import { ILanguageService } from '@/vs/editor/common/languages/language.js';
-import { FindMatch, ITextBuffer, ValidAnnotatedEditOperation } from '@/vs/editor/common/model.js';
-import { FindReplaceState } from '@/vs/editor/contrib/find/browser/findState.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { Range } from '@/editor/common/core/range.js';
+import { USUAL_WORD_SEPARATORS } from '@/editor/common/core/wordHelper.js';
+import { ILanguageService } from '@/editor/common/languages/language.js';
+import { FindMatch, ITextBuffer, ValidAnnotatedEditOperation } from '@/editor/common/model.js';
+import { FindReplaceState } from '@/editor/contrib/find/browser/findState.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 
-import { NotebookFindFilters } from '@/vs/workbench/contrib/notebook/browser/contrib/find/findFilters.js';
-import { CellFindMatchModel, FindModel } from '@/vs/workbench/contrib/notebook/browser/contrib/find/findModel.js';
+import { NotebookFindFilters } from '@/workbench/contrib/notebook/browser/contrib/find/findFilters.js';
+import { CellFindMatchModel, FindModel } from '@/workbench/contrib/notebook/browser/contrib/find/findModel.js';
 import {
     IActiveNotebookEditor,
     ICellModelDecorations,
     ICellModelDeltaDecorations
-} from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
-import { NotebookViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/notebookViewModelImpl.js';
-import { CellEditType, CellKind } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+} from '@/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { NotebookViewModel } from '@/workbench/contrib/notebook/browser/viewModel/notebookViewModelImpl.js';
+import { CellEditType, CellKind } from '@/workbench/contrib/notebook/common/notebookCommon.js';
 import { TestCell, withTestNotebook } from '@web/tests/editor/workbench/contrib/notebook/browser/testNotebookEditor.js';
 
 suite('Notebook Find', () => {

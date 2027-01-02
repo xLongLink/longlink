@@ -3,30 +3,30 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@/vs/base/browser/dom.js';
+import * as dom from '@/base/browser/dom.js';
 import { HoverAction } from '@/ui/base/hover/hoverWidget.js';
-import { BugIndicatingError, onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Disposable, DisposableStore, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { localize } from '@/vs/nls.js';
-import { IClipboardService } from '@/vs/platform/clipboard/common/clipboardService.js';
-import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { BugIndicatingError, onUnexpectedError } from '@/base/common/errors.js';
+import { Disposable, DisposableStore, IDisposable, toDisposable } from '@/base/common/lifecycle.js';
+import { localize } from '@/nls.js';
+import { IClipboardService } from '@/platform/clipboard/common/clipboardService.js';
+import { IHoverService } from '@/platform/hover/browser/hover.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
 
-import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
-import { Position } from '@/vs/editor/common/core/position.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { IOffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
-import { HoverVerbosityAction } from '@/vs/editor/common/languages.js';
-import { ModelDecorationOptions } from '@/vs/editor/common/model/textModel.js';
+import { ICodeEditor } from '@/editor/browser/editorBrowser.js';
+import { Position } from '@/editor/common/core/position.js';
+import { Range } from '@/editor/common/core/range.js';
+import { IOffsetRange } from '@/editor/common/core/ranges/offsetRange.js';
+import { HoverVerbosityAction } from '@/editor/common/languages.js';
+import { ModelDecorationOptions } from '@/editor/common/model/textModel.js';
 import {
     ColorHover,
     HoverColorPickerParticipant
-} from '@/vs/editor/contrib/colorPicker/browser/hoverColorPicker/hoverColorPickerParticipant.js';
-import { InlayHintsHover } from '@/vs/editor/contrib/inlayHints/browser/inlayHintsHover.js';
+} from '@/editor/contrib/colorPicker/browser/hoverColorPicker/hoverColorPickerParticipant.js';
+import { InlayHintsHover } from '@/editor/contrib/inlayHints/browser/inlayHintsHover.js';
 import { EditorHoverStatusBar } from '@/ui/editor/hover/contentHoverStatusBar.js';
-import { ContentHoverResult } from '@/vs/editor/contrib/hover/browser/contentHoverTypes.js';
+import { ContentHoverResult } from '@/editor/contrib/hover/browser/contentHoverTypes.js';
 import { HoverCopyButton } from '@/ui/editor/hover/hoverCopyButton.js';
-import { HoverStartSource } from '@/vs/editor/contrib/hover/browser/hoverOperation.js';
+import { HoverStartSource } from '@/editor/contrib/hover/browser/hoverOperation.js';
 import {
     IEditorHoverContext,
     IEditorHoverParticipant,
@@ -34,8 +34,8 @@ import {
     IHoverPart,
     IRenderedHoverParts,
     RenderedHoverParts
-} from '@/vs/editor/contrib/hover/browser/hoverTypes.js';
-import { MarkdownHoverParticipant } from '@/vs/editor/contrib/hover/browser/markdownHoverParticipant.js';
+} from '@/editor/contrib/hover/browser/hoverTypes.js';
+import { MarkdownHoverParticipant } from '@/editor/contrib/hover/browser/markdownHoverParticipant.js';
 
 export class RenderedContentHover extends Disposable {
     public closestMouseDistance: number | undefined;

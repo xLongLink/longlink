@@ -3,24 +3,24 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { FastDomNode } from '@/vs/base/browser/fastDomNode.js';
+import { FastDomNode } from '@/base/browser/fastDomNode.js';
 import { MOUSE_CURSOR_TEXT_CSS_CLASS_NAME } from '@/ui/base/mouseCursor/mouseCursor.js';
-import { RunOnceScheduler } from '@/vs/base/common/async.js';
-import * as platform from '@/vs/base/common/platform.js';
-import { Constants } from '@/vs/base/common/uint.js';
+import { RunOnceScheduler } from '@/base/common/async.js';
+import * as platform from '@/base/common/platform.js';
+import { Constants } from '@/base/common/uint.js';
 import '@/ui/editor/viewParts/viewLines/viewLines.css';
-import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
-import { Position } from '@/vs/editor/common/core/position.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { Selection } from '@/vs/editor/common/core/selection.js';
-import { ScrollType } from '@/vs/editor/common/editorCommon.js';
-import { TextDirection } from '@/vs/editor/common/model.js';
-import * as viewEvents from '@/vs/editor/common/viewEvents.js';
-import { ViewportData } from '@/vs/editor/common/viewLayout/viewLinesViewportData.js';
-import { Viewport } from '@/vs/editor/common/viewModel.js';
-import { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
-import { applyFontInfo } from '@/vs/editor/browser/config/domFontInfo.js';
-import type { ViewGpuContext } from '@/vs/editor/browser/gpu/viewGpuContext.js';
+import { EditorOption } from '@/editor/common/config/editorOptions.js';
+import { Position } from '@/editor/common/core/position.js';
+import { Range } from '@/editor/common/core/range.js';
+import { Selection } from '@/editor/common/core/selection.js';
+import { ScrollType } from '@/editor/common/editorCommon.js';
+import { TextDirection } from '@/editor/common/model.js';
+import * as viewEvents from '@/editor/common/viewEvents.js';
+import { ViewportData } from '@/editor/common/viewLayout/viewLinesViewportData.js';
+import { Viewport } from '@/editor/common/viewModel.js';
+import { ViewContext } from '@/editor/common/viewModel/viewContext.js';
+import { applyFontInfo } from '@/editor/browser/config/domFontInfo.js';
+import type { ViewGpuContext } from '@/editor/browser/gpu/viewGpuContext.js';
 import {
     HorizontalPosition,
     HorizontalRange,

@@ -7,15 +7,15 @@ import { IconLabel } from '@/ui/base/iconLabel/iconLabel.js';
 import { IIdentityProvider, IListVirtualDelegate } from '@/ui/base/list/list.js';
 import { IListAccessibilityProvider } from '@/ui/base/list/listWidget.js';
 import { IAsyncDataSource, ITreeNode, ITreeRenderer, ITreeSorter } from '@/ui/base/tree/tree.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { createMatches, FuzzyScore } from '@/vs/base/common/filters.js';
-import { compare } from '@/vs/base/common/strings.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import { localize } from '@/vs/nls.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { Location, SymbolKinds, SymbolTag } from '@/vs/editor/common/languages.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { createMatches, FuzzyScore } from '@/base/common/filters.js';
+import { compare } from '@/base/common/strings.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import { localize } from '@/nls.js';
+import { Range } from '@/editor/common/core/range.js';
+import { Location, SymbolKinds, SymbolTag } from '@/editor/common/languages.js';
 
-import { CallHierarchyDirection, CallHierarchyItem, CallHierarchyModel } from '@/vs/workbench/contrib/callHierarchy/common/callHierarchy.js';
+import { CallHierarchyDirection, CallHierarchyItem, CallHierarchyModel } from '@/workbench/contrib/callHierarchy/common/callHierarchy.js';
 
 export class Call {
     constructor(

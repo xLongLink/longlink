@@ -6,46 +6,46 @@
 import { ButtonBar } from '@/ui/base/button/button.js';
 import type { IAsyncDataTreeViewState } from '@/ui/base/tree/asyncDataTree.js';
 import { ITreeContextMenuEvent } from '@/ui/base/tree/tree.js';
-import { CachedFunction, LRUCachedFunction } from '@/vs/base/common/cache.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { FuzzyScore } from '@/vs/base/common/filters.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { Mutable } from '@/vs/base/common/types.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { CachedFunction, LRUCachedFunction } from '@/base/common/cache.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { FuzzyScore } from '@/base/common/filters.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { Mutable } from '@/base/common/types.js';
+import { URI } from '@/base/common/uri.js';
 import '@/ui/features/bulkEdit/preview/bulkEdit.css';
-import { localize } from '@/vs/nls.js';
-import { ResourceEdit } from '@/vs/editor/browser/services/bulkEditService.js';
-import { IRange } from '@/vs/editor/common/core/range.js';
-import { IMultiDiffEditorOptions, IMultiDiffResourceId } from '@/vs/editor/common/multiDiffEditor.js';
-import { ITextModelService } from '@/vs/editor/common/services/resolverService.js';
-import { MenuId } from '@/vs/platform/actions/common/actions.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKey, IContextKeyService, RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
-import { IDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
-import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { ILabelService } from '@/vs/platform/label/common/label.js';
-import { IOpenEvent, WorkbenchAsyncDataTree } from '@/vs/platform/list/browser/listService.js';
-import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
-import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
-import { defaultButtonStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { localize } from '@/nls.js';
+import { ResourceEdit } from '@/editor/browser/services/bulkEditService.js';
+import { IRange } from '@/editor/common/core/range.js';
+import { IMultiDiffEditorOptions, IMultiDiffResourceId } from '@/editor/common/multiDiffEditor.js';
+import { ITextModelService } from '@/editor/common/services/resolverService.js';
+import { MenuId } from '@/platform/actions/common/actions.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextKey, IContextKeyService, RawContextKey } from '@/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/platform/contextview/browser/contextView.js';
+import { IDialogService } from '@/platform/dialogs/common/dialogs.js';
+import { IHoverService } from '@/platform/hover/browser/hover.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { ILabelService } from '@/platform/label/common/label.js';
+import { IOpenEvent, WorkbenchAsyncDataTree } from '@/platform/list/browser/listService.js';
+import { IOpenerService } from '@/platform/opener/common/opener.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/platform/storage/common/storage.js';
+import { defaultButtonStyles } from '@/platform/theme/browser/defaultStyles.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
 
 import { ResourceLabels } from '@/ui/workbench/labels.js';
 import { ViewPane } from '@/ui/workbench/parts/views/viewPane.js';
 import { IViewletViewOptions } from '@/ui/workbench/parts/views/viewsViewlet.js';
-import { IMultiDiffEditorResource, IResourceDiffEditorInput } from '@/vs/workbench/common/editor.js';
-import { IViewDescriptorService } from '@/vs/workbench/common/views.js';
-import { ACTIVE_GROUP, IEditorService, SIDE_GROUP } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IMultiDiffEditorResource, IResourceDiffEditorInput } from '@/workbench/common/editor.js';
+import { IViewDescriptorService } from '@/workbench/common/views.js';
+import { ACTIVE_GROUP, IEditorService, SIDE_GROUP } from '@/workbench/services/editor/common/editorService.js';
 import {
     BulkEditPreviewProvider,
     BulkFileOperation,
     BulkFileOperations,
     BulkFileOperationType
-} from '@/vs/workbench/contrib/bulkEdit/browser/preview/bulkEditPreview.js';
+} from '@/workbench/contrib/bulkEdit/browser/preview/bulkEditPreview.js';
 import {
     BulkEditAccessibilityProvider,
     BulkEditDataSource,

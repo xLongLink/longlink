@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { IDisposable } from '@/vs/base/common/lifecycle.js';
-import { reset } from '@/vs/base/browser/dom.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { IDisposable } from '@/base/common/lifecycle.js';
+import { reset } from '@/base/browser/dom.js';
 import type { IManagedHover } from '@/ui/base/hover/hover.js';
 import { getBaseLayerHoverDelegate } from '@/ui/base/hover/hoverDelegate2.js';
 import { getDefaultHoverDelegate } from '@/ui/base/hover/hoverDelegateFactory.js';

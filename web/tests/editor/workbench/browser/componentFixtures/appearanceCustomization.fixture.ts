@@ -3,33 +3,33 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@/vs/base/browser/dom.js';
+import * as dom from '@/base/browser/dom.js';
 import { Menu } from '@/ui/base/menu/menu.js';
-import { Action, Separator } from '@/vs/base/common/actions.js';
-import { Event } from '@/vs/base/common/event.js';
+import { Action, Separator } from '@/base/common/actions.js';
+import { Event } from '@/base/common/event.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
-import { IAccessibleViewService } from '@/vs/platform/accessibility/browser/accessibleView.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
-import { HoverService } from '@/vs/platform/hover/browser/hoverService.js';
-import { ILayoutService } from '@/vs/platform/layout/browser/layoutService.js';
+import { IAccessibleViewService } from '@/platform/accessibility/browser/accessibleView.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IHoverService } from '@/platform/hover/browser/hover.js';
+import { HoverService } from '@/platform/hover/browser/hoverService.js';
+import { ILayoutService } from '@/platform/layout/browser/layoutService.js';
 import {
     IMarkdownRendererService,
     MarkdownRendererService
-} from '@/vs/platform/markdown/browser/markdownRenderer.js';
+} from '@/platform/markdown/browser/markdownRenderer.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
-import { defaultMenuStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
+import { defaultMenuStyles } from '@/platform/theme/browser/defaultStyles.js';
 
-import { AppearanceCustomization } from '@/vs/workbench/browser/appearanceCustomization/appearanceCustomization.js';
+import { AppearanceCustomization } from '@/workbench/browser/appearanceCustomization/appearanceCustomization.js';
 import {
     IAppearanceMenuOptions,
     mixedAppearanceValue
-} from '@/vs/workbench/browser/appearanceCustomization/appearanceCustomizationModel.js';
+} from '@/workbench/browser/appearanceCustomization/appearanceCustomizationModel.js';
 import {
     APPEARANCE_OTHER_COLORS,
     APPEARANCE_PRESET_COLORS
-} from '@/vs/workbench/common/appearanceCustomization/appearanceValue.js';
-import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
+} from '@/workbench/common/appearanceCustomization/appearanceValue.js';
+import { IHostService } from '@/workbench/services/host/browser/host.js';
 import {
     ComponentFixtureContext,
     createEditorServices,

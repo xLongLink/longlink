@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { getWindow } from '@/vs/base/browser/dom.js';
+import { getWindow } from '@/base/browser/dom.js';
 import { Menu } from '@/ui/base/menu/menu.js';
-import { Action } from '@/vs/base/common/actions.js';
-import { Color, RGBA } from '@/vs/base/common/color.js';
-import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { Action } from '@/base/common/actions.js';
+import { Color, RGBA } from '@/base/common/color.js';
+import { DisposableStore, toDisposable } from '@/base/common/lifecycle.js';
 import { ACTION_WIDGET_ANIMATED_CLASS } from '@/ui/base/actionWidget/actionWidgetMotion.js';
-import { defaultMenuStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
+import { defaultMenuStyles } from '@/platform/theme/browser/defaultStyles.js';
 import '@/ui/base/contextview/contextview.css';
 import '@/ui/base/dialog/dialog.css';
 import '@/ui/base/hover/hoverWidget.css';

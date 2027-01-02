@@ -6,14 +6,11 @@
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 
-import { copyCodicons } from '@web/scripts/editor/core/codicons.ts';
-
 const root = path.resolve(import.meta.dirname, '../../..');
 const entry = path.join(root, 'fixtures.js');
 const {
     values: { port }
 } = parseArgs({ options: { port: { type: 'string' } } });
-copyCodicons();
 const directory = 'editor/workbench';
 const files = Array.from(new Bun.Glob(`${directory}/**/*.fixture.ts`).scanSync(root), (file) =>
     JSON.stringify(`./${file.replaceAll('\\', '/')}`)
@@ -62,7 +59,7 @@ for (const file of bundle.outputs) {
 }
 const wasm = 'vscode-oniguruma/release/onig.wasm';
 assets.set(`/node_modules/${wasm}`, Bun.file(require.resolve(wasm)));
-const media = new Bun.Glob('src/vs/workbench/services/{language,themes}/media/**/*');
+const media = new Bun.Glob('src/workbench/services/{language,themes}/media/**/*');
 const web = path.dirname(root);
 for (const file of media.scanSync(web)) {
     const resource = Bun.file(path.join(web, file));

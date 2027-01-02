@@ -3,21 +3,21 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@/vs/base/browser/dom.js';
+import * as dom from '@/base/browser/dom.js';
 import { Button } from '@/ui/base/button/button.js';
-import { Event } from '@/vs/base/common/event.js';
+import { Event } from '@/base/common/event.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
-import { ActionWidgetService, IActionWidgetService } from '@/vs/platform/actionWidget/browser/actionWidget.js';
+import { ActionWidgetService, IActionWidgetService } from '@/platform/actionWidget/browser/actionWidget.js';
 import {
     IMultiSelectDropdownSection,
     MultiSelectDropdown
 } from '@/ui/base/actionWidget/multiSelectDropdown.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IContextViewService } from '@/vs/platform/contextview/browser/contextView.js';
-import { ContextViewService } from '@/vs/platform/contextview/browser/contextViewService.js';
-import { ILayoutService } from '@/vs/platform/layout/browser/layoutService.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IContextViewService } from '@/platform/contextview/browser/contextView.js';
+import { ContextViewService } from '@/platform/contextview/browser/contextViewService.js';
+import { ILayoutService } from '@/platform/layout/browser/layoutService.js';
 import { registerActionWidgetTestKeybindings } from '@web/tests/editor/platform/actionWidget/browser/actionWidgetTestUtils.js';
-import { defaultButtonStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
+import { defaultButtonStyles } from '@/platform/theme/browser/defaultStyles.js';
 
 import {
     ComponentFixtureContext,

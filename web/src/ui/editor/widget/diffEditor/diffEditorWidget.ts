@@ -1,10 +1,10 @@
-import { addDisposableListener, getWindow, h } from '@/vs/base/browser/dom.js';
+import { addDisposableListener, getWindow, h } from '@/base/browser/dom.js';
 import { IBoundarySashes } from '@/ui/base/sash/sash.js';
-import { RunOnceScheduler } from '@/vs/base/common/async.js';
-import { BugIndicatingError, onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { readHotReloadableExport } from '@/vs/base/common/hotReloadHelpers.js';
-import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { RunOnceScheduler } from '@/base/common/async.js';
+import { BugIndicatingError, onUnexpectedError } from '@/base/common/errors.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { readHotReloadableExport } from '@/base/common/hotReloadHelpers.js';
+import { DisposableStore, toDisposable } from '@/base/common/lifecycle.js';
 import {
     autorun,
     autorunWithStore,
@@ -18,52 +18,52 @@ import {
     recomputeInitiallyAndOnChange,
     subtransaction,
     transaction
-} from '@/vs/base/common/observable.js';
+} from '@/base/common/observable.js';
 /*---------------------------------------------------------------------------------------------
  *  Copyright (c) Microsoft Corporation. All rights reserved.
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
-import { hasKey } from '@/vs/base/common/types.js';
+import { hasKey } from '@/base/common/types.js';
 import {
     AccessibilitySignal,
     IAccessibilitySignalService
-} from '@/vs/platform/accessibilitySignal/browser/accessibilitySignalService.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
-import { bindContextKey } from '@/vs/platform/observable/common/platformObservableUtils.js';
-import { IEditorProgressService } from '@/vs/platform/progress/common/progress.js';
+} from '@/platform/accessibilitySignal/browser/accessibilitySignalService.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { ServiceCollection } from '@/platform/instantiation/common/serviceCollection.js';
+import { bindContextKey } from '@/platform/observable/common/platformObservableUtils.js';
+import { IEditorProgressService } from '@/platform/progress/common/progress.js';
 
-import { IDiffEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
-import { IDimension } from '@/vs/editor/common/core/2d/dimension.js';
-import { Position } from '@/vs/editor/common/core/position.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { LineRange } from '@/vs/editor/common/core/ranges/lineRange.js';
-import { CursorChangeReason, ICursorPositionChangedEvent } from '@/vs/editor/common/cursorEvents.js';
-import { IDiffComputationResult, ILineChange } from '@/vs/editor/common/diff/legacyLinesDiffComputer.js';
-import { LineRangeMapping, RangeMapping } from '@/vs/editor/common/diff/rangeMapping.js';
+import { IDiffEditorOptions } from '@/editor/common/config/editorOptions.js';
+import { IDimension } from '@/editor/common/core/2d/dimension.js';
+import { Position } from '@/editor/common/core/position.js';
+import { Range } from '@/editor/common/core/range.js';
+import { LineRange } from '@/editor/common/core/ranges/lineRange.js';
+import { CursorChangeReason, ICursorPositionChangedEvent } from '@/editor/common/cursorEvents.js';
+import { IDiffComputationResult, ILineChange } from '@/editor/common/diff/legacyLinesDiffComputer.js';
+import { LineRangeMapping, RangeMapping } from '@/editor/common/diff/rangeMapping.js';
 import {
     EditorType,
     IDiffEditorModel,
     IDiffEditorViewModel,
     IDiffEditorViewState
-} from '@/vs/editor/common/editorCommon.js';
-import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
-import { IIdentifiedSingleEditOperation } from '@/vs/editor/common/model.js';
-import { IEditorConstructionOptions } from '@/vs/editor/browser/config/editorConfiguration.js';
-import { ICodeEditor, IDiffEditor, IDiffEditorConstructionOptions } from '@/vs/editor/browser/editorBrowser.js';
-import { EditorExtensionsRegistry, IDiffEditorContributionDescription } from '@/vs/editor/browser/editorExtensions.js';
-import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
-import { StableEditorScrollState } from '@/vs/editor/browser/stableEditorScroll.js';
+} from '@/editor/common/editorCommon.js';
+import { EditorContextKeys } from '@/editor/common/editorContextKeys.js';
+import { IIdentifiedSingleEditOperation } from '@/editor/common/model.js';
+import { IEditorConstructionOptions } from '@/editor/browser/config/editorConfiguration.js';
+import { ICodeEditor, IDiffEditor, IDiffEditorConstructionOptions } from '@/editor/browser/editorBrowser.js';
+import { EditorExtensionsRegistry, IDiffEditorContributionDescription } from '@/editor/browser/editorExtensions.js';
+import { ICodeEditorService } from '@/editor/browser/services/codeEditorService.js';
+import { StableEditorScrollState } from '@/editor/browser/stableEditorScroll.js';
 import { CodeEditorWidget, ICodeEditorWidgetOptions } from '@/ui/editor/widget/codeEditor/codeEditorWidget.js';
 import { AccessibleDiffViewer, AccessibleDiffViewerModelFromEditors } from '@/ui/editor/widget/diffEditor/components/accessibleDiffViewer.js';
-import { DiffEditorDecorations } from '@/vs/editor/browser/widget/diffEditor/components/diffEditorDecorations.js';
+import { DiffEditorDecorations } from '@/editor/browser/widget/diffEditor/components/diffEditorDecorations.js';
 import { DiffEditorEditors } from '@/ui/editor/widget/diffEditor/components/diffEditorEditors.js';
 import { DiffEditorSash, SashLayout } from '@/ui/editor/widget/diffEditor/components/diffEditorSash.js';
 import { DiffEditorViewZones } from '@/ui/editor/widget/diffEditor/components/diffEditorViewZones/diffEditorViewZones.js';
-import { DelegatingEditor } from '@/vs/editor/browser/widget/diffEditor/delegatingEditorImpl.js';
-import { DiffEditorOptions, DiffEditorVariant } from '@/vs/editor/browser/widget/diffEditor/diffEditorOptions.js';
-import { DiffEditorViewModel, DiffMapping, DiffState } from '@/vs/editor/browser/widget/diffEditor/diffEditorViewModel.js';
+import { DelegatingEditor } from '@/editor/browser/widget/diffEditor/delegatingEditorImpl.js';
+import { DiffEditorOptions, DiffEditorVariant } from '@/editor/browser/widget/diffEditor/diffEditorOptions.js';
+import { DiffEditorViewModel, DiffMapping, DiffState } from '@/editor/browser/widget/diffEditor/diffEditorViewModel.js';
 import { DiffEditorGutter } from '@/ui/editor/widget/diffEditor/features/gutterFeature.js';
 import { HideUnchangedRegionsFeature } from '@/ui/editor/widget/diffEditor/features/hideUnchangedRegionsFeature.js';
 import { MovedBlocksLinesFeature } from '@/ui/editor/widget/diffEditor/features/movedBlocksLinesFeature.js';
@@ -77,7 +77,7 @@ import {
     ObservableElementSizeObserver,
     RefCounted,
     translatePosition
-} from '@/vs/editor/browser/widget/diffEditor/utils.js';
+} from '@/editor/browser/widget/diffEditor/utils.js';
 
 export interface IDiffCodeEditorWidgetOptions {
     /** Controls the presentation of unchanged-region disclosures. */

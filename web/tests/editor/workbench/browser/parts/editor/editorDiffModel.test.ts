@@ -5,16 +5,16 @@
 
 import assert from 'assert';
 
-import { asPromise } from '@/vs/base/common/async.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { asPromise } from '@/base/common/async.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ITextModel } from '@/vs/editor/common/model.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ITextModel } from '@/editor/common/model.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
 
-import { DiffEditorInput } from '@/vs/workbench/common/editor/diffEditorInput.js';
-import { TextDiffEditorModel } from '@/vs/workbench/common/editor/textDiffEditorModel.js';
-import { TextResourceEditorInput } from '@/vs/workbench/common/editor/textResourceEditorInput.js';
+import { DiffEditorInput } from '@/workbench/common/editor/diffEditorInput.js';
+import { TextDiffEditorModel } from '@/workbench/common/editor/textDiffEditorModel.js';
+import { TextResourceEditorInput } from '@/workbench/common/editor/textResourceEditorInput.js';
 import { TestServiceAccessor, workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 
 suite('TextDiffEditorModel', () => {

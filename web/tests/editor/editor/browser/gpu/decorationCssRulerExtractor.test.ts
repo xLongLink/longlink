@@ -5,11 +5,11 @@
 
 import { deepStrictEqual } from 'assert';
 
-import { $, getActiveDocument } from '@/vs/base/browser/dom.js';
-import { generateUuid } from '@/vs/base/common/uuid.js';
+import { $, getActiveDocument } from '@/base/browser/dom.js';
+import { generateUuid } from '@/base/common/uuid.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { DecorationCssRuleExtractor } from '@/vs/editor/browser/gpu/css/decorationCssRuleExtractor.js';
+import { DecorationCssRuleExtractor } from '@/editor/browser/gpu/css/decorationCssRuleExtractor.js';
 
 function randomClass(): string {
     return 'test-class-' + generateUuid();

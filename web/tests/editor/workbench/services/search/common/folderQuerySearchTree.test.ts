@@ -5,11 +5,11 @@
 
 import assert from 'assert';
 
-import { URI } from '@/vs/base/common/uri.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { FolderQuerySearchTree } from '@/vs/workbench/services/search/common/folderQuerySearchTree.js';
-import { IFolderQuery } from '@/vs/workbench/services/search/common/search.js';
+import { FolderQuerySearchTree } from '@/workbench/services/search/common/folderQuerySearchTree.js';
+import { IFolderQuery } from '@/workbench/services/search/common/search.js';
 
 suite('FolderQuerySearchTree', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

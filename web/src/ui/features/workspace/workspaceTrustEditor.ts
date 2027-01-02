@@ -13,73 +13,73 @@ import {
     EventHelper,
     EventType,
     isAncestorOfActiveElement
-} from '@/vs/base/browser/dom.js';
-import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+} from '@/base/browser/dom.js';
+import { StandardKeyboardEvent } from '@/base/browser/keyboardEvent.js';
 import { ActionBar } from '@/ui/base/actionbar/actionbar.js';
 import { ButtonBar, IButton } from '@/ui/base/button/button.js';
 import { IMessage, InputBox, MessageType } from '@/ui/base/inputbox/inputBox.js';
 import { DomScrollableElement } from '@/ui/base/scrollbar/scrollableElement.js';
 import { ITableRenderer, ITableVirtualDelegate } from '@/ui/base/table/table.js';
-import { Action, IAction } from '@/vs/base/common/actions.js';
-import { asPromise } from '@/vs/base/common/async.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { debounce } from '@/vs/base/common/decorators.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { hasDriveLetter, toSlashes } from '@/vs/base/common/extpath.js';
-import { ResolvedKeybinding } from '@/vs/base/common/keybindings.js';
-import { KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
-import { normalizeDriveLetter } from '@/vs/base/common/labels.js';
-import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { parseLinkedText } from '@/vs/base/common/linkedText.js';
-import { Schemas } from '@/vs/base/common/network.js';
-import { posix, win32 } from '@/vs/base/common/path.js';
-import { isMacintosh } from '@/vs/base/common/platform.js';
-import { ScrollbarVisibility } from '@/vs/base/common/scrollable.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import { URI } from '@/vs/base/common/uri.js';
-import { localize } from '@/vs/nls.js';
+import { Action, IAction } from '@/base/common/actions.js';
+import { asPromise } from '@/base/common/async.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { debounce } from '@/base/common/decorators.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { hasDriveLetter, toSlashes } from '@/base/common/extpath.js';
+import { ResolvedKeybinding } from '@/base/common/keybindings.js';
+import { KeyCode, KeyMod } from '@/base/common/keyCodes.js';
+import { normalizeDriveLetter } from '@/base/common/labels.js';
+import { Disposable, DisposableStore } from '@/base/common/lifecycle.js';
+import { parseLinkedText } from '@/base/common/linkedText.js';
+import { Schemas } from '@/base/common/network.js';
+import { posix, win32 } from '@/base/common/path.js';
+import { isMacintosh } from '@/base/common/platform.js';
+import { ScrollbarVisibility } from '@/base/common/scrollable.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import { URI } from '@/base/common/uri.js';
+import { localize } from '@/nls.js';
 import {
     ConfigurationScope,
     Extensions,
     IConfigurationRegistry
-} from '@/vs/platform/configuration/common/configurationRegistry.js';
-import { IContextViewService } from '@/vs/platform/contextview/browser/contextView.js';
-import { IFileDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
-import { IEditorOptions } from '@/vs/platform/editor/common/editor.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { ILabelService } from '@/vs/platform/label/common/label.js';
-import { WorkbenchTable } from '@/vs/platform/list/browser/listService.js';
+} from '@/platform/configuration/common/configurationRegistry.js';
+import { IContextViewService } from '@/platform/contextview/browser/contextView.js';
+import { IFileDialogService } from '@/platform/dialogs/common/dialogs.js';
+import { IEditorOptions } from '@/platform/editor/common/editor.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { ILabelService } from '@/platform/label/common/label.js';
+import { WorkbenchTable } from '@/platform/list/browser/listService.js';
 import { Link } from '@/ui/base/link/link.js';
-import { IProductService } from '@/vs/platform/product/common/productService.js';
-import { Registry } from '@/vs/platform/registry/common/platform.js';
-import { IStorageService } from '@/vs/platform/storage/common/storage.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
-import { defaultButtonStyles, defaultInputBoxStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
+import { IProductService } from '@/platform/product/common/productService.js';
+import { Registry } from '@/platform/registry/common/platform.js';
+import { IStorageService } from '@/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
+import { defaultButtonStyles, defaultInputBoxStyles } from '@/platform/theme/browser/defaultStyles.js';
 import {
     asCssVariable,
     buttonBackground,
     buttonSecondaryBackground,
     editorErrorForeground
-} from '@/vs/platform/theme/common/colorRegistry.js';
-import { registerIcon } from '@/vs/platform/theme/common/iconRegistry.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
-import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
-import { isVirtualResource } from '@/vs/platform/workspace/common/virtualWorkspace.js';
-import { IWorkspaceContextService, WorkbenchState } from '@/vs/platform/workspace/common/workspace.js';
-import { IWorkspaceTrustManagementService } from '@/vs/platform/workspace/common/workspaceTrust.js';
+} from '@/platform/theme/common/colorRegistry.js';
+import { registerIcon } from '@/platform/theme/common/iconRegistry.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
+import { IUriIdentityService } from '@/platform/uriIdentity/common/uriIdentity.js';
+import { isVirtualResource } from '@/platform/workspace/common/virtualWorkspace.js';
+import { IWorkspaceContextService, WorkbenchState } from '@/platform/workspace/common/workspace.js';
+import { IWorkspaceTrustManagementService } from '@/platform/workspace/common/workspaceTrust.js';
 
 import { EditorPane } from '@/ui/workbench/parts/editor/editorPane.js';
-import { IEditorOpenContext } from '@/vs/workbench/common/editor.js';
-import { runIconForeground } from '@/vs/workbench/common/runColor.js';
+import { IEditorOpenContext } from '@/workbench/common/editor.js';
+import { runIconForeground } from '@/workbench/common/runColor.js';
 import {
     APPLICATION_SCOPES,
     IWorkbenchConfigurationService
-} from '@/vs/workbench/services/configuration/common/configuration.js';
-import { IEditorGroup } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
-import { WorkspaceTrustEditorInput } from '@/vs/workbench/services/workspaces/browser/workspaceTrustEditorInput.js';
+} from '@/workbench/services/configuration/common/configuration.js';
+import { IEditorGroup } from '@/workbench/services/editor/common/editorGroupsService.js';
+import { WorkspaceTrustEditorInput } from '@/workbench/services/workspaces/browser/workspaceTrustEditorInput.js';
 
 export const shieldIcon = registerIcon(
     'workspace-trust-banner',

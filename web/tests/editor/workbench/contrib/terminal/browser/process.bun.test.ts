@@ -1,8 +1,8 @@
 import { expect, test } from 'bun:test';
 
-import { Emitter } from '@/vs/base/common/event.js';
-import type { IProcessReadyEvent, ITerminalPty } from '@/vs/platform/terminal/common/terminal.js';
-import { TerminalProcessManager } from '@/vs/workbench/contrib/terminal/browser/terminalProcessManager.js';
+import { Emitter } from '@/base/common/event.js';
+import type { IProcessReadyEvent, ITerminalPty } from '@/platform/terminal/common/terminal.js';
+import { TerminalProcessManager } from '@/workbench/contrib/terminal/browser/terminalProcessManager.js';
 
 function session() {
     const ready = new Emitter<IProcessReadyEvent>();

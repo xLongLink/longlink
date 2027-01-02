@@ -8,27 +8,27 @@ import { ActionsOrientation, IActionViewItem } from '@/ui/base/actionbar/actionb
 import { HoverPosition } from '@/ui/base/hover/hoverWidget.js';
 import { LayoutPriority } from '@/ui/base/splitview/splitview.js';
 import { IToolBarResponsiveBehaviorOptions } from '@/ui/base/toolbar/toolbar.js';
-import { IAction, Separator, SubmenuAction, toAction } from '@/vs/base/common/actions.js';
-import { Delayer } from '@/vs/base/common/async.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { MicrotaskDelay } from '@/vs/base/common/symbols.js';
-import { assertReturnsDefined } from '@/vs/base/common/types.js';
-import { localize } from '@/vs/nls.js';
+import { IAction, Separator, SubmenuAction, toAction } from '@/base/common/actions.js';
+import { Delayer } from '@/base/common/async.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { MicrotaskDelay } from '@/base/common/symbols.js';
+import { assertReturnsDefined } from '@/base/common/types.js';
+import { localize } from '@/nls.js';
 import { getContextMenuActions } from '@/ui/base/actions/menuEntryActionViewItem.js';
-import { IMenuService, MenuId, SubmenuItemAction } from '@/vs/platform/actions/common/actions.js';
-import { ICommandService } from '@/vs/platform/commands/common/commands.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
-import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { INotificationService } from '@/vs/platform/notification/common/notification.js';
-import { IStorageService } from '@/vs/platform/storage/common/storage.js';
-import { contrastBorder } from '@/vs/platform/theme/common/colorRegistry.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { IMenuService, MenuId, SubmenuItemAction } from '@/platform/actions/common/actions.js';
+import { ICommandService } from '@/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/platform/contextview/browser/contextView.js';
+import { IHoverService } from '@/platform/hover/browser/hover.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { INotificationService } from '@/platform/notification/common/notification.js';
+import { IStorageService } from '@/platform/storage/common/storage.js';
+import { contrastBorder } from '@/platform/theme/common/colorRegistry.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
 
-import { ActiveAuxiliaryContext, AuxiliaryBarFocusContext } from '@/vs/workbench/common/contextkeys.js';
+import { ActiveAuxiliaryContext, AuxiliaryBarFocusContext } from '@/workbench/common/contextkeys.js';
 import {
     ACTIVITY_BAR_BADGE_BACKGROUND,
     ACTIVITY_BAR_BADGE_FOREGROUND,
@@ -44,22 +44,22 @@ import {
     SIDE_BAR_BORDER,
     SIDE_BAR_FOREGROUND,
     SIDE_BAR_TITLE_BORDER
-} from '@/vs/workbench/common/theme.js';
-import { IViewDescriptorService, ViewContainerLocation } from '@/vs/workbench/common/views.js';
-import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+} from '@/workbench/common/theme.js';
+import { IViewDescriptorService, ViewContainerLocation } from '@/workbench/common/views.js';
+import { IExtensionService } from '@/workbench/services/extensions/common/extensions.js';
 import {
     ActivityBarPosition,
     IWorkbenchLayoutService,
     LayoutSettings,
     Parts,
     Position
-} from '@/vs/workbench/services/layout/browser/layoutService.js';
-import { ToggleSidebarPositionAction } from '@/vs/workbench/browser/actions/layoutActions.js';
-import { Extensions } from '@/vs/workbench/browser/paneCompositeRegistry.js';
+} from '@/workbench/services/layout/browser/layoutService.js';
+import { ToggleSidebarPositionAction } from '@/workbench/browser/actions/layoutActions.js';
+import { Extensions } from '@/workbench/browser/paneCompositeRegistry.js';
 import { IPaneCompositeBarOptions } from '@/ui/workbench/parts/paneCompositeBar.js';
 import { AbstractPaneCompositePart, CompositeBarPosition } from '@/ui/workbench/parts/paneCompositePart.js';
-import { VisibleViewContainersTracker } from '@/vs/workbench/browser/parts/visibleViewContainersTracker.js';
-import { ToggleAuxiliaryBarAction } from '@/vs/workbench/browser/parts/auxiliarybar/auxiliaryBarActions.js';
+import { VisibleViewContainersTracker } from '@/workbench/browser/parts/visibleViewContainersTracker.js';
+import { ToggleAuxiliaryBarAction } from '@/workbench/browser/parts/auxiliarybar/auxiliaryBarActions.js';
 
 /**
  * A title action view item that knows the width it needs because it does not shrink, such as a split button with a label.

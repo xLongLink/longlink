@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 import assert from 'assert';
 
-import { getCompressedContent, IJSONSchema } from '@/vs/base/common/jsonSchema.js';
+import { getCompressedContent, IJSONSchema } from '@/base/common/jsonSchema.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 suite('JSON Schema', () => {

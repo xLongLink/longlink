@@ -5,19 +5,19 @@
 
 import assert from 'assert';
 
-import { Event } from '@/vs/base/common/event.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { Schemas } from '@/vs/base/common/network.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { Event } from '@/base/common/event.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { Schemas } from '@/base/common/network.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IMarkerData, MarkerSeverity } from '@/vs/platform/markers/common/markers.js';
-import { MarkerService } from '@/vs/platform/markers/common/markerService.js';
+import { IMarkerData, MarkerSeverity } from '@/platform/markers/common/markers.js';
+import { MarkerService } from '@/platform/markers/common/markerService.js';
 
-import { Range } from '@/vs/editor/common/core/range.js';
-import { ITextModel } from '@/vs/editor/common/model.js';
-import { IMarkerLimit } from '@/vs/editor/common/services/markerDecorations.js';
-import { MarkerDecorationsService } from '@/vs/editor/common/services/markerDecorationsService.js';
-import { IModelService } from '@/vs/editor/common/services/model.js';
+import { Range } from '@/editor/common/core/range.js';
+import { ITextModel } from '@/editor/common/model.js';
+import { IMarkerLimit } from '@/editor/common/services/markerDecorations.js';
+import { MarkerDecorationsService } from '@/editor/common/services/markerDecorationsService.js';
+import { IModelService } from '@/editor/common/services/model.js';
 import { createModelServices } from '@web/tests/editor/editor/common/testTextModel.js';
 
 suite('MarkerDecorationsService', () => {

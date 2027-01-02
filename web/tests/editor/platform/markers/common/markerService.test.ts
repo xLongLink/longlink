@@ -5,11 +5,11 @@
 
 import assert from 'assert';
 
-import { URI } from '@/vs/base/common/uri.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { IMarkerData, MarkerSeverity } from '@/vs/platform/markers/common/markers.js';
-import * as markerService from '@/vs/platform/markers/common/markerService.js';
+import { IMarkerData, MarkerSeverity } from '@/platform/markers/common/markers.js';
+import * as markerService from '@/platform/markers/common/markerService.js';
 
 function randomMarkerData(severity = MarkerSeverity.Error): IMarkerData {
     return {

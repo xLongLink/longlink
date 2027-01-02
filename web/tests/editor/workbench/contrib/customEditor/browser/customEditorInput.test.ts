@@ -5,19 +5,19 @@
 
 import assert from 'assert';
 
-import { URI } from '@/vs/base/common/uri.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ILabelService } from '@/vs/platform/label/common/label.js';
+import { ILabelService } from '@/platform/label/common/label.js';
 
 import {
     CustomEditorInput,
     getCustomEditorWindowMoveVeto
-} from '@/vs/workbench/contrib/customEditor/browser/customEditorInput.js';
-import { ICustomEditorService } from '@/vs/workbench/contrib/customEditor/common/customEditor.js';
-import { IOverlayWebview } from '@/vs/workbench/contrib/webview/browser/webview.js';
-import { IWebviewWorkbenchService } from '@/vs/workbench/contrib/webviewPanel/browser/webviewWorkbenchService.js';
-import { LabelService } from '@/vs/workbench/services/label/common/labelService.js';
+} from '@/workbench/contrib/customEditor/browser/customEditorInput.js';
+import { ICustomEditorService } from '@/workbench/contrib/customEditor/common/customEditor.js';
+import { IOverlayWebview } from '@/workbench/contrib/webview/browser/webview.js';
+import { IWebviewWorkbenchService } from '@/workbench/contrib/webviewPanel/browser/webviewWorkbenchService.js';
+import { LabelService } from '@/workbench/services/label/common/labelService.js';
 import { workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 
 suite('CustomEditorInput', () => {

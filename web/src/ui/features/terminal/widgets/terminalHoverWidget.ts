@@ -3,17 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@/vs/base/browser/dom.js';
+import * as dom from '@/base/browser/dom.js';
 import type { IHoverAction, IHoverTarget } from '@/ui/base/hover/hover.js';
 import { Widget } from '@/ui/base/widget.js';
-import { IMarkdownString } from '@/vs/base/common/htmlContent.js';
-import { Disposable, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
-import { TerminalSettingId } from '@/vs/platform/terminal/common/terminal.js';
+import { IMarkdownString } from '@/base/common/htmlContent.js';
+import { Disposable, toDisposable } from '@/base/common/lifecycle.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IHoverService } from '@/platform/hover/browser/hover.js';
+import { TerminalSettingId } from '@/platform/terminal/common/terminal.js';
 import type { IViewportRange } from '@xterm/xterm';
 
-import { ITerminalWidget } from '@/vs/workbench/contrib/terminal/browser/widgets/widgets.js';
+import { ITerminalWidget } from '@/workbench/contrib/terminal/browser/widgets/widgets.js';
 
 const $ = dom.$;
 

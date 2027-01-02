@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IDisposable } from '@/vs/base/common/lifecycle.js';
+import { IDisposable } from '@/base/common/lifecycle.js';
 
-import { ITerminalWidget } from '@/vs/workbench/contrib/terminal/browser/widgets/widgets.js';
+import { ITerminalWidget } from '@/workbench/contrib/terminal/browser/widgets/widgets.js';
 
 export class TerminalWidgetManager implements IDisposable {
     private _container: HTMLElement | undefined;

@@ -5,13 +5,13 @@
 
 import assert from 'assert';
 
-import { bufferToStream, VSBuffer } from '@/vs/base/common/buffer.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { basename, join } from '@/vs/base/common/path.js';
-import { isWindows } from '@/vs/base/common/platform.js';
-import { URI } from '@/vs/base/common/uri.js';
-import { DefaultEndOfLine, ITextSnapshot } from '@/vs/editor/common/model.js';
-import { createTextBufferFactoryFromStream } from '@/vs/editor/common/model/textModel.js';
+import { bufferToStream, VSBuffer } from '@/base/common/buffer.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { basename, join } from '@/base/common/path.js';
+import { isWindows } from '@/base/common/platform.js';
+import { URI } from '@/base/common/uri.js';
+import { DefaultEndOfLine, ITextSnapshot } from '@/editor/common/model.js';
+import { createTextBufferFactoryFromStream } from '@/editor/common/model/textModel.js';
 import { createTextModel } from '@web/tests/editor/editor/common/testTextModel.js';
 
 import {
@@ -22,14 +22,14 @@ import {
     UTF16be_BOM,
     UTF16le,
     UTF16le_BOM
-} from '@/vs/workbench/services/textfile/common/encoding.js';
+} from '@/workbench/services/textfile/common/encoding.js';
 import {
     ITextFileService,
     snapshotToString,
     stringToSnapshot,
     TextFileOperationError,
     TextFileOperationResult
-} from '@/vs/workbench/services/textfile/common/textfiles.js';
+} from '@/workbench/services/textfile/common/textfiles.js';
 
 export interface Params {
     setup(): Promise<{ service: ITextFileService; testDir: string }>;

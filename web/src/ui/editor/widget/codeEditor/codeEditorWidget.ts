@@ -3,44 +3,44 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import '@/vs/editor/browser/services/contribution.js';
-import * as dom from '@/vs/base/browser/dom.js';
-import { IKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
-import { IMouseWheelEvent } from '@/vs/base/browser/mouseEvent.js';
-import { asPromise } from '@/vs/base/common/async.js';
-import { Color } from '@/vs/base/common/color.js';
-import { handleAsync, onUnexpectedError } from '@/vs/base/common/errors.js';
+import '@/editor/browser/services/contribution.js';
+import * as dom from '@/base/browser/dom.js';
+import { IKeyboardEvent } from '@/base/browser/keyboardEvent.js';
+import { IMouseWheelEvent } from '@/base/browser/mouseEvent.js';
+import { asPromise } from '@/base/common/async.js';
+import { Color } from '@/base/common/color.js';
+import { handleAsync, onUnexpectedError } from '@/base/common/errors.js';
 import {
     createEventDeliveryQueue,
     Emitter,
     EmitterOptions,
     Event,
     EventDeliveryQueue
-} from '@/vs/base/common/event.js';
-import { hash } from '@/vs/base/common/hash.js';
-import { Disposable, DisposableStore, dispose, IDisposable } from '@/vs/base/common/lifecycle.js';
-import { Schemas } from '@/vs/base/common/network.js';
+} from '@/base/common/event.js';
+import { hash } from '@/base/common/hash.js';
+import { Disposable, DisposableStore, dispose, IDisposable } from '@/base/common/lifecycle.js';
+import { Schemas } from '@/base/common/network.js';
 import '@/ui/editor/widget/codeEditor/editor.css';
-import { isObject } from '@/vs/base/common/types.js';
-import * as nls from '@/vs/nls.js';
-import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
-import { MenuId } from '@/vs/platform/actions/common/actions.js';
-import { ICommandService } from '@/vs/platform/commands/common/commands.js';
-import { ContextKeyValue, IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IInstantiationService, ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
-import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
-import { INotificationService, Severity } from '@/vs/platform/notification/common/notification.js';
-import { NotificationText } from '@/vs/platform/notification/common/notificationMessage.js';
+import { isObject } from '@/base/common/types.js';
+import * as nls from '@/nls.js';
+import { IAccessibilityService } from '@/platform/accessibility/common/accessibility.js';
+import { MenuId } from '@/platform/actions/common/actions.js';
+import { ICommandService } from '@/platform/commands/common/commands.js';
+import { ContextKeyValue, IContextKey, IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IInstantiationService, ServicesAccessor } from '@/platform/instantiation/common/instantiation.js';
+import { ServiceCollection } from '@/platform/instantiation/common/serviceCollection.js';
+import { INotificationService, Severity } from '@/platform/notification/common/notification.js';
+import { NotificationText } from '@/platform/notification/common/notificationMessage.js';
 import {
     editorErrorForeground,
     editorHintForeground,
     editorInfoForeground,
     editorWarningForeground
-} from '@/vs/platform/theme/common/colorRegistry.js';
-import { IThemeService, registerThemingParticipant } from '@/vs/platform/theme/common/themeService.js';
-import { IUserInteractionService } from '@/vs/platform/userInteraction/browser/userInteractionService.js';
+} from '@/platform/theme/common/colorRegistry.js';
+import { IThemeService, registerThemingParticipant } from '@/platform/theme/common/themeService.js';
+import { IUserInteractionService } from '@/platform/userInteraction/browser/userInteractionService.js';
 
-import { IEditorConfiguration, IEditorViewBackgrounds } from '@/vs/editor/common/config/editorConfiguration.js';
+import { IEditorConfiguration, IEditorViewBackgrounds } from '@/editor/common/config/editorConfiguration.js';
 import {
     ConfigurationChangedEvent,
     EditorLayoutInfo,
@@ -50,25 +50,25 @@ import {
     FindComputedEditorOptionValueById,
     IComputedEditorOptions,
     IEditorOptions
-} from '@/vs/editor/common/config/editorOptions.js';
-import { IDimension } from '@/vs/editor/common/core/2d/dimension.js';
-import { CursorColumns } from '@/vs/editor/common/core/cursorColumns.js';
-import { editorUnnecessaryCodeOpacity } from '@/vs/editor/common/core/editorColorRegistry.js';
-import { TextEdit } from '@/vs/editor/common/core/edits/textEdit.js';
-import { IPosition, Position } from '@/vs/editor/common/core/position.js';
-import { IRange, Range } from '@/vs/editor/common/core/range.js';
-import { ISelection, Selection } from '@/vs/editor/common/core/selection.js';
-import { IWordAtPosition } from '@/vs/editor/common/core/wordHelper.js';
-import { WordOperations } from '@/vs/editor/common/cursor/cursorWordOperations.js';
+} from '@/editor/common/config/editorOptions.js';
+import { IDimension } from '@/editor/common/core/2d/dimension.js';
+import { CursorColumns } from '@/editor/common/core/cursorColumns.js';
+import { editorUnnecessaryCodeOpacity } from '@/editor/common/core/editorColorRegistry.js';
+import { TextEdit } from '@/editor/common/core/edits/textEdit.js';
+import { IPosition, Position } from '@/editor/common/core/position.js';
+import { IRange, Range } from '@/editor/common/core/range.js';
+import { ISelection, Selection } from '@/editor/common/core/selection.js';
+import { IWordAtPosition } from '@/editor/common/core/wordHelper.js';
+import { WordOperations } from '@/editor/common/cursor/cursorWordOperations.js';
 import {
     CursorChangeReason,
     ICursorPositionChangedEvent,
     ICursorSelectionChangedEvent
-} from '@/vs/editor/common/cursorEvents.js';
-import { InternalEditorAction } from '@/vs/editor/common/editorAction.js';
-import * as editorCommon from '@/vs/editor/common/editorCommon.js';
-import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
-import { ILanguageConfigurationService } from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
+} from '@/editor/common/cursorEvents.js';
+import { InternalEditorAction } from '@/editor/common/editorAction.js';
+import * as editorCommon from '@/editor/common/editorCommon.js';
+import { EditorContextKeys } from '@/editor/common/editorContextKeys.js';
+import { ILanguageConfigurationService } from '@/editor/common/languages/languageConfigurationRegistry.js';
 import {
     EndOfLinePreference,
     IAttachedView,
@@ -79,11 +79,11 @@ import {
     IModelDecorationsChangeAccessor,
     IModelDeltaDecoration,
     ITextModel
-} from '@/vs/editor/common/model.js';
-import { ClassName } from '@/vs/editor/common/model/intervalTree.js';
-import { ModelDecorationOptions } from '@/vs/editor/common/model/textModel.js';
-import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
-import { EditSources, TextModelEditSource } from '@/vs/editor/common/textModelEditSource.js';
+} from '@/editor/common/model.js';
+import { ClassName } from '@/editor/common/model/intervalTree.js';
+import { ModelDecorationOptions } from '@/editor/common/model/textModel.js';
+import { ILanguageFeaturesService } from '@/editor/common/services/languageFeatures.js';
+import { EditSources, TextModelEditSource } from '@/editor/common/textModelEditSource.js';
 import {
     IModelContentChangedEvent,
     IModelDecorationsChangedEvent,
@@ -93,23 +93,23 @@ import {
     IModelTokensChangedEvent,
     ModelFontChangedEvent,
     ModelLineHeightChangedEvent
-} from '@/vs/editor/common/textModelEvents.js';
-import { VerticalRevealType } from '@/vs/editor/common/viewEvents.js';
-import { IEditorWhitespace, IViewModel } from '@/vs/editor/common/viewModel.js';
-import { MonospaceLineBreaksComputerFactory } from '@/vs/editor/common/viewModel/monospaceLineBreaksComputer.js';
-import { ViewModel } from '@/vs/editor/common/viewModel/viewModelImpl.js';
-import { OutgoingViewModelEventKind } from '@/vs/editor/common/viewModelEventDispatcher.js';
-import { applyFontInfo } from '@/vs/editor/browser/config/domFontInfo.js';
-import { EditorConfiguration, IEditorConstructionOptions } from '@/vs/editor/browser/config/editorConfiguration.js';
-import { IClipboardCopyEvent, IClipboardPasteEvent } from '@/vs/editor/browser/controller/editContext/clipboardUtils.js';
-import * as editorBrowser from '@/vs/editor/browser/editorBrowser.js';
-import { EditorExtensionsRegistry, IEditorContributionDescription } from '@/vs/editor/browser/editorExtensions.js';
-import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
-import { IContentWidgetData, IGlyphMarginWidgetData, IOverlayWidgetData, View } from '@/vs/editor/browser/view.js';
+} from '@/editor/common/textModelEvents.js';
+import { VerticalRevealType } from '@/editor/common/viewEvents.js';
+import { IEditorWhitespace, IViewModel } from '@/editor/common/viewModel.js';
+import { MonospaceLineBreaksComputerFactory } from '@/editor/common/viewModel/monospaceLineBreaksComputer.js';
+import { ViewModel } from '@/editor/common/viewModel/viewModelImpl.js';
+import { OutgoingViewModelEventKind } from '@/editor/common/viewModelEventDispatcher.js';
+import { applyFontInfo } from '@/editor/browser/config/domFontInfo.js';
+import { EditorConfiguration, IEditorConstructionOptions } from '@/editor/browser/config/editorConfiguration.js';
+import { IClipboardCopyEvent, IClipboardPasteEvent } from '@/editor/browser/controller/editContext/clipboardUtils.js';
+import * as editorBrowser from '@/editor/browser/editorBrowser.js';
+import { EditorExtensionsRegistry, IEditorContributionDescription } from '@/editor/browser/editorExtensions.js';
+import { ICodeEditorService } from '@/editor/browser/services/codeEditorService.js';
+import { IContentWidgetData, IGlyphMarginWidgetData, IOverlayWidgetData, View } from '@/editor/browser/view.js';
 import { DOMLineBreaksComputerFactory } from '@/ui/editor/view/domLineBreaksComputer.js';
 import { ICommandDelegate } from '@/ui/editor/view/viewController.js';
 import { ViewUserInputEvents } from '@/ui/editor/view/viewUserInputEvents.js';
-import { CodeEditorContributions } from '@/vs/editor/browser/widget/codeEditor/codeEditorContributions.js';
+import { CodeEditorContributions } from '@/editor/browser/widget/codeEditor/codeEditorContributions.js';
 
 export class CodeEditorWidget extends Disposable implements editorBrowser.ICodeEditor {
     private static readonly dropIntoEditorDecorationOptions = ModelDecorationOptions.register({

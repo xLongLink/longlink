@@ -7,7 +7,7 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { registerTerminalSuggestProvidersConfiguration } from '@/vs/workbench/contrib/terminalContrib/suggest/common/terminalSuggestConfiguration.js';
+import { registerTerminalSuggestProvidersConfiguration } from '@/workbench/contrib/terminalContrib/suggest/common/terminalSuggestConfiguration.js';
 
 suite('Terminal Suggest Dynamic Configuration', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

@@ -7,7 +7,7 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { DirectedGraph } from '@/vs/editor/contrib/inlineCompletions/browser/model/graph.js';
+import { DirectedGraph } from '@/editor/contrib/inlineCompletions/browser/model/graph.js';
 
 suite('DirectedGraph', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

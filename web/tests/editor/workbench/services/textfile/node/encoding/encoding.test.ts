@@ -6,20 +6,20 @@
 import assert from 'assert';
 import * as fs from 'fs';
 
-import { importAMDNodeModule } from '@/vs/amdX.js';
-import { asPromise } from '@/vs/base/common/async.js';
+import { importAMDNodeModule } from '@/amdX.js';
+import { asPromise } from '@/base/common/async.js';
 import {
     newWriteableBufferStream,
     streamToBufferReadableStream,
     VSBuffer,
     VSBufferReadableStream
-} from '@/vs/base/common/buffer.js';
-import { FileAccess } from '@/vs/base/common/network.js';
-import * as streams from '@/vs/base/common/stream.js';
-import { splitLines } from '@/vs/base/common/strings.js';
+} from '@/base/common/buffer.js';
+import { FileAccess } from '@/base/common/network.js';
+import * as streams from '@/base/common/stream.js';
+import { splitLines } from '@/base/common/strings.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import * as encoding from '@/vs/workbench/services/textfile/common/encoding.js';
+import * as encoding from '@/workbench/services/textfile/common/encoding.js';
 
 export async function detectEncodingByBOM(
     file: string
@@ -90,7 +90,7 @@ function readExactlyByFile(file: string, totalBytes: number): Promise<ReadResult
 suite('Encoding', () => {
     test('detectBOM does not return error for non existing file', async () => {
         const file = FileAccess.asFileUri(
-            'vs/workbench/services/textfile/test/node/encoding/fixtures/not-exist.css'
+            'workbench/services/textfile/test/node/encoding/fixtures/not-exist.css'
         ).fsPath;
 
         const detectedEncoding = await detectEncodingByBOM(file);
@@ -99,7 +99,7 @@ suite('Encoding', () => {
 
     test('detectBOM UTF-8', async () => {
         const file = FileAccess.asFileUri(
-            'vs/workbench/services/textfile/test/node/encoding/fixtures/some_utf8.css'
+            'workbench/services/textfile/test/node/encoding/fixtures/some_utf8.css'
         ).fsPath;
 
         const detectedEncoding = await detectEncodingByBOM(file);
@@ -108,7 +108,7 @@ suite('Encoding', () => {
 
     test('detectBOM UTF-16 LE', async () => {
         const file = FileAccess.asFileUri(
-            'vs/workbench/services/textfile/test/node/encoding/fixtures/some_utf16le.css'
+            'workbench/services/textfile/test/node/encoding/fixtures/some_utf16le.css'
         ).fsPath;
 
         const detectedEncoding = await detectEncodingByBOM(file);
@@ -117,7 +117,7 @@ suite('Encoding', () => {
 
     test('detectBOM UTF-16 BE', async () => {
         const file = FileAccess.asFileUri(
-            'vs/workbench/services/textfile/test/node/encoding/fixtures/some_utf16be.css'
+            'workbench/services/textfile/test/node/encoding/fixtures/some_utf16be.css'
         ).fsPath;
 
         const detectedEncoding = await detectEncodingByBOM(file);
@@ -126,7 +126,7 @@ suite('Encoding', () => {
 
     test('detectBOM ANSI', async function () {
         const file = FileAccess.asFileUri(
-            'vs/workbench/services/textfile/test/node/encoding/fixtures/some_ansi.css'
+            'workbench/services/textfile/test/node/encoding/fixtures/some_ansi.css'
         ).fsPath;
 
         const detectedEncoding = await detectEncodingByBOM(file);
@@ -135,7 +135,7 @@ suite('Encoding', () => {
 
     test('detectBOM ANSI (2)', async function () {
         const file = FileAccess.asFileUri(
-            'vs/workbench/services/textfile/test/node/encoding/fixtures/empty.txt'
+            'workbench/services/textfile/test/node/encoding/fixtures/empty.txt'
         ).fsPath;
 
         const detectedEncoding = await detectEncodingByBOM(file);
@@ -144,7 +144,7 @@ suite('Encoding', () => {
 
     test('detectEncodingFromBuffer (JSON saved as PNG)', async function () {
         const file = FileAccess.asFileUri(
-            'vs/workbench/services/textfile/test/node/encoding/fixtures/some.json.png'
+            'workbench/services/textfile/test/node/encoding/fixtures/some.json.png'
         ).fsPath;
 
         const buffer = await readExactlyByFile(file, 512);
@@ -154,7 +154,7 @@ suite('Encoding', () => {
 
     test('detectEncodingFromBuffer (PNG saved as TXT)', async function () {
         const file = FileAccess.asFileUri(
-            'vs/workbench/services/textfile/test/node/encoding/fixtures/some.png.txt'
+            'workbench/services/textfile/test/node/encoding/fixtures/some.png.txt'
         ).fsPath;
         const buffer = await readExactlyByFile(file, 512);
         const mimes = encoding.detectEncodingFromBuffer(buffer);
@@ -163,7 +163,7 @@ suite('Encoding', () => {
 
     test('detectEncodingFromBuffer (XML saved as PNG)', async function () {
         const file = FileAccess.asFileUri(
-            'vs/workbench/services/textfile/test/node/encoding/fixtures/some.xml.png'
+            'workbench/services/textfile/test/node/encoding/fixtures/some.xml.png'
         ).fsPath;
         const buffer = await readExactlyByFile(file, 512);
         const mimes = encoding.detectEncodingFromBuffer(buffer);
@@ -172,7 +172,7 @@ suite('Encoding', () => {
 
     test('detectEncodingFromBuffer (QWOFF saved as TXT)', async function () {
         const file = FileAccess.asFileUri(
-            'vs/workbench/services/textfile/test/node/encoding/fixtures/some.qwoff.txt'
+            'workbench/services/textfile/test/node/encoding/fixtures/some.qwoff.txt'
         ).fsPath;
         const buffer = await readExactlyByFile(file, 512);
         const mimes = encoding.detectEncodingFromBuffer(buffer);
@@ -181,7 +181,7 @@ suite('Encoding', () => {
 
     test('detectEncodingFromBuffer (CSS saved as QWOFF)', async function () {
         const file = FileAccess.asFileUri(
-            'vs/workbench/services/textfile/test/node/encoding/fixtures/some.css.qwoff'
+            'workbench/services/textfile/test/node/encoding/fixtures/some.css.qwoff'
         ).fsPath;
         const buffer = await readExactlyByFile(file, 512);
         const mimes = encoding.detectEncodingFromBuffer(buffer);
@@ -189,7 +189,7 @@ suite('Encoding', () => {
     });
 
     test('detectEncodingFromBuffer (PDF)', async function () {
-        const file = FileAccess.asFileUri('vs/workbench/services/textfile/test/node/encoding/fixtures/some.pdf').fsPath;
+        const file = FileAccess.asFileUri('workbench/services/textfile/test/node/encoding/fixtures/some.pdf').fsPath;
         const buffer = await readExactlyByFile(file, 512);
         const mimes = encoding.detectEncodingFromBuffer(buffer);
         assert.strictEqual(mimes.seemsBinary, true);
@@ -197,7 +197,7 @@ suite('Encoding', () => {
 
     test('detectEncodingFromBuffer (guess UTF-16 LE from content without BOM)', async function () {
         const file = FileAccess.asFileUri(
-            'vs/workbench/services/textfile/test/node/encoding/fixtures/utf16_le_nobom.txt'
+            'workbench/services/textfile/test/node/encoding/fixtures/utf16_le_nobom.txt'
         ).fsPath;
         const buffer = await readExactlyByFile(file, 512);
         const mimes = encoding.detectEncodingFromBuffer(buffer);
@@ -207,7 +207,7 @@ suite('Encoding', () => {
 
     test('detectEncodingFromBuffer (guess UTF-16 BE from content without BOM)', async function () {
         const file = FileAccess.asFileUri(
-            'vs/workbench/services/textfile/test/node/encoding/fixtures/utf16_be_nobom.txt'
+            'workbench/services/textfile/test/node/encoding/fixtures/utf16_be_nobom.txt'
         ).fsPath;
         const buffer = await readExactlyByFile(file, 512);
         const mimes = encoding.detectEncodingFromBuffer(buffer);
@@ -217,7 +217,7 @@ suite('Encoding', () => {
 
     test('autoGuessEncoding (UTF8)', async function () {
         const file = FileAccess.asFileUri(
-            'vs/workbench/services/textfile/test/node/encoding/fixtures/some_file.css'
+            'workbench/services/textfile/test/node/encoding/fixtures/some_file.css'
         ).fsPath;
         const buffer = await readExactlyByFile(file, 512 * 8);
         const mimes = await encoding.detectEncodingFromBuffer(buffer, true);
@@ -226,7 +226,7 @@ suite('Encoding', () => {
 
     test('autoGuessEncoding (ASCII)', async function () {
         const file = FileAccess.asFileUri(
-            'vs/workbench/services/textfile/test/node/encoding/fixtures/some_ansi.css'
+            'workbench/services/textfile/test/node/encoding/fixtures/some_ansi.css'
         ).fsPath;
         const buffer = await readExactlyByFile(file, 512 * 8);
         const mimes = await encoding.detectEncodingFromBuffer(buffer, true);
@@ -235,7 +235,7 @@ suite('Encoding', () => {
 
     test('autoGuessEncoding (ShiftJIS)', async function () {
         const file = FileAccess.asFileUri(
-            'vs/workbench/services/textfile/test/node/encoding/fixtures/some.shiftjis.txt'
+            'workbench/services/textfile/test/node/encoding/fixtures/some.shiftjis.txt'
         ).fsPath;
         const buffer = await readExactlyByFile(file, 512 * 8);
         const mimes = await encoding.detectEncodingFromBuffer(buffer, true);
@@ -244,7 +244,7 @@ suite('Encoding', () => {
 
     test('autoGuessEncoding (CP1252)', async function () {
         const file = FileAccess.asFileUri(
-            'vs/workbench/services/textfile/test/node/encoding/fixtures/some.cp1252.txt'
+            'workbench/services/textfile/test/node/encoding/fixtures/some.cp1252.txt'
         ).fsPath;
         const buffer = await readExactlyByFile(file, 512 * 8);
         const mimes = await encoding.detectEncodingFromBuffer(buffer, true);
@@ -254,7 +254,7 @@ suite('Encoding', () => {
     test('autoGuessEncoding (candidateGuessEncodings - ShiftJIS)', async function () {
         // This file is determined to be windows1252 unless candidateDetectEncoding is set.
         const file = FileAccess.asFileUri(
-            'vs/workbench/services/textfile/test/node/encoding/fixtures/some.shiftjis.1.txt'
+            'workbench/services/textfile/test/node/encoding/fixtures/some.shiftjis.1.txt'
         ).fsPath;
         const buffer = await readExactlyByFile(file, 512 * 8);
         const mimes = await encoding.detectEncodingFromBuffer(buffer, true, ['utf8', 'shiftjis', 'eucjp']);
@@ -477,7 +477,7 @@ suite('Encoding', () => {
 
     test('toDecodeStream - encoding, utf16be', async function () {
         const path = FileAccess.asFileUri(
-            'vs/workbench/services/textfile/test/node/encoding/fixtures/some_utf16be.css'
+            'workbench/services/textfile/test/node/encoding/fixtures/some_utf16be.css'
         ).fsPath;
         const source = streamToBufferReadableStream(fs.createReadStream(path));
 
@@ -499,7 +499,7 @@ suite('Encoding', () => {
 
     test('toDecodeStream - empty file', async function () {
         const path = FileAccess.asFileUri(
-            'vs/workbench/services/textfile/test/node/encoding/fixtures/empty.txt'
+            'workbench/services/textfile/test/node/encoding/fixtures/empty.txt'
         ).fsPath;
         const source = streamToBufferReadableStream(fs.createReadStream(path));
         const { detected, stream } = await encoding.toDecodeStream(source, {
@@ -578,7 +578,7 @@ suite('Encoding', () => {
 
     test('toDecodeStream - some stream (GBK issue #101856)', async function () {
         const path = FileAccess.asFileUri(
-            'vs/workbench/services/textfile/test/node/encoding/fixtures/some_gbk.txt'
+            'workbench/services/textfile/test/node/encoding/fixtures/some_gbk.txt'
         ).fsPath;
         const source = streamToBufferReadableStream(fs.createReadStream(path));
 
@@ -598,7 +598,7 @@ suite('Encoding', () => {
 
     test('toDecodeStream - some stream (UTF-8 issue #102202)', async function () {
         const path = FileAccess.asFileUri(
-            'vs/workbench/services/textfile/test/node/encoding/fixtures/issue_102202.txt'
+            'workbench/services/textfile/test/node/encoding/fixtures/issue_102202.txt'
         ).fsPath;
         const source = streamToBufferReadableStream(fs.createReadStream(path));
 
@@ -659,7 +659,7 @@ suite('Encoding', () => {
 
     test('toEncodeReadable - encoding, utf16be', async function () {
         const path = FileAccess.asFileUri(
-            'vs/workbench/services/textfile/test/node/encoding/fixtures/some_utf16be.css'
+            'workbench/services/textfile/test/node/encoding/fixtures/some_utf16be.css'
         ).fsPath;
         const source = await readAndDecodeFromDisk(path, encoding.UTF16be);
 

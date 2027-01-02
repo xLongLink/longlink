@@ -5,15 +5,15 @@
 
 import assert from 'assert';
 
-import { asPromise, DeferredPromise, timeout } from '@/vs/base/common/async.js';
-import { Emitter } from '@/vs/base/common/event.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { asPromise, DeferredPromise, timeout } from '@/base/common/async.js';
+import { Emitter } from '@/base/common/event.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IResourceEditorInput, ITextEditorOptions } from '@/vs/platform/editor/common/editor.js';
-import { ILayoutService } from '@/vs/platform/layout/browser/layoutService.js';
+import { IResourceEditorInput, ITextEditorOptions } from '@/platform/editor/common/editor.js';
+import { ILayoutService } from '@/platform/layout/browser/layoutService.js';
 
-import { EditorCloseContext, IEditorCloseEvent, IUntypedEditorInput } from '@/vs/workbench/common/editor.js';
-import { BrowserHostService } from '@/vs/workbench/services/host/browser/browserHostService.js';
+import { EditorCloseContext, IEditorCloseEvent, IUntypedEditorInput } from '@/workbench/common/editor.js';
+import { BrowserHostService } from '@/workbench/services/host/browser/browserHostService.js';
 import {
     TestEditorService,
     TestFileEditorInput,

@@ -7,9 +7,9 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { ArrayEdit, ArrayReplacement } from '@/vs/editor/common/core/edits/arrayEdit.js';
-import { StringEdit, StringReplacement } from '@/vs/editor/common/core/edits/stringEdit.js';
-import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
+import { ArrayEdit, ArrayReplacement } from '@/editor/common/core/edits/arrayEdit.js';
+import { StringEdit, StringReplacement } from '@/editor/common/core/edits/stringEdit.js';
+import { OffsetRange } from '@/editor/common/core/ranges/offsetRange.js';
 import { Random } from '@web/tests/editor/editor/common/core/random.js';
 
 suite('Edit', () => {

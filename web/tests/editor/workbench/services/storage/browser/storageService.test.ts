@@ -5,27 +5,27 @@
 
 import { deepStrictEqual, rejects, strictEqual } from 'assert';
 
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { Schemas } from '@/vs/base/common/network.js';
-import { joinPath } from '@/vs/base/common/resources.js';
-import { URI } from '@/vs/base/common/uri.js';
-import { IStorageChangeEvent, Storage } from '@/vs/base/parts/storage/common/storage.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { Schemas } from '@/base/common/network.js';
+import { joinPath } from '@/base/common/resources.js';
+import { URI } from '@/base/common/uri.js';
+import { IStorageChangeEvent, Storage } from '@/base/parts/storage/common/storage.js';
 import { flakySuite } from '@web/tests/editor/core/common/testUtils.js';
 import { runWithFakedTimers } from '@web/tests/editor/core/common/timeTravelScheduler.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { FileService } from '@/vs/platform/files/common/fileService.js';
-import { InMemoryFileSystemProvider } from '@/vs/platform/files/common/inMemoryFilesystemProvider.js';
-import { NullLogService } from '@/vs/platform/log/common/log.js';
-import { StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+import { FileService } from '@/platform/files/common/fileService.js';
+import { InMemoryFileSystemProvider } from '@/platform/files/common/inMemoryFilesystemProvider.js';
+import { NullLogService } from '@/platform/log/common/log.js';
+import { StorageScope, StorageTarget } from '@/platform/storage/common/storage.js';
 import { createSuite } from '@web/tests/editor/platform/storage/common/storageService.test.js';
-import { IUserDataProfile } from '@/vs/platform/userDataProfile/common/userDataProfile.js';
+import { IUserDataProfile } from '@/platform/userDataProfile/common/userDataProfile.js';
 
 import {
     BrowserStorageService,
     IndexedDBStorageDatabase
-} from '@/vs/workbench/services/storage/browser/storageService.js';
-import { UserDataProfileService } from '@/vs/workbench/services/userDataProfile/common/userDataProfileService.js';
+} from '@/workbench/services/storage/browser/storageService.js';
+import { UserDataProfileService } from '@/workbench/services/userDataProfile/common/userDataProfileService.js';
 
 async function createStorageService(): Promise<[DisposableStore, BrowserStorageService]> {
     const disposables = new DisposableStore();

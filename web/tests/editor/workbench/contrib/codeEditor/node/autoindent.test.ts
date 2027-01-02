@@ -7,28 +7,28 @@ import assert from 'assert';
 import { execSync } from 'child_process';
 import * as fs from 'fs';
 
-import { parse } from '@/vs/base/common/json.js';
-import { DisposableStore, IDisposable } from '@/vs/base/common/lifecycle.js';
-import { FileAccess } from '@/vs/base/common/network.js';
-import { extname, join } from '@/vs/base/common/path.js';
+import { parse } from '@/base/common/json.js';
+import { DisposableStore, IDisposable } from '@/base/common/lifecycle.js';
+import { FileAccess } from '@/base/common/network.js';
+import { extname, join } from '@/base/common/path.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { trimTrailingWhitespace } from '@/vs/editor/common/commands/trimTrailingWhitespaceCommand.js';
-import { EditorAutoIndentStrategy } from '@/vs/editor/common/config/editorOptions.js';
-import { ISingleEditOperation } from '@/vs/editor/common/core/editOperation.js';
-import { IRange, Range } from '@/vs/editor/common/core/range.js';
-import { MetadataConsts, StandardTokenType } from '@/vs/editor/common/encodedTokenAttributes.js';
+import { trimTrailingWhitespace } from '@/editor/common/commands/trimTrailingWhitespaceCommand.js';
+import { EditorAutoIndentStrategy } from '@/editor/common/config/editorOptions.js';
+import { ISingleEditOperation } from '@/editor/common/core/editOperation.js';
+import { IRange, Range } from '@/editor/common/core/range.js';
+import { MetadataConsts, StandardTokenType } from '@/editor/common/encodedTokenAttributes.js';
 import {
     EncodedTokenizationResult,
     IState,
     ITokenizationSupport,
     TokenizationRegistry
-} from '@/vs/editor/common/languages.js';
-import { getIndentForEnter } from '@/vs/editor/common/languages/autoIndent.js';
-import { ILanguageService } from '@/vs/editor/common/languages/language.js';
-import { ILanguageConfigurationService } from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
-import { NullState } from '@/vs/editor/common/languages/nullTokenize.js';
-import { ITextModel } from '@/vs/editor/common/model.js';
-import { getReindentEditOperations } from '@/vs/editor/contrib/indentation/common/indentation.js';
+} from '@/editor/common/languages.js';
+import { getIndentForEnter } from '@/editor/common/languages/autoIndent.js';
+import { ILanguageService } from '@/editor/common/languages/language.js';
+import { ILanguageConfigurationService } from '@/editor/common/languages/languageConfigurationRegistry.js';
+import { NullState } from '@/editor/common/languages/nullTokenize.js';
+import { ITextModel } from '@/editor/common/model.js';
+import { getReindentEditOperations } from '@/editor/contrib/indentation/common/indentation.js';
 import {
     createModelServices,
     instantiateTextModel,
@@ -39,7 +39,7 @@ import { TestInstantiationService } from '@web/tests/editor/platform/instantiati
 import {
     ILanguageConfiguration,
     LanguageConfigurationFileHandler
-} from '@/vs/workbench/contrib/codeEditor/common/languageConfigurationExtensionPoint.js';
+} from '@/workbench/contrib/codeEditor/common/languageConfigurationExtensionPoint.js';
 
 function getIRange(range: IRange): IRange {
     return {
@@ -228,7 +228,7 @@ suite('Auto-Indentation - Ruby', () => {
         disposables.add(instantiationService.get(ILanguageService).registerLanguage({ id: languageId }));
 
         const configPath = FileAccess.asFileUri(
-            'vs/workbench/services/language/media/ruby/language-configuration.json'
+            'workbench/services/language/media/ruby/language-configuration.json'
         ).fsPath;
         const config = JSON.parse(fs.readFileSync(configPath, 'utf8')) as ILanguageConfiguration;
         const languageConfigurationService = instantiationService.get(ILanguageConfigurationService);
@@ -569,7 +569,7 @@ suite('Auto-Reindentation - TypeScript/JavaScript', () => {
 
     test('Issue #255500: reindent lines beginning with string literals', () => {
         const configPath = FileAccess.asFileUri(
-            'vs/workbench/services/language/media/json/language-configuration.json'
+            'workbench/services/language/media/json/language-configuration.json'
         ).fsPath;
         const config = parse<ILanguageConfiguration>(fs.readFileSync(configPath, { encoding: 'utf-8' }), []);
         disposables.add(

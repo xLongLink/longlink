@@ -12,7 +12,7 @@ import {
     buildSearchUrl,
     getBrowserSearchEngineLabel,
     resolveAddressBarInputType
-} from '@/vs/workbench/contrib/browserView/common/browserSearch.js';
+} from '@/workbench/contrib/browserView/common/browserSearch.js';
 
 suite('BrowserSearch - resolveAddressBarInput', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { RunOnceScheduler } from '@/vs/base/common/async.js';
-import { Disposable, IDisposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
-import { isNumber } from '@/vs/base/common/types.js';
-import { localize } from '@/vs/nls.js';
-import { hide, show } from '@/vs/base/browser/dom.js';
+import { RunOnceScheduler } from '@/base/common/async.js';
+import { Disposable, IDisposable, MutableDisposable } from '@/base/common/lifecycle.js';
+import { isNumber } from '@/base/common/types.js';
+import { localize } from '@/nls.js';
+import { hide, show } from '@/base/browser/dom.js';
 import { getProgressAccessibilitySignalScheduler } from '@/ui/base/progressbar/progressAccessibilitySignal.js';
 import '@/ui/base/progressbar/progressbar.css';
 

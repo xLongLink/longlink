@@ -5,12 +5,12 @@
 
 import assert from 'assert';
 
-import { asPromise } from '@/vs/base/common/async.js';
-import { VSBuffer } from '@/vs/base/common/buffer.js';
-import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
-import { IDiffResult, ISequence, LcsDiff } from '@/vs/base/common/diff/diff.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { Mimes } from '@/vs/base/common/mime.js';
+import { asPromise } from '@/base/common/async.js';
+import { VSBuffer } from '@/base/common/buffer.js';
+import { CancellationToken, CancellationTokenSource } from '@/base/common/cancellation.js';
+import { IDiffResult, ISequence, LcsDiff } from '@/base/common/diff/diff.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { Mimes } from '@/base/common/mime.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
@@ -18,20 +18,20 @@ import { TestConfigurationService } from '@web/tests/editor/platform/configurati
 import {
     IDiffElementViewModelBase,
     SideBySideDiffElementViewModel
-} from '@/vs/workbench/contrib/notebook/browser/diff/diffElementViewModel.js';
-import { IDiffEditorHeightCalculatorService } from '@/vs/workbench/contrib/notebook/browser/diff/editorHeightCalculator.js';
-import { NotebookDiffEditorEventDispatcher } from '@/vs/workbench/contrib/notebook/browser/diff/eventDispatcher.js';
+} from '@/workbench/contrib/notebook/browser/diff/diffElementViewModel.js';
+import { IDiffEditorHeightCalculatorService } from '@/workbench/contrib/notebook/browser/diff/editorHeightCalculator.js';
+import { NotebookDiffEditorEventDispatcher } from '@/workbench/contrib/notebook/browser/diff/eventDispatcher.js';
 import {
     INotebookDiffViewModel,
     INotebookDiffViewModelUpdateEvent
-} from '@/vs/workbench/contrib/notebook/browser/diff/notebookDiffEditorBrowser.js';
+} from '@/workbench/contrib/notebook/browser/diff/notebookDiffEditorBrowser.js';
 import {
     NotebookDiffViewModel,
     prettyChanges
-} from '@/vs/workbench/contrib/notebook/browser/diff/notebookDiffViewModel.js';
-import { CellKind, INotebookTextModel } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
-import { INotebookService } from '@/vs/workbench/contrib/notebook/common/notebookService.js';
-import { INotebookEditorWorkerService } from '@/vs/workbench/contrib/notebook/common/services/notebookWorkerService.js';
+} from '@/workbench/contrib/notebook/browser/diff/notebookDiffViewModel.js';
+import { CellKind, INotebookTextModel } from '@/workbench/contrib/notebook/common/notebookCommon.js';
+import { INotebookService } from '@/workbench/contrib/notebook/common/notebookService.js';
+import { INotebookEditorWorkerService } from '@/workbench/contrib/notebook/common/services/notebookWorkerService.js';
 import { withTestNotebookDiffModel } from '@web/tests/editor/workbench/contrib/notebook/browser/testNotebookEditor.js';
 
 class CellSequence implements ISequence {

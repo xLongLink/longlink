@@ -7,19 +7,19 @@ import assert from 'assert';
 import { createHash } from 'crypto';
 import { readFileSync } from 'fs';
 
-import { FileAccess } from '@/vs/base/common/network.js';
-import { join } from '@/vs/base/common/path.js';
+import { FileAccess } from '@/base/common/network.js';
+import { join } from '@/base/common/path.js';
 import { upcastPartial } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { WebviewMouseActivity } from '@/vs/workbench/contrib/webview/common/webview.js';
+import { WebviewMouseActivity } from '@/workbench/contrib/webview/common/webview.js';
 import { runWebviewScript as runShell } from '@web/tests/editor/workbench/contrib/webview/node/webviewScript.js';
 
 suite('Webview shell messaging', () => {
     ensureNoDisposablesAreLeakedInTestSuite();
 
     const html = readFileSync(
-        join(FileAccess.appRoot.fsPath, 'web/src/vs/workbench/contrib/webview/browser/pre/index.html'),
+        join(FileAccess.appRoot.fsPath, 'web/src/workbench/contrib/webview/browser/pre/index.html'),
         'utf8'
     );
 

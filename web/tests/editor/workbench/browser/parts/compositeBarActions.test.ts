@@ -5,14 +5,14 @@
 
 import assert from 'assert';
 
-import { $, append } from '@/vs/base/browser/dom.js';
+import { $, append } from '@/base/browser/dom.js';
 import { HoverPosition } from '@/ui/base/hover/hoverWidget.js';
-import { mainWindow } from '@/vs/base/browser/window.js';
+import { mainWindow } from '@/base/browser/window.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { spinningLoading } from '@/vs/platform/theme/common/iconRegistry.js';
+import { spinningLoading } from '@/platform/theme/common/iconRegistry.js';
 
 import { CompositeBarAction, CompositeBarActionViewItem } from '@/ui/workbench/parts/compositeBarActions.js';
-import { IconBadge, NumberBadge } from '@/vs/workbench/services/activity/common/activity.js';
+import { IconBadge, NumberBadge } from '@/workbench/services/activity/common/activity.js';
 import { workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 import '@/ui/base/codicons/codiconStyles.js';
 import '@/ui/workbench/parts/activitybar/media/activityaction.css';

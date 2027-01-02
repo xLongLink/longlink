@@ -3,33 +3,33 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@/vs/base/browser/dom.js';
-import { StandardMouseEvent } from '@/vs/base/browser/mouseEvent.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Event } from '@/vs/base/common/event.js';
-import { MutableDisposable } from '@/vs/base/common/lifecycle.js';
-import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
-import { IClipboardService } from '@/vs/platform/clipboard/common/clipboardService.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IContextMenuService, IContextViewService } from '@/vs/platform/contextview/browser/contextView.js';
-import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { ILogService } from '@/vs/platform/log/common/log.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import * as dom from '@/base/browser/dom.js';
+import { StandardMouseEvent } from '@/base/browser/mouseEvent.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { Event } from '@/base/common/event.js';
+import { MutableDisposable } from '@/base/common/lifecycle.js';
+import { IAccessibilityService } from '@/platform/accessibility/common/accessibility.js';
+import { IClipboardService } from '@/platform/clipboard/common/clipboardService.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextKey, IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IContextMenuService, IContextViewService } from '@/platform/contextview/browser/contextView.js';
+import { IHoverService } from '@/platform/hover/browser/hover.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { ILogService } from '@/platform/log/common/log.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
 import type { ISearchOptions } from '@xterm/addon-search';
 
-import { createTextInputActions } from '@/vs/workbench/browser/actions/textInputActions.js';
+import { createTextInputActions } from '@/workbench/browser/actions/textInputActions.js';
 import { SimpleFindWidget } from '@/ui/features/codeEditor/find/simpleFindWidget.js';
 import {
     IDetachedTerminalInstance,
     ITerminalInstance,
     IXtermTerminal,
     XtermTerminalConstants
-} from '@/vs/workbench/contrib/terminal/browser/terminal.js';
-import { TerminalContextKeys } from '@/vs/workbench/contrib/terminal/common/terminalContextKey.js';
-import { TerminalClipboardContribution } from '@/vs/workbench/contrib/terminalContrib/clipboard/browser/terminal.clipboard.contribution.js';
-import { TerminalFindCommandId } from '@/vs/workbench/contrib/terminalContrib/find/common/terminal.find.js';
+} from '@/workbench/contrib/terminal/browser/terminal.js';
+import { TerminalContextKeys } from '@/workbench/contrib/terminal/common/terminalContextKey.js';
+import { TerminalClipboardContribution } from '@/workbench/contrib/terminalContrib/clipboard/browser/terminal.clipboard.contribution.js';
+import { TerminalFindCommandId } from '@/workbench/contrib/terminalContrib/find/common/terminal.find.js';
 
 const TERMINAL_FIND_WIDGET_INITIAL_WIDTH = 419;
 

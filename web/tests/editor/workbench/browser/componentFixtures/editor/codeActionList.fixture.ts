@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { Event } from '@/vs/base/common/event.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { Event } from '@/base/common/event.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import {
     ActionList,
@@ -12,7 +12,7 @@ import {
     IActionListDelegate,
     IActionListItem
 } from '@/ui/base/actionWidget/actionList.js';
-import { ILayoutService } from '@/vs/platform/layout/browser/layoutService.js';
+import { ILayoutService } from '@/platform/layout/browser/layoutService.js';
 
 import {
     ComponentFixtureContext,
@@ -24,7 +24,7 @@ import {
 
 import '@/ui/base/actionWidget/actionWidget.css';
 import '@/ui/base/codicons/codiconStyles.js';
-import '@/vs/editor/contrib/symbolIcons/browser/symbolIcons.js';
+import '@/editor/contrib/symbolIcons/browser/symbolIcons.js';
 
 interface CodeActionFixtureOptions extends ComponentFixtureContext {
     items: IActionListItem<string>[];

@@ -5,40 +5,40 @@
 
 import assert from 'assert';
 
-import { timeout } from '@/vs/base/common/async.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { DisposableStore, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { timeout } from '@/base/common/async.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { DisposableStore, IDisposable, toDisposable } from '@/base/common/lifecycle.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { ContextKeyService } from '@/vs/platform/contextkey/browser/contextKeyService.js';
-import { ContextKeyExpr, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { Range } from '@/editor/common/core/range.js';
+import { ContextKeyService } from '@/platform/contextkey/browser/contextKeyService.js';
+import { ContextKeyExpr, IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
 import {
     FastAndSlowPicks,
     IPickerQuickAccessItem,
     PickerQuickAccessProvider
-} from '@/vs/platform/quickinput/browser/pickerQuickAccess.js';
+} from '@/platform/quickinput/browser/pickerQuickAccess.js';
 import {
     Extensions,
     IQuickAccessProvider,
     IQuickAccessRegistry
-} from '@/vs/platform/quickinput/common/quickAccess.js';
+} from '@/platform/quickinput/common/quickAccess.js';
 import {
     IKeyMods,
     IQuickInputService,
     IQuickPick,
     IQuickPickDidAcceptEvent,
     IQuickPickItem
-} from '@/vs/platform/quickinput/common/quickInput.js';
-import { Registry } from '@/vs/platform/registry/common/platform.js';
+} from '@/platform/quickinput/common/quickInput.js';
+import { Registry } from '@/platform/registry/common/platform.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 
-import { PickerEditorState } from '@/vs/workbench/browser/quickaccess.js';
-import { EditorsOrder } from '@/vs/workbench/common/editor.js';
-import { EditorService } from '@/vs/workbench/services/editor/browser/editorService.js';
-import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { PickerEditorState } from '@/workbench/browser/quickaccess.js';
+import { EditorsOrder } from '@/workbench/common/editor.js';
+import { EditorService } from '@/workbench/services/editor/browser/editorService.js';
+import { IEditorGroupsService } from '@/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/workbench/services/editor/common/editorService.js';
 import { createEditorPart, TestServiceAccessor, workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 
 interface TestQuickAccessRegistry extends IQuickAccessRegistry {

@@ -5,25 +5,25 @@
 
 import * as assert from 'assert';
 
-import { timeout } from '@/vs/base/common/async.js';
-import { Event } from '@/vs/base/common/event.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { timeout } from '@/base/common/async.js';
+import { Event } from '@/base/common/event.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { Registry } from '@/platform/registry/common/platform.js';
 import { Workspace } from '@web/tests/editor/platform/workspace/common/testWorkspace.js';
-import { IWebWorkerService } from '@/vs/platform/webWorker/browser/webWorkerService.js';
-import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
+import { IWebWorkerService } from '@/platform/webWorker/browser/webWorkerService.js';
+import { IWorkspaceContextService } from '@/platform/workspace/common/workspace.js';
 
-import { OutputService } from '@/vs/workbench/contrib/output/browser/outputServices.js';
-import { IDefaultLogLevelsService } from '@/vs/workbench/services/log/common/defaultLogLevels.js';
+import { OutputService } from '@/workbench/contrib/output/browser/outputServices.js';
+import { IDefaultLogLevelsService } from '@/workbench/services/log/common/defaultLogLevels.js';
 import {
     Extensions,
     IOutputChannel,
     IOutputChannelDescriptor,
     IOutputChannelRegistry
-} from '@/vs/workbench/services/output/common/output.js';
-import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
+} from '@/workbench/services/output/common/output.js';
+import { IViewsService } from '@/workbench/services/views/common/viewsService.js';
 import { TestViewsService, workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 import { TestContextService } from '@web/tests/editor/workbench/common/workbenchTestServices.js';
 

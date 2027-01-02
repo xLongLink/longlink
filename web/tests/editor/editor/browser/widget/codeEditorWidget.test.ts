@@ -5,29 +5,29 @@
 
 import assert from 'assert';
 
-import { mainWindow } from '@/vs/base/browser/window.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { IME } from '@/vs/base/common/ime.js';
-import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { mainWindow } from '@/base/browser/window.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { IME } from '@/base/common/ime.js';
+import { DisposableStore, toDisposable } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
-import { INotificationService, Severity } from '@/vs/platform/notification/common/notification.js';
-import { NotificationText } from '@/vs/platform/notification/common/notificationMessage.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { ServiceCollection } from '@/platform/instantiation/common/serviceCollection.js';
+import { INotificationService, Severity } from '@/platform/notification/common/notification.js';
+import { NotificationText } from '@/platform/notification/common/notificationMessage.js';
 import { MockContextKeyService } from '@web/tests/editor/platform/keybinding/common/mockKeybindingService.js';
 import { TestNotificationService } from '@web/tests/editor/platform/notification/common/testNotificationService.js';
 
-import { TabFocus } from '@/vs/editor/browser/config/tabFocus.js';
-import { ContentWidgetPositionPreference, MouseTargetType } from '@/vs/editor/browser/editorBrowser.js';
+import { TabFocus } from '@/editor/browser/config/tabFocus.js';
+import { ContentWidgetPositionPreference, MouseTargetType } from '@/editor/browser/editorBrowser.js';
 import { CodeEditorWidget } from '@/ui/editor/widget/codeEditor/codeEditorWidget.js';
-import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
-import { Position } from '@/vs/editor/common/core/position.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { Selection } from '@/vs/editor/common/core/selection.js';
-import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
-import { ILanguageService } from '@/vs/editor/common/languages/language.js';
-import { ILanguageConfigurationService } from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
-import { GlyphMarginLane } from '@/vs/editor/common/model.js';
+import { EditorOption } from '@/editor/common/config/editorOptions.js';
+import { Position } from '@/editor/common/core/position.js';
+import { Range } from '@/editor/common/core/range.js';
+import { Selection } from '@/editor/common/core/selection.js';
+import { EditorContextKeys } from '@/editor/common/editorContextKeys.js';
+import { ILanguageService } from '@/editor/common/languages/language.js';
+import { ILanguageConfigurationService } from '@/editor/common/languages/languageConfigurationRegistry.js';
+import { GlyphMarginLane } from '@/editor/common/model.js';
 import { createTextModel } from '@web/tests/editor/editor/common/testTextModel.js';
 import { createCodeEditorServices, createTestCodeEditor, withTestCodeEditor } from '@web/tests/editor/editor/browser/testCodeEditor.js';
 

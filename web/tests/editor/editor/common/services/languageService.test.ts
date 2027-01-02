@@ -5,14 +5,14 @@
 
 import assert from 'assert';
 
-import { DisposableStore, MutableDisposable } from '@/vs/base/common/lifecycle.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { DisposableStore, MutableDisposable } from '@/base/common/lifecycle.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { ILanguageExtensionPoint, ILanguageService } from '@/vs/editor/common/languages/language.js';
-import { PLAINTEXT_LANGUAGE_ID } from '@/vs/editor/common/languages/modesRegistry.js';
-import { LanguageService } from '@/vs/editor/common/services/languageService.js';
-import { IModelService } from '@/vs/editor/common/services/model.js';
+import { ILanguageExtensionPoint, ILanguageService } from '@/editor/common/languages/language.js';
+import { PLAINTEXT_LANGUAGE_ID } from '@/editor/common/languages/modesRegistry.js';
+import { LanguageService } from '@/editor/common/services/languageService.js';
+import { IModelService } from '@/editor/common/services/model.js';
 import { createModelServices } from '@web/tests/editor/editor/common/testTextModel.js';
 
 class TestLanguageService extends LanguageService {

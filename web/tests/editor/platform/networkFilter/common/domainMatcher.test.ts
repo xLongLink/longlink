@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { URI } from '@/vs/base/common/uri.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 import {
@@ -15,7 +15,7 @@ import {
     matchesDomainPattern,
     normalizeDomain,
     normalizeDomainPattern
-} from '@/vs/platform/networkFilter/common/domainMatcher.js';
+} from '@/platform/networkFilter/common/domainMatcher.js';
 
 suite('domainMatcher', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

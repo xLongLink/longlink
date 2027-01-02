@@ -4,31 +4,31 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@/ui/features/preferences/media/keybindings.css';
-import * as dom from '@/vs/base/browser/dom.js';
-import { createFastDomNode, FastDomNode } from '@/vs/base/browser/fastDomNode.js';
-import { IKeyboardEvent, StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import * as dom from '@/base/browser/dom.js';
+import { createFastDomNode, FastDomNode } from '@/base/browser/fastDomNode.js';
+import { IKeyboardEvent, StandardKeyboardEvent } from '@/base/browser/keyboardEvent.js';
 import * as aria from '@/ui/base/aria/aria.js';
 import { KeybindingLabel } from '@/ui/base/keybindingLabel/keybindingLabel.js';
 import { Widget } from '@/ui/base/widget.js';
-import { Promises, timeout } from '@/vs/base/common/async.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { ResolvedKeybinding } from '@/vs/base/common/keybindings.js';
-import { KeyCode } from '@/vs/base/common/keyCodes.js';
-import { Disposable, DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { OS } from '@/vs/base/common/platform.js';
-import * as nls from '@/vs/nls.js';
-import { ICodeEditor, IOverlayWidget, IOverlayWidgetPosition } from '@/vs/editor/browser/editorBrowser.js';
-import { ScrollType } from '@/vs/editor/common/editorCommon.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IContextViewService } from '@/vs/platform/contextview/browser/contextView.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { defaultInputBoxStyles, defaultKeybindingLabelStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
+import { Promises, timeout } from '@/base/common/async.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { ResolvedKeybinding } from '@/base/common/keybindings.js';
+import { KeyCode } from '@/base/common/keyCodes.js';
+import { Disposable, DisposableStore, toDisposable } from '@/base/common/lifecycle.js';
+import { OS } from '@/base/common/platform.js';
+import * as nls from '@/nls.js';
+import { ICodeEditor, IOverlayWidget, IOverlayWidgetPosition } from '@/editor/browser/editorBrowser.js';
+import { ScrollType } from '@/editor/common/editorCommon.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IContextViewService } from '@/platform/contextview/browser/contextView.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { defaultInputBoxStyles, defaultKeybindingLabelStyles } from '@/platform/theme/browser/defaultStyles.js';
 import {
     asCssVariable,
     editorWidgetBackground,
     editorWidgetForeground
-} from '@/vs/platform/theme/common/colorRegistry.js';
+} from '@/platform/theme/common/colorRegistry.js';
 
 import { SearchOptions, SearchWidget } from '@/ui/features/preferences/preferencesWidgets.js';
 

@@ -11,25 +11,25 @@ import {
     EventType,
     getWindow,
     isAncestor
-} from '@/vs/base/browser/dom.js';
-import { StandardMouseEvent } from '@/vs/base/browser/mouseEvent.js';
-import { EventType as TouchEventType, Gesture, GestureEvent } from '@/vs/base/browser/touch.js';
+} from '@/base/browser/dom.js';
+import { StandardMouseEvent } from '@/base/browser/mouseEvent.js';
+import { EventType as TouchEventType, Gesture, GestureEvent } from '@/base/browser/touch.js';
 import { ActionBar, ActionsOrientation } from '@/ui/base/actionbar/actionbar.js';
 import { Widget } from '@/ui/base/widget.js';
-import { IAction, toAction } from '@/vs/base/common/actions.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Emitter } from '@/vs/base/common/event.js';
-import { MutableDisposable } from '@/vs/base/common/lifecycle.js';
-import { isUndefinedOrNull } from '@/vs/base/common/types.js';
-import { localize } from '@/vs/nls.js';
-import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IColorTheme } from '@/vs/platform/theme/common/themeService.js';
+import { IAction, toAction } from '@/base/common/actions.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { Emitter } from '@/base/common/event.js';
+import { MutableDisposable } from '@/base/common/lifecycle.js';
+import { isUndefinedOrNull } from '@/base/common/types.js';
+import { localize } from '@/nls.js';
+import { IContextMenuService } from '@/platform/contextview/browser/contextView.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IColorTheme } from '@/platform/theme/common/themeService.js';
 
-import { IComposite } from '@/vs/workbench/common/composite.js';
-import { IPaneComposite } from '@/vs/workbench/common/panecomposite.js';
-import { IViewDescriptorService, ViewContainerLocation } from '@/vs/workbench/common/views.js';
-import { IActivity } from '@/vs/workbench/services/activity/common/activity.js';
+import { IComposite } from '@/workbench/common/composite.js';
+import { IPaneComposite } from '@/workbench/common/panecomposite.js';
+import { IViewDescriptorService, ViewContainerLocation } from '@/workbench/common/views.js';
+import { IActivity } from '@/workbench/services/activity/common/activity.js';
 import {
     Before2D,
     CompositeDragAndDropData,
@@ -38,7 +38,7 @@ import {
     ICompositeDragAndDropObserverCallbacks,
     IDraggedCompositeData,
     toggleDropEffect
-} from '@/vs/workbench/browser/dnd.js';
+} from '@/workbench/browser/dnd.js';
 import {
     CompositeActionViewItem,
     CompositeBarAction,

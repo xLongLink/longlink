@@ -5,14 +5,14 @@
 
 import assert from 'assert';
 
-import { VSBuffer } from '@/vs/base/common/buffer.js';
-import { Schemas } from '@/vs/base/common/network.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { VSBuffer } from '@/base/common/buffer.js';
+import { Schemas } from '@/base/common/network.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { InMemoryFileSystemProvider } from '@/vs/platform/files/common/inMemoryFilesystemProvider.js';
+import { InMemoryFileSystemProvider } from '@/platform/files/common/inMemoryFilesystemProvider.js';
 import { createInMemoryFileService } from '@web/tests/editor/platform/files/common/inMemoryFileService.js';
 
-import { isGitLfsPointer } from '@/vs/workbench/contrib/mediaPreview/common/mediaPreview.js';
+import { isGitLfsPointer } from '@/workbench/contrib/mediaPreview/common/mediaPreview.js';
 
 suite('Media Preview - isGitLfsPointer', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

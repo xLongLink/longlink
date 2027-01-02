@@ -3,33 +3,33 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as DOM from '@/vs/base/browser/dom.js';
-import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import * as DOM from '@/base/browser/dom.js';
+import { StandardKeyboardEvent } from '@/base/browser/keyboardEvent.js';
 import { HoverStyle, type IHoverOptions } from '@/ui/base/hover/hover.js';
 import { HoverPosition } from '@/ui/base/hover/hoverWidget.js';
 import { SimpleIconLabel } from '@/ui/base/iconLabel/simpleIconLabel.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Emitter } from '@/vs/base/common/event.js';
-import { createMarkdownLink, IMarkdownString, MarkdownString } from '@/vs/base/common/htmlContent.js';
-import { KeyCode } from '@/vs/base/common/keyCodes.js';
-import { DisposableStore, IDisposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
-import { Schemas } from '@/vs/base/common/network.js';
-import { URI } from '@/vs/base/common/uri.js';
-import { localize } from '@/vs/nls.js';
-import { ILanguageService } from '@/vs/editor/common/languages/language.js';
-import { ICommandService } from '@/vs/platform/commands/common/commands.js';
-import { ConfigurationTarget } from '@/vs/platform/configuration/common/configuration.js';
-import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
-import { IUserDataProfilesService } from '@/vs/platform/userDataProfile/common/userDataProfile.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { Emitter } from '@/base/common/event.js';
+import { createMarkdownLink, IMarkdownString, MarkdownString } from '@/base/common/htmlContent.js';
+import { KeyCode } from '@/base/common/keyCodes.js';
+import { DisposableStore, IDisposable, MutableDisposable } from '@/base/common/lifecycle.js';
+import { Schemas } from '@/base/common/network.js';
+import { URI } from '@/base/common/uri.js';
+import { localize } from '@/nls.js';
+import { ILanguageService } from '@/editor/common/languages/language.js';
+import { ICommandService } from '@/platform/commands/common/commands.js';
+import { ConfigurationTarget } from '@/platform/configuration/common/configuration.js';
+import { IHoverService } from '@/platform/hover/browser/hover.js';
+import { IUserDataProfilesService } from '@/platform/userDataProfile/common/userDataProfile.js';
 
-import { IWorkbenchConfigurationService } from '@/vs/workbench/services/configuration/common/configuration.js';
+import { IWorkbenchConfigurationService } from '@/workbench/services/configuration/common/configuration.js';
 import {
     ADVANCED_INDICATOR_DESCRIPTION,
     EXPERIMENTAL_INDICATOR_DESCRIPTION,
     POLICY_SETTING_TAG,
     PREVIEW_INDICATOR_DESCRIPTION
-} from '@/vs/workbench/contrib/preferences/common/preferences.js';
-import { SettingsTreeSettingElement } from '@/vs/workbench/contrib/preferences/browser/settingsTreeModels.js';
+} from '@/workbench/contrib/preferences/common/preferences.js';
+import { SettingsTreeSettingElement } from '@/workbench/contrib/preferences/browser/settingsTreeModels.js';
 
 const $ = DOM.$;
 

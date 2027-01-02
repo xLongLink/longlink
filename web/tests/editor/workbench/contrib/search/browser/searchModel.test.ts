@@ -4,52 +4,52 @@
  *--------------------------------------------------------------------------------------------*/
 import assert from 'assert';
 
-import * as arrays from '@/vs/base/common/arrays.js';
-import { DeferredPromise, raceCancellationError, timeout } from '@/vs/base/common/async.js';
-import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
-import { isCancellationError } from '@/vs/base/common/errors.js';
-import { ResourceMap, ResourceSet } from '@/vs/base/common/map.js';
-import { URI } from '@/vs/base/common/uri.js';
+import * as arrays from '@/base/common/arrays.js';
+import { DeferredPromise, raceCancellationError, timeout } from '@/base/common/async.js';
+import { CancellationToken, CancellationTokenSource } from '@/base/common/cancellation.js';
+import { isCancellationError } from '@/base/common/errors.js';
+import { ResourceMap, ResourceSet } from '@/base/common/map.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { FindMatch, IReadonlyTextBuffer } from '@/vs/editor/common/model.js';
-import { IModelService } from '@/vs/editor/common/services/model.js';
-import { ModelService } from '@/vs/editor/common/services/modelService.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { FileService } from '@/vs/platform/files/common/fileService.js';
-import { ILabelService } from '@/vs/platform/label/common/label.js';
-import { ILogService, NullLogService } from '@/vs/platform/log/common/log.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
-import { NullTelemetryService } from '@/vs/platform/telemetry/common/telemetryUtils.js';
+import { Range } from '@/editor/common/core/range.js';
+import { FindMatch, IReadonlyTextBuffer } from '@/editor/common/model.js';
+import { IModelService } from '@/editor/common/services/model.js';
+import { ModelService } from '@/editor/common/services/modelService.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { FileService } from '@/platform/files/common/fileService.js';
+import { ILabelService } from '@/platform/label/common/label.js';
+import { ILogService, NullLogService } from '@/platform/log/common/log.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
+import { NullTelemetryService } from '@/platform/telemetry/common/telemetryUtils.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 import { MockContextKeyService } from '@web/tests/editor/platform/keybinding/common/mockKeybindingService.js';
 import { TestThemeService } from '@web/tests/editor/platform/theme/common/testThemeService.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
-import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
-import { UriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentityService.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
+import { IUriIdentityService } from '@/platform/uriIdentity/common/uriIdentity.js';
+import { UriIdentityService } from '@/platform/uriIdentity/common/uriIdentityService.js';
 import * as sinon from 'sinon';
 
-import { ICellViewModel } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
-import { INotebookEditorService } from '@/vs/workbench/contrib/notebook/browser/services/notebookEditorService.js';
-import { NotebookEditorWidgetService } from '@/vs/workbench/contrib/notebook/browser/services/notebookEditorServiceImpl.js';
-import { CellKind } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
-import { INotebookService } from '@/vs/workbench/contrib/notebook/common/notebookService.js';
+import { ICellViewModel } from '@/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { INotebookEditorService } from '@/workbench/contrib/notebook/browser/services/notebookEditorService.js';
+import { NotebookEditorWidgetService } from '@/workbench/contrib/notebook/browser/services/notebookEditorServiceImpl.js';
+import { CellKind } from '@/workbench/contrib/notebook/common/notebookCommon.js';
+import { INotebookService } from '@/workbench/contrib/notebook/common/notebookService.js';
 import {
     CellMatch,
     MatchInNotebook
-} from '@/vs/workbench/contrib/search/browser/notebookSearch/notebookSearchModel.js';
+} from '@/workbench/contrib/search/browser/notebookSearch/notebookSearchModel.js';
 import {
     contentMatchesToTextSearchMatches,
     INotebookCellMatchWithModel,
     INotebookFileMatchWithModel,
     webviewMatchesToTextSearchMatches
-} from '@/vs/workbench/contrib/search/browser/notebookSearch/searchNotebookHelpers.js';
-import { SearchModelImpl } from '@/vs/workbench/contrib/search/browser/searchTreeModel/searchModel.js';
-import { INotebookSearchService } from '@/vs/workbench/contrib/search/common/notebookSearch.js';
-import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+} from '@/workbench/contrib/search/browser/notebookSearch/searchNotebookHelpers.js';
+import { SearchModelImpl } from '@/workbench/contrib/search/browser/searchTreeModel/searchModel.js';
+import { INotebookSearchService } from '@/workbench/contrib/search/common/notebookSearch.js';
+import { IEditorGroupsService } from '@/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/workbench/services/editor/common/editorService.js';
 import {
     IAITextQuery,
     IFileMatch,
@@ -65,7 +65,7 @@ import {
     OneLineRange,
     QueryType,
     TextSearchMatch
-} from '@/vs/workbench/services/search/common/search.js';
+} from '@/workbench/services/search/common/search.js';
 import { TestEditorGroupsService, TestEditorService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 import { createFileUriFromPathFromRoot, getRootName } from '@web/tests/editor/workbench/contrib/search/browser/searchTestCommon.js';
 

@@ -5,22 +5,22 @@
 
 import assert from 'assert';
 
-import { asPromise, Promises, timeout } from '@/vs/base/common/async.js';
+import { asPromise, Promises, timeout } from '@/base/common/async.js';
 import {
     bufferToStream,
     newWriteableBufferStream,
     streamToBuffer,
     VSBuffer,
     VSBufferReadableStream
-} from '@/vs/base/common/buffer.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { basename } from '@/vs/base/common/resources.js';
-import { consumeReadable, consumeStream, isReadableStream } from '@/vs/base/common/stream.js';
-import { assertReturnsDefined } from '@/vs/base/common/types.js';
-import { URI } from '@/vs/base/common/uri.js';
+} from '@/base/common/buffer.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { Disposable, DisposableStore } from '@/base/common/lifecycle.js';
+import { basename } from '@/base/common/resources.js';
+import { consumeReadable, consumeStream, isReadableStream } from '@/base/common/stream.js';
+import { assertReturnsDefined } from '@/base/common/types.js';
+import { URI } from '@/base/common/uri.js';
 import { runWithFakedTimers } from '@web/tests/editor/core/common/timeTravelScheduler.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import {
@@ -31,11 +31,11 @@ import {
     IFileStatWithMetadata,
     IWriteFileOptions,
     NotModifiedSinceFileOperationError
-} from '@/vs/platform/files/common/files.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+} from '@/platform/files/common/files.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
 
-import { SaveReason, SaveSourceRegistry } from '@/vs/workbench/common/editor.js';
-import { SnapshotContext } from '@/vs/workbench/services/workingCopy/common/fileWorkingCopy.js';
+import { SaveReason, SaveSourceRegistry } from '@/workbench/common/editor.js';
+import { SnapshotContext } from '@/workbench/services/workingCopy/common/fileWorkingCopy.js';
 import {
     isStoredFileWorkingCopySaveEvent,
     IStoredFileWorkingCopyModel,
@@ -44,7 +44,7 @@ import {
     IStoredFileWorkingCopySaveEvent,
     StoredFileWorkingCopy,
     StoredFileWorkingCopyState
-} from '@/vs/workbench/services/workingCopy/common/storedFileWorkingCopy.js';
+} from '@/workbench/services/workingCopy/common/storedFileWorkingCopy.js';
 import {
     getLastResolvedFileStat,
     TestServiceAccessor,

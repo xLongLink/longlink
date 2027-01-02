@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 
-import type { XtermTerminal } from '@/vs/workbench/contrib/terminal/browser/xterm/xtermTerminal.js';
+import type { XtermTerminal } from '@/workbench/contrib/terminal/browser/xterm/xtermTerminal.js';
 
 export class TerminalHost {
     readonly element: HTMLElement & { xterm?: XtermTerminal['raw'] } = document.createElement('div');

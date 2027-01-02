@@ -14,7 +14,7 @@
         "format": "bun fmt",
         "generate:platform-api": "bun run export:platform-api && bun scripts/openapi.ts",
         "check:platform-api": "bun run generate:platform-api && git diff --exit-code -- ../api/openapi/v1.json src/lib/generated/platform-api-v1",
-        "dev": "bun dev.ts",
+        "dev": "bun server.ts",
         "test": "bun run test:platform && bun run test:editor",
         "test:platform": "bun test --parallel=4 --path-ignore-patterns='**/tests/editor/**' ./tests",
         "test:editor": "bun test ./tests/editor/*.test.ts ./tests/editor/build && bun run --shell=bun test:workbench && bun test ./tests/editor/notebook",

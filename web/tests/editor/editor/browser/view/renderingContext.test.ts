@@ -16,9 +16,9 @@ import {
     LineVisibleRanges,
     RenderingContext
 } from '@/ui/editor/view/renderingContext.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { ViewportData } from '@/vs/editor/common/viewLayout/viewLinesViewportData.js';
-import { IViewLayout, Viewport } from '@/vs/editor/common/viewModel.js';
+import { Range } from '@/editor/common/core/range.js';
+import { ViewportData } from '@/editor/common/viewLayout/viewLinesViewportData.js';
+import { IViewLayout, Viewport } from '@/editor/common/viewModel.js';
 
 suite('RenderingContext', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

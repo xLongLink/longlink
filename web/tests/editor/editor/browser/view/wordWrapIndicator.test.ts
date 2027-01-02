@@ -5,22 +5,22 @@
 
 import assert from 'assert';
 
-import { ScrollEvent } from '@/vs/base/common/scrollable.js';
+import { ScrollEvent } from '@/base/common/scrollable.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import { TestColorTheme } from '@web/tests/editor/platform/theme/common/testThemeService.js';
 import sinon from 'sinon';
 
 import { IViewLines, RenderingContext } from '@/ui/editor/view/renderingContext.js';
 import { WordWrapIndicatorOverlay } from '@/ui/editor/viewParts/wordWrapIndicator/wordWrapIndicator.js';
-import { IEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { Selection } from '@/vs/editor/common/core/selection.js';
-import { ScrollType } from '@/vs/editor/common/editorCommon.js';
-import { TextModel } from '@/vs/editor/common/model/textModel.js';
-import * as viewEvents from '@/vs/editor/common/viewEvents.js';
-import { ViewportData } from '@/vs/editor/common/viewLayout/viewLinesViewportData.js';
-import { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
-import { ViewModel } from '@/vs/editor/common/viewModel/viewModelImpl.js';
+import { IEditorOptions } from '@/editor/common/config/editorOptions.js';
+import { Range } from '@/editor/common/core/range.js';
+import { Selection } from '@/editor/common/core/selection.js';
+import { ScrollType } from '@/editor/common/editorCommon.js';
+import { TextModel } from '@/editor/common/model/textModel.js';
+import * as viewEvents from '@/editor/common/viewEvents.js';
+import { ViewportData } from '@/editor/common/viewLayout/viewLinesViewportData.js';
+import { ViewContext } from '@/editor/common/viewModel/viewContext.js';
+import { ViewModel } from '@/editor/common/viewModel/viewModelImpl.js';
 import { TestConfiguration } from '@web/tests/editor/editor/browser/config/testConfiguration.js';
 import { testViewModel } from '@web/tests/editor/editor/browser/viewModel/testViewModel.js';
 

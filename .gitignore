@@ -70,4 +70,3 @@ TEMP
 /dev/bin/
 !/web/tests/editor/build/
 /ide/node_modules/
-/web/src/ui/base/codicons/codicon/codicon.ttf

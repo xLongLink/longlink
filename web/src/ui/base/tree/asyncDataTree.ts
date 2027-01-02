@@ -3,26 +3,26 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { insertInto, splice } from '@/vs/base/common/arrays.js';
+import { insertInto, splice } from '@/base/common/arrays.js';
 import {
     CancelablePromise,
     createCancelablePromise,
     Promises,
     ThrottledDelayer,
     timeout
-} from '@/vs/base/common/async.js';
-import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { handleAsync, isCancellationError, onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { FuzzyScore } from '@/vs/base/common/filters.js';
-import { Iterable } from '@/vs/base/common/iterator.js';
-import { DisposableStore, dispose, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { ScrollEvent } from '@/vs/base/common/scrollable.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import { isIterable } from '@/vs/base/common/types.js';
-import { localize } from '@/vs/nls.js';
-import { IDragAndDropData } from '@/vs/base/browser/dnd.js';
+} from '@/base/common/async.js';
+import { CancellationToken, CancellationTokenSource } from '@/base/common/cancellation.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { handleAsync, isCancellationError, onUnexpectedError } from '@/base/common/errors.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { FuzzyScore } from '@/base/common/filters.js';
+import { Iterable } from '@/base/common/iterator.js';
+import { DisposableStore, dispose, IDisposable, toDisposable } from '@/base/common/lifecycle.js';
+import { ScrollEvent } from '@/base/common/scrollable.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import { isIterable } from '@/base/common/types.js';
+import { localize } from '@/nls.js';
+import { IDragAndDropData } from '@/base/browser/dnd.js';
 import { IContextViewProvider } from '@/ui/base/contextview/contextview.js';
 import {
     IIdentityProvider,

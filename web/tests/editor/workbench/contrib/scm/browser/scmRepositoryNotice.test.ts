@@ -5,8 +5,8 @@
 
 import assert from 'assert';
 
-import { MarkdownString } from '@/vs/base/common/htmlContent.js';
-import { constObservable, observableValue } from '@/vs/base/common/observable.js';
+import { MarkdownString } from '@/base/common/htmlContent.js';
+import { constObservable, observableValue } from '@/base/common/observable.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
@@ -22,8 +22,8 @@ import {
     ISCMResourceGroup,
     ISCMViewService,
     ViewMode
-} from '@/vs/workbench/contrib/scm/common/scm.js';
-import { SCMStructuralDiffModel } from '@/vs/workbench/contrib/scm/common/scmStructuralDiff.js';
+} from '@/workbench/contrib/scm/common/scm.js';
+import { SCMStructuralDiffModel } from '@/workbench/contrib/scm/common/scmStructuralDiff.js';
 
 suite('SCM repository notice', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

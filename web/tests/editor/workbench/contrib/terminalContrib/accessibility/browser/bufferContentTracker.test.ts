@@ -5,33 +5,33 @@
 
 import assert from 'assert';
 
-import { importXterm } from '@/vs/workbench/contrib/terminal/browser/xterm/xtermAddonImporter.js';
-import { isWindows } from '@/vs/base/common/platform.js';
+import { importXterm } from '@/workbench/contrib/terminal/browser/xterm/xtermAddonImporter.js';
+import { isWindows } from '@/base/common/platform.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IAccessibilitySignalService } from '@/vs/platform/accessibilitySignal/browser/accessibilitySignalService.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { ContextMenuService } from '@/vs/platform/contextview/browser/contextMenuService.js';
-import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
-import { ILayoutService } from '@/vs/platform/layout/browser/layoutService.js';
-import { ILoggerService, NullLogService } from '@/vs/platform/log/common/log.js';
-import { TerminalCapability } from '@/vs/platform/terminal/common/capabilities/capabilities.js';
-import { TerminalCapabilityStore } from '@/vs/platform/terminal/common/capabilities/terminalCapabilityStore.js';
-import { ITerminalLogService } from '@/vs/platform/terminal/common/terminal.js';
+import { IAccessibilitySignalService } from '@/platform/accessibilitySignal/browser/accessibilitySignalService.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { ContextMenuService } from '@/platform/contextview/browser/contextMenuService.js';
+import { IContextMenuService } from '@/platform/contextview/browser/contextView.js';
+import { ILayoutService } from '@/platform/layout/browser/layoutService.js';
+import { ILoggerService, NullLogService } from '@/platform/log/common/log.js';
+import { TerminalCapability } from '@/platform/terminal/common/capabilities/capabilities.js';
+import { TerminalCapabilityStore } from '@/platform/terminal/common/capabilities/terminalCapabilityStore.js';
+import { ITerminalLogService } from '@/platform/terminal/common/terminal.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 import { MockContextKeyService } from '@web/tests/editor/platform/keybinding/common/mockKeybindingService.js';
 import { TestThemeService } from '@web/tests/editor/platform/theme/common/testThemeService.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
 import type { Terminal } from '@xterm/xterm';
 
-import { ITerminalConfigurationService } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
-import { TerminalConfigurationService } from '@/vs/workbench/contrib/terminal/browser/terminalConfigurationService.js';
-import { writeP } from '@/vs/workbench/contrib/terminal/browser/terminalTestHelpers.js';
-import { XtermTerminal } from '@/vs/workbench/contrib/terminal/browser/xterm/xtermTerminal.js';
-import { ITerminalConfiguration } from '@/vs/workbench/contrib/terminal/common/terminal.js';
-import { BufferContentTracker } from '@/vs/workbench/contrib/terminalContrib/accessibility/browser/bufferContentTracker.js';
-import { ILifecycleService } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
+import { ITerminalConfigurationService } from '@/workbench/contrib/terminal/browser/terminal.js';
+import { TerminalConfigurationService } from '@/workbench/contrib/terminal/browser/terminalConfigurationService.js';
+import { writeP } from '@/workbench/contrib/terminal/browser/terminalTestHelpers.js';
+import { XtermTerminal } from '@/workbench/contrib/terminal/browser/xterm/xtermTerminal.js';
+import { ITerminalConfiguration } from '@/workbench/contrib/terminal/common/terminal.js';
+import { BufferContentTracker } from '@/workbench/contrib/terminalContrib/accessibility/browser/bufferContentTracker.js';
+import { ILifecycleService } from '@/workbench/services/lifecycle/common/lifecycle.js';
 import { TestLayoutService, TestLifecycleService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 import { TestLoggerService } from '@web/tests/editor/workbench/common/workbenchTestServices.js';
 

@@ -5,17 +5,17 @@
 import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
+import { ServiceCollection } from '@/platform/instantiation/common/serviceCollection.js';
 
-import { Range } from '@/vs/editor/common/core/range.js';
-import { StandardTokenType } from '@/vs/editor/common/encodedTokenAttributes.js';
-import { ILanguageService } from '@/vs/editor/common/languages/language.js';
-import { ILanguageConfigurationService } from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
+import { Range } from '@/editor/common/core/range.js';
+import { StandardTokenType } from '@/editor/common/encodedTokenAttributes.js';
+import { ILanguageService } from '@/editor/common/languages/language.js';
+import { ILanguageConfigurationService } from '@/editor/common/languages/languageConfigurationRegistry.js';
 import {
     IndentationContextProcessor,
     ProcessedIndentRulesSupport
-} from '@/vs/editor/common/languages/supports/indentationLineProcessor.js';
-import { LanguageService } from '@/vs/editor/common/services/languageService.js';
+} from '@/editor/common/languages/supports/indentationLineProcessor.js';
+import { LanguageService } from '@/editor/common/services/languageService.js';
 import { withTestCodeEditor } from '@web/tests/editor/editor/browser/testCodeEditor.js';
 import { TestLanguageConfigurationService } from '@web/tests/editor/editor/common/modes/testLanguageConfigurationService.js';
 import { createTextModel } from '@web/tests/editor/editor/common/testTextModel.js';

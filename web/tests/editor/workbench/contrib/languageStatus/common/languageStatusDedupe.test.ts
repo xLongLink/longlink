@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { dispose, IDisposable } from '@/vs/base/common/lifecycle.js';
+import { dispose, IDisposable } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 /**

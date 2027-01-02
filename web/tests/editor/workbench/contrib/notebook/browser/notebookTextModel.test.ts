@@ -5,17 +5,17 @@
 
 import assert from 'assert';
 
-import { asPromise } from '@/vs/base/common/async.js';
-import { VSBuffer } from '@/vs/base/common/buffer.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { Mimes } from '@/vs/base/common/mime.js';
+import { asPromise } from '@/base/common/async.js';
+import { VSBuffer } from '@/base/common/buffer.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { Mimes } from '@/base/common/mime.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { Position } from '@/vs/editor/common/core/position.js';
-import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { Position } from '@/editor/common/core/position.js';
+import { ILanguageService } from '@/editor/common/languages/language.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
-import { IUndoRedoService } from '@/vs/platform/undoRedo/common/undoRedo.js';
+import { IUndoRedoService } from '@/platform/undoRedo/common/undoRedo.js';
 
-import { NotebookTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
+import { NotebookTextModel } from '@/workbench/contrib/notebook/common/model/notebookTextModel.js';
 import {
     CellEditType,
     CellKind,
@@ -24,7 +24,7 @@ import {
     NotebookTextModelChangedEvent,
     NotebookTextModelWillAddRemoveEvent,
     SelectionStateType
-} from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+} from '@/workbench/contrib/notebook/common/notebookCommon.js';
 import { setupInstantiationService, TestCell, valueBytesFromString, withTestNotebook } from '@web/tests/editor/workbench/contrib/notebook/browser/testNotebookEditor.js';
 
 suite('NotebookTextModel', () => {

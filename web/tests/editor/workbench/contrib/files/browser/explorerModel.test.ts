@@ -5,14 +5,14 @@
 
 import assert from 'assert';
 
-import { join } from '@/vs/base/common/path.js';
-import { isLinux, isWindows, OS } from '@/vs/base/common/platform.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { join } from '@/base/common/path.js';
+import { isLinux, isWindows, OS } from '@/base/common/platform.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite, toResource } from '@web/tests/editor/core/common/utils.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 
-import { validateFileName } from '@/vs/workbench/contrib/files/browser/fileActions.js';
-import { ExplorerItem } from '@/vs/workbench/contrib/files/common/explorerModel.js';
+import { validateFileName } from '@/workbench/contrib/files/browser/fileActions.js';
+import { ExplorerItem } from '@/workbench/contrib/files/common/explorerModel.js';
 import { TestPathService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 import { NullFilesConfigurationService, TestFileService } from '@web/tests/editor/workbench/common/workbenchTestServices.js';
 

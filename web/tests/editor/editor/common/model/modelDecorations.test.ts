@@ -7,11 +7,11 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { EditOperation, ISingleEditOperation } from '@/vs/editor/common/core/editOperation.js';
-import { Position } from '@/vs/editor/common/core/position.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { EndOfLineSequence, IModelDeltaDecoration, TrackedRangeStickiness } from '@/vs/editor/common/model.js';
-import { TextModel } from '@/vs/editor/common/model/textModel.js';
+import { EditOperation, ISingleEditOperation } from '@/editor/common/core/editOperation.js';
+import { Position } from '@/editor/common/core/position.js';
+import { Range } from '@/editor/common/core/range.js';
+import { EndOfLineSequence, IModelDeltaDecoration, TrackedRangeStickiness } from '@/editor/common/model.js';
+import { TextModel } from '@/editor/common/model/textModel.js';
 import { createTextModel } from '@web/tests/editor/editor/common/testTextModel.js';
 
 // --------- utils

@@ -5,46 +5,46 @@
 
 import assert, { fail } from 'assert';
 
-import { asPromise, timeout } from '@/vs/base/common/async.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { type IProcessEnvironment, isWindows } from '@/vs/base/common/platform.js';
-import { count } from '@/vs/base/common/strings.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { asPromise, timeout } from '@/base/common/async.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { type IProcessEnvironment, isWindows } from '@/base/common/platform.js';
+import { count } from '@/base/common/strings.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import { runWithFakedTimers } from '@web/tests/editor/core/common/virtualScheduling/index.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
 import {
     IFileService,
     IFileStatWithMetadata,
     IResolveMetadataFileOptions
-} from '@/vs/platform/files/common/files.js';
-import { NullLogService } from '@/vs/platform/log/common/log.js';
-import { TerminalCapability } from '@/vs/platform/terminal/common/capabilities/capabilities.js';
-import { ShellEnvDetectionCapability } from '@/vs/platform/terminal/common/capabilities/shellEnvDetectionCapability.js';
-import { TerminalCapabilityStore } from '@/vs/platform/terminal/common/capabilities/terminalCapabilityStore.js';
+} from '@/platform/files/common/files.js';
+import { NullLogService } from '@/platform/log/common/log.js';
+import { TerminalCapability } from '@/platform/terminal/common/capabilities/capabilities.js';
+import { ShellEnvDetectionCapability } from '@/platform/terminal/common/capabilities/shellEnvDetectionCapability.js';
+import { TerminalCapabilityStore } from '@/platform/terminal/common/capabilities/terminalCapabilityStore.js';
 import {
     GeneralShellType,
     ITerminalLogService,
     PosixShellType,
     WindowsShellType
-} from '@/vs/platform/terminal/common/terminal.js';
+} from '@/platform/terminal/common/terminal.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 
 import {
     ITerminalCompletion,
     TerminalCompletionItemKind
-} from '@/vs/workbench/contrib/terminalContrib/suggest/browser/terminalCompletionItem.js';
+} from '@/workbench/contrib/terminalContrib/suggest/browser/terminalCompletionItem.js';
 import {
     type ITerminalCompletionProvider,
     TerminalCompletionResourceOptions,
     TerminalCompletionService
-} from '@/vs/workbench/contrib/terminalContrib/suggest/browser/terminalCompletionService.js';
+} from '@/workbench/contrib/terminalContrib/suggest/browser/terminalCompletionService.js';
 import {
     gitBashToWindowsPath,
     windowsToGitBashPath
-} from '@/vs/workbench/contrib/terminalContrib/suggest/browser/terminalGitBashHelpers.js';
-import { TerminalSuggestSettingId } from '@/vs/workbench/contrib/terminalContrib/suggest/common/terminalSuggestConfiguration.js';
+} from '@/workbench/contrib/terminalContrib/suggest/browser/terminalGitBashHelpers.js';
+import { TerminalSuggestSettingId } from '@/workbench/contrib/terminalContrib/suggest/common/terminalSuggestConfiguration.js';
 import { TestPathService, workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 import { createFileStat } from '@web/tests/editor/workbench/common/workbenchTestServices.js';
 

@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Event } from '@/vs/base/common/event.js';
-import { Iterable } from '@/vs/base/common/iterator.js';
+import { Event } from '@/base/common/event.js';
+import { Iterable } from '@/base/common/iterator.js';
 import { IIdentityProvider } from '@/ui/base/list/list.js';
 import { IIndexTreeModelOptions, IIndexTreeModelSpliceOptions, IndexTreeModel } from '@/ui/base/tree/indexTreeModel.js';
 import {

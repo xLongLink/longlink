@@ -6,10 +6,10 @@
 import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IFontTokenOptions } from '@/vs/platform/theme/common/themeService.js';
+import { IFontTokenOptions } from '@/platform/theme/common/themeService.js';
 
-import { EDITOR_FONT_DEFAULTS } from '@/vs/editor/common/config/fontInfo.js';
-import { FontStyle } from '@/vs/editor/common/encodedTokenAttributes.js';
+import { EDITOR_FONT_DEFAULTS } from '@/editor/common/config/fontInfo.js';
+import { FontStyle } from '@/editor/common/encodedTokenAttributes.js';
 import {
     classNameForFontTokenDecorations,
     ColorMap,
@@ -20,7 +20,7 @@ import {
     strcmp,
     ThemeTrieElementRule,
     TokenTheme
-} from '@/vs/editor/common/languages/supports/tokenization.js';
+} from '@/editor/common/languages/supports/tokenization.js';
 
 suite('Token font CSS', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

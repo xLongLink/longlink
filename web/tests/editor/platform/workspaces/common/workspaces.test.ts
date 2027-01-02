@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { URI } from '@/vs/base/common/uri.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 import {
@@ -18,8 +18,8 @@ import {
     isWorkspaceIdentifier,
     reviveIdentifier,
     toWorkspaceIdentifier
-} from '@/vs/platform/workspace/common/workspace.js';
-import { isStoredWorkspaceFolder } from '@/vs/platform/workspaces/common/workspaces.js';
+} from '@/platform/workspace/common/workspace.js';
+import { isStoredWorkspaceFolder } from '@/platform/workspaces/common/workspaces.js';
 import { testIWorkspace } from '@web/tests/editor/platform/workspace/common/testWorkspace.js';
 
 suite('Workspaces', () => {

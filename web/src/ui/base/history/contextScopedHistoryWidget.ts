@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { registerAndCreateHistoryNavigationContext } from '@/vs/platform/history/browser/historyNavigation.js';
+import { registerAndCreateHistoryNavigationContext } from '@/platform/history/browser/historyNavigation.js';
 import { IContextViewProvider } from '@/ui/base/contextview/contextview.js';
 import { FindInput, IFindInputOptions } from '@/ui/base/findinput/findInput.js';
 import { IReplaceInputOptions, ReplaceInput } from '@/ui/base/findinput/replaceInput.js';
 import { HistoryInputBox, IHistoryInputOptions } from '@/ui/base/inputbox/inputBox.js';
 
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
 
 export class ContextScopedHistoryInputBox extends HistoryInputBox {
     constructor(

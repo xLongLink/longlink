@@ -6,15 +6,15 @@
 import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { ICodeEditor } from '@/editor/browser/editorBrowser.js';
 
 import {
     CodeCellLayoutInfo,
     IActiveNotebookEditorDelegate
-} from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+} from '@/workbench/contrib/notebook/browser/notebookBrowser.js';
 import { CodeCellLayout } from '@/ui/features/notebook/view/cellParts/codeCell.js';
-import { CodeCellRenderTemplate } from '@/vs/workbench/contrib/notebook/browser/view/notebookRenderingCommon.js';
-import { CodeCellViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/codeCellViewModel.js';
+import { CodeCellRenderTemplate } from '@/workbench/contrib/notebook/browser/view/notebookRenderingCommon.js';
+import { CodeCellViewModel } from '@/workbench/contrib/notebook/browser/viewModel/codeCellViewModel.js';
 
 suite('CellPart', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

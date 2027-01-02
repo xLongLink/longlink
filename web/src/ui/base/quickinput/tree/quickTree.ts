@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { equals } from '@/vs/base/common/arrays.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { autorun, IReader, observableValue } from '@/vs/base/common/observable.js';
-import { setTimeout0 } from '@/vs/base/common/platform.js';
-import { localize } from '@/vs/nls.js';
+import { equals } from '@/base/common/arrays.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { autorun, IReader, observableValue } from '@/base/common/observable.js';
+import { setTimeout0 } from '@/base/common/platform.js';
+import { localize } from '@/nls.js';
 
 import {
     IQuickTree,
@@ -15,7 +15,7 @@ import {
     IQuickTreeItemButtonEvent,
     QuickInputType,
     QuickPickFocus
-} from '@/vs/platform/quickinput/common/quickInput.js';
+} from '@/platform/quickinput/common/quickInput.js';
 import { QuickInput, QuickInputUI, Visibilities } from '@/ui/base/quickinput/quickInput.js';
 import { getParentNodeState } from '@/ui/base/quickinput/tree/quickInputTree.js';
 

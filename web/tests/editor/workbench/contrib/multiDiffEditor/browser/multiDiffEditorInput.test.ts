@@ -5,43 +5,43 @@
 
 import assert from 'assert';
 
-import { DeferredPromise, timeout } from '@/vs/base/common/async.js';
-import { CancellationError, errorHandler, setUnexpectedErrorHandler } from '@/vs/base/common/errors.js';
-import { Emitter, Event, ValueWithChangeEvent } from '@/vs/base/common/event.js';
-import { IReference, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { DeferredPromise, timeout } from '@/base/common/async.js';
+import { CancellationError, errorHandler, setUnexpectedErrorHandler } from '@/base/common/errors.js';
+import { Emitter, Event, ValueWithChangeEvent } from '@/base/common/event.js';
+import { IReference, toDisposable } from '@/base/common/lifecycle.js';
 import {
     autorun,
     observableFromValueWithChangeEvent,
     observableValue,
     ValueWithChangeEventFromObservable,
     waitForState
-} from '@/vs/base/common/observable.js';
-import { URI } from '@/vs/base/common/uri.js';
+} from '@/base/common/observable.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IDiffProviderFactoryService } from '@/vs/editor/browser/widget/diffEditor/diffProviderFactoryService.js';
-import { IResolvedTextEditorModel, ITextModelService } from '@/vs/editor/common/services/resolverService.js';
+import { IDiffProviderFactoryService } from '@/editor/browser/widget/diffEditor/diffProviderFactoryService.js';
+import { IResolvedTextEditorModel, ITextModelService } from '@/editor/common/services/resolverService.js';
 import {
     ITextResourceConfigurationChangeEvent,
     ITextResourceConfigurationService
-} from '@/vs/editor/common/services/textResourceConfiguration.js';
+} from '@/editor/common/services/textResourceConfiguration.js';
 import { TestDiffProviderFactoryService } from '@web/tests/editor/editor/browser/diff/testDiffProviderFactoryService.js';
 import { createCodeEditorServices } from '@web/tests/editor/editor/browser/testCodeEditor.js';
 import { instantiateTextModel } from '@web/tests/editor/editor/common/testTextModel.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { ServiceCollection } from '@/platform/instantiation/common/serviceCollection.js';
 
-import { MultiDiffEditorInput } from '@/vs/workbench/contrib/multiDiffEditor/browser/multiDiffEditorInput.js';
+import { MultiDiffEditorInput } from '@/workbench/contrib/multiDiffEditor/browser/multiDiffEditorInput.js';
 import {
     IMultiDiffSourceResolverService,
     MultiDiffEditorItem
-} from '@/vs/workbench/contrib/multiDiffEditor/browser/multiDiffSourceResolverService.js';
+} from '@/workbench/contrib/multiDiffEditor/browser/multiDiffSourceResolverService.js';
 import {
     ITextFileEditorModelManager,
     ITextFileService,
     TextFileOperationError,
     TextFileOperationResult
-} from '@/vs/workbench/services/textfile/common/textfiles.js';
+} from '@/workbench/services/textfile/common/textfiles.js';
 
 suite('MultiDiffEditorInput', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

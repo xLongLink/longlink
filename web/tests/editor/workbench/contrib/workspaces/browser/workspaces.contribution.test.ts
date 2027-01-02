@@ -5,21 +5,21 @@
 
 import assert from 'assert';
 
-import { asPromise } from '@/vs/base/common/async.js';
-import { Event } from '@/vs/base/common/event.js';
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
-import { joinPath } from '@/vs/base/common/resources.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { asPromise } from '@/base/common/async.js';
+import { Event } from '@/base/common/event.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
+import { joinPath } from '@/base/common/resources.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IFileService, IFileStatWithMetadata } from '@/vs/platform/files/common/files.js';
-import { IQuickInputService } from '@/vs/platform/quickinput/common/quickInput.js';
-import { InMemoryStorageService } from '@/vs/platform/storage/common/storage.js';
+import { IFileService, IFileStatWithMetadata } from '@/platform/files/common/files.js';
+import { IQuickInputService } from '@/platform/quickinput/common/quickInput.js';
+import { InMemoryStorageService } from '@/platform/storage/common/storage.js';
 import { testWorkspace } from '@web/tests/editor/platform/workspace/common/testWorkspace.js';
 
-import { WorkspacesFinderContribution } from '@/vs/workbench/contrib/workspaces/browser/workspaces.contribution.js';
-import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
-import { NotificationService } from '@/vs/workbench/services/notification/common/notificationService.js';
+import { WorkspacesFinderContribution } from '@/workbench/contrib/workspaces/browser/workspaces.contribution.js';
+import { IHostService } from '@/workbench/services/host/browser/host.js';
+import { NotificationService } from '@/workbench/services/notification/common/notificationService.js';
 import { createFileStat, TestContextService } from '@web/tests/editor/workbench/common/workbenchTestServices.js';
 
 suite('WorkspacesFinderContribution', () => {

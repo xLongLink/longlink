@@ -5,11 +5,11 @@
 
 import assert from 'assert';
 
-import { URI } from '@/vs/base/common/uri.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { LogLevel } from '@/vs/platform/log/common/log.js';
+import { LogLevel } from '@/platform/log/common/log.js';
 
-import { BrowserWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/browser/environmentService.js';
+import { BrowserWorkbenchEnvironmentService } from '@/workbench/services/environment/browser/environmentService.js';
 import { TestProductService } from '@web/tests/editor/workbench/common/workbenchTestServices.js';
 
 suite('BrowserWorkbenchEnvironmentService', () => {

@@ -5,17 +5,17 @@
 
 import { deepStrictEqual } from 'assert';
 
-import { asPromise } from '@/vs/base/common/async.js';
-import { hasKey } from '@/vs/base/common/types.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { asPromise } from '@/base/common/async.js';
+import { hasKey } from '@/base/common/types.js';
+import { URI } from '@/base/common/uri.js';
 import { upcastPartial } from '@web/tests/editor/core/common/mock.js';
-import { IFileStatWithPartialMetadata } from '@/vs/platform/files/common/files.js';
-import { FileService } from '@/vs/platform/files/common/fileService.js';
+import { IFileStatWithPartialMetadata } from '@/platform/files/common/files.js';
+import { FileService } from '@/platform/files/common/fileService.js';
 
 import {
     ITerminalLinkDetector,
     TerminalLinkType
-} from '@/vs/workbench/contrib/terminalContrib/links/browser/links.js';
+} from '@/workbench/contrib/terminalContrib/links/browser/links.js';
 
 export async function assertLinkHelper(
     text: string,

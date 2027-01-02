@@ -5,21 +5,21 @@
 
 import assert from 'assert';
 
-import { Emitter } from '@/vs/base/common/event.js';
-import { Schemas } from '@/vs/base/common/network.js';
-import { ExtUri } from '@/vs/base/common/resources.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { Emitter } from '@/base/common/event.js';
+import { Schemas } from '@/base/common/network.js';
+import { ExtUri } from '@/base/common/resources.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { FileKind } from '@/vs/platform/files/common/files.js';
+import { FileKind } from '@/platform/files/common/files.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { Workspace } from '@web/tests/editor/platform/workspace/common/testWorkspace.js';
-import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
-import { IWorkspaceFoldersChangeEvent, WorkspaceFolder } from '@/vs/platform/workspace/common/workspace.js';
+import { IUriIdentityService } from '@/platform/uriIdentity/common/uriIdentity.js';
+import { IWorkspaceFoldersChangeEvent, WorkspaceFolder } from '@/platform/workspace/common/workspace.js';
 
-import { BreadcrumbsModel, FileElement } from '@/vs/workbench/browser/parts/editor/breadcrumbsModel.js';
-import { IOutlineService } from '@/vs/workbench/services/outline/browser/outline.js';
-import { IWorkspaceFolderLabelService } from '@/vs/workbench/services/workspaces/common/workspaceFolderLabelService.js';
+import { BreadcrumbsModel, FileElement } from '@/workbench/browser/parts/editor/breadcrumbsModel.js';
+import { IOutlineService } from '@/workbench/services/outline/browser/outline.js';
+import { IWorkspaceFolderLabelService } from '@/workbench/services/workspaces/common/workspaceFolderLabelService.js';
 import { TestContextService } from '@web/tests/editor/workbench/common/workbenchTestServices.js';
 import { MockLabelService } from '@web/tests/editor/workbench/services/label/common/mockLabelService.js';
 

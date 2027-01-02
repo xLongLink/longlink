@@ -4,32 +4,32 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@/ui/features/mediaPreview/media/imagePreviewEditor.css';
-import { $, append, Dimension } from '@/vs/base/browser/dom.js';
+import { $, append, Dimension } from '@/base/browser/dom.js';
 import { Button } from '@/ui/base/button/button.js';
-import { RunOnceScheduler } from '@/vs/base/common/async.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { Emitter } from '@/vs/base/common/event.js';
-import { DisposableStore, MutableDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { getMediaMime } from '@/vs/base/common/mime.js';
-import { generateUuid } from '@/vs/base/common/uuid.js';
-import { localize } from '@/vs/nls.js';
-import { ITextResourceConfigurationService } from '@/vs/editor/common/services/textResourceConfiguration.js';
-import { IEditorOptions } from '@/vs/platform/editor/common/editor.js';
-import { FileChangesEvent, FileChangeType, IFileContent, IFileService } from '@/vs/platform/files/common/files.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IStorageService } from '@/vs/platform/storage/common/storage.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
-import { defaultButtonStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { RunOnceScheduler } from '@/base/common/async.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { Emitter } from '@/base/common/event.js';
+import { DisposableStore, MutableDisposable, toDisposable } from '@/base/common/lifecycle.js';
+import { getMediaMime } from '@/base/common/mime.js';
+import { generateUuid } from '@/base/common/uuid.js';
+import { localize } from '@/nls.js';
+import { ITextResourceConfigurationService } from '@/editor/common/services/textResourceConfiguration.js';
+import { IEditorOptions } from '@/platform/editor/common/editor.js';
+import { FileChangesEvent, FileChangeType, IFileContent, IFileService } from '@/platform/files/common/files.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IStorageService } from '@/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
+import { defaultButtonStyles } from '@/platform/theme/browser/defaultStyles.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
 
 import { EditorPane } from '@/ui/workbench/parts/editor/editorPane.js';
-import { IEditorMemento, IEditorOpenContext } from '@/vs/workbench/common/editor.js';
-import { IEditorGroup, IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
-import { isGitLfsPointer } from '@/vs/workbench/contrib/mediaPreview/common/mediaPreview.js';
-import { ImagePreviewEditorInput } from '@/vs/workbench/contrib/mediaPreview/browser/imagePreviewEditorInput.js';
+import { IEditorMemento, IEditorOpenContext } from '@/workbench/common/editor.js';
+import { IEditorGroup, IEditorGroupsService } from '@/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/workbench/services/editor/common/editorService.js';
+import { isGitLfsPointer } from '@/workbench/contrib/mediaPreview/common/mediaPreview.js';
+import { ImagePreviewEditorInput } from '@/workbench/contrib/mediaPreview/browser/imagePreviewEditorInput.js';
 import { IImageViewerEditorPane, IImageViewerViewState, ImageViewer } from '@/ui/features/mediaPreview/imageViewer.js';
-import { reopenInTextEditor } from '@/vs/workbench/contrib/mediaPreview/browser/mediaPreviewErrors.js';
+import { reopenInTextEditor } from '@/workbench/contrib/mediaPreview/browser/mediaPreviewErrors.js';
 
 function isImageViewerViewState(value: unknown): value is IImageViewerViewState {
     const candidate = value as IImageViewerViewState | undefined;

@@ -11,14 +11,14 @@ import * as sinon from 'sinon';
 
 import { HorizontalPosition, IViewLines, RenderingContext } from '@/ui/editor/view/renderingContext.js';
 import { WhitespaceOverlay } from '@/ui/editor/viewParts/whitespace/whitespace.js';
-import { EditorOption, IEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
-import { CursorColumns } from '@/vs/editor/common/core/cursorColumns.js';
-import { Selection } from '@/vs/editor/common/core/selection.js';
-import { CursorChangeReason } from '@/vs/editor/common/cursorEvents.js';
-import { TextModel } from '@/vs/editor/common/model/textModel.js';
-import { ViewCursorStateChangedEvent } from '@/vs/editor/common/viewEvents.js';
-import { ViewportData } from '@/vs/editor/common/viewLayout/viewLinesViewportData.js';
-import { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
+import { EditorOption, IEditorOptions } from '@/editor/common/config/editorOptions.js';
+import { CursorColumns } from '@/editor/common/core/cursorColumns.js';
+import { Selection } from '@/editor/common/core/selection.js';
+import { CursorChangeReason } from '@/editor/common/cursorEvents.js';
+import { TextModel } from '@/editor/common/model/textModel.js';
+import { ViewCursorStateChangedEvent } from '@/editor/common/viewEvents.js';
+import { ViewportData } from '@/editor/common/viewLayout/viewLinesViewportData.js';
+import { ViewContext } from '@/editor/common/viewModel/viewContext.js';
 import { testViewModel } from '@web/tests/editor/editor/browser/viewModel/testViewModel.js';
 
 suite('WhitespaceOverlay', () => {

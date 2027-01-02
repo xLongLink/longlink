@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@/vs/base/browser/dom.js';
-import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import * as dom from '@/base/browser/dom.js';
+import { StandardKeyboardEvent } from '@/base/browser/keyboardEvent.js';
 import * as aria from '@/ui/base/aria/aria.js';
 import { MessageType } from '@/ui/base/inputbox/inputBox.js';
 import { IIdentityProvider } from '@/ui/base/list/list.js';
@@ -13,77 +13,77 @@ import {
     ITreeContextMenuEvent,
     ObjectTreeElementCollapseState
 } from '@/ui/base/tree/tree.js';
-import { asPromise, Delayer, RunOnceScheduler, Throttler } from '@/vs/base/common/async.js';
-import * as errors from '@/vs/base/common/errors.js';
-import { Event } from '@/vs/base/common/event.js';
-import { KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
+import { asPromise, Delayer, RunOnceScheduler, Throttler } from '@/base/common/async.js';
+import * as errors from '@/base/common/errors.js';
+import { Event } from '@/base/common/event.js';
+import { KeyCode, KeyMod } from '@/base/common/keyCodes.js';
 import {
     Disposable,
     DisposableMap,
     DisposableStore,
     IDisposable,
     MutableDisposable
-} from '@/vs/base/common/lifecycle.js';
-import * as network from '@/vs/base/common/network.js';
-import * as strings from '@/vs/base/common/strings.js';
-import { URI } from '@/vs/base/common/uri.js';
+} from '@/base/common/lifecycle.js';
+import * as network from '@/base/common/network.js';
+import * as strings from '@/base/common/strings.js';
+import { URI } from '@/base/common/uri.js';
 import '@/ui/features/search/media/searchview.css';
 import { getDefaultHoverDelegate } from '@/ui/base/hover/hoverDelegateFactory.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import * as nls from '@/vs/nls.js';
-import { getCodeEditor, isCodeEditor, isDiffEditor } from '@/vs/editor/browser/editorBrowser.js';
-import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import * as nls from '@/nls.js';
+import { getCodeEditor, isCodeEditor, isDiffEditor } from '@/editor/browser/editorBrowser.js';
+import { ICodeEditorService } from '@/editor/browser/services/codeEditorService.js';
 import { EmbeddedCodeEditorWidget } from '@/ui/editor/widget/codeEditor/embeddedCodeEditorWidget.js';
-import { IEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
-import { Selection } from '@/vs/editor/common/core/selection.js';
-import { IEditor } from '@/vs/editor/common/editorCommon.js';
-import { CommonFindController } from '@/vs/editor/contrib/find/browser/findController.js';
-import { MultiCursorSelectionController } from '@/vs/editor/contrib/multicursor/browser/multicursor.js';
-import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
+import { IEditorOptions } from '@/editor/common/config/editorOptions.js';
+import { Selection } from '@/editor/common/core/selection.js';
+import { IEditor } from '@/editor/common/editorCommon.js';
+import { CommonFindController } from '@/editor/contrib/find/browser/findController.js';
+import { MultiCursorSelectionController } from '@/editor/contrib/multicursor/browser/multicursor.js';
+import { IAccessibilityService } from '@/platform/accessibility/common/accessibility.js';
 import {
     AccessibilitySignal,
     IAccessibilitySignalService
-} from '@/vs/platform/accessibilitySignal/browser/accessibilitySignalService.js';
-import { IMenuService, MenuId } from '@/vs/platform/actions/common/actions.js';
-import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+} from '@/platform/accessibilitySignal/browser/accessibilitySignalService.js';
+import { IMenuService, MenuId } from '@/platform/actions/common/actions.js';
+import { ICommandService } from '@/platform/commands/common/commands.js';
 import {
     IConfigurationChangeEvent,
     IConfigurationService
-} from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IContextMenuService, IContextViewService } from '@/vs/platform/contextview/browser/contextView.js';
-import { IConfirmation, IDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
-import { FileChangesEvent, FileChangeType, IFileService } from '@/vs/platform/files/common/files.js';
-import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+} from '@/platform/configuration/common/configuration.js';
+import { IContextKey, IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IContextMenuService, IContextViewService } from '@/platform/contextview/browser/contextView.js';
+import { IConfirmation, IDialogService } from '@/platform/dialogs/common/dialogs.js';
+import { FileChangesEvent, FileChangeType, IFileService } from '@/platform/files/common/files.js';
+import { IHoverService } from '@/platform/hover/browser/hover.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { ServiceCollection } from '@/platform/instantiation/common/serviceCollection.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
 import {
     getSelectionKeyboardEvent,
     WorkbenchCompressibleAsyncDataTree
-} from '@/vs/platform/list/browser/listService.js';
-import { ILogService } from '@/vs/platform/log/common/log.js';
-import { INotificationService } from '@/vs/platform/notification/common/notification.js';
-import { IOpenerService, withSelection } from '@/vs/platform/opener/common/opener.js';
-import { IProgress, IProgressService, IProgressStep } from '@/vs/platform/progress/common/progress.js';
-import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
-import { defaultInputBoxStyles, defaultToggleStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
-import { IFileIconTheme, IThemeService } from '@/vs/platform/theme/common/themeService.js';
-import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
-import { IWorkspaceFolderLocationService } from '@/vs/platform/workspace/common/folderLocations.js';
-import { IWorkspaceContextService, WorkbenchState } from '@/vs/platform/workspace/common/workspace.js';
+} from '@/platform/list/browser/listService.js';
+import { ILogService } from '@/platform/log/common/log.js';
+import { INotificationService } from '@/platform/notification/common/notification.js';
+import { IOpenerService, withSelection } from '@/platform/opener/common/opener.js';
+import { IProgress, IProgressService, IProgressStep } from '@/platform/progress/common/progress.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
+import { defaultInputBoxStyles, defaultToggleStyles } from '@/platform/theme/browser/defaultStyles.js';
+import { IFileIconTheme, IThemeService } from '@/platform/theme/common/themeService.js';
+import { IUriIdentityService } from '@/platform/uriIdentity/common/uriIdentity.js';
+import { IWorkspaceFolderLocationService } from '@/platform/workspace/common/folderLocations.js';
+import { IWorkspaceContextService, WorkbenchState } from '@/platform/workspace/common/workspace.js';
 
-import { OpenFolderAction } from '@/vs/workbench/browser/actions/workspaceActions.js';
-import { ResourceListDnDHandler } from '@/vs/workbench/browser/dnd.js';
+import { OpenFolderAction } from '@/workbench/browser/actions/workspaceActions.js';
+import { ResourceListDnDHandler } from '@/workbench/browser/dnd.js';
 import { ResourceLabels } from '@/ui/workbench/labels.js';
 import { IViewPaneOptions, ViewPane } from '@/ui/workbench/parts/views/viewPane.js';
-import { IEditorPane } from '@/vs/workbench/common/editor.js';
-import { Memento } from '@/vs/workbench/common/memento.js';
-import { IViewDescriptorService } from '@/vs/workbench/common/views.js';
-import { ACTIVE_GROUP, IEditorService, SIDE_GROUP } from '@/vs/workbench/services/editor/common/editorService.js';
-import { IPreferencesService, ISettingsEditorOptions } from '@/vs/workbench/services/preferences/common/preferences.js';
-import { ITextQueryBuilderOptions, QueryBuilder } from '@/vs/workbench/services/search/common/queryBuilder.js';
+import { IEditorPane } from '@/workbench/common/editor.js';
+import { Memento } from '@/workbench/common/memento.js';
+import { IViewDescriptorService } from '@/workbench/common/views.js';
+import { ACTIVE_GROUP, IEditorService, SIDE_GROUP } from '@/workbench/services/editor/common/editorService.js';
+import { IPreferencesService, ISettingsEditorOptions } from '@/workbench/services/preferences/common/preferences.js';
+import { ITextQueryBuilderOptions, QueryBuilder } from '@/workbench/services/search/common/queryBuilder.js';
 import {
     IPatternInfo,
     isAIKeyword,
@@ -96,29 +96,29 @@ import {
     SemanticSearchBehavior,
     TextSearchCompleteMessageType,
     ViewMode
-} from '@/vs/workbench/services/search/common/search.js';
-import { AISearchKeyword, TextSearchCompleteMessage } from '@/vs/workbench/services/search/common/searchExtTypes.js';
-import { ITextFileService } from '@/vs/workbench/services/textfile/common/textfiles.js';
+} from '@/workbench/services/search/common/search.js';
+import { AISearchKeyword, TextSearchCompleteMessage } from '@/workbench/services/search/common/searchExtTypes.js';
+import { ITextFileService } from '@/workbench/services/textfile/common/textfiles.js';
 import { NotebookEditor } from '@/ui/features/notebook/notebookEditor.js';
-import { INotebookService } from '@/vs/workbench/contrib/notebook/common/notebookService.js';
-import { ISCMRepository, ISCMService } from '@/vs/workbench/contrib/scm/common/scm.js';
-import { createEditorFromSearchResult } from '@/vs/workbench/contrib/searchEditor/browser/searchEditorActions.js';
-import * as Constants from '@/vs/workbench/contrib/search/common/constants.js';
+import { INotebookService } from '@/workbench/contrib/notebook/common/notebookService.js';
+import { ISCMRepository, ISCMService } from '@/workbench/contrib/scm/common/scm.js';
+import { createEditorFromSearchResult } from '@/workbench/contrib/searchEditor/browser/searchEditorActions.js';
+import * as Constants from '@/workbench/contrib/search/common/constants.js';
 import {
     getOutOfWorkspaceEditorResources,
     getSearchNoResultsActions,
     SearchStateKey,
     SearchUIState
-} from '@/vs/workbench/contrib/search/common/search.js';
-import { ISearchHistoryService, ISearchHistoryValues, SearchHistoryService } from '@/vs/workbench/contrib/search/common/searchHistoryService.js';
-import { AIFolderMatchWorkspaceRootImpl } from '@/vs/workbench/contrib/search/browser/AISearch/aiSearchModel.js';
-import { INotebookFileInstanceMatch, isIMatchInNotebook } from '@/vs/workbench/contrib/search/browser/notebookSearch/notebookSearchModelBase.js';
+} from '@/workbench/contrib/search/common/search.js';
+import { ISearchHistoryService, ISearchHistoryValues, SearchHistoryService } from '@/workbench/contrib/search/common/searchHistoryService.js';
+import { AIFolderMatchWorkspaceRootImpl } from '@/workbench/contrib/search/browser/AISearch/aiSearchModel.js';
+import { INotebookFileInstanceMatch, isIMatchInNotebook } from '@/workbench/contrib/search/browser/notebookSearch/notebookSearchModelBase.js';
 import { ExcludePatternInputWidget, IncludePatternInputWidget } from '@/ui/features/search/patternInputWidget.js';
-import { IReplaceService } from '@/vs/workbench/contrib/search/browser/replace.js';
-import { IFindInFilesArgs } from '@/vs/workbench/contrib/search/browser/searchActionsBase.js';
-import { forcedExpandRecursively } from '@/vs/workbench/contrib/search/browser/searchActionsTopBar.js';
-import { searchMatchComparer } from '@/vs/workbench/contrib/search/browser/searchCompare.js';
-import { searchDetailsIcon } from '@/vs/workbench/contrib/search/browser/searchIcons.js';
+import { IReplaceService } from '@/workbench/contrib/search/browser/replace.js';
+import { IFindInFilesArgs } from '@/workbench/contrib/search/browser/searchActionsBase.js';
+import { forcedExpandRecursively } from '@/workbench/contrib/search/browser/searchActionsTopBar.js';
+import { searchMatchComparer } from '@/workbench/contrib/search/browser/searchCompare.js';
+import { searchDetailsIcon } from '@/workbench/contrib/search/browser/searchIcons.js';
 import { renderSearchMessage } from '@/ui/features/search/searchMessage.js';
 import {
     FileMatchRenderer,
@@ -148,8 +148,8 @@ import {
     ITextSearchHeading,
     RenderableMatch,
     SearchModelLocation
-} from '@/vs/workbench/contrib/search/browser/searchTreeModel/searchTreeCommon.js';
-import { ISearchViewModelWorkbenchService } from '@/vs/workbench/contrib/search/browser/searchTreeModel/searchViewModelWorkbenchService.js';
+} from '@/workbench/contrib/search/browser/searchTreeModel/searchTreeCommon.js';
+import { ISearchViewModelWorkbenchService } from '@/workbench/contrib/search/browser/searchTreeModel/searchViewModelWorkbenchService.js';
 import { SearchWidget } from '@/ui/features/search/searchWidget.js';
 
 const $ = dom.$;

@@ -5,11 +5,11 @@
 
 import assert from 'assert';
 
-import { writeUInt16LE } from '@/vs/base/common/buffer.js';
-import { CharCode } from '@/vs/base/common/charCode.js';
+import { writeUInt16LE } from '@/base/common/buffer.js';
+import { CharCode } from '@/base/common/charCode.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { decodeUTF16LE, StringBuilder } from '@/vs/editor/common/core/stringBuilder.js';
+import { decodeUTF16LE, StringBuilder } from '@/editor/common/core/stringBuilder.js';
 
 suite('decodeUTF16LE', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

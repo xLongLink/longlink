@@ -20,9 +20,9 @@ import {
     SerializableGrid,
     Sizing
 } from '@/ui/base/grid/grid.js';
-import { Event } from '@/vs/base/common/event.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { deepClone } from '@/vs/base/common/objects.js';
+import { Event } from '@/base/common/event.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { deepClone } from '@/base/common/objects.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import { nodesToArrays, TestView } from '@web/tests/editor/core/browser/ui/grid/util.js';
 

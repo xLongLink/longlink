@@ -5,28 +5,28 @@
 
 import assert from 'assert';
 
-import { DeferredPromise } from '@/vs/base/common/async.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { Emitter } from '@/vs/base/common/event.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { DeferredPromise } from '@/base/common/async.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { Emitter } from '@/base/common/event.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import { createTextModel } from '@web/tests/editor/editor/common/testTextModel.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 import { MockKeybindingService } from '@web/tests/editor/platform/keybinding/common/mockKeybindingService.js';
 
-import { CellStatusBarLanguageDetectionProvider } from '@/vs/workbench/contrib/notebook/browser/contrib/cellStatusBar/statusBarProviders.js';
-import { NotebookTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
-import { CellKind } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { CellStatusBarLanguageDetectionProvider } from '@/workbench/contrib/notebook/browser/contrib/cellStatusBar/statusBarProviders.js';
+import { NotebookTextModel } from '@/workbench/contrib/notebook/common/model/notebookTextModel.js';
+import { CellKind } from '@/workbench/contrib/notebook/common/notebookCommon.js';
 import {
     INotebookKernel,
     INotebookKernelService
-} from '@/vs/workbench/contrib/notebook/common/notebookKernelService.js';
-import { INotebookService } from '@/vs/workbench/contrib/notebook/common/notebookService.js';
-import { ILanguageDetectionService } from '@/vs/workbench/services/languageDetection/common/languageDetectionWorkerService.js';
+} from '@/workbench/contrib/notebook/common/notebookKernelService.js';
+import { INotebookService } from '@/workbench/contrib/notebook/common/notebookService.js';
+import { ILanguageDetectionService } from '@/workbench/services/languageDetection/common/languageDetectionWorkerService.js';
 import { setupInstantiationService } from '@web/tests/editor/workbench/contrib/notebook/browser/testNotebookEditor.js';
 
 suite('Notebook cell language detection lifetime', () => {

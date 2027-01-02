@@ -5,16 +5,16 @@
 
 import assert from 'assert';
 
-import { ResourceMap } from '@/vs/base/common/map.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { ResourceMap } from '@/base/common/map.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { PastePayload } from '@/vs/editor/browser/editorBrowser.js';
-import { CursorsController } from '@/vs/editor/common/cursor/cursor.js';
-import { Handler, ITriggerEditorOperationEvent } from '@/vs/editor/common/editorCommon.js';
+import { PastePayload } from '@/editor/browser/editorBrowser.js';
+import { CursorsController } from '@/editor/common/cursor/cursor.js';
+import { Handler, ITriggerEditorOperationEvent } from '@/editor/common/editorCommon.js';
 
-import { NotebookMultiCursorController } from '@/vs/workbench/contrib/notebook/browser/contrib/multicursor/notebookMulticursor.js';
-import { ICellViewModel } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { NotebookMultiCursorController } from '@/workbench/contrib/notebook/browser/contrib/multicursor/notebookMulticursor.js';
+import { ICellViewModel } from '@/workbench/contrib/notebook/browser/notebookBrowser.js';
 
 interface TestNotebookMultiCursorController {
     handleEditorOperationEvent(event: ITriggerEditorOperationEvent): void;

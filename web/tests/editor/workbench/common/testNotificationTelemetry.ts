@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { NullTelemetryServiceShape } from '@/vs/platform/telemetry/common/telemetryUtils.js';
+import { NullTelemetryServiceShape } from '@/platform/telemetry/common/telemetryUtils.js';
 
 export class TestNotificationTelemetryService extends NullTelemetryServiceShape {
     readonly events: { readonly eventName: string; readonly data: Record<string, unknown> }[] = [];

@@ -5,18 +5,18 @@
 
 import assert from 'assert';
 
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { Schemas } from '@/vs/base/common/network.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { Schemas } from '@/base/common/network.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ITextModel } from '@/vs/editor/common/model.js';
-import { IModelService } from '@/vs/editor/common/services/model.js';
-import { isIMenuItem, MenuId, MenuRegistry } from '@/vs/platform/actions/common/actions.js';
-import { CommandsRegistry } from '@/vs/platform/commands/common/commands.js';
-import { ContextKeyService } from '@/vs/platform/contextkey/browser/contextKeyService.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ITextModel } from '@/editor/common/model.js';
+import { IModelService } from '@/editor/common/services/model.js';
+import { isIMenuItem, MenuId, MenuRegistry } from '@/platform/actions/common/actions.js';
+import { CommandsRegistry } from '@/platform/commands/common/commands.js';
+import { ContextKeyService } from '@/platform/contextkey/browser/contextKeyService.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { ServicesAccessor } from '@/platform/instantiation/common/instantiation.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { testIWorkspace } from '@web/tests/editor/platform/workspace/common/testWorkspace.js';
 import {
@@ -25,28 +25,28 @@ import {
     toWorkspaceFolder,
     WorkbenchMode,
     WorkbenchState
-} from '@/vs/platform/workspace/common/workspace.js';
-import '@/vs/workbench/browser/actions/layoutActions.js';
-import '@/vs/workbench/browser/parts/auxiliarybar/auxiliaryBarActions.js';
-import { WorkbenchContextKeysHandler } from '@/vs/workbench/browser/contextkeys.js';
-import { DEFAULT_EDITOR_PART_OPTIONS } from '@/vs/workbench/browser/parts/editor/editor.js';
+} from '@/platform/workspace/common/workspace.js';
+import '@/workbench/browser/actions/layoutActions.js';
+import '@/workbench/browser/parts/auxiliarybar/auxiliaryBarActions.js';
+import { WorkbenchContextKeysHandler } from '@/workbench/browser/contextkeys.js';
+import { DEFAULT_EDITOR_PART_OPTIONS } from '@/workbench/browser/parts/editor/editor.js';
 import {
     canSwitchUntitledEditor,
     VirtualWorkspaceContext,
     WorkbenchModeContext,
     WorkbenchScopeContext,
     WorkspaceHasVirtualContentContext
-} from '@/vs/workbench/common/contextkeys.js';
-import { DEFAULT_EDITOR_ASSOCIATION, EditorInputCapabilities } from '@/vs/workbench/common/editor.js';
-import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
-import { SideBySideEditorInput } from '@/vs/workbench/common/editor/sideBySideEditorInput.js';
-import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+} from '@/workbench/common/contextkeys.js';
+import { DEFAULT_EDITOR_ASSOCIATION, EditorInputCapabilities } from '@/workbench/common/editor.js';
+import { EditorInput } from '@/workbench/common/editor/editorInput.js';
+import { SideBySideEditorInput } from '@/workbench/common/editor/sideBySideEditorInput.js';
+import { IEditorGroupsService } from '@/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/workbench/services/editor/common/editorService.js';
 import {
     IPartVisibilityChangeEvent,
     IWorkbenchLayoutService,
     Parts
-} from '@/vs/workbench/services/layout/browser/layoutService.js';
+} from '@/workbench/services/layout/browser/layoutService.js';
 import { TestLayoutService, workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 
 suite('Workbench Context Keys', () => {

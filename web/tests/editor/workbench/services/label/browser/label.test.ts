@@ -5,26 +5,26 @@
 
 import assert from 'assert';
 
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { Schemas } from '@/vs/base/common/network.js';
-import { sep } from '@/vs/base/common/path.js';
-import { isWindows } from '@/vs/base/common/platform.js';
-import * as resources from '@/vs/base/common/resources.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { Schemas } from '@/base/common/network.js';
+import { sep } from '@/base/common/path.js';
+import { isWindows } from '@/base/common/platform.js';
+import * as resources from '@/base/common/resources.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ResourceLabelFormatter, Verbosity } from '@/vs/platform/label/common/label.js';
-import { StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+import { ResourceLabelFormatter, Verbosity } from '@/platform/label/common/label.js';
+import { StorageScope, StorageTarget } from '@/platform/storage/common/storage.js';
 import { TestWorkspace, Workspace } from '@web/tests/editor/platform/workspace/common/testWorkspace.js';
-import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
+import { IUriIdentityService } from '@/platform/uriIdentity/common/uriIdentity.js';
 import {
     WorkbenchMode,
     Workspace as BaseWorkspace,
     WorkspaceFolder
-} from '@/vs/platform/workspace/common/workspace.js';
+} from '@/platform/workspace/common/workspace.js';
 
-import { Memento } from '@/vs/workbench/common/memento.js';
-import { LabelService } from '@/vs/workbench/services/label/common/labelService.js';
+import { Memento } from '@/workbench/common/memento.js';
+import { LabelService } from '@/workbench/services/label/common/labelService.js';
 import {
     TestEnvironmentService,
     TestLifecycleService,

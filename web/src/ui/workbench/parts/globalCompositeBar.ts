@@ -14,37 +14,37 @@ import {
     getWindow,
     hide,
     show
-} from '@/vs/base/browser/dom.js';
-import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
-import { StandardMouseEvent } from '@/vs/base/browser/mouseEvent.js';
-import { EventType as TouchEventType, GestureEvent } from '@/vs/base/browser/touch.js';
-import { mainWindow } from '@/vs/base/browser/window.js';
+} from '@/base/browser/dom.js';
+import { StandardKeyboardEvent } from '@/base/browser/keyboardEvent.js';
+import { StandardMouseEvent } from '@/base/browser/mouseEvent.js';
+import { EventType as TouchEventType, GestureEvent } from '@/base/browser/touch.js';
+import { mainWindow } from '@/base/browser/window.js';
 import { ActionBar, ActionsOrientation } from '@/ui/base/actionbar/actionbar.js';
 import { IBaseActionViewItemOptions } from '@/ui/base/actionbar/actionViewItems.js';
 import { AnchorAlignment, AnchorAxisAlignment } from '@/ui/base/contextview/contextview.js';
-import { Action, IAction, Separator, SubmenuAction, toAction } from '@/vs/base/common/actions.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { KeyCode } from '@/vs/base/common/keyCodes.js';
-import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import { isString } from '@/vs/base/common/types.js';
-import { localize } from '@/vs/nls.js';
+import { Action, IAction, Separator, SubmenuAction, toAction } from '@/base/common/actions.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { KeyCode } from '@/base/common/keyCodes.js';
+import { Disposable, DisposableStore } from '@/base/common/lifecycle.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import { isString } from '@/base/common/types.js';
+import { localize } from '@/nls.js';
 import { getActionBarActions } from '@/ui/base/actions/menuEntryActionViewItem.js';
-import { IMenu, IMenuService, MenuId } from '@/vs/platform/actions/common/actions.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
-import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { registerIcon } from '@/vs/platform/theme/common/iconRegistry.js';
-import { IColorTheme, IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { IMenu, IMenuService, MenuId } from '@/platform/actions/common/actions.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/platform/contextview/browser/contextView.js';
+import { IHoverService } from '@/platform/hover/browser/hover.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { registerIcon } from '@/platform/theme/common/iconRegistry.js';
+import { IColorTheme, IThemeService } from '@/platform/theme/common/themeService.js';
 
-import { ACCOUNTS_ACTIVITY_ID, ACCOUNTS_AVATAR_SETTING } from '@/vs/workbench/common/activity.js';
-import { ACTIVITY_BAR_BADGE_BACKGROUND, ACTIVITY_BAR_BADGE_FOREGROUND } from '@/vs/workbench/common/theme.js';
-import { IActivityService } from '@/vs/workbench/services/activity/common/activity.js';
-import { IBrowserWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/browser/environmentService.js';
-import { IUserDataProfileService } from '@/vs/workbench/services/userDataProfile/common/userDataProfile.js';
+import { ACCOUNTS_ACTIVITY_ID, ACCOUNTS_AVATAR_SETTING } from '@/workbench/common/activity.js';
+import { ACTIVITY_BAR_BADGE_BACKGROUND, ACTIVITY_BAR_BADGE_FOREGROUND } from '@/workbench/common/theme.js';
+import { IActivityService } from '@/workbench/services/activity/common/activity.js';
+import { IBrowserWorkbenchEnvironmentService } from '@/workbench/services/environment/browser/environmentService.js';
+import { IUserDataProfileService } from '@/workbench/services/userDataProfile/common/userDataProfile.js';
 import { WORKBENCH_MENU_MOTION_CLASS, workbenchMenuCloseAnimation } from '@/ui/workbench/actions/menuMotion.js';
 import {
     CompositeBarAction,

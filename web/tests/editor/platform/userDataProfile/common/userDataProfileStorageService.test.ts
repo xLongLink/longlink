@@ -5,16 +5,16 @@
 
 import assert from 'assert';
 
-import { asPromise } from '@/vs/base/common/async.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { asPromise } from '@/base/common/async.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { URI } from '@/base/common/uri.js';
 import {
     InMemoryStorageDatabase,
     IStorageItemsChangeEvent,
     IUpdateRequest,
     Storage
-} from '@/vs/base/parts/storage/common/storage.js';
+} from '@/base/parts/storage/common/storage.js';
 import { runWithFakedTimers } from '@web/tests/editor/core/common/timeTravelScheduler.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
@@ -23,12 +23,12 @@ import {
     loadKeyTargets,
     StorageTarget,
     TARGET_KEY
-} from '@/vs/platform/storage/common/storage.js';
-import { IUserDataProfile, toUserDataProfile } from '@/vs/platform/userDataProfile/common/userDataProfile.js';
+} from '@/platform/storage/common/storage.js';
+import { IUserDataProfile, toUserDataProfile } from '@/platform/userDataProfile/common/userDataProfile.js';
 import {
     AbstractUserDataProfileStorageService,
     IUserDataProfileStorageService
-} from '@/vs/platform/userDataProfile/common/userDataProfileStorageService.js';
+} from '@/platform/userDataProfile/common/userDataProfileStorageService.js';
 
 class TestStorageDatabase extends InMemoryStorageDatabase {
     private readonly _onDidChangeItemsExternal = new Emitter<IStorageItemsChangeEvent>();

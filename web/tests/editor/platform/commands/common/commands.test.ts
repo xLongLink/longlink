@@ -4,10 +4,10 @@
  *--------------------------------------------------------------------------------------------*/
 import assert from 'assert';
 
-import { combinedDisposable } from '@/vs/base/common/lifecycle.js';
+import { combinedDisposable } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { CommandsRegistry } from '@/vs/platform/commands/common/commands.js';
+import { CommandsRegistry } from '@/platform/commands/common/commands.js';
 
 suite('Command Tests', function () {
     ensureNoDisposablesAreLeakedInTestSuite();

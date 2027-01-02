@@ -5,15 +5,15 @@
 
 import assert from 'assert';
 
-import { asPromise } from '@/vs/base/common/async.js';
-import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { asPromise } from '@/base/common/async.js';
+import { VSBuffer } from '@/base/common/buffer.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ResourceTextEdit } from '@/vs/editor/browser/services/bulkEditService.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { ILanguageService } from '@/vs/editor/common/languages/language.js';
-import { ValidAnnotatedEditOperation } from '@/vs/editor/common/model.js';
+import { ResourceTextEdit } from '@/editor/browser/services/bulkEditService.js';
+import { Range } from '@/editor/common/core/range.js';
+import { ILanguageService } from '@/editor/common/languages/language.js';
+import { ValidAnnotatedEditOperation } from '@/editor/common/model.js';
 
-import { ResourceNotebookCellEdit } from '@/vs/workbench/contrib/bulkEdit/browser/bulkCellEdits.js';
+import { ResourceNotebookCellEdit } from '@/workbench/contrib/bulkEdit/browser/bulkCellEdits.js';
 import {
     changeCellToKind,
     computeCellLinesContents,
@@ -22,12 +22,12 @@ import {
     joinNotebookCells,
     moveCellRange,
     runDeleteAction
-} from '@/vs/workbench/contrib/notebook/browser/controller/cellOperations.js';
+} from '@/workbench/contrib/notebook/browser/controller/cellOperations.js';
 import {
     FoldingModel,
     updateFoldingStateAtIndex
-} from '@/vs/workbench/contrib/notebook/browser/viewModel/foldingModel.js';
-import { CellEditType, CellKind, SelectionStateType } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+} from '@/workbench/contrib/notebook/browser/viewModel/foldingModel.js';
+import { CellEditType, CellKind, SelectionStateType } from '@/workbench/contrib/notebook/common/notebookCommon.js';
 import { withTestNotebook } from '@web/tests/editor/workbench/contrib/notebook/browser/testNotebookEditor.js';
 
 suite('CellOperations', () => {

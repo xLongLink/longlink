@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@/ui/workbench/services/suggest/media/suggest.css';
-import * as dom from '@/vs/base/browser/dom.js';
+import * as dom from '@/base/browser/dom.js';
 import { status } from '@/ui/base/aria/aria.js';
 import { IListEvent, IListGestureEvent, IListMouseEvent } from '@/ui/base/list/list.js';
 import { IListStyles, List } from '@/ui/base/list/listWidget.js';
@@ -14,29 +14,29 @@ import {
     createCancelablePromise,
     disposableTimeout,
     TimeoutTimer
-} from '@/vs/base/common/async.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Emitter, Event, PauseableEmitter } from '@/vs/base/common/event.js';
-import { Disposable, IDisposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
-import { clamp } from '@/vs/base/common/numbers.js';
-import { isWindows } from '@/vs/base/common/platform.js';
-import * as strings from '@/vs/base/common/strings.js';
-import { localize } from '@/vs/nls.js';
+} from '@/base/common/async.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { Emitter, Event, PauseableEmitter } from '@/base/common/event.js';
+import { Disposable, IDisposable, MutableDisposable } from '@/base/common/lifecycle.js';
+import { clamp } from '@/base/common/numbers.js';
+import { isWindows } from '@/base/common/platform.js';
+import * as strings from '@/base/common/strings.js';
+import { localize } from '@/nls.js';
 import {
     editorSuggestWidgetForeground,
     editorSuggestWidgetSelectedBackground
 } from '@/ui/editor/suggest/suggestWidget.js';
 import { SuggestWidgetStatus } from '@/ui/editor/suggest/suggestWidgetStatus.js';
-import { MenuId } from '@/vs/platform/actions/common/actions.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKey, IContextKeyService, RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
-import { getListStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
-import { activeContrastBorder, focusBorder } from '@/vs/platform/theme/common/colorRegistry.js';
+import { MenuId } from '@/platform/actions/common/actions.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextKey, IContextKeyService, RawContextKey } from '@/platform/contextkey/common/contextkey.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/platform/storage/common/storage.js';
+import { getListStyles } from '@/platform/theme/browser/defaultStyles.js';
+import { activeContrastBorder, focusBorder } from '@/platform/theme/common/colorRegistry.js';
 
-import { SimpleCompletionItem } from '@/vs/workbench/services/suggest/browser/simpleCompletionItem.js';
-import { LineContext, SimpleCompletionModel } from '@/vs/workbench/services/suggest/browser/simpleCompletionModel.js';
+import { SimpleCompletionItem } from '@/workbench/services/suggest/browser/simpleCompletionItem.js';
+import { LineContext, SimpleCompletionModel } from '@/workbench/services/suggest/browser/simpleCompletionModel.js';
 import {
     canExpandCompletionItem,
     SimpleSuggestDetailsOverlay,

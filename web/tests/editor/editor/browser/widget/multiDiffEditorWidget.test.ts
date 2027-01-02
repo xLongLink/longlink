@@ -5,57 +5,57 @@
 
 import assert from 'assert';
 
-import { Dimension, getWindow } from '@/vs/base/browser/dom.js';
+import { Dimension, getWindow } from '@/base/browser/dom.js';
 import { Button } from '@/ui/base/button/button.js';
-import { DeferredPromise, installFakeRunWhenIdle, timeout } from '@/vs/base/common/async.js';
-import { Emitter, Event, ValueWithChangeEvent } from '@/vs/base/common/event.js';
-import { Disposable, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { autorun, constObservable, waitForState } from '@/vs/base/common/observable.js';
-import { BaseObservable } from '@/vs/base/common/observableInternal/observables/baseObservable.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { DeferredPromise, installFakeRunWhenIdle, timeout } from '@/base/common/async.js';
+import { Emitter, Event, ValueWithChangeEvent } from '@/base/common/event.js';
+import { Disposable, toDisposable } from '@/base/common/lifecycle.js';
+import { autorun, constObservable, waitForState } from '@/base/common/observable.js';
+import { BaseObservable } from '@/base/common/observableInternal/observables/baseObservable.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import { runWithFakedTimers } from '@web/tests/editor/core/common/virtualScheduling/index.js';
-import { AccessibilitySupport } from '@/vs/platform/accessibility/common/accessibility.js';
-import { IAccessibilitySignalService } from '@/vs/platform/accessibilitySignal/browser/accessibilitySignalService.js';
+import { AccessibilitySupport } from '@/platform/accessibility/common/accessibility.js';
+import { IAccessibilitySignalService } from '@/platform/accessibilitySignal/browser/accessibilitySignalService.js';
 import {
     IActionViewItemService,
     NullActionViewItemService
-} from '@/vs/platform/actions/browser/actionViewItemService.js';
-import { IMenu, IMenuService } from '@/vs/platform/actions/common/actions.js';
-import { ConfigurationTarget, IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
-import { emptyProgressRunner, IEditorProgressService } from '@/vs/platform/progress/common/progress.js';
-import { InMemoryStorageService, IStorageService } from '@/vs/platform/storage/common/storage.js';
+} from '@/platform/actions/browser/actionViewItemService.js';
+import { IMenu, IMenuService } from '@/platform/actions/common/actions.js';
+import { ConfigurationTarget, IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { ServiceCollection } from '@/platform/instantiation/common/serviceCollection.js';
+import { emptyProgressRunner, IEditorProgressService } from '@/platform/progress/common/progress.js';
+import { InMemoryStorageService, IStorageService } from '@/platform/storage/common/storage.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import {
     IUserInteractionService,
     MockUserInteractionService
-} from '@/vs/platform/userInteraction/browser/userInteractionService.js';
+} from '@/platform/userInteraction/browser/userInteractionService.js';
 import sinon from 'sinon';
 
-import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { ICodeEditor } from '@/editor/browser/editorBrowser.js';
 import { DiffEditorWidget } from '@/ui/editor/widget/diffEditor/diffEditorWidget.js';
-import { IDiffProviderFactoryService } from '@/vs/editor/browser/widget/diffEditor/diffProviderFactoryService.js';
-import { RefCounted } from '@/vs/editor/browser/widget/diffEditor/utils.js';
+import { IDiffProviderFactoryService } from '@/editor/browser/widget/diffEditor/diffProviderFactoryService.js';
+import { RefCounted } from '@/editor/browser/widget/diffEditor/utils.js';
 import {
     DiffItemSource,
     IDocumentDiffItem,
     IMultiDiffEditorModel
-} from '@/vs/editor/browser/widget/multiDiffEditor/model.js';
+} from '@/editor/browser/widget/multiDiffEditor/model.js';
 import {
     getMultiDiffEditorVariantConfiguration,
     multiDiffEditorVariants
-} from '@/vs/editor/browser/widget/multiDiffEditor/multiDiffEditorOptions.js';
+} from '@/editor/browser/widget/multiDiffEditor/multiDiffEditorOptions.js';
 import { MultiDiffEditorWidget } from '@/ui/editor/widget/multiDiffEditor/multiDiffEditorWidget.js';
-import { IWorkbenchUIElementFactory } from '@/vs/editor/browser/widget/multiDiffEditor/workbenchUIElementFactory.js';
-import { EditorOption, IDiffEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
-import { Position } from '@/vs/editor/common/core/position.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { IDocumentDiff, IDocumentDiffProvider } from '@/vs/editor/common/diff/documentDiffProvider.js';
-import { DetailedLineRangeMapping } from '@/vs/editor/common/diff/rangeMapping.js';
-import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
-import { MULTI_DIFF_EDITOR_SYNC_SPLIT_VIEW_SETTING } from '@/vs/editor/common/multiDiffEditor.js';
+import { IWorkbenchUIElementFactory } from '@/editor/browser/widget/multiDiffEditor/workbenchUIElementFactory.js';
+import { EditorOption, IDiffEditorOptions } from '@/editor/common/config/editorOptions.js';
+import { Position } from '@/editor/common/core/position.js';
+import { Range } from '@/editor/common/core/range.js';
+import { IDocumentDiff, IDocumentDiffProvider } from '@/editor/common/diff/documentDiffProvider.js';
+import { DetailedLineRangeMapping } from '@/editor/common/diff/rangeMapping.js';
+import { EditorContextKeys } from '@/editor/common/editorContextKeys.js';
+import { MULTI_DIFF_EDITOR_SYNC_SPLIT_VIEW_SETTING } from '@/editor/common/multiDiffEditor.js';
 import { instantiateTextModel } from '@web/tests/editor/editor/common/testTextModel.js';
 import { TestDiffProviderFactoryService } from '@web/tests/editor/editor/browser/diff/testDiffProviderFactoryService.js';
 import { createCodeEditorServices } from '@web/tests/editor/editor/browser/testCodeEditor.js';

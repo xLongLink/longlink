@@ -5,10 +5,10 @@
 
 import assert from 'assert';
 
-import { URI } from '@/vs/base/common/uri.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { LanguagesRegistry } from '@/vs/editor/common/services/languagesRegistry.js';
+import { LanguagesRegistry } from '@/editor/common/services/languagesRegistry.js';
 
 suite('LanguagesRegistry', () => {
     ensureNoDisposablesAreLeakedInTestSuite();
