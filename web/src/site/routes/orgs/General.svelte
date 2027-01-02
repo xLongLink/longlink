@@ -6,11 +6,13 @@
         organization,
         role,
         base,
+        account,
         leave
     }: {
         organization: Awaited<ReturnType<typeof membership>>['organization'];
         role: Awaited<ReturnType<typeof membership>>['role'];
         base: string;
+        account: string;
         leave: () => void;
     } = $props();
 </script>
@@ -23,7 +25,7 @@
         label="Delete organization"
         question={`Permanently delete ${organization.name} and its data?`}
         submit={async () => {
-            await api(base, 'DELETE');
+            await api(base, 'DELETE', undefined, undefined, account);
             leave();
         }}
     />

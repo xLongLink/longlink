@@ -105,6 +105,7 @@ function promptSignIn(refresh: (verified: User) => Promise<void> = (verified) =>
 
 function setUser(value: User | null) {
     if (user?.id !== value?.id) {
+        cancelMembershipRefreshes();
         clearShell();
         organizations = [];
         preferences?.dispose();
@@ -140,6 +141,13 @@ function membershipNavigation(target: SiteRoute) {
 }
 
 let membershipVersion = 0;
+let membershipRefreshes = new AbortController();
+
+function cancelMembershipRefreshes() {
+    membershipRefreshes.abort();
+    membershipRefreshes = new AbortController();
+}
+
 async function loadMemberships(signal: AbortSignal, owner: string) {
     const version = ++membershipVersion;
     const rows = await read('/api/v1/me/organizations', zUserOrganizationMembership.array(), signal, owner);
@@ -180,6 +188,7 @@ function shell(target: SiteRoute, page: View = loading, error = false) {
 function lockEditors() {
     if (!user || !app?.hasDirty()) return false;
     request.abort();
+    cancelMembershipRefreshes();
     preferences?.pause();
     root.hidden = true;
     flushSync(() => app?.lock());
@@ -298,6 +307,7 @@ async function load(target: SiteRoute, signal: AbortSignal, refresh = false, ver
         const { settings } = await import('@/site/routes/settings');
         signal.throwIfAborted();
         const owner = user.id;
+        const accountSignal = membershipRefreshes.signal;
         const page = await settings(target, {
             createOrganization,
             user,
@@ -309,14 +319,18 @@ async function load(target: SiteRoute, signal: AbortSignal, refresh = false, ver
                 navigate(href);
             },
             refresh: async (scope) => {
-                if (user?.id !== owner || root.hidden) return;
+                if (accountSignal.aborted) return;
                 if (!signal.aborted) return route(scope === 'account');
-                if (scope !== 'account' || checkingAccount === request.signal) return;
-                if (resolveRoute(location).path === '/user/organizations') return route(true);
-                const current = request.signal;
-                const updated = await loadMemberships(current, owner);
-                if (!updated || current.aborted || user?.id !== owner || !accountLoaded) return;
-                app?.updateMemberships(membershipNavigation(resolveRoute(location)));
+                if (checkingAccount === request.signal) return;
+                if (path === '/user/organizations' && resolveRoute(location).path === path) {
+                    return route(scope === 'account');
+                }
+                if (scope !== 'account') return;
+                const updated = await loadMemberships(accountSignal, owner);
+                if (!updated || accountSignal.aborted || !accountLoaded) return;
+                const current = resolveRoute(location);
+                if (current.path === '/user/organizations') return route();
+                app?.updateMemberships(membershipNavigation(current));
             }
         });
         if (signal.aborted) return;

@@ -26,7 +26,7 @@
                 label="Accept"
                 question={`Join ${organization.name}?`}
                 submit={async () => {
-                    await api(`${path}/${id}/accept`, 'POST');
+                    await api(`${path}/${id}/accept`, 'POST', undefined, undefined, page.user.id);
                     await refresh('account');
                 }}
             />
@@ -34,7 +34,7 @@
                 label="Decline"
                 question={`Decline the invitation to ${organization.name}?`}
                 submit={async () => {
-                    await api(`${path}/${id}`, 'DELETE');
+                    await api(`${path}/${id}`, 'DELETE', undefined, undefined, page.user.id);
                     await refresh();
                 }}
             />

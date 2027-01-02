@@ -41,7 +41,7 @@
             </p>
         {:else if key !== 'compute'}
             {#key attempts[key]}
-                {#await read(base + '/' + key, schema.zOrganizationByteUsage, page.signal)}Loading usage…
+                {#await read(base + '/' + key, schema.zOrganizationByteUsage, page.signal, page.user.id)}Loading usage…
                 {:then usage}
                     <p>
                         {(usage.space_used / 1024 ** 3).toFixed(3)} / {usage.quota_bytes / 1024 ** 3} GiB used
@@ -62,7 +62,7 @@
                         for (const { field, scale } of fields) allocation[field] = Number(data.get(field)) * scale;
                         const update = schema.zOrganizationUsageUpdate.parse(allocation);
                         if (!confirm(`Save ${title.toLowerCase()} capacity? This may change your bill.`)) return;
-                        await api(`${base}/usage`, 'PATCH', update);
+                        await api(`${base}/usage`, 'PATCH', update, undefined, page.user.id);
                         await page.refresh();
                     }}
                 >

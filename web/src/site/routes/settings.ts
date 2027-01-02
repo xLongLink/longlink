@@ -23,7 +23,12 @@ export async function settings(route: SiteRoute, page: Page): Promise<SettingsPa
     const { path, requested, panel, hash } = route;
     if (path === '/user/organizations') {
         const invitationsPath = '/api/v1/me/invitations';
-        const invitations = await read(invitationsPath, schema.zUserOrganizationInvitation.array(), page.signal);
+        const invitations = await read(
+            invitationsPath,
+            schema.zUserOrganizationInvitation.array(),
+            page.signal,
+            page.user.id
+        );
         return { content: view(Organizations, { page, path: invitationsPath, invitations }) };
     }
     if (requested && panel) return await organization(requested, panel, hash, page);

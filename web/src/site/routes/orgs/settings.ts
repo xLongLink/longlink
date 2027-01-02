@@ -12,18 +12,19 @@ import { view } from '@/site/view';
 
 export async function organization(id: string, panel: SettingsPanel, hash: string, page: Page) {
     const { signal, navigate, refresh } = page;
+    const account = page.user.id;
     const base = `/api/v1/organizations/${id}`;
     const leave = () => navigate('/user/organizations', { refresh: true });
     if (panel === 'members') {
-        const { organization, role, member, directory } = await people(id, signal, hash);
+        const { organization, role, member, directory } = await people(id, signal, account, hash);
         return { content: view(Member, { page, base, member, organization, role, leave }), directory };
     }
-    const { organization, role } = await membership(id, signal);
-    if (panel === 'general') return { content: view(General, { organization, role, base, leave }) };
+    const { organization, role } = await membership(id, signal, account);
+    if (panel === 'general') return { content: view(General, { organization, role, base, leave, account }) };
     if (panel === 'private-registries') {
         const path = `${base}/registries`;
-        const rows = await read(path, schema.zRegistryResponse.array(), signal);
-        return { content: view(Registries, { path, rows, maintain: canMaintain(role), refresh }) };
+        const rows = await read(path, schema.zRegistryResponse.array(), signal, account);
+        return { content: view(Registries, { path, rows, maintain: canMaintain(role), refresh, account }) };
     }
     return { content: await billing(panel, base, role === 'owner', page) };
 }

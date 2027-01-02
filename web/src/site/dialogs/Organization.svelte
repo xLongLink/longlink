@@ -4,14 +4,21 @@
     import Actions from '@/site/dialogs/Actions.svelte';
     import FormDialog from '@/site/dialogs/FormDialog.svelte';
     import Form from '@/site/Form.svelte';
-    let { refresh, dismiss }: { refresh: () => Promise<void>; dismiss: () => void } = $props();
+    let { account, refresh, dismiss }: { account: string; refresh: () => Promise<void>; dismiss: () => void } =
+        $props();
 </script>
 
 <FormDialog title="Create organization" icon="organization" {dismiss}>
     {#snippet children(close)}
         <Form
             submit={async (data) => {
-                await api('/api/v1/organizations', 'POST', { name: String(data.get('name')).trim() });
+                await api(
+                    '/api/v1/organizations',
+                    'POST',
+                    { name: String(data.get('name')).trim() },
+                    undefined,
+                    account
+                );
                 close();
                 await refresh();
             }}

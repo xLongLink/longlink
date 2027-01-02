@@ -28,7 +28,7 @@ export async function listing(
         params.set('search', text);
         page.navigate(route.pathname + '?' + params);
     }
-    const { items, total } = await read(base + '?' + query, listings[path], page.signal);
+    const { items, total } = await read(base + '?' + query, listings[path], page.signal, page.user.id);
     const rows = items.map((item) => ({
         item,
         title:

@@ -12,7 +12,6 @@ import { prepareQuery } from '@/base/common/fuzzyScorer.js';
 import { matchesFuzzyIconAware, parseLabelWithIcons } from '@/base/common/iconLabels.js';
 import { KeyCode, KeyMod } from '@/base/common/keyCodes.js';
 import {
-    Disposable,
     DisposableStore,
     IDisposable,
     MutableDisposable,
@@ -52,25 +51,16 @@ import { Registry } from '@/platform/registry/common/platform.js';
 import { IWorkbenchEditorConfiguration } from '@/workbench/common/editor.js';
 import { IEditorGroupsService } from '@/workbench/services/editor/common/editorGroupsService.js';
 import { IEditorService, SIDE_GROUP } from '@/workbench/services/editor/common/editorService.js';
-import { IOutline, IOutlineService, OutlineTarget } from '@/workbench/services/outline/browser/outline.js';
+import {
+    IOutline,
+    IOutlineService,
+    IQuickPickOutlineElement,
+    OutlineTarget
+} from '@/workbench/services/outline/browser/outline.js';
 import {
     accessibilityHelpIsShown,
     accessibleViewIsShown
 } from '@/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
-
-/**
- * A single navigable entry backing the "no text editor" symbol picks (chat
- * outline or editor-pane outline). Provides the label to render and how to
- * reveal/preview the underlying element.
- */
-interface INavigablePickEntry {
-    readonly label: string;
-    readonly description?: string;
-    readonly ariaLabel?: string;
-    readonly iconClasses?: string[];
-    reveal(): void;
-    preview(): IDisposable;
-}
 
 export class GotoSymbolQuickAccessProvider extends AbstractGotoSymbolQuickAccessProvider {
     protected readonly onDidActiveTextEditorControlChange: Event<void>;
@@ -186,23 +176,9 @@ export class GotoSymbolQuickAccessProvider extends AbstractGotoSymbolQuickAccess
     protected override provideWithoutTextEditor(
         picker: IQuickPick<IGotoSymbolQuickPickItem, { useSeparators: true }>
     ): IDisposable {
-        if (this.canPickWithOutlineService()) {
-            return this.doGetOutlinePicks(picker);
-        }
-
-        return super.provideWithoutTextEditor(picker);
-    }
-
-    private canPickWithOutlineService(): boolean {
-        return this.editorService.activeEditorPane
-            ? this.outlineService.canCreateOutline(this.editorService.activeEditorPane)
-            : false;
-    }
-
-    private doGetOutlinePicks(picker: IQuickPick<IGotoSymbolQuickPickItem, { useSeparators: true }>): IDisposable {
         const pane = this.editorService.activeEditorPane;
-        if (!pane) {
-            return Disposable.None;
+        if (!pane || !this.outlineService.canCreateOutline(pane)) {
+            return super.provideWithoutTextEditor(picker);
         }
         const cts = new CancellationTokenSource();
 
@@ -234,17 +210,16 @@ export class GotoSymbolQuickAccessProvider extends AbstractGotoSymbolQuickAccess
                 );
 
                 const picks = disposables.add(new DisposableStore());
-                const entries = this.outlineToNavigableEntries(outline);
-                this.installNavigablePicks(picker, picks, entries);
+                const { quickPickDataSource } = outline.config;
+                const entries = quickPickDataSource.getQuickPickElements();
+                this.installOutlinePicks(picker, picks, outline, entries);
                 // Opened before the editor has symbols, e.g. while it loads: show them once it has some
                 if (!entries.length) {
+                    const changes = Event.map(outline.onDidChange, () => quickPickDataSource.getQuickPickElements());
                     disposables.add(
-                        Event.onceIf(
-                            outline.onDidChange,
-                            () => outline.config.quickPickDataSource.getQuickPickElements().length > 0
-                        )(() => {
+                        Event.onceIf(changes, (elements) => elements.length > 0)((elements) => {
                             picks.clear();
-                            this.installNavigablePicks(picker, picks, this.outlineToNavigableEntries(outline));
+                            this.installOutlinePicks(picker, picks, outline, elements);
                         })
                     );
                 }
@@ -260,23 +235,11 @@ export class GotoSymbolQuickAccessProvider extends AbstractGotoSymbolQuickAccess
         return disposables;
     }
 
-    private outlineToNavigableEntries<E>(outline: IOutline<E>): INavigablePickEntry[] {
-        return outline.config.quickPickDataSource
-            .getQuickPickElements()
-            .map((element) => ({
-                label: element.label,
-                description: element.description,
-                ariaLabel: element.ariaLabel,
-                iconClasses: element.iconClasses,
-                reveal: () => outline.reveal(element.element, {}, false, false),
-                preview: () => outline.preview(element.element)
-            }));
-    }
-
-    private installNavigablePicks(
+    private installOutlinePicks<E>(
         picker: IQuickPick<IGotoSymbolQuickPickItem, { useSeparators: true }>,
         disposables: DisposableStore,
-        entries: readonly INavigablePickEntry[]
+        outline: IOutline<E>,
+        entries: readonly IQuickPickOutlineElement<E>[]
     ): void {
         const items: IGotoSymbolQuickPickItem[] = entries.map((entry, index) => {
             return {
@@ -294,8 +257,9 @@ export class GotoSymbolQuickAccessProvider extends AbstractGotoSymbolQuickAccess
             picker.onDidAccept(() => {
                 picker.hide();
                 const [item] = picker.selectedItems;
-                if (item) {
-                    entries[item.index]?.reveal();
+                const entry = item && entries[item.index];
+                if (entry) {
+                    outline.reveal(entry.element, {}, false, false);
                 }
             })
         );
@@ -348,11 +312,8 @@ export class GotoSymbolQuickAccessProvider extends AbstractGotoSymbolQuickAccess
         disposables.add(
             picker.onDidChangeActive(() => {
                 const [item] = picker.activeItems;
-                if (item) {
-                    previewDisposable.value = entries[item.index]?.preview();
-                } else {
-                    previewDisposable.clear();
-                }
+                const entry = item && entries[item.index];
+                previewDisposable.value = entry ? outline.preview(entry.element) : undefined;
             })
         );
     }

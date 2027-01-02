@@ -105,8 +105,10 @@ export class BrowserWorkspacesService extends Disposable implements IWorkspacesS
         const remoteAuthority = this.environmentService.remoteAuthority;
         switch (this.contextService.getWorkbenchState()) {
             case WorkbenchState.FOLDER: {
+                const folderUri = workspace.uri ?? workspace.folders[0].uri;
+                if (folderUri.scheme === 'vswork') return;
                 this.addRecentlyOpened([
-                    { folderUri: workspace.uri ?? workspace.folders[0].uri, remoteAuthority }
+                    { folderUri, remoteAuthority }
                 ])?.catch(onUnexpectedError);
                 break;
             }
@@ -129,6 +131,10 @@ export class BrowserWorkspacesService extends Disposable implements IWorkspacesS
             if (recentlyOpenedRaw) {
                 const recentlyOpened = restoreRecentlyOpened(JSON.parse(recentlyOpenedRaw) as object, this.logService);
                 recentlyOpened.workspaces = recentlyOpened.workspaces.filter((recent) => {
+                    // LongLink projects reopen through the authenticated project picker.
+                    if ((isRecentFolder(recent) ? recent.folderUri : recent.workspace.configPath).scheme === 'vswork') {
+                        return false;
+                    }
                     // In web, unless we are in a temporary workspace, we cannot support
                     // to switch to local folders because this would require a window
                     // reload and local file access only works with explicit user gesture

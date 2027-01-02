@@ -6,7 +6,6 @@
 import { coalesce } from '@/base/common/arrays.js';
 import { CancellationToken } from '@/base/common/cancellation.js';
 import { onUnexpectedExternalError } from '@/base/common/errors.js';
-import { matchesSomeScheme, Schemas } from '@/base/common/network.js';
 
 import { registerModelAndPositionCommand } from '@/editor/browser/editorExtensions.js';
 import { Position } from '@/editor/common/core/position.js';
@@ -23,20 +22,6 @@ import {
 import { ITextModel } from '@/editor/common/model.js';
 import { ILanguageFeaturesService } from '@/editor/common/services/languageFeatures.js';
 import { ReferencesModel } from '@/editor/contrib/gotoSymbol/browser/referencesModel.js';
-
-function shouldIncludeLocationLink(sourceModel: ITextModel, loc: LocationLink): boolean {
-    // Always allow the location if the request comes from a document with the same scheme.
-    if (loc.uri.scheme === sourceModel.uri.scheme) {
-        return true;
-    }
-
-    // Otherwise filter out locations from internal schemes
-    if (matchesSomeScheme(loc.uri, Schemas.vscodeChatCodeBlock, Schemas.vscodeChatCodeCompareBlock)) {
-        return false;
-    }
-
-    return true;
-}
 
 async function getLocationLinks<T>(
     model: ITextModel,
@@ -56,7 +41,7 @@ async function getLocationLinks<T>(
     });
 
     const values = await Promise.all(promises);
-    return coalesce(values.flat()).filter((loc) => shouldIncludeLocationLink(model, loc));
+    return coalesce(values.flat());
 }
 
 export function getDefinitionsAtPosition(
@@ -116,15 +101,16 @@ export function getReferencesAtPosition(
     token: CancellationToken
 ): Promise<LocationLink[]> {
     return getLocationLinks(model, position, registry, recursive, async (provider, model, position) => {
-        const result = (await provider.provideReferences(model, position, { includeDeclaration: true }, token))?.filter(
-            (ref) => shouldIncludeLocationLink(model, ref)
-        );
+        const result = await provider.provideReferences(model, position, { includeDeclaration: true }, token);
         if (!compact || !result || result.length !== 2) {
             return result;
         }
-        const resultWithoutDeclaration = (
-            await provider.provideReferences(model, position, { includeDeclaration: false }, token)
-        )?.filter((ref) => shouldIncludeLocationLink(model, ref));
+        const resultWithoutDeclaration = await provider.provideReferences(
+            model,
+            position,
+            { includeDeclaration: false },
+            token
+        );
         if (resultWithoutDeclaration && resultWithoutDeclaration.length === 1) {
             return resultWithoutDeclaration;
         }

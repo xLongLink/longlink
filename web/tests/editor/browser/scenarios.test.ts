@@ -545,13 +545,23 @@ test('overlapping acceptances refresh the organization list as well as the switc
         id: crypto.randomUUID(), role: 'read', organization: { id: crypto.randomUUID(), name, status: 'running' }
     }));
     const pending = invitations.map(() => Promise.withResolvers<Route>());
-    await page.route('**/api/v1/me/invitations', route => route.fulfill({ json: invitations }));
+    const declined = { ...invitations[0], id: crypto.randomUUID(), organization: { ...invitations[0].organization, name: 'Declined team' } };
+    const deletion = Promise.withResolvers<Route>();
+    const owners = new Set<string | undefined>();
+    await page.route('**/api/v1/me/invitations', route => {
+        owners.add(route.request().headers()['x-longlink-account']);
+        return route.fulfill({ json: [...invitations, declined] });
+    });
+    await page.route(`**/api/v1/me/invitations/${declined.id}`, route => deletion.resolve(route));
     for (const [index, invitation] of invitations.entries()) {
         await page.route(`**/api/v1/me/invitations/${invitation.id}/accept`, route => pending[index].resolve(route));
     }
     await page.goto(new URL('/user/organizations', server.url).href);
     await page.getByRole('heading', { name: 'Invitations' }).waitFor();
-    for (const button of await page.getByRole('button', { name: 'Accept' }).all()) {
+    page.once('dialog', dialog => dialog.accept());
+    await page.getByRole('button', { name: 'Decline' }).last().click();
+    const remove = await deletion.promise;
+    for (const button of (await page.getByRole('button', { name: 'Accept' }).all()).slice(0, 2)) {
         page.once('dialog', dialog => dialog.accept());
         await button.click();
     }
@@ -570,9 +580,16 @@ test('overlapping acceptances refresh the organization list as well as the switc
     for (const { organization } of invitations) {
         await page.locator('main').getByRole('link', { name: organization.name }).waitFor();
     }
+    await page.route('**/api/v1/me/invitations', route => route.fulfill({ json: [] }));
+    await remove.fulfill({ status: 204 });
+    await page.getByText('No invitations.').waitFor();
+    for (const action of [remove, ...await Promise.all(pending.map(item => item.promise))]) {
+        owners.add(action.request().headers()['x-longlink-account']);
+    }
+    expect([...owners]).toEqual(['00000000-0000-4000-8000-000000000001']);
 });
 
-test('joining an organization updates the switcher after leaving invitations', async () => {
+test('detached invitation refreshes survive further navigation and ignore stale memberships', async () => {
     // Arrange
     const existing = { id: crypto.randomUUID(), name: 'Existing', status: 'running' };
     const membership = { organization: existing, role: 'owner' };
@@ -599,17 +616,20 @@ test('joining an organization updates the switcher after leaving invitations', a
 
     // Act
     await page.locator('main').getByRole('link', { name: 'Existing' }).click();
-    await page.getByRole('link', { name: 'Private registries' }).click();
-    const credential = page.locator('input[name="credential"]');
-    await credential.fill('unsaved');
     const delayed = Promise.withResolvers<Route>();
     await page.route('**/api/v1/me/organizations', route => delayed.resolve(route), { times: 1 });
     await accept.fulfill({ status: 204 });
     const stale = await delayed.promise;
-    await page.route('**/api/v1/me/organizations', route => route.fulfill({ json: [membership, invitation, second] }));
+    const latest = Promise.withResolvers<Route>();
+    await page.route('**/api/v1/me/organizations', route => latest.resolve(route), { times: 1 });
     await acceptSecond.fulfill({ status: 204 });
+    const current = await latest.promise;
+    await page.getByRole('link', { name: 'Private registries' }).click();
+    const credential = page.locator('input[name="credential"]');
+    await credential.fill('unsaved');
+    await current.fulfill({ json: [membership, invitation, second] });
     const option = page.getByLabel('Switch organization').locator(`option[value="${second.organization.id}"]`);
-    await option.waitFor({ state: 'attached' });
+    await option.waitFor({ state: 'attached', timeout: 5000 });
     const finished = page.waitForEvent('requestfinished', request => request === stale.request());
     await stale.fulfill({ json: [membership, invitation] });
     await finished;

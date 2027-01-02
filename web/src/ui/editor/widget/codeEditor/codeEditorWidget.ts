@@ -19,7 +19,6 @@ import {
 } from '@/base/common/event.js';
 import { hash } from '@/base/common/hash.js';
 import { Disposable, DisposableStore, dispose, IDisposable } from '@/base/common/lifecycle.js';
-import { Schemas } from '@/base/common/network.js';
 import '@/ui/editor/widget/codeEditor/editor.css';
 import { isObject } from '@/base/common/types.js';
 import * as nls from '@/nls.js';
@@ -2647,7 +2646,6 @@ export class EditorModeContext extends Disposable {
     private readonly _hasMultipleDocumentSelectionFormattingProvider: IContextKey<boolean>;
     private readonly _hasSignatureHelpProvider: IContextKey<boolean>;
     private readonly _hasInlayHintsProvider: IContextKey<boolean>;
-    private readonly _isInEmbeddedEditor: IContextKey<boolean>;
 
     constructor(
         private readonly _editor: CodeEditorWidget,
@@ -2679,7 +2677,6 @@ export class EditorModeContext extends Disposable {
             EditorContextKeys.hasMultipleDocumentFormattingProvider.bindTo(_contextKeyService);
         this._hasMultipleDocumentSelectionFormattingProvider =
             EditorContextKeys.hasMultipleDocumentSelectionFormattingProvider.bindTo(_contextKeyService);
-        this._isInEmbeddedEditor = EditorContextKeys.isInEmbeddedEditor.bindTo(_contextKeyService);
 
         const update = () => this._update();
 
@@ -2730,7 +2727,6 @@ export class EditorModeContext extends Disposable {
             this._hasDocumentFormattingProvider.reset();
             this._hasDocumentSelectionFormattingProvider.reset();
             this._hasSignatureHelpProvider.reset();
-            this._isInEmbeddedEditor.reset();
         });
     }
 
@@ -2771,7 +2767,6 @@ export class EditorModeContext extends Disposable {
             this._hasMultipleDocumentSelectionFormattingProvider.set(
                 this._languageFeaturesService.documentRangeFormattingEditProvider.all(model).length > 1
             );
-            this._isInEmbeddedEditor.set(model.uri.scheme === Schemas.vscodeChatCodeBlock);
         });
     }
 }

@@ -37,10 +37,11 @@ test('Open Recent only reads, updates and clears workspace history', async () =>
     disposables.add(service.onDidChangeRecentlyOpened(() => changes++));
     expect(await service.getRecentlyOpened()).toEqual({ files: [], workspaces: [] });
 
-    const fileUri = URI.parse('vscode-vfs://host/current.txt');
-    await service.addRecentlyOpened([{ fileUri }]);
+    const fileUri = URI.parse('vswork://host/project/current.txt');
+    await service.addRecentlyOpened([{ fileUri }, { folderUri: URI.parse('vswork://host/project') }]);
     expect(changes).toBe(1);
     const recents = await service.getRecentlyOpened();
+    expect(recents.workspaces).toEqual([]);
     expect(recents.files.map((file) => file.fileUri.toString())).toEqual([fileUri.toString()]);
     expect((await same.getRecentlyOpened()).files.map(file => file.fileUri.toString())).toEqual([fileUri.toString()]);
     expect((await other.getRecentlyOpened()).files).toEqual([]);

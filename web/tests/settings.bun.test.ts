@@ -419,10 +419,14 @@ it.each(['members', 'general'])(
         const email = 'invite@example.org';
         const pending = { id: other, email, role: 'write', created_at: '2026-01-01T00:00:00Z' };
         const requests: string[] = [];
+        const accounts = new Set<string | null>();
+        const mutationSignals: RequestInit['signal'][] = [];
         let sent = false;
         vi.stubGlobal('confirm', () => true);
-        vi.stubGlobal('fetch', async (path: string, { method }: RequestInit) => {
+        vi.stubGlobal('fetch', async (path: string, { method, headers, signal }: RequestInit) => {
             requests.push(`${method} ${path}`);
+            accounts.add(new Headers(headers).get('X-LongLink-Account'));
+            if (method !== 'GET') mutationSignals.push(signal);
             if (path === base) return Response.json({ organization, role: 'owner' });
             if (path === `${base}/members`) return Response.json([{ user, role: 'owner' }]);
             if (method === 'GET') return Response.json(sent ? [pending] : []);
@@ -430,6 +434,7 @@ it.each(['members', 'general'])(
             return new Response(null, { status: 204 });
         });
         const context = page();
+        context.user = { ...user, id: other };
         const sidebar = mount();
         if (panel === 'members') await renderSettings(context, mount(), sidebar);
         else {
@@ -458,6 +463,8 @@ it.each(['members', 'general'])(
 
         // Assert
         await vi.waitFor(() => expect(revoke.open).toBe(false));
+        expect(accounts).toEqual(new Set([other]));
+        expect(mutationSignals).toEqual([undefined, undefined]);
         expect(context.refresh).not.toHaveBeenCalled();
         expect(requests).toEqual([
             `GET ${base}`,
@@ -482,7 +489,7 @@ it('cancels pending invitations on close without cancelling a rapid reopen', asy
         return pending.promise;
     });
     const root = mount();
-    const { directory } = await people(id, parent.signal);
+    const { directory } = await people(id, parent.signal, user.id);
     render(directory, root);
     const invite = root.querySelector<HTMLButtonElement>('button[aria-label="Invite member"]')!;
     invite.click();
@@ -739,10 +746,34 @@ it('edits compute capacity in display units while preserving database and storag
     expect(update).toEqual({ ...allocation, compute_cpu_millicores: 1250 });
 });
 
+it('binds payment method reads to the account that opened settings', async () => {
+    // Arrange
+    history.replaceState(null, '', `/orgs/${id}/settings#payment-methods`);
+    const context = page();
+    context.user = { ...user, id: other };
+    const fetch = vi
+        .fn()
+        .mockResolvedValueOnce(Response.json({ organization, role: 'owner' }))
+        .mockResolvedValueOnce(Response.json(usage))
+        .mockResolvedValueOnce(Response.json([]));
+    vi.stubGlobal('fetch', fetch);
+
+    // Act
+    await renderSettings(context, mount());
+
+    // Assert
+    expect(fetch.mock.calls.map(([path]) => path)).toEqual([base, `${base}/usage`, `${base}/cards`]);
+    for (const [, options] of fetch.mock.calls) {
+        expect(new Headers(options.headers).get('X-LongLink-Account')).toBe(other);
+        expect(options.signal).toBe(context.signal);
+    }
+});
+
 it('retries blocked card checkout in a separate tab and leaves the editor open', async () => {
     // Arrange
     const root = mount();
     const context = page();
+    context.user = { ...user, id: other };
     const original = location.href;
     const url = 'https://checkout.stripe.com/session';
     const tab = { opener: window, location: { replace: vi.fn() }, close: vi.fn() };
@@ -760,7 +791,12 @@ it('retries blocked card checkout in a separate tab and leaves the editor open',
     expect(tab.opener).toBeNull();
     expect(fetch).toHaveBeenCalledWith(
         `${base}/cards/checkout`,
-        expect.objectContaining({ method: 'POST', signal: context.signal, body: undefined })
+        expect.objectContaining({
+            method: 'POST',
+            signal: context.signal,
+            body: undefined,
+            headers: expect.objectContaining({ 'X-LongLink-Account': other })
+        })
     );
     await vi.waitFor(() => expect(tab.location.replace).toHaveBeenCalledWith(url));
     expect(location.href).toBe(original);

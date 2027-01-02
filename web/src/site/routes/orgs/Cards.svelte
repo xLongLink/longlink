@@ -30,7 +30,7 @@
         signal.addEventListener('abort', close);
         try {
             tab.opener = null;
-            const response = await api(`${base}/cards/checkout`, 'POST', undefined, signal);
+            const response = await api(`${base}/cards/checkout`, 'POST', undefined, signal, page.user.id);
             const { url } = schema.zPaymentRedirect.parse(await response.json());
             if (signal.aborted || tab.closed) return;
             if (!/^https?:\/\//i.test(url)) throw new Error('Invalid checkout URL');

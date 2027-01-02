@@ -76,9 +76,7 @@
         {/if}
         <x-workspaces class="contents">
             {#if shell.host.user}
-                {#key shell.host.user}
-                    <Workspaces bind:this={workspaces} host={shell.host} model={shell.model} locked={shell.locked} />
-                {/key}
+                <Workspaces bind:this={workspaces} host={shell.host} model={shell.model} locked={shell.locked} />
             {:else if shell.model.route.home || guest}
                 <Guest bind:this={guest} account={shell.host.account} visible={shell.model.route.home} />
             {/if}
@@ -93,7 +91,7 @@
         {/if}
         {#if organization && organization.user === shell.model.user?.id}
             {#key organization}
-                <Organization {refresh} dismiss={() => (organization = undefined)} />
+                <Organization account={organization.user} {refresh} dismiss={() => (organization = undefined)} />
             {/key}
         {/if}
     </div>

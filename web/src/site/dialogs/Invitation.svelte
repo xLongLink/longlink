@@ -12,11 +12,18 @@
         invitations,
         allowAdmin,
         signal,
+        account,
         dismiss
-    }: { invitations: string; allowAdmin: boolean; signal: AbortSignal; dismiss: () => void } = $props();
+    }: { invitations: string; allowAdmin: boolean; signal: AbortSignal; account: string; dismiss: () => void } =
+        $props();
     const roles = assignableRoleSchema.options.filter((value) => value !== 'admin' || allowAdmin);
     const pending = $derived(
-        read(invitations, schema.zOrganizationInvitationResponse.array(), AbortSignal.any([signal, getAbortSignal()]))
+        read(
+            invitations,
+            schema.zOrganizationInvitationResponse.array(),
+            AbortSignal.any([signal, getAbortSignal()]),
+            account
+        )
     );
 </script>
 
@@ -24,7 +31,7 @@
     {#snippet children(close)}
         <Form
             submit={async (data) => {
-                await api(invitations, 'POST', Object.fromEntries(data));
+                await api(invitations, 'POST', Object.fromEntries(data), undefined, account);
                 close();
             }}
         >
@@ -55,7 +62,7 @@
                         label="Revoke"
                         question={`Revoke invitation to ${row.email}?`}
                         submit={async () => {
-                            await api(`${invitations}/${row.id}`, 'DELETE');
+                            await api(`${invitations}/${row.id}`, 'DELETE', undefined, undefined, account);
                             close();
                         }}
                     />

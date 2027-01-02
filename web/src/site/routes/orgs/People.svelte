@@ -14,8 +14,9 @@
         path: string;
         base: string;
         signal: AbortSignal;
+        account: string;
     };
-    let { members, member, role, path, base, signal }: Props = $props();
+    let { members, member, role, path, base, signal, account }: Props = $props();
     let inviting = $state(false);
     function invite() {
         if (signal.aborted) return;
@@ -50,5 +51,5 @@
     </a>
 {/each}
 {#if inviting}
-    <Invitation invitations={base + '/invitations'} allowAdmin={canAdminister(role)} {signal} {dismiss} />
+    <Invitation invitations={base + '/invitations'} allowAdmin={canAdminister(role)} {signal} {account} {dismiss} />
 {/if}

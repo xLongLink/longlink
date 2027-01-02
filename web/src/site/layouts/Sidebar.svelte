@@ -34,8 +34,8 @@
     let group = $derived(groups[selected]);
     let logout = $state<'idle' | 'pending' | 'failed'>('idle');
     let attempt = $state(0);
-    function loadPeople(id: string, _attempt: number) {
-        return people(id, getAbortSignal());
+    function loadPeople(id: string, account: string, _attempt: number) {
+        return people(id, getAbortSignal(), account);
     }
     function switchOrganization(event: Event) {
         const select = event.currentTarget as HTMLSelectElement;
@@ -208,8 +208,8 @@
                     {group.label}
                 </p>
             {/if}
-        {:else if group.kind === 'people'}
-            {#await loadPeople(id, attempt)}
+        {:else if group.kind === 'people' && user}
+            {#await loadPeople(id, user.id, attempt)}
                 <p class="px-3 leading-8">Loading…</p>
             {:then result}
                 <div class="contents" {@attach result.directory}></div>
