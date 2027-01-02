@@ -1,5 +1,36 @@
 const appearanceCacheKey = 'longlink:appearance';
 
+const colors = {
+    background: 'editor.background',
+    card: 'sideBar.background',
+    activity: 'activityBar.background',
+    foreground: 'foreground',
+    secondary: 'descriptionForeground',
+    muted: 'list.inactiveSelectionBackground',
+    'row-hover': 'list.hoverBackground',
+    selection: 'list.activeSelectionBackground',
+    'selection-text': 'list.activeSelectionForeground',
+    border: 'widget.border',
+    primary: 'button.background',
+    'primary-text': 'button.foreground',
+    ring: 'focusBorder',
+    input: 'input.background',
+    title: 'titleBar.activeBackground'
+};
+
+export function applyTheme(scheme: 'light' | 'dark', color: (id: string) => string | undefined) {
+    for (const [name, id] of Object.entries(colors)) {
+        document.documentElement.style.setProperty(`--${scheme}-${name}`, color(id) ?? '');
+    }
+}
+
+export function resetTheme() {
+    for (const name of Object.keys(colors)) {
+        document.documentElement.style.removeProperty(`--light-${name}`);
+        document.documentElement.style.removeProperty(`--dark-${name}`);
+    }
+}
+
 // Restore the saved appearance before the shared stylesheet renders the document.
 export const appearanceBootstrap = `(() => {
     try {

@@ -29,12 +29,13 @@ async def test_pair_and_revoke(clients: tuple[AsyncClient, AsyncClient, AsyncCli
     # Arrange
     owner, other, machine = clients
     path = "/api/v1/workstations"
-    code = (await owner.post(f"{path}/code")).json()
+    code = (await owner.post(f"{path}/code", json={"name": " Office "})).json()
     pairing = {"name": "Laptop", "code": code}
     project = {"name": "Notes", "origin": "https://notes.example.com"}
     routes = [{**project, "ticket": "a" * 64}]
 
     # Act
+    pending = await owner.get(path)
     registration = await machine.post(f"{path}/pair", json=pairing)
     headers = {"Authorization": f"Bearer {registration.json()['token']}"}
     replay = await machine.post(f"{path}/pair", json=pairing)
@@ -48,6 +49,8 @@ async def test_pair_and_revoke(clients: tuple[AsyncClient, AsyncClient, AsyncCli
     revoked = await machine.put(f"{path}/heartbeat", headers=headers, json=routes)
 
     # Assert
+    assert pending.json() == []
+    assert devices[0]["name"] == "Office"
     assert replay.status_code == HTTPStatus.UNAUTHORIZED
     assert heartbeat.status_code == HTTPStatus.NO_CONTENT
     assert devices[0]["projects"] == [project]

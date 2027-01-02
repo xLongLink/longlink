@@ -89,7 +89,7 @@
         return editor;
     }
 
-    let current = $derived(model.route.home && !connecting && active && visible(active) ? active : undefined);
+    let current = $derived(model.route.workspace && !connecting && active && visible(active) ? active : undefined);
     const visibleEditors = $derived(
         [...editors.values()]
             .filter(visible)
@@ -118,11 +118,11 @@
     };
 
     $effect(() => {
-        if (model.route.home) document.title = `${current?.title ?? 'Projects'} | LongLink`;
+        if (model.route.workspace) document.title = `${current?.title ?? 'Projects'} | LongLink`;
     });
 </script>
 
-{#if model.route.home && !current}
+{#if model.route.workspace && !current}
     {#if connecting}
         {#key model.id + ':' + model.route.server}
             <Connection {connect} server={model.route.server} cancel={host.dismiss} />

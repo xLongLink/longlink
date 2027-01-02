@@ -16,6 +16,7 @@ class Workstation(PlatformModel, table=True):
     user_id: UUID = Field(foreign_key="users.id", index=True)
     credential: str = Field(unique=True, max_length=64)
     name: str | None = Field(default=None, max_length=255)
+    pending_name: str | None = Field(default=None, max_length=255)
     seen: int
     status: TunnelStatus = Field(default="online", sa_column=Column(String(12), nullable=False))
     projects: list[dict[str, str]] = Field(default_factory=list, sa_column=Column(JSON, nullable=False))

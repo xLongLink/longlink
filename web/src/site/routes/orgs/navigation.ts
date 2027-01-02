@@ -4,16 +4,9 @@ export const organizationGroups = [
         label: 'Organization',
         icon: 'briefcase',
         entries: [
-            ['general', 'General', 'settings'],
-            ['private-registries', 'Private registries', 'server']
-        ]
-    },
-    {
-        kind: 'links',
-        label: 'Billing',
-        icon: 'credit-card',
-        entries: [
-            ['usage', 'Usage', 'graph'],
+            ['general', 'General', 'settings', 'General'],
+            ['private-registries', 'Private registries', 'server'],
+            ['usage', 'Usage', 'graph', 'Billing'],
             ['payment-methods', 'Payment methods', 'credit-card'],
             ['invoices', 'Invoices', 'file']
         ]

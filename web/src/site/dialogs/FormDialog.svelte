@@ -3,6 +3,7 @@
     import { on } from 'svelte/events';
 
     import { dialogClass } from '@/site/dialogs/dialog';
+    import DialogBody from '@/site/dialogs/DialogBody.svelte';
     import TitleBar from '@/site/dialogs/TitleBar.svelte';
     let {
         title,
@@ -20,5 +21,7 @@
 
 <dialog bind:this={dialog} aria-label={title} class={dialogClass}>
     <TitleBar {title} {icon} {close} />
-    <div class="settings p-6">{@render children(close)}</div>
+    <DialogBody illustration="team">
+        <div class="settings">{@render children(close)}</div>
+    </DialogBody>
 </dialog>

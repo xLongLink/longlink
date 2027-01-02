@@ -1,7 +1,7 @@
 import { flushSync, mount, unmount } from 'svelte';
 
 import { api, ApiError, read } from '@/lib/api';
-import { applyAppearance } from '@/lib/appearance';
+import { applyAppearance, applyTheme, resetTheme } from '@/lib/appearance';
 import { zCurrentUser, zUserOrganizationMembership } from '@/lib/generated/platform-api-v1/zod.gen';
 import Profile from '@/site/dialogs/Profile.svelte';
 import { openSettings } from '@/site/dialogs/settings';
@@ -37,6 +37,7 @@ function clearShell() {
     app = undefined;
 }
 const account: Session['account'] & { user?: { administrator: boolean } } = Object.assign(new EventTarget(), {
+    applyTheme,
     showMenu: (settings: () => void) => app?.showMenu(settings),
     renderProfile(container: HTMLElement) {
         if (!user) return;
@@ -105,6 +106,7 @@ function promptSignIn(refresh: (verified: User) => Promise<void> = (verified) =>
 
 function setUser(value: User | null) {
     if (user?.id !== value?.id) {
+        resetTheme();
         cancelMembershipRefreshes();
         clearShell();
         organizations = [];
@@ -173,7 +175,8 @@ function shell(target: SiteRoute, page: View = loading, error = false) {
         signIn: account.signIn,
         signOut: account.signOut
     };
-    const state = { model, host, error, page: target.home ? undefined : page };
+    if (target.path === '/user/organizations') model.directory = page;
+    const state = { model, host, error, page: target.workspace ? undefined : page };
     if (!app) {
         renderStatus();
         app = mount(Shell, {
@@ -309,9 +312,7 @@ async function load(target: SiteRoute, signal: AbortSignal, refresh = false, ver
         const owner = user.id;
         const accountSignal = membershipRefreshes.signal;
         const page = await settings(target, {
-            createOrganization,
             user,
-            organizations,
             signal,
             navigate: (href, options) => {
                 if (signal.aborted) return;

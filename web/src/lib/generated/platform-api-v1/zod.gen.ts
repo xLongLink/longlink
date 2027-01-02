@@ -814,6 +814,15 @@ export const zHttpValidationError = z.object({
 });
 
 /**
+ * WorkstationCreate
+ *
+ * Name chosen by the workstation owner.
+ */
+export const zWorkstationCreate = z.object({
+    name: z.string().min(1).max(255)
+});
+
+/**
  * Pairing
  *
  * Local pairing request.

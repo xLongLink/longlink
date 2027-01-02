@@ -10,8 +10,7 @@ export function signIn(refresh: ComponentProps<typeof SignIn>['refresh'], lock?:
     if (active?.open) return;
     showDialog('Sign in', (dialog) => {
         active = dialog;
-        dialog.className =
-            'group m-auto h-[min(900px,80dvh)] max-h-full w-[min(1400px,80vw)] max-w-full overflow-hidden rounded-lg border bg-background text-inherit shadow-xl open:flex open:flex-col data-maximized:h-[calc(100dvh-16px)] data-maximized:w-[calc(100vw-16px)]';
+        dialog.classList.add('group', 'data-maximized:h-[calc(100dvh-16px)]', 'data-maximized:w-[calc(100vw-16px)]');
         if (lock) {
             dialog.oncancel = (event) => {
                 event.preventDefault();

@@ -5,15 +5,21 @@ from src import auth
 from uuid import UUID
 from typing import Literal, Annotated
 from fastapi import Body, Header, APIRouter, HTTPException
-from pydantic import Field, BaseModel, SecretStr
+from pydantic import Field, BaseModel, SecretStr, StringConstraints
 from sqlmodel import col, select
-from sqlalchemy import delete, update
+from sqlalchemy import func, delete, update
 from src.database.models.users import User
 from src.database.models.workstations import Workstation, TunnelStatus
 
 router = APIRouter(prefix="/workstations")
 pairing_seconds = 300
 online_seconds = 60
+
+
+class WorkstationCreate(BaseModel):
+    """Name chosen by the workstation owner."""
+
+    name: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=255)]
 
 
 class Pairing(BaseModel):
@@ -64,7 +70,7 @@ def digest(value: str) -> str:
 
 
 @router.post("/code")
-async def issue(session: auth.Session, user: auth.CurrentUser) -> str:
+async def issue(session: auth.Session, user: auth.CurrentUser, workstation: WorkstationCreate | None = None) -> str:
     """Issue a single-use pairing code to the signed-in owner.
 
     Returns:
@@ -74,7 +80,7 @@ async def issue(session: auth.Session, user: auth.CurrentUser) -> str:
     now = int(time.time())
     await session.execute(delete(Workstation).where(col(Workstation.name).is_(None), col(Workstation.seen) <= now - pairing_seconds))
     code = secrets.token_urlsafe(24)
-    session.add(Workstation(user_id=user.id, credential=digest(code), seen=now))
+    session.add(Workstation(user_id=user.id, credential=digest(code), seen=now, pending_name=workstation.name if workstation else None))
     await session.commit()
     return code
 
@@ -99,7 +105,7 @@ async def pair(session: auth.Session, pairing: Pairing) -> Registration:
             col(Workstation.credential) == credential,
             col(Workstation.seen) > int(time.time()) - pairing_seconds,
         )
-        .values(name=pairing.name, credential=digest(token), seen=0),
+        .values(name=func.coalesce(col(Workstation.pending_name), pairing.name), pending_name=None, credential=digest(token), seen=0),
     )
     result = await session.scalars(select(User.email).join(Workstation).where(Workstation.credential == digest(token)))
     email = result.one_or_none()

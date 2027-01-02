@@ -6,7 +6,7 @@ export interface NavigationGroup {
     kind: 'admin' | 'projects' | 'servers' | 'organizations' | 'people' | 'links';
     label: string;
     icon: string;
-    entries: { label: string; href: string; icon: string; current: boolean }[];
+    entries: { label: string; href: string; icon: string; current: boolean; section?: string }[];
 }
 
 export function editorsPath(id: string) {
@@ -82,7 +82,8 @@ export function navigation(
         for (const group of organizationGroups) {
             groups.push({
                 ...group,
-                entries: group.entries.map(([value, label, icon]) => ({
+                entries: group.entries.map(([value, label, icon, section]) => ({
+                    section,
                     label,
                     icon,
                     href: `${base}${panel ? search : ''}#${value}`,

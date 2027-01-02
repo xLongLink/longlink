@@ -30,10 +30,9 @@ const user = {
 const organization = { id, name: 'Example', status: 'running' };
 const base = `/api/v1/organizations/${id}`;
 
-function page(): Page {
+function page(): Page & { createOrganization: () => void } {
     return {
         user,
-        organizations: [],
         createOrganization: vi.fn(),
         signal: new AbortController().signal,
         navigate: vi.fn(),
@@ -55,7 +54,7 @@ function mount() {
     return root;
 }
 
-function sidebarFor(context: Page, sidebar = mount(), directory?: View) {
+function sidebarFor(context: Page & { createOrganization?: () => void }, sidebar = mount(), directory?: View) {
     const route = resolveRoute(location);
     const model: SidebarModel = {
         ...navigation(route, context.user, [organization]),
@@ -64,7 +63,7 @@ function sidebarFor(context: Page, sidebar = mount(), directory?: View) {
         route,
         organizations: [organization],
         navigate: context.navigate,
-        createOrganization: context.createOrganization,
+        createOrganization: context.createOrganization ?? vi.fn(),
         settings: vi.fn(),
         signIn: vi.fn(),
         signOut: vi.fn(async () => {})
@@ -88,7 +87,7 @@ afterEach(() => {
     vi.unstubAllGlobals();
 });
 
-it('applies and resets an editor preference without starting a workspace', () => {
+it('opens native settings in the active editor without creating a second workbench', () => {
     // Arrange
     const preferences = new Preferences(id, { 'editor.tabSize': 2 });
     const account = Object.assign(new EventTarget(), {
@@ -99,26 +98,14 @@ it('applies and resets an editor preference without starting a workspace', () =>
         showMenu: vi.fn(),
         renderProfile: vi.fn()
     });
-    const changed = vi.fn();
-    preferences.addEventListener('change', changed);
+    const editorSettings = vi.fn();
 
     // Act
-    openSettings(account);
-    const dialog = document.querySelector('dialog')!;
-    const size = Array.from(dialog.querySelectorAll('label'))
-        .find((label) => label.textContent.includes('Tab size'))!
-        .querySelector('input')!;
-    size.value = '4';
-    size.dispatchEvent(new Event('change', { bubbles: true }));
+    openSettings(account, editorSettings);
 
     // Assert
-    expect(dialog.querySelector('iframe')).toBeNull();
-    expect(preferences.values['editor.tabSize']).toBe(4);
-    size.value = '';
-    size.dispatchEvent(new Event('change', { bubbles: true }));
-    expect(preferences.values['editor.tabSize']).toBeUndefined();
-    expect(changed).toHaveBeenCalledTimes(2);
-    dialog.close();
+    expect(editorSettings).toHaveBeenCalledTimes(1);
+    expect(document.querySelector('iframe')).toBeNull();
     preferences.dispose();
 });
 
@@ -162,16 +149,14 @@ it('rejects external return URLs for provider login', async () => {
     );
 });
 
-it('opens the host creation dialog from the organizations page', async () => {
+it('opens the creation dialog from the organizations sidebar', async () => {
     // Arrange
     const context = page();
-    const root = mount();
-    vi.stubGlobal('fetch', async () => Response.json([]));
     history.replaceState(null, '', '/user/organizations');
-    await renderSettings(context, root);
+    const root = sidebarFor(context);
 
     // Act
-    root.querySelector('button')!.click();
+    root.querySelector<HTMLButtonElement>('[aria-label="Create organization"]')!.click();
 
     // Assert
     expect(context.createOrganization).toHaveBeenCalledTimes(1);
@@ -219,7 +204,7 @@ it('loads administrator settings for a nonmember without selecting that workspac
     const route = resolveRoute(location);
 
     // Act
-    const model = navigation(route, context.user, context.organizations);
+    const model = navigation(route, context.user, []);
     await settings(route, context);
 
     // Assert
