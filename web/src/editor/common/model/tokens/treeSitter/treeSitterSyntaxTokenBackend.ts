@@ -4,7 +4,6 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { Emitter, Event } from '@/base/common/event.js';
-import { toDisposable } from '@/base/common/lifecycle.js';
 import { autorun, derived, IObservable, ObservablePromise } from '@/base/common/observable.js';
 import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
 
@@ -43,13 +42,8 @@ export class TreeSitterSyntaxTokenBackend extends AbstractSyntaxTokenBackend {
 
         const parserClassPromise = new ObservablePromise(this._treeSitterLibraryService.getParserClass());
 
-        const parserClassObs = derived(this, (reader) => {
-            const parser = parserClassPromise.promiseResult?.read(reader)?.getDataOrThrow();
-            return parser;
-        });
-
         this._tree = derived(this, (reader) => {
-            const parserClass = parserClassObs.read(reader);
+            const parserClass = parserClassPromise.promiseResult.read(reader)?.getDataOrThrow();
             if (!parserClass) {
                 return undefined;
             }
@@ -59,14 +53,6 @@ export class TreeSitterSyntaxTokenBackend extends AbstractSyntaxTokenBackend {
             if (!treeSitterLang) {
                 return undefined;
             }
-
-            const parser = new parserClass();
-            reader.store.add(
-                toDisposable(() => {
-                    parser.delete();
-                })
-            );
-            parser.setLanguage(treeSitterLang);
 
             const queries = this._treeSitterLibraryService.getInjectionQueries(currentLanguage, reader);
             if (queries === undefined) {
@@ -78,9 +64,9 @@ export class TreeSitterSyntaxTokenBackend extends AbstractSyntaxTokenBackend {
                     TreeSitterTree,
                     currentLanguage,
                     undefined,
-                    parser,
+                    treeSitterLang,
                     parserClass,
-                    /*queries, */ this._textModel
+                    this._textModel
                 )
             );
         });

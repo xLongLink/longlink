@@ -30,8 +30,8 @@ export type FileRequest = { path: string } & (
 export class Connection {
     private readonly closed = new AbortController();
     private readonly socket: WebSocket;
-    readonly initial: Promise<Reply>;
-    private queue: Promise<unknown>;
+    readonly initial: Promise<void>;
+    private queue: Promise<void>;
     onChange?: (path: string, kind: FileChange['kind']) => void;
     private pending?: { resolve: (reply: Reply) => void; reject: (error: Error) => void };
 
@@ -60,7 +60,9 @@ export class Connection {
             this.pending?.reject(new Error('Connection closed.'));
             onClose(event);
         };
-        this.initial = this.request();
+        this.initial = this.request().then(reply => {
+            if (!('entries' in reply)) throw new Error('Invalid workspace response.');
+        });
         this.queue = this.initial;
     }
 
@@ -98,7 +100,7 @@ export class Connection {
         return result;
     }
 
-    private async search(message: Extract<Operation, { op: 'search' }>, signal?: AbortSignal) {
+    async search(message: Extract<Operation, { op: 'search' }>, signal?: AbortSignal) {
         const response = await this.http(new URL('/v1/search', this.address), {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -114,7 +116,7 @@ export class Connection {
 
     private enqueue<T>(run: () => Promise<T>) {
         const result = this.queue.then(run);
-        this.queue = result.catch(() => {});
+        this.queue = result.then(() => {}, () => {});
         return result;
     }
 

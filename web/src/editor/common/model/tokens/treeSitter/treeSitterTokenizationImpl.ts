@@ -403,7 +403,7 @@ export class TreeSitterTokenizationImpl extends Disposable {
             range.endLineNumber - range.startLineNumber + 1 + likelyRelevantLines.length,
             range.endColumn
         );
-        const captures = this.captureAtRange(treeRange);
+        const captures = this.captureAtRangeTree(treeRange);
         const tokens = this._tokenizeCapturesWithMetadata(
             captures,
             likelyRelevantPrefix.length,
@@ -512,7 +512,7 @@ export class TreeSitterTokenizationImpl extends Disposable {
         }
 
         // Get the captures immediately while the text model is correct
-        const captures = rangeChanges.map((range) => this._getCaptures(range.range));
+        const captures = rangeChanges.map((range) => this.captureAtRangeTree(range.range));
         // Don't block
         return this._updateTreeForRanges(rangeChanges, versionId, captures).then(() => {
             if (
@@ -626,17 +626,11 @@ export class TreeSitterTokenizationImpl extends Disposable {
 
     // Was used for inspect editor tokens command
     captureAtPosition(lineNumber: number, column: number): QueryCapture[] {
-        const captures = this.captureAtRangeWithInjections(new Range(lineNumber, column, lineNumber, column + 1));
-        return captures;
+        return this.captureAtRangeTree(new Range(lineNumber, column, lineNumber, column + 1));
     }
 
     // Was used for the colorization tests
     captureAtRangeTree(range: Range): QueryCapture[] {
-        const captures = this.captureAtRangeWithInjections(range);
-        return captures;
-    }
-
-    private captureAtRange(range: Range): QueryCapture[] {
         const tree = this._tree.tree.get();
         if (!tree) {
             return [];
@@ -664,51 +658,6 @@ export class TreeSitterTokenizationImpl extends Disposable {
                 },
                 encodedLanguageId: this._encodedLanguageId
             }));
-    }
-
-    private captureAtRangeWithInjections(range: Range): QueryCapture[] {
-        const captures: QueryCapture[] = this.captureAtRange(range);
-        for (let i = 0; i < captures.length; i++) {
-            const capture = captures[i];
-
-            const capStartLine = capture.node.startPosition.lineNumber;
-            const capEndLine = capture.node.endPosition.lineNumber;
-            const capStartColumn = capture.node.startPosition.column;
-            const capEndColumn = capture.node.endPosition.column;
-
-            const startLine =
-                capStartLine > range.startLineNumber && capStartLine < range.endLineNumber
-                    ? capStartLine
-                    : range.startLineNumber;
-            const endLine =
-                capEndLine > range.startLineNumber && capEndLine < range.endLineNumber
-                    ? capEndLine
-                    : range.endLineNumber;
-            const startColumn =
-                capStartLine === range.startLineNumber
-                    ? capStartColumn < range.startColumn
-                        ? range.startColumn
-                        : capStartColumn
-                    : capStartLine < range.startLineNumber
-                      ? range.startColumn
-                      : capStartColumn;
-            const endColumn =
-                capEndLine === range.endLineNumber
-                    ? capEndColumn > range.endColumn
-                        ? range.endColumn
-                        : capEndColumn
-                    : capEndLine > range.endLineNumber
-                      ? range.endColumn
-                      : capEndColumn;
-            const injectionRange = new Range(startLine, startColumn, endLine, endColumn);
-
-            const injection = this._getInjectionCaptures(capture, injectionRange);
-            if (injection && injection.length > 0) {
-                captures.splice(i + 1, 0, ...injection);
-                i += injection.length;
-            }
-        }
-        return captures;
     }
 
     /**
@@ -750,11 +699,6 @@ export class TreeSitterTokenizationImpl extends Disposable {
         };
     }
 
-    private _getCaptures(range: Range): QueryCapture[] {
-        const captures = this.captureAtRangeWithInjections(range);
-        return captures;
-    }
-
     private _tokenize(
         range: Range,
         rangeStartOffset: number,
@@ -767,7 +711,7 @@ export class TreeSitterTokenizationImpl extends Disposable {
               metadataTime: number;
           }
         | undefined {
-        const captures = this._getCaptures(range);
+        const captures = this.captureAtRangeTree(range);
         const result = this._tokenizeCapturesWithMetadata(captures, rangeStartOffset, rangeEndOffset);
         if (!result) {
             return undefined;
@@ -961,21 +905,6 @@ export class TreeSitterTokenizationImpl extends Disposable {
         }
         const captureTime = stopwatch.elapsed();
         return { endOffsets: endOffsetsAndScopes, captureTime };
-    }
-
-    private _getInjectionCaptures(_parentCapture: QueryCapture, _range: Range): QueryCapture[] {
-        /*
-				const injection = textModelTreeSitter.getInjection(parentCapture.node.startIndex, this._treeSitterModel.languageId);
-				if (!injection?.tree || injection.versionId !== textModelTreeSitter.parseResult?.versionId) {
-					return undefined;
-				}
-
-				const feature = TreeSitterTokenizationRegistry.get(injection.languageId);
-				if (!feature) {
-					return undefined;
-				}
-				return feature.tokSupport_captureAtRangeTree(range, injection.tree, textModelTreeSitter);*/
-        return [];
     }
 
     private _tokenizeCapturesWithMetadata(

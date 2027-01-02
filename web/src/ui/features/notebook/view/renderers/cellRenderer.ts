@@ -43,7 +43,6 @@ import { CellFocusIndicator } from '@/ui/features/notebook/view/cellParts/cellFo
 import { CellProgressBar } from '@/ui/features/notebook/view/cellParts/cellProgressBar.js';
 import { CellEditorStatusBar } from '@/ui/features/notebook/view/cellParts/cellStatusPart.js';
 import { BetweenCellToolbar, CellTitleToolbarPart } from '@/ui/features/notebook/view/cellParts/cellToolbars.js';
-import { CellChatPart } from '@/ui/features/notebook/view/cellParts/chat/cellChatPart.js';
 import { CodeCell } from '@/ui/features/notebook/view/cellParts/codeCell.js';
 import { RunToolbar } from '@/ui/features/notebook/view/cellParts/codeCellRunToolbar.js';
 import { CollapsedCellInput } from '@/ui/features/notebook/view/cellParts/collapsedCellInput.js';
@@ -182,7 +181,6 @@ export class MarkupCellRenderer
 
         const codeInnerContent = DOM.append(container, $('.cell.code'));
         const editorPart = DOM.append(codeInnerContent, $('.cell-editor-part'));
-        const cellChatPart = DOM.append(editorPart, $('.cell-chat-part'));
         const cellInputCollapsedContainer = DOM.append(codeInnerContent, $('.input-collapse-container'));
         cellInputCollapsedContainer.style.display = 'none';
         const editorContainer = DOM.append(editorPart, $('.cell-editor-container'));
@@ -213,9 +211,6 @@ export class MarkupCellRenderer
         const cellParts = new CellPartsCollection(
             DOM.getWindow(rootContainer),
             [
-                templateDisposables.add(
-                    scopedInstaService.createInstance(CellChatPart, this.notebookEditor, cellChatPart)
-                ),
                 templateDisposables.add(
                     scopedInstaService.createInstance(
                         CellEditorStatusBar,
@@ -374,7 +369,6 @@ export class CodeCellRenderer
         const focusIndicatorLeft = new FastDomNode(
             DOM.append(container, DOM.$('.cell-focus-indicator.cell-focus-indicator-side.cell-focus-indicator-left'))
         );
-        const cellChatPart = DOM.append(container, $('.cell-chat-part'));
         const cellContainer = DOM.append(container, $('.cell.code'));
         const runButtonContainer = DOM.append(cellContainer, $('.run-button-container'));
         const cellInputCollapsedContainer = DOM.append(cellContainer, $('.input-collapse-container'));
@@ -455,7 +449,6 @@ export class CodeCellRenderer
         );
         const contentParts = [
             focusIndicatorPart,
-            templateDisposables.add(scopedInstaService.createInstance(CellChatPart, this.notebookEditor, cellChatPart)),
             templateDisposables.add(
                 scopedInstaService.createInstance(
                     CellEditorStatusBar,

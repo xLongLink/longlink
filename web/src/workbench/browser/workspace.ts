@@ -207,10 +207,7 @@ async function connectWorkspace(
         try {
             const missed: Parameters<typeof files.onChange>[] = [];
             socket.onChange = (...change) => missed.push(change);
-            const initial = await socket.initial;
-            if (!('entries' in initial)) {
-                throw new Error('Invalid workspace response.');
-            }
+            await socket.initial;
             const publish = refresh && !closed ? await files.refresh(socket) : undefined;
             if (closed) {
                 socket.close();

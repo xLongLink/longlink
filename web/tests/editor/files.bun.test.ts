@@ -17,7 +17,12 @@ function setup(
 ) {
     const events: unknown[] = [];
     const socket = {
-        send: (request: Operation, signal?: AbortSignal) => Promise.try(reply, request, signal),
+        send: (request: Operation) => Promise.try(reply, request),
+        async search(request: Extract<Operation, { op: 'search' }>, signal?: AbortSignal) {
+            const result = await reply(request, signal);
+            if (!('hits' in result)) throw new Error('Expected search results');
+            return result;
+        },
         file: (request: FileRequest) => Promise.try(file, request)
     };
     const files = workspaceFiles(uri('/root'), () => socket);

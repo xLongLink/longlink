@@ -39,6 +39,28 @@ test('requires encrypted transport outside loopback', () => {
     expect(endpoint('http://127.0.0.1:8787')).toBe('http://127.0.0.1:8787');
 });
 
+test('a non-listing handshake rejects readiness and the waiting operation', async () => {
+    const server = Bun.serve({
+        hostname: '127.0.0.1',
+        port: 0,
+        fetch(req, server) {
+            if (server.upgrade(req)) return;
+            return new Response(null, { status: 400 });
+        },
+        websocket: { message(ws) { ws.send('{"ok":true}'); } }
+    });
+    const socket = new Connection(server.url.origin, credentials, () => {});
+    try {
+        const listing = socket.send({ op: 'list', path: '' });
+
+        await expect(socket.initial).rejects.toThrow('Invalid workspace response.');
+        await expect(listing).rejects.toThrow('Invalid workspace response.');
+    } finally {
+        socket.close();
+        await server.stop(true);
+    }
+});
+
 test('concurrent operations wait for their own reply and ignore interleaved changes', async () => {
     const server = Bun.serve({
         hostname: '127.0.0.1',
@@ -66,10 +88,12 @@ test('concurrent operations wait for their own reply and ignore interleaved chan
     const changes: string[] = [];
     socket.onChange = (path) => changes.push(path);
     try {
-        const [stat, listing] = await Promise.all([
+        const [ready, stat, listing] = await Promise.all([
+            socket.initial,
             socket.send({ op: 'stat', path: 'note' }),
             socket.send({ op: 'list', path: '' })
         ]);
+        expect(ready).toBeUndefined();
         expect(stat).toMatchObject({ size: 8 });
         expect(listing).toMatchObject({ entries: [{ name: 'note' }] });
         expect(changes).toEqual(['new.txt']);
@@ -83,11 +107,14 @@ test('rejects malformed discovery and file replies, then recovers on the same co
     const server = Bun.serve({
         hostname: '127.0.0.1',
         port: 0,
-        fetch(req, server) {
+        async fetch(req, server) {
             if (server.upgrade(req)) {
                 return;
             }
-            if (req.method === 'POST') return Response.json({ hits: [{ path: 'a', text: 'x' }], limited: false });
+            if (req.method === 'POST') {
+                if ((await req.text()).includes('symbols')) return Response.json({ entries: [] });
+                return Response.json({ hits: [{ path: 'a', text: 'x' }], limited: false });
+            }
             return Response.json([{ name: 9, status: 'idle' }]);
         },
         websocket: {
@@ -105,6 +132,7 @@ test('rejects malformed discovery and file replies, then recovers on the same co
         await expect(socket.send({ op: 'stat', path: 'test' })).rejects.toThrow('Unexpected server response');
         await expect(socket.send({ op: 'git', action: 'status', path: '' })).rejects.toThrow('Unexpected server response');
         await expect(socket.send({ op: 'search', path: '' })).rejects.toThrow('Unexpected server response');
+        await expect(socket.search({ op: 'search', path: '', symbols: 'x' })).rejects.toThrow('Unexpected server response');
         expect(await socket.send({ op: 'list', path: '' })).toEqual({ entries: [] });
     } finally {
         socket.close();

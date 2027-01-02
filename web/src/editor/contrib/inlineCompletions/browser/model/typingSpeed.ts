@@ -27,9 +27,7 @@ interface TypingIntervalResult {
 export class TypingInterval extends Disposable {
     private readonly _typingSessions: TypingSession[] = [];
     private _currentSession: TypingSession | null = null;
-    private _lastChangeTime = 0;
     private _cachedTypingIntervalResult: TypingIntervalResult | null = null;
-    private _cacheInvalidated = true;
 
     // Configuration constants
     private static readonly MAX_SESSION_GAP_MS = 3_000; // 3 seconds max gap between keystrokes in a session
@@ -45,10 +43,7 @@ export class TypingInterval extends Disposable {
      * Returns { interval: 0, characterCount: 0 } if no typing data is available.
      */
     public getTypingInterval(): TypingIntervalResult {
-        if (this._cacheInvalidated || this._cachedTypingIntervalResult === null) {
-            this._cachedTypingIntervalResult = this._calculateTypingInterval();
-            this._cacheInvalidated = false;
-        }
+        this._cachedTypingIntervalResult ??= this._calculateTypingInterval();
         return this._cachedTypingIntervalResult;
     }
 
@@ -67,7 +62,7 @@ export class TypingInterval extends Disposable {
         }
 
         // If too much time has passed since last change, start a new session
-        if (this._currentSession && now - this._lastChangeTime > TypingInterval.MAX_SESSION_GAP_MS) {
+        if (this._currentSession && now - this._currentSession.endTime > TypingInterval.MAX_SESSION_GAP_MS) {
             this._finalizeCurrentSession();
         }
 
@@ -80,8 +75,7 @@ export class TypingInterval extends Disposable {
         this._currentSession.endTime = now;
         this._currentSession.characterCount += this._getActualCharacterCount(change);
 
-        this._lastChangeTime = now;
-        this._cacheInvalidated = true;
+        this._cachedTypingIntervalResult = null;
     }
 
     private _getActualCharacterCount(change: IModelContentChangedEvent): number {
@@ -94,7 +88,7 @@ export class TypingInterval extends Disposable {
     }
 
     private _isUserTyping(change: IModelContentChangedEvent): boolean {
-        // If no detailed reasons, assume user typing
+        // Require an explicit typing reason.
         if (!change.detailedReasons || change.detailedReasons.length === 0) {
             return false;
         }
@@ -132,15 +126,16 @@ export class TypingInterval extends Disposable {
         }
     }
 
+    private _isEligible(session: TypingSession): boolean {
+        return session.endTime - session.startTime >= TypingInterval.MIN_SESSION_DURATION_MS && session.characterCount > 0;
+    }
+
     private _finalizeCurrentSession(): void {
         if (!this._currentSession) {
             return;
         }
 
-        const sessionDuration = this._currentSession.endTime - this._currentSession.startTime;
-
-        // Only keep sessions that meet minimum duration and have actual content
-        if (sessionDuration >= TypingInterval.MIN_SESSION_DURATION_MS && this._currentSession.characterCount > 0) {
+        if (this._isEligible(this._currentSession)) {
             this._typingSessions.push(this._currentSession);
 
             // Limit session history
@@ -153,31 +148,21 @@ export class TypingInterval extends Disposable {
     }
 
     private _calculateTypingInterval(): TypingIntervalResult {
-        // Finalize current session for calculation
-        if (this._currentSession) {
-            const tempSession = { ...this._currentSession };
-            const sessionDuration = tempSession.endTime - tempSession.startTime;
-            if (sessionDuration >= TypingInterval.MIN_SESSION_DURATION_MS && tempSession.characterCount > 0) {
-                const allSessions = [...this._typingSessions, tempSession];
-                return this._calculateSpeedFromSessions(allSessions);
-            }
+        const sessions = [...this._typingSessions];
+        if (this._currentSession && this._isEligible(this._currentSession)) {
+            sessions.push(this._currentSession);
         }
-
-        return this._calculateSpeedFromSessions(this._typingSessions);
-    }
-
-    private _calculateSpeedFromSessions(sessions: TypingSession[]): TypingIntervalResult {
         if (sessions.length === 0) {
             return { averageInterval: 0, characterCount: 0 };
         }
 
         // Sort sessions by recency (most recent first) to ensure we get the most recent sessions
-        const sortedSessions = [...sessions].sort((a, b) => b.endTime - a.endTime);
+        sessions.sort((a, b) => b.endTime - a.endTime);
 
         // First, try the standard window
         const cutoffTime = Date.now() - TypingInterval.TYPING_SPEED_WINDOW_MS;
-        const recentSessions = sortedSessions.filter((session) => session.endTime > cutoffTime);
-        const olderSessions = sortedSessions.splice(recentSessions.length);
+        const recentSessions = sessions.filter((session) => session.endTime > cutoffTime);
+        const olderSessions = sessions.splice(recentSessions.length);
 
         let totalChars = sum(recentSessions.map((session) => session.characterCount));
 
@@ -205,9 +190,7 @@ export class TypingInterval extends Disposable {
     public reset(): void {
         this._typingSessions.length = 0;
         this._currentSession = null;
-        this._lastChangeTime = 0;
         this._cachedTypingIntervalResult = null;
-        this._cacheInvalidated = true;
     }
 
     public override dispose(): void {

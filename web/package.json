@@ -58,7 +58,6 @@
         "@vscode/component-explorer": "0.2.1-221",
         "@vscode/emmet-helper": "^2.8.8",
         "@webgpu/types": "^0.1.66",
-        "@xterm/headless": "6.1.0-beta.338",
         "ajv": "^8",
         "bun-plugin-tailwind": "0.1.2",
         "dompurify": "^3.5.0",

@@ -5,7 +5,7 @@
 
 import { Emitter, Event } from '@/base/common/event.js';
 import { DisposableStore } from '@/base/common/lifecycle.js';
-import type { IMarker, Terminal } from '@xterm/headless';
+import type { IMarker, Terminal } from '@xterm/xterm';
 
 import { IPartialCommandDetectionCapability, TerminalCapability } from '@/platform/terminal/common/capabilities/capabilities.js';
 

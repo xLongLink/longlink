@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import type { ILogger } from '@xterm/headless';
+import type { ILogger } from '@xterm/xterm';
 
 /**
  * A logger for xterm.js that suppresses noisy warnings during tests.

@@ -45,7 +45,6 @@
         "@vscode/component-explorer": "0.2.1-221",
         "@vscode/emmet-helper": "^2.8.8",
         "@webgpu/types": "^0.1.66",
-        "@xterm/headless": "6.1.0-beta.338",
         "ajv": "^8",
         "bun-plugin-tailwind": "0.1.2",
         "dompurify": "^3.5.0",
@@ -347,8 +346,6 @@
     "@xterm/addon-unicode11": ["@xterm/addon-unicode11@0.10.0-beta.334", "", { "peerDependencies": { "@xterm/xterm": "^6.1.0-beta.340" } }, "sha512-fTuRLTlQkjLWQ/csZCgC5W+W8HmfT12bg+6oiQySTyPLmfqVWd0I1I9WIYcB24YKAsY6CjfBExPz/VSwe1OTaw=="],
 
     "@xterm/addon-webgl": ["@xterm/addon-webgl@0.20.0-beta.333", "", { "peerDependencies": { "@xterm/xterm": "^6.1.0-beta.340" } }, "sha512-XtI5fOB4rpnaTGMZKjpapCY9a1p/lJzRnPQK6J85WPTySEZbeVax04G3Nkd35HFtXrGC26xRMQlFQEmsE8DbeQ=="],
-
-    "@xterm/headless": ["@xterm/headless@6.1.0-beta.338", "", {}, "sha512-zw+xYbky9x5RGgSk6iY19RoWUS8syJUogFPZaYWUQU9gAnLgQgzbbbszSrEG+RzyG6O3kVFZcfBUbn3cccRvtg=="],
 
     "@xterm/xterm": ["@xterm/xterm@6.1.0-beta.340", "", {}, "sha512-lZcQAUI/CRT5MktEUmmEOo+MIDSEJjuHB2FxNNyJocr9jX114w2r5NL+xgTmCUmXE3YvzC79OnXOvBkLfVs8Gw=="],
 

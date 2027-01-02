@@ -13,7 +13,7 @@ type Transport = Pick<Connection, 'send'>;
 
 export function workspaceFiles(
     root: URI,
-    session: () => Pick<Connection, 'send' | 'file'>
+    session: () => Pick<Connection, 'send' | 'file'> & { search?: Connection['search'] }
 ) {
     const changeTypes = { added: FileChangeType.ADDED, updated: FileChangeType.UPDATED, deleted: FileChangeType.DELETED };
     const changes = new Emitter<IFileChange[]>();
@@ -66,9 +66,9 @@ export function workspaceFiles(
         using lifetime = new DisposableStore();
         const signal = CancellationToken.toAbortSignal(token, lifetime);
         try {
-            const reply = await session().send({ ...query, op: 'search', path: relative(uri) }, signal);
-            if (!('hits' in reply)) throw new Error('Missing search results.');
-            return reply;
+            const socket = session();
+            if (!socket.search) throw new Error('Search unavailable.');
+            return await socket.search({ ...query, op: 'search', path: relative(uri) }, signal);
         } catch (error) {
             if (token.isCancellationRequested) return { hits: [], limited: false };
             throw error;
