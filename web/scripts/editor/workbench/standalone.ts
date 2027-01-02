@@ -11,14 +11,14 @@ import type { RawSourceMap } from 'source-map';
 import { getVersion } from '@web/scripts/editor/core/getVersion';
 import { workbench, workers } from '@web/scripts/editor/workbench/targets';
 
-export function compileBrowser(root: string, outdir: string, minify: boolean, sourceMaps: boolean, date: string, plugins: Bun.BunPlugin[] = []) {
+export function compileBrowser(root: string, outdir: string, date: string, localization: Bun.BunPlugin) {
     const define = { VSWORK_BUILD: JSON.stringify({ commit: getVersion(root), date }) };
     return Promise.all([
-        compileLocalizedScripts(outdir, sourceMaps, {
-            root, target: 'browser', minify, plugins, define,
+        compileLocalizedScripts(outdir, false, {
+            root, target: 'browser', minify: true, plugins: [localization], define,
             entrypoints: workers.map(entry => path.join(root, `${entry}.ts`))
         }),
-        compileWorkbench(workbench, root, outdir, minify, sourceMaps, plugins, define)
+        compileWorkbench(workbench, root, outdir, [localization], define)
     ]);
 }
 
@@ -30,9 +30,7 @@ export async function compileWorkbench(
     entry: string,
     root: string,
     outdir: string,
-    minify: boolean,
-    sourceMaps: boolean,
-    plugins: Bun.BunPlugin[],
+    plugins: Bun.BunPlugin[] = [],
     define?: BuildConfig['define']
 ) {
     const assets = new Map<string, string>();
@@ -54,9 +52,9 @@ export async function compileWorkbench(
             });
         }
     };
-    const outputs = await compileLocalizedScripts(outdir, sourceMaps, {
+    const outputs = await compileLocalizedScripts(outdir, false, {
         root,
-        minify,
+        minify: true,
         entrypoints: [path.join(root, `${entry}.ts`)],
         target: 'browser',
         plugins: [...plugins, assetPlugin, tailwind],

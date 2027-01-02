@@ -8,19 +8,17 @@ import * as path from 'path';
 
 import { getGitCommitDate } from '@web/scripts/editor/core/date';
 import { Transpiler } from 'bun';
-import type { RawSourceMap } from 'source-map';
 
 import { createNLSCollector, finalizeNLS, nlsPlugin, postProcessNLS } from '@web/scripts/editor/workbench/nls-plugin';
-import { adjustSourceMap, convertPrivateFields, type ConvertPrivateFieldsResult } from '@web/scripts/editor/workbench/private-to-property';
+import { convertPrivateFields, type ConvertPrivateFieldsResult } from '@web/scripts/editor/workbench/private-to-property';
 import { copyResources } from '@web/scripts/editor/workbench/resources';
-import { rewriteSourceMappingURL } from '@web/scripts/editor/workbench/source-map-url';
 import { compileBrowser } from '@web/scripts/editor/workbench/standalone';
 import { optimizeSvgFiles } from '@web/scripts/editor/workbench/svg';
 import { workers } from '@web/scripts/editor/workbench/targets';
 
 const root = path.resolve(import.meta.dirname, '../../../src');
 
-export async function bundleToOutput(outDir: string, doMinify = true, sourceMapBaseUrl?: string) {
+export async function bundleToOutput(outDir: string) {
     const target = 'web';
     const outDirPath = path.resolve(outDir);
     await fs.promises.rm(outDirPath, { recursive: true, force: true });
@@ -39,10 +37,9 @@ export async function bundleToOutput(outDir: string, doMinify = true, sourceMapB
     }
 
     const nlsCollector = createNLSCollector();
-    const sourceMaps = !!sourceMapBaseUrl;
-    const localization = nlsPlugin({ baseDir: root, collector: nlsCollector }, sourceMaps);
+    const localization = nlsPlugin({ baseDir: root, collector: nlsCollector }, false);
 
-    const buildResults = await compileBrowser(root, outDirPath, doMinify, sourceMaps, buildDate, [localization]);
+    const buildResults = await compileBrowser(root, outDirPath, buildDate, localization);
 
     report('entry points');
 
@@ -51,53 +48,21 @@ export async function bundleToOutput(outDir: string, doMinify = true, sourceMapB
 
     // Post-process and write all output files
     const mangleStats: { file: string; result: ConvertPrivateFieldsResult }[] = [];
-    // Map from JS file path to pre-mangle content + edits, for source map adjustment
-    const mangleEdits = new Map<
-        string,
-        { preMangleCode: string; edits: readonly import('@web/scripts/editor/workbench/private-to-property').TextEdit[] }
-    >();
-    // Map from JS file path to pre-NLS content + edits, for source map adjustment
-    const nlsEdits = new Map<
-        string,
-        { preNLSCode: string; edits: readonly import('@web/scripts/editor/workbench/private-to-property').TextEdit[] }
-    >();
-    // Adjust maps only after collecting all NLS and private field edits.
-    const deferredMaps: { path: string; text: string; contents: Uint8Array }[] = [];
     const syntaxErrors: string[] = [];
     const parser = new Transpiler({ loader: 'js' });
     for (const files of buildResults) {
         for (const file of files) {
             await fs.promises.mkdir(path.dirname(file.path), { recursive: true });
 
-            if (file.path.endsWith('.js') || file.path.endsWith('.css')) {
-                let content = file.text;
-
-                // Convert private fields before NLS so edit offsets match the original bundle.
-                if (file.path.endsWith('.js') && doMinify) {
-                    const preMangleCode = content;
-                    const mangleResult = convertPrivateFields(content, file.path);
-                    content = mangleResult.code;
-                    if (mangleResult.editCount > 0) {
-                        mangleStats.push({ file: path.relative(outDirPath, file.path), result: mangleResult });
-                        mangleEdits.set(file.path, { preMangleCode, edits: mangleResult.edits });
-                    }
+            if (file.path.endsWith('.js')) {
+                const result = convertPrivateFields(file.text, file.path);
+                if (result.editCount > 0) {
+                    mangleStats.push({ file: path.relative(outDirPath, file.path), result });
                 }
-
-                // Apply NLS post-processing if enabled (JS only)
-                if (file.path.endsWith('.js') && indexMap.size > 0) {
-                    const preNLSCode = content;
-                    const nlsResult = postProcessNLS(content, indexMap, false);
-                    content = nlsResult.code;
-                    if (nlsResult.edits.length > 0) {
-                        nlsEdits.set(file.path, { preNLSCode, edits: nlsResult.edits });
-                    }
-                }
-
-                // Rewrite sourceMappingURL to CDN URL if configured
-                content = rewriteSourceMappingURL(content, path.relative(outDirPath, file.path), sourceMapBaseUrl);
+                const content = indexMap.size ? postProcessNLS(result.code, indexMap, false).code : result.code;
 
                 // Check the edited ESM in memory. Only diagnostics are needed.
-                if (mangleEdits.has(file.path) || nlsEdits.has(file.path)) {
+                if (content !== file.text) {
                     const relative = path.relative(outDirPath, file.path);
                     try {
                         // Enforce module syntax even when tree shaking removed all imports and exports.
@@ -111,9 +76,6 @@ export async function bundleToOutput(outDir: string, doMinify = true, sourceMapB
                     }
                 }
                 await fs.promises.writeFile(file.path, content);
-            } else if (file.path.endsWith('.map')) {
-                // Defer .map processing until all .js files have been handled
-                deferredMaps.push({ path: file.path, text: file.text, contents: file.contents });
             } else {
                 // Write other files (assets, etc.) as-is
                 await fs.promises.writeFile(file.path, file.contents);
@@ -126,31 +88,6 @@ export async function bundleToOutput(outDir: string, doMinify = true, sourceMapB
     }
 
     report('post-processing');
-
-    // Second pass: process deferred .map files now that all mangle/NLS edits
-    // have been collected from .js processing above.
-    for (const mapFile of deferredMaps) {
-        const jsPath = mapFile.path.replace(/\.map$/, '');
-        const mangle = mangleEdits.get(jsPath);
-        const nls = nlsEdits.get(jsPath);
-
-        if (mangle || nls) {
-            let mapJson = JSON.parse(mapFile.text) as RawSourceMap;
-            if (mangle) {
-                mapJson = adjustSourceMap(mapJson, mangle.preMangleCode, mangle.edits);
-            }
-            if (nls) {
-                mapJson = adjustSourceMap(mapJson, nls.preNLSCode, nls.edits);
-            }
-            await fs.promises.writeFile(mapFile.path, JSON.stringify(mapJson));
-        } else {
-            await fs.promises.writeFile(mapFile.path, mapFile.contents);
-        }
-    }
-
-    if (deferredMaps.length) {
-        report('source maps');
-    }
 
     // Log mangle-privates stats
     if (mangleStats.length > 0) {
@@ -172,8 +109,8 @@ export async function bundleToOutput(outDir: string, doMinify = true, sourceMapB
         );
     }
 
-    await copyResources(root, outDirPath, doMinify, sourceMapBaseUrl);
-    await optimizeSvgFiles(outDirPath, doMinify);
+    await copyResources(root, outDirPath);
+    await optimizeSvgFiles(outDirPath);
     report('validation and assets');
     console.log(`[bundle:web] Done in ${Date.now() - start}ms (${workers.length + 1} bundles)`);
 }
