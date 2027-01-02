@@ -83,7 +83,7 @@ import { IMergeEditorInputModel } from '@/workbench/contrib/mergeEditor/browser/
 import { MergeEditorModel } from '@/workbench/contrib/mergeEditor/browser/model/mergeEditorModel.js';
 import { deepMerge, PersistentStore } from '@/workbench/contrib/mergeEditor/browser/utils.js';
 import { BaseCodeEditorView } from '@/ui/features/mergeEditor/view/editors/baseCodeEditorView.js';
-import { ScrollSynchronizer } from '@/workbench/contrib/mergeEditor/browser/view/scrollSynchronizer.js';
+import { ScrollSynchronizer } from '@/ui/features/mergeEditor/view/scrollSynchronizer.js';
 import { MergeEditorViewModel } from '@/workbench/contrib/mergeEditor/browser/view/viewModel.js';
 import { ViewZoneComputer } from '@/ui/features/mergeEditor/view/viewZones.js';
 import '@/workbench/contrib/mergeEditor/browser/view/colors.js';

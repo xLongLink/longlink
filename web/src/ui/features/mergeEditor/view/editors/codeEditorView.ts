@@ -26,7 +26,7 @@ import {
     DEFAULT_EDITOR_MIN_DIMENSIONS
 } from '@/workbench/browser/parts/editor/editor.js';
 import { setStyle } from '@/workbench/contrib/mergeEditor/browser/utils.js';
-import { MergeEditorViewModel } from '@/workbench/contrib/mergeEditor/browser/view/viewModel.js';
+import type { MergeEditorViewModel } from '@/workbench/contrib/mergeEditor/browser/view/viewModel.js';
 
 export abstract class CodeEditorView extends Disposable {
     readonly model;

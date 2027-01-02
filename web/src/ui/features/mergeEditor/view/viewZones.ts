@@ -15,7 +15,7 @@ import { ModifiedBaseRange } from '@/workbench/contrib/mergeEditor/browser/model
 import { join } from '@/workbench/contrib/mergeEditor/browser/utils.js';
 import { ActionsSource, ConflictActionsFactory, IContentWidgetAction } from '@/workbench/contrib/mergeEditor/browser/view/conflictActions.js';
 import { getAlignments } from '@/workbench/contrib/mergeEditor/browser/view/lineAlignment.js';
-import { MergeEditorViewModel } from '@/workbench/contrib/mergeEditor/browser/view/viewModel.js';
+import type { MergeEditorViewModel } from '@/workbench/contrib/mergeEditor/browser/view/viewModel.js';
 
 export class ViewZoneComputer {
     private readonly conflictActionsFactoryInput1;
