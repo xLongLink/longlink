@@ -7,12 +7,12 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { Range } from '@/vs/editor/common/core/range.js';
-import { LineRange } from '@/vs/editor/common/core/ranges/lineRange.js';
-import { DefaultLinesDiffComputer } from '@/vs/editor/common/diff/defaultLinesDiffComputer/defaultLinesDiffComputer.js';
-import { LinesDiff } from '@/vs/editor/common/diff/linesDiffComputer.js';
-import { DetailedLineRangeMapping, RangeMapping } from '@/vs/editor/common/diff/rangeMapping.js';
-import { verifyLinesDiff } from '@/vs/editor/common/diff/verifyLinesDiff.js';
+import { Range } from '@/editor/common/core/range.js';
+import { LineRange } from '@/editor/common/core/ranges/lineRange.js';
+import { DefaultLinesDiffComputer } from '@/editor/common/diff/defaultLinesDiffComputer/defaultLinesDiffComputer.js';
+import { LinesDiff } from '@/editor/common/diff/linesDiffComputer.js';
+import { DetailedLineRangeMapping, RangeMapping } from '@/editor/common/diff/rangeMapping.js';
+import { verifyLinesDiff } from '@/editor/common/diff/verifyLinesDiff.js';
 
 suite('verifyLinesDiff', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

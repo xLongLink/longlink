@@ -5,26 +5,26 @@
 
 import assert from 'assert';
 
-import { asPromise } from '@/vs/base/common/async.js';
-import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { IReader, transaction } from '@/vs/base/common/observable.js';
-import { isDefined } from '@/vs/base/common/types.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { linesDiffComputers } from '@/vs/editor/common/diff/linesDiffComputers.js';
-import { EndOfLinePreference, ITextModel } from '@/vs/editor/common/model.js';
+import { asPromise } from '@/base/common/async.js';
+import { Disposable, DisposableStore } from '@/base/common/lifecycle.js';
+import { IReader, transaction } from '@/base/common/observable.js';
+import { isDefined } from '@/base/common/types.js';
+import { Range } from '@/editor/common/core/range.js';
+import { linesDiffComputers } from '@/editor/common/diff/linesDiffComputers.js';
+import { EndOfLinePreference, ITextModel } from '@/editor/common/model.js';
 import { createModelServices, createTextModel } from '@web/tests/editor/editor/common/testTextModel.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { NullTelemetryService } from '@/vs/platform/telemetry/common/telemetryUtils.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { NullTelemetryService } from '@/platform/telemetry/common/telemetryUtils.js';
 
 import {
     IMergeDiffComputer,
     IMergeDiffComputerResult,
     toLineRange,
     toRangeMapping
-} from '@/vs/workbench/contrib/mergeEditor/browser/model/diffComputer.js';
-import { DetailedLineRangeMapping } from '@/vs/workbench/contrib/mergeEditor/browser/model/mapping.js';
-import { MergeEditorModel } from '@/vs/workbench/contrib/mergeEditor/browser/model/mergeEditorModel.js';
-import { MergeEditorTelemetry } from '@/vs/workbench/contrib/mergeEditor/browser/telemetry.js';
+} from '@/workbench/contrib/mergeEditor/browser/model/diffComputer.js';
+import { DetailedLineRangeMapping } from '@/workbench/contrib/mergeEditor/browser/model/mapping.js';
+import { MergeEditorModel } from '@/workbench/contrib/mergeEditor/browser/model/mergeEditorModel.js';
+import { MergeEditorTelemetry } from '@/workbench/contrib/mergeEditor/browser/telemetry.js';
 
 suite('merge editor model', () => {
     // todo: renable when failing case is found https://github.com/microsoft/vscode/pull/190444#issuecomment-1678151428

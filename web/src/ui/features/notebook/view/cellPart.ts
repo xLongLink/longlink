@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as DOM from '@/vs/base/browser/dom.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Disposable, DisposableStore, MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import * as DOM from '@/base/browser/dom.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { Disposable, DisposableStore, MutableDisposable } from '@/base/common/lifecycle.js';
 
-import { ICellExecutionStateChangedEvent } from '@/vs/workbench/contrib/notebook/common/notebookExecutionStateService.js';
-import { ICellViewModel } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
-import { CellViewModelStateChangeEvent } from '@/vs/workbench/contrib/notebook/browser/notebookViewEvents.js';
+import { ICellExecutionStateChangedEvent } from '@/workbench/contrib/notebook/common/notebookExecutionStateService.js';
+import { ICellViewModel } from '@/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { CellViewModelStateChangeEvent } from '@/workbench/contrib/notebook/browser/notebookViewEvents.js';
 
 /**
  * A content part is a non-floating element that is rendered inside a cell.

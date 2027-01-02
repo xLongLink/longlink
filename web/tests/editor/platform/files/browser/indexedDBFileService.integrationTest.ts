@@ -5,22 +5,22 @@
 
 import assert from 'assert';
 
-import { IndexedDB } from '@/vs/base/browser/indexedDB.js';
+import { IndexedDB } from '@/base/browser/indexedDB.js';
 import {
     bufferToReadable,
     bufferToStream,
     VSBuffer,
     VSBufferReadable,
     VSBufferReadableStream
-} from '@/vs/base/common/buffer.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { Schemas } from '@/vs/base/common/network.js';
-import { basename, joinPath } from '@/vs/base/common/resources.js';
-import { URI } from '@/vs/base/common/uri.js';
+} from '@/base/common/buffer.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { Schemas } from '@/base/common/network.js';
+import { basename, joinPath } from '@/base/common/resources.js';
+import { URI } from '@/base/common/uri.js';
 import { flakySuite } from '@web/tests/editor/core/common/testUtils.js';
 
-import { IndexedDBFileSystemProvider } from '@/vs/platform/files/browser/indexedDBFileSystemProvider.js';
+import { IndexedDBFileSystemProvider } from '@/platform/files/browser/indexedDBFileSystemProvider.js';
 import {
     FileOperation,
     FileOperationError,
@@ -29,9 +29,9 @@ import {
     FileSystemProviderError,
     FileSystemProviderErrorCode,
     FileType
-} from '@/vs/platform/files/common/files.js';
-import { FileService } from '@/vs/platform/files/common/fileService.js';
-import { NullLogService } from '@/vs/platform/log/common/log.js';
+} from '@/platform/files/common/files.js';
+import { FileService } from '@/platform/files/common/fileService.js';
+import { NullLogService } from '@/platform/log/common/log.js';
 
 flakySuite('IndexedDBFileSystemProvider', function () {
     let service: FileService;

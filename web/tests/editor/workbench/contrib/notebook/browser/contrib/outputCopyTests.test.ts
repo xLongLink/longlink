@@ -5,16 +5,16 @@
 
 import assert from 'assert';
 
-import { asPromise } from '@/vs/base/common/async.js';
-import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { asPromise } from '@/base/common/async.js';
+import { VSBuffer } from '@/base/common/buffer.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IClipboardService } from '@/vs/platform/clipboard/common/clipboardService.js';
-import { ILogService } from '@/vs/platform/log/common/log.js';
+import { IClipboardService } from '@/platform/clipboard/common/clipboardService.js';
+import { ILogService } from '@/platform/log/common/log.js';
 
-import { ICellOutputViewModel, ICellViewModel } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
-import { copyCellOutput } from '@/vs/workbench/contrib/notebook/browser/viewModel/cellOutputTextHelper.js';
-import { IOutputItemDto } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { ICellOutputViewModel, ICellViewModel } from '@/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { copyCellOutput } from '@/workbench/contrib/notebook/browser/viewModel/cellOutputTextHelper.js';
+import { IOutputItemDto } from '@/workbench/contrib/notebook/common/notebookCommon.js';
 
 suite('Cell Output Clipboard Tests', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

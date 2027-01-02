@@ -7,7 +7,7 @@ import assert from 'assert';
 
 import { IView } from '@/ui/base/grid/grid.js';
 import { GridNode, isGridBranchNode } from '@/ui/base/grid/gridview.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Emitter, Event } from '@/base/common/event.js';
 
 export class TestView implements IView {
     private readonly _onDidChange = new Emitter<{ width: number; height: number } | undefined>();

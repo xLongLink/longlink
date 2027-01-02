@@ -4,28 +4,28 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { ToolBar } from '@/ui/base/toolbar/toolbar.js';
-import { Action, IAction } from '@/vs/base/common/actions.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { MarshalledId } from '@/vs/base/common/marshallingIds.js';
-import { localize } from '@/vs/nls.js';
-import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
+import { Action, IAction } from '@/base/common/actions.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { MarshalledId } from '@/base/common/marshallingIds.js';
+import { localize } from '@/nls.js';
+import { EditorContextKeys } from '@/editor/common/editorContextKeys.js';
 import { DropdownWithPrimaryActionViewItem } from '@/ui/base/actions/dropdownWithPrimaryActionViewItem.js';
 import { getActionBarActions } from '@/ui/base/actions/menuEntryActionViewItem.js';
-import { IMenu, IMenuService, MenuId, MenuItemAction } from '@/vs/platform/actions/common/actions.js';
-import { IContextKeyService, IScopedContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { InputFocusedContext } from '@/vs/platform/contextkey/common/contextkeys.js';
-import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { IMenu, IMenuService, MenuId, MenuItemAction } from '@/platform/actions/common/actions.js';
+import { IContextKeyService, IScopedContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { InputFocusedContext } from '@/platform/contextkey/common/contextkeys.js';
+import { IContextMenuService } from '@/platform/contextview/browser/contextView.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
 
 import {
     NOTEBOOK_CELL_EXECUTION_STATE,
     NOTEBOOK_CELL_LIST_FOCUSED,
     NOTEBOOK_CELL_TYPE,
     NOTEBOOK_EDITOR_FOCUSED
-} from '@/vs/workbench/contrib/notebook/common/notebookContextKeys.js';
-import { INotebookCellActionContext } from '@/vs/workbench/contrib/notebook/browser/controller/coreActions.js';
-import { ICellViewModel, INotebookEditorDelegate } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+} from '@/workbench/contrib/notebook/common/notebookContextKeys.js';
+import { INotebookCellActionContext } from '@/workbench/contrib/notebook/browser/controller/coreActions.js';
+import { ICellViewModel, INotebookEditorDelegate } from '@/workbench/contrib/notebook/browser/notebookBrowser.js';
 import { CellContentPart } from '@/ui/features/notebook/view/cellPart.js';
 import { registerCellToolbarStickyScroll } from '@/ui/features/notebook/view/cellParts/cellToolbarStickyScroll.js';
 

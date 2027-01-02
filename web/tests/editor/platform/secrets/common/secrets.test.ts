@@ -8,13 +8,13 @@ import assert from 'assert';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import * as sinon from 'sinon';
 
-import { IEncryptionService, KnownStorageProvider } from '@/vs/platform/encryption/common/encryptionService.js';
-import { NullLogService } from '@/vs/platform/log/common/log.js';
+import { IEncryptionService, KnownStorageProvider } from '@/platform/encryption/common/encryptionService.js';
+import { NullLogService } from '@/platform/log/common/log.js';
 import {
     BaseSecretStorageService,
     secretStorageKey
-} from '@/vs/platform/secrets/common/secrets.js';
-import { InMemoryStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+} from '@/platform/secrets/common/secrets.js';
+import { InMemoryStorageService, StorageScope, StorageTarget } from '@/platform/storage/common/storage.js';
 
 class TestEncryptionService implements IEncryptionService {
     _serviceBrand: undefined;

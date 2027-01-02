@@ -16,7 +16,7 @@ import {
     compareFileNamesLower,
     compareFileNamesUnicode,
     compareFileNamesUpper
-} from '@/vs/base/common/comparers.js';
+} from '@/base/common/comparers.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 const compareLocale = (a: string, b: string) => a.localeCompare(b);

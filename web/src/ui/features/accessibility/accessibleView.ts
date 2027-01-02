@@ -9,68 +9,68 @@ import {
     getActiveWindow,
     getWindow,
     isActiveElement
-} from '@/vs/base/browser/dom.js';
-import { IKeyboardEvent, StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+} from '@/base/browser/dom.js';
+import { IKeyboardEvent, StandardKeyboardEvent } from '@/base/browser/keyboardEvent.js';
 import { ActionsOrientation } from '@/ui/base/actionbar/actionbar.js';
 import { alert } from '@/ui/base/aria/aria.js';
-import { IAction } from '@/vs/base/common/actions.js';
-import { asPromise } from '@/vs/base/common/async.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { KeyCode } from '@/vs/base/common/keyCodes.js';
-import { Disposable, DisposableStore, MutableDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
-import * as marked from '@/vs/base/common/marked/marked.js';
-import { Schemas } from '@/vs/base/common/network.js';
-import { isMacintosh, isWindows } from '@/vs/base/common/platform.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import { URI } from '@/vs/base/common/uri.js';
-import { localize } from '@/vs/nls.js';
-import { IEditorConstructionOptions } from '@/vs/editor/browser/config/editorConfiguration.js';
-import { EditorExtensionsRegistry } from '@/vs/editor/browser/editorExtensions.js';
+import { IAction } from '@/base/common/actions.js';
+import { asPromise } from '@/base/common/async.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { KeyCode } from '@/base/common/keyCodes.js';
+import { Disposable, DisposableStore, MutableDisposable, toDisposable } from '@/base/common/lifecycle.js';
+import * as marked from '@/base/common/marked/marked.js';
+import { Schemas } from '@/base/common/network.js';
+import { isMacintosh, isWindows } from '@/base/common/platform.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import { URI } from '@/base/common/uri.js';
+import { localize } from '@/nls.js';
+import { IEditorConstructionOptions } from '@/editor/browser/config/editorConfiguration.js';
+import { EditorExtensionsRegistry } from '@/editor/browser/editorExtensions.js';
 import {
     CodeEditorWidget,
     ICodeEditorWidgetOptions
 } from '@/ui/editor/widget/codeEditor/codeEditorWidget.js';
-import { IPosition, Position } from '@/vs/editor/common/core/position.js';
-import { ITextModel } from '@/vs/editor/common/model.js';
-import { IModelService } from '@/vs/editor/common/services/model.js';
-import { AccessibilityHelpNLS } from '@/vs/editor/common/standaloneStrings.js';
-import { CodeActionController } from '@/vs/editor/contrib/codeAction/browser/codeActionController.js';
-import { FloatingEditorToolbar } from '@/vs/editor/contrib/floatingMenu/browser/floatingMenu.js';
-import { AccessibleContentProvider, AccessibleViewProviderId, AccessibleViewType, ExtensionContentProvider, IAccessibleViewSymbol, isIAccessibleViewContentProvider } from '@/vs/platform/accessibility/browser/accessibleView.js';
+import { IPosition, Position } from '@/editor/common/core/position.js';
+import { ITextModel } from '@/editor/common/model.js';
+import { IModelService } from '@/editor/common/services/model.js';
+import { AccessibilityHelpNLS } from '@/editor/common/standaloneStrings.js';
+import { CodeActionController } from '@/editor/contrib/codeAction/browser/codeActionController.js';
+import { FloatingEditorToolbar } from '@/editor/contrib/floatingMenu/browser/floatingMenu.js';
+import { AccessibleContentProvider, AccessibleViewProviderId, AccessibleViewType, ExtensionContentProvider, IAccessibleViewSymbol, isIAccessibleViewContentProvider } from '@/platform/accessibility/browser/accessibleView.js';
 import {
     ACCESSIBLE_VIEW_SHOWN_STORAGE_PREFIX,
     IAccessibilityService
-} from '@/vs/platform/accessibility/common/accessibility.js';
+} from '@/platform/accessibility/common/accessibility.js';
 import {
     AccessibilitySignal,
     IAccessibilitySignalService
-} from '@/vs/platform/accessibilitySignal/browser/accessibilitySignalService.js';
+} from '@/platform/accessibilitySignal/browser/accessibilitySignalService.js';
 import { getFlatActionBarActions } from '@/ui/base/actions/menuEntryActionViewItem.js';
 import { WorkbenchToolBar } from '@/ui/base/actions/toolbar.js';
-import { IMenu, IMenuService, MenuId } from '@/vs/platform/actions/common/actions.js';
-import { ICommandService } from '@/vs/platform/commands/common/commands.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IContextViewDelegate, IContextViewService } from '@/vs/platform/contextview/browser/contextView.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { ResultKind } from '@/vs/platform/keybinding/common/keybindingResolver.js';
-import { ILayoutService } from '@/vs/platform/layout/browser/layoutService.js';
-import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
+import { IMenu, IMenuService, MenuId } from '@/platform/actions/common/actions.js';
+import { ICommandService } from '@/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextKey, IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IContextViewDelegate, IContextViewService } from '@/platform/contextview/browser/contextView.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { ResultKind } from '@/platform/keybinding/common/keybindingResolver.js';
+import { ILayoutService } from '@/platform/layout/browser/layoutService.js';
+import { IOpenerService } from '@/platform/opener/common/opener.js';
 import {
     IQuickInputService,
     IQuickPick,
     IQuickPickItem,
     QuickInputHideReason
-} from '@/vs/platform/quickinput/common/quickInput.js';
-import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+} from '@/platform/quickinput/common/quickInput.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/platform/storage/common/storage.js';
 
-import { FloatingEditorClickMenu } from '@/vs/workbench/browser/codeeditor.js';
-import { getSimpleEditorOptions } from '@/vs/workbench/contrib/codeEditor/browser/simpleEditorOptions.js';
-import { AccessibilityCommandId } from '@/vs/workbench/contrib/accessibility/common/accessibilityCommands.js';
-import { accessibilityHelpIsShown, AccessibilityWorkbenchSettingId, accessibleViewContainsCodeBlocks, accessibleViewCurrentProviderId, accessibleViewGoToSymbolSupported, accessibleViewHasAssignedKeybindings, accessibleViewHasUnassignedKeybindings, accessibleViewInCodeBlock, accessibleViewIsShown, accessibleViewOnLastLine, accessibleViewSupportsNavigation, accessibleViewVerbosityEnabled } from '@/vs/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
-import { resolveContentAndKeybindingItems } from '@/vs/workbench/contrib/accessibility/browser/accessibleViewKeybindingResolver.js';
+import { FloatingEditorClickMenu } from '@/workbench/browser/codeeditor.js';
+import { getSimpleEditorOptions } from '@/workbench/contrib/codeEditor/browser/simpleEditorOptions.js';
+import { AccessibilityCommandId } from '@/workbench/contrib/accessibility/common/accessibilityCommands.js';
+import { accessibilityHelpIsShown, AccessibilityWorkbenchSettingId, accessibleViewContainsCodeBlocks, accessibleViewCurrentProviderId, accessibleViewGoToSymbolSupported, accessibleViewHasAssignedKeybindings, accessibleViewHasUnassignedKeybindings, accessibleViewInCodeBlock, accessibleViewIsShown, accessibleViewOnLastLine, accessibleViewSupportsNavigation, accessibleViewVerbosityEnabled } from '@/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
+import { resolveContentAndKeybindingItems } from '@/workbench/contrib/accessibility/browser/accessibleViewKeybindingResolver.js';
 
 const enum DIMENSIONS {
     MAX_WIDTH = 900,

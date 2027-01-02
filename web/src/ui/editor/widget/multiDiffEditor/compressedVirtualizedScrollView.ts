@@ -9,13 +9,13 @@ import {
     getWindow,
     h,
     scheduleAtNextAnimationFrame
-} from '@/vs/base/browser/dom.js';
+} from '@/base/browser/dom.js';
 import { SmoothScrollableElement } from '@/ui/base/scrollbar/scrollableElement.js';
-import { compareBy, numberComparator } from '@/vs/base/common/arrays.js';
-import { findFirstMax } from '@/vs/base/common/arraysFind.js';
-import { RunOnceScheduler } from '@/vs/base/common/async.js';
-import { BugIndicatingError } from '@/vs/base/common/errors.js';
-import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { compareBy, numberComparator } from '@/base/common/arrays.js';
+import { findFirstMax } from '@/base/common/arraysFind.js';
+import { RunOnceScheduler } from '@/base/common/async.js';
+import { BugIndicatingError } from '@/base/common/errors.js';
+import { Disposable } from '@/base/common/lifecycle.js';
 import {
     autorun,
     globalTransaction,
@@ -24,16 +24,16 @@ import {
     observableFromEvent,
     observableSignal,
     observableValue
-} from '@/vs/base/common/observable.js';
+} from '@/base/common/observable.js';
 import {
     INewScrollPosition,
     IScrollPosition,
     Scrollable,
     ScrollbarVisibility
-} from '@/vs/base/common/scrollable.js';
+} from '@/base/common/scrollable.js';
 
-import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
-import { ObservableElementSizeObserver } from '@/vs/editor/browser/widget/diffEditor/utils.js';
+import { OffsetRange } from '@/editor/common/core/ranges/offsetRange.js';
+import { ObservableElementSizeObserver } from '@/editor/browser/widget/diffEditor/utils.js';
 import {
     asLayoutRevision,
     computeCompressedVirtualizedScrollHeight,
@@ -45,7 +45,7 @@ import {
     ISizeEdit,
     LayoutRevision,
     mapLogicalPosition
-} from '@/vs/editor/browser/widget/multiDiffEditor/compressedVirtualizedScrollLayout.js';
+} from '@/editor/browser/widget/multiDiffEditor/compressedVirtualizedScrollLayout.js';
 
 const scrollDirectionRetentionDurationMs = 100;
 

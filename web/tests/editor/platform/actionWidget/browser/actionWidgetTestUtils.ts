@@ -3,16 +3,16 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@/vs/base/browser/dom.js';
-import { OS } from '@/vs/base/common/platform.js';
+import * as dom from '@/base/browser/dom.js';
+import { OS } from '@/base/common/platform.js';
 
-import { CommandsRegistry } from '@/vs/platform/commands/common/commands.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { KeybindingResolver, ResultKind } from '@/vs/platform/keybinding/common/keybindingResolver.js';
-import { KeybindingsRegistry } from '@/vs/platform/keybinding/common/keybindingsRegistry.js';
-import { ResolvedKeybindingItem } from '@/vs/platform/keybinding/common/resolvedKeybindingItem.js';
-import { USLayoutResolvedKeybinding } from '@/vs/platform/keybinding/common/usLayoutResolvedKeybinding.js';
+import { CommandsRegistry } from '@/platform/commands/common/commands.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { KeybindingResolver, ResultKind } from '@/platform/keybinding/common/keybindingResolver.js';
+import { KeybindingsRegistry } from '@/platform/keybinding/common/keybindingsRegistry.js';
+import { ResolvedKeybindingItem } from '@/platform/keybinding/common/resolvedKeybindingItem.js';
+import { USLayoutResolvedKeybinding } from '@/platform/keybinding/common/usLayoutResolvedKeybinding.js';
 
 /** Routes the real action-widget keybindings in tests and fixtures without a workbench keybinding service. */
 export function registerActionWidgetTestKeybindings(

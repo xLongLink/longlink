@@ -5,42 +5,42 @@
 
 import { deepStrictEqual } from 'assert';
 
-import { $ } from '@/vs/base/browser/dom.js';
-import { StandardMouseEvent } from '@/vs/base/browser/mouseEvent.js';
+import { $ } from '@/base/browser/dom.js';
+import { StandardMouseEvent } from '@/base/browser/mouseEvent.js';
 import { MenuContentAction } from '@/ui/base/menu/menu.js';
-import { mainWindow } from '@/vs/base/browser/window.js';
-import { Action, IAction, Separator } from '@/vs/base/common/actions.js';
-import { asPromise, timeout } from '@/vs/base/common/async.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { Emitter } from '@/vs/base/common/event.js';
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
-import { Schemas } from '@/vs/base/common/network.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { mainWindow } from '@/base/browser/window.js';
+import { Action, IAction, Separator } from '@/base/common/actions.js';
+import { asPromise, timeout } from '@/base/common/async.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { Emitter } from '@/base/common/event.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
+import { Schemas } from '@/base/common/network.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ILanguageService } from '@/vs/editor/common/languages/language.js';
-import { IModelService } from '@/vs/editor/common/services/model.js';
-import { CommandsRegistry, ICommandService } from '@/vs/platform/commands/common/commands.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { InstantiationService } from '@/vs/platform/instantiation/common/instantiationService.js';
-import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
-import { ILabelService } from '@/vs/platform/label/common/label.js';
-import { INotificationService } from '@/vs/platform/notification/common/notification.js';
-import { IQuickInputService } from '@/vs/platform/quickinput/common/quickInput.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
-import { NullTelemetryService, NullTelemetryServiceShape } from '@/vs/platform/telemetry/common/telemetryUtils.js';
-import { TerminalIcon, TerminalLocation } from '@/vs/platform/terminal/common/terminal.js';
+import { ILanguageService } from '@/editor/common/languages/language.js';
+import { IModelService } from '@/editor/common/services/model.js';
+import { CommandsRegistry, ICommandService } from '@/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextMenuService } from '@/platform/contextview/browser/contextView.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { InstantiationService } from '@/platform/instantiation/common/instantiationService.js';
+import { ServiceCollection } from '@/platform/instantiation/common/serviceCollection.js';
+import { ILabelService } from '@/platform/label/common/label.js';
+import { INotificationService } from '@/platform/notification/common/notification.js';
+import { IQuickInputService } from '@/platform/quickinput/common/quickInput.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
+import { NullTelemetryService, NullTelemetryServiceShape } from '@/platform/telemetry/common/telemetryUtils.js';
+import { TerminalIcon, TerminalLocation } from '@/platform/terminal/common/terminal.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
-import { IWorkspaceContextService, IWorkspaceFolder } from '@/vs/platform/workspace/common/workspace.js';
+import { IWorkspaceContextService, IWorkspaceFolder } from '@/platform/workspace/common/workspace.js';
 import sinon from 'sinon';
 
-import { mixedAppearanceValue } from '@/vs/workbench/browser/appearanceCustomization/appearanceCustomization.js';
-import { AppearanceCustomizationSettings } from '@/vs/workbench/browser/appearanceCustomization/appearanceCustomizationModel.js';
+import { mixedAppearanceValue } from '@/workbench/browser/appearanceCustomization/appearanceCustomization.js';
+import { AppearanceCustomizationSettings } from '@/workbench/browser/appearanceCustomization/appearanceCustomizationModel.js';
 import { AppearanceEditorInput } from '@/ui/workbench/appearanceCustomization/appearanceEditor.js';
-import { getEditorTabContextMenuAdapter } from '@/vs/workbench/browser/parts/editor/editorTabContextMenu.js';
+import { getEditorTabContextMenuAdapter } from '@/workbench/browser/parts/editor/editorTabContextMenu.js';
 import {
     ITerminalConfigurationService,
     ITerminalEditingService,
@@ -49,7 +49,7 @@ import {
     ITerminalInstance,
     ITerminalInstanceService,
     ITerminalService
-} from '@/vs/workbench/contrib/terminal/browser/terminal.js';
+} from '@/workbench/contrib/terminal/browser/terminal.js';
 import {
     createNewTerminal,
     getTerminalAppearanceOptions,
@@ -60,20 +60,20 @@ import {
     TerminalAppearanceCustomization,
     TerminalAppearanceMenuModality,
     WorkspaceFolderCwdPair
-} from '@/vs/workbench/contrib/terminal/browser/terminalActions.js';
+} from '@/workbench/contrib/terminal/browser/terminalActions.js';
 import {
     InstanceContext,
     withTerminalAppearanceActions
-} from '@/vs/workbench/contrib/terminal/browser/terminalContextMenu.js';
-import { TerminalEditorInput } from '@/vs/workbench/contrib/terminal/browser/terminalEditorInput.js';
+} from '@/workbench/contrib/terminal/browser/terminalContextMenu.js';
+import { TerminalEditorInput } from '@/workbench/contrib/terminal/browser/terminalEditorInput.js';
 import {
     ITerminalProfileResolverService,
     ITerminalProfileService,
     TerminalCommandId
-} from '@/vs/workbench/contrib/terminal/common/terminal.js';
-import { IConfigurationResolverService } from '@/vs/workbench/services/configurationResolver/common/configurationResolver.js';
-import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+} from '@/workbench/contrib/terminal/common/terminal.js';
+import { IConfigurationResolverService } from '@/workbench/services/configurationResolver/common/configurationResolver.js';
+import { IEditorGroupsService } from '@/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/workbench/services/editor/common/editorService.js';
 
 function makeFakeFolder(name: string, uri: URI): IWorkspaceFolder {
     return { name, uri, index: 0, toResource: () => uri };

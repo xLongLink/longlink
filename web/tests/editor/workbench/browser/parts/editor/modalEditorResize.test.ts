@@ -5,8 +5,8 @@
 
 import assert from 'assert';
 
-import { Emitter } from '@/vs/base/common/event.js';
-import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { Emitter } from '@/base/common/event.js';
+import { Disposable } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 interface ISize {

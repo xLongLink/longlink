@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Event } from '@/vs/base/common/event.js';
+import { Event } from '@/base/common/event.js';
 
 import {
     INotification,
@@ -19,7 +19,7 @@ import {
     NotificationMessage,
     NotificationsFilter,
     Severity
-} from '@/vs/platform/notification/common/notification.js';
+} from '@/platform/notification/common/notification.js';
 
 export class TestNotificationService implements INotificationService {
     readonly onDidChangeFilter: Event<void> = Event.None;

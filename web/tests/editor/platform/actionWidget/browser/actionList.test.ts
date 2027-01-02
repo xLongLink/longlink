@@ -5,19 +5,19 @@
 
 import assert from 'assert';
 
-import { addDisposableListener, isActiveElement } from '@/vs/base/browser/dom.js';
-import { EventType as TouchEventType } from '@/vs/base/browser/touch.js';
+import { addDisposableListener, isActiveElement } from '@/base/browser/dom.js';
+import { EventType as TouchEventType } from '@/base/browser/touch.js';
 import { getBaseLayerHoverDelegate, setBaseLayerHoverDelegate } from '@/ui/base/hover/hoverDelegate2.js';
-import { mainWindow } from '@/vs/base/browser/window.js';
-import { SubmenuAction, toAction } from '@/vs/base/common/actions.js';
-import { asPromise, DeferredPromise, timeout } from '@/vs/base/common/async.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { Event as CommonEvent } from '@/vs/base/common/event.js';
-import { KeyCode } from '@/vs/base/common/keyCodes.js';
-import { AnchorPosition } from '@/vs/base/common/layout.js';
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { mainWindow } from '@/base/browser/window.js';
+import { SubmenuAction, toAction } from '@/base/common/actions.js';
+import { asPromise, DeferredPromise, timeout } from '@/base/common/async.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { Event as CommonEvent } from '@/base/common/event.js';
+import { KeyCode } from '@/base/common/keyCodes.js';
+import { AnchorPosition } from '@/base/common/layout.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
+import { URI } from '@/base/common/uri.js';
 import { runWithFakedTimers } from '@web/tests/editor/core/common/timeTravelScheduler.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import { spy } from 'sinon';
@@ -30,12 +30,12 @@ import {
     IActionListItem,
     IActionListOptions
 } from '@/ui/base/actionWidget/actionList.js';
-import { IContextViewService } from '@/vs/platform/contextview/browser/contextView.js';
-import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
-import { IKeybindingService, IKeyboardEvent } from '@/vs/platform/keybinding/common/keybinding.js';
-import { ResolutionResult, ResultKind } from '@/vs/platform/keybinding/common/keybindingResolver.js';
-import { ILayoutService } from '@/vs/platform/layout/browser/layoutService.js';
-import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
+import { IContextViewService } from '@/platform/contextview/browser/contextView.js';
+import { IHoverService } from '@/platform/hover/browser/hover.js';
+import { IKeybindingService, IKeyboardEvent } from '@/platform/keybinding/common/keybinding.js';
+import { ResolutionResult, ResultKind } from '@/platform/keybinding/common/keybindingResolver.js';
+import { ILayoutService } from '@/platform/layout/browser/layoutService.js';
+import { IOpenerService } from '@/platform/opener/common/opener.js';
 import { NullHoverService } from '@web/tests/editor/platform/hover/browser/nullHoverService.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 import { MockKeybindingService } from '@web/tests/editor/platform/keybinding/common/mockKeybindingService.js';

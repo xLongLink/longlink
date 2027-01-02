@@ -5,14 +5,14 @@
 
 import assert from 'assert';
 
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { IDialogService, IPrompt } from '@/vs/platform/dialogs/common/dialogs.js';
-import { IUndoRedoElement, UndoRedoElementType, UndoRedoGroup } from '@/vs/platform/undoRedo/common/undoRedo.js';
-import { UndoRedoService } from '@/vs/platform/undoRedo/common/undoRedoService.js';
+import { IDialogService, IPrompt } from '@/platform/dialogs/common/dialogs.js';
+import { IUndoRedoElement, UndoRedoElementType, UndoRedoGroup } from '@/platform/undoRedo/common/undoRedo.js';
+import { UndoRedoService } from '@/platform/undoRedo/common/undoRedoService.js';
 import { TestDialogService } from '@web/tests/editor/platform/dialogs/common/testDialogService.js';
 import { TestNotificationService } from '@web/tests/editor/platform/notification/common/testNotificationService.js';
 

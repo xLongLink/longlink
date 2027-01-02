@@ -5,15 +5,15 @@
 
 import assert from 'assert';
 
-import { createSimpleKeybinding, decodeKeybinding, KeyCodeChord } from '@/vs/base/common/keybindings.js';
-import { KeyChord, KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
-import { OS } from '@/vs/base/common/platform.js';
+import { createSimpleKeybinding, decodeKeybinding, KeyCodeChord } from '@/base/common/keybindings.js';
+import { KeyChord, KeyCode, KeyMod } from '@/base/common/keyCodes.js';
+import { OS } from '@/base/common/platform.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { ContextKeyExpr, ContextKeyExpression, IContext } from '@/vs/platform/contextkey/common/contextkey.js';
-import { KeybindingResolver, ResultKind } from '@/vs/platform/keybinding/common/keybindingResolver.js';
-import { ResolvedKeybindingItem } from '@/vs/platform/keybinding/common/resolvedKeybindingItem.js';
-import { USLayoutResolvedKeybinding } from '@/vs/platform/keybinding/common/usLayoutResolvedKeybinding.js';
+import { ContextKeyExpr, ContextKeyExpression, IContext } from '@/platform/contextkey/common/contextkey.js';
+import { KeybindingResolver, ResultKind } from '@/platform/keybinding/common/keybindingResolver.js';
+import { ResolvedKeybindingItem } from '@/platform/keybinding/common/resolvedKeybindingItem.js';
+import { USLayoutResolvedKeybinding } from '@/platform/keybinding/common/usLayoutResolvedKeybinding.js';
 import { createContext } from '@web/tests/editor/platform/contextkey/common/testContext.js';
 import { createUSLayoutResolvedKeybinding } from '@web/tests/editor/platform/keybinding/common/keybindingsTestUtils.js';
 

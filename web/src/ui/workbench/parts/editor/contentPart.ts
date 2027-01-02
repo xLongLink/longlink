@@ -3,23 +3,23 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Emitter } from '@/vs/base/common/event.js';
-import { localize } from '@/vs/nls.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IStorageService } from '@/vs/platform/storage/common/storage.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { Emitter } from '@/base/common/event.js';
+import { localize } from '@/nls.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IStorageService } from '@/platform/storage/common/storage.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
 
-import { GroupIdentifier } from '@/vs/workbench/common/editor.js';
+import { GroupIdentifier } from '@/workbench/common/editor.js';
 import {
     GroupDirection,
     IContentPart,
     ICreateEditorPartOptions
-} from '@/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
-import { IWorkbenchLayoutService } from '@/vs/workbench/services/layout/browser/layoutService.js';
-import { GroupTransferKind, IEditorGroupView, IEditorGroupViewOptions, IEditorPartsView } from '@/vs/workbench/browser/parts/editor/editor.js';
+} from '@/workbench/services/editor/common/editorGroupsService.js';
+import { IHostService } from '@/workbench/services/host/browser/host.js';
+import { IWorkbenchLayoutService } from '@/workbench/services/layout/browser/layoutService.js';
+import { GroupTransferKind, IEditorGroupView, IEditorGroupViewOptions, IEditorPartsView } from '@/workbench/browser/parts/editor/editor.js';
 import { EditorPart, IEditorPartUIState } from '@/ui/workbench/parts/editor/editorPart.js';
 
 /**

@@ -4,12 +4,12 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@/ui/features/terminalContrib/resizeDimensionsOverlay/media/terminalResizeDimensionsOverlay.css';
-import { $ } from '@/vs/base/browser/dom.js';
-import { disposableTimeout } from '@/vs/base/common/async.js';
-import { Disposable, type IDisposable, MutableDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { $ } from '@/base/browser/dom.js';
+import { disposableTimeout } from '@/base/common/async.js';
+import { Disposable, type IDisposable, MutableDisposable, toDisposable } from '@/base/common/lifecycle.js';
 
-import type { IXtermTerminal } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
-import type { XtermTerminal } from '@/vs/workbench/contrib/terminal/browser/xterm/xtermTerminal.js';
+import type { IXtermTerminal } from '@/workbench/contrib/terminal/browser/terminal.js';
+import type { XtermTerminal } from '@/workbench/contrib/terminal/browser/xterm/xtermTerminal.js';
 
 const enum Constants {
     ResizeOverlayHideDelay = 500,

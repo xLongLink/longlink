@@ -3,17 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IAction, toAction } from '@/vs/base/common/actions.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { onUnexpectedError, toError } from '@/vs/base/common/errors.js';
-import { mark } from '@/vs/base/common/performance.js';
-import { assertReturnsDefined } from '@/vs/base/common/types.js';
-import { localize } from '@/vs/nls.js';
-import { IEditorOptions as ICodeEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
-import { ICodeEditorViewState, ScrollType } from '@/vs/editor/common/editorCommon.js';
-import { ITextResourceConfigurationService } from '@/vs/editor/common/services/textResourceConfiguration.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { EditorActivation, ITextEditorOptions } from '@/vs/platform/editor/common/editor.js';
+import { IAction, toAction } from '@/base/common/actions.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { onUnexpectedError, toError } from '@/base/common/errors.js';
+import { mark } from '@/base/common/performance.js';
+import { assertReturnsDefined } from '@/base/common/types.js';
+import { localize } from '@/nls.js';
+import { IEditorOptions as ICodeEditorOptions } from '@/editor/common/config/editorOptions.js';
+import { ICodeEditorViewState, ScrollType } from '@/editor/common/editorCommon.js';
+import { ITextResourceConfigurationService } from '@/editor/common/services/textResourceConfiguration.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { EditorActivation, ITextEditorOptions } from '@/platform/editor/common/editor.js';
 import {
     ByteSize,
     FileChangesEvent,
@@ -23,13 +23,13 @@ import {
     FileOperationResult,
     IFileService,
     TooLargeFileOperationError
-} from '@/vs/platform/files/common/files.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IStorageService } from '@/vs/platform/storage/common/storage.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
-import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
-import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
+} from '@/platform/files/common/files.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IStorageService } from '@/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
+import { IUriIdentityService } from '@/platform/uriIdentity/common/uriIdentity.js';
+import { IWorkspaceContextService } from '@/platform/workspace/common/workspace.js';
 
 import { AbstractTextCodeEditor } from '@/ui/workbench/parts/editor/textCodeEditor.js';
 import {
@@ -39,26 +39,26 @@ import {
     IEditorOpenContext,
     IFileEditorInputOptions,
     isTextEditorViewState
-} from '@/vs/workbench/common/editor.js';
-import { BinaryEditorModel } from '@/vs/workbench/common/editor/binaryEditorModel.js';
-import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
-import { applyTextEditorOptions } from '@/vs/workbench/common/editor/editorOptions.js';
-import { ViewContainerLocation } from '@/vs/workbench/common/views.js';
-import { IEditorGroup, IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
-import { IFilesConfigurationService } from '@/vs/workbench/services/filesConfiguration/common/filesConfigurationService.js';
-import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
-import { IPaneCompositePartService } from '@/vs/workbench/services/panecomposite/browser/panecomposite.js';
-import { IPathService } from '@/vs/workbench/services/path/common/pathService.js';
-import { IPreferencesService } from '@/vs/workbench/services/preferences/common/preferences.js';
+} from '@/workbench/common/editor.js';
+import { BinaryEditorModel } from '@/workbench/common/editor/binaryEditorModel.js';
+import { EditorInput } from '@/workbench/common/editor/editorInput.js';
+import { applyTextEditorOptions } from '@/workbench/common/editor/editorOptions.js';
+import { ViewContainerLocation } from '@/workbench/common/views.js';
+import { IEditorGroup, IEditorGroupsService } from '@/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/workbench/services/editor/common/editorService.js';
+import { IFilesConfigurationService } from '@/workbench/services/filesConfiguration/common/filesConfigurationService.js';
+import { IHostService } from '@/workbench/services/host/browser/host.js';
+import { IPaneCompositePartService } from '@/workbench/services/panecomposite/browser/panecomposite.js';
+import { IPathService } from '@/workbench/services/path/common/pathService.js';
+import { IPreferencesService } from '@/workbench/services/preferences/common/preferences.js';
 import {
     ITextFileService,
     TextFileOperationError,
     TextFileOperationResult
-} from '@/vs/workbench/services/textfile/common/textfiles.js';
-import { BINARY_TEXT_FILE_MODE, TEXT_FILE_EDITOR_ID, VIEWLET_ID } from '@/vs/workbench/contrib/files/common/files.js';
-import { IExplorerService } from '@/vs/workbench/contrib/files/browser/files.js';
-import { FileEditorInput } from '@/vs/workbench/contrib/files/browser/editors/fileEditorInput.js';
+} from '@/workbench/services/textfile/common/textfiles.js';
+import { BINARY_TEXT_FILE_MODE, TEXT_FILE_EDITOR_ID, VIEWLET_ID } from '@/workbench/contrib/files/common/files.js';
+import { IExplorerService } from '@/workbench/contrib/files/browser/files.js';
+import { FileEditorInput } from '@/workbench/contrib/files/browser/editors/fileEditorInput.js';
 
 /**
  * An implementation of editor for file system resources.

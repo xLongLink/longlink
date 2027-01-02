@@ -5,10 +5,10 @@
 
 import assert from 'assert';
 
-import { URI } from '@/vs/base/common/uri.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { extractSelection, withSelection } from '@/vs/platform/opener/common/opener.js';
+import { extractSelection, withSelection } from '@/platform/opener/common/opener.js';
 
 suite('extractSelection', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

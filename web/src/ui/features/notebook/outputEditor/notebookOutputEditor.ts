@@ -3,32 +3,32 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as DOM from '@/vs/base/browser/dom.js';
-import { PixelRatio } from '@/vs/base/browser/pixelRatio.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { Disposable } from '@/vs/base/common/lifecycle.js';
-import { Schemas } from '@/vs/base/common/network.js';
-import { URI } from '@/vs/base/common/uri.js';
-import { generateUuid } from '@/vs/base/common/uuid.js';
-import * as nls from '@/vs/nls.js';
-import { FontMeasurements } from '@/vs/editor/browser/config/fontMeasurements.js';
-import { IEditorOptions as ICodeEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
-import { FontInfo } from '@/vs/editor/common/config/fontInfo.js';
-import { createBareFontInfoFromRawSettings } from '@/vs/editor/common/config/fontInfoFromSettings.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IEditorOptions } from '@/vs/platform/editor/common/editor.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IStorageService } from '@/vs/platform/storage/common/storage.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import * as DOM from '@/base/browser/dom.js';
+import { PixelRatio } from '@/base/browser/pixelRatio.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { Disposable } from '@/base/common/lifecycle.js';
+import { Schemas } from '@/base/common/network.js';
+import { URI } from '@/base/common/uri.js';
+import { generateUuid } from '@/base/common/uuid.js';
+import * as nls from '@/nls.js';
+import { FontMeasurements } from '@/editor/browser/config/fontMeasurements.js';
+import { IEditorOptions as ICodeEditorOptions } from '@/editor/common/config/editorOptions.js';
+import { FontInfo } from '@/editor/common/config/fontInfo.js';
+import { createBareFontInfoFromRawSettings } from '@/editor/common/config/fontInfoFromSettings.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IEditorOptions } from '@/platform/editor/common/editor.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IStorageService } from '@/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
 
 import { EditorPane } from '@/ui/workbench/parts/editor/editorPane.js';
-import { IEditorOpenContext } from '@/vs/workbench/common/editor.js';
-import { IEditorGroup } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
-import { NOTEBOOK_OUTPUT_EDITOR_ID } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
-import { INotebookService } from '@/vs/workbench/contrib/notebook/common/notebookService.js';
+import { IEditorOpenContext } from '@/workbench/common/editor.js';
+import { IEditorGroup } from '@/workbench/services/editor/common/editorGroupsService.js';
+import { NOTEBOOK_OUTPUT_EDITOR_ID } from '@/workbench/contrib/notebook/common/notebookCommon.js';
+import { INotebookService } from '@/workbench/contrib/notebook/common/notebookService.js';
 import {
     CellEditState,
     IBaseCellEditorOptions,
@@ -39,14 +39,14 @@ import {
     INotebookEditorCreationOptions,
     renderMissingOutput,
     RenderOutputType
-} from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+} from '@/workbench/contrib/notebook/browser/notebookBrowser.js';
 import { getDefaultNotebookCreationOptions } from '@/ui/features/notebook/notebookEditorWidget.js';
-import { NotebookOptions } from '@/vs/workbench/contrib/notebook/browser/notebookOptions.js';
+import { NotebookOptions } from '@/workbench/contrib/notebook/browser/notebookOptions.js';
 import { BackLayerWebView, INotebookDelegateForWebview } from '@/ui/features/notebook/view/renderers/backLayerWebView.js';
-import { NotebookEventDispatcher } from '@/vs/workbench/contrib/notebook/browser/viewModel/eventDispatcher.js';
-import { NotebookViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/notebookViewModelImpl.js';
-import { ViewContext } from '@/vs/workbench/contrib/notebook/browser/viewModel/viewContext.js';
-import { NotebookOutputEditorInput } from '@/vs/workbench/contrib/notebook/browser/outputEditor/notebookOutputEditorInput.js';
+import { NotebookEventDispatcher } from '@/workbench/contrib/notebook/browser/viewModel/eventDispatcher.js';
+import { NotebookViewModel } from '@/workbench/contrib/notebook/browser/viewModel/notebookViewModelImpl.js';
+import { ViewContext } from '@/workbench/contrib/notebook/browser/viewModel/viewContext.js';
+import { NotebookOutputEditorInput } from '@/workbench/contrib/notebook/browser/outputEditor/notebookOutputEditorInput.js';
 
 export class NoopCellEditorOptions extends Disposable implements IBaseCellEditorOptions {
     private static fixedEditorOptions: ICodeEditorOptions = {

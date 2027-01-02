@@ -7,9 +7,9 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { Range } from '@/vs/editor/common/core/range.js';
-import { GlyphMarginLane } from '@/vs/editor/common/model.js';
-import { GlyphMarginLanesModel } from '@/vs/editor/common/viewModel/glyphLanesModel.js';
+import { Range } from '@/editor/common/core/range.js';
+import { GlyphMarginLane } from '@/editor/common/model.js';
+import { GlyphMarginLanesModel } from '@/editor/common/viewModel/glyphLanesModel.js';
 
 suite('GlyphLanesModel', () => {
     let model: GlyphMarginLanesModel;

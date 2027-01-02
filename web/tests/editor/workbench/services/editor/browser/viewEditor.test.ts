@@ -5,44 +5,44 @@
 
 import assert from 'assert';
 
-import { mainWindow } from '@/vs/base/browser/window.js';
-import { timeout } from '@/vs/base/common/async.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { isEqual } from '@/vs/base/common/resources.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { mainWindow } from '@/base/browser/window.js';
+import { timeout } from '@/base/common/async.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { isEqual } from '@/base/common/resources.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IMenu, IMenuActionOptions, IMenuService, MenuId } from '@/vs/platform/actions/common/actions.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { LocalSelectionTransfer } from '@/vs/platform/dnd/browser/dnd.js';
-import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { IMenu, IMenuActionOptions, IMenuService, MenuId } from '@/platform/actions/common/actions.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { LocalSelectionTransfer } from '@/platform/dnd/browser/dnd.js';
+import { SyncDescriptor } from '@/platform/instantiation/common/descriptors.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { Registry } from '@/platform/registry/common/platform.js';
 import {
     MockContextKeyService,
     MockScopableContextKeyService
 } from '@web/tests/editor/platform/keybinding/common/mockKeybindingService.js';
 
-import { DraggedEditorIdentifier, registerContentDropTarget } from '@/vs/workbench/browser/dnd.js';
-import { EditorPaneDescriptor, IEditorPaneRegistry } from '@/vs/workbench/browser/editor.js';
-import { IEditorGroupView, IEditorPaneTitleMenu } from '@/vs/workbench/browser/parts/editor/editor.js';
-import { ViewEditorInput } from '@/vs/workbench/browser/parts/editor/viewEditorInput.js';
+import { DraggedEditorIdentifier, registerContentDropTarget } from '@/workbench/browser/dnd.js';
+import { EditorPaneDescriptor, IEditorPaneRegistry } from '@/workbench/browser/editor.js';
+import { IEditorGroupView, IEditorPaneTitleMenu } from '@/workbench/browser/parts/editor/editor.js';
+import { ViewEditorInput } from '@/workbench/browser/parts/editor/viewEditorInput.js';
 import { ViewEditorPane } from '@/ui/workbench/parts/editor/viewEditorPane.js';
 import {
     IViewEditorRegistry,
     IViewEditorView,
     ViewEditorExtensions
-} from '@/vs/workbench/browser/parts/editor/viewEditorRegistry.js';
+} from '@/workbench/browser/parts/editor/viewEditorRegistry.js';
 import {
     EditorExtensions,
     EditorInputCapabilities,
     EditorsOrder,
     IEditorFactoryRegistry
-} from '@/vs/workbench/common/editor.js';
-import { SideBySideEditorInput } from '@/vs/workbench/common/editor/sideBySideEditorInput.js';
-import { IAuxiliaryWindowService } from '@/vs/workbench/services/auxiliaryWindow/browser/auxiliaryWindowService.js';
-import { EditorService } from '@/vs/workbench/services/editor/browser/editorService.js';
+} from '@/workbench/common/editor.js';
+import { SideBySideEditorInput } from '@/workbench/common/editor/sideBySideEditorInput.js';
+import { IAuxiliaryWindowService } from '@/workbench/services/auxiliaryWindow/browser/auxiliaryWindowService.js';
+import { EditorService } from '@/workbench/services/editor/browser/editorService.js';
 import {
     GroupDirection,
     GroupsOrder,
@@ -50,9 +50,9 @@ import {
     ICreateEditorPartOptions,
     IEditorGroup,
     IEditorGroupsService
-} from '@/vs/workbench/services/editor/common/editorGroupsService.js';
-import { ACTIVE_GROUP, IEditorService, SIDE_GROUP } from '@/vs/workbench/services/editor/common/editorService.js';
-import { IStatusbarService } from '@/vs/workbench/services/statusbar/browser/statusbar.js';
+} from '@/workbench/services/editor/common/editorGroupsService.js';
+import { ACTIVE_GROUP, IEditorService, SIDE_GROUP } from '@/workbench/services/editor/common/editorService.js';
+import { IStatusbarService } from '@/workbench/services/statusbar/browser/statusbar.js';
 import {
     createEditorParts,
     registerTestEditor,

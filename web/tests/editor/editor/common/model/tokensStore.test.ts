@@ -5,22 +5,22 @@
 
 import assert from 'assert';
 
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { ISingleEditOperation } from '@/vs/editor/common/core/editOperation.js';
-import { Position } from '@/vs/editor/common/core/position.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { ColorId, FontStyle, MetadataConsts, TokenMetadata } from '@/vs/editor/common/encodedTokenAttributes.js';
+import { ISingleEditOperation } from '@/editor/common/core/editOperation.js';
+import { Position } from '@/editor/common/core/position.js';
+import { Range } from '@/editor/common/core/range.js';
+import { ColorId, FontStyle, MetadataConsts, TokenMetadata } from '@/editor/common/encodedTokenAttributes.js';
 import {
     ILanguageConfigurationService,
     LanguageConfigurationService
-} from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
-import { TextModel } from '@/vs/editor/common/model/textModel.js';
-import { LanguageIdCodec } from '@/vs/editor/common/services/languagesRegistry.js';
-import { LineTokens } from '@/vs/editor/common/tokens/lineTokens.js';
-import { SparseMultilineTokens } from '@/vs/editor/common/tokens/sparseMultilineTokens.js';
-import { SparseTokensStore } from '@/vs/editor/common/tokens/sparseTokensStore.js';
+} from '@/editor/common/languages/languageConfigurationRegistry.js';
+import { TextModel } from '@/editor/common/model/textModel.js';
+import { LanguageIdCodec } from '@/editor/common/services/languagesRegistry.js';
+import { LineTokens } from '@/editor/common/tokens/lineTokens.js';
+import { SparseMultilineTokens } from '@/editor/common/tokens/sparseMultilineTokens.js';
+import { SparseTokensStore } from '@/editor/common/tokens/sparseTokensStore.js';
 import { createModelServices, createTextModel, instantiateTextModel } from '@web/tests/editor/editor/common/testTextModel.js';
 
 suite('TokensStore', () => {

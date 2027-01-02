@@ -7,7 +7,7 @@ import * as assert from 'assert';
 
 import * as sinon from 'sinon';
 
-import { encodeBase64, VSBuffer } from '@/vs/base/common/buffer.js';
+import { encodeBase64, VSBuffer } from '@/base/common/buffer.js';
 import {
     buildIdJagExchangeBody,
     buildResourceRedemptionBody,
@@ -29,7 +29,7 @@ import {
     isAuthorizationTokenResponse,
     parseWWWAuthenticateHeader,
     scopesMatch
-} from '@/vs/base/common/oauth.js';
+} from '@/base/common/oauth.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 type MetadataFetch = NonNullable<IFetchResourceMetadataOptions['fetch']>;

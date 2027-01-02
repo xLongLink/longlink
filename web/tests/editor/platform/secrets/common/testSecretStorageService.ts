@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise } from '@/vs/base/common/async.js';
-import { Emitter } from '@/vs/base/common/event.js';
+import { asPromise } from '@/base/common/async.js';
+import { Emitter } from '@/base/common/event.js';
 
-import { ISecretStorageService } from '@/vs/platform/secrets/common/secrets.js';
+import { ISecretStorageService } from '@/platform/secrets/common/secrets.js';
 
 export class TestSecretStorageService implements ISecretStorageService {
     declare readonly _serviceBrand: undefined;

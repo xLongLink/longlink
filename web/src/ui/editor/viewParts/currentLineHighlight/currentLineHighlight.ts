@@ -4,20 +4,20 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@/ui/editor/viewParts/currentLineHighlight/currentLineHighlight.css';
-import * as arrays from '@/vs/base/common/arrays.js';
-import { isHighContrast } from '@/vs/platform/theme/common/theme.js';
-import { registerThemingParticipant } from '@/vs/platform/theme/common/themeService.js';
+import * as arrays from '@/base/common/arrays.js';
+import { isHighContrast } from '@/platform/theme/common/theme.js';
+import { registerThemingParticipant } from '@/platform/theme/common/themeService.js';
 
-import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { EditorOption } from '@/editor/common/config/editorOptions.js';
 import {
     editorInactiveLineHighlight,
     editorLineHighlight,
     editorLineHighlightBorder
-} from '@/vs/editor/common/core/editorColorRegistry.js';
-import { Position } from '@/vs/editor/common/core/position.js';
-import { Selection } from '@/vs/editor/common/core/selection.js';
-import * as viewEvents from '@/vs/editor/common/viewEvents.js';
-import { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
+} from '@/editor/common/core/editorColorRegistry.js';
+import { Position } from '@/editor/common/core/position.js';
+import { Selection } from '@/editor/common/core/selection.js';
+import * as viewEvents from '@/editor/common/viewEvents.js';
+import { ViewContext } from '@/editor/common/viewModel/viewContext.js';
 import { DynamicViewOverlay } from '@/ui/editor/view/dynamicViewOverlay.js';
 import { RenderingContext } from '@/ui/editor/view/renderingContext.js';
 

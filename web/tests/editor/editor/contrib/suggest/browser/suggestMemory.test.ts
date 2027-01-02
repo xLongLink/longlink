@@ -7,10 +7,10 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { IPosition } from '@/vs/editor/common/core/position.js';
-import { ITextModel } from '@/vs/editor/common/model.js';
-import { CompletionItem } from '@/vs/editor/contrib/suggest/browser/suggest.js';
-import { LRUMemory, Memory, NoMemory, PrefixMemory } from '@/vs/editor/contrib/suggest/browser/suggestMemory.js';
+import { IPosition } from '@/editor/common/core/position.js';
+import { ITextModel } from '@/editor/common/model.js';
+import { CompletionItem } from '@/editor/contrib/suggest/browser/suggest.js';
+import { LRUMemory, Memory, NoMemory, PrefixMemory } from '@/editor/contrib/suggest/browser/suggestMemory.js';
 import { createTextModel } from '@web/tests/editor/editor/common/testTextModel.js';
 import { createSuggestItem } from '@web/tests/editor/editor/contrib/suggest/browser/completionModel.test.js';
 

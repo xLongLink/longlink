@@ -1,0 +1,13 @@
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+import { registerWorkbenchContribution2, WorkbenchPhase } from '@/workbench/common/contributions.js';
+import { ExtensionEnablementWorkspaceTrustTransitionParticipant } from '@/workbench/contrib/extensions/browser/extensionEnablementWorkspaceTrustTransitionParticipant.js';
+
+registerWorkbenchContribution2(
+    ExtensionEnablementWorkspaceTrustTransitionParticipant.ID,
+    ExtensionEnablementWorkspaceTrustTransitionParticipant,
+    WorkbenchPhase.AfterRestored
+);

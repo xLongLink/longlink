@@ -7,8 +7,8 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { SandboxSettingsResolutionHelper } from '@/vs/platform/sandbox/common/sandboxSettingsResolutionHelper.js';
-import { AgentSandboxEnabledValue } from '@/vs/platform/sandbox/common/settings.js';
+import { SandboxSettingsResolutionHelper } from '@/platform/sandbox/common/sandboxSettingsResolutionHelper.js';
+import { AgentSandboxEnabledValue } from '@/platform/sandbox/common/settings.js';
 
 suite('SandboxSettingsResolutionHelper', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

@@ -5,14 +5,14 @@
 
 import assert from 'assert';
 
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { ServicesAccessor } from '@/platform/instantiation/common/instantiation.js';
 
-import { ISingleEditOperation } from '@/vs/editor/common/core/editOperation.js';
-import { IRange } from '@/vs/editor/common/core/range.js';
-import { ISelection, Selection } from '@/vs/editor/common/core/selection.js';
-import { ICommand, IEditOperationBuilder } from '@/vs/editor/common/editorCommon.js';
-import { ITextModel } from '@/vs/editor/common/model.js';
+import { ISingleEditOperation } from '@/editor/common/core/editOperation.js';
+import { IRange } from '@/editor/common/core/range.js';
+import { ISelection, Selection } from '@/editor/common/core/selection.js';
+import { ICommand, IEditOperationBuilder } from '@/editor/common/editorCommon.js';
+import { ITextModel } from '@/editor/common/model.js';
 import { instantiateTextModel } from '@web/tests/editor/editor/common/testTextModel.js';
 import { createCodeEditorServices, instantiateTestCodeEditor } from '@web/tests/editor/editor/browser/testCodeEditor.js';
 

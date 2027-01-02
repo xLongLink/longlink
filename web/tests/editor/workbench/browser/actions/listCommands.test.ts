@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { $ } from '@/vs/base/browser/dom.js';
+import { $ } from '@/base/browser/dom.js';
 import {
     IIdentityProvider,
     IListRenderer,
@@ -15,11 +15,11 @@ import {
 import { IListAccessibilityProvider } from '@/ui/base/list/listWidget.js';
 import { ITreeRenderer } from '@/ui/base/tree/tree.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { CommandsRegistry } from '@/vs/platform/commands/common/commands.js';
-import { IListService, WorkbenchList, WorkbenchObjectTree } from '@/vs/platform/list/browser/listService.js';
+import { CommandsRegistry } from '@/platform/commands/common/commands.js';
+import { IListService, WorkbenchList, WorkbenchObjectTree } from '@/platform/list/browser/listService.js';
 
 import { TestListService, workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
-import '@/vs/workbench/browser/actions/listCommands.js';
+import '@/workbench/browser/actions/listCommands.js';
 
 suite('List commands', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

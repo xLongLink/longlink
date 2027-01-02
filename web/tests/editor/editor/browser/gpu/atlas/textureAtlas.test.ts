@@ -6,13 +6,13 @@
 import { strictEqual, throws } from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import type { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import type { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
 
-import { TextureAtlas } from '@/vs/editor/browser/gpu/atlas/textureAtlas.js';
-import { TextureAtlasSlabAllocator } from '@/vs/editor/browser/gpu/atlas/textureAtlasSlabAllocator.js';
-import { DecorationStyleCache } from '@/vs/editor/browser/gpu/css/decorationStyleCache.js';
-import { ensureNonNullable } from '@/vs/editor/browser/gpu/gpuUtils.js';
-import type { IGlyphRasterizer, IRasterizedGlyph } from '@/vs/editor/browser/gpu/raster/raster.js';
+import { TextureAtlas } from '@/editor/browser/gpu/atlas/textureAtlas.js';
+import { TextureAtlasSlabAllocator } from '@/editor/browser/gpu/atlas/textureAtlasSlabAllocator.js';
+import { DecorationStyleCache } from '@/editor/browser/gpu/css/decorationStyleCache.js';
+import { ensureNonNullable } from '@/editor/browser/gpu/gpuUtils.js';
+import type { IGlyphRasterizer, IRasterizedGlyph } from '@/editor/browser/gpu/raster/raster.js';
 import { createCodeEditorServices } from '@web/tests/editor/editor/browser/testCodeEditor.js';
 import { assertIsValidGlyph } from '@web/tests/editor/editor/browser/gpu/atlas/testUtil.js';
 

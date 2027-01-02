@@ -3,18 +3,18 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { sanitizeHtml } from '@/vs/base/browser/domSanitize.js';
-import { allowedMarkdownHtmlAttributes, allowedMarkdownHtmlTags } from '@/vs/base/browser/markdownRenderer.js';
-import { raceCancellationError } from '@/vs/base/common/async.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import * as marked from '@/vs/base/common/marked/marked.js';
-import { Schemas } from '@/vs/base/common/network.js';
-import { escape } from '@/vs/base/common/strings.js';
-import { ILanguageService } from '@/vs/editor/common/languages/language.js';
-import { tokenizeToString } from '@/vs/editor/common/languages/textToHtmlTokenizer.js';
+import { sanitizeHtml } from '@/base/browser/domSanitize.js';
+import { allowedMarkdownHtmlAttributes, allowedMarkdownHtmlTags } from '@/base/browser/markdownRenderer.js';
+import { raceCancellationError } from '@/base/common/async.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import * as marked from '@/base/common/marked/marked.js';
+import { Schemas } from '@/base/common/network.js';
+import { escape } from '@/base/common/strings.js';
+import { ILanguageService } from '@/editor/common/languages/language.js';
+import { tokenizeToString } from '@/editor/common/languages/textToHtmlTokenizer.js';
 
-import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
-import { markedGfmHeadingIdPlugin } from '@/vs/workbench/contrib/markdown/browser/markedGfmHeadingIdPlugin.js';
+import { IExtensionService } from '@/workbench/services/extensions/common/extensions.js';
+import { markedGfmHeadingIdPlugin } from '@/workbench/contrib/markdown/browser/markedGfmHeadingIdPlugin.js';
 
 export const DEFAULT_MARKDOWN_STYLES = `
 body {

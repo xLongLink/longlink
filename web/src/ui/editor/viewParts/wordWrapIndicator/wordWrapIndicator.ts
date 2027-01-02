@@ -4,10 +4,10 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@/ui/editor/viewParts/wordWrapIndicator/wordWrapIndicator.css';
-import { IEditorConfiguration } from '@/vs/editor/common/config/editorConfiguration.js';
-import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
-import * as viewEvents from '@/vs/editor/common/viewEvents.js';
-import { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
+import { IEditorConfiguration } from '@/editor/common/config/editorConfiguration.js';
+import { EditorOption } from '@/editor/common/config/editorOptions.js';
+import * as viewEvents from '@/editor/common/viewEvents.js';
+import { ViewContext } from '@/editor/common/viewModel/viewContext.js';
 import { DynamicViewOverlay } from '@/ui/editor/view/dynamicViewOverlay.js';
 import { RenderingContext } from '@/ui/editor/view/renderingContext.js';
 

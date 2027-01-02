@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 import '@/ui/editor/colorPicker/colorPicker.css';
-import * as dom from '@/vs/base/browser/dom.js';
-import { Color, HSVA } from '@/vs/base/common/color.js';
-import { Disposable } from '@/vs/base/common/lifecycle.js';
+import * as dom from '@/base/browser/dom.js';
+import { Color, HSVA } from '@/base/common/color.js';
+import { Disposable } from '@/base/common/lifecycle.js';
 
-import { ColorPickerModel } from '@/vs/editor/contrib/colorPicker/browser/colorPickerModel.js';
-import { ColorPickerWidgetType } from '@/vs/editor/contrib/colorPicker/browser/colorPickerParticipantUtils.js';
+import { ColorPickerModel } from '@/editor/contrib/colorPicker/browser/colorPickerModel.js';
+import { ColorPickerWidgetType } from '@/editor/contrib/colorPicker/browser/colorPickerParticipantUtils.js';
 import { InsertButton } from '@/ui/editor/colorPicker/colorPickerParts/colorPickerInsertButton.js';
 import { SaturationBox } from '@/ui/editor/colorPicker/colorPickerParts/colorPickerSaturationBox.js';
 import { HueStrip, OpacityStrip, Strip } from '@/ui/editor/colorPicker/colorPickerParts/colorPickerStrip.js';

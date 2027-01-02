@@ -6,11 +6,11 @@
 import { AriaRole } from '@/ui/base/aria/aria.js';
 import { CheckBoxAccessibleState } from '@/ui/base/list/listView.js';
 import { IListAccessibilityProvider } from '@/ui/base/list/listWidget.js';
-import { Event, IValueWithChangeEvent } from '@/vs/base/common/event.js';
-import { getCodiconAriaLabel } from '@/vs/base/common/iconLabels.js';
-import { localize } from '@/vs/nls.js';
+import { Event, IValueWithChangeEvent } from '@/base/common/event.js';
+import { getCodiconAriaLabel } from '@/base/common/iconLabels.js';
+import { localize } from '@/nls.js';
 
-import { IQuickTreeCheckboxEvent, IQuickTreeItem } from '@/vs/platform/quickinput/common/quickInput.js';
+import { IQuickTreeCheckboxEvent, IQuickTreeItem } from '@/platform/quickinput/common/quickInput.js';
 /**
  * Accessibility provider for QuickTree.
  */

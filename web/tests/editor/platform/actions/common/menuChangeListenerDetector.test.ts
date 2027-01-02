@@ -7,7 +7,7 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { MenuRegistry } from '@/vs/platform/actions/common/actions.js';
+import { MenuRegistry } from '@/platform/actions/common/actions.js';
 import { menuChangeListenerDetector } from '@web/tests/editor/platform/actions/common/menuChangeListenerDetector.js';
 
 suite('Menu change listener detector', () => {

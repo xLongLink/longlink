@@ -5,37 +5,37 @@
 
 import assert from 'assert';
 
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 
-import { CoreEditingCommands, CoreNavigationCommands } from '@/vs/editor/browser/coreCommands.js';
-import { IEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
-import { EditOperation } from '@/vs/editor/common/core/editOperation.js';
-import { Position } from '@/vs/editor/common/core/position.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { Selection } from '@/vs/editor/common/core/selection.js';
-import { ICursorPositionChangedEvent } from '@/vs/editor/common/cursorEvents.js';
-import { ICommand, ICursorStateComputerData, IEditOperationBuilder } from '@/vs/editor/common/editorCommon.js';
-import { MetadataConsts, StandardTokenType } from '@/vs/editor/common/encodedTokenAttributes.js';
-import { InputMode } from '@/vs/editor/common/inputMode.js';
+import { CoreEditingCommands, CoreNavigationCommands } from '@/editor/browser/coreCommands.js';
+import { IEditorOptions } from '@/editor/common/config/editorOptions.js';
+import { EditOperation } from '@/editor/common/core/editOperation.js';
+import { Position } from '@/editor/common/core/position.js';
+import { Range } from '@/editor/common/core/range.js';
+import { Selection } from '@/editor/common/core/selection.js';
+import { ICursorPositionChangedEvent } from '@/editor/common/cursorEvents.js';
+import { ICommand, ICursorStateComputerData, IEditOperationBuilder } from '@/editor/common/editorCommon.js';
+import { MetadataConsts, StandardTokenType } from '@/editor/common/encodedTokenAttributes.js';
+import { InputMode } from '@/editor/common/inputMode.js';
 import {
     EncodedTokenizationResult,
     IState,
     ITokenizationSupport,
     TokenizationRegistry
-} from '@/vs/editor/common/languages.js';
-import { ILanguageService } from '@/vs/editor/common/languages/language.js';
-import { IndentAction, IndentationRule } from '@/vs/editor/common/languages/languageConfiguration.js';
-import { ILanguageConfigurationService } from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
-import { NullState } from '@/vs/editor/common/languages/nullTokenize.js';
-import { EndOfLinePreference, EndOfLineSequence, ITextModel } from '@/vs/editor/common/model.js';
-import { TextModel } from '@/vs/editor/common/model/textModel.js';
-import { EditSources } from '@/vs/editor/common/textModelEditSource.js';
-import { ViewModel } from '@/vs/editor/common/viewModel/viewModelImpl.js';
-import { OutgoingViewModelEventKind } from '@/vs/editor/common/viewModelEventDispatcher.js';
+} from '@/editor/common/languages.js';
+import { ILanguageService } from '@/editor/common/languages/language.js';
+import { IndentAction, IndentationRule } from '@/editor/common/languages/languageConfiguration.js';
+import { ILanguageConfigurationService } from '@/editor/common/languages/languageConfigurationRegistry.js';
+import { NullState } from '@/editor/common/languages/nullTokenize.js';
+import { EndOfLinePreference, EndOfLineSequence, ITextModel } from '@/editor/common/model.js';
+import { TextModel } from '@/editor/common/model/textModel.js';
+import { EditSources } from '@/editor/common/textModelEditSource.js';
+import { ViewModel } from '@/editor/common/viewModel/viewModelImpl.js';
+import { OutgoingViewModelEventKind } from '@/editor/common/viewModelEventDispatcher.js';
 import { createTextModel, instantiateTextModel, IRelaxedTextModelCreationOptions } from '@web/tests/editor/editor/common/testTextModel.js';
 import {
     createCodeEditorServices,

@@ -5,17 +5,17 @@
 
 import assert from 'assert';
 
-import { Emitter } from '@/vs/base/common/event.js';
-import { Disposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { Emitter } from '@/base/common/event.js';
+import { Disposable, toDisposable } from '@/base/common/lifecycle.js';
 import { upcastPartial } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
+import { IHoverService } from '@/platform/hover/browser/hover.js';
 
 import {
     ISettingOverrideClickEvent,
     SettingsTreeIndicatorsLabel
 } from '@/ui/features/preferences/settingsEditorSettingIndicators.js';
-import { SettingsTreeSettingElement } from '@/vs/workbench/contrib/preferences/browser/settingsTreeModels.js';
+import { SettingsTreeSettingElement } from '@/workbench/contrib/preferences/browser/settingsTreeModels.js';
 
 suite('SettingsTreeIndicatorsLabel', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

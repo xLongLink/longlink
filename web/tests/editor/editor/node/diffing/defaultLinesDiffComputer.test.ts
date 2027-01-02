@@ -8,15 +8,15 @@ import assert from 'assert';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import { stub } from 'sinon';
 
-import { TextEdit } from '@/vs/editor/common/core/edits/textEdit.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
-import { ArrayText } from '@/vs/editor/common/core/text/abstractText.js';
-import { DateTimeout } from '@/vs/editor/common/diff/defaultLinesDiffComputer/algorithms/diffAlgorithm.js';
-import { MyersDiffAlgorithm } from '@/vs/editor/common/diff/defaultLinesDiffComputer/algorithms/myersDiffAlgorithm.js';
-import { DefaultLinesDiffComputer } from '@/vs/editor/common/diff/defaultLinesDiffComputer/defaultLinesDiffComputer.js';
-import { LinesSliceCharSequence } from '@/vs/editor/common/diff/defaultLinesDiffComputer/linesSliceCharSequence.js';
-import { getLineRangeMapping, RangeMapping } from '@/vs/editor/common/diff/rangeMapping.js';
+import { TextEdit } from '@/editor/common/core/edits/textEdit.js';
+import { Range } from '@/editor/common/core/range.js';
+import { OffsetRange } from '@/editor/common/core/ranges/offsetRange.js';
+import { ArrayText } from '@/editor/common/core/text/abstractText.js';
+import { DateTimeout } from '@/editor/common/diff/defaultLinesDiffComputer/algorithms/diffAlgorithm.js';
+import { MyersDiffAlgorithm } from '@/editor/common/diff/defaultLinesDiffComputer/algorithms/myersDiffAlgorithm.js';
+import { DefaultLinesDiffComputer } from '@/editor/common/diff/defaultLinesDiffComputer/defaultLinesDiffComputer.js';
+import { LinesSliceCharSequence } from '@/editor/common/diff/defaultLinesDiffComputer/linesSliceCharSequence.js';
+import { getLineRangeMapping, RangeMapping } from '@/editor/common/diff/rangeMapping.js';
 
 suite('DefaultLinesDiffComputer raw changes', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

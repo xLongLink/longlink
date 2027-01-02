@@ -9,7 +9,7 @@ import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/
 
 import { MinimapCharRendererFactory } from '@/ui/editor/viewParts/minimap/minimapCharRendererFactory.js';
 import { Constants } from '@/ui/editor/viewParts/minimap/minimapCharSheet.js';
-import { RGBA8 } from '@/vs/editor/common/core/misc/rgba.js';
+import { RGBA8 } from '@/editor/common/core/misc/rgba.js';
 
 suite('MinimapCharRenderer', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

@@ -3,26 +3,26 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Dimension } from '@/vs/base/browser/dom.js';
+import { Dimension } from '@/base/browser/dom.js';
 import { IActionViewItem } from '@/ui/base/actionbar/actionbar.js';
 import { IBaseActionViewItemOptions } from '@/ui/base/actionbar/actionViewItems.js';
 import { IBoundarySashes } from '@/ui/base/sash/sash.js';
-import { IAction, Separator } from '@/vs/base/common/actions.js';
-import { MenuId, SubmenuItemAction } from '@/vs/platform/actions/common/actions.js';
-import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IStorageService } from '@/vs/platform/storage/common/storage.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
-import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
+import { IAction, Separator } from '@/base/common/actions.js';
+import { MenuId, SubmenuItemAction } from '@/platform/actions/common/actions.js';
+import { IContextMenuService } from '@/platform/contextview/browser/contextView.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IStorageService } from '@/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
+import { IWorkspaceContextService } from '@/platform/workspace/common/workspace.js';
 
-import { IPaneComposite } from '@/vs/workbench/common/panecomposite.js';
-import { IView } from '@/vs/workbench/common/views.js';
-import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { IPaneComposite } from '@/workbench/common/panecomposite.js';
+import { IView } from '@/workbench/common/views.js';
+import { IExtensionService } from '@/workbench/services/extensions/common/extensions.js';
 import { Composite } from '@/ui/workbench/composite.js';
 import { VIEWPANE_FILTER_ACTION } from '@/ui/workbench/parts/views/viewPane.js';
 import { ViewPaneContainer } from '@/ui/workbench/parts/views/viewPaneContainer.js';
-import { ViewsSubMenu } from '@/vs/workbench/browser/parts/views/viewMenuActions.js';
+import { ViewsSubMenu } from '@/workbench/browser/parts/views/viewMenuActions.js';
 
 export abstract class PaneComposite<MementoType extends object = object>
     extends Composite<MementoType>

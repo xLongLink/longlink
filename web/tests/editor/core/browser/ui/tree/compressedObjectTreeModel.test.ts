@@ -14,8 +14,8 @@ import {
 } from '@/ui/base/tree/compressedObjectTreeModel.js';
 import { IObjectTreeModelSetChildrenOptions } from '@/ui/base/tree/objectTreeModel.js';
 import { ITreeModel, ITreeNode } from '@/ui/base/tree/tree.js';
-import { Iterable } from '@/vs/base/common/iterator.js';
-import { IDisposable } from '@/vs/base/common/lifecycle.js';
+import { Iterable } from '@/base/common/iterator.js';
+import { IDisposable } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 interface IResolvedCompressedTreeElement<T> extends ICompressedTreeElement<T> {

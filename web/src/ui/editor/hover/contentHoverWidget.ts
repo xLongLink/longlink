@@ -3,24 +3,24 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@/vs/base/browser/dom.js';
+import * as dom from '@/base/browser/dom.js';
 import { getHoverAccessibleViewHint, HoverWidget } from '@/ui/base/hover/hoverWidget.js';
-import { Emitter } from '@/vs/base/common/event.js';
-import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { Emitter } from '@/base/common/event.js';
+import { IAccessibilityService } from '@/platform/accessibility/common/accessibility.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextKey, IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
 
 import {
     ContentWidgetPositionPreference,
     ICodeEditor,
     IContentWidgetPosition
-} from '@/vs/editor/browser/editorBrowser.js';
-import { ConfigurationChangedEvent, EditorOption } from '@/vs/editor/common/config/editorOptions.js';
-import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
-import { PositionAffinity } from '@/vs/editor/common/model.js';
+} from '@/editor/browser/editorBrowser.js';
+import { ConfigurationChangedEvent, EditorOption } from '@/editor/common/config/editorOptions.js';
+import { EditorContextKeys } from '@/editor/common/editorContextKeys.js';
+import { PositionAffinity } from '@/editor/common/model.js';
 import { RenderedContentHover } from '@/ui/editor/hover/contentHoverRendered.js';
-import { HoverStartSource } from '@/vs/editor/contrib/hover/browser/hoverOperation.js';
+import { HoverStartSource } from '@/editor/contrib/hover/browser/hoverOperation.js';
 import { ResizableContentWidget } from '@/ui/editor/hover/resizableContentWidget.js';
 
 const HORIZONTAL_SCROLLING_BY = 30;

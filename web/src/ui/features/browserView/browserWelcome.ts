@@ -4,9 +4,9 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@/ui/features/browserView/media/browserWelcome.css';
-import { $ } from '@/vs/base/browser/dom.js';
+import { $ } from '@/base/browser/dom.js';
 import { renderIcon } from '@/ui/base/iconLabel/iconLabels.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
+import { Codicon } from '@/base/common/codicons.js';
 
 /**
  * Creates the browser editor's welcome content.

@@ -14,8 +14,8 @@ import {
     isExpired,
     safeIntl,
     toLocalISOString
-} from '@/vs/base/common/date.js';
-import { LANGUAGE_DEFAULT } from '@/vs/base/common/platform.js';
+} from '@/base/common/date.js';
+import { LANGUAGE_DEFAULT } from '@/base/common/platform.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 suite('Date', () => {

@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { OperatingSystem } from '@/vs/base/common/platform.js';
+import { OperatingSystem } from '@/base/common/platform.js';
 
-import { IBrowser } from '@/vs/editor/browser/controller/editContext/textArea/textAreaEditContextInput.js';
+import { IBrowser } from '@/editor/browser/controller/editContext/textArea/textAreaEditContextInput.js';
 
 export interface IRecordedTextareaState {
     selectionDirection: 'forward' | 'backward' | 'none';

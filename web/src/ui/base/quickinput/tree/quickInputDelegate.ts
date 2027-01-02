@@ -5,7 +5,7 @@
 
 import { IListVirtualDelegate } from '@/ui/base/list/list.js';
 
-import { IQuickTreeItem } from '@/vs/platform/quickinput/common/quickInput.js';
+import { IQuickTreeItem } from '@/platform/quickinput/common/quickInput.js';
 import { QuickInputTreeRenderer } from '@/ui/base/quickinput/tree/quickInputTreeRenderer.js';
 
 /**

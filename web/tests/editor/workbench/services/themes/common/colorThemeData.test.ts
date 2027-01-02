@@ -5,21 +5,21 @@
 
 import assert from 'assert';
 
-import { Color } from '@/vs/base/common/color.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { Color } from '@/base/common/color.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IExtensionResourceLoaderService } from '@/vs/platform/extensionResourceLoader/common/extensionResourceLoader.js';
-import { InMemoryStorageService, StorageScope } from '@/vs/platform/storage/common/storage.js';
+import { IExtensionResourceLoaderService } from '@/platform/extensionResourceLoader/common/extensionResourceLoader.js';
+import { InMemoryStorageService, StorageScope } from '@/platform/storage/common/storage.js';
 import {
     editorBackground,
     editorHoverLinkForeground,
     foreground,
     inputBackground,
     inputForeground
-} from '@/vs/platform/theme/common/colorRegistry.js';
+} from '@/platform/theme/common/colorRegistry.js';
 
-import { ColorThemeData } from '@/vs/workbench/services/themes/common/colorThemeData.js';
+import { ColorThemeData } from '@/workbench/services/themes/common/colorThemeData.js';
 
 suite('ColorThemeData - loading', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

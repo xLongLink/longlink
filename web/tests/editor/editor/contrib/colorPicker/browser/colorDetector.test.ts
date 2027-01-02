@@ -5,14 +5,14 @@
 
 import assert from 'assert';
 
-import { DeferredPromise, timeout } from '@/vs/base/common/async.js';
-import { Event } from '@/vs/base/common/event.js';
+import { DeferredPromise, timeout } from '@/base/common/async.js';
+import { Event } from '@/base/common/event.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { Range } from '@/vs/editor/common/core/range.js';
-import { DocumentColorProvider } from '@/vs/editor/common/languages.js';
-import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
-import { ColorDetector } from '@/vs/editor/contrib/colorPicker/browser/colorDetector.js';
+import { Range } from '@/editor/common/core/range.js';
+import { DocumentColorProvider } from '@/editor/common/languages.js';
+import { ILanguageFeaturesService } from '@/editor/common/services/languageFeatures.js';
+import { ColorDetector } from '@/editor/contrib/colorPicker/browser/colorDetector.js';
 import { ITestCodeEditor, withAsyncTestCodeEditor } from '@web/tests/editor/editor/browser/testCodeEditor.js';
 import { createTextModel } from '@web/tests/editor/editor/common/testTextModel.js';
 

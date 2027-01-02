@@ -13,8 +13,8 @@ import {
     ObjectTreeElementCollapseState,
     TreeVisibility
 } from '@/ui/base/tree/tree.js';
-import { timeout } from '@/vs/base/common/async.js';
-import { IDisposable } from '@/vs/base/common/lifecycle.js';
+import { timeout } from '@/base/common/async.js';
+import { IDisposable } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 function bindListToModel<T, TRef>(list: ITreeNode<T>[], model: ITreeModel<T, void, TRef>): IDisposable {

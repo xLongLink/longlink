@@ -5,30 +5,30 @@
 
 import assert from 'assert';
 
-import { Event } from '@/vs/base/common/event.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { Event } from '@/base/common/event.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { assertSnapshot } from '@web/tests/editor/core/common/snapshot.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
-import { LanguageFeaturesService } from '@/vs/editor/common/services/languageFeaturesService.js';
+import { ILanguageFeaturesService } from '@/editor/common/services/languageFeatures.js';
+import { LanguageFeaturesService } from '@/editor/common/services/languageFeaturesService.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 
-import { IEditorPaneSelectionChangeEvent } from '@/vs/workbench/common/editor.js';
+import { IEditorPaneSelectionChangeEvent } from '@/workbench/common/editor.js';
 import { NotebookCellOutline } from '@/ui/features/notebook/contrib/outline/notebookOutline.js';
 import {
     IActiveNotebookEditor,
     INotebookEditor,
     INotebookEditorPane
-} from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
-import { INotebookCellList } from '@/vs/workbench/contrib/notebook/browser/view/notebookRenderingCommon.js';
-import { OutlineEntry } from '@/vs/workbench/contrib/notebook/browser/viewModel/OutlineEntry.js';
+} from '@/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { INotebookCellList } from '@/workbench/contrib/notebook/browser/view/notebookRenderingCommon.js';
+import { OutlineEntry } from '@/workbench/contrib/notebook/browser/viewModel/OutlineEntry.js';
 import {
     computeContent,
     NotebookStickyLine
 } from '@/ui/features/notebook/viewParts/notebookEditorStickyScroll.js';
-import { CellKind } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
-import { OutlineTarget } from '@/vs/workbench/services/outline/browser/outline.js';
+import { CellKind } from '@/workbench/contrib/notebook/common/notebookCommon.js';
+import { OutlineTarget } from '@/workbench/services/outline/browser/outline.js';
 import { createNotebookCellList, setupInstantiationService, withTestNotebook } from '@web/tests/editor/workbench/contrib/notebook/browser/testNotebookEditor.js';
 
 suite('NotebookEditorStickyScroll', () => {

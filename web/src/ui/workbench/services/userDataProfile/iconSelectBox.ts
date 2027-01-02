@@ -3,21 +3,21 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@/vs/base/browser/dom.js';
-import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import * as dom from '@/base/browser/dom.js';
+import { StandardKeyboardEvent } from '@/base/browser/keyboardEvent.js';
 import { ActionBar } from '@/ui/base/actionbar/actionbar.js';
 import { IconSelectBox, IIconSelectBoxOptions } from '@/ui/base/icons/iconSelectBox.js';
-import { toAction } from '@/vs/base/common/actions.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { codiconSearchTerms } from '@/vs/base/common/codiconsMetadata.js';
-import { getCodiconFontCharacters } from '@/vs/base/common/codiconsUtil.js';
-import { Emitter } from '@/vs/base/common/event.js';
-import { KeyCode } from '@/vs/base/common/keyCodes.js';
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import { localize } from '@/vs/nls.js';
-import { IContextKey, IContextKeyService, RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
-import { getIconRegistry } from '@/vs/platform/theme/common/iconRegistry.js';
+import { toAction } from '@/base/common/actions.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { codiconSearchTerms } from '@/base/common/codiconsMetadata.js';
+import { getCodiconFontCharacters } from '@/base/common/codiconsUtil.js';
+import { Emitter } from '@/base/common/event.js';
+import { KeyCode } from '@/base/common/keyCodes.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import { localize } from '@/nls.js';
+import { IContextKey, IContextKeyService, RawContextKey } from '@/platform/contextkey/common/contextkey.js';
+import { getIconRegistry } from '@/platform/theme/common/iconRegistry.js';
 import '@/ui/workbench/services/userDataProfile/iconSelectBox.css';
 
 export const WorkbenchIconSelectBoxFocusContextKey = new RawContextKey<boolean>('iconSelectBoxFocus', false);

@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { createFastDomNode } from '@/vs/base/browser/fastDomNode.js';
+import { createFastDomNode } from '@/base/browser/fastDomNode.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import { TestColorTheme } from '@web/tests/editor/platform/theme/common/testThemeService.js';
 
@@ -16,12 +16,12 @@ import {
     LineVisibleRanges
 } from '@/ui/editor/view/renderingContext.js';
 import { IViewLinesTextRenderer, ViewLines } from '@/ui/editor/viewParts/viewLines/viewLines.js';
-import { Position } from '@/vs/editor/common/core/position.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { Selection } from '@/vs/editor/common/core/selection.js';
-import { ViewportData } from '@/vs/editor/common/viewLayout/viewLinesViewportData.js';
-import { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
-import { ViewModel } from '@/vs/editor/common/viewModel/viewModelImpl.js';
+import { Position } from '@/editor/common/core/position.js';
+import { Range } from '@/editor/common/core/range.js';
+import { Selection } from '@/editor/common/core/selection.js';
+import { ViewportData } from '@/editor/common/viewLayout/viewLinesViewportData.js';
+import { ViewContext } from '@/editor/common/viewModel/viewContext.js';
+import { ViewModel } from '@/editor/common/viewModel/viewModelImpl.js';
 import { testViewModel } from '@web/tests/editor/editor/browser/viewModel/testViewModel.js';
 
 suite('ViewLines', () => {

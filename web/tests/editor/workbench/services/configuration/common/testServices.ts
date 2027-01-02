@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { URI } from '@/vs/base/common/uri.js';
+import { URI } from '@/base/common/uri.js';
 
-import { IJSONEditingService, IJSONValue } from '@/vs/workbench/services/configuration/common/jsonEditing.js';
+import { IJSONEditingService, IJSONValue } from '@/workbench/services/configuration/common/jsonEditing.js';
 
 export class TestJSONEditingService implements IJSONEditingService {
     _serviceBrand: undefined;

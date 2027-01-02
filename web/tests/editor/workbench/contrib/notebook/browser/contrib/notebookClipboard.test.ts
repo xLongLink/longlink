@@ -5,29 +5,29 @@
 
 import assert from 'assert';
 
-import { asPromise } from '@/vs/base/common/async.js';
+import { asPromise } from '@/base/common/async.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { IVisibleEditorPane } from '@/vs/workbench/common/editor.js';
+import { IVisibleEditorPane } from '@/workbench/common/editor.js';
 import {
     NotebookClipboardContribution,
     runCopyCells,
     runCutCells
-} from '@/vs/workbench/contrib/notebook/browser/contrib/clipboard/notebookClipboard.js';
-import { IActiveNotebookEditor, INotebookEditor } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+} from '@/workbench/contrib/notebook/browser/contrib/clipboard/notebookClipboard.js';
+import { IActiveNotebookEditor, INotebookEditor } from '@/workbench/contrib/notebook/browser/notebookBrowser.js';
 import {
     FoldingModel,
     updateFoldingStateAtIndex
-} from '@/vs/workbench/contrib/notebook/browser/viewModel/foldingModel.js';
-import { NotebookCellTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookCellTextModel.js';
+} from '@/workbench/contrib/notebook/browser/viewModel/foldingModel.js';
+import { NotebookCellTextModel } from '@/workbench/contrib/notebook/common/model/notebookCellTextModel.js';
 import {
     CellKind,
     NOTEBOOK_EDITOR_ID,
     SelectionStateType
-} from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
-import { INotebookService } from '@/vs/workbench/contrib/notebook/common/notebookService.js';
-import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+} from '@/workbench/contrib/notebook/common/notebookCommon.js';
+import { INotebookService } from '@/workbench/contrib/notebook/common/notebookService.js';
+import { IEditorService } from '@/workbench/services/editor/common/editorService.js';
 import { withTestNotebook } from '@web/tests/editor/workbench/contrib/notebook/browser/testNotebookEditor.js';
 
 suite('Notebook Clipboard', () => {

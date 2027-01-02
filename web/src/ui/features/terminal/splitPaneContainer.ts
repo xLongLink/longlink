@@ -4,10 +4,10 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { IView, Orientation, Sizing, SplitView } from '@/ui/base/splitview/splitview.js';
-import { Event } from '@/vs/base/common/event.js';
-import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { isNumber } from '@/vs/base/common/types.js';
-import { Direction, ITerminalInstance } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
+import { Event } from '@/base/common/event.js';
+import { Disposable, DisposableStore } from '@/base/common/lifecycle.js';
+import { isNumber } from '@/base/common/types.js';
+import { Direction, ITerminalInstance } from '@/workbench/contrib/terminal/browser/terminal.js';
 
 const splitPaneMinSize = 80;
 

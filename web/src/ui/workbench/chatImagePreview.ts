@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { $, addDisposableListener, EventType } from '@/vs/base/browser/dom.js';
-import { asPromise, raceTimeout } from '@/vs/base/common/async.js';
-import { handleAsync } from '@/vs/base/common/errors.js';
-import { DisposableStore, IDisposable, MutableDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { LinkedMap, Touch } from '@/vs/base/common/map.js';
-import { getMediaMime } from '@/vs/base/common/mime.js';
-import { URI } from '@/vs/base/common/uri.js';
-import { localize } from '@/vs/nls.js';
-import { registerOpenEditorListeners } from '@/vs/platform/editor/browser/editor.js';
+import { $, addDisposableListener, EventType } from '@/base/browser/dom.js';
+import { asPromise, raceTimeout } from '@/base/common/async.js';
+import { handleAsync } from '@/base/common/errors.js';
+import { DisposableStore, IDisposable, MutableDisposable, toDisposable } from '@/base/common/lifecycle.js';
+import { LinkedMap, Touch } from '@/base/common/map.js';
+import { getMediaMime } from '@/base/common/mime.js';
+import { URI } from '@/base/common/uri.js';
+import { localize } from '@/nls.js';
+import { registerOpenEditorListeners } from '@/platform/editor/browser/editor.js';
 import '@/ui/workbench/media/chatImagePreview.css';
 
 const CHAT_IMAGE_HOVER_THUMBNAIL_MAX_SIZE = 768;

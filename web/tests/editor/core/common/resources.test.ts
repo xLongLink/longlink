@@ -4,10 +4,10 @@
  *--------------------------------------------------------------------------------------------*/
 import assert from 'assert';
 
-import { toSlashes } from '@/vs/base/common/extpath.js';
-import { Schemas } from '@/vs/base/common/network.js';
-import { posix, win32 } from '@/vs/base/common/path.js';
-import { isWindows } from '@/vs/base/common/platform.js';
+import { toSlashes } from '@/base/common/extpath.js';
+import { Schemas } from '@/base/common/network.js';
+import { posix, win32 } from '@/base/common/path.js';
+import { isWindows } from '@/base/common/platform.js';
 import {
     addTrailingPathSeparator,
     basename,
@@ -22,8 +22,8 @@ import {
     relativePath,
     removeTrailingPathSeparator,
     resolvePath
-} from '@/vs/base/common/resources.js';
-import { URI } from '@/vs/base/common/uri.js';
+} from '@/base/common/resources.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 suite('Resources', () => {

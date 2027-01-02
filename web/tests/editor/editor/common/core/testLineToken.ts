@@ -8,9 +8,9 @@ import {
     ITokenPresentation,
     StandardTokenType,
     TokenMetadata
-} from '@/vs/editor/common/encodedTokenAttributes.js';
-import { ILanguageIdCodec } from '@/vs/editor/common/languages.js';
-import { IViewLineTokens } from '@/vs/editor/common/tokens/lineTokens.js';
+} from '@/editor/common/encodedTokenAttributes.js';
+import { ILanguageIdCodec } from '@/editor/common/languages.js';
+import { IViewLineTokens } from '@/editor/common/tokens/lineTokens.js';
 
 /**
  * A token on a line.

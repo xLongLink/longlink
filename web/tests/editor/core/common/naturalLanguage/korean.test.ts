@@ -7,7 +7,7 @@
 
 import { strictEqual } from 'assert';
 
-import { getKoreanAltChars } from '@/vs/base/common/naturalLanguage/korean.js';
+import { getKoreanAltChars } from '@/base/common/naturalLanguage/korean.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 function getKoreanAltCharsForString(text: string): string {

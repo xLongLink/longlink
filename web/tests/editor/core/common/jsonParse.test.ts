@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 import assert from 'assert';
 
-import { parse, stripComments } from '@/vs/base/common/jsonc.js';
+import { parse, stripComments } from '@/base/common/jsonc.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 suite('JSON Parse', () => {

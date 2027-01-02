@@ -5,14 +5,14 @@
 
 import { deepStrictEqual } from 'assert';
 
-import { timeout } from '@/vs/base/common/async.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { timeout } from '@/base/common/async.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
 import { upcastPartial } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { createLocalPtyChannel } from '@/vs/platform/terminal/common/localPtyChannel.js';
-import { ILocalPtyService } from '@/vs/platform/terminal/common/terminal.js';
+import { createLocalPtyChannel } from '@/platform/terminal/common/localPtyChannel.js';
+import { ILocalPtyService } from '@/platform/terminal/common/terminal.js';
 
 type PtyEventData<K extends keyof ILocalPtyService> = ILocalPtyService[K] extends Event<infer T> ? T : never;
 

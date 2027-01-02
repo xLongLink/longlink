@@ -6,19 +6,19 @@
 import assert from 'assert';
 
 import { ProgressBar } from '@/ui/base/progressbar/progressbar.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { Emitter, Event } from '@/base/common/event.js';
 import { upcastPartial } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { IEditorGroupView } from '@/vs/workbench/browser/parts/editor/editor.js';
-import { GroupModelChangeKind } from '@/vs/workbench/common/editor.js';
-import { IGroupModelChangeEvent } from '@/vs/workbench/common/editor/editorGroupModel.js';
+import { IEditorGroupView } from '@/workbench/browser/parts/editor/editor.js';
+import { GroupModelChangeKind } from '@/workbench/common/editor.js';
+import { IGroupModelChangeEvent } from '@/workbench/common/editor/editorGroupModel.js';
 import {
     AbstractProgressScope,
     EditorProgressIndicator,
     ScopedProgressIndicator
-} from '@/vs/workbench/services/progress/browser/progressIndicator.js';
+} from '@/workbench/services/progress/browser/progressIndicator.js';
 
 class TestProgressBar extends ProgressBar {
     fTotal: number = 0;

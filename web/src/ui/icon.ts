@@ -1,8 +1,8 @@
 /* SPDX-License-Identifier: MIT */
 
+import { ThemeIcon } from '@/base/common/themables.js';
 import { html } from '@/ui/base/lit.js';
 import { EditorElement } from '@/ui/element.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
 
 export class Icon extends EditorElement {
     static override properties = { name: { type: String } };

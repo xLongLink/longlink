@@ -7,8 +7,8 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
-import { RangePriorityQueueImpl } from '@/vs/editor/common/model/textModelTokens.js';
+import { OffsetRange } from '@/editor/common/core/ranges/offsetRange.js';
+import { RangePriorityQueueImpl } from '@/editor/common/model/textModelTokens.js';
 
 suite('RangePriorityQueueImpl', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

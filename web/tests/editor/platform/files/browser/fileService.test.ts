@@ -5,15 +5,15 @@
 
 import assert from 'assert';
 
-import { asPromise, DeferredPromise, raceCancellationError, timeout } from '@/vs/base/common/async.js';
-import { bufferToReadable, bufferToStream, VSBuffer } from '@/vs/base/common/buffer.js';
-import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
-import { CancellationError, onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { isEqual } from '@/vs/base/common/resources.js';
-import { consumeStream, newWriteableStream, ReadableStreamEvents } from '@/vs/base/common/stream.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { asPromise, DeferredPromise, raceCancellationError, timeout } from '@/base/common/async.js';
+import { bufferToReadable, bufferToStream, VSBuffer } from '@/base/common/buffer.js';
+import { CancellationToken, CancellationTokenSource } from '@/base/common/cancellation.js';
+import { CancellationError, onUnexpectedError } from '@/base/common/errors.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { IDisposable, toDisposable } from '@/base/common/lifecycle.js';
+import { isEqual } from '@/base/common/resources.js';
+import { consumeStream, newWriteableStream, ReadableStreamEvents } from '@/base/common/stream.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 import {
@@ -39,10 +39,10 @@ import {
     IFileSystemProviderWithFileAtomicWriteCapability,
     isFileSystemWatcher,
     IStat
-} from '@/vs/platform/files/common/files.js';
-import { FileService } from '@/vs/platform/files/common/fileService.js';
-import { InMemoryFileSystemProvider } from '@/vs/platform/files/common/inMemoryFilesystemProvider.js';
-import { NullLogService } from '@/vs/platform/log/common/log.js';
+} from '@/platform/files/common/files.js';
+import { FileService } from '@/platform/files/common/fileService.js';
+import { InMemoryFileSystemProvider } from '@/platform/files/common/inMemoryFilesystemProvider.js';
+import { NullLogService } from '@/platform/log/common/log.js';
 import { NullFileSystemProvider } from '@web/tests/editor/platform/files/common/nullFileSystemProvider.js';
 
 class BufferedWriteFileSystemProvider extends InMemoryFileSystemProvider {

@@ -5,16 +5,16 @@
 
 import assert from 'assert';
 
-import { asPromise } from '@/vs/base/common/async.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { Schemas } from '@/vs/base/common/network.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { asPromise } from '@/base/common/async.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { Schemas } from '@/base/common/network.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite, toResource } from '@web/tests/editor/core/common/utils.js';
-import { FileOperation } from '@/vs/platform/files/common/files.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { FileOperation } from '@/platform/files/common/files.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
 
-import { TextFileEditorModel } from '@/vs/workbench/services/textfile/common/textFileEditorModel.js';
-import { EncodingMode } from '@/vs/workbench/services/textfile/common/textfiles.js';
+import { TextFileEditorModel } from '@/workbench/services/textfile/common/textFileEditorModel.js';
+import { EncodingMode } from '@/workbench/services/textfile/common/textfiles.js';
 import {
     ITestTextFileEditorModelManager,
     TestServiceAccessor,

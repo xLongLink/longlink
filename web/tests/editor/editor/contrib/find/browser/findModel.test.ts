@@ -7,14 +7,14 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { CoreNavigationCommands } from '@/vs/editor/browser/coreCommands.js';
-import { IActiveCodeEditor, ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
-import { Position } from '@/vs/editor/common/core/position.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { Selection } from '@/vs/editor/common/core/selection.js';
-import { PieceTreeTextBufferBuilder } from '@/vs/editor/common/model/pieceTreeTextBuffer/pieceTreeTextBufferBuilder.js';
-import { FindModelBoundToEditorModel } from '@/vs/editor/contrib/find/browser/findModel.js';
-import { FindReplaceState } from '@/vs/editor/contrib/find/browser/findState.js';
+import { CoreNavigationCommands } from '@/editor/browser/coreCommands.js';
+import { IActiveCodeEditor, ICodeEditor } from '@/editor/browser/editorBrowser.js';
+import { Position } from '@/editor/common/core/position.js';
+import { Range } from '@/editor/common/core/range.js';
+import { Selection } from '@/editor/common/core/selection.js';
+import { PieceTreeTextBufferBuilder } from '@/editor/common/model/pieceTreeTextBuffer/pieceTreeTextBufferBuilder.js';
+import { FindModelBoundToEditorModel } from '@/editor/contrib/find/browser/findModel.js';
+import { FindReplaceState } from '@/editor/contrib/find/browser/findState.js';
 import { withTestCodeEditor } from '@web/tests/editor/editor/browser/testCodeEditor.js';
 
 suite('FindModel', () => {

@@ -5,17 +5,17 @@
 
 import assert from 'assert';
 
-import { DisposableStore, disposeOnReturn } from '@/vs/base/common/lifecycle.js';
+import { DisposableStore, disposeOnReturn } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { Position } from '@/vs/editor/common/core/position.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { StandardTokenType } from '@/vs/editor/common/encodedTokenAttributes.js';
-import { TokenizationRegistry } from '@/vs/editor/common/languages.js';
-import { ILanguageService } from '@/vs/editor/common/languages/language.js';
-import { ILanguageConfigurationService } from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
-import { TextModel } from '@/vs/editor/common/model/textModel.js';
-import { BracketPairInfo } from '@/vs/editor/common/textModelBracketPairs.js';
+import { Position } from '@/editor/common/core/position.js';
+import { Range } from '@/editor/common/core/range.js';
+import { StandardTokenType } from '@/editor/common/encodedTokenAttributes.js';
+import { TokenizationRegistry } from '@/editor/common/languages.js';
+import { ILanguageService } from '@/editor/common/languages/language.js';
+import { ILanguageConfigurationService } from '@/editor/common/languages/languageConfigurationRegistry.js';
+import { TextModel } from '@/editor/common/model/textModel.js';
+import { BracketPairInfo } from '@/editor/common/textModelBracketPairs.js';
 import { createModelServices, instantiateTextModel } from '@web/tests/editor/editor/common/testTextModel.js';
 import { TokenInfo, TokenizedDocument } from '@web/tests/editor/editor/common/model/bracketPairColorizer/tokenizer.test.js';
 

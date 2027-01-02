@@ -5,8 +5,8 @@
 
 import assert from 'assert';
 
-import { isLinux, isWeb } from '@/vs/base/common/platform.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { isLinux, isWeb } from '@/base/common/platform.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 import {
@@ -16,7 +16,7 @@ import {
     isValidCopilotCliSessionId,
     parseExternalAgentsWindowNewSessionLinkUri,
     WindowControlsStyle
-} from '@/vs/platform/window/common/window.js';
+} from '@/platform/window/common/window.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 
 suite('window', () => {

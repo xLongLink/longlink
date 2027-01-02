@@ -5,10 +5,10 @@
 
 import assert from 'assert';
 
-import { timeout } from '@/vs/base/common/async.js';
-import { bufferToReadable, VSBuffer } from '@/vs/base/common/buffer.js';
-import { CancellationTokenSource } from '@/vs/base/common/cancellation.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { timeout } from '@/base/common/async.js';
+import { bufferToReadable, VSBuffer } from '@/base/common/buffer.js';
+import { CancellationTokenSource } from '@/base/common/cancellation.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
 import {
     consumeReadable,
     consumeStream,
@@ -26,7 +26,7 @@ import {
     toReadable,
     toStream,
     transform
-} from '@/vs/base/common/stream.js';
+} from '@/base/common/stream.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 suite('Stream', () => {

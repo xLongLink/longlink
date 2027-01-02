@@ -5,11 +5,11 @@
 
 import assert from 'assert';
 
-import * as strings from '@/vs/base/common/strings.js';
+import * as strings from '@/base/common/strings.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { DefaultEndOfLine } from '@/vs/editor/common/model.js';
-import { createTextBufferFactory } from '@/vs/editor/common/model/textModel.js';
+import { DefaultEndOfLine } from '@/editor/common/model.js';
+import { createTextBufferFactory } from '@/editor/common/model/textModel.js';
 
 function testTextBufferFactory(
     text: string,

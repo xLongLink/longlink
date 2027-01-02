@@ -5,32 +5,32 @@
 
 import assert from 'assert';
 
-import { asPromise } from '@/vs/base/common/async.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { errorHandler, setUnexpectedErrorHandler } from '@/vs/base/common/errors.js';
-import { Emitter } from '@/vs/base/common/event.js';
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { asPromise } from '@/base/common/async.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { errorHandler, setUnexpectedErrorHandler } from '@/base/common/errors.js';
+import { Emitter } from '@/base/common/event.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { FileService } from '@/vs/platform/files/common/fileService.js';
-import { ILabelService, IWorkspaceLabelDecorator } from '@/vs/platform/label/common/label.js';
-import { NullLogService } from '@/vs/platform/log/common/log.js';
-import { UriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentityService.js';
+import { FileService } from '@/platform/files/common/fileService.js';
+import { ILabelService, IWorkspaceLabelDecorator } from '@/platform/label/common/label.js';
+import { NullLogService } from '@/platform/log/common/log.js';
+import { UriIdentityService } from '@/platform/uriIdentity/common/uriIdentityService.js';
 import {
     IFolderLocation,
     IWorkspaceFolderLocationProvider
-} from '@/vs/platform/workspace/common/folderLocations.js';
+} from '@/platform/workspace/common/folderLocations.js';
 import {
     IWorkspaceContextService,
     IWorkspaceFoldersChangeEvent,
     WorkbenchState,
     Workspace,
     WorkspaceFolder
-} from '@/vs/platform/workspace/common/workspace.js';
+} from '@/platform/workspace/common/workspace.js';
 
-import { WorkspaceFolderLocationService } from '@/vs/workbench/services/workspaces/common/workspaceFolderLocationService.js';
+import { WorkspaceFolderLocationService } from '@/workbench/services/workspaces/common/workspaceFolderLocationService.js';
 import { TestContextService } from '@web/tests/editor/workbench/common/workbenchTestServices.js';
 
 suite('WorkspaceFolderLocationService', () => {

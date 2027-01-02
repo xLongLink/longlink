@@ -5,23 +5,23 @@
 
 import assert from 'assert';
 
-import { asPromise } from '@/vs/base/common/async.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { asPromise } from '@/base/common/async.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { URI } from '@/base/common/uri.js';
 import { runWithFakedTimers } from '@web/tests/editor/core/common/timeTravelScheduler.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
-import { InMemoryStorageService, IStorageService } from '@/vs/platform/storage/common/storage.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
-import { NullTelemetryService } from '@/vs/platform/telemetry/common/telemetryUtils.js';
+import { ServiceCollection } from '@/platform/instantiation/common/serviceCollection.js';
+import { InMemoryStorageService, IStorageService } from '@/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
+import { NullTelemetryService } from '@/platform/telemetry/common/telemetryUtils.js';
 
-import { Position } from '@/vs/editor/common/core/position.js';
-import { Handler } from '@/vs/editor/common/editorCommon.js';
-import { LanguageFeatureRegistry } from '@/vs/editor/common/languageFeatureRegistry.js';
-import * as languages from '@/vs/editor/common/languages.js';
-import { ITextModel } from '@/vs/editor/common/model.js';
-import { ParameterHintsModel } from '@/vs/editor/contrib/parameterHints/browser/parameterHintsModel.js';
+import { Position } from '@/editor/common/core/position.js';
+import { Handler } from '@/editor/common/editorCommon.js';
+import { LanguageFeatureRegistry } from '@/editor/common/languageFeatureRegistry.js';
+import * as languages from '@/editor/common/languages.js';
+import { ITextModel } from '@/editor/common/model.js';
+import { ParameterHintsModel } from '@/editor/contrib/parameterHints/browser/parameterHintsModel.js';
 import { createTestCodeEditor } from '@web/tests/editor/editor/browser/testCodeEditor.js';
 import { createTextModel } from '@web/tests/editor/editor/common/testTextModel.js';
 

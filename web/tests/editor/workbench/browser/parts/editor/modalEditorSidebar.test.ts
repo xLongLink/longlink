@@ -5,10 +5,10 @@
 
 import assert from 'assert';
 
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { Disposable, IDisposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { Disposable, IDisposable, MutableDisposable } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IModalEditorPartOptions, IModalEditorSidebar } from '@/vs/platform/editor/common/editor.js';
+import { IModalEditorPartOptions, IModalEditorSidebar } from '@/platform/editor/common/editor.js';
 import { MockContextKeyService } from '@web/tests/editor/platform/keybinding/common/mockKeybindingService.js';
 
 const MODAL_MIN_WIDTH = 400;

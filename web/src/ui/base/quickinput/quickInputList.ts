@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as cssJs from '@/vs/base/browser/cssValue.js';
-import * as dom from '@/vs/base/browser/dom.js';
-import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import * as cssJs from '@/base/browser/cssValue.js';
+import * as dom from '@/base/browser/dom.js';
+import { StandardKeyboardEvent } from '@/base/browser/keyboardEvent.js';
 import { AriaRole } from '@/ui/base/aria/aria.js';
 import type { IHoverWidget, IManagedHoverTooltipMarkdownString } from '@/ui/base/hover/hover.js';
 import { IHoverDelegate } from '@/ui/base/hover/hoverDelegate.js';
@@ -18,37 +18,37 @@ import { Checkbox, createToggleActionViewItemProvider, IToggleStyles } from '@/u
 import { ToolBar } from '@/ui/base/toolbar/toolbar.js';
 import { RenderIndentGuides } from '@/ui/base/tree/abstractTree.js';
 import { IObjectTreeElement, ITreeNode, ITreeRenderer, TreeVisibility } from '@/ui/base/tree/tree.js';
-import { equals } from '@/vs/base/common/arrays.js';
-import { asPromise, disposableTimeout, ThrottledDelayer } from '@/vs/base/common/async.js';
-import { compareAnything } from '@/vs/base/common/comparers.js';
-import { memoize } from '@/vs/base/common/decorators.js';
-import { isCancellationError, onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Emitter, Event, EventBufferer, IValueWithChangeEvent } from '@/vs/base/common/event.js';
-import { IMatch } from '@/vs/base/common/filters.js';
-import { IMarkdownString } from '@/vs/base/common/htmlContent.js';
+import { equals } from '@/base/common/arrays.js';
+import { asPromise, disposableTimeout, ThrottledDelayer } from '@/base/common/async.js';
+import { compareAnything } from '@/base/common/comparers.js';
+import { memoize } from '@/base/common/decorators.js';
+import { isCancellationError, onUnexpectedError } from '@/base/common/errors.js';
+import { Emitter, Event, EventBufferer, IValueWithChangeEvent } from '@/base/common/event.js';
+import { IMatch } from '@/base/common/filters.js';
+import { IMarkdownString } from '@/base/common/htmlContent.js';
 import {
     getCodiconAriaLabel,
     IParsedLabelWithIcons,
     matchesFuzzyIconAware,
     parseLabelWithIcons
-} from '@/vs/base/common/iconLabels.js';
-import { KeyCode } from '@/vs/base/common/keyCodes.js';
-import { Lazy } from '@/vs/base/common/lazy.js';
-import { Disposable, DisposableStore, MutableDisposable } from '@/vs/base/common/lifecycle.js';
-import { observableValue, observableValueOpts, transaction } from '@/vs/base/common/observable.js';
-import { OS } from '@/vs/base/common/platform.js';
-import { escape, ltrim } from '@/vs/base/common/strings.js';
-import { URI } from '@/vs/base/common/uri.js';
-import { localize } from '@/vs/nls.js';
+} from '@/base/common/iconLabels.js';
+import { KeyCode } from '@/base/common/keyCodes.js';
+import { Lazy } from '@/base/common/lazy.js';
+import { Disposable, DisposableStore, MutableDisposable } from '@/base/common/lifecycle.js';
+import { observableValue, observableValueOpts, transaction } from '@/base/common/observable.js';
+import { OS } from '@/base/common/platform.js';
+import { escape, ltrim } from '@/base/common/strings.js';
+import { URI } from '@/base/common/uri.js';
+import { localize } from '@/nls.js';
 
-import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
-import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { WorkbenchObjectTree } from '@/vs/platform/list/browser/listService.js';
-import { defaultCheckboxStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
-import { asCssVariable } from '@/vs/platform/theme/common/colorUtils.js';
-import { isDark } from '@/vs/platform/theme/common/theme.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { IAccessibilityService } from '@/platform/accessibility/common/accessibility.js';
+import { IContextMenuService } from '@/platform/contextview/browser/contextView.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { WorkbenchObjectTree } from '@/platform/list/browser/listService.js';
+import { defaultCheckboxStyles } from '@/platform/theme/browser/defaultStyles.js';
+import { asCssVariable } from '@/platform/theme/common/colorUtils.js';
+import { isDark } from '@/platform/theme/common/theme.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
 import {
     IQuickPickItem,
     IQuickPickItemButtonEvent,
@@ -56,7 +56,7 @@ import {
     IQuickPickSeparatorButtonEvent,
     QuickPickFocus,
     QuickPickItem
-} from '@/vs/platform/quickinput/common/quickInput.js';
+} from '@/platform/quickinput/common/quickInput.js';
 import { IQuickInputStyles } from '@/ui/base/quickinput/quickInput.js';
 import { quickInputButtonsToActionArrays } from '@/ui/base/quickinput/quickInputUtils.js';
 

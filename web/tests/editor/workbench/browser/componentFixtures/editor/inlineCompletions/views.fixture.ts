@@ -4,16 +4,16 @@
  *--------------------------------------------------------------------------------------------*/
 
 // Import to register the inline completions contribution
-import { constObservable, IObservableWithChange } from '@/vs/base/common/observable.js';
-import { URI } from '@/vs/base/common/uri.js';
-import { EditorExtensionsRegistry } from '@/vs/editor/browser/editorExtensions.js';
+import { constObservable, IObservableWithChange } from '@/base/common/observable.js';
+import { URI } from '@/base/common/uri.js';
+import { EditorExtensionsRegistry } from '@/editor/browser/editorExtensions.js';
 import {
     CodeEditorWidget,
     ICodeEditorWidgetOptions
 } from '@/ui/editor/widget/codeEditor/codeEditorWidget.js';
-import { IEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { InlineCompletionsController } from '@/vs/editor/contrib/inlineCompletions/browser/controller/inlineCompletionsController.js';
+import { IEditorOptions } from '@/editor/common/config/editorOptions.js';
+import { Range } from '@/editor/common/core/range.js';
+import { InlineCompletionsController } from '@/editor/contrib/inlineCompletions/browser/controller/inlineCompletionsController.js';
 
 import {
     ComponentFixtureContext,
@@ -22,13 +22,13 @@ import {
     defineComponentFixture,
     defineThemedFixtureGroup
 } from '@web/tests/editor/workbench/browser/componentFixtures/fixtureUtils.js';
-import '@/vs/editor/contrib/inlineCompletions/browser/inlineCompletions.contribution.js';
+import '@/editor/contrib/inlineCompletions/browser/inlineCompletions.contribution.js';
 import {
     InlineCompletionsSource,
     InlineCompletionsState
-} from '@/vs/editor/contrib/inlineCompletions/browser/model/inlineCompletionsSource.js';
-import { InlineEditItem } from '@/vs/editor/contrib/inlineCompletions/browser/model/inlineSuggestionItem.js';
-import { TextModelValueReference } from '@/vs/editor/contrib/inlineCompletions/browser/model/textModelValueReference.js';
+} from '@/editor/contrib/inlineCompletions/browser/model/inlineCompletionsSource.js';
+import { InlineEditItem } from '@/editor/contrib/inlineCompletions/browser/model/inlineSuggestionItem.js';
+import { TextModelValueReference } from '@/editor/contrib/inlineCompletions/browser/model/textModelValueReference.js';
 
 // ============================================================================
 // Inline Edit Fixture

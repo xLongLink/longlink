@@ -6,7 +6,7 @@
 import * as assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ColorIdentifier } from '@/vs/platform/theme/common/colorUtils.js';
+import { ColorIdentifier } from '@/platform/theme/common/colorUtils.js';
 
 import {
     colorRegistry,
@@ -14,12 +14,12 @@ import {
     historyItemRefColor,
     historyItemRemoteRefColor,
     toISCMHistoryItemViewModelArray
-} from '@/vs/workbench/contrib/scm/browser/scmHistory.js';
+} from '@/workbench/contrib/scm/browser/scmHistory.js';
 import {
     ISCMHistoryItem,
     ISCMHistoryItemRef,
     SCMIncomingHistoryItemId
-} from '@/vs/workbench/contrib/scm/common/history.js';
+} from '@/workbench/contrib/scm/common/history.js';
 
 function toSCMHistoryItem(id: string, parentIds: string[], references?: ISCMHistoryItemRef[]): ISCMHistoryItem {
     return { id, parentIds, subject: '', message: '', references } satisfies ISCMHistoryItem;

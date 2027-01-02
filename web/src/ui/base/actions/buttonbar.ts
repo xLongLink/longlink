@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { $ } from '@/vs/base/browser/dom.js';
+import { $ } from '@/base/browser/dom.js';
 import { ButtonBar, ButtonWithDropdown, IButton } from '@/ui/base/button/button.js';
 import { createPixelSpinner } from '@/ui/base/pixelSpinner/pixelSpinner.js';
-import { asPromise } from '@/vs/base/common/async.js';
+import { asPromise } from '@/base/common/async.js';
 import '@/ui/base/actions/buttonbar.css';
-import { renderAsPlaintext } from '@/vs/base/browser/markdownRenderer.js';
+import { renderAsPlaintext } from '@/base/browser/markdownRenderer.js';
 import { createInstantHoverDelegate } from '@/ui/base/hover/hoverDelegateFactory.js';
 import {
     ActionRunner,
@@ -18,22 +18,22 @@ import {
     SubmenuAction,
     WorkbenchActionExecutedClassification,
     WorkbenchActionExecutedEvent
-} from '@/vs/base/common/actions.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { IMarkdownString } from '@/vs/base/common/htmlContent.js';
-import { stripIcons } from '@/vs/base/common/iconLabels.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { autorun, IObservable } from '@/vs/base/common/observable.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import { localize } from '@/vs/nls.js';
+} from '@/base/common/actions.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { IMarkdownString } from '@/base/common/htmlContent.js';
+import { stripIcons } from '@/base/common/iconLabels.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { autorun, IObservable } from '@/base/common/observable.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import { localize } from '@/nls.js';
 
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
-import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
-import { IMenuActionOptions, IMenuService, MenuId, MenuItemAction } from '@/vs/platform/actions/common/actions.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/platform/contextview/browser/contextView.js';
+import { IHoverService } from '@/platform/hover/browser/hover.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
+import { IMenuActionOptions, IMenuService, MenuId, MenuItemAction } from '@/platform/actions/common/actions.js';
 import { getActionBarActions } from '@/ui/base/actions/menuEntryActionViewItem.js';
 import { IToolBarRenderOptions } from '@/ui/base/actions/toolbar.js';
 

@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { IBoundarySashes, ISashEvent, Orientation, Sash, SashState } from '@/ui/base/sash/sash.js';
-import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { Disposable } from '@/base/common/lifecycle.js';
 import {
     autorun,
     derivedWithSetter,
@@ -12,9 +12,9 @@ import {
     IReader,
     ISettableObservable,
     observableValue
-} from '@/vs/base/common/observable.js';
+} from '@/base/common/observable.js';
 
-import { DiffEditorOptions } from '@/vs/editor/browser/widget/diffEditor/diffEditorOptions.js';
+import { DiffEditorOptions } from '@/editor/browser/widget/diffEditor/diffEditorOptions.js';
 
 export class SashLayout {
     public readonly sashLeft = derivedWithSetter(

@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { $, addDisposableListener, addStandardDisposableListener, getWindow } from '@/vs/base/browser/dom.js';
-import { debounce, throttle } from '@/vs/base/common/decorators.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Event } from '@/vs/base/common/event.js';
-import { combinedDisposable, Disposable, MutableDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { removeAnsiEscapeCodes } from '@/vs/base/common/strings.js';
+import { $, addDisposableListener, addStandardDisposableListener, getWindow } from '@/base/browser/dom.js';
+import { debounce, throttle } from '@/base/common/decorators.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { Event } from '@/base/common/event.js';
+import { combinedDisposable, Disposable, MutableDisposable, toDisposable } from '@/base/common/lifecycle.js';
+import { removeAnsiEscapeCodes } from '@/base/common/strings.js';
 import type { LigaturesAddon as LigaturesAddonType } from '@xterm/addon-ligatures';
 import type { SerializeAddon as SerializeAddonType } from '@xterm/addon-serialize';
 import type { WebglAddon as WebglAddonType } from '@xterm/addon-webgl';
@@ -21,38 +21,38 @@ import type {
     Terminal as XTermTerminal
 } from '@xterm/xterm';
 import '@/ui/features/terminalContrib/stickyScroll/media/stickyScroll.css';
-import { localize } from '@/vs/nls.js';
-import { IMenu, IMenuService, MenuId } from '@/vs/platform/actions/common/actions.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { localize } from '@/nls.js';
+import { IMenu, IMenuService, MenuId } from '@/platform/actions/common/actions.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/platform/contextview/browser/contextView.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
 import {
     ICommandDetectionCapability,
     ITerminalCommand
-} from '@/vs/platform/terminal/common/capabilities/capabilities.js';
+} from '@/platform/terminal/common/capabilities/capabilities.js';
 import {
     ICurrentPartialCommand,
     isFullTerminalCommand
-} from '@/vs/platform/terminal/common/capabilities/commandDetection/terminalCommand.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+} from '@/platform/terminal/common/capabilities/commandDetection/terminalCommand.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
 
 import {
     ITerminalConfigurationService,
     ITerminalInstance,
     IXtermColorProvider,
     IXtermTerminal
-} from '@/vs/workbench/contrib/terminal/browser/terminal.js';
-import { openContextMenu } from '@/vs/workbench/contrib/terminal/browser/terminalContextMenu.js';
-import { updateTerminalFontRendering } from '@/vs/workbench/contrib/terminal/browser/xterm/terminalFontRendering.js';
-import { XtermAddonImporter } from '@/vs/workbench/contrib/terminal/browser/xterm/xtermAddonImporter.js';
-import { TERMINAL_CONFIG_SECTION, TerminalCommandId } from '@/vs/workbench/contrib/terminal/common/terminal.js';
-import { terminalStrings } from '@/vs/workbench/contrib/terminal/common/terminalStrings.js';
-import { TerminalStickyScrollSettingId } from '@/vs/workbench/contrib/terminalContrib/stickyScroll/common/terminalStickyScrollConfiguration.js';
+} from '@/workbench/contrib/terminal/browser/terminal.js';
+import { openContextMenu } from '@/workbench/contrib/terminal/browser/terminalContextMenu.js';
+import { updateTerminalFontRendering } from '@/workbench/contrib/terminal/browser/xterm/terminalFontRendering.js';
+import { XtermAddonImporter } from '@/workbench/contrib/terminal/browser/xterm/xtermAddonImporter.js';
+import { TERMINAL_CONFIG_SECTION, TerminalCommandId } from '@/workbench/contrib/terminal/common/terminal.js';
+import { terminalStrings } from '@/workbench/contrib/terminal/common/terminalStrings.js';
+import { TerminalStickyScrollSettingId } from '@/workbench/contrib/terminalContrib/stickyScroll/common/terminalStickyScrollConfiguration.js';
 import {
     terminalStickyScrollBackground,
     terminalStickyScrollHoverBackground
-} from '@/vs/workbench/contrib/terminalContrib/stickyScroll/browser/terminalStickyScrollColorRegistry.js';
+} from '@/workbench/contrib/terminalContrib/stickyScroll/browser/terminalStickyScrollColorRegistry.js';
 
 const enum OverlayState {
     /** Initial state/disabled by the alt buffer. */

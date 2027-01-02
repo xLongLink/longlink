@@ -7,7 +7,7 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { getDomainsOfRemotes, getRemotes } from '@/vs/platform/extensionManagement/common/configRemotes.js';
+import { getDomainsOfRemotes, getRemotes } from '@/platform/extensionManagement/common/configRemotes.js';
 
 suite('Config Remotes', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

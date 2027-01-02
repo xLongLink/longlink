@@ -5,10 +5,10 @@
 
 import '@/ui/workbench/media/chatPills.css';
 
-import { $ } from '@/vs/base/browser/dom.js';
+import { $ } from '@/base/browser/dom.js';
 import { IManagedHoverTooltipHTMLElement } from '@/ui/base/hover/hover.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { Disposable } from '@/base/common/lifecycle.js';
 import { IActionListItemHover } from '@/ui/base/actionWidget/actionList.js';
 
 import type { IChatPillAction, IChatPillEntry } from '@/ui/workbench/chatPills.js';

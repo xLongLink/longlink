@@ -7,8 +7,8 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { StandardTokenType } from '@/vs/editor/common/encodedTokenAttributes.js';
-import { StandardAutoClosingPairConditional } from '@/vs/editor/common/languages/languageConfiguration.js';
+import { StandardTokenType } from '@/editor/common/encodedTokenAttributes.js';
+import { StandardAutoClosingPairConditional } from '@/editor/common/languages/languageConfiguration.js';
 import { TestLanguageConfigurationService } from '@web/tests/editor/editor/common/modes/testLanguageConfigurationService.js';
 
 suite('StandardAutoClosingPairConditional', () => {

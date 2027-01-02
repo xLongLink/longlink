@@ -5,59 +5,59 @@
 
 import assert from 'assert';
 
-import { Dimension } from '@/vs/base/browser/dom.js';
-import { asPromise, raceTimeout, timeout } from '@/vs/base/common/async.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { errorHandler, setUnexpectedErrorHandler } from '@/vs/base/common/errors.js';
-import { Emitter, ValueWithChangeEvent } from '@/vs/base/common/event.js';
-import { KeyCodeChord, ResolvedKeybinding } from '@/vs/base/common/keybindings.js';
-import { KeyCode } from '@/vs/base/common/keyCodes.js';
-import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { Dimension } from '@/base/browser/dom.js';
+import { asPromise, raceTimeout, timeout } from '@/base/common/async.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { errorHandler, setUnexpectedErrorHandler } from '@/base/common/errors.js';
+import { Emitter, ValueWithChangeEvent } from '@/base/common/event.js';
+import { KeyCodeChord, ResolvedKeybinding } from '@/base/common/keybindings.js';
+import { KeyCode } from '@/base/common/keyCodes.js';
+import { DisposableStore, toDisposable } from '@/base/common/lifecycle.js';
 import {
     constObservable,
     IObservable,
     ISettableObservable,
     observableValue,
     waitForState
-} from '@/vs/base/common/observable.js';
-import { OperatingSystem } from '@/vs/base/common/platform.js';
-import { basename } from '@/vs/base/common/resources.js';
-import { URI } from '@/vs/base/common/uri.js';
+} from '@/base/common/observable.js';
+import { OperatingSystem } from '@/base/common/platform.js';
+import { basename } from '@/base/common/resources.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IDiffProviderFactoryService } from '@/vs/editor/browser/widget/diffEditor/diffProviderFactoryService.js';
-import { RefCounted } from '@/vs/editor/browser/widget/diffEditor/utils.js';
-import { DiffItemSource, IDocumentDiffItem } from '@/vs/editor/browser/widget/multiDiffEditor/model.js';
-import { MultiDiffEditorViewModel } from '@/vs/editor/browser/widget/multiDiffEditor/multiDiffEditorViewModel.js';
-import { IWorkbenchUIElementFactory } from '@/vs/editor/browser/widget/multiDiffEditor/workbenchUIElementFactory.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { IDocumentDiff, IDocumentDiffProviderOptions } from '@/vs/editor/common/diff/documentDiffProvider.js';
-import { linesDiffComputers } from '@/vs/editor/common/diff/linesDiffComputers.js';
+import { IDiffProviderFactoryService } from '@/editor/browser/widget/diffEditor/diffProviderFactoryService.js';
+import { RefCounted } from '@/editor/browser/widget/diffEditor/utils.js';
+import { DiffItemSource, IDocumentDiffItem } from '@/editor/browser/widget/multiDiffEditor/model.js';
+import { MultiDiffEditorViewModel } from '@/editor/browser/widget/multiDiffEditor/multiDiffEditorViewModel.js';
+import { IWorkbenchUIElementFactory } from '@/editor/browser/widget/multiDiffEditor/workbenchUIElementFactory.js';
+import { Range } from '@/editor/common/core/range.js';
+import { IDocumentDiff, IDocumentDiffProviderOptions } from '@/editor/common/diff/documentDiffProvider.js';
+import { linesDiffComputers } from '@/editor/common/diff/linesDiffComputers.js';
 import {
     StructuralDiff,
     StructuralDiffClassification,
     StructuralDiffProvider,
     SymbolKind
-} from '@/vs/editor/common/languages.js';
-import { IEditorWorkerService } from '@/vs/editor/common/services/editorWorker.js';
-import { InMemoryTextModelService } from '@/vs/editor/common/services/inMemoryTextModelService.js';
-import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
-import { IModelService } from '@/vs/editor/common/services/model.js';
-import { ITextModelService } from '@/vs/editor/common/services/resolverService.js';
+} from '@/editor/common/languages.js';
+import { IEditorWorkerService } from '@/editor/common/services/editorWorker.js';
+import { InMemoryTextModelService } from '@/editor/common/services/inMemoryTextModelService.js';
+import { ILanguageFeaturesService } from '@/editor/common/services/languageFeatures.js';
+import { IModelService } from '@/editor/common/services/model.js';
+import { ITextModelService } from '@/editor/common/services/resolverService.js';
 import { TestDiffProviderFactoryService } from '@web/tests/editor/editor/browser/diff/testDiffProviderFactoryService.js';
 import { TestEditorWorkerService } from '@web/tests/editor/editor/common/services/testEditorWorkerService.js';
-import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
+import { IAccessibilityService } from '@/platform/accessibility/common/accessibility.js';
 import {
     IConfigurationChangeEvent,
     IConfigurationService
-} from '@/vs/platform/configuration/common/configuration.js';
-import { ContextKeyService } from '@/vs/platform/contextkey/browser/contextKeyService.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { FileOperationError, FileOperationResult } from '@/vs/platform/files/common/files.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { USLayoutResolvedKeybinding } from '@/vs/platform/keybinding/common/usLayoutResolvedKeybinding.js';
-import { IEditorProgressService } from '@/vs/platform/progress/common/progress.js';
-import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+} from '@/platform/configuration/common/configuration.js';
+import { ContextKeyService } from '@/platform/contextkey/browser/contextKeyService.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { FileOperationError, FileOperationResult } from '@/platform/files/common/files.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { USLayoutResolvedKeybinding } from '@/platform/keybinding/common/usLayoutResolvedKeybinding.js';
+import { IEditorProgressService } from '@/platform/progress/common/progress.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/platform/storage/common/storage.js';
 import { TestAccessibilityService } from '@web/tests/editor/platform/accessibility/common/testAccessibilityService.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
@@ -66,23 +66,23 @@ import { testWorkspace } from '@web/tests/editor/platform/workspace/common/testW
 import {
     IUserInteractionService,
     MockUserInteractionService
-} from '@/vs/platform/userInteraction/browser/userInteractionService.js';
-import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
+} from '@/platform/userInteraction/browser/userInteractionService.js';
+import { IWorkspaceContextService } from '@/platform/workspace/common/workspace.js';
 
-import { IVisibleEditorPane } from '@/vs/workbench/common/editor.js';
-import { AccessibilityVerbositySettingId } from '@/vs/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
-import { AccessibilityCommandId } from '@/vs/workbench/contrib/accessibility/common/accessibilityCommands.js';
-import { FocusFileListAction } from '@/vs/workbench/contrib/multiDiffEditor/browser/actions.js';
+import { IVisibleEditorPane } from '@/workbench/common/editor.js';
+import { AccessibilityVerbositySettingId } from '@/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
+import { AccessibilityCommandId } from '@/workbench/contrib/accessibility/common/accessibilityCommands.js';
+import { FocusFileListAction } from '@/workbench/contrib/multiDiffEditor/browser/actions.js';
 import { MultiDiffEditor } from '@/ui/features/multiDiffEditor/multiDiffEditor.js';
 import {
     MultiDiffEditorInput,
     MultiDiffEditorSerializer
-} from '@/vs/workbench/contrib/multiDiffEditor/browser/multiDiffEditorInput.js';
+} from '@/workbench/contrib/multiDiffEditor/browser/multiDiffEditorInput.js';
 import { MultiDiffEditorWithFileListWidget } from '@/ui/features/multiDiffEditor/multiDiffEditorWithFileListWidget.js';
 import {
     IMultiDiffSourceResolverService,
     MultiDiffEditorItem
-} from '@/vs/workbench/contrib/multiDiffEditor/browser/multiDiffSourceResolverService.js';
+} from '@/workbench/contrib/multiDiffEditor/browser/multiDiffSourceResolverService.js';
 import {
     isMultiDiffEditorFileListHost,
     MultiDiffEditorFileListAvailableContext,
@@ -92,10 +92,10 @@ import {
     observableMultiDiffEditorFileListHidden,
     setMultiDiffEditorFileListViewMode,
     toggleMultiDiffEditorFileList
-} from '@/vs/workbench/contrib/multiDiffEditor/common/multiDiffEditor.js';
-import { ISCMViewService } from '@/vs/workbench/contrib/scm/common/scm.js';
-import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
-import { TextFileOperationError, TextFileOperationResult } from '@/vs/workbench/services/textfile/common/textfiles.js';
+} from '@/workbench/contrib/multiDiffEditor/common/multiDiffEditor.js';
+import { ISCMViewService } from '@/workbench/contrib/scm/common/scm.js';
+import { IEditorService } from '@/workbench/services/editor/common/editorService.js';
+import { TextFileOperationError, TextFileOperationResult } from '@/workbench/services/textfile/common/textfiles.js';
 import { TestEditorGroupView, workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 import { TestContextService } from '@web/tests/editor/workbench/common/workbenchTestServices.js';
 

@@ -6,10 +6,10 @@
 import { IActionViewItemOptions } from '@/ui/base/actionbar/actionViewItems.js';
 import { AnchorAlignment } from '@/ui/base/contextview/contextview.js';
 import { DropdownMenuActionViewItem } from '@/ui/base/dropdown/dropdownActionViewItem.js';
-import { IAction, IActionRunner, Separator } from '@/vs/base/common/actions.js';
-import { localize } from '@/vs/nls.js';
-import { SuggestController } from '@/vs/editor/contrib/suggest/browser/suggestController.js';
-import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { IAction, IActionRunner, Separator } from '@/base/common/actions.js';
+import { localize } from '@/nls.js';
+import { SuggestController } from '@/editor/contrib/suggest/browser/suggestController.js';
+import { IContextMenuService } from '@/platform/contextview/browser/contextView.js';
 
 import { SuggestEnabledInput } from '@/ui/features/codeEditor/suggestEnabledInput/suggestEnabledInput.js';
 import {
@@ -21,7 +21,7 @@ import {
     LANGUAGE_SETTING_TAG,
     MODIFIED_SETTING_TAG,
     POLICY_SETTING_TAG
-} from '@/vs/workbench/contrib/preferences/common/preferences.js';
+} from '@/workbench/contrib/preferences/common/preferences.js';
 
 export class SettingsSearchFilterDropdownMenuActionViewItem extends DropdownMenuActionViewItem {
     private readonly suggestController: SuggestController | null;

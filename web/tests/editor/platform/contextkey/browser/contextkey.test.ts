@@ -5,17 +5,17 @@
 
 import assert from 'assert';
 
-import { DeferredPromise } from '@/vs/base/common/async.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { DeferredPromise } from '@/base/common/async.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import sinon from 'sinon';
 
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { ContextKeyService, setContext } from '@/vs/platform/contextkey/browser/contextKeyService.js';
-import { ContextKeyExpr, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { ContextKeyService, setContext } from '@/platform/contextkey/browser/contextKeyService.js';
+import { ContextKeyExpr, IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { ServiceCollection } from '@/platform/instantiation/common/serviceCollection.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 

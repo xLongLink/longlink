@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { enableFocusMenuBarAction } from '@/vs/workbench/browser/parts/titlebar/focusMenuBarAction.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { enableFocusMenuBarAction } from '@/workbench/browser/parts/titlebar/focusMenuBarAction.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
 import '@/ui/workbench/parts/titlebar/media/menubarControl.css';
-import { isFullscreen, onDidChangeFullscreen } from '@/vs/base/browser/browser.js';
-import { BrowserFeatures } from '@/vs/base/browser/canIUse.js';
-import { addDisposableListener, Dimension, EventType } from '@/vs/base/browser/dom.js';
+import { isFullscreen, onDidChangeFullscreen } from '@/base/browser/browser.js';
+import { BrowserFeatures } from '@/base/browser/canIUse.js';
+import { addDisposableListener, Dimension, EventType } from '@/base/browser/dom.js';
 import { HorizontalDirection, IMenuDirection, VerticalDirection } from '@/ui/base/menu/menu.js';
 import { IMenuBarOptions, MenuBar } from '@/ui/base/menu/menubar.js';
-import { mainWindow } from '@/vs/base/browser/window.js';
+import { mainWindow } from '@/base/browser/window.js';
 import {
     Action,
     ActionRunner,
@@ -22,51 +22,51 @@ import {
     toAction,
     WorkbenchActionExecutedClassification,
     WorkbenchActionExecutedEvent
-} from '@/vs/base/common/actions.js';
-import { asPromise, RunOnceScheduler } from '@/vs/base/common/async.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { mnemonicMenuLabel, unmnemonicLabel } from '@/vs/base/common/labels.js';
-import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { isIOS, isMacintosh, isWeb } from '@/vs/base/common/platform.js';
-import { truncateMiddle } from '@/vs/base/common/strings.js';
-import { URI } from '@/vs/base/common/uri.js';
-import { localize } from '@/vs/nls.js';
-import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
-import { isICommandActionToggleInfo } from '@/vs/platform/action/common/action.js';
+} from '@/base/common/actions.js';
+import { asPromise, RunOnceScheduler } from '@/base/common/async.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { mnemonicMenuLabel, unmnemonicLabel } from '@/base/common/labels.js';
+import { Disposable, DisposableStore } from '@/base/common/lifecycle.js';
+import { isIOS, isMacintosh, isWeb } from '@/base/common/platform.js';
+import { truncateMiddle } from '@/base/common/strings.js';
+import { URI } from '@/base/common/uri.js';
+import { localize } from '@/nls.js';
+import { IAccessibilityService } from '@/platform/accessibility/common/accessibility.js';
+import { isICommandActionToggleInfo } from '@/platform/action/common/action.js';
 import { getFlatContextMenuActions } from '@/ui/base/actions/menuEntryActionViewItem.js';
-import { IMenu, IMenuService, MenuId, MenuItemAction, SubmenuItemAction } from '@/vs/platform/actions/common/actions.js';
-import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { IMenu, IMenuService, MenuId, MenuItemAction, SubmenuItemAction } from '@/platform/actions/common/actions.js';
+import { ICommandService } from '@/platform/commands/common/commands.js';
 import {
     IConfigurationChangeEvent,
     IConfigurationService
-} from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { ILabelService, Verbosity } from '@/vs/platform/label/common/label.js';
-import { INotificationService, Severity } from '@/vs/platform/notification/common/notification.js';
-import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
-import { defaultMenuStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
+} from '@/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { ILabelService, Verbosity } from '@/platform/label/common/label.js';
+import { INotificationService, Severity } from '@/platform/notification/common/notification.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
+import { defaultMenuStyles } from '@/platform/theme/browser/defaultStyles.js';
 import {
     getMenuBarVisibility,
     hasNativeMenu,
     IWindowOpenable,
     MenuBarVisibility,
     MenuSettings
-} from '@/vs/platform/window/common/window.js';
+} from '@/platform/window/common/window.js';
 import {
     IRecent,
     IRecentlyOpened,
     isRecentFolder,
     isRecentWorkspace,
     IWorkspacesService
-} from '@/vs/platform/workspaces/common/workspaces.js';
+} from '@/platform/workspaces/common/workspaces.js';
 
-import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
-import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
-import { ActivityBarPosition, isCompactMenuInTitlebar } from '@/vs/workbench/services/layout/browser/layoutService.js';
-import { IPreferencesService } from '@/vs/workbench/services/preferences/common/preferences.js';
-import { OpenRecentAction } from '@/vs/workbench/browser/actions/windowActions.js';
+import { IWorkbenchEnvironmentService } from '@/workbench/services/environment/common/environmentService.js';
+import { IHostService } from '@/workbench/services/host/browser/host.js';
+import { ActivityBarPosition, isCompactMenuInTitlebar } from '@/workbench/services/layout/browser/layoutService.js';
+import { IPreferencesService } from '@/workbench/services/preferences/common/preferences.js';
+import { OpenRecentAction } from '@/workbench/browser/actions/windowActions.js';
 
 export type IOpenRecentAction = IAction & { uri: URI; remoteAuthority?: string };
 

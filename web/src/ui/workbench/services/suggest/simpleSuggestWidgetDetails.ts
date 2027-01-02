@@ -4,18 +4,18 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { SuggestDetailsPopup } from '@/ui/base/suggestDetailsPopup.js';
-import * as dom from '@/vs/base/browser/dom.js';
+import * as dom from '@/base/browser/dom.js';
 import { DomScrollableElement } from '@/ui/base/scrollbar/scrollableElement.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { MarkdownString } from '@/vs/base/common/htmlContent.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import * as nls from '@/vs/nls.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IMarkdownRendererService } from '@/vs/platform/markdown/browser/markdownRenderer.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { MarkdownString } from '@/base/common/htmlContent.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import * as nls from '@/nls.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IMarkdownRendererService } from '@/platform/markdown/browser/markdownRenderer.js';
 
-import { SimpleCompletionItem } from '@/vs/workbench/services/suggest/browser/simpleCompletionItem.js';
+import { SimpleCompletionItem } from '@/workbench/services/suggest/browser/simpleCompletionItem.js';
 import { ISimpleSuggestWidgetFontInfo } from '@/ui/workbench/services/suggest/simpleSuggestWidgetRenderer.js';
 
 export function canExpandCompletionItem(item: SimpleCompletionItem | undefined): boolean {

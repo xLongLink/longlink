@@ -5,31 +5,31 @@
 
 import assert from 'assert';
 
-import { $, append, Dimension } from '@/vs/base/browser/dom.js';
-import { registerOverlayAnchor } from '@/vs/base/browser/overlayLayoutElement.js';
+import { $, append, Dimension } from '@/base/browser/dom.js';
+import { registerOverlayAnchor } from '@/base/browser/overlayLayoutElement.js';
 import { ScrollableElement } from '@/ui/base/scrollbar/scrollableElement.js';
-import { mainWindow } from '@/vs/base/browser/window.js';
-import { timeout } from '@/vs/base/common/async.js';
-import { Event } from '@/vs/base/common/event.js';
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
-import { ScrollbarVisibility } from '@/vs/base/common/scrollable.js';
+import { mainWindow } from '@/base/browser/window.js';
+import { timeout } from '@/base/common/async.js';
+import { Event } from '@/base/common/event.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
+import { ScrollbarVisibility } from '@/base/common/scrollable.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import { CodeEditorWidget } from '@/ui/editor/widget/codeEditor/codeEditorWidget.js';
 import { DiffEditorWidget } from '@/ui/editor/widget/diffEditor/diffEditorWidget.js';
-import { IDiffProviderFactoryService } from '@/vs/editor/browser/widget/diffEditor/diffProviderFactoryService.js';
-import { RefCounted } from '@/vs/editor/browser/widget/diffEditor/utils.js';
+import { IDiffProviderFactoryService } from '@/editor/browser/widget/diffEditor/diffProviderFactoryService.js';
+import { RefCounted } from '@/editor/browser/widget/diffEditor/utils.js';
 import { TestDiffProviderFactoryService } from '@web/tests/editor/editor/browser/diff/testDiffProviderFactoryService.js';
 import { createCodeEditorServices } from '@web/tests/editor/editor/browser/testCodeEditor.js';
 import { createTextModel, instantiateTextModel } from '@web/tests/editor/editor/common/testTextModel.js';
-import { IAccessibilitySignalService } from '@/vs/platform/accessibilitySignal/browser/accessibilitySignalService.js';
-import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
-import { emptyProgressRunner, IEditorProgressService } from '@/vs/platform/progress/common/progress.js';
+import { IAccessibilitySignalService } from '@/platform/accessibilitySignal/browser/accessibilitySignalService.js';
+import { ServiceCollection } from '@/platform/instantiation/common/serviceCollection.js';
+import { emptyProgressRunner, IEditorProgressService } from '@/platform/progress/common/progress.js';
 import { TestThemeService } from '@web/tests/editor/platform/theme/common/testThemeService.js';
 import * as sinon from 'sinon';
 
-import { registerEdgeScrollbar } from '@/vs/workbench/contrib/modernUI/browser/edgeScrollbar.js';
-import { INotebookTextDiffEditor } from '@/vs/workbench/contrib/notebook/browser/diff/notebookDiffEditorBrowser.js';
+import { registerEdgeScrollbar } from '@/workbench/contrib/modernUI/browser/edgeScrollbar.js';
+import { INotebookTextDiffEditor } from '@/workbench/contrib/notebook/browser/diff/notebookDiffEditorBrowser.js';
 import { NotebookDiffOverviewRuler } from '@/ui/features/notebook/diff/notebookDiffOverviewRuler.js';
 import '@/ui/workbench/media/part.css';
 

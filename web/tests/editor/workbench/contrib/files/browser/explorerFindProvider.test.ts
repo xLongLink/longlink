@@ -16,28 +16,28 @@ import { ITreeCompressionDelegate } from '@/ui/base/tree/asyncDataTree.js';
 import { ICompressedTreeNode } from '@/ui/base/tree/compressedObjectTreeModel.js';
 import { ICompressibleTreeRenderer } from '@/ui/base/tree/objectTree.js';
 import { IAsyncDataSource, ITreeFilter, ITreeNode, TreeFilterResult } from '@/ui/base/tree/tree.js';
-import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
-import { FuzzyScore } from '@/vs/base/common/filters.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { basename } from '@/vs/base/common/resources.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { CancellationToken, CancellationTokenSource } from '@/base/common/cancellation.js';
+import { FuzzyScore } from '@/base/common/filters.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { basename } from '@/base/common/resources.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import {
     IWorkbenchCompressibleAsyncDataTreeOptions,
     WorkbenchCompressibleAsyncDataTree
-} from '@/vs/platform/list/browser/listService.js';
+} from '@/platform/list/browser/listService.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 
-import { IExplorerService } from '@/vs/workbench/contrib/files/browser/files.js';
+import { IExplorerService } from '@/workbench/contrib/files/browser/files.js';
 import { ExplorerFindProvider, FilesFilter } from '@/ui/features/files/views/explorerViewer.js';
-import { ExplorerItem } from '@/vs/workbench/contrib/files/common/explorerModel.js';
+import { ExplorerItem } from '@/workbench/contrib/files/common/explorerModel.js';
 import {
     IFileMatch,
     IFileQuery,
     ISearchComplete,
     ISearchService
-} from '@/vs/workbench/services/search/common/search.js';
+} from '@/workbench/services/search/common/search.js';
 import { workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 import { NullFilesConfigurationService, TestFileService } from '@web/tests/editor/workbench/common/workbenchTestServices.js';
 

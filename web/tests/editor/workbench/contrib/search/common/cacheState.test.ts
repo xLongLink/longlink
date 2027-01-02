@@ -5,12 +5,12 @@
 
 import assert from 'assert';
 
-import { DeferredPromise } from '@/vs/base/common/async.js';
-import * as errors from '@/vs/base/common/errors.js';
+import { DeferredPromise } from '@/base/common/async.js';
+import * as errors from '@/base/common/errors.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { FileQueryCacheState } from '@/vs/workbench/contrib/search/common/cacheState.js';
-import { IFileQuery, QueryType } from '@/vs/workbench/services/search/common/search.js';
+import { FileQueryCacheState } from '@/workbench/contrib/search/common/cacheState.js';
+import { IFileQuery, QueryType } from '@/workbench/services/search/common/search.js';
 
 suite('FileQueryCacheState', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

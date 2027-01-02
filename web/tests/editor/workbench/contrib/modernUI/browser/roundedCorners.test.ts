@@ -5,20 +5,20 @@
 
 import assert from 'assert';
 
-import { $, append, getWindow } from '@/vs/base/browser/dom.js';
+import { $, append, getWindow } from '@/base/browser/dom.js';
 import { Dialog } from '@/ui/base/dialog/dialog.js';
 import { List } from '@/ui/base/list/listWidget.js';
 import { ResizableHTMLElement } from '@/ui/base/resizable/resizable.js';
-import { range } from '@/vs/base/common/arrays.js';
-import { asPromise, retry } from '@/vs/base/common/async.js';
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { range } from '@/base/common/arrays.js';
+import { asPromise, retry } from '@/base/common/async.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import {
     defaultButtonStyles,
     defaultCheckboxStyles,
     defaultDialogStyles,
     defaultInputBoxStyles
-} from '@/vs/platform/theme/browser/defaultStyles.js';
+} from '@/platform/theme/browser/defaultStyles.js';
 import '@/ui/editor/suggest/media/suggest.css';
 import '@/ui/workbench/services/suggest/media/suggest.css';
 import '@/ui/features/modernUI/media/roundedCorners.css';

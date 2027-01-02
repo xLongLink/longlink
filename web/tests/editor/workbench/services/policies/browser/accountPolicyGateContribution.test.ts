@@ -5,47 +5,47 @@
 
 import assert from 'assert';
 
-import { asPromise } from '@/vs/base/common/async.js';
-import { IDefaultAccount } from '@/vs/base/common/defaultAccount.js';
-import { Emitter } from '@/vs/base/common/event.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { asPromise } from '@/base/common/async.js';
+import { IDefaultAccount } from '@/base/common/defaultAccount.js';
+import { Emitter } from '@/base/common/event.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ICommandService } from '@/vs/platform/commands/common/commands.js';
+import { ICommandService } from '@/platform/commands/common/commands.js';
 import {
     IDefaultAccountRefreshOptions,
     IDefaultAccountService,
     IManagedSettingsCompatibilityError
-} from '@/vs/platform/defaultAccount/common/defaultAccount.js';
-import { NullLogService } from '@/vs/platform/log/common/log.js';
-import { NoOpNotification, Severity } from '@/vs/platform/notification/common/notification.js';
-import { IOpenerService, OpenOptions } from '@/vs/platform/opener/common/opener.js';
+} from '@/platform/defaultAccount/common/defaultAccount.js';
+import { NullLogService } from '@/platform/log/common/log.js';
+import { NoOpNotification, Severity } from '@/platform/notification/common/notification.js';
+import { IOpenerService, OpenOptions } from '@/platform/opener/common/opener.js';
 import {
     COPILOT_COMMUNICATION_SUPPORT_URL_KEY,
     NullManagedSettingsService
-} from '@/vs/platform/policy/common/copilotManagedSettings.js';
+} from '@/platform/policy/common/copilotManagedSettings.js';
 import {
     IManagedSettingsFreshness,
     ManagedSettingsFreshnessFailure,
     ManagedSettingsFreshnessState
-} from '@/vs/platform/policy/common/managedSettingsFreshness.js';
-import { IProductService } from '@/vs/platform/product/common/productService.js';
-import { InMemoryStorageService } from '@/vs/platform/storage/common/storage.js';
-import { NullTelemetryService } from '@/vs/platform/telemetry/common/telemetryUtils.js';
+} from '@/platform/policy/common/managedSettingsFreshness.js';
+import { IProductService } from '@/platform/product/common/productService.js';
+import { InMemoryStorageService } from '@/platform/storage/common/storage.js';
+import { NullTelemetryService } from '@/platform/telemetry/common/telemetryUtils.js';
 import { TestDialogService } from '@web/tests/editor/platform/dialogs/common/testDialogService.js';
 import { MockContextKeyService } from '@web/tests/editor/platform/keybinding/common/mockKeybindingService.js';
 import { TestNotificationService } from '@web/tests/editor/platform/notification/common/testNotificationService.js';
 import * as sinon from 'sinon';
 
-import { AccountPolicyGateContribution } from '@/vs/workbench/services/policies/browser/accountPolicyGateContribution.js';
+import { AccountPolicyGateContribution } from '@/workbench/services/policies/browser/accountPolicyGateContribution.js';
 import {
     AccountPolicyGateState,
     AccountPolicyGateUnsatisfiedReason,
     ChatAccountPolicyGateActiveContext,
     IAccountPolicyGateInfo,
     IAccountPolicyGateService
-} from '@/vs/workbench/services/policies/common/accountPolicyService.js';
+} from '@/workbench/services/policies/common/accountPolicyService.js';
 
 class TestAccountPolicyGateService extends mock<IAccountPolicyGateService>() {
     private _gateInfo: IAccountPolicyGateInfo = { state: AccountPolicyGateState.Inactive };

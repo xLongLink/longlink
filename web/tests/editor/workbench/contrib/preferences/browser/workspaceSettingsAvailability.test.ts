@@ -5,36 +5,36 @@
 
 import assert from 'assert';
 
-import { Emitter } from '@/vs/base/common/event.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { Emitter } from '@/base/common/event.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import { TestCommandService } from '@web/tests/editor/editor/browser/editorTestServices.js';
-import { isIMenuItem, MenuId, MenuRegistry } from '@/vs/platform/actions/common/actions.js';
-import { CommandsRegistry, ICommandService } from '@/vs/platform/commands/common/commands.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
-import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
+import { isIMenuItem, MenuId, MenuRegistry } from '@/platform/actions/common/actions.js';
+import { CommandsRegistry, ICommandService } from '@/platform/commands/common/commands.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { SyncDescriptor } from '@/platform/instantiation/common/descriptors.js';
+import { ServiceCollection } from '@/platform/instantiation/common/serviceCollection.js';
 import {
     INotificationHandle,
     INotificationService,
     NotificationMessage
-} from '@/vs/platform/notification/common/notification.js';
+} from '@/platform/notification/common/notification.js';
 import { MockContextKeyService } from '@web/tests/editor/platform/keybinding/common/mockKeybindingService.js';
 import { TestNotificationService } from '@web/tests/editor/platform/notification/common/testNotificationService.js';
-import { IURLService } from '@/vs/platform/url/common/url.js';
+import { IURLService } from '@/platform/url/common/url.js';
 import {
     IWorkspaceContextService,
     IWorkspaceFoldersChangeEvent,
     toWorkspaceFolder,
     WorkbenchState,
     Workspace
-} from '@/vs/platform/workspace/common/workspace.js';
+} from '@/platform/workspace/common/workspace.js';
 
-import { WorkspaceSettingsAvailabilityContribution } from '@/vs/workbench/contrib/preferences/browser/workspaceSettingsAvailability.js';
-import { CONTEXT_HAS_WORKSPACE_SETTINGS } from '@/vs/workbench/contrib/preferences/common/preferences.js';
-import { IJSONEditingService } from '@/vs/workbench/services/configuration/common/jsonEditing.js';
-import { PreferencesService } from '@/vs/workbench/services/preferences/browser/preferencesService.js';
-import { IPreferencesService } from '@/vs/workbench/services/preferences/common/preferences.js';
+import { WorkspaceSettingsAvailabilityContribution } from '@/workbench/contrib/preferences/browser/workspaceSettingsAvailability.js';
+import { CONTEXT_HAS_WORKSPACE_SETTINGS } from '@/workbench/contrib/preferences/common/preferences.js';
+import { IJSONEditingService } from '@/workbench/services/configuration/common/jsonEditing.js';
+import { PreferencesService } from '@/workbench/services/preferences/browser/preferencesService.js';
+import { IPreferencesService } from '@/workbench/services/preferences/common/preferences.js';
 import { workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 import { TestJSONEditingService } from '@web/tests/editor/workbench/services/configuration/common/testServices.js';
 

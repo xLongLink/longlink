@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { createStyleSheetFromObservable } from '@/vs/base/browser/domStylesheets.js';
-import { handleAsync } from '@/vs/base/common/errors.js';
-import { createHotClass } from '@/vs/base/common/hotReloadHelpers.js';
-import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { createStyleSheetFromObservable } from '@/base/browser/domStylesheets.js';
+import { handleAsync } from '@/base/common/errors.js';
+import { createHotClass } from '@/base/common/hotReloadHelpers.js';
+import { Disposable } from '@/base/common/lifecycle.js';
 import {
     constObservable,
     derived,
@@ -16,19 +16,19 @@ import {
     ISettableObservable,
     mapObservableArrayCached,
     observableValue
-} from '@/vs/base/common/observable.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+} from '@/base/common/observable.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
 
-import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
-import { observableCodeEditor } from '@/vs/editor/browser/observableCodeEditor.js';
-import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
-import { sanitizeFontFamily } from '@/vs/editor/common/config/fontInfo.js';
-import { LineRange } from '@/vs/editor/common/core/ranges/lineRange.js';
+import { ICodeEditor } from '@/editor/browser/editorBrowser.js';
+import { observableCodeEditor } from '@/editor/browser/observableCodeEditor.js';
+import { EditorOption } from '@/editor/common/config/editorOptions.js';
+import { sanitizeFontFamily } from '@/editor/common/config/fontInfo.js';
+import { LineRange } from '@/editor/common/core/ranges/lineRange.js';
 import { InlineCompletionsHintsWidget } from '@/ui/editor/inlineCompletions/hintsWidget/inlineCompletionsHintsWidget.js';
-import { GhostTextOrReplacement } from '@/vs/editor/contrib/inlineCompletions/browser/model/ghostText.js';
-import { InlineCompletionsModel } from '@/vs/editor/contrib/inlineCompletions/browser/model/inlineCompletionsModel.js';
-import { InlineCompletionItem } from '@/vs/editor/contrib/inlineCompletions/browser/model/inlineSuggestionItem.js';
-import { convertItemsToStableObservables } from '@/vs/editor/contrib/inlineCompletions/browser/utils.js';
+import { GhostTextOrReplacement } from '@/editor/contrib/inlineCompletions/browser/model/ghostText.js';
+import { InlineCompletionsModel } from '@/editor/contrib/inlineCompletions/browser/model/inlineCompletionsModel.js';
+import { InlineCompletionItem } from '@/editor/contrib/inlineCompletions/browser/model/inlineSuggestionItem.js';
+import { convertItemsToStableObservables } from '@/editor/contrib/inlineCompletions/browser/utils.js';
 import { GhostTextView, GhostTextWidgetWarning, IGhostTextWidgetData } from '@/ui/editor/inlineCompletions/view/ghostText/ghostTextView.js';
 import {
     InlineEditsGutterIndicator,
@@ -36,9 +36,9 @@ import {
     InlineSuggestionGutterMenuData,
     SimpleInlineSuggestModel
 } from '@/ui/editor/inlineCompletions/view/inlineEdits/components/gutterIndicatorView.js';
-import { InlineEditsOnboardingExperience } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsNewUsers.js';
-import { InlineCompletionViewKind, InlineEditTabAction } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsViewInterface.js';
-import { InlineEditsViewAndDiffProducer } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsViewProducer.js';
+import { InlineEditsOnboardingExperience } from '@/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsNewUsers.js';
+import { InlineCompletionViewKind, InlineEditTabAction } from '@/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsViewInterface.js';
+import { InlineEditsViewAndDiffProducer } from '@/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsViewProducer.js';
 
 export class InlineSuggestionsView extends Disposable {
     public static hot = createHotClass(this);

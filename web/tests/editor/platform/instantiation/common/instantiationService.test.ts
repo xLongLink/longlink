@@ -5,19 +5,19 @@
 
 import assert from 'assert';
 
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { dispose } from '@/vs/base/common/lifecycle.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { dispose } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
+import { SyncDescriptor } from '@/platform/instantiation/common/descriptors.js';
 import {
     createDecorator,
     IInstantiationService,
     ServicesAccessor
-} from '@/vs/platform/instantiation/common/instantiation.js';
-import { InstantiationService } from '@/vs/platform/instantiation/common/instantiationService.js';
-import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
-import { StrictServiceCollection } from '@/vs/platform/instantiation/common/strictServiceCollection.js';
+} from '@/platform/instantiation/common/instantiation.js';
+import { InstantiationService } from '@/platform/instantiation/common/instantiationService.js';
+import { ServiceCollection } from '@/platform/instantiation/common/serviceCollection.js';
+import { StrictServiceCollection } from '@/platform/instantiation/common/strictServiceCollection.js';
 
 const IService1 = createDecorator<IService1>('service1');
 

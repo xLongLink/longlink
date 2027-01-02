@@ -11,15 +11,15 @@ import {
     IActionChangeEvent,
     IActionRunner,
     Separator
-} from '@/vs/base/common/actions.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Disposable } from '@/vs/base/common/lifecycle.js';
-import * as platform from '@/vs/base/common/platform.js';
-import * as types from '@/vs/base/common/types.js';
-import { isFirefox } from '@/vs/base/browser/browser.js';
-import { DataTransfers } from '@/vs/base/browser/dnd.js';
-import { addDisposableListener, EventHelper, EventLike, EventType } from '@/vs/base/browser/dom.js';
-import { EventType as TouchEventType, Gesture } from '@/vs/base/browser/touch.js';
+} from '@/base/common/actions.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { Disposable } from '@/base/common/lifecycle.js';
+import * as platform from '@/base/common/platform.js';
+import * as types from '@/base/common/types.js';
+import { isFirefox } from '@/base/browser/browser.js';
+import { DataTransfers } from '@/base/browser/dnd.js';
+import { addDisposableListener, EventHelper, EventLike, EventType } from '@/base/browser/dom.js';
+import { EventType as TouchEventType, Gesture } from '@/base/browser/touch.js';
 import { IContextViewProvider } from '@/ui/base/contextview/contextview.js';
 import { IHoverDelegate } from '@/ui/base/hover/hoverDelegate.js';
 import { getDefaultHoverDelegate } from '@/ui/base/hover/hoverDelegateFactory.js';
@@ -27,7 +27,7 @@ import { ISelectBoxOptions, ISelectBoxStyles, ISelectOptionItem, SelectBox } fro
 import { IToggleStyles } from '@/ui/base/toggle/toggle.js';
 import { IActionViewItem } from '@/ui/base/actionbar/actionbar.js';
 import '@/ui/base/actionbar/actionbar.css';
-import * as nls from '@/vs/nls.js';
+import * as nls from '@/nls.js';
 import type { IManagedHover, IManagedHoverContent, IManagedHoverOptions } from '@/ui/base/hover/hover.js';
 import { getBaseLayerHoverDelegate } from '@/ui/base/hover/hoverDelegate2.js';
 

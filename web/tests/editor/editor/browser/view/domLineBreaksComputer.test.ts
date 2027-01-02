@@ -5,14 +5,14 @@
 
 import assert from 'assert';
 
-import { mainWindow } from '@/vs/base/browser/window.js';
+import { mainWindow } from '@/base/browser/window.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 import { DOMLineBreaksComputerFactory } from '@/ui/editor/view/domLineBreaksComputer.js';
-import { WrappingIndent } from '@/vs/editor/common/config/editorOptions.js';
-import { FontInfo } from '@/vs/editor/common/config/fontInfo.js';
-import { ILineBreaksComputerContext } from '@/vs/editor/common/modelLineProjectionData.js';
-import { LineInjectedText } from '@/vs/editor/common/textModelEvents.js';
+import { WrappingIndent } from '@/editor/common/config/editorOptions.js';
+import { FontInfo } from '@/editor/common/config/fontInfo.js';
+import { ILineBreaksComputerContext } from '@/editor/common/modelLineProjectionData.js';
+import { LineInjectedText } from '@/editor/common/textModelEvents.js';
 
 /**
  * Measures `text` the way advanced wrapping does, in a container one pixel wide unless

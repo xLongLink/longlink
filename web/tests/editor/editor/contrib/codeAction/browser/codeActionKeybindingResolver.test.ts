@@ -5,17 +5,17 @@
 
 import assert from 'assert';
 
-import { KeyCodeChord } from '@/vs/base/common/keybindings.js';
-import { KeyCode } from '@/vs/base/common/keyCodes.js';
-import { OperatingSystem } from '@/vs/base/common/platform.js';
+import { KeyCodeChord } from '@/base/common/keybindings.js';
+import { KeyCode } from '@/base/common/keyCodes.js';
+import { OperatingSystem } from '@/base/common/platform.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { ResolvedKeybindingItem } from '@/vs/platform/keybinding/common/resolvedKeybindingItem.js';
-import { USLayoutResolvedKeybinding } from '@/vs/platform/keybinding/common/usLayoutResolvedKeybinding.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { ResolvedKeybindingItem } from '@/platform/keybinding/common/resolvedKeybindingItem.js';
+import { USLayoutResolvedKeybinding } from '@/platform/keybinding/common/usLayoutResolvedKeybinding.js';
 
-import { organizeImportsCommandId, refactorCommandId } from '@/vs/editor/contrib/codeAction/browser/codeAction.js';
-import { CodeActionKeybindingResolver } from '@/vs/editor/contrib/codeAction/browser/codeActionKeybindingResolver.js';
-import { CodeActionKind } from '@/vs/editor/contrib/codeAction/common/types.js';
+import { organizeImportsCommandId, refactorCommandId } from '@/editor/contrib/codeAction/browser/codeAction.js';
+import { CodeActionKeybindingResolver } from '@/editor/contrib/codeAction/browser/codeActionKeybindingResolver.js';
+import { CodeActionKind } from '@/editor/contrib/codeAction/common/types.js';
 
 suite('CodeActionKeybindingResolver', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

@@ -5,12 +5,12 @@
 
 import assert from 'assert';
 
-import { asPromise, timeout } from '@/vs/base/common/async.js';
-import { streamToBuffer, VSBuffer } from '@/vs/base/common/buffer.js';
-import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
-import { isCancellationError } from '@/vs/base/common/errors.js';
-import { getMarks } from '@/vs/base/common/performance.js';
-import { request } from '@/vs/base/parts/request/common/requestImpl.js';
+import { asPromise, timeout } from '@/base/common/async.js';
+import { streamToBuffer, VSBuffer } from '@/base/common/buffer.js';
+import { CancellationToken, CancellationTokenSource } from '@/base/common/cancellation.js';
+import { isCancellationError } from '@/base/common/errors.js';
+import { getMarks } from '@/base/common/performance.js';
+import { request } from '@/base/parts/request/common/requestImpl.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import { runWithFakedTimers } from '@web/tests/editor/core/common/virtualScheduling/index.js';
 

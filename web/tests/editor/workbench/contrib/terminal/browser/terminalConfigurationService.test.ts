@@ -5,17 +5,17 @@
 
 import { notStrictEqual, ok, strictEqual } from 'assert';
 
-import { getActiveWindow } from '@/vs/base/browser/dom.js';
-import { mainWindow } from '@/vs/base/browser/window.js';
-import { isLinux } from '@/vs/base/common/platform.js';
+import { getActiveWindow } from '@/base/browser/dom.js';
+import { mainWindow } from '@/base/browser/window.js';
+import { isLinux } from '@/base/common/platform.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { EDITOR_FONT_DEFAULTS } from '@/vs/editor/common/config/fontInfo.js';
-import { ConfigurationTarget, IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { EDITOR_FONT_DEFAULTS } from '@/editor/common/config/fontInfo.js';
+import { ConfigurationTarget, IConfigurationService } from '@/platform/configuration/common/configuration.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 
-import { ITerminalConfigurationService, LinuxDistro } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
-import { DEFAULT_COMMANDS_TO_SKIP_SHELL } from '@/vs/workbench/contrib/terminal/common/terminal.js';
+import { ITerminalConfigurationService, LinuxDistro } from '@/workbench/contrib/terminal/browser/terminal.js';
+import { DEFAULT_COMMANDS_TO_SKIP_SHELL } from '@/workbench/contrib/terminal/common/terminal.js';
 import {
     TestTerminalConfigurationService,
     workbenchInstantiationService

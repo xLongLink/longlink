@@ -5,26 +5,26 @@
 
 import assert from 'assert';
 
-import { Separator } from '@/vs/base/common/actions.js';
-import { Event } from '@/vs/base/common/event.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { Separator } from '@/base/common/actions.js';
+import { Event } from '@/base/common/event.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
-import { IMenu, IMenuService } from '@/vs/platform/actions/common/actions.js';
-import { ICommandService } from '@/vs/platform/commands/common/commands.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { ILabelService } from '@/vs/platform/label/common/label.js';
-import { INotificationService } from '@/vs/platform/notification/common/notification.js';
-import { IStorageService } from '@/vs/platform/storage/common/storage.js';
-import { IRecentlyOpened, IWorkspacesService } from '@/vs/platform/workspaces/common/workspaces.js';
+import { IAccessibilityService } from '@/platform/accessibility/common/accessibility.js';
+import { IMenu, IMenuService } from '@/platform/actions/common/actions.js';
+import { ICommandService } from '@/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { ILabelService } from '@/platform/label/common/label.js';
+import { INotificationService } from '@/platform/notification/common/notification.js';
+import { IStorageService } from '@/platform/storage/common/storage.js';
+import { IRecentlyOpened, IWorkspacesService } from '@/platform/workspaces/common/workspaces.js';
 
 import { IOpenRecentAction, MenubarControl } from '@/ui/workbench/parts/titlebar/menubarControl.js';
-import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
-import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
-import { IPreferencesService } from '@/vs/workbench/services/preferences/common/preferences.js';
+import { IWorkbenchEnvironmentService } from '@/workbench/services/environment/common/environmentService.js';
+import { IHostService } from '@/workbench/services/host/browser/host.js';
+import { IPreferencesService } from '@/workbench/services/preferences/common/preferences.js';
 import { TestMenuService, workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 
 class TestMenubarMenuService extends TestMenuService {

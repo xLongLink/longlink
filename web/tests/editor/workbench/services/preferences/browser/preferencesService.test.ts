@@ -5,35 +5,35 @@
 
 import assert from 'assert';
 
-import { asPromise } from '@/vs/base/common/async.js';
+import { asPromise } from '@/base/common/async.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import { TestCommandService } from '@web/tests/editor/editor/browser/editorTestServices.js';
-import { ICommandService } from '@/vs/platform/commands/common/commands.js';
-import { ConfigurationTarget } from '@/vs/platform/configuration/common/configuration.js';
-import { IEditorOptions } from '@/vs/platform/editor/common/editor.js';
-import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
-import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
+import { ICommandService } from '@/platform/commands/common/commands.js';
+import { ConfigurationTarget } from '@/platform/configuration/common/configuration.js';
+import { IEditorOptions } from '@/platform/editor/common/editor.js';
+import { SyncDescriptor } from '@/platform/instantiation/common/descriptors.js';
+import { ServiceCollection } from '@/platform/instantiation/common/serviceCollection.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
-import { IURLService } from '@/vs/platform/url/common/url.js';
-import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
+import { IURLService } from '@/platform/url/common/url.js';
+import { IWorkspaceContextService } from '@/platform/workspace/common/workspace.js';
 
 import {
     DEFAULT_EDITOR_ASSOCIATION,
     EditorResourceAccessor,
     isEditorInput,
     IUntypedEditorInput
-} from '@/vs/workbench/common/editor.js';
-import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
-import { SideBySideEditorInput } from '@/vs/workbench/common/editor/sideBySideEditorInput.js';
-import { IJSONEditingService } from '@/vs/workbench/services/configuration/common/jsonEditing.js';
-import { IEditorGroupsService, IModalEditorPart } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IEditorService, MODAL_GROUP, PreferredGroup } from '@/vs/workbench/services/editor/common/editorService.js';
-import { PreferencesService } from '@/vs/workbench/services/preferences/browser/preferencesService.js';
+} from '@/workbench/common/editor.js';
+import { EditorInput } from '@/workbench/common/editor/editorInput.js';
+import { SideBySideEditorInput } from '@/workbench/common/editor/sideBySideEditorInput.js';
+import { IJSONEditingService } from '@/workbench/services/configuration/common/jsonEditing.js';
+import { IEditorGroupsService, IModalEditorPart } from '@/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService, MODAL_GROUP, PreferredGroup } from '@/workbench/services/editor/common/editorService.js';
+import { PreferencesService } from '@/workbench/services/preferences/browser/preferencesService.js';
 import {
     IPreferencesService,
     ISettingsEditorOptions
-} from '@/vs/workbench/services/preferences/common/preferences.js';
-import { SplitSettingsEditorInput } from '@/vs/workbench/services/preferences/common/preferencesEditorInput.js';
+} from '@/workbench/services/preferences/common/preferences.js';
+import { SplitSettingsEditorInput } from '@/workbench/services/preferences/common/preferencesEditorInput.js';
 import {
     ITestInstantiationService,
     TestEditorGroupsService,

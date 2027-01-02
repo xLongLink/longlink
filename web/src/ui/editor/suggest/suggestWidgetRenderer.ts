@@ -3,27 +3,27 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { $, append, hide, show } from '@/vs/base/browser/dom.js';
+import { $, append, hide, show } from '@/base/browser/dom.js';
 import { IconLabel, IIconLabelValueOptions } from '@/ui/base/iconLabel/iconLabel.js';
 import { IListRenderer } from '@/ui/base/list/list.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { createMatches } from '@/vs/base/common/filters.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import { URI } from '@/vs/base/common/uri.js';
-import * as nls from '@/vs/nls.js';
-import { FileKind } from '@/vs/platform/files/common/files.js';
-import { registerIcon } from '@/vs/platform/theme/common/iconRegistry.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { createMatches } from '@/base/common/filters.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import { URI } from '@/base/common/uri.js';
+import * as nls from '@/nls.js';
+import { FileKind } from '@/platform/files/common/files.js';
+import { registerIcon } from '@/platform/theme/common/iconRegistry.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
 
-import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
-import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
-import { CompletionItemKind, CompletionItemKinds, CompletionItemTag } from '@/vs/editor/common/languages.js';
-import { ILanguageService } from '@/vs/editor/common/languages/language.js';
-import { getIconClasses } from '@/vs/editor/common/services/getIconClasses.js';
-import { IModelService } from '@/vs/editor/common/services/model.js';
-import { CompletionItem } from '@/vs/editor/contrib/suggest/browser/suggest.js';
+import { ICodeEditor } from '@/editor/browser/editorBrowser.js';
+import { EditorOption } from '@/editor/common/config/editorOptions.js';
+import { CompletionItemKind, CompletionItemKinds, CompletionItemTag } from '@/editor/common/languages.js';
+import { ILanguageService } from '@/editor/common/languages/language.js';
+import { getIconClasses } from '@/editor/common/services/getIconClasses.js';
+import { IModelService } from '@/editor/common/services/model.js';
+import { CompletionItem } from '@/editor/contrib/suggest/browser/suggest.js';
 import { canExpandCompletionItem } from '@/ui/editor/suggest/suggestWidgetDetails.js';
 
 const suggestMoreInfoIcon = registerIcon(

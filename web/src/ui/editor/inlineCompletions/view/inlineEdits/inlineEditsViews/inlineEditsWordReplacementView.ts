@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { $, n, ObserverNodeWithElement } from '@/vs/base/browser/dom.js';
+import { $, n, ObserverNodeWithElement } from '@/base/browser/dom.js';
 import { renderIcon } from '@/ui/base/iconLabel/iconLabels.js';
 import {
     KeybindingLabel,
     unthemedKeybindingLabelOptions
 } from '@/ui/base/keybindingLabel/keybindingLabel.js';
-import { IEquatable } from '@/vs/base/common/equals.js';
-import { Emitter } from '@/vs/base/common/event.js';
-import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { IEquatable } from '@/base/common/equals.js';
+import { Emitter } from '@/base/common/event.js';
+import { Disposable } from '@/base/common/lifecycle.js';
 import {
     constObservable,
     derived,
@@ -19,36 +19,36 @@ import {
     observableFromEvent,
     observableFromPromise,
     observableValue
-} from '@/vs/base/common/observable.js';
-import { OS } from '@/vs/base/common/platform.js';
-import { localize } from '@/vs/nls.js';
-import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { editorHoverForeground } from '@/vs/platform/theme/common/colorRegistry.js';
-import { contrastBorder } from '@/vs/platform/theme/common/colors/baseColors.js';
-import { asCssVariable } from '@/vs/platform/theme/common/colorUtils.js';
-import { ColorScheme } from '@/vs/platform/theme/common/theme.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
-import { IUserInteractionService } from '@/vs/platform/userInteraction/browser/userInteractionService.js';
+} from '@/base/common/observable.js';
+import { OS } from '@/base/common/platform.js';
+import { localize } from '@/nls.js';
+import { IHoverService } from '@/platform/hover/browser/hover.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { editorHoverForeground } from '@/platform/theme/common/colorRegistry.js';
+import { contrastBorder } from '@/platform/theme/common/colors/baseColors.js';
+import { asCssVariable } from '@/platform/theme/common/colorUtils.js';
+import { ColorScheme } from '@/platform/theme/common/theme.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
+import { IUserInteractionService } from '@/platform/userInteraction/browser/userInteractionService.js';
 
-import { ObservableCodeEditor } from '@/vs/editor/browser/observableCodeEditor.js';
+import { ObservableCodeEditor } from '@/editor/browser/observableCodeEditor.js';
 import {
     LineSource,
     renderLines,
     RenderOptions
-} from '@/vs/editor/browser/widget/diffEditor/components/diffEditorViewZones/renderLines.js';
-import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
-import { Point } from '@/vs/editor/common/core/2d/point.js';
-import { Rect } from '@/vs/editor/common/core/2d/rect.js';
-import { StringReplacement } from '@/vs/editor/common/core/edits/stringEdit.js';
-import { TextReplacement } from '@/vs/editor/common/core/edits/textEdit.js';
-import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
-import { ILanguageService } from '@/vs/editor/common/languages/language.js';
-import { LineTokens, TokenArray } from '@/vs/editor/common/tokens/lineTokens.js';
-import { inlineSuggestCommitAlternativeActionId } from '@/vs/editor/contrib/inlineCompletions/browser/controller/commandIds.js';
-import { InlineSuggestAlternativeAction } from '@/vs/editor/contrib/inlineCompletions/browser/model/InlineSuggestAlternativeAction.js';
-import { InlineCompletionEditorType } from '@/vs/editor/contrib/inlineCompletions/browser/model/provideInlineCompletions.js';
-import { IInlineEditsView, InlineEditClickEvent, InlineEditTabAction } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsViewInterface.js';
+} from '@/editor/browser/widget/diffEditor/components/diffEditorViewZones/renderLines.js';
+import { EditorOption } from '@/editor/common/config/editorOptions.js';
+import { Point } from '@/editor/common/core/2d/point.js';
+import { Rect } from '@/editor/common/core/2d/rect.js';
+import { StringReplacement } from '@/editor/common/core/edits/stringEdit.js';
+import { TextReplacement } from '@/editor/common/core/edits/textEdit.js';
+import { OffsetRange } from '@/editor/common/core/ranges/offsetRange.js';
+import { ILanguageService } from '@/editor/common/languages/language.js';
+import { LineTokens, TokenArray } from '@/editor/common/tokens/lineTokens.js';
+import { inlineSuggestCommitAlternativeActionId } from '@/editor/contrib/inlineCompletions/browser/controller/commandIds.js';
+import { InlineSuggestAlternativeAction } from '@/editor/contrib/inlineCompletions/browser/model/InlineSuggestAlternativeAction.js';
+import { InlineCompletionEditorType } from '@/editor/contrib/inlineCompletions/browser/model/provideInlineCompletions.js';
+import { IInlineEditsView, InlineEditClickEvent, InlineEditTabAction } from '@/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsViewInterface.js';
 import {
     getEditorBackgroundColor,
     getModifiedBorderColor,
@@ -60,8 +60,8 @@ import {
     modifiedChangedTextOverlayColor,
     observeColor,
     originalChangedTextOverlayColor
-} from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/theme.js';
-import { getEditorValidOverlayRect, mapOutFalsy, rectToProps } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/utils/utils.js';
+} from '@/editor/contrib/inlineCompletions/browser/view/inlineEdits/theme.js';
+import { getEditorValidOverlayRect, mapOutFalsy, rectToProps } from '@/editor/contrib/inlineCompletions/browser/view/inlineEdits/utils/utils.js';
 
 export class WordReplacementsViewData implements IEquatable<WordReplacementsViewData> {
     constructor(

@@ -3,33 +3,33 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { $, append } from '@/vs/base/browser/dom.js';
+import { $, append } from '@/base/browser/dom.js';
 import {
     IconLabel,
     IIconLabelCreationOptions,
     IIconLabelValueOptions
 } from '@/ui/base/iconLabel/iconLabel.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { normalizeDriveLetter } from '@/vs/base/common/labels.js';
-import { Disposable, dispose, IDisposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
-import { Schemas } from '@/vs/base/common/network.js';
-import { basenameOrAuthority, dirname, isEqual } from '@/vs/base/common/resources.js';
-import { containsRTL, prevCharLength } from '@/vs/base/common/strings.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import { URI } from '@/vs/base/common/uri.js';
-import { localize } from '@/vs/nls.js';
-import { IRange } from '@/vs/editor/common/core/range.js';
-import { ILanguageService } from '@/vs/editor/common/languages/language.js';
-import { ITextModel } from '@/vs/editor/common/model.js';
-import { getIconClasses } from '@/vs/editor/common/services/getIconClasses.js';
-import { IModelService } from '@/vs/editor/common/services/model.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { FileKind, FILES_ASSOCIATIONS_CONFIG } from '@/vs/platform/files/common/files.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { ILabelService } from '@/vs/platform/label/common/label.js';
-import { asCssVariable } from '@/vs/platform/theme/common/colorUtils.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
-import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { normalizeDriveLetter } from '@/base/common/labels.js';
+import { Disposable, dispose, IDisposable, MutableDisposable } from '@/base/common/lifecycle.js';
+import { Schemas } from '@/base/common/network.js';
+import { basenameOrAuthority, dirname, isEqual } from '@/base/common/resources.js';
+import { containsRTL, prevCharLength } from '@/base/common/strings.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import { URI } from '@/base/common/uri.js';
+import { localize } from '@/nls.js';
+import { IRange } from '@/editor/common/core/range.js';
+import { ILanguageService } from '@/editor/common/languages/language.js';
+import { ITextModel } from '@/editor/common/model.js';
+import { getIconClasses } from '@/editor/common/services/getIconClasses.js';
+import { IModelService } from '@/editor/common/services/model.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { FileKind, FILES_ASSOCIATIONS_CONFIG } from '@/platform/files/common/files.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { ILabelService } from '@/platform/label/common/label.js';
+import { asCssVariable } from '@/platform/theme/common/colorUtils.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
+import { IWorkspaceContextService } from '@/platform/workspace/common/workspace.js';
 
 import {
     DECORATION_BADGE_CLASS,
@@ -38,12 +38,12 @@ import {
     IDecoration,
     IDecorationsService,
     IResourceDecorationChangeEvent
-} from '@/vs/workbench/services/decorations/common/decorations.js';
+} from '@/workbench/services/decorations/common/decorations.js';
 import {
     extractCellOutputDetails,
     INotebookDocumentService
-} from '@/vs/workbench/services/notebook/common/notebookDocumentService.js';
-import { ITextFileService } from '@/vs/workbench/services/textfile/common/textfiles.js';
+} from '@/workbench/services/notebook/common/notebookDocumentService.js';
+import { ITextFileService } from '@/workbench/services/textfile/common/textfiles.js';
 
 export interface IResourceLabelProps {
     resource?: URI | { primary?: URI; secondary?: URI };

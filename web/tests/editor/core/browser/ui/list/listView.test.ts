@@ -11,9 +11,9 @@ import {
     IListVirtualDelegate
 } from '@/ui/base/list/list.js';
 import { ListView } from '@/ui/base/list/listView.js';
-import { range } from '@/vs/base/common/arrays.js';
-import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { IRange } from '@/vs/base/common/range.js';
+import { range } from '@/base/common/arrays.js';
+import { DisposableStore, toDisposable } from '@/base/common/lifecycle.js';
+import { IRange } from '@/base/common/range.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 suite('ListView', function () {

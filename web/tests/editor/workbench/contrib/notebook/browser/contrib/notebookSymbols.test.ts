@@ -5,18 +5,18 @@
 
 import assert from 'assert';
 
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { IReference } from '@/vs/base/common/lifecycle.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { IReference } from '@/base/common/lifecycle.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ITextModel } from '@/vs/editor/common/model.js';
-import { IResolvedTextEditorModel, ITextModelService } from '@/vs/editor/common/services/resolverService.js';
-import { IOutlineModelService, OutlineModel } from '@/vs/editor/contrib/documentSymbols/browser/outlineModel.js';
+import { ITextModel } from '@/editor/common/model.js';
+import { IResolvedTextEditorModel, ITextModelService } from '@/editor/common/services/resolverService.js';
+import { IOutlineModelService, OutlineModel } from '@/editor/contrib/documentSymbols/browser/outlineModel.js';
 
-import { ICellViewModel } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
-import { NotebookOutlineEntryFactory } from '@/vs/workbench/contrib/notebook/browser/viewModel/notebookOutlineEntryFactory.js';
-import { INotebookExecutionStateService } from '@/vs/workbench/contrib/notebook/common/notebookExecutionStateService.js';
+import { ICellViewModel } from '@/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { NotebookOutlineEntryFactory } from '@/workbench/contrib/notebook/browser/viewModel/notebookOutlineEntryFactory.js';
+import { INotebookExecutionStateService } from '@/workbench/contrib/notebook/common/notebookExecutionStateService.js';
 import { MockDocumentSymbol } from '@web/tests/editor/workbench/contrib/notebook/browser/testNotebookEditor.js';
 
 suite('Notebook Symbols', function () {

@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { getWindow } from '@/vs/base/browser/dom.js';
-import { createFastDomNode, FastDomNode } from '@/vs/base/browser/fastDomNode.js';
-import { PixelRatio } from '@/vs/base/browser/pixelRatio.js';
-import { IThemeService, Themable } from '@/vs/platform/theme/common/themeService.js';
+import { getWindow } from '@/base/browser/dom.js';
+import { createFastDomNode, FastDomNode } from '@/base/browser/fastDomNode.js';
+import { PixelRatio } from '@/base/browser/pixelRatio.js';
+import { IThemeService, Themable } from '@/platform/theme/common/themeService.js';
 
-import { INotebookEditorDelegate, NotebookOverviewRulerLane } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { INotebookEditorDelegate, NotebookOverviewRulerLane } from '@/workbench/contrib/notebook/browser/notebookBrowser.js';
 
 export class NotebookOverviewRuler extends Themable {
     private readonly _domNode: FastDomNode<HTMLCanvasElement>;

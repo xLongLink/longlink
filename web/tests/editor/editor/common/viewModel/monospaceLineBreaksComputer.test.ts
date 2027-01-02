@@ -6,15 +6,15 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { EditorOptions, WrappingIndent } from '@/vs/editor/common/config/editorOptions.js';
-import { FontInfo } from '@/vs/editor/common/config/fontInfo.js';
+import { EditorOptions, WrappingIndent } from '@/editor/common/config/editorOptions.js';
+import { FontInfo } from '@/editor/common/config/fontInfo.js';
 import {
     ILineBreaksComputerContext,
     ILineBreaksComputerFactory,
     ModelLineProjectionData
-} from '@/vs/editor/common/modelLineProjectionData.js';
-import { LineInjectedText } from '@/vs/editor/common/textModelEvents.js';
-import { MonospaceLineBreaksComputerFactory } from '@/vs/editor/common/viewModel/monospaceLineBreaksComputer.js';
+} from '@/editor/common/modelLineProjectionData.js';
+import { LineInjectedText } from '@/editor/common/textModelEvents.js';
+import { MonospaceLineBreaksComputerFactory } from '@/editor/common/viewModel/monospaceLineBreaksComputer.js';
 
 function parseAnnotatedText(annotatedText: string): { text: string; indices: number[] } {
     let text = '';

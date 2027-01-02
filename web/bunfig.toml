@@ -3,7 +3,12 @@ ignorePatterns = [
     "build/",
     "scripts/editor/",
     "tests/editor/",
-    "src/vs/",
+    "src/base/",
+    "src/editor/",
+    "src/platform/",
+    "src/workbench/",
+    "src/nls.ts",
+    "src/amdX.ts",
     "src/ui/base/",
     "src/ui/editor/",
     "src/ui/features/",
@@ -41,7 +46,19 @@ all = "off"
 ]
 
 [[lint.overrides]]
-files = ["editor/**", "src/vs/**", "src/ui/base/**", "src/ui/editor/**", "src/ui/features/**", "src/ui/workbench/**"]
+files = [
+    "editor/**",
+    "src/base/**",
+    "src/editor/**",
+    "src/platform/**",
+    "src/workbench/**",
+    "src/nls.ts",
+    "src/amdX.ts",
+    "src/ui/base/**",
+    "src/ui/editor/**",
+    "src/ui/features/**",
+    "src/ui/workbench/**"
+]
 rules = { "bun/format" = "off" }
 
 [serve.static]

@@ -3,17 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Dimension, DisposableResizeObserver, getWindow } from '@/vs/base/browser/dom.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { Disposable, DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import { localize } from '@/vs/nls.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { ILayoutService } from '@/vs/platform/layout/browser/layoutService.js';
-import { IQuickInputService } from '@/vs/platform/quickinput/common/quickInput.js';
-import { defaultInputBoxStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
-import { getIconRegistry, IconContribution, IconDefinition } from '@/vs/platform/theme/common/iconRegistry.js';
-import { IProductIconTheme } from '@/vs/platform/theme/common/themeService.js';
+import { Dimension, DisposableResizeObserver, getWindow } from '@/base/browser/dom.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { Disposable, DisposableStore, toDisposable } from '@/base/common/lifecycle.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import { localize } from '@/nls.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { ILayoutService } from '@/platform/layout/browser/layoutService.js';
+import { IQuickInputService } from '@/platform/quickinput/common/quickInput.js';
+import { defaultInputBoxStyles } from '@/platform/theme/browser/defaultStyles.js';
+import { getIconRegistry, IconContribution, IconDefinition } from '@/platform/theme/common/iconRegistry.js';
+import { IProductIconTheme } from '@/platform/theme/common/themeService.js';
 
 import { WorkbenchIconSelectBox } from '@/ui/workbench/services/userDataProfile/iconSelectBox.js';
 import '@/ui/workbench/services/userDataProfile/iconPicker.css';

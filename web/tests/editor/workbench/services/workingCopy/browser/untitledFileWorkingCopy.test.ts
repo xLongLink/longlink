@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { asPromise } from '@/vs/base/common/async.js';
+import { asPromise } from '@/base/common/async.js';
 import {
     bufferToStream,
     newWriteableBufferStream,
@@ -13,24 +13,24 @@ import {
     streamToBuffer,
     VSBuffer,
     VSBufferReadableStream
-} from '@/vs/base/common/buffer.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { Emitter } from '@/vs/base/common/event.js';
-import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { Schemas } from '@/vs/base/common/network.js';
-import { basename } from '@/vs/base/common/resources.js';
-import { consumeReadable, consumeStream, isReadable, isReadableStream } from '@/vs/base/common/stream.js';
-import { URI } from '@/vs/base/common/uri.js';
+} from '@/base/common/buffer.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { Emitter } from '@/base/common/event.js';
+import { Disposable, DisposableStore } from '@/base/common/lifecycle.js';
+import { Schemas } from '@/base/common/network.js';
+import { basename } from '@/base/common/resources.js';
+import { consumeReadable, consumeStream, isReadable, isReadableStream } from '@/base/common/stream.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
 
-import { SnapshotContext } from '@/vs/workbench/services/workingCopy/common/fileWorkingCopy.js';
+import { SnapshotContext } from '@/workbench/services/workingCopy/common/fileWorkingCopy.js';
 import {
     IUntitledFileWorkingCopyModel,
     IUntitledFileWorkingCopyModelContentChangedEvent,
     IUntitledFileWorkingCopyModelFactory,
     UntitledFileWorkingCopy
-} from '@/vs/workbench/services/workingCopy/common/untitledFileWorkingCopy.js';
+} from '@/workbench/services/workingCopy/common/untitledFileWorkingCopy.js';
 import { TestServiceAccessor, workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 
 export class TestUntitledFileWorkingCopyModel extends Disposable implements IUntitledFileWorkingCopyModel {

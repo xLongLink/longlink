@@ -5,36 +5,36 @@
 
 import assert from 'assert';
 
-import { asPromise } from '@/vs/base/common/async.js';
-import { bufferToStream, VSBuffer, VSBufferReadableStream } from '@/vs/base/common/buffer.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { Mimes } from '@/vs/base/common/mime.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { asPromise } from '@/base/common/async.js';
+import { bufferToStream, VSBuffer, VSBufferReadableStream } from '@/base/common/buffer.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { Mimes } from '@/base/common/mime.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ExtensionIdentifier } from '@/vs/platform/extensions/common/extensions.js';
-import { IFileStatWithMetadata } from '@/vs/platform/files/common/files.js';
-import { ILogService } from '@/vs/platform/log/common/log.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { ExtensionIdentifier } from '@/platform/extensions/common/extensions.js';
+import { IFileStatWithMetadata } from '@/platform/files/common/files.js';
+import { ILogService } from '@/platform/log/common/log.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 
-import { NotebookTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
+import { NotebookTextModel } from '@/workbench/contrib/notebook/common/model/notebookTextModel.js';
 import {
     CellKind,
     IOutputDto,
     NotebookData,
     NotebookSetting,
     TransientOptions
-} from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
-import { NotebookFileWorkingCopyModel } from '@/vs/workbench/contrib/notebook/common/notebookEditorModel.js';
+} from '@/workbench/contrib/notebook/common/notebookCommon.js';
+import { NotebookFileWorkingCopyModel } from '@/workbench/contrib/notebook/common/notebookEditorModel.js';
 import {
     INotebookSerializer,
     INotebookService,
     SimpleNotebookProviderInfo
-} from '@/vs/workbench/contrib/notebook/common/notebookService.js';
-import { SnapshotContext } from '@/vs/workbench/services/workingCopy/common/fileWorkingCopy.js';
+} from '@/workbench/contrib/notebook/common/notebookService.js';
+import { SnapshotContext } from '@/workbench/services/workingCopy/common/fileWorkingCopy.js';
 import { setupInstantiationService } from '@web/tests/editor/workbench/contrib/notebook/browser/testNotebookEditor.js';
 
 suite('NotebookFileWorkingCopyModel', function () {

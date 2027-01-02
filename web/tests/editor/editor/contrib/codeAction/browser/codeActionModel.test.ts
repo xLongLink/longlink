@@ -5,25 +5,25 @@
 
 import assert from 'assert';
 
-import { assertType } from '@/vs/base/common/types.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { assertType } from '@/base/common/types.js';
+import { URI } from '@/base/common/uri.js';
 import { runWithFakedTimers } from '@web/tests/editor/core/common/timeTravelScheduler.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { MarkerService } from '@/vs/platform/markers/common/markerService.js';
+import { MarkerService } from '@/platform/markers/common/markerService.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { MockContextKeyService } from '@web/tests/editor/platform/keybinding/common/mockKeybindingService.js';
 
-import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
-import { LanguageFeatureRegistry } from '@/vs/editor/common/languageFeatureRegistry.js';
-import * as languages from '@/vs/editor/common/languages.js';
-import { TextModel } from '@/vs/editor/common/model/textModel.js';
+import { ICodeEditor } from '@/editor/browser/editorBrowser.js';
+import { LanguageFeatureRegistry } from '@/editor/common/languageFeatureRegistry.js';
+import * as languages from '@/editor/common/languages.js';
+import { TextModel } from '@/editor/common/model/textModel.js';
 import {
     CodeActionModel,
     CodeActionsState,
     CodeActionsStateType,
     TriggeredCodeActions
-} from '@/vs/editor/contrib/codeAction/browser/codeActionModel.js';
-import { CodeActionTriggerSource } from '@/vs/editor/contrib/codeAction/common/types.js';
+} from '@/editor/contrib/codeAction/browser/codeActionModel.js';
+import { CodeActionTriggerSource } from '@/editor/contrib/codeAction/common/types.js';
 import { createTestCodeEditor } from '@web/tests/editor/editor/browser/testCodeEditor.js';
 import { createTextModel } from '@web/tests/editor/editor/common/testTextModel.js';
 

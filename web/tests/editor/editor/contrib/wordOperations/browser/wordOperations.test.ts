@@ -5,20 +5,20 @@
 
 import assert from 'assert';
 
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { isFirefox } from '@/vs/base/common/platform.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { isFirefox } from '@/base/common/platform.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 
-import { CoreEditingCommands } from '@/vs/editor/browser/coreCommands.js';
-import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
-import { EditorCommand } from '@/vs/editor/browser/editorExtensions.js';
-import { Position } from '@/vs/editor/common/core/position.js';
-import { Selection } from '@/vs/editor/common/core/selection.js';
-import { ILanguageService } from '@/vs/editor/common/languages/language.js';
-import { ILanguageConfigurationService } from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
-import { ViewModel } from '@/vs/editor/common/viewModel/viewModelImpl.js';
+import { CoreEditingCommands } from '@/editor/browser/coreCommands.js';
+import { ICodeEditor } from '@/editor/browser/editorBrowser.js';
+import { EditorCommand } from '@/editor/browser/editorExtensions.js';
+import { Position } from '@/editor/common/core/position.js';
+import { Selection } from '@/editor/common/core/selection.js';
+import { ILanguageService } from '@/editor/common/languages/language.js';
+import { ILanguageConfigurationService } from '@/editor/common/languages/languageConfigurationRegistry.js';
+import { ViewModel } from '@/editor/common/viewModel/viewModelImpl.js';
 import {
     CursorWordAccessibilityLeft,
     CursorWordAccessibilityLeftSelect,
@@ -43,7 +43,7 @@ import {
     DeleteWordRight,
     DeleteWordStartLeft,
     DeleteWordStartRight
-} from '@/vs/editor/contrib/wordOperations/browser/wordOperations.js';
+} from '@/editor/contrib/wordOperations/browser/wordOperations.js';
 import {
     createCodeEditorServices,
     instantiateTestCodeEditor,

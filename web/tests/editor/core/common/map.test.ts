@@ -15,9 +15,9 @@ import {
     ResourceMap,
     SetMap,
     Touch
-} from '@/vs/base/common/map.js';
-import { extUriIgnorePathCase } from '@/vs/base/common/resources.js';
-import { URI } from '@/vs/base/common/uri.js';
+} from '@/base/common/map.js';
+import { extUriIgnorePathCase } from '@/base/common/resources.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 suite('Map', () => {

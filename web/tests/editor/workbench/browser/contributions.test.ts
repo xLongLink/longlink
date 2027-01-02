@@ -5,20 +5,20 @@
 
 import assert from 'assert';
 
-import { DeferredPromise } from '@/vs/base/common/async.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { isCI } from '@/vs/base/common/platform.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { DeferredPromise } from '@/base/common/async.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { isCI } from '@/base/common/platform.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
-import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
+import { SyncDescriptor } from '@/platform/instantiation/common/descriptors.js';
+import { ServiceCollection } from '@/platform/instantiation/common/serviceCollection.js';
 
 import { EditorPart } from '@/ui/workbench/parts/editor/editorPart.js';
-import { WorkbenchContributionsRegistry, WorkbenchPhase } from '@/vs/workbench/common/contributions.js';
-import { EditorService } from '@/vs/workbench/services/editor/browser/editorService.js';
-import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IEditorService, SIDE_GROUP } from '@/vs/workbench/services/editor/common/editorService.js';
-import { LifecyclePhase } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
+import { WorkbenchContributionsRegistry, WorkbenchPhase } from '@/workbench/common/contributions.js';
+import { EditorService } from '@/workbench/services/editor/browser/editorService.js';
+import { IEditorGroupsService } from '@/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService, SIDE_GROUP } from '@/workbench/services/editor/common/editorService.js';
+import { LifecyclePhase } from '@/workbench/services/lifecycle/common/lifecycle.js';
 import {
     createEditorPart,
     ITestInstantiationService,

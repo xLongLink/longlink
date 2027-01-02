@@ -4,14 +4,14 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@/ui/base/dialog/dialog.css';
-import { Action, toAction } from '@/vs/base/common/actions.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { KeyCode, KeyCodeUtils, KeyMod } from '@/vs/base/common/keyCodes.js';
-import { mnemonicButtonLabel } from '@/vs/base/common/labels.js';
-import { Disposable, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { isLinux, isMacintosh, isWindows } from '@/vs/base/common/platform.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import { localize } from '@/vs/nls.js';
+import { Action, toAction } from '@/base/common/actions.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { KeyCode, KeyCodeUtils, KeyMod } from '@/base/common/keyCodes.js';
+import { mnemonicButtonLabel } from '@/base/common/labels.js';
+import { Disposable, toDisposable } from '@/base/common/lifecycle.js';
+import { isLinux, isMacintosh, isWindows } from '@/base/common/platform.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import { localize } from '@/nls.js';
 import {
     $,
     addDisposableListener,
@@ -26,8 +26,8 @@ import {
     isEditableElement,
     isHTMLElement,
     show
-} from '@/vs/base/browser/dom.js';
-import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+} from '@/base/browser/dom.js';
+import { StandardKeyboardEvent } from '@/base/browser/keyboardEvent.js';
 import { ActionBar } from '@/ui/base/actionbar/actionbar.js';
 import {
     ButtonBar,

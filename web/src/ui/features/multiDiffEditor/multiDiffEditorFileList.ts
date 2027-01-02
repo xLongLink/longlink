@@ -3,42 +3,42 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { $, append } from '@/vs/base/browser/dom.js';
+import { $, append } from '@/base/browser/dom.js';
 import { IListVirtualDelegate } from '@/ui/base/list/list.js';
 import { ICompressedTreeElement, ICompressedTreeNode } from '@/ui/base/tree/compressedObjectTreeModel.js';
 import { ICompressibleTreeRenderer } from '@/ui/base/tree/objectTree.js';
 import { ITreeNode, ObjectTreeElementCollapseState } from '@/ui/base/tree/tree.js';
-import { commonPrefixLength } from '@/vs/base/common/arrays.js';
-import { disposableTimeout } from '@/vs/base/common/async.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Disposable } from '@/vs/base/common/lifecycle.js';
-import { autorun, derived, IObservable, observableFromEvent } from '@/vs/base/common/observable.js';
-import { basename, dirname } from '@/vs/base/common/resources.js';
-import { IResourceNode, ResourceTree } from '@/vs/base/common/resourceTree.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import { URI } from '@/vs/base/common/uri.js';
-import { localize } from '@/vs/nls.js';
-import { DocumentDiffItemViewModel } from '@/vs/editor/browser/widget/multiDiffEditor/multiDiffEditorViewModel.js';
+import { commonPrefixLength } from '@/base/common/arrays.js';
+import { disposableTimeout } from '@/base/common/async.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { Disposable } from '@/base/common/lifecycle.js';
+import { autorun, derived, IObservable, observableFromEvent } from '@/base/common/observable.js';
+import { basename, dirname } from '@/base/common/resources.js';
+import { IResourceNode, ResourceTree } from '@/base/common/resourceTree.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import { URI } from '@/base/common/uri.js';
+import { localize } from '@/nls.js';
+import { DocumentDiffItemViewModel } from '@/editor/browser/widget/multiDiffEditor/multiDiffEditorViewModel.js';
 import { MultiDiffEditorWidget } from '@/ui/editor/widget/multiDiffEditor/multiDiffEditorWidget.js';
-import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { TextEditorSelectionSource } from '@/vs/platform/editor/common/editor.js';
-import { FileKind } from '@/vs/platform/files/common/files.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { ILabelService } from '@/vs/platform/label/common/label.js';
-import { WorkbenchCompressibleObjectTree } from '@/vs/platform/list/browser/listService.js';
-import { observableConfigValue } from '@/vs/platform/observable/common/platformObservableUtils.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
-import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
+import { IAccessibilityService } from '@/platform/accessibility/common/accessibility.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { TextEditorSelectionSource } from '@/platform/editor/common/editor.js';
+import { FileKind } from '@/platform/files/common/files.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { ILabelService } from '@/platform/label/common/label.js';
+import { WorkbenchCompressibleObjectTree } from '@/platform/list/browser/listService.js';
+import { observableConfigValue } from '@/platform/observable/common/platformObservableUtils.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
+import { IWorkspaceContextService } from '@/platform/workspace/common/workspace.js';
 
 import { DEFAULT_LABELS_CONTAINER, IResourceLabel, ResourceLabels } from '@/ui/workbench/labels.js';
-import { AccessibilityVerbositySettingId } from '@/vs/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
-import { AccessibilityCommandId } from '@/vs/workbench/contrib/accessibility/common/accessibilityCommands.js';
+import { AccessibilityVerbositySettingId } from '@/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
+import { AccessibilityCommandId } from '@/workbench/contrib/accessibility/common/accessibilityCommands.js';
 import { createFileIconThemableTreeContainerScope } from '@/ui/features/files/views/explorerView.js';
 import { SCMStructuralDiffRenderer } from '@/ui/features/scm/scmStructuralDiffRenderer.js';
-import { ISCMViewService } from '@/vs/workbench/contrib/scm/common/scm.js';
+import { ISCMViewService } from '@/workbench/contrib/scm/common/scm.js';
 import {
     getSCMStructuralDiffAriaLabel,
     getSCMStructuralDiffLabel,
@@ -47,12 +47,12 @@ import {
     IStructuralDiffResourceAdapter,
     SCMStructuralDiffElement,
     StructuralDiffModel
-} from '@/vs/workbench/contrib/scm/common/scmStructuralDiff.js';
+} from '@/workbench/contrib/scm/common/scmStructuralDiff.js';
 import {
     MultiDiffEditorFileListFocusedContext,
     MultiDiffEditorFileListViewMode,
     sortMultiDiffEditorFileListItems
-} from '@/vs/workbench/contrib/multiDiffEditor/common/multiDiffEditor.js';
+} from '@/workbench/contrib/multiDiffEditor/common/multiDiffEditor.js';
 
 type FolderNode = IResourceNode<DocumentDiffItemViewModel, null>;
 type StructuralChange = SCMStructuralDiffElement<DocumentDiffItemViewModel>;

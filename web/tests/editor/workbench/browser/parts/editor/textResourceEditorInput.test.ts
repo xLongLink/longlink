@@ -5,15 +5,15 @@
 
 import assert from 'assert';
 
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { PLAINTEXT_LANGUAGE_ID } from '@/vs/editor/common/languages/modesRegistry.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { PLAINTEXT_LANGUAGE_ID } from '@/editor/common/languages/modesRegistry.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
 
-import { TextResourceEditorInput } from '@/vs/workbench/common/editor/textResourceEditorInput.js';
-import { TextResourceEditorModel } from '@/vs/workbench/common/editor/textResourceEditorModel.js';
-import { snapshotToString } from '@/vs/workbench/services/textfile/common/textfiles.js';
+import { TextResourceEditorInput } from '@/workbench/common/editor/textResourceEditorInput.js';
+import { TextResourceEditorModel } from '@/workbench/common/editor/textResourceEditorModel.js';
+import { snapshotToString } from '@/workbench/services/textfile/common/textfiles.js';
 import { TestServiceAccessor, workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 
 suite('TextResourceEditorInput', () => {

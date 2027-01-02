@@ -5,16 +5,16 @@
 
 import assert from 'assert';
 
-import { asPromise } from '@/vs/base/common/async.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { asPromise } from '@/base/common/async.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 
 import { NotebookCellsLayout } from '@/ui/features/notebook/view/notebookCellListView.js';
-import { FoldingModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/foldingModel.js';
-import { CellEditType, CellKind } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { FoldingModel } from '@/workbench/contrib/notebook/browser/viewModel/foldingModel.js';
+import { CellEditType, CellKind } from '@/workbench/contrib/notebook/common/notebookCommon.js';
 import { createNotebookCellList, setupInstantiationService, withTestNotebook } from '@web/tests/editor/workbench/contrib/notebook/browser/testNotebookEditor.js';
 
 suite('NotebookRangeMap', () => {

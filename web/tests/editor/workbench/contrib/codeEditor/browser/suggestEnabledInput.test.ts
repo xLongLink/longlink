@@ -5,18 +5,18 @@
 
 import assert from 'assert';
 
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { DisposableStore, toDisposable } from '@/base/common/lifecycle.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { Position } from '@/vs/editor/common/core/position.js';
-import { CompletionTriggerKind } from '@/vs/editor/common/languages.js';
-import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
-import { IModelService } from '@/vs/editor/common/services/model.js';
+import { Position } from '@/editor/common/core/position.js';
+import { CompletionTriggerKind } from '@/editor/common/languages.js';
+import { ILanguageFeaturesService } from '@/editor/common/services/languageFeatures.js';
+import { IModelService } from '@/editor/common/services/model.js';
 import {
     IUserInteractionService,
     MockUserInteractionService
-} from '@/vs/platform/userInteraction/browser/userInteractionService.js';
+} from '@/platform/userInteraction/browser/userInteractionService.js';
 
 import { SuggestEnabledInput } from '@/ui/features/codeEditor/suggestEnabledInput/suggestEnabledInput.js';
 import { workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';

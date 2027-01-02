@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@/ui/workbench/parts/editor/media/multieditortabscontrol.css';
-import { isSafari } from '@/vs/base/browser/browser.js';
+import { isSafari } from '@/base/browser/browser.js';
 import {
     $,
     addDisposableListener,
@@ -21,19 +21,19 @@ import {
     isMouseEvent,
     ModifierKeyEmitter,
     scheduleAtNextAnimationFrame
-} from '@/vs/base/browser/dom.js';
-import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
-import { StandardMouseEvent } from '@/vs/base/browser/mouseEvent.js';
-import { EventType as TouchEventType, Gesture, GestureEvent } from '@/vs/base/browser/touch.js';
+} from '@/base/browser/dom.js';
+import { StandardKeyboardEvent } from '@/base/browser/keyboardEvent.js';
+import { StandardMouseEvent } from '@/base/browser/mouseEvent.js';
+import { EventType as TouchEventType, Gesture, GestureEvent } from '@/base/browser/touch.js';
 import { ActionBar } from '@/ui/base/actionbar/actionbar.js';
 import { applyDragImage } from '@/ui/base/dnd/dnd.js';
 import { ScrollableElement } from '@/ui/base/scrollbar/scrollableElement.js';
-import { coalesce, insert } from '@/vs/base/common/arrays.js';
-import { RunOnceScheduler } from '@/vs/base/common/async.js';
-import { Color, flatten } from '@/vs/base/common/color.js';
-import { BugIndicatingError, handleAsync, onUnexpectedError } from '@/vs/base/common/errors.js';
-import { KeyCode } from '@/vs/base/common/keyCodes.js';
-import { shorten } from '@/vs/base/common/labels.js';
+import { coalesce, insert } from '@/base/common/arrays.js';
+import { RunOnceScheduler } from '@/base/common/async.js';
+import { Color, flatten } from '@/base/common/color.js';
+import { BugIndicatingError, handleAsync, onUnexpectedError } from '@/base/common/errors.js';
+import { KeyCode } from '@/base/common/keyCodes.js';
+import { shorten } from '@/base/common/labels.js';
 import {
     combinedDisposable,
     DisposableStore,
@@ -41,29 +41,29 @@ import {
     IDisposable,
     MutableDisposable,
     toDisposable
-} from '@/vs/base/common/lifecycle.js';
-import { getOrSet } from '@/vs/base/common/map.js';
-import { equals } from '@/vs/base/common/objects.js';
-import { IPath, posix, win32 } from '@/vs/base/common/path.js';
-import { isLinux, isMacintosh, isWindows } from '@/vs/base/common/platform.js';
-import { basenameOrAuthority } from '@/vs/base/common/resources.js';
-import { ScrollbarVisibility } from '@/vs/base/common/scrollable.js';
-import { assertReturnsAllDefined, assertReturnsDefined } from '@/vs/base/common/types.js';
-import { localize } from '@/vs/nls.js';
-import { IModelService } from '@/vs/editor/common/services/model.js';
-import { DraggedTreeItemsIdentifier } from '@/vs/editor/common/services/treeViewsDnd.js';
-import { ITreeViewsDnDService } from '@/vs/editor/common/services/treeViewsDndService.js';
-import { IMenuService, MenuId } from '@/vs/platform/actions/common/actions.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
-import { EditorActivation, IEditorOptions } from '@/vs/platform/editor/common/editor.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { INotificationService } from '@/vs/platform/notification/common/notification.js';
-import { IQuickInputService } from '@/vs/platform/quickinput/common/quickInput.js';
-import { activeContrastBorder, contrastBorder, editorBackground } from '@/vs/platform/theme/common/colorRegistry.js';
-import { isHighContrast } from '@/vs/platform/theme/common/theme.js';
-import { IThemeService, registerThemingParticipant } from '@/vs/platform/theme/common/themeService.js';
+} from '@/base/common/lifecycle.js';
+import { getOrSet } from '@/base/common/map.js';
+import { equals } from '@/base/common/objects.js';
+import { IPath, posix, win32 } from '@/base/common/path.js';
+import { isLinux, isMacintosh, isWindows } from '@/base/common/platform.js';
+import { basenameOrAuthority } from '@/base/common/resources.js';
+import { ScrollbarVisibility } from '@/base/common/scrollable.js';
+import { assertReturnsAllDefined, assertReturnsDefined } from '@/base/common/types.js';
+import { localize } from '@/nls.js';
+import { IModelService } from '@/editor/common/services/model.js';
+import { DraggedTreeItemsIdentifier } from '@/editor/common/services/treeViewsDnd.js';
+import { ITreeViewsDnDService } from '@/editor/common/services/treeViewsDndService.js';
+import { IMenuService, MenuId } from '@/platform/actions/common/actions.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/platform/contextview/browser/contextView.js';
+import { EditorActivation, IEditorOptions } from '@/platform/editor/common/editor.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { INotificationService } from '@/platform/notification/common/notification.js';
+import { IQuickInputService } from '@/platform/quickinput/common/quickInput.js';
+import { activeContrastBorder, contrastBorder, editorBackground } from '@/platform/theme/common/colorRegistry.js';
+import { isHighContrast } from '@/platform/theme/common/theme.js';
+import { IThemeService, registerThemingParticipant } from '@/platform/theme/common/themeService.js';
 
 import {
     DEFAULT_EDITOR_ASSOCIATION,
@@ -77,10 +77,10 @@ import {
     preventEditorClose,
     SideBySideEditor,
     Verbosity
-} from '@/vs/workbench/common/editor.js';
-import { IReadonlyEditorGroupModel } from '@/vs/workbench/common/editor/editorGroupModel.js';
-import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
-import { StickyEditorGroupModel, UnstickyEditorGroupModel } from '@/vs/workbench/common/editor/filteredEditorGroupModel.js';
+} from '@/workbench/common/editor.js';
+import { IReadonlyEditorGroupModel } from '@/workbench/common/editor/editorGroupModel.js';
+import { EditorInput } from '@/workbench/common/editor/editorInput.js';
+import { StickyEditorGroupModel, UnstickyEditorGroupModel } from '@/workbench/common/editor/filteredEditorGroupModel.js';
 import {
     EDITOR_DRAG_AND_DROP_BACKGROUND,
     EDITOR_GROUP_HEADER_TABS_BACKGROUND,
@@ -107,22 +107,22 @@ import {
     TAB_UNFOCUSED_INACTIVE_BACKGROUND,
     TAB_UNFOCUSED_INACTIVE_MODIFIED_BORDER,
     WORKBENCH_BACKGROUND
-} from '@/vs/workbench/common/theme.js';
-import { IMergeGroupOptions, MergeGroupMode } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IEditorResolverService } from '@/vs/workbench/services/editor/common/editorResolverService.js';
-import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
-import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
-import { IPathService } from '@/vs/workbench/services/path/common/pathService.js';
+} from '@/workbench/common/theme.js';
+import { IMergeGroupOptions, MergeGroupMode } from '@/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorResolverService } from '@/workbench/services/editor/common/editorResolverService.js';
+import { IEditorService } from '@/workbench/services/editor/common/editorService.js';
+import { IHostService } from '@/workbench/services/host/browser/host.js';
+import { IPathService } from '@/workbench/services/path/common/pathService.js';
 import {
     DraggedEditorGroupIdentifier,
     DraggedEditorIdentifier,
     extractTreeDropData,
     isWindowDraggedOver,
     ResourcesDropHandler
-} from '@/vs/workbench/browser/dnd.js';
-import { computeEditorAriaLabel } from '@/vs/workbench/browser/editor.js';
+} from '@/workbench/browser/dnd.js';
+import { computeEditorAriaLabel } from '@/workbench/browser/editor.js';
 import { DEFAULT_LABELS_CONTAINER, IResourceLabel, ResourceLabels } from '@/ui/workbench/labels.js';
-import { clearConnectedTabClipping, IConnectedTabBounds, updateConnectedTabClipping } from '@/vs/workbench/browser/parts/editor/connectedTabClipping.js';
+import { clearConnectedTabClipping, IConnectedTabBounds, updateConnectedTabClipping } from '@/workbench/browser/parts/editor/connectedTabClipping.js';
 import {
     CONNECTED_EDITOR_TABS_SELECTOR,
     EditorServiceImpl,
@@ -132,14 +132,14 @@ import {
     IEditorPartsView,
     IInternalEditorOpenOptions,
     prepareMoveCopyEditors
-} from '@/vs/workbench/browser/parts/editor/editor.js';
-import { CloseEditorTabAction, CloseOtherEditorTabsInGroupAction, UnpinEditorAction } from '@/vs/workbench/browser/parts/editor/editorActions.js';
+} from '@/workbench/browser/parts/editor/editor.js';
+import { CloseEditorTabAction, CloseOtherEditorTabsInGroupAction, UnpinEditorAction } from '@/workbench/browser/parts/editor/editorActions.js';
 import { EditorAddTabControl } from '@/ui/workbench/parts/editor/editorAddTabControl.js';
-import { UNLOCK_GROUP_COMMAND_ID } from '@/vs/workbench/browser/parts/editor/editorCommands.js';
+import { UNLOCK_GROUP_COMMAND_ID } from '@/workbench/browser/parts/editor/editorCommands.js';
 import { EditorCommandsContextActionRunner, EditorTabsControl } from '@/ui/workbench/parts/editor/editorTabsControl.js';
 import { IEditorTitleControlDimensions } from '@/ui/workbench/parts/editor/editorTitleControl.js';
-import { getEditorsTransferVeto, getGroupTransferVeto } from '@/vs/workbench/browser/parts/editor/editorTransferVeto.js';
-import { PART_GRID_TOP_STRIP_CLASS } from '@/vs/workbench/browser/parts/editor/partGridClass.js';
+import { getEditorsTransferVeto, getGroupTransferVeto } from '@/workbench/browser/parts/editor/editorTransferVeto.js';
+import { PART_GRID_TOP_STRIP_CLASS } from '@/workbench/browser/parts/editor/partGridClass.js';
 
 interface IEditorInputLabel {
     readonly editor: EditorInput;

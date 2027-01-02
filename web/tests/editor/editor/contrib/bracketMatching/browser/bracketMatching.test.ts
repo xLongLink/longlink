@@ -4,15 +4,15 @@
  *--------------------------------------------------------------------------------------------*/
 import assert from 'assert';
 
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 
-import { Position } from '@/vs/editor/common/core/position.js';
-import { Selection } from '@/vs/editor/common/core/selection.js';
-import { ILanguageService } from '@/vs/editor/common/languages/language.js';
-import { ILanguageConfigurationService } from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
-import { BracketMatchingController } from '@/vs/editor/contrib/bracketMatching/browser/bracketMatching.js';
+import { Position } from '@/editor/common/core/position.js';
+import { Selection } from '@/editor/common/core/selection.js';
+import { ILanguageService } from '@/editor/common/languages/language.js';
+import { ILanguageConfigurationService } from '@/editor/common/languages/languageConfigurationRegistry.js';
+import { BracketMatchingController } from '@/editor/contrib/bracketMatching/browser/bracketMatching.js';
 import { createCodeEditorServices, instantiateTestCodeEditor } from '@web/tests/editor/editor/browser/testCodeEditor.js';
 import { instantiateTextModel } from '@web/tests/editor/editor/common/testTextModel.js';
 

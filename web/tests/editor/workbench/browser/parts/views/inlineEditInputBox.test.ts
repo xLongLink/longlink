@@ -6,19 +6,19 @@
 import assert from 'assert';
 
 import { ContextView, ContextViewDOMPosition } from '@/ui/base/contextview/contextview.js';
-import { mainWindow } from '@/vs/base/browser/window.js';
-import { asPromise, timeout } from '@/vs/base/common/async.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import Severity from '@/vs/base/common/severity.js';
+import { mainWindow } from '@/base/browser/window.js';
+import { asPromise, timeout } from '@/base/common/async.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import Severity from '@/base/common/severity.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IContextMenuService, IContextViewService } from '@/vs/platform/contextview/browser/contextView.js';
+import { IContextMenuService, IContextViewService } from '@/platform/contextview/browser/contextView.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 
 import {
     IInlineEditInputBoxOptions,
     InlineEditInputBox
 } from '@/ui/workbench/parts/views/inlineEditInputBox.js';
-import { IEditableData } from '@/vs/workbench/common/views.js';
+import { IEditableData } from '@/workbench/common/views.js';
 
 suite('InlineEditInputBox', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

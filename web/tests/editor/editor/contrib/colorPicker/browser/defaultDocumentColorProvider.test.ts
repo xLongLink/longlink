@@ -5,12 +5,12 @@
 
 import * as assert from 'assert';
 
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { Range } from '@/vs/editor/common/core/range.js';
-import { IColorInformation } from '@/vs/editor/common/languages.js';
-import { DefaultDocumentColorProvider } from '@/vs/editor/contrib/colorPicker/browser/defaultDocumentColorProvider.js';
+import { Range } from '@/editor/common/core/range.js';
+import { IColorInformation } from '@/editor/common/languages.js';
+import { DefaultDocumentColorProvider } from '@/editor/contrib/colorPicker/browser/defaultDocumentColorProvider.js';
 
 suite('DefaultDocumentColorProvider', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

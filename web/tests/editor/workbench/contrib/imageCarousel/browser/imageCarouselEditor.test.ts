@@ -5,41 +5,41 @@
 
 import assert from 'assert';
 
-import { $, Dimension } from '@/vs/base/browser/dom.js';
-import { mainWindow } from '@/vs/base/browser/window.js';
-import { asPromise, DeferredPromise } from '@/vs/base/common/async.js';
-import { VSBuffer } from '@/vs/base/common/buffer.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
-import { isWeb } from '@/vs/base/common/platform.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { $, Dimension } from '@/base/browser/dom.js';
+import { mainWindow } from '@/base/browser/window.js';
+import { asPromise, DeferredPromise } from '@/base/common/async.js';
+import { VSBuffer } from '@/base/common/buffer.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
+import { isWeb } from '@/base/common/platform.js';
+import { URI } from '@/base/common/uri.js';
 import { mock, upcastPartial } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IClipboardService } from '@/vs/platform/clipboard/common/clipboardService.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { ConfirmResult, IFileDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
-import { IFileContent, IFileService } from '@/vs/platform/files/common/files.js';
-import { INotificationService } from '@/vs/platform/notification/common/notification.js';
+import { IClipboardService } from '@/platform/clipboard/common/clipboardService.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { ConfirmResult, IFileDialogService } from '@/platform/dialogs/common/dialogs.js';
+import { IFileContent, IFileService } from '@/platform/files/common/files.js';
+import { INotificationService } from '@/platform/notification/common/notification.js';
 import {
     ISharedWebContentExtractorService,
     NullSharedWebContentExtractorService
-} from '@/vs/platform/webContentExtractor/common/webContentExtractor.js';
-import { IWebWorkerService } from '@/vs/platform/webWorker/browser/webWorkerService.js';
+} from '@/platform/webContentExtractor/common/webContentExtractor.js';
+import { IWebWorkerService } from '@/platform/webWorker/browser/webWorkerService.js';
 import * as sinon from 'sinon';
 
-import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
+import { EditorInput } from '@/workbench/common/editor/editorInput.js';
 import {
     ImageCarouselEditor,
     ImageCarouselMarkingUpContext
 } from '@/ui/features/imageCarousel/imageCarouselEditor.js';
-import { ImageCarouselEditorInput } from '@/vs/workbench/contrib/imageCarousel/browser/imageCarouselEditorInput.js';
+import { ImageCarouselEditorInput } from '@/workbench/contrib/imageCarousel/browser/imageCarouselEditorInput.js';
 import {
     ICarouselImage,
     IImageCarouselMarkUp,
     IImageCarouselMarkUpResult
-} from '@/vs/workbench/contrib/imageCarousel/browser/imageCarouselTypes.js';
-import { IWebviewService } from '@/vs/workbench/contrib/webview/browser/webview.js';
-import { IEditorGroup } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+} from '@/workbench/contrib/imageCarousel/browser/imageCarouselTypes.js';
+import { IWebviewService } from '@/workbench/contrib/webview/browser/webview.js';
+import { IEditorGroup } from '@/workbench/services/editor/common/editorGroupsService.js';
 import { workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 
 interface ImageCarouselEditorTestAccessor {

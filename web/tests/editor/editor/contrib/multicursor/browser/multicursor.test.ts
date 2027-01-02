@@ -5,16 +5,16 @@
 import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
-import { InMemoryStorageService, IStorageService } from '@/vs/platform/storage/common/storage.js';
+import { ServiceCollection } from '@/platform/instantiation/common/serviceCollection.js';
+import { InMemoryStorageService, IStorageService } from '@/platform/storage/common/storage.js';
 import * as sinon from 'sinon';
 
-import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { Selection } from '@/vs/editor/common/core/selection.js';
-import { Handler } from '@/vs/editor/common/editorCommon.js';
-import { EndOfLineSequence } from '@/vs/editor/common/model.js';
-import { CommonFindController } from '@/vs/editor/contrib/find/browser/findController.js';
+import { EditorOption } from '@/editor/common/config/editorOptions.js';
+import { Range } from '@/editor/common/core/range.js';
+import { Selection } from '@/editor/common/core/selection.js';
+import { Handler } from '@/editor/common/editorCommon.js';
+import { EndOfLineSequence } from '@/editor/common/model.js';
+import { CommonFindController } from '@/editor/contrib/find/browser/findController.js';
 import {
     AddSelectionToNextFindMatchAction,
     AddSelectionToPreviousFindMatchAction,
@@ -25,7 +25,7 @@ import {
     MultiCursorSelectionController,
     SelectHighlightsAction,
     SelectionHighlighter
-} from '@/vs/editor/contrib/multicursor/browser/multicursor.js';
+} from '@/editor/contrib/multicursor/browser/multicursor.js';
 import {
     ITestCodeEditor,
     TestCodeEditor,

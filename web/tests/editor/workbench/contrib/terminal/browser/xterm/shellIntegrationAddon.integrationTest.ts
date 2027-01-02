@@ -5,24 +5,24 @@
 
 import { deepStrictEqual, fail, strictEqual } from 'assert';
 
-import { importXterm } from '@/vs/workbench/contrib/terminal/browser/xterm/xtermAddonImporter.js';
-import { getActiveDocument } from '@/vs/base/browser/dom.js';
-import { timeout } from '@/vs/base/common/async.js';
+import { importXterm } from '@/workbench/contrib/terminal/browser/xterm/xtermAddonImporter.js';
+import { getActiveDocument } from '@/base/browser/dom.js';
+import { timeout } from '@/base/common/async.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { NullLogService } from '@/vs/platform/log/common/log.js';
-import { NullTelemetryService } from '@/vs/platform/telemetry/common/telemetryUtils.js';
+import { NullLogService } from '@/platform/log/common/log.js';
+import { NullTelemetryService } from '@/platform/telemetry/common/telemetryUtils.js';
 import {
     type ICommandDetectionCapability,
     TerminalCapability
-} from '@/vs/platform/terminal/common/capabilities/capabilities.js';
-import type { TerminalCapabilityStore } from '@/vs/platform/terminal/common/capabilities/terminalCapabilityStore.js';
-import { ShellIntegrationAddon } from '@/vs/platform/terminal/common/xterm/shellIntegrationAddon.js';
+} from '@/platform/terminal/common/capabilities/capabilities.js';
+import type { TerminalCapabilityStore } from '@/platform/terminal/common/capabilities/terminalCapabilityStore.js';
+import { ShellIntegrationAddon } from '@/platform/terminal/common/xterm/shellIntegrationAddon.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { TestXtermLogger } from '@web/tests/editor/platform/terminal/common/terminalTestHelpers.js';
 import type { Terminal } from '@xterm/xterm';
 
-import { ITerminalConfigurationService } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
-import type { ITerminalConfiguration } from '@/vs/workbench/contrib/terminal/common/terminal.js';
+import { ITerminalConfigurationService } from '@/workbench/contrib/terminal/browser/terminal.js';
+import type { ITerminalConfiguration } from '@/workbench/contrib/terminal/common/terminal.js';
 import {
     type TestTerminalConfigurationService,
     workbenchInstantiationService

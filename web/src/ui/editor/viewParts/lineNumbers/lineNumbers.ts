@@ -4,15 +4,15 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@/ui/editor/viewParts/lineNumbers/lineNumbers.css';
-import * as platform from '@/vs/base/common/platform.js';
-import { registerThemingParticipant } from '@/vs/platform/theme/common/themeService.js';
+import * as platform from '@/base/common/platform.js';
+import { registerThemingParticipant } from '@/platform/theme/common/themeService.js';
 
-import { EditorOption, RenderLineNumbersType } from '@/vs/editor/common/config/editorOptions.js';
-import { editorDimmedLineNumber, editorLineNumbers } from '@/vs/editor/common/core/editorColorRegistry.js';
-import { Position } from '@/vs/editor/common/core/position.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import * as viewEvents from '@/vs/editor/common/viewEvents.js';
-import { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
+import { EditorOption, RenderLineNumbersType } from '@/editor/common/config/editorOptions.js';
+import { editorDimmedLineNumber, editorLineNumbers } from '@/editor/common/core/editorColorRegistry.js';
+import { Position } from '@/editor/common/core/position.js';
+import { Range } from '@/editor/common/core/range.js';
+import * as viewEvents from '@/editor/common/viewEvents.js';
+import { ViewContext } from '@/editor/common/viewModel/viewContext.js';
 import { DynamicViewOverlay } from '@/ui/editor/view/dynamicViewOverlay.js';
 import { RenderingContext } from '@/ui/editor/view/renderingContext.js';
 

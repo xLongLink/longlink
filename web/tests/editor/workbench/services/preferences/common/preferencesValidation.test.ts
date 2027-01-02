@@ -6,12 +6,12 @@
 import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IConfigurationPropertySchema } from '@/vs/platform/configuration/common/configurationRegistry.js';
+import { IConfigurationPropertySchema } from '@/platform/configuration/common/configurationRegistry.js';
 
 import {
     createValidator,
     getInvalidTypeError
-} from '@/vs/workbench/services/preferences/common/preferencesValidation.js';
+} from '@/workbench/services/preferences/common/preferencesValidation.js';
 
 suite('Preferences Validation', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

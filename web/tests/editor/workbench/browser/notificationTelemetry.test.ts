@@ -5,33 +5,33 @@
 
 import assert from 'assert';
 
-import { Dimension, getWindow } from '@/vs/base/browser/dom.js';
-import { toAction } from '@/vs/base/common/actions.js';
-import { asPromise } from '@/vs/base/common/async.js';
-import { Event } from '@/vs/base/common/event.js';
-import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { Dimension, getWindow } from '@/base/browser/dom.js';
+import { toAction } from '@/base/common/actions.js';
+import { asPromise } from '@/base/common/async.js';
+import { Event } from '@/base/common/event.js';
+import { DisposableStore, toDisposable } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { CommandsRegistry, ICommandService } from '@/vs/platform/commands/common/commands.js';
-import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
-import { IListService, WorkbenchList } from '@/vs/platform/list/browser/listService.js';
+import { CommandsRegistry, ICommandService } from '@/platform/commands/common/commands.js';
+import { IContextMenuService } from '@/platform/contextview/browser/contextView.js';
+import { IListService, WorkbenchList } from '@/platform/list/browser/listService.js';
 import {
     INotificationService,
     IPromptChoiceWithMenu,
     NotificationPriority,
     NotificationsFilter,
     Severity
-} from '@/vs/platform/notification/common/notification.js';
-import { NotificationText } from '@/vs/platform/notification/common/notificationMessage.js';
+} from '@/platform/notification/common/notification.js';
+import { NotificationText } from '@/platform/notification/common/notificationMessage.js';
 import {
     NotificationActionTelemetryId,
     NotificationTelemetryId,
     withNotificationActionTelemetry
-} from '@/vs/platform/notification/common/notificationTelemetry.js';
-import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
-import { InMemoryStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+} from '@/platform/notification/common/notificationTelemetry.js';
+import { IOpenerService } from '@/platform/opener/common/opener.js';
+import { InMemoryStorageService, StorageScope, StorageTarget } from '@/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
 
-import { ClearNotificationAction } from '@/vs/workbench/browser/parts/notifications/notificationsActions.js';
+import { ClearNotificationAction } from '@/workbench/browser/parts/notifications/notificationsActions.js';
 import { NotificationsCenter } from '@/ui/workbench/parts/notifications/notificationsCenter.js';
 import {
     ACCEPT_PRIMARY_ACTION_NOTIFICATION,
@@ -41,11 +41,11 @@ import {
     EXPAND_NOTIFICATION,
     NotificationActionRunner,
     registerNotificationCommands
-} from '@/vs/workbench/browser/parts/notifications/notificationsCommands.js';
+} from '@/workbench/browser/parts/notifications/notificationsCommands.js';
 import { NotificationsToasts } from '@/ui/workbench/parts/notifications/notificationsToasts.js';
-import { ChoiceAction } from '@/vs/workbench/common/notifications.js';
-import { logNotificationShown } from '@/vs/workbench/common/notificationTelemetry.js';
-import { NotificationService } from '@/vs/workbench/services/notification/common/notificationService.js';
+import { ChoiceAction } from '@/workbench/common/notifications.js';
+import { logNotificationShown } from '@/workbench/common/notificationTelemetry.js';
+import { NotificationService } from '@/workbench/services/notification/common/notificationService.js';
 import { TestNotificationTelemetryService } from '@web/tests/editor/workbench/common/testNotificationTelemetry.js';
 import { workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 

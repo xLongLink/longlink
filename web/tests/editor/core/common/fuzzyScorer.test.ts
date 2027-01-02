@@ -18,12 +18,12 @@ import {
     scoreFuzzy,
     scoreFuzzy2,
     scoreItemFuzzy
-} from '@/vs/base/common/fuzzyScorer.js';
-import { hash } from '@/vs/base/common/hash.js';
-import { Schemas } from '@/vs/base/common/network.js';
-import { basename, dirname, posix, sep, win32 } from '@/vs/base/common/path.js';
-import { isWindows } from '@/vs/base/common/platform.js';
-import { URI } from '@/vs/base/common/uri.js';
+} from '@/base/common/fuzzyScorer.js';
+import { hash } from '@/base/common/hash.js';
+import { Schemas } from '@/base/common/network.js';
+import { basename, dirname, posix, sep, win32 } from '@/base/common/path.js';
+import { isWindows } from '@/base/common/platform.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 class ResourceAccessorClass implements IItemAccessor<URI> {

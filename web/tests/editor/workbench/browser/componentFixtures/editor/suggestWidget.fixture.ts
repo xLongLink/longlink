@@ -3,29 +3,29 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Emitter } from '@/vs/base/common/event.js';
-import { FuzzyScoreOptions } from '@/vs/base/common/filters.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { Emitter } from '@/base/common/event.js';
+import { FuzzyScoreOptions } from '@/base/common/filters.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
-import { EditorExtensionsRegistry } from '@/vs/editor/browser/editorExtensions.js';
+import { EditorExtensionsRegistry } from '@/editor/browser/editorExtensions.js';
 import {
     CodeEditorWidget,
     ICodeEditorWidgetOptions
 } from '@/ui/editor/widget/codeEditor/codeEditorWidget.js';
-import { EditorOption, IEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
-import { CompletionItemKind, CompletionList } from '@/vs/editor/common/languages.js';
-import { CompletionModel, LineContext } from '@/vs/editor/contrib/suggest/browser/completionModel.js';
-import { CompletionItem } from '@/vs/editor/contrib/suggest/browser/suggest.js';
-import { SuggestController } from '@/vs/editor/contrib/suggest/browser/suggestController.js';
-import { ISuggestMemoryService } from '@/vs/editor/contrib/suggest/browser/suggestMemory.js';
-import { WordDistance } from '@/vs/editor/contrib/suggest/browser/wordDistance.js';
-import { IMenuChangeEvent, IMenuService } from '@/vs/platform/actions/common/actions.js';
+import { EditorOption, IEditorOptions } from '@/editor/common/config/editorOptions.js';
+import { CompletionItemKind, CompletionList } from '@/editor/common/languages.js';
+import { CompletionModel, LineContext } from '@/editor/contrib/suggest/browser/completionModel.js';
+import { CompletionItem } from '@/editor/contrib/suggest/browser/suggest.js';
+import { SuggestController } from '@/editor/contrib/suggest/browser/suggestController.js';
+import { ISuggestMemoryService } from '@/editor/contrib/suggest/browser/suggestMemory.js';
+import { WordDistance } from '@/editor/contrib/suggest/browser/wordDistance.js';
+import { IMenuChangeEvent, IMenuService } from '@/platform/actions/common/actions.js';
 import {
     InMemoryStorageService,
     IStorageService,
     StorageScope,
     StorageTarget
-} from '@/vs/platform/storage/common/storage.js';
+} from '@/platform/storage/common/storage.js';
 
 import {
     ComponentFixtureContext,
@@ -37,7 +37,7 @@ import {
 
 // CSS imports for the suggest widget
 import '@/ui/editor/suggest/media/suggest.css';
-import '@/vs/editor/contrib/symbolIcons/browser/symbolIcons.js';
+import '@/editor/contrib/symbolIcons/browser/symbolIcons.js';
 import '@/ui/base/codicons/codiconStyles.js';
 
 interface SuggestFixtureOptions extends ComponentFixtureContext {

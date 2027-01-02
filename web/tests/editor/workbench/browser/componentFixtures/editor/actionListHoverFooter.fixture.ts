@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@/vs/base/browser/dom.js';
+import * as dom from '@/base/browser/dom.js';
 import { HoverPosition } from '@/ui/base/hover/hoverWidget.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { ThemeIcon } from '@/base/common/themables.js';
 import {
     ActionListItemKind,
     ActionListWidget,
@@ -17,7 +17,7 @@ import { HoverWidget } from '@/ui/base/hover/workbenchHoverWidget.js';
 import {
     IMarkdownRendererService,
     MarkdownRendererService
-} from '@/vs/platform/markdown/browser/markdownRenderer.js';
+} from '@/platform/markdown/browser/markdownRenderer.js';
 
 import {
     ComponentFixtureContext,

@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
 import '@/ui/workbench/parts/editor/media/singleeditortabscontrol.css';
 import {
     $,
@@ -14,13 +14,13 @@ import {
     EventType,
     isAncestor,
     isHTMLElement
-} from '@/vs/base/browser/dom.js';
-import { EventType as TouchEventType, Gesture, GestureEvent } from '@/vs/base/browser/touch.js';
-import { Color } from '@/vs/base/common/color.js';
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
-import { equals } from '@/vs/base/common/objects.js';
-import { assertReturnsAllDefined, assertReturnsDefined } from '@/vs/base/common/types.js';
-import { defaultBreadcrumbsWidgetStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
+} from '@/base/browser/dom.js';
+import { EventType as TouchEventType, Gesture, GestureEvent } from '@/base/browser/touch.js';
+import { Color } from '@/base/common/color.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
+import { equals } from '@/base/common/objects.js';
+import { assertReturnsAllDefined, assertReturnsDefined } from '@/base/common/types.js';
+import { defaultBreadcrumbsWidgetStyles } from '@/platform/theme/browser/defaultStyles.js';
 
 import {
     EditorCloseMethod,
@@ -31,12 +31,12 @@ import {
     preventEditorClose,
     SideBySideEditor,
     Verbosity
-} from '@/vs/workbench/common/editor.js';
-import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
-import { TAB_ACTIVE_FOREGROUND, TAB_UNFOCUSED_ACTIVE_FOREGROUND } from '@/vs/workbench/common/theme.js';
+} from '@/workbench/common/editor.js';
+import { EditorInput } from '@/workbench/common/editor/editorInput.js';
+import { TAB_ACTIVE_FOREGROUND, TAB_UNFOCUSED_ACTIVE_FOREGROUND } from '@/workbench/common/theme.js';
 import { IResourceLabel, ResourceLabel } from '@/ui/workbench/labels.js';
 import { BreadcrumbsControlFactory } from '@/ui/workbench/parts/editor/breadcrumbsControl.js';
-import { CLOSE_EDITOR_COMMAND_ID, UNLOCK_GROUP_COMMAND_ID } from '@/vs/workbench/browser/parts/editor/editorCommands.js';
+import { CLOSE_EDITOR_COMMAND_ID, UNLOCK_GROUP_COMMAND_ID } from '@/workbench/browser/parts/editor/editorCommands.js';
 import { EditorTabsControl } from '@/ui/workbench/parts/editor/editorTabsControl.js';
 import { IEditorTitleControlDimensions } from '@/ui/workbench/parts/editor/editorTitleControl.js';
 

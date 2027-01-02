@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@/vs/base/browser/dom.js';
-import { IAction, Separator, SubmenuAction, toAction } from '@/vs/base/common/actions.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
+import * as dom from '@/base/browser/dom.js';
+import { IAction, Separator, SubmenuAction, toAction } from '@/base/common/actions.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { ThemeIcon } from '@/base/common/themables.js';
 import { IButtonConfigProvider, WorkbenchButtonBar } from '@/ui/base/actions/buttonbar.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 

@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import * as dom from '@/vs/base/browser/dom.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import * as dom from '@/base/browser/dom.js';
 
 export const enum ClickAnimation {
     Confetti = 1,

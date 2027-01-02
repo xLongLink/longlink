@@ -5,8 +5,8 @@
 
 import { deepStrictEqual, ok, strictEqual } from 'assert';
 
-import { asPromise } from '@/vs/base/common/async.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { asPromise } from '@/base/common/async.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 import {
@@ -17,7 +17,7 @@ import {
     StorageScope,
     StorageTarget,
     TARGET_KEY
-} from '@/vs/platform/storage/common/storage.js';
+} from '@/platform/storage/common/storage.js';
 
 export function createSuite<T extends IStorageService>(params: {
     setup: () => Promise<T>;

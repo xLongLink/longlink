@@ -5,16 +5,16 @@
 
 import assert from 'assert';
 
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
-import { IUndoRedoService } from '@/vs/platform/undoRedo/common/undoRedo.js';
+import { IUndoRedoService } from '@/platform/undoRedo/common/undoRedo.js';
 
 import {
     FoldingModel,
     updateFoldingStateAtIndex
-} from '@/vs/workbench/contrib/notebook/browser/viewModel/foldingModel.js';
-import { CellKind } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+} from '@/workbench/contrib/notebook/browser/viewModel/foldingModel.js';
+import { CellKind } from '@/workbench/contrib/notebook/common/notebookCommon.js';
 import { setupInstantiationService, withTestNotebook } from '@web/tests/editor/workbench/contrib/notebook/browser/testNotebookEditor.js';
 
 suite('Notebook Folding', () => {

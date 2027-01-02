@@ -5,33 +5,33 @@
 
 import assert from 'assert';
 
-import { asPromise, DeferredPromise, timeout } from '@/vs/base/common/async.js';
-import { readableToBuffer, streamToBuffer } from '@/vs/base/common/buffer.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { Schemas } from '@/vs/base/common/network.js';
-import { join } from '@/vs/base/common/path.js';
-import { isReadable, isReadableStream } from '@/vs/base/common/stream.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { asPromise, DeferredPromise, timeout } from '@/base/common/async.js';
+import { readableToBuffer, streamToBuffer } from '@/base/common/buffer.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { Schemas } from '@/base/common/network.js';
+import { join } from '@/base/common/path.js';
+import { isReadable, isReadableStream } from '@/base/common/stream.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ISingleEditOperation } from '@/vs/editor/common/core/editOperation.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { PLAINTEXT_LANGUAGE_ID } from '@/vs/editor/common/languages/modesRegistry.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ISingleEditOperation } from '@/editor/common/core/editOperation.js';
+import { Range } from '@/editor/common/core/range.js';
+import { PLAINTEXT_LANGUAGE_ID } from '@/editor/common/languages/modesRegistry.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
 import sinon from 'sinon';
 
-import { EditorInputCapabilities } from '@/vs/workbench/common/editor.js';
-import { LanguageDetectionLanguageEventSource } from '@/vs/workbench/services/languageDetection/common/languageDetectionWorkerService.js';
-import { snapshotToString } from '@/vs/workbench/services/textfile/common/textfiles.js';
-import { UntitledTextEditorWorkingCopyEditorHandler } from '@/vs/workbench/services/untitled/common/untitledTextEditorHandler.js';
-import { UntitledTextEditorInput } from '@/vs/workbench/services/untitled/common/untitledTextEditorInput.js';
+import { EditorInputCapabilities } from '@/workbench/common/editor.js';
+import { LanguageDetectionLanguageEventSource } from '@/workbench/services/languageDetection/common/languageDetectionWorkerService.js';
+import { snapshotToString } from '@/workbench/services/textfile/common/textfiles.js';
+import { UntitledTextEditorWorkingCopyEditorHandler } from '@/workbench/services/untitled/common/untitledTextEditorHandler.js';
+import { UntitledTextEditorInput } from '@/workbench/services/untitled/common/untitledTextEditorInput.js';
 import {
     IUntitledTextEditorModel,
     UntitledTextEditorModel
-} from '@/vs/workbench/services/untitled/common/untitledTextEditorModel.js';
-import { IUntitledTextEditorService } from '@/vs/workbench/services/untitled/common/untitledTextEditorService.js';
-import { NO_TYPE_ID } from '@/vs/workbench/services/workingCopy/common/workingCopy.js';
+} from '@/workbench/services/untitled/common/untitledTextEditorModel.js';
+import { IUntitledTextEditorService } from '@/workbench/services/untitled/common/untitledTextEditorService.js';
+import { NO_TYPE_ID } from '@/workbench/services/workingCopy/common/workingCopy.js';
 import {
     TestEditorInput,
     TestServiceAccessor,

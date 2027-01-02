@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { VSBuffer } from '@/vs/base/common/buffer.js';
+import { VSBuffer } from '@/base/common/buffer.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 import {
@@ -14,7 +14,7 @@ import {
     IDeltaSemanticTokensDto,
     IFullSemanticTokensDto,
     ISemanticTokensDto
-} from '@/vs/editor/common/services/semanticTokensDto.js';
+} from '@/editor/common/services/semanticTokensDto.js';
 
 suite('SemanticTokensDto', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

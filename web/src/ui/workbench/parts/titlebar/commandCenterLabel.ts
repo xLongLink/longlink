@@ -5,10 +5,10 @@
 
 import { IHoverDelegate } from '@/ui/base/hover/hoverDelegate.js';
 import { renderIcon } from '@/ui/base/iconLabel/iconLabels.js';
-import { Disposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
-import { localize } from '@/vs/nls.js';
-import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
-import { IFolderLocation } from '@/vs/platform/workspace/common/folderLocations.js';
+import { Disposable, MutableDisposable } from '@/base/common/lifecycle.js';
+import { localize } from '@/nls.js';
+import { IHoverService } from '@/platform/hover/browser/hover.js';
+import { IFolderLocation } from '@/platform/workspace/common/folderLocations.js';
 
 export class CommandCenterLabel extends Disposable {
     private readonly hovers = this._register(new MutableDisposable());

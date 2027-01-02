@@ -5,16 +5,16 @@
 
 import assert from 'assert';
 
-import { DeferredPromise, timeout } from '@/vs/base/common/async.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { isLinux } from '@/vs/base/common/platform.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { DeferredPromise, timeout } from '@/base/common/async.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { isLinux } from '@/base/common/platform.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite, toResource } from '@web/tests/editor/core/common/utils.js';
-import { Selection } from '@/vs/editor/common/core/selection.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IResourceEditorInput, ITextEditorOptions } from '@/vs/platform/editor/common/editor.js';
+import { Selection } from '@/editor/common/core/selection.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IResourceEditorInput, ITextEditorOptions } from '@/platform/editor/common/editor.js';
 import {
     FileChangesEvent,
     FileChangeType,
@@ -22,10 +22,10 @@ import {
     FileOperationEvent,
     IFileService,
     IFileStatWithMetadata
-} from '@/vs/platform/files/common/files.js';
-import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+} from '@/platform/files/common/files.js';
+import { SyncDescriptor } from '@/platform/instantiation/common/descriptors.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/platform/storage/common/storage.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { testWorkspace } from '@web/tests/editor/platform/workspace/common/testWorkspace.js';
 import {
@@ -33,7 +33,7 @@ import {
     IWorkspaceFoldersChangeEvent,
     toWorkspaceFolder,
     Workspace
-} from '@/vs/platform/workspace/common/workspace.js';
+} from '@/platform/workspace/common/workspace.js';
 
 import { EditorPane } from '@/ui/workbench/parts/editor/editorPane.js';
 import { EditorPart } from '@/ui/workbench/parts/editor/editorPart.js';
@@ -43,15 +43,15 @@ import {
     EditorsOrder,
     isResourceEditorInput,
     IUntypedEditorInput
-} from '@/vs/workbench/common/editor.js';
-import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
-import { SideBySideEditorInput } from '@/vs/workbench/common/editor/sideBySideEditorInput.js';
-import { EditorService } from '@/vs/workbench/services/editor/browser/editorService.js';
-import { GroupDirection, IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IEditorService, SIDE_GROUP } from '@/vs/workbench/services/editor/common/editorService.js';
-import { EditorNavigationStack, HistoryService } from '@/vs/workbench/services/history/browser/historyService.js';
-import { GoFilter, GoScope, IHistoryService } from '@/vs/workbench/services/history/common/history.js';
-import { IResolvedTextFileEditorModel, ITextFileService } from '@/vs/workbench/services/textfile/common/textfiles.js';
+} from '@/workbench/common/editor.js';
+import { EditorInput } from '@/workbench/common/editor/editorInput.js';
+import { SideBySideEditorInput } from '@/workbench/common/editor/sideBySideEditorInput.js';
+import { EditorService } from '@/workbench/services/editor/browser/editorService.js';
+import { GroupDirection, IEditorGroupsService } from '@/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService, SIDE_GROUP } from '@/workbench/services/editor/common/editorService.js';
+import { EditorNavigationStack, HistoryService } from '@/workbench/services/history/browser/historyService.js';
+import { GoFilter, GoScope, IHistoryService } from '@/workbench/services/history/common/history.js';
+import { IResolvedTextFileEditorModel, ITextFileService } from '@/workbench/services/textfile/common/textfiles.js';
 import {
     createEditorPart,
     registerTestEditor,

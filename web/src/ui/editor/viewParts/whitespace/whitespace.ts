@@ -4,18 +4,18 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@/ui/editor/viewParts/whitespace/whitespace.css';
-import { CharCode } from '@/vs/base/common/charCode.js';
-import * as strings from '@/vs/base/common/strings.js';
+import { CharCode } from '@/base/common/charCode.js';
+import * as strings from '@/base/common/strings.js';
 
-import { IEditorConfiguration } from '@/vs/editor/common/config/editorConfiguration.js';
-import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
-import { editorWhitespaces } from '@/vs/editor/common/core/editorColorRegistry.js';
-import { Position } from '@/vs/editor/common/core/position.js';
-import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
-import { Selection } from '@/vs/editor/common/core/selection.js';
-import * as viewEvents from '@/vs/editor/common/viewEvents.js';
-import { ViewLineData } from '@/vs/editor/common/viewModel.js';
-import { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
+import { IEditorConfiguration } from '@/editor/common/config/editorConfiguration.js';
+import { EditorOption } from '@/editor/common/config/editorOptions.js';
+import { editorWhitespaces } from '@/editor/common/core/editorColorRegistry.js';
+import { Position } from '@/editor/common/core/position.js';
+import { OffsetRange } from '@/editor/common/core/ranges/offsetRange.js';
+import { Selection } from '@/editor/common/core/selection.js';
+import * as viewEvents from '@/editor/common/viewEvents.js';
+import { ViewLineData } from '@/editor/common/viewModel.js';
+import { ViewContext } from '@/editor/common/viewModel/viewContext.js';
 import { DynamicViewOverlay } from '@/ui/editor/view/dynamicViewOverlay.js';
 import { RenderingContext } from '@/ui/editor/view/renderingContext.js';
 

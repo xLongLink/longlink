@@ -5,26 +5,26 @@
 
 import assert from 'assert';
 
-import { timeout } from '@/vs/base/common/async.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { autorun } from '@/vs/base/common/observable.js';
-import { isEqualOrParent } from '@/vs/base/common/resources.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { timeout } from '@/base/common/async.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { autorun } from '@/base/common/observable.js';
+import { isEqualOrParent } from '@/base/common/resources.js';
+import { URI } from '@/base/common/uri.js';
 import { mock, upcastPartial } from '@web/tests/editor/core/common/mock.js';
 import { runWithFakedTimers } from '@web/tests/editor/core/common/timeTravelScheduler.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IConfigurationChangeEvent } from '@/vs/platform/configuration/common/configuration.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { StorageScope, StorageTarget, WillSaveStateReason } from '@/vs/platform/storage/common/storage.js';
+import { IConfigurationChangeEvent } from '@/platform/configuration/common/configuration.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { StorageScope, StorageTarget, WillSaveStateReason } from '@/platform/storage/common/storage.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { MockContextKeyService } from '@web/tests/editor/platform/keybinding/common/mockKeybindingService.js';
-import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
+import { IWorkspaceContextService } from '@/platform/workspace/common/workspace.js';
 
-import { SCMMenus } from '@/vs/workbench/contrib/scm/browser/menus.js';
-import { SCMViewService } from '@/vs/workbench/contrib/scm/browser/scmViewService.js';
-import { ISCMProvider, ISCMRepository, ISCMService } from '@/vs/workbench/contrib/scm/common/scm.js';
-import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
-import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+import { SCMMenus } from '@/workbench/contrib/scm/browser/menus.js';
+import { SCMViewService } from '@/workbench/contrib/scm/browser/scmViewService.js';
+import { ISCMProvider, ISCMRepository, ISCMService } from '@/workbench/contrib/scm/common/scm.js';
+import { IEditorService } from '@/workbench/services/editor/common/editorService.js';
+import { IExtensionService } from '@/workbench/services/extensions/common/extensions.js';
 import { TestFileEditorInput, workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 import { TestStorageService } from '@web/tests/editor/workbench/common/workbenchTestServices.js';
 

@@ -5,17 +5,17 @@
 
 import assert from 'assert';
 
-import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { Disposable, DisposableStore } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ServicesAccessor } from '@/platform/instantiation/common/instantiation.js';
 
-import { ShiftCommand } from '@/vs/editor/common/commands/shiftCommand.js';
-import { EditorAutoIndentStrategy } from '@/vs/editor/common/config/editorOptions.js';
-import { ISingleEditOperation } from '@/vs/editor/common/core/editOperation.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { Selection } from '@/vs/editor/common/core/selection.js';
-import { ILanguageService } from '@/vs/editor/common/languages/language.js';
-import { ILanguageConfigurationService } from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
+import { ShiftCommand } from '@/editor/common/commands/shiftCommand.js';
+import { EditorAutoIndentStrategy } from '@/editor/common/config/editorOptions.js';
+import { ISingleEditOperation } from '@/editor/common/core/editOperation.js';
+import { Range } from '@/editor/common/core/range.js';
+import { Selection } from '@/editor/common/core/selection.js';
+import { ILanguageService } from '@/editor/common/languages/language.js';
+import { ILanguageConfigurationService } from '@/editor/common/languages/languageConfigurationRegistry.js';
 import { javascriptOnEnterRules } from '@web/tests/editor/editor/common/modes/supports/onEnterRules.js';
 import { TestLanguageConfigurationService } from '@web/tests/editor/editor/common/modes/testLanguageConfigurationService.js';
 import { withEditorModel } from '@web/tests/editor/editor/common/testTextModel.js';

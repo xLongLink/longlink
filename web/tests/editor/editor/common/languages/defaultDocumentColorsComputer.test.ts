@@ -6,7 +6,7 @@ import * as assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { computeDefaultDocumentColors } from '@/vs/editor/common/languages/defaultDocumentColorsComputer.js';
+import { computeDefaultDocumentColors } from '@/editor/common/languages/defaultDocumentColorsComputer.js';
 
 suite('Default Document Colors Computer', () => {
     class TestDocumentModel {

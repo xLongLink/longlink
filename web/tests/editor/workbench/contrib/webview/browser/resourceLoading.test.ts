@@ -5,11 +5,11 @@
 
 import assert from 'assert';
 
-import { VSBuffer } from '@/vs/base/common/buffer.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { Schemas } from '@/vs/base/common/network.js';
-import { isWindows, OperatingSystem } from '@/vs/base/common/platform.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { VSBuffer } from '@/base/common/buffer.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { Schemas } from '@/base/common/network.js';
+import { isWindows, OperatingSystem } from '@/base/common/platform.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import {
     createFileSystemProviderError,
@@ -19,20 +19,20 @@ import {
     IFileRealpathOptions,
     IFileService,
     IStat
-} from '@/vs/platform/files/common/files.js';
-import { FileService } from '@/vs/platform/files/common/fileService.js';
-import { InMemoryFileSystemProvider } from '@/vs/platform/files/common/inMemoryFilesystemProvider.js';
-import { ILogService, NullLogService } from '@/vs/platform/log/common/log.js';
+} from '@/platform/files/common/files.js';
+import { FileService } from '@/platform/files/common/fileService.js';
+import { InMemoryFileSystemProvider } from '@/platform/files/common/inMemoryFilesystemProvider.js';
+import { ILogService, NullLogService } from '@/platform/log/common/log.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
-import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
-import { UriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentityService.js';
+import { IUriIdentityService } from '@/platform/uriIdentity/common/uriIdentity.js';
+import { UriIdentityService } from '@/platform/uriIdentity/common/uriIdentityService.js';
 import * as sinon from 'sinon';
 
 import {
     getResourceToLoad,
     loadLocalResource,
     WebviewResourceResponse
-} from '@/vs/workbench/contrib/webview/browser/resourceLoading.js';
+} from '@/workbench/contrib/webview/browser/resourceLoading.js';
 import { TestFileService } from '@web/tests/editor/workbench/common/workbenchTestServices.js';
 
 suite('Webview Resource Loading - getResourceToLoad', () => {

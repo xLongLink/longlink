@@ -5,39 +5,39 @@
 
 import assert from 'assert';
 
-import { timeout } from '@/vs/base/common/async.js';
-import { Event } from '@/vs/base/common/event.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { isEqual } from '@/vs/base/common/resources.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { timeout } from '@/base/common/async.js';
+import { Event } from '@/base/common/event.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { isEqual } from '@/base/common/resources.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite, toResource } from '@web/tests/editor/core/common/utils.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
 import {
     FileChangesEvent,
     FileChangeType,
     FileOperationError,
     FileOperationResult
-} from '@/vs/platform/files/common/files.js';
+} from '@/platform/files/common/files.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { MockContextKeyService } from '@web/tests/editor/platform/keybinding/common/mockKeybindingService.js';
 import { TestWorkspace } from '@web/tests/editor/platform/workspace/common/testWorkspace.js';
-import { UriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentityService.js';
+import { UriIdentityService } from '@/platform/uriIdentity/common/uriIdentityService.js';
 
-import { DEFAULT_EDITOR_ASSOCIATION } from '@/vs/workbench/common/editor.js';
-import { TextFileEditorTracker } from '@/vs/workbench/contrib/files/browser/editors/textFileEditorTracker.js';
-import { FILE_EDITOR_INPUT_ID } from '@/vs/workbench/contrib/files/common/files.js';
-import { EditorService } from '@/vs/workbench/services/editor/browser/editorService.js';
-import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
-import { IFilesConfigurationService } from '@/vs/workbench/services/filesConfiguration/common/filesConfigurationService.js';
-import { TextFileEditorModelManager } from '@/vs/workbench/services/textfile/common/textFileEditorModelManager.js';
+import { DEFAULT_EDITOR_ASSOCIATION } from '@/workbench/common/editor.js';
+import { TextFileEditorTracker } from '@/workbench/contrib/files/browser/editors/textFileEditorTracker.js';
+import { FILE_EDITOR_INPUT_ID } from '@/workbench/contrib/files/common/files.js';
+import { EditorService } from '@/workbench/services/editor/browser/editorService.js';
+import { IEditorGroupsService } from '@/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/workbench/services/editor/common/editorService.js';
+import { IFilesConfigurationService } from '@/workbench/services/filesConfiguration/common/filesConfigurationService.js';
+import { TextFileEditorModelManager } from '@/workbench/services/textfile/common/textFileEditorModelManager.js';
 import {
     IResolvedTextFileEditorModel,
     ITextFileService,
     snapshotToString
-} from '@/vs/workbench/services/textfile/common/textfiles.js';
-import { UntitledTextEditorInput } from '@/vs/workbench/services/untitled/common/untitledTextEditorInput.js';
+} from '@/workbench/services/textfile/common/textfiles.js';
+import { UntitledTextEditorInput } from '@/workbench/services/untitled/common/untitledTextEditorInput.js';
 import {
     createEditorPart,
     registerTestFileEditor,

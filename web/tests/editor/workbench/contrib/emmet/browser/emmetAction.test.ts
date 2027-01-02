@@ -5,12 +5,12 @@
 
 import assert from 'assert';
 
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { ILanguageService } from '@/editor/common/languages/language.js';
 import { withTestCodeEditor } from '@web/tests/editor/editor/browser/testCodeEditor.js';
 
-import { EmmetEditorAction, IGrammarContributions } from '@/vs/workbench/contrib/emmet/browser/emmetActions.js';
+import { EmmetEditorAction, IGrammarContributions } from '@/workbench/contrib/emmet/browser/emmetActions.js';
 
 class MockGrammarContributions implements IGrammarContributions {
     private scopeName: string;

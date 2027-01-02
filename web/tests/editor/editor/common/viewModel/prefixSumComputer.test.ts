@@ -5,14 +5,14 @@
 
 import assert from 'assert';
 
-import { toUint32 } from '@/vs/base/common/uint.js';
+import { toUint32 } from '@/base/common/uint.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 import {
     ConstantTimePrefixSumComputer,
     PrefixSumComputer,
     PrefixSumIndexOfResult
-} from '@/vs/editor/common/model/prefixSumComputer.js';
+} from '@/editor/common/model/prefixSumComputer.js';
 
 interface IPrefixSumComputer {
     getTotalSum(): number;

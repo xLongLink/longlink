@@ -3,17 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { createFastDomNode, FastDomNode } from '@/vs/base/browser/fastDomNode.js';
-import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { createFastDomNode, FastDomNode } from '@/base/browser/fastDomNode.js';
+import { Disposable } from '@/base/common/lifecycle.js';
 
-import { createNotebookDictionary } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+import { createNotebookDictionary } from '@/workbench/contrib/notebook/common/notebookCommon.js';
 import {
     INotebookCellOverlay,
     INotebookCellOverlayChangeAccessor,
     INotebookViewCellsUpdateEvent
-} from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+} from '@/workbench/contrib/notebook/browser/notebookBrowser.js';
 import { NotebookCellListView } from '@/ui/features/notebook/view/notebookCellListView.js';
-import { CellViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/notebookViewModelImpl.js';
+import { CellViewModel } from '@/workbench/contrib/notebook/browser/viewModel/notebookViewModelImpl.js';
 
 interface INotebookCellOverlayWidget {
     overlayId: string;

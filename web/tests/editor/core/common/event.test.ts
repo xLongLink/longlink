@@ -6,10 +6,10 @@ import assert from 'assert';
 
 import { stub } from 'sinon';
 
-import { tail } from '@/vs/base/common/arrays.js';
-import { timeout } from '@/vs/base/common/async.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { errorHandler, onUnexpectedError, setUnexpectedErrorHandler } from '@/vs/base/common/errors.js';
+import { tail } from '@/base/common/arrays.js';
+import { timeout } from '@/base/common/async.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { errorHandler, onUnexpectedError, setUnexpectedErrorHandler } from '@/base/common/errors.js';
 import {
     AsyncEmitter,
     createEventDeliveryQueue,
@@ -26,16 +26,16 @@ import {
     PauseableEmitter,
     Relay,
     setGlobalLeakWarningThreshold
-} from '@/vs/base/common/event.js';
+} from '@/base/common/event.js';
 import {
     DisposableStore,
     DisposableTracker,
     IDisposable,
     isDisposable,
     setDisposableTracker
-} from '@/vs/base/common/lifecycle.js';
-import { observableValue, transaction } from '@/vs/base/common/observable.js';
-import { MicrotaskDelay } from '@/vs/base/common/symbols.js';
+} from '@/base/common/lifecycle.js';
+import { observableValue, transaction } from '@/base/common/observable.js';
+import { MicrotaskDelay } from '@/base/common/symbols.js';
 import { runWithFakedTimers } from '@web/tests/editor/core/common/timeTravelScheduler.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 

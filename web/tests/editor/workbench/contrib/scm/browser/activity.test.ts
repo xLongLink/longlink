@@ -5,26 +5,26 @@
 
 import * as assert from 'assert';
 
-import { Event } from '@/vs/base/common/event.js';
-import { IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { observableValue } from '@/vs/base/common/observable.js';
+import { Event } from '@/base/common/event.js';
+import { IDisposable, toDisposable } from '@/base/common/lifecycle.js';
+import { observableValue } from '@/base/common/observable.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { MockContextKeyService } from '@web/tests/editor/platform/keybinding/common/mockKeybindingService.js';
 
-import { SCMActiveRepositoryController } from '@/vs/workbench/contrib/scm/browser/activity.js';
-import { ISCMHistoryProvider } from '@/vs/workbench/contrib/scm/common/history.js';
+import { SCMActiveRepositoryController } from '@/workbench/contrib/scm/browser/activity.js';
+import { ISCMHistoryProvider } from '@/workbench/contrib/scm/common/history.js';
 import {
     ISCMProvider,
     ISCMRepository,
     ISCMResource,
     ISCMResourceGroup,
     ISCMViewService
-} from '@/vs/workbench/contrib/scm/common/scm.js';
-import { IActivity, IActivityService, NumberBadge } from '@/vs/workbench/services/activity/common/activity.js';
-import { IStatusbarService } from '@/vs/workbench/services/statusbar/browser/statusbar.js';
-import { ITitleService } from '@/vs/workbench/services/title/browser/titleService.js';
+} from '@/workbench/contrib/scm/common/scm.js';
+import { IActivity, IActivityService, NumberBadge } from '@/workbench/services/activity/common/activity.js';
+import { IStatusbarService } from '@/workbench/services/statusbar/browser/statusbar.js';
+import { ITitleService } from '@/workbench/services/title/browser/titleService.js';
 
 suite('SCMActiveRepositoryController', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

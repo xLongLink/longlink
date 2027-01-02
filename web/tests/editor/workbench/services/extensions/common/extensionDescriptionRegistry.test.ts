@@ -5,18 +5,18 @@
 
 import assert from 'assert';
 
-import { URI } from '@/vs/base/common/uri.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import {
     ExtensionIdentifier,
     IExtensionDescription,
     TargetPlatform
-} from '@/vs/platform/extensions/common/extensions.js';
+} from '@/platform/extensions/common/extensions.js';
 
 import {
     ExtensionDescriptionRegistry,
     IActivationEventsReader
-} from '@/vs/workbench/services/extensions/common/extensionDescriptionRegistry.js';
+} from '@/workbench/services/extensions/common/extensionDescriptionRegistry.js';
 
 suite('ExtensionDescriptionRegistry', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

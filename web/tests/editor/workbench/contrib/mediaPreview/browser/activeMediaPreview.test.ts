@@ -5,19 +5,19 @@
 
 import assert from 'assert';
 
-import { Emitter } from '@/vs/base/common/event.js';
+import { Emitter } from '@/base/common/event.js';
 import { upcastPartial } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import { MockContextKeyService } from '@web/tests/editor/platform/keybinding/common/mockKeybindingService.js';
 
 import { SideBySideEditor } from '@/ui/workbench/parts/editor/sideBySideEditor.js';
-import { IEditorPane, IVisibleEditorPane } from '@/vs/workbench/common/editor.js';
+import { IEditorPane, IVisibleEditorPane } from '@/workbench/common/editor.js';
 import {
     ActiveImagePreviewContext,
     ActiveImagePreviewContextKeyContribution
-} from '@/vs/workbench/contrib/mediaPreview/browser/activeMediaPreview.js';
+} from '@/workbench/contrib/mediaPreview/browser/activeMediaPreview.js';
 import { ImagePreviewEditor } from '@/ui/features/mediaPreview/imagePreviewEditor.js';
-import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IEditorService } from '@/workbench/services/editor/common/editorService.js';
 
 suite('Media Preview - ActiveImagePreviewContext', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

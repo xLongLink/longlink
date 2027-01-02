@@ -5,30 +5,30 @@
 
 import assert from 'assert';
 
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
-import { isWindows } from '@/vs/base/common/platform.js';
-import { splitLines } from '@/vs/base/common/strings.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
+import { isWindows } from '@/base/common/platform.js';
+import { splitLines } from '@/base/common/strings.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { NullLogService } from '@/vs/platform/log/common/log.js';
+import { NullLogService } from '@/platform/log/common/log.js';
 
 import {
     createClipboardCopyEvent,
     createClipboardPasteEvent,
     InMemoryClipboardMetadataManager
-} from '@/vs/editor/browser/controller/editContext/clipboardUtils.js';
-import { CoreNavigationCommands } from '@/vs/editor/browser/coreCommands.js';
-import { ICodeEditor, IPasteEvent, PastePayload } from '@/vs/editor/browser/editorBrowser.js';
-import { EditorOption, EditorOptions, IEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
-import { Position } from '@/vs/editor/common/core/position.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { Selection } from '@/vs/editor/common/core/selection.js';
-import { Handler } from '@/vs/editor/common/editorCommon.js';
-import { InputMode } from '@/vs/editor/common/inputMode.js';
-import { EndOfLineSequence } from '@/vs/editor/common/model.js';
-import { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
-import { ViewModel } from '@/vs/editor/common/viewModel/viewModelImpl.js';
+} from '@/editor/browser/controller/editContext/clipboardUtils.js';
+import { CoreNavigationCommands } from '@/editor/browser/coreCommands.js';
+import { ICodeEditor, IPasteEvent, PastePayload } from '@/editor/browser/editorBrowser.js';
+import { EditorOption, EditorOptions, IEditorOptions } from '@/editor/common/config/editorOptions.js';
+import { Position } from '@/editor/common/core/position.js';
+import { Range } from '@/editor/common/core/range.js';
+import { Selection } from '@/editor/common/core/selection.js';
+import { Handler } from '@/editor/common/editorCommon.js';
+import { InputMode } from '@/editor/common/inputMode.js';
+import { EndOfLineSequence } from '@/editor/common/model.js';
+import { ViewContext } from '@/editor/common/viewModel/viewContext.js';
+import { ViewModel } from '@/editor/common/viewModel/viewModelImpl.js';
 import { withTestCodeEditor } from '@web/tests/editor/editor/browser/testCodeEditor.js';
 
 suite('Column selection paste', () => {

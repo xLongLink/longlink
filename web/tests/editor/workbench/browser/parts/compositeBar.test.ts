@@ -5,20 +5,20 @@
 
 import assert from 'assert';
 
-import { IContextMenuDelegate } from '@/vs/base/browser/contextmenu.js';
-import { $, append, Dimension } from '@/vs/base/browser/dom.js';
+import { IContextMenuDelegate } from '@/base/browser/contextmenu.js';
+import { $, append, Dimension } from '@/base/browser/dom.js';
 import { ActionsOrientation } from '@/ui/base/actionbar/actionbar.js';
 import { HoverPosition } from '@/ui/base/hover/hoverWidget.js';
-import { mainWindow } from '@/vs/base/browser/window.js';
-import { IAction, toAction } from '@/vs/base/common/actions.js';
+import { mainWindow } from '@/base/browser/window.js';
+import { IAction, toAction } from '@/base/common/actions.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { IContextMenuService } from '@/platform/contextview/browser/contextView.js';
 
 import { ActivitybarPart } from '@/ui/workbench/parts/activitybar/activitybarPart.js';
 import { CompositeBar, ICompositeBarOptions } from '@/ui/workbench/parts/compositeBar.js';
 import { CompositeBarAction } from '@/ui/workbench/parts/compositeBarActions.js';
-import { IViewDescriptorService } from '@/vs/workbench/common/views.js';
+import { IViewDescriptorService } from '@/workbench/common/views.js';
 import { workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 import '@/ui/base/codicons/codiconStyles.js';
 import '@/ui/workbench/media/floatingPanels.css';

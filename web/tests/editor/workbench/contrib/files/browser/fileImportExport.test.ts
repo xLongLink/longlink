@@ -5,20 +5,20 @@
 
 import assert from 'assert';
 
-import { VSBuffer } from '@/vs/base/common/buffer.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { Schemas } from '@/vs/base/common/network.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { VSBuffer } from '@/base/common/buffer.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { Schemas } from '@/base/common/network.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { FileType, IFileService, IStat } from '@/vs/platform/files/common/files.js';
-import { FileService } from '@/vs/platform/files/common/fileService.js';
-import { InMemoryFileSystemProvider } from '@/vs/platform/files/common/inMemoryFilesystemProvider.js';
-import { NullLogService } from '@/vs/platform/log/common/log.js';
-import { Progress } from '@/vs/platform/progress/common/progress.js';
-import { UndoRedoGroup } from '@/vs/platform/undoRedo/common/undoRedo.js';
+import { FileType, IFileService, IStat } from '@/platform/files/common/files.js';
+import { FileService } from '@/platform/files/common/fileService.js';
+import { InMemoryFileSystemProvider } from '@/platform/files/common/inMemoryFilesystemProvider.js';
+import { NullLogService } from '@/platform/log/common/log.js';
+import { Progress } from '@/platform/progress/common/progress.js';
+import { UndoRedoGroup } from '@/platform/undoRedo/common/undoRedo.js';
 
-import { BulkFileEdits } from '@/vs/workbench/contrib/bulkEdit/browser/bulkFileEdits.js';
-import { canMergeFolders, getMergeFileEdits } from '@/vs/workbench/contrib/files/browser/fileImportExport.js';
+import { BulkFileEdits } from '@/workbench/contrib/bulkEdit/browser/bulkFileEdits.js';
+import { canMergeFolders, getMergeFileEdits } from '@/workbench/contrib/files/browser/fileImportExport.js';
 import { workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 
 const symbolicLink = '/target/folder/link';

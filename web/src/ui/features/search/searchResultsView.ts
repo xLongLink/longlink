@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as DOM from '@/vs/base/browser/dom.js';
+import * as DOM from '@/base/browser/dom.js';
 import { CountBadge } from '@/ui/base/countBadge/countBadge.js';
 import type { IManagedHover } from '@/ui/base/hover/hover.js';
 import { getDefaultHoverDelegate } from '@/ui/base/hover/hoverDelegateFactory.js';
@@ -12,29 +12,29 @@ import { IListAccessibilityProvider } from '@/ui/base/list/listWidget.js';
 import { ICompressedTreeNode } from '@/ui/base/tree/compressedObjectTreeModel.js';
 import { ICompressibleTreeRenderer } from '@/ui/base/tree/objectTree.js';
 import { ITreeNode } from '@/ui/base/tree/tree.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
-import * as paths from '@/vs/base/common/path.js';
-import { isEqual } from '@/vs/base/common/resources.js';
-import * as nls from '@/vs/nls.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { Disposable, DisposableStore } from '@/base/common/lifecycle.js';
+import * as paths from '@/base/common/path.js';
+import { isEqual } from '@/base/common/resources.js';
+import * as nls from '@/nls.js';
 import { HiddenItemStrategy, MenuWorkbenchToolBar } from '@/ui/base/actions/toolbar.js';
-import { MenuId } from '@/vs/platform/actions/common/actions.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { FileKind } from '@/vs/platform/files/common/files.js';
-import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
-import { ILabelService } from '@/vs/platform/label/common/label.js';
-import { defaultCountBadgeStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
-import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
+import { MenuId } from '@/platform/actions/common/actions.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { FileKind } from '@/platform/files/common/files.js';
+import { IHoverService } from '@/platform/hover/browser/hover.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { ServiceCollection } from '@/platform/instantiation/common/serviceCollection.js';
+import { ILabelService } from '@/platform/label/common/label.js';
+import { defaultCountBadgeStyles } from '@/platform/theme/browser/defaultStyles.js';
+import { IWorkspaceContextService } from '@/platform/workspace/common/workspace.js';
 
 import { IResourceLabel, ResourceLabels } from '@/ui/workbench/labels.js';
-import { ISearchConfigurationProperties } from '@/vs/workbench/services/search/common/search.js';
-import { SearchContext } from '@/vs/workbench/contrib/search/common/constants.js';
-import { isSearchTreeAIFileMatch } from '@/vs/workbench/contrib/search/browser/AISearch/aiSearchModelBase.js';
-import { ISearchActionContext } from '@/vs/workbench/contrib/search/browser/searchActionsRemoveReplace.js';
+import { ISearchConfigurationProperties } from '@/workbench/services/search/common/search.js';
+import { SearchContext } from '@/workbench/contrib/search/common/constants.js';
+import { isSearchTreeAIFileMatch } from '@/workbench/contrib/search/browser/AISearch/aiSearchModelBase.js';
+import { ISearchActionContext } from '@/workbench/contrib/search/browser/searchActionsRemoveReplace.js';
 import {
     ISearchModel,
     ISearchTreeFileMatch,
@@ -49,7 +49,7 @@ import {
     isTextSearchHeading,
     ITextSearchHeading,
     RenderableMatch
-} from '@/vs/workbench/contrib/search/browser/searchTreeModel/searchTreeCommon.js';
+} from '@/workbench/contrib/search/browser/searchTreeModel/searchTreeCommon.js';
 import { SearchView } from '@/ui/features/search/searchView.js';
 
 interface IFolderMatchTemplate {

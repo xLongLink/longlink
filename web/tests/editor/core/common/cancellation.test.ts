@@ -9,9 +9,9 @@ import {
     CancellationToken,
     CancellationTokenPool,
     CancellationTokenSource
-} from '@/vs/base/common/cancellation.js';
-import { CancellationError, isCancellationError } from '@/vs/base/common/errors.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+} from '@/base/common/cancellation.js';
+import { CancellationError, isCancellationError } from '@/base/common/errors.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 suite('CancellationToken', function () {

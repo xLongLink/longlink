@@ -3,35 +3,35 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as DOM from '@/vs/base/browser/dom.js';
-import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import * as DOM from '@/base/browser/dom.js';
+import { StandardKeyboardEvent } from '@/base/browser/keyboardEvent.js';
 import type { IManagedHoverTooltipMarkdownString } from '@/ui/base/hover/hover.js';
 import { IHoverDelegate, IHoverDelegateOptions } from '@/ui/base/hover/hoverDelegate.js';
 import { HoverPosition } from '@/ui/base/hover/hoverWidget.js';
 import { SimpleIconLabel } from '@/ui/base/iconLabel/simpleIconLabel.js';
-import { WorkbenchActionExecutedClassification, WorkbenchActionExecutedEvent } from '@/vs/base/common/actions.js';
-import { toErrorMessage } from '@/vs/base/common/errorMessage.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { stripIcons } from '@/vs/base/common/iconLabels.js';
-import { KeyCode } from '@/vs/base/common/keyCodes.js';
-import { Disposable, DisposableStore, dispose } from '@/vs/base/common/lifecycle.js';
-import { MarshalledId } from '@/vs/base/common/marshallingIds.js';
-import { ThemeColor } from '@/vs/base/common/themables.js';
-import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
-import { isThemeColor } from '@/vs/editor/common/editorCommon.js';
-import { ICommandService } from '@/vs/platform/commands/common/commands.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { INotificationService } from '@/vs/platform/notification/common/notification.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { WorkbenchActionExecutedClassification, WorkbenchActionExecutedEvent } from '@/base/common/actions.js';
+import { toErrorMessage } from '@/base/common/errorMessage.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { stripIcons } from '@/base/common/iconLabels.js';
+import { KeyCode } from '@/base/common/keyCodes.js';
+import { Disposable, DisposableStore, dispose } from '@/base/common/lifecycle.js';
+import { MarshalledId } from '@/base/common/marshallingIds.js';
+import { ThemeColor } from '@/base/common/themables.js';
+import { ICodeEditor } from '@/editor/browser/editorBrowser.js';
+import { isThemeColor } from '@/editor/common/editorCommon.js';
+import { ICommandService } from '@/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IHoverService } from '@/platform/hover/browser/hover.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { INotificationService } from '@/platform/notification/common/notification.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
 
-import { CellStatusbarAlignment, INotebookCellStatusBarItem } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
-import { INotebookCellActionContext } from '@/vs/workbench/contrib/notebook/browser/controller/coreActions.js';
-import { CellFocusMode, ICellViewModel, INotebookEditorDelegate } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
-import { CodeCellViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/codeCellViewModel.js';
+import { CellStatusbarAlignment, INotebookCellStatusBarItem } from '@/workbench/contrib/notebook/common/notebookCommon.js';
+import { INotebookCellActionContext } from '@/workbench/contrib/notebook/browser/controller/coreActions.js';
+import { CellFocusMode, ICellViewModel, INotebookEditorDelegate } from '@/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { CodeCellViewModel } from '@/workbench/contrib/notebook/browser/viewModel/codeCellViewModel.js';
 import { CellContentPart } from '@/ui/features/notebook/view/cellPart.js';
 import { ClickTargetType, IClickTarget } from '@/ui/features/notebook/view/cellParts/cellWidgets.js';
 

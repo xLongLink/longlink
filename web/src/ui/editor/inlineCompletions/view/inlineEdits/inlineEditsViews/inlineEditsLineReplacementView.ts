@@ -3,33 +3,33 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { $, n } from '@/vs/base/browser/dom.js';
-import { Emitter } from '@/vs/base/common/event.js';
-import { Disposable, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { autorunDelta, constObservable, derived, IObservable } from '@/vs/base/common/observable.js';
-import { scrollbarShadow } from '@/vs/platform/theme/common/colorRegistry.js';
-import { asCssVariable } from '@/vs/platform/theme/common/colorUtils.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { $, n } from '@/base/browser/dom.js';
+import { Emitter } from '@/base/common/event.js';
+import { Disposable, toDisposable } from '@/base/common/lifecycle.js';
+import { autorunDelta, constObservable, derived, IObservable } from '@/base/common/observable.js';
+import { scrollbarShadow } from '@/platform/theme/common/colorRegistry.js';
+import { asCssVariable } from '@/platform/theme/common/colorUtils.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
 
-import { IEditorMouseEvent, IViewZoneChangeAccessor } from '@/vs/editor/browser/editorBrowser.js';
-import { EditorMouseEvent } from '@/vs/editor/browser/editorDom.js';
-import { ObservableCodeEditor } from '@/vs/editor/browser/observableCodeEditor.js';
+import { IEditorMouseEvent, IViewZoneChangeAccessor } from '@/editor/browser/editorBrowser.js';
+import { EditorMouseEvent } from '@/editor/browser/editorDom.js';
+import { ObservableCodeEditor } from '@/editor/browser/observableCodeEditor.js';
 import {
     LineSource,
     renderLines,
     RenderOptions
-} from '@/vs/editor/browser/widget/diffEditor/components/diffEditorViewZones/renderLines.js';
-import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
-import { Point } from '@/vs/editor/common/core/2d/point.js';
-import { Rect } from '@/vs/editor/common/core/2d/rect.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { LineRange } from '@/vs/editor/common/core/ranges/lineRange.js';
-import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
-import { ILanguageService } from '@/vs/editor/common/languages/language.js';
-import { LineTokens, TokenArray } from '@/vs/editor/common/tokens/lineTokens.js';
-import { InlineDecoration, InlineDecorationType } from '@/vs/editor/common/viewModel/inlineDecorations.js';
-import { InlineCompletionEditorType } from '@/vs/editor/contrib/inlineCompletions/browser/model/provideInlineCompletions.js';
-import { IInlineEditsView, InlineEditClickEvent, InlineEditTabAction } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsViewInterface.js';
+} from '@/editor/browser/widget/diffEditor/components/diffEditorViewZones/renderLines.js';
+import { EditorOption } from '@/editor/common/config/editorOptions.js';
+import { Point } from '@/editor/common/core/2d/point.js';
+import { Rect } from '@/editor/common/core/2d/rect.js';
+import { Range } from '@/editor/common/core/range.js';
+import { LineRange } from '@/editor/common/core/ranges/lineRange.js';
+import { OffsetRange } from '@/editor/common/core/ranges/offsetRange.js';
+import { ILanguageService } from '@/editor/common/languages/language.js';
+import { LineTokens, TokenArray } from '@/editor/common/tokens/lineTokens.js';
+import { InlineDecoration, InlineDecorationType } from '@/editor/common/viewModel/inlineDecorations.js';
+import { InlineCompletionEditorType } from '@/editor/contrib/inlineCompletions/browser/model/provideInlineCompletions.js';
+import { IInlineEditsView, InlineEditClickEvent, InlineEditTabAction } from '@/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsViewInterface.js';
 import {
     getEditorBackgroundColor,
     getEditorBlendedColor,
@@ -38,8 +38,8 @@ import {
     INLINE_EDITS_BORDER_RADIUS,
     modifiedChangedLineBackgroundColor,
     originalBackgroundColor
-} from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/theme.js';
-import { getEditorValidOverlayRect, getPrefixTrim, mapOutFalsy, rectToProps } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/utils/utils.js';
+} from '@/editor/contrib/inlineCompletions/browser/view/inlineEdits/theme.js';
+import { getEditorValidOverlayRect, getPrefixTrim, mapOutFalsy, rectToProps } from '@/editor/contrib/inlineCompletions/browser/view/inlineEdits/utils/utils.js';
 
 export class InlineEditsLineReplacementView extends Disposable implements IInlineEditsView {
     private readonly _onDidClick = this._register(new Emitter<InlineEditClickEvent>());

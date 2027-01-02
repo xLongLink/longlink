@@ -9,14 +9,14 @@ import assert from 'node:assert/strict';
 import { JSDOM } from 'jsdom';
 import type { RendererApi } from 'vscode-notebook-renderer';
 
-import { activate } from '@/vs/workbench/contrib/notebook/browser/renderer/index';
-import { LinkDetector } from '@/vs/workbench/contrib/notebook/browser/renderer/linkify';
+import { activate } from '@/workbench/contrib/notebook/browser/renderer/index';
+import { LinkDetector } from '@/workbench/contrib/notebook/browser/renderer/linkify';
 import {
     IDisposable,
     IRichRenderContext,
     OutputWithAppend,
     RenderOptions
-} from '@/vs/workbench/contrib/notebook/browser/renderer/rendererTypes';
+} from '@/workbench/contrib/notebook/browser/renderer/rendererTypes';
 
 const dom = new JSDOM();
 global.document = dom.window.document;

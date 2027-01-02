@@ -5,17 +5,17 @@
 
 import assert from 'assert';
 
-import { getWindowId, registerWindow } from '@/vs/base/browser/dom.js';
-import { ensureCodeWindow, mainWindow } from '@/vs/base/browser/window.js';
-import { timeout } from '@/vs/base/common/async.js';
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { getWindowId, registerWindow } from '@/base/browser/dom.js';
+import { ensureCodeWindow, mainWindow } from '@/base/browser/window.js';
+import { timeout } from '@/base/common/async.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import sinon from 'sinon';
 
-import { CharWidthRequest } from '@/vs/editor/browser/config/charWidthReader.js';
-import { FontMeasurementsImpl, ISerializedFontInfo } from '@/vs/editor/browser/config/fontMeasurements.js';
-import { EditorFontLigatures } from '@/vs/editor/common/config/editorOptions.js';
-import { FontInfo, SERIALIZED_FONT_INFO_VERSION } from '@/vs/editor/common/config/fontInfo.js';
+import { CharWidthRequest } from '@/editor/browser/config/charWidthReader.js';
+import { FontMeasurementsImpl, ISerializedFontInfo } from '@/editor/browser/config/fontMeasurements.js';
+import { EditorFontLigatures } from '@/editor/common/config/editorOptions.js';
+import { FontInfo, SERIALIZED_FONT_INFO_VERSION } from '@/editor/common/config/fontInfo.js';
 
 suite('FontMeasurements', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

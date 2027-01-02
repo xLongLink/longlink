@@ -5,29 +5,29 @@
 
 import assert from 'assert';
 
-import { $, append, getWindow } from '@/vs/base/browser/dom.js';
+import { $, append, getWindow } from '@/base/browser/dom.js';
 import { ActionViewItem } from '@/ui/base/actionbar/actionViewItems.js';
 import { ToggleMenuAction } from '@/ui/base/toolbar/toolbar.js';
-import { Separator } from '@/vs/base/common/actions.js';
-import { timeout } from '@/vs/base/common/async.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { Emitter } from '@/vs/base/common/event.js';
+import { Separator } from '@/base/common/actions.js';
+import { timeout } from '@/base/common/async.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { Emitter } from '@/base/common/event.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import { runWithFakedTimers } from '@web/tests/editor/core/common/virtualScheduling/index.js';
-import { isIMenuItem, MenuId, MenuRegistry } from '@/vs/platform/actions/common/actions.js';
+import { isIMenuItem, MenuId, MenuRegistry } from '@/platform/actions/common/actions.js';
 
-import { AuxiliaryBarMaximizedContext, AuxiliaryBarMaximizeHiddenContext } from '@/vs/workbench/common/contextkeys.js';
+import { AuxiliaryBarMaximizedContext, AuxiliaryBarMaximizeHiddenContext } from '@/workbench/common/contextkeys.js';
 import { createTestAuxiliaryBarPart, testAuxiliaryBarGlobalActionsMenu } from '@web/tests/editor/workbench/browser/parts/auxiliaryBarTestUtils.js';
-import '@/vs/workbench/browser/parts/auxiliarybar/auxiliaryBarActions.js';
-import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { generateUuid } from '@/vs/base/common/uuid.js';
-import { localize2 } from '@/vs/nls.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { ContextKeyService } from '@/vs/platform/contextkey/browser/contextKeyService.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
-import { Registry } from '@/vs/platform/registry/common/platform.js';
+import '@/workbench/browser/parts/auxiliarybar/auxiliaryBarActions.js';
+import { DisposableStore, toDisposable } from '@/base/common/lifecycle.js';
+import { generateUuid } from '@/base/common/uuid.js';
+import { localize2 } from '@/nls.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { ContextKeyService } from '@/platform/contextkey/browser/contextKeyService.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { SyncDescriptor } from '@/platform/instantiation/common/descriptors.js';
+import { Registry } from '@/platform/registry/common/platform.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 
 import { AuxiliaryBarPart } from '@/ui/workbench/parts/auxiliarybar/auxiliaryBarPart.js';
@@ -40,8 +40,8 @@ import {
     IViewPaneContainer,
     IViewsRegistry,
     ViewContainerLocation
-} from '@/vs/workbench/common/views.js';
-import { ViewDescriptorService } from '@/vs/workbench/services/views/browser/viewDescriptorService.js';
+} from '@/workbench/common/views.js';
+import { ViewDescriptorService } from '@/workbench/services/views/browser/viewDescriptorService.js';
 import { workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 
 import '@/ui/workbench/media/part.css';

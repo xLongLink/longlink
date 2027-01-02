@@ -5,12 +5,12 @@
 
 import assert from 'assert';
 
-import { VSBuffer } from '@/vs/base/common/buffer.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { Mimes } from '@/vs/base/common/mime.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { VSBuffer } from '@/base/common/buffer.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { Mimes } from '@/base/common/mime.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { ILanguageService } from '@/editor/common/languages/language.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 
 import {
@@ -20,12 +20,12 @@ import {
     diff,
     MimeTypeDisplayOrder,
     NotebookWorkingCopyTypeIdentifier
-} from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+} from '@/workbench/contrib/notebook/common/notebookCommon.js';
 import {
     cellIndexesToRanges,
     cellRangesToIndexes,
     reduceCellRanges
-} from '@/vs/workbench/contrib/notebook/common/notebookRange.js';
+} from '@/workbench/contrib/notebook/common/notebookRange.js';
 import { setupInstantiationService, TestCell } from '@web/tests/editor/workbench/contrib/notebook/browser/testNotebookEditor.js';
 
 suite('Notebook stream compression', () => {

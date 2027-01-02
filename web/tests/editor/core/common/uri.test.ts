@@ -4,8 +4,8 @@
  *--------------------------------------------------------------------------------------------*/
 import assert from 'assert';
 
-import { isWindows } from '@/vs/base/common/platform.js';
-import { isUriComponents, URI } from '@/vs/base/common/uri.js';
+import { isWindows } from '@/base/common/platform.js';
+import { isUriComponents, URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 suite('URI', () => {

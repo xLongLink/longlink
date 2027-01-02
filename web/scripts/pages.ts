@@ -1,4 +1,4 @@
-import { siteUrl } from '@/site';
+import { siteUrl } from '@/site/origin';
 
 const legalPages = [{ url: '/impressum', title: 'Impressum' }];
 const links = legalPages.map((page) => `<a href="${page.url}/">${page.title}</a>`).join('');
@@ -15,7 +15,7 @@ ${body}<footer><a href="/">Editor</a>${links}</footer></body></html>`;
 export async function pages() {
     const result = new Map<string, string>();
     for (const { url, title } of legalPages) {
-        const body = await Bun.file(`src/platform/routes/legal${url}.html`).text();
+        const body = await Bun.file(`src/site/routes/legal${url}.html`).text();
         result.set(url, document(url, title, `<main><article>${body}</article></main>`));
     }
     return result;

@@ -5,14 +5,14 @@
 
 import assert from 'assert';
 
-import { asPromise } from '@/vs/base/common/async.js';
+import { asPromise } from '@/base/common/async.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 import {
     CellEditType,
     CellKind,
     SelectionStateType
-} from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
+} from '@/workbench/contrib/notebook/common/notebookCommon.js';
 import { createNotebookCellList, withTestNotebook } from '@web/tests/editor/workbench/contrib/notebook/browser/testNotebookEditor.js';
 
 suite('Notebook Undo/Redo', () => {

@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as DOM from '@/vs/base/browser/dom.js';
+import * as DOM from '@/base/browser/dom.js';
 import { ActionBar, ActionsOrientation } from '@/ui/base/actionbar/actionbar.js';
 import { HorizontalDirection, VerticalDirection } from '@/ui/base/menu/menu.js';
 import { MenuBar } from '@/ui/base/menu/menubar.js';
-import { Action, Separator } from '@/vs/base/common/actions.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { combinedDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import { defaultMenuStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
+import { Action, Separator } from '@/base/common/actions.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { combinedDisposable, toDisposable } from '@/base/common/lifecycle.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import { defaultMenuStyles } from '@/platform/theme/browser/defaultStyles.js';
 
 import { ActivitybarPart } from '@/ui/workbench/parts/activitybar/activitybarPart.js';
 import { ComponentFixtureContext, defineComponentFixture, defineThemedFixtureGroup } from '@web/tests/editor/workbench/browser/componentFixtures/fixtureUtils.js';

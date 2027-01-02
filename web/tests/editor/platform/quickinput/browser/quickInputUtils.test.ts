@@ -5,14 +5,14 @@
 
 import assert from 'assert';
 
-import { URI } from '@/vs/base/common/uri.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 import {
     quickInputButtonsToActionArrays,
     quickInputButtonToAction
 } from '@/ui/base/quickinput/quickInputUtils.js';
-import { IQuickInputButton } from '@/vs/platform/quickinput/common/quickInput.js';
+import { IQuickInputButton } from '@/platform/quickinput/common/quickInput.js';
 
 suite('QuickInputUtils', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

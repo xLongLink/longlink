@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
 import '@/ui/base/hover/hover.css';
-import * as dom from '@/vs/base/browser/dom.js';
+import * as dom from '@/base/browser/dom.js';
 import { status } from '@/ui/base/aria/aria.js';
 import { AnchorAlignment, AnchorPosition } from '@/ui/base/contextview/contextview.js';
 import {
@@ -21,25 +21,25 @@ import {
     HoverWidget as BaseHoverWidget
 } from '@/ui/base/hover/hoverWidget.js';
 import { Widget } from '@/ui/base/widget.js';
-import { TimeoutTimer } from '@/vs/base/common/async.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { isMarkdownString } from '@/vs/base/common/htmlContent.js';
-import { KeyCode } from '@/vs/base/common/keyCodes.js';
+import { TimeoutTimer } from '@/base/common/async.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { isMarkdownString } from '@/base/common/htmlContent.js';
+import { KeyCode } from '@/base/common/keyCodes.js';
 import {
     Disposable,
     DisposableStore,
     IDisposable,
     MutableDisposable,
     toDisposable
-} from '@/vs/base/common/lifecycle.js';
-import { isMacintosh } from '@/vs/base/common/platform.js';
-import { hasKey, isNumber } from '@/vs/base/common/types.js';
-import { localize } from '@/vs/nls.js';
+} from '@/base/common/lifecycle.js';
+import { isMacintosh } from '@/base/common/platform.js';
+import { hasKey, isNumber } from '@/base/common/types.js';
+import { localize } from '@/nls.js';
 
-import { IAccessibilityService } from '@/vs/platform/accessibility/common/accessibility.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { IMarkdownRendererService } from '@/vs/platform/markdown/browser/markdownRenderer.js';
+import { IAccessibilityService } from '@/platform/accessibility/common/accessibility.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { IMarkdownRendererService } from '@/platform/markdown/browser/markdownRenderer.js';
 
 const $ = dom.$;
 type TargetRect = {

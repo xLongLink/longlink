@@ -7,24 +7,24 @@ import assert from 'assert';
 
 import { ToolBar } from '@/ui/base/toolbar/toolbar.js';
 import { ITreeNode } from '@/ui/base/tree/tree.js';
-import { IAction } from '@/vs/base/common/actions.js';
-import { Event } from '@/vs/base/common/event.js';
-import { Disposable, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { IAction } from '@/base/common/actions.js';
+import { Event } from '@/base/common/event.js';
+import { Disposable, toDisposable } from '@/base/common/lifecycle.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import {
     ConfigurationTarget,
     IConfigurationOverrides,
     IConfigurationValue
-} from '@/vs/platform/configuration/common/configuration.js';
+} from '@/platform/configuration/common/configuration.js';
 import {
     ConfigurationScope,
     Extensions,
     IConfigurationRegistry
-} from '@/vs/platform/configuration/common/configurationRegistry.js';
-import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
-import { AgentNetworkDomainSettingId } from '@/vs/platform/networkFilter/common/settings.js';
+} from '@/platform/configuration/common/configurationRegistry.js';
+import { IContextMenuService } from '@/platform/contextview/browser/contextView.js';
+import { AgentNetworkDomainSettingId } from '@/platform/networkFilter/common/settings.js';
 import {
     COPILOT_SANDBOX_ALLOW_BYPASS_KEY,
     COPILOT_SANDBOX_ALLOW_DEV_TOOL_ACCESS_KEY,
@@ -36,9 +36,9 @@ import {
     COPILOT_SANDBOX_MCP_SERVERS_KEY,
     IManagedSettingsService,
     NullManagedSettingsService
-} from '@/vs/platform/policy/common/copilotManagedSettings.js';
-import { Registry } from '@/vs/platform/registry/common/platform.js';
-import { AgentSandboxSettingId } from '@/vs/platform/sandbox/common/settings.js';
+} from '@/platform/policy/common/copilotManagedSettings.js';
+import { Registry } from '@/platform/registry/common/platform.js';
+import { AgentSandboxSettingId } from '@/platform/sandbox/common/settings.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 
 import { SettingsTarget } from '@/ui/features/preferences/preferencesWidgets.js';
@@ -52,14 +52,14 @@ import {
     SettingsTreeGroupElement,
     SettingsTreeModel,
     SettingsTreeSettingElement
-} from '@/vs/workbench/contrib/preferences/browser/settingsTreeModels.js';
-import { APPLY_ALL_PROFILES_SETTING } from '@/vs/workbench/services/configuration/common/configuration.js';
+} from '@/workbench/contrib/preferences/browser/settingsTreeModels.js';
+import { APPLY_ALL_PROFILES_SETTING } from '@/workbench/services/configuration/common/configuration.js';
 import {
     IManagedSettingsPresentationService,
     ManagedSettingsPresentationService
-} from '@/vs/workbench/services/configuration/common/managedSettingsPresentation.js';
-import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
-import { ISetting } from '@/vs/workbench/services/preferences/common/preferences.js';
+} from '@/workbench/services/configuration/common/managedSettingsPresentation.js';
+import { IWorkbenchEnvironmentService } from '@/workbench/services/environment/common/environmentService.js';
+import { ISetting } from '@/workbench/services/preferences/common/preferences.js';
 import { TestContextMenuService, workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 import { networkSettings } from '@web/tests/editor/workbench/contrib/preferences/browser/networkSettings.js';
 import { sandboxSettings } from '@web/tests/editor/workbench/contrib/preferences/browser/sandboxSettings.js';

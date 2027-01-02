@@ -7,12 +7,12 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { CoreNavigationCommands } from '@/vs/editor/browser/coreCommands.js';
-import { Position } from '@/vs/editor/common/core/position.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { Selection } from '@/vs/editor/common/core/selection.js';
-import { CursorMove } from '@/vs/editor/common/cursor/cursorMoveCommands.js';
-import { ViewModel } from '@/vs/editor/common/viewModel/viewModelImpl.js';
+import { CoreNavigationCommands } from '@/editor/browser/coreCommands.js';
+import { Position } from '@/editor/common/core/position.js';
+import { Range } from '@/editor/common/core/range.js';
+import { Selection } from '@/editor/common/core/selection.js';
+import { CursorMove } from '@/editor/common/cursor/cursorMoveCommands.js';
+import { ViewModel } from '@/editor/common/viewModel/viewModelImpl.js';
 import { ITestCodeEditor, withTestCodeEditor } from '@web/tests/editor/editor/browser/testCodeEditor.js';
 
 suite('Cursor move command test', () => {

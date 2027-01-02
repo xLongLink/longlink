@@ -3,18 +3,18 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { Event } from '@/vs/base/common/event.js';
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { Event } from '@/base/common/event.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
 
-import { IDiffProviderFactoryService } from '@/vs/editor/browser/widget/diffEditor/diffProviderFactoryService.js';
+import { IDiffProviderFactoryService } from '@/editor/browser/widget/diffEditor/diffProviderFactoryService.js';
 import {
     IDocumentDiff,
     IDocumentDiffProvider,
     IDocumentDiffProviderOptions
-} from '@/vs/editor/common/diff/documentDiffProvider.js';
-import { linesDiffComputers } from '@/vs/editor/common/diff/linesDiffComputers.js';
-import { ITextModel } from '@/vs/editor/common/model.js';
+} from '@/editor/common/diff/documentDiffProvider.js';
+import { linesDiffComputers } from '@/editor/common/diff/linesDiffComputers.js';
+import { ITextModel } from '@/editor/common/model.js';
 
 export class TestDiffProviderFactoryService implements IDiffProviderFactoryService {
     declare readonly _serviceBrand: undefined;

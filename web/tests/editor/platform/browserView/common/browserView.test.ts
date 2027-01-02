@@ -5,11 +5,11 @@
 
 import assert from 'assert';
 
-import { extUri, extUriIgnorePathCase } from '@/vs/base/common/resources.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { extUri, extUriIgnorePathCase } from '@/base/common/resources.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { AGENT_HOST_SCHEME, toAgentHostUri } from '@/vs/platform/agentHost/common/agentHostUri.js';
+import { AGENT_HOST_SCHEME, toAgentHostUri } from '@/platform/agentHost/common/agentHostUri.js';
 import {
     BrowserViewPresentation,
     BrowserViewStorageScope,
@@ -22,7 +22,7 @@ import {
     isInMemoryStorageScope,
     matchesBrowserViewAudience,
     remoteUrlToFileUrl
-} from '@/vs/platform/browserView/common/browserView.js';
+} from '@/platform/browserView/common/browserView.js';
 
 suite('BrowserView', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

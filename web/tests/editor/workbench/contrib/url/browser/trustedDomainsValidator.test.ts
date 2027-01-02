@@ -5,8 +5,8 @@
 
 import assert from 'assert';
 
-import { asPromise } from '@/vs/base/common/async.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { asPromise } from '@/base/common/async.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import {
     IBaseDialogOptions,
@@ -15,16 +15,16 @@ import {
     IPromptResultWithCancel,
     IPromptWithCustomCancel,
     IPromptWithDefaultCancel
-} from '@/vs/platform/dialogs/common/dialogs.js';
-import { IProductService } from '@/vs/platform/product/common/productService.js';
+} from '@/platform/dialogs/common/dialogs.js';
+import { IProductService } from '@/platform/product/common/productService.js';
 import { TestDialogService } from '@web/tests/editor/platform/dialogs/common/testDialogService.js';
 import { NullOpenerService } from '@web/tests/editor/platform/opener/common/nullOpenerService.js';
 import {
     IWorkspaceTrustManagementService,
     IWorkspaceTrustRequestService
-} from '@/vs/platform/workspace/common/workspaceTrust.js';
+} from '@/platform/workspace/common/workspaceTrust.js';
 
-import { OpenerValidatorContributions } from '@/vs/workbench/contrib/url/browser/trustedDomainsValidator.js';
+import { OpenerValidatorContributions } from '@/workbench/contrib/url/browser/trustedDomainsValidator.js';
 import { MockTrustedDomainService } from '@web/tests/editor/workbench/contrib/url/browser/mockTrustedDomainService.js';
 
 suite('OpenerValidatorContributions', () => {

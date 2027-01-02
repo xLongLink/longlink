@@ -5,21 +5,21 @@
 
 import assert from 'assert';
 
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { URI } from '@/base/common/uri.js';
 import { upcastPartial } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IProgress } from '@/vs/platform/progress/common/progress.js';
-import { UndoRedoGroup, UndoRedoSource } from '@/vs/platform/undoRedo/common/undoRedo.js';
+import { IProgress } from '@/platform/progress/common/progress.js';
+import { UndoRedoGroup, UndoRedoSource } from '@/platform/undoRedo/common/undoRedo.js';
 
-import { BulkCellEdits, ResourceNotebookCellEdit } from '@/vs/workbench/contrib/bulkEdit/browser/bulkCellEdits.js';
-import { NotebookTextModel } from '@/vs/workbench/contrib/notebook/common/model/notebookTextModel.js';
+import { BulkCellEdits, ResourceNotebookCellEdit } from '@/workbench/contrib/bulkEdit/browser/bulkCellEdits.js';
+import { NotebookTextModel } from '@/workbench/contrib/notebook/common/model/notebookTextModel.js';
 import {
     CellEditType,
     CellUri,
     IResolvedNotebookEditorModel
-} from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
-import { INotebookEditorModelResolverService } from '@/vs/workbench/contrib/notebook/common/notebookEditorModelResolverService.js';
+} from '@/workbench/contrib/notebook/common/notebookCommon.js';
+import { INotebookEditorModelResolverService } from '@/workbench/contrib/notebook/common/notebookEditorModelResolverService.js';
 import { TestEditorService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 
 suite('BulkCellEdits', function () {

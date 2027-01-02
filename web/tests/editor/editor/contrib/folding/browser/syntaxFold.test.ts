@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 import assert from 'assert';
 
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 import {
@@ -12,10 +12,10 @@ import {
     FoldingRange,
     FoldingRangeProvider,
     ProviderResult
-} from '@/vs/editor/common/languages.js';
-import { ITextModel } from '@/vs/editor/common/model.js';
-import { FoldingLimitReporter } from '@/vs/editor/contrib/folding/browser/folding.js';
-import { SyntaxRangeProvider } from '@/vs/editor/contrib/folding/browser/syntaxRangeProvider.js';
+} from '@/editor/common/languages.js';
+import { ITextModel } from '@/editor/common/model.js';
+import { FoldingLimitReporter } from '@/editor/contrib/folding/browser/folding.js';
+import { SyntaxRangeProvider } from '@/editor/contrib/folding/browser/syntaxRangeProvider.js';
 import { createTextModel } from '@web/tests/editor/editor/common/testTextModel.js';
 
 interface IndentRange {

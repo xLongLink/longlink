@@ -5,11 +5,11 @@
 
 import assert from 'assert';
 
-import { DeferredPromise } from '@/vs/base/common/async.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { DeferredPromise } from '@/base/common/async.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite, toResource } from '@web/tests/editor/core/common/utils.js';
-import { Selection } from '@/vs/editor/common/core/selection.js';
-import { IEditorOptions } from '@/vs/platform/editor/common/editor.js';
+import { Selection } from '@/editor/common/core/selection.js';
+import { IEditorOptions } from '@/platform/editor/common/editor.js';
 
 import { TextEditorPaneSelection } from '@/ui/workbench/parts/editor/textEditor.js';
 import {
@@ -17,11 +17,11 @@ import {
     EditorPaneSelectionCompareResult,
     IEditorPaneSelectionChangeEvent,
     isEditorPaneWithSelection
-} from '@/vs/workbench/common/editor.js';
-import { EditorService } from '@/vs/workbench/services/editor/browser/editorService.js';
-import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
-import { IResolvedTextFileEditorModel } from '@/vs/workbench/services/textfile/common/textfiles.js';
+} from '@/workbench/common/editor.js';
+import { EditorService } from '@/workbench/services/editor/browser/editorService.js';
+import { IEditorGroupsService } from '@/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/workbench/services/editor/common/editorService.js';
+import { IResolvedTextFileEditorModel } from '@/workbench/services/textfile/common/textfiles.js';
 import {
     createEditorPart,
     registerTestFileEditor,

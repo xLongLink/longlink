@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { $, append, clearNode } from '@/vs/base/browser/dom.js';
+import { $, append, clearNode } from '@/base/browser/dom.js';
 import { Widget } from '@/ui/base/widget.js';
-import { IAction } from '@/vs/base/common/actions.js';
-import { Emitter } from '@/vs/base/common/event.js';
-import { Disposable, DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { IAction } from '@/base/common/actions.js';
+import { Emitter } from '@/base/common/event.js';
+import { Disposable, DisposableStore, toDisposable } from '@/base/common/lifecycle.js';
 
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
 import {
     asCssVariable,
     asCssVariableWithDefault,
@@ -19,8 +19,8 @@ import {
     contrastBorder,
     editorBackground,
     editorForeground
-} from '@/vs/platform/theme/common/colorRegistry.js';
-import { IMenu, IMenuService, MenuId } from '@/vs/platform/actions/common/actions.js';
+} from '@/platform/theme/common/colorRegistry.js';
+import { IMenu, IMenuService, MenuId } from '@/platform/actions/common/actions.js';
 import { getFlatActionBarActions } from '@/ui/base/actions/menuEntryActionViewItem.js';
 
 export class FloatingClickWidget extends Widget {

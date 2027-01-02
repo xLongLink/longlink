@@ -6,7 +6,7 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { Graph } from '@/vs/platform/instantiation/common/graph.js';
+import { Graph } from '@/platform/instantiation/common/graph.js';
 
 suite('Graph', () => {
     let graph: Graph<string>;

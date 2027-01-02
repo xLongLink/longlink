@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Emitter, Event } from '@/vs/base/common/event.js';
+import { Emitter, Event } from '@/base/common/event.js';
 
-import { ITelemetryService, TelemetryLevel } from '@/vs/platform/telemetry/common/telemetry.js';
-import { NullTelemetryServiceShape } from '@/vs/platform/telemetry/common/telemetryUtils.js';
+import { ITelemetryService, TelemetryLevel } from '@/platform/telemetry/common/telemetry.js';
+import { NullTelemetryServiceShape } from '@/platform/telemetry/common/telemetryUtils.js';
 
 export class TestTelemetryService<TData = unknown> extends NullTelemetryServiceShape {
     constructor(readonly events: { readonly name: string; readonly data: TData }[] = []) {

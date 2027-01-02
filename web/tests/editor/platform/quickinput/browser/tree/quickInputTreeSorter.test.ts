@@ -8,7 +8,7 @@ import * as assert from 'assert';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 import { QuickInputTreeSorter } from '@/ui/base/quickinput/tree/quickInputTreeSorter.js';
-import { IQuickTreeItem } from '@/vs/platform/quickinput/common/quickInput.js';
+import { IQuickTreeItem } from '@/platform/quickinput/common/quickInput.js';
 
 suite('QuickInputTreeSorter', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

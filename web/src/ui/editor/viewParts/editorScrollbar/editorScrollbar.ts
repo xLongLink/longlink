@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@/vs/base/browser/dom.js';
-import { createFastDomNode, FastDomNode } from '@/vs/base/browser/fastDomNode.js';
-import { IMouseWheelEvent } from '@/vs/base/browser/mouseEvent.js';
+import * as dom from '@/base/browser/dom.js';
+import { createFastDomNode, FastDomNode } from '@/base/browser/fastDomNode.js';
+import { IMouseWheelEvent } from '@/base/browser/mouseEvent.js';
 import {
     IOverviewRulerLayoutInfo,
     SmoothScrollableElement
@@ -14,12 +14,12 @@ import {
     ScrollableElementChangeOptions,
     ScrollableElementCreationOptions
 } from '@/ui/base/scrollbar/scrollableElementOptions.js';
-import { getThemeTypeSelector } from '@/vs/platform/theme/common/themeService.js';
+import { getThemeTypeSelector } from '@/platform/theme/common/themeService.js';
 
-import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
-import { INewScrollPosition, ScrollType } from '@/vs/editor/common/editorCommon.js';
-import * as viewEvents from '@/vs/editor/common/viewEvents.js';
-import { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
+import { EditorOption } from '@/editor/common/config/editorOptions.js';
+import { INewScrollPosition, ScrollType } from '@/editor/common/editorCommon.js';
+import * as viewEvents from '@/editor/common/viewEvents.js';
+import { ViewContext } from '@/editor/common/viewModel/viewContext.js';
 import { RenderingContext, RestrictedRenderingContext } from '@/ui/editor/view/renderingContext.js';
 import { PartFingerprint, PartFingerprints, ViewPart } from '@/ui/editor/view/viewPart.js';
 

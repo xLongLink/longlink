@@ -5,21 +5,21 @@
 
 import assert from 'assert';
 
-import { $, append } from '@/vs/base/browser/dom.js';
+import { $, append } from '@/base/browser/dom.js';
 import { IconLabel } from '@/ui/base/iconLabel/iconLabel.js';
-import { mainWindow } from '@/vs/base/browser/window.js';
-import { asPromise } from '@/vs/base/common/async.js';
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
-import { FileAccess } from '@/vs/base/common/network.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { mainWindow } from '@/base/browser/window.js';
+import { asPromise } from '@/base/common/async.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
+import { FileAccess } from '@/base/common/network.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ILanguageService } from '@/vs/editor/common/languages/language.js';
-import { getIconClasses } from '@/vs/editor/common/services/getIconClasses.js';
-import { IModelService } from '@/vs/editor/common/services/model.js';
-import { IExtensionResourceLoaderService } from '@/vs/platform/extensionResourceLoader/common/extensionResourceLoader.js';
+import { ILanguageService } from '@/editor/common/languages/language.js';
+import { getIconClasses } from '@/editor/common/services/getIconClasses.js';
+import { IModelService } from '@/editor/common/services/model.js';
+import { IExtensionResourceLoaderService } from '@/platform/extensionResourceLoader/common/extensionResourceLoader.js';
 
-import { FileIconThemeData, FileIconThemeLoader } from '@/vs/workbench/services/themes/browser/fileIconThemeData.js';
-import { isThemeObject } from '@/vs/workbench/services/themes/common/workbenchThemeService.js';
+import { FileIconThemeData, FileIconThemeLoader } from '@/workbench/services/themes/browser/fileIconThemeData.js';
+import { isThemeObject } from '@/workbench/services/themes/common/workbenchThemeService.js';
 import { mock } from '@web/tests/editor/workbench/common/workbenchTestServices.js';
 
 declare const __readFileInTests: (path: string) => Promise<string>;
@@ -117,7 +117,7 @@ suite('FileIconThemeData', () => {
     test('modern themes have matching coverage and glyphs, with legible monochrome logo cutouts', async () => {
         const directory = URI.joinPath(
             FileAccess.appRoot,
-            'web/src/vs/workbench/services/themes/media/theme-modern-icons/fileicons'
+            'web/src/workbench/services/themes/media/theme-modern-icons/fileicons'
         );
         const [monochrome, color] = await Promise.all([
             readModernTheme(URI.joinPath(directory, 'vscode-modern-icons-icon-theme.json')),
@@ -242,7 +242,7 @@ suite('FileIconThemeData', () => {
     test('modern color icon tints remain visible on dark and light surfaces', async () => {
         const directory = URI.joinPath(
             FileAccess.appRoot,
-            'web/src/vs/workbench/services/themes/media/theme-modern-icons/fileicons'
+            'web/src/workbench/services/themes/media/theme-modern-icons/fileicons'
         );
         const colorTheme = await readModernTheme(URI.joinPath(directory, 'vscode-modern-color-icons-icon-theme.json'));
         const iconPaths = new Set(Object.values(colorTheme.iconDefinitions).map(({ iconPath }) => iconPath));
@@ -283,7 +283,7 @@ suite('FileIconThemeData', () => {
     test('modern Windows icons have transparent gaps at file-icon size', async () => {
         const directory = URI.joinPath(
             FileAccess.appRoot,
-            'web/src/vs/workbench/services/themes/media/theme-modern-icons/fileicons'
+            'web/src/workbench/services/themes/media/theme-modern-icons/fileicons'
         );
         const results = await Promise.all(
             ['images/windows.svg', 'images-color/windows.svg'].map(async (path) => {
@@ -317,7 +317,7 @@ suite('FileIconThemeData', () => {
     test('modern logo tiles and text marks use consistent optical bounds', async () => {
         const directory = URI.joinPath(
             FileAccess.appRoot,
-            'web/src/vs/workbench/services/themes/media/theme-modern-icons/fileicons'
+            'web/src/workbench/services/themes/media/theme-modern-icons/fileicons'
         );
         const alphaBounds = async (path: string) => {
             const size = 160;
@@ -403,7 +403,7 @@ suite('FileIconThemeData', () => {
     test('modern TypeScript and JavaScript tiles match their monochrome cutouts', async () => {
         const directory = URI.joinPath(
             FileAccess.appRoot,
-            'web/src/vs/workbench/services/themes/media/theme-modern-icons/fileicons'
+            'web/src/workbench/services/themes/media/theme-modern-icons/fileicons'
         );
         const paths = [
             'images-color/javascript.svg',
@@ -604,7 +604,7 @@ suite('FileIconThemeData', () => {
     test('modern color ignore icons keep their logos while their slashes follow the foreground', async () => {
         const directory = URI.joinPath(
             FileAccess.appRoot,
-            'web/src/vs/workbench/services/themes/media/theme-modern-icons/fileicons'
+            'web/src/workbench/services/themes/media/theme-modern-icons/fileicons'
         );
         const location = URI.joinPath(directory, 'vscode-modern-color-icons-icon-theme.json');
         const document = await readModernTheme(location);
@@ -708,7 +708,7 @@ suite('FileIconThemeData', () => {
     test('modern color CSS, Less, JavaScript and TypeScript icons render their selected artwork and mappings', async () => {
         const directory = URI.joinPath(
             FileAccess.appRoot,
-            'web/src/vs/workbench/services/themes/media/theme-modern-icons/fileicons'
+            'web/src/workbench/services/themes/media/theme-modern-icons/fileicons'
         );
         const location = URI.joinPath(directory, 'vscode-modern-color-icons-icon-theme.json');
         const document = await readModernTheme(location);

@@ -3,27 +3,27 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { createFastDomNode, FastDomNode } from '@/vs/base/browser/fastDomNode.js';
-import { equals } from '@/vs/base/common/arrays.js';
-import { Color } from '@/vs/base/common/color.js';
-import type { Event } from '@/vs/base/common/event.js';
-import { IDisposable } from '@/vs/base/common/lifecycle.js';
+import { createFastDomNode, FastDomNode } from '@/base/browser/fastDomNode.js';
+import { equals } from '@/base/common/arrays.js';
+import { Color } from '@/base/common/color.js';
+import type { Event } from '@/base/common/event.js';
+import { IDisposable } from '@/base/common/lifecycle.js';
 
-import { IEditorConfiguration } from '@/vs/editor/common/config/editorConfiguration.js';
-import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
+import { IEditorConfiguration } from '@/editor/common/config/editorConfiguration.js';
+import { EditorOption } from '@/editor/common/config/editorOptions.js';
 import {
     editorCursorForeground,
     editorMultiCursorPrimaryForeground,
     editorMultiCursorSecondaryForeground,
     editorOverviewRulerBackground,
     editorOverviewRulerBorder
-} from '@/vs/editor/common/core/editorColorRegistry.js';
-import { Position } from '@/vs/editor/common/core/position.js';
-import { EditorTheme } from '@/vs/editor/common/editorTheme.js';
-import { TokenizationRegistry } from '@/vs/editor/common/languages.js';
-import * as viewEvents from '@/vs/editor/common/viewEvents.js';
-import { OverviewRulerDecorationsGroup } from '@/vs/editor/common/viewModel.js';
-import { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
+} from '@/editor/common/core/editorColorRegistry.js';
+import { Position } from '@/editor/common/core/position.js';
+import { EditorTheme } from '@/editor/common/editorTheme.js';
+import { TokenizationRegistry } from '@/editor/common/languages.js';
+import * as viewEvents from '@/editor/common/viewEvents.js';
+import { OverviewRulerDecorationsGroup } from '@/editor/common/viewModel.js';
+import { ViewContext } from '@/editor/common/viewModel/viewContext.js';
 import { RenderingContext, RestrictedRenderingContext } from '@/ui/editor/view/renderingContext.js';
 import { ViewPart } from '@/ui/editor/view/viewPart.js';
 

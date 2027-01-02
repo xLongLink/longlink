@@ -2,7 +2,7 @@
 
 import { expect, test } from 'bun:test';
 
-import { resolveConflict } from '@/vs/workbench/contrib/mergeEditor/browser/mergeMarkers/conflicts.js';
+import { resolveConflict } from '@/workbench/contrib/mergeEditor/browser/mergeMarkers/conflicts.js';
 
 test('accepting both excludes the shared ancestor and preserves line endings', () => {
     const lines = ['before', '<<<<<<< HEAD', 'local', '||||||| base', 'ancestor', '=======', 'remote', '>>>>>>> branch', 'after'];

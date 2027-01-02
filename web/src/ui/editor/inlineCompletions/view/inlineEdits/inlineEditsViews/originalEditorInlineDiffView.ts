@@ -3,27 +3,27 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Emitter } from '@/vs/base/common/event.js';
-import { Disposable } from '@/vs/base/common/lifecycle.js';
-import { autorunWithStore, derived, IObservable, observableFromEvent } from '@/vs/base/common/observable.js';
+import { Emitter } from '@/base/common/event.js';
+import { Disposable } from '@/base/common/lifecycle.js';
+import { autorunWithStore, derived, IObservable, observableFromEvent } from '@/base/common/observable.js';
 
-import { ICodeEditor, MouseTargetType } from '@/vs/editor/browser/editorBrowser.js';
-import { observableCodeEditor } from '@/vs/editor/browser/observableCodeEditor.js';
+import { ICodeEditor, MouseTargetType } from '@/editor/browser/editorBrowser.js';
+import { observableCodeEditor } from '@/editor/browser/observableCodeEditor.js';
 import { rangeIsSingleLine } from '@/ui/editor/widget/diffEditor/components/diffEditorViewZones/diffEditorViewZones.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
-import { AbstractText } from '@/vs/editor/common/core/text/abstractText.js';
-import { DetailedLineRangeMapping } from '@/vs/editor/common/diff/rangeMapping.js';
+import { Range } from '@/editor/common/core/range.js';
+import { OffsetRange } from '@/editor/common/core/ranges/offsetRange.js';
+import { AbstractText } from '@/editor/common/core/text/abstractText.js';
+import { DetailedLineRangeMapping } from '@/editor/common/diff/rangeMapping.js';
 import {
     EndOfLinePreference,
     IModelDeltaDecoration,
     InjectedTextCursorStops,
     ITextModel
-} from '@/vs/editor/common/model.js';
-import { ModelDecorationOptions } from '@/vs/editor/common/model/textModel.js';
-import { InlineCompletionEditorType } from '@/vs/editor/contrib/inlineCompletions/browser/model/provideInlineCompletions.js';
-import { IInlineEditsView, InlineEditClickEvent } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsViewInterface.js';
-import { classNames } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/utils/utils.js';
+} from '@/editor/common/model.js';
+import { ModelDecorationOptions } from '@/editor/common/model/textModel.js';
+import { InlineCompletionEditorType } from '@/editor/contrib/inlineCompletions/browser/model/provideInlineCompletions.js';
+import { IInlineEditsView, InlineEditClickEvent } from '@/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsViewInterface.js';
+import { classNames } from '@/editor/contrib/inlineCompletions/browser/view/inlineEdits/utils/utils.js';
 
 export interface IOriginalEditorInlineDiffViewState {
     diff: DetailedLineRangeMapping[];

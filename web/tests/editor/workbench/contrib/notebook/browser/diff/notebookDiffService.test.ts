@@ -5,10 +5,10 @@
 
 import assert from 'assert';
 
-import { VSBuffer } from '@/vs/base/common/buffer.js';
-import { IDiffChange } from '@/vs/base/common/diff/diff.js';
-import { Mimes } from '@/vs/base/common/mime.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { VSBuffer } from '@/base/common/buffer.js';
+import { IDiffChange } from '@/base/common/diff/diff.js';
+import { Mimes } from '@/base/common/mime.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 import {
@@ -16,9 +16,9 @@ import {
     IMainCellDto,
     IOutputDto,
     NotebookCellMetadata
-} from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
-import { matchCellBasedOnSimilarties } from '@/vs/workbench/contrib/notebook/common/services/notebookCellMatching.js';
-import { NotebookWorker } from '@/vs/workbench/contrib/notebook/common/services/notebookWebWorker.js';
+} from '@/workbench/contrib/notebook/common/notebookCommon.js';
+import { matchCellBasedOnSimilarties } from '@/workbench/contrib/notebook/common/services/notebookCellMatching.js';
+import { NotebookWorker } from '@/workbench/contrib/notebook/common/services/notebookWebWorker.js';
 
 suite('NotebookDiff Diff Service', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

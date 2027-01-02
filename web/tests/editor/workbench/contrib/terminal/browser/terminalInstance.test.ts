@@ -5,22 +5,22 @@
 
 import { deepStrictEqual, ok, strictEqual } from 'assert';
 
-import { Dimension } from '@/vs/base/browser/dom.js';
+import { Dimension } from '@/base/browser/dom.js';
 import { DomScrollableElement } from '@/ui/base/scrollbar/scrollableElement.js';
-import { asPromise, AutoOpenBarrier, timeout } from '@/vs/base/common/async.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { Disposable, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { Schemas } from '@/vs/base/common/network.js';
-import { type IProcessEnvironment, isLinux, isWindows, OperatingSystem } from '@/vs/base/common/platform.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { asPromise, AutoOpenBarrier, timeout } from '@/base/common/async.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { Disposable, toDisposable } from '@/base/common/lifecycle.js';
+import { Schemas } from '@/base/common/network.js';
+import { type IProcessEnvironment, isLinux, isWindows, OperatingSystem } from '@/base/common/platform.js';
+import { URI } from '@/base/common/uri.js';
 import { mock, upcastPartial } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IMenu } from '@/vs/platform/actions/common/actions.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { CodeDataTransfers } from '@/vs/platform/dnd/browser/dnd.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { ResultKind } from '@/vs/platform/keybinding/common/keybindingResolver.js';
+import { IMenu } from '@/platform/actions/common/actions.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { CodeDataTransfers } from '@/platform/dnd/browser/dnd.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { ResultKind } from '@/platform/keybinding/common/keybindingResolver.js';
 import {
     IQuickInputHideEvent,
     IQuickInputService,
@@ -28,13 +28,13 @@ import {
     IQuickPickDidAcceptEvent,
     IQuickPickItem,
     QuickInputHideReason
-} from '@/vs/platform/quickinput/common/quickInput.js';
+} from '@/platform/quickinput/common/quickInput.js';
 import {
     type ICwdDetectionCapability,
     TerminalCapability
-} from '@/vs/platform/terminal/common/capabilities/capabilities.js';
-import { PromptInputState } from '@/vs/platform/terminal/common/capabilities/commandDetection/promptInputModel.js';
-import { TerminalCapabilityStore } from '@/vs/platform/terminal/common/capabilities/terminalCapabilityStore.js';
+} from '@/platform/terminal/common/capabilities/capabilities.js';
+import { PromptInputState } from '@/platform/terminal/common/capabilities/commandDetection/promptInputModel.js';
+import { TerminalCapabilityStore } from '@/platform/terminal/common/capabilities/terminalCapabilityStore.js';
 import {
     GeneralShellType,
     type IProcessProperty,
@@ -47,36 +47,36 @@ import {
     ProcessPropertyType,
     remoteResolverTerminal,
     TitleEventSource
-} from '@/vs/platform/terminal/common/terminal.js';
+} from '@/platform/terminal/common/terminal.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 import { Workspace } from '@web/tests/editor/platform/workspace/common/testWorkspace.js';
-import { IWorkspaceContextService, IWorkspaceFolder } from '@/vs/platform/workspace/common/workspace.js';
-import { IWorkspaceTrustRequestService } from '@/vs/platform/workspace/common/workspaceTrust.js';
+import { IWorkspaceContextService, IWorkspaceFolder } from '@/platform/workspace/common/workspace.js';
+import { IWorkspaceTrustRequestService } from '@/platform/workspace/common/workspaceTrust.js';
 import { createSandbox } from 'sinon';
 
-import { IViewDescriptorService } from '@/vs/workbench/common/views.js';
+import { IViewDescriptorService } from '@/workbench/common/views.js';
 import {
     ITerminalConfigurationService,
     ITerminalInstance,
     ITerminalInstanceService,
-} from '@/vs/workbench/contrib/terminal/browser/terminal.js';
-import { TerminalConfigurationService } from '@/vs/workbench/contrib/terminal/browser/terminalConfigurationService.js';
+} from '@/workbench/contrib/terminal/browser/terminal.js';
+import { TerminalConfigurationService } from '@/workbench/contrib/terminal/browser/terminalConfigurationService.js';
 import { TerminalIconPicker } from '@/ui/features/terminal/terminalIconPicker.js';
 import {
     parseExitResult,
     TerminalInstance,
     TerminalLabelComputer
-} from '@/vs/workbench/contrib/terminal/browser/terminalInstance.js';
-import { writeP } from '@/vs/workbench/contrib/terminal/browser/terminalTestHelpers.js';
-import { IEnvironmentVariableService } from '@/vs/workbench/contrib/terminal/common/environmentVariable.js';
-import { EnvironmentVariableService } from '@/vs/workbench/contrib/terminal/common/environmentVariableService.js';
+} from '@/workbench/contrib/terminal/browser/terminalInstance.js';
+import { writeP } from '@/workbench/contrib/terminal/browser/terminalTestHelpers.js';
+import { IEnvironmentVariableService } from '@/workbench/contrib/terminal/common/environmentVariable.js';
+import { EnvironmentVariableService } from '@/workbench/contrib/terminal/common/environmentVariableService.js';
 import {
     DEFAULT_COMMANDS_TO_SKIP_SHELL,
     ITerminalProfileResolverService,
     ProcessState
-} from '@/vs/workbench/contrib/terminal/common/terminal.js';
-import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
+} from '@/workbench/contrib/terminal/common/terminal.js';
+import { IViewsService } from '@/workbench/services/views/common/viewsService.js';
 import {
     TestTerminalProfileResolverService,
     TestViewsService,

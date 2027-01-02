@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { DataTransfers, IDragAndDropData } from '@/vs/base/browser/dnd.js';
-import * as DOM from '@/vs/base/browser/dom.js';
-import { IKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import { DataTransfers, IDragAndDropData } from '@/base/browser/dnd.js';
+import * as DOM from '@/base/browser/dom.js';
+import { IKeyboardEvent } from '@/base/browser/keyboardEvent.js';
 import { CountBadge } from '@/ui/base/countBadge/countBadge.js';
 import {
     IListVirtualDelegate,
@@ -39,7 +39,7 @@ import {
     TreeDragOverBubble,
     TreeVisibility
 } from '@/ui/base/tree/tree.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
 import {
     compareFileExtensionsDefault,
     compareFileExtensionsLower,
@@ -49,32 +49,32 @@ import {
     compareFileNamesLower,
     compareFileNamesUnicode,
     compareFileNamesUpper
-} from '@/vs/base/common/comparers.js';
-import { toErrorMessage } from '@/vs/base/common/errorMessage.js';
-import { isCancellationError, onUnexpectedError, toError } from '@/vs/base/common/errors.js';
-import { Emitter, Event, EventMultiplexer } from '@/vs/base/common/event.js';
-import { createMatches, FuzzyScore } from '@/vs/base/common/filters.js';
-import * as glob from '@/vs/base/common/glob.js';
-import { KeyCode } from '@/vs/base/common/keyCodes.js';
-import { Disposable, DisposableStore, dispose, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { ResourceMap, ResourceSet } from '@/vs/base/common/map.js';
-import { Schemas } from '@/vs/base/common/network.js';
-import { deepClone, equals } from '@/vs/base/common/objects.js';
-import { posix, relative, sep } from '@/vs/base/common/path.js';
-import { isMacintosh } from '@/vs/base/common/platform.js';
-import { dirname, distinctParents, joinPath, relativePath } from '@/vs/base/common/resources.js';
-import { TernarySearchTree } from '@/vs/base/common/ternarySearchTree.js';
-import { isNumber } from '@/vs/base/common/types.js';
-import { URI } from '@/vs/base/common/uri.js';
-import { localize } from '@/vs/nls.js';
-import { ResourceFileEdit } from '@/vs/editor/browser/services/bulkEditService.js';
+} from '@/base/common/comparers.js';
+import { toErrorMessage } from '@/base/common/errorMessage.js';
+import { isCancellationError, onUnexpectedError, toError } from '@/base/common/errors.js';
+import { Emitter, Event, EventMultiplexer } from '@/base/common/event.js';
+import { createMatches, FuzzyScore } from '@/base/common/filters.js';
+import * as glob from '@/base/common/glob.js';
+import { KeyCode } from '@/base/common/keyCodes.js';
+import { Disposable, DisposableStore, dispose, IDisposable, toDisposable } from '@/base/common/lifecycle.js';
+import { ResourceMap, ResourceSet } from '@/base/common/map.js';
+import { Schemas } from '@/base/common/network.js';
+import { deepClone, equals } from '@/base/common/objects.js';
+import { posix, relative, sep } from '@/base/common/path.js';
+import { isMacintosh } from '@/base/common/platform.js';
+import { dirname, distinctParents, joinPath, relativePath } from '@/base/common/resources.js';
+import { TernarySearchTree } from '@/base/common/ternarySearchTree.js';
+import { isNumber } from '@/base/common/types.js';
+import { URI } from '@/base/common/uri.js';
+import { localize } from '@/nls.js';
+import { ResourceFileEdit } from '@/editor/browser/services/bulkEditService.js';
 import {
     IConfigurationChangeEvent,
     IConfigurationService
-} from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { getFileNamesMessage, IDialogService } from '@/vs/platform/dialogs/common/dialogs.js';
-import { CodeDataTransfers, containsDragType } from '@/vs/platform/dnd/browser/dnd.js';
+} from '@/platform/configuration/common/configuration.js';
+import { IContextKey, IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { getFileNamesMessage, IDialogService } from '@/platform/dialogs/common/dialogs.js';
+import { CodeDataTransfers, containsDragType } from '@/platform/dnd/browser/dnd.js';
 import {
     FileChangesEvent,
     FileChangeType,
@@ -83,35 +83,35 @@ import {
     FileOperationResult,
     FileSystemProviderCapabilities,
     IFileService
-} from '@/vs/platform/files/common/files.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { ILabelService } from '@/vs/platform/label/common/label.js';
-import { WorkbenchCompressibleAsyncDataTree } from '@/vs/platform/list/browser/listService.js';
-import { INotificationService } from '@/vs/platform/notification/common/notification.js';
-import { IProgressService, ProgressLocation } from '@/vs/platform/progress/common/progress.js';
-import { defaultCountBadgeStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
+} from '@/platform/files/common/files.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { ILabelService } from '@/platform/label/common/label.js';
+import { WorkbenchCompressibleAsyncDataTree } from '@/platform/list/browser/listService.js';
+import { INotificationService } from '@/platform/notification/common/notification.js';
+import { IProgressService, ProgressLocation } from '@/platform/progress/common/progress.js';
+import { defaultCountBadgeStyles } from '@/platform/theme/browser/defaultStyles.js';
 import {
     listFilterMatchHighlight,
     listFilterMatchHighlightBorder
-} from '@/vs/platform/theme/common/colorRegistry.js';
-import { asCssVariable } from '@/vs/platform/theme/common/colorUtils.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
-import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
+} from '@/platform/theme/common/colorRegistry.js';
+import { asCssVariable } from '@/platform/theme/common/colorUtils.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
+import { IUriIdentityService } from '@/platform/uriIdentity/common/uriIdentity.js';
 import {
     IWorkspaceContextService,
     WorkbenchState
-} from '@/vs/platform/workspace/common/workspace.js';
-import { IWorkspaceFolderCreationData } from '@/vs/platform/workspaces/common/workspaces.js';
+} from '@/platform/workspace/common/workspace.js';
+import { IWorkspaceFolderCreationData } from '@/platform/workspaces/common/workspaces.js';
 
-import { fillEditorsDragData } from '@/vs/workbench/browser/dnd.js';
+import { fillEditorsDragData } from '@/workbench/browser/dnd.js';
 import { IFileLabelOptions, IResourceLabel, ResourceLabels } from '@/ui/workbench/labels.js';
 import { InlineEditInputBox } from '@/ui/workbench/parts/views/inlineEditInputBox.js';
-import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
-import { IEditableData } from '@/vs/workbench/common/views.js';
-import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
-import { IFilesConfigurationService } from '@/vs/workbench/services/filesConfiguration/common/filesConfigurationService.js';
-import { IWorkbenchLayoutService } from '@/vs/workbench/services/layout/browser/layoutService.js';
-import { IgnoreFile } from '@/vs/workbench/services/search/common/ignoreFile.js';
+import { EditorInput } from '@/workbench/common/editor/editorInput.js';
+import { IEditableData } from '@/workbench/common/views.js';
+import { IEditorService } from '@/workbench/services/editor/common/editorService.js';
+import { IFilesConfigurationService } from '@/workbench/services/filesConfiguration/common/filesConfigurationService.js';
+import { IWorkbenchLayoutService } from '@/workbench/services/layout/browser/layoutService.js';
+import { IgnoreFile } from '@/workbench/services/search/common/ignoreFile.js';
 import {
     getExcludes,
     IFileQuery,
@@ -119,18 +119,18 @@ import {
     ISearchConfiguration,
     ISearchService,
     QueryType
-} from '@/vs/workbench/services/search/common/search.js';
-import { IWorkspaceEditingService } from '@/vs/workbench/services/workspaces/common/workspaceEditing.js';
-import { ExplorerItem, NewExplorerItem } from '@/vs/workbench/contrib/files/common/explorerModel.js';
+} from '@/workbench/services/search/common/search.js';
+import { IWorkspaceEditingService } from '@/workbench/services/workspaces/common/workspaceEditing.js';
+import { ExplorerItem, NewExplorerItem } from '@/workbench/contrib/files/common/explorerModel.js';
 import {
     ExplorerFindProviderActive,
     IFilesConfiguration,
     LexicographicOptions,
     SortOrder,
     UndoConfirmLevel
-} from '@/vs/workbench/contrib/files/common/files.js';
-import { explorerFileContribRegistry, IExplorerFileContribution } from '@/vs/workbench/contrib/files/browser/explorerFileContrib.js';
-import { findValidPasteFileTarget } from '@/vs/workbench/contrib/files/browser/fileActions.js';
+} from '@/workbench/contrib/files/common/files.js';
+import { explorerFileContribRegistry, IExplorerFileContribution } from '@/workbench/contrib/files/browser/explorerFileContrib.js';
+import { findValidPasteFileTarget } from '@/workbench/contrib/files/browser/fileActions.js';
 import {
     BrowserFileUpload,
     canMergeFolders,
@@ -138,8 +138,8 @@ import {
     FolderConflictChoice,
     getMergeFileEdits,
     getMultipleFilesOverwriteConfirm
-} from '@/vs/workbench/contrib/files/browser/fileImportExport.js';
-import { IExplorerService } from '@/vs/workbench/contrib/files/browser/files.js';
+} from '@/workbench/contrib/files/browser/fileImportExport.js';
+import { IExplorerService } from '@/workbench/contrib/files/browser/files.js';
 
 export class ExplorerDelegate implements IListVirtualDelegate<ExplorerItem> {
     static readonly ITEM_HEIGHT = 22;

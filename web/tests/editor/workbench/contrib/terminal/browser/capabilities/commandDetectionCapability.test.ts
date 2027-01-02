@@ -5,14 +5,14 @@
 
 import { deepStrictEqual, ok, strictEqual } from 'assert';
 
-import { importXterm } from '@/vs/workbench/contrib/terminal/browser/xterm/xtermAddonImporter.js';
+import { importXterm } from '@/workbench/contrib/terminal/browser/xterm/xtermAddonImporter.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ITerminalCommand } from '@/vs/platform/terminal/common/capabilities/capabilities.js';
-import { CommandDetectionCapability } from '@/vs/platform/terminal/common/capabilities/commandDetectionCapability.js';
+import { ITerminalCommand } from '@/platform/terminal/common/capabilities/capabilities.js';
+import { CommandDetectionCapability } from '@/platform/terminal/common/capabilities/commandDetectionCapability.js';
 import { TestXtermLogger } from '@web/tests/editor/platform/terminal/common/terminalTestHelpers.js';
 import type { Terminal } from '@xterm/xterm';
 
-import { writeP } from '@/vs/workbench/contrib/terminal/browser/terminalTestHelpers.js';
+import { writeP } from '@/workbench/contrib/terminal/browser/terminalTestHelpers.js';
 import { workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 
 type TestTerminalCommandMatch = Pick<ITerminalCommand, 'command' | 'cwd' | 'exitCode'> & { marker: { line: number } };

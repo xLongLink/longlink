@@ -5,33 +5,33 @@
 
 import assert from 'assert';
 
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { LanguageId, MetadataConsts, StandardTokenType } from '@/vs/editor/common/encodedTokenAttributes.js';
+import { LanguageId, MetadataConsts, StandardTokenType } from '@/editor/common/encodedTokenAttributes.js';
 import {
     EncodedTokenizationResult,
     IState,
     ITokenizationSupport,
     TokenizationRegistry
-} from '@/vs/editor/common/languages.js';
-import { ILanguageService } from '@/vs/editor/common/languages/language.js';
-import { ILanguageConfigurationService } from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
-import { LanguageAgnosticBracketTokens } from '@/vs/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/brackets.js';
+} from '@/editor/common/languages.js';
+import { ILanguageService } from '@/editor/common/languages/language.js';
+import { ILanguageConfigurationService } from '@/editor/common/languages/languageConfigurationRegistry.js';
+import { LanguageAgnosticBracketTokens } from '@/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/brackets.js';
 import {
     Length,
     lengthAdd,
     lengthsToRange,
     lengthZero
-} from '@/vs/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/length.js';
-import { DenseKeyProvider } from '@/vs/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/smallImmutableSet.js';
+} from '@/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/length.js';
+import { DenseKeyProvider } from '@/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/smallImmutableSet.js';
 import {
     TextBufferTokenizer,
     Token,
     Tokenizer,
     TokenKind
-} from '@/vs/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/tokenizer.js';
-import { TextModel } from '@/vs/editor/common/model/textModel.js';
+} from '@/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/tokenizer.js';
+import { TextModel } from '@/editor/common/model/textModel.js';
 import { createModelServices, instantiateTextModel } from '@web/tests/editor/editor/common/testTextModel.js';
 
 suite('Bracket Pair Colorizer - Tokenizer', () => {

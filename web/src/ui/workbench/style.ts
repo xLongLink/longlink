@@ -4,14 +4,14 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@/ui/workbench/media/style.css';
-import { isSafari, isStandalone } from '@/vs/base/browser/browser.js';
-import { createMetaElement } from '@/vs/base/browser/dom.js';
-import { mainWindow } from '@/vs/base/browser/window.js';
-import { isIOS, isWeb } from '@/vs/base/common/platform.js';
-import { selectionBackground } from '@/vs/platform/theme/common/colorRegistry.js';
-import { registerThemingParticipant } from '@/vs/platform/theme/common/themeService.js';
+import { isSafari, isStandalone } from '@/base/browser/browser.js';
+import { createMetaElement } from '@/base/browser/dom.js';
+import { mainWindow } from '@/base/browser/window.js';
+import { isIOS, isWeb } from '@/base/common/platform.js';
+import { selectionBackground } from '@/platform/theme/common/colorRegistry.js';
+import { registerThemingParticipant } from '@/platform/theme/common/themeService.js';
 
-import { TITLE_BAR_ACTIVE_BACKGROUND, WORKBENCH_BACKGROUND } from '@/vs/workbench/common/theme.js';
+import { TITLE_BAR_ACTIVE_BACKGROUND, WORKBENCH_BACKGROUND } from '@/workbench/common/theme.js';
 
 registerThemingParticipant((theme, collector) => {
     // Background (helps for subpixel-antialiasing on Windows)

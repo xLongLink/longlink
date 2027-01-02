@@ -5,15 +5,15 @@
 
 import assert from 'assert';
 
-import { DeferredPromise, timeout } from '@/vs/base/common/async.js';
-import { VSBuffer } from '@/vs/base/common/buffer.js';
-import { FileAccess } from '@/vs/base/common/network.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { DeferredPromise, timeout } from '@/base/common/async.js';
+import { VSBuffer } from '@/base/common/buffer.js';
+import { FileAccess } from '@/base/common/network.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { BrowserResourceService } from '@/vs/platform/files/browser/browserResourceService.js';
-import { IFileContent, IFileService } from '@/vs/platform/files/common/files.js';
+import { BrowserResourceService } from '@/platform/files/browser/browserResourceService.js';
+import { IFileContent, IFileService } from '@/platform/files/common/files.js';
 
 suite('BrowserResourceService', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

@@ -5,8 +5,8 @@
 
 import assert from 'assert';
 
-import { IStringDictionary } from '@/vs/base/common/collections.js';
-import { PolicyName } from '@/vs/base/common/policy.js';
+import { IStringDictionary } from '@/base/common/collections.js';
+import { PolicyName } from '@/base/common/policy.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 import {
@@ -14,7 +14,7 @@ import {
     PolicyDefinition,
     PolicyValue,
     PolicyValueSource
-} from '@/vs/platform/policy/common/policy.js';
+} from '@/platform/policy/common/policy.js';
 
 class TestPolicyService extends AbstractPolicyService {
     update(name: PolicyName, value: PolicyValue | undefined, source: PolicyValueSource | undefined): boolean {

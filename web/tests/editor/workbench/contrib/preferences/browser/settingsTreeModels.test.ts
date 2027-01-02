@@ -5,25 +5,25 @@
 
 import assert from 'assert';
 
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
-import { ManagedSettingValue } from '@/vs/base/common/policy.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
+import { ManagedSettingValue } from '@/base/common/policy.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+import { ILanguageService } from '@/editor/common/languages/language.js';
 import {
     ConfigurationTarget,
     IConfigurationOverrides,
     IConfigurationValue
-} from '@/vs/platform/configuration/common/configuration.js';
+} from '@/platform/configuration/common/configuration.js';
 import {
     ConfigurationScope,
     Extensions,
     IConfigurationNode,
     IConfigurationRegistry
-} from '@/vs/platform/configuration/common/configurationRegistry.js';
-import { AgentNetworkDomainSettingId } from '@/vs/platform/networkFilter/common/settings.js';
+} from '@/platform/configuration/common/configurationRegistry.js';
+import { AgentNetworkDomainSettingId } from '@/platform/networkFilter/common/settings.js';
 import {
     COPILOT_SANDBOX_ALLOW_BYPASS_KEY,
     COPILOT_SANDBOX_ALLOW_DEV_TOOL_ACCESS_KEY,
@@ -38,16 +38,16 @@ import {
     IManagedSettingsService,
     ManagedSettingsData,
     NullManagedSettingsService
-} from '@/vs/platform/policy/common/copilotManagedSettings.js';
-import { IProductService } from '@/vs/platform/product/common/productService.js';
-import { Registry } from '@/vs/platform/registry/common/platform.js';
-import { AgentSandboxEnabledValue, AgentSandboxSettingId } from '@/vs/platform/sandbox/common/settings.js';
+} from '@/platform/policy/common/copilotManagedSettings.js';
+import { IProductService } from '@/platform/product/common/productService.js';
+import { Registry } from '@/platform/registry/common/platform.js';
+import { AgentSandboxEnabledValue, AgentSandboxSettingId } from '@/platform/sandbox/common/settings.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
-import { IUserDataProfilesService } from '@/vs/platform/userDataProfile/common/userDataProfile.js';
+import { IUserDataProfilesService } from '@/platform/userDataProfile/common/userDataProfile.js';
 import { stub } from 'sinon';
 
-import { SettingMatches } from '@/vs/workbench/contrib/preferences/browser/preferencesSearch.js';
+import { SettingMatches } from '@/workbench/contrib/preferences/browser/preferencesSearch.js';
 import { SettingsTarget } from '@/ui/features/preferences/preferencesWidgets.js';
 import { getIndicatorsLabelAriaLabel } from '@/ui/features/preferences/settingsEditorSettingIndicators.js';
 import {
@@ -60,20 +60,20 @@ import {
     settingKeyToDisplayFormat,
     SettingsTreeModel,
     SettingsTreeSettingElement
-} from '@/vs/workbench/contrib/preferences/browser/settingsTreeModels.js';
+} from '@/workbench/contrib/preferences/browser/settingsTreeModels.js';
 import {
     AGENTS_WINDOW_SETTING_TAG,
     POLICY_SETTING_TAG
-} from '@/vs/workbench/contrib/preferences/common/preferences.js';
-import { IWorkbenchConfigurationService } from '@/vs/workbench/services/configuration/common/configuration.js';
+} from '@/workbench/contrib/preferences/common/preferences.js';
+import { IWorkbenchConfigurationService } from '@/workbench/services/configuration/common/configuration.js';
 import {
     IManagedSettingsPresentationService,
     ManagedSettingsPresentationService
-} from '@/vs/workbench/services/configuration/common/managedSettingsPresentation.js';
-import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
-import { LayoutSettings, ModernUIDensity } from '@/vs/workbench/services/layout/browser/layoutService.js';
-import { ISetting, SettingMatchType } from '@/vs/workbench/services/preferences/common/preferences.js';
-import { IUserDataProfileService } from '@/vs/workbench/services/userDataProfile/common/userDataProfile.js';
+} from '@/workbench/services/configuration/common/managedSettingsPresentation.js';
+import { IWorkbenchEnvironmentService } from '@/workbench/services/environment/common/environmentService.js';
+import { LayoutSettings, ModernUIDensity } from '@/workbench/services/layout/browser/layoutService.js';
+import { ISetting, SettingMatchType } from '@/workbench/services/preferences/common/preferences.js';
+import { IUserDataProfileService } from '@/workbench/services/userDataProfile/common/userDataProfile.js';
 import { TestProductService, TestUserDataProfileService } from '@web/tests/editor/workbench/common/workbenchTestServices.js';
 import { networkSettings } from '@web/tests/editor/workbench/contrib/preferences/browser/networkSettings.js';
 import { sandboxSettings } from '@web/tests/editor/workbench/contrib/preferences/browser/sandboxSettings.js';

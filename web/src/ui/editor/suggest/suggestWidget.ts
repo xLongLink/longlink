@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@/vs/base/browser/dom.js';
-import { IKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import * as dom from '@/base/browser/dom.js';
+import { IKeyboardEvent } from '@/base/browser/keyboardEvent.js';
 import '@/ui/base/codicons/codiconStyles.js'; // The codicon symbol styles are defined here and must be loaded
 import { IListEvent, IListGestureEvent, IListMouseEvent } from '@/ui/base/list/list.js';
 import { List } from '@/ui/base/list/listWidget.js';
@@ -13,12 +13,12 @@ import {
     createCancelablePromise,
     disposableTimeout,
     TimeoutTimer
-} from '@/vs/base/common/async.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Emitter, Event, PauseableEmitter } from '@/vs/base/common/event.js';
-import { DisposableStore, IDisposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
-import { clamp } from '@/vs/base/common/numbers.js';
-import * as strings from '@/vs/base/common/strings.js';
+} from '@/base/common/async.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { Emitter, Event, PauseableEmitter } from '@/base/common/event.js';
+import { DisposableStore, IDisposable, MutableDisposable } from '@/base/common/lifecycle.js';
+import { clamp } from '@/base/common/numbers.js';
+import * as strings from '@/base/common/strings.js';
 import '@/ui/editor/suggest/media/suggest.css';
 import {
     ContentWidgetPositionPreference,
@@ -26,20 +26,20 @@ import {
     IContentWidget,
     IContentWidgetPosition,
     IEditorMouseEvent
-} from '@/vs/editor/browser/editorBrowser.js';
+} from '@/editor/browser/editorBrowser.js';
 import { EmbeddedCodeEditorWidget } from '@/ui/editor/widget/codeEditor/embeddedCodeEditorWidget.js';
-import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
-import { IPosition } from '@/vs/editor/common/core/position.js';
+import { EditorOption } from '@/editor/common/config/editorOptions.js';
+import { IPosition } from '@/editor/common/core/position.js';
 import { SuggestWidgetStatus } from '@/ui/editor/suggest/suggestWidgetStatus.js';
-import '@/vs/editor/contrib/symbolIcons/browser/symbolIcons.js'; // The codicon symbol colors are defined here and must be loaded to get colors
+import '@/editor/contrib/symbolIcons/browser/symbolIcons.js'; // The codicon symbol colors are defined here and must be loaded to get colors
 import { status } from '@/ui/base/aria/aria.js';
 import { ResizableHTMLElement } from '@/ui/base/resizable/resizable.js';
-import { isWindows } from '@/vs/base/common/platform.js';
-import * as nls from '@/vs/nls.js';
-import { IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
-import { getListStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
+import { isWindows } from '@/base/common/platform.js';
+import * as nls from '@/nls.js';
+import { IContextKey, IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/platform/storage/common/storage.js';
+import { getListStyles } from '@/platform/theme/browser/defaultStyles.js';
 import {
     activeContrastBorder,
     editorForeground,
@@ -54,12 +54,12 @@ import {
     quickInputListFocusIconForeground,
     registerColor,
     transparent
-} from '@/vs/platform/theme/common/colorRegistry.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+} from '@/platform/theme/common/colorRegistry.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
 
-import { CompletionItemKinds } from '@/vs/editor/common/languages.js';
-import { CompletionModel } from '@/vs/editor/contrib/suggest/browser/completionModel.js';
-import { CompletionItem, Context as SuggestContext, suggestWidgetStatusbarMenu } from '@/vs/editor/contrib/suggest/browser/suggest.js';
+import { CompletionItemKinds } from '@/editor/common/languages.js';
+import { CompletionModel } from '@/editor/contrib/suggest/browser/completionModel.js';
+import { CompletionItem, Context as SuggestContext, suggestWidgetStatusbarMenu } from '@/editor/contrib/suggest/browser/suggest.js';
 import { canExpandCompletionItem, SuggestDetailsOverlay, SuggestDetailsWidget } from '@/ui/editor/suggest/suggestWidgetDetails.js';
 import { ItemRenderer } from '@/ui/editor/suggest/suggestWidgetRenderer.js';
 

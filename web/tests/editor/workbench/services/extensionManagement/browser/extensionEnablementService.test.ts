@@ -4,23 +4,23 @@ import assert from 'assert';
  *  Copyright (c) Microsoft Corporation. All rights reserved.
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
-import { asPromise } from '@/vs/base/common/async.js';
-import { encodeHex, VSBuffer } from '@/vs/base/common/buffer.js';
-import { IStringDictionary } from '@/vs/base/common/collections.js';
-import { handleAsync } from '@/vs/base/common/errors.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { Schemas } from '@/vs/base/common/network.js';
-import { isUndefinedOrNull } from '@/vs/base/common/types.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { asPromise } from '@/base/common/async.js';
+import { encodeHex, VSBuffer } from '@/base/common/buffer.js';
+import { IStringDictionary } from '@/base/common/collections.js';
+import { handleAsync } from '@/base/common/errors.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { Schemas } from '@/base/common/network.js';
+import { isUndefinedOrNull } from '@/base/common/types.js';
+import { URI } from '@/base/common/uri.js';
 import { mock, upcastPartial } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import {
     IConfigurationChangeEvent,
     IConfigurationService
-} from '@/vs/platform/configuration/common/configuration.js';
-import { AllowedExtensionsService } from '@/vs/platform/extensionManagement/common/allowedExtensionsService.js';
-import { GlobalExtensionEnablementService } from '@/vs/platform/extensionManagement/common/extensionEnablementService.js';
+} from '@/platform/configuration/common/configuration.js';
+import { AllowedExtensionsService } from '@/platform/extensionManagement/common/allowedExtensionsService.js';
+import { GlobalExtensionEnablementService } from '@/platform/extensionManagement/common/extensionEnablementService.js';
 import {
     AllowedExtensionsConfigKey,
     DidUninstallExtensionEvent,
@@ -33,8 +33,8 @@ import {
     InstallExtensionResult,
     InstallOperation,
     UninstallExtensionEvent
-} from '@/vs/platform/extensionManagement/common/extensionManagement.js';
-import { areSameExtensions } from '@/vs/platform/extensionManagement/common/extensionManagementUtil.js';
+} from '@/platform/extensionManagement/common/extensionManagement.js';
+import { areSameExtensions } from '@/platform/extensionManagement/common/extensionManagementUtil.js';
 import {
     EXTENSIONS_AGENTS_WINDOW_AUTO_ENABLE,
     EXTENSIONS_AGENTS_WINDOW_AUTO_ENABLE_EXTENSIONS,
@@ -44,43 +44,43 @@ import {
     IExtensionContributions,
     IExtensionIdentifier,
     IExtensionManifest
-} from '@/vs/platform/extensions/common/extensions.js';
-import { IFileService } from '@/vs/platform/files/common/files.js';
-import { FileService } from '@/vs/platform/files/common/fileService.js';
-import { ILogService, NullLogService } from '@/vs/platform/log/common/log.js';
-import { INotificationService } from '@/vs/platform/notification/common/notification.js';
-import { IProductService } from '@/vs/platform/product/common/productService.js';
-import { IRemoteAuthorityResolverService } from '@/vs/platform/remote/common/remoteAuthorityResolver.js';
+} from '@/platform/extensions/common/extensions.js';
+import { IFileService } from '@/platform/files/common/files.js';
+import { FileService } from '@/platform/files/common/fileService.js';
+import { ILogService, NullLogService } from '@/platform/log/common/log.js';
+import { INotificationService } from '@/platform/notification/common/notification.js';
+import { IProductService } from '@/platform/product/common/productService.js';
+import { IRemoteAuthorityResolverService } from '@/platform/remote/common/remoteAuthorityResolver.js';
 import {
     InMemoryStorageService,
     IStorageService,
     StorageScope,
     StorageTarget
-} from '@/vs/platform/storage/common/storage.js';
+} from '@/platform/storage/common/storage.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 import { TestNotificationService } from '@web/tests/editor/platform/notification/common/testNotificationService.js';
 import { TestWorkspace, Workspace } from '@web/tests/editor/platform/workspace/common/testWorkspace.js';
-import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
-import { UriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentityService.js';
-import { ICanonicalUriService } from '@/vs/platform/workspace/common/canonicalUri.js';
+import { IUriIdentityService } from '@/platform/uriIdentity/common/uriIdentity.js';
+import { UriIdentityService } from '@/platform/uriIdentity/common/uriIdentityService.js';
+import { ICanonicalUriService } from '@/platform/workspace/common/canonicalUri.js';
 import {
     IWorkspace,
     IWorkspaceContextService,
     toWorkspaceFolder,
     WorkbenchState
-} from '@/vs/platform/workspace/common/workspace.js';
+} from '@/platform/workspace/common/workspace.js';
 import {
     IWorkspaceTrustEnablementService,
     IWorkspaceTrustManagementService,
     IWorkspaceTrustRequestService,
     WorkspaceTrustRequestOptions
-} from '@/vs/platform/workspace/common/workspaceTrust.js';
+} from '@/platform/workspace/common/workspaceTrust.js';
 import * as sinon from 'sinon';
 
-import { ExtensionEnablementWorkspaceTrustTransitionParticipant } from '@/vs/workbench/contrib/extensions/browser/extensionEnablementWorkspaceTrustTransitionParticipant.js';
-import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
-import { ExtensionEnablementService } from '@/vs/workbench/services/extensionManagement/browser/extensionEnablementService.js';
+import { ExtensionEnablementWorkspaceTrustTransitionParticipant } from '@/workbench/contrib/extensions/browser/extensionEnablementWorkspaceTrustTransitionParticipant.js';
+import { IWorkbenchEnvironmentService } from '@/workbench/services/environment/common/environmentService.js';
+import { ExtensionEnablementService } from '@/workbench/services/extensionManagement/browser/extensionEnablementService.js';
 import {
     DidChangeProfileEvent,
     EnablementState,
@@ -88,20 +88,20 @@ import {
     IExtensionManagementServer,
     IExtensionManagementServerService,
     IProfileAwareExtensionManagementService
-} from '@/vs/workbench/services/extensionManagement/common/extensionManagement.js';
+} from '@/workbench/services/extensionManagement/common/extensionManagement.js';
 import {
     ExtensionManifestPropertiesService,
     EXTENSIONS_SUPPORT_AGENTS_WINDOW,
     IExtensionManifestPropertiesService
-} from '@/vs/workbench/services/extensions/common/extensionManifestPropertiesService.js';
-import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
-import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
-import { ILifecycleService } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
-import { CanonicalUriService } from '@/vs/workbench/services/workspaces/common/canonicalUriService.js';
+} from '@/workbench/services/extensions/common/extensionManifestPropertiesService.js';
+import { IExtensionService } from '@/workbench/services/extensions/common/extensions.js';
+import { IHostService } from '@/workbench/services/host/browser/host.js';
+import { ILifecycleService } from '@/workbench/services/lifecycle/common/lifecycle.js';
+import { CanonicalUriService } from '@/workbench/services/workspaces/common/canonicalUriService.js';
 import {
     WORKSPACE_TRUST_STORAGE_KEY,
     WorkspaceTrustManagementService
-} from '@/vs/workbench/services/workspaces/common/workspaceTrust.js';
+} from '@/workbench/services/workspaces/common/workspaceTrust.js';
 import { TestLifecycleService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 import {
     TestContextService,

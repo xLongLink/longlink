@@ -3,10 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { MetadataConsts, StandardTokenType } from '@/vs/editor/common/encodedTokenAttributes.js';
-import { createScopedLineTokens, ScopedLineTokens } from '@/vs/editor/common/languages/supports.js';
-import { LanguageIdCodec } from '@/vs/editor/common/services/languagesRegistry.js';
-import { LineTokens } from '@/vs/editor/common/tokens/lineTokens.js';
+import { MetadataConsts, StandardTokenType } from '@/editor/common/encodedTokenAttributes.js';
+import { createScopedLineTokens, ScopedLineTokens } from '@/editor/common/languages/supports.js';
+import { LanguageIdCodec } from '@/editor/common/services/languagesRegistry.js';
+import { LineTokens } from '@/editor/common/tokens/lineTokens.js';
 
 export interface TokenText {
     text: string;

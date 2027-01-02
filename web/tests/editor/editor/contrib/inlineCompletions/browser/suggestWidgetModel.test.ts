@@ -5,43 +5,43 @@
 
 import assert from 'assert';
 
-import { ModifierKeyEmitter } from '@/vs/base/browser/dom.js';
-import { asPromise, timeout } from '@/vs/base/common/async.js';
-import { setUnexpectedErrorHandler } from '@/vs/base/common/errors.js';
-import { Event } from '@/vs/base/common/event.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { autorun } from '@/vs/base/common/observable.js';
+import { ModifierKeyEmitter } from '@/base/browser/dom.js';
+import { asPromise, timeout } from '@/base/common/async.js';
+import { setUnexpectedErrorHandler } from '@/base/common/errors.js';
+import { Event } from '@/base/common/event.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { autorun } from '@/base/common/observable.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { runWithFakedTimers } from '@web/tests/editor/core/common/timeTravelScheduler.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IAccessibilitySignalService } from '@/vs/platform/accessibilitySignal/browser/accessibilitySignalService.js';
-import { IMenu, IMenuService } from '@/vs/platform/actions/common/actions.js';
-import { IDefaultAccountService } from '@/vs/platform/defaultAccount/common/defaultAccount.js';
-import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { ILabelService } from '@/vs/platform/label/common/label.js';
-import { ILogService, NullLogService } from '@/vs/platform/log/common/log.js';
-import { InMemoryStorageService, IStorageService } from '@/vs/platform/storage/common/storage.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
-import { NullTelemetryService } from '@/vs/platform/telemetry/common/telemetryUtils.js';
+import { IAccessibilitySignalService } from '@/platform/accessibilitySignal/browser/accessibilitySignalService.js';
+import { IMenu, IMenuService } from '@/platform/actions/common/actions.js';
+import { IDefaultAccountService } from '@/platform/defaultAccount/common/defaultAccount.js';
+import { ServiceCollection } from '@/platform/instantiation/common/serviceCollection.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { ILabelService } from '@/platform/label/common/label.js';
+import { ILogService, NullLogService } from '@/platform/log/common/log.js';
+import { InMemoryStorageService, IStorageService } from '@/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
+import { NullTelemetryService } from '@/platform/telemetry/common/telemetryUtils.js';
 import { MockKeybindingService } from '@web/tests/editor/platform/keybinding/common/mockKeybindingService.js';
-import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
+import { IWorkspaceContextService } from '@/platform/workspace/common/workspace.js';
 
-import { Range } from '@/vs/editor/common/core/range.js';
+import { Range } from '@/editor/common/core/range.js';
 import {
     CompletionItemKind,
     CompletionItemProvider,
     InlineCompletionsProvider
-} from '@/vs/editor/common/languages.js';
-import { IEditorWorkerService } from '@/vs/editor/common/services/editorWorker.js';
-import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
-import { LanguageFeaturesService } from '@/vs/editor/common/services/languageFeaturesService.js';
-import { ViewModel } from '@/vs/editor/common/viewModel/viewModelImpl.js';
-import { InlineCompletionsController } from '@/vs/editor/contrib/inlineCompletions/browser/controller/inlineCompletionsController.js';
-import { InlineCompletionsModel } from '@/vs/editor/contrib/inlineCompletions/browser/model/inlineCompletionsModel.js';
+} from '@/editor/common/languages.js';
+import { IEditorWorkerService } from '@/editor/common/services/editorWorker.js';
+import { ILanguageFeaturesService } from '@/editor/common/services/languageFeatures.js';
+import { LanguageFeaturesService } from '@/editor/common/services/languageFeaturesService.js';
+import { ViewModel } from '@/editor/common/viewModel/viewModelImpl.js';
+import { InlineCompletionsController } from '@/editor/contrib/inlineCompletions/browser/controller/inlineCompletionsController.js';
+import { InlineCompletionsModel } from '@/editor/contrib/inlineCompletions/browser/model/inlineCompletionsModel.js';
 import { InlineSuggestionsView } from '@/ui/editor/inlineCompletions/view/inlineSuggestionsView.js';
-import { SuggestController } from '@/vs/editor/contrib/suggest/browser/suggestController.js';
-import { ISuggestMemoryService } from '@/vs/editor/contrib/suggest/browser/suggestMemory.js';
+import { SuggestController } from '@/editor/contrib/suggest/browser/suggestController.js';
+import { ISuggestMemoryService } from '@/editor/contrib/suggest/browser/suggestMemory.js';
 import {
     ITestCodeEditor,
     TestCodeEditorInstantiationOptions,

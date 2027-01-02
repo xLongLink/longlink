@@ -5,19 +5,19 @@
 
 import assert from 'assert';
 
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { SyncDescriptor } from '@/vs/platform/instantiation/common/descriptors.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IListService, WorkbenchListWidget } from '@/vs/platform/list/browser/listService.js';
+import { SyncDescriptor } from '@/platform/instantiation/common/descriptors.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IListService, WorkbenchListWidget } from '@/platform/list/browser/listService.js';
 
-import { resolveCommandsContext } from '@/vs/workbench/browser/parts/editor/editorCommandsContext.js';
-import { IEditorCommandsContext } from '@/vs/workbench/common/editor.js';
-import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
-import { EditorService } from '@/vs/workbench/services/editor/browser/editorService.js';
-import { GroupDirection, IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+import { resolveCommandsContext } from '@/workbench/browser/parts/editor/editorCommandsContext.js';
+import { IEditorCommandsContext } from '@/workbench/common/editor.js';
+import { EditorInput } from '@/workbench/common/editor/editorInput.js';
+import { EditorService } from '@/workbench/services/editor/browser/editorService.js';
+import { GroupDirection, IEditorGroupsService } from '@/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/workbench/services/editor/common/editorService.js';
 import {
     createEditorPart,
     registerTestEditor,

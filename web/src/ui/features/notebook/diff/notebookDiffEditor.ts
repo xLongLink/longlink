@@ -3,36 +3,36 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as DOM from '@/vs/base/browser/dom.js';
-import { IMouseWheelEvent, StandardMouseEvent } from '@/vs/base/browser/mouseEvent.js';
-import { PixelRatio } from '@/vs/base/browser/pixelRatio.js';
-import { SequencerByKey } from '@/vs/base/common/async.js';
-import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { DisposableStore, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { IObservable, observableValue } from '@/vs/base/common/observable.js';
-import { URI } from '@/vs/base/common/uri.js';
-import { generateUuid } from '@/vs/base/common/uuid.js';
-import * as nls from '@/vs/nls.js';
-import { FontMeasurements } from '@/vs/editor/browser/config/fontMeasurements.js';
-import { IEditorOptions as ICodeEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
-import { FontInfo } from '@/vs/editor/common/config/fontInfo.js';
-import { createBareFontInfoFromRawSettings } from '@/vs/editor/common/config/fontInfoFromSettings.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IEditorOptions } from '@/vs/platform/editor/common/editor.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { registerZIndex, ZIndex } from '@/vs/platform/layout/browser/zIndexRegistry.js';
-import { IStorageService } from '@/vs/platform/storage/common/storage.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import * as DOM from '@/base/browser/dom.js';
+import { IMouseWheelEvent, StandardMouseEvent } from '@/base/browser/mouseEvent.js';
+import { PixelRatio } from '@/base/browser/pixelRatio.js';
+import { SequencerByKey } from '@/base/common/async.js';
+import { CancellationToken, CancellationTokenSource } from '@/base/common/cancellation.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { DisposableStore, IDisposable, toDisposable } from '@/base/common/lifecycle.js';
+import { IObservable, observableValue } from '@/base/common/observable.js';
+import { URI } from '@/base/common/uri.js';
+import { generateUuid } from '@/base/common/uuid.js';
+import * as nls from '@/nls.js';
+import { FontMeasurements } from '@/editor/browser/config/fontMeasurements.js';
+import { IEditorOptions as ICodeEditorOptions } from '@/editor/common/config/editorOptions.js';
+import { FontInfo } from '@/editor/common/config/fontInfo.js';
+import { createBareFontInfoFromRawSettings } from '@/editor/common/config/fontInfoFromSettings.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IEditorOptions } from '@/platform/editor/common/editor.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { registerZIndex, ZIndex } from '@/platform/layout/browser/zIndexRegistry.js';
+import { IStorageService } from '@/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
 import {
     diffDiagonalFill,
     editorBackground,
     focusBorder,
     foreground
-} from '@/vs/platform/theme/common/colorRegistry.js';
-import { IThemeService, registerThemingParticipant } from '@/vs/platform/theme/common/themeService.js';
+} from '@/platform/theme/common/colorRegistry.js';
+import { IThemeService, registerThemingParticipant } from '@/platform/theme/common/themeService.js';
 
 import { EditorPane } from '@/ui/workbench/parts/editor/editorPane.js';
 import {
@@ -44,19 +44,19 @@ import {
     IEditorPaneSelectionChangeEvent,
     IEditorPaneWithScrolling,
     IEditorPaneWithSelection
-} from '@/vs/workbench/common/editor.js';
-import { IEditorGroup } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
+} from '@/workbench/common/editor.js';
+import { IEditorGroup } from '@/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService } from '@/workbench/services/editor/common/editorService.js';
 import {
     CellUri,
     INotebookDiffEditorModel,
     NOTEBOOK_DIFF_EDITOR_ID,
     NotebookSetting
-} from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
-import { NotebookDiffEditorInput } from '@/vs/workbench/contrib/notebook/common/notebookDiffEditorInput.js';
-import { cellIndexesToRanges, cellRangesToIndexes } from '@/vs/workbench/contrib/notebook/common/notebookRange.js';
-import { INotebookService } from '@/vs/workbench/contrib/notebook/common/notebookService.js';
-import { INotebookEditorWorkerService } from '@/vs/workbench/contrib/notebook/common/services/notebookWorkerService.js';
+} from '@/workbench/contrib/notebook/common/notebookCommon.js';
+import { NotebookDiffEditorInput } from '@/workbench/contrib/notebook/common/notebookDiffEditorInput.js';
+import { cellIndexesToRanges, cellRangesToIndexes } from '@/workbench/contrib/notebook/common/notebookRange.js';
+import { INotebookService } from '@/workbench/contrib/notebook/common/notebookService.js';
+import { INotebookEditorWorkerService } from '@/workbench/contrib/notebook/common/services/notebookWorkerService.js';
 import {
     CellEditState,
     ICellOutputViewModel,
@@ -65,19 +65,19 @@ import {
     IInsetRenderOutput,
     INotebookEditorCreationOptions,
     INotebookEditorOptions
-} from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+} from '@/workbench/contrib/notebook/browser/notebookBrowser.js';
 import { getDefaultNotebookCreationOptions } from '@/ui/features/notebook/notebookEditorWidget.js';
-import { NotebookOptions } from '@/vs/workbench/contrib/notebook/browser/notebookOptions.js';
-import { NotebookLayoutInfo } from '@/vs/workbench/contrib/notebook/browser/notebookViewEvents.js';
+import { NotebookOptions } from '@/workbench/contrib/notebook/browser/notebookOptions.js';
+import { NotebookLayoutInfo } from '@/workbench/contrib/notebook/browser/notebookViewEvents.js';
 import { BackLayerWebView, INotebookDelegateForWebview } from '@/ui/features/notebook/view/renderers/backLayerWebView.js';
 import {
     DiffElementCellViewModelBase,
     IDiffElementViewModelBase,
     SideBySideDiffElementViewModel
-} from '@/vs/workbench/contrib/notebook/browser/diff/diffElementViewModel.js';
-import { DiffNestedCellViewModel } from '@/vs/workbench/contrib/notebook/browser/diff/diffNestedCellViewModel.js';
-import { DiffEditorHeightCalculatorService, IDiffEditorHeightCalculatorService } from '@/vs/workbench/contrib/notebook/browser/diff/editorHeightCalculator.js';
-import { NotebookDiffEditorEventDispatcher, NotebookDiffLayoutChangedEvent } from '@/vs/workbench/contrib/notebook/browser/diff/eventDispatcher.js';
+} from '@/workbench/contrib/notebook/browser/diff/diffElementViewModel.js';
+import { DiffNestedCellViewModel } from '@/workbench/contrib/notebook/browser/diff/diffNestedCellViewModel.js';
+import { DiffEditorHeightCalculatorService, IDiffEditorHeightCalculatorService } from '@/workbench/contrib/notebook/browser/diff/editorHeightCalculator.js';
+import { NotebookDiffEditorEventDispatcher, NotebookDiffLayoutChangedEvent } from '@/workbench/contrib/notebook/browser/diff/eventDispatcher.js';
 import { NotebookInlineDiffWidget } from '@/ui/features/notebook/diff/inlineDiff/notebookInlineDiffWidget.js';
 import {
     DIFF_CELL_MARGIN,
@@ -85,7 +85,7 @@ import {
     IDiffCellInfo,
     INotebookDiffViewModel,
     INotebookTextDiffEditor
-} from '@/vs/workbench/contrib/notebook/browser/diff/notebookDiffEditorBrowser.js';
+} from '@/workbench/contrib/notebook/browser/diff/notebookDiffEditorBrowser.js';
 import {
     CellDiffPlaceholderRenderer,
     CellDiffSideBySideRenderer,
@@ -95,7 +95,7 @@ import {
     NotebookTextDiffList
 } from '@/ui/features/notebook/diff/notebookDiffList.js';
 import { NotebookDiffOverviewRuler } from '@/ui/features/notebook/diff/notebookDiffOverviewRuler.js';
-import { NotebookDiffViewModel } from '@/vs/workbench/contrib/notebook/browser/diff/notebookDiffViewModel.js';
+import { NotebookDiffViewModel } from '@/workbench/contrib/notebook/browser/diff/notebookDiffViewModel.js';
 
 const $ = DOM.$;
 

@@ -3,31 +3,31 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { DragAndDropObserver, getWindow } from '@/vs/base/browser/dom.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { isWeb } from '@/vs/base/common/platform.js';
-import * as nls from '@/vs/nls.js';
-import { ILocalizedString } from '@/vs/platform/action/common/action.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
-import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { ILabelService } from '@/vs/platform/label/common/label.js';
-import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
-import { listDropOverBackground } from '@/vs/platform/theme/common/colorRegistry.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { DragAndDropObserver, getWindow } from '@/base/browser/dom.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { isWeb } from '@/base/common/platform.js';
+import * as nls from '@/nls.js';
+import { ILocalizedString } from '@/platform/action/common/action.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/platform/contextview/browser/contextView.js';
+import { IHoverService } from '@/platform/hover/browser/hover.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { ILabelService } from '@/platform/label/common/label.js';
+import { IOpenerService } from '@/platform/opener/common/opener.js';
+import { listDropOverBackground } from '@/platform/theme/common/colorRegistry.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
 import {
     isTemporaryWorkspace,
     IWorkspaceContextService,
     WorkbenchState
-} from '@/vs/platform/workspace/common/workspace.js';
+} from '@/platform/workspace/common/workspace.js';
 
-import { ResourcesDropHandler } from '@/vs/workbench/browser/dnd.js';
+import { ResourcesDropHandler } from '@/workbench/browser/dnd.js';
 import { ViewPane } from '@/ui/workbench/parts/views/viewPane.js';
 import { IViewletViewOptions } from '@/ui/workbench/parts/views/viewsViewlet.js';
-import { IViewDescriptorService } from '@/vs/workbench/common/views.js';
+import { IViewDescriptorService } from '@/workbench/common/views.js';
 
 export class EmptyView extends ViewPane {
     static readonly ID: string = 'workbench.explorer.emptyView';

@@ -6,10 +6,10 @@
 import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IClipboardService } from '@/vs/platform/clipboard/common/clipboardService.js';
+import { IClipboardService } from '@/platform/clipboard/common/clipboardService.js';
 import { TestClipboardService } from '@web/tests/editor/platform/clipboard/common/testClipboardService.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
-import { defaultInputBoxStyles, defaultToggleStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
+import { defaultInputBoxStyles, defaultToggleStyles } from '@/platform/theme/browser/defaultStyles.js';
 
 import { SearchWidget } from '@/ui/features/search/searchWidget.js';
 import { workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';

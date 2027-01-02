@@ -4,9 +4,9 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { getActionViewItemProvider } from '@/ui/features/scm/statusBarActionViewItem.js';
-import { handleAsync, onUnexpectedError } from '@/vs/base/common/errors.js';
+import { handleAsync, onUnexpectedError } from '@/base/common/errors.js';
 import '@/ui/features/scm/media/scm.css';
-import { $, append } from '@/vs/base/browser/dom.js';
+import { $, append } from '@/base/browser/dom.js';
 import { IActionViewItemProvider } from '@/ui/base/actionbar/actionbar.js';
 import { IconLabel } from '@/ui/base/iconLabel/iconLabel.js';
 import { IIdentityProvider, IListVirtualDelegate } from '@/ui/base/list/list.js';
@@ -21,46 +21,46 @@ import {
     ITreeEvent,
     ITreeNode
 } from '@/ui/base/tree/tree.js';
-import { Sequencer, Throttler } from '@/vs/base/common/async.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { fromNow } from '@/vs/base/common/date.js';
-import { FuzzyScore } from '@/vs/base/common/fuzzyScorer.js';
-import { Iterable } from '@/vs/base/common/iterator.js';
+import { Sequencer, Throttler } from '@/base/common/async.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { fromNow } from '@/base/common/date.js';
+import { FuzzyScore } from '@/base/common/fuzzyScorer.js';
+import { Iterable } from '@/base/common/iterator.js';
 import {
     combinedDisposable,
     Disposable,
     DisposableMap,
     DisposableStore,
     IDisposable
-} from '@/vs/base/common/lifecycle.js';
-import { autorun, IObservable, observableSignalFromEvent, runOnChange } from '@/vs/base/common/observable.js';
-import { basename } from '@/vs/base/common/resources.js';
-import { IResourceNode, ResourceTree } from '@/vs/base/common/resourceTree.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import { URI } from '@/vs/base/common/uri.js';
-import { localize } from '@/vs/nls.js';
+} from '@/base/common/lifecycle.js';
+import { autorun, IObservable, observableSignalFromEvent, runOnChange } from '@/base/common/observable.js';
+import { basename } from '@/base/common/resources.js';
+import { IResourceNode, ResourceTree } from '@/base/common/resourceTree.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import { URI } from '@/base/common/uri.js';
+import { localize } from '@/nls.js';
 import { WorkbenchToolBar } from '@/ui/base/actions/toolbar.js';
-import { IMenuService, MenuId } from '@/vs/platform/actions/common/actions.js';
-import { ICommandService } from '@/vs/platform/commands/common/commands.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
-import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { IOpenEvent, WorkbenchCompressibleAsyncDataTree } from '@/vs/platform/list/browser/listService.js';
-import { observableConfigValue } from '@/vs/platform/observable/common/platformObservableUtils.js';
-import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
-import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { IMenuService, MenuId } from '@/platform/actions/common/actions.js';
+import { ICommandService } from '@/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/platform/contextview/browser/contextView.js';
+import { IHoverService } from '@/platform/hover/browser/hover.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { IOpenEvent, WorkbenchCompressibleAsyncDataTree } from '@/platform/list/browser/listService.js';
+import { observableConfigValue } from '@/platform/observable/common/platformObservableUtils.js';
+import { IOpenerService } from '@/platform/opener/common/opener.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
 
 import { IViewPaneOptions, ViewPane } from '@/ui/workbench/parts/views/viewPane.js';
-import { IViewDescriptorService } from '@/vs/workbench/common/views.js';
-import { SCMArtifactGroupTreeElement, SCMArtifactTreeElement } from '@/vs/workbench/contrib/scm/common/artifact.js';
-import { ISCMRepository, ISCMRepositorySelectionMode, ISCMService, ISCMViewService } from '@/vs/workbench/contrib/scm/common/scm.js';
+import { IViewDescriptorService } from '@/workbench/common/views.js';
+import { SCMArtifactGroupTreeElement, SCMArtifactTreeElement } from '@/workbench/contrib/scm/common/artifact.js';
+import { ISCMRepository, ISCMRepositorySelectionMode, ISCMService, ISCMViewService } from '@/workbench/contrib/scm/common/scm.js';
 import { RepositoryActionRunner, RepositoryRenderer } from '@/ui/features/scm/scmRepositoryRenderer.js';
-import { SCMViewService } from '@/vs/workbench/contrib/scm/browser/scmViewService.js';
+import { SCMViewService } from '@/workbench/contrib/scm/browser/scmViewService.js';
 import {
     collectContextMenuActions,
     connectPrimaryMenu,
@@ -68,7 +68,7 @@ import {
     isSCMArtifactNode,
     isSCMArtifactTreeElement,
     isSCMRepository
-} from '@/vs/workbench/contrib/scm/browser/util.js';
+} from '@/workbench/contrib/scm/browser/util.js';
 
 type TreeElement =
     | ISCMRepository

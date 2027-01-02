@@ -3,27 +3,27 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@/vs/base/browser/dom.js';
-import { disposableTimeout } from '@/vs/base/common/async.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { Disposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
-import { noBreakWhitespace } from '@/vs/base/common/strings.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
+import * as dom from '@/base/browser/dom.js';
+import { disposableTimeout } from '@/base/common/async.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { Disposable, MutableDisposable } from '@/base/common/lifecycle.js';
+import { noBreakWhitespace } from '@/base/common/strings.js';
+import { ThemeIcon } from '@/base/common/themables.js';
 import '@/ui/editor/inlineProgress/inlineProgressWidget.css';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
 
 import {
     ContentWidgetPositionPreference,
     ICodeEditor,
     IContentWidget,
     IContentWidgetPosition
-} from '@/vs/editor/browser/editorBrowser.js';
-import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
-import { IPosition } from '@/vs/editor/common/core/position.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { IEditorDecorationsCollection } from '@/vs/editor/common/editorCommon.js';
-import { TrackedRangeStickiness } from '@/vs/editor/common/model.js';
-import { ModelDecorationOptions } from '@/vs/editor/common/model/textModel.js';
+} from '@/editor/browser/editorBrowser.js';
+import { EditorOption } from '@/editor/common/config/editorOptions.js';
+import { IPosition } from '@/editor/common/core/position.js';
+import { Range } from '@/editor/common/core/range.js';
+import { IEditorDecorationsCollection } from '@/editor/common/editorCommon.js';
+import { TrackedRangeStickiness } from '@/editor/common/model.js';
+import { ModelDecorationOptions } from '@/editor/common/model/textModel.js';
 
 const inlineProgressDecoration = ModelDecorationOptions.register({
     description: 'inline-progress-widget',

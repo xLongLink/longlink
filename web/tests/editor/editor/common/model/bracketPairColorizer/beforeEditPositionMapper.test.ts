@@ -5,22 +5,22 @@
 
 import assert from 'assert';
 
-import { splitLines } from '@/vs/base/common/strings.js';
+import { splitLines } from '@/base/common/strings.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { Position } from '@/vs/editor/common/core/position.js';
-import { IRange, Range } from '@/vs/editor/common/core/range.js';
+import { Position } from '@/editor/common/core/position.js';
+import { IRange, Range } from '@/editor/common/core/range.js';
 import {
     BeforeEditPositionMapper,
     TextEditInfo
-} from '@/vs/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/beforeEditPositionMapper.js';
+} from '@/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/beforeEditPositionMapper.js';
 import {
     Length,
     lengthOfString,
     lengthToObj,
     lengthToPosition,
     toLength
-} from '@/vs/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/length.js';
+} from '@/editor/common/model/bracketPairsTextModelPart/bracketPairsTree/length.js';
 
 suite('Bracket Pair Colorizer - BeforeEditPositionMapper', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

@@ -4,38 +4,38 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@/ui/features/codeEditor/emptyTextEditorHint/emptyTextEditorHint.css';
-import { $, addDisposableListener, getActiveWindow } from '@/vs/base/browser/dom.js';
-import { IContentActionHandler, renderFormattedText } from '@/vs/base/browser/formattedTextRenderer.js';
-import { StandardMouseEvent } from '@/vs/base/browser/mouseEvent.js';
+import { $, addDisposableListener, getActiveWindow } from '@/base/browser/dom.js';
+import { IContentActionHandler, renderFormattedText } from '@/base/browser/formattedTextRenderer.js';
+import { StandardMouseEvent } from '@/base/browser/mouseEvent.js';
 import { status } from '@/ui/base/aria/aria.js';
-import { WorkbenchActionExecutedClassification, WorkbenchActionExecutedEvent } from '@/vs/base/common/actions.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Event } from '@/vs/base/common/event.js';
-import { Disposable } from '@/vs/base/common/lifecycle.js';
-import { localize } from '@/vs/nls.js';
+import { WorkbenchActionExecutedClassification, WorkbenchActionExecutedEvent } from '@/base/common/actions.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { Event } from '@/base/common/event.js';
+import { Disposable } from '@/base/common/lifecycle.js';
+import { localize } from '@/nls.js';
 import {
     ContentWidgetPositionPreference,
     ICodeEditor,
     IContentWidget,
     IContentWidgetPosition
-} from '@/vs/editor/browser/editorBrowser.js';
-import { ConfigurationChangedEvent, EditorOption } from '@/vs/editor/common/config/editorOptions.js';
-import { Position } from '@/vs/editor/common/core/position.js';
-import { ICommandService } from '@/vs/platform/commands/common/commands.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
-import { ChangeLanguageAction } from '@/vs/workbench/browser/parts/editor/editorStatus.js';
-import { IUntitledDocumentTelemetryService } from '@/vs/workbench/services/untitled/common/untitledDocumentTelemetry.js';
-import { AccessibilityVerbositySettingId } from '@/vs/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
-import { EmptyEditorHintReopener, markdownEditorId } from '@/vs/workbench/contrib/codeEditor/browser/emptyTextEditorHint/emptyEditorHintReopen.js';
+} from '@/editor/browser/editorBrowser.js';
+import { ConfigurationChangedEvent, EditorOption } from '@/editor/common/config/editorOptions.js';
+import { Position } from '@/editor/common/core/position.js';
+import { ICommandService } from '@/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextMenuService } from '@/platform/contextview/browser/contextView.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
+import { ChangeLanguageAction } from '@/workbench/browser/parts/editor/editorStatus.js';
+import { IUntitledDocumentTelemetryService } from '@/workbench/services/untitled/common/untitledDocumentTelemetry.js';
+import { AccessibilityVerbositySettingId } from '@/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
+import { EmptyEditorHintReopener, markdownEditorId } from '@/workbench/contrib/codeEditor/browser/emptyTextEditorHint/emptyEditorHintReopen.js';
 import {
     EmptyEditorHintAction,
     EmptyEditorHintVariant,
     logEmptyEditorHintEvent
-} from '@/vs/workbench/contrib/codeEditor/browser/emptyTextEditorHint/emptyTextEditorHintTelemetry.js';
+} from '@/workbench/contrib/codeEditor/browser/emptyTextEditorHint/emptyTextEditorHintTelemetry.js';
 
 export const emptyTextEditorHintSetting = 'workbench.editor.empty.hint';
 

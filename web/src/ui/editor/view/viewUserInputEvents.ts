@@ -3,18 +3,18 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
-import { IMouseWheelEvent } from '@/vs/base/browser/mouseEvent.js';
+import { IKeyboardEvent } from '@/base/browser/keyboardEvent.js';
+import { IMouseWheelEvent } from '@/base/browser/mouseEvent.js';
 
-import { ICoordinatesConverter } from '@/vs/editor/common/coordinatesConverter.js';
-import { Position } from '@/vs/editor/common/core/position.js';
+import { ICoordinatesConverter } from '@/editor/common/coordinatesConverter.js';
+import { Position } from '@/editor/common/core/position.js';
 import {
     IEditorMouseEvent,
     IMouseTarget,
     IMouseTargetViewZoneData,
     IPartialEditorMouseEvent,
     MouseTargetType
-} from '@/vs/editor/browser/editorBrowser.js';
+} from '@/editor/browser/editorBrowser.js';
 
 export interface EventCallback<T> {
     (event: T): void;

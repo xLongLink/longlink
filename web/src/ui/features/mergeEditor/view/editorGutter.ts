@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { h, reset } from '@/vs/base/browser/dom.js';
-import { Disposable, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { h, reset } from '@/base/browser/dom.js';
+import { Disposable, IDisposable, toDisposable } from '@/base/common/lifecycle.js';
 import {
     autorun,
     IReader,
@@ -12,10 +12,10 @@ import {
     observableSignal,
     observableSignalFromEvent,
     transaction
-} from '@/vs/base/common/observable.js';
+} from '@/base/common/observable.js';
 import { CodeEditorWidget } from '@/ui/editor/widget/codeEditor/codeEditorWidget.js';
 
-import { MergeEditorLineRange } from '@/vs/workbench/contrib/mergeEditor/browser/model/lineRange.js';
+import { MergeEditorLineRange } from '@/workbench/contrib/mergeEditor/browser/model/lineRange.js';
 
 export class EditorGutter<T extends IGutterItemInfo = IGutterItemInfo> extends Disposable {
     private readonly scrollTop;

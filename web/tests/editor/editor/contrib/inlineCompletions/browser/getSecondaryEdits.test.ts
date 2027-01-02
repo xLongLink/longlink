@@ -4,14 +4,14 @@ import assert from 'assert';
  *  Copyright (c) Microsoft Corporation. All rights reserved.
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
-import { asPromise } from '@/vs/base/common/async.js';
-import { isDefined } from '@/vs/base/common/types.js';
+import { asPromise } from '@/base/common/async.js';
+import { isDefined } from '@/base/common/types.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { TextEdit, TextReplacement } from '@/vs/editor/common/core/edits/textEdit.js';
-import { Position } from '@/vs/editor/common/core/position.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { getSecondaryEdits } from '@/vs/editor/contrib/inlineCompletions/browser/model/inlineCompletionsModel.js';
+import { TextEdit, TextReplacement } from '@/editor/common/core/edits/textEdit.js';
+import { Position } from '@/editor/common/core/position.js';
+import { Range } from '@/editor/common/core/range.js';
+import { getSecondaryEdits } from '@/editor/contrib/inlineCompletions/browser/model/inlineCompletionsModel.js';
 import { createTextModel } from '@web/tests/editor/editor/common/testTextModel.js';
 
 suite('getSecondaryEdits', () => {

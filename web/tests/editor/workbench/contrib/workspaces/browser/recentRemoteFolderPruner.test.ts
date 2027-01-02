@@ -5,18 +5,18 @@
 
 import assert from 'assert';
 
-import { asPromise } from '@/vs/base/common/async.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { asPromise } from '@/base/common/async.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import {
     FileOperationError,
     FileOperationResult,
     IFileStatWithPartialMetadata
-} from '@/vs/platform/files/common/files.js';
+} from '@/platform/files/common/files.js';
 import { testWorkspace } from '@web/tests/editor/platform/workspace/common/testWorkspace.js';
-import { IWorkspacesService } from '@/vs/platform/workspaces/common/workspaces.js';
+import { IWorkspacesService } from '@/platform/workspaces/common/workspaces.js';
 
-import { pruneRecentRemoteFolderIfMissing } from '@/vs/workbench/contrib/workspaces/browser/recentRemoteFolderPruner.js';
+import { pruneRecentRemoteFolderIfMissing } from '@/workbench/contrib/workspaces/browser/recentRemoteFolderPruner.js';
 import { TestContextService, TestFileService } from '@web/tests/editor/workbench/common/workbenchTestServices.js';
 
 class StubFileService extends TestFileService {

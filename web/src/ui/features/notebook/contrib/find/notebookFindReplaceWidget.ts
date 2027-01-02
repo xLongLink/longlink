@@ -3,9 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@/vs/base/browser/dom.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import * as nls from '@/vs/nls.js';
+import * as dom from '@/base/browser/dom.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import * as nls from '@/nls.js';
 import '@/ui/features/notebook/contrib/find/notebookFindReplaceWidget.css';
 import { ActionBar } from '@/ui/base/actionbar/actionbar.js';
 import { IActionViewItemOptions } from '@/ui/base/actionbar/actionViewItems.js';
@@ -19,17 +19,17 @@ import { ProgressBar } from '@/ui/base/progressbar/progressbar.js';
 import { ISashEvent, Orientation, Sash } from '@/ui/base/sash/sash.js';
 import { IToggleStyles, Toggle } from '@/ui/base/toggle/toggle.js';
 import { Widget } from '@/ui/base/widget.js';
-import { Action, ActionRunner, IAction, IActionRunner, Separator } from '@/vs/base/common/actions.js';
-import { Delayer } from '@/vs/base/common/async.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { Event } from '@/vs/base/common/event.js';
-import { IHistory } from '@/vs/base/common/history.js';
-import { KeyCode } from '@/vs/base/common/keyCodes.js';
-import { Disposable } from '@/vs/base/common/lifecycle.js';
-import { isSafari } from '@/vs/base/common/platform.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { FindReplaceState, FindReplaceStateChangedEvent } from '@/vs/editor/contrib/find/browser/findState.js';
+import { Action, ActionRunner, IAction, IActionRunner, Separator } from '@/base/common/actions.js';
+import { Delayer } from '@/base/common/async.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { Event } from '@/base/common/event.js';
+import { IHistory } from '@/base/common/history.js';
+import { KeyCode } from '@/base/common/keyCodes.js';
+import { Disposable } from '@/base/common/lifecycle.js';
+import { isSafari } from '@/base/common/platform.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import { Range } from '@/editor/common/core/range.js';
+import { FindReplaceState, FindReplaceStateChangedEvent } from '@/editor/contrib/find/browser/findState.js';
 import {
     findNextMatchIcon,
     findPreviousMatchIcon,
@@ -38,40 +38,40 @@ import {
     findSelectionIcon,
     SimpleButton
 } from '@/ui/editor/find/findWidget.js';
-import { parseReplaceString, ReplacePattern } from '@/vs/editor/contrib/find/browser/replacePattern.js';
+import { parseReplaceString, ReplacePattern } from '@/editor/contrib/find/browser/replacePattern.js';
 import { getActionBarActions } from '@/ui/base/actions/menuEntryActionViewItem.js';
-import { IMenu } from '@/vs/platform/actions/common/actions.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IContextMenuService, IContextViewService } from '@/vs/platform/contextview/browser/contextView.js';
+import { IMenu } from '@/platform/actions/common/actions.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IContextMenuService, IContextViewService } from '@/platform/contextview/browser/contextView.js';
 import { ContextScopedReplaceInput } from '@/ui/base/history/contextScopedHistoryWidget.js';
-import { registerAndCreateHistoryNavigationContext } from '@/vs/platform/history/browser/historyNavigation.js';
-import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { registerAndCreateHistoryNavigationContext } from '@/platform/history/browser/historyNavigation.js';
+import { IHoverService } from '@/platform/hover/browser/hover.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
 import {
     defaultInputBoxStyles,
     defaultProgressBarStyles,
     defaultToggleStyles
-} from '@/vs/platform/theme/browser/defaultStyles.js';
+} from '@/platform/theme/browser/defaultStyles.js';
 import {
     asCssVariable,
     inputActiveOptionBackground,
     inputActiveOptionBorder,
     inputActiveOptionForeground
-} from '@/vs/platform/theme/common/colorRegistry.js';
-import { registerIcon, widgetClose } from '@/vs/platform/theme/common/iconRegistry.js';
-import { registerThemingParticipant } from '@/vs/platform/theme/common/themeService.js';
+} from '@/platform/theme/common/colorRegistry.js';
+import { registerIcon, widgetClose } from '@/platform/theme/common/iconRegistry.js';
+import { registerThemingParticipant } from '@/platform/theme/common/themeService.js';
 
-import { NotebookFindScopeType, NotebookSetting } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
-import { ICellRange } from '@/vs/workbench/contrib/notebook/common/notebookRange.js';
+import { NotebookFindScopeType, NotebookSetting } from '@/workbench/contrib/notebook/common/notebookCommon.js';
+import { ICellRange } from '@/workbench/contrib/notebook/common/notebookRange.js';
 import {
     ICellModelDecorations,
     ICellModelDeltaDecorations,
     ICellViewModel,
     INotebookDeltaDecoration,
     INotebookEditor
-} from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
-import { NotebookFindFilters } from '@/vs/workbench/contrib/notebook/browser/contrib/find/findFilters.js';
+} from '@/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { NotebookFindFilters } from '@/workbench/contrib/notebook/browser/contrib/find/findFilters.js';
 import { IShowNotebookFindWidgetOptions } from '@/ui/features/notebook/contrib/find/notebookFindWidget.js';
 
 const NLS_FIND_INPUT_LABEL = nls.localize('label.find', 'Find');

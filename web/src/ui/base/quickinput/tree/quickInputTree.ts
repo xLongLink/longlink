@@ -4,9 +4,9 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { IObjectTreeElement, ITreeNode } from '@/ui/base/tree/tree.js';
-import { IMatch } from '@/vs/base/common/filters.js';
+import { IMatch } from '@/base/common/filters.js';
 
-import { IQuickTreeItem } from '@/vs/platform/quickinput/common/quickInput.js';
+import { IQuickTreeItem } from '@/platform/quickinput/common/quickInput.js';
 
 export interface IQuickTreeFilterData {
     readonly labelHighlights?: IMatch[];

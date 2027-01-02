@@ -3,30 +3,30 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@/vs/base/browser/dom.js';
-import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import * as dom from '@/base/browser/dom.js';
+import { StandardKeyboardEvent } from '@/base/browser/keyboardEvent.js';
 import * as aria from '@/ui/base/aria/aria.js';
 import { getBaseLayerHoverDelegate } from '@/ui/base/hover/hoverDelegate2.js';
 import { renderIcon } from '@/ui/base/iconLabel/iconLabels.js';
 import { IListRenderer, IListVirtualDelegate } from '@/ui/base/list/list.js';
 import { List } from '@/ui/base/list/listWidget.js';
-import * as arrays from '@/vs/base/common/arrays.js';
-import { DeferredPromise, raceCancellation } from '@/vs/base/common/async.js';
-import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Emitter } from '@/vs/base/common/event.js';
-import { KeyCode } from '@/vs/base/common/keyCodes.js';
-import { DisposableStore, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { StopWatch } from '@/vs/base/common/stopwatch.js';
-import { assertType, isDefined } from '@/vs/base/common/types.js';
+import * as arrays from '@/base/common/arrays.js';
+import { DeferredPromise, raceCancellation } from '@/base/common/async.js';
+import { CancellationToken, CancellationTokenSource } from '@/base/common/cancellation.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { Emitter } from '@/base/common/event.js';
+import { KeyCode } from '@/base/common/keyCodes.js';
+import { DisposableStore, IDisposable, toDisposable } from '@/base/common/lifecycle.js';
+import { StopWatch } from '@/base/common/stopwatch.js';
+import { assertType, isDefined } from '@/base/common/types.js';
 import '@/ui/editor/rename/renameWidget.css';
 import { HoverStyle } from '@/ui/base/hover/hover.js';
-import * as nls from '@/vs/nls.js';
-import { IContextKey, IContextKeyService, RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { ILogService } from '@/vs/platform/log/common/log.js';
-import { getListStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
+import * as nls from '@/nls.js';
+import { IContextKey, IContextKeyService, RawContextKey } from '@/platform/contextkey/common/contextkey.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { ILogService } from '@/platform/log/common/log.js';
+import { getListStyles } from '@/platform/theme/browser/defaultStyles.js';
 import {
     editorWidgetBackground,
     inputBackground,
@@ -36,28 +36,28 @@ import {
     quickInputListFocusForeground,
     widgetBorder,
     widgetShadow
-} from '@/vs/platform/theme/common/colorRegistry.js';
-import { IColorTheme, IThemeService } from '@/vs/platform/theme/common/themeService.js';
+} from '@/platform/theme/common/colorRegistry.js';
+import { IColorTheme, IThemeService } from '@/platform/theme/common/themeService.js';
 
-import * as domFontInfo from '@/vs/editor/browser/config/domFontInfo.js';
+import * as domFontInfo from '@/editor/browser/config/domFontInfo.js';
 import {
     ContentWidgetPositionPreference,
     ICodeEditor,
     IContentWidget,
     IContentWidgetPosition
-} from '@/vs/editor/browser/editorBrowser.js';
-import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
-import { FontInfo } from '@/vs/editor/common/config/fontInfo.js';
-import { IDimension } from '@/vs/editor/common/core/2d/dimension.js';
-import { Position } from '@/vs/editor/common/core/position.js';
-import { IRange, Range } from '@/vs/editor/common/core/range.js';
-import { ScrollType } from '@/vs/editor/common/editorCommon.js';
+} from '@/editor/browser/editorBrowser.js';
+import { EditorOption } from '@/editor/common/config/editorOptions.js';
+import { FontInfo } from '@/editor/common/config/fontInfo.js';
+import { IDimension } from '@/editor/common/core/2d/dimension.js';
+import { Position } from '@/editor/common/core/position.js';
+import { IRange, Range } from '@/editor/common/core/range.js';
+import { ScrollType } from '@/editor/common/editorCommon.js';
 import {
     NewSymbolName,
     NewSymbolNameTag,
     NewSymbolNameTriggerKind,
     ProviderResult
-} from '@/vs/editor/common/languages.js';
+} from '@/editor/common/languages.js';
 
 /** for debugging */
 const _sticky = false;

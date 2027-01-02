@@ -5,25 +5,25 @@
 
 import assert from 'assert';
 
-import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { Disposable, DisposableStore } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IInstantiationService, ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { IInstantiationService, ServicesAccessor } from '@/platform/instantiation/common/instantiation.js';
 
-import { Selection } from '@/vs/editor/common/core/selection.js';
-import { ICommand } from '@/vs/editor/common/editorCommon.js';
-import { ColorId, MetadataConsts } from '@/vs/editor/common/encodedTokenAttributes.js';
-import { EncodedTokenizationResult, IState, TokenizationRegistry } from '@/vs/editor/common/languages.js';
-import { ILanguageService } from '@/vs/editor/common/languages/language.js';
-import { CommentRule } from '@/vs/editor/common/languages/languageConfiguration.js';
-import { ILanguageConfigurationService } from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
-import { NullState } from '@/vs/editor/common/languages/nullTokenize.js';
+import { Selection } from '@/editor/common/core/selection.js';
+import { ICommand } from '@/editor/common/editorCommon.js';
+import { ColorId, MetadataConsts } from '@/editor/common/encodedTokenAttributes.js';
+import { EncodedTokenizationResult, IState, TokenizationRegistry } from '@/editor/common/languages.js';
+import { ILanguageService } from '@/editor/common/languages/language.js';
+import { CommentRule } from '@/editor/common/languages/languageConfiguration.js';
+import { ILanguageConfigurationService } from '@/editor/common/languages/languageConfigurationRegistry.js';
+import { NullState } from '@/editor/common/languages/nullTokenize.js';
 import {
     ILinePreflightData,
     IPreflightData,
     ISimpleModel,
     LineCommentCommand,
     Type
-} from '@/vs/editor/contrib/comment/browser/lineCommentCommand.js';
+} from '@/editor/contrib/comment/browser/lineCommentCommand.js';
 import { testCommand } from '@web/tests/editor/editor/browser/testCommand.js';
 import { TestLanguageConfigurationService } from '@web/tests/editor/editor/common/modes/testLanguageConfigurationService.js';
 

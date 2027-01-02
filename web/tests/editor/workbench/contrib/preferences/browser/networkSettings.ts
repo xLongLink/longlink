@@ -3,16 +3,16 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { PolicyCategory } from '@/vs/base/common/policy.js';
-import { isStringArray } from '@/vs/base/common/types.js';
-import * as nls from '@/vs/nls.js';
+import { PolicyCategory } from '@/base/common/policy.js';
+import { isStringArray } from '@/base/common/types.js';
+import * as nls from '@/nls.js';
 import {
     ConfigurationScope,
     IConfigurationPropertySchema
-} from '@/vs/platform/configuration/common/configurationRegistry.js';
-import { AgentNetworkDomainSettingId } from '@/vs/platform/networkFilter/common/settings.js';
-import { COPILOT_SANDBOX_ALLOWED_HOSTS_KEY } from '@/vs/platform/policy/common/copilotManagedSettings.js';
-import { AgentSandboxSettingId } from '@/vs/platform/sandbox/common/settings.js';
+} from '@/platform/configuration/common/configurationRegistry.js';
+import { AgentNetworkDomainSettingId } from '@/platform/networkFilter/common/settings.js';
+import { COPILOT_SANDBOX_ALLOWED_HOSTS_KEY } from '@/platform/policy/common/copilotManagedSettings.js';
+import { AgentSandboxSettingId } from '@/platform/sandbox/common/settings.js';
 
 export const networkSettings: Record<string, IConfigurationPropertySchema> = {
     [AgentNetworkDomainSettingId.AllowedNetworkDomains]: {

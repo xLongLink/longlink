@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { isLinux, isWindows } from '@/vs/base/common/platform.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { isLinux, isWindows } from '@/base/common/platform.js';
+import { URI } from '@/base/common/uri.js';
 
 import {
     IWorkspace,
     toWorkspaceFolder,
     Workspace as BaseWorkspace,
     WorkspaceFolder
-} from '@/vs/platform/workspace/common/workspace.js';
+} from '@/platform/workspace/common/workspace.js';
 
 export class Workspace extends BaseWorkspace {
     constructor(

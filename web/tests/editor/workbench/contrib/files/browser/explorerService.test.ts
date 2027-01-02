@@ -5,42 +5,42 @@
 
 import assert from 'assert';
 
-import { $, append } from '@/vs/base/browser/dom.js';
-import { asPromise, DeferredPromise, timeout } from '@/vs/base/common/async.js';
-import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
-import { errorHandler, setUnexpectedErrorHandler } from '@/vs/base/common/errors.js';
-import { Emitter, IWaitUntilData } from '@/vs/base/common/event.js';
-import { FuzzyScore } from '@/vs/base/common/filters.js';
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
-import { dirname, extUriIgnorePathCase, joinPath } from '@/vs/base/common/resources.js';
+import { $, append } from '@/base/browser/dom.js';
+import { asPromise, DeferredPromise, timeout } from '@/base/common/async.js';
+import { CancellationToken, CancellationTokenSource } from '@/base/common/cancellation.js';
+import { errorHandler, setUnexpectedErrorHandler } from '@/base/common/errors.js';
+import { Emitter, IWaitUntilData } from '@/base/common/event.js';
+import { FuzzyScore } from '@/base/common/filters.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
+import { dirname, extUriIgnorePathCase, joinPath } from '@/base/common/resources.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import { runWithFakedTimers } from '@web/tests/editor/core/common/virtualScheduling/index.js';
-import { IBulkEditService, ResourceFileEdit } from '@/vs/editor/browser/services/bulkEditService.js';
+import { IBulkEditService, ResourceFileEdit } from '@/editor/browser/services/bulkEditService.js';
 import {
     FileChangesEvent,
     FileChangeType,
     FileOperation,
     FileOperationEvent
-} from '@/vs/platform/files/common/files.js';
-import { WorkbenchCompressibleAsyncDataTree } from '@/vs/platform/list/browser/listService.js';
-import { Progress } from '@/vs/platform/progress/common/progress.js';
+} from '@/platform/files/common/files.js';
+import { WorkbenchCompressibleAsyncDataTree } from '@/platform/list/browser/listService.js';
+import { Progress } from '@/platform/progress/common/progress.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
-import { UndoRedoGroup } from '@/vs/platform/undoRedo/common/undoRedo.js';
-import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
+import { UndoRedoGroup } from '@/platform/undoRedo/common/undoRedo.js';
+import { IUriIdentityService } from '@/platform/uriIdentity/common/uriIdentity.js';
 
-import { IEditableData } from '@/vs/workbench/common/views.js';
-import { BulkFileEdits } from '@/vs/workbench/contrib/bulkEdit/browser/bulkFileEdits.js';
-import { ExplorerService } from '@/vs/workbench/contrib/files/browser/explorerService.js';
-import { IExplorerView } from '@/vs/workbench/contrib/files/browser/files.js';
-import { ExplorerItem, NewExplorerItem } from '@/vs/workbench/contrib/files/common/explorerModel.js';
-import { SESSIONS_FILES_VIEW_ID, VIEW_ID } from '@/vs/workbench/contrib/files/common/files.js';
-import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
-import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
+import { IEditableData } from '@/workbench/common/views.js';
+import { BulkFileEdits } from '@/workbench/contrib/bulkEdit/browser/bulkFileEdits.js';
+import { ExplorerService } from '@/workbench/contrib/files/browser/explorerService.js';
+import { IExplorerView } from '@/workbench/contrib/files/browser/files.js';
+import { ExplorerItem, NewExplorerItem } from '@/workbench/contrib/files/common/explorerModel.js';
+import { SESSIONS_FILES_VIEW_ID, VIEW_ID } from '@/workbench/contrib/files/common/files.js';
+import { IWorkbenchEnvironmentService } from '@/workbench/services/environment/common/environmentService.js';
+import { IHostService } from '@/workbench/services/host/browser/host.js';
 import {
     IWorkingCopyFileService,
     WorkingCopyFileEvent
-} from '@/vs/workbench/services/workingCopy/common/workingCopyFileService.js';
+} from '@/workbench/services/workingCopy/common/workingCopyFileService.js';
 import { workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 import {
     createFileStat,

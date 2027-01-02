@@ -5,12 +5,12 @@
 
 import assert from 'assert';
 
-import { $, isShadowRoot } from '@/vs/base/browser/dom.js';
+import { $, isShadowRoot } from '@/base/browser/dom.js';
 import { ContextViewDOMPosition, IContextViewRenderContext } from '@/ui/base/contextview/contextview.js';
-import { errorHandler, setUnexpectedErrorHandler } from '@/vs/base/common/errors.js';
-import { Disposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { errorHandler, setUnexpectedErrorHandler } from '@/base/common/errors.js';
+import { Disposable, toDisposable } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ContextViewService } from '@/vs/platform/contextview/browser/contextViewService.js';
+import { ContextViewService } from '@/platform/contextview/browser/contextViewService.js';
 
 import { TestLayoutService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 

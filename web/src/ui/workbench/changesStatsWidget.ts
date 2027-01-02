@@ -4,11 +4,11 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@/ui/workbench/media/changesStatsWidget.css';
-import { $, append } from '@/vs/base/browser/dom.js';
-import { Disposable } from '@/vs/base/common/lifecycle.js';
-import { autorun, derived, IObservable } from '@/vs/base/common/observable.js';
-import { localize } from '@/vs/nls.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+import { $, append } from '@/base/browser/dom.js';
+import { Disposable } from '@/base/common/lifecycle.js';
+import { autorun, derived, IObservable } from '@/base/common/observable.js';
+import { localize } from '@/nls.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
 
 import { AnimatedCounterWidget } from '@/ui/workbench/animatedCounterWidget.js';
 

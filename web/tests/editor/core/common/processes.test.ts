@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import * as processes from '@/vs/base/common/processes.js';
+import * as processes from '@/base/common/processes.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 suite('Processes', () => {

@@ -5,18 +5,18 @@
 
 import assert from 'assert';
 
-import * as dom from '@/vs/base/browser/dom.js';
-import { IAction, toAction } from '@/vs/base/common/actions.js';
-import { timeout } from '@/vs/base/common/async.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { AnchorPosition } from '@/vs/base/common/layout.js';
-import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import * as dom from '@/base/browser/dom.js';
+import { IAction, toAction } from '@/base/common/actions.js';
+import { timeout } from '@/base/common/async.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { AnchorPosition } from '@/base/common/layout.js';
+import { DisposableStore, toDisposable } from '@/base/common/lifecycle.js';
 import { mock, upcastPartial } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import sinon from 'sinon';
 
 import { ActionListItemKind, IActionListItem } from '@/ui/base/actionWidget/actionList.js';
-import { ActionWidgetService, IActionWidgetService } from '@/vs/platform/actionWidget/browser/actionWidget.js';
+import { ActionWidgetService, IActionWidgetService } from '@/platform/actionWidget/browser/actionWidget.js';
 import {
     actionWidgetDropdownCloseAnimation,
     withActionWidgetDropdownMotion
@@ -26,14 +26,14 @@ import {
     ACTION_WIDGET_DROPDOWN_MOTION_CLASS,
     ACTION_WIDGET_DROPDOWN_MOTION_CLOSING_CLASS
 } from '@/ui/base/actionWidget/actionWidgetMotion.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IContextViewService } from '@/vs/platform/contextview/browser/contextView.js';
-import { ContextViewService } from '@/vs/platform/contextview/browser/contextViewService.js';
-import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
-import { getSingletonServiceDescriptors } from '@/vs/platform/instantiation/common/extensions.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { ILayoutService } from '@/vs/platform/layout/browser/layoutService.js';
-import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IContextViewService } from '@/platform/contextview/browser/contextView.js';
+import { ContextViewService } from '@/platform/contextview/browser/contextViewService.js';
+import { IHoverService } from '@/platform/hover/browser/hover.js';
+import { getSingletonServiceDescriptors } from '@/platform/instantiation/common/extensions.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { ILayoutService } from '@/platform/layout/browser/layoutService.js';
+import { IOpenerService } from '@/platform/opener/common/opener.js';
 import { NullHoverService } from '@web/tests/editor/platform/hover/browser/nullHoverService.js';
 import { createServices, TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 import { MockContextKeyService, MockKeybindingService } from '@web/tests/editor/platform/keybinding/common/mockKeybindingService.js';

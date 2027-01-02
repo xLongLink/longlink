@@ -5,9 +5,9 @@
 
 import assert from 'assert';
 
-import { asPromise } from '@/vs/base/common/async.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { asPromise } from '@/base/common/async.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
@@ -16,11 +16,11 @@ import {
     IEditorIdentifier,
     isResourceEditorInput,
     IUntypedEditorInput
-} from '@/vs/workbench/common/editor.js';
-import { DiffEditorInput } from '@/vs/workbench/common/editor/diffEditorInput.js';
-import { ImagePreviewEditorInput } from '@/vs/workbench/contrib/mediaPreview/browser/imagePreviewEditorInput.js';
-import { reopenInTextEditor } from '@/vs/workbench/contrib/mediaPreview/browser/mediaPreviewErrors.js';
-import { IEditorService, IUntypedEditorReplacement } from '@/vs/workbench/services/editor/common/editorService.js';
+} from '@/workbench/common/editor.js';
+import { DiffEditorInput } from '@/workbench/common/editor/diffEditorInput.js';
+import { ImagePreviewEditorInput } from '@/workbench/contrib/mediaPreview/browser/imagePreviewEditorInput.js';
+import { reopenInTextEditor } from '@/workbench/contrib/mediaPreview/browser/mediaPreviewErrors.js';
+import { IEditorService, IUntypedEditorReplacement } from '@/workbench/services/editor/common/editorService.js';
 import { workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 
 function describe(input: IUntypedEditorInput): object {

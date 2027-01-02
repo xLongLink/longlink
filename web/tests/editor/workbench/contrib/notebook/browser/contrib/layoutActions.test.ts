@@ -7,7 +7,7 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { ToggleCellToolbarPositionAction } from '@/vs/workbench/contrib/notebook/browser/contrib/layout/layoutActions.js';
+import { ToggleCellToolbarPositionAction } from '@/workbench/contrib/notebook/browser/contrib/layout/layoutActions.js';
 
 suite('Notebook Layout Actions', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

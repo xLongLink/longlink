@@ -5,19 +5,19 @@
 
 import assert from 'assert';
 
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { AccessibilityService } from '@/vs/platform/accessibility/browser/accessibilityService.js';
+import { AccessibilityService } from '@/platform/accessibility/browser/accessibilityService.js';
 import {
     IConfigurationChangeEvent,
     IConfigurationOverrides,
     IConfigurationService,
     IConfigurationValue
-} from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { ILayoutService } from '@/vs/platform/layout/browser/layoutService.js';
+} from '@/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { ILayoutService } from '@/platform/layout/browser/layoutService.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 import { MockContextKeyService } from '@web/tests/editor/platform/keybinding/common/mockKeybindingService.js';

@@ -5,14 +5,14 @@
 
 import assert from 'assert';
 
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { Schemas } from '@/vs/base/common/network.js';
-import { extname } from '@/vs/base/common/resources.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { Schemas } from '@/base/common/network.js';
+import { extname } from '@/base/common/resources.js';
+import { URI } from '@/base/common/uri.js';
 import { mock, upcastPartial } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { CommandsRegistry } from '@/vs/platform/commands/common/commands.js';
+import { CommandsRegistry } from '@/platform/commands/common/commands.js';
 import {
     IQuickInputHideEvent,
     IQuickInputService,
@@ -22,24 +22,24 @@ import {
     IQuickPickItemButtonEvent,
     IQuickPickSeparator,
     QuickInputHideReason
-} from '@/vs/platform/quickinput/common/quickInput.js';
+} from '@/platform/quickinput/common/quickInput.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 
 import { EditorPart } from '@/ui/workbench/parts/editor/editorPart.js';
-import { DEFAULT_EDITOR_ASSOCIATION, IUntypedEditorInput } from '@/vs/workbench/common/editor.js';
-import { EditorResolverService } from '@/vs/workbench/services/editor/browser/editorResolverService.js';
+import { DEFAULT_EDITOR_ASSOCIATION, IUntypedEditorInput } from '@/workbench/common/editor.js';
+import { EditorResolverService } from '@/workbench/services/editor/browser/editorResolverService.js';
 import {
     CONFIGURE_DEFAULT_EDITOR_COMMAND_ID,
     OpenWithEditorPicker
-} from '@/vs/workbench/services/editor/browser/openWithEditorPicker.js';
-import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+} from '@/workbench/services/editor/browser/openWithEditorPicker.js';
+import { IEditorGroupsService } from '@/workbench/services/editor/common/editorGroupsService.js';
 import {
     diffEditorsAssociationsSettingId,
     EditorInputFactoryObject,
     editorsAssociationsSettingId,
     IEditorResolverService,
     RegisteredEditorPriority
-} from '@/vs/workbench/services/editor/common/editorResolverService.js';
+} from '@/workbench/services/editor/common/editorResolverService.js';
 import {
     createEditorPart,
     ITestInstantiationService,

@@ -5,35 +5,35 @@
 
 import assert from 'assert';
 
-import { asPromise, timeout } from '@/vs/base/common/async.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { asPromise, timeout } from '@/base/common/async.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { Disposable } from '@/base/common/lifecycle.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
-import { IRange, Range } from '@/vs/editor/common/core/range.js';
-import { ISelection } from '@/vs/editor/common/core/selection.js';
-import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
-import { IOutlineModelService } from '@/vs/editor/contrib/documentSymbols/browser/outlineModel.js';
-import { IQuickAccessTextEditorContext } from '@/vs/editor/contrib/quickAccess/browser/editorNavigationQuickAccess.js';
+import { ICodeEditor } from '@/editor/browser/editorBrowser.js';
+import { IRange, Range } from '@/editor/common/core/range.js';
+import { ISelection } from '@/editor/common/core/selection.js';
+import { ILanguageFeaturesService } from '@/editor/common/services/languageFeatures.js';
+import { IOutlineModelService } from '@/editor/contrib/documentSymbols/browser/outlineModel.js';
+import { IQuickAccessTextEditorContext } from '@/editor/contrib/quickAccess/browser/editorNavigationQuickAccess.js';
 import {
     IGotoSymbolQuickAccessProviderOptions,
     IGotoSymbolQuickPickItem
-} from '@/vs/editor/contrib/quickAccess/browser/gotoSymbolQuickAccess.js';
-import { IKeyMods, IQuickPick, IQuickPickSeparator } from '@/vs/platform/quickinput/common/quickInput.js';
+} from '@/editor/contrib/quickAccess/browser/gotoSymbolQuickAccess.js';
+import { IKeyMods, IQuickPick, IQuickPickSeparator } from '@/platform/quickinput/common/quickInput.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 
-import { IVisibleEditorPane } from '@/vs/workbench/common/editor.js';
-import { EditorInput } from '@/vs/workbench/common/editor/editorInput.js';
-import { GotoSymbolQuickAccessProvider } from '@/vs/workbench/contrib/codeEditor/browser/quickaccess/gotoSymbolQuickAccess.js';
-import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IEditorService, PreferredGroup, SIDE_GROUP } from '@/vs/workbench/services/editor/common/editorService.js';
+import { IVisibleEditorPane } from '@/workbench/common/editor.js';
+import { EditorInput } from '@/workbench/common/editor/editorInput.js';
+import { GotoSymbolQuickAccessProvider } from '@/workbench/contrib/codeEditor/browser/quickaccess/gotoSymbolQuickAccess.js';
+import { IEditorGroupsService } from '@/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorService, PreferredGroup, SIDE_GROUP } from '@/workbench/services/editor/common/editorService.js';
 import {
     IOutline,
     IOutlineListConfig,
     IOutlineService,
     OutlineChangeEvent
-} from '@/vs/workbench/services/outline/browser/outline.js';
+} from '@/workbench/services/outline/browser/outline.js';
 
 class TestGotoSymbolQuickAccessProvider extends GotoSymbolQuickAccessProvider {
     get openSideBySideDirection(): IGotoSymbolQuickAccessProviderOptions['openSideBySideDirection'] {

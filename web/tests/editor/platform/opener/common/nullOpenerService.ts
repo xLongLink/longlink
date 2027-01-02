@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { asPromise } from '@/vs/base/common/async.js';
-import { Disposable } from '@/vs/base/common/lifecycle.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { asPromise } from '@/base/common/async.js';
+import { Disposable } from '@/base/common/lifecycle.js';
+import { URI } from '@/base/common/uri.js';
 
-import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
+import { IOpenerService } from '@/platform/opener/common/opener.js';
 
 export const NullOpenerService = Object.freeze<IOpenerService>({
     _serviceBrand: undefined,

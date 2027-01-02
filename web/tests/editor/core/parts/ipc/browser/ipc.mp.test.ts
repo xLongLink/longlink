@@ -5,9 +5,9 @@
 
 import assert from 'assert';
 
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { Client as MessagePortClient } from '@/vs/base/parts/ipc/browser/ipc.mp.js';
-import { ProxyChannel } from '@/vs/base/parts/ipc/common/ipc.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { Client as MessagePortClient } from '@/base/parts/ipc/browser/ipc.mp.js';
+import { ProxyChannel } from '@/base/parts/ipc/common/ipc.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 suite('IPC, MessagePorts', () => {

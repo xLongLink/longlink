@@ -5,47 +5,47 @@
 
 import assert from 'assert';
 
-import { runWhenWindowIdle } from '@/vs/base/browser/dom.js';
-import { mainWindow } from '@/vs/base/browser/window.js';
-import { asPromise, timeout } from '@/vs/base/common/async.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { errorHandler } from '@/vs/base/common/errors.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { AnchorPosition } from '@/vs/base/common/layout.js';
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
-import { extUri, extUriIgnorePathCase, IExtUri } from '@/vs/base/common/resources.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { runWhenWindowIdle } from '@/base/browser/dom.js';
+import { mainWindow } from '@/base/browser/window.js';
+import { asPromise, timeout } from '@/base/common/async.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { errorHandler } from '@/base/common/errors.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { AnchorPosition } from '@/base/common/layout.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
+import { extUri, extUriIgnorePathCase, IExtUri } from '@/base/common/resources.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IActionWidgetService } from '@/vs/platform/actionWidget/browser/actionWidget.js';
-import { CommandsRegistry } from '@/vs/platform/commands/common/commands.js';
-import { FileService } from '@/vs/platform/files/common/fileService.js';
-import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
-import { ILabelService } from '@/vs/platform/label/common/label.js';
-import { NullLogService } from '@/vs/platform/log/common/log.js';
-import { IQuickInputService, IQuickPickItem } from '@/vs/platform/quickinput/common/quickInput.js';
-import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
-import { UriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentityService.js';
+import { IActionWidgetService } from '@/platform/actionWidget/browser/actionWidget.js';
+import { CommandsRegistry } from '@/platform/commands/common/commands.js';
+import { FileService } from '@/platform/files/common/fileService.js';
+import { ServicesAccessor } from '@/platform/instantiation/common/instantiation.js';
+import { ILabelService } from '@/platform/label/common/label.js';
+import { NullLogService } from '@/platform/log/common/log.js';
+import { IQuickInputService, IQuickPickItem } from '@/platform/quickinput/common/quickInput.js';
+import { IUriIdentityService } from '@/platform/uriIdentity/common/uriIdentity.js';
+import { UriIdentityService } from '@/platform/uriIdentity/common/uriIdentityService.js';
 import {
     IFolderLocation,
     IResolvedFolderLocation,
     IWorkspaceFolderLocationProvider,
     IWorkspaceFolderLocationService
-} from '@/vs/platform/workspace/common/folderLocations.js';
-import { IWorkspaceContextService, Workspace, WorkspaceFolder } from '@/vs/platform/workspace/common/workspace.js';
+} from '@/platform/workspace/common/folderLocations.js';
+import { IWorkspaceContextService, Workspace, WorkspaceFolder } from '@/platform/workspace/common/workspace.js';
 
 import {
     FolderLocationStatusBarContribution,
     RETURN_TO_PRIMARY_FOLDER_LOCATION_COMMAND_ID,
     SWITCH_FOLDER_LOCATION_COMMAND_ID
-} from '@/vs/workbench/contrib/workspaces/browser/folderLocationStatusBar.js';
+} from '@/workbench/contrib/workspaces/browser/folderLocationStatusBar.js';
 import {
     IStatusbarEntry,
     IStatusbarService,
     StatusbarAlignment
-} from '@/vs/workbench/services/statusbar/browser/statusbar.js';
-import { IWorkspaceEditingService } from '@/vs/workbench/services/workspaces/common/workspaceEditing.js';
-import { WorkspaceFolderLocationService } from '@/vs/workbench/services/workspaces/common/workspaceFolderLocationService.js';
+} from '@/workbench/services/statusbar/browser/statusbar.js';
+import { IWorkspaceEditingService } from '@/workbench/services/workspaces/common/workspaceEditing.js';
+import { WorkspaceFolderLocationService } from '@/workbench/services/workspaces/common/workspaceFolderLocationService.js';
 import { TestContextService } from '@web/tests/editor/workbench/common/workbenchTestServices.js';
 
 function identityFake(getWorkspace: () => Workspace) {

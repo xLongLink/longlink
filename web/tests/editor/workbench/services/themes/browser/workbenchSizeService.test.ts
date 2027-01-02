@@ -5,20 +5,20 @@
 
 import assert from 'assert';
 
-import { $, append, getWindow } from '@/vs/base/browser/dom.js';
-import { cloneGlobalStylesheets, createStyleSheet } from '@/vs/base/browser/domStylesheets.js';
-import { OverlayLayoutElement } from '@/vs/base/browser/overlayLayoutElement.js';
+import { $, append, getWindow } from '@/base/browser/dom.js';
+import { cloneGlobalStylesheets, createStyleSheet } from '@/base/browser/domStylesheets.js';
+import { OverlayLayoutElement } from '@/base/browser/overlayLayoutElement.js';
 import { Button, unthemedButtonStyles } from '@/ui/base/button/button.js';
 import { InputBox, unthemedInboxStyles } from '@/ui/base/inputbox/inputBox.js';
-import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { DisposableStore, toDisposable } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ConfigurationTarget } from '@/vs/platform/configuration/common/configuration.js';
+import { ConfigurationTarget } from '@/platform/configuration/common/configuration.js';
 import {
     Extensions as ConfigurationExtensions,
     IConfigurationRegistry
-} from '@/vs/platform/configuration/common/configurationRegistry.js';
-import { NullLogService } from '@/vs/platform/log/common/log.js';
-import { Registry } from '@/vs/platform/registry/common/platform.js';
+} from '@/platform/configuration/common/configurationRegistry.js';
+import { NullLogService } from '@/platform/log/common/log.js';
+import { Registry } from '@/platform/registry/common/platform.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { TestColorTheme, TestThemeService } from '@web/tests/editor/platform/theme/common/testThemeService.js';
 import {
@@ -31,8 +31,8 @@ import {
     panelsSpacing,
     primarySideBarCornerRadius,
     toolsPanelCornerRadius
-} from '@/vs/platform/theme/common/sizeRegistry.js';
-import { SIZE_CUSTOMIZATIONS_SETTING } from '@/vs/platform/theme/common/sizeService.js';
+} from '@/platform/theme/common/sizeRegistry.js';
+import { SIZE_CUSTOMIZATIONS_SETTING } from '@/platform/theme/common/sizeService.js';
 
 import { PartOverlayCorners } from '@/ui/workbench/part.js';
 import {
@@ -41,11 +41,11 @@ import {
     getFloatingPanelOuterMargin,
     Parts,
     Position
-} from '@/vs/workbench/services/layout/browser/layoutService.js';
-import { generateColorThemeCSS } from '@/vs/workbench/services/themes/browser/colorThemeCss.js';
-import { WorkbenchSizeService } from '@/vs/workbench/services/themes/browser/workbenchSizeService.js';
+} from '@/workbench/services/layout/browser/layoutService.js';
+import { generateColorThemeCSS } from '@/workbench/services/themes/browser/colorThemeCss.js';
+import { WorkbenchSizeService } from '@/workbench/services/themes/browser/workbenchSizeService.js';
 import { TestLayoutService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
-import '@/vs/workbench/services/themes/common/themeConfiguration.js';
+import '@/workbench/services/themes/common/themeConfiguration.js';
 import '@/ui/workbench/media/floatingPanels.css';
 import '@/ui/workbench/media/part.css';
 import '@/ui/features/modernUI/media/editorBorder.css';

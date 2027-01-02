@@ -5,13 +5,13 @@
 
 import assert from 'assert';
 
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
-import { EditorCommand } from '@/vs/editor/browser/editorExtensions.js';
-import { Position } from '@/vs/editor/common/core/position.js';
-import { ILanguageConfigurationService } from '@/vs/editor/common/languages/languageConfigurationRegistry.js';
+import { ICodeEditor } from '@/editor/browser/editorBrowser.js';
+import { EditorCommand } from '@/editor/browser/editorExtensions.js';
+import { Position } from '@/editor/common/core/position.js';
+import { ILanguageConfigurationService } from '@/editor/common/languages/languageConfigurationRegistry.js';
 import {
     CursorWordPartLeft,
     CursorWordPartLeftSelect,
@@ -19,7 +19,7 @@ import {
     CursorWordPartRightSelect,
     DeleteWordPartLeft,
     DeleteWordPartRight
-} from '@/vs/editor/contrib/wordPartOperations/browser/wordPartOperations.js';
+} from '@/editor/contrib/wordPartOperations/browser/wordPartOperations.js';
 import { TestLanguageConfigurationService } from '@web/tests/editor/editor/common/modes/testLanguageConfigurationService.js';
 import {
     deserializePipePositions,

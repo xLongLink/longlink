@@ -9,10 +9,10 @@ import {
     registerWindow,
     runAtThisOrScheduleAtNextAnimationFrame,
     scheduleAtNextAnimationFrame
-} from '@/vs/base/browser/dom.js';
-import { ensureCodeWindow } from '@/vs/base/browser/window.js';
-import { timeout } from '@/vs/base/common/async.js';
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
+} from '@/base/browser/dom.js';
+import { ensureCodeWindow } from '@/base/browser/window.js';
+import { timeout } from '@/base/common/async.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 suite('Animation frame window lifetime', () => {

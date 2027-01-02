@@ -3,40 +3,40 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { BrowserFeatures } from '@/vs/base/browser/canIUse.js';
-import * as DOM from '@/vs/base/browser/dom.js';
-import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import { BrowserFeatures } from '@/base/browser/canIUse.js';
+import * as DOM from '@/base/browser/dom.js';
+import { StandardKeyboardEvent } from '@/base/browser/keyboardEvent.js';
 import { ActionBar } from '@/ui/base/actionbar/actionbar.js';
 import { Button } from '@/ui/base/button/button.js';
 import { applyDragImage } from '@/ui/base/dnd/dnd.js';
 import { InputBox } from '@/ui/base/inputbox/inputBox.js';
 import { SelectBox } from '@/ui/base/selectBox/selectBox.js';
 import { Toggle, unthemedToggleStyles } from '@/ui/base/toggle/toggle.js';
-import { IAction } from '@/vs/base/common/actions.js';
-import { disposableTimeout } from '@/vs/base/common/async.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { MarkdownString } from '@/vs/base/common/htmlContent.js';
-import { IJSONSchema } from '@/vs/base/common/jsonSchema.js';
-import { KeyCode } from '@/vs/base/common/keyCodes.js';
-import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { isIOS } from '@/vs/base/common/platform.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import { isDefined, isUndefinedOrNull } from '@/vs/base/common/types.js';
-import { localize } from '@/vs/nls.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextViewService } from '@/vs/platform/contextview/browser/contextView.js';
-import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
+import { IAction } from '@/base/common/actions.js';
+import { disposableTimeout } from '@/base/common/async.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { MarkdownString } from '@/base/common/htmlContent.js';
+import { IJSONSchema } from '@/base/common/jsonSchema.js';
+import { KeyCode } from '@/base/common/keyCodes.js';
+import { Disposable, DisposableStore } from '@/base/common/lifecycle.js';
+import { isIOS } from '@/base/common/platform.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import { isDefined, isUndefinedOrNull } from '@/base/common/types.js';
+import { localize } from '@/nls.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextViewService } from '@/platform/contextview/browser/contextView.js';
+import { IHoverService } from '@/platform/hover/browser/hover.js';
 import {
     defaultButtonStyles,
     getInputBoxStyle,
     getSelectBoxStyles
-} from '@/vs/platform/theme/browser/defaultStyles.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
-import { hasNativeContextMenu } from '@/vs/platform/window/common/window.js';
+} from '@/platform/theme/browser/defaultStyles.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
+import { hasNativeContextMenu } from '@/platform/window/common/window.js';
 
-import { SettingValueType } from '@/vs/workbench/services/preferences/common/preferences.js';
-import { validatePropertyName } from '@/vs/workbench/services/preferences/common/preferencesValidation.js';
+import { SettingValueType } from '@/workbench/services/preferences/common/preferences.js';
+import { validatePropertyName } from '@/workbench/services/preferences/common/preferencesValidation.js';
 import {
     settingsSelectBackground,
     settingsSelectBorder,
@@ -45,9 +45,9 @@ import {
     settingsTextInputBackground,
     settingsTextInputBorder,
     settingsTextInputForeground
-} from '@/vs/workbench/contrib/preferences/common/settingsEditorColorRegistry.js';
+} from '@/workbench/contrib/preferences/common/settingsEditorColorRegistry.js';
 import '@/ui/features/preferences/media/settingsWidgets.css';
-import { settingsDiscardIcon, settingsEditIcon, settingsRemoveIcon } from '@/vs/workbench/contrib/preferences/browser/preferencesIcons.js';
+import { settingsDiscardIcon, settingsEditIcon, settingsRemoveIcon } from '@/workbench/contrib/preferences/browser/preferencesIcons.js';
 
 const $ = DOM.$;
 

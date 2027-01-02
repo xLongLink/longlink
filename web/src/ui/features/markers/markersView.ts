@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
 import '@/ui/features/markers/media/markers.css';
 
-import * as dom from '@/vs/base/browser/dom.js';
-import { IKeyboardEvent, StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import * as dom from '@/base/browser/dom.js';
+import { IKeyboardEvent, StandardKeyboardEvent } from '@/base/browser/keyboardEvent.js';
 import { ActionViewItem } from '@/ui/base/actionbar/actionViewItems.js';
 import { IIdentityProvider, IListVirtualDelegate } from '@/ui/base/list/list.js';
 import { ITableContextMenuEvent, ITableEvent } from '@/ui/base/table/table.js';
@@ -18,52 +18,52 @@ import {
     ITreeNode,
     ITreeRenderer
 } from '@/ui/base/tree/tree.js';
-import { IAction, Separator } from '@/vs/base/common/actions.js';
-import { groupBy } from '@/vs/base/common/arrays.js';
-import { Event, Relay } from '@/vs/base/common/event.js';
-import { IExpression } from '@/vs/base/common/glob.js';
-import { Iterable } from '@/vs/base/common/iterator.js';
-import { KeyCode } from '@/vs/base/common/keyCodes.js';
-import { DisposableStore, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { ResourceMap } from '@/vs/base/common/map.js';
-import { deepClone } from '@/vs/base/common/objects.js';
-import { isDefined } from '@/vs/base/common/types.js';
-import { URI } from '@/vs/base/common/uri.js';
-import { localize } from '@/vs/nls.js';
-import { MenuId } from '@/vs/platform/actions/common/actions.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
-import { fillInMarkersDragData, MarkerTransferData } from '@/vs/platform/dnd/browser/dnd.js';
-import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { ResultKind } from '@/vs/platform/keybinding/common/keybindingResolver.js';
+import { IAction, Separator } from '@/base/common/actions.js';
+import { groupBy } from '@/base/common/arrays.js';
+import { Event, Relay } from '@/base/common/event.js';
+import { IExpression } from '@/base/common/glob.js';
+import { Iterable } from '@/base/common/iterator.js';
+import { KeyCode } from '@/base/common/keyCodes.js';
+import { DisposableStore, IDisposable, toDisposable } from '@/base/common/lifecycle.js';
+import { ResourceMap } from '@/base/common/map.js';
+import { deepClone } from '@/base/common/objects.js';
+import { isDefined } from '@/base/common/types.js';
+import { URI } from '@/base/common/uri.js';
+import { localize } from '@/nls.js';
+import { MenuId } from '@/platform/actions/common/actions.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextKey, IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/platform/contextview/browser/contextView.js';
+import { fillInMarkersDragData, MarkerTransferData } from '@/platform/dnd/browser/dnd.js';
+import { IHoverService } from '@/platform/hover/browser/hover.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { ResultKind } from '@/platform/keybinding/common/keybindingResolver.js';
 import {
     IListService,
     IOpenEvent,
     IWorkbenchObjectTreeOptions,
     WorkbenchObjectTree
-} from '@/vs/platform/list/browser/listService.js';
-import { IMarkerService, MarkerSeverity } from '@/vs/platform/markers/common/markers.js';
-import { IOpenerService, withSelection } from '@/vs/platform/opener/common/opener.js';
-import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
-import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
-import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
+} from '@/platform/list/browser/listService.js';
+import { IMarkerService, MarkerSeverity } from '@/platform/markers/common/markers.js';
+import { IOpenerService, withSelection } from '@/platform/opener/common/opener.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/platform/storage/common/storage.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
+import { IUriIdentityService } from '@/platform/uriIdentity/common/uriIdentity.js';
+import { IWorkspaceContextService } from '@/platform/workspace/common/workspace.js';
 
-import { registerNavigableContainer } from '@/vs/workbench/browser/actions/widgetNavigationCommands.js';
-import { RangeHighlightDecorations } from '@/vs/workbench/browser/codeeditor.js';
-import { ResourceListDnDHandler } from '@/vs/workbench/browser/dnd.js';
+import { registerNavigableContainer } from '@/workbench/browser/actions/widgetNavigationCommands.js';
+import { RangeHighlightDecorations } from '@/workbench/browser/codeeditor.js';
+import { ResourceListDnDHandler } from '@/workbench/browser/dnd.js';
 import { ResourceLabels } from '@/ui/workbench/labels.js';
 import { FilterViewPane, IViewPaneOptions } from '@/ui/workbench/parts/views/viewPane.js';
-import { EditorResourceAccessor, SideBySideEditor } from '@/vs/workbench/common/editor.js';
-import { Memento } from '@/vs/workbench/common/memento.js';
-import { IViewDescriptorService } from '@/vs/workbench/common/views.js';
-import { ACTIVE_GROUP, IEditorService, SIDE_GROUP } from '@/vs/workbench/services/editor/common/editorService.js';
-import { Markers, MarkersContextKeys, MarkersViewMode } from '@/vs/workbench/contrib/markers/common/markers.js';
-import { IMarkersView } from '@/vs/workbench/contrib/markers/browser/markers.js';
-import { FilterOptions } from '@/vs/workbench/contrib/markers/browser/markersFilterOptions.js';
+import { EditorResourceAccessor, SideBySideEditor } from '@/workbench/common/editor.js';
+import { Memento } from '@/workbench/common/memento.js';
+import { IViewDescriptorService } from '@/workbench/common/views.js';
+import { ACTIVE_GROUP, IEditorService, SIDE_GROUP } from '@/workbench/services/editor/common/editorService.js';
+import { Markers, MarkersContextKeys, MarkersViewMode } from '@/workbench/contrib/markers/common/markers.js';
+import { IMarkersView } from '@/workbench/contrib/markers/browser/markers.js';
+import { FilterOptions } from '@/workbench/contrib/markers/browser/markersFilterOptions.js';
 import {
     compareMarkersByUri,
     Marker,
@@ -73,7 +73,7 @@ import {
     MarkerTableItem,
     RelatedInformation,
     ResourceMarkers
-} from '@/vs/workbench/contrib/markers/browser/markersModel.js';
+} from '@/workbench/contrib/markers/browser/markersModel.js';
 import { MarkersTable } from '@/ui/features/markers/markersTable.js';
 import {
     Filter,
@@ -85,8 +85,8 @@ import {
     ResourceMarkersRenderer,
     VirtualDelegate
 } from '@/ui/features/markers/markersTreeViewer.js';
-import { IMarkersFiltersChangeEvent, MarkersFilters } from '@/vs/workbench/contrib/markers/browser/markersViewActions.js';
-import Messages from '@/vs/workbench/contrib/markers/browser/messages.js';
+import { IMarkersFiltersChangeEvent, MarkersFilters } from '@/workbench/contrib/markers/browser/markersViewActions.js';
+import Messages from '@/workbench/contrib/markers/browser/messages.js';
 
 function createResourceMarkersIterator(resourceMarkers: ResourceMarkers): Iterable<ITreeElement<MarkerElement>> {
     return Iterable.map(resourceMarkers.markers, (m) => {

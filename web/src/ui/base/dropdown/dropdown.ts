@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { ActionRunner, IAction } from '@/vs/base/common/actions.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Emitter } from '@/vs/base/common/event.js';
-import { KeyCode } from '@/vs/base/common/keyCodes.js';
-import { IDisposable } from '@/vs/base/common/lifecycle.js';
-import { IContextMenuProvider } from '@/vs/base/browser/contextmenu.js';
-import { $, addDisposableListener, append, EventHelper, EventType, isMouseEvent } from '@/vs/base/browser/dom.js';
-import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
-import { EventType as GestureEventType, Gesture } from '@/vs/base/browser/touch.js';
+import { ActionRunner, IAction } from '@/base/common/actions.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { Emitter } from '@/base/common/event.js';
+import { KeyCode } from '@/base/common/keyCodes.js';
+import { IDisposable } from '@/base/common/lifecycle.js';
+import { IContextMenuProvider } from '@/base/browser/contextmenu.js';
+import { $, addDisposableListener, append, EventHelper, EventType, isMouseEvent } from '@/base/browser/dom.js';
+import { StandardKeyboardEvent } from '@/base/browser/keyboardEvent.js';
+import { EventType as GestureEventType, Gesture } from '@/base/browser/touch.js';
 import {
     AnchorAlignment,
     CONTEXT_VIEW_MENU_MOTION_CLASS,

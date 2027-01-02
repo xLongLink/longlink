@@ -5,30 +5,30 @@
 
 import assert from 'assert';
 
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
-import { extUri } from '@/vs/base/common/resources.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
+import { extUri } from '@/base/common/resources.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IFileService } from '@/vs/platform/files/common/files.js';
-import { INotificationService } from '@/vs/platform/notification/common/notification.js';
-import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
-import { NullTelemetryService } from '@/vs/platform/telemetry/common/telemetryUtils.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IFileService } from '@/platform/files/common/files.js';
+import { INotificationService } from '@/platform/notification/common/notification.js';
+import { IOpenerService } from '@/platform/opener/common/opener.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
+import { NullTelemetryService } from '@/platform/telemetry/common/telemetryUtils.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 import { testWorkspace } from '@web/tests/editor/platform/workspace/common/testWorkspace.js';
-import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
+import { IUriIdentityService } from '@/platform/uriIdentity/common/uriIdentity.js';
 import {
     IWorkspace,
     IWorkspaceContextService,
     IWorkspaceFoldersChangeEvent,
     WorkbenchState
-} from '@/vs/platform/workspace/common/workspace.js';
+} from '@/platform/workspace/common/workspace.js';
 
-import { WorkspaceWatcher } from '@/vs/workbench/contrib/files/browser/workspaceWatcher.js';
-import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
+import { WorkspaceWatcher } from '@/workbench/contrib/files/browser/workspaceWatcher.js';
+import { IHostService } from '@/workbench/services/host/browser/host.js';
 
 suite('WorkspaceWatcher', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

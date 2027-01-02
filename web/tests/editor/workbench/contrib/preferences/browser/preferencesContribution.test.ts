@@ -5,21 +5,21 @@
 
 import assert from 'assert';
 
-import { Event } from '@/vs/base/common/event.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { Event } from '@/base/common/event.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ConfigurationTarget } from '@/vs/platform/configuration/common/configuration.js';
+import { ConfigurationTarget } from '@/platform/configuration/common/configuration.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 
-import { isEditorInputWithOptionsAndGroup } from '@/vs/workbench/common/editor.js';
-import { PreferencesContribution } from '@/vs/workbench/contrib/preferences/common/preferencesContribution.js';
-import { IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IEditorResolverService } from '@/vs/workbench/services/editor/common/editorResolverService.js';
+import { isEditorInputWithOptionsAndGroup } from '@/workbench/common/editor.js';
+import { PreferencesContribution } from '@/workbench/contrib/preferences/common/preferencesContribution.js';
+import { IEditorGroupsService } from '@/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorResolverService } from '@/workbench/services/editor/common/editorResolverService.js';
 import {
     IPreferencesService,
     ISettingsEditorOptions
-} from '@/vs/workbench/services/preferences/common/preferences.js';
-import { SplitSettingsEditorInput } from '@/vs/workbench/services/preferences/common/preferencesEditorInput.js';
+} from '@/workbench/services/preferences/common/preferences.js';
+import { SplitSettingsEditorInput } from '@/workbench/services/preferences/common/preferencesEditorInput.js';
 import { TestFileEditorInput, workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 
 suite('PreferencesContribution', () => {

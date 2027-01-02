@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as css from '@/vs/base/browser/cssValue.js';
+import * as css from '@/base/browser/cssValue.js';
 import { AriaRole } from '@/ui/base/aria/aria.js';
 import { HighlightedLabel, IHighlight } from '@/ui/base/highlightedlabel/highlightedLabel.js';
 import { IconLabel } from '@/ui/base/iconLabel/iconLabel.js';
@@ -15,24 +15,24 @@ import {
 import type { IListAccessibilityProvider } from '@/ui/base/list/listWidget.js';
 import { Checkbox } from '@/ui/base/toggle/toggle.js';
 import { IAsyncDataSource, ITreeNode, ITreeRenderer, ITreeSorter } from '@/ui/base/tree/tree.js';
-import { createMatches, FuzzyScore } from '@/vs/base/common/filters.js';
-import { DisposableStore, IDisposable } from '@/vs/base/common/lifecycle.js';
-import { basename } from '@/vs/base/common/resources.js';
-import { compare } from '@/vs/base/common/strings.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import { URI } from '@/vs/base/common/uri.js';
-import { localize } from '@/vs/nls.js';
-import { ResourceFileEdit } from '@/vs/editor/browser/services/bulkEditService.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { PLAINTEXT_LANGUAGE_ID } from '@/vs/editor/common/languages/modesRegistry.js';
-import { ITextModel } from '@/vs/editor/common/model.js';
-import { TextModel } from '@/vs/editor/common/model/textModel.js';
-import { ITextModelService } from '@/vs/editor/common/services/resolverService.js';
-import { FileKind } from '@/vs/platform/files/common/files.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { ILabelService } from '@/vs/platform/label/common/label.js';
-import { defaultCheckboxStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { createMatches, FuzzyScore } from '@/base/common/filters.js';
+import { DisposableStore, IDisposable } from '@/base/common/lifecycle.js';
+import { basename } from '@/base/common/resources.js';
+import { compare } from '@/base/common/strings.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import { URI } from '@/base/common/uri.js';
+import { localize } from '@/nls.js';
+import { ResourceFileEdit } from '@/editor/browser/services/bulkEditService.js';
+import { Range } from '@/editor/common/core/range.js';
+import { PLAINTEXT_LANGUAGE_ID } from '@/editor/common/languages/modesRegistry.js';
+import { ITextModel } from '@/editor/common/model.js';
+import { TextModel } from '@/editor/common/model/textModel.js';
+import { ITextModelService } from '@/editor/common/services/resolverService.js';
+import { FileKind } from '@/platform/files/common/files.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { ILabelService } from '@/platform/label/common/label.js';
+import { defaultCheckboxStyles } from '@/platform/theme/browser/defaultStyles.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
 
 import { IResourceLabel, ResourceLabels } from '@/ui/workbench/labels.js';
 import {
@@ -41,7 +41,7 @@ import {
     BulkFileOperations,
     BulkFileOperationType,
     BulkTextEdit
-} from '@/vs/workbench/contrib/bulkEdit/browser/preview/bulkEditPreview.js';
+} from '@/workbench/contrib/bulkEdit/browser/preview/bulkEditPreview.js';
 
 // --- VIEW MODEL
 

@@ -5,23 +5,23 @@
 
 import assert from 'assert';
 
-import { getWindow } from '@/vs/base/browser/dom.js';
-import { Gesture } from '@/vs/base/browser/touch.js';
+import { getWindow } from '@/base/browser/dom.js';
+import { Gesture } from '@/base/browser/touch.js';
 import type { IManagedHoverOptions } from '@/ui/base/hover/hover.js';
 import { getBaseLayerHoverDelegate, setBaseLayerHoverDelegate } from '@/ui/base/hover/hoverDelegate2.js';
-import { ensureCodeWindow, mainWindow } from '@/vs/base/browser/window.js';
-import { Action } from '@/vs/base/common/actions.js';
-import { asPromise, DeferredPromise, timeout } from '@/vs/base/common/async.js';
-import { decodeBase64, VSBuffer } from '@/vs/base/common/buffer.js';
-import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
-import { Event } from '@/vs/base/common/event.js';
-import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { constObservable, derived, observableValue } from '@/vs/base/common/observable.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { ensureCodeWindow, mainWindow } from '@/base/browser/window.js';
+import { Action } from '@/base/common/actions.js';
+import { asPromise, DeferredPromise, timeout } from '@/base/common/async.js';
+import { decodeBase64, VSBuffer } from '@/base/common/buffer.js';
+import { CancellationToken, CancellationTokenSource } from '@/base/common/cancellation.js';
+import { Event } from '@/base/common/event.js';
+import { DisposableStore, toDisposable } from '@/base/common/lifecycle.js';
+import { constObservable, derived, observableValue } from '@/base/common/observable.js';
+import { URI } from '@/base/common/uri.js';
 import { isLinuxWebKit } from '@web/tests/editor/core/browser/linuxWebKit.js';
 import { mock, upcastPartial } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IFileContent, IFileService } from '@/vs/platform/files/common/files.js';
+import { IFileContent, IFileService } from '@/platform/files/common/files.js';
 import sinon from 'sinon';
 
 import { createChatImageHoverContent } from '@/ui/workbench/chatImagePreview.js';

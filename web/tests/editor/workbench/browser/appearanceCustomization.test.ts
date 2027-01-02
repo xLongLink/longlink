@@ -5,18 +5,18 @@
 
 import assert from 'assert';
 
-import * as dom from '@/vs/base/browser/dom.js';
-import { IKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import * as dom from '@/base/browser/dom.js';
+import { IKeyboardEvent } from '@/base/browser/keyboardEvent.js';
 import { ContextView, ContextViewDOMPosition } from '@/ui/base/contextview/contextview.js';
 import { IMenuStyles, Menu, unthemedMenuStyles } from '@/ui/base/menu/menu.js';
-import { ensureCodeWindow, mainWindow } from '@/vs/base/browser/window.js';
-import { Action, IAction } from '@/vs/base/common/actions.js';
-import { asPromise, DeferredPromise, timeout } from '@/vs/base/common/async.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { KeyCodeUtils } from '@/vs/base/common/keyCodes.js';
-import { Disposable, DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { isMacintosh, isWeb, isWindows } from '@/vs/base/common/platform.js';
+import { ensureCodeWindow, mainWindow } from '@/base/browser/window.js';
+import { Action, IAction } from '@/base/common/actions.js';
+import { asPromise, DeferredPromise, timeout } from '@/base/common/async.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { KeyCodeUtils } from '@/base/common/keyCodes.js';
+import { Disposable, DisposableStore, toDisposable } from '@/base/common/lifecycle.js';
+import { isMacintosh, isWeb, isWindows } from '@/base/common/platform.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import {
@@ -24,26 +24,26 @@ import {
     AccessibleContentProvider,
     AccessibleViewType,
     IAccessibleViewService
-} from '@/vs/platform/accessibility/browser/accessibleView.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IContextViewDelegate, IContextViewService } from '@/vs/platform/contextview/browser/contextView.js';
-import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
-import { InstantiationService } from '@/vs/platform/instantiation/common/instantiationService.js';
-import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { ResolutionResult, ResultKind } from '@/vs/platform/keybinding/common/keybindingResolver.js';
-import { INotificationService } from '@/vs/platform/notification/common/notification.js';
-import { InMemoryStorageService, IStorageService } from '@/vs/platform/storage/common/storage.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
-import { NullTelemetryService } from '@/vs/platform/telemetry/common/telemetryUtils.js';
+} from '@/platform/accessibility/browser/accessibleView.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IContextViewDelegate, IContextViewService } from '@/platform/contextview/browser/contextView.js';
+import { IHoverService } from '@/platform/hover/browser/hover.js';
+import { InstantiationService } from '@/platform/instantiation/common/instantiationService.js';
+import { ServiceCollection } from '@/platform/instantiation/common/serviceCollection.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { ResolutionResult, ResultKind } from '@/platform/keybinding/common/keybindingResolver.js';
+import { INotificationService } from '@/platform/notification/common/notification.js';
+import { InMemoryStorageService, IStorageService } from '@/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
+import { NullTelemetryService } from '@/platform/telemetry/common/telemetryUtils.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { MockContextKeyService } from '@web/tests/editor/platform/keybinding/common/mockKeybindingService.js';
 import { TestColorTheme, TestThemeService } from '@web/tests/editor/platform/theme/common/testThemeService.js';
-import { ColorScheme } from '@/vs/platform/theme/common/theme.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { ColorScheme } from '@/platform/theme/common/theme.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
 
-import { AppearanceCustomization } from '@/vs/workbench/browser/appearanceCustomization/appearanceCustomization.js';
+import { AppearanceCustomization } from '@/workbench/browser/appearanceCustomization/appearanceCustomization.js';
 import {
     AppearanceCustomizationModel,
     AppearanceCustomizationProperty,
@@ -51,13 +51,13 @@ import {
     IAppearanceCustomizationSummary,
     IAppearanceMenuOptions,
     mixedAppearanceValue
-} from '@/vs/workbench/browser/appearanceCustomization/appearanceCustomizationModel.js';
+} from '@/workbench/browser/appearanceCustomization/appearanceCustomizationModel.js';
 import {
     AppearanceCombinedPanel,
     IAppearanceEmojiPicker
 } from '@/ui/workbench/appearanceCustomization/appearanceCustomizationWidget.js';
 import { AppearanceEditor, AppearanceEditorInput } from '@/ui/workbench/appearanceCustomization/appearanceEditor.js';
-import { IEditorGroup } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { IEditorGroup } from '@/workbench/services/editor/common/editorGroupsService.js';
 import { getPickableIcons } from '@/ui/workbench/services/userDataProfile/iconPicker.js';
 import '@/ui/workbench/media/style.css';
 

@@ -4,13 +4,13 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { ViewZoneOverlayWidget } from '@/ui/editor/widget/diffEditor/overlayWidgets.js';
-import { h } from '@/vs/base/browser/dom.js';
+import { h } from '@/base/browser/dom.js';
 import { ActionBar } from '@/ui/base/actionbar/actionbar.js';
-import { Action } from '@/vs/base/common/actions.js';
-import { booleanComparator, compareBy, numberComparator, tieBreakComparators } from '@/vs/base/common/arrays.js';
-import { findMaxIdx } from '@/vs/base/common/arraysFind.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { Disposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { Action } from '@/base/common/actions.js';
+import { booleanComparator, compareBy, numberComparator, tieBreakComparators } from '@/base/common/arrays.js';
+import { findMaxIdx } from '@/base/common/arraysFind.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { Disposable, toDisposable } from '@/base/common/lifecycle.js';
 import {
     autorun,
     autorunHandleChanges,
@@ -22,18 +22,18 @@ import {
     observableSignalFromEvent,
     observableValue,
     recomputeInitiallyAndOnChange
-} from '@/vs/base/common/observable.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import { localize } from '@/vs/nls.js';
+} from '@/base/common/observable.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import { localize } from '@/nls.js';
 
-import { EditorLayoutInfo } from '@/vs/editor/common/config/editorOptions.js';
-import { LineRange } from '@/vs/editor/common/core/ranges/lineRange.js';
-import { OffsetRange, OffsetRangeSet } from '@/vs/editor/common/core/ranges/offsetRange.js';
-import { MovedText } from '@/vs/editor/common/diff/linesDiffComputer.js';
-import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { EditorLayoutInfo } from '@/editor/common/config/editorOptions.js';
+import { LineRange } from '@/editor/common/core/ranges/lineRange.js';
+import { OffsetRange, OffsetRangeSet } from '@/editor/common/core/ranges/offsetRange.js';
+import { MovedText } from '@/editor/common/diff/linesDiffComputer.js';
+import { ICodeEditor } from '@/editor/browser/editorBrowser.js';
 import { DiffEditorEditors } from '@/ui/editor/widget/diffEditor/components/diffEditorEditors.js';
-import { DiffEditorViewModel } from '@/vs/editor/browser/widget/diffEditor/diffEditorViewModel.js';
-import { applyStyle, applyViewZones, PlaceholderViewZone } from '@/vs/editor/browser/widget/diffEditor/utils.js';
+import { DiffEditorViewModel } from '@/editor/browser/widget/diffEditor/diffEditorViewModel.js';
+import { applyStyle, applyViewZones, PlaceholderViewZone } from '@/editor/browser/widget/diffEditor/utils.js';
 
 export class MovedBlocksLinesFeature extends Disposable {
     public static readonly movedCodeBlockPadding = 4;

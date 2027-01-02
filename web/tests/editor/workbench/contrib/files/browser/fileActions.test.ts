@@ -5,31 +5,31 @@
 
 import assert from 'assert';
 
-import { asPromise } from '@/vs/base/common/async.js';
-import { Event } from '@/vs/base/common/event.js';
-import { joinPath } from '@/vs/base/common/resources.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { asPromise } from '@/base/common/async.js';
+import { Event } from '@/base/common/event.js';
+import { joinPath } from '@/base/common/resources.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IBulkEditService } from '@/vs/editor/browser/services/bulkEditService.js';
-import { IClipboardService } from '@/vs/platform/clipboard/common/clipboardService.js';
-import { CommandsRegistry } from '@/vs/platform/commands/common/commands.js';
-import { FileOperationError, FileOperationResult, IFileService } from '@/vs/platform/files/common/files.js';
-import { INotificationService } from '@/vs/platform/notification/common/notification.js';
+import { IBulkEditService } from '@/editor/browser/services/bulkEditService.js';
+import { IClipboardService } from '@/platform/clipboard/common/clipboardService.js';
+import { CommandsRegistry } from '@/platform/commands/common/commands.js';
+import { FileOperationError, FileOperationResult, IFileService } from '@/platform/files/common/files.js';
+import { INotificationService } from '@/platform/notification/common/notification.js';
 import { TestClipboardService } from '@web/tests/editor/platform/clipboard/common/testClipboardService.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 
-import { ExplorerService } from '@/vs/workbench/contrib/files/browser/explorerService.js';
+import { ExplorerService } from '@/workbench/contrib/files/browser/explorerService.js';
 import {
     cutFileHandler,
     incrementFileName,
     NEW_FILE_COMMAND_ID,
     pasteFileHandler
-} from '@/vs/workbench/contrib/files/browser/fileActions.js';
-import { IExplorerService, IExplorerView } from '@/vs/workbench/contrib/files/browser/files.js';
-import { ExplorerItem } from '@/vs/workbench/contrib/files/common/explorerModel.js';
-import { IHostService } from '@/vs/workbench/services/host/browser/host.js';
-import { IViewsService } from '@/vs/workbench/services/views/common/viewsService.js';
+} from '@/workbench/contrib/files/browser/fileActions.js';
+import { IExplorerService, IExplorerView } from '@/workbench/contrib/files/browser/files.js';
+import { ExplorerItem } from '@/workbench/contrib/files/common/explorerModel.js';
+import { IHostService } from '@/workbench/services/host/browser/host.js';
+import { IViewsService } from '@/workbench/services/views/common/viewsService.js';
 import { workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 import { NullFilesConfigurationService } from '@web/tests/editor/workbench/common/workbenchTestServices.js';
 

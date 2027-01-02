@@ -5,48 +5,48 @@
 
 import assert from 'assert';
 
-import * as DOM from '@/vs/base/browser/dom.js';
-import { mainWindow } from '@/vs/base/browser/window.js';
-import { DeferredPromise, timeout } from '@/vs/base/common/async.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { Event } from '@/vs/base/common/event.js';
-import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
+import * as DOM from '@/base/browser/dom.js';
+import { mainWindow } from '@/base/browser/window.js';
+import { DeferredPromise, timeout } from '@/base/common/async.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { Event } from '@/base/common/event.js';
+import { DisposableStore, toDisposable } from '@/base/common/lifecycle.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { runWithFakedTimers } from '@web/tests/editor/core/common/timeTravelScheduler.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
-import { EditorContributionCtor, EditorContributionInstantiation } from '@/vs/editor/browser/editorExtensions.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
+import { ICodeEditor } from '@/editor/browser/editorBrowser.js';
+import { EditorContributionCtor, EditorContributionInstantiation } from '@/editor/browser/editorExtensions.js';
+import { Range } from '@/editor/common/core/range.js';
+import { EditorContextKeys } from '@/editor/common/editorContextKeys.js';
 import {
     CompletionItemKind,
     Hover,
     SignatureHelpResult,
     SignatureHelpTriggerKind
-} from '@/vs/editor/common/languages.js';
-import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
-import { IModelService } from '@/vs/editor/common/services/model.js';
-import { ContentHoverController } from '@/vs/editor/contrib/hover/browser/contentHoverController.js';
-import { HoverStartMode, HoverStartSource } from '@/vs/editor/contrib/hover/browser/hoverOperation.js';
-import { HoverParticipantRegistry } from '@/vs/editor/contrib/hover/browser/hoverTypes.js';
-import { MarkdownHoverParticipant } from '@/vs/editor/contrib/hover/browser/markdownHoverParticipant.js';
+} from '@/editor/common/languages.js';
+import { ILanguageFeaturesService } from '@/editor/common/services/languageFeatures.js';
+import { IModelService } from '@/editor/common/services/model.js';
+import { ContentHoverController } from '@/editor/contrib/hover/browser/contentHoverController.js';
+import { HoverStartMode, HoverStartSource } from '@/editor/contrib/hover/browser/hoverOperation.js';
+import { HoverParticipantRegistry } from '@/editor/contrib/hover/browser/hoverTypes.js';
+import { MarkdownHoverParticipant } from '@/editor/contrib/hover/browser/markdownHoverParticipant.js';
 import { InlineSuggestionHintsContentWidget } from '@/ui/editor/inlineCompletions/hintsWidget/inlineCompletionsHintsWidget.js';
-import { ParameterHintsController } from '@/vs/editor/contrib/parameterHints/browser/parameterHints.js';
-import { SuggestController } from '@/vs/editor/contrib/suggest/browser/suggestController.js';
-import { ISuggestMemoryService } from '@/vs/editor/contrib/suggest/browser/suggestMemory.js';
+import { ParameterHintsController } from '@/editor/contrib/parameterHints/browser/parameterHints.js';
+import { SuggestController } from '@/editor/contrib/suggest/browser/suggestController.js';
+import { ISuggestMemoryService } from '@/editor/contrib/suggest/browser/suggestMemory.js';
 import { createCodeEditorServices } from '@web/tests/editor/editor/browser/testCodeEditor.js';
-import { IMenuService, MenuId } from '@/vs/platform/actions/common/actions.js';
-import { ContextKeyService } from '@/vs/platform/contextkey/browser/contextKeyService.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
+import { IMenuService, MenuId } from '@/platform/actions/common/actions.js';
+import { ContextKeyService } from '@/platform/contextkey/browser/contextKeyService.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/platform/contextview/browser/contextView.js';
 import {
     IMarkdownRendererService,
     MarkdownRendererService
-} from '@/vs/platform/markdown/browser/markdownRenderer.js';
-import { IStorageService } from '@/vs/platform/storage/common/storage.js';
+} from '@/platform/markdown/browser/markdownRenderer.js';
+import { IStorageService } from '@/platform/storage/common/storage.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
-import { IUserInteractionService } from '@/vs/platform/userInteraction/browser/userInteractionService.js';
-import { UserInteractionService } from '@/vs/platform/userInteraction/browser/userInteractionServiceImpl.js';
+import { IUserInteractionService } from '@/platform/userInteraction/browser/userInteractionService.js';
+import { UserInteractionService } from '@/platform/userInteraction/browser/userInteractionServiceImpl.js';
 import * as sinon from 'sinon';
 
 import {
@@ -55,11 +55,11 @@ import {
     IBaseCellEditorOptions,
     ICellViewModel,
     INotebookEditorCreationOptions
-} from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
+} from '@/workbench/contrib/notebook/browser/notebookBrowser.js';
 import { CellContentPart, CellPartsCollection } from '@/ui/features/notebook/view/cellPart.js';
-import { CellContextKeyPart } from '@/vs/workbench/contrib/notebook/browser/view/cellParts/cellContextKeys.js';
-import { CellDragAndDropController } from '@/vs/workbench/contrib/notebook/browser/view/cellParts/cellDnd.js';
-import { CellExecutionPart } from '@/vs/workbench/contrib/notebook/browser/view/cellParts/cellExecution.js';
+import { CellContextKeyPart } from '@/workbench/contrib/notebook/browser/view/cellParts/cellContextKeys.js';
+import { CellDragAndDropController } from '@/workbench/contrib/notebook/browser/view/cellParts/cellDnd.js';
+import { CellExecutionPart } from '@/workbench/contrib/notebook/browser/view/cellParts/cellExecution.js';
 import { CellOutputContainer } from '@/ui/features/notebook/view/cellParts/cellOutput.js';
 import { CellProgressBar } from '@/ui/features/notebook/view/cellParts/cellProgressBar.js';
 import { CellEditorStatusBar } from '@/ui/features/notebook/view/cellParts/cellStatusPart.js';
@@ -70,19 +70,19 @@ import {
 import { CellChatPart } from '@/ui/features/notebook/view/cellParts/chat/cellChatPart.js';
 import { CollapsedCodeCellExecutionIcon } from '@/ui/features/notebook/view/cellParts/codeCellExecutionIcon.js';
 import { CollapsedCellOutput } from '@/ui/features/notebook/view/cellParts/collapsedCellOutput.js';
-import { NotebookCellEditorPool } from '@/vs/workbench/contrib/notebook/browser/view/notebookCellEditorPool.js';
-import { BaseCellRenderTemplate } from '@/vs/workbench/contrib/notebook/browser/view/notebookRenderingCommon.js';
+import { NotebookCellEditorPool } from '@/workbench/contrib/notebook/browser/view/notebookCellEditorPool.js';
+import { BaseCellRenderTemplate } from '@/workbench/contrib/notebook/browser/view/notebookRenderingCommon.js';
 import {
     CodeCellRenderer,
     MarkupCellRenderer
 } from '@/ui/features/notebook/view/renderers/cellRenderer.js';
-import { CodeCellViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/codeCellViewModel.js';
-import { MarkupCellViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/markupCellViewModel.js';
-import { CellViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/notebookViewModelImpl.js';
-import { CellKind } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
-import { NOTEBOOK_EDITOR_FOCUSED } from '@/vs/workbench/contrib/notebook/common/notebookContextKeys.js';
-import { INotebookExecutionStateService } from '@/vs/workbench/contrib/notebook/common/notebookExecutionStateService.js';
-import { INotebookLoggingService } from '@/vs/workbench/contrib/notebook/common/notebookLoggingService.js';
+import { CodeCellViewModel } from '@/workbench/contrib/notebook/browser/viewModel/codeCellViewModel.js';
+import { MarkupCellViewModel } from '@/workbench/contrib/notebook/browser/viewModel/markupCellViewModel.js';
+import { CellViewModel } from '@/workbench/contrib/notebook/browser/viewModel/notebookViewModelImpl.js';
+import { CellKind } from '@/workbench/contrib/notebook/common/notebookCommon.js';
+import { NOTEBOOK_EDITOR_FOCUSED } from '@/workbench/contrib/notebook/common/notebookContextKeys.js';
+import { INotebookExecutionStateService } from '@/workbench/contrib/notebook/common/notebookExecutionStateService.js';
+import { INotebookLoggingService } from '@/workbench/contrib/notebook/common/notebookLoggingService.js';
 import { TestStorageService } from '@web/tests/editor/workbench/common/workbenchTestServices.js';
 import { withTestNotebook } from '@web/tests/editor/workbench/contrib/notebook/browser/testNotebookEditor.js';
 

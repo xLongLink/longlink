@@ -5,8 +5,8 @@
 
 import assert from 'assert';
 
-import { getWindow, scheduleAtNextAnimationFrame } from '@/vs/base/browser/dom.js';
-import { OverlayLayoutElement } from '@/vs/base/browser/overlayLayoutElement.js';
+import { getWindow, scheduleAtNextAnimationFrame } from '@/base/browser/dom.js';
+import { OverlayLayoutElement } from '@/base/browser/overlayLayoutElement.js';
 import { ActionBar, ActionsOrientation } from '@/ui/base/actionbar/actionbar.js';
 import { CenteredViewLayout } from '@/ui/base/centered/centeredViewLayout.js';
 import { HorizontalDirection, Menu, unthemedMenuStyles, VerticalDirection } from '@/ui/base/menu/menu.js';
@@ -18,26 +18,26 @@ import {
     setGlobalDefaultScrollbarSize
 } from '@/ui/base/scrollbar/scrollableElement.js';
 import { DEFAULT_PANE_HEADER_SIZE, Pane, setGlobalPaneHeaderSize } from '@/ui/base/splitview/paneview.js';
-import { Action, Separator } from '@/vs/base/common/actions.js';
-import { DeferredPromise } from '@/vs/base/common/async.js';
-import { Color, blend, getContrastRatio } from '@/vs/base/common/color.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { combinedDisposable, DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { joinPath } from '@/vs/base/common/resources.js';
-import { ScrollbarVisibility } from '@/vs/base/common/scrollable.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { Action, Separator } from '@/base/common/actions.js';
+import { DeferredPromise } from '@/base/common/async.js';
+import { Color, blend, getContrastRatio } from '@/base/common/color.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { combinedDisposable, DisposableStore, toDisposable } from '@/base/common/lifecycle.js';
+import { joinPath } from '@/base/common/resources.js';
+import { ScrollbarVisibility } from '@/base/common/scrollable.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { isIMenuItem, isISubmenuItem, MenuId, MenuRegistry } from '@/vs/platform/actions/common/actions.js';
-import { CommandsRegistry } from '@/vs/platform/commands/common/commands.js';
+import { isIMenuItem, isISubmenuItem, MenuId, MenuRegistry } from '@/platform/actions/common/actions.js';
+import { CommandsRegistry } from '@/platform/commands/common/commands.js';
 import {
     ConfigurationTarget,
     IConfigurationOverrides,
     IConfigurationService,
     IConfigurationUpdateOverrides
-} from '@/vs/platform/configuration/common/configuration.js';
-import { ContextKeyExpression, ContextKeyValue } from '@/vs/platform/contextkey/common/contextkey.js';
-import { Registry } from '@/vs/platform/registry/common/platform.js';
+} from '@/platform/configuration/common/configuration.js';
+import { ContextKeyExpression, ContextKeyValue } from '@/platform/contextkey/common/contextkey.js';
+import { Registry } from '@/platform/registry/common/platform.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 import {
@@ -52,13 +52,13 @@ import {
     oneOf,
     opaque,
     transparent
-} from '@/vs/platform/theme/common/colorRegistry.js';
-import { foreground } from '@/vs/platform/theme/common/colors/baseColors.js';
-import { Extensions as ThemeServiceExtensions, IThemingRegistry } from '@/vs/platform/theme/common/themeService.js';
-import { WorkbenchState } from '@/vs/platform/workspace/common/workspace.js';
+} from '@/platform/theme/common/colorRegistry.js';
+import { foreground } from '@/platform/theme/common/colors/baseColors.js';
+import { Extensions as ThemeServiceExtensions, IThemingRegistry } from '@/platform/theme/common/themeService.js';
+import { WorkbenchState } from '@/platform/workspace/common/workspace.js';
 
 import { MainStatusbarPart } from '@/ui/workbench/parts/statusbar/statusbarPart.js';
-import { TitleBarVisibleContext } from '@/vs/workbench/common/contextkeys.js';
+import { TitleBarVisibleContext } from '@/workbench/common/contextkeys.js';
 import {
     EDITOR_BORDER,
     EDITOR_GROUP_HEADER_CONNECTED_TABS_BACKGROUND,
@@ -114,7 +114,7 @@ import {
     TAB_UNFOCUSED_INACTIVE_BACKGROUND,
     TITLE_BAR_ACTIVE_BACKGROUND,
     TITLE_BAR_INACTIVE_BACKGROUND
-} from '@/vs/workbench/common/theme.js';
+} from '@/workbench/common/theme.js';
 import {
     PRESERVE_MERGED_WORKSPACE_NAME_CASE_CLASS,
     PRESERVE_WORKSPACE_NAME_CASE_CLASS,
@@ -125,10 +125,10 @@ import {
     LayoutSettings,
     ModernUIDensity,
     ModernUIEditorTabStyle
-} from '@/vs/workbench/services/layout/browser/layoutService.js';
-import { StatusbarAlignment } from '@/vs/workbench/services/statusbar/browser/statusbar.js';
-import { generateColorThemeCSS } from '@/vs/workbench/services/themes/browser/colorThemeCss.js';
-import { ColorThemeData } from '@/vs/workbench/services/themes/common/colorThemeData.js';
+} from '@/workbench/services/layout/browser/layoutService.js';
+import { StatusbarAlignment } from '@/workbench/services/statusbar/browser/statusbar.js';
+import { generateColorThemeCSS } from '@/workbench/services/themes/browser/colorThemeCss.js';
+import { ColorThemeData } from '@/workbench/services/themes/common/colorThemeData.js';
 import {
     TestEnvironmentService,
     TestLayoutService,
@@ -148,12 +148,12 @@ import '@/ui/workbench/parts/auxiliarybar/media/auxiliaryBarPart.css';
 import '@/ui/features/modernUI/media/sidebarColors.css';
 import '@/ui/workbench/parts/statusbar/media/statusbarpart.css';
 import '@/ui/workbench/parts/titlebar/media/menubarControl.css';
-import { ModernUIContribution } from '@/vs/workbench/contrib/modernUI/browser/modernUI.contribution.js';
+import { ModernUIContribution } from '@/workbench/contrib/modernUI/browser/modernUI.contribution.js';
 import {
     IAuxiliaryWindow,
     IAuxiliaryWindowService
-} from '@/vs/workbench/services/auxiliaryWindow/browser/auxiliaryWindowService.js';
-import { IWorkbenchEnvironmentService } from '@/vs/workbench/services/environment/common/environmentService.js';
+} from '@/workbench/services/auxiliaryWindow/browser/auxiliaryWindowService.js';
+import { IWorkbenchEnvironmentService } from '@/workbench/services/environment/common/environmentService.js';
 import '@/ui/workbench/parts/notifications/media/notificationsCenter.css';
 import '@/ui/workbench/parts/notifications/media/notificationsToasts.css';
 import { testIWorkspace } from '@web/tests/editor/platform/workspace/common/testWorkspace.js';

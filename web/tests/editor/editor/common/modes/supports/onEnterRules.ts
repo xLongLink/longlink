@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IndentAction } from '@/vs/editor/common/languages/languageConfiguration.js';
+import { IndentAction } from '@/editor/common/languages/languageConfiguration.js';
 
 export const javascriptOnEnterRules = [
     {

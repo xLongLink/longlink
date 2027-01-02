@@ -55,7 +55,7 @@ export function runtimeFiles() {
         for (const relative of assets.scanSync({ cwd: source })) {
             const target = path.join(prefix, relative).replaceAll('\\', '/');
             const grammar = /^node_modules\/@vscode\/tree-sitter-wasm\/wasm\/tree-sitter-(.+)\.wasm$/.exec(target);
-            if (grammar && !existsSync(path.join(import.meta.dir, '../../src/vs/editor/common/languages/highlights', `${grammar[1]}.scm`))) continue;
+            if (grammar && !existsSync(path.join(import.meta.dir, '../../src/editor/common/languages/highlights', `${grammar[1]}.scm`))) continue;
             if (includeDependency(target)) {
                 files.set(target, path.join(source, relative));
             }

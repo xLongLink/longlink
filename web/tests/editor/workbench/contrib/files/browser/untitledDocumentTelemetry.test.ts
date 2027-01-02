@@ -5,18 +5,18 @@
 
 import assert from 'assert';
 
-import { timeout } from '@/vs/base/common/async.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { timeout } from '@/base/common/async.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
-import { NullTelemetryService } from '@/vs/platform/telemetry/common/telemetryUtils.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
+import { NullTelemetryService } from '@/platform/telemetry/common/telemetryUtils.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 
-import { ChangeLanguageAction } from '@/vs/workbench/browser/parts/editor/editorStatus.js';
-import { UntitledDocumentTelemetry } from '@/vs/workbench/contrib/files/browser/untitledDocumentTelemetry.js';
-import { LanguageDetectionLanguageEventSource } from '@/vs/workbench/services/languageDetection/common/languageDetectionWorkerService.js';
+import { ChangeLanguageAction } from '@/workbench/browser/parts/editor/editorStatus.js';
+import { UntitledDocumentTelemetry } from '@/workbench/contrib/files/browser/untitledDocumentTelemetry.js';
+import { LanguageDetectionLanguageEventSource } from '@/workbench/services/languageDetection/common/languageDetectionWorkerService.js';
 import {
     TestServiceAccessor,
     TestTextFileService,

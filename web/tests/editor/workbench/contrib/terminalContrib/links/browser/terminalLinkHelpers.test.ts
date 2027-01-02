@@ -5,13 +5,13 @@
 
 import assert from 'assert';
 
-import { importXterm, XtermAddonImporter } from '@/vs/workbench/contrib/terminal/browser/xterm/xtermAddonImporter.js';
+import { importXterm, XtermAddonImporter } from '@/workbench/contrib/terminal/browser/xterm/xtermAddonImporter.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import { TestXtermLogger } from '@web/tests/editor/platform/terminal/common/terminalTestHelpers.js';
 import type { Terminal } from '@xterm/xterm';
 import * as sinon from 'sinon';
 
-import { TerminalLinkLine } from '@/vs/workbench/contrib/terminalContrib/links/browser/terminalLinkHelpers.js';
+import { TerminalLinkLine } from '@/workbench/contrib/terminalContrib/links/browser/terminalLinkHelpers.js';
 
 suite('Workbench - Terminal Link Helpers', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

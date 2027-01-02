@@ -5,12 +5,12 @@
 
 import assert from 'assert';
 
-import { IAction } from '@/vs/base/common/actions.js';
-import { Emitter } from '@/vs/base/common/event.js';
+import { IAction } from '@/base/common/actions.js';
+import { Emitter } from '@/base/common/event.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IMenu, IMenuChangeEvent, MenuItemAction, SubmenuItemAction } from '@/vs/platform/actions/common/actions.js';
+import { IMenu, IMenuChangeEvent, MenuItemAction, SubmenuItemAction } from '@/platform/actions/common/actions.js';
 
-import { connectPrimaryMenu } from '@/vs/workbench/contrib/scm/browser/util.js';
+import { connectPrimaryMenu } from '@/workbench/contrib/scm/browser/util.js';
 
 suite('SCM - connectPrimaryMenu', () => {
     const disposables = ensureNoDisposablesAreLeakedInTestSuite();

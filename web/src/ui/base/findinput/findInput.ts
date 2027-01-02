@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { IAction } from '@/vs/base/common/actions.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import * as dom from '@/vs/base/browser/dom.js';
-import { IKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
-import { IMouseEvent } from '@/vs/base/browser/mouseEvent.js';
+import { IAction } from '@/base/common/actions.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import * as dom from '@/base/browser/dom.js';
+import { IKeyboardEvent } from '@/base/browser/keyboardEvent.js';
+import { IMouseEvent } from '@/base/browser/mouseEvent.js';
 import type { IActionViewItemProvider } from '@/ui/base/actionbar/actionbar.js';
 import { IContextViewProvider } from '@/ui/base/contextview/contextview.js';
 import {
@@ -20,9 +20,9 @@ import { IToggleStyles, Toggle } from '@/ui/base/toggle/toggle.js';
 import { Widget } from '@/ui/base/widget.js';
 import { CaseSensitiveToggle, navigateToggles, RegexToggle, WholeWordsToggle } from '@/ui/base/findinput/findInputToggles.js';
 import '@/ui/base/findinput/findInput.css';
-import { IHistory } from '@/vs/base/common/history.js';
-import { DisposableStore, MutableDisposable } from '@/vs/base/common/lifecycle.js';
-import * as nls from '@/vs/nls.js';
+import { IHistory } from '@/base/common/history.js';
+import { DisposableStore, MutableDisposable } from '@/base/common/lifecycle.js';
+import * as nls from '@/nls.js';
 import type { IHoverLifecycleOptions } from '@/ui/base/hover/hover.js';
 
 export interface IFindInputOptions {

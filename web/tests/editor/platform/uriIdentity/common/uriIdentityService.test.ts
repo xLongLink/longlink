@@ -5,8 +5,8 @@
 
 import assert from 'assert';
 
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
@@ -15,8 +15,8 @@ import {
     IFileService,
     IFileSystemProvider,
     IFileSystemProviderCapabilitiesChangeEvent
-} from '@/vs/platform/files/common/files.js';
-import { UriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentityService.js';
+} from '@/platform/files/common/files.js';
+import { UriIdentityService } from '@/platform/uriIdentity/common/uriIdentityService.js';
 
 suite('URI Identity', function () {
     class FakeFileService extends mock<IFileService>() {

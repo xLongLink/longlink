@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { $ } from '@/vs/base/browser/dom.js';
-import { equals } from '@/vs/base/common/equals.js';
-import { BugIndicatingError, onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Event } from '@/vs/base/common/event.js';
-import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { $ } from '@/base/browser/dom.js';
+import { equals } from '@/base/common/equals.js';
+import { BugIndicatingError, onUnexpectedError } from '@/base/common/errors.js';
+import { Event } from '@/base/common/event.js';
+import { Disposable } from '@/base/common/lifecycle.js';
 import {
     autorun,
     derived,
@@ -16,29 +16,29 @@ import {
     IReader,
     mapObservableArrayCached,
     observableValue
-} from '@/vs/base/common/observable.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
+} from '@/base/common/observable.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
 
-import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
-import { ObservableCodeEditor, observableCodeEditor } from '@/vs/editor/browser/observableCodeEditor.js';
-import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
-import { TextReplacement } from '@/vs/editor/common/core/edits/textEdit.js';
-import { Position } from '@/vs/editor/common/core/position.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { LineRange } from '@/vs/editor/common/core/ranges/lineRange.js';
-import { AbstractText, StringText } from '@/vs/editor/common/core/text/abstractText.js';
-import { TextLength } from '@/vs/editor/common/core/text/textLength.js';
+import { ICodeEditor } from '@/editor/browser/editorBrowser.js';
+import { ObservableCodeEditor, observableCodeEditor } from '@/editor/browser/observableCodeEditor.js';
+import { EditorOption } from '@/editor/common/config/editorOptions.js';
+import { TextReplacement } from '@/editor/common/core/edits/textEdit.js';
+import { Position } from '@/editor/common/core/position.js';
+import { Range } from '@/editor/common/core/range.js';
+import { LineRange } from '@/editor/common/core/ranges/lineRange.js';
+import { AbstractText, StringText } from '@/editor/common/core/text/abstractText.js';
+import { TextLength } from '@/editor/common/core/text/textLength.js';
 import {
     DetailedLineRangeMapping,
     lineRangeMappingFromRangeMappings,
     RangeMapping
-} from '@/vs/editor/common/diff/rangeMapping.js';
-import { ITextModel } from '@/vs/editor/common/model.js';
-import { TextModel } from '@/vs/editor/common/model/textModel.js';
-import { InlineSuggestionIdentity } from '@/vs/editor/contrib/inlineCompletions/browser/model/inlineSuggestionItem.js';
+} from '@/editor/common/diff/rangeMapping.js';
+import { ITextModel } from '@/editor/common/model.js';
+import { TextModel } from '@/editor/common/model/textModel.js';
+import { InlineSuggestionIdentity } from '@/editor/contrib/inlineCompletions/browser/model/inlineSuggestionItem.js';
 import { InlineSuggestionGutterMenuData, SimpleInlineSuggestModel } from '@/ui/editor/inlineCompletions/view/inlineEdits/components/gutterIndicatorView.js';
-import { ModelPerInlineEdit } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsModel.js';
-import { InlineCompletionViewData, InlineCompletionViewKind, InlineEditTabAction } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsViewInterface.js';
+import { ModelPerInlineEdit } from '@/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsModel.js';
+import { InlineCompletionViewData, InlineCompletionViewKind, InlineEditTabAction } from '@/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsViewInterface.js';
 import { InlineEditsCollapsedView } from '@/ui/editor/inlineCompletions/view/inlineEdits/inlineEditsViews/inlineEditsCollapsedView.js';
 import { InlineEditsCustomView } from '@/ui/editor/inlineCompletions/view/inlineEdits/inlineEditsViews/inlineEditsCustomView.js';
 import { InlineEditsDeletionView } from '@/ui/editor/inlineCompletions/view/inlineEdits/inlineEditsViews/inlineEditsDeletionView.js';
@@ -58,16 +58,16 @@ import {
     IOriginalEditorInlineDiffViewState,
     OriginalEditorInlineDiffView
 } from '@/ui/editor/inlineCompletions/view/inlineEdits/inlineEditsViews/originalEditorInlineDiffView.js';
-import { InlineEditWithChanges } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditWithChanges.js';
-import { applyEditToModifiedRangeMappings, createReindentEdit } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/utils/utils.js';
+import { InlineEditWithChanges } from '@/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditWithChanges.js';
+import { applyEditToModifiedRangeMappings, createReindentEdit } from '@/editor/contrib/inlineCompletions/browser/view/inlineEdits/utils/utils.js';
 import '@/ui/editor/inlineCompletions/view/inlineEdits/view.css';
-import { URI } from '@/vs/base/common/uri.js';
+import { URI } from '@/base/common/uri.js';
 
-import { StringEdit } from '@/vs/editor/common/core/edits/stringEdit.js';
-import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
-import { getPositionOffsetTransformerFromTextModel } from '@/vs/editor/common/core/text/getPositionOffsetTransformerFromTextModel.js';
-import { InlineCompletionEditorType } from '@/vs/editor/contrib/inlineCompletions/browser/model/provideInlineCompletions.js';
-import { TextModelValueReference } from '@/vs/editor/contrib/inlineCompletions/browser/model/textModelValueReference.js';
+import { StringEdit } from '@/editor/common/core/edits/stringEdit.js';
+import { OffsetRange } from '@/editor/common/core/ranges/offsetRange.js';
+import { getPositionOffsetTransformerFromTextModel } from '@/editor/common/core/text/getPositionOffsetTransformerFromTextModel.js';
+import { InlineCompletionEditorType } from '@/editor/contrib/inlineCompletions/browser/model/provideInlineCompletions.js';
+import { TextModelValueReference } from '@/editor/contrib/inlineCompletions/browser/model/textModelValueReference.js';
 import { JumpToView } from '@/ui/editor/inlineCompletions/view/inlineEdits/inlineEditsViews/jumpToView.js';
 
 export class InlineEditsView extends Disposable {

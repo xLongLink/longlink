@@ -5,39 +5,39 @@
 
 import assert from 'assert';
 
-import { mainWindow } from '@/vs/base/browser/window.js';
-import { DeferredPromise } from '@/vs/base/common/async.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { Event } from '@/vs/base/common/event.js';
-import { MarkdownString } from '@/vs/base/common/htmlContent.js';
-import { DisposableStore, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { mainWindow } from '@/base/browser/window.js';
+import { DeferredPromise } from '@/base/common/async.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { Event } from '@/base/common/event.js';
+import { MarkdownString } from '@/base/common/htmlContent.js';
+import { DisposableStore, toDisposable } from '@/base/common/lifecycle.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IClipboardService } from '@/vs/platform/clipboard/common/clipboardService.js';
+import { IClipboardService } from '@/platform/clipboard/common/clipboardService.js';
 import {
     IMarkdownRendererService,
     MarkdownRendererService
-} from '@/vs/platform/markdown/browser/markdownRenderer.js';
+} from '@/platform/markdown/browser/markdownRenderer.js';
 import { TestClipboardService } from '@web/tests/editor/platform/clipboard/common/testClipboardService.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 import { NullOpenerService } from '@web/tests/editor/platform/opener/common/nullOpenerService.js';
 
-import { Position } from '@/vs/editor/common/core/position.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { HoverVerbosityAction, LinkProvider } from '@/vs/editor/common/languages.js';
-import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
+import { Position } from '@/editor/common/core/position.js';
+import { Range } from '@/editor/common/core/range.js';
+import { HoverVerbosityAction, LinkProvider } from '@/editor/common/languages.js';
+import { ILanguageFeaturesService } from '@/editor/common/services/languageFeatures.js';
 import { RenderedContentHover } from '@/ui/editor/hover/contentHoverRendered.js';
 import { EditorHoverStatusBar } from '@/ui/editor/hover/contentHoverStatusBar.js';
-import { ContentHoverResult } from '@/vs/editor/contrib/hover/browser/contentHoverTypes.js';
-import { HoverStartSource } from '@/vs/editor/contrib/hover/browser/hoverOperation.js';
+import { ContentHoverResult } from '@/editor/contrib/hover/browser/contentHoverTypes.js';
+import { HoverStartSource } from '@/editor/contrib/hover/browser/hoverOperation.js';
 import {
     HoverRangeAnchor,
     IEditorHoverRenderContext,
     IHoverPart
-} from '@/vs/editor/contrib/hover/browser/hoverTypes.js';
-import { MarkdownHoverParticipant } from '@/vs/editor/contrib/hover/browser/markdownHoverParticipant.js';
-import { LinkDetector } from '@/vs/editor/contrib/links/browser/links.js';
+} from '@/editor/contrib/hover/browser/hoverTypes.js';
+import { MarkdownHoverParticipant } from '@/editor/contrib/hover/browser/markdownHoverParticipant.js';
+import { LinkDetector } from '@/editor/contrib/links/browser/links.js';
 import {
     ITestCodeEditor,
     TestCodeEditorInstantiationOptions,

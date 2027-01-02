@@ -1,8 +1,8 @@
-import * as dom from '@/vs/base/browser/dom.js';
-import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
-import { renderMarkdown } from '@/vs/base/browser/markdownRenderer.js';
-import { StandardMouseEvent } from '@/vs/base/browser/mouseEvent.js';
-import { EventType as TouchEventType } from '@/vs/base/browser/touch.js';
+import * as dom from '@/base/browser/dom.js';
+import { StandardKeyboardEvent } from '@/base/browser/keyboardEvent.js';
+import { renderMarkdown } from '@/base/browser/markdownRenderer.js';
+import { StandardMouseEvent } from '@/base/browser/mouseEvent.js';
+import { EventType as TouchEventType } from '@/base/browser/touch.js';
 import { ActionBar } from '@/ui/base/actionbar/actionbar.js';
 import { getAnchorRect, IAnchor, IContextViewCloseAnimation } from '@/ui/base/contextview/contextview.js';
 import { HoverStyle, IHoverAction } from '@/ui/base/hover/hover.js';
@@ -12,45 +12,45 @@ import { IListEvent, IListMouseEvent, IListRenderer, IListVirtualDelegate } from
 import { IListAccessibilityProvider, List } from '@/ui/base/list/listWidget.js';
 import { DomScrollableElement } from '@/ui/base/scrollbar/scrollableElement.js';
 import { Switch } from '@/ui/base/toggle/switch.js';
-import { IAction, SubmenuAction, toAction } from '@/vs/base/common/actions.js';
-import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
+import { IAction, SubmenuAction, toAction } from '@/base/common/actions.js';
+import { CancellationToken, CancellationTokenSource } from '@/base/common/cancellation.js';
+import { Codicon } from '@/base/common/codicons.js';
 /*---------------------------------------------------------------------------------------------
  *  Copyright (c) Microsoft Corporation. All rights reserved.
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
-import { handleAsync, onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Emitter } from '@/vs/base/common/event.js';
-import { IMarkdownString, isMarkdownString, MarkdownString } from '@/vs/base/common/htmlContent.js';
-import { ResolvedKeybinding } from '@/vs/base/common/keybindings.js';
-import { KeyCode } from '@/vs/base/common/keyCodes.js';
-import { AnchorPosition, layout as layoutAlongAxis, LayoutAnchorPosition } from '@/vs/base/common/layout.js';
+import { handleAsync, onUnexpectedError } from '@/base/common/errors.js';
+import { Emitter } from '@/base/common/event.js';
+import { IMarkdownString, isMarkdownString, MarkdownString } from '@/base/common/htmlContent.js';
+import { ResolvedKeybinding } from '@/base/common/keybindings.js';
+import { KeyCode } from '@/base/common/keyCodes.js';
+import { AnchorPosition, layout as layoutAlongAxis, LayoutAnchorPosition } from '@/base/common/layout.js';
 import {
     Disposable,
     DisposableStore,
     IDisposable,
     MutableDisposable,
     toDisposable
-} from '@/vs/base/common/lifecycle.js';
-import { IObservable } from '@/vs/base/common/observable.js';
-import { OS } from '@/vs/base/common/platform.js';
-import { ScrollbarVisibility } from '@/vs/base/common/scrollable.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import { URI } from '@/vs/base/common/uri.js';
-import { generateUuid } from '@/vs/base/common/uuid.js';
+} from '@/base/common/lifecycle.js';
+import { IObservable } from '@/base/common/observable.js';
+import { OS } from '@/base/common/platform.js';
+import { ScrollbarVisibility } from '@/base/common/scrollable.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import { URI } from '@/base/common/uri.js';
+import { generateUuid } from '@/base/common/uuid.js';
 import '@/ui/base/actionWidget/actionWidget.css';
-import { localize } from '@/vs/nls.js';
+import { localize } from '@/nls.js';
 
-import { IContextViewService } from '@/vs/platform/contextview/browser/contextView.js';
-import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { ResultKind } from '@/vs/platform/keybinding/common/keybindingResolver.js';
-import { ILayoutService } from '@/vs/platform/layout/browser/layoutService.js';
+import { IContextViewService } from '@/platform/contextview/browser/contextView.js';
+import { IHoverService } from '@/platform/hover/browser/hover.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { ResultKind } from '@/platform/keybinding/common/keybindingResolver.js';
+import { ILayoutService } from '@/platform/layout/browser/layoutService.js';
 import { Link } from '@/ui/base/link/link.js';
-import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
-import { defaultListStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
-import { asCssVariable } from '@/vs/platform/theme/common/colorRegistry.js';
+import { IOpenerService } from '@/platform/opener/common/opener.js';
+import { defaultListStyles } from '@/platform/theme/browser/defaultStyles.js';
+import { asCssVariable } from '@/platform/theme/common/colorRegistry.js';
 import { ACTION_WIDGET_ANIMATED_CLASS, finishActionWidgetOpeningAnimation } from '@/ui/base/actionWidget/actionWidgetMotion.js';
 
 export const acceptSelectedActionCommand = 'acceptSelectedCodeAction';

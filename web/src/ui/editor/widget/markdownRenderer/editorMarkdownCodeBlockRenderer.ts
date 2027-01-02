@@ -3,22 +3,22 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { isHTMLElement } from '@/vs/base/browser/dom.js';
-import { createTrustedTypesPolicy } from '@/vs/base/browser/trustedTypes.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
+import { isHTMLElement } from '@/base/browser/dom.js';
+import { createTrustedTypesPolicy } from '@/base/browser/trustedTypes.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
 import {
     IMarkdownCodeBlockRenderer,
     IMarkdownRendererExtraOptions
-} from '@/vs/platform/markdown/browser/markdownRenderer.js';
+} from '@/platform/markdown/browser/markdownRenderer.js';
 
-import { EditorOption, IEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
-import { BareFontInfo } from '@/vs/editor/common/config/fontInfo.js';
-import { createBareFontInfoFromRawSettings } from '@/vs/editor/common/config/fontInfoFromSettings.js';
-import { ILanguageService } from '@/vs/editor/common/languages/language.js';
-import { PLAINTEXT_LANGUAGE_ID } from '@/vs/editor/common/languages/modesRegistry.js';
-import { tokenizeToString } from '@/vs/editor/common/languages/textToHtmlTokenizer.js';
-import { applyFontInfo } from '@/vs/editor/browser/config/domFontInfo.js';
-import { ICodeEditor, isCodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { EditorOption, IEditorOptions } from '@/editor/common/config/editorOptions.js';
+import { BareFontInfo } from '@/editor/common/config/fontInfo.js';
+import { createBareFontInfoFromRawSettings } from '@/editor/common/config/fontInfoFromSettings.js';
+import { ILanguageService } from '@/editor/common/languages/language.js';
+import { PLAINTEXT_LANGUAGE_ID } from '@/editor/common/languages/modesRegistry.js';
+import { tokenizeToString } from '@/editor/common/languages/textToHtmlTokenizer.js';
+import { applyFontInfo } from '@/editor/browser/config/domFontInfo.js';
+import { ICodeEditor, isCodeEditor } from '@/editor/browser/editorBrowser.js';
 import '@/ui/editor/widget/markdownRenderer/renderedMarkdown.css';
 
 /**

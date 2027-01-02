@@ -5,13 +5,13 @@
 
 import assert from 'assert';
 
-import { $, append } from '@/vs/base/browser/dom.js';
+import { $, append } from '@/base/browser/dom.js';
 import { isManagedHoverTooltipHTMLElement } from '@/ui/base/hover/hover.js';
-import { mainWindow } from '@/vs/base/browser/window.js';
-import { toAction } from '@/vs/base/common/actions.js';
-import { DeferredPromise, timeout } from '@/vs/base/common/async.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { mainWindow } from '@/base/browser/window.js';
+import { toAction } from '@/base/common/actions.js';
+import { DeferredPromise, timeout } from '@/base/common/async.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 import { ChatPillHoverCache, createChatPillHover, IChatPillHoverContent } from '@/ui/workbench/chatPillHover.js';

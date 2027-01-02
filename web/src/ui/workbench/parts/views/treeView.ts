@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { registerTreeViewActions } from '@/vs/workbench/browser/parts/views/treeViewActions.js';
-import * as cssJs from '@/vs/base/browser/cssValue.js';
-import { DataTransfers, IDragAndDropData } from '@/vs/base/browser/dnd.js';
-import * as DOM from '@/vs/base/browser/dom.js';
-import { IRenderedMarkdown, renderAsPlaintext } from '@/vs/base/browser/markdownRenderer.js';
+import { registerTreeViewActions } from '@/workbench/browser/parts/views/treeViewActions.js';
+import * as cssJs from '@/base/browser/cssValue.js';
+import { DataTransfers, IDragAndDropData } from '@/base/browser/dnd.js';
+import * as DOM from '@/base/browser/dom.js';
+import { IRenderedMarkdown, renderAsPlaintext } from '@/base/browser/markdownRenderer.js';
 import { ActionBar, IActionViewItemProvider } from '@/ui/base/actionbar/actionbar.js';
 import { ActionViewItem } from '@/ui/base/actionbar/actionViewItems.js';
 import { IHoverDelegate } from '@/ui/base/hover/hoverDelegate.js';
@@ -23,68 +23,68 @@ import {
     TreeDragOverBubble
 } from '@/ui/base/tree/tree.js';
 import { CollapseAllAction } from '@/ui/base/tree/treeDefaults.js';
-import { ActionRunner, IAction, Separator } from '@/vs/base/common/actions.js';
-import { asArray } from '@/vs/base/common/arrays.js';
-import { asPromise, timeout } from '@/vs/base/common/async.js';
-import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
-import { isCancellationError, onUnexpectedError, toError } from '@/vs/base/common/errors.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { createMatches, FuzzyScore } from '@/vs/base/common/filters.js';
-import { IMarkdownString, isMarkdownString, MarkdownString } from '@/vs/base/common/htmlContent.js';
+import { ActionRunner, IAction, Separator } from '@/base/common/actions.js';
+import { asArray } from '@/base/common/arrays.js';
+import { asPromise, timeout } from '@/base/common/async.js';
+import { CancellationToken, CancellationTokenSource } from '@/base/common/cancellation.js';
+import { isCancellationError, onUnexpectedError, toError } from '@/base/common/errors.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { createMatches, FuzzyScore } from '@/base/common/filters.js';
+import { IMarkdownString, isMarkdownString, MarkdownString } from '@/base/common/htmlContent.js';
 import {
     Disposable,
     DisposableStore,
     IDisposable,
     MutableDisposable,
     toDisposable
-} from '@/vs/base/common/lifecycle.js';
-import { Mimes } from '@/vs/base/common/mime.js';
-import { Schemas } from '@/vs/base/common/network.js';
-import { basename, dirname } from '@/vs/base/common/resources.js';
-import { isFalsyOrWhitespace } from '@/vs/base/common/strings.js';
-import { isString, isStringArray } from '@/vs/base/common/types.js';
-import { URI } from '@/vs/base/common/uri.js';
-import { generateUuid } from '@/vs/base/common/uuid.js';
+} from '@/base/common/lifecycle.js';
+import { Mimes } from '@/base/common/mime.js';
+import { Schemas } from '@/base/common/network.js';
+import { basename, dirname } from '@/base/common/resources.js';
+import { isFalsyOrWhitespace } from '@/base/common/strings.js';
+import { isString, isStringArray } from '@/base/common/types.js';
+import { URI } from '@/base/common/uri.js';
+import { generateUuid } from '@/base/common/uuid.js';
 import '@/ui/workbench/parts/views/media/views.css';
 import { AriaRole } from '@/ui/base/aria/aria.js';
 import { Button } from '@/ui/base/button/button.js';
 import type { IManagedHoverTooltipMarkdownString } from '@/ui/base/hover/hover.js';
-import { VSDataTransfer } from '@/vs/base/common/dataTransfer.js';
-import { parseLinkedText } from '@/vs/base/common/linkedText.js';
-import { setTimeout0 } from '@/vs/base/common/platform.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import { localize } from '@/vs/nls.js';
-import { toExternalVSDataTransfer } from '@/vs/editor/browser/dataTransfer.js';
-import { Command } from '@/vs/editor/common/languages.js';
-import { DraggedTreeItemsIdentifier } from '@/vs/editor/common/services/treeViewsDnd.js';
-import { ITreeViewsDnDService } from '@/vs/editor/common/services/treeViewsDndService.js';
+import { VSDataTransfer } from '@/base/common/dataTransfer.js';
+import { parseLinkedText } from '@/base/common/linkedText.js';
+import { setTimeout0 } from '@/base/common/platform.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import { localize } from '@/nls.js';
+import { toExternalVSDataTransfer } from '@/editor/browser/dataTransfer.js';
+import { Command } from '@/editor/common/languages.js';
+import { DraggedTreeItemsIdentifier } from '@/editor/common/services/treeViewsDnd.js';
+import { ITreeViewsDnDService } from '@/editor/common/services/treeViewsDndService.js';
 import {
     createActionViewItem,
     getContextMenuActions
 } from '@/ui/base/actions/menuEntryActionViewItem.js';
-import { IMenuService, MenuId, MenuRegistry } from '@/vs/platform/actions/common/actions.js';
-import { CommandsRegistry, ICommandService } from '@/vs/platform/commands/common/commands.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { ContextKeyExpression, IContextKey, IContextKeyChangeEvent, IContextKeyService, RawContextKey } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
-import { CodeDataTransfers, LocalSelectionTransfer } from '@/vs/platform/dnd/browser/dnd.js';
-import { FileKind } from '@/vs/platform/files/common/files.js';
-import { IHoverService, WorkbenchHoverDelegate } from '@/vs/platform/hover/browser/hover.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { ILabelService } from '@/vs/platform/label/common/label.js';
-import { WorkbenchAsyncDataTree } from '@/vs/platform/list/browser/listService.js';
-import { ILogService } from '@/vs/platform/log/common/log.js';
-import { IMarkdownRendererService } from '@/vs/platform/markdown/browser/markdownRenderer.js';
-import { INotificationService } from '@/vs/platform/notification/common/notification.js';
-import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
-import { IProgressService } from '@/vs/platform/progress/common/progress.js';
-import { Registry } from '@/vs/platform/registry/common/platform.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
-import { TelemetryTrustedValue } from '@/vs/platform/telemetry/common/telemetryUtils.js';
-import { defaultButtonStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
-import { isDark } from '@/vs/platform/theme/common/theme.js';
-import { FileThemeIcon, FolderThemeIcon, IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { IMenuService, MenuId, MenuRegistry } from '@/platform/actions/common/actions.js';
+import { CommandsRegistry, ICommandService } from '@/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { ContextKeyExpression, IContextKey, IContextKeyChangeEvent, IContextKeyService, RawContextKey } from '@/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/platform/contextview/browser/contextView.js';
+import { CodeDataTransfers, LocalSelectionTransfer } from '@/platform/dnd/browser/dnd.js';
+import { FileKind } from '@/platform/files/common/files.js';
+import { IHoverService, WorkbenchHoverDelegate } from '@/platform/hover/browser/hover.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { ILabelService } from '@/platform/label/common/label.js';
+import { WorkbenchAsyncDataTree } from '@/platform/list/browser/listService.js';
+import { ILogService } from '@/platform/log/common/log.js';
+import { IMarkdownRendererService } from '@/platform/markdown/browser/markdownRenderer.js';
+import { INotificationService } from '@/platform/notification/common/notification.js';
+import { IOpenerService } from '@/platform/opener/common/opener.js';
+import { IProgressService } from '@/platform/progress/common/progress.js';
+import { Registry } from '@/platform/registry/common/platform.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
+import { TelemetryTrustedValue } from '@/platform/telemetry/common/telemetryUtils.js';
+import { defaultButtonStyles } from '@/platform/theme/browser/defaultStyles.js';
+import { isDark } from '@/platform/theme/common/theme.js';
+import { FileThemeIcon, FolderThemeIcon, IThemeService } from '@/platform/theme/common/themeService.js';
 
 import {
     Extensions,
@@ -104,13 +104,13 @@ import {
     TreeViewPaneHandleArg,
     ViewContainer,
     ViewContainerLocation
-} from '@/vs/workbench/common/views.js';
-import { IAccessibleViewInformationService } from '@/vs/workbench/services/accessibility/common/accessibleViewInformationService.js';
-import { IActivityService, NumberBadge } from '@/vs/workbench/services/activity/common/activity.js';
-import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
-import { fillEditorsDragData } from '@/vs/workbench/browser/dnd.js';
+} from '@/workbench/common/views.js';
+import { IAccessibleViewInformationService } from '@/workbench/services/accessibility/common/accessibleViewInformationService.js';
+import { IActivityService, NumberBadge } from '@/workbench/services/activity/common/activity.js';
+import { IExtensionService } from '@/workbench/services/extensions/common/extensions.js';
+import { fillEditorsDragData } from '@/workbench/browser/dnd.js';
 import { IResourceLabel, ResourceLabels } from '@/ui/workbench/labels.js';
-import { API_OPEN_DIFF_EDITOR_COMMAND_ID, API_OPEN_EDITOR_COMMAND_ID } from '@/vs/workbench/browser/parts/editor/editorCommands.js';
+import { API_OPEN_DIFF_EDITOR_COMMAND_ID, API_OPEN_EDITOR_COMMAND_ID } from '@/workbench/browser/parts/editor/editorCommands.js';
 import { CheckboxStateHandler, TreeItemCheckbox } from '@/ui/workbench/parts/views/checkbox.js';
 import { getLocationBasedViewColors, IViewPaneOptions, ViewPane } from '@/ui/workbench/parts/views/viewPane.js';
 import { IViewletViewOptions } from '@/ui/workbench/parts/views/viewsViewlet.js';

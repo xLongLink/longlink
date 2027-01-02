@@ -2,39 +2,39 @@
  *  Copyright (c) Microsoft Corporation. All rights reserved.
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
-import { $, n } from '@/vs/base/browser/dom.js';
-import { Emitter } from '@/vs/base/common/event.js';
-import { Disposable } from '@/vs/base/common/lifecycle.js';
-import { constObservable, derived, IObservable, observableValue } from '@/vs/base/common/observable.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { asCssVariable } from '@/vs/platform/theme/common/colorUtils.js';
+import { $, n } from '@/base/browser/dom.js';
+import { Emitter } from '@/base/common/event.js';
+import { Disposable } from '@/base/common/lifecycle.js';
+import { constObservable, derived, IObservable, observableValue } from '@/base/common/observable.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { asCssVariable } from '@/platform/theme/common/colorUtils.js';
 
-import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
-import { ObservableCodeEditor, observableCodeEditor } from '@/vs/editor/browser/observableCodeEditor.js';
+import { ICodeEditor } from '@/editor/browser/editorBrowser.js';
+import { ObservableCodeEditor, observableCodeEditor } from '@/editor/browser/observableCodeEditor.js';
 import {
     LineSource,
     renderLines,
     RenderOptions
-} from '@/vs/editor/browser/widget/diffEditor/components/diffEditorViewZones/renderLines.js';
-import { Rect } from '@/vs/editor/common/core/2d/rect.js';
-import { Position } from '@/vs/editor/common/core/position.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { LineRange } from '@/vs/editor/common/core/ranges/lineRange.js';
-import { OffsetRange } from '@/vs/editor/common/core/ranges/offsetRange.js';
-import { ILanguageService } from '@/vs/editor/common/languages/language.js';
-import { LineTokens, TokenArray } from '@/vs/editor/common/tokens/lineTokens.js';
-import { InlineDecoration, InlineDecorationType } from '@/vs/editor/common/viewModel/inlineDecorations.js';
-import { GhostText, GhostTextPart } from '@/vs/editor/contrib/inlineCompletions/browser/model/ghostText.js';
-import { InlineCompletionEditorType } from '@/vs/editor/contrib/inlineCompletions/browser/model/provideInlineCompletions.js';
+} from '@/editor/browser/widget/diffEditor/components/diffEditorViewZones/renderLines.js';
+import { Rect } from '@/editor/common/core/2d/rect.js';
+import { Position } from '@/editor/common/core/position.js';
+import { Range } from '@/editor/common/core/range.js';
+import { LineRange } from '@/editor/common/core/ranges/lineRange.js';
+import { OffsetRange } from '@/editor/common/core/ranges/offsetRange.js';
+import { ILanguageService } from '@/editor/common/languages/language.js';
+import { LineTokens, TokenArray } from '@/editor/common/tokens/lineTokens.js';
+import { InlineDecoration, InlineDecorationType } from '@/editor/common/viewModel/inlineDecorations.js';
+import { GhostText, GhostTextPart } from '@/editor/contrib/inlineCompletions/browser/model/ghostText.js';
+import { InlineCompletionEditorType } from '@/editor/contrib/inlineCompletions/browser/model/provideInlineCompletions.js';
 import { GhostTextView, IGhostTextWidgetData } from '@/ui/editor/inlineCompletions/view/ghostText/ghostTextView.js';
-import { IInlineEditsView, InlineEditClickEvent, InlineEditTabAction } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsViewInterface.js';
+import { IInlineEditsView, InlineEditClickEvent, InlineEditTabAction } from '@/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsViewInterface.js';
 import {
     getEditorBackgroundColor,
     getModifiedBorderColor,
     INLINE_EDITS_BORDER_RADIUS,
     modifiedBackgroundColor
-} from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/theme.js';
-import { getPrefixTrim, mapOutFalsy } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/utils/utils.js';
+} from '@/editor/contrib/inlineCompletions/browser/view/inlineEdits/theme.js';
+import { getPrefixTrim, mapOutFalsy } from '@/editor/contrib/inlineCompletions/browser/view/inlineEdits/utils/utils.js';
 
 const BORDER_WIDTH = 1;
 const WIDGET_SEPARATOR_WIDTH = 1;

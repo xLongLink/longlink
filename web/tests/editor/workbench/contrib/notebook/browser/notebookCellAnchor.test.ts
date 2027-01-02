@@ -6,20 +6,20 @@
 import assert from 'assert';
 
 import { IListView } from '@/ui/base/list/listView.js';
-import { Emitter } from '@/vs/base/common/event.js';
-import { ScrollEvent } from '@/vs/base/common/scrollable.js';
+import { Emitter } from '@/base/common/event.js';
+import { ScrollEvent } from '@/base/common/scrollable.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 
-import { CellFocusMode } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
-import { NotebookCellAnchor } from '@/vs/workbench/contrib/notebook/browser/view/notebookCellAnchor.js';
-import { CodeCellViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/codeCellViewModel.js';
+import { CellFocusMode } from '@/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { NotebookCellAnchor } from '@/workbench/contrib/notebook/browser/view/notebookCellAnchor.js';
+import { CodeCellViewModel } from '@/workbench/contrib/notebook/browser/viewModel/codeCellViewModel.js';
 import {
     CellKind,
     NotebookCellExecutionState,
     NotebookSetting
-} from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
-import { INotebookExecutionStateService } from '@/vs/workbench/contrib/notebook/common/notebookExecutionStateService.js';
+} from '@/workbench/contrib/notebook/common/notebookCommon.js';
+import { INotebookExecutionStateService } from '@/workbench/contrib/notebook/common/notebookExecutionStateService.js';
 
 suite('NotebookCellAnchor', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();

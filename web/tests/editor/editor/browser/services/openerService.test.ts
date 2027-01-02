@@ -4,18 +4,18 @@ import assert from 'assert';
  *  Copyright (c) Microsoft Corporation. All rights reserved.
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
-import { asPromise } from '@/vs/base/common/async.js';
-import { Disposable } from '@/vs/base/common/lifecycle.js';
-import { matchesScheme, matchesSomeScheme } from '@/vs/base/common/network.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { asPromise } from '@/base/common/async.js';
+import { Disposable } from '@/base/common/lifecycle.js';
+import { matchesScheme, matchesSomeScheme } from '@/base/common/network.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { CommandsRegistry, ICommandService } from '@/vs/platform/commands/common/commands.js';
-import { ITextEditorOptions, ViewColumn } from '@/vs/platform/editor/common/editor.js';
-import { defaultExternalUriOpenerId, IExternalOpener } from '@/vs/platform/opener/common/opener.js';
+import { CommandsRegistry, ICommandService } from '@/platform/commands/common/commands.js';
+import { ITextEditorOptions, ViewColumn } from '@/platform/editor/common/editor.js';
+import { defaultExternalUriOpenerId, IExternalOpener } from '@/platform/opener/common/opener.js';
 import { NullCommandService } from '@web/tests/editor/platform/commands/common/nullCommandService.js';
 import { TestThemeService } from '@web/tests/editor/platform/theme/common/testThemeService.js';
 
-import { OpenerService } from '@/vs/editor/browser/services/openerService.js';
+import { OpenerService } from '@/editor/browser/services/openerService.js';
 import { TestCodeEditorService } from '@web/tests/editor/editor/browser/editorTestServices.js';
 
 suite('OpenerService', function () {

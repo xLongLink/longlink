@@ -3,17 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { DisposableStore, IDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { DisposableStore, IDisposable, toDisposable } from '@/base/common/lifecycle.js';
 import * as sinon from 'sinon';
 
-import { SyncDescriptor, SyncDescriptor0 } from '@/vs/platform/instantiation/common/descriptors.js';
+import { SyncDescriptor, SyncDescriptor0 } from '@/platform/instantiation/common/descriptors.js';
 import {
     GetLeadingNonServiceArgs,
     ServiceIdentifier,
     ServicesAccessor
-} from '@/vs/platform/instantiation/common/instantiation.js';
-import { InstantiationService, Trace } from '@/vs/platform/instantiation/common/instantiationService.js';
-import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
+} from '@/platform/instantiation/common/instantiation.js';
+import { InstantiationService, Trace } from '@/platform/instantiation/common/instantiationService.js';
+import { ServiceCollection } from '@/platform/instantiation/common/serviceCollection.js';
 
 type Constructor<T> = new (...args: never[]) => T;
 type Method = (...args: never[]) => unknown;

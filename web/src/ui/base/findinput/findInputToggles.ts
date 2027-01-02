@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { KeyCode } from '@/vs/base/common/keyCodes.js';
-import * as nls from '@/vs/nls.js';
-import * as dom from '@/vs/base/browser/dom.js';
-import { IKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { KeyCode } from '@/base/common/keyCodes.js';
+import * as nls from '@/nls.js';
+import * as dom from '@/base/browser/dom.js';
+import { IKeyboardEvent } from '@/base/browser/keyboardEvent.js';
 import { type IHoverLifecycleOptions } from '@/ui/base/hover/hover.js';
 import { Toggle } from '@/ui/base/toggle/toggle.js';
 

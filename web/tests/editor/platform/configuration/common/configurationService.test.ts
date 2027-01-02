@@ -5,28 +5,28 @@
 
 import assert from 'assert';
 
-import { asPromise } from '@/vs/base/common/async.js';
-import { VSBuffer } from '@/vs/base/common/buffer.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Event } from '@/vs/base/common/event.js';
-import { Schemas } from '@/vs/base/common/network.js';
-import { PolicyCategory } from '@/vs/base/common/policy.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { asPromise } from '@/base/common/async.js';
+import { VSBuffer } from '@/base/common/buffer.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { Event } from '@/base/common/event.js';
+import { Schemas } from '@/base/common/network.js';
+import { PolicyCategory } from '@/base/common/policy.js';
+import { URI } from '@/base/common/uri.js';
 import { runWithFakedTimers } from '@web/tests/editor/core/common/timeTravelScheduler.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { ConfigurationTarget, isConfigured } from '@/vs/platform/configuration/common/configuration.js';
+import { ConfigurationTarget, isConfigured } from '@/platform/configuration/common/configuration.js';
 import {
     Extensions as ConfigurationExtensions,
     IConfigurationNode,
     IConfigurationRegistry
-} from '@/vs/platform/configuration/common/configurationRegistry.js';
-import { ConfigurationService } from '@/vs/platform/configuration/common/configurationService.js';
-import { IFileService } from '@/vs/platform/files/common/files.js';
-import { NullLogService } from '@/vs/platform/log/common/log.js';
-import { FilePolicyService } from '@/vs/platform/policy/common/filePolicyService.js';
-import { NullPolicyService } from '@/vs/platform/policy/common/policy.js';
-import { Registry } from '@/vs/platform/registry/common/platform.js';
+} from '@/platform/configuration/common/configurationRegistry.js';
+import { ConfigurationService } from '@/platform/configuration/common/configurationService.js';
+import { IFileService } from '@/platform/files/common/files.js';
+import { NullLogService } from '@/platform/log/common/log.js';
+import { FilePolicyService } from '@/platform/policy/common/filePolicyService.js';
+import { NullPolicyService } from '@/platform/policy/common/policy.js';
+import { Registry } from '@/platform/registry/common/platform.js';
 import { createInMemoryFileService } from '@web/tests/editor/platform/files/common/inMemoryFileService.js';
 
 suite('ConfigurationService.test.ts', () => {

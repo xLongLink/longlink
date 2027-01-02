@@ -4,9 +4,9 @@
  *--------------------------------------------------------------------------------------------*/
 
 import type { IManagedHoverContent, IManagedHoverOptions } from '@/ui/base/hover/hover.js';
-import { Disposable } from '@/vs/base/common/lifecycle.js';
+import { Disposable } from '@/base/common/lifecycle.js';
 
-import type { IHoverService } from '@/vs/platform/hover/browser/hover.js';
+import type { IHoverService } from '@/platform/hover/browser/hover.js';
 
 export const NullHoverService: IHoverService = {
     _serviceBrand: undefined,

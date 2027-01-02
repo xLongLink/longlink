@@ -3,15 +3,15 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as objects from '@/vs/base/common/objects.js';
-import { IAccessibilitySignalService } from '@/vs/platform/accessibilitySignal/browser/accessibilitySignalService.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IEditorProgressService } from '@/vs/platform/progress/common/progress.js';
+import * as objects from '@/base/common/objects.js';
+import { IAccessibilitySignalService } from '@/platform/accessibilitySignal/browser/accessibilitySignalService.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IEditorProgressService } from '@/platform/progress/common/progress.js';
 
-import { ConfigurationChangedEvent, IDiffEditorOptions, IEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
-import { ICodeEditor, IDiffEditorConstructionOptions } from '@/vs/editor/browser/editorBrowser.js';
-import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
+import { ConfigurationChangedEvent, IDiffEditorOptions, IEditorOptions } from '@/editor/common/config/editorOptions.js';
+import { ICodeEditor, IDiffEditorConstructionOptions } from '@/editor/browser/editorBrowser.js';
+import { ICodeEditorService } from '@/editor/browser/services/codeEditorService.js';
 import { DiffEditorWidget, IDiffCodeEditorWidgetOptions } from '@/ui/editor/widget/diffEditor/diffEditorWidget.js';
 export class EmbeddedDiffEditorWidget extends DiffEditorWidget {
     private readonly _parentEditor: ICodeEditor;

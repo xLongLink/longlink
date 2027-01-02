@@ -3,12 +3,12 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { addDisposableListener, getWindow, isHTMLElement, n } from '@/vs/base/browser/dom.js';
-import { createTrustedTypesPolicy } from '@/vs/base/browser/trustedTypes.js';
+import { addDisposableListener, getWindow, isHTMLElement, n } from '@/base/browser/dom.js';
+import { createTrustedTypesPolicy } from '@/base/browser/trustedTypes.js';
 import { renderIcon } from '@/ui/base/iconLabel/iconLabels.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { Disposable, DisposableStore, MutableDisposable, toDisposable } from '@/vs/base/common/lifecycle.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { Disposable, DisposableStore, MutableDisposable, toDisposable } from '@/base/common/lifecycle.js';
 import {
     autorun,
     autorunWithStore,
@@ -18,50 +18,50 @@ import {
     IObservable,
     observableSignalFromEvent,
     observableValue
-} from '@/vs/base/common/observable.js';
-import * as strings from '@/vs/base/common/strings.js';
+} from '@/base/common/observable.js';
+import * as strings from '@/base/common/strings.js';
 
-import { applyFontInfo } from '@/vs/editor/browser/config/domFontInfo.js';
+import { applyFontInfo } from '@/editor/browser/config/domFontInfo.js';
 import {
     ContentWidgetPositionPreference,
     ICodeEditor,
     IContentWidgetPosition,
     IViewZoneChangeAccessor,
     MouseTargetType
-} from '@/vs/editor/browser/editorBrowser.js';
-import { observableCodeEditor } from '@/vs/editor/browser/observableCodeEditor.js';
+} from '@/editor/browser/editorBrowser.js';
+import { observableCodeEditor } from '@/editor/browser/observableCodeEditor.js';
 import {
     EditorFontLigatures,
     EditorOption,
     IComputedEditorOptions
-} from '@/vs/editor/common/config/editorOptions.js';
-import { StringEdit, StringReplacement } from '@/vs/editor/common/core/edits/stringEdit.js';
-import { Position } from '@/vs/editor/common/core/position.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { ColumnRange } from '@/vs/editor/common/core/ranges/columnRange.js';
-import { RangeSingleLine } from '@/vs/editor/common/core/ranges/rangeSingleLine.js';
-import { StringBuilder } from '@/vs/editor/common/core/stringBuilder.js';
-import { IconPath, InlineCompletionWarning } from '@/vs/editor/common/languages.js';
-import { ILanguageService } from '@/vs/editor/common/languages/language.js';
+} from '@/editor/common/config/editorOptions.js';
+import { StringEdit, StringReplacement } from '@/editor/common/core/edits/stringEdit.js';
+import { Position } from '@/editor/common/core/position.js';
+import { Range } from '@/editor/common/core/range.js';
+import { ColumnRange } from '@/editor/common/core/ranges/columnRange.js';
+import { RangeSingleLine } from '@/editor/common/core/ranges/rangeSingleLine.js';
+import { StringBuilder } from '@/editor/common/core/stringBuilder.js';
+import { IconPath, InlineCompletionWarning } from '@/editor/common/languages.js';
+import { ILanguageService } from '@/editor/common/languages/language.js';
 import {
     IModelDeltaDecoration,
     InjectedTextCursorStops,
     ITextModel,
     PositionAffinity
-} from '@/vs/editor/common/model.js';
-import { LineTokens } from '@/vs/editor/common/tokens/lineTokens.js';
-import { LineDecoration } from '@/vs/editor/common/viewLayout/lineDecorations.js';
-import { RenderLineInput, renderViewLine } from '@/vs/editor/common/viewLayout/viewLineRenderer.js';
-import { GhostText, GhostTextReplacement, IGhostTextLine } from '@/vs/editor/contrib/inlineCompletions/browser/model/ghostText.js';
+} from '@/editor/common/model.js';
+import { LineTokens } from '@/editor/common/tokens/lineTokens.js';
+import { LineDecoration } from '@/editor/common/viewLayout/lineDecorations.js';
+import { RenderLineInput, renderViewLine } from '@/editor/common/viewLayout/viewLineRenderer.js';
+import { GhostText, GhostTextReplacement, IGhostTextLine } from '@/editor/contrib/inlineCompletions/browser/model/ghostText.js';
 import '@/ui/editor/inlineCompletions/view/ghostText/ghostTextView.css';
-import { IMouseEvent, StandardMouseEvent } from '@/vs/base/browser/mouseEvent.js';
-import { equals, sum } from '@/vs/base/common/arrays.js';
-import { equalsIfDefinedC, IEquatable, thisEqualsC } from '@/vs/base/common/equals.js';
+import { IMouseEvent, StandardMouseEvent } from '@/base/browser/mouseEvent.js';
+import { equals, sum } from '@/base/common/arrays.js';
+import { equalsIfDefinedC, IEquatable, thisEqualsC } from '@/base/common/equals.js';
 
 import { CodeEditorWidget } from '@/ui/editor/widget/codeEditor/codeEditorWidget.js';
-import { TokenWithTextArray } from '@/vs/editor/common/tokens/tokenWithTextArray.js';
-import { InlineDecorationType } from '@/vs/editor/common/viewModel/inlineDecorations.js';
-import { InlineCompletionViewData } from '@/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsViewInterface.js';
+import { TokenWithTextArray } from '@/editor/common/tokens/tokenWithTextArray.js';
+import { InlineDecorationType } from '@/editor/common/viewModel/inlineDecorations.js';
+import { InlineCompletionViewData } from '@/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsViewInterface.js';
 
 export interface IGhostTextWidgetData {
     readonly ghostText: GhostText | GhostTextReplacement;

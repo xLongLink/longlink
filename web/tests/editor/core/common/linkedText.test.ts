@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { parseLinkedText } from '@/vs/base/common/linkedText.js';
+import { parseLinkedText } from '@/base/common/linkedText.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 suite('LinkedText', () => {

@@ -4,23 +4,23 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { Orientation } from '@/ui/base/sash/sash.js';
-import { DataTransfers } from '@/vs/base/browser/dnd.js';
-import * as dom from '@/vs/base/browser/dom.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { Disposable, toDisposable } from '@/vs/base/common/lifecycle.js';
-import { URI } from '@/vs/base/common/uri.js';
-import { CodeDataTransfers, containsDragType } from '@/vs/platform/dnd/browser/dnd.js';
-import { IViewDescriptorService, ViewContainerLocation } from '@/vs/workbench/common/views.js';
+import { DataTransfers } from '@/base/browser/dnd.js';
+import * as dom from '@/base/browser/dom.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { Disposable, toDisposable } from '@/base/common/lifecycle.js';
+import { URI } from '@/base/common/uri.js';
+import { CodeDataTransfers, containsDragType } from '@/platform/dnd/browser/dnd.js';
+import { IViewDescriptorService, ViewContainerLocation } from '@/workbench/common/views.js';
 import {
     IRequestAddInstanceToGroupEvent,
     TerminalDataTransfers
-} from '@/vs/workbench/contrib/terminal/browser/terminal.js';
+} from '@/workbench/contrib/terminal/browser/terminal.js';
 import {
     getDroppedResource,
     getTerminalResourcesFromDragEvent
-} from '@/vs/workbench/contrib/terminal/browser/terminalUri.js';
-import { TERMINAL_VIEW_ID } from '@/vs/workbench/contrib/terminal/common/terminal.js';
-import { isHorizontal, IWorkbenchLayoutService } from '@/vs/workbench/services/layout/browser/layoutService.js';
+} from '@/workbench/contrib/terminal/browser/terminalUri.js';
+import { TERMINAL_VIEW_ID } from '@/workbench/contrib/terminal/common/terminal.js';
+import { isHorizontal, IWorkbenchLayoutService } from '@/workbench/services/layout/browser/layoutService.js';
 
 export class TerminalInstanceDragAndDropController extends Disposable implements dom.IDragAndDropObserverCallbacks {
     private _dropOverlay?: HTMLElement;

@@ -5,26 +5,26 @@
 
 import assert from 'assert';
 
-import { deepClone } from '@/vs/base/common/objects.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { deepClone } from '@/base/common/objects.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { ConfigurationModel } from '@/vs/platform/configuration/common/configurationModels.js';
-import { Extensions, IConfigurationRegistry } from '@/vs/platform/configuration/common/configurationRegistry.js';
-import { NullLogService } from '@/vs/platform/log/common/log.js';
-import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { ConfigurationModel } from '@/platform/configuration/common/configurationModels.js';
+import { Extensions, IConfigurationRegistry } from '@/platform/configuration/common/configurationRegistry.js';
+import { NullLogService } from '@/platform/log/common/log.js';
+import { Registry } from '@/platform/registry/common/platform.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
-import { IWorkspaceContextService } from '@/vs/platform/workspace/common/workspace.js';
+import { IWorkspaceContextService } from '@/platform/workspace/common/workspace.js';
 
-import { QueryBuilder } from '@/vs/workbench/services/search/common/queryBuilder.js';
+import { QueryBuilder } from '@/workbench/services/search/common/queryBuilder.js';
 import {
     DEFAULT_MAX_SEARCH_RESULTS,
     ISearchConfigurationProperties,
     SearchSortOrder
-} from '@/vs/workbench/services/search/common/search.js';
+} from '@/workbench/services/search/common/search.js';
 import { TestContextService } from '@web/tests/editor/workbench/common/workbenchTestServices.js';
-import '@/vs/workbench/contrib/search/browser/search.common.contribution.js';
+import '@/workbench/contrib/search/browser/search.common.contribution.js';
 
 // Capture the common contribution before configuration tests clear the global registry.
 const sharedSearchConfiguration = deepClone(

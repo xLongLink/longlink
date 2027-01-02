@@ -3,43 +3,43 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { dispose, IDisposable } from '@/vs/base/common/lifecycle.js';
-import * as perf from '@/vs/base/common/performance.js';
-import { isWeb } from '@/vs/base/common/platform.js';
-import { URI } from '@/vs/base/common/uri.js';
-import { localize } from '@/vs/nls.js';
-import { ICodeEditorService } from '@/vs/editor/browser/services/codeEditorService.js';
-import { ILanguageService } from '@/vs/editor/common/languages/language.js';
-import { ITextModel } from '@/vs/editor/common/model.js';
-import { IModelService } from '@/vs/editor/common/services/model.js';
-import { ITextModelContentProvider, ITextModelService } from '@/vs/editor/common/services/resolverService.js';
-import { ITextResourceConfigurationService } from '@/vs/editor/common/services/textResourceConfiguration.js';
-import { ByteSize, IFileService } from '@/vs/platform/files/common/files.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { ILabelService } from '@/vs/platform/label/common/label.js';
-import { IProductService } from '@/vs/platform/product/common/productService.js';
-import { Registry } from '@/vs/platform/registry/common/platform.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { dispose, IDisposable } from '@/base/common/lifecycle.js';
+import * as perf from '@/base/common/performance.js';
+import { isWeb } from '@/base/common/platform.js';
+import { URI } from '@/base/common/uri.js';
+import { localize } from '@/nls.js';
+import { ICodeEditorService } from '@/editor/browser/services/codeEditorService.js';
+import { ILanguageService } from '@/editor/common/languages/language.js';
+import { ITextModel } from '@/editor/common/model.js';
+import { IModelService } from '@/editor/common/services/model.js';
+import { ITextModelContentProvider, ITextModelService } from '@/editor/common/services/resolverService.js';
+import { ITextResourceConfigurationService } from '@/editor/common/services/textResourceConfiguration.js';
+import { ByteSize, IFileService } from '@/platform/files/common/files.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { ILabelService } from '@/platform/label/common/label.js';
+import { IProductService } from '@/platform/product/common/productService.js';
+import { Registry } from '@/platform/registry/common/platform.js';
 
 import {
     Extensions as WorkbenchExtensions,
     getWorkbenchContribution,
     IWorkbenchContributionsRegistry
-} from '@/vs/workbench/common/contributions.js';
-import { TextResourceEditorInput } from '@/vs/workbench/common/editor/textResourceEditorInput.js';
-import { ICustomEditorLabelService } from '@/vs/workbench/services/editor/common/customEditorLabelService.js';
-import { IEditorService } from '@/vs/workbench/services/editor/common/editorService.js';
-import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
-import { IFilesConfigurationService } from '@/vs/workbench/services/filesConfiguration/common/filesConfigurationService.js';
+} from '@/workbench/common/contributions.js';
+import { TextResourceEditorInput } from '@/workbench/common/editor/textResourceEditorInput.js';
+import { ICustomEditorLabelService } from '@/workbench/services/editor/common/customEditorLabelService.js';
+import { IEditorService } from '@/workbench/services/editor/common/editorService.js';
+import { IExtensionService } from '@/workbench/services/extensions/common/extensions.js';
+import { IFilesConfigurationService } from '@/workbench/services/filesConfiguration/common/filesConfigurationService.js';
 import {
     ILifecycleService,
     LifecyclePhase,
     StartupKindToString
-} from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
-import { ITextFileService } from '@/vs/workbench/services/textfile/common/textfiles.js';
-import { ITimerService } from '@/vs/workbench/services/timer/browser/timerService.js';
-import { writeTransientState } from '@/vs/workbench/contrib/codeEditor/browser/toggleWordWrap.js';
-import { ITerminalService } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
+} from '@/workbench/services/lifecycle/common/lifecycle.js';
+import { ITextFileService } from '@/workbench/services/textfile/common/textfiles.js';
+import { ITimerService } from '@/workbench/services/timer/browser/timerService.js';
+import { writeTransientState } from '@/workbench/contrib/codeEditor/browser/toggleWordWrap.js';
+import { ITerminalService } from '@/workbench/contrib/terminal/browser/terminal.js';
 
 export class PerfviewContrib {
     static get() {

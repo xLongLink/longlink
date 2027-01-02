@@ -5,24 +5,24 @@
 
 import assert from 'assert';
 
-import { Dimension } from '@/vs/base/browser/dom.js';
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { Dimension } from '@/base/browser/dom.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IAccessibilitySignalService } from '@/vs/platform/accessibilitySignal/browser/accessibilitySignalService.js';
-import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
-import { emptyProgressRunner, IEditorProgressService } from '@/vs/platform/progress/common/progress.js';
+import { IAccessibilitySignalService } from '@/platform/accessibilitySignal/browser/accessibilitySignalService.js';
+import { ServiceCollection } from '@/platform/instantiation/common/serviceCollection.js';
+import { emptyProgressRunner, IEditorProgressService } from '@/platform/progress/common/progress.js';
 import { TestAccessibilityService } from '@web/tests/editor/platform/accessibility/common/testAccessibilityService.js';
 
 import { CodeEditorWidget } from '@/ui/editor/widget/codeEditor/codeEditorWidget.js';
-import { DiffEditorOptions } from '@/vs/editor/browser/widget/diffEditor/diffEditorOptions.js';
-import { DiffEditorViewModel, UnchangedRegion } from '@/vs/editor/browser/widget/diffEditor/diffEditorViewModel.js';
+import { DiffEditorOptions } from '@/editor/browser/widget/diffEditor/diffEditorOptions.js';
+import { DiffEditorViewModel, UnchangedRegion } from '@/editor/browser/widget/diffEditor/diffEditorViewModel.js';
 import { DiffEditorWidget } from '@/ui/editor/widget/diffEditor/diffEditorWidget.js';
-import { IDiffProviderFactoryService } from '@/vs/editor/browser/widget/diffEditor/diffProviderFactoryService.js';
-import { RefCounted } from '@/vs/editor/browser/widget/diffEditor/utils.js';
+import { IDiffProviderFactoryService } from '@/editor/browser/widget/diffEditor/diffProviderFactoryService.js';
+import { RefCounted } from '@/editor/browser/widget/diffEditor/utils.js';
 import { EditorGutter } from '@/ui/editor/widget/diffEditor/utils/editorGutter.js';
-import { LineRange } from '@/vs/editor/common/core/ranges/lineRange.js';
-import { DetailedLineRangeMapping } from '@/vs/editor/common/diff/rangeMapping.js';
+import { LineRange } from '@/editor/common/core/ranges/lineRange.js';
+import { DetailedLineRangeMapping } from '@/editor/common/diff/rangeMapping.js';
 import { instantiateTextModel } from '@web/tests/editor/editor/common/testTextModel.js';
 import { TestDiffProviderFactoryService } from '@web/tests/editor/editor/browser/diff/testDiffProviderFactoryService.js';
 import { createCodeEditorServices, instantiateTestCodeEditor } from '@web/tests/editor/editor/browser/testCodeEditor.js';

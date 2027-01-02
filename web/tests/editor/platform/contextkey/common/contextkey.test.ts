@@ -4,10 +4,10 @@
  *--------------------------------------------------------------------------------------------*/
 import assert from 'assert';
 
-import { isChromeOS, isLinux, isMacintosh, isWindows } from '@/vs/base/common/platform.js';
+import { isChromeOS, isLinux, isMacintosh, isWindows } from '@/base/common/platform.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { ContextKeyExpr, ContextKeyExpression, implies } from '@/vs/platform/contextkey/common/contextkey.js';
+import { ContextKeyExpr, ContextKeyExpression, implies } from '@/platform/contextkey/common/contextkey.js';
 import { createContext } from '@web/tests/editor/platform/contextkey/common/testContext.js';
 
 suite('ContextKeyExpr', () => {

@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@/vs/base/browser/dom.js';
+import * as dom from '@/base/browser/dom.js';
 import '@/ui/editor/find/findOptionsWidget.css';
 import {
     CaseSensitiveToggle,
@@ -12,23 +12,23 @@ import {
 } from '@/ui/base/findinput/findInputToggles.js';
 import type { IHoverLifecycleOptions } from '@/ui/base/hover/hover.js';
 import { Widget } from '@/ui/base/widget.js';
-import { RunOnceScheduler } from '@/vs/base/common/async.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
+import { RunOnceScheduler } from '@/base/common/async.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
 import {
     asCssVariable,
     inputActiveOptionBackground,
     inputActiveOptionBorder,
     inputActiveOptionForeground
-} from '@/vs/platform/theme/common/colorRegistry.js';
+} from '@/platform/theme/common/colorRegistry.js';
 
 import {
     ICodeEditor,
     IOverlayWidget,
     IOverlayWidgetPosition,
     OverlayWidgetPositionPreference
-} from '@/vs/editor/browser/editorBrowser.js';
-import { FIND_IDS } from '@/vs/editor/contrib/find/browser/findModel.js';
-import { FindReplaceState } from '@/vs/editor/contrib/find/browser/findState.js';
+} from '@/editor/browser/editorBrowser.js';
+import { FIND_IDS } from '@/editor/contrib/find/browser/findModel.js';
+import { FindReplaceState } from '@/editor/contrib/find/browser/findState.js';
 
 export class FindOptionsWidget extends Widget implements IOverlayWidget {
     private static readonly ID = 'editor.contrib.findOptionsWidget';

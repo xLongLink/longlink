@@ -5,24 +5,24 @@
 
 import assert from 'assert';
 
-import * as dom from '@/vs/base/browser/dom.js';
-import { Event } from '@/vs/base/common/event.js';
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import * as dom from '@/base/browser/dom.js';
+import { Event } from '@/base/common/event.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { ActionWidgetService, IActionWidgetService } from '@/vs/platform/actionWidget/browser/actionWidget.js';
+import { ActionWidgetService, IActionWidgetService } from '@/platform/actionWidget/browser/actionWidget.js';
 import {
     IMultiSelectDropdownOptions,
     MultiSelectDropdown
 } from '@/ui/base/actionWidget/multiSelectDropdown.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IContextViewService } from '@/vs/platform/contextview/browser/contextView.js';
-import { ContextViewService } from '@/vs/platform/contextview/browser/contextViewService.js';
-import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { ILayoutService } from '@/vs/platform/layout/browser/layoutService.js';
-import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IContextViewService } from '@/platform/contextview/browser/contextView.js';
+import { ContextViewService } from '@/platform/contextview/browser/contextViewService.js';
+import { IHoverService } from '@/platform/hover/browser/hover.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { ILayoutService } from '@/platform/layout/browser/layoutService.js';
+import { IOpenerService } from '@/platform/opener/common/opener.js';
 import { NullHoverService } from '@web/tests/editor/platform/hover/browser/nullHoverService.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 import { MockContextKeyService, MockKeybindingService } from '@web/tests/editor/platform/keybinding/common/mockKeybindingService.js';

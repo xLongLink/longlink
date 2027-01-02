@@ -5,12 +5,12 @@
 
 import assert from 'assert';
 
-import { getWindow } from '@/vs/base/browser/dom.js';
+import { getWindow } from '@/base/browser/dom.js';
 import { Orientation, SashState } from '@/ui/base/sash/sash.js';
 import { IView, LayoutPriority, Sizing, SplitView } from '@/ui/base/splitview/splitview.js';
-import { Color } from '@/vs/base/common/color.js';
-import { Emitter } from '@/vs/base/common/event.js';
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
+import { Color } from '@/base/common/color.js';
+import { Emitter } from '@/base/common/event.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 class TestView implements IView<number> {

@@ -1,14 +1,14 @@
 import { expect, test } from 'bun:test';
 
-import { DeferredPromise } from '@/vs/base/common/async.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { DeferredPromise } from '@/base/common/async.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
-import { FileService } from '@/vs/platform/files/common/fileService.js';
-import { NullLogService } from '@/vs/platform/log/common/log.js';
-import { ExtensionService } from '@/vs/workbench/services/extensions/browser/extensionService.js';
-import { ActivationKind } from '@/vs/workbench/services/extensions/common/extensions.js';
-import { ILifecycleService, LifecyclePhase } from '@/vs/workbench/services/lifecycle/common/lifecycle.js';
+import { FileService } from '@/platform/files/common/fileService.js';
+import { NullLogService } from '@/platform/log/common/log.js';
+import { ExtensionService } from '@/workbench/services/extensions/browser/extensionService.js';
+import { ActivationKind } from '@/workbench/services/extensions/common/extensions.js';
+import { ILifecycleService, LifecyclePhase } from '@/workbench/services/lifecycle/common/lifecycle.js';
 
 class Lifecycle extends mock<ILifecycleService>() {
     readonly ready = new DeferredPromise<void>();

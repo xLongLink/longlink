@@ -5,15 +5,15 @@
 
 import assert from 'assert';
 
-import { IDisposable } from '@/vs/base/common/lifecycle.js';
+import { IDisposable } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { EditOperation } from '@/vs/editor/common/core/editOperation.js';
-import { Position } from '@/vs/editor/common/core/position.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import * as languages from '@/vs/editor/common/languages.js';
-import { NullState } from '@/vs/editor/common/languages/nullTokenize.js';
-import { TextModel } from '@/vs/editor/common/model/textModel.js';
+import { EditOperation } from '@/editor/common/core/editOperation.js';
+import { Position } from '@/editor/common/core/position.js';
+import { Range } from '@/editor/common/core/range.js';
+import * as languages from '@/editor/common/languages.js';
+import { NullState } from '@/editor/common/languages/nullTokenize.js';
+import { TextModel } from '@/editor/common/model/textModel.js';
 import { createTextModel } from '@web/tests/editor/editor/common/testTextModel.js';
 
 // --------- utils

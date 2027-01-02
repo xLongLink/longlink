@@ -5,16 +5,16 @@
 
 import assert from 'assert';
 
-import { asPromise, DeferredPromise, timeout } from '@/vs/base/common/async.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { extUri } from '@/vs/base/common/resources.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { asPromise, DeferredPromise, timeout } from '@/base/common/async.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { extUri } from '@/base/common/resources.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IResolvedFolderLocation } from '@/vs/platform/workspace/common/folderLocations.js';
-import { UNKNOWN_EMPTY_WINDOW_WORKSPACE, WorkbenchState } from '@/vs/platform/workspace/common/workspace.js';
+import { IResolvedFolderLocation } from '@/platform/workspace/common/folderLocations.js';
+import { UNKNOWN_EMPTY_WINDOW_WORKSPACE, WorkbenchState } from '@/platform/workspace/common/workspace.js';
 
-import { DidEnterWorkspaceEvent } from '@/vs/workbench/services/workspaces/browser/abstractWorkspaceEditingService.js';
-import { BrowserWorkspaceEditingService } from '@/vs/workbench/services/workspaces/browser/workspaceEditingService.js';
+import { DidEnterWorkspaceEvent } from '@/workbench/services/workspaces/browser/abstractWorkspaceEditingService.js';
+import { BrowserWorkspaceEditingService } from '@/workbench/services/workspaces/browser/workspaceEditingService.js';
 
 suite('WorkspaceEditingService', () => {
     suite('DidEnterWorkspaceEvent', () => {

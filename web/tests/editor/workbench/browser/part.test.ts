@@ -5,14 +5,14 @@
 
 import assert from 'assert';
 
-import { $, append, Dimension, hide } from '@/vs/base/browser/dom.js';
+import { $, append, Dimension, hide } from '@/base/browser/dom.js';
 import { Grid, ISerializableView } from '@/ui/base/grid/grid.js';
-import { mainWindow } from '@/vs/base/browser/window.js';
-import { Event } from '@/vs/base/common/event.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { isEmptyObject } from '@/vs/base/common/types.js';
+import { mainWindow } from '@/base/browser/window.js';
+import { Event } from '@/base/common/event.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { isEmptyObject } from '@/base/common/types.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
+import { StorageScope, StorageTarget } from '@/platform/storage/common/storage.js';
 import { TestThemeService } from '@web/tests/editor/platform/theme/common/testThemeService.js';
 
 import { Part, relayoutWorkbenchParts, updateSashEndpoints } from '@/ui/workbench/part.js';

@@ -3,8 +3,8 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { $, addDisposableListener, append, clearNode, EventHelper, EventType } from '@/vs/base/browser/dom.js';
-import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import { $, addDisposableListener, append, clearNode, EventHelper, EventType } from '@/base/browser/dom.js';
+import { StandardKeyboardEvent } from '@/base/browser/keyboardEvent.js';
 import { ActionBar, ActionsOrientation } from '@/ui/base/actionbar/actionbar.js';
 import { status } from '@/ui/base/aria/aria.js';
 import { renderIcon } from '@/ui/base/iconLabel/iconLabels.js';
@@ -14,35 +14,35 @@ import {
     Separator,
     WorkbenchActionExecutedClassification,
     WorkbenchActionExecutedEvent
-} from '@/vs/base/common/actions.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { isCancellationError } from '@/vs/base/common/errors.js';
-import { Event } from '@/vs/base/common/event.js';
-import { KeyCode, KeyMod } from '@/vs/base/common/keyCodes.js';
-import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import { localize } from '@/vs/nls.js';
-import { ICodeEditor, IOverlayWidget, IOverlayWidgetPosition } from '@/vs/editor/browser/editorBrowser.js';
-import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
-import { ICommandService } from '@/vs/platform/commands/common/commands.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { INotificationService } from '@/vs/platform/notification/common/notification.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+} from '@/base/common/actions.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { isCancellationError } from '@/base/common/errors.js';
+import { Event } from '@/base/common/event.js';
+import { KeyCode, KeyMod } from '@/base/common/keyCodes.js';
+import { Disposable, DisposableStore } from '@/base/common/lifecycle.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import { localize } from '@/nls.js';
+import { ICodeEditor, IOverlayWidget, IOverlayWidgetPosition } from '@/editor/browser/editorBrowser.js';
+import { EditorOption } from '@/editor/common/config/editorOptions.js';
+import { ICommandService } from '@/platform/commands/common/commands.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IHoverService } from '@/platform/hover/browser/hover.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { INotificationService } from '@/platform/notification/common/notification.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
 
 import { WatermarkActionViewItem } from '@/ui/workbench/parts/editor/editorGroupWatermark.js';
-import { ChangeLanguageAction } from '@/vs/workbench/browser/parts/editor/editorStatus.js';
-import { IEditorResolverService } from '@/vs/workbench/services/editor/common/editorResolverService.js';
-import { IUntitledDocumentTelemetryService } from '@/vs/workbench/services/untitled/common/untitledDocumentTelemetry.js';
-import { AccessibilityVerbositySettingId } from '@/vs/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
-import { EmptyEditorHintReopener, markdownEditorId } from '@/vs/workbench/contrib/codeEditor/browser/emptyTextEditorHint/emptyEditorHintReopen.js';
+import { ChangeLanguageAction } from '@/workbench/browser/parts/editor/editorStatus.js';
+import { IEditorResolverService } from '@/workbench/services/editor/common/editorResolverService.js';
+import { IUntitledDocumentTelemetryService } from '@/workbench/services/untitled/common/untitledDocumentTelemetry.js';
+import { AccessibilityVerbositySettingId } from '@/workbench/contrib/accessibility/browser/accessibilityConfiguration.js';
+import { EmptyEditorHintReopener, markdownEditorId } from '@/workbench/contrib/codeEditor/browser/emptyTextEditorHint/emptyEditorHintReopen.js';
 import {
     EmptyEditorHintAction,
     EmptyEditorHintVariant,
     logEmptyEditorHintEvent
-} from '@/vs/workbench/contrib/codeEditor/browser/emptyTextEditorHint/emptyTextEditorHintTelemetry.js';
+} from '@/workbench/contrib/codeEditor/browser/emptyTextEditorHint/emptyTextEditorHintTelemetry.js';
 
 export const emptyEditorHintActionsSetting = 'workbench.editor.experimental.emptyEditorHintActions';
 

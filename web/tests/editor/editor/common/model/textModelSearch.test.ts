@@ -7,13 +7,13 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { Position } from '@/vs/editor/common/core/position.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { getMapForWordSeparators } from '@/vs/editor/common/core/wordCharacterClassifier.js';
-import { USUAL_WORD_SEPARATORS } from '@/vs/editor/common/core/wordHelper.js';
-import { EndOfLineSequence, FindMatch, SearchData } from '@/vs/editor/common/model.js';
-import { TextModel } from '@/vs/editor/common/model/textModel.js';
-import { isMultilineRegexSource, SearchParams, TextModelSearch } from '@/vs/editor/common/model/textModelSearch.js';
+import { Position } from '@/editor/common/core/position.js';
+import { Range } from '@/editor/common/core/range.js';
+import { getMapForWordSeparators } from '@/editor/common/core/wordCharacterClassifier.js';
+import { USUAL_WORD_SEPARATORS } from '@/editor/common/core/wordHelper.js';
+import { EndOfLineSequence, FindMatch, SearchData } from '@/editor/common/model.js';
+import { TextModel } from '@/editor/common/model/textModel.js';
+import { isMultilineRegexSource, SearchParams, TextModelSearch } from '@/editor/common/model/textModelSearch.js';
 import { createTextModel } from '@web/tests/editor/editor/common/testTextModel.js';
 
 // --------- Find

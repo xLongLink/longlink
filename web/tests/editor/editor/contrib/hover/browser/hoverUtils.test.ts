@@ -7,12 +7,12 @@ import assert from 'assert';
 
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { IEditorMouseEvent } from '@/vs/editor/browser/editorBrowser.js';
+import { IEditorMouseEvent } from '@/editor/browser/editorBrowser.js';
 import {
     isMousePositionWithinElement,
     isTriggerModifierPressed,
     shouldShowHover
-} from '@/vs/editor/contrib/hover/browser/hoverUtils.js';
+} from '@/editor/contrib/hover/browser/hoverUtils.js';
 
 suite('Hover Utils', () => {
     ensureNoDisposablesAreLeakedInTestSuite();

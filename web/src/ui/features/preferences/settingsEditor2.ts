@@ -3,60 +3,60 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as DOM from '@/vs/base/browser/dom.js';
-import { StandardKeyboardEvent } from '@/vs/base/browser/keyboardEvent.js';
+import * as DOM from '@/base/browser/dom.js';
+import { StandardKeyboardEvent } from '@/base/browser/keyboardEvent.js';
 import { ActionBar } from '@/ui/base/actionbar/actionbar.js';
 import * as aria from '@/ui/base/aria/aria.js';
 import { getFocusedContextView } from '@/ui/base/contextview/contextview.js';
 import { Orientation, Sizing, SplitView } from '@/ui/base/splitview/splitview.js';
 import { ITreeElement } from '@/ui/base/tree/tree.js';
-import { Action } from '@/vs/base/common/actions.js';
-import { Delayer } from '@/vs/base/common/async.js';
-import { CancellationToken, CancellationTokenSource } from '@/vs/base/common/cancellation.js';
-import { Color } from '@/vs/base/common/color.js';
-import { isCancellationError, onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Event } from '@/vs/base/common/event.js';
-import { Iterable } from '@/vs/base/common/iterator.js';
-import { KeyCode } from '@/vs/base/common/keyCodes.js';
-import { DisposableStore, dispose, type IDisposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
-import * as platform from '@/vs/base/common/platform.js';
-import { isEqual } from '@/vs/base/common/resources.js';
-import { StopWatch } from '@/vs/base/common/stopwatch.js';
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import { URI } from '@/vs/base/common/uri.js';
-import { localize } from '@/vs/nls.js';
-import { ILanguageService } from '@/vs/editor/common/languages/language.js';
-import { ITextResourceConfigurationService } from '@/vs/editor/common/services/textResourceConfiguration.js';
+import { Action } from '@/base/common/actions.js';
+import { Delayer } from '@/base/common/async.js';
+import { CancellationToken, CancellationTokenSource } from '@/base/common/cancellation.js';
+import { Color } from '@/base/common/color.js';
+import { isCancellationError, onUnexpectedError } from '@/base/common/errors.js';
+import { Event } from '@/base/common/event.js';
+import { Iterable } from '@/base/common/iterator.js';
+import { KeyCode } from '@/base/common/keyCodes.js';
+import { DisposableStore, dispose, type IDisposable, MutableDisposable } from '@/base/common/lifecycle.js';
+import * as platform from '@/base/common/platform.js';
+import { isEqual } from '@/base/common/resources.js';
+import { StopWatch } from '@/base/common/stopwatch.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import { URI } from '@/base/common/uri.js';
+import { localize } from '@/nls.js';
+import { ILanguageService } from '@/editor/common/languages/language.js';
+import { ITextResourceConfigurationService } from '@/editor/common/services/textResourceConfiguration.js';
 import {
     ConfigurationTarget,
     IConfigurationUpdateOverrides
-} from '@/vs/platform/configuration/common/configuration.js';
+} from '@/platform/configuration/common/configuration.js';
 import {
     ConfigurationScope,
     Extensions,
     IConfigurationRegistry
-} from '@/vs/platform/configuration/common/configurationRegistry.js';
-import { IContextKey, IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { ILogService } from '@/vs/platform/log/common/log.js';
-import { IEditorProgressService, IProgressRunner } from '@/vs/platform/progress/common/progress.js';
-import { Registry } from '@/vs/platform/registry/common/platform.js';
-import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
-import { asCssVariable, editorForeground } from '@/vs/platform/theme/common/colorRegistry.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
-import { IWorkspaceTrustManagementService } from '@/vs/platform/workspace/common/workspaceTrust.js';
+} from '@/platform/configuration/common/configurationRegistry.js';
+import { IContextKey, IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { ILogService } from '@/platform/log/common/log.js';
+import { IEditorProgressService, IProgressRunner } from '@/platform/progress/common/progress.js';
+import { Registry } from '@/platform/registry/common/platform.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
+import { asCssVariable, editorForeground } from '@/platform/theme/common/colorRegistry.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
+import { IWorkspaceTrustManagementService } from '@/platform/workspace/common/workspaceTrust.js';
 
-import { registerNavigableContainer } from '@/vs/workbench/browser/actions/widgetNavigationCommands.js';
+import { registerNavigableContainer } from '@/workbench/browser/actions/widgetNavigationCommands.js';
 import { EditorPane } from '@/ui/workbench/parts/editor/editorPane.js';
-import { IEditorMemento, IEditorOpenContext, IEditorPane } from '@/vs/workbench/common/editor.js';
+import { IEditorMemento, IEditorOpenContext, IEditorPane } from '@/workbench/common/editor.js';
 import {
     APPLICATION_SCOPES,
     IWorkbenchConfigurationService
-} from '@/vs/workbench/services/configuration/common/configuration.js';
-import { IManagedSettingsPresentationService } from '@/vs/workbench/services/configuration/common/managedSettingsPresentation.js';
-import { IEditorGroup, IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
-import { IExtensionService } from '@/vs/workbench/services/extensions/common/extensions.js';
+} from '@/workbench/services/configuration/common/configuration.js';
+import { IManagedSettingsPresentationService } from '@/workbench/services/configuration/common/managedSettingsPresentation.js';
+import { IEditorGroup, IEditorGroupsService } from '@/workbench/services/editor/common/editorGroupsService.js';
+import { IExtensionService } from '@/workbench/services/extensions/common/extensions.js';
 import {
     ALWAYS_SHOW_ADVANCED_SETTINGS_SETTING,
     IOpenSettingsOptions,
@@ -68,10 +68,10 @@ import {
     SettingMatchType,
     SettingValueType,
     validateSettingsEditorOptions
-} from '@/vs/workbench/services/preferences/common/preferences.js';
-import { SettingsEditor2Input } from '@/vs/workbench/services/preferences/common/preferencesEditorInput.js';
-import { Settings2EditorModel } from '@/vs/workbench/services/preferences/common/preferencesModels.js';
-import { IUserDataProfileService } from '@/vs/workbench/services/userDataProfile/common/userDataProfile.js';
+} from '@/workbench/services/preferences/common/preferences.js';
+import { SettingsEditor2Input } from '@/workbench/services/preferences/common/preferencesEditorInput.js';
+import { Settings2EditorModel } from '@/workbench/services/preferences/common/preferencesModels.js';
+import { IUserDataProfileService } from '@/workbench/services/userDataProfile/common/userDataProfile.js';
 import { SuggestEnabledInputWithHistory } from '@/ui/features/codeEditor/suggestEnabledInput/suggestEnabledInput.js';
 import {
     ADVANCED_SETTING_TAG,
@@ -96,17 +96,17 @@ import {
     STRING_MATCH_SEARCH_PROVIDER_NAME,
     TF_IDF_SEARCH_PROVIDER_NAME,
     WORKSPACE_TRUST_SETTING_TAG
-} from '@/vs/workbench/contrib/preferences/common/preferences.js';
+} from '@/workbench/contrib/preferences/common/preferences.js';
 import {
     settingsHeaderBorder,
     settingsSashBorder,
     settingsTextInputBorder
-} from '@/vs/workbench/contrib/preferences/common/settingsEditorColorRegistry.js';
+} from '@/workbench/contrib/preferences/common/settingsEditorColorRegistry.js';
 import '@/ui/features/preferences/media/settingsEditor2.css';
-import { preferencesClearInputIcon, preferencesFilterIcon } from '@/vs/workbench/contrib/preferences/browser/preferencesIcons.js';
+import { preferencesClearInputIcon, preferencesFilterIcon } from '@/workbench/contrib/preferences/browser/preferencesIcons.js';
 import { SettingsTarget, SettingsTargetsWidget } from '@/ui/features/preferences/preferencesWidgets.js';
 import { ISettingOverrideClickEvent } from '@/ui/features/preferences/settingsEditorSettingIndicators.js';
-import { getCommonlyUsedData, ITOCEntry, tocData } from '@/vs/workbench/contrib/preferences/browser/settingsLayout.js';
+import { getCommonlyUsedData, ITOCEntry, tocData } from '@/workbench/contrib/preferences/browser/settingsLayout.js';
 import { SettingsSearchFilterDropdownMenuActionViewItem } from '@/ui/features/preferences/settingsSearchMenu.js';
 import {
     AbstractSettingRenderer,
@@ -128,7 +128,7 @@ import {
     SettingsTreeGroupElement,
     SettingsTreeModel,
     SettingsTreeSettingElement
-} from '@/vs/workbench/contrib/preferences/browser/settingsTreeModels.js';
+} from '@/workbench/contrib/preferences/browser/settingsTreeModels.js';
 import { createTOCIterator, TOCTree, TOCTreeModel } from '@/ui/features/preferences/tocTree.js';
 
 export const enum SettingsFocusContext {

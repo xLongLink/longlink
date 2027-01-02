@@ -5,48 +5,48 @@
 
 import { deepStrictEqual, strictEqual } from 'assert';
 
-import { importXterm } from '@/vs/workbench/contrib/terminal/browser/xterm/xtermAddonImporter.js';
-import { renderMarkdown } from '@/vs/base/browser/markdownRenderer.js';
-import { equals } from '@/vs/base/common/arrays.js';
-import { asPromise, timeout } from '@/vs/base/common/async.js';
-import { Emitter } from '@/vs/base/common/event.js';
-import { IMarkdownString, MarkdownString } from '@/vs/base/common/htmlContent.js';
-import { IDisposable } from '@/vs/base/common/lifecycle.js';
-import { isLinux } from '@/vs/base/common/platform.js';
+import { importXterm } from '@/workbench/contrib/terminal/browser/xterm/xtermAddonImporter.js';
+import { renderMarkdown } from '@/base/browser/markdownRenderer.js';
+import { equals } from '@/base/common/arrays.js';
+import { asPromise, timeout } from '@/base/common/async.js';
+import { Emitter } from '@/base/common/event.js';
+import { IMarkdownString, MarkdownString } from '@/base/common/htmlContent.js';
+import { IDisposable } from '@/base/common/lifecycle.js';
+import { isLinux } from '@/base/common/platform.js';
 import { runWithFakedTimers } from '@web/tests/editor/core/common/timeTravelScheduler.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { ContextMenuService } from '@/vs/platform/contextview/browser/contextMenuService.js';
-import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
-import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
-import { ILogService, NullLogService } from '@/vs/platform/log/common/log.js';
-import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
-import { IProductService } from '@/vs/platform/product/common/productService.js';
-import { IStorageService } from '@/vs/platform/storage/common/storage.js';
-import { TerminalCapabilityStore } from '@/vs/platform/terminal/common/capabilities/terminalCapabilityStore.js';
-import type { IShellLaunchConfig } from '@/vs/platform/terminal/common/terminal.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { ContextMenuService } from '@/platform/contextview/browser/contextMenuService.js';
+import { IContextMenuService } from '@/platform/contextview/browser/contextView.js';
+import { IHoverService } from '@/platform/hover/browser/hover.js';
+import { ILogService, NullLogService } from '@/platform/log/common/log.js';
+import { IOpenerService } from '@/platform/opener/common/opener.js';
+import { IProductService } from '@/platform/product/common/productService.js';
+import { IStorageService } from '@/platform/storage/common/storage.js';
+import { TerminalCapabilityStore } from '@/platform/terminal/common/capabilities/terminalCapabilityStore.js';
+import type { IShellLaunchConfig } from '@/platform/terminal/common/terminal.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 import { TestXtermLogger } from '@web/tests/editor/platform/terminal/common/terminalTestHelpers.js';
 import { TestThemeService } from '@web/tests/editor/platform/theme/common/testThemeService.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
 import type { ILink, Terminal } from '@xterm/xterm';
 
-import { IViewDescriptorService } from '@/vs/workbench/common/views.js';
-import { ITerminalConfigurationService } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
+import { IViewDescriptorService } from '@/workbench/common/views.js';
+import { ITerminalConfigurationService } from '@/workbench/contrib/terminal/browser/terminal.js';
 import { ILinkHoverTargetOptions } from '@/ui/features/terminal/widgets/terminalHoverWidget.js';
 import { TerminalWidgetManager } from '@/ui/features/terminal/widgets/widgetManager.js';
 import {
     ITerminalConfiguration,
     ITerminalProcessInfo,
     ITerminalProcessManager
-} from '@/vs/workbench/contrib/terminal/common/terminal.js';
-import { TerminalLink } from '@/vs/workbench/contrib/terminalContrib/links/browser/terminalLink.js';
+} from '@/workbench/contrib/terminal/common/terminal.js';
+import { TerminalLink } from '@/workbench/contrib/terminalContrib/links/browser/terminalLink.js';
 import {
     IDetectedLinks,
     TerminalLinkManager
-} from '@/vs/workbench/contrib/terminalContrib/links/browser/terminalLinkManager.js';
-import { TerminalLinkResolver } from '@/vs/workbench/contrib/terminalContrib/links/browser/terminalLinkResolver.js';
+} from '@/workbench/contrib/terminalContrib/links/browser/terminalLinkManager.js';
+import { TerminalLinkResolver } from '@/workbench/contrib/terminalContrib/links/browser/terminalLinkResolver.js';
 import { TestProductService, TestStorageService } from '@web/tests/editor/workbench/common/workbenchTestServices.js';
 import { TestViewDescriptorService } from '@web/tests/editor/workbench/contrib/terminal/browser/xterm/xtermTestUtils.js';
 

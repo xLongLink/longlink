@@ -5,26 +5,26 @@
 
 import assert from 'assert';
 
-import { asPromise, DeferredPromise, raceTimeout, timeout } from '@/vs/base/common/async.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
+import { asPromise, DeferredPromise, raceTimeout, timeout } from '@/base/common/async.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
 import {
     CancellationError,
     errorHandler,
     isCancellationError,
     setUnexpectedErrorHandler
-} from '@/vs/base/common/errors.js';
-import { Emitter } from '@/vs/base/common/event.js';
-import { IReference } from '@/vs/base/common/lifecycle.js';
-import { autorun } from '@/vs/base/common/observable.js';
-import { extUri } from '@/vs/base/common/resources.js';
-import { URI } from '@/vs/base/common/uri.js';
+} from '@/base/common/errors.js';
+import { Emitter } from '@/base/common/event.js';
+import { IReference } from '@/base/common/lifecycle.js';
+import { autorun } from '@/base/common/observable.js';
+import { extUri } from '@/base/common/resources.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import { runWithFakedTimers } from '@web/tests/editor/core/common/virtualScheduling/index.js';
-import { Position } from '@/vs/editor/common/core/position.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { IDocumentDiff, IDocumentDiffProviderOptions } from '@/vs/editor/common/diff/documentDiffProvider.js';
-import { linesDiffComputers } from '@/vs/editor/common/diff/linesDiffComputers.js';
+import { Position } from '@/editor/common/core/position.js';
+import { Range } from '@/editor/common/core/range.js';
+import { IDocumentDiff, IDocumentDiffProviderOptions } from '@/editor/common/diff/documentDiffProvider.js';
+import { linesDiffComputers } from '@/editor/common/diff/linesDiffComputers.js';
 import {
     StructuralDiff,
     StructuralDiffClassification,
@@ -32,22 +32,22 @@ import {
     StructuralDiffNode,
     StructuralDiffProvider,
     SymbolKind
-} from '@/vs/editor/common/languages.js';
-import { ILanguageService } from '@/vs/editor/common/languages/language.js';
-import { ITextModel } from '@/vs/editor/common/model.js';
-import { IEditorWorkerService } from '@/vs/editor/common/services/editorWorker.js';
-import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
-import { LanguageFeaturesService } from '@/vs/editor/common/services/languageFeaturesService.js';
-import { IModelService } from '@/vs/editor/common/services/model.js';
-import { IResolvedTextEditorModel, ITextModelService } from '@/vs/editor/common/services/resolverService.js';
-import { ITextResourceConfigurationService } from '@/vs/editor/common/services/textResourceConfiguration.js';
+} from '@/editor/common/languages.js';
+import { ILanguageService } from '@/editor/common/languages/language.js';
+import { ITextModel } from '@/editor/common/model.js';
+import { IEditorWorkerService } from '@/editor/common/services/editorWorker.js';
+import { ILanguageFeaturesService } from '@/editor/common/services/languageFeatures.js';
+import { LanguageFeaturesService } from '@/editor/common/services/languageFeaturesService.js';
+import { IModelService } from '@/editor/common/services/model.js';
+import { IResolvedTextEditorModel, ITextModelService } from '@/editor/common/services/resolverService.js';
+import { ITextResourceConfigurationService } from '@/editor/common/services/textResourceConfiguration.js';
 import { createTextModel } from '@web/tests/editor/editor/common/testTextModel.js';
-import { ILogService, NullLogService } from '@/vs/platform/log/common/log.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
+import { ILogService, NullLogService } from '@/platform/log/common/log.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
-import { IUriIdentityService } from '@/vs/platform/uriIdentity/common/uriIdentity.js';
+import { IUriIdentityService } from '@/platform/uriIdentity/common/uriIdentity.js';
 
-import { ISCMProvider, ISCMResource, ISCMResourceGroup } from '@/vs/workbench/contrib/scm/common/scm.js';
+import { ISCMProvider, ISCMResource, ISCMResourceGroup } from '@/workbench/contrib/scm/common/scm.js';
 import {
     getSCMStructuralDiffAriaLabel,
     getSCMStructuralDiffChange,
@@ -58,7 +58,7 @@ import {
     SCMStructuralDiffElement,
     SCMStructuralDiffModel,
     SCMStructuralDiffNode
-} from '@/vs/workbench/contrib/scm/common/scmStructuralDiff.js';
+} from '@/workbench/contrib/scm/common/scmStructuralDiff.js';
 
 class TestResource extends mock<ISCMResource>() {
     constructor(

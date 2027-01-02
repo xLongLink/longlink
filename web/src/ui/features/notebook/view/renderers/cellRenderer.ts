@@ -3,42 +3,42 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as DOM from '@/vs/base/browser/dom.js';
-import { FastDomNode } from '@/vs/base/browser/fastDomNode.js';
-import { PixelRatio } from '@/vs/base/browser/pixelRatio.js';
+import * as DOM from '@/base/browser/dom.js';
+import { FastDomNode } from '@/base/browser/fastDomNode.js';
+import { PixelRatio } from '@/base/browser/pixelRatio.js';
 import { IListElementRenderDetails, IListRenderer, IListVirtualDelegate } from '@/ui/base/list/list.js';
-import { Disposable, DisposableStore } from '@/vs/base/common/lifecycle.js';
-import { localize } from '@/vs/nls.js';
-import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
+import { Disposable, DisposableStore } from '@/base/common/lifecycle.js';
+import { localize } from '@/nls.js';
+import { ICodeEditor } from '@/editor/browser/editorBrowser.js';
 import { CodeEditorWidget } from '@/ui/editor/widget/codeEditor/codeEditorWidget.js';
-import { IEditorOptions } from '@/vs/editor/common/config/editorOptions.js';
-import { createBareFontInfoFromRawSettings } from '@/vs/editor/common/config/fontInfoFromSettings.js';
-import { EditorContextKeys } from '@/vs/editor/common/editorContextKeys.js';
-import { PLAINTEXT_LANGUAGE_ID } from '@/vs/editor/common/languages/modesRegistry.js';
-import { IMenuService } from '@/vs/platform/actions/common/actions.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKeyService, IScopedContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { INotificationService } from '@/vs/platform/notification/common/notification.js';
+import { IEditorOptions } from '@/editor/common/config/editorOptions.js';
+import { createBareFontInfoFromRawSettings } from '@/editor/common/config/fontInfoFromSettings.js';
+import { EditorContextKeys } from '@/editor/common/editorContextKeys.js';
+import { PLAINTEXT_LANGUAGE_ID } from '@/editor/common/languages/modesRegistry.js';
+import { IMenuService } from '@/platform/actions/common/actions.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextKeyService, IScopedContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IContextMenuService } from '@/platform/contextview/browser/contextView.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { ServiceCollection } from '@/platform/instantiation/common/serviceCollection.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { INotificationService } from '@/platform/notification/common/notification.js';
 
-import { CellKind } from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
-import { INotebookExecutionStateService } from '@/vs/workbench/contrib/notebook/common/notebookExecutionStateService.js';
-import { ICellViewModel, INotebookEditorDelegate } from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
-import { CodeCellViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/codeCellViewModel.js';
-import { MarkupCellViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/markupCellViewModel.js';
-import { CellViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/notebookViewModelImpl.js';
+import { CellKind } from '@/workbench/contrib/notebook/common/notebookCommon.js';
+import { INotebookExecutionStateService } from '@/workbench/contrib/notebook/common/notebookExecutionStateService.js';
+import { ICellViewModel, INotebookEditorDelegate } from '@/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { CodeCellViewModel } from '@/workbench/contrib/notebook/browser/viewModel/codeCellViewModel.js';
+import { MarkupCellViewModel } from '@/workbench/contrib/notebook/browser/viewModel/markupCellViewModel.js';
+import { CellViewModel } from '@/workbench/contrib/notebook/browser/viewModel/notebookViewModelImpl.js';
 import { CellPartsCollection } from '@/ui/features/notebook/view/cellPart.js';
-import { CellContextKeyPart } from '@/vs/workbench/contrib/notebook/browser/view/cellParts/cellContextKeys.js';
+import { CellContextKeyPart } from '@/workbench/contrib/notebook/browser/view/cellParts/cellContextKeys.js';
 import { CellDecorations } from '@/ui/features/notebook/view/cellParts/cellDecorations.js';
-import { CellDragAndDropController, CellDragAndDropPart } from '@/vs/workbench/contrib/notebook/browser/view/cellParts/cellDnd.js';
+import { CellDragAndDropController, CellDragAndDropPart } from '@/workbench/contrib/notebook/browser/view/cellParts/cellDnd.js';
 import { CodeCellDragImageRenderer } from '@/ui/features/notebook/view/cellParts/cellDragRenderer.js';
-import { CellEditorOptions, cellEditorViewBackgrounds } from '@/vs/workbench/contrib/notebook/browser/view/cellParts/cellEditorOptions.js';
+import { CellEditorOptions, cellEditorViewBackgrounds } from '@/workbench/contrib/notebook/browser/view/cellParts/cellEditorOptions.js';
 import { CellEditorOverflowWidgets } from '@/ui/features/notebook/view/cellParts/cellEditorOverflowWidgets.js';
-import { CellExecutionPart } from '@/vs/workbench/contrib/notebook/browser/view/cellParts/cellExecution.js';
-import { CellFocusPart } from '@/vs/workbench/contrib/notebook/browser/view/cellParts/cellFocus.js';
+import { CellExecutionPart } from '@/workbench/contrib/notebook/browser/view/cellParts/cellExecution.js';
+import { CellFocusPart } from '@/workbench/contrib/notebook/browser/view/cellParts/cellFocus.js';
 import { CellFocusIndicator } from '@/ui/features/notebook/view/cellParts/cellFocusIndicator.js';
 import { CellProgressBar } from '@/ui/features/notebook/view/cellParts/cellProgressBar.js';
 import { CellEditorStatusBar } from '@/ui/features/notebook/view/cellParts/cellStatusPart.js';
@@ -50,8 +50,8 @@ import { CollapsedCellInput } from '@/ui/features/notebook/view/cellParts/collap
 import { CollapsedCellOutput } from '@/ui/features/notebook/view/cellParts/collapsedCellOutput.js';
 import { FoldedCellHint } from '@/ui/features/notebook/view/cellParts/foldedCellHint.js';
 import { MarkupCell } from '@/ui/features/notebook/view/cellParts/markupCell.js';
-import { NotebookCellEditorPool } from '@/vs/workbench/contrib/notebook/browser/view/notebookCellEditorPool.js';
-import { CodeCellRenderTemplate, MarkdownCellRenderTemplate } from '@/vs/workbench/contrib/notebook/browser/view/notebookRenderingCommon.js';
+import { NotebookCellEditorPool } from '@/workbench/contrib/notebook/browser/view/notebookCellEditorPool.js';
+import { CodeCellRenderTemplate, MarkdownCellRenderTemplate } from '@/workbench/contrib/notebook/browser/view/notebookRenderingCommon.js';
 
 const $ = DOM.$;
 

@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { FastDomNode } from '@/vs/base/browser/fastDomNode.js';
+import { FastDomNode } from '@/base/browser/fastDomNode.js';
 
-import { ViewEventHandler } from '@/vs/editor/common/viewEventHandler.js';
-import { ViewportData } from '@/vs/editor/common/viewLayout/viewLinesViewportData.js';
-import { ViewContext } from '@/vs/editor/common/viewModel/viewContext.js';
+import { ViewEventHandler } from '@/editor/common/viewEventHandler.js';
+import { ViewportData } from '@/editor/common/viewLayout/viewLinesViewportData.js';
+import { ViewContext } from '@/editor/common/viewModel/viewContext.js';
 import { RenderingContext, RestrictedRenderingContext } from '@/ui/editor/view/renderingContext.js';
 
 export abstract class ViewPart extends ViewEventHandler {

@@ -3,27 +3,27 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as dom from '@/vs/base/browser/dom.js';
+import * as dom from '@/base/browser/dom.js';
 import * as aria from '@/ui/base/aria/aria.js';
 import { ScrollableElement } from '@/ui/base/scrollbar/scrollableElement.js';
-import { isNonEmptyArray } from '@/vs/base/common/arrays.js';
-import { Color } from '@/vs/base/common/color.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { DisposableStore, dispose } from '@/vs/base/common/lifecycle.js';
-import { basename } from '@/vs/base/common/resources.js';
-import { ScrollbarVisibility } from '@/vs/base/common/scrollable.js';
-import { splitLines } from '@/vs/base/common/strings.js';
+import { isNonEmptyArray } from '@/base/common/arrays.js';
+import { Color } from '@/base/common/color.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { DisposableStore, dispose } from '@/base/common/lifecycle.js';
+import { basename } from '@/base/common/resources.js';
+import { ScrollbarVisibility } from '@/base/common/scrollable.js';
+import { splitLines } from '@/base/common/strings.js';
 import '@/ui/editor/gotoError/media/gotoErrorWidget.css';
 import { SeverityIcon } from '@/ui/base/severityIcon/severityIcon.js';
-import * as nls from '@/vs/nls.js';
+import * as nls from '@/nls.js';
 import { getFlatActionBarActions } from '@/ui/base/actions/menuEntryActionViewItem.js';
-import { IMenuService, MenuId } from '@/vs/platform/actions/common/actions.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { ILabelService } from '@/vs/platform/label/common/label.js';
-import { IMarker, IRelatedInformation, MarkerSeverity } from '@/vs/platform/markers/common/markers.js';
-import { IOpenerService } from '@/vs/platform/opener/common/opener.js';
+import { IMenuService, MenuId } from '@/platform/actions/common/actions.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { ILabelService } from '@/platform/label/common/label.js';
+import { IMarker, IRelatedInformation, MarkerSeverity } from '@/platform/markers/common/markers.js';
+import { IOpenerService } from '@/platform/opener/common/opener.js';
 import {
     contrastBorder,
     editorBackground,
@@ -36,13 +36,13 @@ import {
     oneOf,
     registerColor,
     transparent
-} from '@/vs/platform/theme/common/colorRegistry.js';
-import { IColorTheme, IThemeService } from '@/vs/platform/theme/common/themeService.js';
+} from '@/platform/theme/common/colorRegistry.js';
+import { IColorTheme, IThemeService } from '@/platform/theme/common/themeService.js';
 
-import { ICodeEditor } from '@/vs/editor/browser/editorBrowser.js';
-import { EditorOption } from '@/vs/editor/common/config/editorOptions.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { ScrollType } from '@/vs/editor/common/editorCommon.js';
+import { ICodeEditor } from '@/editor/browser/editorBrowser.js';
+import { EditorOption } from '@/editor/common/config/editorOptions.js';
+import { Range } from '@/editor/common/core/range.js';
+import { ScrollType } from '@/editor/common/editorCommon.js';
 import {
     peekViewTitleForeground,
     peekViewTitleInfoForeground,

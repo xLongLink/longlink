@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@/ui/workbench/parts/media/compositepart.css';
-import { $, append, Dimension, hide, show } from '@/vs/base/browser/dom.js';
+import { $, append, Dimension, hide, show } from '@/base/browser/dom.js';
 import { ActionsOrientation, IActionViewItem, prepareActions } from '@/ui/base/actionbar/actionbar.js';
 import { IBaseActionViewItemOptions } from '@/ui/base/actionbar/actionViewItems.js';
 import { AnchorAlignment } from '@/ui/base/contextview/contextview.js';
@@ -16,31 +16,31 @@ import {
 import { ProgressBar } from '@/ui/base/progressbar/progressbar.js';
 import { IBoundarySashes } from '@/ui/base/sash/sash.js';
 import { IToolBarResponsiveBehaviorOptions } from '@/ui/base/toolbar/toolbar.js';
-import { IAction } from '@/vs/base/common/actions.js';
-import { isCancellationError, onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Emitter } from '@/vs/base/common/event.js';
-import { defaultGenerator } from '@/vs/base/common/idGenerator.js';
-import { DisposableStore, dispose, IDisposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
-import { assertReturnsDefined } from '@/vs/base/common/types.js';
-import { localize } from '@/vs/nls.js';
+import { IAction } from '@/base/common/actions.js';
+import { isCancellationError, onUnexpectedError } from '@/base/common/errors.js';
+import { Emitter } from '@/base/common/event.js';
+import { defaultGenerator } from '@/base/common/idGenerator.js';
+import { DisposableStore, dispose, IDisposable, MutableDisposable } from '@/base/common/lifecycle.js';
+import { assertReturnsDefined } from '@/base/common/types.js';
+import { localize } from '@/nls.js';
 import { createActionViewItem } from '@/ui/base/actions/menuEntryActionViewItem.js';
 import { WorkbenchToolBar } from '@/ui/base/actions/toolbar.js';
-import { IContextMenuService } from '@/vs/platform/contextview/browser/contextView.js';
-import type { IHoverService } from '@/vs/platform/hover/browser/hover.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
-import { IKeybindingService } from '@/vs/platform/keybinding/common/keybinding.js';
-import { INotificationService } from '@/vs/platform/notification/common/notification.js';
-import { IEditorProgressService, IProgressIndicator } from '@/vs/platform/progress/common/progress.js';
-import { IStorageService, StorageScope, StorageTarget } from '@/vs/platform/storage/common/storage.js';
-import { defaultProgressBarStyles } from '@/vs/platform/theme/browser/defaultStyles.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { IContextMenuService } from '@/platform/contextview/browser/contextView.js';
+import type { IHoverService } from '@/platform/hover/browser/hover.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { ServiceCollection } from '@/platform/instantiation/common/serviceCollection.js';
+import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
+import { INotificationService } from '@/platform/notification/common/notification.js';
+import { IEditorProgressService, IProgressIndicator } from '@/platform/progress/common/progress.js';
+import { IStorageService, StorageScope, StorageTarget } from '@/platform/storage/common/storage.js';
+import { defaultProgressBarStyles } from '@/platform/theme/browser/defaultStyles.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
 
-import { IComposite } from '@/vs/workbench/common/composite.js';
-import { IWorkbenchLayoutService } from '@/vs/workbench/services/layout/browser/layoutService.js';
-import { AbstractProgressScope, ScopedProgressIndicator } from '@/vs/workbench/services/progress/browser/progressIndicator.js';
+import { IComposite } from '@/workbench/common/composite.js';
+import { IWorkbenchLayoutService } from '@/workbench/services/layout/browser/layoutService.js';
+import { AbstractProgressScope, ScopedProgressIndicator } from '@/workbench/services/progress/browser/progressIndicator.js';
 import { Composite } from '@/ui/workbench/composite.js';
-import { CompositeRegistry } from '@/vs/workbench/browser/compositeRegistry.js';
+import { CompositeRegistry } from '@/workbench/browser/compositeRegistry.js';
 import { IPartOptions, Part } from '@/ui/workbench/part.js';
 
 export interface ICompositeTitleLabel {

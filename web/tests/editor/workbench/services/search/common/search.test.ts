@@ -4,8 +4,8 @@
  *--------------------------------------------------------------------------------------------*/
 import assert from 'assert';
 
-import { isWindows } from '@/vs/base/common/platform.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { isWindows } from '@/base/common/platform.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 import {
@@ -20,7 +20,7 @@ import {
     resolveExcludePatternsForProvider,
     SearchRange,
     TextSearchMatch
-} from '@/vs/workbench/services/search/common/search.js';
+} from '@/workbench/services/search/common/search.js';
 
 suite('TextSearchResult', () => {
     const previewOptions1: ITextSearchPreviewOptions = { matchLines: 1, charsPerLine: 100 };

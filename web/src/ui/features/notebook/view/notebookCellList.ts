@@ -3,29 +3,29 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import * as DOM from '@/vs/base/browser/dom.js';
-import * as domStylesheetsJs from '@/vs/base/browser/domStylesheets.js';
-import { FastDomNode } from '@/vs/base/browser/fastDomNode.js';
-import { IMouseWheelEvent } from '@/vs/base/browser/mouseEvent.js';
+import * as DOM from '@/base/browser/dom.js';
+import * as domStylesheetsJs from '@/base/browser/domStylesheets.js';
+import { FastDomNode } from '@/base/browser/fastDomNode.js';
+import { IMouseWheelEvent } from '@/base/browser/mouseEvent.js';
 import { isContextViewFocused } from '@/ui/base/contextview/contextview.js';
 import { IListRenderer, IListVirtualDelegate, ListError } from '@/ui/base/list/list.js';
 import { IListView, IListViewOptions } from '@/ui/base/list/listView.js';
 import { IListStyles, IStyleController } from '@/ui/base/list/listWidget.js';
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { Disposable, DisposableStore, IDisposable, MutableDisposable } from '@/vs/base/common/lifecycle.js';
-import { clamp } from '@/vs/base/common/numbers.js';
-import { isMacintosh } from '@/vs/base/common/platform.js';
-import { ScrollEvent } from '@/vs/base/common/scrollable.js';
-import { ISplice } from '@/vs/base/common/sequence.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { Selection } from '@/vs/editor/common/core/selection.js';
-import { TrackedRangeStickiness } from '@/vs/editor/common/model.js';
-import { PrefixSumComputer } from '@/vs/editor/common/model/prefixSumComputer.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IContextKeyService } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IInstantiationService } from '@/vs/platform/instantiation/common/instantiation.js';
-import { IListService, IWorkbenchListOptions, WorkbenchList } from '@/vs/platform/list/browser/listService.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { Disposable, DisposableStore, IDisposable, MutableDisposable } from '@/base/common/lifecycle.js';
+import { clamp } from '@/base/common/numbers.js';
+import { isMacintosh } from '@/base/common/platform.js';
+import { ScrollEvent } from '@/base/common/scrollable.js';
+import { ISplice } from '@/base/common/sequence.js';
+import { Range } from '@/editor/common/core/range.js';
+import { Selection } from '@/editor/common/core/selection.js';
+import { TrackedRangeStickiness } from '@/editor/common/model.js';
+import { PrefixSumComputer } from '@/editor/common/model/prefixSumComputer.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IContextKeyService } from '@/platform/contextkey/common/contextkey.js';
+import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
+import { IListService, IWorkbenchListOptions, WorkbenchList } from '@/platform/list/browser/listService.js';
 
 import {
     CellKind,
@@ -33,10 +33,10 @@ import {
     NOTEBOOK_EDITOR_CURSOR_BOUNDARY,
     NOTEBOOK_EDITOR_CURSOR_LINE_BOUNDARY,
     SelectionStateType
-} from '@/vs/workbench/contrib/notebook/common/notebookCommon.js';
-import { NOTEBOOK_CELL_LIST_FOCUSED } from '@/vs/workbench/contrib/notebook/common/notebookContextKeys.js';
-import { INotebookExecutionStateService } from '@/vs/workbench/contrib/notebook/common/notebookExecutionStateService.js';
-import { cellRangesEqual, cellRangesToIndexes, ICellRange, reduceCellRanges } from '@/vs/workbench/contrib/notebook/common/notebookRange.js';
+} from '@/workbench/contrib/notebook/common/notebookCommon.js';
+import { NOTEBOOK_CELL_LIST_FOCUSED } from '@/workbench/contrib/notebook/common/notebookContextKeys.js';
+import { INotebookExecutionStateService } from '@/workbench/contrib/notebook/common/notebookExecutionStateService.js';
+import { cellRangesEqual, cellRangesToIndexes, ICellRange, reduceCellRanges } from '@/workbench/contrib/notebook/common/notebookRange.js';
 import {
     CellEditState,
     CellRevealRangeType,
@@ -47,15 +47,15 @@ import {
     ICellViewModel,
     INotebookCellOverlayChangeAccessor,
     INotebookViewZoneChangeAccessor
-} from '@/vs/workbench/contrib/notebook/browser/notebookBrowser.js';
-import { NotebookOptions } from '@/vs/workbench/contrib/notebook/browser/notebookOptions.js';
-import { MarkupCellViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/markupCellViewModel.js';
-import { CellViewModel, NotebookViewModel } from '@/vs/workbench/contrib/notebook/browser/viewModel/notebookViewModelImpl.js';
+} from '@/workbench/contrib/notebook/browser/notebookBrowser.js';
+import { NotebookOptions } from '@/workbench/contrib/notebook/browser/notebookOptions.js';
+import { MarkupCellViewModel } from '@/workbench/contrib/notebook/browser/viewModel/markupCellViewModel.js';
+import { CellViewModel, NotebookViewModel } from '@/workbench/contrib/notebook/browser/viewModel/notebookViewModelImpl.js';
 import { NotebookCellOverlays } from '@/ui/features/notebook/viewParts/notebookCellOverlays.js';
 import { NotebookViewZones } from '@/ui/features/notebook/viewParts/notebookViewZones.js';
-import { NotebookCellAnchor } from '@/vs/workbench/contrib/notebook/browser/view/notebookCellAnchor.js';
+import { NotebookCellAnchor } from '@/workbench/contrib/notebook/browser/view/notebookCellAnchor.js';
 import { NotebookCellListView } from '@/ui/features/notebook/view/notebookCellListView.js';
-import { BaseCellRenderTemplate, INotebookCellList } from '@/vs/workbench/contrib/notebook/browser/view/notebookRenderingCommon.js';
+import { BaseCellRenderTemplate, INotebookCellList } from '@/workbench/contrib/notebook/browser/view/notebookRenderingCommon.js';
 
 const enum CellRevealPosition {
     Top,

@@ -3,20 +3,20 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Dimension, IDomPosition, trackFocus } from '@/vs/base/browser/dom.js';
+import { Dimension, IDomPosition, trackFocus } from '@/base/browser/dom.js';
 import { IActionViewItem } from '@/ui/base/actionbar/actionbar.js';
 import { IBaseActionViewItemOptions } from '@/ui/base/actionbar/actionViewItems.js';
 import { IBoundarySashes } from '@/ui/base/sash/sash.js';
-import { ActionRunner, IAction, IActionRunner } from '@/vs/base/common/actions.js';
-import { Emitter, Event } from '@/vs/base/common/event.js';
-import { assertReturnsDefined } from '@/vs/base/common/types.js';
-import { MenuId } from '@/vs/platform/actions/common/actions.js';
-import { IStorageService } from '@/vs/platform/storage/common/storage.js';
-import { ITelemetryService } from '@/vs/platform/telemetry/common/telemetry.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { ActionRunner, IAction, IActionRunner } from '@/base/common/actions.js';
+import { Emitter, Event } from '@/base/common/event.js';
+import { assertReturnsDefined } from '@/base/common/types.js';
+import { MenuId } from '@/platform/actions/common/actions.js';
+import { IStorageService } from '@/platform/storage/common/storage.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
 
-import { Component } from '@/vs/workbench/common/component.js';
-import { IComposite, ICompositeControl } from '@/vs/workbench/common/composite.js';
+import { Component } from '@/workbench/common/component.js';
+import { IComposite, ICompositeControl } from '@/workbench/common/composite.js';
 
 /**
  * Composites are layed out in the sidebar and panel part of the workbench. At a time only one composite

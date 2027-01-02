@@ -3,16 +3,16 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { ThemeIcon } from '@/vs/base/common/themables.js';
-import { ILocalizedString } from '@/vs/nls.js';
-import { Action2, MenuId } from '@/vs/platform/actions/common/actions.js';
-import { ContextKeyExpr, ContextKeyExpression } from '@/vs/platform/contextkey/common/contextkey.js';
-import { IEditorOptions } from '@/vs/platform/editor/common/editor.js';
-import { ServicesAccessor } from '@/vs/platform/instantiation/common/instantiation.js';
+import { ThemeIcon } from '@/base/common/themables.js';
+import { ILocalizedString } from '@/nls.js';
+import { Action2, MenuId } from '@/platform/actions/common/actions.js';
+import { ContextKeyExpr, ContextKeyExpression } from '@/platform/contextkey/common/contextkey.js';
+import { IEditorOptions } from '@/platform/editor/common/editor.js';
+import { ServicesAccessor } from '@/platform/instantiation/common/instantiation.js';
 
-import { EditorTabsVisibleContext } from '@/vs/workbench/common/contextkeys.js';
-import { isEditorCommandsContext } from '@/vs/workbench/common/editor.js';
-import { IEditorGroup, IEditorGroupsService } from '@/vs/workbench/services/editor/common/editorGroupsService.js';
+import { EditorTabsVisibleContext } from '@/workbench/common/contextkeys.js';
+import { isEditorCommandsContext } from '@/workbench/common/editor.js';
+import { IEditorGroup, IEditorGroupsService } from '@/workbench/services/editor/common/editorGroupsService.js';
 
 export const NEW_TAB_BUTTON_SETTING = 'workbench.editor.newTabButton';
 

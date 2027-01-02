@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { Action, IAction, Separator } from '@/vs/base/common/actions.js';
+import { Action, IAction, Separator } from '@/base/common/actions.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 import {

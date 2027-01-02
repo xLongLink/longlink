@@ -5,11 +5,11 @@
 
 import { deepStrictEqual } from 'assert';
 
-import { URI } from '@/vs/base/common/uri.js';
+import { URI } from '@/base/common/uri.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { ITerminalInstanceService } from '@/vs/workbench/contrib/terminal/browser/terminal.js';
-import { TerminalInstanceService } from '@/vs/workbench/contrib/terminal/browser/terminalInstanceService.js';
+import { ITerminalInstanceService } from '@/workbench/contrib/terminal/browser/terminal.js';
+import { TerminalInstanceService } from '@/workbench/contrib/terminal/browser/terminalInstanceService.js';
 import { workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 
 suite('Workbench - TerminalInstanceService', () => {

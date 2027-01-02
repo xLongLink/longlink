@@ -6,13 +6,13 @@
 import assert from 'assert';
 
 import { IHoverDelegate } from '@/ui/base/hover/hoverDelegate.js';
-import { Codicon } from '@/vs/base/common/codicons.js';
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { Codicon } from '@/base/common/codicons.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
+import { URI } from '@/base/common/uri.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IHoverService } from '@/vs/platform/hover/browser/hover.js';
-import { IResolvedFolderLocation } from '@/vs/platform/workspace/common/folderLocations.js';
+import { IHoverService } from '@/platform/hover/browser/hover.js';
+import { IResolvedFolderLocation } from '@/platform/workspace/common/folderLocations.js';
 
 import { CommandCenterLabel } from '@/ui/workbench/parts/titlebar/commandCenterLabel.js';
 

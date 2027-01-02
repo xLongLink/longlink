@@ -5,41 +5,41 @@
 
 import assert from 'assert';
 
-import { asPromise, Barrier, timeout } from '@/vs/base/common/async.js';
-import { CancellationToken } from '@/vs/base/common/cancellation.js';
-import { Emitter } from '@/vs/base/common/event.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { asPromise, Barrier, timeout } from '@/base/common/async.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
+import { Emitter } from '@/base/common/event.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { runWithFakedTimers } from '@web/tests/editor/core/common/timeTravelScheduler.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import { IConfigurationService } from '@/vs/platform/configuration/common/configuration.js';
-import { IEnvironmentService } from '@/vs/platform/environment/common/environment.js';
-import { ServiceCollection } from '@/vs/platform/instantiation/common/serviceCollection.js';
-import { NullLogService } from '@/vs/platform/log/common/log.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { IEnvironmentService } from '@/platform/environment/common/environment.js';
+import { ServiceCollection } from '@/platform/instantiation/common/serviceCollection.js';
+import { NullLogService } from '@/platform/log/common/log.js';
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { TestInstantiationService } from '@web/tests/editor/platform/instantiation/common/instantiationServiceMock.js';
 import { TestColorTheme, TestThemeService } from '@web/tests/editor/platform/theme/common/testThemeService.js';
-import { ColorScheme } from '@/vs/platform/theme/common/theme.js';
-import { IThemeService } from '@/vs/platform/theme/common/themeService.js';
+import { ColorScheme } from '@/platform/theme/common/theme.js';
+import { IThemeService } from '@/platform/theme/common/themeService.js';
 
-import { Range } from '@/vs/editor/common/core/range.js';
+import { Range } from '@/editor/common/core/range.js';
 import {
     DocumentRangeSemanticTokensProvider,
     SemanticTokens,
     SemanticTokensLegend
-} from '@/vs/editor/common/languages.js';
-import { ILanguageService } from '@/vs/editor/common/languages/language.js';
-import { ITextModel } from '@/vs/editor/common/model.js';
+} from '@/editor/common/languages.js';
+import { ILanguageService } from '@/editor/common/languages/language.js';
+import { ITextModel } from '@/editor/common/model.js';
 import {
     ILanguageFeatureDebounceService,
     LanguageFeatureDebounceService
-} from '@/vs/editor/common/services/languageFeatureDebounce.js';
-import { ILanguageFeaturesService } from '@/vs/editor/common/services/languageFeatures.js';
-import { LanguageFeaturesService } from '@/vs/editor/common/services/languageFeaturesService.js';
-import { LanguageService } from '@/vs/editor/common/services/languageService.js';
-import { ISemanticTokensStylingService } from '@/vs/editor/common/services/semanticTokensStyling.js';
-import { SemanticTokensStylingService } from '@/vs/editor/common/services/semanticTokensStylingService.js';
-import { ViewportSemanticTokensContribution } from '@/vs/editor/contrib/semanticTokens/browser/viewportSemanticTokens.js';
+} from '@/editor/common/services/languageFeatureDebounce.js';
+import { ILanguageFeaturesService } from '@/editor/common/services/languageFeatures.js';
+import { LanguageFeaturesService } from '@/editor/common/services/languageFeaturesService.js';
+import { LanguageService } from '@/editor/common/services/languageService.js';
+import { ISemanticTokensStylingService } from '@/editor/common/services/semanticTokensStyling.js';
+import { SemanticTokensStylingService } from '@/editor/common/services/semanticTokensStylingService.js';
+import { ViewportSemanticTokensContribution } from '@/editor/contrib/semanticTokens/browser/viewportSemanticTokens.js';
 import { createTestCodeEditor } from '@web/tests/editor/editor/browser/testCodeEditor.js';
 import { createTextModel } from '@web/tests/editor/editor/common/testTextModel.js';
 

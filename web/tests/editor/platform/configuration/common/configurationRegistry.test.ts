@@ -5,7 +5,7 @@
 
 import assert from 'assert';
 
-import { PolicyCategory } from '@/vs/base/common/policy.js';
+import { PolicyCategory } from '@/base/common/policy.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 import {
@@ -13,8 +13,8 @@ import {
     IConfigurationNode,
     IConfigurationRegistry,
     isConfigurationDefaultSourceEquals
-} from '@/vs/platform/configuration/common/configurationRegistry.js';
-import { Registry } from '@/vs/platform/registry/common/platform.js';
+} from '@/platform/configuration/common/configurationRegistry.js';
+import { Registry } from '@/platform/registry/common/platform.js';
 import {
     recordConfigurationRegistry,
     restoreConfigurationRegistryAfterSuite

@@ -5,15 +5,15 @@
 
 import assert from 'assert';
 
-import { onUnexpectedError } from '@/vs/base/common/errors.js';
-import { DisposableStore } from '@/vs/base/common/lifecycle.js';
+import { onUnexpectedError } from '@/base/common/errors.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
-import { Position } from '@/vs/editor/common/core/position.js';
-import { Range } from '@/vs/editor/common/core/range.js';
-import { EndOfLineSequence, PositionAffinity } from '@/vs/editor/common/model.js';
-import { ViewEventHandler } from '@/vs/editor/common/viewEventHandler.js';
-import { ViewEvent } from '@/vs/editor/common/viewEvents.js';
+import { Position } from '@/editor/common/core/position.js';
+import { Range } from '@/editor/common/core/range.js';
+import { EndOfLineSequence, PositionAffinity } from '@/editor/common/model.js';
+import { ViewEventHandler } from '@/editor/common/viewEventHandler.js';
+import { ViewEvent } from '@/editor/common/viewEvents.js';
 import { createTextModel } from '@web/tests/editor/editor/common/testTextModel.js';
 import { createCodeEditorServices, instantiateTestCodeEditor } from '@web/tests/editor/editor/browser/testCodeEditor.js';
 import { testViewModel } from '@web/tests/editor/editor/browser/viewModel/testViewModel.js';

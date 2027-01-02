@@ -5,13 +5,13 @@
 
 import assert from 'assert';
 
-import { VSBuffer } from '@/vs/base/common/buffer.js';
-import { IStringDictionary } from '@/vs/base/common/collections.js';
-import { Event } from '@/vs/base/common/event.js';
-import { toDisposable } from '@/vs/base/common/lifecycle.js';
-import { deepClone } from '@/vs/base/common/objects.js';
-import { PolicyCategory, PolicyName } from '@/vs/base/common/policy.js';
-import { URI } from '@/vs/base/common/uri.js';
+import { VSBuffer } from '@/base/common/buffer.js';
+import { IStringDictionary } from '@/base/common/collections.js';
+import { Event } from '@/base/common/event.js';
+import { toDisposable } from '@/base/common/lifecycle.js';
+import { deepClone } from '@/base/common/objects.js';
+import { PolicyCategory, PolicyName } from '@/base/common/policy.js';
+import { URI } from '@/base/common/uri.js';
 import { runWithFakedTimers } from '@web/tests/editor/core/common/timeTravelScheduler.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
@@ -19,13 +19,13 @@ import {
     Extensions,
     IConfigurationNode,
     IConfigurationRegistry
-} from '@/vs/platform/configuration/common/configurationRegistry.js';
-import { DefaultConfiguration, PolicyConfiguration } from '@/vs/platform/configuration/common/configurations.js';
-import { IFileService } from '@/vs/platform/files/common/files.js';
-import { NullLogService } from '@/vs/platform/log/common/log.js';
-import { FilePolicyService } from '@/vs/platform/policy/common/filePolicyService.js';
-import { AbstractPolicyService, IPolicyService, PolicyDefinition } from '@/vs/platform/policy/common/policy.js';
-import { Registry } from '@/vs/platform/registry/common/platform.js';
+} from '@/platform/configuration/common/configurationRegistry.js';
+import { DefaultConfiguration, PolicyConfiguration } from '@/platform/configuration/common/configurations.js';
+import { IFileService } from '@/platform/files/common/files.js';
+import { NullLogService } from '@/platform/log/common/log.js';
+import { FilePolicyService } from '@/platform/policy/common/filePolicyService.js';
+import { AbstractPolicyService, IPolicyService, PolicyDefinition } from '@/platform/policy/common/policy.js';
+import { Registry } from '@/platform/registry/common/platform.js';
 import { createInMemoryFileService } from '@web/tests/editor/platform/files/common/inMemoryFileService.js';
 
 class TestPolicyService extends AbstractPolicyService {
