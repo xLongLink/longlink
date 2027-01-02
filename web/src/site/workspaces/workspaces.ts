@@ -195,7 +195,18 @@ export class Workspaces extends LitElement {
             ${this.sample?.frame}
             ${this.host.home && !this.host.user && this.host.viewer ? html`<x-document-viewer .signIn=${this.host.account.signIn}></x-document-viewer>` : null}
             ${this.host.home && this.host.user && !current ? this.connection() : null}
-            ${(current && !current.ready) || (this.sample && !this.sample.ready) ? html`<main data-editor-settings role="status">Opening…</main>` : null}
+            ${
+                (current && !current.ready) || (this.sample && !this.sample.ready)
+                    ? html`<div
+                          data-workspace-loading
+                          class="fixed inset-0 z-10 grid place-items-center bg-background"
+                          role="status"
+                          aria-label="Loading LongLink"
+                      >
+                          <span class="size-20 bg-current"></span>
+                      </div>`
+                    : null
+            }
             ${repeat(
                 this.editors.values(),
                 (editor) => editor,
