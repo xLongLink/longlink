@@ -6,20 +6,18 @@
         organization,
         role,
         base,
-        owner,
         leave
     }: {
         organization: Awaited<ReturnType<typeof membership>>['organization'];
         role: Awaited<ReturnType<typeof membership>>['role'];
         base: string;
-        owner: boolean;
         leave: () => void;
     } = $props();
 </script>
 
 <h1>General</h1>
 <p>{organization.name} · {role}</p>
-{#if owner}
+{#if role === 'owner'}
     <h2>Danger zone</h2>
     <Form
         label="Delete organization"

@@ -16,15 +16,14 @@ export async function organization(id: string, panel: SettingsPanel, hash: strin
     const leave = () => navigate('/user/organizations', { refresh: true });
     if (panel === 'members') {
         const { organization, role, member, directory } = await people(id, signal, hash);
-        return { content: view(Member, { page, id, base, member, organization, role, leave }), directory };
+        return { content: view(Member, { page, base, member, organization, role, leave }), directory };
     }
     const { organization, role } = await membership(id, signal);
-    const owner = role === 'owner';
-    if (panel === 'general') return { content: view(General, { organization, role, base, owner, leave }) };
+    if (panel === 'general') return { content: view(General, { organization, role, base, leave }) };
     if (panel === 'private-registries') {
         const path = `${base}/registries`;
         const rows = await read(path, schema.zRegistryResponse.array(), signal);
         return { content: view(Registries, { path, rows, maintain: canMaintain(role), refresh }) };
     }
-    return { content: await billing(panel, base, owner, page) };
+    return { content: await billing(panel, base, role === 'owner', page) };
 }

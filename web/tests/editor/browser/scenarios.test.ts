@@ -90,6 +90,11 @@ beforeEach(async () => {
         window.WebSocket = class extends WebSocket {
             constructor(url: string | URL, protocols?: string | string[]) {
                 super(local(String(url)), protocols);
+                if (this.url === `ws://127.0.0.1:${first}/v1/workspace`) {
+                    const disconnect = () => this.close();
+                    window.addEventListener('testDisconnect', disconnect, { once: true });
+                    this.addEventListener('close', () => window.removeEventListener('testDisconnect', disconnect), { once: true });
+                }
             }
         };
     }, [port, other]);
@@ -1164,16 +1169,6 @@ test('launcher, Git commit, project switching and reconnect preserve a draft', a
     await launcher.getByRole('dialog').waitFor({ state: 'detached' });
     const folders = ['src', 'lib'];
     for (const folder of folders) await Bun.write(`${fixture}/${folder}/initial.txt`, 'before');
-    await page.addInitScript(() => {
-        window.WebSocket = class extends WebSocket {
-            constructor(url: string | URL, protocols?: string | string[]) {
-                super(url, protocols);
-                if (this.url.endsWith('/v1/workspace')) {
-                    window.addEventListener('testDisconnect', () => this.close(), { once: true });
-                }
-            }
-        };
-    });
     const first = await connect(port);
     const example = first.getByRole('treeitem', { name: 'example.txt' });
     await example.waitFor();

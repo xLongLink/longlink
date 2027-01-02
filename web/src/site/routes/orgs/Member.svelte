@@ -6,7 +6,6 @@
     import type { Page } from '@/site/routes/settings';
     let {
         page,
-        id,
         base,
         member,
         organization,
@@ -14,7 +13,6 @@
         leave
     }: {
         page: Page;
-        id: string;
         base: string;
         member: Awaited<ReturnType<typeof people>>['member'];
         organization: Awaited<ReturnType<typeof membership>>['organization'];
@@ -62,7 +60,7 @@
                 submit={async () => {
                     await api(path, 'DELETE');
                     if (user.id === memberId) leave();
-                    else navigate(`/orgs/${id}/settings#members`);
+                    else navigate(`/orgs/${organization.id}/settings#members`);
                 }}
             />
         {/if}

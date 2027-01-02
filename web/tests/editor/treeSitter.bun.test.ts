@@ -6,6 +6,7 @@ import { constObservable, observableValue, waitForState } from '@/base/common/ob
 import { setTimeout0 } from '@/base/common/platform.js';
 import { Range } from '@/editor/common/core/range.js';
 import { TreeSitterSyntaxTokenBackend } from '@/editor/common/model/tokens/treeSitter/treeSitterSyntaxTokenBackend.js';
+import { TreeSitterTree } from '@/editor/common/model/tokens/treeSitter/treeSitterTree.js';
 import { ITreeSitterLibraryService } from '@/editor/common/services/treeSitter/treeSitterLibraryService.js';
 import { ITreeSitterThemeService } from '@/editor/common/services/treeSitter/treeSitterThemeService.js';
 import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
@@ -83,6 +84,46 @@ test('Tree-sitter waits for queries, highlights and inspects the same captures, 
         assert.equal(pending.tree.get(), undefined);
         assert.equal(created, 2);
         assert.equal(deleted, 2);
+    } finally {
+        store.dispose();
+    }
+});
+
+test('Tree-sitter discards interrupted incremental syntax when the entire input changes', async () => {
+    await Parser.init();
+    const grammar = import.meta.resolveSync('@vscode/tree-sitter-wasm/wasm/tree-sitter-javascript.wasm');
+    const language = await Language.load(grammar);
+    const store = new DisposableStore();
+    const services = createModelServices(store);
+    services.stub(ITelemetryService, NullTelemetryService);
+    const model = store.add(instantiateTextModel(services, 'const initial = 0;'));
+    const interrupted = Promise.withResolvers<void>();
+    class InterruptingParser extends Parser {
+        override parse(...[input, oldTree, options]: Parameters<Parser['parse']>) {
+            if (oldTree && model.getVersionId() === 2) {
+                const result = super.parse(input, oldTree, { ...options, progressCallback: () => true });
+                if (!result) {
+                    interrupted.resolve();
+                }
+                return result;
+            }
+            return super.parse(input, oldTree, options);
+        }
+    }
+
+    try {
+        const tree = store.add(
+            services.createInstance(TreeSitterTree, 'javascript', undefined, language, InterruptingParser, model)
+        );
+        store.add(model.onDidChangeContent((event) => tree.handleContentChange(event)));
+        await waitForState(tree.tree);
+
+        model.setValue('const value = 1;\n'.repeat(100));
+        await interrupted.promise;
+        model.setValue('// replacement\n// only comments');
+        await waitForState(tree.treeLastParsedVersion, (version) => version === model.getVersionId());
+
+        assert.equal(tree.tree.get()?.rootNode.toString(), '(program (comment) (comment))');
     } finally {
         store.dispose();
     }

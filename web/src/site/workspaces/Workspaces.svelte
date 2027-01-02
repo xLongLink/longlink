@@ -4,16 +4,16 @@
 
     import Connection from '@/site/dialogs/Connection.svelte';
     import { editorsPath } from '@/site/layouts/navigation';
-    import { discover } from '@/site/workspaces/discovery';
-    import { Workspace, type WorkspaceIdentity } from '@/site/workspaces/workspace';
+    import { discover, projectAccess } from '@/site/workspaces/discovery';
+    import { Workspace, type WorkspaceIdentity, type WorkspaceSession } from '@/site/workspaces/workspace';
     import type { AdvertisedProject, EditorList, WorkspaceHost } from '@/site/workspaces/workspaces';
-    import type { Project, SampleSession, Session } from '@/workbench/browser/session';
+    import type { Project, SampleSession } from '@/workbench/browser/session';
     let { host }: { host: WorkspaceHost } = $props();
     const editors = new SvelteMap<string, Workspace>();
     let active = $state.raw<Workspace>();
     let sample = $state.raw<Workspace<SampleSession>>();
     let error = $state('');
-    function createWorkspace<T extends Session | SampleSession>(
+    function createWorkspace<T extends WorkspaceSession | SampleSession>(
         identity: WorkspaceIdentity | undefined,
         session: T,
         fail: (message: string) => void
@@ -55,7 +55,9 @@
         error = '';
     }
 
-    async function connect({ device, name, origin, authorize }: AdvertisedProject, signal: AbortSignal) {
+    async function connect(device: string, project: AdvertisedProject, signal: AbortSignal) {
+        const { name } = project;
+        const { origin, authorize } = projectAccess(device, project);
         let editor = editors.get(origin);
         if (editor) {
             if (!visible(editor) || editor.identity?.device !== device || editor.identity.name !== name) {
@@ -84,13 +86,10 @@
             if (active === editor) active = undefined;
             error = message;
         };
-        const session: Session = {
+        const session: WorkspaceSession = {
             project,
             account: host.account,
             projects: () => select(),
-            connected: (online) => {
-                editor.status.online = online;
-            },
             close: () => {
                 if (confirm(`Close ${project.workspace.name}? Unsaved edits will be lost.`)) close();
             }

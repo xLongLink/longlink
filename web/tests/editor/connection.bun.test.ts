@@ -1,7 +1,7 @@
-import { expect, test } from 'bun:test';
+import { expect, spyOn, test } from 'bun:test';
 
 import { Connection, openSocket } from '@/workbench/services/remote/browser/connection';
-import { discover, endpoint } from '@/site/workspaces/discovery';
+import { discover, endpoint, projectAccess } from '@/site/workspaces/discovery';
 
 const credentials = { workspace: 'project', token: 'test' };
 
@@ -37,6 +37,46 @@ test('requires encrypted transport outside loopback', () => {
     expect(() => endpoint('https://workspace.example/subpath')).toThrow('origin');
     expect(endpoint('https://workspace.example/')).toBe('https://workspace.example');
     expect(endpoint('http://127.0.0.1:8787')).toBe('http://127.0.0.1:8787');
+});
+
+test('project access exchanges fresh tickets after the opening dialog closes', async () => {
+    // Arrange
+    const dialog = new AbortController();
+    const project = { name: 'Draft', origin: 'https://workspace.example/' };
+    using fetch = spyOn(globalThis, 'fetch')
+        .mockResolvedValueOnce(Response.json('first'))
+        .mockResolvedValueOnce(Response.json('secret'))
+        .mockResolvedValueOnce(Response.json('second'))
+        .mockResolvedValueOnce(Response.json('renewed'));
+
+    // Act
+    const { authorize } = projectAccess('desktop', project);
+    expect(fetch).not.toHaveBeenCalled();
+    const initial = await authorize(dialog.signal);
+    dialog.abort();
+    const renewed = await authorize();
+
+    // Assert
+    expect([initial, renewed]).toEqual(['secret', 'renewed']);
+    expect(fetch.mock.calls[0][1]?.signal).toBe(dialog.signal);
+    const renewal = fetch.mock.calls[2][1]?.signal;
+    expect(renewal?.aborted).toBe(false);
+    expect(fetch.mock.calls[3][1]?.signal).toBe(renewal);
+    for (const [index, ticket] of ['first', 'second'].entries()) {
+        expect(fetch.mock.calls[index * 2]).toEqual([
+            '/api/v1/workstations/desktop/access',
+            expect.objectContaining({ method: 'POST', body: JSON.stringify(project) })
+        ]);
+        expect(fetch.mock.calls[index * 2 + 1]).toEqual([
+            'https://workspace.example/v1/session',
+            expect.objectContaining({
+                method: 'POST',
+                credentials: 'omit',
+                redirect: 'error',
+                headers: { Authorization: `Bearer ${ticket}` }
+            })
+        ]);
+    }
 });
 
 test('a non-listing handshake rejects readiness and the waiting operation', async () => {
@@ -131,7 +171,7 @@ test('rejects malformed discovery and file replies, then recovers on the same co
         await expect(discover(url, 'test', new AbortController().signal)).rejects.toThrow('Invalid workspace response');
         await expect(socket.send({ op: 'stat', path: 'test' })).rejects.toThrow('Unexpected server response');
         await expect(socket.send({ op: 'git', action: 'status', path: '' })).rejects.toThrow('Unexpected server response');
-        await expect(socket.send({ op: 'search', path: '' })).rejects.toThrow('Unexpected server response');
+        await expect(socket.search({ op: 'search', path: '' })).rejects.toThrow('Unexpected server response');
         await expect(socket.search({ op: 'search', path: '', symbols: 'x' })).rejects.toThrow('Unexpected server response');
         expect(await socket.send({ op: 'list', path: '' })).toEqual({ entries: [] });
     } finally {
@@ -158,7 +198,7 @@ test('an unfinished search leaves the workspace available and can be cancelled i
     const socket = new Connection(server.url.origin, credentials, () => {});
     const controller = new AbortController();
     try {
-        const search = socket.send({ op: 'search', path: '' }, controller.signal);
+        const search = socket.search({ op: 'search', path: '' }, controller.signal);
         await started.promise;
         expect(await socket.send({ op: 'list', path: '' })).toEqual({ entries: [] });
         controller.abort();

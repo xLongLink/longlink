@@ -2,7 +2,9 @@ import type { SampleSession, Session, WorkspaceWindow } from '@/workbench/browse
 
 export type WorkspaceIdentity = { user: string; organization: string; device: string; name: string };
 
-export class Workspace<T extends Session | SampleSession = Session> {
+export type WorkspaceSession = Omit<Session, 'connected'>;
+
+export class Workspace<T extends WorkspaceSession | SampleSession = WorkspaceSession> {
     readonly frame = document.createElement('iframe');
     hasDirty?: () => boolean;
     private timer?: number;
@@ -46,7 +48,7 @@ export class Workspace<T extends Session | SampleSession = Session> {
                                   if (generation === this.generation) session.close();
                               },
                               connected: (online: boolean) => {
-                                  if (generation === this.generation) session.connected(online);
+                                  if (generation === this.generation) this.status.online = online;
                               }
                           }
                         : session;

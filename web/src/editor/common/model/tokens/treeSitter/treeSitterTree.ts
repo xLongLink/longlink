@@ -61,6 +61,9 @@ export class TreeSitterTree extends Disposable {
     }
 
     public handleContentChange(e: IModelContentChangedEvent | undefined, ranges?: TreeSitter.Range[]): void {
+        if (this._store.isDisposed) {
+            return;
+        }
         const version = this.textModel.getVersionId();
         let newRanges: TreeSitter.Range[] = [];
         if (ranges) {
@@ -88,7 +91,8 @@ export class TreeSitterTree extends Disposable {
                 const completed = await this._parseAndYield(parseType);
                 if (this._store.isDisposed || version !== this.textModel.getVersionId()) {
                     completed?.delete();
-                    if (!this._store.isDisposed && !this._tree.get()) {
+                    if (!this._store.isDisposed) {
+                        // A suspended parse would resume on stale input even with an edited prior tree.
                         this._parser.reset();
                     }
                     return;
@@ -407,7 +411,6 @@ export class TreeSitterTree extends Disposable {
             time += performance.now() - timer;
             passes++;
 
-            // So long as this isn't the initial parse, even if the model changes and edits are applied, the tree parsing will continue correctly after the await.
             await new Promise<void>((resolve) => {
                 setTimeout0(resolve);
             });

@@ -3,10 +3,8 @@
     import { z } from 'zod';
 
     import { api } from '@/lib/api';
-    import { zProject } from '@/lib/generated/platform-api-v1/zod.gen';
     import { dialogClass } from '@/site/dialogs/dialog';
     import TitleBar from '@/site/dialogs/TitleBar.svelte';
-    import { endpoint } from '@/site/workspaces/discovery';
     import { getServers, registry } from '@/site/workspaces/servers';
     import type { AdvertisedProject } from '@/site/workspaces/workspaces';
 
@@ -16,7 +14,7 @@
         cancel
     }: {
         server?: string;
-        connect(project: AdvertisedProject, signal: AbortSignal): Promise<string | undefined>;
+        connect(device: string, project: AdvertisedProject, signal: AbortSignal): Promise<string | undefined>;
         cancel(): void;
     } = $props();
     let opening = $state(false);
@@ -63,28 +61,14 @@
         }
     }
 
-    async function open(device: string, project: z.infer<typeof zProject>) {
+    async function open(device: string, project: AdvertisedProject) {
         if (opening) return;
         opening = true;
         error = '';
 
         try {
             const signal = AbortSignal.any([lifetime.signal, AbortSignal.timeout(15000)]);
-            const origin = endpoint(project.origin);
-            async function authorize(signal = AbortSignal.timeout(15000)) {
-                const result = await api(`${registry}/${device}/access`, 'POST', project, signal);
-                const ticket = z.string().parse(await result.json());
-                const response = await fetch(`${origin}/v1/session`, {
-                    method: 'POST',
-                    redirect: 'error',
-                    credentials: 'omit',
-                    signal,
-                    headers: { Authorization: `Bearer ${ticket}` }
-                });
-                if (!response.ok) throw new Error('Session unavailable.');
-                return z.string().parse(await response.json());
-            }
-            error = (await connect({ device, name: project.name, origin, authorize }, signal)) ?? '';
+            error = (await connect(device, project, signal)) ?? '';
         } catch {
             error = 'Could not open project. Check the workstation connection and try again.';
         } finally {

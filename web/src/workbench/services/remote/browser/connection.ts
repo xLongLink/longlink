@@ -66,8 +66,7 @@ export class Connection {
         this.queue = this.initial;
     }
 
-    send(message: Operation, signal?: AbortSignal) {
-        if (message.op === 'search') return this.search(message, signal);
+    send(message: Exclude<Operation, { op: 'search' }>) {
         return this.enqueue(() => this.request(message));
     }
 

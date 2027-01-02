@@ -243,29 +243,61 @@ it.each(['/orgs/invalid/settings', `/orgs/${id}/other`, `/?organization=${id}`])
     }
 );
 
-it('prevents an administrator from changing the owner role', async () => {
+it('allows organization deletion only after membership confirms ownership', async () => {
+    // Arrange
+    history.replaceState(null, '', `/orgs/${id}/settings#general`);
+    const context = page();
+    const root = mount();
+    const fetch = vi
+        .fn()
+        .mockResolvedValueOnce(Response.json({ organization, role: 'admin' }))
+        .mockResolvedValueOnce(Response.json({ organization, role: 'owner' }))
+        .mockResolvedValueOnce(new Response(null, { status: 204 }));
+    vi.stubGlobal('fetch', fetch);
+    vi.stubGlobal('confirm', () => true);
+    await renderSettings(context, root);
+    expect(root.querySelector('button')).toBeNull();
+
+    // Act
+    await renderSettings(context, root);
+    root.querySelector('button')!.click();
+
+    // Assert
+    await vi.waitFor(() => expect(context.navigate).toHaveBeenCalledWith('/user/organizations', { refresh: true }));
+    expect(fetch).toHaveBeenLastCalledWith(base, expect.objectContaining({ method: 'DELETE' }));
+});
+
+it('lets an administrator remove a reader but protects the owner', async () => {
     // Arrange
     history.replaceState(null, '', `/orgs/${id}/settings#members`);
-    vi.stubGlobal('fetch', async (path: string) =>
-        Response.json(
+    const context = page();
+    vi.stubGlobal('confirm', () => true);
+    const fetch = vi.fn(async (path: string, { method }: RequestInit) => {
+        if (method === 'DELETE') return new Response(null, { status: 204 });
+        return Response.json(
             path === base
                 ? { organization, role: 'admin' }
                 : [
                       { user, role: 'owner' },
                       { user: { ...user, id: other, name: 'Member' }, role: 'read' }
                   ]
-        )
-    );
+        );
+    });
+    vi.stubGlobal('fetch', fetch);
     const root = mount();
-    // Act
-    await renderSettings(page(), root);
-    // Assert
+    await renderSettings(context, root);
     expect(root.querySelector('h1')!.textContent).toBe(user.name);
     expect(root.querySelector('button')).toBeNull();
+
+    // Act
     history.replaceState(null, '', `/orgs/${id}/settings#members/${other}`);
-    await renderSettings(page(), root);
+    await renderSettings(context, root);
+    root.querySelector<HTMLButtonElement>('form:last-of-type button')!.click();
+
+    // Assert
     expect(root.querySelector('h1')!.textContent).toBe('Member');
-    expect(root.querySelector('button')).not.toBeNull();
+    await vi.waitFor(() => expect(context.navigate).toHaveBeenCalledWith(`/orgs/${id}/settings#members`));
+    expect(fetch).toHaveBeenLastCalledWith(`${base}/members/${other}`, expect.objectContaining({ method: 'DELETE' }));
 });
 
 it('loads one member list for the People sidebar and detail on navigation', async () => {

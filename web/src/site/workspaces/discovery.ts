@@ -1,4 +1,9 @@
+import { z } from 'zod';
+
+import { api } from '@/lib/api';
 import type { Workspace } from '@/protocol';
+import { registry } from '@/site/workspaces/servers';
+import type { AdvertisedProject } from '@/site/workspaces/workspaces';
 import { editorVersion, isWorkspace } from '@/validators.js';
 
 export function endpoint(address: string) {
@@ -13,6 +18,24 @@ export function endpoint(address: string) {
         throw new Error('Use HTTPS for remote servers.');
     }
     return url.origin;
+}
+
+export function projectAccess(device: string, project: AdvertisedProject) {
+    const origin = endpoint(project.origin);
+    async function authorize(signal = AbortSignal.timeout(15000)) {
+        const result = await api(`${registry}/${device}/access`, 'POST', project, signal);
+        const ticket = z.string().parse(await result.json());
+        const response = await fetch(`${origin}/v1/session`, {
+            method: 'POST',
+            redirect: 'error',
+            credentials: 'omit',
+            signal,
+            headers: { Authorization: `Bearer ${ticket}` }
+        });
+        if (!response.ok) throw new Error('Session unavailable.');
+        return z.string().parse(await response.json());
+    }
+    return { origin, authorize };
 }
 
 export async function discover(address: string, token: string, signal: AbortSignal): Promise<Workspace> {
