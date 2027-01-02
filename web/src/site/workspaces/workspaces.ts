@@ -1,4 +1,12 @@
 import type { Session } from '@/workbench/browser/session';
+
+export interface AdvertisedProject {
+    device: string;
+    name: string;
+    origin: string;
+    authorize(signal?: AbortSignal): Promise<string>;
+}
+
 export interface EditorList {
     editors: { name: string; origin: string; online?: boolean }[];
     select(origin: string): void;

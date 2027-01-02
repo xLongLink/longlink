@@ -68,14 +68,7 @@ export interface IEditorWorkerService {
         edits: TextEdit[] | null | undefined,
         pretty?: boolean
     ): Promise<TextEdit[] | undefined>;
-    computeHumanReadableDiff(resource: URI, edits: TextEdit[] | null | undefined): Promise<TextEdit[] | undefined>;
 
-    computeStringEditFromDiff(
-        original: string,
-        modified: string,
-        options: IStringDiffOptions,
-        algorithm: DiffAlgorithmName
-    ): Promise<StringEdit>;
     computeStringEditFromDiffWithMetadata(
         original: string,
         modified: string,

@@ -8,20 +8,7 @@
     import TitleBar from '@/site/dialogs/TitleBar.svelte';
     import { endpoint } from '@/site/workspaces/discovery';
     import { getServers, registry } from '@/site/workspaces/servers';
-
-    async function authorize(id: string, project: z.infer<typeof zProject>, signal = AbortSignal.timeout(15000)) {
-        const result = await api(`${registry}/${id}/access`, 'POST', project, signal);
-        const ticket = z.string().parse(await result.json());
-        const response = await fetch(`${endpoint(project.origin)}/v1/session`, {
-            method: 'POST',
-            redirect: 'error',
-            credentials: 'omit',
-            signal,
-            headers: { Authorization: `Bearer ${ticket}` }
-        });
-        if (!response.ok) throw new Error('Session unavailable.');
-        return z.string().parse(await response.json());
-    }
+    import type { AdvertisedProject } from '@/site/workspaces/workspaces';
 
     let {
         server,
@@ -29,13 +16,7 @@
         cancel
     }: {
         server?: string;
-        connect(
-            device: string,
-            name: string,
-            origin: string,
-            signal: AbortSignal,
-            authorize: (signal?: AbortSignal) => Promise<string>
-        ): Promise<string | undefined>;
+        connect(project: AdvertisedProject, signal: AbortSignal): Promise<string | undefined>;
         cancel(): void;
     } = $props();
     let opening = $state(false);
@@ -82,7 +63,7 @@
         }
     }
 
-    async function open(id: string, project: z.infer<typeof zProject>) {
+    async function open(device: string, project: z.infer<typeof zProject>) {
         if (opening) return;
         opening = true;
         error = '';
@@ -90,7 +71,20 @@
         try {
             const signal = AbortSignal.any([lifetime.signal, AbortSignal.timeout(15000)]);
             const origin = endpoint(project.origin);
-            error = (await connect(id, project.name, origin, signal, (signal) => authorize(id, project, signal))) ?? '';
+            async function authorize(signal = AbortSignal.timeout(15000)) {
+                const result = await api(`${registry}/${device}/access`, 'POST', project, signal);
+                const ticket = z.string().parse(await result.json());
+                const response = await fetch(`${origin}/v1/session`, {
+                    method: 'POST',
+                    redirect: 'error',
+                    credentials: 'omit',
+                    signal,
+                    headers: { Authorization: `Bearer ${ticket}` }
+                });
+                if (!response.ok) throw new Error('Session unavailable.');
+                return z.string().parse(await response.json());
+            }
+            error = (await connect({ device, name: project.name, origin, authorize }, signal)) ?? '';
         } catch {
             error = 'Could not open project. Check the workstation connection and try again.';
         } finally {

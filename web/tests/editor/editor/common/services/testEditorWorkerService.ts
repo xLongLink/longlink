@@ -5,7 +5,6 @@
 
 import { URI } from '@/base/common/uri.js';
 
-import { StringEdit } from '@/editor/common/core/edits/stringEdit.js';
 import { IRange } from '@/editor/common/core/range.js';
 import { IDocumentDiff, IDocumentDiffProviderOptions } from '@/editor/common/diff/documentDiffProvider.js';
 import { IChange } from '@/editor/common/diff/legacyLinesDiffComputer.js';
@@ -51,9 +50,6 @@ export class TestEditorWorkerService implements IEditorWorkerService {
     computeMoreMinimalEdits(_resource: URI, _edits: TextEdit[] | null | undefined): Promise<TextEdit[] | undefined> {
         return Promise.resolve(undefined);
     }
-    computeHumanReadableDiff(_resource: URI, _edits: TextEdit[] | null | undefined): Promise<TextEdit[] | undefined> {
-        return Promise.resolve(undefined);
-    }
     canComputeWordRanges(_resource: URI): boolean {
         return false;
     }
@@ -71,15 +67,6 @@ export class TestEditorWorkerService implements IEditorWorkerService {
     }
     computeDefaultDocumentColors(_uri: URI): Promise<IColorInformation[] | null> {
         return Promise.resolve(null);
-    }
-
-    computeStringEditFromDiff(
-        _original: string,
-        _modified: string,
-        _options: IStringDiffOptions,
-        _algorithm: DiffAlgorithmName
-    ): Promise<StringEdit> {
-        throw new Error('Method not implemented.');
     }
 
     computeStringEditFromDiffWithMetadata(

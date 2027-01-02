@@ -1811,9 +1811,10 @@ export class TerminalInstance extends Disposable implements ITerminalInstance {
         );
         this.capabilities.add(processManager.capabilities);
         this._register(
-            processManager.onProcessReady(async (_e) => {
+            processManager.onProcessReady(async () => {
                 this._onProcessIdReady.fire(this);
-                this._initialCwd = await this.getInitialCwd();
+                // Let synchronous readiness listeners finish before computing the label.
+                await Promise.resolve();
                 // Set the initial name based on the _resolved_ shell launch config, this will also
                 // ensure the resolved icon gets shown
                 if (!this._labelComputer) {

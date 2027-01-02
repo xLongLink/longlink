@@ -101,7 +101,7 @@ test('rejects malformed discovery and file replies, then recovers on the same co
     const url = server.url.origin;
     const socket = new Connection(url, credentials, () => {});
     try {
-        await expect(discover(url, 'test')).rejects.toThrow('Invalid workspace response');
+        await expect(discover(url, 'test', new AbortController().signal)).rejects.toThrow('Invalid workspace response');
         await expect(socket.send({ op: 'stat', path: 'test' })).rejects.toThrow('Unexpected server response');
         await expect(socket.send({ op: 'git', action: 'status', path: '' })).rejects.toThrow('Unexpected server response');
         await expect(socket.send({ op: 'search', path: '' })).rejects.toThrow('Unexpected server response');
@@ -143,6 +143,30 @@ test('an unfinished search leaves the workspace available and can be cancelled i
     }
 });
 
+test('discovery stops when the caller cancels the connection', async () => {
+    const started = Promise.withResolvers<void>();
+    const release = Promise.withResolvers<void>();
+    const server = Bun.serve({
+        port: 0,
+        hostname: '127.0.0.1',
+        async fetch() {
+            started.resolve();
+            await release.promise;
+            return new Response(null);
+        }
+    });
+    const controller = new AbortController();
+    try {
+        const pending = discover(server.url.origin, 'test', controller.signal);
+        await started.promise;
+        controller.abort();
+        await expect(pending).rejects.toMatchObject({ name: 'AbortError' });
+    } finally {
+        release.resolve();
+        await server.stop(true);
+    }
+});
+
 test('discovery rejects older servers before workspace edits can begin', async () => {
     const server = Bun.serve({
         port: 0,
@@ -150,7 +174,7 @@ test('discovery rejects older servers before workspace edits can begin', async (
         fetch: () => Response.json({ name: 'project', status: 'idle' })
     });
     try {
-        await expect(discover(server.url.origin, 'test')).rejects.toThrow('Update longlink');
+        await expect(discover(server.url.origin, 'test', new AbortController().signal)).rejects.toThrow('Update longlink');
     } finally {
         await server.stop(true);
     }

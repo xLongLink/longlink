@@ -13,7 +13,7 @@ import { Preferences } from '@/site/preferences';
 import { auth } from '@/site/routes/auth';
 import { people } from '@/site/routes/orgs/people';
 import { type Page, settings } from '@/site/routes/settings';
-import { render, type View, view } from '@/site/view';
+import { type View, view } from '@/site/view';
 
 const id = '00000000-0000-4000-8000-000000000001';
 const other = '00000000-0000-4000-8000-000000000002';
@@ -37,6 +37,14 @@ function page(): Page {
         navigate: vi.fn(),
         refresh: vi.fn(async () => {})
     };
+}
+
+const mounted = new Map<HTMLElement, () => void>();
+
+function render(page: View | undefined, target: HTMLElement) {
+    mounted.get(target)?.();
+    if (page) mounted.set(target, page(target));
+    else mounted.delete(target);
 }
 
 function mount() {
@@ -71,6 +79,8 @@ async function renderSettings(context: Page, root: HTMLElement, sidebar?: HTMLDi
 }
 
 afterEach(() => {
+    for (const dispose of mounted.values()) dispose();
+    mounted.clear();
     document.body.replaceChildren();
     sessionStorage.clear();
     vi.unstubAllGlobals();
@@ -512,6 +522,31 @@ it('keeps the captured member and panel when the URL changes before settings loa
     expect(root.querySelector('h1')?.textContent).toBe('Second');
 });
 
+it('offers a second administration page only when results exceed the first page', async () => {
+    // Arrange
+    history.replaceState(null, '', '/admin/organizations?search=example');
+    const route = resolveRoute(location);
+    const context = page();
+    context.user = { ...user, administrator: true };
+    const sidebar = mount();
+    const items = Array.from({ length: 25 }, () => organization);
+    let total = 25;
+    vi.stubGlobal('fetch', async () => Response.json({ items, total }));
+
+    // Act
+    render((await settings(route, context)).directory!, sidebar);
+    const firstPageButtons = sidebar.querySelectorAll('button');
+    total = 26;
+    render((await settings(route, context)).directory!, sidebar);
+    const [previous, next] = sidebar.querySelectorAll('button');
+    next.click();
+
+    // Assert
+    expect(firstPageButtons).toHaveLength(0);
+    expect(previous.disabled).toBe(true);
+    expect(context.navigate).toHaveBeenCalledWith('/admin/organizations?search=example&page=2');
+});
+
 it('keeps administration selection and pagination on the captured route during a delayed load', async () => {
     // Arrange
     history.replaceState(null, '', `/admin/organizations/?search=example&page=2#${other}`);
@@ -533,11 +568,13 @@ it('keeps administration selection and pagination on the captured route during a
     const { content, directory } = await loading;
     render(content, main);
     render(directory!, sidebar);
-    sidebar.querySelector('button')!.click();
+    const [previous, next] = sidebar.querySelectorAll('button');
+    previous.click();
 
     // Assert
     expect(fetch).toHaveBeenCalledWith('/api/v1/organizations?page=2&page_size=25&search=example', expect.anything());
     expect(context.navigate).toHaveBeenCalledWith('/admin/organizations/?search=example&page=1');
+    expect(next.disabled).toBe(true);
     expect(sidebar.querySelectorAll('a')).toHaveLength(2);
     expect(main.querySelector('h1')?.textContent).toBe(second.name);
     expect(main.querySelector('a')?.pathname).toBe(`/orgs/${other}/settings`);

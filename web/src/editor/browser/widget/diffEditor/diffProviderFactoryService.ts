@@ -4,8 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { CancellationToken } from '@/base/common/cancellation.js';
-import { Emitter, Event } from '@/base/common/event.js';
-import { IDisposable } from '@/base/common/lifecycle.js';
+import { Event } from '@/base/common/event.js';
 import { StopWatch } from '@/base/common/stopwatch.js';
 import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
 import { InstantiationType, registerSingleton } from '@/platform/instantiation/common/extensions.js';
@@ -25,7 +24,7 @@ import { DiffAlgorithmName, IEditorWorkerService, workspaceResource } from '@/ed
 export const IDiffProviderFactoryService = createDecorator<IDiffProviderFactoryService>('diffProviderFactoryService');
 
 export interface IDocumentDiffFactoryOptions {
-    readonly diffAlgorithm?: 'legacy' | 'advanced' | 'advanced-external' | 'advanced-wasm';
+    readonly diffAlgorithm?: DiffAlgorithmName;
 }
 
 export interface IDiffProviderFactoryService {
@@ -42,38 +41,30 @@ export class WorkerBasedDiffProviderFactoryService implements IDiffProviderFacto
     ) {}
 
     createDiffProvider(options: IDocumentDiffFactoryOptions): IDocumentDiffProvider {
-        return this.instantiationService.createInstance(WorkerBasedDocumentDiffProvider, options);
+        return this.instantiationService.createInstance(
+            WorkerBasedDocumentDiffProvider,
+            options.diffAlgorithm ?? 'advanced-wasm'
+        );
     }
 }
 
 registerSingleton(IDiffProviderFactoryService, WorkerBasedDiffProviderFactoryService, InstantiationType.Delayed);
 
-export class WorkerBasedDocumentDiffProvider implements IDocumentDiffProvider, IDisposable {
-    private onDidChangeEventEmitter = new Emitter<void>();
-    public readonly onDidChange: Event<void> = this.onDidChangeEventEmitter.event;
-
-    private diffAlgorithm: DiffAlgorithmName | IDocumentDiffProvider = 'advanced-wasm';
-    private diffAlgorithmOnDidChangeSubscription: IDisposable | undefined = undefined;
+class WorkerBasedDocumentDiffProvider implements IDocumentDiffProvider {
+    readonly onDidChange = Event.None;
 
     private static readonly diffCache = new Map<string, IDocumentDiff>();
 
     private static readonly maxVerifiedLineCount = 50_000;
 
     constructor(
-        options: IWorkerBasedDocumentDiffProviderOptions,
+        private readonly diffAlgorithm: DiffAlgorithmName,
         @IEditorWorkerService
         private readonly editorWorkerService: IEditorWorkerService,
         @ITelemetryService private readonly telemetryService: ITelemetryService,
         @IConfigurationService
         private readonly configurationService: IConfigurationService
-    ) {
-        this.setOptions(options);
-    }
-
-    public dispose(): void {
-        this.diffAlgorithmOnDidChangeSubscription?.dispose();
-        this.onDidChangeEventEmitter.dispose();
-    }
+    ) {}
 
     async computeDiff(
         original: ITextModel,
@@ -81,10 +72,6 @@ export class WorkerBasedDocumentDiffProvider implements IDocumentDiffProvider, I
         options: IDocumentDiffProviderOptions,
         cancellationToken: CancellationToken
     ): Promise<IDocumentDiff> {
-        if (typeof this.diffAlgorithm !== 'string') {
-            return this.diffAlgorithm.computeDiff(original, modified, options, cancellationToken);
-        }
-
         if (original.isDisposed() || modified.isDisposed()) {
             // TODO@hediet
             return { changes: [], identical: true, quitEarly: false, moves: [] };
@@ -237,29 +224,4 @@ export class WorkerBasedDocumentDiffProvider implements IDocumentDiffProvider, I
             modified.getLineCount() <= WorkerBasedDocumentDiffProvider.maxVerifiedLineCount
         );
     }
-
-    public setOptions(newOptions: IWorkerBasedDocumentDiffProviderOptions): void {
-        let didChange = false;
-        if (newOptions.diffAlgorithm) {
-            if (this.diffAlgorithm !== newOptions.diffAlgorithm) {
-                this.diffAlgorithmOnDidChangeSubscription?.dispose();
-                this.diffAlgorithmOnDidChangeSubscription = undefined;
-
-                this.diffAlgorithm = newOptions.diffAlgorithm;
-                if (typeof newOptions.diffAlgorithm !== 'string') {
-                    this.diffAlgorithmOnDidChangeSubscription = newOptions.diffAlgorithm.onDidChange(() =>
-                        this.onDidChangeEventEmitter.fire()
-                    );
-                }
-                didChange = true;
-            }
-        }
-        if (didChange) {
-            this.onDidChangeEventEmitter.fire();
-        }
-    }
-}
-
-interface IWorkerBasedDocumentDiffProviderOptions {
-    readonly diffAlgorithm?: 'legacy' | 'advanced' | 'advanced-external' | 'advanced-wasm' | IDocumentDiffProvider;
 }

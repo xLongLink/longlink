@@ -24,7 +24,7 @@ import { OffsetRange } from '@/editor/common/core/ranges/offsetRange.js';
 import { StringText } from '@/editor/common/core/text/abstractText.js';
 import { IDocumentDiff, IDocumentDiffProviderOptions } from '@/editor/common/diff/documentDiffProvider.js';
 import { IChange } from '@/editor/common/diff/legacyLinesDiffComputer.js';
-import { ILinesDiffComputerOptions, MovedText } from '@/editor/common/diff/linesDiffComputer.js';
+import { MovedText } from '@/editor/common/diff/linesDiffComputer.js';
 import { DetailedLineRangeMapping, LineRangeMapping, lineRangeMappingFromRangeMappings, lineRangeMappingToChange, RangeMapping } from '@/editor/common/diff/rangeMapping.js';
 import * as languages from '@/editor/common/languages.js';
 import { ILanguageConfigurationService } from '@/editor/common/languages/languageConfigurationRegistry.js';
@@ -284,48 +284,6 @@ export class EditorWorkerService extends Disposable implements IEditorWorkerServ
         } else {
             return Promise.resolve(undefined);
         }
-    }
-
-    public computeHumanReadableDiff(
-        resource: URI,
-        edits: languages.TextEdit[] | null | undefined
-    ): Promise<languages.TextEdit[] | undefined> {
-        if (isNonEmptyArray(edits)) {
-            if (workspaceResource(resource)) return this.workspaceEdits(resource, edits);
-            if (!canSyncModel(this._modelService, resource)) {
-                return Promise.resolve(edits); // File too large
-            }
-            const sw = StopWatch.create();
-            const opts: ILinesDiffComputerOptions = {
-                ignoreTrimWhitespace: false,
-                maxComputationTimeMs: 1000,
-                computeMoves: false
-            };
-            const result = this._workerWithResources([resource])
-                .then((worker) => worker.$computeHumanReadableDiff(resource.toString(), edits, opts))
-                .catch((err) => {
-                    onUnexpectedError(err);
-                    // In case of an exception, fall back to computeMoreMinimalEdits
-                    return this.computeMoreMinimalEdits(resource, edits, true);
-                });
-            result
-                .finally(() =>
-                    this._logService.trace('FORMAT#computeHumanReadableDiff', resource.toString(true), sw.elapsed())
-                )
-                .catch(onUnexpectedError);
-            return result;
-        } else {
-            return Promise.resolve(undefined);
-        }
-    }
-
-    public async computeStringEditFromDiff(
-        original: string,
-        modified: string,
-        options: IStringDiffOptions,
-        algorithm: DiffAlgorithmName
-    ): Promise<StringEdit> {
-        return (await this.computeStringEditFromDiffWithMetadata(original, modified, options, algorithm)).edit;
     }
 
     public async computeStringEditFromDiffWithMetadata(

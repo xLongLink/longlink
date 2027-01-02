@@ -15,11 +15,10 @@ export function endpoint(address: string) {
     return url.origin;
 }
 
-export async function discover(address: string, token: string, signal?: AbortSignal): Promise<Workspace> {
-    const timeout = AbortSignal.timeout(8000);
+export async function discover(address: string, token: string, signal: AbortSignal): Promise<Workspace> {
     const response = await fetch(`${address}/v1/workspace`, {
         headers: { Authorization: `Bearer ${token}` },
-        signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
+        signal: AbortSignal.any([signal, AbortSignal.timeout(8000)]),
         redirect: 'error'
     });
     if (!response.ok) {

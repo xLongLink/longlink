@@ -782,6 +782,25 @@ test('expired sign-in keeps drafts hidden until the original account returns', a
     expect(await page.getByRole('dialog').count()).toBe(0);
 });
 
+test('a stalled organization refresh does not suppress renewed session expiry', async () => {
+    // Arrange
+    const draft = await dirtySession();
+    const pending = Promise.withResolvers<Route>();
+    await page.route('**/api/v1/me/organizations', route => pending.resolve(route), { times: 1 });
+    const root = page.locator('#root');
+    await root.dispatchEvent('unauthorized');
+    const organizations = await pending.promise;
+
+    // Act
+    await page.route('**/api/v1/me', route => route.fulfill({ status: 401 }));
+    await root.dispatchEvent('unauthorized');
+
+    // Assert
+    await page.getByRole('dialog', { name: 'Sign in' }).waitFor();
+    await organizations.abort();
+    expect(await draft.isVisible()).toBe(false);
+});
+
 test('a failed form can retry a stalled account check while editors are dirty', async () => {
     // Arrange
     const draft = await dirtySession();

@@ -6,15 +6,13 @@
 import type { IDiffComputer } from '@vscode/diff';
 import assert from 'assert';
 
-import { asPromise } from '@/base/common/async.js';
 import { errorHandler, setUnexpectedErrorHandler } from '@/base/common/errors.js';
 import { toDisposable } from '@/base/common/lifecycle.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import sinon from 'sinon';
 
 import { StringEdit } from '@/editor/common/core/edits/stringEdit.js';
-import { Position } from '@/editor/common/core/position.js';
-import { IRange, Range } from '@/editor/common/core/range.js';
+import { Range } from '@/editor/common/core/range.js';
 import { DefaultLinesDiffComputer } from '@/editor/common/diff/defaultLinesDiffComputer/defaultLinesDiffComputer.js';
 import { ILinesDiffComputer, LinesDiff } from '@/editor/common/diff/linesDiffComputer.js';
 import { resolveLinesDiffComputerWithFallback } from '@/editor/common/diff/linesDiffWithFallback.js';
@@ -564,25 +562,20 @@ suite('EditorWebWorker', () => {
         );
     });
 
-    function testEdits(lines: string[], edits: TextEdit[]): Promise<unknown> {
-        return asPromise(() => {
-            const model = worker.addModel(lines);
+    async function testEdits(lines: string[], edits: TextEdit[]) {
+        const model = worker.addModel(lines);
+        const expected = store.add(createTextModel(model.getValue()));
+        const actual = store.add(createTextModel(model.getValue()));
+        expected.applyEdits(edits);
 
-            const smallerEdits = worker.$computeHumanReadableDiff(model.uri.toString(), edits, {
-                ignoreTrimWhitespace: false,
-                maxComputationTimeMs: 0,
-                computeMoves: false
-            });
+        const smallerEdits = await worker.$computeMoreMinimalEdits(model.uri.toString(), edits, false);
+        actual.applyEdits(smallerEdits);
 
-            const t1 = applyEdits(model.getValue(), edits);
-            const t2 = applyEdits(model.getValue(), smallerEdits);
-            assert.deepStrictEqual(t1, t2);
-
-            return smallerEdits.map((e) => ({ range: Range.lift(e.range).toString(), text: e.text }));
-        });
+        assert.strictEqual(actual.getValue(), expected.getValue());
+        return smallerEdits.map((e) => ({ range: Range.lift(e.range).toString(), text: e.text }));
     }
 
-    test('computeHumanReadableDiff 1', async () => {
+    test('MoreMinimal inserts a multiline comment', async () => {
         assert.deepStrictEqual(
             await testEdits(
                 ['function test() {}'],
@@ -592,7 +585,7 @@ suite('EditorWebWorker', () => {
         );
     });
 
-    test('computeHumanReadableDiff 2', async () => {
+    test('MoreMinimal separates parameter and body insertions', async () => {
         assert.deepStrictEqual(
             await testEdits(
                 ['function test() {}'],
@@ -610,7 +603,7 @@ suite('EditorWebWorker', () => {
         );
     });
 
-    test('computeHumanReadableDiff 3', async () => {
+    test('MoreMinimal preserves surrounding blank lines', async () => {
         assert.deepStrictEqual(
             await testEdits(
                 ['', '', '', ''],
@@ -625,13 +618,13 @@ suite('EditorWebWorker', () => {
         );
     });
 
-    test('computeHumanReadableDiff 4', async () => {
+    test('MoreMinimal deletes the middle of a word', async () => {
         assert.deepStrictEqual(
             await testEdits(
                 ['function algorithm() {}'],
                 [{ text: 'function alm() {}', range: new Range(1, 1, 1, Number.MAX_SAFE_INTEGER) }]
             ),
-            [{ range: '[1,10 -> 1,19]', text: 'alm' }]
+            [{ range: '[1,12 -> 1,18]', text: '' }]
         );
     });
 
@@ -705,46 +698,3 @@ suite('EditorWebWorker', () => {
         ]);
     });
 });
-
-function applyEdits(text: string, edits: { range: IRange; text: string }[]): string {
-    const transformer = new PositionOffsetTransformer(text);
-    const offsetEdits = edits.map((e) => {
-        const range = Range.lift(e.range);
-        return {
-            startOffset: transformer.getOffset(range.getStartPosition()),
-            endOffset: transformer.getOffset(range.getEndPosition()),
-            text: e.text
-        };
-    });
-
-    offsetEdits.sort((a, b) => b.startOffset - a.startOffset);
-
-    for (const edit of offsetEdits) {
-        text = text.substring(0, edit.startOffset) + edit.text + text.substring(edit.endOffset);
-    }
-
-    return text;
-}
-
-class PositionOffsetTransformer {
-    private readonly lineStartOffsetByLineIdx: number[];
-
-    constructor(private readonly text: string) {
-        this.lineStartOffsetByLineIdx = [];
-        this.lineStartOffsetByLineIdx.push(0);
-        for (let i = 0; i < text.length; i++) {
-            if (text.charAt(i) === '\n') {
-                this.lineStartOffsetByLineIdx.push(i + 1);
-            }
-        }
-        this.lineStartOffsetByLineIdx.push(text.length + 1);
-    }
-
-    getOffset(position: Position): number {
-        const maxLineOffset =
-            position.lineNumber >= this.lineStartOffsetByLineIdx.length
-                ? this.text.length
-                : this.lineStartOffsetByLineIdx[position.lineNumber] - 1;
-        return Math.min(this.lineStartOffsetByLineIdx[position.lineNumber - 1] + position.column - 1, maxLineOffset);
-    }
-}

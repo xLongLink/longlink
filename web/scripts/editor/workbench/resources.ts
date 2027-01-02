@@ -7,7 +7,6 @@ import * as fs from 'fs';
 import * as path from 'path';
 
 import { copyFile } from '@web/scripts/editor/core/transpile';
-import { type RawSourceMap, SourceMapConsumer } from 'source-map';
 
 const uiResources = [
     'workbench/services/themes/media/**/*',
@@ -66,19 +65,5 @@ async function minifyJavaScriptResource(srcPath: string, destPath: string): Prom
             ? [`--banner=${header}`]
             : [];
 
-    // Bun silently ignores unreadable input maps. Validate them before writing output.
-    const reference = source.match(/(?:\/\/|\/\*)[#@]\s*sourceMappingURL=([^\s*]+)\s*(?:\*\/)?\s*$/)?.[1];
-    if (reference) {
-        const inline = /^data:application\/json(?:;charset=[^;,]+)?;base64,(.*)$/i.exec(reference);
-        if (!inline && /^[a-z][\w+.-]*:/i.test(reference)) {
-            throw new Error('Unsupported source map URL');
-        }
-        const data = inline
-            ? Buffer.from(inline[1], 'base64').toString()
-            : await fs.promises.readFile(path.resolve(path.dirname(srcPath), reference), 'utf8');
-        new SourceMapConsumer(JSON.parse(data) as RawSourceMap).eachMapping(() => {});
-    }
-
-    // The CLI's --no-bundle preserves classic script globals and CommonJS wrapper semantics.
-    await Bun.$`${process.execPath} build --no-bundle --minify --legal-comments=inline --input-sourcemaps --sourcemap=linked ${banner} --outfile=${destPath} ${srcPath}`.quiet();
+    await Bun.$`${process.execPath} build --no-bundle --minify --legal-comments=inline --sourcemap=linked ${banner} --outfile=${destPath} ${srcPath}`.quiet();
 }

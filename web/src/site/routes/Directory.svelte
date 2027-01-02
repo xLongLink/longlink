@@ -1,7 +1,18 @@
 <script lang="ts">
     import type { listing } from '@/site/routes/administration';
-    let { label, prompt, search, go, rows, route, current, icon, index, total }: Awaited<ReturnType<typeof listing>> =
-        $props();
+    let {
+        label,
+        prompt,
+        search,
+        go,
+        rows,
+        route,
+        current,
+        icon,
+        index,
+        hasPrevious,
+        hasNext
+    }: Awaited<ReturnType<typeof listing>> = $props();
 </script>
 
 <div class="px-3 leading-8 font-medium">{label}</div>
@@ -32,10 +43,10 @@
         <span class="truncate">{title}</span>
     </a>
 {/each}
-{#if index > 1 || total > 25}
+{#if hasPrevious || hasNext}
     <div class="mt-2 flex items-center justify-between">
-        <button disabled={index === 1} onclick={() => go(index - 1)}>Previous</button>
+        <button disabled={!hasPrevious} onclick={() => go(index - 1)}>Previous</button>
         <span>{index}</span>
-        <button disabled={index * 25 >= total} onclick={() => go(index + 1)}>Next</button>
+        <button disabled={!hasNext} onclick={() => go(index + 1)}>Next</button>
     </div>
 {/if}

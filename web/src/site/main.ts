@@ -14,7 +14,7 @@ import { resolveRoute, type SiteRoute } from '@/site/paths';
 import { Preferences } from '@/site/preferences';
 import Shell from '@/site/Shell.svelte';
 import Status from '@/site/Status.svelte';
-import { render, type View, view } from '@/site/view';
+import { type View, view } from '@/site/view';
 import type { WorkspaceHost } from '@/site/workspaces/workspaces';
 import type { Session } from '@/workbench/browser/session';
 import '@/site/index.css';
@@ -23,6 +23,12 @@ import '@/site/editor.css';
 
 const root = document.getElementById('root')!;
 const loading = view(Status, { text: 'Loading…' });
+let disposeStatus: (() => void) | undefined;
+function renderStatus(page?: View) {
+    disposeStatus?.();
+    disposeStatus = page?.(root);
+}
+
 let app: ReturnType<typeof Shell> | undefined;
 const createOrganization = () => app?.createOrganization();
 function clearShell() {
@@ -124,7 +130,7 @@ function shell(target: SiteRoute, page: View = loading, error = false) {
     };
     const state = { model, host, error, page: home ? undefined : page };
     if (!app) {
-        render(undefined, root);
+        renderStatus();
         app = mount(Shell, {
             target: root,
             props: { initial: state, retry: () => route(), refresh: () => route(true) }
@@ -208,9 +214,9 @@ async function load(target: SiteRoute, signal: AbortSignal, refresh = false, ver
     const editor = isEditor(path);
     if (!editor) {
         clearShell();
-        render(loading, root);
+        renderStatus(loading);
     } else if (!home || accountLoaded) shell(target);
-    else if (!root.childElementCount) render(loading, root);
+    else if (!root.childElementCount) renderStatus(loading);
     try {
         if (home && accountLoaded && !refresh) return;
         if ((editor && (!accountLoaded || refresh)) || path === '/login') {
@@ -224,7 +230,7 @@ async function load(target: SiteRoute, signal: AbortSignal, refresh = false, ver
             const { auth } = await import('@/site/routes/auth');
             signal.throwIfAborted();
             const page = await auth(path, signal, user !== null);
-            if (!signal.aborted) render(view(Status, { page }), root);
+            if (!signal.aborted) renderStatus(view(Status, { page }));
             return;
         }
         if (user && !accountLoaded) {
@@ -270,7 +276,7 @@ async function load(target: SiteRoute, signal: AbortSignal, refresh = false, ver
         if (home) return shell(target, undefined, true);
         const page = view(Status, { text: message(error), retry: () => route() });
         if (editor) shell(target, page);
-        else render(page, root);
+        else renderStatus(page);
     }
 }
 

@@ -49,7 +49,6 @@
         "ajv": "^8",
         "bun-plugin-tailwind": "0.1.2",
         "dompurify": "^3.5.0",
-        "events": "^3.3.0",
         "happy-dom": "^21.0.4",
         "jsdom": "^28.1.0",
         "jsonc-parser": "3.3.1",
@@ -59,7 +58,6 @@
         "playwright": "1.66.1",
         "semver": "7.8.5",
         "sinon": "^12.0.1",
-        "source-map": "0.6.1",
         "svgo": "2.8.4",
         "tailwindcss": "^4.3.5",
         "typescript": "7.1.2",
@@ -439,8 +437,6 @@
     "esm-env": ["esm-env@1.2.2", "", {}, "sha512-Epxrv+Nr/CaL4ZcFGPJIYLWFom+YeV1DqMLHJoEd9SYRxNbaFruBwfEX/kkHUJf55j2+TUbmDcmuilbP1TmXHA=="],
 
     "esrap": ["esrap@2.4.2", "", { "dependencies": { "@jridgewell/sourcemap-codec": "^1.4.15" }, "peerDependencies": { "@typescript-eslint/types": "^8.2.0" }, "optionalPeers": ["@typescript-eslint/types"] }, "sha512-WpVZsWnSheHBy+fGrO/0duwnbe6ODZH1QyBbjupreSCJGojaBWRncrq+HVeIJ8eHQjEwSJg9hC4yPJyNVOrpqg=="],
-
-    "events": ["events@3.3.0", "", {}, "sha512-mQw+2fkQbALzQ7V0MY0IqdnXNOeTtP4r0lN9z7AAawCXgqea7bDii20AYrIBrFd/Hx0M2Ocz6S111CaFkUcb0Q=="],
 
     "exsolve": ["exsolve@1.1.1", "", {}, "sha512-9U/jZUgjnSGyntRr6y5Muu1MJcwFl6kPu7k8qLF0IMNfLqvw0NZ4nnVDq0RVoZ0RvCyumib4Ez3KYrVfilrw+g=="],
 

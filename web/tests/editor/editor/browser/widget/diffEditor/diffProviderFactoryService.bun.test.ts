@@ -3,8 +3,12 @@ import { afterEach, expect, test } from 'bun:test';
 import { CancellationToken } from '@/base/common/cancellation.js';
 import { DisposableStore } from '@/base/common/lifecycle.js';
 import { URI } from '@/base/common/uri.js';
-import { WorkerBasedDocumentDiffProvider } from '@/editor/browser/widget/diffEditor/diffProviderFactoryService.js';
+import { WorkerBasedDiffProviderFactoryService } from '@/editor/browser/widget/diffEditor/diffProviderFactoryService.js';
 import { IEditorWorkerService } from '@/editor/common/services/editorWorker.js';
+import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
+import { InstantiationService } from '@/platform/instantiation/common/instantiationService.js';
+import { ServiceCollection } from '@/platform/instantiation/common/serviceCollection.js';
+import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
 import { NullTelemetryService } from '@/platform/telemetry/common/telemetryUtils.js';
 import { upcastPartial } from '@web/tests/editor/core/common/mock.js';
 import { createTextModel } from '@web/tests/editor/editor/common/testTextModel.js';
@@ -21,16 +25,18 @@ function comparison(
 ) {
     const original = disposables.add(createTextModel(text, null, {}, URI.parse(originalUri)));
     const modified = disposables.add(createTextModel(text, null, {}, URI.parse(modifiedUri)));
-    const provider = disposables.add(
-        new WorkerBasedDocumentDiffProvider(
-            { diffAlgorithm: 'advanced' },
-            upcastPartial<IEditorWorkerService>({ computeDiff }),
-            NullTelemetryService,
-            new TestConfigurationService()
-        )
+    const services = new ServiceCollection(
+        [IEditorWorkerService, upcastPartial<IEditorWorkerService>({ computeDiff })],
+        [ITelemetryService, NullTelemetryService],
+        [IConfigurationService, new TestConfigurationService()]
     );
+    const factory = new WorkerBasedDiffProviderFactoryService(disposables.add(new InstantiationService(services)));
     const options = { ignoreTrimWhitespace: false, computeMoves: false, maxComputationTimeMs: 1000 };
-    return { provider, modified, compare: () => provider.computeDiff(original, modified, options, CancellationToken.None) };
+    const defaultProvider = factory.createDiffProvider({});
+    function compare(provider = defaultProvider) {
+        return provider.computeDiff(original, modified, options, CancellationToken.None);
+    }
+    return { modified, compare, factory };
 }
 
 const identical = { identical: true, quitEarly: false, changes: [], moves: [] };
@@ -74,17 +80,16 @@ test('undo does not reuse a local diff computed after an edit during worker sync
     expect((await compare()).identical).toBe(true);
 });
 
-test('local comparisons reuse results only for the same algorithm', async () => {
+test('separate providers reuse local results only for the same algorithm', async () => {
     const algorithms: string[] = [];
-    const { provider, compare } = comparison('inmemory:/a', 'inmemory:/b', 'content', async (_a, _b, _options, algorithm) => {
+    const { compare, factory } = comparison('inmemory:/a', 'inmemory:/b', 'content', async (_a, _b, _options, algorithm) => {
         algorithms.push(algorithm);
         return identical;
     });
 
     await compare();
-    await compare();
-    provider.setOptions({ diffAlgorithm: 'legacy' });
-    await compare();
+    await compare(factory.createDiffProvider({ diffAlgorithm: 'legacy' }));
+    await compare(factory.createDiffProvider({ diffAlgorithm: 'advanced-wasm' }));
 
-    expect(algorithms).toEqual(['advanced', 'legacy']);
+    expect(algorithms).toEqual(['advanced-wasm', 'legacy']);
 });

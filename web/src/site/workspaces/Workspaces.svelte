@@ -6,7 +6,7 @@
     import { editorsPath } from '@/site/layouts/navigation';
     import { discover } from '@/site/workspaces/discovery';
     import { Workspace, type WorkspaceIdentity } from '@/site/workspaces/workspace';
-    import type { EditorList, WorkspaceHost } from '@/site/workspaces/workspaces';
+    import type { AdvertisedProject, EditorList, WorkspaceHost } from '@/site/workspaces/workspaces';
     import type { Project, SampleSession, Session } from '@/workbench/browser/session';
     let { host }: { host: WorkspaceHost } = $props();
     const editors = new SvelteMap<string, Workspace>();
@@ -55,13 +55,7 @@
         error = '';
     }
 
-    async function connect(
-        device: string,
-        name: string,
-        origin: string,
-        signal: AbortSignal,
-        authorize: (signal?: AbortSignal) => Promise<string>
-    ) {
+    async function connect({ device, name, origin, authorize }: AdvertisedProject, signal: AbortSignal) {
         let editor = editors.get(origin);
         if (editor) {
             if (!visible(editor) || editor.identity?.device !== device || editor.identity.name !== name) {

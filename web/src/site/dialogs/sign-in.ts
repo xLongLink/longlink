@@ -1,7 +1,7 @@
 import type { ComponentProps } from 'svelte';
 
 import SignIn from '@/site/dialogs/SignIn.svelte';
-import { render, view } from '@/site/view';
+import { view } from '@/site/view';
 
 let active: HTMLDialogElement | undefined;
 
@@ -20,12 +20,12 @@ export function signIn(refresh: ComponentProps<typeof SignIn>['refresh'], lock?:
             lock.discard();
         };
     }
+    const dispose = view(SignIn, { dialog, refresh, owner: lock?.owner })(dialog);
     dialog.onclose = () => {
         if (active === dialog) active = undefined;
-        render(undefined, dialog);
+        dispose();
         dialog.remove();
     };
-    render(view(SignIn, { dialog, refresh, owner: lock?.owner }), dialog);
     document.body.append(dialog);
     dialog.showModal();
 }

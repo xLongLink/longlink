@@ -1,7 +1,8 @@
 import { expect, test } from 'bun:test';
 
+import { CancellationTokenSource } from '@/base/common/cancellation.js';
 import { URI } from '@/base/common/uri.js';
-import { FileChangeType } from '@/platform/files/common/files.js';
+import { FileChangeType, FileSystemProviderErrorCode } from '@/platform/files/common/files.js';
 import type { Operation, Reply } from '@/protocol';
 import { workspaceFiles } from '@/workbench/services/files/browser/workspaceFiles.js';
 import { type FileRequest, WorkspaceError } from '@/workbench/services/remote/browser/connection.js';
@@ -10,16 +11,55 @@ function uri(path: string) {
     return URI.from({ scheme: 'vswork', authority: 'server', path });
 }
 
-function setup(reply: (request: Operation) => Reply, file: (request: FileRequest) => { revision: string; data: Uint8Array<ArrayBuffer> } = () => { throw new Error('Unexpected file request'); }) {
+function setup(
+    reply: (request: Operation, signal?: AbortSignal) => Reply | Promise<Reply>,
+    file: (request: FileRequest) => { revision: string; data: Uint8Array<ArrayBuffer> } = () => { throw new Error('Unexpected file request'); }
+) {
     const events: unknown[] = [];
     const socket = {
-        send: (request: Operation) => Promise.try(reply, request),
+        send: (request: Operation, signal?: AbortSignal) => Promise.try(reply, request, signal),
         file: (request: FileRequest) => Promise.try(file, request)
     };
     const files = workspaceFiles(uri('/root'), () => socket);
     files.provider.onDidChangeFile(event => events.push(event));
     return { ...files, events, socket };
 }
+
+test('provider maps IDE errors for metadata and binary transfers and preserves save conflicts', async () => {
+    const conflict = new WorkspaceError('Conflict', 'ESTALE');
+    const { provider } = setup(() => {
+        throw new WorkspaceError('Missing', 'ENOENT');
+    }, request => {
+        if (request.op === 'bytes') throw new WorkspaceError('Denied', 'EACCES');
+        throw conflict;
+    });
+    const path = uri('/root/file');
+
+    await expect(provider.stat(path)).rejects.toMatchObject({ code: FileSystemProviderErrorCode.FileNotFound });
+    await expect(provider.readFile(path)).rejects.toMatchObject({ code: FileSystemProviderErrorCode.NoPermissions });
+    await expect(provider.writeFile(path, Uint8Array.of(1), { create: false, overwrite: true })).rejects.toBe(conflict);
+});
+
+test('cancelling a search aborts the request and skips further searches with the same token', async () => {
+    const source = new CancellationTokenSource();
+    const signals: AbortSignal[] = [];
+    const { symbols } = setup(async (_, signal) => {
+        if (!signal) throw new Error('Missing cancellation signal');
+        signals.push(signal);
+        await Promise.resolve();
+        signal.throwIfAborted();
+        return { hits: [], limited: false };
+    });
+
+    const pending = symbols('start', source.token);
+    source.cancel();
+
+    expect(await pending).toEqual([]);
+    expect(await symbols('next', source.token)).toEqual([]);
+    expect(signals).toHaveLength(1);
+    expect(signals[0].aborted).toBe(true);
+    source.dispose();
+});
 
 test('symbol search resolves complete hits inside the workspace and skips oversized queries', async () => {
     const queries: string[] = [];

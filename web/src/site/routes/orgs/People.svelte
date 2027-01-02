@@ -1,10 +1,21 @@
 <script lang="ts">
     import { flushSync } from 'svelte';
+    import type { z } from 'zod';
 
+    import type * as schema from '@/lib/generated/platform-api-v1/zod.gen';
     import Invitation from '@/site/dialogs/Invitation.svelte';
     import { canAdminister, canMaintain } from '@/site/permissions';
-    import type { loadPeople } from '@/site/routes/orgs/people';
-    let { members, member, role, path, base, signal }: Awaited<ReturnType<typeof loadPeople>> = $props();
+
+    type Member = z.output<typeof schema.zOrganizationMemberAccessResponse>;
+    type Props = {
+        members: Member[];
+        member: Member | undefined;
+        role: z.output<typeof schema.zOrganizationRoles>;
+        path: string;
+        base: string;
+        signal: AbortSignal;
+    };
+    let { members, member, role, path, base, signal }: Props = $props();
     let inviting = $state(false);
     function invite() {
         if (signal.aborted) return;
