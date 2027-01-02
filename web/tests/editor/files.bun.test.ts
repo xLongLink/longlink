@@ -1,11 +1,16 @@
 import { expect, test } from 'bun:test';
 
+import { VSBuffer } from '@/base/common/buffer.js';
 import { CancellationTokenSource } from '@/base/common/cancellation.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
 import { URI } from '@/base/common/uri.js';
-import { FileChangeType, FileSystemProviderErrorCode } from '@/platform/files/common/files.js';
+import { FileService } from '@/platform/files/common/fileService.js';
+import { ETAG_DISABLED, FileChangeType, FileOperationResult, FileSystemProviderErrorCode } from '@/platform/files/common/files.js';
+import { NullLogService } from '@/platform/log/common/log.js';
 import type { Operation, Reply } from '@/protocol';
 import { workspaceFiles } from '@/workbench/services/files/browser/workspaceFiles.js';
 import { type FileRequest, WorkspaceError } from '@/workbench/services/remote/browser/connection.js';
+import { fileBackupMeta, restoreFileMetadata } from '@/workbench/services/workingCopy/common/workingCopyBackup.js';
 
 function uri(path: string) {
     return URI.from({ scheme: 'vswork', authority: 'server', path });
@@ -42,7 +47,51 @@ test('provider maps IDE errors for metadata and binary transfers and preserves s
 
     await expect(provider.stat(path)).rejects.toMatchObject({ code: FileSystemProviderErrorCode.FileNotFound });
     await expect(provider.readFile(path)).rejects.toMatchObject({ code: FileSystemProviderErrorCode.NoPermissions });
-    await expect(provider.writeFile(path, Uint8Array.of(1), { create: false, overwrite: true })).rejects.toBe(conflict);
+    await expect(provider.writeFile(path, Uint8Array.of(1), { create: false, overwrite: true })).rejects.toMatchObject({
+        fileOperationResult: FileOperationResult.FILE_MODIFIED_SINCE
+    });
+});
+
+test('a recovered draft keeps its own revision across equal-size external edits and incidental reads', async () => {
+    const path = uri('/root/file');
+    let disk = 'base';
+    const connect = () => setup(
+        () => ({ directory: false, size: 4, mtime: 1, ctime: 1 }),
+        request => {
+            if (request.op === 'bytes') return { data: new TextEncoder().encode(disk), revision: disk };
+            if (request.revision !== undefined && request.revision !== disk) throw new WorkspaceError('Conflict', 'ESTALE');
+            disk = new TextDecoder().decode(request.data);
+            return { data: new Uint8Array(), revision: disk };
+        }
+    ).provider;
+    using lifetime = new DisposableStore();
+    const files = lifetime.add(new FileService(new NullLogService()));
+    const initial = files.registerProvider(path.scheme, connect());
+    const backup = fileBackupMeta(await files.readFile(path), false);
+    if (!backup) throw new Error('Missing file metadata');
+    initial.dispose();
+    disk = 'edit';
+    lifetime.add(files.registerProvider(path.scheme, connect()));
+    const newer = await files.readFile(path);
+
+    const draft = VSBuffer.fromString('mine');
+    const conflict = { fileOperationResult: FileOperationResult.FILE_MODIFIED_SINCE };
+    await expect(files.writeFile(path, draft, restoreFileMetadata(backup))).rejects.toMatchObject(conflict);
+    const legacy = restoreFileMetadata({ ...backup, revision: undefined });
+    await expect(files.writeFile(path, draft, legacy)).rejects.toMatchObject(conflict);
+    expect(disk).toBe('edit');
+
+    disk = 'base';
+    const firstSave = await files.writeFile(path, draft, restoreFileMetadata(backup));
+    expect(disk).toBe('mine');
+    disk = 'edit';
+    await expect(files.writeFile(path, draft, firstSave)).rejects.toMatchObject(conflict);
+
+    const saved = await files.writeFile(path, draft, { revision: ETAG_DISABLED });
+    expect(disk).toBe('mine');
+    await expect(files.writeFile(path, VSBuffer.fromString('late'), newer)).rejects.toMatchObject(conflict);
+    await files.writeFile(path, VSBuffer.fromString('next'), saved);
+    expect(disk).toBe('next');
 });
 
 test('cancelling a search aborts the request and skips further searches with the same token', async () => {

@@ -58,8 +58,7 @@ Select **Toggle Preview** in the toolbar to edit this README or the landing page
         workspaceFileSystem: files,
         configurationDefaults: { ...defaults, 'workbench.startupEditor': 'none' },
         windowIndicator: { label: `$(account) ${signIn.label}`, tooltip: signIn.label, command: signIn.id },
-        commands: [signIn],
-        onReady: session.onReady
+        commands: [signIn]
     });
     return { hasDirty };
 }
@@ -91,7 +90,6 @@ export async function open(session: Session | SampleSession) {
             tooltip: `${switchProject.label} — ${folderUri.authority}`,
             command: switchProject.id
         },
-        onReady: session.onReady,
         // Avoid launching an extra default shell while the saved panel is being restored.
         configurationDefaults: {
             ...defaults,

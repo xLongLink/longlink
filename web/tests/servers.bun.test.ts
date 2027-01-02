@@ -24,12 +24,13 @@ test('sidebar and dialog share polling, including the last result during outages
         .mockResolvedValueOnce(new Response(null, { status: 503 }))
         .mockReturnValueOnce(pending.promise);
     const unauthorized = mock();
-    const servers = createServers(unauthorized);
+    const servers = createServers(() => 'alice', unauthorized);
     const sidebar: unknown[] = [];
     const dialog: unknown[] = [];
     expect(fetch).not.toHaveBeenCalled();
 
     const closeSidebar = servers.subscribe((state) => sidebar.push(state));
+    expect(new Headers(fetch.mock.calls[0][1]?.headers).get('X-LongLink-Account')).toBe('alice');
     await clock.tickAsync(10000);
     const closeDialog = servers.subscribe((state) => dialog.push(state));
 
@@ -57,7 +58,10 @@ test('a 401 clears devices before reconciliation and retries every 10 seconds fo
         .mockResolvedValueOnce(Response.json([]));
     let latest: unknown;
     const reconciliations: unknown[] = [];
-    const servers = createServers(() => reconciliations.push(latest));
+    const servers = createServers(
+        () => 'alice',
+        () => reconciliations.push(latest)
+    );
     const close = servers.subscribe((state) => (latest = state));
     await clock.tickAsync(1);
     expect(latest).toEqual({ servers: [device], failed: false });
@@ -80,7 +84,10 @@ test('a 401 clears devices before reconciliation and retries every 10 seconds fo
 test('leaving during account reconciliation cancels the retry', async () => {
     const clock = sinon.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
     using fetch = spyOn(globalThis, 'fetch').mockResolvedValueOnce(new Response(null, { status: 401 }));
-    const servers = createServers(() => close());
+    const servers = createServers(
+        () => 'alice',
+        () => close()
+    );
     const close = servers.subscribe(() => {});
 
     await clock.tickAsync(20000);
@@ -96,7 +103,7 @@ test('revocation removes the workstation in both views and supersedes an outstan
         .mockReturnValueOnce(pending.promise)
         .mockResolvedValueOnce(new Response(null, { status: 204 }))
         .mockResolvedValueOnce(Response.json([]));
-    const servers = createServers(mock());
+    const servers = createServers(() => 'alice', mock());
     let sidebar: unknown;
     let dialog: unknown;
     const closeSidebar = servers.subscribe((state) => (sidebar = state.servers));
@@ -128,7 +135,7 @@ test.each([200, 401])('reopening after lock starts empty and ignores a late %i r
         .mockReturnValueOnce(pending.promise)
         .mockResolvedValueOnce(Response.json([]));
     const unauthorized = mock();
-    const servers = createServers(unauthorized);
+    const servers = createServers(() => 'alice', unauthorized);
     const seen: unknown[] = [];
     const leave = servers.subscribe(() => {});
     await clock.tickAsync(10000);
@@ -152,7 +159,7 @@ test('a late revocation from a closed dialog cannot cancel a new refresh', async
         .mockResolvedValueOnce(Response.json([device]))
         .mockReturnValueOnce(deletion.promise)
         .mockReturnValueOnce(refresh.promise);
-    const servers = createServers(mock());
+    const servers = createServers(() => 'alice', mock());
     const dialog = new AbortController();
     const leave = servers.subscribe(() => {});
     await clock.tickAsync(1);

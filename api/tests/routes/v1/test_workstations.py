@@ -1,5 +1,27 @@
 from http import HTTPStatus
 from httpx2 import AsyncClient
+from src.database.models.users import User
+
+
+async def test_workstations_reject_account_switch(
+    clients: tuple[AsyncClient, AsyncClient, AsyncClient],
+    users: tuple[User, User, User],
+) -> None:
+    """Reject stale workstation reads while allowing the current account and legacy clients."""
+    # Arrange
+    path = "/api/v1/workstations"
+    owner = clients[0]
+
+    # Act
+    stale = await owner.get(path, headers={"X-LongLink-Account": str(users[1].id)})
+    current = await owner.get(path, headers={"X-LongLink-Account": str(users[0].id)})
+    legacy = await owner.get(path)
+
+    # Assert
+    assert stale.status_code == HTTPStatus.UNAUTHORIZED
+    assert stale.json() == {"detail": "Not authenticated"}
+    assert current.status_code == legacy.status_code == HTTPStatus.OK
+    assert current.json() == legacy.json() == []
 
 
 async def test_pair_and_revoke(clients: tuple[AsyncClient, AsyncClient, AsyncClient]) -> None:

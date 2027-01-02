@@ -14,10 +14,13 @@
 <Form
     label="Retry"
     submit={async (data) => {
-        const response = await api('/api/v1/me', 'PATCH', {
-            name: String(data.get('name')).trim(),
-            theme: data.get('theme')
-        });
+        const response = await api(
+            '/api/v1/me',
+            'PATCH',
+            { name: String(data.get('name')).trim(), theme: data.get('theme') },
+            undefined,
+            user.id
+        );
         saved(zCurrentUser.parse(await response.json()));
     }}
 >

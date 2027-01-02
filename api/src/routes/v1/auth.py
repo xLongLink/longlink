@@ -3,7 +3,7 @@ import hmac
 import secrets
 from src import auth
 from typing import Annotated
-from fastapi import Body, Query, Cookie, Header, Response, APIRouter, HTTPException, BackgroundTasks
+from fastapi import Body, Query, Cookie, Header, Request, Response, APIRouter, HTTPException, BackgroundTasks
 from src.utils import mail, oauth, token, cookies, passwords
 from src.database import audit
 from sqlalchemy.exc import IntegrityError
@@ -199,7 +199,7 @@ async def password_login(session: auth.Session, response: Response, payload: Pas
 
 
 @router.post("/auth/logout", status_code=204, include_in_schema=False)
-async def logout(response: Response, origin: Annotated[str | None, Header()] = None) -> None:
+async def logout(request: Request, session: auth.Session, response: Response, origin: Annotated[str | None, Header()] = None) -> None:
     """Remove the active browser credential.
 
     Raises:
@@ -209,6 +209,10 @@ async def logout(response: Response, origin: Annotated[str | None, Header()] = N
     # Block cross-origin requests from clearing an authenticated browser session.
     if origin is not None and origin != env.PUBLIC_URL:
         raise HTTPException(status_code=403, detail="Origin required")
+
+    account = request.headers.get("X-LongLink-Account")
+    if account is not None:
+        await auth.browseruser(session, request.cookies.get(cookies.AUTH_COOKIE), account)
 
     # Match the authentication-cookie scope so browsers reliably remove the credential.
     cookies.delete_browser_cookie(response, cookies.AUTH_COOKIE)

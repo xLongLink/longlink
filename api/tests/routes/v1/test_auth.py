@@ -1206,6 +1206,21 @@ async def test_authenticated_logout_rejects_untrusted_origin(
     assert profile_response.status_code == HTTPStatus.OK
 
 
+async def test_stale_logout_preserves_current_session(clients: tuple[AsyncClient, AsyncClient, AsyncClient]) -> None:
+    """Keep the replacement account signed in when an earlier tab signs out."""
+    # Arrange
+    previous = await clients[0].get("/api/v1/me")
+    client = clients[1]
+
+    # Act
+    response = await client.post("/api/v1/auth/logout", headers={"X-LongLink-Account": previous.json()["id"]})
+
+    # Assert
+    assert response.status_code == HTTPStatus.UNAUTHORIZED
+    assert "set-cookie" not in response.headers
+    assert (await client.get("/api/v1/me")).status_code == HTTPStatus.OK
+
+
 @pytest.mark.parametrize(
     ("headers", "expected_secure"),
     [

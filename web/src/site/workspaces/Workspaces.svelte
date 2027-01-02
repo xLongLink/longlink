@@ -38,7 +38,7 @@
 
     async function connect(device: string, project: AdvertisedProject, signal: AbortSignal) {
         const { name } = project;
-        const { origin, authorize } = projectAccess(device, project);
+        const { origin, authorize } = projectAccess(device, project, host.user);
         let editor = editors.get(origin);
         if (editor) {
             const current = editor.session.project;

@@ -8,14 +8,11 @@ import * as path from 'path';
 
 import { copyFile } from '@web/scripts/editor/core/transpile';
 
-const uiResources = [
+const externalResources = [
     'workbench/services/themes/media/**/*',
     'workbench/services/language/media/**/*',
     'editor/common/languages/highlights/*.scm',
     'editor/common/languages/injections/*.scm',
-
-    'ui/workbench/media/code-icon.svg',
-    'ui/workbench/parts/editor/media/letterpress*.svg',
     'workbench/contrib/webview/browser/pre/*.html',
     'workbench/contrib/webview/browser/pre/*.js',
     'platform/accessibilitySignal/browser/media/*.mp3',
@@ -23,8 +20,16 @@ const uiResources = [
 ];
 
 export function getResourcePaths(srcDir: string): string[] {
+    return globResources(srcDir, [
+        ...externalResources,
+        'ui/workbench/media/code-icon.svg',
+        'ui/workbench/parts/editor/media/letterpress*.svg'
+    ]);
+}
+
+function globResources(srcDir: string, patterns: string[]): string[] {
     return fs
-        .globSync(uiResources, { cwd: srcDir, exclude: ['**/test/**', '**/*-dev.html'], withFileTypes: true })
+        .globSync(patterns, { cwd: srcDir, exclude: ['**/test/**', '**/*-dev.html'], withFileTypes: true })
         .filter((file) => file.isFile())
         .map((file) => path.relative(srcDir, path.join(file.parentPath, file.name)).replaceAll('\\', '/'))
         .sort();
@@ -36,7 +41,7 @@ export function getResourcePaths(srcDir: string): string[] {
  */
 export async function copyResources(srcDir: string, outDir: string): Promise<void> {
     console.log(`[resources] Copying to ${outDir}...`);
-    const files = getResourcePaths(srcDir);
+    const files = globResources(srcDir, externalResources);
     for (const file of files) {
         try {
             const srcPath = path.resolve(srcDir, file);

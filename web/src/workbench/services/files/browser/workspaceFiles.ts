@@ -4,7 +4,7 @@ import { DisposableStore } from '@/base/common/lifecycle.js';
 import type { URI } from '@/base/common/uri.js';
 import {
     createFileSystemProviderError, FileChangeType, FileSystemProviderCapabilities, FileSystemProviderErrorCode,
-    FileType, type IFileChange
+    ETAG_DISABLED, FileOperationError, FileOperationResult, FileType, type IFileChange, type IFileWriteOptions
 } from '@/platform/files/common/files.js';
 import type { FileChange, Operation } from '@/protocol.js';
 import { type Connection, type FileRequest, WorkspaceError } from '@/workbench/services/remote/browser/connection.js';
@@ -43,6 +43,9 @@ export function workspaceFiles(
         try {
             return await run();
         } catch (error) {
+            if (error instanceof WorkspaceError && error.code === 'ESTALE') {
+                throw new FileOperationError(error.message, FileOperationResult.FILE_MODIFIED_SINCE);
+            }
             if (error instanceof WorkspaceError && error.code && errors[error.code]) {
                 throw createFileSystemProviderError(error.message, errors[error.code]);
             }
@@ -51,10 +54,10 @@ export function workspaceFiles(
     }
 
     async function transfer(message: FileRequest) {
-        const { revision, data } = await request(() => session().file(message));
-        revisions.set(message.path, revision);
+        const result = await request(() => session().file(message));
+        if (message.op === 'put' || !revisions.has(message.path)) revisions.set(message.path, result.revision);
         seen(message.path);
-        return data;
+        return result;
     }
 
     async function find(
@@ -134,19 +137,31 @@ export function workspaceFiles(
                 return [entry.name, entry.directory ? FileType.Directory : FileType.File];
             });
         },
-        async readFile(uri: URI) {
+        async readFileWithRevision(uri: URI) {
             return await transfer({ op: 'bytes', path: relative(uri) });
         },
-        async writeFile(uri: URI, content: Uint8Array, options: { create: boolean; overwrite: boolean }) {
+        async readFile(uri: URI) {
+            return (await provider.readFileWithRevision(uri)).data;
+        },
+        async writeFile(uri: URI, content: Uint8Array, options: Pick<IFileWriteOptions, 'create' | 'overwrite' | 'revision'>) {
             const path = relative(uri);
-            await transfer({
+            if (options.revision === null) {
+                throw new FileOperationError(
+                    'Unknown draft revision. Compare before saving.',
+                    FileOperationResult.FILE_MODIFIED_SINCE
+                );
+            }
+            const result = await transfer({
                 op: 'put',
                 path,
                 data: content,
                 create: options.create,
                 overwrite: options.overwrite,
-                revision: options.overwrite ? revisions.get(path) : undefined
+                revision: options.overwrite && options.revision !== ETAG_DISABLED
+                    ? options.revision ?? revisions.get(path)
+                    : undefined
             });
+            return result.revision;
         },
         async mkdir(uri: URI) {
             const path = relative(uri);

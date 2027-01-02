@@ -39,7 +39,7 @@
         error = '';
 
         try {
-            const result = await api(`${registry}/code`, 'POST', undefined, lifetime.signal);
+            const result = await api(`${registry}/code`, 'POST', undefined, lifetime.signal, saved.account());
             code = z.string().parse(await result.json());
             if (lifetime.signal.aborted) return;
             clearTimeout(expiry);

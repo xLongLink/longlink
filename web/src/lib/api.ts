@@ -28,25 +28,31 @@ async function failure(response: Response) {
     return 'The server could not complete the request. Please try again.';
 }
 
-export async function api(path: string, method = 'GET', body?: unknown, signal?: AbortSignal) {
+export async function api(path: string, method = 'GET', body?: unknown, signal?: AbortSignal, account?: string) {
     const url = apiOrigin + path;
     const response = await fetch(url, {
         method,
         signal,
         credentials: 'include',
         cache: 'no-store',
-        headers:
-            body === undefined
-                ? { Accept: 'application/json' }
-                : { Accept: 'application/json', 'Content-Type': 'application/json' },
+        headers: {
+            Accept: 'application/json',
+            ...(body === undefined ? {} : { 'Content-Type': 'application/json' }),
+            ...(account ? { 'X-LongLink-Account': account } : {})
+        },
         body: JSON.stringify(body)
     });
     if (!response.ok) throw new ApiError(await failure(response), response.status, url);
     return response;
 }
 
-export async function read<T extends z.ZodType>(path: string, schema: T, signal: AbortSignal): Promise<z.output<T>> {
-    const response = await api(path, 'GET', undefined, signal);
+export async function read<T extends z.ZodType>(
+    path: string,
+    schema: T,
+    signal: AbortSignal,
+    account?: string
+): Promise<z.output<T>> {
+    const response = await api(path, 'GET', undefined, signal, account);
     const data: unknown = await response.json();
     return schema.parse(data);
 }

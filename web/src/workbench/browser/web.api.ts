@@ -172,7 +172,7 @@ export interface IWorkbenchConstructionOptions {
      * A handler for opening workspaces and providing the initial workspace.
      */
     readonly workspaceProvider?: IWorkspaceProvider;
-    readonly onReady?: Session['onReady'];
+    readonly onReady?: (editor: { hasDirty(): boolean }) => void;
     readonly sampleWorkspace?: boolean;
     readonly platformAccount?: Readonly<Session['account']>;
     readonly workspaceChats?: {

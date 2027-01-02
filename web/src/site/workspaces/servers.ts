@@ -10,7 +10,7 @@ const devices = z.array(zDevice);
 type Snapshot = { servers?: z.infer<typeof devices>; failed: boolean };
 export const [getServers, setServers] = createContext<ReturnType<typeof createServers>>();
 
-export function createServers(unauthorized: () => void) {
+export function createServers(account: () => string, unauthorized: () => void) {
     let request: AbortController | undefined;
     let refresh: ReturnType<typeof setTimeout> | undefined;
     const { subscribe, update, set } = writable<Snapshot>({ failed: false }, () => {
@@ -31,7 +31,7 @@ export function createServers(unauthorized: () => void) {
     async function load() {
         request = new AbortController();
         const { signal } = request;
-        const servers = await read(registry, devices, signal).catch((error: unknown) =>
+        const servers = await read(registry, devices, signal, account()).catch((error: unknown) =>
             error instanceof ApiError && error.status === 401 ? error : undefined
         );
         if (signal.aborted) return;
@@ -46,12 +46,12 @@ export function createServers(unauthorized: () => void) {
     }
 
     async function revoke(id: string, signal: AbortSignal) {
-        await api(`${registry}/${id}`, 'DELETE', undefined, signal);
+        await api(`${registry}/${id}`, 'DELETE', undefined, signal, account());
         if (!request || signal.aborted) return;
         request.abort();
         schedule();
         update((state) => ({ ...state, servers: state.servers?.filter((server) => server.id !== id) }));
     }
 
-    return { subscribe, revoke };
+    return { subscribe, revoke, account };
 }

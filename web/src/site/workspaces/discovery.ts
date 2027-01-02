@@ -20,10 +20,10 @@ export function endpoint(address: string) {
     return url.origin;
 }
 
-export function projectAccess(device: string, project: AdvertisedProject) {
+export function projectAccess(device: string, project: AdvertisedProject, account: string) {
     const origin = endpoint(project.origin);
     async function authorize(signal = AbortSignal.timeout(15000)) {
-        const result = await api(`${registry}/${device}/access`, 'POST', project, signal);
+        const result = await api(`${registry}/${device}/access`, 'POST', project, signal, account);
         const ticket = z.string().parse(await result.json());
         const response = await fetch(`${origin}/v1/session`, {
             method: 'POST',

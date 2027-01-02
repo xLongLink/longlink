@@ -57,9 +57,23 @@ const account: Session['account'] & { user?: { administrator: boolean } } = Obje
     },
     signIn: () => signIn((verified) => route(true, verified)),
     signOut: async () => {
+        const owner = user?.id;
+        if (!owner || root.hidden) return;
         if (app?.hasDirty() && !confirm('Sign out and close all editors? Unsaved changes may be lost.')) return;
-        await preferences?.flush();
-        await api('/api/v1/auth/logout', 'POST');
+        try {
+            await preferences?.flush();
+        } catch (error) {
+            if (root.hidden || owner !== user?.id) return;
+            if (error instanceof ApiError && error.status === 401) return route(true);
+            if (!confirm('Could not save your editor preferences. Discard unsynced preferences and sign out?')) return;
+        }
+        if (root.hidden || owner !== user?.id) return;
+        try {
+            await api('/api/v1/auth/logout', 'POST', undefined, undefined, owner);
+        } catch (error) {
+            if (error instanceof ApiError && error.status === 401) return route(true);
+            throw error;
+        }
         setUser(null);
         history.replaceState(null, '', '/');
         void route();
@@ -115,7 +129,7 @@ function membershipNavigation(target: SiteRoute) {
 }
 
 async function loadMemberships(signal: AbortSignal) {
-    const rows = await read('/api/v1/me/organizations', zUserOrganizationMembership.array(), signal);
+    const rows = await read('/api/v1/me/organizations', zUserOrganizationMembership.array(), signal, user?.id);
     signal.throwIfAborted();
     organizations = rows.map((row) => row.organization);
 }
@@ -192,12 +206,18 @@ function isEditor(path: string) {
     return path === '/' || /^\/(admin|orgs|user)\//.test(path);
 }
 
+let editorUrl = '/';
 async function route(refresh = false, verified?: User) {
     const target = resolveRoute(location);
     const { pathname, search, hash } = target;
     if (pathname !== location.pathname) history.replaceState(null, '', pathname + search + hash);
     if (root.hidden) {
         if (!isEditor(pathname)) history.replaceState(null, '', '/');
+        return;
+    }
+    if (isEditor(target.path)) editorUrl = pathname + search + hash;
+    else if (app?.hasDirty() && !confirm('Close all editors? Unsaved changes may be lost.')) {
+        history.pushState(null, '', editorUrl);
         return;
     }
     request?.abort();

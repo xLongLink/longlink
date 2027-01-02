@@ -117,10 +117,9 @@ export interface Session {
     projects: () => void;
     close: () => void;
     connected: (value: boolean) => void;
-    onReady?: (editor: { hasDirty(): boolean }) => void;
 }
 
-export type SampleSession = Pick<Session, 'account' | 'onReady'>;
+export type SampleSession = Pick<Session, 'account'>;
 
 export interface WorkspaceWindow extends Window {
     startWorkspace?: (session: Session | SampleSession) => Promise<{ hasDirty(): boolean }>;

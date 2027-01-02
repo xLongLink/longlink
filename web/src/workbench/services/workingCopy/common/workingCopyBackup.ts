@@ -5,11 +5,38 @@
 
 import { VSBufferReadable, VSBufferReadableStream } from '@/base/common/buffer.js';
 import { CancellationToken } from '@/base/common/cancellation.js';
+import { ETAG_DISABLED, type IBaseFileStatWithMetadata } from '@/platform/files/common/files.js';
 import { createDecorator } from '@/platform/instantiation/common/instantiation.js';
 
 import { IWorkingCopyBackupMeta, IWorkingCopyIdentifier } from '@/workbench/services/workingCopy/common/workingCopy.js';
 
 export const IWorkingCopyBackupService = createDecorator<IWorkingCopyBackupService>('workingCopyBackupService');
+
+export interface IFileBackupMeta extends IWorkingCopyBackupMeta {
+    readonly mtime: number;
+    readonly ctime: number;
+    readonly size: number;
+    readonly etag: string;
+    readonly revision?: string | null;
+    readonly orphaned: boolean;
+}
+
+export function fileBackupMeta(stat: IBaseFileStatWithMetadata | undefined, orphaned: boolean): IFileBackupMeta | undefined {
+    if (!stat) return undefined;
+    const { mtime, ctime, size, etag, revision } = stat;
+    return { mtime, ctime, size, etag, revision, orphaned };
+}
+
+export function restoreFileMetadata(meta: IFileBackupMeta | undefined) {
+    return {
+        mtime: meta?.mtime ?? Date.now(),
+        ctime: meta?.ctime ?? Date.now(),
+        size: meta?.size ?? 0,
+        etag: meta?.etag ?? ETAG_DISABLED,
+        // Legacy backups cannot safely adopt a revision from a subsequent read.
+        revision: typeof meta?.revision === 'string' && meta.revision ? meta.revision : null
+    };
+}
 
 /**
  * A resolved working copy backup carries the backup value

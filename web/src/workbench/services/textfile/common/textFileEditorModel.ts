@@ -53,11 +53,16 @@ import { ILanguageDetectionService } from '@/workbench/services/languageDetectio
 import { IPathService } from '@/workbench/services/path/common/pathService.js';
 import {
     IWorkingCopyBackup,
-    IWorkingCopyBackupMeta,
     NO_TYPE_ID,
     WorkingCopyCapabilities
 } from '@/workbench/services/workingCopy/common/workingCopy.js';
-import { IResolvedWorkingCopyBackup, IWorkingCopyBackupService } from '@/workbench/services/workingCopy/common/workingCopyBackup.js';
+import {
+    fileBackupMeta,
+    IFileBackupMeta,
+    IResolvedWorkingCopyBackup,
+    IWorkingCopyBackupService,
+    restoreFileMetadata
+} from '@/workbench/services/workingCopy/common/workingCopyBackup.js';
 import { IWorkingCopyService } from '@/workbench/services/workingCopy/common/workingCopyService.js';
 import { UTF8, UTF8_with_bom, UTF16be, UTF16le } from '@/workbench/services/textfile/common/encoding.js';
 import {
@@ -73,14 +78,6 @@ import {
     TextFileReconcileResult,
     TextFileResolveReason
 } from '@/workbench/services/textfile/common/textfiles.js';
-
-interface IBackupMetaData extends IWorkingCopyBackupMeta {
-    mtime: number;
-    ctime: number;
-    size: number;
-    etag: string;
-    orphaned: boolean;
-}
 
 /**
  * The text file editor model listens to changes to its underlying code editor model and saves these changes through the file service back to the disk.
@@ -273,17 +270,7 @@ export class TextFileEditorModel extends BaseTextEditorModel implements ITextFil
     //#region Backup
 
     async backup(_token: CancellationToken): Promise<IWorkingCopyBackup> {
-        // Fill in metadata if we are resolved
-        let meta: IBackupMetaData | undefined = undefined;
-        if (this.lastResolvedFileStat) {
-            meta = {
-                mtime: this.lastResolvedFileStat.mtime,
-                ctime: this.lastResolvedFileStat.ctime,
-                size: this.lastResolvedFileStat.size,
-                etag: this.lastResolvedFileStat.etag,
-                orphaned: this.inOrphanMode
-            };
-        }
+        const meta = fileBackupMeta(this.lastResolvedFileStat, this.inOrphanMode);
 
         // Fill in content the same way we would do when
         // saving the file via the text file service
@@ -485,6 +472,7 @@ export class TextFileEditorModel extends BaseTextEditorModel implements ITextFil
             ctime: disk.ctime,
             size: disk.size,
             etag: disk.etag,
+            revision: disk.revision,
             readonly: disk.readonly,
             locked: disk.locked
         });
@@ -559,6 +547,7 @@ export class TextFileEditorModel extends BaseTextEditorModel implements ITextFil
                 ctime,
                 size,
                 etag,
+                revision: options?.revision,
                 value: buffer,
                 encoding: preferredEncoding.encoding,
                 readonly: false,
@@ -572,7 +561,7 @@ export class TextFileEditorModel extends BaseTextEditorModel implements ITextFil
 
     private async resolveFromBackup(options?: ITextFileResolveOptions): Promise<boolean> {
         // Resolve backup if any
-        const backup = await this.workingCopyBackupService.resolve<IBackupMetaData>(this);
+        const backup = await this.workingCopyBackupService.resolve<IFileBackupMeta>(this);
 
         // Resolve preferred encoding if we need it
         let encoding = UTF8;
@@ -604,7 +593,7 @@ export class TextFileEditorModel extends BaseTextEditorModel implements ITextFil
     }
 
     private async doResolveFromBackup(
-        backup: IResolvedWorkingCopyBackup<IBackupMetaData>,
+        backup: IResolvedWorkingCopyBackup<IFileBackupMeta>,
         encoding: string,
         options?: ITextFileResolveOptions
     ): Promise<void> {
@@ -615,10 +604,7 @@ export class TextFileEditorModel extends BaseTextEditorModel implements ITextFil
             {
                 resource: this.resource,
                 name: this.name,
-                mtime: backup.meta ? backup.meta.mtime : Date.now(),
-                ctime: backup.meta ? backup.meta.ctime : Date.now(),
-                size: backup.meta ? backup.meta.size : 0,
-                etag: backup.meta ? backup.meta.etag : ETAG_DISABLED, // etag disabled if unknown!
+                ...restoreFileMetadata(backup.meta),
                 value: await createTextBufferFactoryFromStream(
                     await this.textFileService.getDecodedStream(this.resource, backup.value, { encoding: UTF8 })
                 ),
@@ -687,7 +673,7 @@ export class TextFileEditorModel extends BaseTextEditorModel implements ITextFil
             // stat to e.g. detect changes to the file's readonly state
             if (this.isResolved() && result === FileOperationResult.FILE_NOT_MODIFIED_SINCE) {
                 if (error instanceof NotModifiedSinceFileOperationError) {
-                    this.updateLastResolvedFileStat(error.stat);
+                    this.updateLastResolvedFileStat({ ...error.stat, revision: this.lastResolvedFileStat?.revision });
                 }
 
                 return;
@@ -728,6 +714,7 @@ export class TextFileEditorModel extends BaseTextEditorModel implements ITextFil
             ctime: content.ctime,
             size: content.size,
             etag: content.etag,
+            revision: content.revision,
             readonly: content.readonly,
             locked: content.locked,
             executable: false,
@@ -735,7 +722,7 @@ export class TextFileEditorModel extends BaseTextEditorModel implements ITextFil
             isDirectory: false,
             isSymbolicLink: false,
             children: undefined
-        });
+        }, content.revision !== undefined);
 
         // Keep the original encoding to not loose it when saving
         const oldEncoding = this.contentEncoding;
@@ -1175,6 +1162,9 @@ export class TextFileEditorModel extends BaseTextEditorModel implements ITextFil
                 progress.report({ message: localize('saveTextFile', 'Writing into file...') });
                 this.trace(`doSave(${versionId}) - before write()`);
                 const lastResolvedFileStat = assertReturnsDefined(this.lastResolvedFileStat);
+                const ignoreModifiedSince =
+                    options.ignoreModifiedSince ||
+                    !this.filesConfigurationService.preventSaveConflicts(lastResolvedFileStat.resource, this.getLanguageId());
 
                 const savedContent =
                     this.resolvedContentRetainers > 0 && !this.textEditorModel.isTooLargeForSyncing()
@@ -1190,14 +1180,8 @@ export class TextFileEditorModel extends BaseTextEditorModel implements ITextFil
                                 {
                                     mtime: lastResolvedFileStat.mtime,
                                     encoding: this.getEncoding(),
-                                    etag:
-                                        options.ignoreModifiedSince ||
-                                        !this.filesConfigurationService.preventSaveConflicts(
-                                            lastResolvedFileStat.resource,
-                                            this.getLanguageId()
-                                        )
-                                            ? ETAG_DISABLED
-                                            : lastResolvedFileStat.etag,
+                                    etag: ignoreModifiedSince ? ETAG_DISABLED : lastResolvedFileStat.etag,
+                                    revision: ignoreModifiedSince ? ETAG_DISABLED : lastResolvedFileStat.revision,
                                     unlock: options.writeUnlock,
                                     writeElevated: options.writeElevated
                                 }
@@ -1288,11 +1272,11 @@ export class TextFileEditorModel extends BaseTextEditorModel implements ITextFil
         }
     }
 
-    private updateLastResolvedFileStat(newFileStat: IFileStatWithMetadata): void {
+    private updateLastResolvedFileStat(newFileStat: IFileStatWithMetadata, resolvedRevision = false): void {
         const oldReadonly = this.isReadonly();
 
         // First resolve - just take
-        if (!this.lastResolvedFileStat) {
+        if (!this.lastResolvedFileStat || resolvedRevision) {
             this.lastResolvedFileStat = newFileStat;
         }
 

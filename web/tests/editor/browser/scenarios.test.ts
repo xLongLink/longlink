@@ -495,6 +495,7 @@ test('editor settings load server overrides and patch only changed preferences',
 
     // Assert
     expect((await saved).postDataJSON()).toEqual({preferences: {'editor.fontSize': 21}});
+    expect((await saved).headers()['x-longlink-account']).toBe(user.id);
 });
 
 test('account menu settings opens editor preferences in the active workspace', async () => {
@@ -641,6 +642,36 @@ test('switching organizations from the workbench keeps the original project scop
     await selector.selectOption(organization.id);
     await page.getByRole('button', { name: new RegExp(`${port}.*Connected`) }).click();
     await project.getByRole('tab', { name: /^Explorer/ }).waitFor();
+});
+
+test('sign out can discard preferences after a failed sync', async () => {
+    // Arrange
+    await page.route('**/api/v1/me', route => route.request().method() === 'PATCH'
+        ? route.fulfill({ status: 503 }) : route.fallback());
+    await page.route('**/api/v1/auth/logout', route => route.fulfill({ status: 204 }));
+    await page.goto(server.url.href);
+    const account = page.getByRole('button', { name: 'Account', exact: true });
+    await account.click();
+    await page.getByRole('button', { name: 'Settings', exact: true }).click();
+    const settings = page.getByRole('dialog', { name: 'Settings' });
+    await settings.getByText('Editor', { exact: true }).click();
+    const size = settings.locator('details[open]').getByLabel('Font size');
+    await size.fill('23');
+    await size.press('Tab');
+    await page.keyboard.press('Escape');
+
+    // Act
+    await account.click();
+    const prompt = page.waitForEvent('dialog');
+    const logout = page.waitForRequest('**/api/v1/auth/logout');
+    const click = page.getByRole('button', { name: 'Sign out' }).click();
+    const dialog = await prompt;
+    await dialog.accept();
+    await click;
+
+    // Assert
+    expect(dialog.message()).toContain('Discard unsynced preferences');
+    expect((await logout).method()).toBe('POST');
 });
 
 test('signing out removes connected projects before showing the sample editor', async () => {
@@ -837,6 +868,30 @@ async function dirtySession() {
     await page.route('**/api/v1/auth/oauth', route => route.fulfill({ json: { github: true, google: false } }));
     return draft;
 }
+
+test('canceling history navigation to login preserves the active draft', async () => {
+    // Arrange
+    const draft = await dirtySession();
+    const url = page.url();
+    await page.evaluate(() => {
+        const current = location.href;
+        history.replaceState(null, '', '/login');
+        history.pushState(null, '', current);
+    });
+
+    // Act
+    const prompt = page.waitForEvent('dialog');
+    const back = page.goBack();
+    await (await prompt).dismiss();
+    await back;
+
+    // Assert
+    await page.waitForURL(url);
+    expect(await draft.isVisible()).toBe(true);
+    page.once('dialog', dialog => dialog.accept());
+    await page.goBack();
+    await page.waitForURL('**/login');
+});
 
 test('profile expiry in detached settings locks dirty editors', async () => {
     // Arrange
@@ -1245,6 +1300,36 @@ test('workspace drafts reach IDE recovery without saving the project file', asyn
     await page.keyboard.press('Control+s');
     await saved;
     expect(await Bun.file(path).text()).toBe('original unsaved');
+});
+
+test('saving a recovered draft detects an equal-length external edit', async () => {
+    // Arrange
+    const backup = page.waitForResponse(response =>
+        response.url().includes('/v1/recovery?') && response.request().method() === 'PUT' && response.ok()
+    );
+    await dirtySession();
+    await backup;
+    await page.reload();
+    const path = `${fixture}/example.txt`;
+    const original = await Bun.file(path).text();
+    const external = original.replace('browser fixture', 'outside changes');
+    expect(external).not.toBe(original);
+    await Bun.write(path, external);
+    try {
+        const project = await connect(port);
+        const draft = project.locator('.view-lines .view-line').filter({ hasText: 'privateDraft' }).first();
+        await draft.click();
+
+        // Act
+        await page.keyboard.press('Control+s');
+
+        // Assert
+        await project.getByText('Overwrite', { exact: true }).first().waitFor();
+        expect(await Bun.file(path).text()).toBe(external);
+        expect(await draft.isVisible()).toBe(true);
+    } finally {
+        await Bun.write(path, original);
+    }
 });
 
 test('merge actions apply the selected side and undo restores the unsaved conflict', async () => {

@@ -50,7 +50,7 @@ test('project access exchanges fresh tickets after the opening dialog closes', a
         .mockResolvedValueOnce(Response.json('renewed'));
 
     // Act
-    const { authorize } = projectAccess('desktop', project);
+    const { authorize } = projectAccess('desktop', project, 'alice');
     expect(fetch).not.toHaveBeenCalled();
     const initial = await authorize(dialog.signal);
     dialog.abort();
@@ -63,6 +63,7 @@ test('project access exchanges fresh tickets after the opening dialog closes', a
     expect(renewal?.aborted).toBe(false);
     expect(fetch.mock.calls[3][1]?.signal).toBe(renewal);
     for (const [index, ticket] of ['first', 'second'].entries()) {
+        expect(new Headers(fetch.mock.calls[index * 2][1]?.headers).get('X-LongLink-Account')).toBe('alice');
         expect(fetch.mock.calls[index * 2]).toEqual([
             '/api/v1/workstations/desktop/access',
             expect.objectContaining({ method: 'POST', body: JSON.stringify(project) })

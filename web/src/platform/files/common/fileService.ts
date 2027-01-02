@@ -8,6 +8,7 @@ import { Promises, ResourceQueue } from '@/base/common/async.js';
 import {
     bufferedStreamToBuffer,
     bufferToReadable,
+    bufferToStream,
     newWriteableBufferStream,
     readableToBuffer,
     streamToBuffer,
@@ -564,6 +565,7 @@ export class FileService extends Disposable implements IFileService {
         const provider = this.throwIfFileSystemIsReadonly(await this.withWriteProvider(resource), resource);
         const { providerExtUri } = this.getExtUri(provider);
 
+        let revision: string | void = undefined;
         let writeFileOptions = options;
         if (hasFileAtomicWriteCapability(provider) && !writeFileOptions?.atomic) {
             const enforcedAtomicWrite = provider.enforceAtomicWriteFile?.(resource);
@@ -604,7 +606,7 @@ export class FileService extends Disposable implements IFileService {
                 (hasReadWriteCapability(provider) && bufferOrReadableOrStreamOrBufferedStream instanceof VSBuffer) || // data is a full buffer already
                 (hasReadWriteCapability(provider) && hasFileAtomicWriteCapability(provider) && writeFileOptions?.atomic) // atomic write forces unbuffered write if the provider supports it
             ) {
-                await this.doWriteUnbuffered(
+                revision = await this.doWriteUnbuffered(
                     provider,
                     resource,
                     writeFileOptions,
@@ -639,7 +641,8 @@ export class FileService extends Disposable implements IFileService {
             );
         }
 
-        return this.resolve(resource, { resolveMetadata: true });
+        const stat = await this.resolve(resource, { resolveMetadata: true });
+        return typeof revision === 'string' ? { ...stat, revision } : stat;
     }
 
     private async peekBufferForWriting(
@@ -923,8 +926,15 @@ export class FileService extends Disposable implements IFileService {
                 await statPromise;
             }
 
+            let revision: string | undefined;
+            if (provider.readFileWithRevision) {
+                const [, result] = await Promise.all([statPromise, provider.readFileWithRevision(resource)]);
+                revision = result.revision;
+                fileStream = bufferToStream(this.sliceFile(resource, result.data, readFileOptions));
+            }
+
             // read unbuffered
-            if (
+            else if (
                 (readFileOptions?.atomic && hasFileAtomicReadCapability(provider)) || // atomic reads are always unbuffered
                 !(hasOpenReadWriteCloseCapability(provider) || hasFileReadStreamCapability(provider)) || // provider has no buffered capability
                 (hasReadWriteCapability(provider) && readFileOptions?.preferUnbuffered) // unbuffered read is preferred
@@ -947,7 +957,7 @@ export class FileService extends Disposable implements IFileService {
 
             const fileStat = await statPromise;
 
-            return { ...fileStat, value: fileStream };
+            return { ...fileStat, revision, value: fileStream };
         } catch (error) {
             cancellableSource.dispose(true);
 
@@ -1049,21 +1059,7 @@ export class FileService extends Disposable implements IFileService {
                     buffer = await provider.readFile(resource, undefined, token);
                 }
 
-                // respect position option
-                if (typeof options?.position === 'number') {
-                    buffer = buffer.slice(options.position);
-                }
-
-                // respect length option
-                if (typeof options?.length === 'number') {
-                    buffer = buffer.slice(0, options.length);
-                }
-
-                // Throw if file is too large to load
-                this.validateReadFileLimits(resource, buffer.byteLength, options);
-
-                // End stream with data
-                stream.end(VSBuffer.wrap(buffer));
+                stream.end(this.sliceFile(resource, buffer, options));
             } catch (err) {
                 stream.error(ensureFileSystemProviderError(err));
                 stream.end();
@@ -1071,6 +1067,13 @@ export class FileService extends Disposable implements IFileService {
         })().catch(onUnexpectedError);
 
         return stream;
+    }
+
+    private sliceFile(resource: URI, buffer: Uint8Array, options?: IReadFileOptions): VSBuffer {
+        if (typeof options?.position === 'number') buffer = buffer.slice(options.position);
+        if (typeof options?.length === 'number') buffer = buffer.slice(0, options.length);
+        this.validateReadFileLimits(resource, buffer.byteLength, options);
+        return VSBuffer.wrap(buffer);
     }
 
     private async validateReadFile(resource: URI, options?: IReadFileStreamOptions): Promise<IFileStatWithMetadata> {
@@ -2027,12 +2030,16 @@ export class FileService extends Disposable implements IFileService {
         options: IWriteFileOptions | undefined,
         bufferOrReadableOrStreamOrBufferedStream:
             VSBuffer | VSBufferReadable | VSBufferReadableStream | VSBufferReadableBufferedStream
-    ): Promise<void> {
-        return this.writeQueue.queueFor(
+    ): Promise<void | string> {
+        let revision: string | void = undefined;
+        await this.writeQueue.queueFor(
             resource,
-            () => this.doWriteUnbufferedQueued(provider, resource, options, bufferOrReadableOrStreamOrBufferedStream),
+            async () => {
+                revision = await this.doWriteUnbufferedQueued(provider, resource, options, bufferOrReadableOrStreamOrBufferedStream);
+            },
             this.getExtUri(provider).providerExtUri
         );
+        return revision;
     }
 
     private async doWriteUnbufferedQueued(
@@ -2041,7 +2048,7 @@ export class FileService extends Disposable implements IFileService {
         options: IWriteFileOptions | undefined,
         bufferOrReadableOrStreamOrBufferedStream:
             VSBuffer | VSBufferReadable | VSBufferReadableStream | VSBufferReadableBufferedStream
-    ): Promise<void> {
+    ): Promise<void | string> {
         let buffer: VSBuffer;
         if (bufferOrReadableOrStreamOrBufferedStream instanceof VSBuffer) {
             buffer = bufferOrReadableOrStreamOrBufferedStream;
@@ -2054,7 +2061,8 @@ export class FileService extends Disposable implements IFileService {
         }
 
         // Write through the provider
-        await provider.writeFile(resource, buffer.buffer, {
+        return provider.writeFile(resource, buffer.buffer, {
+            revision: options?.revision,
             create: true,
             overwrite: true,
             unlock: options?.unlock ?? false,
@@ -2171,7 +2179,7 @@ export class FileService extends Disposable implements IFileService {
         const buffer = await sourceProvider.readFile(source, undefined, token);
         throwIfCancelled(token);
 
-        return targetProvider.writeFile(target, buffer, {
+        await targetProvider.writeFile(target, buffer, {
             create: true,
             overwrite: true,
             unlock: false,
