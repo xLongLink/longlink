@@ -44,6 +44,7 @@ export default {
         ...siteRoutes,
         ...(import.meta.main ? editorRoutes() : {}),
         '/site.css': Bun.file('public/site.css'),
+        '/install.sh': Bun.file('../ide/install.sh'),
         '/favicon.svg': Bun.file('public/favicon.svg'),
         '/index.html': (request: Request) => {
             const url = new URL(request.url);

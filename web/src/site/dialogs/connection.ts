@@ -78,7 +78,7 @@ class ConnectionForm extends LitElement {
                         <div class="mt-2 grid gap-2">
                             <p>Run in a terminal:</p>
                             <code class="select-all bg-muted p-2 break-all"
-                                >curl -fsSL https://longlink.dev/editor/install.sh | sh</code
+                                >curl -fsSL https://longlink.dev/install.sh | sh</code
                             >
                             <p>In a trusted project folder, run:</p>
                             <code class="select-all bg-muted p-2 break-all">~/.local/bin/longlink-ide .</code>

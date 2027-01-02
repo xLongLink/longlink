@@ -1,14 +1,12 @@
 <div align="center">
 
-<img src="dev/readme/architecture.svg" alt="LongLink opens code, documents, spreadsheets, design, audio and video in one workspace." />
+<img src="dev/readme/editor.svg" width="820" alt="One browser editor connects to a workstation, a mini PC, a laptop, a server, a virtual machine, and a single-board computer." />
 
-<h3>The cloud editor for all your files</h3>
+<h3>An editor in the cloud</h3>
 
-We aim to connect information and processes that businesses and public services rely on.<br />
-Our **goal** is to reduce repetitive work, lower administrative costs and simplify everyday operations.
+All your workstations and agents in a single, familiar interface.
 
 [![Website: longlink.dev](https://img.shields.io/badge/Website-longlink.dev-ffb020)](https://www.longlink.dev/)
-[![npm version](https://img.shields.io/npm/v/longlink)](https://www.npmjs.com/package/longlink)
 [![Tests](https://img.shields.io/badge/Tests-GitHub_Actions-2088FF)](https://github.com/xLongLink/longlink/actions)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
@@ -16,39 +14,10 @@ Our **goal** is to reduce repetitive work, lower administrative costs and simpli
 
 <br />
 
-## Editor
-
-<p align="center">
-  <img src="dev/readme/editor.svg" width="820" alt="The browser editor sends a session token to the local workspace server to open project files." />
-</p>
-
 ## Connect a local server
 
 ```sh
-curl -fsSL https://longlink.dev/editor/install.sh | sh
-```
-
-<br />
-
-## Solutions
-
-<p align="center">
-  <img src="dev/readme/solutions.webp" width="820" alt="A factory, a globe, and a pyramid represent your industry, your country, and the way you work." />
-</p>
-
-<div align="center">
-
-**Define how work is done, validate information and coordinate processes.**
-
-</div>
-
-### Create a solution
-
-Install [Bun](https://bun.sh/) 1.5 or later. Run these commands in an empty directory:
-
-```bash
-bun create xLongLink/sample .
-bun dev
+curl -fsSL https://longlink.dev/install.sh | sh
 ```
 
 <br />
@@ -65,7 +34,7 @@ make seed   # In another terminal, after API startup completes
 make web    # In the second terminal, after seeding finishes
 make down   # Stop local services without deleting data
 
-# Develop the SDK
+# Develop the solutions SDK
 make sdk
 ```
 
