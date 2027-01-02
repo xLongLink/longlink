@@ -64,15 +64,6 @@ export function hasRawManagedSettings(data: RawManagedSettingsData | undefined):
     );
 }
 
-/** Windows registry root for GitHub Copilot policies. */
-export const GITHUB_COPILOT_WIN32_REGISTRY_PATH = 'SOFTWARE\\Policies\\GitHubCopilot';
-
-/** Windows product name passed to the native policy watcher. */
-export const GITHUB_COPILOT_WIN32_POLICY_NAME = 'GitHubCopilot';
-
-/** macOS CFPreferences application ID for GitHub Copilot managed preferences. */
-export const GITHUB_COPILOT_MACOS_BUNDLE_ID = 'com.github.copilot';
-
 /** MDM key for the V0 managed setting. */
 export const COPILOT_DISABLE_BYPASS_PERMISSIONS_MODE_KEY = 'permissions.disableBypassPermissionsMode';
 
@@ -1001,20 +992,6 @@ export function pickManagedSettings(
         activeSources: MANAGED_SETTINGS_CHANNELS.filter((channel) => activeSources.has(channel))
     };
 }
-
-// --- File-based managed settings ---
-
-/** macOS well-known path for file-based managed settings. */
-export const MANAGED_SETTINGS_MACOS_FILE_PATH = '/Library/Application Support/GitHubCopilot/managed-settings.json';
-
-/** Linux well-known path for file-based managed settings. */
-export const MANAGED_SETTINGS_LINUX_FILE_PATH = '/etc/github-copilot/managed-settings.json';
-
-/** Windows directory name under %ProgramFiles% for file-based managed settings. */
-export const MANAGED_SETTINGS_WINDOWS_DIR = 'GitHubCopilot';
-
-/** Managed settings file name. */
-export const MANAGED_SETTINGS_FILE_NAME = 'managed-settings.json';
 
 /**
  * Descriptor for a structured (object/array) managed setting: one carried across every delivery

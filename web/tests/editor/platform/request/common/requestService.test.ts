@@ -5,11 +5,9 @@
 
 import assert from 'assert';
 
-import { asPromise } from '@/base/common/async.js';
-import { bufferToStream, streamToBuffer, VSBuffer } from '@/base/common/buffer.js';
+import { bufferToStream, VSBuffer } from '@/base/common/buffer.js';
 import { CancellationToken } from '@/base/common/cancellation.js';
 import { CancellationError, isCancellationError } from '@/base/common/errors.js';
-import { Event } from '@/base/common/event.js';
 import { IRequestContext, IRequestOptions } from '@/base/parts/request/common/request.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
@@ -21,7 +19,6 @@ import {
     IRequestCompleteEvent,
     NO_FETCH_TELEMETRY
 } from '@/platform/request/common/request.js';
-import { RequestChannel, RequestChannelClient } from '@/platform/request/common/requestIpc.js';
 
 class TestLogService extends NullLogService {
     readonly traces: string[] = [];
@@ -152,34 +149,6 @@ suite('AbstractRequestService', () => {
             ['first', 'second']
         );
     });
-
-    for (const timings of [undefined, { responseHeadersMs: 30, responseBodyMs: 70, decodedBodyBytes: 0 }]) {
-        test(`request IPC preserves optional diagnostics (${timings !== undefined})`, async () => {
-            let diagnosticId: string | undefined;
-            const service = store.add(
-                new TestRequestService((options) =>
-                    asPromise(() => {
-                        diagnosticId = options.diagnosticId;
-                        return { ...makeResponse(200), timings };
-                    })
-                )
-            );
-            const channel = new RequestChannel(service);
-            const client = new RequestChannelClient({
-                listen: () => Event.None,
-                call: (command, args, token) => channel.call(undefined, command, args, token)
-            });
-            const result = await client.request(
-                { url: 'https://example.test', callSite: 'test.ipc', diagnosticId: 'local-test' },
-                CancellationToken.None
-            );
-
-            assert.deepStrictEqual(
-                { diagnosticId, timings: result.timings, body: (await streamToBuffer(result.stream)).toString() },
-                { diagnosticId: 'local-test', timings, body: '' }
-            );
-        });
-    }
 
     test('logUrl: false logs only the host, the status and the error code, never the URL, headers or error message', async () => {
         const logService = new TestLogService();

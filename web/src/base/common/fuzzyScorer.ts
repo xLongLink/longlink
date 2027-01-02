@@ -9,7 +9,7 @@ import { isPathSeparator } from '@/base/common/extpath.js';
 import { createMatches as createFuzzyMatches, fuzzyScore, IMatch, isUpper, matchesPrefix } from '@/base/common/filters.js';
 import { ARRAY_HASH_SEED, ConstantStringHash, doHash, numberHash, OBJECT_HASH_SEED, stringHash } from '@/base/common/hash.js';
 import { sep } from '@/base/common/path.js';
-import { isLinux, isWindows } from '@/base/common/platform.js';
+import { isLinux } from '@/base/common/platform.js';
 import { equalsIgnoreCase } from '@/base/common/strings.js';
 
 //#region Fuzzy scorer
@@ -1010,97 +1010,4 @@ export interface IPreparedQuery extends IPreparedQueryPiece {
     containsPathSeparator: boolean;
 }
 
-/*
- * If a query is wrapped in quotes, the user does not want to
- * use fuzzy search for this query.
- */
-function queryExpectsExactMatch(query: string) {
-    return query.startsWith('"') && query.endsWith('"');
-}
-
-/**
- * Helper function to prepare a search value for scoring by removing unwanted characters
- * and allowing to score on multiple pieces separated by whitespace character.
- */
-const MULTIPLE_QUERY_VALUES_SEPARATOR = ' ';
-export function prepareQuery(original: string): IPreparedQuery {
-    if (typeof original !== 'string') {
-        original = '';
-    }
-
-    const originalLowercase = original.toLowerCase();
-    const { pathNormalized, normalized, normalizedLowercase } = normalizeQuery(original);
-    const containsPathSeparator = pathNormalized.indexOf(sep) >= 0;
-    const expectExactMatch = queryExpectsExactMatch(original);
-
-    let values: IPreparedQueryPiece[] | undefined = undefined;
-
-    const originalSplit = original.split(MULTIPLE_QUERY_VALUES_SEPARATOR);
-    if (originalSplit.length > 1) {
-        for (const originalPiece of originalSplit) {
-            const expectExactMatchPiece = queryExpectsExactMatch(originalPiece);
-            const {
-                pathNormalized: pathNormalizedPiece,
-                normalized: normalizedPiece,
-                normalizedLowercase: normalizedLowercasePiece
-            } = normalizeQuery(originalPiece);
-
-            if (normalizedPiece) {
-                if (!values) {
-                    values = [];
-                }
-
-                values.push({
-                    original: originalPiece,
-                    originalLowercase: originalPiece.toLowerCase(),
-                    pathNormalized: pathNormalizedPiece,
-                    normalized: normalizedPiece,
-                    normalizedLowercase: normalizedLowercasePiece,
-                    expectContiguousMatch: expectExactMatchPiece
-                });
-            }
-        }
-    }
-
-    return {
-        original,
-        originalLowercase,
-        pathNormalized,
-        normalized,
-        normalizedLowercase,
-        values,
-        containsPathSeparator,
-        expectContiguousMatch: expectExactMatch
-    };
-}
-
-function normalizeQuery(original: string): { pathNormalized: string; normalized: string; normalizedLowercase: string } {
-    let pathNormalized: string;
-    if (isWindows) {
-        pathNormalized = original.replace(/\//g, sep); // Help Windows users to search for paths when using slash
-    } else {
-        pathNormalized = original.replace(/\\/g, sep); // Help macOS/Linux users to search for paths when using backslash
-    }
-
-    // remove certain characters that help find better results:
-    // - quotes: are used for exact match search
-    // - wildcards: are used for fuzzy matching
-    // - whitespace: are used to separate queries
-    // - ellipsis: sometimes used to indicate any path segments
-    // - trailing hash: used by some language servers (e.g. rust-analyzer) as query modifiers
-    const normalized = pathNormalized.replace(/[*\u2026\s"]/g, '').replace(/(?<=.)#$/, '');
-
-    return { pathNormalized, normalized, normalizedLowercase: normalized.toLowerCase() };
-}
-
-export function pieceToQuery(piece: IPreparedQueryPiece): IPreparedQuery;
-export function pieceToQuery(pieces: IPreparedQueryPiece[]): IPreparedQuery;
-export function pieceToQuery(arg1: IPreparedQueryPiece | IPreparedQueryPiece[]): IPreparedQuery {
-    if (Array.isArray(arg1)) {
-        return prepareQuery(arg1.map((piece) => piece.original).join(MULTIPLE_QUERY_VALUES_SEPARATOR));
-    }
-
-    return prepareQuery(arg1.original);
-}
-
-//#endregion
+export { prepareQuery, pieceToQuery } from '@/base/common/monacoCore.js';

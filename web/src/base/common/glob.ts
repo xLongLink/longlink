@@ -8,6 +8,7 @@ import { isThenable } from '@/base/common/async.js';
 import { CharCode } from '@/base/common/charCode.js';
 import { isEqualOrParent } from '@/base/common/extpath.js';
 import { LRUCache } from '@/base/common/map.js';
+import { splitGlobAware } from '@/base/common/monacoCore.js';
 import { basename, extname, isAbsolute, posix, sep } from '@/base/common/path.js';
 import { isLinux } from '@/base/common/platform.js';
 import {
@@ -18,6 +19,8 @@ import {
     ltrim,
     rtrim
 } from '@/base/common/strings.js';
+
+export { splitGlobAware } from '@/base/common/monacoCore.js';
 
 export interface IRelativePattern {
     /**
@@ -71,52 +74,6 @@ function starsToRegExp(starCount: number, isLastPattern?: boolean): string {
             // Overall we use non-greedy matching because it could be that we match too much
             return `(?:${PATH_REGEX}|${NO_PATH_REGEX}+${PATH_REGEX}${isLastPattern ? `|${PATH_REGEX}${NO_PATH_REGEX}+` : ''})*?`;
     }
-}
-
-export function splitGlobAware(pattern: string, splitChar: string): string[] {
-    if (!pattern) {
-        return [];
-    }
-
-    const segments: string[] = [];
-
-    let inBraces = false;
-    let inBrackets = false;
-
-    let curVal = '';
-    for (const char of pattern) {
-        switch (char) {
-            case splitChar:
-                if (!inBraces && !inBrackets) {
-                    segments.push(curVal);
-                    curVal = '';
-
-                    continue;
-                }
-                break;
-            case '{':
-                inBraces = true;
-                break;
-            case '}':
-                inBraces = false;
-                break;
-            case '[':
-                inBrackets = true;
-                break;
-            case ']':
-                inBrackets = false;
-                break;
-        }
-
-        curVal += char;
-    }
-
-    // Tail
-    if (curVal) {
-        segments.push(curVal);
-    }
-
-    return segments;
 }
 
 function parseRegExp(pattern: string, maxLength = MAX_REGEX_LENGTH): string | undefined {

@@ -5,7 +5,7 @@
 
 import { IObservable, IObservableWithChange, IReader, ISettableObservable, ITransaction } from '@/base/common/observableInternal/base.js';
 import { IChangeTracker } from '@/base/common/observableInternal/changeTracker.js';
-import { DisposableStore, EqualityComparer, IDisposable, strictEquals } from '@/base/common/observableInternal/commonFacade/deps.js';
+import { EqualityComparer, IDisposable, strictEquals } from '@/base/common/observableInternal/commonFacade/deps.js';
 import { DebugLocation } from '@/base/common/observableInternal/debugLocation.js';
 import { DebugNameData, DebugOwner, IDebugNameData } from '@/base/common/observableInternal/debugName.js';
 import { _setDerivedOpts } from '@/base/common/observableInternal/observables/baseObservable.js';
@@ -104,46 +104,6 @@ export function derivedHandleChanges<T, TDelta, TChangeSummary>(
     );
 }
 
-/**
- * @deprecated Use `derived(reader => { reader.store.add(...) })` instead!
- */
-export function derivedWithStore<T>(computeFn: (reader: IReader, store: DisposableStore) => T): IObservable<T>;
-
-/**
- * @deprecated Use `derived(reader => { reader.store.add(...) })` instead!
- */
-export function derivedWithStore<T>(
-    owner: DebugOwner,
-    computeFn: (reader: IReader, store: DisposableStore) => T
-): IObservable<T>;
-export function derivedWithStore<T>(
-    ...args:
-        | [computeFn: (reader: IReader, store: DisposableStore) => T]
-        | [owner: DebugOwner, computeFn: (reader: IReader, store: DisposableStore) => T, debugLocation?: DebugLocation]
-): IObservable<T> {
-    const owner = args.length === 1 ? undefined : args[0];
-    const computeFn = args.length === 1 ? args[0] : args[1];
-    const debugLocation = args[2] ?? DebugLocation.ofCaller();
-    // Intentionally re-assigned in case an inactive observable is re-used later
-    let store = new DisposableStore();
-
-    return new Derived(
-        new DebugNameData(owner, undefined, computeFn),
-        (r) => {
-            if (store.isDisposed) {
-                store = new DisposableStore();
-            } else {
-                store.clear();
-            }
-            return computeFn(r, store);
-        },
-        undefined,
-        () => store.dispose(),
-        strictEquals,
-        debugLocation
-    );
-}
-
 export function derivedDisposable<T extends IDisposable | undefined>(computeFn: (reader: IReader) => T): IObservable<T>;
 export function derivedDisposable<T extends IDisposable | undefined>(
     owner: DebugOwner,
@@ -157,28 +117,17 @@ export function derivedDisposable<T extends IDisposable | undefined>(
     const owner = args.length === 1 ? undefined : args[0];
     const computeFn = args.length === 1 ? args[0] : args[1];
     const debugLocation = args[2] ?? DebugLocation.ofCaller();
-    let store: DisposableStore | undefined = undefined;
     return new Derived(
         new DebugNameData(owner, undefined, computeFn),
         (r) => {
-            if (!store) {
-                store = new DisposableStore();
-            } else {
-                store.clear();
-            }
             const result = computeFn(r);
             if (result) {
-                store.add(result);
+                r.store.add(result);
             }
             return result;
         },
         undefined,
-        () => {
-            if (store) {
-                store.dispose();
-                store = undefined;
-            }
-        },
+        undefined,
         strictEquals,
         debugLocation
     );
