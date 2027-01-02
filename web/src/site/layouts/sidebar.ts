@@ -1,7 +1,20 @@
+import * as dicebear from '@dicebear/core';
+import glyphs from '@dicebear/styles/glyphs.json' with { type: 'json' };
+import waves from '@dicebear/styles/waves.json' with { type: 'json' };
 import { html, LitElement, nothing } from 'lit';
+import { guard } from 'lit/directives/guard.js';
 
 import { editorsPath } from '@/site/layouts/navigation';
+import type { EditorList } from '@/site/workspaces/workspaces';
 import type { NavigationGroup } from '@/workbench/browser/session';
+
+const wavesStyle = new dicebear.Style(waves);
+const glyphsStyle = new dicebear.Style(glyphs);
+
+function fallbackAvatar(name: string) {
+    const avatar = new dicebear.Avatar(glyphsStyle, { seed: name.trim() });
+    return avatar.toDataUri();
+}
 
 export interface SidebarModel {
     id: string;
@@ -15,8 +28,9 @@ export interface SidebarModel {
     signOut(): Promise<void>;
 }
 
-class EditorSidebar extends LitElement {
-    static override properties = { model: { attribute: false } };
+export class EditorSidebar extends LitElement {
+    static override properties = { model: { attribute: false }, connections: { attribute: false } };
+    declare connections?: EditorList;
     declare model: SidebarModel;
     private open = '';
     private logout: 'idle' | 'pending' | 'failed' = 'idle';
@@ -32,19 +46,14 @@ class EditorSidebar extends LitElement {
         if (before?.route === this.model.route && before.id === this.model.id) return;
         this.open = window.matchMedia('(max-width: 680px)').matches
             ? ''
-            : (this.model.groups.find((group) => group.entries.some((entry) => entry.current))?.label ?? 'Editors');
+            : (this.model.groups.find(
+                  (group) => group.label !== 'Personal settings' && group.entries.some((entry) => entry.current)
+              )?.label ?? 'Editors');
     }
 
     private switchOrganization(event: Event) {
         const select = event.currentTarget as HTMLSelectElement;
-        const value = select.value;
-        select.value = this.model.id;
-        if (value === 'create') return this.model.create();
-        this.model.navigate(
-            value === 'manage'
-                ? `/user/organizations?organization=${encodeURIComponent(this.model.id)}`
-                : editorsPath(value)
-        );
+        this.model.navigate(editorsPath(select.value));
     }
 
     private follow(event: MouseEvent, href: string) {
@@ -100,15 +109,8 @@ class EditorSidebar extends LitElement {
     }
 
     private avatar(name: string, src?: string) {
-        const initials = name
-            .trim()
-            .split(/\s+/)
-            .slice(0, 2)
-            .map((word) => word[0])
-            .join('')
-            .toUpperCase();
-        return html`<span class="editor-avatar" aria-hidden="true">
-            ${initials}
+        return html`<span class="editor-avatar person" aria-hidden="true">
+            ${guard([name], () => html`<img src=${fallbackAvatar(name)} alt="" />`)}
             ${
                 src && /^https?:\/\//i.test(src)
                     ? html`<img
@@ -150,16 +152,99 @@ class EditorSidebar extends LitElement {
         `;
     }
 
+    private organizationAvatar(name: string) {
+        return guard([name], () => {
+            const avatar = new dicebear.Avatar(wavesStyle, { seed: name.trim() });
+            return html`<span class="editor-avatar"><img src=${avatar.toDataUri()} alt="" /></span>`;
+        });
+    }
+
+    private switcherAvatar(id: string, name: string) {
+        const { user } = this.model;
+        return id ? this.organizationAvatar(name) : this.avatar(user?.name || name, user?.avatar);
+    }
+
+    private options(group: NavigationGroup) {
+        if (group.label === 'Editors') {
+            const [overview, connect] = group.entries;
+            const connections = this.connections;
+            return html`
+                <div class="flex h-8 items-center justify-between font-medium">
+                    <a
+                        aria-label=${overview.label}
+                        href=${overview.href}
+                        @click=${(event: MouseEvent) => this.follow(event, overview.href)}
+                        >Editors</a
+                    >
+                    <span
+                        ><a
+                            title=${connect.label}
+                            aria-label=${connect.label}
+                            href=${connect.href}
+                            @click=${(event: MouseEvent) => this.follow(event, connect.href)}
+                        >
+                            <i class="codicon codicon-add" aria-hidden="true"></i> </a
+                    ></span>
+                </div>
+                ${
+                    connections?.editors.length
+                        ? connections.editors.map(
+                              ({ name, origin, online }) =>
+                                  html` <button
+                                      title=${origin}
+                                      aria-label=${`${name} ${new URL(origin).host} ${online ? 'Connected' : 'Offline'}`}
+                                      @click=${() => connections.select(origin)}
+                                  >
+                                      <i
+                                          aria-hidden="true"
+                                          class="codicon codicon-${online === false ? 'debug-disconnect' : 'vm'}"
+                                      ></i>
+                                      <span class="truncate">${name}</span>
+                                  </button>`
+                          )
+                        : html`<p class="px-3 py-2 text-muted-foreground">No open editors</p>`
+                }
+            `;
+        }
+        if (group.label !== 'Organizations')
+            return html`<div class="px-3 leading-8 font-medium">${group.label}</div>
+                ${this.links(group)}`;
+        return html`
+            <div class="flex items-center justify-between pl-3 leading-8 font-medium">
+                Organizations
+                <span
+                    ><button title="Create organization" aria-label="Create organization" @click=${this.model.create}>
+                        <i class="codicon codicon-add" aria-hidden="true"></i></button
+                ></span>
+            </div>
+            ${
+                group.entries.length
+                    ? group.entries.map(
+                          ({ label, href }) =>
+                              html` <a
+                                  class="organization-row"
+                                  href=${href}
+                                  @click=${(event: MouseEvent) => this.follow(event, href)}
+                              >
+                                  ${this.organizationAvatar(label)}<span class="truncate">${label}</span>
+                              </a>`
+                      )
+                    : html`<p class="px-3 py-2 text-muted-foreground">No organizations</p>`
+            }
+        `;
+    }
+
     override render() {
         const { id, user, organizations, groups } = this.model;
-        const active = groups.find((group) => group.label === this.open);
-        const name = organizations.find((org) => org.id === id)?.name ?? 'This device';
+        const visible = groups.filter((group) => group.label !== 'Personal settings');
+        const active = visible.find((group) => group.label === this.open);
+        const name = organizations.find((org) => org.id === id)?.name ?? 'Your account';
         return html`
             <label class="relative flex items-center gap-2 overflow-hidden border-b" title=${name}>
-                ${this.avatar(name)}
+                ${this.switcherAvatar(id, name)}
                 <span class="min-w-0 flex-1">
                     <span class="block truncate">${name}</span>
-                    <small class="block text-xs text-muted-foreground">${id ? 'Organization' : 'Local'}</small>
+                    <small class="block text-xs text-muted-foreground">${id ? 'Organization' : 'Personal'}</small>
                 </span>
                 ${user ? html`<i aria-hidden="true" class="codicon codicon-chevron-down"></i>` : nothing}
                 <select
@@ -168,19 +253,20 @@ class EditorSidebar extends LitElement {
                     ?disabled=${!user}
                     @change=${this.switchOrganization}
                 >
-                    ${organizations.map((org) => html`<option value=${org.id} .selected=${org.id === id}>${org.name}</option>`)}
-                    <option value="" .selected=${!id}>This device</option>
-                    <option value="manage">Manage organizations…</option>
-                    <option value="create">Create organization…</option>
+                    ${organizations.map(
+                        (org) =>
+                            html`<option value=${org.id} .selected=${org.id === id}>
+                                ${this.switcherAvatar(org.id, org.name)}<span class="truncate">${org.name}</span>
+                            </option>`
+                    )}
                 </select>
             </label>
             <nav aria-label="Activity bar" class="editor-activities flex min-h-0 flex-col overflow-auto">
-                ${groups.map((group) => this.activity(group))}
+                ${visible.map((group) => this.activity(group))}
                 <div class="mt-auto">${this.profile()}</div>
             </nav>
             <nav id="editor-options" aria-label="Editor options" ?hidden=${!active}>
-                <div class="px-3 leading-8 font-medium">${active?.label}</div>
-                ${active ? this.links(active) : nothing}
+                ${active ? this.options(active) : nothing}
             </nav>
         `;
     }

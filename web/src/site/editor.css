@@ -20,6 +20,43 @@
         }
         &:has(#editor-options[hidden]) {
             grid-template-columns: 44px;
+            @supports (appearance: base-select) {
+                select,
+                select::picker(select) {
+                    appearance: base-select;
+                }
+                select::picker(select) {
+                    min-width: max(anchor-size(width), 220px);
+                    max-width: calc(100vw - 16px);
+                    margin-top: 4px;
+                    padding: 4px;
+                    border: 1px solid var(--border);
+                    border-radius: 8px;
+                    background: var(--card);
+                    color: var(--foreground);
+                    box-shadow: 0 6px 18px #0003;
+                }
+                option {
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                    padding: 6px 10px;
+                    border-radius: 5px;
+                    cursor: pointer;
+                    &:is(:hover, :focus-visible, :checked) {
+                        background: var(--muted);
+                    }
+                    &::checkmark {
+                        order: 1;
+                        margin-left: auto;
+                    }
+                    .editor-avatar {
+                        flex: none;
+                        width: 26px;
+                        height: 26px;
+                    }
+                }
+            }
             > label {
                 padding: 6px;
                 height: 44px;
@@ -45,6 +82,9 @@
         background: var(--muted);
         font-weight: 600;
         overflow: hidden;
+        &.person {
+            border-radius: 50%;
+        }
         img {
             position: absolute;
             inset: 0;
@@ -70,11 +110,19 @@
         > button:not(:hover, :focus-visible, [aria-expanded='true']) {
             opacity: 0.62;
         }
+        > button[aria-expanded='true'] {
+            position: relative;
+            &::before {
+                content: '';
+                position: absolute;
+                inset: 6px auto 6px 0;
+                width: 2px;
+                background: currentColor;
+            }
+        }
         .editor-avatar {
             width: 24px;
             height: 24px;
-            font-size: 11px;
-            border-radius: 50%;
         }
     }
     #editor-account {
@@ -88,12 +136,21 @@
         a[aria-current] {
             background: light-dark(#e4e6f1, #37373d);
         }
+        a.organization-row {
+            height: 34px;
+            gap: 8px;
+            .editor-avatar {
+                flex: none;
+                width: 22px;
+                height: 22px;
+            }
+        }
         &:focus-within a[aria-current] {
             background: light-dark(#0060c0, #094771);
             color: white;
         }
     }
-    :is(#editor-options, #editor-account) :is(a, button) {
+    :is(#editor-options, #editor-account) :is(a, button):not(dialog *) {
         display: flex;
         align-items: center;
         gap: 6px;

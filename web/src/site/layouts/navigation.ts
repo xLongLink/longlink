@@ -9,7 +9,8 @@ export function editorsPath(id: string) {
 export function navigation(
     id: string,
     user: { administrator: boolean } | null | undefined,
-    location: Pick<Location, 'pathname' | 'search' | 'hash'>
+    location: Pick<Location, 'pathname' | 'search' | 'hash'>,
+    organizations: { id: string; name: string }[]
 ) {
     const { pathname, search, hash } = location;
     const path = pathname.replace(/\/$/, '');
@@ -47,6 +48,16 @@ export function navigation(
             });
         }
     }
+    if (!id)
+        groups.push({
+            label: 'Organizations',
+            icon: 'organization',
+            entries: organizations.map((org) => ({
+                label: org.name,
+                icon: 'organization',
+                href: `/orgs/${encodeURIComponent(org.id)}/settings`
+            }))
+        });
     groups.push({
         label: 'Personal settings',
         icon: 'settings-gear',
