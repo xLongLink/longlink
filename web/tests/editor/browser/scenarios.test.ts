@@ -810,6 +810,33 @@ test('canceling sign out keeps unsaved work open', async () => {
     expect(await page.locator('iframe[title="Sample project"]').count()).toBe(0);
 });
 
+test('an iframe reload supersedes a pending startup and its dirty callback', async () => {
+    // Arrange
+    await page.route('**/editor/workspace.html', route => route.fulfill({
+        contentType: 'text/html',
+        body: `<script>
+            window.startWorkspace = () => new Promise(resolve => {
+                parent.finishPreviousStartup = () => resolve({ hasDirty: () => true });
+            });
+        </script>`
+    }), { times: 1 });
+    await page.goto(server.url.href);
+    const opening = connect(port);
+    await page.waitForFunction(() => 'finishPreviousStartup' in window);
+
+    // Act
+    await page.frameLocator('iframe[data-workspace]').locator('body').evaluate(() => location.reload());
+    const project = await opening;
+    await page.evaluate(() => Reflect.get(window, 'finishPreviousStartup')());
+    await project.locator('.action-label.has-avatar').click();
+    await page.route('**/api/v1/auth/logout', route => route.fulfill({ status: 204 }));
+    await page.route('**/api/v1/me', route => route.fulfill({ status: 401 }));
+    await page.getByRole('button', { name: 'Sign out' }).click();
+
+    // Assert
+    await page.frameLocator('iframe[title="Sample project"]').getByRole('tab', { name: 'index.html' }).waitFor();
+});
+
 test('a failed workspace load can be retried from saved workstations', async () => {
     // Arrange
     await page.goto(server.url.href);

@@ -10,9 +10,10 @@
         visible?: boolean;
         fail(message: string): void;
     };
-    let { title, session, status = { online: false }, visible = true, fail }: Props = $props();
+    const sampleStatus = $state({ online: false });
+    let { title, session, status = sampleStatus, visible = true, fail }: Props = $props();
     let frame: HTMLIFrameElement;
-    let ready = $state(false);
+    const ready = $derived(status.hasDirty !== undefined);
     let generation = 0;
     const timeout = () => window.setTimeout(() => fail('Workspace startup timed out.'), 30000);
     let timer = timeout();
@@ -27,7 +28,6 @@
 
     async function load() {
         const attempt = ++generation;
-        ready = false;
         status.online = false;
         status.hasDirty = undefined;
         window.clearTimeout(timer);
@@ -56,7 +56,6 @@
             if (!editor) return fail('Workspace version changed. Reload LongLink to reconnect.');
             status.hasDirty = editor.hasDirty;
             window.clearTimeout(timer);
-            ready = true;
         } catch (error) {
             if (attempt !== generation) return;
             const message = error && typeof error === 'object' && 'message' in error && error.message;
