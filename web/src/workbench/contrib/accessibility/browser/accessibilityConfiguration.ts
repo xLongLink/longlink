@@ -43,12 +43,6 @@ export const accessibleViewCurrentProviderId = new RawContextKey<string>(
     undefined,
     undefined
 );
-export const accessibleViewInCodeBlock = new RawContextKey<boolean>('accessibleViewInCodeBlock', undefined, undefined);
-export const accessibleViewContainsCodeBlocks = new RawContextKey<boolean>(
-    'accessibleViewContainsCodeBlocks',
-    undefined,
-    undefined
-);
 export const accessibleViewHasUnassignedKeybindings = new RawContextKey<boolean>(
     'accessibleViewHasUnassignedKeybindings',
     undefined,

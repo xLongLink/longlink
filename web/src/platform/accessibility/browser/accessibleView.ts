@@ -168,7 +168,6 @@ export interface IAccessibleViewService {
     showAccessibleViewHelp(): void;
     next(): void;
     previous(): void;
-    navigateToCodeBlock(type: 'next' | 'previous'): void;
     goToSymbol(): void;
     disableHint(): void;
     getPosition(id: AccessibleViewProviderId): IPosition | undefined;

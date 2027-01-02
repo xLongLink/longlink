@@ -10,8 +10,7 @@ import {
     EventType,
     getComputedStyle,
     getWindow,
-    onDidUnregisterWindow,
-    WindowIntervalTimer
+    onDidUnregisterWindow
 } from '@/base/browser/dom.js';
 import { createFastDomNode, type FastDomNode } from '@/base/browser/fastDomNode.js';
 import { equals } from '@/base/common/arrays.js';
@@ -34,9 +33,7 @@ import {
     EditorFontLigatures,
     editorGpuAcceleration,
     EditorOption,
-    RenderLineNumbersType,
-    TextEditorCursorBlinkingStyle,
-    TextEditorCursorStyle
+    RenderLineNumbersType
 } from '@/editor/common/config/editorOptions.js';
 import {
     editorActiveIndentGuide1,
@@ -46,8 +43,6 @@ import {
     editorActiveIndentGuide5,
     editorActiveIndentGuide6,
     editorActiveLineNumber,
-    editorCursorBackground,
-    editorCursorForeground,
     editorDimmedLineNumber,
     editorGutter,
     editorGutterFoldingControlForeground,
@@ -61,10 +56,6 @@ import {
     editorLineHighlight,
     editorLineHighlightBorder,
     editorLineNumbers,
-    editorMultiCursorPrimaryBackground,
-    editorMultiCursorPrimaryForeground,
-    editorMultiCursorSecondaryBackground,
-    editorMultiCursorSecondaryForeground,
     editorWhitespaces
 } from '@/editor/common/core/editorColorRegistry.js';
 import { Position } from '@/editor/common/core/position.js';
@@ -104,8 +95,6 @@ import { EditorViewOverviewRulerPainter } from '@/ui/editor/viewParts/editorView
 import type { IEditorViewSurfaceHost } from '@/ui/editor/viewParts/editorViewGpu/editorViewSurfaces.js';
 import { applyTextStyleRuns, type ITextStyleRun } from '@/ui/editor/viewParts/editorViewGpu/editorViewTextStyles.js';
 import type {
-    CursorInput,
-    CursorStyle,
     DecorationInput,
     DecorationRangeInput,
     EditorView,
@@ -138,13 +127,6 @@ export interface EditorViewGpuCapabilities {
     readonly selection: boolean;
     /** Current-line highlight, content + margin (`CurrentLine*Overlay`). */
     readonly currentLine: boolean;
-    /**
-     * Text caret (`ViewCursors`). The renderer can draw it, but a DOM caret over
-     * the canvas blinks without presenting the canvas: toggling it costs the GPU
-     * process about 2 ms less a blink (`docs/gpu-process-time.md` in
-     * `@vscode/editor-view`).
-     */
-    readonly cursor: boolean;
     /** Visible space/tab markers (`WhitespaceOverlay`). */
     readonly whitespace: boolean;
     /** Indentation and bracket-pair guides (`IndentGuidesOverlay`). */
@@ -213,7 +195,6 @@ export const EDITOR_VIEW_GPU_CAPABILITIES: EditorViewGpuCapabilities = {
     text: true,
     selection: true,
     currentLine: true,
-    cursor: false,
     whitespace: true,
     guides: true,
     lineNumbers: true,
@@ -474,24 +455,8 @@ export class EditorViewGpu
      * `.focused` CSS. Starts `false` and tracks {@link onFocusChanged}.
      */
     private _focused = false;
-    /**
-     * Caret positions (1-based `(lineNumber, column)`), one per cursor with the
-     * primary at index 0, as the DOM `ViewCursors` keeps them (primary +
-     * secondaries).
-     */
-    private _cursorPositions: { lineNumber: number; column: number }[] = [{ lineNumber: 1, column: 1 }];
-    /**
-     * Whether the caret is in its "on" phase this frame, when the renderer draws
-     * it ({@link EDITOR_VIEW_GPU_CAPABILITIES}`.cursor`). VS Code's blink is
-     * host-owned; we toggle this on {@link _blinkTimer} and repaint, and the
-     * renderer draws the caret only when it (and focus) permit.
-     */
-    private _caretOn = true;
-    /** Drives flat caret blinking (500ms), mirroring `ViewCursors`'s JS interval. */
-    private readonly _blinkTimer = new WindowIntervalTimer();
+    private _primaryCursor: Position | null = new Position(1, 1);
 
-    /** Flat-blink half-period, matching `ViewCursors.BLINK_INTERVAL`. */
-    private static readonly BLINK_INTERVAL = 500;
     private static readonly GLYPH_CACHE_SETTING = 'editor.experimental.editorViewGlyphCache';
     private static readonly INCREMENTAL_RENDERING_SETTING = 'editor.experimental.editorViewIncrementalRendering';
     private static readonly OVERSCAN_SETTING = 'editor.experimental.editorViewOverscan';
@@ -893,7 +858,7 @@ export class EditorViewGpu
             // forces the radius off in high-contrast themes, so we do the same.
             roundedSelection: options.get(EditorOption.roundedSelection) && !isHighContrast(this._context.theme.type),
             ...this._highlightColors(),
-            ...this._cursorConfig()
+            cursors: []
         };
     }
 
@@ -921,116 +886,6 @@ export class EditorViewGpu
             stopRenderingLineAfter: options.get(EditorOption.stopRenderingLineAfter),
             renderControlCharacters: options.get(EditorOption.renderControlCharacters)
         };
-    }
-
-    /**
-     * Resolve the caret list, style and geometry, mirroring VS Code's
-     * `ViewCursor`. Unless the DOM draws the caret
-     * ({@link EDITOR_VIEW_GPU_CAPABILITIES}`.cursor`), it is painted when the
-     * editor is focused and the blink phase is "on" (both host-owned — see
-     * {@link _updateBlinking}); on those frames every cursor position gets a
-     * caret, coloured with `editorCursor.foreground` (single) or the
-     * `editorMultiCursor.*` palette (which itself defaults to
-     * `editorCursor.foreground`).
-     */
-    private _cursorConfig(): Pick<EditorViewConfig, 'cursors' | 'cursorStyle' | 'cursorWidth' | 'cursorHeight'> {
-        const options = this._context.configuration.options;
-        const fontInfo = options.get(EditorOption.fontInfo);
-        const style = this._cursorStyle(options.get(EditorOption.effectiveCursorStyle));
-        // Match `ViewCursor`: cap the line-caret width at a typical character and
-        // let the renderer fall back to 2px when the option is 0 (the default).
-        const cursorWidth = Math.min(options.get(EditorOption.cursorWidth), fontInfo.typicalHalfwidthCharacterWidth);
-        const cursorHeight = options.get(EditorOption.cursorHeight);
-
-        const shouldShow =
-            EDITOR_VIEW_GPU_CAPABILITIES.cursor && this._focused && this._caretOn && this._cursorPositions.length > 0;
-        if (!shouldShow) {
-            return { cursors: [], cursorStyle: style, cursorWidth, cursorHeight };
-        }
-
-        const theme = this._context.theme;
-        const single = this._cursorPositions.length === 1;
-        const fallback = 0xaeafadff; // editorCursor.foreground (dark) default.
-        const cursorFg = theme.getColor(editorCursorForeground);
-        // Caret foreground: single cursor uses `.cursor` (editorCursor.foreground);
-        // with multiple, index 0 is primary and the rest secondary (both default
-        // to editorCursor.foreground via the color registry).
-        const primaryFg = single ? cursorFg : (theme.getColor(editorMultiCursorPrimaryForeground) ?? cursorFg);
-        const secondaryFg = theme.getColor(editorMultiCursorSecondaryForeground) ?? cursorFg;
-        // Caret background = the color a block caret repaints the covered char in
-        // (VS Code's theming participant: the `*.background` token, else the
-        // foreground's `opposite()`).
-        const bgFor = (fg: Color | undefined, bg: Color | undefined): number =>
-            this._packColor(bg ?? fg?.opposite(), 0);
-        const primaryBg = single
-            ? bgFor(cursorFg, theme.getColor(editorCursorBackground))
-            : bgFor(
-                  primaryFg,
-                  theme.getColor(editorMultiCursorPrimaryBackground) ?? theme.getColor(editorCursorBackground)
-              );
-        const secondaryBg = bgFor(
-            secondaryFg,
-            theme.getColor(editorMultiCursorSecondaryBackground) ?? theme.getColor(editorCursorBackground)
-        );
-        const primary = this._packColor(primaryFg, fallback);
-        const secondary = this._packColor(secondaryFg, fallback);
-        const cursors: CursorInput[] = this._cursorPositions.map((p, i) => ({
-            // View positions are 1-based; the renderer is 0-based.
-            line: p.lineNumber - 1,
-            column: p.column - 1,
-            color: i === 0 ? primary : secondary,
-            background: i === 0 ? primaryBg : secondaryBg
-        }));
-        return { cursors, cursorStyle: style, cursorWidth, cursorHeight };
-    }
-
-    private _cursorStyle(style: TextEditorCursorStyle): CursorStyle {
-        switch (style) {
-            case TextEditorCursorStyle.Block:
-                return 'block';
-            case TextEditorCursorStyle.Underline:
-                return 'underline';
-            case TextEditorCursorStyle.LineThin:
-                return 'line-thin';
-            case TextEditorCursorStyle.BlockOutline:
-                return 'block-outline';
-            case TextEditorCursorStyle.UnderlineThin:
-                return 'underline-thin';
-            case TextEditorCursorStyle.Line:
-            default:
-                return 'line';
-        }
-    }
-
-    /**
-     * (Re)configure caret blinking when the renderer draws the caret. The DOM
-     * `ViewCursors` uses CSS animations / a JS interval; since the GPU canvas is
-     * painted imperatively we mirror the flat-blink interval here (approximating
-     * smooth/phase/expand as flat blink) and repaint each toggle. The caret
-     * shows solid on focus / cursor moves, then blinks; it is hidden entirely
-     * when unfocused (matching `_getCursorBlinking`'s `Hidden` on blur).
-     */
-    private _updateBlinking(): void {
-        this._blinkTimer.cancel();
-        this._caretOn = true;
-        if (!this._focused || !EDITOR_VIEW_GPU_CAPABILITIES.cursor) {
-            return;
-        }
-        const style = this._context.configuration.options.get(EditorOption.cursorBlinking);
-        if (style === TextEditorCursorBlinkingStyle.Hidden) {
-            this._caretOn = false;
-            return;
-        }
-        if (style !== TextEditorCursorBlinkingStyle.Solid) {
-            this._blinkTimer.cancelAndSet(
-                () => {
-                    this._caretOn = !this._caretOn;
-                    this._present();
-                },
-                EditorViewGpu.BLINK_INTERVAL,
-                getWindow(this._editorRoot)
-            );
-        }
     }
 
     /**
@@ -1500,13 +1355,11 @@ export class EditorViewGpu
 
     /** Model line number of the primary cursor (for relative/interval labels). */
     private _primaryCursorModelLineNumber(): number {
-        const primary = this._cursorPositions[0];
-        if (!primary) {
+        if (!this._primaryCursor) {
             return 1;
         }
-        return this._context.viewModel.coordinatesConverter.convertViewPositionToModelPosition(
-            new Position(primary.lineNumber, primary.column)
-        ).lineNumber;
+        return this._context.viewModel.coordinatesConverter.convertViewPositionToModelPosition(this._primaryCursor)
+            .lineNumber;
     }
 
     /** 0-based view line carrying the primary cursor's (labelled) first wrapped row. */
@@ -1831,11 +1684,10 @@ export class EditorViewGpu
         if (start >= end) {
             return;
         }
-        const activeCursor = this._cursorPositions[0];
-        const position = activeCursor ? new Position(activeCursor.lineNumber, activeCursor.column) : null;
+        const activeCursor = this._primaryCursor;
         const bracketGuides =
             guideOptions.bracketPairs !== false
-                ? this._context.viewModel.getBracketGuidesInRangeByLine(start + 1, end, position, {
+                ? this._context.viewModel.getBracketGuidesInRangeByLine(start + 1, end, activeCursor, {
                       highlightActive: guideOptions.highlightActiveBracketPair,
                       horizontalGuides:
                           guideOptions.bracketPairsHorizontal === true
@@ -2538,8 +2390,6 @@ export class EditorViewGpu
     public override onConfigurationChanged(e: viewEvents.ViewConfigurationChangedEvent): boolean {
         // Font and layout changes don't alter the model's text or tokens.
         // (Wrapping-column changes surface separately via `onLineMappingChanged`.)
-        // The caret style/blink options may have changed, so re-arm blinking.
-        this._updateBlinking();
         // `lineNumbers` and `renderFinalNewline` decide the gutter labels.
         this._lineStateDirty = true;
         if (e.hasChanged(EditorOption.layoutInfo)) {
@@ -2577,20 +2427,13 @@ export class EditorViewGpu
             endColumn: s.endColumn - 1
         }));
         // Distinct 0-based cursor (position) lines — VS Code highlights each one.
-        const cursorLines = Array.from(new Set(e.selections.map((s) => s.getPosition().lineNumber - 1))).sort(
+        const cursorLines = Array.from(new Set(e.selections.map((s) => s.positionLineNumber - 1))).sort(
             (a, b) => a - b
         );
         this._selections = selections;
         this._cursorLines = cursorLines;
         this._selectionIsEmpty = e.selections.every((s) => s.isEmpty());
-        // Caret positions (1-based) for the renderer, primary first.
-        this._cursorPositions = e.selections.map((s) => {
-            const p = s.getPosition();
-            return { lineNumber: p.lineNumber, column: p.column };
-        });
-        // A cursor move re-shows the caret solid, then resumes blinking (so it
-        // doesn't flicker while typing) — matching `ViewCursors`.
-        this._updateBlinking();
+        this._primaryCursor = e.selections[0]?.getPosition() ?? null;
         // Relative and interval labels follow the primary cursor, and
         // high-contrast themes color selected text.
         this._lineStateDirty = true;
@@ -2600,13 +2443,10 @@ export class EditorViewGpu
         if (this._focused === e.isFocused) {
             return false;
         }
-        // Focus flips selection / current-line highlight to their active colors,
-        // and gates the caret (hidden when unfocused).
         this._focused = e.isFocused;
         // Decoration rules can depend on it, such as `.focused .selectionHighlight`.
         this._decorationResolver.setFocused(e.isFocused);
         this._decorationsDirty = true;
-        this._updateBlinking();
         return true;
     }
     public override onFlushed(_e: viewEvents.ViewFlushedEvent): boolean {
@@ -2673,7 +2513,6 @@ export class EditorViewGpu
 
     public override dispose(): void {
         this._disposed = true;
-        this._blinkTimer.dispose();
         this._editorView?.dispose();
         this._editorView = undefined;
         this._ready = false;

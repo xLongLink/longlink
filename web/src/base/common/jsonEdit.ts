@@ -13,7 +13,7 @@ import {
     type JSONPath,
     modify,
     SyntaxKind
-} from '@/base/common/jsonc-parser.js';
+} from 'jsonc-parser';
 
 export { applyEdits };
 
