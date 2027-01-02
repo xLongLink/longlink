@@ -36,12 +36,7 @@ import {
     NotificationsFilter,
     Severity
 } from '@/platform/notification/common/notification.js';
-import {
-    NotificationActionTelemetryId,
-    withNotificationActionTelemetry
-} from '@/platform/notification/common/notificationTelemetry.js';
 import { IOpenerService } from '@/platform/opener/common/opener.js';
-import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
 import { defaultButtonStyles, defaultProgressBarStyles } from '@/platform/theme/browser/defaultStyles.js';
 
 import {
@@ -54,7 +49,6 @@ import {
     NotificationViewItem,
     NotificationViewItemContentChangeKind
 } from '@/workbench/common/notifications.js';
-import { logNotificationInteraction, NotificationTelemetrySurface } from '@/workbench/common/notificationTelemetry.js';
 import {
     ClearNotificationAction,
     CollapseNotificationAction,
@@ -63,7 +57,6 @@ import {
     getNotificationCollapseIcon,
     getNotificationExpandIcon
 } from '@/workbench/browser/parts/notifications/notificationsActions.js';
-import { NotificationActionRunner } from '@/workbench/browser/parts/notifications/notificationsCommands.js';
 
 /** Default height (px) of a single notification row. */
 export const DEFAULT_NOTIFICATION_ROW_HEIGHT = 42;
@@ -299,30 +292,27 @@ export class NotificationRenderer implements IListRenderer<INotificationViewItem
                                     const isSourceFiltered =
                                         this.notificationService.getFilter(source) === NotificationsFilter.ERROR;
                                     actions.push(
-                                        withNotificationActionTelemetry(
-                                            toAction({
-                                                id: source.id,
-                                                label: isSourceFiltered
-                                                    ? localize(
-                                                          'turnOnNotifications',
-                                                          "Turn On All Notifications from '{0}'",
-                                                          source.label
-                                                      )
-                                                    : localize(
-                                                          'turnOffNotifications',
-                                                          "Turn Off Info and Warning Notifications from '{0}'",
-                                                          source.label
-                                                      ),
-                                                run: () =>
-                                                    this.notificationService.setFilter({
-                                                        ...source,
-                                                        filter: isSourceFiltered
-                                                            ? NotificationsFilter.OFF
-                                                            : NotificationsFilter.ERROR
-                                                    })
-                                            }),
-                                            NotificationActionTelemetryId.Configure
-                                        )
+                                        toAction({
+                                            id: source.id,
+                                            label: isSourceFiltered
+                                                ? localize(
+                                                      'turnOnNotifications',
+                                                      "Turn On All Notifications from '{0}'",
+                                                      source.label
+                                                  )
+                                                : localize(
+                                                      'turnOffNotifications',
+                                                      "Turn Off Info and Warning Notifications from '{0}'",
+                                                      source.label
+                                                  ),
+                                            run: () =>
+                                                this.notificationService.setFilter({
+                                                    ...source,
+                                                    filter: isSourceFiltered
+                                                        ? NotificationsFilter.OFF
+                                                        : NotificationsFilter.ERROR
+                                                })
+                                        })
                                     );
 
                                     if (action.notification.actions?.secondary?.length) {
@@ -392,7 +382,6 @@ export class NotificationRenderer implements IListRenderer<INotificationViewItem
             NotificationTemplateRenderer,
             data,
             this.actionRunner,
-            this.actionRunner instanceof NotificationActionRunner ? this.actionRunner.telemetrySurface : undefined,
             this.getPosition
         );
         toDispose.add(renderer);
@@ -427,7 +416,6 @@ export class NotificationTemplateRenderer extends Disposable {
     constructor(
         private template: Omit<INotificationTemplateData, 'renderer'>,
         private actionRunner: IActionRunner,
-        private readonly telemetrySurface: NotificationTelemetrySurface | undefined,
         private readonly getPosition: (() => NotificationsPosition) | undefined,
         @IOpenerService private readonly openerService: IOpenerService,
         @IInstantiationService
@@ -436,8 +424,7 @@ export class NotificationTemplateRenderer extends Disposable {
         @IContextMenuService
         private readonly contextMenuService: IContextMenuService,
         @IHoverService private readonly hoverService: IHoverService,
-        @IConfigurationService configurationService: IConfigurationService,
-        @ITelemetryService private readonly telemetryService: ITelemetryService
+        @IConfigurationService configurationService: IConfigurationService
     ) {
         super();
 
@@ -497,7 +484,6 @@ export class NotificationTemplateRenderer extends Disposable {
                 if (!notification.hasActiveProgress && e.button === 1 /* Middle Button */) {
                     EventHelper.stop(e, true);
 
-                    logNotificationInteraction(this.telemetryService, notification, 'dismiss', this.telemetrySurface);
                     notification.close();
                 }
             })
@@ -562,10 +548,7 @@ export class NotificationTemplateRenderer extends Disposable {
         clearNode(this.template.message);
         this.template.message.appendChild(
             NotificationMessageRenderer.render(notification.message, {
-                callback: handleAsync((link) => {
-                    logNotificationInteraction(this.telemetryService, notification, 'link', this.telemetrySurface);
-                    return this.openerService.open(URI.parse(link), { allowCommands: true });
-                }),
+                callback: handleAsync((link) => this.openerService.open(URI.parse(link), { allowCommands: true })),
                 toDispose: this.inputDisposables
             })
         );

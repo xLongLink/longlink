@@ -6,7 +6,7 @@
 import { globSync } from 'node:fs';
 import { addonExports, xtermModule } from '@/workbench/contrib/terminal/browser/xterm/modules';
 
-export const workbench = 'workbench/workbench.web.main.internal';
+export { workbenchEntry as workbench } from '@/workbench/browser/session';
 export const workers = [
     'editor/common/services/editorWebWorkerMain',
     'workbench/contrib/notebook/common/services/notebookWebWorkerMain',

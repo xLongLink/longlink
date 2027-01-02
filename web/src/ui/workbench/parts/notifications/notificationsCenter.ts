@@ -29,7 +29,6 @@ import { IContextMenuService } from '@/platform/contextview/browser/contextView.
 import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
 import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
 import { INotificationService, NotificationsFilter } from '@/platform/notification/common/notification.js';
-import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
 import { IThemeService, Themable } from '@/platform/theme/common/themeService.js';
 import { DEFAULT_CUSTOM_TITLEBAR_HEIGHT } from '@/platform/window/common/window.js';
 
@@ -43,7 +42,6 @@ import {
     NotificationsSettings,
     NotificationViewItemContentChangeKind
 } from '@/workbench/common/notifications.js';
-import { logNotificationInteraction } from '@/workbench/common/notificationTelemetry.js';
 import {
     NOTIFICATIONS_CENTER_BORDER,
     NOTIFICATIONS_CENTER_HEADER_BACKGROUND,
@@ -109,8 +107,7 @@ export class NotificationsCenter extends Themable implements INotificationsCente
         private readonly contextMenuService: IContextMenuService,
         @IConfigurationService
         private readonly configurationService: IConfigurationService,
-        @IMenuService private readonly menuService: IMenuService,
-        @ITelemetryService private readonly telemetryService: ITelemetryService
+        @IMenuService private readonly menuService: IMenuService
     ) {
         super(themeService);
 
@@ -261,7 +258,6 @@ export class NotificationsCenter extends Themable implements INotificationsCente
 
         // Mark as visible
         this.model.notifications.forEach((notification) => notification.updateVisibility(true));
-        notificationsList.setTelemetryVisibility(true);
 
         // Context Key
         this.notificationsCenterVisibleContextKey.set(true);
@@ -304,9 +300,7 @@ export class NotificationsCenter extends Themable implements INotificationsCente
         const toolbarContainer = $('.notifications-center-header-toolbar');
         this.notificationsCenterHeader.appendChild(toolbarContainer);
 
-        const actionRunner = this._register(
-            this.instantiationService.createInstance(NotificationActionRunner, 'center')
-        );
+        const actionRunner = this._register(this.instantiationService.createInstance(NotificationActionRunner));
 
         const notificationsToolBar = this._register(
             new ActionBar(toolbarContainer, {
@@ -476,7 +470,6 @@ export class NotificationsCenter extends Themable implements INotificationsCente
         // Notifications List
         this.notificationsList = this._register(
             this.instantiationService.createInstance(NotificationsList, this.notificationsCenterContainer, {
-                telemetrySurface: 'center',
                 getPosition: () => this.getNotificationCenterPosition(),
                 widgetAriaLabel: localize('notificationsCenterWidgetAriaLabel', 'Notifications Center')
             })
@@ -559,7 +552,6 @@ export class NotificationsCenter extends Themable implements INotificationsCente
         this._isVisible = false;
         this.notificationsCenterContainer.inert = true;
         this.notificationsCenterContainer.classList.remove('visible');
-        this.notificationsList.setTelemetryVisibility(false);
 
         // Keep the rendered rows until the exit transition finishes or is cancelled.
         const animations = this.notificationsCenterContainer.getAnimations();
@@ -657,15 +649,12 @@ export class NotificationsCenter extends Themable implements INotificationsCente
     }
 
     clearAll(): void {
-        const surface = this.isVisible ? 'center' : undefined;
-
         // Hide notifications center first
         this.hide();
 
         // Close all
         for (const notification of [...this.model.notifications] /* copy array since we modify it from closing */) {
             if (!notification.hasActiveProgress) {
-                logNotificationInteraction(this.telemetryService, notification, 'clearAll', surface);
                 notification.close();
             }
             this.accessibilitySignalService.playSignal(AccessibilitySignal.clear)?.catch(onUnexpectedError);

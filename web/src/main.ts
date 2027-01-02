@@ -1,6 +1,6 @@
 import { getGitCommitDate, getVersion } from '@web/scripts/metadata' with { type: 'macro' };
 
-import type { SampleSession, Session, WorkspaceWindow } from '@/workbench/browser/session';
+import { type SampleSession, type Session, workbenchEntry, type WorkspaceWindow } from '@/workbench/browser/session';
 
 async function open(session: Session | SampleSession) {
     const out = new URL('./out/', location.href).href;
@@ -12,7 +12,7 @@ async function open(session: Session | SampleSession) {
     }
     const style = document.createElement('link');
     style.rel = 'stylesheet';
-    style.href = out + 'workbench/workbench.web.main.internal.css';
+    style.href = out + workbenchEntry + '.css';
     const styles = new Promise<void>((resolve, reject) => {
         style.onload = () => resolve();
         style.onerror = () => reject(new Error('Could not load the workbench stylesheet.'));
@@ -21,7 +21,7 @@ async function open(session: Session | SampleSession) {
     async function loadWorkbench(): Promise<unknown> {
         // Only production replaces inline messages with localization table indices.
         await import(out + 'nls.messages.js');
-        return import(out + 'workbench/workbench.web.main.internal.js');
+        return import(out + workbenchEntry + '.js');
     }
     const [mod] = await Promise.all([loadWorkbench(), styles]);
     if (!mod || typeof mod !== 'object' || !('open' in mod) || typeof mod.open !== 'function') {

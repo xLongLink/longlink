@@ -83,7 +83,7 @@
     <h1>Settings</h1>
     <button onclick={() => dialog.close()}>Close</button>
 </header>
-<section class="[&_form:has([role=alert]:empty)_button]:hidden" {@attach renderProfile}></section>
+<section {@attach renderProfile}></section>
 {#if editorSettings}
     <button
         onclick={() => {

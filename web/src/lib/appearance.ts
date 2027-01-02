@@ -1,4 +1,4 @@
-export const appearanceCacheKey = 'longlink:appearance';
+const appearanceCacheKey = 'longlink:appearance';
 
 // Restore the saved appearance before the shared stylesheet renders the document.
 export const appearanceBootstrap = `(() => {
@@ -8,10 +8,12 @@ export const appearanceBootstrap = `(() => {
     } catch {}
 })();`;
 
-/** Discards the previous account's startup preference after a successful logout. */
-export function clearAppearanceCache() {
+export function applyAppearance(theme: 'light' | 'dark' | 'system' = 'system') {
+    if (theme === 'system') delete document.documentElement.dataset.theme;
+    else document.documentElement.dataset.theme = theme;
     try {
-        localStorage.removeItem(appearanceCacheKey);
+        if (theme === 'system') localStorage.removeItem(appearanceCacheKey);
+        else localStorage.setItem(appearanceCacheKey, JSON.stringify({ theme }));
     } catch {
         // Appearance remains usable when browser storage is unavailable.
     }

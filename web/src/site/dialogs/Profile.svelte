@@ -6,12 +6,12 @@
     type User = ReturnType<typeof zCurrentUser.parse>;
 
     let { user, saved }: { user: User; saved: (user: User) => void } = $props();
-    const save = (event: Event) => (event.currentTarget as HTMLLabelElement).closest('form')?.requestSubmit();
 </script>
 
 <h2>Account</h2>
 <p>{user.email}</p>
 <Form
+    autosave
     label="Retry"
     submit={async (data) => {
         const response = await api(
@@ -24,11 +24,11 @@
         saved(zCurrentUser.parse(await response.json()));
     }}
 >
-    <label onchange={save}>
+    <label>
         Username
         <input name="name" required maxlength="255" value={user.name} />
     </label>
-    <label onchange={save}>
+    <label>
         Appearance
         <select name="theme">
             {#each zCurrentUser.shape.theme.options as theme}

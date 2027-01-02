@@ -1,5 +1,7 @@
 import type { Workspace } from '@/protocol.js';
 
+export const workbenchEntry = 'workbench/workbench.web.main.internal';
+
 export type Project = {
     accountId: string;
     organization: string;

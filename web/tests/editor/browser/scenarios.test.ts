@@ -679,8 +679,14 @@ test('sign out can discard preferences after a failed sync', async () => {
 
 test('signing out removes connected projects before showing the sample editor', async () => {
     // Arrange
+    await page.route('**/api/v1/me', route => route.fulfill({ json: {
+        id: '00000000-0000-4000-8000-000000000001',
+        name: 'Editor User', email: 'editor@example.com', avatar: '', theme: 'light', administrator: false
+    } }));
     await page.goto(server.url.href);
     const first = await connect(port);
+    expect(await page.locator('html').getAttribute('data-theme')).toBe('light');
+    expect(await page.evaluate(() => localStorage.getItem('longlink:appearance'))).toContain('light');
     await first.locator('img.accounts-avatar').waitFor();
     await first.getByRole('button', { name: 'Switch Project' }).click();
     const second = await connect(other);
@@ -694,6 +700,8 @@ test('signing out removes connected projects before showing the sample editor', 
     // Assert
     const sample = page.frameLocator('iframe[title="Sample project"]');
     await sample.getByRole('tab', { name: 'index.html' }).waitFor();
+    expect(await page.locator('html').getAttribute('data-theme')).toBeNull();
+    expect(await page.evaluate(() => localStorage.getItem('longlink:appearance'))).toBeNull();
     expect(await page.locator('iframe[data-workspace]').count()).toBe(1);
     await sample.locator('.activitybar .codicon-info').waitFor();
     await sample.getByRole('treeitem', { name: 'favicon.svg' }).waitFor();

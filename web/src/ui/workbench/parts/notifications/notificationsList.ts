@@ -4,17 +4,10 @@
  *--------------------------------------------------------------------------------------------*/
 
 import '@/ui/workbench/parts/notifications/media/notificationsList.css';
-import {
-    $,
-    addDisposableListener,
-    getWindow,
-    isAncestorOfActiveElement,
-    scheduleAtNextAnimationFrame,
-    trackFocus
-} from '@/base/browser/dom.js';
+import { $, getWindow, isAncestorOfActiveElement, trackFocus } from '@/base/browser/dom.js';
 import { AriaRole } from '@/ui/base/aria/aria.js';
 import { IListAccessibilityProvider, IListOptions } from '@/ui/base/list/listWidget.js';
-import { Disposable, IDisposable, MutableDisposable } from '@/base/common/lifecycle.js';
+import { Disposable } from '@/base/common/lifecycle.js';
 import { assertReturnsAllDefined } from '@/base/common/types.js';
 import { localize } from '@/nls.js';
 import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
@@ -23,15 +16,9 @@ import { IInstantiationService } from '@/platform/instantiation/common/instantia
 import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
 import { WorkbenchList } from '@/platform/list/browser/listService.js';
 import { withSeverityPrefix } from '@/platform/notification/common/notification.js';
-import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
 
 import { NotificationFocusedContext } from '@/workbench/common/contextkeys.js';
 import { INotificationViewItem, NotificationsPosition } from '@/workbench/common/notifications.js';
-import {
-    logNotificationExpansion,
-    logNotificationShown,
-    NotificationTelemetrySurface
-} from '@/workbench/common/notificationTelemetry.js';
 import { NOTIFICATIONS_BACKGROUND } from '@/workbench/common/theme.js';
 import { CopyNotificationMessageAction } from '@/workbench/browser/parts/notifications/notificationsActions.js';
 import { NotificationActionRunner } from '@/workbench/browser/parts/notifications/notificationsCommands.js';
@@ -39,7 +26,6 @@ import { NotificationRenderer, NotificationsListDelegate } from '@/ui/workbench/
 
 export interface INotificationsListOptions extends IListOptions<INotificationViewItem> {
     readonly widgetAriaLabel?: string;
-    readonly telemetrySurface?: NotificationTelemetrySurface;
     readonly getPosition?: () => NotificationsPosition;
 }
 
@@ -49,8 +35,6 @@ export class NotificationsList extends Disposable {
     private listDelegate: NotificationsListDelegate | undefined;
     private viewModel: INotificationViewItem[] = [];
     private isVisible: boolean | undefined;
-    private telemetryVisible = false;
-    private readonly visibilityUpdate = this._register(new MutableDisposable<IDisposable>());
 
     constructor(
         private readonly container: HTMLElement,
@@ -58,8 +42,7 @@ export class NotificationsList extends Disposable {
         @IInstantiationService
         private readonly instantiationService: IInstantiationService,
         @IContextMenuService
-        private readonly contextMenuService: IContextMenuService,
-        @ITelemetryService private readonly telemetryService: ITelemetryService
+        private readonly contextMenuService: IContextMenuService
     ) {
         super();
     }
@@ -77,7 +60,6 @@ export class NotificationsList extends Disposable {
             this.list.reveal(focusedIndex, focusRelativeTop);
         }
         this.list.setFocus(focus);
-        this.scheduleVisibilityUpdate();
     }
 
     show(): void {
@@ -98,9 +80,7 @@ export class NotificationsList extends Disposable {
         // List Container
         this.listContainer = $('.notifications-list-container');
 
-        const actionRunner = this._register(
-            this.instantiationService.createInstance(NotificationActionRunner, this.options.telemetrySurface)
-        );
+        const actionRunner = this._register(this.instantiationService.createInstance(NotificationActionRunner));
 
         // Notification Renderer
         const renderer = this.instantiationService.createInstance(
@@ -158,22 +138,8 @@ export class NotificationsList extends Disposable {
         // Toggle on double click
         this._register(
             list.onMouseDblClick((event) => {
-                if (event.element) {
-                    logNotificationExpansion(
-                        this.telemetryService,
-                        event.element,
-                        !event.element.expanded,
-                        this.options.telemetrySurface
-                    );
-                    event.element.toggle();
-                }
+                event.element?.toggle();
             })
-        );
-        this._register(list.onDidScroll(() => this.scheduleVisibilityUpdate()));
-        this._register(
-            addDisposableListener(getWindow(this.container).document, 'visibilitychange', () =>
-                this.scheduleVisibilityUpdate()
-            )
         );
 
         // Clear focus when DOM focus moves out
@@ -255,7 +221,6 @@ export class NotificationsList extends Disposable {
         if (this.isVisible && listHasDOMFocus) {
             list.domFocus();
         }
-        this.scheduleVisibilityUpdate();
     }
 
     updateNotificationHeight(item: INotificationViewItem): void {
@@ -267,63 +232,9 @@ export class NotificationsList extends Disposable {
         const [list, listDelegate] = assertReturnsAllDefined(this.list, this.listDelegate);
         list.updateElementHeight(index, listDelegate.getHeight(item));
         list.layout();
-        this.scheduleVisibilityUpdate();
-    }
-
-    /** Called after the owning surface finishes layout, not while toasts are being measured. */
-    setTelemetryVisibility(visible: boolean): void {
-        this.telemetryVisible = visible;
-        if (visible) {
-            this.scheduleVisibilityUpdate();
-        } else {
-            this.visibilityUpdate.clear();
-        }
-    }
-
-    private scheduleVisibilityUpdate(): void {
-        if (!this.telemetryVisible || !this.options.telemetrySurface || this.visibilityUpdate.value) {
-            return;
-        }
-        this.visibilityUpdate.value = scheduleAtNextAnimationFrame(getWindow(this.container), () => {
-            this.visibilityUpdate.clear();
-            this.reportVisibleNotifications();
-        });
-    }
-
-    private reportVisibleNotifications(): void {
-        const list = this.list;
-        const surface = this.options.telemetrySurface;
-        const targetWindow = getWindow(this.container);
-        if (
-            !list ||
-            !surface ||
-            !this.telemetryVisible ||
-            !this.container.isConnected ||
-            targetWindow.document.hidden ||
-            list.renderHeight <= 0
-        ) {
-            return;
-        }
-
-        const bounds = list.getHTMLElement().getBoundingClientRect();
-        const top = list.scrollTop + Math.max(0, -bounds.top);
-        const bottom = list.scrollTop + Math.min(list.renderHeight, targetWindow.innerHeight - bounds.top);
-        if (bounds.width <= 0 || bounds.right <= 0 || bounds.left >= targetWindow.innerWidth || bottom <= top) {
-            return;
-        }
-        for (let index = list.firstVisibleIndex; index < list.length; index++) {
-            const itemTop = list.getElementTop(index);
-            if (itemTop >= bottom) {
-                break;
-            }
-            if (itemTop + list.getElementHeight(index) > top) {
-                logNotificationShown(this.telemetryService, list.element(index), surface);
-            }
-        }
     }
 
     hide(): void {
-        this.setTelemetryVisibility(false);
         if (!this.isVisible || !this.list) {
             return; // already hidden
         }
@@ -364,7 +275,6 @@ export class NotificationsList extends Disposable {
             }
 
             this.list.layout();
-            this.scheduleVisibilityUpdate();
         }
     }
 

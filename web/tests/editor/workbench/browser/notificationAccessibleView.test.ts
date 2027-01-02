@@ -5,27 +5,20 @@
 
 import assert from 'assert';
 
+import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
+import { workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
+
 import { toAction } from '@/base/common/actions.js';
 import { asPromise } from '@/base/common/async.js';
 import { toDisposable } from '@/base/common/lifecycle.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import { IAccessibleViewService } from '@/platform/accessibility/browser/accessibleView.js';
 import { ICommandService } from '@/platform/commands/common/commands.js';
 import { IListService, WorkbenchList } from '@/platform/list/browser/listService.js';
 import { INotification, Severity } from '@/platform/notification/common/notification.js';
 import { NotificationText } from '@/platform/notification/common/notificationMessage.js';
-import {
-    NotificationActionTelemetryId,
-    NotificationTelemetryId,
-    withNotificationActionTelemetry
-} from '@/platform/notification/common/notificationTelemetry.js';
 import { IOpenerService } from '@/platform/opener/common/opener.js';
-import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
-
 import { NotificationAccessibleView } from '@/workbench/browser/parts/notifications/notificationAccessibleView.js';
 import { INotificationViewItem, NotificationsModel } from '@/workbench/common/notifications.js';
-import { TestNotificationTelemetryService } from '@web/tests/editor/workbench/common/testNotificationTelemetry.js';
-import { workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
 
 suite('NotificationAccessibleView', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();
@@ -37,8 +30,6 @@ suite('NotificationAccessibleView', () => {
         document.body.appendChild(container);
         store.add(toDisposable(() => container.remove()));
         const instantiationService = workbenchInstantiationService(undefined, store);
-        const telemetry = new TestNotificationTelemetryService();
-        instantiationService.stub(ITelemetryService, telemetry);
         const model = store.add(new NotificationsModel());
         const handles = [...notifications]
             .reverse()
@@ -92,7 +83,6 @@ suite('NotificationAccessibleView', () => {
         });
         const implementation = new NotificationAccessibleView();
         return {
-            telemetry,
             handle: handles[0],
             handles,
             opened,
@@ -111,56 +101,27 @@ suite('NotificationAccessibleView', () => {
     }
 
     for (const role of ['primary', 'secondary'] as const) {
-        test(`records accessible-view exposure and ${role} action once without collecting content`, async () => {
+        test(`runs the ${role} action once after reopening and advances`, async () => {
             let invoked = 0;
-            const action = withNotificationActionTelemetry(
-                toAction({ id: 'private ID', label: 'Private label', run: () => invoked++ }),
-                NotificationActionTelemetryId.Continue
-            );
+            const action = toAction({ id: 'continue', label: 'Continue', run: () => invoked++ });
             const notification = setupNotification([
-                {
-                    severity: Severity.Info,
-                    message: 'private message',
-                    telemetry: NotificationTelemetryId.AuthenticationContinue,
-                    actions: { [role]: [action] }
-                }
+                { severity: Severity.Info, message: 'private message', actions: { [role]: [action] } }
             ]);
             notification.createProvider().showing.dispose();
             const { provider } = notification.createProvider();
             await provider.actions!.find((candidate) => candidate.id === action.id)!.run();
-            assert.deepStrictEqual(
-                {
-                    invoked,
-                    shown: notification.telemetry.shown.map((event) => event.surface),
-                    actions: notification.telemetry.interactions.map((event) => [
-                        event.interaction,
-                        event.actionRole,
-                        event.actionId,
-                        event.surface
-                    ]),
-                    privatePayload: JSON.stringify(notification.telemetry.events).includes('private')
-                },
-                {
-                    invoked: 1,
-                    shown: ['accessibleView'],
-                    actions: [[`${role}Action`, role, 'continue', 'accessibleView']],
-                    privatePayload: false
-                }
-            );
+            assert.strictEqual(invoked, 1);
+            assert.strictEqual(notification.getNextCalls(), 1);
         });
     }
 
-    test('accessible-view clear is a dismissal, not progress cancellation or an automatic-close event', async () => {
+    test('clearing a progress notification advances the accessible view', async () => {
         const notification = setupNotification([
             { severity: Severity.Info, message: 'Progress', progress: { infinite: true } }
         ]);
         const { provider } = notification.createProvider();
         await provider.actions!.find((action) => action.id === 'clearNotification')!.run();
-        notification.handle.close();
-        assert.deepStrictEqual(
-            notification.telemetry.interactions.map((event) => [event.interaction, event.surface]),
-            [['dismiss', 'accessibleView']]
-        );
+        assert.strictEqual(notification.getNextCalls(), 1);
     });
 
     test('releases close listeners when show resources are disposed while the notification survives', () => {

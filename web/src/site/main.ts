@@ -1,7 +1,7 @@
 import { flushSync, mount, unmount } from 'svelte';
 
 import { api, ApiError, read } from '@/lib/api';
-import { appearanceCacheKey, clearAppearanceCache } from '@/lib/appearance';
+import { applyAppearance } from '@/lib/appearance';
 import { zCurrentUser, zUserOrganizationMembership } from '@/lib/generated/platform-api-v1/zod.gen';
 import Profile from '@/site/dialogs/Profile.svelte';
 import { openSettings } from '@/site/dialogs/settings';
@@ -92,7 +92,6 @@ let request: AbortController;
 let accountLoaded = false;
 
 function setUser(value: User | null) {
-    if (!value) clearAppearanceCache();
     if (user?.id !== value?.id) {
         if (user) clearShell();
         organizations = [];
@@ -112,12 +111,7 @@ function setUser(value: User | null) {
           }
         : undefined;
     account.dispatchEvent(new Event('change'));
-    const theme = value?.theme ?? 'system';
-    if (theme === 'system') delete document.documentElement.dataset.theme;
-    else document.documentElement.dataset.theme = theme;
-    try {
-        if (value) localStorage.setItem(appearanceCacheKey, JSON.stringify({ theme }));
-    } catch {}
+    applyAppearance(value?.theme);
 }
 
 function navigate(href: string, replace = false) {

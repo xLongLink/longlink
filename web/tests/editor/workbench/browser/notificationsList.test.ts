@@ -243,7 +243,7 @@ suite('Notification center transitions', () => {
             const toastContainer = document.createElement('div');
             container.appendChild(toastContainer);
             const toast = store.add(
-                instantiationService.createInstance(NotificationsList, toastContainer, { telemetrySurface: 'toast' })
+                instantiationService.createInstance(NotificationsList, toastContainer, {})
             );
             toast.show();
             toast.layout(450);

@@ -200,7 +200,7 @@
 </nav>
 <nav id="editor-options" class="row-start-2 overflow-auto" aria-label="Sidebar options" hidden={!group}>
     {#if group}
-        {#if group.kind === 'admin' || (group.kind === 'people' && group.entries[0].current)}
+        {#if group.kind === 'admin' || (group.kind === 'people' && model.route.panel === 'members')}
             {#if model.directory}
                 <div class="contents" {@attach model.directory}></div>
             {:else}

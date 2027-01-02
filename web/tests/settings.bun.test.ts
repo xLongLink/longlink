@@ -766,16 +766,20 @@ it('keeps a rejected account edit and retries it without sending unrelated user 
     vi.stubGlobal('fetch', fetch);
     render(view(Profile, { user, saved }), root);
     const input = root.querySelector('input')!;
-    input.value = ' New ';
-    const submit = root.querySelector('button')!;
+    expect(root.querySelector('button')).toBeNull();
     // Act
-    submit.click();
+    input.value = ' New ';
+    input.dispatchEvent(new Event('change', { bubbles: true }));
     await vi.waitFor(() => expect(root.textContent).toContain('Name unavailable'));
     expect(input.value).toBe(' New ');
     expect(saved).not.toHaveBeenCalled();
-    submit.click();
+    const retry = root.querySelector('button')!;
+    expect(retry.textContent).toBe('Retry');
+    retry.click();
     // Assert
     await vi.waitFor(() => expect(saved).toHaveBeenCalledWith({ ...user, name: 'New' }));
+    expect(root.querySelector('button')).toBeNull();
+    expect(fetch).toHaveBeenCalledTimes(2);
     expect(fetch).toHaveBeenLastCalledWith(
         '/api/v1/me',
         expect.objectContaining({ method: 'PATCH', body: JSON.stringify({ name: 'New', theme: 'system' }) })

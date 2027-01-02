@@ -5,10 +5,17 @@
     import { message } from '@/site/forms';
     let {
         submit,
+        autosave = false,
         label,
         question,
         children
-    }: { submit: (data: FormData) => Promise<void>; label?: string; question?: string; children?: Snippet } = $props();
+    }: {
+        submit: (data: FormData) => Promise<void>;
+        autosave?: boolean;
+        label?: string;
+        question?: string;
+        children?: Snippet;
+    } = $props();
 
     let pending = $state(false);
     let failure = $state('');
@@ -17,7 +24,7 @@
         event.preventDefault();
         if (pending || (question && !confirm(question))) return;
         const target = event.currentTarget as HTMLFormElement;
-        const data = new FormData(target, event.submitter);
+        const data = new FormData(target, autosave ? null : event.submitter);
         failure = '';
         pending = true;
         try {
@@ -32,10 +39,10 @@
     }
 </script>
 
-<form onsubmit={send}>
+<form onsubmit={send} onchange={autosave ? (event) => event.currentTarget.requestSubmit() : undefined}>
     <fieldset disabled={pending}>
         {@render children?.()}
-        {#if label}
+        {#if label && (!autosave || failure)}
             <button type="submit">{label}</button>
         {/if}
     </fieldset>

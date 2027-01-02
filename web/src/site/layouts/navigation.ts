@@ -81,9 +81,7 @@ export function navigation(
         const base = `/orgs/${encodeURIComponent(id)}/settings`;
         for (const group of organizationGroups) {
             groups.push({
-                kind: group.entries[0][0] === 'members' ? 'people' : 'links',
-                label: group.label,
-                icon: group.icon,
+                ...group,
                 entries: group.entries.map(([value, label, icon]) => ({
                     label,
                     icon,
