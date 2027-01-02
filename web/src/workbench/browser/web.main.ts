@@ -465,6 +465,16 @@ export class BrowserMain extends Disposable {
         );
 
         if (preferences) {
+            const applyPreference = (event: globalThis.Event) => {
+                const key: unknown = (event as CustomEvent).detail;
+                if (typeof key !== 'string' || !preferences.keys.includes(key)) return;
+                const value = preferences.values[key];
+                if (configurationService.inspect(key).userLocalValue === value) return;
+                void configurationService.updateValue(key, value, ConfigurationTarget.USER_LOCAL)
+                    .catch(error => logService.error(toError(error)));
+            };
+            preferences.addEventListener('change', applyPreference);
+            this._register(toDisposable(() => preferences.removeEventListener('change', applyPreference)));
             this._register(configurationService.onDidChangeConfiguration(event => {
                 if (event.source !== ConfigurationTarget.USER) return;
                 for (const key of event.affectedKeys) {

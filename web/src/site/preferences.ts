@@ -1,7 +1,7 @@
 import { api } from '@/lib/api';
 import { zCurrentUser, zEditorPreferences } from '@/lib/generated/platform-api-v1/zod.gen';
 
-export class Preferences {
+export class Preferences extends EventTarget {
     readonly keys = Object.keys(zEditorPreferences.shape);
     values: Record<string, unknown> = {};
     private pending: Record<string, unknown> = {};
@@ -13,6 +13,7 @@ export class Preferences {
         private readonly id: string,
         values: Record<string, unknown>
     ) {
+        super();
         this.load(values);
         window.addEventListener('online', this.save, { signal: this.controller.signal });
         window.addEventListener('pagehide', this.save, { signal: this.controller.signal });
@@ -33,6 +34,7 @@ export class Preferences {
         const patch = zEditorPreferences.safeParse({ [key]: value ?? null });
         if (!patch.success) return;
         this.values[key] = value;
+        this.dispatchEvent(new CustomEvent('change', { detail: key }));
         Object.assign(this.pending, patch.data);
         window.clearTimeout(this.timer);
         this.timer = window.setTimeout(this.save, 300);

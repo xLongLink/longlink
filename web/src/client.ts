@@ -1,9 +1,9 @@
 import { getGitCommitDate } from '@web/scripts/editor/core/date' with { type: 'macro' };
 import { getVersion } from '@web/scripts/editor/core/getVersion' with { type: 'macro' };
 
-import type { Session, SettingsSession, WorkspaceWindow } from '@/workbench/browser/session';
+import type { Session, WorkspaceWindow } from '@/workbench/browser/session';
 
-async function open(session: Session | SettingsSession) {
+async function open(session: Session) {
     const out = new URL('./out/', location.href).href;
     Object.assign(globalThis, { _VSCODE_FILE_ROOT: out });
     if (import.meta.hot) {
@@ -41,7 +41,6 @@ if (import.meta.hot) {
     };
     import.meta.hot.accept(reload);
     workspace.startWorkspace = async (session) => {
-        if (!('project' in session)) return open(session);
         await open({
             ...session,
             onReady: (editor) => {

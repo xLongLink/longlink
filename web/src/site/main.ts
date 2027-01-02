@@ -124,7 +124,7 @@ function shell(path: string, error = false, directory?: SidebarModel['directory'
         navigate,
         href: location.href,
         createOrganization,
-        settings: () => openSettings(account),
+        settings: (editorSettings) => openSettings(account, editorSettings),
         signIn: account.signIn,
         signOut: account.signOut
     };
@@ -195,7 +195,7 @@ async function route(refresh = false) {
         render(html`<p role="status">Loading…</p>`, target);
     try {
         if (home && accountLoaded && !refresh) return;
-        if (editor || path === '/login') {
+        if ((editor && (!accountLoaded || refresh)) || path === '/login') {
             accountLoaded = false;
             await loadAccount(signal);
             signal.throwIfAborted();
@@ -207,13 +207,15 @@ async function route(refresh = false) {
             if (!signal.aborted) render(html`<main class="settings auth">${page}</main>`, root);
             return;
         }
-        if (user) {
+        if (user && !accountLoaded) {
             const rows = await read('/api/v1/me/organizations', zUserOrganizationMembership.array(), signal);
             signal.throwIfAborted();
             organizations = rows.map((row) => row.organization);
         }
-        accountLoaded = true;
-        shell(path);
+        if (!accountLoaded) {
+            accountLoaded = true;
+            shell(path);
+        }
         if (home) return;
         if (!user) {
             render(html`<button @click=${account.signIn}>Sign in</button>`, target);
@@ -230,8 +232,10 @@ async function route(refresh = false) {
             user,
             organizations,
             signal,
-            navigate: (href) => {
-                if (!signal.aborted) navigate(href);
+            navigate: (href, options) => {
+                if (signal.aborted) return;
+                if (options?.refresh) accountLoaded = false;
+                navigate(href);
             },
             refresh: async () => {
                 if (!signal.aborted) await route(true);
