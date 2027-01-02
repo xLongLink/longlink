@@ -197,7 +197,7 @@
                 color: light-dark(#ad4900, #ffb579);
             }
         }
-        > x-workspaces > iframe[data-workspace] {
+        > x-workspaces > [data-workspace] {
             width: 100%;
             height: 100%;
             border: none;
@@ -210,7 +210,7 @@
             min-height: 100%;
         }
     }
-    &:has(iframe[data-workspace]:not([hidden])) {
+    &:has(x-workspaces > [data-workspace]:not([hidden])) {
         grid-template-columns: minmax(0, 1fr);
         x-editor-sidebar {
             position: fixed;

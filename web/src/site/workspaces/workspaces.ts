@@ -51,7 +51,6 @@ export class Workspaces extends LitElement {
             this.active = undefined;
             this.error = '';
         }
-        if (!this.host.home) this.active = undefined;
     }
 
     protected override createRenderRoot() {
@@ -64,8 +63,7 @@ export class Workspaces extends LitElement {
     }
 
     private visible(editor: Workspace) {
-        const owner = this.host.organizations.find((org) => org.id === editor.organization);
-        return (owner?.id ?? '') === this.host.organization;
+        return editor.organization === this.host.organization;
     }
 
     private select(editor?: Workspace) {
@@ -82,8 +80,9 @@ export class Workspaces extends LitElement {
             );
         }
         if (!editor) {
+            const { user, organization } = this.host;
             const workspace = await discover(origin, secret, signal);
-            if (signal.aborted) return;
+            if (signal.aborted || user !== this.host.user || organization !== this.host.organization) return;
             editor = this.open({ origin, secret, workspace });
             this.editors.set(origin, editor);
             if (!this.recent.includes(origin)) {
@@ -104,14 +103,10 @@ export class Workspaces extends LitElement {
             this.error = message;
             this.requestUpdate();
         };
-        const session: Session = {
+        const session = {
             project,
             account: this.host.account,
             projects: () => this.select(),
-            connected: (online) => {
-                editor.online = online;
-                this.requestUpdate();
-            },
             close: () => {
                 if (confirm(`Close ${project.workspace.name}? Unsaved edits will be lost.`)) close();
             }
@@ -138,19 +133,14 @@ export class Workspaces extends LitElement {
         });
         const current = this.current;
         if (this.host.home)
-            document.title = `${this.host.user ? (current?.frame.title ?? 'Connected editors') : 'Document viewer'} | LongLink`;
-        for (const editor of this.editors.values()) {
-            const visible = editor === current && editor.ready;
-            if (visible && !editor.frame.hidden) continue;
-            editor.frame.hidden = !visible;
-            if (visible) editor.frame.contentWindow?.focus();
-        }
+            document.title = `${this.host.user ? (current?.element.title ?? 'Connected editors') : 'Document viewer'} | LongLink`;
+        for (const editor of this.editors.values()) editor.setVisible(editor === current && editor.ready);
     }
 
     private get visibleEditors() {
         return [...this.editors.values()]
             .filter((editor) => this.visible(editor))
-            .map(({ project, online }) => ({ name: project.workspace.name, origin: project.origin, online }));
+            .map(({ name, origin, online }) => ({ name, origin, online }));
     }
 
     private connection() {
@@ -179,7 +169,7 @@ export class Workspaces extends LitElement {
             ${repeat(
                 this.editors.values(),
                 (editor) => editor,
-                (editor) => editor.frame
+                (editor) => editor.element
             )}
         `;
     }

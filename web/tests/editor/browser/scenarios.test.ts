@@ -179,6 +179,30 @@ test('workbench account navigation opens settings and returns to the live projec
     expect(await page.locator('iframe[data-workspace]').count()).toBe(1);
 });
 
+test('back from organizations restores the active editor without restarting the session', async () => {
+    // Arrange
+    const project = await connect(port, token);
+    await project.getByRole('treeitem', { name: 'example.txt' }).dblclick();
+    const line = project.locator('.view-lines .view-line').filter({ hasText: 'browser fixture' }).first();
+    await line.waitFor();
+    await page.route('**/api/v1/me/invitations', route => route.fulfill({ json: [] }));
+    const loads: string[] = [];
+    page.on('request', request => {
+        const path = new URL(request.url()).pathname;
+        if (['/editor/workspace.html', '/api/v1/me', '/api/v1/me/organizations'].includes(path)) loads.push(path);
+    });
+
+    // Act
+    await project.locator('.action-label.has-avatar').click();
+    await page.getByRole('link', { name: 'Organizations', exact: true }).click();
+    await page.getByRole('heading', { name: 'Invitations' }).waitFor();
+    await page.goBack();
+
+    // Assert
+    await line.waitFor();
+    expect(loads).toEqual([]);
+});
+
 test('account and editor settings share a dialog without a connected project', async () => {
     // Arrange
     const originalUrl = page.url();
