@@ -697,6 +697,31 @@ test('switching organizations from the workbench keeps the original project scop
     await project.getByRole('tab', { name: /^Explorer/ }).waitFor();
 });
 
+test('lost membership keeps the project hidden until explicitly closed', async () => {
+    const organization = { id: crypto.randomUUID(), name: 'Acme', status: 'running' };
+    await page.route('**/api/v1/me/organizations', route => route.fulfill({ json: [{ organization, role: 'owner' }] }), { times: 1 });
+    await page.goto(new URL(`/?organization=${organization.id}`, server.url).href);
+    await page.getByLabel('Switch organization').locator('option:checked').filter({ hasText: 'Acme' }).waitFor({ state: 'attached' });
+    await connect(port);
+    await page.evaluate(() => document.querySelector('.editor-shell')!.dispatchEvent(new Event('unauthorized', { bubbles: true })));
+    const close = page.getByRole('button', { name: /Close unavailable project/ });
+    await close.waitFor();
+    const frame = page.locator('iframe[data-workspace]');
+    expect(await frame.isVisible()).toBe(false);
+    page.once('dialog', dialog => dialog.dismiss());
+    await close.click();
+    expect(await frame.count()).toBe(1);
+    await page.route('**/api/v1/me/organizations', route => route.fulfill({ json: [{ organization, role: 'owner' }] }), { times: 1 });
+    await page.evaluate(() => document.querySelector('.editor-shell')!.dispatchEvent(new Event('unauthorized', { bubbles: true })));
+    await close.waitFor({ state: 'detached' });
+    await frame.waitFor();
+    await page.evaluate(() => document.querySelector('.editor-shell')!.dispatchEvent(new Event('unauthorized', { bubbles: true })));
+    await close.waitFor();
+    page.once('dialog', dialog => dialog.accept());
+    await close.click();
+    await frame.waitFor({ state: 'detached' });
+});
+
 test('sign out can discard preferences after a failed sync', async () => {
     // Arrange
     await page.route('**/api/v1/me', route => route.request().method() === 'PATCH'
@@ -1192,6 +1217,16 @@ test('only the latest overlapping focus can complete sign-in', async () => {
     expect(requests).toEqual(['/api/v1/me', '/api/v1/me', '/api/v1/me/organizations']);
 });
 
+test('dismissing sign-in from settings returns to the guest editor', async () => {
+    await page.route('**/api/v1/me', route => route.fulfill({ status: 401 }));
+    await page.route('**/api/v1/auth/oauth', route => route.fulfill({ json: { github: false, google: false } }));
+    await page.goto(new URL('/user/settings', server.url).href);
+    await page.getByRole('dialog', { name: 'Sign in' }).waitFor();
+    await page.keyboard.press('Escape');
+    await page.frameLocator('iframe[title="Sample project"]').getByRole('tab', { name: 'index.html' }).waitFor();
+    expect(new URL(page.url()).pathname).toBe('/');
+});
+
 test('the landing page opens the sign-in dialog', async () => {
     // Arrange
     await page.route('**/api/v1/me', route => route.fulfill({ status: 401 }));
@@ -1223,6 +1258,15 @@ test('the landing page previews unsaved HTML without running scripts', async () 
     await toggle.click();
 
     // Assert
+    await landing.getByRole('heading', { name: 'Draft' }).waitFor();
+    page.once('dialog', dialog => dialog.accept());
+    await page.evaluate(() => {
+        history.pushState(null, '', '/user/organizations');
+        window.dispatchEvent(new PopStateEvent('popstate'));
+    });
+    await page.getByRole('dialog', { name: 'Sign in' }).waitFor();
+    await page.keyboard.press('Escape');
+    await page.goBack();
     await landing.getByRole('heading', { name: 'Draft' }).waitFor();
 });
 

@@ -246,9 +246,15 @@
                         <span class="truncate">{name}</span>
                     </button>
                 {/each}
-            {:else}
+            {:else if !connections?.unavailable?.length}
                 <p class="px-3 py-2 text-muted-foreground">No open projects</p>
             {/if}
+            {#each connections?.unavailable ?? [] as editor}
+                <button title="Restore organization access to resume editing" onclick={editor.close}>
+                    <i aria-hidden="true" class="codicon codicon-close"></i>
+                    <span class="truncate">Close unavailable project: {editor.title}</span>
+                </button>
+            {/each}
         {:else if group.kind === 'organizations'}
             <div class="flex items-center justify-between pl-3 leading-8 font-medium">
                 {group.label}

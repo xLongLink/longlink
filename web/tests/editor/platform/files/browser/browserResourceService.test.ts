@@ -19,7 +19,7 @@ suite('BrowserResourceService', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();
     const resource = URI.parse('browser-resource-test://connection/project/style.css?metadata=original#section');
 
-    function createService(provider?: (id: string, resource: URI) => URI, read?: () => Promise<VSBuffer>) {
+    function createService(read?: () => Promise<VSBuffer>) {
         const reads: URI[] = [];
         const fileService = new (class extends mock<IFileService>() {
             override async readFile(uri: URI): Promise<IFileContent> {
@@ -38,82 +38,28 @@ suite('BrowserResourceService', () => {
                 };
             }
         })();
-        const service = store.add(new BrowserResourceService(provider, fileService));
+        const service = store.add(new BrowserResourceService(fileService));
         return { service, reads };
     }
 
-    const provider = (id: string, original: URI) =>
-        URI.from({
-            scheme: 'https',
-            authority: 'workbench.test',
-            path: '/resource',
-            query: new URLSearchParams({ resourceId: id }).toString(),
-            fragment: original.fragment
-        });
-
-    test('opts in schemes without changing other browser resources', async () => {
-        const { service, reads } = createService(provider);
+    test('only registered schemes are accessible to the registering service', () => {
+        const { service, reads } = createService();
+        const other = createService();
         const http = URI.parse('https://example.com/image.png');
-        assert.deepStrictEqual(
-            {
-                file: service.resolve(resource),
-                http: service.resolve(http),
-                browserHttp: FileAccess.uriToBrowserUri(http).toString(),
-                unknown: await service.read('unknown'),
-                reads
-            },
-            { file: undefined, http: undefined, browserHttp: http.toString(), unknown: undefined, reads: [] }
-        );
-    });
-
-    test('FileAccess uses a window-issued ID and preserves the full filesystem URI on reads', async () => {
-        const { service, reads } = createService(provider);
-        store.add(service.registerScheme(resource.scheme));
-        const browserUri = FileAccess.uriToBrowserUri(resource);
-        const id = new URLSearchParams(browserUri.query).get('resourceId')!;
-        const result = await service.read(id);
-        const resolved = await FileAccess.resolveBrowserUri(resource)!;
-        resolved.dispose();
-        assert.deepStrictEqual(
-            {
-                browserScheme: browserUri.scheme,
-                fragment: browserUri.fragment,
-                stable: resolved.object.toString() === browserUri.toString(),
-                content: result?.content.toString(),
-                mime: result?.mimeType,
-                reads: reads.map((uri) => uri.toString())
-            },
-            {
-                browserScheme: 'https',
-                fragment: 'section',
-                stable: true,
-                content: 'css',
-                mime: 'text/css',
-                reads: [resource.toString()]
-            }
-        );
-    });
-
-    test('IDs are scoped to their issuing window and revoked when the scheme is unregistered', async () => {
-        const { service, reads } = createService(provider);
         const registration = store.add(service.registerScheme(resource.scheme));
-        const browserUri = FileAccess.uriToBrowserUri(resource);
-        const id = new URLSearchParams(browserUri.query).get('resourceId')!;
-        const otherWindow = createService(provider);
-        const otherRead = await otherWindow.service.read(id);
+
+        assert.strictEqual(other.service.resolve(resource), undefined);
+        assert.strictEqual(service.resolve(http), undefined);
+        assert.strictEqual(FileAccess.uriToBrowserUri(http).toString(), http.toString());
         registration.dispose();
-        assert.deepStrictEqual(
-            {
-                otherRead,
-                revokedRead: await service.read(id),
-                restored: FileAccess.uriToBrowserUri(resource).toString(),
-                reads
-            },
-            { otherRead: undefined, revokedRead: undefined, restored: resource.toString(), reads: [] }
-        );
+
+        assert.strictEqual(service.resolve(resource), undefined);
+        assert.strictEqual(FileAccess.resolveBrowserUri(resource), undefined);
+        assert.deepStrictEqual(reads, []);
+        assert.deepStrictEqual(other.reads, []);
     });
 
-    test('web fallback shares object URLs and releases them after the last consumer', async () => {
+    test('shares object URLs and releases them after the last consumer', async () => {
         const { service, reads } = createService();
         store.add(service.registerScheme(resource.scheme));
         const [first, second] = await Promise.all([
@@ -129,10 +75,10 @@ suite('BrowserResourceService', () => {
             {
                 same: first.object.toString() === second.object.toString(),
                 body: await response.text(),
-                mime: response.headers.get('content-type'),
-                reads: reads.length
+                mime: response.headers.get('content-type')?.split(';')[0],
+                reads: reads.map((uri) => uri.toString())
             },
-            { same: true, body: 'css', mime: 'text/css', reads: 1 }
+            { same: true, body: 'css', mime: 'text/css', reads: [resource.toString()] }
         );
         second.dispose();
         await timeout(0);
@@ -151,7 +97,7 @@ suite('BrowserResourceService', () => {
 
     test('disposal while reading does not create an object URL', async () => {
         const pending = new DeferredPromise<VSBuffer>();
-        const { service } = createService(undefined, () => pending.p);
+        const { service } = createService(() => pending.p);
         store.add(service.registerScheme(resource.scheme));
         const resolving = service.resolve(resource)!;
         service.dispose();
@@ -160,7 +106,7 @@ suite('BrowserResourceService', () => {
     });
 
     test('read failures are propagated rather than cached as successful resources', async () => {
-        const { service, reads } = createService(undefined, () => {
+        const { service, reads } = createService(() => {
             return Promise.reject(new Error('Access denied'));
         });
         store.add(service.registerScheme(resource.scheme));

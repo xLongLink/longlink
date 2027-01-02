@@ -19,6 +19,7 @@
         )
     );
     let sidebar: ReturnType<typeof Sidebar>;
+    let guest = $state.raw<ReturnType<typeof Guest>>();
     let workspaces = $state.raw<ReturnType<typeof Workspaces>>();
     let organization = $state.raw<{ user: string }>();
     export function lock() {
@@ -52,7 +53,7 @@
         sidebar?.showMenu(settings);
     }
     export function hasDirty() {
-        return workspaces?.hasDirty() ?? false;
+        return Boolean(workspaces?.hasDirty() || guest?.hasDirty());
     }
 </script>
 
@@ -78,8 +79,8 @@
                 {#key shell.host.user}
                     <Workspaces bind:this={workspaces} host={shell.host} model={shell.model} locked={shell.locked} />
                 {/key}
-            {:else if shell.model.route.home}
-                <Guest account={shell.host.account} />
+            {:else if shell.model.route.home || guest}
+                <Guest bind:this={guest} account={shell.host.account} visible={shell.model.route.home} />
             {/if}
         </x-workspaces>
 

@@ -9,6 +9,41 @@
         owner,
         cards
     }: { base: string; page: Page; owner: boolean; cards?: ReturnType<typeof schema.zPaymentCard.parse>[] } = $props();
+
+    let blocked = $state(false);
+
+    function refreshCards() {
+        void page.refresh();
+    }
+
+    async function checkout() {
+        const { signal } = page;
+        if (signal.aborted) return;
+        const tab = window.open('', '_blank');
+        if (!tab || tab.closed) {
+            blocked = true;
+            return;
+        }
+        blocked = false;
+
+        const close = () => tab.close();
+        signal.addEventListener('abort', close);
+        try {
+            tab.opener = null;
+            const response = await api(`${base}/cards/checkout`, 'POST', undefined, signal);
+            const { url } = schema.zPaymentRedirect.parse(await response.json());
+            if (signal.aborted || tab.closed) return;
+            if (!/^https?:\/\//i.test(url)) throw new Error('Invalid checkout URL');
+            tab.location.replace(url);
+            window.addEventListener('focus', refreshCards, { once: true, signal });
+        } catch (error) {
+            if (signal.aborted) return;
+            close();
+            throw error;
+        } finally {
+            signal.removeEventListener('abort', close);
+        }
+    }
 </script>
 
 {#if !owner}
@@ -19,13 +54,10 @@
     <p>Card registration is disabled.</p>
 {:else}
     <h1>Payment methods</h1>
-    <Form
-        label="Add card"
-        submit={async () => {
-            const response = await api(`${base}/cards/checkout`, 'POST', undefined, page.signal);
-            location.assign(schema.zPaymentRedirect.parse(await response.json()).url);
-        }}
-    />
+    <Form label="Add card" submit={checkout} />
+    {#if blocked}
+        <p role="alert">Allow pop-ups for this site and try again.</p>
+    {/if}
 
     {#each cards as card}
         <section>

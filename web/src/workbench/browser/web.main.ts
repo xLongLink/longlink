@@ -355,7 +355,7 @@ export class BrowserMain extends Disposable {
             this._register(fileService.registerProvider(recovery.root.scheme, recovery.provider));
         }
 
-        const browserResourceService = this._register(new BrowserResourceService(undefined, fileService));
+        const browserResourceService = this._register(new BrowserResourceService(fileService));
         if (this.configuration.sampleWorkspace) {
             this._register(browserResourceService.registerScheme('vswork'));
         }

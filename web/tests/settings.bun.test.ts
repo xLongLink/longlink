@@ -12,6 +12,7 @@ import Sidebar from '@/site/layouts/Sidebar.svelte';
 import { resolveRoute } from '@/site/paths';
 import { Preferences } from '@/site/preferences';
 import { auth } from '@/site/routes/auth';
+import Cards from '@/site/routes/orgs/Cards.svelte';
 import { people } from '@/site/routes/orgs/people';
 import { type Page, settings } from '@/site/routes/settings';
 import { type View, view } from '@/site/view';
@@ -736,6 +737,86 @@ it('edits compute capacity in display units while preserving database and storag
     // Assert
     await vi.waitFor(() => expect(context.refresh).toHaveBeenCalledOnce());
     expect(update).toEqual({ ...allocation, compute_cpu_millicores: 1250 });
+});
+
+it('retries blocked card checkout in a separate tab and leaves the editor open', async () => {
+    // Arrange
+    const root = mount();
+    const context = page();
+    const original = location.href;
+    const url = 'https://checkout.stripe.com/session';
+    const tab = { opener: window, location: { replace: vi.fn() }, close: vi.fn() };
+    vi.stubGlobal('open', vi.fn().mockReturnValueOnce(null).mockReturnValueOnce(tab));
+    const fetch = vi.fn(async () => Response.json({ url }));
+    vi.stubGlobal('fetch', fetch);
+    render(view(Cards, { base, page: context, owner: true, cards: [] }), root);
+    const button = root.querySelector('button')!;
+    // Act
+    button.click();
+    await vi.waitFor(() => expect(root.textContent).toContain('Allow pop-ups'));
+    expect(fetch).not.toHaveBeenCalled();
+    button.click();
+    // Assert
+    expect(tab.opener).toBeNull();
+    expect(fetch).toHaveBeenCalledWith(
+        `${base}/cards/checkout`,
+        expect.objectContaining({ method: 'POST', signal: context.signal, body: undefined })
+    );
+    await vi.waitFor(() => expect(tab.location.replace).toHaveBeenCalledWith(url));
+    expect(location.href).toBe(original);
+    expect(root.textContent).not.toContain('Allow pop-ups');
+    expect(context.refresh).not.toHaveBeenCalled();
+    window.dispatchEvent(new Event('focus'));
+    window.dispatchEvent(new Event('focus'));
+    expect(context.refresh).toHaveBeenCalledOnce();
+});
+
+it('leaves redirected checkout open and cancels the return refresh when leaving settings', async () => {
+    // Arrange
+    const root = mount();
+    const controller = new AbortController();
+    const context = { ...page(), signal: controller.signal };
+    const tab = { location: { replace: vi.fn() }, close: vi.fn() };
+    vi.stubGlobal('open', () => tab);
+    vi.stubGlobal('fetch', async () => Response.json({ url: 'https://example.org/settings#payment-methods' }));
+    render(view(Cards, { base, page: context, owner: true, cards: [] }), root);
+    // Act
+    root.querySelector('button')!.click();
+    await vi.waitFor(() => expect(tab.location.replace).toHaveBeenCalledOnce());
+    controller.abort();
+    window.dispatchEvent(new Event('focus'));
+    // Assert
+    expect(context.refresh).not.toHaveBeenCalled();
+    expect(tab.close).not.toHaveBeenCalled();
+});
+
+it.each(['abort', 'failure'])('closes the pending checkout tab on %s', async (reason) => {
+    // Arrange
+    const root = mount();
+    const controller = new AbortController();
+    const context = { ...page(), signal: controller.signal };
+    const tab = { location: { replace: vi.fn() }, close: vi.fn() };
+    vi.stubGlobal('open', () => tab);
+    const request = Promise.withResolvers<Response>();
+    vi.stubGlobal('fetch', () => request.promise);
+    render(view(Cards, { base, page: context, owner: true, cards: [] }), root);
+    // Act
+    root.querySelector('button')!.click();
+    await tick();
+    if (reason === 'abort') {
+        controller.abort();
+        expect(tab.close).toHaveBeenCalledOnce();
+        request.resolve(Response.json({ url: 'https://checkout.stripe.com/late' }));
+    } else {
+        request.resolve(Response.json({ detail: 'Checkout unavailable' }, { status: 503 }));
+    }
+    // Assert
+    await vi.waitFor(() => expect(root.querySelector('fieldset')!.disabled).toBe(false));
+    expect(tab.close).toHaveBeenCalledOnce();
+    expect(tab.location.replace).not.toHaveBeenCalled();
+    window.dispatchEvent(new Event('focus'));
+    expect(context.refresh).not.toHaveBeenCalled();
+    expect(root.querySelector('[role=alert]')!.textContent).toBe(reason === 'abort' ? '' : 'Checkout unavailable');
 });
 
 it.each(['invoices', 'payment-methods'])(

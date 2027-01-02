@@ -55,7 +55,7 @@ const account: Session['account'] & { user?: { administrator: boolean } } = Obje
             dispose();
         };
     },
-    signIn: () => signIn((verified) => route(true, verified)),
+    signIn: () => promptSignIn(),
     signOut: async () => {
         const owner = user?.id;
         if (!owner || root.hidden || root.inert) return;
@@ -91,9 +91,21 @@ let organizations: SidebarModel['organizations'] = [];
 let request: AbortController;
 let accountLoaded = false;
 
+function confirmSampleClose() {
+    return !app?.hasDirty() || confirm('Close the sample project when you sign in? Unsaved changes will be lost.');
+}
+
+function promptSignIn(refresh: (verified: User) => Promise<void> = (verified) => route(true, verified)) {
+    if (!confirmSampleClose()) {
+        if (!resolveRoute(location).home) navigate('/', true);
+        return;
+    }
+    signIn(refresh);
+}
+
 function setUser(value: User | null) {
     if (user?.id !== value?.id) {
-        if (user) clearShell();
+        clearShell();
         organizations = [];
         preferences?.dispose();
         preferences = value ? new Preferences(value.id, value.preferences ?? {}) : undefined;
@@ -228,7 +240,7 @@ async function route(refresh = false, verified?: User) {
         await load(home, signal, refresh, verified);
         if (signal.aborted) return;
         if (user) return openSettings(account);
-        signIn(async (verified) => {
+        promptSignIn(async (verified) => {
             if (signal.aborted) return route(true, verified);
             await load(home, signal, true, verified);
             if (!signal.aborted && user) openSettings(account);
@@ -251,7 +263,14 @@ async function load(target: SiteRoute, signal: AbortSignal, refresh = false, ver
             accountLoaded = false;
             const value = verified ?? (await loadAccount(signal));
             signal.throwIfAborted();
-            if (value?.id !== user?.id && lockEditors()) return;
+            if (value?.id !== user?.id) {
+                if (lockEditors()) return;
+                if (!user && !verified && !confirmSampleClose()) {
+                    accountLoaded = true;
+                    navigate('/', true);
+                    return;
+                }
+            }
             setUser(value);
         }
         if (!editor) {
@@ -261,7 +280,10 @@ async function load(target: SiteRoute, signal: AbortSignal, refresh = false, ver
             if (!signal.aborted) renderStatus(view(Status, { page }));
             return;
         }
-        if (user && !accountLoaded) await loadMemberships(signal, user.id);
+        if (user && !accountLoaded) {
+            if (!app) renderStatus(loading);
+            await loadMemberships(signal, user.id);
+        }
         signal.throwIfAborted();
         if (!accountLoaded) {
             accountLoaded = true;

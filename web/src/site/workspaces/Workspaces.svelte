@@ -15,7 +15,11 @@
         status: { online: boolean; hasDirty?: () => boolean };
         fail(message: string): void;
     };
-    type Props = { host: WorkspaceHost; model: Pick<SidebarModel, 'id' | 'route' | 'navigate'>; locked?: boolean };
+    type Props = {
+        host: WorkspaceHost;
+        model: Pick<SidebarModel, 'id' | 'route' | 'navigate' | 'organizations'>;
+        locked?: boolean;
+    };
     let { host, model, locked }: Props = $props();
     const connecting = $derived(!locked && model.route.connecting);
     const editors = new SvelteMap<string, Workspace>();
@@ -27,8 +31,7 @@
     }
 
     function visible(editor: Workspace) {
-        const { accountId, organization } = editor.session.project;
-        return accountId === host.user && organization === model.id;
+        return editor.session.project.organization === model.id;
     }
 
     function select(editor?: Workspace) {
@@ -97,6 +100,12 @@
             }))
     );
     export const connections: EditorList = {
+        get unavailable() {
+            if (model.id || locked) return [];
+            return [...editors.values()]
+                .filter(({ session }) => !model.organizations.some(({ id }) => id === session.project.organization))
+                .map(({ title, session }) => ({ title, close: session.close }));
+        },
         get editors() {
             return visibleEditors;
         },

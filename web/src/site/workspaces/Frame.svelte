@@ -6,12 +6,11 @@
     type Props = {
         title: string;
         session: Omit<Session, 'connected'> | SampleSession;
-        status?: { online: boolean; hasDirty?: () => boolean };
-        visible?: boolean;
+        status: { online: boolean; hasDirty?: () => boolean };
+        visible: boolean;
         fail(message: string): void;
     };
-    const sampleStatus = $state({ online: false });
-    let { title, session, status = sampleStatus, visible = true, fail }: Props = $props();
+    let { title, session, status, visible, fail }: Props = $props();
     let frame: HTMLIFrameElement;
     const ready = $derived(status.hasDirty !== undefined);
     let generation = 0;
