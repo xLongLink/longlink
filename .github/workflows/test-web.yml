@@ -21,8 +21,7 @@ jobs:
         permissions:
             pull-requests: read
         outputs:
-            frontend: ${{ steps.changes.outputs.frontend }}
-            ide: ${{ steps.changes.outputs.ide }}
+            web: ${{ steps.changes.outputs.web }}
             editor: ${{ steps.changes.outputs.editor }}
 
         steps:
@@ -31,14 +30,13 @@ jobs:
               uses: dorny/paths-filter@v4.0.3
               with:
                   filters: |
-                      frontend:
+                      web:
                           - 'web/**'
                           - 'sdk/**'
                           - 'api/src/.static/kubernetes/solution.yml'
                           - '.github/workflows/test-web.yml'
-                      ide:
-                          - 'ide/**'
                       editor:
+                          - 'ide/**'
                           - 'web/scripts/editor/**'
                           - 'web/server.ts'
                           - 'web/scripts/validators.ts'
@@ -60,15 +58,17 @@ jobs:
                           - 'web/bun.lock'
                           - 'web/bunfig.toml'
                           - 'web/tsconfig.json'
-                          - 'ide/protocol.json'
                           - 'LICENSE'
                           - '.github/workflows/test-web.yml'
 
     web-tests:
         needs: changes
-        if: ${{ !cancelled() && needs.changes.outputs.frontend != 'false' }}
+        if: ${{ !cancelled() && needs.changes.outputs.web != 'false' }}
         runs-on: ubuntu-24.04
         timeout-minutes: 20
+        defaults:
+            run:
+                working-directory: web
 
         steps:
             - name: Checkout repository
@@ -78,29 +78,24 @@ jobs:
               with:
                   bun-version: '1.5.0'
             - name: Install web dependencies
-              working-directory: web
               run: bun install --frozen-lockfile
 
             - name: Check web lint and formatting
-              working-directory: web
               run: bun run check
 
             - name: Run type checks
-              working-directory: web
               run: bun run typecheck
 
             - name: Report unused production files and dependencies
-              working-directory: web
               continue-on-error: true
               run: bun run audit:unused --exclude exports
 
-            - name: Run tests
-              working-directory: web
+            - name: Run platform and editor unit tests
               run: bun run test
 
     editor-tests:
         needs: changes
-        if: ${{ !cancelled() && (needs.changes.outputs.editor != 'false' || needs.changes.outputs.ide != 'false') }}
+        if: ${{ !cancelled() && needs.changes.outputs.editor != 'false' }}
         runs-on: ubuntu-24.04
         timeout-minutes: 20
         steps:

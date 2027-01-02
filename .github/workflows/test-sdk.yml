@@ -28,7 +28,7 @@ jobs:
         permissions:
             pull-requests: read
         outputs:
-            frontend: ${{ steps.changes.outputs.frontend }}
+            sdk: ${{ steps.changes.outputs.sdk }}
 
         steps:
             - name: Detect changes
@@ -36,14 +36,14 @@ jobs:
               uses: dorny/paths-filter@v4.0.3
               with:
                   filters: |
-                      frontend:
+                      sdk:
                           - 'sdk/**'
                           - 'api/src/.static/kubernetes/solution.yml'
                           - '.github/workflows/test-sdk.yml'
 
     bun-sdk-tests:
         needs: changes
-        if: ${{ !cancelled() && needs.changes.outputs.frontend != 'false' }}
+        if: ${{ !cancelled() && needs.changes.outputs.sdk != 'false' }}
         runs-on: ubuntu-24.04
         timeout-minutes: 20
 
