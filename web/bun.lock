@@ -8,7 +8,7 @@
         "@dicebear/core": "11.2.0",
         "@dicebear/styles": "11.2.0",
         "@vscode/codicons": "^0.0.46-54",
-        "@vscode/diff": "0.0.2-176",
+        "@vscode/diff": "0.0.2-188",
         "@vscode/iconv-lite-umd": "0.7.1",
         "@vscode/tree-sitter-wasm": "^0.3.1",
         "@xterm/addon-clipboard": "0.3.0-beta.338",
@@ -281,7 +281,7 @@
 
     "@vscode/component-explorer": ["@vscode/component-explorer@0.2.1-221", "", { "dependencies": { "react": "^18.3.1", "react-dom": "^18.3.1", "zod": "^4.4.3" } }, "sha512-i4HBf+63Z84rcSZx7+Mb/N5i+lVJmGfbQ8Pl3r+M+AlGwhDpMS4spfPWmfmAJGe4OIHppc7lKgpJKP7i+7lMsA=="],
 
-    "@vscode/diff": ["@vscode/diff@0.0.2-176", "", {}, "sha512-3XqtfKAesjjXJcAzMO50yuyIlL0jc8UZPCsX/2zhS6HjfCvT39NoODUHKnSMcmXiU2wIDWxMdf9/ANj9P76oIA=="],
+    "@vscode/diff": ["@vscode/diff@0.0.2-188", "", {}, "sha512-zM3O2ROP+Q0Ek6zSD7iaRHmoXNHeR+aGC4TICSGoRzhOnynEYRFpAMrEl5wF1yqBrl+0RzuYvIa0+HtkT58Rjw=="],
 
     "@vscode/emmet-helper": ["@vscode/emmet-helper@2.11.0", "", { "dependencies": { "emmet": "^2.4.3", "jsonc-parser": "^2.3.0", "vscode-languageserver-textdocument": "^1.0.1", "vscode-languageserver-types": "^3.15.1", "vscode-uri": "^3.0.8" } }, "sha512-QLxjQR3imPZPQltfbWRnHU6JecWTF1QSWhx3GAKQpslx7y3Dp6sIIXhKjiUJ/BR9FX8PVthjr9PD6pNwOJfAzw=="],
 
