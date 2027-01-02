@@ -4,6 +4,8 @@ import { render } from 'lit';
 import { afterEach, expect, it, vi } from 'vitest';
 
 import { profile } from '@/site/dialogs/profile';
+import { openSettings } from '@/site/dialogs/settings';
+import { Preferences } from '@/site/preferences';
 import { auth } from '@/site/routes/auth';
 import { people } from '@/site/routes/orgs/people';
 import { type Page, settings } from '@/site/routes/settings';
@@ -42,6 +44,40 @@ afterEach(() => {
     document.body.replaceChildren();
     sessionStorage.clear();
     vi.unstubAllGlobals();
+});
+
+it('applies and resets an editor preference without starting a workspace', () => {
+    // Arrange
+    const preferences = new Preferences(id, { 'editor.tabSize': 2 });
+    const account = Object.assign(new EventTarget(), {
+        user: { ...user, fallbackAvatar: '' },
+        preferences,
+        signIn: vi.fn(),
+        signOut: vi.fn(async () => {}),
+        showMenu: vi.fn(),
+        renderProfile: vi.fn()
+    });
+    const changed = vi.fn();
+    preferences.addEventListener('change', changed);
+
+    // Act
+    openSettings(account);
+    const dialog = document.querySelector('dialog')!;
+    const size = Array.from(dialog.querySelectorAll('label'))
+        .find((label) => label.textContent.includes('Tab size'))!
+        .querySelector('input')!;
+    size.value = '4';
+    size.dispatchEvent(new Event('change'));
+
+    // Assert
+    expect(dialog.querySelector('iframe')).toBeNull();
+    expect(preferences.values['editor.tabSize']).toBe(4);
+    size.value = '';
+    size.dispatchEvent(new Event('change'));
+    expect(preferences.values['editor.tabSize']).toBeUndefined();
+    expect(changed).toHaveBeenCalledTimes(2);
+    dialog.close();
+    preferences.dispose();
 });
 
 it('removes a registration token from the address bar and retries a failed exchange', async () => {

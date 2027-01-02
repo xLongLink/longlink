@@ -18,19 +18,6 @@
 	outline: none !important;
 }
 
-body.settings-only > .monaco-workbench,
-body.settings-only .monaco-workbench > .monaco-modal-editor-block {
-	background: transparent;
-}
-
-body.settings-only .monaco-workbench > .monaco-grid-view {
-	visibility: hidden;
-}
-
-body.settings-only .modal-editor-header .action-item:has(.codicon-open-in-product, .codicon-preferences-open-settings) {
-	display: none;
-}
-
 .settings-editor .account-category {
 	display: block;
 	width: 100%;
