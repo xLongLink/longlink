@@ -16,11 +16,10 @@
         "generate:platform-api": "bun run export:platform-api && bun scripts/openapi.ts",
         "check:platform-api": "bun run generate:platform-api && git diff --exit-code -- ../api/openapi/v1.json src/lib/generated/platform-api-v1",
         "dev": "bun server.ts",
-        "test": "bun run --shell=bun test:unit ./tests/*.test.ts ./tests/lib",
+        "test": "bun run test:unit ./tests",
         "test:platform": "bun test --parallel=4 --path-ignore-patterns='**/tests/editor/**' ./tests",
-        "test:editor": "bun run --shell=bun test:unit",
-        "test:unit": "bun test --parallel=4 ./tests/editor/**/*.bun.test.ts",
-        "test:workbench": "bun test ./tests/editor/workbench/**/*.bun.test.ts",
+        "test:editor": "bun run test:unit ./tests/editor",
+        "test:unit": "bun test --parallel=4 --path-ignore-patterns='**/tests/editor/**/!(*.bun).{test,spec}.ts'",
         "test:components": "bun run --bun playwright test --config tests/editor/workbench/componentExplorer/playwright/playwright.config.ts"
     },
     "dependencies": {

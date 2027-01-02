@@ -31,8 +31,10 @@ jobs:
                   filters: |
                       api:
                           - 'api/**'
-                          - 'web/**'
+                          - 'web/{src,scripts,public}/**'
+                          - 'web/{package.json,bun.lock,bunfig.toml,tsconfig.json,server.ts}'
                           - 'ide/install.sh'
+                          - 'ide/protocol.json'
                           - 'k8s/chart/**'
                           - 'LICENSE'
                           - '.github/scripts/**'
@@ -60,7 +62,7 @@ jobs:
 
             - uses: oven-sh/setup-bun@v2.2.0
               with:
-                  bun-version-file: web/package.json
+                  bun-version: '1.5.0'
 
             - name: Install web dependencies
               working-directory: web
@@ -104,7 +106,7 @@ jobs:
 
             - name: Run tests
               working-directory: api
-              run: uv run --locked pytest tests --cov=main --cov=src --cov-report=term-missing
+              run: uv run --locked pytest tests -n 2 --dist=loadfile --durations=30 --cov=main --cov=src --cov-report=term-missing
 
     # Build the production image independently so publishing cannot discover Docker-only failures.
     api-image:

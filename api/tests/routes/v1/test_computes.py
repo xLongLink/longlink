@@ -317,6 +317,8 @@ def failed_compute_verification(
         await discovery.wait()
 
     monkeypatch.setattr(f"src.kubernetes.{verification_boundary}", failed_verification)
+    if error is None:
+        monkeypatch.setattr("src.operations.computes.VERIFICATION_TIMEOUT", 0)
 
 
 @pytest.mark.parametrize(("verification_boundary", "error", "status_code", "detail"), COMPUTE_VERIFICATION_CASES)

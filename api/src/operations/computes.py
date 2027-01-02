@@ -10,6 +10,7 @@ from kubernetes.aio.client.exceptions import ApiException
 from kubernetes.aio.config.config_exception import ConfigException
 
 COMPUTE_INFRASTRUCTURE_UNAVAILABLE = "Compute infrastructure is unavailable; verify endpoints, credentials, and certificates"
+VERIFICATION_TIMEOUT = 7
 
 
 async def prepare(payload: ComputeRegistryCreate) -> ComputeRegistry:
@@ -24,7 +25,7 @@ async def prepare(payload: ComputeRegistryCreate) -> ComputeRegistry:
     """
     # Include cluster discovery and verification in the same deadline.
     try:
-        async with asyncio.timeout(7):
+        async with asyncio.timeout(VERIFICATION_TIMEOUT):
             cluster, candidate = await _discover(payload)
             await _verify(cluster, candidate)
 
