@@ -28,13 +28,19 @@ export function accountLinks(path: string, administrator: boolean) {
 export function navigation(
     id: string,
     user: { administrator: boolean } | null | undefined,
-    location: Pick<Location, 'pathname' | 'search' | 'hash'>,
+    path: string,
+    { search, hash }: Pick<Location, 'search' | 'hash'>,
     organizations: { id: string; name: string }[]
 ) {
-    const { pathname, search, hash } = location;
-    const path = pathname.replace(/\/$/, '');
-    const home = pathname === '/';
-    const scope = `?organization=${encodeURIComponent(id)}`;
+    if (!user) return [];
+    if (user.administrator && path.startsWith('/admin/')) {
+        return adminPages.map(({ path: page, label, icon }) => ({
+            label,
+            icon,
+            entries: [{ label, icon, href: `/admin/${page}`, current: path === `/admin/${page}` }]
+        }));
+    }
+    const home = path === '/';
     const groups: NavigationGroup[] = [
         {
             label: 'Editors',
@@ -50,7 +56,6 @@ export function navigation(
             ]
         }
     ];
-    if (!user) return [];
     if (id) {
         const base = `/orgs/${encodeURIComponent(id)}/settings`;
         const panel = path === base ? settingsPanel(hash) : undefined;
@@ -66,40 +71,17 @@ export function navigation(
                 }))
             });
         }
-    }
-    if (!id)
+    } else {
         groups.push({
             label: 'Organizations',
             icon: 'organization',
             entries: organizations.map((org) => ({
                 label: org.name,
                 icon: 'organization',
-                href: `/orgs/${encodeURIComponent(org.id)}/settings`
+                href: `/orgs/${encodeURIComponent(org.id)}/settings`,
+                current: false
             }))
         });
-    groups.push({
-        label: 'Personal settings',
-        icon: 'settings-gear',
-        entries: [
-            { label: 'Account', icon: 'account', href: `/user/settings${scope}`, current: path === '/user/settings' },
-            {
-                label: 'Organizations',
-                icon: 'organization',
-                href: `/user/organizations${scope}`,
-                current: path === '/user/organizations'
-            }
-        ]
-    });
-    if (user.administrator)
-        groups.push({
-            label: 'Administration',
-            icon: 'shield',
-            entries: adminPages.map(({ path: page, label, icon }) => ({
-                label,
-                icon,
-                href: `/admin/${page}${scope}`,
-                current: path === `/admin/${page}`
-            }))
-        });
+    }
     return groups;
 }

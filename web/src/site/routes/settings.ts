@@ -1,4 +1,4 @@
-import { html } from 'lit';
+import { html, type TemplateResult } from 'lit';
 
 import { api, read } from '@/lib/api';
 import * as schema from '@/lib/generated/platform-api-v1/zod.gen';
@@ -8,6 +8,7 @@ import { administration } from '@/site/routes/administration';
 import { organization } from '@/site/routes/orgs/settings';
 
 export interface Page {
+    showDirectory?(directory: TemplateResult): void;
     user: ReturnType<typeof schema.zCurrentUser.parse>;
     organizations: { id: string; name: string }[];
     signal: AbortSignal;
@@ -51,8 +52,7 @@ async function organizations({ organizations, signal, refresh, createOrganizatio
         }`;
 }
 
-export async function settings(page: Page) {
-    const path = location.pathname.replace(/\/$/, '');
+export async function settings(path: string, page: Page) {
     if (path === '/user/organizations') return await organizations(page);
     const org = path.match(/^\/orgs\/([0-9a-f-]{36})\/settings$/i);
     if (org) return await organization(org[1], page);

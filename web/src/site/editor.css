@@ -10,6 +10,9 @@
         display: grid;
         grid-template-columns: 44px clamp(196px, 19vw, 300px);
         grid-template-rows: auto minmax(0, 1fr);
+        > nav {
+            grid-row: 2;
+        }
         overflow: hidden;
         border-radius: 8px;
         background: var(--card);
@@ -61,7 +64,7 @@
                 padding: 6px;
                 height: 44px;
                 > span:not(.editor-avatar),
-                > i {
+                > svg {
                     display: none;
                 }
             }
@@ -79,12 +82,12 @@
         width: 32px;
         height: 32px;
         border-radius: 6px;
-        background: var(--muted);
-        font-weight: 600;
-        overflow: hidden;
         &.person {
             border-radius: 50%;
         }
+        background: var(--muted);
+        font-weight: 600;
+        overflow: hidden;
         img {
             position: absolute;
             inset: 0;
@@ -107,9 +110,6 @@
                 font-size: 24px;
             }
         }
-        > button:not(:hover, :focus-visible, [aria-expanded='true']) {
-            opacity: 0.62;
-        }
         > button[aria-expanded='true'] {
             position: relative;
             &::before {
@@ -119,6 +119,9 @@
                 width: 2px;
                 background: currentColor;
             }
+        }
+        > button:not(:hover, :focus-visible, [aria-expanded='true']) {
+            opacity: 0.62;
         }
         .editor-avatar {
             width: 24px;
@@ -133,9 +136,6 @@
     }
     #editor-options {
         overflow: auto;
-        a[aria-current] {
-            background: light-dark(#e4e6f1, #37373d);
-        }
         a.organization-row {
             height: 34px;
             gap: 8px;
@@ -145,12 +145,15 @@
                 height: 22px;
             }
         }
+        a[aria-current] {
+            background: light-dark(#e4e6f1, #37373d);
+        }
         &:focus-within a[aria-current] {
             background: light-dark(#0060c0, #094771);
             color: white;
         }
     }
-    :is(#editor-options, #editor-account) :is(a, button) {
+    :is(#editor-options, #editor-account) :is(a, button):not(dialog *) {
         display: flex;
         align-items: center;
         gap: 6px;

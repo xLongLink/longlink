@@ -1,10 +1,12 @@
 import * as dicebear from '@dicebear/core';
 import glyphs from '@dicebear/styles/glyphs.json' with { type: 'json' };
 import waves from '@dicebear/styles/waves.json' with { type: 'json' };
-import { html, LitElement, nothing } from 'lit';
+import { html, LitElement, nothing, type TemplateResult } from 'lit';
 import { guard } from 'lit/directives/guard.js';
+import { until } from 'lit/directives/until.js';
 
 import { accountLinks, editorsPath } from '@/site/layouts/navigation';
+import { people } from '@/site/routes/orgs/people';
 import type { EditorList } from '@/site/workspaces/workspaces';
 import type { NavigationGroup } from '@/workbench/browser/session';
 
@@ -17,8 +19,9 @@ export function fallbackAvatar(name: string) {
 }
 
 export interface SidebarModel {
+    directory?: TemplateResult;
     id: string;
-    route: string;
+    href: string;
     groups: NavigationGroup[];
     organizations: { id: string; name: string }[];
     user: { id: string; name: string; email: string; avatar: string; administrator: boolean } | null;
@@ -34,8 +37,6 @@ export class EditorSidebar extends LitElement {
     declare connections?: EditorList;
     declare model: SidebarModel;
     private open = '';
-    private logout: 'idle' | 'pending' | 'failed' = 'idle';
-
     private editorSettings?: () => void;
     private readonly dismissMenu = () => this.querySelector<HTMLElement>('#editor-account:popover-open')?.hidePopover();
 
@@ -47,11 +48,31 @@ export class EditorSidebar extends LitElement {
         menu.querySelector('a')?.focus();
         window.addEventListener('blur', this.dismissMenu);
     }
+    private directory?: ReturnType<typeof people>;
+    private request?: AbortController;
+
+    private resetPeople() {
+        this.request?.abort();
+        this.directory = undefined;
+    }
 
     override disconnectedCallback() {
         window.removeEventListener('blur', this.dismissMenu);
+        this.resetPeople();
         super.disconnectedCallback();
     }
+
+    private people() {
+        if (!this.directory) {
+            this.request = new AbortController();
+            this.directory = people(this.model.id, this.request.signal, () => {
+                this.resetPeople();
+                this.requestUpdate();
+            });
+        }
+        return until(this.directory, html`<p class="px-3 leading-8">Loading…</p>`);
+    }
+    private logout: 'idle' | 'pending' | 'failed' = 'idle';
 
     protected override createRenderRoot() {
         return this;
@@ -60,13 +81,19 @@ export class EditorSidebar extends LitElement {
     protected override willUpdate(changes: Map<PropertyKey, unknown>) {
         const before = changes.get('model') as SidebarModel | undefined;
         if (!changes.has('model')) return;
+        this.resetPeople();
         if (before?.user?.email !== this.model.user?.email) this.logout = 'idle';
-        if (before?.route === this.model.route && before.id === this.model.id) return;
-        this.open = window.matchMedia('(max-width: 680px)').matches
-            ? ''
-            : (this.model.groups.find(
-                  (group) => group.label !== 'Personal settings' && group.entries.some((entry) => entry.current)
-              )?.label ?? 'Editors');
+        if (before?.href === this.model.href && before.id === this.model.id && before.user?.id === this.model.user?.id)
+            return;
+        const url = new URL(this.model.href);
+        const browsing = url.pathname.startsWith('/admin/') && !url.hash;
+        this.open =
+            !browsing && window.matchMedia('(max-width: 680px)').matches
+                ? ''
+                : url.pathname === '/user/organizations'
+                  ? 'Organizations'
+                  : (this.model.groups.find((group) => group.entries.some((entry) => entry.current))?.label ??
+                    'Editors');
     }
 
     private switchOrganization(event: Event) {
@@ -95,7 +122,7 @@ export class EditorSidebar extends LitElement {
         }
     }
 
-    private activity({ label, icon }: NavigationGroup) {
+    private activity({ label, icon, entries }: NavigationGroup) {
         const open = this.open === label;
         return html`
             <button
@@ -104,7 +131,13 @@ export class EditorSidebar extends LitElement {
                 aria-expanded=${String(open)}
                 aria-controls="editor-options"
                 @click=${() => {
+                    const entry = entries[0];
+                    if (entry?.href.startsWith('/admin/') && !entry.current) {
+                        this.model.navigate(entry.href);
+                        return;
+                    }
                     this.open = open ? '' : label;
+                    this.resetPeople();
                     this.requestUpdate();
                 }}
             >
@@ -169,7 +202,7 @@ export class EditorSidebar extends LitElement {
                     <div class="truncate text-xs text-muted-foreground">${user.email}</div>
                 </div>
                 <div class="mb-1 border-b pb-1">
-                    ${this.links(accountLinks(location.pathname, user.administrator))}
+                    ${this.links(accountLinks(new URL(this.model.href).pathname, user.administrator))}
                     <button
                         @click=${(event: MouseEvent) => {
                             const settings = this.editorSettings ?? this.model.settings;
@@ -202,6 +235,9 @@ export class EditorSidebar extends LitElement {
     }
 
     private options(group: NavigationGroup) {
+        if (group.entries[0]?.href.startsWith('/admin/'))
+            return this.model.directory ?? html`<p class="px-3 leading-8">${group.label}</p>`;
+        if (group.label === 'People') return this.people();
         if (group.label === 'Editors') {
             const [overview, connect] = group.entries;
             const connections = this.connections;
@@ -275,10 +311,8 @@ export class EditorSidebar extends LitElement {
         `;
     }
 
-    override render() {
-        const { id, user, organizations, groups } = this.model;
-        const visible = groups.filter((group) => group.label !== 'Personal settings');
-        const active = visible.find((group) => group.label === this.open);
+    private switcher() {
+        const { id, user, organizations } = this.model;
         const name = organizations.find((org) => org.id === id)?.name ?? 'Your account';
         return html`
             <label class="relative flex items-center gap-2 overflow-hidden border-b" title=${name}>
@@ -287,7 +321,23 @@ export class EditorSidebar extends LitElement {
                     <span class="block truncate">${name}</span>
                     <small class="block text-xs text-muted-foreground">${id ? 'Organization' : 'Personal'}</small>
                 </span>
-                ${user ? html`<i aria-hidden="true" class="codicon codicon-chevron-down"></i>` : nothing}
+                ${
+                    user
+                        ? html`<svg
+                              aria-hidden="true"
+                              width="16"
+                              height="16"
+                              viewBox="0 0 16 16"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="1.5"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                          >
+                              <path d="m5 6 3-3 3 3m-6 4 3 3 3-3" />
+                          </svg>`
+                        : nothing
+                }
                 <select
                     class="absolute inset-0 size-full cursor-pointer opacity-0 disabled:cursor-default"
                     aria-label="Switch organization"
@@ -302,8 +352,17 @@ export class EditorSidebar extends LitElement {
                     )}
                 </select>
             </label>
+        `;
+    }
+
+    override render() {
+        const { groups } = this.model;
+        const active = groups.find((group) => group.label === this.open);
+        const path = new URL(this.model.href).pathname;
+        return html`
+            ${path.startsWith('/admin/') ? nothing : this.switcher()}
             <nav aria-label="Activity bar" class="editor-activities flex min-h-0 flex-col overflow-auto">
-                ${visible.map((group) => this.activity(group))}
+                ${groups.map((group) => this.activity(group))}
                 <div class="mt-auto">${this.profile()}</div>
             </nav>
             <nav id="editor-options" aria-label="Editor options" ?hidden=${!active}>

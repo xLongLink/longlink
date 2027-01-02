@@ -16,19 +16,13 @@ export const organizationGroups = [
             ['invoices', 'Invoices', 'file']
         ]
     },
-    {
-        label: 'People',
-        icon: 'organization',
-        entries: [
-            ['members', 'Members', 'organization'],
-            ['invitations', 'Invitations', 'mail']
-        ]
-    }
+    { label: 'People', icon: 'organization', entries: [['members', 'Members', 'organization']] }
 ] as const;
 
 export type SettingsPanel = (typeof organizationGroups)[number]['entries'][number][0];
 
 export function settingsPanel(hash: string): SettingsPanel {
+    if (hash === '#invitations' || hash.startsWith('#members/')) return 'members';
     const panel = hash.slice(1);
     for (const { entries } of organizationGroups) {
         for (const [id] of entries) {

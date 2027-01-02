@@ -94,14 +94,14 @@ function navigate(href: string, state?: string, replace = false) {
     void route();
 }
 
-function shell(path: string, error = false) {
+function shell(path: string, error = false, directory?: SidebarModel['directory']) {
     const home = path === '/';
     const requested = home
         ? new URLSearchParams(location.search).get('organization')
         : path.match(/^\/orgs\/([^/]+)/)?.[1];
     const choices = [{ id: '', name: 'Your account' }, ...organizations];
     const id = organizations.find((org) => org.id === requested)?.id ?? '';
-    const groups = navigation(id, user, location, organizations);
+    const groups = navigation(id, user, path, location, organizations);
     const host: WorkspaceHost = {
         home,
         account,
@@ -116,12 +116,13 @@ function shell(path: string, error = false) {
         }
     };
     const model: SidebarModel = {
+        directory,
         id,
         user,
         organizations: choices,
         groups,
         navigate,
-        route: `${user?.id ?? ''}:${location.href}`,
+        href: location.href,
         createOrganization,
         settings: () => openSettings(account),
         signIn: account.signIn,
@@ -221,7 +222,10 @@ async function route(refresh = false) {
         }
         const { settings } = await import('@/site/routes/settings');
         signal.throwIfAborted();
-        const page = await settings({
+        const page = await settings(path, {
+            showDirectory: (directory) => {
+                if (!signal.aborted) shell(path, false, directory);
+            },
             createOrganization,
             user,
             organizations,

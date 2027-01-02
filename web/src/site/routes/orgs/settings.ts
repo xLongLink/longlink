@@ -1,11 +1,9 @@
 import { html } from 'lit';
-import { createRef } from 'lit/directives/ref.js';
 
 import { api, read } from '@/lib/api';
 import * as schema from '@/lib/generated/platform-api-v1/zod.gen';
-import { invitation } from '@/site/dialogs/invitation';
 import { action, form } from '@/site/forms';
-import { assignableRoleSchema, canAdminister, canMaintain, canManageMember } from '@/site/permissions';
+import { assignableRoleSchema, canMaintain, canManageMember } from '@/site/permissions';
 import { billing } from '@/site/routes/orgs/billing';
 import { settingsPanel } from '@/site/routes/orgs/navigation';
 import type { Page } from '@/site/routes/settings';
@@ -38,70 +36,46 @@ export async function organization(id: string, page: Page) {
             }`;
     if (panel === 'members') {
         const members = await read(`${base}/members`, schema.zOrganizationMemberAccessResponse.array(), signal);
-        return html`<h1>Members</h1>
-            ${members.map((member) => {
-                const { id, name } = member.user;
-                const path = `${base}/members/${id}`;
-                return html`<section>
-                    <h2>${name}</h2>
-                    ${member.role}
-                    ${
-                        canManageMember(role, member.role)
-                            ? html`
-                                  ${form(
-                                      html`<label
-                                          >Role<select name="role" required>
-                                              <option value="">Choose role</option>
-                                              ${roles.filter((value) => value !== member.role).map((value) => html`<option>${value}</option>`)}
-                                          </select></label
-                                      >`,
-                                      async (data) => {
-                                          const next = assignableRoleSchema.parse(data.get('role'));
-                                          if (!confirm(`Change ${name} to ${next}?`)) return;
-                                          await api(path, 'PATCH', { role: next });
-                                          await refresh();
-                                      },
-                                      'Change role'
-                                  )}
-                                  ${action(
-                                      'Remove member',
-                                      async () => {
-                                          await api(path, 'DELETE');
-                                          if (user.id === id) leave();
-                                          else await refresh();
-                                      },
-                                      `Remove ${name} from ${organization.name}?`
-                                  )}
-                              `
-                            : null
-                    }
-                </section>`;
-            })}`;
-    }
-    if (panel === 'invitations') {
-        const path = `${base}/invitations`;
-        const rows = await read(path, schema.zOrganizationInvitationResponse.array(), signal);
-        const dialog = createRef<HTMLDialogElement>();
-        return html`<h1>Invitations</h1>
-            ${maintain ? html`<button aria-haspopup="dialog" @click=${() => dialog.value?.showModal()}>Invite member</button>${invitation(dialog, path, canAdminister(role), refresh)}` : null}
-            ${rows.map(
-                (row) =>
-                    html`<section>
-                        ${row.email} · ${row.role}
-                        ${
-                            maintain
-                                ? action(
-                                      'Revoke',
-                                      async () => {
-                                          await api(`${path}/${row.id}`, 'DELETE');
-                                          await refresh();
-                                      },
-                                      `Revoke invitation to ${row.email}?`
-                                  )
-                                : null
-                        }
-                    </section>`
-            )}`;
+        const selected = location.hash.split('/')[1];
+        const member = selected ? members.find(({ user }) => user.id === selected) : members[0];
+        if (!member) return html`<p>Member not found.</p>`;
+        const { id: memberId, name, email } = member.user;
+        const path = `${base}/members/${memberId}`;
+        return html`<h1>${name}</h1>
+            <p>${email}</p>
+            <section>
+                Role: ${member.role} ${member.role}
+                ${
+                    canManageMember(role, member.role)
+                        ? html`
+                              ${form(
+                                  html`<label
+                                      >Role<select name="role" required>
+                                          <option value="">Choose role</option>
+                                          ${roles.filter((value) => value !== member.role).map((value) => html`<option>${value}</option>`)}
+                                      </select></label
+                                  >`,
+                                  async (data) => {
+                                      const next = assignableRoleSchema.parse(data.get('role'));
+                                      if (!confirm(`Change ${name} to ${next}?`)) return;
+                                      await api(path, 'PATCH', { role: next });
+                                      await refresh();
+                                  },
+                                  'Change role'
+                              )}
+                              ${action(
+                                  'Remove member',
+                                  async () => {
+                                      await api(path, 'DELETE');
+                                      if (user.id === memberId) leave();
+                                      else navigate(`/orgs/${id}/settings#members`);
+                                  },
+                                  `Remove ${name} from ${organization.name}?`
+                              )}
+                          `
+                        : null
+                }
+            </section>`;
     }
     if (panel === 'private-registries') {
         const path = `${base}/registries`;
