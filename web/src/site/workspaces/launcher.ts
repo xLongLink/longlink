@@ -16,10 +16,10 @@ export interface LauncherModel {
 }
 
 class WorkspaceLauncher extends LitElement {
-    static properties = { model: { attribute: false } };
+    static override properties = { model: { attribute: false } };
     declare model: LauncherModel;
 
-    protected createRenderRoot() {
+    protected override createRenderRoot() {
         return this;
     }
 
@@ -64,7 +64,7 @@ class WorkspaceLauncher extends LitElement {
         `;
     }
 
-    render() {
+    override render() {
         const { editors, recent, error, showForm } = this.model;
         return html`
             <div class="grid grid-cols-1 gap-4">

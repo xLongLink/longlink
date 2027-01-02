@@ -5,12 +5,11 @@
     "license": "Apache-2.0",
     "type": "module",
     "scripts": {
-        "build": "bun run --bun tsc && bun run build:api",
+        "build": "bun run typecheck && bun run build:api",
         "build:api": "bun scripts/build.ts",
         "build:editor": "bun scripts/editor/build.ts",
         "check": "bun lint --quiet && bun fmt --check",
-        "typecheck": "bun run --bun tsc && bun run typecheck:editor",
-        "typecheck:editor": "bun check --no-script -p tsconfig.editor.json",
+        "typecheck": "bun run --bun tsc",
         "export:platform-api": "uv --directory ../api run --env-file .env.sample python -m scripts.openapi",
         "format": "bun fmt",
         "generate:platform-api": "bun run export:platform-api && bun scripts/openapi.ts",
@@ -19,7 +18,7 @@
         "test": "bun run test:platform && bun run test:editor",
         "test:platform": "bun test --parallel=4 --path-ignore-patterns='**/tests/editor/**' ./tests",
         "test:editor": "bun test ./tests/editor/*.test.ts ./tests/editor/build && bun run --shell=bun test:workbench && bun test ./tests/editor/notebook",
-        "test:workbench": "bun test --tsconfig-override=tsconfig.editor.json ./tests/editor/workbench/**/*.bun.test.ts",
+        "test:workbench": "bun test ./tests/editor/workbench/**/*.bun.test.ts",
         "test:components": "bun run --bun playwright test --config tests/editor/workbench/componentExplorer/playwright/playwright.config.ts"
     },
     "dependencies": {

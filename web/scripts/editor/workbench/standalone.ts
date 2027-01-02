@@ -82,7 +82,7 @@ export async function compileLocalizedScripts(
     >
 ) {
     const { outputs, logs, success } = await build({
-        tsconfig: path.resolve(import.meta.dirname, '../../../tsconfig.editor.json'),
+        tsconfig: path.resolve(import.meta.dirname, '../../../tsconfig.json'),
         ...options,
         external: options.cssTarget ? ['module'] : ['module', '*.css'],
         banner: fileHeader,

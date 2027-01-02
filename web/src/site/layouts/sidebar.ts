@@ -16,16 +16,16 @@ export interface SidebarModel {
 }
 
 class EditorSidebar extends LitElement {
-    static properties = { model: { attribute: false } };
+    static override properties = { model: { attribute: false } };
     declare model: SidebarModel;
     private open = '';
     private logout: 'idle' | 'pending' | 'failed' = 'idle';
 
-    protected createRenderRoot() {
+    protected override createRenderRoot() {
         return this;
     }
 
-    protected willUpdate(changes: Map<PropertyKey, unknown>) {
+    protected override willUpdate(changes: Map<PropertyKey, unknown>) {
         const before = changes.get('model') as SidebarModel | undefined;
         if (!changes.has('model')) return;
         if (before?.user?.email !== this.model.user?.email) this.logout = 'idle';
@@ -150,7 +150,7 @@ class EditorSidebar extends LitElement {
         `;
     }
 
-    render() {
+    override render() {
         const { id, user, organizations, groups } = this.model;
         const active = groups.find((group) => group.label === this.open);
         const name = organizations.find((org) => org.id === id)?.name ?? 'This device';

@@ -66,7 +66,7 @@ test-ide: ide-deps
 	bun run --cwd ide build
 
 test-editor: web-deps
-	bun run --cwd web typecheck:editor
+	bun run --cwd web typecheck
 	bun run --cwd web test:editor
 
 test-browser: ide-deps web-deps

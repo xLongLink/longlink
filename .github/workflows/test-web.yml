@@ -43,7 +43,6 @@ jobs:
                           - 'web/server.ts'
                           - 'web/scripts/validators.ts'
                           - 'web/tests/editor/**'
-                          - 'web/tsconfig.editor.json'
                           - 'web/src/base/**'
                           - 'web/src/editor/**'
                           - 'web/src/platform/**'
@@ -87,7 +86,7 @@ jobs:
 
             - name: Run type checks
               working-directory: web
-              run: bun run --bun tsc
+              run: bun run typecheck
 
             - name: Run tests
               working-directory: web
@@ -106,8 +105,6 @@ jobs:
             - run: sudo apt-get update && sudo apt-get install -y ripgrep
             - run: bun install --cwd ide --frozen-lockfile
             - run: bun install --cwd web --frozen-lockfile
-            - run: bun run --cwd web typecheck:editor
-              if: needs.changes.outputs.editor != 'false'
             - run: bun run --cwd web test:editor
               if: needs.changes.outputs.editor != 'false'
             - run: bun run --cwd web build:editor
