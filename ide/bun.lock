@@ -6,7 +6,7 @@
       "name": "@xlonglink/ide",
       "dependencies": {
         "@opentunnel/client": "^0.7.0",
-        "@vscode/diff": "0.0.2-176",
+        "@vscode/diff": "0.0.2-188",
         "@vscode/vscode-languagedetection": "1.0.23",
         "ajv": "^8",
         "diff": "^10.0.1",
@@ -44,7 +44,7 @@
 
     "@types/node": ["@types/node@26.6.12", "", { "dependencies": { "undici-types": "~8.9.0" } }, "sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg=="],
 
-    "@vscode/diff": ["@vscode/diff@0.0.2-176", "", {}, "sha512-3XqtfKAesjjXJcAzMO50yuyIlL0jc8UZPCsX/2zhS6HjfCvT39NoODUHKnSMcmXiU2wIDWxMdf9/ANj9P76oIA=="],
+    "@vscode/diff": ["@vscode/diff@0.0.2-188", "", {}, "sha512-zM3O2ROP+Q0Ek6zSD7iaRHmoXNHeR+aGC4TICSGoRzhOnynEYRFpAMrEl5wF1yqBrl+0RzuYvIa0+HtkT58Rjw=="],
 
     "@vscode/l10n": ["@vscode/l10n@0.0.18", "", {}, "sha512-KYSIHVmslkaCDyw013pphY+d7x1qV8IZupYfeIfzNA+nsaWHbn5uPuQRvdRFsa9zFzGeudPuoGoZ1Op4jrJXIQ=="],
 
