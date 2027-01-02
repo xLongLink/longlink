@@ -265,7 +265,7 @@ test('switching organizations from the workbench keeps the original project scop
     await project.getByRole('tab', { name: /^Explorer/ }).waitFor();
 });
 
-test('signing out removes connected projects before showing the guest viewer', async () => {
+test('signing out removes connected projects before showing the sample editor', async () => {
     // Arrange
     const first = await connect(port, token);
     await first.locator('img.accounts-avatar').waitFor();
@@ -279,8 +279,11 @@ test('signing out removes connected projects before showing the guest viewer', a
     await page.getByRole('button', { name: 'Sign out' }).click();
 
     // Assert
-    await page.getByRole('heading', { name: 'Document viewer' }).waitFor();
-    expect(await page.locator('iframe[data-workspace]').count()).toBe(0);
+    const sample = page.frameLocator('iframe[title="Sample project"]');
+    await sample.getByRole('tab', { name: 'weather.ts' }).waitFor();
+    expect(await page.locator('iframe[data-workspace]').count()).toBe(1);
+    await sample.getByRole('treeitem', { name: 'README.md' }).click();
+    await sample.locator('.view-lines').filter({ hasText: /Weather\s+report/ }).first().waitFor();
 });
 
 test('canceling sign out keeps unsaved work open', async () => {
@@ -356,7 +359,7 @@ test('guests can preview and download a document without opening a workspace or 
     page.on('request', request => {
         if (request.method() !== 'GET' || /workspace.html|embedded.invalid/.test(request.url())) requests.push(request.url());
     });
-    await page.reload();
+    await page.goto(`${server.url.href}?guest#viewer`);
     const input = page.getByLabel('Choose document');
     const text = '# Notes\n\n![image](https://embedded.invalid/x)\n\n<script>alert(1)</script>';
 
@@ -377,7 +380,7 @@ test('guests can preview and download a document without opening a workspace or 
 test('guest preview switches between source and CSV and clears on reload', async () => {
     // Arrange
     await page.route('**/api/v1/me', route => route.fulfill({ status: 401 }));
-    await page.reload();
+    await page.goto(`${server.url.href}?guest#viewer`);
     const input = page.getByLabel('Choose document');
 
     // Act
@@ -405,7 +408,7 @@ test('a guest can sign in and connect an IDE to edit a project', async () => {
     await page.reload();
 
     // Act
-    await page.getByRole('button', { name: 'Sign in to connect an IDE' }).click();
+    await page.frameLocator('iframe[title="Sample project"]').getByRole('button', { name: 'Sign in to connect an IDE' }).click();
     const dialog = page.getByRole('dialog', { name: 'Sign in' });
     await dialog.getByLabel('Email').fill('editor@example.com');
     await dialog.getByLabel('Password').fill('test');

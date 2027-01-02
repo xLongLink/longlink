@@ -4,7 +4,7 @@ import { repeat } from 'lit/directives/repeat.js';
 
 import { editorsPath } from '@/site/layouts/navigation';
 import { discover } from '@/site/workspaces/discovery';
-import type { Project, Session } from '@/workbench/browser/session';
+import type { Project, SampleSession, Session } from '@/workbench/browser/session';
 
 import '@/site/dialogs/connection';
 import type { ConnectionFormModel } from '@/site/dialogs/connection';
@@ -20,6 +20,7 @@ export interface EditorList {
 export interface WorkspaceHost {
     home: boolean;
     connecting: boolean;
+    viewer: boolean;
     organization: string;
     organizations: { id: string; name: string }[];
     account: Session['account'];
@@ -34,6 +35,7 @@ export class Workspaces extends LitElement {
     declare host: WorkspaceHost;
     private editors = new Map<string, Workspace>();
     private active?: Workspace;
+    private sample?: Workspace<SampleSession>;
     private recent = recentServers();
     private error = '';
 
@@ -52,6 +54,17 @@ export class Workspaces extends LitElement {
             this.error = '';
         }
         if (!this.host.home) this.active = undefined;
+        if (user || !this.host.home || this.host.viewer) {
+            this.sample?.dispose();
+            this.sample = undefined;
+        } else if (!this.sample) {
+            this.sample = new Workspace(
+                '',
+                { account: this.host.account, openViewer: () => window.open('/#viewer', '_blank', 'noopener') },
+                () => this.requestUpdate(),
+                () => this.host.navigate('/#viewer')
+            );
+        }
     }
 
     protected override createRenderRoot() {
@@ -59,6 +72,7 @@ export class Workspaces extends LitElement {
     }
 
     override disconnectedCallback() {
+        this.sample?.dispose();
         for (const editor of this.editors.values()) editor.dispose();
         super.disconnectedCallback();
     }
@@ -138,7 +152,8 @@ export class Workspaces extends LitElement {
         });
         const current = this.current;
         if (this.host.home)
-            document.title = `${this.host.user ? (current?.frame.title ?? 'Connected editors') : 'Document viewer'} | LongLink`;
+            document.title = `${current?.frame.title ?? this.sample?.frame.title ?? (this.host.user ? 'Connected editors' : 'Document viewer')} | LongLink`;
+        if (this.sample) this.sample.frame.hidden = !this.sample.ready;
         for (const editor of this.editors.values()) {
             const visible = editor === current && editor.ready;
             if (visible && !editor.frame.hidden) continue;
@@ -150,7 +165,11 @@ export class Workspaces extends LitElement {
     private get visibleEditors() {
         return [...this.editors.values()]
             .filter((editor) => this.visible(editor))
-            .map(({ project, online }) => ({ name: project.workspace.name, origin: project.origin, online }));
+            .map(({ session: { project }, online }) => ({
+                name: project.workspace.name,
+                origin: project.origin,
+                online
+            }));
     }
 
     private connection() {
@@ -173,9 +192,10 @@ export class Workspaces extends LitElement {
     override render() {
         const current = this.current;
         return html`
-            ${this.host.home && !this.host.user ? html`<x-document-viewer .signIn=${this.host.account.signIn}></x-document-viewer>` : null}
+            ${this.sample?.frame}
+            ${this.host.home && !this.host.user && this.host.viewer ? html`<x-document-viewer .signIn=${this.host.account.signIn}></x-document-viewer>` : null}
             ${this.host.home && this.host.user && !current ? this.connection() : null}
-            ${current && !current.ready ? html`<main data-editor-settings role="status">Opening…</main>` : null}
+            ${(current && !current.ready) || (this.sample && !this.sample.ready) ? html`<main data-editor-settings role="status">Opening…</main>` : null}
             ${repeat(
                 this.editors.values(),
                 (editor) => editor,

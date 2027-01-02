@@ -1,5 +1,6 @@
 import { URI } from '@/base/common/uri.js';
-import type { Project, Session } from '@/workbench/browser/session.js';
+import { InMemoryFileSystemProvider } from '@/platform/files/common/inMemoryFilesystemProvider.js';
+import type { Project, SampleSession, Session } from '@/workbench/browser/session.js';
 import * as workbench from '@/workbench/browser/web.factory.js';
 import { workspaceTerminals } from '@/workbench/contrib/terminal/browser/workspaceTerminals.js';
 import { workspaceFiles } from '@/workbench/services/files/browser/workspaceFiles.js';
@@ -32,7 +33,63 @@ const defaults = {
     'files.autoSave': 'off'
 };
 
-export async function open(session: Session) {
+async function openSamples(session: SampleSession) {
+    const folderUri = URI.from({ scheme: 'vswork', authority: 'samples', path: '/weather' });
+    const files = new InMemoryFileSystemProvider();
+    await files.mkdir(folderUri);
+    const samples = {
+        'weather.ts': `type Reading = {
+    city: string;
+    celsius: number;
+};
+
+function forecast({ city, celsius }: Reading) {
+    const fahrenheit = celsius * 1.8 + 32;
+    return \`\${city}: \${fahrenheit}°F\`;
+}
+
+const readings: Reading[] = [
+    { city: "Lisbon", celsius: 20 },
+    { city: "Oslo", celsius: 6 },
+    { city: "Tokyo", celsius: 18 },
+];
+
+for (const reading of readings) {
+    console.log(forecast(reading));
+}
+`,
+        'cities.csv': 'City,Celsius\\nLisbon,20\\nOslo,6\\nTokyo,18\\n',
+        'README.md': `# Weather report
+
+Open **weather.ts** to see how the readings in **cities.csv** convert to Fahrenheit.
+
+This sample resets on reload. Sign in to connect your own IDE.
+`
+    };
+    for (const [name, text] of Object.entries(samples)) {
+        await files.writeFile(URI.joinPath(folderUri, name), new TextEncoder().encode(text), {
+            create: true, overwrite: false, unlock: false, atomic: false
+        });
+    }
+    const signIn = { id: 'vswork.signIn', label: 'Sign in to connect an IDE', handler: session.account.signIn };
+    workbench.create(document.body, {
+        platformAccount: session.account,
+        workspaceProvider: {
+            workspace: { folderUri },
+            payload: [['openFile', URI.joinPath(folderUri, 'weather.ts').toString()]],
+            trusted: false,
+            open: () => Promise.resolve(false)
+        },
+        workspaceFileSystem: files,
+        configurationDefaults: { ...defaults, 'workbench.startupEditor': 'none' },
+        windowIndicator: { label: `$(account) ${signIn.label}`, tooltip: signIn.label, command: signIn.id },
+        commands: [signIn, { id: 'vswork.viewer', label: 'Open Document Viewer', handler: session.openViewer }],
+        onReady: session.onReady
+    });
+}
+
+export async function open(session: Session | SampleSession) {
+    if (!('project' in session)) return openSamples(session);
     const { project } = session;
     const remote = await connectWorkspace(project, session.connected);
     if (!remote) return;
