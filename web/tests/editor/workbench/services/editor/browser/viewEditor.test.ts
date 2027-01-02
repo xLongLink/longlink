@@ -24,7 +24,7 @@ import {
     MockScopableContextKeyService
 } from '@web/tests/editor/platform/keybinding/common/mockKeybindingService.js';
 
-import { DraggedEditorIdentifier, registerContentDropTarget } from '@/workbench/browser/dnd.js';
+import { DraggedEditorIdentifier } from '@/workbench/browser/dnd.js';
 import { EditorPaneDescriptor, IEditorPaneRegistry } from '@/workbench/browser/editor.js';
 import { IEditorGroupView, IEditorPaneTitleMenu } from '@/workbench/browser/parts/editor/editor.js';
 import { ViewEditorInput } from '@/workbench/browser/parts/editor/viewEditorInput.js';
@@ -1046,10 +1046,9 @@ suite('View Editors', () => {
         );
     });
 
-    test('an editor dropped on the center of a view that handles drops, such as a chat, goes into its group as the active tab; on an edge, it splits the part into a new group', async () => {
+    test('an editor dropped on the center of a view goes into its group as the active tab; on an edge, it splits the part into a new group', async () => {
         const { parts, part } = await createServices();
         await part.activeGroup.openEditor(createViewInput('test.titled', '/chat/a'));
-        disposables.add(registerContentDropTarget(views[0].element));
         const group = groupViewOf(parts, part.activeGroup);
         // Where the view is in its group, which can be taller than the view, such as in a browser
         const bounds = views[0].element.getBoundingClientRect();
@@ -1110,42 +1109,6 @@ suite('View Editors', () => {
                 afterEdge: { groups: 2, inNewGroup: true, inMain: false },
                 ownEditor: { groups: 2, unchanged: true }
             }
-        );
-    });
-
-    test('an editor dropped on an edge of a view that handles drops splits its group evenly, as the drop indicator shows, also beside a group at its minimum size', async () => {
-        const { parts, part } = await createServices();
-        await part.activeGroup.openEditor(createViewInput('test.titled', '/chat/a'));
-        disposables.add(registerContentDropTarget(views[0].element));
-        const viewGroup = groupViewOf(parts, part.activeGroup);
-        const dragFile = async (path: string, edge: 'left' | 'bottom') => {
-            const file = disposables.add(new TestFileEditorInput(URI.file(path), TEST_EDITOR_INPUT_ID));
-            await parts.mainPart.activeGroup.openEditor(file, { pinned: true });
-            editorTransfer.setData(
-                [new DraggedEditorIdentifier({ editor: file, groupId: parts.mainPart.activeGroup.id })],
-                DraggedEditorIdentifier.prototype
-            );
-            // On the view, at an edge it shares with its group, which can be taller than the view, such as in a browser
-            const bounds = views[0].element.getBoundingClientRect();
-            await drop(
-                viewGroup,
-                edge === 'left' ? bounds.left + 2 : bounds.left + bounds.width / 2,
-                edge === 'left' ? bounds.top + bounds.height / 2 : bounds.bottom - 2
-            );
-            editorTransfer.clearData(DraggedEditorIdentifier.prototype);
-            return part.groups.find((group) => group.contains(file))!;
-        };
-
-        // Beside the view, a group at its minimum width: the view's group counts as expanded
-        const left = await dragFile('/left.txt', 'left');
-        part.setSize(left, { width: 0, height: part.getSize(left).height });
-        const viewHeight = part.getSize(viewGroup).height;
-        const below = await dragFile('/below.txt', 'bottom');
-
-        const heights = { below: part.getSize(below).height, view: part.getSize(viewGroup).height };
-        assert.deepStrictEqual(
-            { even: Math.abs(heights.below - heights.view) <= 1, total: heights.below + heights.view },
-            { even: true, total: viewHeight }
         );
     });
 

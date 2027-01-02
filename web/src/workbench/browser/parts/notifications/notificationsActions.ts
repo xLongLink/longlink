@@ -10,10 +10,6 @@ import { ThemeIcon } from '@/base/common/themables.js';
 import { localize } from '@/nls.js';
 import { IClipboardService } from '@/platform/clipboard/common/clipboardService.js';
 import { ICommandService } from '@/platform/commands/common/commands.js';
-import {
-    NotificationActionTelemetryId,
-    withNotificationActionTelemetry
-} from '@/platform/notification/common/notificationTelemetry.js';
 import { registerIcon } from '@/platform/theme/common/iconRegistry.js';
 
 import { INotificationViewItem, NotificationsPosition } from '@/workbench/common/notifications.js';
@@ -257,7 +253,6 @@ export class CopyNotificationMessageAction extends Action {
         @IClipboardService private readonly clipboardService: IClipboardService
     ) {
         super(id, label);
-        withNotificationActionTelemetry(this, NotificationActionTelemetryId.Copy);
     }
 
     override run(notification: INotificationViewItem): Promise<void> {

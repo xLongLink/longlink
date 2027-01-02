@@ -74,20 +74,6 @@ export class CodeCellViewModel extends BaseCellViewModel implements ICellViewMod
         throw new Error('editorHeight is write-only');
     }
 
-    private _chatHeight = 0;
-    set chatHeight(height: number) {
-        if (this._chatHeight === height) {
-            return;
-        }
-
-        this._chatHeight = height;
-        this.layoutChange({ chatHeight: true }, 'CodeCellViewModel#chatHeight');
-    }
-
-    get chatHeight() {
-        return this._chatHeight;
-    }
-
     private _hoveringOutput: boolean = false;
     public get outputIsHovered(): boolean {
         return this._hoveringOutput;
@@ -212,13 +198,12 @@ export class CodeCellViewModel extends BaseCellViewModel implements ICellViewMod
             editorWidth: initialNotebookLayoutInfo
                 ? this.viewContext.notebookOptions.computeCodeCellEditorWidth(initialNotebookLayoutInfo.width)
                 : 0,
-            chatHeight: 0,
             statusBarHeight: 0,
             outputContainerOffset: 0,
             outputTotalHeight: 0,
             outputShowMoreContainerHeight: 0,
             outputShowMoreContainerOffset: 0,
-            totalHeight: this.computeTotalHeight(17, 0, 0, 0),
+            totalHeight: this.computeTotalHeight(17, 0, 0),
             codeIndicatorHeight: 0,
             outputIndicatorHeight: 0,
             bottomToolbarOffset: 0,
@@ -275,7 +260,6 @@ export class CodeCellViewModel extends BaseCellViewModel implements ICellViewMod
             let editorHeight: number;
             let totalHeight: number;
             let hasHorizontalScrolling: boolean;
-            const chatHeight = state.chatHeight ? this._chatHeight : this._layoutInfo.chatHeight;
             if (
                 !state.editorHeight &&
                 this._layoutInfo.layoutState === CellLayoutState.FromCache &&
@@ -295,8 +279,7 @@ export class CodeCellViewModel extends BaseCellViewModel implements ICellViewMod
                 totalHeight = this.computeTotalHeight(
                     this._editorHeight,
                     outputTotalHeight,
-                    outputShowMoreContainerHeight,
-                    chatHeight
+                    outputShowMoreContainerHeight
                 );
                 newState = CellLayoutState.Measured;
                 hasHorizontalScrolling = this._layoutInfo.estimatedHasHorizontalScrolling;
@@ -309,8 +292,7 @@ export class CodeCellViewModel extends BaseCellViewModel implements ICellViewMod
                 totalHeight = this.computeTotalHeight(
                     editorHeight,
                     outputTotalHeight,
-                    outputShowMoreContainerHeight,
-                    chatHeight
+                    outputShowMoreContainerHeight
                 );
                 newState = CellLayoutState.Estimated;
             }
@@ -324,7 +306,6 @@ export class CodeCellViewModel extends BaseCellViewModel implements ICellViewMod
             const outputContainerOffset =
                 notebookLayoutConfiguration.editorToolbarHeight +
                 notebookLayoutConfiguration.cellTopMargin + // CELL_TOP_MARGIN
-                chatHeight +
                 editorHeight +
                 statusBarHeight;
             const outputShowMoreContainerOffset =
@@ -343,7 +324,6 @@ export class CodeCellViewModel extends BaseCellViewModel implements ICellViewMod
 
             this._layoutInfo = {
                 fontInfo: state.font ?? this._layoutInfo.fontInfo ?? null,
-                chatHeight,
                 editorHeight,
                 editorWidth,
                 statusBarHeight,
@@ -364,7 +344,6 @@ export class CodeCellViewModel extends BaseCellViewModel implements ICellViewMod
         } else {
             const codeIndicatorHeight = notebookLayoutConfiguration.collapsedIndicatorHeight;
             const outputIndicatorHeight = outputTotalHeight + outputShowMoreContainerHeight;
-            const chatHeight = state.chatHeight ? this._chatHeight : this._layoutInfo.chatHeight;
 
             const outputContainerOffset =
                 notebookLayoutConfiguration.cellTopMargin + notebookLayoutConfiguration.collapsedIndicatorHeight;
@@ -373,7 +352,6 @@ export class CodeCellViewModel extends BaseCellViewModel implements ICellViewMod
                 notebookLayoutConfiguration.collapsedIndicatorHeight +
                 notebookLayoutConfiguration.cellBottomMargin + //CELL_BOTTOM_MARGIN
                 bottomToolbarDimensions.bottomToolbarGap + //BOTTOM_CELL_TOOLBAR_GAP
-                chatHeight +
                 outputTotalHeight +
                 outputShowMoreContainerHeight;
             const outputShowMoreContainerOffset =
@@ -394,7 +372,6 @@ export class CodeCellViewModel extends BaseCellViewModel implements ICellViewMod
                 fontInfo: state.font ?? this._layoutInfo.fontInfo ?? null,
                 editorHeight: this._layoutInfo.editorHeight,
                 editorWidth,
-                chatHeight: chatHeight,
                 statusBarHeight: 0,
                 outputContainerOffset,
                 outputTotalHeight,
@@ -442,7 +419,7 @@ export class CodeCellViewModel extends BaseCellViewModel implements ICellViewMod
     getHeight(lineHeight: number) {
         if (this._layoutInfo.layoutState === CellLayoutState.Uninitialized) {
             const estimate = this.estimateEditorHeight(lineHeight);
-            return this.computeTotalHeight(estimate.editorHeight, 0, 0, 0);
+            return this.computeTotalHeight(estimate.editorHeight, 0, 0);
         } else {
             return this._layoutInfo.totalHeight;
         }
@@ -480,15 +457,13 @@ export class CodeCellViewModel extends BaseCellViewModel implements ICellViewMod
     private computeTotalHeight(
         editorHeight: number,
         outputsTotalHeight: number,
-        outputShowMoreContainerHeight: number,
-        chatHeight: number
+        outputShowMoreContainerHeight: number
     ): number {
         const layoutConfiguration = this.viewContext.notebookOptions.getLayoutConfiguration();
         const { bottomToolbarGap } = this.viewContext.notebookOptions.computeBottomToolbarDimensions(this.viewType);
         return (
             layoutConfiguration.editorToolbarHeight +
             layoutConfiguration.cellTopMargin +
-            chatHeight +
             editorHeight +
             this.viewContext.notebookOptions.computeEditorStatusbarHeight(this.internalMetadata, this.uri) +
             outputsTotalHeight +

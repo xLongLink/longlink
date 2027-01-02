@@ -4,6 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { IntervalTimer } from '@/base/common/async.js';
+import { isCancellationError } from '@/base/common/errors.js';
 import { Disposable, DisposableStore, toDisposable } from '@/base/common/lifecycle.js';
 import { URI } from '@/base/common/uri.js';
 import { IWebWorkerClient, IWebWorkerServer } from '@/base/common/worker/webWorker.js';
@@ -25,6 +26,14 @@ import { IRawModelData, IWorkerTextModelSyncChannelServer } from '@/editor/commo
 export const STOP_SYNC_MODEL_DELTA_TIME_MS = 60 * 1000;
 
 export const WORKER_TEXT_MODEL_SYNC_CHANNEL = 'workerTextModelSync';
+
+function handleModelSync(result: void | Promise<void>): void {
+    result?.catch((error: unknown) => {
+        if (!isCancellationError(error)) {
+            console.warn('Worker model sync failed', error);
+        }
+    });
+}
 
 export class WorkerTextModelSyncClient extends Disposable {
     public static create(
@@ -82,17 +91,19 @@ export class WorkerTextModelSyncClient extends Disposable {
             return;
         }
 
-        this._proxy.$acceptNewModel({
-            url: model.uri.toString(),
-            lines: model.getLinesContent(),
-            EOL: model.getEOL(),
-            versionId: model.getVersionId()
-        });
+        handleModelSync(
+            this._proxy.$acceptNewModel({
+                url: model.uri.toString(),
+                lines: model.getLinesContent(),
+                EOL: model.getEOL(),
+                versionId: model.getVersionId()
+            })
+        );
 
         const listeners = new DisposableStore();
-        listeners.add(model.onDidChangeContent((e) => this._proxy.$acceptModelChanged(modelUrl, e)));
+        listeners.add(model.onDidChangeContent((e) => handleModelSync(this._proxy.$acceptModelChanged(modelUrl, e))));
         listeners.add(model.onWillDispose(() => this._stopModelSync(modelUrl)));
-        listeners.add(toDisposable(() => this._proxy.$acceptRemovedModel(modelUrl)));
+        listeners.add(toDisposable(() => handleModelSync(this._proxy.$acceptRemovedModel(modelUrl))));
         this._syncedModels.set(modelUrl, { listeners, lastUsed: Date.now() });
     }
 

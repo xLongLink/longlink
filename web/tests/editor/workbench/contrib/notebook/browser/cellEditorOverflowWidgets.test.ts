@@ -67,7 +67,6 @@ import {
     BetweenCellToolbar,
     CellTitleToolbarPart
 } from '@/ui/features/notebook/view/cellParts/cellToolbars.js';
-import { CellChatPart } from '@/ui/features/notebook/view/cellParts/chat/cellChatPart.js';
 import { CollapsedCodeCellExecutionIcon } from '@/ui/features/notebook/view/cellParts/codeCellExecutionIcon.js';
 import { CollapsedCellOutput } from '@/ui/features/notebook/view/cellParts/collapsedCellOutput.js';
 import { NotebookCellEditorPool } from '@/workbench/contrib/notebook/browser/view/notebookCellEditorPool.js';
@@ -237,7 +236,6 @@ suite('Notebook cell editor overflow widgets', () => {
                 viewUpdateHideOuputs(): void {}
             })()
         );
-        services.stubInstance(CellChatPart, emptyPart);
         services.stubInstance(CellContextKeyPart, emptyPart);
         services.stubInstance(CellExecutionPart, emptyPart);
         services.stubInstance(CellProgressBar, emptyPart);

@@ -4,8 +4,9 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { globSync } from 'node:fs';
+import { addonExports, xtermModule } from '@/workbench/contrib/terminal/browser/xterm/modules';
 
-export const workbench = 'workbench/workbench.web.main.internal';
+export { workbenchEntry as workbench } from '@/workbench/browser/session';
 export const workers = [
     'editor/common/services/editorWebWorkerMain',
     'workbench/contrib/notebook/common/services/notebookWebWorkerMain',
@@ -24,15 +25,8 @@ export const runtimeAssets = {
         'wasm/tree-sitter.wasm',
         ...globSync('*.scm', { cwd: highlights }).map((file) => `wasm/tree-sitter-${file.slice(0, -4)}.wasm`)
     ],
-    '@xterm/addon-clipboard': ['lib/addon-clipboard.mjs'],
-    '@xterm/addon-image': ['lib/addon-image.mjs'],
-    '@xterm/addon-ligatures': ['lib/addon-ligatures.mjs'],
-    '@xterm/addon-progress': ['lib/addon-progress.mjs'],
-    '@xterm/addon-search': ['lib/addon-search.mjs'],
-    '@xterm/addon-serialize': ['lib/addon-serialize.mjs'],
-    '@xterm/addon-unicode11': ['lib/addon-unicode11.mjs'],
-    '@xterm/addon-webgl': ['lib/addon-webgl.mjs'],
-    '@xterm/xterm': ['lib/xterm.mjs'],
+    ...Object.fromEntries(['xterm', ...Object.keys(addonExports).map(name => `addon-${name}`)]
+        .map(name => [`@xterm/${name}`, [xtermModule(name)]])),
     jschardet: ['dist/jschardet.min.js'],
     'vscode-oniguruma': ['release/main.js', 'release/onig.wasm'],
     'vscode-textmate': ['release/main.js', 'release/wasm/main.js', 'release/wasm/vscode-textmate.wasm']

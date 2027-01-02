@@ -12,7 +12,7 @@ import { Emitter } from '@/base/common/event.js';
 import { toDisposable } from '@/base/common/lifecycle.js';
 import { runWithFakedTimers } from '@web/tests/editor/core/common/timeTravelScheduler.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
-import type { Terminal } from '@xterm/headless';
+import type { Terminal } from '@xterm/xterm';
 import { useFakeTimers } from 'sinon';
 
 import { NullLogService } from '@/platform/log/common/log.js';

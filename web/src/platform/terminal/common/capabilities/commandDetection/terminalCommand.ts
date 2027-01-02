@@ -5,7 +5,7 @@
 
 import { isString } from '@/base/common/types.js';
 import { generateUuid } from '@/base/common/uuid.js';
-import type { IBuffer, IBufferLine, IMarker, Terminal } from '@xterm/headless';
+import type { IBuffer, IBufferLine, IMarker, Terminal } from '@xterm/xterm';
 
 import { ITerminalOutputMatch, ITerminalOutputMatcher } from '@/platform/terminal/common/terminal.js';
 import { IMarkProperties, ISerializedTerminalCommand, ITerminalCommand } from '@/platform/terminal/common/capabilities/capabilities.js';

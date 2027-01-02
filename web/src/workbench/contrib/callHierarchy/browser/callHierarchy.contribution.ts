@@ -245,11 +245,7 @@ registerAction2(
                     id: MenuId.EditorContextPeek,
                     group: 'navigation',
                     order: 1000,
-                    when: ContextKeyExpr.and(
-                        _ctxHasCallHierarchyProvider,
-                        PeekContext.notInPeekEditor,
-                        EditorContextKeys.isInEmbeddedEditor.toNegated()
-                    )
+                    when: ContextKeyExpr.and(_ctxHasCallHierarchyProvider, PeekContext.notInPeekEditor)
                 },
                 keybinding: {
                     when: EditorContextKeys.editorTextFocus,

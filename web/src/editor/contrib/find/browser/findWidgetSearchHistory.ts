@@ -4,41 +4,44 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { onUnexpectedError } from '@/base/common/errors.js';
-import { Emitter, Event } from '@/base/common/event.js';
+import { Emitter } from '@/base/common/event.js';
 import { IHistory } from '@/base/common/history.js';
 import { isStringArray } from '@/base/common/types.js';
 import { IStorageService, StorageScope, StorageTarget } from '@/platform/storage/common/storage.js';
 
-export class FindWidgetSearchHistory implements IHistory<string> {
-    public static readonly FIND_HISTORY_KEY = 'workbench.find.history';
-    private inMemoryValues: Set<string> = new Set();
-    public onDidChange?: Event<string[]>;
-    private _onDidChangeEmitter: Emitter<string[]>;
+export abstract class WidgetHistory implements IHistory<string> {
+    private inMemoryValues = new Set<string>();
+    private readonly changeEmitter = new Emitter<string[]>();
+    readonly onDidChange = this.changeEmitter.event;
 
-    private static _instance: FindWidgetSearchHistory | null = null;
-
-    static getOrCreate(storageService: IStorageService): FindWidgetSearchHistory {
-        if (!FindWidgetSearchHistory._instance) {
-            FindWidgetSearchHistory._instance = new FindWidgetSearchHistory(storageService);
-        }
-        return FindWidgetSearchHistory._instance;
+    protected static cache<T extends WidgetHistory>(History: new (storage: IStorageService) => T) {
+        const instances = new WeakMap<IStorageService, T>();
+        return (storage: IStorageService): T => {
+            let history = instances.get(storage);
+            if (!history) {
+                history = new History(storage);
+                instances.set(storage, history);
+            }
+            return history;
+        };
     }
 
-    constructor(@IStorageService private readonly storageService: IStorageService) {
-        this._onDidChangeEmitter = new Emitter<string[]>();
-        this.onDidChange = this._onDidChangeEmitter.event;
+    protected constructor(
+        private readonly storageService: IStorageService,
+        private readonly key: string
+    ) {
         this.load();
     }
 
     delete(t: string): boolean {
         const result = this.inMemoryValues.delete(t);
-        this.save()?.catch(onUnexpectedError);
+        this.save().catch(onUnexpectedError);
         return result;
     }
 
     add(t: string): this {
         this.inMemoryValues.add(t);
-        this.save()?.catch(onUnexpectedError);
+        this.save().catch(onUnexpectedError);
         return this;
     }
 
@@ -48,7 +51,7 @@ export class FindWidgetSearchHistory implements IHistory<string> {
 
     clear(): void {
         this.inMemoryValues.clear();
-        this.save()?.catch(onUnexpectedError);
+        this.save().catch(onUnexpectedError);
     }
 
     forEach(callbackfn: (value: string, value2: string, set: Set<string>) => void, _thisArg?: unknown): void {
@@ -56,14 +59,15 @@ export class FindWidgetSearchHistory implements IHistory<string> {
         this.load();
         return this.inMemoryValues.forEach(callbackfn);
     }
-    replace?(t: string[]): void {
+
+    replace(t: string[]): void {
         this.inMemoryValues = new Set(t);
-        this.save()?.catch(onUnexpectedError);
+        this.save().catch(onUnexpectedError);
     }
 
     load() {
         let result: string[] | undefined;
-        const raw = this.storageService.get(FindWidgetSearchHistory.FIND_HISTORY_KEY, StorageScope.WORKSPACE);
+        const raw = this.storageService.get(this.key, StorageScope.WORKSPACE);
 
         if (raw) {
             try {
@@ -76,22 +80,21 @@ export class FindWidgetSearchHistory implements IHistory<string> {
             }
         }
 
-        this.inMemoryValues = new Set(result || []);
+        this.inMemoryValues = new Set(result);
     }
 
-    // Run saves async
-    save(): Promise<void> {
-        const elements: string[] = [];
-        this.inMemoryValues.forEach((e) => elements.push(e));
-        return new Promise<void>((resolve) => {
-            this.storageService.store(
-                FindWidgetSearchHistory.FIND_HISTORY_KEY,
-                JSON.stringify(elements),
-                StorageScope.WORKSPACE,
-                StorageTarget.USER
-            );
-            this._onDidChangeEmitter.fire(elements);
-            resolve();
-        });
+    async save(): Promise<void> {
+        const elements = [...this.inMemoryValues];
+        this.storageService.store(this.key, JSON.stringify(elements), StorageScope.WORKSPACE, StorageTarget.USER);
+        this.changeEmitter.fire(elements);
+    }
+}
+
+export class FindWidgetSearchHistory extends WidgetHistory {
+    static readonly FIND_HISTORY_KEY = 'workbench.find.history';
+    static readonly getOrCreate = this.cache(FindWidgetSearchHistory);
+
+    constructor(@IStorageService storageService: IStorageService) {
+        super(storageService, FindWidgetSearchHistory.FIND_HISTORY_KEY);
     }
 }

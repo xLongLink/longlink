@@ -1,23 +1,13 @@
 import { FileAccess, nodeModulesPath } from '@/base/common/network.js';
+import { addonExports, xtermModule } from '@/workbench/contrib/terminal/browser/xterm/modules.js';
 
 function moduleUrl(name: string) {
-    return FileAccess.asBrowserUri(`${nodeModulesPath}/@xterm/${name}/lib/${name}.mjs`).toString(true);
+    return FileAccess.asBrowserUri(`${nodeModulesPath}/@xterm/${name}/${xtermModule(name)}`).toString(true);
 }
 
 export function importXterm(): Promise<typeof import('@xterm/xterm')> {
     return import(moduleUrl('xterm'));
 }
-
-const addonExports = {
-    clipboard: 'ClipboardAddon',
-    image: 'ImageAddon',
-    ligatures: 'LigaturesAddon',
-    progress: 'ProgressAddon',
-    search: 'SearchAddon',
-    serialize: 'SerializeAddon',
-    unicode11: 'Unicode11Addon',
-    webgl: 'WebglAddon'
-} as const;
 
 export interface IXtermAddonNameToCtor {
     clipboard: typeof import('@xterm/addon-clipboard').ClipboardAddon;

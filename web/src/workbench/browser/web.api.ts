@@ -172,7 +172,7 @@ export interface IWorkbenchConstructionOptions {
      * A handler for opening workspaces and providing the initial workspace.
      */
     readonly workspaceProvider?: IWorkspaceProvider;
-    readonly onReady?: Session['onReady'];
+    readonly onReady?: (editor: { hasDirty(): boolean }) => void;
     readonly sampleWorkspace?: boolean;
     readonly platformAccount?: Readonly<Session['account']>;
     readonly workspaceChats?: {
@@ -189,7 +189,7 @@ export interface IWorkbenchConstructionOptions {
 
     /** Host-supplied storage for an API-backed workspace. */
     readonly workspaceFileSystem?: IFileSystemProvider;
-    readonly workspaceRecovery?: { root: URI; provider: IFileSystemProvider };
+    readonly workspaceRecovery?: { root: URI; provider: IFileSystemProvider; onDidReconnect: Event<void> };
     readonly workspaceConfiguration?: (folder: URI) => Promise<Record<string, Record<string, unknown>>>;
     readonly workspaceGit?: (
         op: GitRequest['action'],
@@ -335,6 +335,8 @@ export interface IWorkbenchConstructionOptions {
 export type IWorkspace = IWorkspaceToOpen | IFolderToOpen | undefined;
 
 export interface IWorkspaceProvider {
+    readonly id?: string;
+
     /**
      * The initial workspace to open.
      */

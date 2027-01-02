@@ -7,16 +7,12 @@ import * as fs from 'fs';
 import * as path from 'path';
 
 import { copyFile } from '@web/scripts/editor/core/transpile';
-import { type RawSourceMap, SourceMapConsumer } from 'source-map';
 
-const uiResources = [
+const externalResources = [
     'workbench/services/themes/media/**/*',
     'workbench/services/language/media/**/*',
     'editor/common/languages/highlights/*.scm',
     'editor/common/languages/injections/*.scm',
-
-    'ui/workbench/media/code-icon.svg',
-    'ui/workbench/parts/editor/media/letterpress*.svg',
     'workbench/contrib/webview/browser/pre/*.html',
     'workbench/contrib/webview/browser/pre/*.js',
     'platform/accessibilitySignal/browser/media/*.mp3',
@@ -24,8 +20,16 @@ const uiResources = [
 ];
 
 export function getResourcePaths(srcDir: string): string[] {
+    return globResources(srcDir, [
+        ...externalResources,
+        'ui/workbench/media/code-icon.svg',
+        'ui/workbench/parts/editor/media/letterpress*.svg'
+    ]);
+}
+
+function globResources(srcDir: string, patterns: string[]): string[] {
     return fs
-        .globSync(uiResources, { cwd: srcDir, exclude: ['**/test/**', '**/*-dev.html'], withFileTypes: true })
+        .globSync(patterns, { cwd: srcDir, exclude: ['**/test/**', '**/*-dev.html'], withFileTypes: true })
         .filter((file) => file.isFile())
         .map((file) => path.relative(srcDir, path.join(file.parentPath, file.name)).replaceAll('\\', '/'))
         .sort();
@@ -37,7 +41,7 @@ export function getResourcePaths(srcDir: string): string[] {
  */
 export async function copyResources(srcDir: string, outDir: string): Promise<void> {
     console.log(`[resources] Copying to ${outDir}...`);
-    const files = getResourcePaths(srcDir);
+    const files = globResources(srcDir, externalResources);
     for (const file of files) {
         try {
             const srcPath = path.resolve(srcDir, file);
@@ -66,19 +70,5 @@ async function minifyJavaScriptResource(srcPath: string, destPath: string): Prom
             ? [`--banner=${header}`]
             : [];
 
-    // Bun silently ignores unreadable input maps. Validate them before writing output.
-    const reference = source.match(/(?:\/\/|\/\*)[#@]\s*sourceMappingURL=([^\s*]+)\s*(?:\*\/)?\s*$/)?.[1];
-    if (reference) {
-        const inline = /^data:application\/json(?:;charset=[^;,]+)?;base64,(.*)$/i.exec(reference);
-        if (!inline && /^[a-z][\w+.-]*:/i.test(reference)) {
-            throw new Error('Unsupported source map URL');
-        }
-        const data = inline
-            ? Buffer.from(inline[1], 'base64').toString()
-            : await fs.promises.readFile(path.resolve(path.dirname(srcPath), reference), 'utf8');
-        new SourceMapConsumer(JSON.parse(data) as RawSourceMap).eachMapping(() => {});
-    }
-
-    // The CLI's --no-bundle preserves classic script globals and CommonJS wrapper semantics.
-    await Bun.$`${process.execPath} build --no-bundle --minify --legal-comments=inline --input-sourcemaps --sourcemap=linked ${banner} --outfile=${destPath} ${srcPath}`.quiet();
+    await Bun.$`${process.execPath} build --no-bundle --minify --legal-comments=inline --sourcemap=linked ${banner} --outfile=${destPath} ${srcPath}`.quiet();
 }

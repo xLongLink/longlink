@@ -1,10 +1,21 @@
 <script lang="ts">
+    import { onMount } from 'svelte';
+
     import { api, read } from '@/lib/api';
     import * as schema from '@/lib/generated/platform-api-v1/zod.gen';
     import Form from '@/site/Form.svelte';
     import { type OrganizationUsage, sections } from '@/site/routes/orgs/capacity';
     import type { Page } from '@/site/routes/settings';
     let { base, usage, owner, page }: { base: string; usage: OrganizationUsage; owner: boolean; page: Page } = $props();
+    const attempts = $state<Record<string, number>>({});
+
+    onMount(() => {
+        if (usage.status !== 'creating' && usage.database_state !== 'waking') return;
+        const timer = setTimeout(() => {
+            if (!page.signal.aborted) void page.refresh();
+        }, 5000);
+        return () => clearTimeout(timer);
+    });
 </script>
 
 <h1>Usage</h1>
@@ -28,17 +39,17 @@
             <p>
                 Database {usage.database_state}
             </p>
-        {:else}
-            {#if key !== 'compute'}
-                {#await read(base + '/' + key, schema.zOrganizationByteUsage, page.signal)}Loading usage…
+        {:else if key !== 'compute'}
+            {#key attempts[key]}
+                {#await read(base + '/' + key, schema.zOrganizationByteUsage, page.signal, page.user.id)}Loading usage…
                 {:then usage}
                     <p>
                         {(usage.space_used / 1024 ** 3).toFixed(3)} / {usage.quota_bytes / 1024 ** 3} GiB used
                     </p>
                 {:catch}
-                    <button onclick={() => page.refresh()}>Usage unavailable. Retry</button>
+                    <button onclick={() => (attempts[key] = (attempts[key] ?? 0) + 1)}>Usage unavailable. Retry</button>
                 {/await}
-            {/if}
+            {/key}
         {/if}
 
         {#if editable}
@@ -51,7 +62,7 @@
                         for (const { field, scale } of fields) allocation[field] = Number(data.get(field)) * scale;
                         const update = schema.zOrganizationUsageUpdate.parse(allocation);
                         if (!confirm(`Save ${title.toLowerCase()} capacity? This may change your bill.`)) return;
-                        await api(`${base}/usage`, 'PATCH', update);
+                        await api(`${base}/usage`, 'PATCH', update, undefined, page.user.id);
                         await page.refresh();
                     }}
                 >

@@ -3,12 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import {
-    ActionRunner,
-    IAction,
-    WorkbenchActionExecutedClassification,
-    WorkbenchActionExecutedEvent
-} from '@/base/common/actions.js';
+import { ActionRunner, IAction } from '@/base/common/actions.js';
 import { asPromise } from '@/base/common/async.js';
 import { Codicon } from '@/base/common/codicons.js';
 import { onUnexpectedError, toError } from '@/base/common/errors.js';
@@ -33,7 +28,6 @@ import {
     NotificationsFilter
 } from '@/platform/notification/common/notification.js';
 import { IQuickInputService, IQuickPickItem } from '@/platform/quickinput/common/quickInput.js';
-import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';
 
 import {
     NotificationFocusedContext,
@@ -47,12 +41,6 @@ import {
     NotificationsPosition,
     NotificationsSettings
 } from '@/workbench/common/notifications.js';
-import {
-    logNotificationAction,
-    logNotificationExpansion,
-    logNotificationInteraction,
-    NotificationTelemetrySurface
-} from '@/workbench/common/notificationTelemetry.js';
 
 // Center
 export const SHOW_NOTIFICATIONS_CENTER = 'notifications.showList';
@@ -125,26 +113,6 @@ export function getNotificationFromContext(
     return undefined;
 }
 
-function getFocusedNotificationSurface(
-    listService: IListService,
-    context?: unknown
-): NotificationTelemetrySurface | undefined {
-    if (isNotificationViewItem(context)) {
-        return undefined; // The invoking action runner already supplied its surface.
-    }
-    const list = listService.lastFocusedList;
-    if (list instanceof WorkbenchList && getNotificationFromContext(listService)) {
-        const element = list.getHTMLElement();
-        if (element.closest('.notifications-center')) {
-            return 'center';
-        }
-        if (element.closest('.notification-toast')) {
-            return 'toast';
-        }
-    }
-    return undefined;
-}
-
 export function registerNotificationCommands(
     center: INotificationsCenterController,
     toasts: INotificationsToastController,
@@ -200,12 +168,6 @@ export function registerNotificationCommands(
                 const accessibilitySignalService = accessor.get(IAccessibilitySignalService);
                 const notification = getNotificationFromContext(accessor.get(IListService), args);
                 if (notification && !notification.hasActiveProgress) {
-                    logNotificationInteraction(
-                        accessor.get(ITelemetryService),
-                        notification,
-                        'dismiss',
-                        getFocusedNotificationSurface(accessor.get(IListService), args)
-                    );
                     notification.close();
                     accessibilitySignalService.playSignal(AccessibilitySignal.clear)?.catch(onUnexpectedError);
                 }
@@ -221,16 +183,7 @@ export function registerNotificationCommands(
             when: NotificationFocusedContext,
             primary: KeyCode.RightArrow,
             handler: (accessor, args?) => {
-                const notification = getNotificationFromContext(accessor.get(IListService), args);
-                if (notification) {
-                    logNotificationExpansion(
-                        accessor.get(ITelemetryService),
-                        notification,
-                        true,
-                        getFocusedNotificationSurface(accessor.get(IListService), args)
-                    );
-                }
-                notification?.expand();
+                getNotificationFromContext(accessor.get(IListService), args)?.expand();
             }
         })
     );
@@ -255,12 +208,7 @@ export function registerNotificationCommands(
                 if (!primaryAction) {
                     return;
                 }
-                const actionRunner = accessor
-                    .get(IInstantiationService)
-                    .createInstance(
-                        NotificationActionRunner,
-                        getFocusedNotificationSurface(accessor.get(IListService))
-                    );
+                const actionRunner = accessor.get(IInstantiationService).createInstance(NotificationActionRunner);
                 actionRunner.run(primaryAction, notification)?.catch(onUnexpectedError);
                 notification.close();
                 actionRunner.dispose();
@@ -276,16 +224,7 @@ export function registerNotificationCommands(
             when: NotificationFocusedContext,
             primary: KeyCode.LeftArrow,
             handler: (accessor, args?) => {
-                const notification = getNotificationFromContext(accessor.get(IListService), args);
-                if (notification) {
-                    logNotificationExpansion(
-                        accessor.get(ITelemetryService),
-                        notification,
-                        false,
-                        getFocusedNotificationSurface(accessor.get(IListService), args)
-                    );
-                }
-                notification?.collapse();
+                getNotificationFromContext(accessor.get(IListService), args)?.collapse();
             }
         })
     );
@@ -299,16 +238,7 @@ export function registerNotificationCommands(
             primary: KeyCode.Space,
             secondary: [KeyCode.Enter],
             handler: (accessor) => {
-                const notification = getNotificationFromContext(accessor.get(IListService));
-                if (notification) {
-                    logNotificationExpansion(
-                        accessor.get(ITelemetryService),
-                        notification,
-                        !notification.expanded,
-                        getFocusedNotificationSurface(accessor.get(IListService))
-                    );
-                }
-                notification?.toggle();
+                getNotificationFromContext(accessor.get(IListService))?.toggle();
             }
         })
     );
@@ -619,8 +549,6 @@ registerAction2(
 
 export class NotificationActionRunner extends ActionRunner {
     constructor(
-        readonly telemetrySurface: NotificationTelemetrySurface | undefined,
-        @ITelemetryService private readonly telemetryService: ITelemetryService,
         @INotificationService
         private readonly notificationService: INotificationService
     ) {
@@ -628,14 +556,6 @@ export class NotificationActionRunner extends ActionRunner {
     }
 
     protected override async runAction(action: IAction, context: unknown): Promise<void> {
-        this.telemetryService.publicLog2<WorkbenchActionExecutedEvent, WorkbenchActionExecutedClassification>(
-            'workbenchActionExecuted',
-            { id: action.id, from: 'message' }
-        );
-        if (isNotificationViewItem(context)) {
-            logNotificationAction(this.telemetryService, context, action, this.telemetrySurface);
-        }
-
         // Run and make sure to notify on any error again
         try {
             await super.runAction(action, context);

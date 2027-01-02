@@ -375,30 +375,25 @@ export class EditorMemento<T> extends Disposable implements IEditorMemento<T> {
     clearEditorState(resource: URI, group?: IEditorGroup): void;
     clearEditorState(editor: EditorInput, group?: IEditorGroup): void;
     clearEditorState(resourceOrEditor: URI | EditorInput, group?: IEditorGroup): void {
-        if (isEditorInput(resourceOrEditor)) {
-            this.editorDisposables?.delete(resourceOrEditor);
-        }
-
         const resource = this.doGetResource(resourceOrEditor);
         if (resource) {
             const cache = this.doLoad();
-
-            // Clear state for group
+            const key = resource.toString();
             if (group) {
-                const mementosForResource = cache.get(resource.toString());
+                const mementosForResource = cache.get(key);
                 if (mementosForResource) {
                     delete mementosForResource[group.id];
-
-                    if (isEmptyObject(mementosForResource)) {
-                        cache.delete(resource.toString());
+                    if (!isEmptyObject(mementosForResource)) {
+                        return;
                     }
                 }
             }
+            cache.delete(key);
+        }
 
-            // Clear state across all groups for resource
-            else {
-                cache.delete(resource.toString());
-            }
+        if (isEditorInput(resourceOrEditor)) {
+            this.editorDisposables?.get(resourceOrEditor)?.dispose();
+            this.editorDisposables?.delete(resourceOrEditor);
         }
     }
 

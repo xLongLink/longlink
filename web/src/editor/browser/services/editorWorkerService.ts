@@ -7,12 +7,13 @@ import { WindowIntervalTimer } from '@/base/browser/dom.js';
 import { mainWindow } from '@/base/browser/window.js';
 import { isNonEmptyArray } from '@/base/common/arrays.js';
 import { RunOnceScheduler, timeout } from '@/base/common/async.js';
+import type { CancellationToken } from '@/base/common/cancellation.js';
 import { canceled, onUnexpectedError } from '@/base/common/errors.js';
-import { Disposable, IDisposable } from '@/base/common/lifecycle.js';
+import { Disposable } from '@/base/common/lifecycle.js';
 import { FileAccess } from '@/base/common/network.js';
 import { StopWatch } from '@/base/common/stopwatch.js';
 import { URI } from '@/base/common/uri.js';
-import { IWebWorkerClient, logOnceWebWorkerWarning, Proxied } from '@/base/common/worker/webWorker.js';
+import { logOnceWebWorkerWarning } from '@/base/common/worker/webWorker.js';
 import { ILogService } from '@/platform/log/common/log.js';
 import { IWebWorkerService, WebWorkerDescriptor } from '@/platform/webWorker/browser/webWorkerService.js';
 
@@ -24,7 +25,7 @@ import { OffsetRange } from '@/editor/common/core/ranges/offsetRange.js';
 import { StringText } from '@/editor/common/core/text/abstractText.js';
 import { IDocumentDiff, IDocumentDiffProviderOptions } from '@/editor/common/diff/documentDiffProvider.js';
 import { IChange } from '@/editor/common/diff/legacyLinesDiffComputer.js';
-import { ILinesDiffComputerOptions, MovedText } from '@/editor/common/diff/linesDiffComputer.js';
+import { MovedText } from '@/editor/common/diff/linesDiffComputer.js';
 import { DetailedLineRangeMapping, LineRangeMapping, lineRangeMappingFromRangeMappings, lineRangeMappingToChange, RangeMapping } from '@/editor/common/diff/rangeMapping.js';
 import * as languages from '@/editor/common/languages.js';
 import { ILanguageConfigurationService } from '@/editor/common/languages/languageConfigurationRegistry.js';
@@ -34,6 +35,7 @@ import { EditorWorker } from '@/editor/common/services/editorWebWorker.js';
 import {
     DiffAlgorithmName,
     IEditorWorkerService,
+    workspaceResource,
     ILineChange,
     IStringDiffOptions,
     IStringEditFromDiff,
@@ -63,13 +65,10 @@ function canSyncModel(modelService: IModelService, resource: URI): boolean {
     return true;
 }
 
-function workspaceResource(uri: URI) {
-    return uri.scheme === 'vswork' || uri.scheme === 'vswork-git';
-}
-
 export class EditorWorkerService extends Disposable implements IEditorWorkerService {
     declare readonly _serviceBrand: undefined;
     workspaceDiff?: IEditorWorkerService['workspaceDiff'];
+    workspaceWords?: IEditorWorkerService['workspaceWords'];
 
     public static readonly workerDescriptor: WebWorkerDescriptor = {
         esmModuleLocation: () => FileAccess.asBrowserUri('editor/common/services/editorWebWorkerMain.js'),
@@ -119,6 +118,7 @@ export class EditorWorkerService extends Disposable implements IEditorWorkerServ
                 '*',
                 new WordBasedCompletionItemProvider(
                     this._workerManager,
+                    this,
                     configurationService,
                     this._modelService,
                     this._languageConfigurationService,
@@ -152,7 +152,10 @@ export class EditorWorkerService extends Disposable implements IEditorWorkerServ
         const left = this._modelService.getModel(original);
         const right = this._modelService.getModel(modified);
         if (workspaceResource(original) && workspaceResource(modified)) {
-            if (!this.workspaceDiff || !left || !right || left.isTooLargeForSyncing() || right.isTooLargeForSyncing()) return null;
+            if (!this.workspaceDiff || !left || !right) return null;
+            if (left.isTooLargeForSyncing() || right.isTooLargeForSyncing()) {
+                return { identical: false, quitEarly: true, changes: [], moves: [] };
+            }
             const a = new StringText(left.getValue(EndOfLinePreference.LF));
             const b = new StringText(right.getValue(EndOfLinePreference.LF));
             const version = [left.getVersionId(), right.getVersionId()];
@@ -161,15 +164,15 @@ export class EditorWorkerService extends Disposable implements IEditorWorkerServ
                 ignoreTrimWhitespace: options.ignoreTrimWhitespace, extendToSubwords: options.extendToSubwords,
                 maxComputationTimeMs: options.maxComputationTimeMs
             });
-            if (left.isDisposed() || right.isDisposed() || left.getVersionId() !== version[0] || right.getVersionId() !== version[1]) return null;
-            if (!result) return null;
+            if (!result || left.isDisposed() || right.isDisposed() ||
+                left.getVersionId() !== version[0] || right.getVersionId() !== version[1]) throw canceled();
             const mapping = ([x, y, u, v]: [number, number, number, number]) => {
                 if (x > y || u > v || y > a.value.length || v > b.value.length) throw new Error('Invalid diff range.');
                 return new RangeMapping(a.getTransformer().getRange(new OffsetRange(x, y)), b.getTransformer().getRange(new OffsetRange(u, v)));
             };
             const lines = (range: Range) => new LineRange(range.startLineNumber, range.endLineNumber + (range.endColumn === 1 ? 0 : 1));
             return {
-                identical: a.value === b.value,
+                identical: !result.quitEarly && a.value === b.value,
                 quitEarly: result.quitEarly,
                 changes: lineRangeMappingFromRangeMappings(result.changes.map(mapping), a, b),
                 moves: result.moves.map(move => {
@@ -233,7 +236,7 @@ export class EditorWorkerService extends Disposable implements IEditorWorkerServ
             const diff = await this.computeDiff(original, modified, {
                 ignoreTrimWhitespace, computeMoves: false, maxComputationTimeMs: 1000
             }, 'advanced');
-            return diff ? diff.changes.map(lineRangeMappingToChange) : null;
+            return diff && !diff.quitEarly ? diff.changes.map(lineRangeMappingToChange) : null;
         }
         const usePackage = useDiffPackage(this.configurationService, modified, 'dirtyDiff');
         const worker = await this._workerWithResources([original, modified]);
@@ -287,48 +290,6 @@ export class EditorWorkerService extends Disposable implements IEditorWorkerServ
         } else {
             return Promise.resolve(undefined);
         }
-    }
-
-    public computeHumanReadableDiff(
-        resource: URI,
-        edits: languages.TextEdit[] | null | undefined
-    ): Promise<languages.TextEdit[] | undefined> {
-        if (isNonEmptyArray(edits)) {
-            if (workspaceResource(resource)) return this.workspaceEdits(resource, edits);
-            if (!canSyncModel(this._modelService, resource)) {
-                return Promise.resolve(edits); // File too large
-            }
-            const sw = StopWatch.create();
-            const opts: ILinesDiffComputerOptions = {
-                ignoreTrimWhitespace: false,
-                maxComputationTimeMs: 1000,
-                computeMoves: false
-            };
-            const result = this._workerWithResources([resource])
-                .then((worker) => worker.$computeHumanReadableDiff(resource.toString(), edits, opts))
-                .catch((err) => {
-                    onUnexpectedError(err);
-                    // In case of an exception, fall back to computeMoreMinimalEdits
-                    return this.computeMoreMinimalEdits(resource, edits, true);
-                });
-            result
-                .finally(() =>
-                    this._logService.trace('FORMAT#computeHumanReadableDiff', resource.toString(true), sw.elapsed())
-                )
-                .catch(onUnexpectedError);
-            return result;
-        } else {
-            return Promise.resolve(undefined);
-        }
-    }
-
-    public async computeStringEditFromDiff(
-        original: string,
-        modified: string,
-        options: IStringDiffOptions,
-        algorithm: DiffAlgorithmName
-    ): Promise<StringEdit> {
-        return (await this.computeStringEditFromDiffWithMetadata(original, modified, options, algorithm)).edit;
     }
 
     public async computeStringEditFromDiffWithMetadata(
@@ -400,7 +361,7 @@ export class EditorWorkerService extends Disposable implements IEditorWorkerServ
     private async _workerWithResources(
         resources: URI[],
         forceLargeModels: boolean = false
-    ): Promise<Proxied<EditorWorker>> {
+    ): Promise<EditorWorkerProxy> {
         const worker = await this._workerManager.withWorker();
         return await worker.workerWithSyncedResources(resources, forceLargeModels);
     }
@@ -415,6 +376,7 @@ class WordBasedCompletionItemProvider implements languages.CompletionItemProvide
 
     constructor(
         workerManager: WorkerManager,
+        private readonly editorWorker: IEditorWorkerService,
         configurationService: ITextResourceConfigurationService,
         modelService: IModelService,
         private readonly languageConfigurationService: ILanguageConfigurationService,
@@ -426,83 +388,76 @@ class WordBasedCompletionItemProvider implements languages.CompletionItemProvide
         this._modelService = modelService;
     }
 
-    async provideCompletionItems(model: ITextModel, position: Position): Promise<languages.CompletionList | undefined> {
-        type WordBasedSuggestionsConfig = {
-            wordBasedSuggestions?:
-                'off' | 'currentDocument' | 'matchingDocuments' | 'allDocuments' | 'offWithInlineSuggestions';
-        };
-        const config = this._configurationService.getValue<WordBasedSuggestionsConfig>(model.uri, position, 'editor');
-        if (config.wordBasedSuggestions === 'off') {
-            return undefined;
-        }
+    private isWorkspaceModel(uri: URI): boolean {
+        // The in-memory demo shares the workspace scheme. A real host named "samples" has an IDE adapter.
+        if (uri.scheme === 'vswork' && uri.authority === 'samples' && !this.editorWorker.workspaceDiff) return false;
+        return workspaceResource(uri);
+    }
 
+    async provideCompletionItems(
+        model: ITextModel, position: Position, _context: languages.CompletionContext, token: CancellationToken
+    ): Promise<languages.CompletionList | undefined> {
+        const mode = this._configurationService.getValue<string>(model.uri, position, 'editor.wordBasedSuggestions');
+        if (mode === 'off' || token.isCancellationRequested) return;
         if (
-            config.wordBasedSuggestions === 'offWithInlineSuggestions' &&
+            mode === 'offWithInlineSuggestions' &&
             this.languageFeaturesService.inlineCompletionsProvider.has(model) &&
             isCompletionsEnabledWithTextResourceConfig(this._configurationService, model.uri, model.getLanguageId())
         ) {
             return undefined;
         }
 
-        const models: URI[] = [];
-        if (config.wordBasedSuggestions === 'currentDocument') {
-            // only current file and only if not too large
-            if (canSyncModel(this._modelService, model.uri)) {
-                models.push(model.uri);
-            }
-        } else {
-            // either all files or files of same language
-            for (const candidate of this._modelService.getModels()) {
-                if (!canSyncModel(this._modelService, candidate.uri)) {
-                    continue;
-                }
-                if (candidate === model) {
-                    models.unshift(candidate.uri);
-                } else if (
-                    config.wordBasedSuggestions === 'allDocuments' ||
-                    candidate.getLanguageId() === model.getLanguageId()
-                ) {
-                    models.push(candidate.uri);
-                }
-            }
-        }
-
-        if (models.length === 0) {
-            return undefined; // File too large, no other files
-        }
-
-        const wordDefRegExp = this.languageConfigurationService
-            .getLanguageConfiguration(model.getLanguageId())
-            .getWordDefinition();
         const word = model.getWordAtPosition(position);
-        const replace = !word
-            ? Range.fromPositions(position)
-            : new Range(position.lineNumber, word.startColumn, position.lineNumber, word.endColumn);
+        const replace = word
+            ? new Range(position.lineNumber, word.startColumn, position.lineNumber, word.endColumn)
+            : Range.fromPositions(position);
         const insert = replace.setEndPosition(position.lineNumber, position.column);
+        let words: Iterable<string> | undefined;
+        let duration: number | undefined;
+        if (this.isWorkspaceModel(model.uri)) {
+            words = await this.editorWorker.workspaceWords?.(model, mode, word?.word, token);
+        } else {
+            const models = this.localModels(model, mode);
+            if (!models.length) return;
+            const wordDef = this.languageConfigurationService.getLanguageConfiguration(model.getLanguageId()).getWordDefinition();
+            this.logService.trace(
+                '[WordBasedCompletionItemProvider]',
+                `word: "${word?.word || ''}", wordDef: "${wordDef}", replace: [${replace}], insert: [${insert}]`
+            );
+            const client = await this._workerManager.withWorker();
+            if (token.isCancellationRequested) return;
+            const data = await client.textualSuggest(models, word?.word, wordDef);
+            if (!data) return;
+            words = data.words;
+            duration = data.duration;
+        }
+        if (!words || token.isCancellationRequested) return;
+        return {
+            duration,
+            suggestions: Array.from(words, label => ({
+                kind: languages.CompletionItemKind.Text, label, insertText: label, range: { insert, replace }
+            }))
+        };
+    }
 
-        // Trace logging about the word and replace/insert ranges
-        this.logService.trace(
-            '[WordBasedCompletionItemProvider]',
-            `word: "${word?.word || ''}", wordDef: "${wordDefRegExp}", replace: [${replace.toString()}], insert: [${insert.toString()}]`
-        );
-
-        const client = await this._workerManager.withWorker();
-        const data = await client.textualSuggest(models, word?.word, wordDefRegExp);
-        if (!data) {
-            return undefined;
+    private localModels(model: ITextModel, mode: string): URI[] {
+        if (mode === 'currentDocument') {
+            return canSyncModel(this._modelService, model.uri) ? [model.uri] : [];
         }
 
-        return {
-            duration: data.duration,
-            suggestions: data.words.map((word): languages.CompletionItem => {
-                return {
-                    kind: languages.CompletionItemKind.Text,
-                    label: word,
-                    insertText: word,
-                    range: { insert, replace }
-                };
-            })
-        };
+        const models: URI[] = [];
+        for (const candidate of this._modelService.getModels()) {
+            if (this.isWorkspaceModel(candidate.uri) || !canSyncModel(this._modelService, candidate.uri)) {
+                continue;
+            }
+            if (candidate === model) {
+                models.unshift(candidate.uri);
+            } else if (mode === 'allDocuments' || candidate.getLanguageId() === model.getLanguageId()) {
+                models.push(candidate.uri);
+            }
+        }
+
+        return models;
     }
 }
 
@@ -593,94 +548,49 @@ class WorkerManager extends Disposable {
     }
 }
 
-class SynchronousWorkerClient<T extends IDisposable> implements IWebWorkerClient<T> {
-    private readonly _instance: T;
-    public readonly proxy: Proxied<T>;
-
-    constructor(instance: T) {
-        this._instance = instance;
-        this.proxy = this._instance as Proxied<T>;
-    }
-
-    public dispose(): void {
-        this._instance.dispose();
-    }
-
-    public setChannel<T extends object>(_channel: string, _handler: T): void {
-        throw new Error(`Not supported`);
-    }
-
-    public getChannel<T extends object>(_channel: string): Proxied<T> {
-        throw new Error(`Not supported`);
-    }
-}
+type EditorWorkerProxy = Pick<EditorWorker, keyof EditorWorker & `$${string}`>;
 
 export class EditorWorkerClient extends Disposable {
-    private readonly _modelService: IModelService;
-    private readonly _webWorkerService: IWebWorkerService;
-    private _worker: IWebWorkerClient<EditorWorker> | null;
-    private _modelManager: WorkerTextModelSyncClient | null;
-    private _disposed = false;
+    private _proxy?: EditorWorkerProxy;
+    private _modelManager?: WorkerTextModelSyncClient;
 
     constructor(
         private readonly _workerDescriptor: WebWorkerDescriptor,
-        @IModelService modelService: IModelService,
-        @IWebWorkerService webWorkerService: IWebWorkerService
+        @IModelService private readonly _modelService: IModelService,
+        @IWebWorkerService private readonly _webWorkerService: IWebWorkerService
     ) {
         super();
-        this._modelService = modelService;
-        this._webWorkerService = webWorkerService;
-        this._worker = null;
-        this._modelManager = null;
-    }
-
-    private _getOrCreateWorker(): IWebWorkerClient<EditorWorker> {
-        if (!this._worker) {
-            try {
-                this._worker = this._register(
-                    this._webWorkerService.createWorkerClient<EditorWorker>(this._workerDescriptor)
-                );
-            } catch (err) {
-                logOnceWebWorkerWarning(err);
-                this._worker = this._createFallbackLocalWorker();
-            }
-        }
-        return this._worker;
-    }
-
-    protected async _getProxy(): Promise<Proxied<EditorWorker>> {
-        try {
-            const proxy = this._getOrCreateWorker().proxy;
-            await proxy.$ping();
-            return proxy;
-        } catch (err) {
-            logOnceWebWorkerWarning(err);
-            this._worker = this._createFallbackLocalWorker();
-            return this._worker.proxy;
-        }
-    }
-
-    private _createFallbackLocalWorker(): SynchronousWorkerClient<EditorWorker> {
-        return new SynchronousWorkerClient(new EditorWorker());
-    }
-
-    private _getOrCreateModelManager(proxy: Proxied<EditorWorker>): WorkerTextModelSyncClient {
-        if (!this._modelManager) {
-            this._modelManager = this._register(new WorkerTextModelSyncClient(proxy, this._modelService));
-        }
-        return this._modelManager;
     }
 
     public async workerWithSyncedResources(
         resources: URI[],
         forceLargeModels: boolean = false
-    ): Promise<Proxied<EditorWorker>> {
-        if (this._disposed) {
-            return Promise.reject(canceled());
+    ): Promise<EditorWorkerProxy> {
+        if (this._store.isDisposed) {
+            throw canceled();
         }
-        const proxy = await this._getProxy();
-        this._getOrCreateModelManager(proxy).ensureSyncedResources(resources, forceLargeModels);
-        return proxy;
+        let proxy = this._proxy;
+        try {
+            if (!proxy) {
+                const worker = this._webWorkerService.createWorkerClient<EditorWorker>(this._workerDescriptor);
+                proxy = this._register(worker).proxy;
+                this._proxy = proxy;
+            }
+            await proxy.$ping();
+        } catch (err) {
+            if (!this._store.isDisposed && this._proxy === proxy) {
+                logOnceWebWorkerWarning(err);
+                this._store.clear();
+                this._modelManager = undefined;
+                this._proxy = this._register(new EditorWorker());
+            }
+        }
+        if (this._store.isDisposed || !this._proxy) {
+            throw canceled();
+        }
+        this._modelManager ??= this._register(new WorkerTextModelSyncClient(this._proxy, this._modelService));
+        this._modelManager.ensureSyncedResources(resources, forceLargeModels);
+        return this._proxy;
     }
 
     public async textualSuggest(
@@ -697,10 +607,5 @@ export class EditorWorkerClient extends Disposable {
             wordDef,
             wordDefFlags
         );
-    }
-
-    override dispose(): void {
-        super.dispose();
-        this._disposed = true;
     }
 }

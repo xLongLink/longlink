@@ -1,5 +1,4 @@
 @import './notebook.css';
-@import './notebookCellChat.css';
 @import './notebookCellEditorHint.css';
 @import './notebookCellInsertToolbar.css';
 @import './notebookCellStatusBar.css';
@@ -13,4 +12,3 @@
 @import './notebookKernelActionViewItem.css';
 @import './notebookOutline.css';
 @import './notebookChatEditController.css';
-@import './notebookChatEditorOverlay.css';

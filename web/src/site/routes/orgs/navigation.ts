@@ -1,5 +1,6 @@
 export const organizationGroups = [
     {
+        kind: 'links',
         label: 'Organization',
         icon: 'briefcase',
         entries: [
@@ -8,6 +9,7 @@ export const organizationGroups = [
         ]
     },
     {
+        kind: 'links',
         label: 'Billing',
         icon: 'credit-card',
         entries: [
@@ -16,7 +18,7 @@ export const organizationGroups = [
             ['invoices', 'Invoices', 'file']
         ]
     },
-    { label: 'People', icon: 'organization', entries: [['members', 'Members', 'organization']] }
+    { kind: 'people', label: 'People', icon: 'organization', entries: [['members', 'Members', 'organization']] }
 ] as const;
 
 export type SettingsPanel = (typeof organizationGroups)[number]['entries'][number][0];

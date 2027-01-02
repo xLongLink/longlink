@@ -6,12 +6,11 @@
 import { WorkbenchActionExecutedClassification, WorkbenchActionExecutedEvent } from '@/base/common/actions.js';
 import * as arrays from '@/base/common/arrays.js';
 import { IntervalTimer, TimeoutTimer } from '@/base/common/async.js';
-import { illegalState } from '@/base/common/errors.js';
 import { Emitter, Event } from '@/base/common/event.js';
 import { IME } from '@/base/common/ime.js';
 import { Keybinding, ResolvedChord, ResolvedKeybinding, SingleModifierChord } from '@/base/common/keybindings.js';
 import { KeyCode } from '@/base/common/keyCodes.js';
-import { Disposable, IDisposable } from '@/base/common/lifecycle.js';
+import { Disposable, IDisposable, toDisposable } from '@/base/common/lifecycle.js';
 import * as nls from '@/nls.js';
 
 import { ICommandService } from '@/platform/commands/common/commands.js';
@@ -60,11 +59,12 @@ export abstract class AbstractKeybindingService extends Disposable implements IK
      */
     private _currentChords: CurrentChord[];
 
-    private _currentChordChecker: IntervalTimer;
+    private readonly _currentChordChecker = this._register(new IntervalTimer());
     private _currentChordStatusMessage: IStatusHandle | null;
+    private _restoreIME = false;
     private _ignoreSingleModifiers: KeybindingModifierSet;
     private _currentSingleModifier: SingleModifierChord | null;
-    private _currentSingleModifierClearTimeout: TimeoutTimer;
+    private readonly _currentSingleModifierClearTimeout = this._register(new TimeoutTimer());
     /** After a keybinding that repeats ran from its chords, the chords before its last, the modifiers of its last, and when this ends, see `IKeybindingRule.repeat`. */
     private _repeat: { readonly chords: string[]; readonly modifiers: ResolvedChord; readonly end: number } | undefined;
     protected _currentlyDispatchingCommandId: string | null;
@@ -85,11 +85,10 @@ export abstract class AbstractKeybindingService extends Disposable implements IK
         super();
 
         this._currentChords = [];
-        this._currentChordChecker = new IntervalTimer();
+        this._register(toDisposable(() => this._leaveChordMode()));
         this._currentChordStatusMessage = null;
         this._ignoreSingleModifiers = KeybindingModifierSet.EMPTY;
         this._currentSingleModifier = null;
-        this._currentSingleModifierClearTimeout = new TimeoutTimer();
         this._repeat = undefined;
         this._currentlyDispatchingCommandId = null;
         this._logging = false;
@@ -236,38 +235,34 @@ export abstract class AbstractKeybindingService extends Disposable implements IK
     private _expectAnotherChord(firstChord: string, keypressLabel: string | null): void {
         this._currentChords.push({ keypress: firstChord, label: keypressLabel });
 
-        switch (this._currentChords.length) {
-            case 0:
-                throw illegalState('impossible');
-            case 1:
-                // TODO@ulugbekna: revise this message and the one below (at least, fix terminology)
-                this._currentChordStatusMessage = this._notificationService.status(
-                    nls.localize('first.chord', '({0}) was pressed. Waiting for second key of chord...', keypressLabel)
-                );
-                break;
-            default: {
-                const fullKeypressLabel = this._currentChords.map(({ label }) => label).join(', ');
-                this._currentChordStatusMessage = this._notificationService.status(
-                    nls.localize('next.chord', '({0}) was pressed. Waiting for next key of chord...', fullKeypressLabel)
-                );
-            }
-        }
+        this._currentChordStatusMessage?.close();
+        const message =
+            this._currentChords.length === 1
+                ? nls.localize('first.chord', '({0}) was pressed. Waiting for second key of chord...', keypressLabel)
+                : nls.localize(
+                      'next.chord',
+                      '({0}) was pressed. Waiting for next key of chord...',
+                      this._currentChords.map(({ label }) => label).join(', ')
+                  );
+        this._currentChordStatusMessage = this._notificationService.status(message);
 
         this._scheduleLeaveChordMode();
 
         if (IME.enabled) {
+            this._restoreIME = true;
             IME.disable();
         }
     }
 
     private _leaveChordMode(): void {
-        if (this._currentChordStatusMessage) {
-            this._currentChordStatusMessage.close();
-            this._currentChordStatusMessage = null;
-        }
+        this._currentChordStatusMessage?.close();
+        this._currentChordStatusMessage = null;
         this._currentChordChecker.cancel();
         this._currentChords = [];
-        IME.enable();
+        if (this._restoreIME) {
+            this._restoreIME = false;
+            IME.enable();
+        }
     }
 
     /** Ends the second in which the last chord of a keybinding that repeats runs it alone, such as on a click. */

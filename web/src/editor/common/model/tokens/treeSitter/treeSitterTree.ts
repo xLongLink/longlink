@@ -25,6 +25,7 @@ export class TreeSitterTree extends Disposable {
     private readonly _treeLastParsedVersion = observableValue(this, -1);
     public readonly treeLastParsedVersion: IObservable<number> = this._treeLastParsedVersion;
 
+    private readonly _parser: TreeSitter.Parser;
     private _lastFullyParsed: TreeSitter.Tree | undefined;
     private _lastFullyParsedWithEdits: TreeSitter.Tree | undefined;
 
@@ -33,20 +34,15 @@ export class TreeSitterTree extends Disposable {
     constructor(
         public readonly languageId: string,
         private _ranges: TreeSitter.Range[] | undefined,
-        // readonly treeSitterLanguage: Language,
-        /** Must have the language set! */
-        private readonly _parser: TreeSitter.Parser,
+        language: TreeSitter.Language,
         private readonly _parserClass: typeof TreeSitter.Parser,
-        // private readonly _injectionQuery: TreeSitter.Query,
         public readonly textModel: TextModel,
         @ILogService private readonly _logService: ILogService,
         @ITelemetryService private readonly _telemetryService: ITelemetryService
     ) {
         super();
 
-        this._tree = observableValue(this, undefined);
-        this.tree = this._tree;
-
+        this._parser = new this._parserClass();
         this._register(
             toDisposable(() => {
                 this._tree.get()?.delete();
@@ -55,10 +51,19 @@ export class TreeSitterTree extends Disposable {
                 this._parser.delete();
             })
         );
-        this.handleContentChange(undefined, this._ranges);
+        try {
+            this._parser.setLanguage(language);
+            this.handleContentChange(undefined, this._ranges);
+        } catch (error) {
+            this.dispose();
+            throw error;
+        }
     }
 
     public handleContentChange(e: IModelContentChangedEvent | undefined, ranges?: TreeSitter.Range[]): void {
+        if (this._store.isDisposed) {
+            return;
+        }
         const version = this.textModel.getVersionId();
         let newRanges: TreeSitter.Range[] = [];
         if (ranges) {
@@ -82,8 +87,22 @@ export class TreeSitterTree extends Disposable {
                     changedNodes = this._findChangedNodes(this._lastFullyParsedWithEdits, this._lastFullyParsed);
                 }
 
-                const completed = await this._parseAndUpdateTree(version);
+                const parseType = this._tree.get() ? TelemetryParseType.Incremental : TelemetryParseType.Full;
+                const completed = await this._parseAndYield(parseType);
+                if (this._store.isDisposed || version !== this.textModel.getVersionId()) {
+                    completed?.delete();
+                    if (!this._store.isDisposed) {
+                        // A suspended parse would resume on stale input even with an edited prior tree.
+                        this._parser.reset();
+                    }
+                    return;
+                }
                 if (completed) {
+                    this._lastFullyParsed?.delete();
+                    this._lastFullyParsed = completed.copy();
+                    this._lastFullyParsedWithEdits?.delete();
+                    this._lastFullyParsedWithEdits = completed.copy();
+
                     let ranges: RangeChange[] | undefined;
                     if (!changedNodes) {
                         if (this._ranges) {
@@ -372,31 +391,6 @@ export class TreeSitterTree extends Disposable {
         return constrainedChanges;
     }
 
-    private async _parseAndUpdateTree(_version: number): Promise<TreeSitter.Tree | undefined> {
-        const tree = await this._parse();
-        if (tree) {
-            this._lastFullyParsed?.delete();
-            this._lastFullyParsed = tree.copy();
-            this._lastFullyParsedWithEdits?.delete();
-            this._lastFullyParsedWithEdits = tree.copy();
-
-            return tree;
-        } else if (!this._tree.get()) {
-            // No tree means this is the initial parse and there were edits
-            // parse function doesn't handle this well and we can end up with an incorrect tree, so we reset
-            this._parser.reset();
-        }
-        return undefined;
-    }
-
-    private _parse(): Promise<TreeSitter.Tree | undefined> {
-        let parseType: TelemetryParseType = TelemetryParseType.Full;
-        if (this._tree.get()) {
-            parseType = TelemetryParseType.Incremental;
-        }
-        return this._parseAndYield(parseType);
-    }
-
     private async _parseAndYield(parseType: TelemetryParseType): Promise<TreeSitter.Tree | undefined> {
         let time: number = 0;
         let passes: number = 0;
@@ -417,13 +411,12 @@ export class TreeSitterTree extends Disposable {
             time += performance.now() - timer;
             passes++;
 
-            // So long as this isn't the initial parse, even if the model changes and edits are applied, the tree parsing will continue correctly after the await.
             await new Promise<void>((resolve) => {
                 setTimeout0(resolve);
             });
         } while (!this._store.isDisposed && !newTree && inProgressVersion === this.textModel.getVersionId());
         this._sendParseTimeTelemetry(parseType, time, passes);
-        return newTree && inProgressVersion === this.textModel.getVersionId() ? newTree : undefined;
+        return newTree ?? undefined;
     }
 
     private _parseCallback(index: number): string | undefined {
@@ -502,10 +495,12 @@ export class TreeSitterTree extends Disposable {
 
     public createParsedTreeSync(src: string): TreeSitter.Tree | undefined {
         const parser = new this._parserClass();
-        parser.setLanguage(this._parser.language);
-        const tree = parser.parse(src);
-        parser.delete();
-        return tree ?? undefined;
+        try {
+            parser.setLanguage(this._parser.language);
+            return parser.parse(src) ?? undefined;
+        } finally {
+            parser.delete();
+        }
     }
 }
 

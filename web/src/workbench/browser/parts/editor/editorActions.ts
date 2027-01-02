@@ -1879,7 +1879,7 @@ export class ClearRecentFilesAction extends Action2 {
             type: 'warning',
             message: localize(
                 'confirmClearRecentsMessage',
-                'Do you want to clear all recently opened files and workspaces?'
+                'Clear recent files and folders for this workspace?'
             ),
             detail: localize('confirmClearDetail', 'This action is irreversible!'),
             primaryButton: localize({ key: 'clearButtonLabel', comment: ['&& denotes a mnemonic'] }, '&&Clear')
@@ -1889,10 +1889,8 @@ export class ClearRecentFilesAction extends Action2 {
             return;
         }
 
-        // Clear global recently opened
         workspacesService.clearRecentlyOpened()?.catch(onUnexpectedError);
 
-        // Clear workspace specific recently opened
         historyService.clearRecentlyOpened();
     }
 }

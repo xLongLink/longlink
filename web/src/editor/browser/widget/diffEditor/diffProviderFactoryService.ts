@@ -4,8 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { CancellationToken } from '@/base/common/cancellation.js';
-import { Emitter, Event } from '@/base/common/event.js';
-import { IDisposable } from '@/base/common/lifecycle.js';
+import { Event } from '@/base/common/event.js';
 import { StopWatch } from '@/base/common/stopwatch.js';
 import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
 import { InstantiationType, registerSingleton } from '@/platform/instantiation/common/extensions.js';
@@ -20,12 +19,12 @@ import {
 } from '@/editor/common/diff/documentDiffProvider.js';
 import { DetailedLineRangeMapping, RangeMapping } from '@/editor/common/diff/rangeMapping.js';
 import { ITextModel } from '@/editor/common/model.js';
-import { DiffAlgorithmName, IEditorWorkerService } from '@/editor/common/services/editorWorker.js';
+import { DiffAlgorithmName, IEditorWorkerService, workspaceResource } from '@/editor/common/services/editorWorker.js';
 
 export const IDiffProviderFactoryService = createDecorator<IDiffProviderFactoryService>('diffProviderFactoryService');
 
 export interface IDocumentDiffFactoryOptions {
-    readonly diffAlgorithm?: 'legacy' | 'advanced' | 'advanced-external' | 'advanced-wasm';
+    readonly diffAlgorithm?: DiffAlgorithmName;
 }
 
 export interface IDiffProviderFactoryService {
@@ -42,38 +41,30 @@ export class WorkerBasedDiffProviderFactoryService implements IDiffProviderFacto
     ) {}
 
     createDiffProvider(options: IDocumentDiffFactoryOptions): IDocumentDiffProvider {
-        return this.instantiationService.createInstance(WorkerBasedDocumentDiffProvider, options);
+        return this.instantiationService.createInstance(
+            WorkerBasedDocumentDiffProvider,
+            options.diffAlgorithm ?? 'advanced-wasm'
+        );
     }
 }
 
 registerSingleton(IDiffProviderFactoryService, WorkerBasedDiffProviderFactoryService, InstantiationType.Delayed);
 
-export class WorkerBasedDocumentDiffProvider implements IDocumentDiffProvider, IDisposable {
-    private onDidChangeEventEmitter = new Emitter<void>();
-    public readonly onDidChange: Event<void> = this.onDidChangeEventEmitter.event;
+class WorkerBasedDocumentDiffProvider implements IDocumentDiffProvider {
+    readonly onDidChange = Event.None;
 
-    private diffAlgorithm: DiffAlgorithmName | IDocumentDiffProvider = 'advanced-wasm';
-    private diffAlgorithmOnDidChangeSubscription: IDisposable | undefined = undefined;
-
-    private static readonly diffCache = new Map<string, { result: IDocumentDiff; context: string }>();
+    private static readonly diffCache = new Map<string, IDocumentDiff>();
 
     private static readonly maxVerifiedLineCount = 50_000;
 
     constructor(
-        options: IWorkerBasedDocumentDiffProviderOptions,
+        private readonly diffAlgorithm: DiffAlgorithmName,
         @IEditorWorkerService
         private readonly editorWorkerService: IEditorWorkerService,
         @ITelemetryService private readonly telemetryService: ITelemetryService,
         @IConfigurationService
         private readonly configurationService: IConfigurationService
-    ) {
-        this.setOptions(options);
-    }
-
-    public dispose(): void {
-        this.diffAlgorithmOnDidChangeSubscription?.dispose();
-        this.onDidChangeEventEmitter.dispose();
-    }
+    ) {}
 
     async computeDiff(
         original: ITextModel,
@@ -81,17 +72,14 @@ export class WorkerBasedDocumentDiffProvider implements IDocumentDiffProvider, I
         options: IDocumentDiffProviderOptions,
         cancellationToken: CancellationToken
     ): Promise<IDocumentDiff> {
-        if (typeof this.diffAlgorithm !== 'string') {
-            return this.diffAlgorithm.computeDiff(original, modified, options, cancellationToken);
-        }
-
         if (original.isDisposed() || modified.isDisposed()) {
             // TODO@hediet
             return { changes: [], identical: true, quitEarly: false, moves: [] };
         }
 
-        // This significantly speeds up the case when the original file is empty
-        if (original.getLineCount() === 1 && original.getLineMaxColumn(1) === 1) {
+        const workspaceDiff = workspaceResource(original.uri) && workspaceResource(modified.uri);
+        const addedFile = original.uri.scheme === 'vswork-git' && original.uri.query === 'empty';
+        if ((!workspaceDiff || addedFile) && original.getLineCount() === 1 && original.getLineMaxColumn(1) === 1) {
             if (modified.getLineCount() === 1 && modified.getLineMaxColumn(1) === 1) {
                 return { changes: [], identical: true, quitEarly: false, moves: [] };
             }
@@ -108,17 +96,22 @@ export class WorkerBasedDocumentDiffProvider implements IDocumentDiffProvider, I
             };
         }
 
-        const uriKey = JSON.stringify([original.uri.toString(), modified.uri.toString()]);
-        const context = JSON.stringify([
-            original.id,
-            modified.id,
-            original.getAlternativeVersionId(),
-            modified.getAlternativeVersionId(),
-            JSON.stringify(options)
-        ]);
-        const c = WorkerBasedDocumentDiffProvider.diffCache.get(uriKey);
-        if (c && c.context === context) {
-            return c.result;
+        const cache = WorkerBasedDocumentDiffProvider.diffCache;
+        let pendingCache: { key: string; originalVersion: number; modifiedVersion: number } | undefined;
+        if (!workspaceDiff) {
+            const key = JSON.stringify([
+                original.id,
+                modified.id,
+                original.getAlternativeVersionId(),
+                modified.getAlternativeVersionId(),
+                this.diffAlgorithm,
+                options
+            ]);
+            const cached = cache.get(key);
+            if (cached) {
+                return cached;
+            }
+            pendingCache = { key, originalVersion: original.getVersionId(), modifiedVersion: modified.getVersionId() };
         }
 
         const sw = StopWatch.create();
@@ -203,14 +196,18 @@ export class WorkerBasedDocumentDiffProvider implements IDocumentDiffProvider, I
             throw new Error('no diff result available');
         }
 
-        // max 10 items in cache
-        if (WorkerBasedDocumentDiffProvider.diffCache.size > 10) {
-            WorkerBasedDocumentDiffProvider.diffCache.delete(
-                WorkerBasedDocumentDiffProvider.diffCache.keys().next().value!
-            );
+        if (
+            pendingCache &&
+            !original.isDisposed() &&
+            !modified.isDisposed() &&
+            original.getVersionId() === pendingCache.originalVersion &&
+            modified.getVersionId() === pendingCache.modifiedVersion
+        ) {
+            cache.set(pendingCache.key, result);
+            if (cache.size > 10) {
+                cache.delete(cache.keys().next().value!);
+            }
         }
-
-        WorkerBasedDocumentDiffProvider.diffCache.set(uriKey, { result, context });
         return result;
     }
 
@@ -227,29 +224,4 @@ export class WorkerBasedDocumentDiffProvider implements IDocumentDiffProvider, I
             modified.getLineCount() <= WorkerBasedDocumentDiffProvider.maxVerifiedLineCount
         );
     }
-
-    public setOptions(newOptions: IWorkerBasedDocumentDiffProviderOptions): void {
-        let didChange = false;
-        if (newOptions.diffAlgorithm) {
-            if (this.diffAlgorithm !== newOptions.diffAlgorithm) {
-                this.diffAlgorithmOnDidChangeSubscription?.dispose();
-                this.diffAlgorithmOnDidChangeSubscription = undefined;
-
-                this.diffAlgorithm = newOptions.diffAlgorithm;
-                if (typeof newOptions.diffAlgorithm !== 'string') {
-                    this.diffAlgorithmOnDidChangeSubscription = newOptions.diffAlgorithm.onDidChange(() =>
-                        this.onDidChangeEventEmitter.fire()
-                    );
-                }
-                didChange = true;
-            }
-        }
-        if (didChange) {
-            this.onDidChangeEventEmitter.fire();
-        }
-    }
-}
-
-interface IWorkerBasedDocumentDiffProviderOptions {
-    readonly diffAlgorithm?: 'legacy' | 'advanced' | 'advanced-external' | 'advanced-wasm' | IDocumentDiffProvider;
 }

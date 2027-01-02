@@ -1,23 +1,24 @@
 <script lang="ts">
-    import type { Snippet } from 'svelte';
+    import { onMount, type Snippet } from 'svelte';
+    import { on } from 'svelte/events';
 
     import { dialogClass } from '@/site/dialogs/dialog';
     import TitleBar from '@/site/dialogs/TitleBar.svelte';
     let {
-        dialog = $bindable(),
         title,
         icon,
+        dismiss,
         children
-    }: { dialog: HTMLDialogElement; title: string; icon: string; children: Snippet } = $props();
-    function reset() {
-        const form = dialog?.querySelector('form');
-        form?.reset();
-        const alert = form?.querySelector('[role=alert]');
-        if (alert) alert.textContent = '';
-    }
+    }: { title: string; icon: string; dismiss: () => void; children: Snippet<[() => void]> } = $props();
+    let dialog: HTMLDialogElement;
+    const close = () => dialog?.close();
+    onMount(() => {
+        dialog.showModal();
+        return on(dialog, 'close', dismiss);
+    });
 </script>
 
-<dialog bind:this={dialog} aria-label={title} onclose={reset} class={dialogClass}>
-    <TitleBar {title} {icon} close={() => dialog.close()} />
-    <div class="settings p-6">{@render children()}</div>
+<dialog bind:this={dialog} aria-label={title} class={dialogClass}>
+    <TitleBar {title} {icon} {close} />
+    <div class="settings p-6">{@render children(close)}</div>
 </dialog>

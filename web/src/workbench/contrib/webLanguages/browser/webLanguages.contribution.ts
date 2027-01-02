@@ -11,6 +11,7 @@ import { ICodeEditorService } from '@/editor/browser/services/codeEditorService.
 import { Range } from '@/editor/common/core/range.js';
 import { EditorContextKeys } from '@/editor/common/editorContextKeys.js';
 import { ITextModel, shouldSynchronizeModel } from '@/editor/common/model.js';
+import { IEditorWorkerService, workspaceResource } from '@/editor/common/services/editorWorker.js';
 import { ILanguageFeaturesService } from '@/editor/common/services/languageFeatures.js';
 import { IModelService } from '@/editor/common/services/model.js';
 import { Action2, registerAction2 } from '@/platform/actions/common/actions.js';
@@ -36,6 +37,7 @@ class WebLanguages extends Disposable {
         @IModelService models: IModelService,
         @IMarkerService markers: IMarkerService,
         @IConfigurationService configuration: IConfigurationService,
+        @IEditorWorkerService editorWorker: IEditorWorkerService,
         @IWorkspaceContextService workspace: IWorkspaceContextService
     ) {
         super();
@@ -45,14 +47,20 @@ class WebLanguages extends Disposable {
         const schemas = Registry.as<IJSONContributionRegistry>(Extensions.JSONContribution);
         if (!environment.options?.workspaceLanguages) return;
         const remote = documents(environment.options.workspaceLanguages, schemas);
+        editorWorker.workspaceWords = remote.words;
+        this._register(toDisposable(() => {
+            if (editorWorker.workspaceWords === remote.words) editorWorker.workspaceWords = undefined;
+        }));
         const subscriptions = this._register(new DisposableMap<ITextModel, DisposableStore>());
         const schemaChanges = this._register(new Emitter<void>());
         const watch = (model: ITextModel) => {
             subscriptions.deleteAndDispose(model);
-            if (!shouldSynchronizeModel(model) || !languages.includes(model.getLanguageId())) return;
+            const supported = languages.includes(model.getLanguageId());
+            if (!shouldSynchronizeModel(model) || (!supported && !workspaceResource(model.uri))) return;
             const store = new DisposableStore();
             subscriptions.set(model, store);
             remote.watch(model, store);
+            if (!supported) return;
             const owner = 'webLanguages';
             const validate = async () => {
                 if (model.isTooLargeForTokenization()) {

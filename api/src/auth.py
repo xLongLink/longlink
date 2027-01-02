@@ -28,7 +28,7 @@ async def get_session(scope: RequestScope) -> AsyncSession:
 Session = Annotated[AsyncSession, Depends(get_session)]
 
 
-async def browseruser(session: AsyncSession, credential: str | None) -> User:
+async def browseruser(session: AsyncSession, credential: str | None, account: str | None = None) -> User:
     """Resolve a browser credential without owning its caller's audit scope.
 
     Returns:
@@ -50,7 +50,7 @@ async def browseruser(session: AsyncSession, credential: str | None) -> User:
 
     # Resolve only the active local identity; scoped dependencies load resource access on demand.
     user = await token.credential_user(session, user_id, fingerprint)
-    if user is None:
+    if user is None or (account is not None and account != str(user.id)):
         raise HTTPException(status_code=401, detail="Not authenticated")
     return user
 
@@ -68,7 +68,7 @@ async def authuser(
 
     """
     # Resolve the browser identity before entering the request's audit scope.
-    user = await browseruser(session, credential)
+    user = await browseruser(session, credential, request.headers.get("X-LongLink-Account"))
 
     # Mark validated browser sessions so response middleware can prevent sensitive caching.
     request.state.user = user

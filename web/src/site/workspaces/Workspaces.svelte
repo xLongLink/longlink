@@ -1,166 +1,136 @@
 <script lang="ts">
-    import { onDestroy, untrack } from 'svelte';
     import { SvelteMap } from 'svelte/reactivity';
 
     import Connection from '@/site/dialogs/Connection.svelte';
     import { editorsPath } from '@/site/layouts/navigation';
-    import { discover } from '@/site/workspaces/discovery';
-    import { Workspace } from '@/site/workspaces/workspace';
-    import type { WorkspaceHost } from '@/site/workspaces/workspaces';
-    import type { Project, SampleSession, Session } from '@/workbench/browser/session';
-    let { host }: { host: WorkspaceHost } = $props();
+    import type { SidebarModel } from '@/site/layouts/sidebar';
+    import { discover, projectAccess } from '@/site/workspaces/discovery';
+    import Frame from '@/site/workspaces/Frame.svelte';
+    import type { AdvertisedProject, EditorList, WorkspaceHost } from '@/site/workspaces/workspaces';
+    import type { Project, Session } from '@/workbench/browser/session';
+
+    type Workspace = {
+        title: string;
+        session: Omit<Session, 'connected'>;
+        status: { online: boolean; hasDirty?: () => boolean };
+        fail(message: string): void;
+    };
+    type Props = {
+        host: WorkspaceHost;
+        model: Pick<SidebarModel, 'id' | 'route' | 'navigate' | 'organizations'>;
+        locked?: boolean;
+    };
+    let { host, model, locked }: Props = $props();
+    const connecting = $derived(!locked && model.route.connecting);
     const editors = new SvelteMap<string, Workspace>();
     let active = $state.raw<Workspace>();
-    let sample = $state.raw<Workspace<SampleSession>>();
-    let error = $state('');
-    let revision = $state(0);
-    const update = () => revision++;
+    let error = $state.raw<{ organization: string; message: string }>();
+
     export function hasDirty() {
-        return [...editors.values()].some((editor) => editor.hasDirty?.());
+        return [...editors.values()].some((editor) => editor.status.hasDirty?.());
     }
-    onDestroy(() => {
-        for (const editor of editors.values()) editor.dispose();
-    });
-    let sampling = $derived(host.home && !host.user);
-    let sampleError = $state('');
-    $effect(() => {
-        if (!sampling) {
-            sampleError = '';
-            return;
-        }
-        if (sampleError) return;
-        const account = untrack(() => host.account);
-        const workspace = new Workspace<SampleSession>('', { account }, update, (message) => {
-            sampleError = message;
-        });
-        sample = workspace;
-        return () => {
-            workspace.dispose();
-            sample = undefined;
-        };
-    });
+
     function visible(editor: Workspace) {
-        return editor.organization === host.organization;
+        return editor.session.project.organization === model.id;
     }
 
     function select(editor?: Workspace) {
         active = editor;
-        error = '';
+        error = undefined;
     }
 
-    async function connect(origin: string, secret: string, signal: AbortSignal, renew: () => Promise<string>) {
+    async function connect(device: string, project: AdvertisedProject, signal: AbortSignal) {
+        const { name } = project;
+        const { origin, authorize } = projectAccess(device, project, host.user);
         let editor = editors.get(origin);
-        if (editor && !visible(editor)) {
-            throw new Error(
-                'This server is already open in another organization. Switch organizations to return to it.'
-            );
-        }
-        if (!editor) {
-            const { user, organization } = host;
+        if (editor) {
+            const current = editor.session.project;
+            if (!visible(editor) || current.device !== device || current.name !== name) {
+                return 'This address is already in use. Close the open project before connecting to another one.';
+            }
+        } else {
+            const { user } = host;
+            const organization = model.id;
+            const stale = () => signal.aborted || host.user !== user || model.id !== organization;
+            const secret = await authorize(signal);
+            if (stale()) return;
             const workspace = await discover(origin, secret, signal);
-            if (signal.aborted || host.user !== user || host.organization !== organization) return;
-            editor = open({ origin, secret, workspace, renew });
+            if (stale()) return;
+            editor = open({ accountId: user, organization, device, name, origin, secret, workspace, renew: authorize });
             editors.set(origin, editor);
         }
         select(editor);
         host.dismiss();
+        return undefined;
     }
 
-    function open(project: Project) {
+    function open(project: Project): Workspace {
         const close = (message = '') => {
             if (editors.get(project.origin) !== editor) return;
-            editor.dispose();
             editors.delete(project.origin);
-            if (active === editor) active = undefined;
-            error = message;
+            if (active !== editor) return;
+            active = undefined;
+            error = message ? { organization: project.organization, message } : undefined;
         };
-        const session: Session = {
-            project,
-            account: host.account,
-            projects: () => select(),
-            connected: (online) => {
-                editor.online = online;
-                update();
-            },
-            close: () => {
-                if (confirm(`Close ${project.workspace.name}? Unsaved edits will be lost.`)) close();
+        const status = $state({ online: false });
+        const editor: Workspace = {
+            title: `${project.workspace.name} (${new URL(project.origin).host})`,
+            status,
+            fail: close,
+            session: {
+                project,
+                account: host.account,
+                projects: () => select(),
+                close: () => {
+                    if (confirm(`Close ${project.workspace.name}? Unsaved edits will be lost.`)) close();
+                }
             }
         };
-        const editor = new Workspace(host.organization, session, update, close);
         return editor;
     }
 
-    let current = $derived(
-        host.home && host.user && !host.connecting && active && visible(active) ? active : undefined
-    );
-    let loading = $derived.by(() => {
-        revision;
-        return (current && !current.ready) || (sample && !sample.ready);
-    });
-    $effect(() => {
-        revision;
-        const visibleEditors = [...editors.values()]
-            .filter((editor) => visible(editor))
-            .map(({ session: { project }, online }) => ({
+    let current = $derived(model.route.home && !connecting && active && visible(active) ? active : undefined);
+    const visibleEditors = $derived(
+        [...editors.values()]
+            .filter(visible)
+            .map(({ session: { project }, status }) => ({
                 name: project.workspace.name,
                 origin: project.origin,
-                online
-            }));
-        host.showEditors({
-            editors: visibleEditors,
-            select: (origin) => {
-                const editor = editors.get(origin);
-                if (!editor || !visible(editor)) return;
-                select(editor);
-                if (!host.home || host.connecting) host.navigate(editorsPath(host.organization));
-            }
-        });
-
-        if (host.home) document.title = host.user ? `${current?.frame.title ?? 'Projects'} | LongLink` : 'LongLink';
-        sample?.setVisible(sample.ready);
-        for (const editor of editors.values()) {
-            editor.setVisible(editor === current && editor.ready);
+                online: status.online
+            }))
+    );
+    export const connections: EditorList = {
+        get unavailable() {
+            if (model.id || locked) return [];
+            return [...editors.values()]
+                .filter(({ session }) => !model.organizations.some(({ id }) => id === session.project.organization))
+                .map(({ title, session }) => ({ title, close: session.close }));
+        },
+        get editors() {
+            return visibleEditors;
+        },
+        select(origin) {
+            const editor = editors.get(origin);
+            if (!editor || !visible(editor)) return;
+            select(editor);
+            if (!model.route.home || connecting) model.navigate(editorsPath(model.id));
         }
+    };
+
+    $effect(() => {
+        if (model.route.home) document.title = `${current?.title ?? 'Projects'} | LongLink`;
     });
-    function frame(node: HTMLElement, workspace: Workspace | Workspace<SampleSession>) {
-        node.append(workspace.frame);
-        return { destroy: () => workspace.frame.remove() };
-    }
 </script>
 
-{#if sample}
-    <div class="contents" use:frame={sample}></div>
-{/if}
-{#if sampling && sampleError}
-    <div class="grid h-full place-content-center justify-items-center gap-4 p-6 text-center">
-        <p role="alert">{sampleError}</p>
-        <button
-            class="cursor-pointer rounded bg-primary px-4 py-2 text-primary-foreground"
-            onclick={() => (sampleError = '')}
-        >
-            Retry
-        </button>
-    </div>
-{/if}
-{#if host.home && host.user && !current}
-    {#if host.connecting}
-        {#key host.user + ':' + host.organization}
-            <Connection {connect} server={host.server} cancel={host.dismiss} />
+{#if model.route.home && !current}
+    {#if connecting}
+        {#key model.id + ':' + model.route.server}
+            <Connection {connect} server={model.route.server} cancel={host.dismiss} />
         {/key}
-    {:else if error}
-        <p role="alert" class="p-4 text-destructive">{error}</p>
+    {:else if error?.organization === model.id}
+        <p role="alert" class="p-4 text-destructive">{error.message}</p>
     {/if}
 {/if}
-{#if loading}
-    <div
-        data-workspace-loading
-        class="fixed inset-0 z-10 grid place-items-center bg-background"
-        role="status"
-        aria-label="Loading LongLink"
-    >
-        <span class="size-20 bg-current"></span>
-    </div>
-{/if}
 {#each editors.values() as editor (editor)}
-    <div class="contents" use:frame={editor}></div>
+    <Frame {...editor} visible={editor === current} />
 {/each}

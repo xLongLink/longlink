@@ -20,7 +20,7 @@ class DevelopmentCORS(CORSMiddleware):
             allow_origins=["http://localhost:5173"],
             allow_credentials=True,
             allow_methods=["GET", "HEAD", "POST", "PUT", "PATCH", "DELETE"],
-            allow_headers=["Content-Type"],
+            allow_headers=["Content-Type", "X-LongLink-Account"],
             expose_headers=["X-Solution-Id"],
         )
 

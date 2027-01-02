@@ -2,6 +2,7 @@ import { afterEach, test } from 'bun:test';
 import assert from 'node:assert/strict';
 import sinon from 'sinon';
 
+import { CancellationError } from '@/base/common/errors.js';
 import { DisposableStore } from '@/base/common/lifecycle.js';
 import { URI } from '@/base/common/uri.js';
 import type { IModelService } from '@/editor/common/services/model.js';
@@ -61,6 +62,26 @@ test('large models require force and are removed once when disposed', () => {
     assert.equal(server.getModels().length, 0);
     client.dispose();
     sinon.assert.calledOnceWithExactly(removed, model.uri.toString());
+});
+
+test('sync reports failed updates but ignores cancellation during shutdown', async () => {
+    const model = store.add(createTextModel('initial'));
+    const service = upcastPartial<IModelService>({ getModel: () => model });
+    const failure = new Error('worker disconnected');
+    const warn = sinon.stub(console, 'warn');
+    const client = store.add(new WorkerTextModelSyncClient({
+        $acceptNewModel: async () => { throw new CancellationError(); },
+        $acceptModelChanged: async () => { throw failure; },
+        $acceptRemovedModel: async () => { throw new CancellationError(); }
+    }, service));
+
+    client.ensureSyncedResources([model.uri]);
+    model.setValue('updated');
+    client.dispose();
+    await Promise.resolve();
+
+    sinon.assert.calledOnce(warn);
+    assert.equal(warn.firstCall.args[1], failure);
 });
 
 test('words scan lines lazily in order and cannot be replayed', () => {

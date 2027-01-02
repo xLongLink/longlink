@@ -1,29 +1,5 @@
-import type { ChatRequest, Credentials, DiffRequest, FileChange, GitRequest, Operation, Reply, Workspace } from '@/protocol.js';
-import { isChange, isChat, isDiff, isReply } from '@/validators.js';
-
-export function workspaceChats(origin: string, credentials: Credentials, mode: Workspace['chats']) {
-    if (!mode) return;
-    async function request(change?: ChatRequest) {
-        const response = await fetch(`${origin}/v1/chats`, {
-            method: change ? 'POST' : 'GET',
-            headers: { Authorization: `Bearer ${credentials.token}` },
-            body: change && JSON.stringify(change),
-            redirect: 'error',
-            signal: AbortSignal.timeout(change?.action === 'agent' ? 690000 : 15000)
-        });
-        if (response.status === 409) throw new Error('Chat changed elsewhere. Reopen the project to refresh.');
-        if (response.status === 403 && change?.action === 'agent')
-            throw new Error('OpenCode is unavailable. Reconnect or save a note.');
-        if (response.status === 502)
-            throw new Error('Cannot open the agent worktree. Check the Git repository and branch.');
-        if (!response.ok) throw new Error('Cannot access workspace chats.');
-        const data: unknown = response.status === 204 ? [] : await response.json();
-        const items: unknown[] = Array.isArray(data) ? data : [data];
-        if (!items.every(isChat)) throw new Error('Invalid workspace chat.');
-        return items;
-    }
-    return { agent: mode === 'opencode', request };
-}
+import type { Credentials, DiffRequest, FileChange, GitRequest, Operation, Reply } from '@/protocol.js';
+import { isChange, isDiff, isReply } from '@/validators.js';
 
 export function openSocket(address: string, channel: 'workspace' | 'terminal', credentials: Credentials) {
     const socket = new WebSocket(`${address.replace(/^http/, 'ws')}/v1/${channel}`);
@@ -54,8 +30,8 @@ export type FileRequest = { path: string } & (
 export class Connection {
     private readonly closed = new AbortController();
     private readonly socket: WebSocket;
-    readonly initial: Promise<Reply>;
-    private queue: Promise<unknown>;
+    readonly initial: Promise<void>;
+    private queue: Promise<void>;
     onChange?: (path: string, kind: FileChange['kind']) => void;
     private pending?: { resolve: (reply: Reply) => void; reject: (error: Error) => void };
 
@@ -84,12 +60,13 @@ export class Connection {
             this.pending?.reject(new Error('Connection closed.'));
             onClose(event);
         };
-        this.initial = this.request();
+        this.initial = this.request().then(reply => {
+            if (!('entries' in reply)) throw new Error('Invalid workspace response.');
+        });
         this.queue = this.initial;
     }
 
-    send(message: Operation, signal?: AbortSignal) {
-        if (message.op === 'search') return this.search(message, signal);
+    send(message: Exclude<Operation, { op: 'search' }>) {
         return this.enqueue(() => this.request(message));
     }
 
@@ -113,16 +90,17 @@ export class Connection {
 
     async diff(input: DiffRequest) {
         const limit = 16 * 1024 * 1024;
-        if (input.original.length + input.modified.length > limit) return undefined;
+        const unavailable = { quitEarly: true, changes: [], moves: [] };
+        if (input.original.length + input.modified.length > limit) return unavailable;
         const body = new Blob([JSON.stringify(input)], { type: 'application/json' });
-        if (body.size > limit) return undefined;
+        if (body.size > limit) return unavailable;
         const response = await this.http(new URL('/v1/diff', this.address), { method: 'POST', body });
         const result: unknown = await response.json();
         if (!isDiff(result)) throw new Error('Invalid document comparison.');
         return result;
     }
 
-    private async search(message: Extract<Operation, { op: 'search' }>, signal?: AbortSignal) {
+    async search(message: Extract<Operation, { op: 'search' }>, signal?: AbortSignal) {
         const response = await this.http(new URL('/v1/search', this.address), {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -138,7 +116,7 @@ export class Connection {
 
     private enqueue<T>(run: () => Promise<T>) {
         const result = this.queue.then(run);
-        this.queue = result.catch(() => {});
+        this.queue = result.then(() => {}, () => {});
         return result;
     }
 
@@ -184,7 +162,13 @@ export class Connection {
         try {
             return await new Promise<Reply>((resolve, reject) => {
                 this.pending = { resolve, reject };
-                if (message) this.socket.send(JSON.stringify(message));
+                if (message) {
+                    const payload = JSON.stringify(message);
+                    if (payload.length > 8 * 1024 * 1024 && new Blob([payload]).size > 24 * 1024 * 1024) {
+                        throw new Error('Workspace request too large.');
+                    }
+                    this.socket.send(payload);
+                }
             });
         } finally {
             clearTimeout(timer);

@@ -1,4 +1,9 @@
+import { z } from 'zod';
+
+import { api } from '@/lib/api';
 import type { Workspace } from '@/protocol';
+import { registry } from '@/site/workspaces/servers';
+import type { AdvertisedProject } from '@/site/workspaces/workspaces';
 import { editorVersion, isWorkspace } from '@/validators.js';
 
 export function endpoint(address: string) {
@@ -15,11 +20,28 @@ export function endpoint(address: string) {
     return url.origin;
 }
 
-export async function discover(address: string, token: string, signal?: AbortSignal): Promise<Workspace> {
-    const timeout = AbortSignal.timeout(8000);
-    const response = await fetch(`${address}/v1/workspace?chats`, {
+export function projectAccess(device: string, project: AdvertisedProject, account: string) {
+    const origin = endpoint(project.origin);
+    async function authorize(signal = AbortSignal.timeout(15000)) {
+        const result = await api(`${registry}/${device}/access`, 'POST', project, signal, account);
+        const ticket = z.string().parse(await result.json());
+        const response = await fetch(`${origin}/v1/session`, {
+            method: 'POST',
+            redirect: 'error',
+            credentials: 'omit',
+            signal,
+            headers: { Authorization: `Bearer ${ticket}` }
+        });
+        if (!response.ok) throw new Error('Session unavailable.');
+        return z.string().parse(await response.json());
+    }
+    return { origin, authorize };
+}
+
+export async function discover(address: string, token: string, signal: AbortSignal): Promise<Workspace> {
+    const response = await fetch(`${address}/v1/workspace`, {
         headers: { Authorization: `Bearer ${token}` },
-        signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
+        signal: AbortSignal.any([signal, AbortSignal.timeout(8000)]),
         redirect: 'error'
     });
     if (!response.ok) {

@@ -114,6 +114,27 @@ async def test_list_users_rejects_authenticated_non_administrator(
     assert response.json() == {"detail": "Permission required"}
 
 
+async def test_patch_me_rejects_account_switch(
+    clients: tuple[AsyncClient, AsyncClient, AsyncClient],
+    users: tuple[User, User, User],
+) -> None:
+    """Keep both profiles unchanged when a tab submits edits after an account switch."""
+    # Arrange
+    headers = {"X-LongLink-Account": str(users[0].id)}
+
+    # Act
+    response = await clients[1].patch("/api/v1/me", headers=headers, json={"name": "Stale edit"})
+
+    # Assert
+    assert response.status_code == HTTPStatus.UNAUTHORIZED
+    assert response.json() == {"detail": "Not authenticated"}
+    async with session_scope() as session:
+        for user in users[:2]:
+            persisted = await session.get(User, user.id)
+            assert persisted is not None
+            assert persisted.name == user.name
+
+
 async def test_patch_me_ignores_privileged_fields_while_persisting_name(
     clients: tuple[AsyncClient, AsyncClient, AsyncClient],
     users: tuple[User, User, User],
@@ -129,6 +150,7 @@ async def test_patch_me_ignores_privileged_fields_while_persisting_name(
     # Act
     response = await clients[1].patch(
         "/api/v1/me",
+        headers={"X-LongLink-Account": str(user.id)},
         json={"name": expected_name, "administrator": True, "password": "replacement-password", "email": "replacement@example.com"},
     )
 

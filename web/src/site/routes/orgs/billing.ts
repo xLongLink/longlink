@@ -12,20 +12,16 @@ export async function billing(
     page: Page
 ) {
     if (panel === 'invoices') {
-        const rows = owner ? await read(`${base}/invoices`, schema.zPaymentInvoice.array(), page.signal) : undefined;
+        const rows = owner
+            ? await read(`${base}/invoices`, schema.zPaymentInvoice.array(), page.signal, page.user.id)
+            : undefined;
         return view(Invoices, { base, rows });
     }
     if (panel === 'payment-methods' && !owner) return view(Cards, { base, page, owner });
-    const usage = await read(`${base}/usage`, schema.zOrganizationUsage, page.signal);
-    if (panel === 'usage') {
-        if (usage.status === 'creating' || usage.database_state === 'waking') {
-            const timer = window.setTimeout(() => page.refresh(), 5000);
-            page.signal.addEventListener('abort', () => clearTimeout(timer), { once: true });
-        }
-        return view(Capacity, { base, usage, owner, page });
-    }
+    const usage = await read(`${base}/usage`, schema.zOrganizationUsage, page.signal, page.user.id);
+    if (panel === 'usage') return view(Capacity, { base, usage, owner, page });
     const cards = usage.stripe_enabled
-        ? await read(`${base}/cards`, schema.zPaymentCard.array(), page.signal)
+        ? await read(`${base}/cards`, schema.zPaymentCard.array(), page.signal, page.user.id)
         : undefined;
     return view(Cards, { base, page, owner, cards });
 }

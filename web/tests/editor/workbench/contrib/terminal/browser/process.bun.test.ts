@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test';
 
 import { Emitter } from '@/base/common/event.js';
-import type { IProcessReadyEvent, ITerminalPty } from '@/platform/terminal/common/terminal.js';
+import { type IProcessReadyEvent, type ITerminalPty, ProcessPropertyType } from '@/platform/terminal/common/terminal.js';
 import { TerminalProcessManager } from '@/workbench/contrib/terminal/browser/terminalProcessManager.js';
 
 function session() {
@@ -21,6 +21,27 @@ function session() {
     };
     return { config: { customPtyImplementation: () => pty }, ready, output, exit, input, sizes };
 }
+
+test('the initial cwd is published before readiness on launch and relaunch', async () => {
+    const manager = new TerminalProcessManager(1, 'nonce');
+    const first = session();
+    const second = session();
+    const events: string[] = [];
+    manager.onDidChangeProperty(({ type, value }) => {
+        if (type === ProcessPropertyType.InitialCwd) events.push(`cwd:${value}`);
+    });
+    manager.onProcessReady(() => events.push(`ready:${manager.initialCwd}`));
+    try {
+        await manager.createProcess(first.config, 80, 24);
+        first.ready.fire({ pid: 1, cwd: '/first', windowsPty: undefined });
+        await manager.relaunch(second.config, 80, 24, false);
+        second.ready.fire({ pid: 2, cwd: '/second', windowsPty: undefined });
+
+        expect(events).toEqual(['cwd:/first', 'ready:/first', 'cwd:/second', 'ready:/second']);
+    } finally {
+        manager.dispose();
+    }
+});
 
 test('a replacement terminal cannot inherit pending input or late events from its predecessor', async () => {
     const manager = new TerminalProcessManager(1, 'nonce');

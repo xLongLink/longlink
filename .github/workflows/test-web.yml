@@ -32,8 +32,6 @@ jobs:
                   filters: |
                       web:
                           - 'web/**'
-                          - 'sdk/**'
-                          - 'api/src/.static/kubernetes/solution.yml'
                           - '.github/workflows/test-web.yml'
                       editor:
                           - 'ide/**'
@@ -103,7 +101,11 @@ jobs:
             - run: sudo apt-get update && sudo apt-get install -y ripgrep
             - run: bun install --cwd ide --frozen-lockfile
             - run: bun install --cwd web --frozen-lockfile
-            - run: bun run --cwd web build
+            - name: Run type checks when web-tests is skipped
+              if: needs.changes.outputs.web == 'false'
+              run: bun run --cwd web typecheck
+            - run: bun scripts/build.ts
+              working-directory: web
             - run: web/node_modules/.bin/playwright install --with-deps chromium
             - name: Build and package the IDE for installation tests
               run: bash ide/package.sh linux-x64-baseline

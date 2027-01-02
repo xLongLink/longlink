@@ -5,20 +5,17 @@
 
 import assert from 'assert';
 
-import { DeferredPromise, timeout } from '@/base/common/async.js';
-import { Disposable, toDisposable } from '@/base/common/lifecycle.js';
 import { mock } from '@web/tests/editor/core/common/mock.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 import { runWithFakedTimers } from '@web/tests/editor/core/common/virtualScheduling/index.js';
+
+import { DeferredPromise, timeout } from '@/base/common/async.js';
+import { Disposable, toDisposable } from '@/base/common/lifecycle.js';
 import { IKeybindingService } from '@/platform/keybinding/common/keybinding.js';
 import { ILayoutService } from '@/platform/layout/browser/layoutService.js';
 import { INotificationService } from '@/platform/notification/common/notification.js';
 import { legacyExtensionLinkParsing } from '@/platform/notification/common/notificationLegacy.js';
 import { NotificationText } from '@/platform/notification/common/notificationMessage.js';
-import {
-    extensionNotificationTelemetry,
-    NotificationTelemetryId
-} from '@/platform/notification/common/notificationTelemetry.js';
 import {
     IProgress,
     IProgressIndicator,
@@ -27,9 +24,7 @@ import {
     ProgressLocation
 } from '@/platform/progress/common/progress.js';
 import { InMemoryStorageService } from '@/platform/storage/common/storage.js';
-
 import { NotificationActionRunner } from '@/workbench/browser/parts/notifications/notificationsCommands.js';
-import { logNotificationShown } from '@/workbench/common/notificationTelemetry.js';
 import { IViewDescriptor, IViewDescriptorService } from '@/workbench/common/views.js';
 import { IActivityService } from '@/workbench/services/activity/common/activity.js';
 import { IHostService } from '@/workbench/services/host/browser/host.js';
@@ -43,13 +38,11 @@ import {
 } from '@/workbench/services/statusbar/browser/statusbar.js';
 import { IUserActivityService } from '@/workbench/services/userActivity/common/userActivityService.js';
 import { IViewsService } from '@/workbench/services/views/common/viewsService.js';
-import { TestNotificationTelemetryService } from '@web/tests/editor/workbench/common/testNotificationTelemetry.js';
 
 suite('ProgressService notification messages', () => {
     const store = ensureNoDisposablesAreLeakedInTestSuite();
 
     function createServices() {
-        const telemetry = new TestNotificationTelemetryService();
         const notifications = store.add(new NotificationService(store.add(new InMemoryStorageService())));
         store.add(
             toDisposable(() => {
@@ -87,20 +80,19 @@ suite('ProgressService notification messages', () => {
                 new (class extends mock<IHostService>() {})()
             )
         );
-        const actionRunner = store.add(new NotificationActionRunner(undefined, telemetry, notifications));
-        return { notifications, progressService, statusEntries, telemetry, actionRunner };
+        const actionRunner = store.add(new NotificationActionRunner(notifications));
+        return { notifications, progressService, statusEntries, actionRunner };
     }
 
     for (const cancel of [false, true]) {
-        test(`${cancel ? 'explicit cancellation' : 'automatic completion'} of attributed progress`, () =>
+        test(`${cancel ? 'explicit cancellation' : 'automatic completion'} of cancellable progress`, () =>
             runWithFakedTimers({}, async () => {
-                const { notifications, progressService, telemetry, actionRunner } = createServices();
+                const { notifications, progressService, actionRunner } = createServices();
                 const deferred = new DeferredPromise<void>();
                 let cancellations = 0;
                 const promise = progressService.withProgress(
                     {
                         location: ProgressLocation.Notification,
-                        telemetry: NotificationTelemetryId.AuthenticationSignIn,
                         title: 'private server name',
                         cancellable: 'Private cancellation label'
                     },
@@ -111,8 +103,8 @@ suite('ProgressService notification messages', () => {
                     }
                 );
                 const item = notifications.model.notifications[0];
-                const created = [...telemetry.events];
-                logNotificationShown(telemetry, item, 'toast');
+                assert.ok(item.hasActiveProgress);
+                assert.strictEqual(item.actions!.primary![0].label, 'Private cancellation label');
                 if (cancel) {
                     await actionRunner.run(item.actions!.primary![0], item);
                 } else {
@@ -120,66 +112,39 @@ suite('ProgressService notification messages', () => {
                 }
                 await promise;
                 await timeout(1000);
-                assert.deepStrictEqual(
-                    {
-                        created,
-                        source: item.telemetry,
-                        flags: telemetry.shown.map((event) => [event.hasProgress, event.cancellable]),
-                        interactions: telemetry.interactions.map((event) => [
-                            event.interaction,
-                            event.actionId,
-                            event.actionRole
-                        ]),
-                        cancellations,
-                        remaining: notifications.model.notifications.length,
-                        privatePayload: JSON.stringify([...telemetry.shown, ...telemetry.interactions]).includes(
-                            'private'
-                        )
-                    },
-                    {
-                        created: [],
-                        source: { origin: 'core', notificationId: 'authentication.signIn', extensionId: 'none' },
-                        flags: [[true, true]],
-                        interactions: cancel ? [['progressCancel', 'progress.cancel', 'primary']] : [],
-                        cancellations: cancel ? 1 : 0,
-                        remaining: 0,
-                        privatePayload: false
-                    }
-                );
+                assert.strictEqual(cancellations, cancel ? 1 : 0);
+                assert.strictEqual(notifications.model.notifications.length, 0);
             }));
     }
 
     test('delayed progress that completes before its delay never creates a notification', () =>
         runWithFakedTimers({}, async () => {
-            const { notifications, progressService, telemetry } = createServices();
+            const { notifications, progressService } = createServices();
             const options = {
                 location: ProgressLocation.Notification,
-                telemetry: NotificationTelemetryId.PluginRepositoryClone,
                 title: 'Private repository',
                 delay: 500,
                 cancellable: true
             };
+            let changed = false;
+            store.add(
+                notifications.model.onDidChangeNotification(() => {
+                    changed = true;
+                })
+            );
             const promise = progressService.withProgress(options, () => timeout(100));
             await promise;
             await timeout(500);
-            assert.deepStrictEqual(
-                { remaining: notifications.model.notifications.length, events: telemetry.events },
-                { remaining: 0, events: [] }
-            );
+            assert.strictEqual(changed, false);
         }));
 
-    test('delayed extension progress preserves attribution through updates and Window fallback', () =>
+    test('delayed Window progress updates the fallback notification', () =>
         runWithFakedTimers({}, async () => {
-            const { notifications, progressService, telemetry } = createServices();
+            const { notifications, progressService } = createServices();
             const deferred = new DeferredPromise<void>();
             let reporter: IProgress<IProgressStep> | undefined;
             const promise = progressService.withProgress(
-                {
-                    location: ProgressLocation.Window,
-                    telemetry: extensionNotificationTelemetry('Publisher.Extension', 'progress'),
-                    title: 'private title',
-                    cancellable: true
-                },
+                { location: ProgressLocation.Window, title: 'private title', cancellable: true },
                 (progress) => {
                     reporter = progress;
                     return deferred.p;
@@ -190,34 +155,13 @@ suite('ProgressService notification messages', () => {
             reporter!.report({ message: 'private report', increment: 20 });
             await timeout(100);
             const item = notifications.model.notifications[0];
-            const beforeExposure = [...telemetry.events];
-            logNotificationShown(telemetry, item, 'center');
             reporter!.report({ message: 'another private report', increment: 30 });
-            logNotificationShown(telemetry, item, 'center');
+            assert.ok(item.message.raw.includes('another private report'));
             await deferred.complete();
             await promise;
             await timeout(1000);
-            assert.deepStrictEqual(
-                {
-                    beforeDelay,
-                    beforeExposure,
-                    exposures: telemetry.shown.map((event) => [
-                        event.notificationId,
-                        event.extensionId,
-                        event.surface,
-                        event.cancellable
-                    ]),
-                    interactions: telemetry.interactions,
-                    remaining: notifications.model.notifications.length
-                },
-                {
-                    beforeDelay: 0,
-                    beforeExposure: [],
-                    exposures: [['extension.progress', 'publisher.extension', 'center', true]],
-                    interactions: [],
-                    remaining: 0
-                }
-            );
+            assert.strictEqual(beforeDelay, 0);
+            assert.strictEqual(notifications.model.notifications.length, 0);
         }));
 
     test('keeps core progress titles and updates literal', () =>

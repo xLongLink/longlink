@@ -86,7 +86,4 @@ export class AccessibleViewService extends Disposable implements IAccessibleView
     setPosition(position: Position, reveal?: boolean, select?: boolean): void {
         this._accessibleView?.setPosition(position, reveal, select);
     }
-    navigateToCodeBlock(type: 'next' | 'previous'): void {
-        this._accessibleView?.navigateToCodeBlock(type);
-    }
 }

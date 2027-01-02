@@ -32,13 +32,7 @@ import {
 } from '@/platform/notification/common/notification.js';
 import { isLegacyExtensionLinkParsing } from '@/platform/notification/common/notificationLegacy.js';
 import { NotificationText } from '@/platform/notification/common/notificationMessage.js';
-import {
-    getNotificationTelemetrySource,
-    INotificationTelemetrySource,
-    withNotificationActionTelemetry
-} from '@/platform/notification/common/notificationTelemetry.js';
-
-import { inheritNotificationTelemetry } from '@/workbench/common/notificationTelemetry.js';
+import { withNotificationActionTelemetry } from '@/platform/notification/common/notificationTelemetry.js';
 
 export interface INotificationsModel {
     //#region Notifications as Toasts/Center
@@ -250,11 +244,7 @@ export class NotificationsModel extends Disposable implements INotificationsMode
         }
 
         // Deduplicate
-        const duplicate = this.findNotification(item);
-        if (duplicate) {
-            inheritNotificationTelemetry(duplicate, item);
-        }
-        duplicate?.close();
+        this.findNotification(item)?.close();
 
         // Add to list as first entry
         this._notifications.splice(0, 0, item);
@@ -340,7 +330,6 @@ export class NotificationsModel extends Disposable implements INotificationsMode
 
 export interface INotificationViewItem {
     readonly id: string | undefined;
-    readonly telemetry: INotificationTelemetrySource;
     readonly severity: Severity;
     readonly sticky: boolean;
     readonly priority: NotificationPriority;
@@ -553,7 +542,6 @@ export class NotificationViewItem extends Disposable implements INotificationVie
 
         return new NotificationViewItem(
             notification.id,
-            getNotificationTelemetrySource(notification.telemetry),
             severity,
             notification.sticky,
             priority,
@@ -636,7 +624,6 @@ export class NotificationViewItem extends Disposable implements INotificationVie
 
     private constructor(
         readonly id: string | undefined,
-        readonly telemetry: INotificationTelemetrySource,
         private _severity: Severity,
         private _sticky: boolean | undefined,
         private _priority: NotificationPriority,

@@ -153,6 +153,13 @@ export interface IStoredFileWorkingCopyManagerResolveOptions extends IStoredFile
     };
 }
 
+interface WorkingCopyToRestore {
+    source: URI;
+    target: URI;
+    snapshot?: VSBufferReadableStream;
+    revision?: string | null;
+}
+
 export class StoredFileWorkingCopyManager<M extends IStoredFileWorkingCopyModel>
     extends BaseFileWorkingCopyManager<M, IStoredFileWorkingCopy<M>>
     implements IStoredFileWorkingCopyManager<M>
@@ -379,18 +386,14 @@ export class StoredFileWorkingCopyManager<M extends IStoredFileWorkingCopyModel>
 
     //#region Working Copy File Events
 
-    private readonly mapCorrelationIdToWorkingCopiesToRestore = new Map<
-        number,
-        { source: URI; target: URI; snapshot?: VSBufferReadableStream }[]
-    >();
+    private readonly mapCorrelationIdToWorkingCopiesToRestore = new Map<number, WorkingCopyToRestore[]>();
 
     private onWillRunWorkingCopyFileOperation(e: WorkingCopyFileEvent): void {
         // Move / Copy: remember working copies to restore after the operation
         if (e.operation === FileOperation.MOVE || e.operation === FileOperation.COPY) {
             e.waitUntil(
                 (async () => {
-                    const workingCopiesToRestore: { source: URI; target: URI; snapshot?: VSBufferReadableStream }[] =
-                        [];
+                    const workingCopiesToRestore: WorkingCopyToRestore[] = [];
 
                     for (const { source, target } of e.files) {
                         if (source) {
@@ -429,6 +432,7 @@ export class StoredFileWorkingCopyManager<M extends IStoredFileWorkingCopyModel>
                                 workingCopiesToRestore.push({
                                     source: sourceResource,
                                     target: targetResource,
+                                    revision: sourceWorkingCopy.lastResolvedFileStat?.revision,
                                     snapshot: sourceWorkingCopy.isDirty()
                                         ? await sourceWorkingCopy.model?.snapshot(
                                               SnapshotContext.Save,
@@ -507,7 +511,8 @@ export class StoredFileWorkingCopyManager<M extends IStoredFileWorkingCopyModel>
                                     // tracking a stale state.
                                     await this.resolve(target, {
                                         reload: { async: false }, // enforce a reload
-                                        contents: workingCopyToRestore.snapshot
+                                        contents: workingCopyToRestore.snapshot,
+                                        revision: workingCopyToRestore.revision
                                     });
                                 })
                             );
@@ -571,6 +576,7 @@ export class StoredFileWorkingCopyManager<M extends IStoredFileWorkingCopyModel>
 
         const resolveOptions: IStoredFileWorkingCopyResolveOptions = {
             contents: options?.contents,
+            revision: options?.revision,
             forceReadFromFile: options?.reload?.force,
             limits: options?.limits
         };

@@ -2,10 +2,14 @@
 import { TestConfigurationService } from '@web/tests/editor/platform/configuration/common/testConfigurationService.js';
 import { afterEach, expect, it, vi } from 'vitest';
 
+import { VSBuffer } from '@/base/common/buffer.js';
+import { URI } from '@/base/common/uri.js';
 import { ConfigurationTarget } from '@/platform/configuration/common/configuration.js';
+import { FileService } from '@/platform/files/common/fileService.js';
+import { InMemoryFileSystemProvider } from '@/platform/files/common/inMemoryFilesystemProvider.js';
 import { NullLogService } from '@/platform/log/common/log.js';
 import { Preferences } from '@/site/preferences';
-import { syncPreferences } from '@/workbench/browser/preferences.js';
+import { seedPreferences } from '@/workbench/browser/preferences.js';
 
 const user = {
     id: '00000000-0000-4000-8000-000000000001',
@@ -17,12 +21,23 @@ const user = {
 };
 
 afterEach(() => {
+    vi.useRealTimers();
     vi.unstubAllGlobals();
 });
 
-function delayedConfiguration() {
+async function delayedConfiguration(text = '{}') {
     const key = 'editor.fontSize';
     const preferences = new Preferences(user.id, { [key]: 14 });
+    const log = new NullLogService();
+    const files = new FileService(log);
+    const provider = new InMemoryFileSystemProvider();
+    const resource = URI.parse('memory:/settings.json');
+    files.registerProvider(resource.scheme, provider);
+    await files.writeFile(resource, VSBuffer.fromString(text));
+    const start = await seedPreferences(preferences, files, resource, log);
+    const settings = (await files.readFile(resource)).value.toString();
+    files.dispose();
+    provider.dispose();
     const configuration = new TestConfigurationService({ [key]: 14 });
     const first = Promise.withResolvers<void>();
     const edit = async (value: unknown) => {
@@ -38,20 +53,58 @@ function delayedConfiguration() {
         await first.promise;
         await edit(value);
     });
-    const sync = syncPreferences(preferences, configuration, new NullLogService());
     const finish = async () => {
         first.resolve();
         for (const result of update.mock.results) await result.value;
         await preferences.flush();
     };
-    return { key, preferences, configuration, finish, edit, update, sync };
+    return { key, preferences, configuration, finish, edit, update, settings, start };
 }
+
+it.each([18, undefined])('catches up to %s after delayed startup without echoing the change', async (value) => {
+    // Arrange
+    const fetch = vi.fn();
+    vi.stubGlobal('fetch', fetch);
+    const { key, preferences, configuration, finish, settings, start } = await delayedConfiguration(
+        '{\n    // keep this\n    "other": true,\n    "editor.fontSize": 12,\n}'
+    );
+    expect(settings).toContain('// keep this');
+    expect(settings).toContain('"other": true');
+    expect(settings).toContain('"editor.fontSize": 14');
+
+    // Act
+    preferences.load(value === undefined ? {} : { [key]: value });
+    const sync = start(configuration);
+    await finish();
+
+    // Assert
+    expect(configuration.inspect(key).userLocalValue).toBe(value);
+    expect(fetch).not.toHaveBeenCalled();
+    sync.dispose();
+    preferences.dispose();
+});
+
+it('leaves malformed settings untouched at startup', async () => {
+    // Arrange
+    const text = '{"editor.fontSize": ';
+
+    // Act
+    const { settings, preferences, configuration, start, update } = await delayedConfiguration(text);
+    const sync = start(configuration);
+
+    // Assert
+    expect(settings).toBe(text);
+    expect(update).not.toHaveBeenCalled();
+    sync.dispose();
+    preferences.dispose();
+});
 
 it('restores the latest remote preference after a delayed configuration event without a PATCH', async () => {
     // Arrange
     const fetch = vi.fn().mockResolvedValue(Response.json(user));
     vi.stubGlobal('fetch', fetch);
-    const { key, preferences, configuration, finish, update, sync } = delayedConfiguration();
+    const { key, preferences, configuration, finish, update, start } = await delayedConfiguration();
+    const sync = start(configuration);
 
     // Act
     preferences.load({ [key]: 16 });
@@ -71,7 +124,8 @@ it('preserves a workbench edit while an earlier preference write is pending', as
     // Arrange
     const fetch = vi.fn().mockResolvedValue(Response.json(user));
     vi.stubGlobal('fetch', fetch);
-    const { key, preferences, configuration, finish, edit, sync } = delayedConfiguration();
+    const { key, preferences, configuration, finish, edit, start } = await delayedConfiguration();
+    const sync = start(configuration);
     preferences.load({ [key]: 16 });
 
     // Act
@@ -87,7 +141,8 @@ it('preserves a workbench edit while an earlier preference write is pending', as
 
 it('stops queued configuration writes and ignores late events after disposal', async () => {
     // Arrange
-    const { key, preferences, finish, update, sync } = delayedConfiguration();
+    const { key, preferences, configuration, finish, update, start } = await delayedConfiguration();
+    const sync = start(configuration);
     preferences.load({ [key]: 16 });
     preferences.load({ [key]: 18 });
 
@@ -198,6 +253,67 @@ it('applies valid remote changes and resets without echoing them or replacing un
     preferences.dispose();
 });
 
+it('holds pending edits through timers, online and pagehide until resumed', async () => {
+    // Arrange
+    vi.useFakeTimers();
+    const fetch = vi.fn().mockResolvedValueOnce(Response.json(user)).mockResolvedValueOnce(Response.json(user));
+    vi.stubGlobal('fetch', fetch);
+    const preferences = new Preferences(user.id, {});
+    preferences.change('editor.tabSize', 2);
+
+    // Act
+    preferences.pause();
+    preferences.change('editor.fontSize', 16);
+    vi.advanceTimersByTime(500);
+    window.dispatchEvent(new Event('online'));
+    window.dispatchEvent(new Event('pagehide'));
+    await preferences.flush();
+    preferences.load({ 'editor.tabSize': 4 });
+    expect(fetch).not.toHaveBeenCalled();
+    preferences.resume();
+
+    // Assert
+    expect(fetch).toHaveBeenCalledOnce();
+    expect(JSON.parse(fetch.mock.calls[0][1].body)).toEqual({
+        preferences: { 'editor.tabSize': 2, 'editor.fontSize': 16 }
+    });
+    await preferences.flush();
+    preferences.change('editor.tabSize', 8);
+    window.dispatchEvent(new Event('pagehide'));
+    expect(fetch).toHaveBeenCalledTimes(2);
+    await preferences.flush();
+    preferences.dispose();
+});
+
+it('isolates a resumed save from a late response to an aborted PATCH', async () => {
+    // Arrange
+    const first = Promise.withResolvers<Response>();
+    const second = Promise.withResolvers<Response>();
+    const fetch = vi.fn().mockReturnValueOnce(first.promise).mockReturnValueOnce(second.promise);
+    vi.stubGlobal('fetch', fetch);
+    const preferences = new Preferences(user.id, {});
+    preferences.change('editor.tabSize', 2);
+    const saving = preferences.flush();
+
+    // Act
+    preferences.pause();
+    expect(fetch.mock.calls[0][1].signal.aborted).toBe(true);
+    preferences.resume();
+    const resumed = preferences.flush();
+    first.resolve(Response.json(user));
+    await saving;
+    preferences.load({ 'editor.tabSize': 4 });
+
+    // Assert
+    expect(preferences.values['editor.tabSize']).toBe(2);
+    expect(preferences.flush()).toBe(resumed);
+    expect(fetch).toHaveBeenCalledTimes(2);
+    expect(fetch.mock.calls[1][1].signal.aborted).toBe(false);
+    second.resolve(Response.json(user));
+    await resumed;
+    preferences.dispose();
+});
+
 it('aborts an active PATCH and stops draining on disposal', async () => {
     // Arrange
     const first = Promise.withResolvers<Response>();
@@ -210,6 +326,7 @@ it('aborts an active PATCH and stops draining on disposal', async () => {
 
     // Act
     preferences.dispose();
+    preferences.resume();
     first.resolve(Response.json(user));
     await saving;
     await preferences.flush();

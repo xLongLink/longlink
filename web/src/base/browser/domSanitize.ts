@@ -5,7 +5,7 @@
 
 import { Schemas } from '@/base/common/network.js';
 import { reset } from '@/base/browser/dom.js';
-import dompurify, * as DomPurifyTypes from '@/base/browser/dompurify/dompurify.js';
+import dompurify, * as DomPurifyTypes from 'dompurify';
 import { createTrustedTypesPolicy } from '@/base/browser/trustedTypes.js';
 
 /**

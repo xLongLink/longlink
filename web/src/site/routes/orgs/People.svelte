@@ -1,21 +1,33 @@
 <script lang="ts">
-    import { onDestroy } from 'svelte';
+    import { flushSync } from 'svelte';
+    import type { z } from 'zod';
 
+    import type * as schema from '@/lib/generated/platform-api-v1/zod.gen';
     import Invitation from '@/site/dialogs/Invitation.svelte';
     import { canAdminister, canMaintain } from '@/site/permissions';
-    import type { loadPeople } from '@/site/routes/orgs/people';
-    let { members, member, role, path, base, signal }: Awaited<ReturnType<typeof loadPeople>> = $props();
-    let controller = $state<AbortController>();
+
+    type Member = z.output<typeof schema.zOrganizationMemberAccessResponse>;
+    type Props = {
+        members: Member[];
+        member: Member | undefined;
+        role: z.output<typeof schema.zOrganizationRoles>;
+        path: string;
+        base: string;
+        signal: AbortSignal;
+        account: string;
+    };
+    let { members, member, role, path, base, signal, account }: Props = $props();
+    let inviting = $state(false);
     function invite() {
         if (signal.aborted) return;
-        controller?.abort();
-        controller = new AbortController();
+        if (inviting) dismiss();
+        inviting = true;
     }
     function dismiss() {
-        controller?.abort();
-        controller = undefined;
+        flushSync(() => {
+            inviting = false;
+        });
     }
-    onDestroy(dismiss);
 </script>
 
 <div class="flex items-center justify-between pl-3 leading-8 font-medium">
@@ -38,13 +50,6 @@
         </span>
     </a>
 {/each}
-{#if controller}
-    {#key controller}
-        <Invitation
-            invitations={base + '/invitations'}
-            allowAdmin={canAdminister(role)}
-            signal={AbortSignal.any([signal, controller.signal])}
-            {dismiss}
-        />
-    {/key}
+{#if inviting}
+    <Invitation invitations={base + '/invitations'} allowAdmin={canAdminister(role)} {signal} {account} {dismiss} />
 {/if}

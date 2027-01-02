@@ -8,7 +8,7 @@ import { Disposable, dispose, IDisposable, toDisposable } from '@/base/common/li
 import { removeAnsiEscapeCodesFromPrompt } from '@/base/common/strings.js';
 import { isObject } from '@/base/common/types.js';
 import { URI } from '@/base/common/uri.js';
-import type { ITerminalAddon, Terminal } from '@xterm/headless';
+import type { ITerminalAddon, Terminal } from '@xterm/xterm';
 
 import { ILogService } from '@/platform/log/common/log.js';
 import { ITelemetryService } from '@/platform/telemetry/common/telemetry.js';

@@ -119,8 +119,7 @@ import '@/workbench/contrib/issue/browser/issue.contribution.js';
 // Splash
 import '@/workbench/contrib/splash/browser/splash.contribution.js';
 
-// Browser View
-import '@/workbench/contrib/browserView/browser/browserView.contribution.js';
+// Simple Browser
 import '@/workbench/contrib/browserView/browser/simpleBrowser.contribution.js';
 
 //#endregion

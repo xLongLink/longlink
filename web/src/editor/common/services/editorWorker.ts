@@ -3,6 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
+import type { CancellationToken } from '@/base/common/cancellation.js';
 import { URI } from '@/base/common/uri.js';
 import type { DiffRequest, DiffResult } from '@/protocol.js';
 import { createDecorator } from '@/platform/instantiation/common/instantiation.js';
@@ -13,10 +14,15 @@ import { DiffFallbackReason, IDocumentDiff, IDocumentDiffProviderOptions } from 
 import { IChange } from '@/editor/common/diff/legacyLinesDiffComputer.js';
 import { LinesDiffValidity } from '@/editor/common/diff/verifyLinesDiff.js';
 import { IColorInformation, IInplaceReplaceSupportResult, TextEdit } from '@/editor/common/languages.js';
+import type { ITextModel } from '@/editor/common/model.js';
 import { FindSectionHeaderOptions, SectionHeader } from '@/editor/common/services/findSectionHeaders.js';
 import { UnicodeHighlighterOptions } from '@/editor/common/services/unicodeTextModelHighlighter.js';
 
 export const IEditorWorkerService = createDecorator<IEditorWorkerService>('editorWorkerService');
+
+export function workspaceResource(uri: URI) {
+    return uri.scheme === 'vswork' || uri.scheme === 'vswork-git';
+}
 
 export type DiffAlgorithmName = 'legacy' | 'advanced' | 'advanced-external' | 'advanced-wasm';
 
@@ -35,6 +41,8 @@ export interface IStringDiffOptions {
 export interface IEditorWorkerService {
     readonly _serviceBrand: undefined;
     workspaceDiff?: (input: DiffRequest) => Promise<DiffResult | undefined>;
+    workspaceWords?: (model: ITextModel, mode: string, leading: string | undefined, token: CancellationToken) =>
+        Promise<Iterable<string> | undefined>;
 
     canComputeUnicodeHighlights(uri: URI): boolean;
     computedUnicodeHighlights(
@@ -64,14 +72,7 @@ export interface IEditorWorkerService {
         edits: TextEdit[] | null | undefined,
         pretty?: boolean
     ): Promise<TextEdit[] | undefined>;
-    computeHumanReadableDiff(resource: URI, edits: TextEdit[] | null | undefined): Promise<TextEdit[] | undefined>;
 
-    computeStringEditFromDiff(
-        original: string,
-        modified: string,
-        options: IStringDiffOptions,
-        algorithm: DiffAlgorithmName
-    ): Promise<StringEdit>;
     computeStringEditFromDiffWithMetadata(
         original: string,
         modified: string,

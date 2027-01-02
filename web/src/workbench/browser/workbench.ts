@@ -268,9 +268,10 @@ export class Workbench extends Layout {
         );
 
         // Dialogs showing/hiding
-        this._register(dialogService.onWillShowDialog(() => this.mainContainer.classList.add('modal-dialog-visible')));
         this._register(
-            dialogService.onDidShowDialog(() => this.mainContainer.classList.remove('modal-dialog-visible'))
+            Event.any(dialogService.onWillShowDialog, dialogService.onDidShowDialog)(() => {
+                this.mainContainer.classList.toggle('modal-dialog-visible', dialogService.hasDialog);
+            })
         );
     }
 
@@ -441,7 +442,9 @@ export class Workbench extends Layout {
             instantiationService.createInstance(NotificationsToasts, this.mainContainer, notificationService.model)
         );
         this._register(instantiationService.createInstance(NotificationsAlerts, notificationService.model));
-        const notificationsStatus = instantiationService.createInstance(NotificationsStatus, notificationService.model);
+        const notificationsStatus = this._register(
+            instantiationService.createInstance(NotificationsStatus, notificationService.model)
+        );
 
         // Visibility
         this._register(

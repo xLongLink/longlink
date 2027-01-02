@@ -40,17 +40,10 @@ export async function finalizeNLS(collector: Map<string, NLSEntry>, outDir: stri
 }
 
 export function postProcessNLS(content: string, indexMap: Map<string, number>): string {
-    const localize = /["'](%%NLS:[^%]+%%)["'](\s*,\s*)(?:"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`(?:[^`\\]|\\.)*`)/g;
-    const localize2 = /["'](%%NLS2:[^%]+%%)["']/g;
-    return content
-        .replace(localize, (match, placeholder: string, comma: string) => {
-            const index = indexMap.get(placeholder);
-            return index === undefined ? match : `${index}${comma}null`;
-        })
-        .replace(localize2, (match, placeholder: string) => {
-            const index = indexMap.get(placeholder);
-            return index === undefined ? match : String(index);
-        });
+    return content.replace(/(["'])(%%NLS2?:[^%]+%%)\1/g, (match, _quote, placeholder: string) => {
+        const index = indexMap.get(placeholder);
+        return index === undefined ? match : String(index);
+    });
 }
 
 export function nlsPlugin({ baseDir, collector }: { baseDir: string; collector: Map<string, NLSEntry> }) {
@@ -86,10 +79,15 @@ export function nlsPlugin({ baseDir, collector }: { baseDir: string; collector: 
         let start = 0;
         for (const call of calls) {
             const prefix = call.name === 'localize2' ? 'NLS2' : 'NLS';
-            const placeholder = `%%${prefix}:${moduleId}#${call.key}%%`;
+            const id = Buffer.from(JSON.stringify([moduleId, call.key])).toString('base64url');
+            const placeholder = `%%${prefix}:${id}%%`;
             collector.set(placeholder, { moduleId, key: call.key, message: call.value });
             parts.push(source.slice(start, call.keyStart), JSON.stringify(placeholder));
             start = call.keyEnd;
+            if (call.name === 'localize') {
+                parts.push(source.slice(start, call.messageStart), 'null');
+                start = call.messageEnd;
+            }
         }
         parts.push(source.slice(start));
         return { contents: parts.join(''), loader: 'ts' };

@@ -24,7 +24,6 @@ import {
     IConfigurationRegistry
 } from '@/platform/configuration/common/configurationRegistry.js';
 import { IContextMenuService } from '@/platform/contextview/browser/contextView.js';
-import { AgentNetworkDomainSettingId } from '@/platform/networkFilter/common/settings.js';
 import {
     COPILOT_SANDBOX_ALLOW_BYPASS_KEY,
     COPILOT_SANDBOX_ALLOW_DEV_TOOL_ACCESS_KEY,
@@ -61,7 +60,10 @@ import {
 import { IWorkbenchEnvironmentService } from '@/workbench/services/environment/common/environmentService.js';
 import { ISetting } from '@/workbench/services/preferences/common/preferences.js';
 import { TestContextMenuService, workbenchInstantiationService } from '@web/tests/editor/workbench/browser/workbenchTestServices.js';
-import { networkSettings } from '@web/tests/editor/workbench/contrib/preferences/browser/networkSettings.js';
+import {
+    AgentNetworkDomainSettingId,
+    networkSettings
+} from '@web/tests/editor/workbench/contrib/preferences/browser/networkSettings.js';
 import { sandboxSettings } from '@web/tests/editor/workbench/contrib/preferences/browser/sandboxSettings.js';
 
 class TestSettingRenderer extends AbstractSettingRenderer {

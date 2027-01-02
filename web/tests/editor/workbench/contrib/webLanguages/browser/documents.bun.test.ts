@@ -1,13 +1,97 @@
 /* SPDX-License-Identifier: MIT */
 
 import { expect, test } from 'bun:test';
+import { CancellationToken, CancellationTokenSource } from '@/base/common/cancellation.js';
 import { DisposableStore } from '@/base/common/lifecycle.js';
+import { URI } from '@/base/common/uri.js';
 import { Range } from '@/editor/common/core/range.js';
 import { createTextModel } from '@web/tests/editor/editor/common/testTextModel.js';
 import { Extensions, IJSONContributionRegistry } from '@/platform/jsonschemas/common/jsonContributionRegistry.js';
 import { Registry } from '@/platform/registry/common/platform.js';
 import { abbreviation, completion, document } from '@/workbench/contrib/webLanguages/browser/documents.js';
 import { documents } from '@/workbench/contrib/webLanguages/browser/sync.js';
+
+test('workspace words honor scope, prefer the current model and reuse unchanged IDE results', async () => {
+    const store = new DisposableStore();
+    const messages: object[] = [];
+    let socket = {
+        async send(message: object) {
+            messages.push(message);
+            return { result: ['shared', 'prefix', 'text' in message ? String(message.text) : 'updated'] };
+        }
+    };
+    const remote = documents(() => socket, Registry.as<IJSONContributionRegistry>(Extensions.JSONContribution));
+    for (const [scheme, language] of [['vswork-git', 'python'], ['vswork', 'css'], ['file', 'python']]) {
+        remote.watch(store.add(createTextModel(scheme, language, {}, URI.parse(`${scheme}:/other`))), store);
+    }
+    const model = store.add(createTextModel('active', 'python', {}, URI.parse('vswork:/active')));
+    remote.watch(model, store);
+    const words = (mode: string) => remote.words(model, mode, 'prefix', CancellationToken.None);
+    try {
+        expect(await words('off')).toBeUndefined();
+        expect(messages).toHaveLength(0);
+        expect(await words('currentDocument')).toEqual(new Set(['shared', 'active']));
+        expect(await words('matchingDocuments')).toEqual(new Set(['shared', 'active', 'vswork-git']));
+        expect(await words('allDocuments')).toEqual(new Set(['shared', 'active', 'vswork-git', 'vswork']));
+        expect(messages).toHaveLength(3);
+        expect(messages[0]).toMatchObject({ action: 'words', language: 'plaintext', text: 'active' });
+        expect(messages[2]).toMatchObject({ language: 'css' });
+
+        model.applyEdits([{ range: new Range(1, 1, 1, 7), text: 'updated' }]);
+        expect(await words('currentDocument')).toEqual(new Set(['shared', 'updated']));
+        expect(messages[3]).toMatchObject({ base: 1, changes: [{ offset: 0, length: 6, text: 'updated' }] });
+        socket = { ...socket };
+        await words('currentDocument');
+        expect(messages[4]).toMatchObject({ text: 'updated' });
+    } finally {
+        store.dispose();
+    }
+    expect(messages.at(-1)).toMatchObject({ action: 'close', language: 'plaintext', uri: 'vswork:/active' });
+});
+
+test('the word limit stops requests before other documents are synchronized', async () => {
+    const store = new DisposableStore();
+    const messages: object[] = [];
+    const socket = { async send(message: object) {
+        messages.push(message);
+        return { result: Array.from({ length: 10002 }, (_, i) => `word${i}`) };
+    } };
+    const remote = documents(() => socket, Registry.as<IJSONContributionRegistry>(Extensions.JSONContribution));
+    const model = store.add(createTextModel('word0', 'css', {}, URI.parse('vswork:/active')));
+    remote.watch(store.add(createTextModel('other', 'css', {}, URI.parse('vswork:/other'))), store);
+    remote.watch(model, store);
+    try {
+        const words = await remote.words(model, 'allDocuments', 'word0', CancellationToken.None);
+        expect(words?.size).toBe(10000);
+        expect(words?.has('word0')).toBeFalse();
+        expect(messages).toHaveLength(1);
+        expect(messages[0]).toMatchObject({ text: 'word0' });
+    } finally {
+        store.dispose();
+    }
+});
+
+test('cancelled and superseded word requests cannot publish mixed versions', async () => {
+    const store = new DisposableStore();
+    const model = store.add(createTextModel('active', 'python', {}, URI.parse('vswork:/active')));
+    const source = new CancellationTokenSource();
+    const socket = { async send(message: object) {
+        if ('text' in message && message.text === 'other') model.setValue('changed');
+        return { result: ['old'] };
+    } };
+    const remote = documents(() => socket, Registry.as<IJSONContributionRegistry>(Extensions.JSONContribution));
+    remote.watch(model, store);
+    remote.watch(store.add(createTextModel('other', 'python', {}, URI.parse('vswork:/other'))), store);
+    try {
+        const pending = remote.words(model, 'matchingDocuments', undefined, source.token);
+        source.cancel();
+        await expect(pending).rejects.toMatchObject({ name: 'Canceled' });
+        expect(await remote.words(model, 'matchingDocuments', undefined, CancellationToken.None)).toBeUndefined();
+    } finally {
+        source.dispose();
+        store.dispose();
+    }
+});
 
 test('initial sync, incremental edits, reconnect and disposal follow the live model', async () => {
     const store = new DisposableStore();

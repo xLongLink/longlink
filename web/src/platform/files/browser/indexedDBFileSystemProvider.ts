@@ -234,8 +234,9 @@ export class IndexedDBFileSystemProvider extends Disposable implements IFileSyst
         this.writeManyThrottler = new Throttler();
 
         if (watchCrossWindowChanges) {
+            const scope = JSON.stringify([indexedDB.name, store, scheme]);
             this.changesBroadcastChannel = this._register(
-                new BroadcastDataChannel<UriDto<IFileChange>[]>(`vscode.indexedDB.${scheme}.changes`)
+                new BroadcastDataChannel<UriDto<IFileChange>[]>(`vscode.indexedDB.${scope}.changes`)
             );
             this._register(
                 this.changesBroadcastChannel.onDidReceiveData((changes) => {

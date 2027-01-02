@@ -5,7 +5,7 @@
 
 import { Emitter, Event } from '@/base/common/event.js';
 import { Disposable } from '@/base/common/lifecycle.js';
-import type { IBuffer, IBufferCell, IBufferLine, IMarker, Terminal } from '@xterm/headless';
+import type { IBuffer, IBufferCell, IBufferLine, IMarker, Terminal } from '@xterm/xterm';
 
 import { ILogService, LogLevel } from '@/platform/log/common/log.js';
 import { PosixShellType, TerminalShellType } from '@/platform/terminal/common/terminal.js';

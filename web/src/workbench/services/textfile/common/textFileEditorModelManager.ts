@@ -55,6 +55,7 @@ interface ITextFileEditorModelToRestore {
     readonly source: URI;
     readonly target: URI;
     readonly snapshot?: ITextSnapshot;
+    readonly revision?: string | null;
     readonly language?: { readonly id: string; readonly explicit: boolean };
     readonly encoding?: string;
 }
@@ -305,6 +306,7 @@ export class TextFileEditorModelManager extends Disposable implements ITextFileE
                                 ? { id: languageId, explicit: sourceModel.languageChangeSource === 'user' }
                                 : undefined,
                             encoding: sourceModel.getEncoding(),
+                            revision: sourceModel.lastResolvedFileStat?.revision,
                             snapshot: sourceModel.isDirty() ? sourceModel.createSnapshot() : undefined
                         });
                     }
@@ -376,6 +378,7 @@ export class TextFileEditorModelManager extends Disposable implements ITextFileE
                                         contents: modelToRestore.snapshot
                                             ? createTextBufferFactoryFromSnapshot(modelToRestore.snapshot)
                                             : undefined,
+                                        revision: modelToRestore.revision,
                                         encoding: modelToRestore.encoding
                                     });
 

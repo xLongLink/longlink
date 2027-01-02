@@ -55,11 +55,7 @@ export class MergeDiffComputer implements IMergeDiffComputer {
             diffAlgorithm
         );
 
-        if (!result) {
-            throw new Error('Diff computation failed');
-        }
-
-        if (textModel1.isDisposed() || textModel2.isDisposed()) {
+        if (!result || result.quitEarly || textModel1.isDisposed() || textModel2.isDisposed()) {
             return { diffs: null };
         }
 

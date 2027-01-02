@@ -90,10 +90,6 @@
 	font-weight: normal;
 }
 
-.account-settings form:not(:has([role=alert]:not(:empty))) button {
-	display: none;
-}
-
 .account-settings button {
 	justify-self: start;
 	background: var(--vscode-button-background);

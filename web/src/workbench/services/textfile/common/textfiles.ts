@@ -512,6 +512,7 @@ export interface ITextFileResolveOptions {
      * underlying resource or backup if present.
      */
     readonly contents?: ITextBufferFactory;
+    readonly revision?: string | null;
 
     /**
      * Go to file bypassing any cache of the model if any.

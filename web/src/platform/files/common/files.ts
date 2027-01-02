@@ -397,6 +397,7 @@ export interface IFileReadStreamOptions {
 }
 
 export interface IFileWriteOptions extends IFileOverwriteOptions, IFileUnlockOptions, IFileAtomicWriteOptions {
+    readonly revision?: string | null;
     /**
      * Set to `true` to create a file when it does not exist. Will
      * throw an error otherwise if the file does not exist.
@@ -708,7 +709,8 @@ export interface IFileSystemProvider {
     copy?(from: URI, to: URI, opts: IFileOverwriteOptions): Promise<void>;
 
     readFile?(resource: URI, opts?: IFileAtomicReadOptions, token?: CancellationToken): Promise<Uint8Array>;
-    writeFile?(resource: URI, content: Uint8Array, opts: IFileWriteOptions): Promise<void>;
+    readFileWithRevision?(resource: URI): Promise<{ data: Uint8Array; revision: string }>;
+    writeFile?(resource: URI, content: Uint8Array, opts: IFileWriteOptions): Promise<void | string>;
 
     readFileStream?(
         resource: URI,
@@ -730,7 +732,7 @@ export interface IFileSystemProviderWithFileReadWriteCapability extends IFileSys
      * @param token is cancelled when the contents are no longer needed.
      */
     readFile(resource: URI, opts?: IFileAtomicReadOptions, token?: CancellationToken): Promise<Uint8Array>;
-    writeFile(resource: URI, content: Uint8Array, opts: IFileWriteOptions): Promise<void>;
+    writeFile(resource: URI, content: Uint8Array, opts: IFileWriteOptions): Promise<void | string>;
 }
 
 export function hasReadWriteCapability(
@@ -1356,7 +1358,10 @@ export interface IBaseFileStat {
     readonly executable?: boolean;
 }
 
-export type IBaseFileStatWithMetadata = Required<IBaseFileStat>;
+export type IBaseFileStatWithMetadata = Required<IBaseFileStat> & {
+    /** Revision of the transferred bytes. A recovered draft without a known base has null. */
+    readonly revision?: string | null;
+};
 
 /**
  * A file resource with meta information and resolved children if any.
@@ -1454,6 +1459,8 @@ export interface IReadFileOptions extends IBaseReadFileOptions {
 }
 
 export interface IWriteFileOptions {
+    /** Expected content revision, or ETAG_DISABLED for an explicit overwrite. */
+    readonly revision?: string | null;
     /**
      * The last known modification time of the file. This can be used to prevent dirty writes.
      */

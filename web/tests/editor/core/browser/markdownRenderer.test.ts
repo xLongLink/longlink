@@ -17,7 +17,7 @@ import {
     removeMarkdownEscapes
 } from '@/base/common/htmlContent.js';
 import { toDisposable } from '@/base/common/lifecycle.js';
-import * as marked from '@/base/common/marked/marked.js';
+import * as marked from 'marked';
 import { parse } from '@/base/common/marshalling.js';
 import { FileAccess } from '@/base/common/network.js';
 import { isWeb } from '@/base/common/platform.js';

@@ -185,7 +185,7 @@ export class DiffEditorViewModel extends Disposable implements IDiffEditorViewMo
         );
 
         const updateUnchangedRegions = (result: IDocumentDiff, tx: ITransaction, reader?: IReader) => {
-            const newUnchangedRegions = UnchangedRegion.fromDiffs(
+            const newUnchangedRegions = result.quitEarly ? [] : UnchangedRegion.fromDiffs(
                 result.changes,
                 model.original.getLineCount(),
                 model.modified.getLineCount(),

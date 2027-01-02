@@ -401,10 +401,7 @@ registerAction2(
                 {
                     id: OpenDefinitionToSideAction.id,
                     title: nls.localize2('actions.goToDeclToSide.label', 'Open Definition to the Side'),
-                    precondition: ContextKeyExpr.and(
-                        EditorContextKeys.hasDefinitionProvider,
-                        EditorContextKeys.isInEmbeddedEditor.toNegated()
-                    ),
+                    precondition: EditorContextKeys.hasDefinitionProvider,
                     keybinding: [
                         {
                             when: EditorContextKeys.editorTextFocus,
@@ -439,8 +436,7 @@ registerAction2(
                     title: nls.localize2('actions.previewDecl.label', 'Peek Definition'),
                     precondition: ContextKeyExpr.and(
                         EditorContextKeys.hasDefinitionProvider,
-                        PeekContext.notInPeekEditor,
-                        EditorContextKeys.isInEmbeddedEditor.toNegated()
+                        PeekContext.notInPeekEditor
                     ),
                     keybinding: {
                         when: EditorContextKeys.editorTextFocus,
@@ -504,10 +500,7 @@ registerAction2(
                             'Go to &&Declaration'
                         )
                     },
-                    precondition: ContextKeyExpr.and(
-                        EditorContextKeys.hasDeclarationProvider,
-                        EditorContextKeys.isInEmbeddedEditor.toNegated()
-                    ),
+                    precondition: EditorContextKeys.hasDeclarationProvider,
                     menu: [
                         { id: MenuId.EditorContext, group: 'navigation', order: 1.3 },
                         { id: MenuId.MenubarGoMenu, precondition: null, group: '4_symbol_nav', order: 3 }
@@ -534,8 +527,7 @@ registerAction2(
                     title: nls.localize2('actions.peekDecl.label', 'Peek Declaration'),
                     precondition: ContextKeyExpr.and(
                         EditorContextKeys.hasDeclarationProvider,
-                        PeekContext.notInPeekEditor,
-                        EditorContextKeys.isInEmbeddedEditor.toNegated()
+                        PeekContext.notInPeekEditor
                     ),
                     menu: { id: MenuId.EditorContextPeek, group: 'peek', order: 3 }
                 }
@@ -626,8 +618,7 @@ registerAction2(
                     title: nls.localize2('actions.peekTypeDefinition.label', 'Peek Type Definition'),
                     precondition: ContextKeyExpr.and(
                         EditorContextKeys.hasTypeDefinitionProvider,
-                        PeekContext.notInPeekEditor,
-                        EditorContextKeys.isInEmbeddedEditor.toNegated()
+                        PeekContext.notInPeekEditor
                     ),
                     menu: { id: MenuId.EditorContextPeek, group: 'peek', order: 4 }
                 }
@@ -718,8 +709,7 @@ registerAction2(
                     title: nls.localize2('actions.peekImplementation.label', 'Peek Implementations'),
                     precondition: ContextKeyExpr.and(
                         EditorContextKeys.hasImplementationProvider,
-                        PeekContext.notInPeekEditor,
-                        EditorContextKeys.isInEmbeddedEditor.toNegated()
+                        PeekContext.notInPeekEditor
                     ),
                     keybinding: {
                         when: EditorContextKeys.editorTextFocus,
@@ -769,8 +759,7 @@ registerAction2(
                     },
                     precondition: ContextKeyExpr.and(
                         EditorContextKeys.hasReferenceProvider,
-                        PeekContext.notInPeekEditor,
-                        EditorContextKeys.isInEmbeddedEditor.toNegated()
+                        PeekContext.notInPeekEditor
                     ),
                     keybinding: {
                         when: EditorContextKeys.editorTextFocus,
@@ -816,8 +805,7 @@ registerAction2(
                     title: nls.localize2('references.action.label', 'Peek References'),
                     precondition: ContextKeyExpr.and(
                         EditorContextKeys.hasReferenceProvider,
-                        PeekContext.notInPeekEditor,
-                        EditorContextKeys.isInEmbeddedEditor.toNegated()
+                        PeekContext.notInPeekEditor
                     ),
                     menu: { id: MenuId.EditorContextPeek, group: 'peek', order: 6 }
                 }
@@ -858,10 +846,7 @@ class GenericGoToLocationAction extends SymbolNavigationAction {
         super(config, {
             id: 'editor.action.goToLocation',
             title: nls.localize2('label.generic', 'Go to Any Symbol'),
-            precondition: ContextKeyExpr.and(
-                PeekContext.notInPeekEditor,
-                EditorContextKeys.isInEmbeddedEditor.toNegated()
-            )
+            precondition: PeekContext.notInPeekEditor
         });
     }
 

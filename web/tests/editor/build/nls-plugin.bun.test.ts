@@ -67,14 +67,16 @@ suite('NLS plugin', () => {
             const entry = path.join(root, 'entry.ts');
             const outDir = path.join(root, 'out');
             await Bun.write(path.join(root, 'nls.ts'), `
-                export function localize(key, message) { return [key, message]; }
+                export function localize(...args) { return args; }
                 export { localize as localize2 };
             `);
             await Bun.write(entry, [
                 "import { localize, localize2 } from './nls';",
-                "export const messages = [localize('z', 'Last'), localize2({",
+                "export const messages = [localize('zoom%', /* default */",
+                "    'Last\\'s {0}\\nline', localize2({",
                 "    key: 'a', comment: ['First item']",
-                "}, 'First'), localize('b', 'Second')];",
+                "}, 'First\\nitem')), localize('b', `Second",
+                "line`)];",
                 'export function computeResult(x: number) { return x * 42; }'
             ].join('\r\n'));
             const collector = createNLSCollector();
@@ -87,12 +89,15 @@ suite('NLS plugin', () => {
             });
             assert.ok(typeof bundle.contents === 'string');
             assert.match(bundle.contents, /^\/\*![\s\S]*?Copyright \(C\) Microsoft Corporation/);
-            assert.ok(bundle.contents.includes('%%NLS:entry#z%%'));
+            assert.ok(bundle.contents.includes('%%NLS:'));
+            assert.doesNotMatch(bundle.contents, /Last|Second/);
             const indexMap = await finalizeNLS(collector, outDir);
+            const messages = await Bun.file(path.join(outDir, 'nls.messages.js')).text();
+            assert.ok(messages.endsWith(`=${JSON.stringify(['First\nitem', 'Second\nline', "Last's {0}\nline"])};`));
             await Bun.write(bundle.path, postProcessNLS(bundle.contents, indexMap));
             const result = await import(bundle.path);
 
-            assert.deepStrictEqual(result.messages, [[2, null], [0, 'First'], [1, null]]);
+            assert.deepStrictEqual(result.messages, [[2, null, [0, 'First\nitem']], [1, null]]);
             assert.strictEqual(result.computeResult(2), 84);
         } finally {
             await fs.promises.rm(root, { recursive: true, force: true });

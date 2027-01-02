@@ -6,20 +6,19 @@
 import { describe, test } from 'bun:test';
 import assert from 'node:assert/strict';
 
-import { JSDOM } from 'jsdom';
 import type { RendererApi } from 'vscode-notebook-renderer';
 
-import { activate } from '@/workbench/contrib/notebook/browser/renderer/index';
-import { LinkDetector } from '@/workbench/contrib/notebook/browser/renderer/linkify';
-import {
+import type {
     IDisposable,
     IRichRenderContext,
     OutputWithAppend,
     RenderOptions
 } from '@/workbench/contrib/notebook/browser/renderer/rendererTypes';
 
-const dom = new JSDOM();
-global.document = dom.window.document;
+import { installRendererDom } from '@web/tests/editor/notebook/rendererDom';
+
+installRendererDom();
+const { activate } = await import('@/workbench/contrib/notebook/browser/renderer/index');
 
 describe('Notebook builtin output renderer', () => {
     const error = {
@@ -328,7 +327,6 @@ describe('Notebook builtin output renderer', () => {
     });
 
     test(`Render filepath links in text output when enabled`, async () => {
-        LinkDetector.injectedHtmlCreator = (value: string) => value;
         const context = createContext({ outputWordWrap: true, outputScrolling: true, linkifyFilePaths: true });
         const renderer = activate(context);
         assert.ok(renderer, 'Renderer not created');
@@ -346,7 +344,6 @@ describe('Notebook builtin output renderer', () => {
     });
 
     test(`No filepath links in text output when disabled`, async () => {
-        LinkDetector.injectedHtmlCreator = (value: string) => value;
         const context = createContext({ outputWordWrap: true, outputScrolling: true, linkifyFilePaths: false });
         const renderer = activate(context);
         assert.ok(renderer, 'Renderer not created');
@@ -364,7 +361,6 @@ describe('Notebook builtin output renderer', () => {
     });
 
     test(`Render with wordwrap and scrolling for error output`, async () => {
-        LinkDetector.injectedHtmlCreator = (value: string) => value;
         const context = createContext({ outputWordWrap: true, outputScrolling: true });
         const renderer = activate(context);
         assert.ok(renderer, 'Renderer not created');
@@ -617,7 +613,6 @@ describe('Notebook builtin output renderer', () => {
     };
 
     test(`Should clean up raw IPython error stack traces`, async () => {
-        LinkDetector.injectedHtmlCreator = (value: string) => value;
         const context = createContext({ outputWordWrap: true, outputScrolling: true });
         const renderer = activate(context);
         assert.ok(renderer, 'Renderer not created');

@@ -47,7 +47,7 @@
                 label="Delete"
                 question={`Delete ${title}?`}
                 submit={async () => {
-                    await api(`${base}/${selected.id}`, 'DELETE');
+                    await api(`${base}/${selected.id}`, 'DELETE', undefined, undefined, page.user.id);
                     go(rows.length === 1 && index > 1 ? index - 1 : index);
                 }}
             />
@@ -63,7 +63,7 @@
                 const file = data.get('file');
                 if (file instanceof File && file.size) data.set('kubeconfig', await file.text());
                 data.delete('file');
-                await api('/api/v1/computes', 'POST', Object.fromEntries(data), signal);
+                await api('/api/v1/computes', 'POST', Object.fromEntries(data), signal, page.user.id);
                 await refresh();
             }}
         >

@@ -17,7 +17,7 @@ import { markdownEscapeEscapedIcons } from '@/base/common/iconLabels.js';
 import { defaultGenerator } from '@/base/common/idGenerator.js';
 import { KeyCode } from '@/base/common/keyCodes.js';
 import { DisposableStore, IDisposable } from '@/base/common/lifecycle.js';
-import * as marked from '@/base/common/marked/marked.js';
+import * as marked from 'marked';
 import { parse } from '@/base/common/marshalling.js';
 import { FileAccess, matchesSomeScheme, Schemas } from '@/base/common/network.js';
 import { cloneAndChange } from '@/base/common/objects.js';

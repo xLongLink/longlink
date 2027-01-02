@@ -32,14 +32,7 @@ type LinkPart = { kind: LinkKind; value: string; captures: string[] };
 
 export type LinkOptions = { trustHtml?: boolean; linkifyFilePaths: boolean };
 
-export class LinkDetector {
-    // used by unit tests
-    static injectedHtmlCreator: (value: string) => string;
-
-    private shouldGenerateHtml(trustHtml: boolean) {
-        return trustHtml && (!!LinkDetector.injectedHtmlCreator || !!ttPolicy);
-    }
-
+class LinkDetector {
     /**
      * Matches and handles web urls, absolute and relative file links in the string provided.
      * Returns <span/> element that wraps the processed string, where matched links are replaced by <a/>.
@@ -70,7 +63,6 @@ export class LinkDetector {
         const container = document.createElement('span');
         for (const part of this.detectLinks(text, !!options.trustHtml, options.linkifyFilePaths)) {
             try {
-                let span: HTMLSpanElement | null = null;
                 switch (part.kind) {
                     case 'text':
                         container.appendChild(document.createTextNode(part.value));
@@ -79,15 +71,12 @@ export class LinkDetector {
                     case 'path':
                         container.appendChild(this.createWebLink(part.value));
                         break;
-                    case 'html':
-                        span = document.createElement('span');
-                        if (LinkDetector.injectedHtmlCreator) {
-                            span.innerHTML = LinkDetector.injectedHtmlCreator(part.value);
-                        } else if (ttPolicy) {
-                            setHtml(span, part.value);
-                        }
+                    case 'html': {
+                        const span = document.createElement('span');
+                        setHtml(span, part.value);
                         container.appendChild(span);
                         break;
+                    }
                 }
             } catch {
                 container.appendChild(document.createTextNode(part.value));
@@ -155,7 +144,7 @@ export class LinkDetector {
         const kinds: LinkKind[] = [];
         const result: LinkPart[] = [];
 
-        if (this.shouldGenerateHtml(trustHtml)) {
+        if (trustHtml && ttPolicy) {
             regexes.push(HTML_LINK_REGEX);
             kinds.push('html');
         }

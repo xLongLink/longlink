@@ -6,6 +6,7 @@
 import { Promises } from '@/base/common/async.js';
 import { CancellationTokenSource } from '@/base/common/cancellation.js';
 import { handleAsync, onUnexpectedError } from '@/base/common/errors.js';
+import type { Event } from '@/base/common/event.js';
 import { Disposable, IDisposable, toDisposable } from '@/base/common/lifecycle.js';
 import { ILogService } from '@/platform/log/common/log.js';
 
@@ -39,7 +40,8 @@ export abstract class WorkingCopyBackupTracker extends Disposable {
         private readonly lifecycleService: ILifecycleService,
         protected readonly filesConfigurationService: IFilesConfigurationService,
         private readonly workingCopyEditorService: IWorkingCopyEditorService,
-        protected readonly editorService: IEditorService
+        protected readonly editorService: IEditorService,
+        onDidReconnect?: Event<void>
     ) {
         super();
 
@@ -51,6 +53,18 @@ export abstract class WorkingCopyBackupTracker extends Disposable {
         }
 
         this.registerListeners();
+        this._register(toDisposable(() => this.cancelBackupOperations()));
+        if (onDidReconnect) {
+            this.connection = Symbol();
+            this._register(
+                onDidReconnect(() => {
+                    this.connection = Symbol();
+                    for (const [identifier, operation] of this.pendingBackupOperations) {
+                        if (operation.failed) this.retryBackup(identifier);
+                    }
+                })
+            );
+        }
     }
 
     private registerListeners() {
@@ -113,10 +127,33 @@ export abstract class WorkingCopyBackupTracker extends Disposable {
     // looks like GC is not running for the working copy otherwise.
     protected readonly pendingBackupOperations = new Map<
         IWorkingCopyIdentifier,
-        { disposable: IDisposable; cancel: () => void }
+        { disposable: IDisposable; cancel: () => void; failed?: boolean }
     >();
 
     private suspended = false;
+    private connection?: symbol;
+
+    private retryBackup(identifier: IWorkingCopyIdentifier): void {
+        if (this.suspended) return;
+        const workingCopy = this.workingCopyService.get(identifier);
+        if (workingCopy?.isModified()) {
+            this.scheduleBackup(workingCopy);
+        } else {
+            this.discardBackup(identifier);
+        }
+    }
+
+    private backupFailed(identifier: IWorkingCopyIdentifier, connection: symbol | undefined): void {
+        const operation = this.pendingBackupOperations.get(identifier);
+        if (!operation) return;
+        if (!connection) {
+            this.doClearPendingBackupOperation(identifier);
+        } else if (connection !== this.connection) {
+            this.retryBackup(identifier);
+        } else {
+            operation.failed = true;
+        }
+    }
 
     private onDidRegister(workingCopy: IWorkingCopy): void {
         if (this.suspended) {
@@ -219,6 +256,7 @@ export abstract class WorkingCopyBackupTracker extends Disposable {
                         workingCopy.typeId
                     );
 
+                    const connection = this.connection;
                     try {
                         const backup = await workingCopy.backup(cts.token);
                         if (cts.token.isCancellationRequested) {
@@ -242,6 +280,8 @@ export abstract class WorkingCopyBackupTracker extends Disposable {
                         }
                     } catch (error) {
                         this.logService.error(error as Error);
+                        this.backupFailed(workingCopyIdentifier, connection);
+                        return;
                     }
                 }
 
@@ -293,28 +333,28 @@ export abstract class WorkingCopyBackupTracker extends Disposable {
         return this.mapWorkingCopyToContentVersion.get(workingCopy) || 0;
     }
 
-    private discardBackup(workingCopy: IWorkingCopy): void {
+    private discardBackup(workingCopy: IWorkingCopyIdentifier): void {
         // Clear any running backup operation
         this.cancelBackupOperation(workingCopy);
 
         // Schedule backup discard asap
         const workingCopyIdentifier = { resource: workingCopy.resource, typeId: workingCopy.typeId };
         const cts = new CancellationTokenSource();
-        this.doDiscardBackup(workingCopyIdentifier, cts)?.catch(onUnexpectedError);
 
         // Keep in map for disposal as needed
         this.pendingBackupOperations.set(workingCopyIdentifier, {
             cancel: () => {
                 this.logService.trace(
                     `[backup tracker] clearing pending backup discard`,
-                    workingCopy.resource.toString(),
-                    workingCopy.typeId
+                    workingCopyIdentifier.resource.toString(),
+                    workingCopyIdentifier.typeId
                 );
 
                 cts.cancel();
             },
             disposable: cts
         });
+        this.doDiscardBackup(workingCopyIdentifier, cts).catch(onUnexpectedError);
     }
 
     private async doDiscardBackup(workingCopyIdentifier: IWorkingCopyIdentifier, cts: CancellationTokenSource) {
@@ -325,10 +365,13 @@ export abstract class WorkingCopyBackupTracker extends Disposable {
         );
 
         // Discard backup
+        const connection = this.connection;
         try {
             await this.workingCopyBackupService.discardBackup(workingCopyIdentifier, cts.token);
         } catch (error) {
             this.logService.error(error as Error);
+            this.backupFailed(workingCopyIdentifier, connection);
+            return;
         }
 
         // Clear disposable unless we got canceled which would
@@ -338,7 +381,7 @@ export abstract class WorkingCopyBackupTracker extends Disposable {
         }
     }
 
-    private cancelBackupOperation(workingCopy: IWorkingCopy): void {
+    private cancelBackupOperation(workingCopy: IWorkingCopyIdentifier): void {
         // Given a working copy we want to find the matching
         // identifier in our pending operations map because
         // we cannot use the working copy directly, as the

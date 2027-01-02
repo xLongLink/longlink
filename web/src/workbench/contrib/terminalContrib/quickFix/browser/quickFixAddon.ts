@@ -37,7 +37,7 @@ import {
 } from '@/platform/terminal/common/capabilities/capabilities.js';
 import { getLinesForCommand } from '@/platform/terminal/common/capabilities/commandDetectionCapability.js';
 import { ITerminalCommandSelector, TerminalSettingId } from '@/platform/terminal/common/terminal.js';
-import type { ITerminalAddon } from '@xterm/headless';
+import type { ITerminalAddon } from '@xterm/xterm';
 import type { IDecoration, Terminal } from '@xterm/xterm';
 
 import { IExtensionService } from '@/workbench/services/extensions/common/extensions.js';

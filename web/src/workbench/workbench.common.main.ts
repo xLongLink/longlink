@@ -115,12 +115,7 @@ import '@/workbench/services/userAttention/browser/userAttentionBrowser.js';
 import '@/workbench/services/editor/browser/editorPaneService.js';
 import '@/workbench/services/editor/common/customEditorLabelService.js';
 import '@/workbench/services/dataChannel/browser/dataChannelService.js';
-import {
-    AgentNetworkFilterService,
-    IAgentNetworkFilterService
-} from '@/platform/networkFilter/common/networkFilterService.js';
 import '@/workbench/services/log/common/defaultLogLevels.js';
-registerSingleton(IAgentNetworkFilterService, AgentNetworkFilterService, InstantiationType.Delayed);
 
 import { OpenerService } from '@/editor/browser/services/openerService.js';
 import { IMarkerDecorationsService } from '@/editor/common/services/markerDecorations.js';
@@ -199,9 +194,6 @@ import '@/workbench/contrib/logs/common/logs.contribution.js';
 
 // Quickaccess
 import '@/workbench/contrib/quickaccess/browser/quickAccess.contribution.js';
-
-// Chats
-import '@/workbench/contrib/chats/browser/chats.contribution.js';
 
 // Explorer
 import '@/workbench/contrib/files/browser/explorerViewlet.contribution.js';

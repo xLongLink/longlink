@@ -22,9 +22,7 @@ import {
 
 import { IHostService } from '@/workbench/services/host/browser/host.js';
 
-const defaultDialogAllowableCommands = new Set([
-    'workbench.action.quit',
-    'workbench.action.reloadWindow',
+const clipboardCommands = new Set([
     'copy',
     'cut',
     'editor.action.selectAll',
@@ -32,25 +30,20 @@ const defaultDialogAllowableCommands = new Set([
     'editor.action.clipboardCutAction',
     'editor.action.clipboardPasteAction'
 ]);
+const progressCommands = new Set([...clipboardCommands, 'workbench.action.quit', 'workbench.action.reloadWindow']);
 
 export function createWorkbenchDialogOptions(
     options: Partial<IDialogOptions>,
     keybindingService: IKeybindingService,
     layoutService: ILayoutService,
-    hostService: IHostService,
-    allowableCommands = defaultDialogAllowableCommands,
-    shouldPassThroughCommand?: (commandId: string, event: StandardKeyboardEvent) => boolean
+    hostService: IHostService
 ): IDialogOptions {
+    const allowableCommands = options.type === 'pending' ? progressCommands : clipboardCommands;
     return {
         keyEventProcessor: (event: StandardKeyboardEvent) => {
             const resolved = keybindingService.softDispatch(event, layoutService.activeContainer);
-            if (resolved.kind === ResultKind.KbFound && resolved.commandId) {
-                if (
-                    !allowableCommands.has(resolved.commandId) &&
-                    !shouldPassThroughCommand?.(resolved.commandId, event)
-                ) {
-                    EventHelper.stop(event, true);
-                }
+            if (resolved.kind === ResultKind.KbFound && resolved.commandId && !allowableCommands.has(resolved.commandId)) {
+                EventHelper.stop(event, true);
             }
         },
         buttonStyles: defaultButtonStyles,

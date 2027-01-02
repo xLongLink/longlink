@@ -6,7 +6,6 @@
     import type { Page } from '@/site/routes/settings';
     let {
         page,
-        id,
         base,
         member,
         organization,
@@ -14,7 +13,6 @@
         leave
     }: {
         page: Page;
-        id: string;
         base: string;
         member: Awaited<ReturnType<typeof people>>['member'];
         organization: Awaited<ReturnType<typeof membership>>['organization'];
@@ -41,7 +39,7 @@
                 submit={async (data) => {
                     const next = assignableRoleSchema.parse(data.get('role'));
                     if (!confirm(`Change ${name} to ${next}?`)) return;
-                    await api(path, 'PATCH', { role: next });
+                    await api(path, 'PATCH', { role: next }, undefined, user.id);
                     await refresh();
                 }}
             >
@@ -60,9 +58,9 @@
                 label="Remove member"
                 question={`Remove ${name} from ${organization.name}?`}
                 submit={async () => {
-                    await api(path, 'DELETE');
+                    await api(path, 'DELETE', undefined, undefined, user.id);
                     if (user.id === memberId) leave();
-                    else navigate(`/orgs/${id}/settings#members`);
+                    else navigate(`/orgs/${organization.id}/settings#members`);
                 }}
             />
         {/if}

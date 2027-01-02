@@ -5,7 +5,7 @@
 
 import { Emitter } from '@/base/common/event.js';
 import { Disposable } from '@/base/common/lifecycle.js';
-import type { IMarker, Terminal } from '@xterm/headless';
+import type { IMarker, Terminal } from '@xterm/xterm';
 
 import { IBufferMarkCapability, IMarkProperties, TerminalCapability } from '@/platform/terminal/common/capabilities/capabilities.js';
 

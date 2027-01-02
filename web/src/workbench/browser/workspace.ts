@@ -1,30 +1,13 @@
+import { windowOpenWithSuccess } from '@/base/browser/dom.js';
+import { Emitter } from '@/base/common/event.js';
 import { URI } from '@/base/common/uri.js';
 import { InMemoryFileSystemProvider } from '@/platform/files/common/inMemoryFilesystemProvider.js';
-import type { Project, SampleSession, Session } from '@/workbench/browser/session.js';
+import { type Project, recoveryClient, type SampleSession, type Session, workspaceId } from '@/workbench/browser/session.js';
 import { registerSamplePreview } from '@/workbench/browser/samplePreview.js';
 import * as workbench from '@/workbench/browser/web.factory.js';
 import { workspaceTerminals } from '@/workbench/contrib/terminal/browser/workspaceTerminals.js';
 import { workspaceFiles } from '@/workbench/services/files/browser/workspaceFiles.js';
-import { Connection, workspaceChats } from '@/workbench/services/remote/browser/connection.js';
-
-async function recoveryClient(key: string): Promise<string> {
-    const saved = sessionStorage.getItem(key) ?? localStorage.getItem(key);
-    const id = saved ?? crypto.randomUUID();
-    const acquired = Promise.withResolvers<boolean>();
-    void navigator.locks
-        .request(`recovery:${id}`, { ifAvailable: true }, async (lock) => {
-            acquired.resolve(!!lock);
-            if (lock) await new Promise((resolve) => window.addEventListener('pagehide', resolve, { once: true }));
-        })
-        .catch(acquired.reject);
-    if (!(await acquired.promise)) {
-        sessionStorage.setItem(key, crypto.randomUUID());
-        return recoveryClient(key);
-    }
-    if (!saved) localStorage.setItem(key, id);
-    sessionStorage.setItem(key, id);
-    return id;
-}
+import { Connection } from '@/workbench/services/remote/browser/connection.js';
 
 const defaults = {
     'window.autoDetectColorScheme': true,
@@ -33,6 +16,11 @@ const defaults = {
     'workbench.layoutControl.enabled': false,
     'files.autoSave': 'off'
 };
+
+async function openWindow(workspace?: unknown, options?: { reuse?: boolean; payload?: object }) {
+    if (workspace || options?.reuse || options?.payload) return false;
+    return windowOpenWithSuccess('/');
+}
 
 async function openSamples(session: SampleSession) {
     const folderUri = URI.from({ scheme: 'vswork', authority: 'samples', path: '/longlink' });
@@ -65,49 +53,50 @@ Select **Toggle Preview** in the toolbar to edit this README or the landing page
     await files.writeFile(URI.joinPath(folderUri, 'favicon.svg'), await favicon.bytes(), options);
     await files.writeFile(index, await page.bytes(), options);
     registerSamplePreview(readme, index, signIn);
-    workbench.create(document.body, {
+    const { hasDirty } = await workbench.start(document.body, {
         sampleWorkspace: true,
         platformAccount: session.account,
         workspaceProvider: {
             workspace: { folderUri },
             payload: [['openFile', index.toString()]],
             trusted: false,
-            open: () => Promise.resolve(false)
+            open: openWindow
         },
         workspaceFileSystem: files,
         configurationDefaults: { ...defaults, 'workbench.startupEditor': 'none' },
         windowIndicator: { label: `$(account) ${signIn.label}`, tooltip: signIn.label, command: signIn.id },
-        commands: [signIn],
-        onReady: session.onReady
+        commands: [signIn]
     });
+    return { hasDirty };
 }
 
 export async function open(session: Session | SampleSession) {
     if (!('project' in session)) return openSamples(session);
     const { project } = session;
+    const id = workspaceId(project, session.account.user?.id);
     const remote = await connectWorkspace(project, session.connected);
-    if (!remote) return;
+    if (!remote) throw new Error('Workspace closed.');
     const { origin, workspace } = project;
     const { folderUri, credentials, files, connection, reconnect, current } = remote;
-    const key = `vswork.recovery:${origin}/${workspace.name}/${session.account.user?.id ?? ''}`;
-    const client = await recoveryClient(key);
+    const client = await recoveryClient(id, project);
     const recoveryRoot = URI.from({
         scheme: 'vswork-recovery',
         authority: folderUri.authority,
         path: '/backups'
     });
     const recovery = workspaceFiles(recoveryRoot, () => connection().recovery(client));
-    const terminals = workspace.terminal ? workspaceTerminals(origin, credentials, current) : undefined;
+    const terminals = workspace.terminal
+        ? workspaceTerminals(origin, credentials, id, current, workbench.window)
+        : undefined;
     const switchProject = { id: 'vswork.projects', label: 'Switch Project', handler: session.projects };
-    workbench.create(document.body, {
+    const ready = workbench.start(document.body, {
         platformAccount: session.account,
-        workspaceProvider: { workspace: { folderUri }, trusted: false, open: () => Promise.resolve(false) },
+        workspaceProvider: { id, workspace: { folderUri }, trusted: false, open: openWindow },
         windowIndicator: {
             label: '$(multiple-windows)',
             tooltip: `${switchProject.label} — ${folderUri.authority}`,
             command: switchProject.id
         },
-        onReady: session.onReady,
         // Avoid launching an extra default shell while the saved panel is being restored.
         configurationDefaults: {
             ...defaults,
@@ -116,14 +105,13 @@ export async function open(session: Session | SampleSession) {
             ...(terminals?.restoring && { 'terminal.integrated.hideOnStartup': 'whenEmpty' })
         },
         workspaceFileSystem: files.provider,
-        workspaceRecovery: { root: recoveryRoot, provider: recovery.provider },
+        workspaceRecovery: { root: recoveryRoot, provider: recovery.provider, onDidReconnect: remote.onDidReconnect },
         workspaceConfiguration: files.configuration,
         async workspaceDiff(input) {
             const socket = connection();
             const result = await socket.diff(input);
             return current() === socket ? result : undefined;
         },
-        workspaceChats: workspaceChats(origin, credentials, workspace.chats),
         workspaceGit: workspace.terminal
             ? (action, uri, value) => connection().git(action, uri ? files.relative(uri) : '', value)
             : undefined,
@@ -140,7 +128,7 @@ export async function open(session: Session | SampleSession) {
             {
                 id: 'vswork.connect',
                 label: 'VSWork: Connect in New Window',
-                handler: () => window.open('./', '_blank', 'noopener')
+                handler: () => workbench.commands.executeCommand('workbench.action.newWindow')
             }
         ]
     });
@@ -151,6 +139,8 @@ export async function open(session: Session | SampleSession) {
                 'Could not restore terminals. Use Terminal: Manage Workspace Processes to reconnect.'
             )
         );
+    const { hasDirty } = await ready;
+    return { hasDirty };
 }
 
 async function connectWorkspace(
@@ -169,6 +159,7 @@ async function connectWorkspace(
         return active;
     }
     const files = workspaceFiles(folderUri, connection);
+    const reconnected = new Emitter<void>();
 
     let connecting: Promise<void> | undefined;
     let lastRetry = 0;
@@ -176,6 +167,7 @@ async function connectWorkspace(
     window.addEventListener('pagehide', (event) => {
         if (event.persisted) return;
         closed = true;
+        reconnected.dispose();
     });
     function reconnect() {
         if (active || closed) return Promise.resolve();
@@ -205,10 +197,7 @@ async function connectWorkspace(
         try {
             const missed: Parameters<typeof files.onChange>[] = [];
             socket.onChange = (...change) => missed.push(change);
-            const initial = await socket.initial;
-            if (!('entries' in initial)) {
-                throw new Error('Invalid workspace response.');
-            }
+            await socket.initial;
             const publish = refresh && !closed ? await files.refresh(socket) : undefined;
             if (closed) {
                 socket.close();
@@ -219,6 +208,7 @@ async function connectWorkspace(
             publish?.();
             for (const change of missed) files.onChange(...change);
             connected(true);
+            if (refresh) reconnected.fire();
         } catch (error) {
             socket.close();
             throw error;
@@ -237,5 +227,5 @@ async function connectWorkspace(
 
     await connect(false);
     if (closed) return;
-    return { folderUri, credentials, files, connection, reconnect, current: () => active };
+    return { folderUri, credentials, files, connection, reconnect, onDidReconnect: reconnected.event, current: () => active };
 }

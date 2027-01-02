@@ -1,27 +1,46 @@
 import { afterAll, afterEach, beforeEach, expect, test } from 'bun:test';
 
 import { chromium, type Page, type Route } from 'playwright';
-
-import site, { editorRoutes } from '@web/server';
+import { z } from 'zod';
 
 const token = Bun.env.VSWORK_TOKEN!;
 const fixture = Bun.env.VSWORK_BROWSER_FIXTURE!;
 if (!token || !fixture) throw new Error('Run bash web/tests/editor/browser.sh');
 const port = Number(Bun.env.API_TEST_PORT);
 const other = Number(Bun.env.SECOND_TEST_PORT);
-const browser = await chromium.launch();
 const development = Bun.env.WEB_DEV === '1';
 const output = '../api/src/.static/web';
-const routes = development ? { ...site.routes, ...editorRoutes() } : {
-    ...Object.fromEntries(Object.keys(site.routes).map(path => [path, Bun.file(`${output}/index.html`)])),
-    ...Object.fromEntries([...new Bun.Glob('**/*').scanSync(output)].map(path => [`/${path}`, Bun.file(`${output}/${path}`)]))
-};
+
+async function publishedSite() {
+    const paths = z.array(z.string()).parse(await Bun.file(`${output}/spa.json`).json());
+    const index = Bun.file(`${output}/index.html`);
+    const routes: Bun.Serve.Routes<undefined, string> = { '/': index };
+    for (const path of paths) {
+        const route = path.replace('{organization}', ':organization');
+        routes[route] = index;
+        routes[`${route}/`] = index;
+    }
+    for (const path of new Bun.Glob('**/*').scanSync(output)) {
+        if (path === 'index.html' || path === '404.html') continue;
+        const file = Bun.file(`${output}/${path}`);
+        routes[`/${path}`] = file;
+        if (path.endsWith('/index.html')) routes[`/${path.slice(0, -'index.html'.length)}`] = file;
+    }
+    routes['/index.html'] = (request: Request) => Response.redirect(`/${new URL(request.url).search}`, 308);
+    return {
+        hostname: '127.0.0.1',
+        development: false,
+        routes,
+        fetch: () => new Response(Bun.file(`${output}/404.html`), { status: 404, headers: { 'X-Robots-Tag': 'noindex' } })
+    };
+}
+
+const site = development ? (await import('@web/server')).default : await publishedSite();
 const server = Bun.serve<undefined, string>({
     ...site,
-    development,
-    port: Number(Bun.env.WEB_TEST_PORT),
-    routes
+    port: Number(Bun.env.WEB_TEST_PORT)
 });
+const browser = await chromium.launch();
 let page: Page;
 const hostRequests: string[] = [];
 
@@ -71,6 +90,11 @@ beforeEach(async () => {
         window.WebSocket = class extends WebSocket {
             constructor(url: string | URL, protocols?: string | string[]) {
                 super(local(String(url)), protocols);
+                if (this.url === `ws://127.0.0.1:${first}/v1/workspace`) {
+                    const disconnect = () => this.close();
+                    window.addEventListener('testDisconnect', disconnect, { once: true });
+                    this.addEventListener('close', () => window.removeEventListener('testDisconnect', disconnect), { once: true });
+                }
             }
         };
     }, [port, other]);
@@ -165,6 +189,111 @@ test('the activity bar separates paired servers from open projects', async () =>
     await panel.getByRole('link', { name: 'Open project' }).waitFor();
     expect(await panel.getByText('Test workstation').count()).toBe(0);
     expect(await bar.getByRole('button', { name: 'Projects' }).getAttribute('aria-expanded')).toBe('true');
+});
+
+test.each(['VSWork: Connect in New Window', 'New Window'])('%s opens the canonical home route directly', async action => {
+    // Arrange
+    await page.goto(server.url.href);
+    const project = await connect(port);
+    await page.keyboard.press('F1');
+    await project.locator('.quick-input-widget input:visible').fill(`>${action}`);
+    const opened = page.context().waitForEvent('page');
+
+    // Act
+    await page.keyboard.press('Enter');
+    const next = await opened;
+
+    // Assert
+    try {
+        await next.waitForURL(server.url.href, { waitUntil: 'domcontentloaded' });
+        expect(new URL(await next.evaluate(() => performance.getEntriesByType('navigation')[0].name)).pathname).toBe('/');
+        expect(await next.evaluate(() => window.opener === null)).toBe(true);
+    } finally {
+        await next.close();
+    }
+});
+
+test('reopening a workstation project reuses the editor without requesting credentials', async () => {
+    // Arrange
+    await page.goto(server.url.href);
+    const project = await connect(port);
+    await project.getByRole('treeitem', { name: 'example.txt' }).dblclick();
+    await project.getByRole('tab', { name: 'example.txt' }).waitFor();
+    await project.getByRole('button', { name: 'Switch Project' }).click();
+    const requests: string[] = [];
+    page.on('request', request => {
+        const path = new URL(request.url()).pathname;
+        if (path.endsWith('/access') || path === '/v1/session' || path === '/v1/workspace') requests.push(path);
+    });
+
+    // Act
+    await connect(port);
+
+    // Assert
+    await project.getByRole('tab', { name: 'example.txt' }).waitFor();
+    expect(requests).toEqual([]);
+});
+
+const laptop = '00000000-0000-4000-8000-000000000002';
+const desktop = '00000000-0000-4000-8000-000000000003';
+
+async function pairedWorkstations() {
+    const project = { name: `Project ${port}`, origin: `https://project-${port}.example` };
+    await page.route('**/api/v1/workstations', route => route.fulfill({ json: [
+        { id: laptop, name: 'Test workstation', online: true, status: 'online',
+            projects: [project, { ...project, name: 'Renamed' }] },
+        { id: desktop, name: 'Desktop', online: true, status: 'online', projects: [project] }
+    ] }));
+}
+
+test('a different device or advertised name at the same address cannot replace an open draft', async () => {
+    // Arrange
+    await pairedWorkstations();
+    await page.goto(server.url.href);
+    const project = await connect(port);
+    await project.getByRole('treeitem', { name: 'example.txt' }).dblclick();
+    await project.locator('.view-lines .view-line').filter({ hasText: 'browser fixture' }).first().click();
+    await page.keyboard.type('original draft');
+    const draft = project.locator('.view-lines').filter({ hasText: /original\s+draft/ }).first();
+    await draft.waitFor();
+    await project.getByRole('button', { name: 'Switch Project' }).click();
+
+    // Act
+    await page.getByRole('link', { name: 'Open project' }).click();
+    await page.getByRole('button', { name: 'View projects on Desktop' }).click();
+    await projectButton(port).click();
+    const conflict = page.getByRole('alert').filter({ hasText: 'already in use' });
+    await conflict.waitFor();
+    await page.getByRole('button', { name: 'Back to workstations' }).click();
+    await page.getByRole('button', { name: 'View projects on Test workstation' }).click();
+    await page.getByRole('button', { name: 'Renamed' }).click();
+
+    // Assert
+    await conflict.waitFor();
+    await projectButton(port).click();
+    await draft.waitFor();
+    expect(await page.locator('iframe[data-workspace]').count()).toBe(1);
+});
+
+test('switching workstation links aborts pending discovery and shows the requested device', async () => {
+    // Arrange
+    await pairedWorkstations();
+    const discovery = `http://127.0.0.1:${port}/v1/workspace`;
+    await page.route(discovery, () => {});
+    await page.goto(`${server.url.href}#connect/${laptop}`);
+    const pending = page.waitForRequest(discovery);
+    await projectButton(port).click();
+    const request = await pending;
+    const aborted = page.waitForEvent('requestfailed', { predicate: failed => failed === request, timeout: 5000 });
+
+    // Act
+    await page.evaluate(id => { location.hash = `#connect/${id}`; }, desktop);
+
+    // Assert
+    await aborted;
+    await page.getByRole('dialog', { name: 'Projects' }).getByText('Desktop', { exact: true }).waitFor();
+    expect(await projectButton(port).isEnabled()).toBe(true);
+    expect(await page.locator('iframe[data-workspace]').count()).toBe(0);
 });
 
 test('workstation progress keeps projects disabled until the tunnel is online', async () => {
@@ -276,7 +405,12 @@ test('back from organizations restores the active editor without restarting the 
     const project = await connect(port);
     await project.getByRole('treeitem', { name: 'example.txt' }).dblclick();
     const line = project.locator('.view-lines .view-line').filter({ hasText: 'browser fixture' }).first();
-    await line.waitFor();
+    await line.click();
+    await page.keyboard.press('Home');
+    await page.keyboard.type('draft-');
+    await page.keyboard.press('Shift+Home');
+    const selection = project.locator('.part.statusbar').getByText(/6 selected/);
+    await selection.waitFor();
     await page.route('**/api/v1/me/invitations', route => route.fulfill({ json: [] }));
     const loads: string[] = [];
     page.on('request', request => {
@@ -292,6 +426,9 @@ test('back from organizations restores the active editor without restarting the 
 
     // Assert
     await line.waitFor();
+    await selection.waitFor();
+    await page.keyboard.press('Control+z');
+    await project.locator('.view-lines .view-line').filter({ hasText: /^browser\s+fixture$/ }).first().waitFor();
     expect(loads).toEqual([]);
 });
 
@@ -357,6 +494,7 @@ test('editor settings load server overrides and patch only changed preferences',
 
     // Assert
     expect((await saved).postDataJSON()).toEqual({preferences: {'editor.fontSize': 21}});
+    expect((await saved).headers()['x-longlink-account']).toBe(user.id);
 });
 
 test('account menu settings opens editor preferences in the active workspace', async () => {
@@ -401,6 +539,108 @@ test('account navigation closes the menu and accepting an invitation reloads mem
     expect(await link.getAttribute('href')).toBe(`/orgs/${organization.id}/settings`);
 });
 
+test('overlapping acceptances refresh the organization list as well as the switcher', async () => {
+    // Arrange
+    const invitations = ['First team', 'Second team'].map(name => ({
+        id: crypto.randomUUID(), role: 'read', organization: { id: crypto.randomUUID(), name, status: 'running' }
+    }));
+    const pending = invitations.map(() => Promise.withResolvers<Route>());
+    const declined = { ...invitations[0], id: crypto.randomUUID(), organization: { ...invitations[0].organization, name: 'Declined team' } };
+    const deletion = Promise.withResolvers<Route>();
+    const owners = new Set<string | undefined>();
+    await page.route('**/api/v1/me/invitations', route => {
+        owners.add(route.request().headers()['x-longlink-account']);
+        return route.fulfill({ json: [...invitations, declined] });
+    });
+    await page.route(`**/api/v1/me/invitations/${declined.id}`, route => deletion.resolve(route));
+    for (const [index, invitation] of invitations.entries()) {
+        await page.route(`**/api/v1/me/invitations/${invitation.id}/accept`, route => pending[index].resolve(route));
+    }
+    await page.goto(new URL('/user/organizations', server.url).href);
+    await page.getByRole('heading', { name: 'Invitations' }).waitFor();
+    page.once('dialog', dialog => dialog.accept());
+    await page.getByRole('button', { name: 'Decline' }).last().click();
+    const remove = await deletion.promise;
+    for (const button of (await page.getByRole('button', { name: 'Accept' }).all()).slice(0, 2)) {
+        page.once('dialog', dialog => dialog.accept());
+        await button.click();
+    }
+
+    // Act
+    const held = Promise.withResolvers<Route>();
+    await page.route('**/api/v1/me/organizations', route => held.resolve(route), { times: 1 });
+    await (await pending[0].promise).fulfill({ status: 204 });
+    const first = await held.promise;
+    await page.route('**/api/v1/me/organizations', route => route.fulfill({ json: invitations }));
+    await (await pending[1].promise).fulfill({ status: 204 });
+    await page.getByLabel('Switch organization').locator('option').filter({ hasText: 'Second team' }).waitFor({ state: 'attached' });
+    await first.fulfill({ json: invitations.slice(0, 1) });
+
+    // Assert
+    for (const { organization } of invitations) {
+        await page.locator('main').getByRole('link', { name: organization.name }).waitFor();
+    }
+    await page.route('**/api/v1/me/invitations', route => route.fulfill({ json: [] }));
+    await remove.fulfill({ status: 204 });
+    await page.getByText('No invitations.').waitFor();
+    for (const action of [remove, ...await Promise.all(pending.map(item => item.promise))]) {
+        owners.add(action.request().headers()['x-longlink-account']);
+    }
+    expect([...owners]).toEqual(['00000000-0000-4000-8000-000000000001']);
+});
+
+test('detached invitation refreshes survive further navigation and ignore stale memberships', async () => {
+    // Arrange
+    const existing = { id: crypto.randomUUID(), name: 'Existing', status: 'running' };
+    const membership = { organization: existing, role: 'owner' };
+    const organization = { id: crypto.randomUUID(), name: 'Acme', status: 'running' };
+    const invitation = { id: crypto.randomUUID(), organization, role: 'read' };
+    const pending = Promise.withResolvers<Route>();
+    const second = { id: crypto.randomUUID(), organization: { ...organization, id: crypto.randomUUID(), name: 'Second' }, role: 'read' };
+    const pendingSecond = Promise.withResolvers<Route>();
+    await page.route('**/api/v1/me/organizations', route => route.fulfill({ json: [membership] }));
+    await page.route(`**/api/v1/organizations/${existing.id}`, route => route.fulfill({ json: membership }));
+    await page.route(`**/api/v1/organizations/${existing.id}/registries`, route => route.fulfill({ json: [] }));
+    await page.route('**/api/v1/me/invitations', route => route.fulfill({ json: [invitation, second] }));
+    await page.route(`**/api/v1/me/invitations/${invitation.id}/accept`, route => pending.resolve(route));
+    await page.route(`**/api/v1/me/invitations/${second.id}/accept`, route => pendingSecond.resolve(route));
+    await page.goto(server.url.href);
+    await page.getByRole('button', { name: 'Account', exact: true }).click();
+    await page.locator('#editor-account').getByRole('link', { name: 'Organizations' }).click();
+    page.once('dialog', dialog => dialog.accept());
+    await page.getByRole('button', { name: 'Accept' }).first().click();
+    const accept = await pending.promise;
+    page.once('dialog', dialog => dialog.accept());
+    await page.getByRole('button', { name: 'Accept' }).last().click();
+    const acceptSecond = await pendingSecond.promise;
+
+    // Act
+    await page.locator('main').getByRole('link', { name: 'Existing' }).click();
+    const delayed = Promise.withResolvers<Route>();
+    await page.route('**/api/v1/me/organizations', route => delayed.resolve(route), { times: 1 });
+    await accept.fulfill({ status: 204 });
+    const stale = await delayed.promise;
+    const latest = Promise.withResolvers<Route>();
+    await page.route('**/api/v1/me/organizations', route => latest.resolve(route), { times: 1 });
+    await acceptSecond.fulfill({ status: 204 });
+    const current = await latest.promise;
+    await page.getByRole('link', { name: 'Private registries' }).click();
+    const credential = page.locator('input[name="credential"]');
+    await credential.fill('unsaved');
+    await current.fulfill({ json: [membership, invitation, second] });
+    const option = page.getByLabel('Switch organization').locator(`option[value="${second.organization.id}"]`);
+    await option.waitFor({ state: 'attached', timeout: 5000 });
+    const finished = page.waitForEvent('requestfinished', request => request === stale.request());
+    await stale.fulfill({ json: [membership, invitation] });
+    await finished;
+
+    // Assert
+    await page.getByLabel('Switch organization').locator(`option[value="${organization.id}"]`).waitFor({ state: 'attached' });
+    expect(await credential.inputValue()).toBe('unsaved');
+    await page.getByLabel('Switch organization').selectOption(second.organization.id, { timeout: 3000 });
+    expect(new URL(page.url()).searchParams.get('organization')).toBe(second.organization.id);
+});
+
 test('capacity polling and usage retries reuse the loaded account', async () => {
     // Arrange
     const organization = { id: crypto.randomUUID(), name: 'Acme', status: 'running' };
@@ -417,21 +657,41 @@ test('capacity polling and usage retries reuse the loaded account', async () => 
         database_storage_bytes: 1073741824, storage_bytes: 2147483648
     } }));
     await page.route(`${base}/database`, route => route.fulfill({ json: { space_used: 0, quota_bytes: 1073741824 } }));
-    await page.route(`${base}/storage`, route => polls === 2
-        ? route.fulfill({ status: 503 })
-        : route.fulfill({ json: { space_used: 0, quota_bytes: 2147483648 } }));
+    await page.route(`${base}/storage`, route => route.fulfill({ json: { space_used: 0, quota_bytes: 2147483648 } }));
     await page.goto(new URL(`/orgs/${organization.id}/settings#usage`, server.url).href);
     await page.getByText('Applying capacity changes…').waitFor();
+    await page.getByText('0.000 / 2 GiB used').waitFor();
+    await page.route(`${base}/storage`, route => route.fulfill({ status: 503 }), { times: 1 });
     const requests = trackAccountRequests();
 
     // Act
     await page.clock.fastForward(5000);
+    await page.getByText('Edit capacity', { exact: true }).first().click();
+    const allocation = page.locator('details[open] input').first();
+    await allocation.fill('4');
     await page.getByRole('button', { name: 'Usage unavailable. Retry' }).click();
 
     // Assert
     await page.getByText('0.000 / 2 GiB used').waitFor();
-    expect(polls).toBe(3);
+    expect(polls).toBe(2);
+    expect(await allocation.inputValue()).toBe('4');
     expect(requests).toEqual([]);
+});
+
+test('mobile project links follow the selected organization', async () => {
+    // Arrange
+    const organization = { id: crypto.randomUUID(), name: 'Acme', status: 'running' };
+    await page.setViewportSize({ width: 390, height: 720 });
+    await page.route('**/api/v1/me/organizations', route => route.fulfill({ json: [{ organization, role: 'owner' }] }));
+    await page.goto(server.url.href);
+    await page.getByRole('button', { name: 'Projects', exact: true }).click();
+
+    // Act
+    await page.getByLabel('Switch organization').selectOption(organization.id);
+    await page.getByRole('link', { name: 'Open project' }).click();
+
+    // Assert
+    expect(page.url()).toBe(`${server.url.origin}/?organization=${organization.id}#connect`);
 });
 
 test('switching organizations from the workbench keeps the original project scoped to its organization', async () => {
@@ -457,10 +717,71 @@ test('switching organizations from the workbench keeps the original project scop
     await project.getByRole('tab', { name: /^Explorer/ }).waitFor();
 });
 
+test('lost membership keeps the project hidden until explicitly closed', async () => {
+    const organization = { id: crypto.randomUUID(), name: 'Acme', status: 'running' };
+    await page.route('**/api/v1/me/organizations', route => route.fulfill({ json: [{ organization, role: 'owner' }] }), { times: 1 });
+    await page.goto(new URL(`/?organization=${organization.id}`, server.url).href);
+    await page.getByLabel('Switch organization').locator('option:checked').filter({ hasText: 'Acme' }).waitFor({ state: 'attached' });
+    await connect(port);
+    await page.evaluate(() => document.querySelector('.editor-shell')!.dispatchEvent(new Event('unauthorized', { bubbles: true })));
+    const close = page.getByRole('button', { name: /Close unavailable project/ });
+    await close.waitFor();
+    const frame = page.locator('iframe[data-workspace]');
+    expect(await frame.isVisible()).toBe(false);
+    page.once('dialog', dialog => dialog.dismiss());
+    await close.click();
+    expect(await frame.count()).toBe(1);
+    await page.route('**/api/v1/me/organizations', route => route.fulfill({ json: [{ organization, role: 'owner' }] }), { times: 1 });
+    await page.evaluate(() => document.querySelector('.editor-shell')!.dispatchEvent(new Event('unauthorized', { bubbles: true })));
+    await close.waitFor({ state: 'detached' });
+    await frame.waitFor();
+    await page.evaluate(() => document.querySelector('.editor-shell')!.dispatchEvent(new Event('unauthorized', { bubbles: true })));
+    await close.waitFor();
+    page.once('dialog', dialog => dialog.accept());
+    await close.click();
+    await frame.waitFor({ state: 'detached' });
+});
+
+test('sign out can discard preferences after a failed sync', async () => {
+    // Arrange
+    await page.route('**/api/v1/me', route => route.request().method() === 'PATCH'
+        ? route.fulfill({ status: 503 }) : route.fallback());
+    await page.route('**/api/v1/auth/logout', route => route.fulfill({ status: 204 }));
+    await page.goto(server.url.href);
+    const account = page.getByRole('button', { name: 'Account', exact: true });
+    await account.click();
+    await page.getByRole('button', { name: 'Settings', exact: true }).click();
+    const settings = page.getByRole('dialog', { name: 'Settings' });
+    await settings.getByText('Editor', { exact: true }).click();
+    const size = settings.locator('details[open]').getByLabel('Font size');
+    await size.fill('23');
+    await size.press('Tab');
+    await page.keyboard.press('Escape');
+
+    // Act
+    await account.click();
+    const prompt = page.waitForEvent('dialog');
+    const logout = page.waitForRequest('**/api/v1/auth/logout');
+    const click = page.getByRole('button', { name: 'Sign out' }).click();
+    const dialog = await prompt;
+    await dialog.accept();
+    await click;
+
+    // Assert
+    expect(dialog.message()).toContain('Discard unsynced preferences');
+    expect((await logout).method()).toBe('POST');
+});
+
 test('signing out removes connected projects before showing the sample editor', async () => {
     // Arrange
+    await page.route('**/api/v1/me', route => route.fulfill({ json: {
+        id: '00000000-0000-4000-8000-000000000001',
+        name: 'Editor User', email: 'editor@example.com', avatar: '', theme: 'light', administrator: false
+    } }));
     await page.goto(server.url.href);
     const first = await connect(port);
+    expect(await page.locator('html').getAttribute('data-theme')).toBe('light');
+    expect(await page.evaluate(() => localStorage.getItem('longlink:appearance'))).toContain('light');
     await first.locator('img.accounts-avatar').waitFor();
     await first.getByRole('button', { name: 'Switch Project' }).click();
     const second = await connect(other);
@@ -474,9 +795,41 @@ test('signing out removes connected projects before showing the sample editor', 
     // Assert
     const sample = page.frameLocator('iframe[title="Sample project"]');
     await sample.getByRole('tab', { name: 'index.html' }).waitFor();
+    expect(await page.locator('html').getAttribute('data-theme')).toBeNull();
+    expect(await page.evaluate(() => localStorage.getItem('longlink:appearance'))).toBeNull();
     expect(await page.locator('iframe[data-workspace]').count()).toBe(1);
     await sample.locator('.activitybar .codicon-info').waitFor();
     await sample.getByRole('treeitem', { name: 'favicon.svg' }).waitFor();
+    await sample.getByRole('tab', { name: 'index.html' }).click();
+    await page.keyboard.press('Control+r');
+    const recent = sample.locator('.quick-input-widget:visible');
+    await recent.waitFor();
+    expect(await recent.innerText()).not.toMatch(/project-\d+\.example|\bproject\b/i);
+});
+
+test('pending logout blocks editor input and a failure restores it', async () => {
+    // Arrange
+    const pending = Promise.withResolvers<Route>();
+    await page.route('**/api/v1/auth/logout', route => pending.resolve(route));
+    await page.goto(server.url.href);
+    const project = await connect(port);
+    await project.getByRole('treeitem', { name: 'example.txt' }).dblclick();
+    const line = project.locator('.view-lines .view-line').filter({ hasText: 'browser fixture' }).first();
+    await line.click();
+    await project.locator('.action-label.has-avatar').click();
+
+    // Act
+    await page.getByRole('button', { name: 'Sign out' }).click();
+    const logout = await pending.promise;
+    const frame = page.locator('iframe[data-workspace]');
+    expect(await frame.evaluate(el => document.elementFromPoint(el.getBoundingClientRect().right - 10, 100) === el)).toBe(false);
+    await logout.fulfill({ status: 503 });
+
+    // Assert
+    await line.click();
+    await page.keyboard.press('End');
+    await page.keyboard.insertText('stillEditing');
+    await project.locator('.view-lines').filter({ hasText: 'stillEditing' }).first().waitFor();
 });
 
 test('canceling sign out keeps unsaved work open', async () => {
@@ -502,6 +855,33 @@ test('canceling sign out keeps unsaved work open', async () => {
     expect(await page.locator('iframe[title="Sample project"]').count()).toBe(0);
 });
 
+test('an iframe reload supersedes a pending startup and its dirty callback', async () => {
+    // Arrange
+    await page.route('**/editor/workspace.html', route => route.fulfill({
+        contentType: 'text/html',
+        body: `<script>
+            window.startWorkspace = () => new Promise(resolve => {
+                parent.finishPreviousStartup = () => resolve({ hasDirty: () => true });
+            });
+        </script>`
+    }), { times: 1 });
+    await page.goto(server.url.href);
+    const opening = connect(port);
+    await page.waitForFunction(() => 'finishPreviousStartup' in window);
+
+    // Act
+    await page.frameLocator('iframe[data-workspace]').locator('body').evaluate(() => location.reload());
+    const project = await opening;
+    await page.evaluate(() => Reflect.get(window, 'finishPreviousStartup')());
+    await project.locator('.action-label.has-avatar').click();
+    await page.route('**/api/v1/auth/logout', route => route.fulfill({ status: 204 }));
+    await page.route('**/api/v1/me', route => route.fulfill({ status: 401 }));
+    await page.getByRole('button', { name: 'Sign out' }).click();
+
+    // Assert
+    await page.frameLocator('iframe[title="Sample project"]').getByRole('tab', { name: 'index.html' }).waitFor();
+});
+
 test('a failed workspace load can be retried from saved workstations', async () => {
     // Arrange
     await page.goto(server.url.href);
@@ -525,7 +905,7 @@ test('canceling discovery discards the pending workstation connection', async ()
     // Arrange
     await page.goto(server.url.href);
     const address = `http://127.0.0.1:${port}`;
-    const discovery = `${address}/v1/workspace?chats`;
+    const discovery = `${address}/v1/workspace`;
     const pending = page.waitForRequest(discovery);
     await page.route(discovery, () => {});
     await page.getByRole('link', { name: 'Open project' }).click();
@@ -584,6 +964,252 @@ test('returning focus after sign-in loads the account and organizations once', a
     expect(requests).toEqual(['/api/v1/me', '/api/v1/me/organizations']);
 });
 
+test('sign-in after leaving settings refreshes the editor alias without reopening settings', async () => {
+    // Arrange
+    await openSettingsAsGuest();
+    await page.evaluate(() => {
+        history.pushState(null, '', '/');
+        window.dispatchEvent(new PopStateEvent('popstate'));
+        history.pushState(null, '', '/editor/?tab=projects#files');
+    });
+    const requests = trackAccountRequests();
+
+    // Act
+    await page.evaluate(() => window.dispatchEvent(new Event('focus')));
+
+    // Assert
+    await page.getByRole('link', { name: 'Open project' }).waitFor();
+    expect(page.url()).toBe(new URL('/?tab=projects#files', server.url).href);
+    expect(requests).toEqual(['/api/v1/me', '/api/v1/me/organizations']);
+    expect(await page.getByRole('dialog').count()).toBe(0);
+});
+
+test('legacy organization settings replace the current entry and retain the query', async () => {
+    // Arrange
+    await page.route('**/api/v1/me/invitations', route => route.fulfill({ json: [] }));
+    await page.goto(server.url.href);
+    await page.getByRole('link', { name: 'Open project' }).waitFor();
+
+    // Act
+    await page.evaluate(() => {
+        history.pushState(null, '', '/user/settings/?tab=teams#organizations');
+        window.dispatchEvent(new PopStateEvent('popstate'));
+    });
+
+    // Assert
+    await page.getByRole('heading', { name: 'Invitations' }).waitFor();
+    expect(page.url()).toBe(new URL('/user/organizations?tab=teams', server.url).href);
+    await page.goBack();
+    expect(page.url()).toBe(server.url.href);
+});
+
+test('word suggestions include unsaved plain text from the active IDE session', async () => {
+    // Arrange
+    await page.goto(server.url.href);
+    const project = await connect(port);
+    await project.getByRole('treeitem', { name: 'example.txt' }).dblclick();
+    await project.locator('.view-line').filter({ hasText: 'browser fixture' }).first().click();
+    await page.keyboard.press('Control+End');
+    await page.keyboard.insertText(' distinctiveWord dist');
+
+    // Act
+    await page.keyboard.press('Control+Space');
+
+    // Assert
+    await project.locator('.suggest-widget .monaco-list-row').filter({ hasText: 'distinctiveWord' }).first().waitFor();
+    expect(await Bun.file(`${fixture}/example.txt`).text()).not.toContain('distinctiveWord');
+});
+
+async function dirtySession() {
+    await page.goto(server.url.href);
+    const project = await connect(port);
+    await project.getByRole('treeitem', { name: 'example.txt' }).dblclick();
+    await project.locator('.view-line').filter({ hasText: 'browser fixture' }).first().click();
+    await page.keyboard.insertText('privateDraft');
+    const draft = project.locator('.view-lines').filter({ hasText: 'privateDraft' }).first();
+    await draft.waitFor();
+    await page.route('**/api/v1/auth/oauth', route => route.fulfill({ json: { github: true, google: false } }));
+    return draft;
+}
+
+test('canceling history navigation to login preserves the active draft', async () => {
+    // Arrange
+    const draft = await dirtySession();
+    const url = page.url();
+    await page.evaluate(() => {
+        const current = location.href;
+        history.replaceState(null, '', '/login');
+        history.pushState(null, '', current);
+    });
+
+    // Act
+    const prompt = page.waitForEvent('dialog');
+    const back = page.goBack();
+    await (await prompt).dismiss();
+    await back;
+
+    // Assert
+    await page.waitForURL(url);
+    expect(await draft.isVisible()).toBe(true);
+    await page.route('**/api/v1/me', route => route.fulfill({ status: 401 }));
+    const confirm = page.waitForEvent('dialog');
+    const retry = page.goBack();
+    await (await confirm).accept();
+    await retry;
+    await page.getByLabel('Password', { exact: true }).waitFor();
+    expect(new URL(page.url()).pathname).toBe('/login');
+});
+
+test('profile expiry in detached settings locks dirty editors', async () => {
+    // Arrange
+    const draft = await dirtySession();
+    await page.frameLocator('iframe[data-workspace]').locator('.action-label.has-avatar').click();
+    await page.getByRole('button', { name: 'Settings', exact: true }).click();
+    await page.route('**/api/v1/me', route => route.fulfill({ status: 401 }));
+
+    // Act
+    const name = page.getByRole('dialog', { name: 'Settings' }).getByLabel('Username');
+    await name.fill('Changed name');
+    await name.press('Tab');
+
+    // Assert
+    await page.getByRole('dialog', { name: 'Sign in' }).waitFor();
+    expect(await draft.isVisible()).toBe(false);
+});
+
+test('account retry stays clickable above a ready sample workspace', async () => {
+    // Arrange
+    await page.route('**/api/v1/me', route => route.fulfill({ status: 503 }), { times: 1 });
+    await page.goto(server.url.href);
+    const sample = page.locator('iframe[title="Sample project"]');
+    await sample.waitFor();
+
+    // Act
+    await page.getByRole('button', { name: 'Unable to load account or organizations. Retry' }).click();
+
+    // Assert
+    await sample.waitFor({ state: 'detached' });
+    await page.getByRole('button', { name: 'Projects', exact: true }).waitFor();
+});
+
+test('expired sign-in keeps drafts hidden until the original account returns', async () => {
+    // Arrange
+    await page.clock.install();
+    const draft = await dirtySession();
+    await page.evaluate(() => { location.hash = '#connect'; });
+    const machines = page.getByRole('dialog', { name: 'Workstations' });
+    await machines.waitFor();
+    const url = page.url();
+    const requests = trackAccountRequests();
+    const slow = Promise.withResolvers<Route>();
+    await page.route('**/api/v1/workstations', route => route.fulfill({ status: 401 }), { times: 3 });
+    await page.route('**/api/v1/me', route => route.fulfill({ status: 401 }), { times: 1 });
+    await page.route('**/api/v1/me', route => slow.resolve(route), { times: 1 });
+
+    // Act
+    await page.clock.fastForward(11000);
+    const pending = await slow.promise;
+    const nextPoll = await page.locator('#root').evaluateHandle(root => ({
+        received: new Promise<void>(resolve => root.addEventListener('unauthorized', () => resolve(), { once: true }))
+    }));
+    await page.clock.fastForward(11000);
+    await nextPoll.evaluate(poll => poll.received);
+    await nextPoll.dispose();
+    await pending.fulfill({ status: 503 });
+    await page.getByText('Unable to load account or organizations. Retry').waitFor();
+    expect(requests).toEqual(['/api/v1/me']);
+    await page.clock.fastForward(11000);
+    await page.getByRole('dialog', { name: 'Sign in' }).getByLabel('Email').waitFor();
+    let polls = 0;
+    page.on('request', request => {
+        if (request.url().endsWith('/api/v1/workstations')) polls++;
+    });
+    await page.route('**/api/v1/me', route => route.fulfill({ json: {
+        id: '00000000-0000-4000-8000-000000000002',
+        name: 'New User', email: 'new@example.com', avatar: '', theme: 'system', administrator: false
+    } }), { times: 1 });
+
+    await page.evaluate(() => window.dispatchEvent(new Event('focus')));
+    await page.getByText('This is a different account.', { exact: false }).waitFor();
+    await page.clock.fastForward(21000);
+    await page.locator('#root').dispatchEvent('unauthorized');
+    page.once('dialog', dialog => dialog.dismiss());
+    await page.keyboard.press('Escape');
+
+    // Assert
+    expect(polls).toBe(0);
+    expect(await page.locator('x-editor-sidebar, dialog[aria-label="Workstations"]').count()).toBe(0);
+    expect(await page.locator('iframe[data-workspace]').isVisible()).toBe(false);
+    expect(await page.getByRole('dialog', { name: 'Sign in' }).count()).toBe(1);
+    await page.evaluate(() => window.dispatchEvent(new Event('focus')));
+    await machines.getByRole('button', { name: 'View projects on Test workstation' }).waitFor();
+    expect(polls).toBe(1);
+    expect(page.url()).toBe(url);
+    await page.keyboard.press('Escape');
+    await draft.waitFor();
+    expect(await page.getByRole('dialog').count()).toBe(0);
+});
+
+test('a stalled organization refresh does not suppress renewed session expiry', async () => {
+    // Arrange
+    const draft = await dirtySession();
+    const pending = Promise.withResolvers<Route>();
+    await page.route('**/api/v1/me/organizations', route => pending.resolve(route), { times: 1 });
+    const root = page.locator('#root');
+    await root.dispatchEvent('unauthorized');
+    const organizations = await pending.promise;
+
+    // Act
+    await page.route('**/api/v1/me', route => route.fulfill({ status: 401 }));
+    await root.dispatchEvent('unauthorized');
+
+    // Assert
+    await page.getByRole('dialog', { name: 'Sign in' }).waitFor();
+    await organizations.abort();
+    expect(await draft.isVisible()).toBe(false);
+});
+
+test('a failed form can retry a stalled account check while editors are dirty', async () => {
+    // Arrange
+    const draft = await dirtySession();
+    await page.route('**/api/v1/me/invitations', route => route.fulfill({ json: [] }));
+    await page.frameLocator('iframe[data-workspace]').locator('.action-label.has-avatar').click();
+    await page.locator('#editor-account').getByRole('link', { name: 'Organizations', exact: true }).click();
+    await page.locator('main').getByRole('button', { name: 'Create organization' }).click();
+    const pending = Promise.withResolvers<Route>();
+    await page.route('**/api/v1/me', route => route.fulfill({ status: 401 }));
+    await page.route('**/api/v1/me', route => pending.resolve(route), { times: 1 });
+    await page.route('**/api/v1/organizations', route => route.fulfill({ status: 401 }));
+    const form = page.getByRole('dialog', { name: 'Create organization' });
+    await form.getByLabel('Name').fill('Example');
+    await page.locator('#root').dispatchEvent('unauthorized');
+    const stalled = await pending.promise;
+
+    // Act
+    await form.getByRole('button', { name: 'Create', exact: true }).click();
+
+    // Assert
+    await page.getByRole('dialog', { name: 'Sign in' }).waitFor();
+    await stalled.abort();
+    expect(await draft.isVisible()).toBe(false);
+});
+
+test('closing expired sign-in closes editors only after confirmation', async () => {
+    // Arrange
+    await dirtySession();
+    await page.route('**/api/v1/me', route => route.fulfill({ status: 401 }));
+    await page.locator('#root').dispatchEvent('unauthorized');
+    await page.getByRole('dialog', { name: 'Sign in' }).getByLabel('Email').waitFor();
+    page.once('dialog', dialog => dialog.accept());
+
+    // Act
+    await page.getByRole('dialog', { name: 'Sign in' }).getByRole('button', { name: 'Close' }).click();
+
+    // Assert
+    await page.locator('iframe[title="Sample project"]').waitFor();
+    expect(await page.locator('iframe[data-workspace]').count()).toBe(1);
+});
+
 test('only the latest overlapping focus can complete sign-in', async () => {
     // Arrange
     await openSettingsAsGuest();
@@ -609,6 +1235,16 @@ test('only the latest overlapping focus can complete sign-in', async () => {
     const settings = page.getByRole('dialog', { name: 'Settings' });
     expect(await settings.getByLabel('Username').inputValue()).toBe('New User');
     expect(requests).toEqual(['/api/v1/me', '/api/v1/me', '/api/v1/me/organizations']);
+});
+
+test('dismissing sign-in from settings returns to the guest editor', async () => {
+    await page.route('**/api/v1/me', route => route.fulfill({ status: 401 }));
+    await page.route('**/api/v1/auth/oauth', route => route.fulfill({ json: { github: false, google: false } }));
+    await page.goto(new URL('/user/settings', server.url).href);
+    await page.getByRole('dialog', { name: 'Sign in' }).waitFor();
+    await page.keyboard.press('Escape');
+    await page.frameLocator('iframe[title="Sample project"]').getByRole('tab', { name: 'index.html' }).waitFor();
+    expect(new URL(page.url()).pathname).toBe('/');
 });
 
 test('the landing page opens the sign-in dialog', async () => {
@@ -642,6 +1278,15 @@ test('the landing page previews unsaved HTML without running scripts', async () 
     await toggle.click();
 
     // Assert
+    await landing.getByRole('heading', { name: 'Draft' }).waitFor();
+    page.once('dialog', dialog => dialog.accept());
+    await page.evaluate(() => {
+        history.pushState(null, '', '/user/organizations');
+        window.dispatchEvent(new PopStateEvent('popstate'));
+    });
+    await page.getByRole('dialog', { name: 'Sign in' }).waitFor();
+    await page.keyboard.press('Escape');
+    await page.goBack();
     await landing.getByRole('heading', { name: 'Draft' }).waitFor();
 });
 
@@ -784,6 +1429,37 @@ test('opening a notebook reads cell sources from the IDE without changing the fi
     expect(await Bun.file(path).text()).toBe(notebook);
 });
 
+test('the same account can claim an earlier IDE recovery client after an upgrade', async () => {
+    // Arrange
+    const backup = page.waitForResponse(response =>
+        response.url().includes('/v1/recovery?') && response.request().method() === 'PUT' && response.ok()
+    );
+    await dirtySession();
+    const client = new URL((await backup).url()).searchParams.get('client')!;
+    await page.evaluate(({ client, origin }) => {
+        const legacy = `vswork.recovery:${origin}/project/00000000-0000-4000-8000-000000000001`;
+        for (const storage of [sessionStorage, localStorage]) {
+            for (const key of Object.keys(storage)) {
+                if (key.startsWith('vswork.recovery:') && storage.getItem(key) === client) storage.removeItem(key);
+            }
+            storage.setItem(legacy, client);
+        }
+    }, { client, origin: `https://project-${port}.example` });
+
+    // Act
+    await page.reload();
+    const prompt = page.waitForEvent('dialog');
+    const opening = connect(port);
+    const dialog = await prompt;
+    await dialog.accept();
+    const project = await opening;
+
+    // Assert
+    expect(dialog.message()).toContain(`project-${port}.example`);
+    await project.locator('.view-lines').filter({ hasText: 'privateDraft' }).first().waitFor();
+    expect(await Bun.file(`${fixture}/example.txt`).text()).not.toContain('privateDraft');
+});
+
 test('workspace drafts reach IDE recovery without saving the project file', async () => {
     await page.goto(server.url.href);
     const path = `${fixture}/draft.txt`;
@@ -810,6 +1486,64 @@ test('workspace drafts reach IDE recovery without saving the project file', asyn
     await page.keyboard.press('Control+s');
     await saved;
     expect(await Bun.file(path).text()).toBe('original unsaved');
+});
+
+test('reconnecting backs up an offline edit without further typing or saving', async () => {
+    // Arrange
+    const draft = await dirtySession();
+    const project = page.frameLocator('iframe[data-workspace]');
+    await project.locator('body').evaluate(() => window.dispatchEvent(new Event('testDisconnect')));
+    const reconnect = project.getByRole('button', { name: 'Reconnect', exact: true });
+    await reconnect.waitFor();
+    await draft.click();
+    await page.keyboard.press('Control+End');
+    const failed = page.waitForEvent('console', message => message.text().includes('Workspace disconnected'));
+    await page.keyboard.insertText('offlineChange');
+    await failed;
+
+    // Act
+    const backup = page.waitForResponse(response =>
+        response.url().includes('/v1/recovery?') && response.request().method() === 'PUT' &&
+        response.ok() && !!response.request().postDataBuffer()?.toString().includes('offlineChange')
+    );
+    await reconnect.click();
+    await backup;
+
+    // Assert
+    expect(await Bun.file(`${fixture}/example.txt`).text()).not.toContain('offlineChange');
+    await page.reload();
+    const restored = await connect(port);
+    await restored.locator('.view-lines').filter({ hasText: 'offlineChange' }).first().waitFor();
+});
+
+test('saving a recovered draft detects an equal-length external edit', async () => {
+    // Arrange
+    const backup = page.waitForResponse(response =>
+        response.url().includes('/v1/recovery?') && response.request().method() === 'PUT' && response.ok()
+    );
+    await dirtySession();
+    await backup;
+    await page.reload();
+    const path = `${fixture}/example.txt`;
+    const original = await Bun.file(path).text();
+    const external = original.replace('browser fixture', 'outside changes');
+    expect(external).not.toBe(original);
+    await Bun.write(path, external);
+    try {
+        const project = await connect(port);
+        const draft = project.locator('.view-lines .view-line').filter({ hasText: 'privateDraft' }).first();
+        await draft.click();
+
+        // Act
+        await page.keyboard.press('Control+s');
+
+        // Assert
+        await project.getByText('Overwrite', { exact: true }).first().waitFor();
+        expect(await Bun.file(path).text()).toBe(external);
+        expect(await draft.isVisible()).toBe(true);
+    } finally {
+        await Bun.write(path, original);
+    }
 });
 
 test('merge actions apply the selected side and undo restores the unsaved conflict', async () => {
@@ -906,16 +1640,6 @@ test('launcher, Git commit, project switching and reconnect preserve a draft', a
     await launcher.getByRole('dialog').waitFor({ state: 'detached' });
     const folders = ['src', 'lib'];
     for (const folder of folders) await Bun.write(`${fixture}/${folder}/initial.txt`, 'before');
-    await page.addInitScript(() => {
-        window.WebSocket = class extends WebSocket {
-            constructor(url: string | URL, protocols?: string | string[]) {
-                super(url, protocols);
-                if (this.url.endsWith('/v1/workspace')) {
-                    window.addEventListener('testDisconnect', () => this.close(), { once: true });
-                }
-            }
-        };
-    });
     const first = await connect(port);
     const example = first.getByRole('treeitem', { name: 'example.txt' });
     await example.waitFor();

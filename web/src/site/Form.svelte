@@ -5,38 +5,46 @@
     import { message } from '@/site/forms';
     let {
         submit,
+        autosave = false,
         label,
         question,
         children
-    }: { submit: (data: FormData) => Promise<void>; label?: string; question?: string; children?: Snippet } = $props();
+    }: {
+        submit: (data: FormData) => Promise<void>;
+        autosave?: boolean;
+        label?: string;
+        question?: string;
+        children?: Snippet;
+    } = $props();
+
+    let pending = $state(false);
+    let failure = $state('');
 
     async function send(event: SubmitEvent) {
         event.preventDefault();
+        if (pending || (question && !confirm(question))) return;
         const target = event.currentTarget as HTMLFormElement;
-        const fields = target.querySelector('fieldset')!;
-        if (fields.disabled || (question && !confirm(question))) return;
-        const data = new FormData(target, event.submitter);
-        const status = target.querySelector<HTMLElement>('[role=alert]')!;
-        status.textContent = '';
-        fields.disabled = true;
+        const data = new FormData(target, autosave ? null : event.submitter);
+        failure = '';
+        pending = true;
         try {
             await submit(data);
         } catch (error) {
-            status.textContent = message(error);
+            failure = message(error);
             if (error instanceof ApiError && error.status === 401 && target.isConnected)
                 target.dispatchEvent(new Event('unauthorized', { bubbles: true }));
         } finally {
-            fields.disabled = false;
+            pending = false;
         }
     }
 </script>
 
-<form onsubmit={send}>
-    <fieldset>
+<form onsubmit={send} onchange={autosave ? (event) => event.currentTarget.requestSubmit() : undefined}>
+    <fieldset disabled={pending}>
         {@render children?.()}
-        {#if label}
+        {#if label && (!autosave || failure)}
             <button type="submit">{label}</button>
         {/if}
     </fieldset>
-    <p role="alert"></p>
+    <p role="alert">{failure}</p>
 </form>

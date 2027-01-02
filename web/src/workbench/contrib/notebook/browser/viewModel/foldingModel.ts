@@ -6,7 +6,7 @@
 import { renderAsPlaintext } from '@/base/browser/markdownRenderer.js';
 import { Emitter, Event } from '@/base/common/event.js';
 import { DisposableStore, IDisposable } from '@/base/common/lifecycle.js';
-import { marked } from '@/base/common/marked/marked.js';
+import { marked } from 'marked';
 import { TrackedRangeStickiness } from '@/editor/common/model.js';
 import { FoldingLimitReporter } from '@/editor/contrib/folding/browser/folding.js';
 import { FoldingRegion, FoldingRegions } from '@/editor/contrib/folding/browser/foldingRanges.js';

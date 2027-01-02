@@ -5,13 +5,12 @@
 
 import { sumBy } from '@/base/common/arrays.js';
 import { prefixedUuid } from '@/base/common/uuid.js';
-import { normalizeModelRouterTelemetryId } from '@/platform/telemetry/common/telemetry.js';
 
 import { LineEdit } from '@/editor/common/core/edits/lineEdit.js';
 import { BaseStringEdit } from '@/editor/common/core/edits/stringEdit.js';
 import { StringText } from '@/editor/common/core/text/abstractText.js';
 import { TextLength } from '@/editor/common/core/text/textLength.js';
-import { ProviderId, VersionedExtensionId } from '@/editor/common/languages.js';
+import { ProviderId } from '@/editor/common/languages.js';
 
 const privateSymbol = Symbol('TextModelEditSource');
 
@@ -72,8 +71,6 @@ export function isAiEdit(source: TextModelEditSource): boolean {
     switch (source.metadata.source) {
         case 'inlineCompletionAccept':
         case 'inlineCompletionPartialAccept':
-        case 'inlineChat.applyEdits':
-        case 'Chat.applyEdits':
             return true;
     }
     return false;
@@ -94,70 +91,6 @@ export const EditSources = {
 
     rename: (oldName: string | undefined, newName: string) =>
         createEditSource({ source: 'rename', $$$oldName: oldName, $$$newName: newName } as const),
-
-    chatApplyEdits(data: {
-        modelId: string | undefined;
-        autoTier?: string;
-        fusionModel?: string;
-        sessionId: string | undefined;
-        requestId: string | undefined;
-        languageId: string;
-        mode: string | undefined;
-        extensionId: VersionedExtensionId | undefined;
-        codeBlockSuggestionId: EditSuggestionId | undefined;
-        origin?: 'agentHost';
-        harness?: string;
-        agentSessionId?: string;
-        chatSessionId?: string;
-    }) {
-        return createEditSource({
-            source: 'Chat.applyEdits',
-            $modelId: avoidPathRedaction(normalizeModelRouterTelemetryId(data.modelId)),
-            $autoTier: data.autoTier,
-            $fusionModel: data.fusionModel,
-            $extensionId: data.extensionId?.extensionId,
-            $extensionVersion: data.extensionId?.version,
-            $harness: data.harness,
-            $origin: data.origin,
-            $$languageId: data.languageId,
-            $$sessionId: data.sessionId,
-            ...(data.agentSessionId !== undefined ? { $$agentSessionId: data.agentSessionId } : {}),
-            ...(data.chatSessionId !== undefined ? { $$chatSessionId: data.chatSessionId } : {}),
-            $$requestId: data.requestId,
-            $$mode: data.mode,
-            $$codeBlockSuggestionId: data.codeBlockSuggestionId
-        } as const);
-    },
-
-    agentHostChatApplyEdits(data: {
-        modelId: string | undefined;
-        autoTier?: string;
-        fusionModel?: string;
-        sessionId: string;
-        agentSessionId?: string;
-        chatSessionId?: string;
-        requestId: string;
-        harness: string;
-    }) {
-        return EditSources.chatApplyEdits({
-            modelId: data.modelId,
-            autoTier: data.autoTier,
-            fusionModel: data.fusionModel,
-            sessionId: data.sessionId,
-            agentSessionId: data.agentSessionId,
-            chatSessionId: data.chatSessionId,
-            requestId: data.requestId,
-            languageId: '',
-            mode: undefined,
-            extensionId: undefined,
-            codeBlockSuggestionId: undefined,
-            origin: 'agentHost',
-            harness: data.harness
-        });
-    },
-
-    chatUndoEdits: () => createEditSource({ source: 'Chat.undoEdits' } as const),
-    chatReset: () => createEditSource({ source: 'Chat.reset' } as const),
 
     inlineCompletionAccept(data: {
         nes: boolean;
@@ -191,26 +124,6 @@ export const EditSources = {
             ...toProperties(data.providerId),
             $$correlationId: data.correlationId,
             $$requestUuid: data.requestUuid,
-            $$languageId: data.languageId
-        } as const);
-    },
-
-    inlineChatApplyEdit(data: {
-        modelId: string | undefined;
-        autoTier?: string;
-        requestId: string | undefined;
-        sessionId: string | undefined;
-        languageId: string;
-        extensionId: VersionedExtensionId | undefined;
-    }) {
-        return createEditSource({
-            source: 'inlineChat.applyEdits',
-            $modelId: avoidPathRedaction(normalizeModelRouterTelemetryId(data.modelId)),
-            $autoTier: data.autoTier,
-            $extensionId: data.extensionId?.extensionId,
-            $extensionVersion: data.extensionId?.version,
-            $$sessionId: data.sessionId,
-            $$requestId: data.requestId,
             $$languageId: data.languageId
         } as const);
     },
@@ -258,14 +171,6 @@ type MetadataProperties = {
         ? string
         : Extract<ITextModelEditSourceMetadata, Partial<Record<K, unknown>>>[K];
 };
-
-function avoidPathRedaction(str: string | undefined): string | undefined {
-    if (str === undefined) {
-        return undefined;
-    }
-    // To avoid false-positive file path redaction.
-    return str.replaceAll('/', '|');
-}
 
 export class EditDeltaInfo {
     public static fromText(text: string): EditDeltaInfo {

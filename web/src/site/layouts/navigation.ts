@@ -1,6 +1,13 @@
 import { adminPages } from '@/site/admin';
-import { organizationGroups, settingsPanel } from '@/site/routes/orgs/navigation';
-import type { NavigationGroup } from '@/workbench/browser/session';
+import type { SiteRoute } from '@/site/paths';
+import { organizationGroups } from '@/site/routes/orgs/navigation';
+
+export interface NavigationGroup {
+    kind: 'admin' | 'projects' | 'servers' | 'organizations' | 'people' | 'links';
+    label: string;
+    icon: string;
+    entries: { label: string; href: string; icon: string; current: boolean }[];
+}
 
 export function editorsPath(id: string) {
     return `/?organization=${encodeURIComponent(id)}`;
@@ -26,41 +33,38 @@ export function accountLinks(path: string, administrator: boolean) {
 }
 
 export function navigation(
-    id: string,
+    { path, home, requested, search, panel, connecting, server }: SiteRoute,
     user: { administrator: boolean } | null | undefined,
-    path: string,
-    { search, hash }: Pick<Location, 'search' | 'hash'>,
     organizations: { id: string; name: string }[]
 ) {
-    if (!user) return [];
+    if (!user) return { id: '', groups: [] };
     if (user.administrator && path.startsWith('/admin/')) {
-        return adminPages.map(({ path: page, label, icon }) => ({
+        const groups = adminPages.map<NavigationGroup>(({ path: page, label, icon }) => ({
+            kind: 'admin',
             label,
             icon,
             entries: [{ label, icon, href: `/admin/${page}`, current: path === `/admin/${page}` }]
         }));
+        return { id: '', groups };
     }
-    const home = path === '/';
+    const id = organizations.find((org) => org.id === requested)?.id ?? '';
     const groups: NavigationGroup[] = [
         {
+            kind: 'projects',
             label: 'Projects',
             icon: 'folder',
             entries: [
-                {
-                    label: 'Projects',
-                    icon: 'folder',
-                    href: editorsPath(id),
-                    current: home && !hash.startsWith('#connect')
-                },
+                { label: 'Projects', icon: 'folder', href: editorsPath(id), current: home && !connecting },
                 {
                     label: 'Open project',
                     icon: 'add',
                     href: `${editorsPath(id)}#connect`,
-                    current: home && hash === '#connect'
+                    current: connecting && server === undefined
                 }
             ]
         },
         {
+            kind: 'servers',
             label: 'Servers',
             icon: 'server',
             entries: [
@@ -68,18 +72,16 @@ export function navigation(
                     label: 'Manage servers',
                     icon: 'add',
                     href: `${editorsPath(id)}#connect/`,
-                    current: home && hash.startsWith('#connect/')
+                    current: server !== undefined
                 }
             ]
         }
     ];
     if (id) {
         const base = `/orgs/${encodeURIComponent(id)}/settings`;
-        const panel = path === base ? settingsPanel(hash) : undefined;
         for (const group of organizationGroups) {
             groups.push({
-                label: group.label,
-                icon: group.icon,
+                ...group,
                 entries: group.entries.map(([value, label, icon]) => ({
                     label,
                     icon,
@@ -90,6 +92,7 @@ export function navigation(
         }
     } else {
         groups.push({
+            kind: 'organizations',
             label: 'Organizations',
             icon: 'organization',
             entries: organizations.map((org) => ({
@@ -100,5 +103,5 @@ export function navigation(
             }))
         });
     }
-    return groups;
+    return { id, groups };
 }

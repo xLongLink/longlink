@@ -9,7 +9,7 @@ import { onUnexpectedError } from '@/base/common/errors.js';
 import { Emitter } from '@/base/common/event.js';
 import { Disposable, MandatoryMutableDisposable, MutableDisposable } from '@/base/common/lifecycle.js';
 import { isString } from '@/base/common/types.js';
-import type { IBuffer, IDisposable, IMarker, Terminal } from '@xterm/headless';
+import type { IBuffer, IDisposable, IMarker, Terminal } from '@xterm/xterm';
 
 import { ILogService } from '@/platform/log/common/log.js';
 import { ITerminalOutputMatcher } from '@/platform/terminal/common/terminal.js';

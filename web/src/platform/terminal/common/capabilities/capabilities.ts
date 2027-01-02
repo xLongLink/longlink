@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { Event } from '@/base/common/event.js';
-import type { IMarker } from '@xterm/headless';
+import type { IMarker } from '@xterm/xterm';
 
 import { ITerminalOutputMatch, ITerminalOutputMatcher } from '@/platform/terminal/common/terminal.js';
 import { ReplayEntry } from '@/platform/terminal/common/terminalProcess.js';

@@ -2,17 +2,17 @@
     import { getAbortSignal, onDestroy } from 'svelte';
 
     import { message } from '@/site/forms';
-    import { accountLinks, editorsPath } from '@/site/layouts/navigation';
+    import { accountLinks, editorsPath, type NavigationGroup } from '@/site/layouts/navigation';
     import Servers from '@/site/layouts/Servers.svelte';
     import { fallbackAvatar, organizationAvatar, type SidebarModel } from '@/site/layouts/sidebar';
     import { people } from '@/site/routes/orgs/people';
     import type { EditorList } from '@/site/workspaces/workspaces';
-    import type { NavigationGroup } from '@/workbench/browser/session';
 
     let { model, connections }: { model: SidebarModel; connections?: EditorList } = $props();
     let { id, user, groups, organizations } = $derived(model);
     let name = $derived(organizations.find((org) => org.id === id)?.name ?? 'Your account');
-    let path = $derived(new URL(model.href).pathname);
+    let fallback = $derived(user?.fallbackAvatar ?? fallbackAvatar(user?.name || 'Your account'));
+    let { path, hash } = $derived(model.route);
     let menu: HTMLElement;
     let editorSettings: (() => void) | undefined;
     const dismissMenu = () => menu?.hidePopover();
@@ -24,20 +24,18 @@
         menu.querySelector('a')?.focus();
         window.addEventListener('blur', dismissMenu);
     }
-    let open = $derived.by(() => {
-        const url = new URL(model.href);
-        const browsing = url.pathname.startsWith('/admin/') && !url.hash;
-        return !browsing && window.matchMedia('(max-width: 680px)').matches
-            ? ''
-            : url.pathname === '/user/organizations'
-              ? 'Organizations'
-              : (model.groups.find((group) => group.entries.some((entry) => entry.current))?.label ?? 'Projects');
+    let selected = $derived.by(() => {
+        const browsing = path.startsWith('/admin/') && !hash;
+        if (!browsing && window.matchMedia('(max-width: 680px)').matches) return -1;
+        if (path === '/user/organizations') return groups.findIndex((item) => item.kind === 'organizations');
+        const current = groups.findIndex((item) => item.entries.some((entry) => entry.current));
+        return current < 0 ? groups.findIndex((item) => item.kind === 'projects') : current;
     });
-    let active = $derived(groups.find((group) => group.label === open));
+    let group = $derived(groups[selected]);
     let logout = $state<'idle' | 'pending' | 'failed'>('idle');
     let attempt = $state(0);
-    function loadPeople(id: string, _attempt: number) {
-        return people(id, getAbortSignal());
+    function loadPeople(id: string, account: string, _attempt: number) {
+        return people(id, getAbortSignal(), account);
     }
     function switchOrganization(event: Event) {
         const select = event.currentTarget as HTMLSelectElement;
@@ -65,13 +63,13 @@
         </a>
     {/each}
 {/snippet}
-{#snippet avatar(name: string, src?: string)}
+{#snippet avatar()}
     <span class="editor-avatar rounded-full" aria-hidden="true">
-        <img src={fallbackAvatar(name)} alt="" />
+        <img src={fallback} alt="" />
 
-        {#if src && /^https?:\/\//i.test(src)}
+        {#if user?.avatar}
             <img
-                {src}
+                src={user.avatar}
                 alt=""
                 referrerpolicy="no-referrer"
                 onerror={(event: Event) => ((event.currentTarget as HTMLImageElement).hidden = true)}
@@ -87,7 +85,7 @@
 {/snippet}
 {#snippet switcherAvatar(id: string, name: string)}
     {#if id}{@render orgAvatar(name)}
-    {:else}{@render avatar(user?.name || name, user?.avatar)}
+    {:else}{@render avatar()}
     {/if}
 {/snippet}
 {#if !path.startsWith('/admin/')}
@@ -132,28 +130,28 @@
     </label>
 {/if}
 <nav aria-label="Activity bar" class="editor-activities row-start-2 flex min-h-0 flex-col overflow-auto">
-    {#each groups as { label, icon, entries }}
+    {#each groups as item, index}
         <button
-            title={label}
-            aria-label={label}
-            aria-expanded={open === label}
+            title={item.label}
+            aria-label={item.label}
+            aria-expanded={group === item}
             aria-controls="editor-options"
             onclick={() => {
-                const entry = entries[0];
-                if (entry?.href.startsWith('/admin/') && !entry.current) {
+                const entry = item.entries[0];
+                if (item.kind === 'admin' && !entry.current) {
                     model.navigate(entry.href);
                     return;
                 }
-                open = open === label ? '' : label;
+                selected = selected === index ? -1 : index;
             }}
         >
-            <i aria-hidden="true" class="codicon codicon-{icon}"></i>
+            <i aria-hidden="true" class="codicon codicon-{item.icon}"></i>
         </button>
     {/each}
     <div class="mt-auto">
         {#if user}
             <button title={user.name} aria-label="Account" popovertarget="editor-account">
-                {@render avatar(user.name, user.avatar)}
+                {@render avatar()}
             </button>
             <div
                 bind:this={menu}
@@ -172,7 +170,7 @@
                     <div class="truncate text-xs text-muted-foreground">{user.email}</div>
                 </div>
                 <div class="mb-1 border-b pb-1">
-                    {@render links(accountLinks(new URL(model.href).pathname, user.administrator))}
+                    {@render links(accountLinks(path, user.administrator))}
                     <button
                         onclick={(event: MouseEvent) => {
                             const settings = editorSettings;
@@ -200,10 +198,9 @@
         {/if}
     </div>
 </nav>
-<nav id="editor-options" class="row-start-2 overflow-auto" aria-label="Sidebar options" hidden={!active}>
-    {#if active}
-        {@const group = active}
-        {#if group.entries[0]?.href.startsWith('/admin/') || (group.label === 'People' && group.entries[0].current)}
+<nav id="editor-options" class="row-start-2 overflow-auto" aria-label="Sidebar options" hidden={!group}>
+    {#if group}
+        {#if group.kind === 'admin' || (group.kind === 'people' && model.route.panel === 'members')}
             {#if model.directory}
                 <div class="contents" {@attach model.directory}></div>
             {:else}
@@ -211,8 +208,8 @@
                     {group.label}
                 </p>
             {/if}
-        {:else if group.label === 'People'}
-            {#await loadPeople(id, attempt)}
+        {:else if group.kind === 'people' && user}
+            {#await loadPeople(id, user.id, attempt)}
                 <p class="px-3 leading-8">Loading…</p>
             {:then result}
                 <div class="contents" {@attach result.directory}></div>
@@ -222,14 +219,14 @@
                 </p>
                 <button onclick={() => attempt++}>Retry</button>
             {/await}
-        {:else if group.label === 'Servers'}
+        {:else if group.kind === 'servers'}
             {#key user?.id}
                 <Servers href={group.entries[0].href} />
             {/key}
-        {:else if group.label === 'Projects'}
+        {:else if group.kind === 'projects'}
             {@const [overview, connect] = group.entries}
             <div class="flex h-8 items-center justify-between font-medium">
-                <a aria-label={overview.label} href={overview.href}>Projects</a>
+                <a aria-label={overview.label} href={overview.href}>{overview.label}</a>
                 <span>
                     <a title={connect.label} aria-label={connect.label} href={connect.href}>
                         <i class="codicon codicon-add" aria-hidden="true"></i>
@@ -249,12 +246,18 @@
                         <span class="truncate">{name}</span>
                     </button>
                 {/each}
-            {:else}
+            {:else if !connections?.unavailable?.length}
                 <p class="px-3 py-2 text-muted-foreground">No open projects</p>
             {/if}
-        {:else if group.label === 'Organizations'}
+            {#each connections?.unavailable ?? [] as editor}
+                <button title="Restore organization access to resume editing" onclick={editor.close}>
+                    <i aria-hidden="true" class="codicon codicon-close"></i>
+                    <span class="truncate">Close unavailable project: {editor.title}</span>
+                </button>
+            {/each}
+        {:else if group.kind === 'organizations'}
             <div class="flex items-center justify-between pl-3 leading-8 font-medium">
-                Organizations
+                {group.label}
                 <span>
                     <button
                         title="Create organization"

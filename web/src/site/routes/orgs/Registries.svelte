@@ -7,11 +7,13 @@
         path,
         rows,
         maintain,
+        account,
         refresh
     }: {
         path: string;
         rows: ReturnType<typeof schema.zRegistryResponse.parse>[];
         maintain: boolean;
+        account: string;
         refresh: Page['refresh'];
     } = $props();
 </script>
@@ -21,7 +23,8 @@
     <Form
         label="Connect registry"
         submit={async (data) => {
-            await api(path, 'POST', schema.zRegistryCreateWritable.parse(Object.fromEntries(data)));
+            const body = schema.zRegistryCreateWritable.parse(Object.fromEntries(data));
+            await api(path, 'POST', body, undefined, account);
             await refresh();
         }}
     >
@@ -40,7 +43,7 @@
                 label="Disconnect"
                 question={`Disconnect ${row.username}?`}
                 submit={async () => {
-                    await api(`${path}/${row.id}`, 'DELETE');
+                    await api(`${path}/${row.id}`, 'DELETE', undefined, undefined, account);
                     await refresh();
                 }}
             />

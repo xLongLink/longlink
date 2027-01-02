@@ -10,11 +10,3 @@ export function view<Props extends Record<string, unknown>>(component: Component
         };
     };
 }
-
-const mounted = new WeakMap<HTMLElement, () => void>();
-
-export function render(page: View | undefined, target: HTMLElement) {
-    mounted.get(target)?.();
-    mounted.delete(target);
-    if (page) mounted.set(target, page(target));
-}

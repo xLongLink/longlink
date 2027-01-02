@@ -1,15 +1,17 @@
 import { Emitter } from '@/base/common/event.js';
 import type { IProcessReadyEvent, IShellLaunchConfig } from '@/platform/terminal/common/terminal.js';
 import type { Credentials, ProcessRequest, TerminalInput, WorkspaceProcess } from '@/protocol.js';
-import * as workbench from '@/workbench/browser/web.factory.js';
+import type * as workbench from '@/workbench/browser/web.factory.js';
 import { type Connection, openSocket } from '@/workbench/services/remote/browser/connection.js';
 
 export function workspaceTerminals(
     origin: string,
     credentials: Credentials,
-    connection: () => Connection | undefined
+    accountId: string | undefined,
+    connection: () => Pick<Connection, 'send'> | undefined,
+    host: Pick<typeof workbench.window, 'createTerminal' | 'showInformationMessage'>
 ) {
-    const prefix = `vswork.terminal:${origin}/${credentials.workspace}/`;
+    const prefix = `vswork.terminal:${JSON.stringify([origin, credentials.workspace, accountId])}/`;
     const attached = new Map<string, () => void>();
     let unloading = false;
     // Workbench shutdown disposes terminals synchronously, even before pagehide.
@@ -34,6 +36,7 @@ export function workspaceTerminals(
         unloading = false;
     });
     function remember(id: string, keep: boolean) {
+        if (!accountId) return;
         try {
             if (keep) sessionStorage.setItem(prefix + id, '1');
             else sessionStorage.removeItem(prefix + id);
@@ -116,7 +119,7 @@ export function workspaceTerminals(
                 const command: Credentials['command'] = config.executable ? [config.executable, ...args] : undefined;
                 if (
                     command &&
-                    !(await workbench.window.showInformationMessage(
+                    !(await host.showInformationMessage(
                         `Run ${JSON.stringify(command)} in ${JSON.stringify(cwd || credentials.workspace)}?`,
                         'Run'
                     ))
@@ -149,7 +152,7 @@ export function workspaceTerminals(
     }
     function attach(item: WorkspaceProcess) {
         let resumeId: string | undefined = item.id;
-        return workbench.window.createTerminal({
+        return host.createTerminal({
             name: item.name,
             createPty() {
                 const pty = create({}, resumeId);
@@ -160,16 +163,17 @@ export function workspaceTerminals(
     }
     let keys: string[] = [];
     try {
-        keys = Object.keys(sessionStorage).filter((key) => key.startsWith(prefix));
+        if (accountId) keys = Object.keys(sessionStorage).filter((key) => key.startsWith(prefix));
     } catch {
         // Restoration requires tab storage.
     }
     async function restore() {
         if (!keys.length) return;
         const { processes } = await request();
+        const byId = new Map(processes.map(item => [item.id, item]));
         for (const key of keys) {
             const id = key.slice(prefix.length);
-            const item = processes.find((item) => item.id === id);
+            const item = byId.get(id);
             if (!item || item.exit !== undefined) remember(id, false);
             else if (!item.attached && !attached.has(id)) await attach(item);
         }

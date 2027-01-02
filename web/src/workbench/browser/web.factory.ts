@@ -36,6 +36,14 @@ const workbenchPromise = new DeferredPromise<IWorkbench>();
  * @param options for setting up the workbench
  */
 export function create(domElement: HTMLElement, options: IWorkbenchConstructionOptions): IDisposable {
+    const ready = start(domElement, options);
+    void ready.catch(onUnexpectedError);
+    return toDisposable(() => {
+        void ready.then(workbench => workbench.shutdown()).catch(onUnexpectedError);
+    });
+}
+
+export function start(domElement: HTMLElement, options: IWorkbenchConstructionOptions) {
     // Mark start of workbench
     mark('code/didLoadWorkbenchMain');
 
@@ -67,23 +75,9 @@ export function create(domElement: HTMLElement, options: IWorkbenchConstructionO
     }
 
     // Startup workbench and resolve waiters
-    let instantiatedWorkbench: IWorkbench | undefined = undefined;
-    new BrowserMain(domElement, options)
-        .open()
-        .then((workbench) => {
-            instantiatedWorkbench = workbench;
-            void workbenchPromise.complete(workbench);
-        })
-        .catch(onUnexpectedError);
-
-    return toDisposable(() => {
-        if (instantiatedWorkbench) {
-            instantiatedWorkbench.shutdown()?.catch(onUnexpectedError);
-        } else {
-            workbenchPromise.p
-                .then((instantiatedWorkbench) => instantiatedWorkbench.shutdown())
-                .catch(onUnexpectedError);
-        }
+    return new BrowserMain(domElement, options).open().then(workbench => {
+        void workbenchPromise.complete(workbench);
+        return workbench;
     });
 }
 

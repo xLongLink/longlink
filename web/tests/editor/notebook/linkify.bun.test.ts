@@ -6,16 +6,12 @@
 import { describe, test } from 'bun:test';
 import assert from 'node:assert/strict';
 
-import { JSDOM } from 'jsdom';
+import { installRendererDom } from '@web/tests/editor/notebook/rendererDom';
 
-import { LinkDetector, linkify } from '@/workbench/contrib/notebook/browser/renderer/linkify';
-
-const dom = new JSDOM();
-global.document = dom.window.document;
+installRendererDom();
+const { linkify } = await import('@/workbench/contrib/notebook/browser/renderer/linkify');
 
 describe('Notebook builtin output link detection', () => {
-    LinkDetector.injectedHtmlCreator = (value: string) => value;
-
     test('no links', () => {
         const htmlWithLinks = linkify('hello', { linkifyFilePaths: true, trustHtml: true }, true);
         assert.equal(htmlWithLinks.innerHTML, 'hello');
@@ -55,6 +51,14 @@ describe('Notebook builtin output link detection', () => {
         assert.equal(htmlWithLinks.textContent, 'something link something');
         assert.equal(htmlWithLinks2.innerHTML, 'something <span><a href="www.example.com">link</a></span> something');
         assert.equal(htmlWithLinks2.textContent, 'something link something');
+    });
+
+    test('trusted links leave surrounding markup as text', () => {
+        const text = '<b>see</b> <a href="file.py">link</a>';
+
+        const output = linkify(text, { linkifyFilePaths: false, trustHtml: true });
+
+        assert.equal(output.innerHTML, '&lt;b&gt;see&lt;/b&gt; <span><a href="file.py">link</a></span>');
     });
 
     test('html link without trust', () => {

@@ -92,7 +92,7 @@
       "required": ["name", "status"],
       "properties": {
         "name": { "type": "string", "pattern": "^[^\\\\/\\u0000]+$" }, "terminal": { "type": "boolean" },
-        "editor": { "type": "integer", "minimum": 1, "default": 17 },
+        "editor": { "type": "integer", "minimum": 1, "default": 18 },
         "chats": { "enum": ["storage", "opencode"] },
         "status": { "enum": ["running", "idle"] }
       }
@@ -131,13 +131,13 @@
           "required": ["op", "action", "uri", "language", "version"],
           "properties": {
             "op": { "const": "language" },
-            "action": { "enum": ["close", "validate", "complete", "hover", "symbols", "definition", "references", "rename", "links", "linked", "colors", "presentations", "format", "sort", "folding", "languageAt"] },
+            "action": { "enum": ["close", "words", "validate", "complete", "hover", "symbols", "definition", "references", "rename", "links", "linked", "colors", "presentations", "format", "sort", "folding", "languageAt"] },
             "uri": { "type": "string", "maxLength": 8192 },
             "folder": { "type": "string", "maxLength": 8192 },
-            "language": { "enum": ["html", "handlebars", "css", "scss", "less", "json", "jsonc"] },
+            "language": { "enum": ["html", "handlebars", "css", "scss", "less", "json", "jsonc", "plaintext"] },
             "version": { "type": "integer", "minimum": 1 },
             "base": { "type": "integer", "minimum": 1 },
-            "text": { "type": "string", "maxLength": 4194304 },
+            "text": { "type": "string", "maxLength": 16777216 },
             "changes": { "type": "array", "maxItems": 1024, "items": {
               "type": "object", "additionalProperties": false, "required": ["offset", "length", "text"],
               "properties": {

@@ -49,11 +49,17 @@ import {
 import { IResourceWorkingCopy, ResourceWorkingCopy } from '@/workbench/services/workingCopy/common/resourceWorkingCopy.js';
 import {
     IWorkingCopyBackup,
-    IWorkingCopyBackupMeta,
     IWorkingCopySaveEvent,
     WorkingCopyCapabilities
 } from '@/workbench/services/workingCopy/common/workingCopy.js';
-import { IResolvedWorkingCopyBackup, IWorkingCopyBackupService } from '@/workbench/services/workingCopy/common/workingCopyBackup.js';
+import {
+    fileBackupMeta,
+    selectResolvedFileStat,
+    IFileBackupMeta,
+    IResolvedWorkingCopyBackup,
+    IWorkingCopyBackupService,
+    restoreFileMetadata
+} from '@/workbench/services/workingCopy/common/workingCopyBackup.js';
 import { IWorkingCopyEditorService } from '@/workbench/services/workingCopy/common/workingCopyEditorService.js';
 import { IWorkingCopyFileService } from '@/workbench/services/workingCopy/common/workingCopyFileService.js';
 import { IWorkingCopyService } from '@/workbench/services/workingCopy/common/workingCopyService.js';
@@ -127,6 +133,8 @@ export interface IStoredFileWorkingCopyModelContentChangedEvent {
  */
 export interface IStoredFileWorkingCopy<M extends IStoredFileWorkingCopyModel>
     extends IResourceWorkingCopy, IFileWorkingCopy<M> {
+    readonly lastResolvedFileStat?: IFileStatWithMetadata;
+
     /**
      * An event for when a stored file working copy was resolved.
      */
@@ -296,6 +304,7 @@ export interface IStoredFileWorkingCopyResolveOptions {
      * as dirty right from the beginning.
      */
     readonly contents?: VSBufferReadableStream;
+    readonly revision?: string | null;
 
     /**
      * Go to disk bypassing any cache of the stored file working copy if any.
@@ -307,17 +316,6 @@ export interface IStoredFileWorkingCopyResolveOptions {
      * and an error will be thrown if any limit is exceeded.
      */
     readonly limits?: IFileReadLimits;
-}
-
-/**
- * Metadata associated with a stored file working copy backup.
- */
-interface IStoredFileWorkingCopyBackupMetaData extends IWorkingCopyBackupMeta {
-    readonly mtime: number;
-    readonly ctime: number;
-    readonly size: number;
-    readonly etag: string;
-    readonly orphaned: boolean;
 }
 
 export interface IStoredFileWorkingCopySaveEvent extends IWorkingCopySaveEvent {
@@ -500,7 +498,7 @@ export class StoredFileWorkingCopy<M extends IStoredFileWorkingCopyModel>
     private async doResolve(options?: IStoredFileWorkingCopyResolveOptions): Promise<void> {
         // First check if we have contents to use for the working copy
         if (options?.contents) {
-            return this.resolveFromBuffer(options.contents);
+            return this.resolveFromBuffer(options.contents, options.revision);
         }
 
         // Second, check if we have a backup to resolve from (only for new working copies)
@@ -516,7 +514,7 @@ export class StoredFileWorkingCopy<M extends IStoredFileWorkingCopyModel>
         return this.resolveFromFile(options);
     }
 
-    private async resolveFromBuffer(buffer: VSBufferReadableStream): Promise<void> {
+    private async resolveFromBuffer(buffer: VSBufferReadableStream, revision?: string | null): Promise<void> {
         this.trace('resolveFromBuffer()');
 
         // Try to resolve metdata from disk
@@ -553,6 +551,7 @@ export class StoredFileWorkingCopy<M extends IStoredFileWorkingCopyModel>
                 ctime,
                 size,
                 etag,
+                revision,
                 value: buffer,
                 readonly: false,
                 locked: false,
@@ -564,7 +563,7 @@ export class StoredFileWorkingCopy<M extends IStoredFileWorkingCopyModel>
 
     private async resolveFromBackup(): Promise<boolean> {
         // Resolve backup if any
-        const backup = await this.workingCopyBackupService.resolve<IStoredFileWorkingCopyBackupMetaData>(this);
+        const backup = await this.workingCopyBackupService.resolve<IFileBackupMeta>(this);
 
         // Abort if someone else managed to resolve the working copy by now
         const isNew = !this.isResolved();
@@ -588,7 +587,7 @@ export class StoredFileWorkingCopy<M extends IStoredFileWorkingCopyModel>
     }
 
     private async doResolveFromBackup(
-        backup: IResolvedWorkingCopyBackup<IStoredFileWorkingCopyBackupMetaData>
+        backup: IResolvedWorkingCopyBackup<IFileBackupMeta>
     ): Promise<void> {
         this.trace('doResolveFromBackup()');
 
@@ -597,10 +596,7 @@ export class StoredFileWorkingCopy<M extends IStoredFileWorkingCopyModel>
             {
                 resource: this.resource,
                 name: this.name,
-                mtime: backup.meta ? backup.meta.mtime : Date.now(),
-                ctime: backup.meta ? backup.meta.ctime : Date.now(),
-                size: backup.meta ? backup.meta.size : 0,
-                etag: backup.meta ? backup.meta.etag : ETAG_DISABLED, // etag disabled if unknown!
+                ...restoreFileMetadata(backup.meta),
                 value: backup.value,
                 readonly: false,
                 locked: false,
@@ -660,7 +656,7 @@ export class StoredFileWorkingCopy<M extends IStoredFileWorkingCopyModel>
             // stat to e.g. detect changes to the file's readonly state
             if (this.isResolved() && result === FileOperationResult.FILE_NOT_MODIFIED_SINCE) {
                 if (error instanceof NotModifiedSinceFileOperationError) {
-                    this.updateLastResolvedFileStat(error.stat);
+                    this.updateLastResolvedFileStat({ ...error.stat, revision: this.lastResolvedFileStat?.revision });
                 }
 
                 return;
@@ -697,6 +693,7 @@ export class StoredFileWorkingCopy<M extends IStoredFileWorkingCopyModel>
             ctime: content.ctime,
             size: content.size,
             etag: content.etag,
+            revision: content.revision,
             readonly: content.readonly,
             locked: content.locked,
             executable: false,
@@ -834,17 +831,7 @@ export class StoredFileWorkingCopy<M extends IStoredFileWorkingCopyModel>
     }
 
     async backup(token: CancellationToken): Promise<IWorkingCopyBackup> {
-        // Fill in metadata if we are resolved
-        let meta: IStoredFileWorkingCopyBackupMetaData | undefined = undefined;
-        if (this.lastResolvedFileStat) {
-            meta = {
-                mtime: this.lastResolvedFileStat.mtime,
-                ctime: this.lastResolvedFileStat.ctime,
-                size: this.lastResolvedFileStat.size,
-                etag: this.lastResolvedFileStat.etag,
-                orphaned: this.isOrphaned()
-            };
-        }
+        const meta = fileBackupMeta(this.lastResolvedFileStat, this.isOrphaned());
 
         // Fill in content if we are resolved
         let content: VSBufferReadableStream | undefined = undefined;
@@ -1102,6 +1089,9 @@ export class StoredFileWorkingCopy<M extends IStoredFileWorkingCopyModel>
                 progress.report({ message: localize('saveTextFile', 'Writing into file...') });
                 this.trace(`doSave(${versionId}) - before write()`);
                 const lastResolvedFileStat = assertReturnsDefined(this.lastResolvedFileStat);
+                const ignoreModifiedSince =
+                    options.ignoreModifiedSince ||
+                    !this.filesConfigurationService.preventSaveConflicts(lastResolvedFileStat.resource);
                 const { model } = this;
                 return this.saveSequentializer.run(
                     versionId,
@@ -1109,11 +1099,8 @@ export class StoredFileWorkingCopy<M extends IStoredFileWorkingCopyModel>
                         try {
                             const writeFileOptions: IWriteFileOptions = {
                                 mtime: lastResolvedFileStat.mtime,
-                                etag:
-                                    options.ignoreModifiedSince ||
-                                    !this.filesConfigurationService.preventSaveConflicts(lastResolvedFileStat.resource)
-                                        ? ETAG_DISABLED
-                                        : lastResolvedFileStat.etag,
+                                etag: ignoreModifiedSince ? ETAG_DISABLED : lastResolvedFileStat.etag,
+                                revision: ignoreModifiedSince ? ETAG_DISABLED : lastResolvedFileStat.revision,
                                 unlock: options.writeUnlock
                             };
 
@@ -1171,7 +1158,7 @@ export class StoredFileWorkingCopy<M extends IStoredFileWorkingCopyModel>
                                 }
                             }
 
-                            this.handleSaveSuccess(stat, versionId, options);
+                            this.handleSaveSuccess(stat, lastResolvedFileStat, versionId, options);
                         } catch (error) {
                             this.handleSaveError(error as Error, versionId, options);
                         }
@@ -1185,11 +1172,12 @@ export class StoredFileWorkingCopy<M extends IStoredFileWorkingCopyModel>
 
     private handleSaveSuccess(
         stat: IFileStatWithMetadata,
+        saveBase: IFileStatWithMetadata,
         versionId: number,
         options: IStoredFileWorkingCopySaveAsOptions
     ): void {
         // Updated resolved stat with updated stat
-        this.updateLastResolvedFileStat(stat);
+        this.updateLastResolvedFileStat(stat, saveBase);
 
         // Update dirty state unless working copy has changed meanwhile
         if (versionId === this.versionId) {
@@ -1420,31 +1408,9 @@ export class StoredFileWorkingCopy<M extends IStoredFileWorkingCopyModel>
         this._register(Event.once(handle.onDidClose)(() => listener.dispose()));
     }
 
-    private updateLastResolvedFileStat(newFileStat: IFileStatWithMetadata): void {
+    private updateLastResolvedFileStat(newFileStat: IFileStatWithMetadata, saveBase?: IFileStatWithMetadata): void {
         const oldReadonly = this.isReadonly();
-
-        // First resolve - just take
-        if (!this.lastResolvedFileStat) {
-            this.lastResolvedFileStat = newFileStat;
-        }
-
-        // Subsequent resolve - make sure that we only assign it if the mtime
-        // is equal or has advanced.
-        // This prevents race conditions from resolving and saving. If a save
-        // comes in late after a revert was called, the mtime could be out of
-        // sync.
-        else if (this.lastResolvedFileStat.mtime <= newFileStat.mtime) {
-            this.lastResolvedFileStat = newFileStat;
-        }
-
-        // In all other cases update only the readonly and locked flags
-        else {
-            this.lastResolvedFileStat = {
-                ...this.lastResolvedFileStat,
-                readonly: newFileStat.readonly,
-                locked: newFileStat.locked
-            };
-        }
+        this.lastResolvedFileStat = selectResolvedFileStat(this.lastResolvedFileStat, newFileStat, saveBase);
 
         // Signal that the readonly state changed
         if (this.isReadonly() !== oldReadonly) {

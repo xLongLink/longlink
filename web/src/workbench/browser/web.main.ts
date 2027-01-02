@@ -12,8 +12,6 @@ import { VSBuffer } from '@/base/common/buffer.js';
 import { toLocalISOString } from '@/base/common/date.js';
 import { onUnexpectedError, toError } from '@/base/common/errors.js';
 import { Event } from '@/base/common/event.js';
-import { parse, type ParseError } from '@/base/common/json.js';
-import { applyEdits, setProperty } from '@/base/common/jsonEdit.js';
 import { Disposable, DisposableStore, toDisposable } from '@/base/common/lifecycle.js';
 import { Schemas } from '@/base/common/network.js';
 import { mixin, safeStringify } from '@/base/common/objects.js';
@@ -119,7 +117,7 @@ import {
     WorkspaceTrustEnablementService,
     WorkspaceTrustManagementService
 } from '@/workbench/services/workspaces/common/workspaceTrust.js';
-import { syncPreferences } from '@/workbench/browser/preferences.js';
+import { seedPreferences } from '@/workbench/browser/preferences.js';
 import { IWorkbench, IWorkbenchConstructionOptions, IWorkspace } from '@/workbench/browser/web.api.js';
 import { BrowserWindow } from '@/workbench/browser/window.js';
 import { Workbench } from '@/workbench/browser/workbench.js';
@@ -148,7 +146,7 @@ export class BrowserMain extends Disposable {
         setFullscreen(!!detectFullscreen(mainWindow), mainWindow);
     }
 
-    async open(): Promise<IWorkbench> {
+    async open() {
         // Init services and wait for DOM to be ready in parallel
         const [services] = await Promise.all([this.initServices(), domContentLoaded(getWindow(this.domElement))]);
 
@@ -160,6 +158,9 @@ export class BrowserMain extends Disposable {
 
         // Startup
         const instantiationService = workbench.startup();
+        if (services.syncPreferences && services.preferences === this.configuration.platformAccount?.preferences) {
+            this._register(services.syncPreferences(services.configurationService));
+        }
 
         // Window
         this._register(instantiationService.createInstance(BrowserWindow));
@@ -170,10 +171,9 @@ export class BrowserMain extends Disposable {
         // Return API Facade
         return instantiationService.invokeFunction((accessor) => {
             accessor.get(IEditorWorkerService).workspaceDiff = this.configuration.workspaceDiff;
-            if (this.configuration.onReady) {
-                const workingCopies = accessor.get(IWorkingCopyService);
-                this.configuration.onReady({ hasDirty: () => workingCopies.hasDirty });
-            }
+            const workingCopies = accessor.get(IWorkingCopyService);
+            const hasDirty = () => workingCopies.hasDirty;
+            this.configuration.onReady?.({ hasDirty });
             const commandService = accessor.get(ICommandService);
             const lifecycleService = accessor.get(ILifecycleService);
             const timerService = accessor.get(ITimerService);
@@ -224,6 +224,7 @@ export class BrowserMain extends Disposable {
             let logger: DelayedLogChannel | undefined = undefined;
 
             return {
+                hasDirty,
                 commands: { executeCommand: (command, ...args) => commandService.executeCommand(command, ...args) },
                 env: {
                     getUriScheme(): Promise<string> {
@@ -258,7 +259,7 @@ export class BrowserMain extends Disposable {
                     showInformationMessage: (message, ...items) => showMessage(Severity.Info, message, ...items)
                 },
                 shutdown: () => lifecycleService.shutdown()
-            } satisfies IWorkbench;
+            } satisfies IWorkbench & { hasDirty(): boolean };
         });
     }
 
@@ -276,11 +277,7 @@ export class BrowserMain extends Disposable {
         this._register(workbench.onDidShutdown(() => this.dispose()));
     }
 
-    private async initServices(): Promise<{
-        serviceCollection: ServiceCollection;
-        configurationService: IWorkbenchConfigurationService;
-        logService: ILogService;
-    }> {
+    private async initServices() {
         const serviceCollection = new ServiceCollection();
 
         // !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
@@ -341,6 +338,7 @@ export class BrowserMain extends Disposable {
 
         // Register File System Providers depending on IndexedDB support
         // Register them early because they are needed for the profiles initialization
+        const preferences = this.configuration.platformAccount?.preferences;
         await this.registerIndexedDBFileSystemProviders(
             environmentService,
             fileService,
@@ -355,24 +353,9 @@ export class BrowserMain extends Disposable {
         const recovery = this.configuration.workspaceRecovery;
         if (recovery) {
             this._register(fileService.registerProvider(recovery.root.scheme, recovery.provider));
-            const legacy = joinPath(environmentService.userRoamingDataHome, 'Backups', workspace.id);
-            if (await fileService.exists(legacy)) {
-                const folders = await fileService.resolve(legacy);
-                for (const folder of folders.children ?? []) {
-                    if (!folder.isDirectory) continue;
-                    const entries = await fileService.resolve(folder.resource);
-                    for (const entry of entries.children ?? []) {
-                        if (entry.isDirectory) continue;
-                        const target = joinPath(recovery.root, folder.name, entry.name);
-                        if (!await fileService.exists(target)) {
-                            await fileService.move(entry.resource, target, false);
-                        }
-                    }
-                }
-            }
         }
 
-        const browserResourceService = this._register(new BrowserResourceService(undefined, fileService));
+        const browserResourceService = this._register(new BrowserResourceService(fileService));
         if (this.configuration.sampleWorkspace) {
             this._register(browserResourceService.registerScheme('vswork'));
         }
@@ -411,27 +394,9 @@ export class BrowserMain extends Disposable {
 
         const userDataProfileService = new UserDataProfileService(userDataProfilesService.defaultProfile);
         serviceCollection.set(IUserDataProfileService, userDataProfileService);
-        const preferences = this.configuration.platformAccount?.preferences;
-        if (preferences) {
-            const resource = userDataProfilesService.defaultProfile.settingsResource;
-            try {
-                const text = await fileService.exists(resource) ? (await fileService.readFile(resource)).value.toString() : '{}';
-                const errors: ParseError[] = [];
-                const cached = parse(text, errors);
-                if (!errors.length && cached && typeof cached === 'object' && !Array.isArray(cached)) {
-                    let updated = text;
-                    for (const key of preferences.keys) {
-                        const value = preferences.values[key];
-                        if (Reflect.get(cached, key) !== value) {
-                            updated = applyEdits(updated, setProperty(updated, [key], value, { tabSize: 4, insertSpaces: true }));
-                        }
-                    }
-                    if (updated !== text) await fileService.writeFile(resource, VSBuffer.fromString(updated));
-                }
-            } catch (error) {
-                logService.error(toError(error));
-            }
-        }
+        const syncPreferences = preferences
+            ? await seedPreferences(preferences, fileService, userDataProfilesService.defaultProfile.settingsResource, logService)
+            : undefined;
 
         // Default Account
         const defaultAccountService = this._register(new DefaultAccountService());
@@ -461,10 +426,7 @@ export class BrowserMain extends Disposable {
             remoteAuthorityResolverService
         );
 
-        if (preferences) {
-            this._register(syncPreferences(preferences, configurationService, logService));
-        }
-        return { serviceCollection, configurationService, logService };
+        return { serviceCollection, configurationService, logService, preferences, syncPreferences };
     }
 
     private async createWorkspaceAndDependentServices(
@@ -812,7 +774,8 @@ export class BrowserMain extends Disposable {
 
         // Single-folder workspace
         if (workspace && isFolderToOpen(workspace)) {
-            return getSingleFolderWorkspaceIdentifier(workspace.folderUri);
+            const id = this.configuration.workspaceProvider?.id;
+            return id ? { id, uri: workspace.folderUri } : getSingleFolderWorkspaceIdentifier(workspace.folderUri);
         }
 
         // Empty window workspace

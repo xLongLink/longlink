@@ -2,7 +2,7 @@
 
 import { CancellationToken } from '@/base/common/cancellation.js';
 import { MarkdownString } from '@/base/common/htmlContent.js';
-import { createScanner, getLocation, SyntaxKind } from '@/base/common/jsonc-parser.js';
+import { createScanner, getLocation, SyntaxKind } from 'jsonc-parser';
 import { combinedDisposable, DisposableStore } from '@/base/common/lifecycle.js';
 import { dirname } from '@/base/common/resources.js';
 import { isRecord, isValidNPMName, registryPackage, stringField } from '@/base/common/webLanguages.js';

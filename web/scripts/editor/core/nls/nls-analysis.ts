@@ -9,6 +9,8 @@ interface ILocalizeCall {
     name: LocalizeName;
     keyStart: number;
     keyEnd: number;
+    messageStart: number;
+    messageEnd: number;
     key: string;
     value: string;
 }
@@ -72,6 +74,8 @@ export function analyzeLocalizeCalls(contents: string) {
                     name,
                     keyStart: key.getStart(file),
                     keyEnd: key.getEnd(),
+                    messageStart: value.getStart(file),
+                    messageEnd: value.getEnd(),
                     key: localizeKey(key),
                     value: literal(value)
                 });

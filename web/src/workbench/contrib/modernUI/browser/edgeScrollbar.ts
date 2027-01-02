@@ -50,16 +50,9 @@ export function registerEdgeScrollbar(container: HTMLElement): IDisposable {
         }
         // Scrollbars belong to many independently owned widgets, so find the outer card and its tracks in the rendered tree.
         for (const part of container.querySelectorAll<HTMLElement>(
-            '.part.floating-editor-outer-right, .part.floating-part-outer-right, .part.chat'
+            '.part.floating-editor-outer-right, .part.floating-part-outer-right'
         )) {
-            if (
-                !event.target.contains(part) &&
-                !(
-                    part.classList.contains('chat') &&
-                    part.contains(event.target) &&
-                    event.target.classList.contains('part')
-                )
-            ) {
+            if (!event.target.contains(part)) {
                 continue;
             }
             const bounds = part.getBoundingClientRect();
@@ -69,24 +62,11 @@ export function registerEdgeScrollbar(container: HTMLElement): IDisposable {
             if (
                 !cellBounds ||
                 Math.abs(containerBounds.right - cellBounds.right) > 1 ||
+                event.clientX < contentRight ||
                 event.clientY < bounds.top ||
                 event.clientY >= bounds.bottom
             ) {
                 continue;
-            }
-
-            function scrollbarContentRight(element: HTMLElement): number {
-                if (part.classList.contains('chat')) {
-                    const editorPart = element.closest<HTMLElement>('.part.editor');
-                    if (editorPart && part.contains(editorPart) && editorPart.offsetWidth > 0) {
-                        const editorBounds = editorPart.getBoundingClientRect();
-                        if (Math.abs(editorBounds.right - contentRight) <= 1) {
-                            const editorScale = editorBounds.width / editorPart.offsetWidth;
-                            return editorBounds.left + (editorPart.clientLeft + editorPart.clientWidth) * editorScale;
-                        }
-                    }
-                }
-                return contentRight;
             }
 
             for (const element of container.querySelectorAll<HTMLElement>(
@@ -100,14 +80,9 @@ export function registerEdgeScrollbar(container: HTMLElement): IDisposable {
                 }
                 const scrollbar = getVerticalScrollbar(element);
                 const track = element.getBoundingClientRect();
-                const trackContentRight = scrollbarContentRight(element);
-                const edgeStart = part.classList.contains('chat')
-                    ? Math.min(contentRight, trackContentRight)
-                    : contentRight;
                 if (
                     !scrollbar?.canDelegatePointerDown() ||
                     track.width <= 0 ||
-                    event.clientX < edgeStart ||
                     event.clientY < track.top ||
                     event.clientY >= track.bottom
                 ) {
@@ -131,10 +106,10 @@ export function registerEdgeScrollbar(container: HTMLElement): IDisposable {
                     !!overviewBounds &&
                     overviewBounds.width > 0 &&
                     Math.abs(overviewBounds.left - track.right) <= 1 &&
-                    Math.abs(overviewBounds.right - trackContentRight) <= 1 &&
+                    Math.abs(overviewBounds.right - contentRight) <= 1 &&
                     event.clientY >= overviewBounds.top &&
                     event.clientY < overviewBounds.bottom;
-                if (!atOverview && Math.abs(track.right - trackContentRight) > 1) {
+                if (!atOverview && Math.abs(track.right - contentRight) > 1) {
                     continue;
                 }
                 const hit = window.document.elementFromPoint(
@@ -166,10 +141,6 @@ export function registerEdgeScrollbar(container: HTMLElement): IDisposable {
                 const slider = element.querySelector<HTMLElement>('.xterm-slider');
                 const sliderBounds = slider?.getBoundingClientRect();
                 const scrollableElement = element.parentElement;
-                const trackContentRight = scrollbarContentRight(element);
-                const edgeStart = part.classList.contains('chat')
-                    ? Math.min(contentRight, trackContentRight)
-                    : contentRight;
                 if (
                     !scrollableElement ||
                     !slider ||
@@ -177,8 +148,7 @@ export function registerEdgeScrollbar(container: HTMLElement): IDisposable {
                     track.width <= 0 ||
                     track.height <= 0 ||
                     sliderBounds.height >= track.height - 1 ||
-                    Math.abs(track.right - trackContentRight) > 1 ||
-                    event.clientX < edgeStart ||
+                    Math.abs(track.right - contentRight) > 1 ||
                     event.clientY < track.top ||
                     event.clientY >= track.bottom
                 ) {

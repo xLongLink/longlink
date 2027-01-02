@@ -3,8 +3,9 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
+import { disposableTimeout } from '@/base/common/async.js';
 import { Emitter } from '@/base/common/event.js';
-import { Disposable, dispose, IDisposable } from '@/base/common/lifecycle.js';
+import { Disposable, DisposableStore, MutableDisposable } from '@/base/common/lifecycle.js';
 import { localize } from '@/nls.js';
 import { IConfigurationService } from '@/platform/configuration/common/configuration.js';
 import { INotificationService, NotificationsFilter } from '@/platform/notification/common/notification.js';
@@ -14,12 +15,9 @@ import {
     INotificationChangeEvent,
     INotificationsModel,
     INotificationViewItem,
-    IStatusMessageChangeEvent,
-    IStatusMessageViewItem,
     NotificationChangeType,
     NotificationsPosition,
-    NotificationsSettings,
-    StatusMessageChangeType
+    NotificationsSettings
 } from '@/workbench/common/notifications.js';
 import {
     IStatusbarEntry,
@@ -30,7 +28,7 @@ import {
 import { HIDE_NOTIFICATIONS_CENTER, SHOW_NOTIFICATIONS_CENTER } from '@/workbench/browser/parts/notifications/notificationsCommands.js';
 
 export class NotificationsStatus extends Disposable {
-    private notificationsCenterStatusItem: IStatusbarEntryAccessor | undefined;
+    private readonly notificationsCenterStatusItem = this._register(new MutableDisposable<IStatusbarEntryAccessor>());
     private readonly newNotifications = new Set<INotificationViewItem>();
     private get newNotificationsCount(): number {
         return this.newNotifications.size;
@@ -42,7 +40,7 @@ export class NotificationsStatus extends Disposable {
         return this._activity;
     }
 
-    private currentStatusMessage: [IStatusMessageViewItem, IDisposable] | undefined;
+    private readonly statusMessage = this._register(new DisposableStore());
 
     private isNotificationsCenterVisible: boolean = false;
     private isNotificationsToastsVisible: boolean = false;
@@ -61,16 +59,14 @@ export class NotificationsStatus extends Disposable {
 
         this.updateNotificationsCenterStatusItem();
 
-        if (model.statusMessage) {
-            this.doSetStatusMessage(model.statusMessage);
-        }
+        this.updateStatusMessage();
 
         this.registerListeners();
     }
 
     private registerListeners(): void {
         this._register(this.model.onDidChangeNotification((e) => this.onDidChangeNotification(e)));
-        this._register(this.model.onDidChangeStatusMessage((e) => this.onDidChangeStatusMessage(e)));
+        this._register(this.model.onDidChangeStatusMessage(() => this.updateStatusMessage()));
         this._register(this.notificationService.onDidChangeFilter(() => this.updateNotificationsCenterStatusItem()));
         this._register(
             this.configurationService.onDidChangeConfiguration((e) => {
@@ -141,49 +137,26 @@ export class NotificationsStatus extends Disposable {
         // (it is shown in the title bar instead via menu registration)
         const position = getNotificationsPosition(this.configurationService);
         if (position === NotificationsPosition.TOP_RIGHT) {
-            this.notificationsCenterStatusItem?.dispose();
-            this.notificationsCenterStatusItem = undefined;
-
+            this.notificationsCenterStatusItem.clear();
             this.currentAlignment = undefined;
+            return;
         }
 
-        // For other positions, figure out the desired alignment
-        else {
-            const desiredAlignment = this.getDesiredAlignment();
-
-            // If alignment changed, dispose old entry and create a new one
-            if (this.currentAlignment !== desiredAlignment) {
-                this.notificationsCenterStatusItem?.dispose();
-                this.notificationsCenterStatusItem = undefined;
-
-                this.currentAlignment = desiredAlignment;
-            }
-
-            if (!this.notificationsCenterStatusItem) {
-                this.notificationsCenterStatusItem = this.statusbarService.addEntry(
-                    statusProperties,
-                    'status.notifications',
-                    this.currentAlignment,
-                    this.currentAlignment === StatusbarAlignment.LEFT
-                        ? Number.MAX_SAFE_INTEGER // almost leftmost on the left side
-                        : Number.NEGATIVE_INFINITY // rightmost on the right side
-                );
-            } else {
-                this.notificationsCenterStatusItem.update(statusProperties);
-            }
+        const alignment =
+            position === NotificationsPosition.BOTTOM_LEFT ? StatusbarAlignment.LEFT : StatusbarAlignment.RIGHT;
+        if (this.notificationsCenterStatusItem.value && this.currentAlignment === alignment) {
+            this.notificationsCenterStatusItem.value.update(statusProperties);
+            return;
         }
-    }
 
-    private getDesiredAlignment(): StatusbarAlignment {
-        const position = getNotificationsPosition(this.configurationService);
-        switch (position) {
-            case NotificationsPosition.BOTTOM_LEFT:
-                return StatusbarAlignment.LEFT;
-            case NotificationsPosition.TOP_RIGHT:
-            case NotificationsPosition.BOTTOM_RIGHT:
-            default:
-                return StatusbarAlignment.RIGHT;
-        }
+        this.notificationsCenterStatusItem.clear();
+        this.currentAlignment = alignment;
+        this.notificationsCenterStatusItem.value = this.statusbarService.addEntry(
+            statusProperties,
+            'status.notifications',
+            alignment,
+            alignment === StatusbarAlignment.LEFT ? Number.MAX_SAFE_INTEGER : Number.NEGATIVE_INFINITY
+        );
     }
 
     private getTooltip(notificationsInProgress: number): string {
@@ -255,71 +228,26 @@ export class NotificationsStatus extends Disposable {
         }
     }
 
-    private onDidChangeStatusMessage(e: IStatusMessageChangeEvent): void {
-        const statusItem = e.item;
-
-        switch (e.kind) {
-            // Show status notification
-            case StatusMessageChangeType.ADD:
-                this.doSetStatusMessage(statusItem);
-
-                break;
-
-            // Hide status notification (if its still the current one)
-            case StatusMessageChangeType.REMOVE:
-                if (this.currentStatusMessage && this.currentStatusMessage[0] === statusItem) {
-                    dispose(this.currentStatusMessage[1]);
-                    this.currentStatusMessage = undefined;
-                }
-
-                break;
+    private updateStatusMessage(): void {
+        this.statusMessage.clear();
+        const item = this.model.statusMessage;
+        if (!item) {
+            return;
         }
-    }
-
-    private doSetStatusMessage(item: IStatusMessageViewItem): void {
-        const message = item.message;
-
-        const showAfter = item.options && typeof item.options.showAfter === 'number' ? item.options.showAfter : 0;
-        const hideAfter = item.options && typeof item.options.hideAfter === 'number' ? item.options.hideAfter : -1;
-
-        // Dismiss any previous
-        if (this.currentStatusMessage) {
-            dispose(this.currentStatusMessage[1]);
-        }
-
-        // Create new
-        let statusMessageEntry: IStatusbarEntryAccessor;
-        let showHandle: ReturnType<typeof setTimeout> | undefined = setTimeout(() => {
-            statusMessageEntry = this.statusbarService.addEntry(
+        const { message, options } = item;
+        const { showAfter = 0, hideAfter = 0 } = options ?? {};
+        disposableTimeout(() => {
+            const entry = this.statusbarService.addEntry(
                 { name: localize('status.message', 'Status Message'), text: message, ariaLabel: message },
                 'status.message',
                 StatusbarAlignment.LEFT,
                 Number.NEGATIVE_INFINITY /* last entry */
             );
-            showHandle = undefined;
-        }, showAfter);
-
-        // Dispose function takes care of timeouts and actual entry
-        let hideHandle: ReturnType<typeof setTimeout> | undefined;
-        const statusMessageDispose = {
-            dispose: () => {
-                if (showHandle) {
-                    clearTimeout(showHandle);
-                }
-
-                if (hideHandle) {
-                    clearTimeout(hideHandle);
-                }
-
-                statusMessageEntry?.dispose();
-            }
-        };
+            this.statusMessage.add(entry);
+        }, showAfter, this.statusMessage);
 
         if (hideAfter > 0) {
-            hideHandle = setTimeout(() => statusMessageDispose.dispose(), hideAfter);
+            disposableTimeout(() => this.statusMessage.clear(), hideAfter, this.statusMessage);
         }
-
-        // Remember as current status message
-        this.currentStatusMessage = [item, statusMessageDispose];
     }
 }

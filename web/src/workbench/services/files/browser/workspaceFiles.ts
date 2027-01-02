@@ -1,9 +1,10 @@
-import type { CancellationToken } from '@/base/common/cancellation.js';
+import { CancellationToken } from '@/base/common/cancellation.js';
 import { Emitter, Event } from '@/base/common/event.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
 import type { URI } from '@/base/common/uri.js';
 import {
     createFileSystemProviderError, FileChangeType, FileSystemProviderCapabilities, FileSystemProviderErrorCode,
-    FileType, type IFileChange
+    ETAG_DISABLED, FileOperationError, FileOperationResult, FileType, type IFileChange, type IFileWriteOptions
 } from '@/platform/files/common/files.js';
 import type { FileChange, Operation } from '@/protocol.js';
 import { type Connection, type FileRequest, WorkspaceError } from '@/workbench/services/remote/browser/connection.js';
@@ -12,7 +13,7 @@ type Transport = Pick<Connection, 'send'>;
 
 export function workspaceFiles(
     root: URI,
-    session: () => Pick<Connection, 'send' | 'file'>
+    session: () => Pick<Connection, 'send' | 'file'> & { search?: Connection['search'] }
 ) {
     const changeTypes = { added: FileChangeType.ADDED, updated: FileChangeType.UPDATED, deleted: FileChangeType.DELETED };
     const changes = new Emitter<IFileChange[]>();
@@ -38,13 +39,13 @@ export function workspaceFiles(
         throw createFileSystemProviderError('Outside this workspace.', FileSystemProviderErrorCode.FileNotFound);
     }
 
-    async function request(message: Operation | FileRequest) {
+    async function request<T>(run: () => Promise<T>) {
         try {
-            if (message.op === 'bytes' || message.op === 'put') {
-                return await session().file(message);
-            }
-            return await session().send(message);
+            return await run();
         } catch (error) {
+            if (error instanceof WorkspaceError && error.code === 'ESTALE') {
+                throw new FileOperationError(error.message, FileOperationResult.FILE_MODIFIED_SINCE);
+            }
             if (error instanceof WorkspaceError && error.code && errors[error.code]) {
                 throw createFileSystemProviderError(error.message, errors[error.code]);
             }
@@ -52,23 +53,28 @@ export function workspaceFiles(
         }
     }
 
+    async function transfer(message: FileRequest) {
+        const result = await request(() => session().file(message));
+        if (message.op === 'put' || !revisions.has(message.path)) revisions.set(message.path, result.revision);
+        seen(message.path);
+        return result;
+    }
+
     async function find(
         uri: URI,
         query: Omit<Extract<Operation, { op: 'search' }>, 'op' | 'path'>,
-        token?: CancellationToken
+        token: CancellationToken = CancellationToken.None
     ) {
-        const controller = new AbortController();
-        const subscription = token?.onCancellationRequested(() => controller.abort());
+        if (token.isCancellationRequested) return { hits: [], limited: false };
+        using lifetime = new DisposableStore();
+        const signal = CancellationToken.toAbortSignal(token, lifetime);
         try {
-            if (token?.isCancellationRequested) return { hits: [], limited: false };
-            const reply = await session().send({ ...query, op: 'search', path: relative(uri) }, controller.signal);
-            if (!('hits' in reply)) throw new Error('Missing search results.');
-            return reply;
+            const socket = session();
+            if (!socket.search) throw new Error('Search unavailable.');
+            return await socket.search({ ...query, op: 'search', path: relative(uri) }, signal);
         } catch (error) {
-            if (token?.isCancellationRequested) return { hits: [], limited: false };
+            if (token.isCancellationRequested) return { hits: [], limited: false };
             throw error;
-        } finally {
-            subscription?.dispose();
         }
     }
 
@@ -112,7 +118,7 @@ export function workspaceFiles(
         },
         async stat(uri: URI) {
             const path = relative(uri);
-            const reply = await request({ op: 'stat', path });
+            const reply = await request(() => session().send({ op: 'stat', path }));
             if (!('directory' in reply)) {
                 throw new Error('Missing file metadata.');
             }
@@ -121,7 +127,7 @@ export function workspaceFiles(
         },
         async readdir(uri: URI): Promise<[string, FileType][]> {
             const path = relative(uri);
-            const reply = await request({ op: 'list', path });
+            const reply = await request(() => session().send({ op: 'list', path }));
             if (!('entries' in reply)) {
                 throw new Error('Missing directory entries.');
             }
@@ -131,38 +137,39 @@ export function workspaceFiles(
                 return [entry.name, entry.directory ? FileType.Directory : FileType.File];
             });
         },
-        async readFile(uri: URI) {
-            const path = relative(uri);
-            const reply = await request({ op: 'bytes', path });
-            if (!('data' in reply) || reply.data === undefined) {
-                throw new Error('Missing file contents.');
-            }
-            revisions.set(path, reply.revision);
-            seen(path);
-            return reply.data;
+        async readFileWithRevision(uri: URI) {
+            return await transfer({ op: 'bytes', path: relative(uri) });
         },
-        async writeFile(uri: URI, content: Uint8Array, options: { create: boolean; overwrite: boolean }) {
+        async readFile(uri: URI) {
+            return (await provider.readFileWithRevision(uri)).data;
+        },
+        async writeFile(uri: URI, content: Uint8Array, options: Pick<IFileWriteOptions, 'create' | 'overwrite' | 'revision'>) {
             const path = relative(uri);
-            const reply = await request({
+            if (options.revision === null) {
+                throw new FileOperationError(
+                    'Unknown draft revision. Compare before saving.',
+                    FileOperationResult.FILE_MODIFIED_SINCE
+                );
+            }
+            const result = await transfer({
                 op: 'put',
                 path,
                 data: content,
                 create: options.create,
                 overwrite: options.overwrite,
-                revision: options.overwrite ? revisions.get(path) : undefined
+                revision: options.overwrite && options.revision !== ETAG_DISABLED
+                    ? options.revision ?? revisions.get(path)
+                    : undefined
             });
-            if (!('revision' in reply)) {
-                throw new Error('Missing save confirmation.');
-            }
-            revisions.set(path, reply.revision);
-            seen(path);
+            return result.revision;
         },
         async mkdir(uri: URI) {
-            await request({ op: 'mkdir', path: relative(uri) });
+            const path = relative(uri);
+            await request(() => session().send({ op: 'mkdir', path }));
         },
         async delete(uri: URI) {
             const path = relative(uri);
-            await request({ op: 'delete', path });
+            await request(() => session().send({ op: 'delete', path }));
             clearTree(path);
         },
         async rename(from: URI, to: URI) {
@@ -170,7 +177,7 @@ export function workspaceFiles(
             const target = relative(to);
             // A watcher can report the old directory deleted before the rename reply arrives.
             const moved = subtree(known, path);
-            await request({ op: 'rename', path, to: target });
+            await request(() => session().send({ op: 'rename', path, to: target }));
             // Preserve the revision a dirty editor actually read, even if the file changed on disk.
             const saved = subtree(revisions, path);
             clearTree(target);
