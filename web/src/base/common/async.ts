@@ -771,103 +771,56 @@ export class Queue<T> extends Limiter<T> {
  * by disposing them once the queue is empty.
  */
 export class ResourceQueue implements IDisposable {
-    private readonly queues = new Map<string, Queue<void>>();
+    private readonly queues = new DisposableMap<string, { queue: Queue<void>; dispose(): void }>();
+    private drained?: PromiseWithResolvers<void>;
 
-    private readonly drainers = new Set<DeferredPromise<void>>();
-
-    private drainListeners: DisposableMap<number> | undefined = undefined;
-    private drainListenerCount = 0;
-
-    async whenDrained(): Promise<void> {
-        if (this.isDrained()) {
-            return;
+    whenDrained(): Promise<void> {
+        if (!this.queues.size) {
+            return Promise.resolve();
         }
-
-        const promise = new DeferredPromise<void>();
-        this.drainers.add(promise);
-
-        return promise.p;
-    }
-
-    private isDrained(): boolean {
-        for (const [, queue] of this.queues) {
-            if (queue.size > 0) {
-                return false;
-            }
-        }
-
-        return true;
+        this.drained ??= Promise.withResolvers<void>();
+        return this.drained.promise;
     }
 
     queueSize(resource: URI, extUri: IExtUri = defaultExtUri): number {
         const key = extUri.getComparisonKey(resource);
 
-        return this.queues.get(key)?.size ?? 0;
+        return this.queues.get(key)?.queue.size ?? 0;
     }
 
     queueFor(resource: URI, factory: ITask<Promise<void>>, extUri: IExtUri = defaultExtUri): Promise<void> {
         const key = extUri.getComparisonKey(resource);
 
-        let queue = this.queues.get(key);
-        if (!queue) {
-            queue = new Queue<void>();
-            const drainListenerId = this.drainListenerCount++;
-            const drainListener = Event.once(queue.onDrained)(() => {
-                queue?.dispose();
-                this.queues.delete(key);
-                this.onDidQueueDrain();
-
-                this.drainListeners?.deleteAndDispose(drainListenerId);
-
-                if (this.drainListeners?.size === 0) {
-                    this.drainListeners.dispose();
-                    this.drainListeners = undefined;
-                }
-            });
-
-            if (!this.drainListeners) {
-                this.drainListeners = new DisposableMap();
-            }
-            this.drainListeners.set(drainListenerId, drainListener);
-
-            this.queues.set(key, queue);
+        const existing = this.queues.get(key);
+        if (existing) {
+            return existing.queue.queue(factory);
         }
 
+        const queue = new Queue<void>();
+        const listener = queue.onDrained(() => {
+            this.queues.deleteAndDispose(key);
+            if (!this.queues.size) {
+                this.releaseDrainers();
+            }
+        });
+        this.queues.set(key, {
+            queue,
+            dispose() {
+                listener.dispose();
+                queue.dispose();
+            }
+        });
         return queue.queue(factory);
     }
 
-    private onDidQueueDrain(): void {
-        if (!this.isDrained()) {
-            return; // not done yet
-        }
-
-        this.releaseDrainers();
-    }
-
     private releaseDrainers(): void {
-        for (const drainer of this.drainers) {
-            void drainer.complete();
-        }
-
-        this.drainers.clear();
+        this.drained?.resolve();
+        this.drained = undefined;
     }
 
     dispose(): void {
-        for (const [, queue] of this.queues) {
-            queue.dispose();
-        }
-
-        this.queues.clear();
-
-        // Even though we might still have pending
-        // tasks queued, after the queues have been
-        // disposed, we can no longer track them, so
-        // we release drainers to prevent hanging
-        // promises when the resource queue is being
-        // disposed.
+        this.queues.dispose();
         this.releaseDrainers();
-
-        this.drainListeners?.dispose();
     }
 }
 

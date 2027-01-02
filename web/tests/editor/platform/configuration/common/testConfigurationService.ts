@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { Emitter } from '@/base/common/event.js';
-import { TernarySearchTree } from '@/base/common/ternarySearchTree.js';
+import { PathIterator, TernarySearchTree } from '@/base/common/ternarySearchTree.js';
 import { URI } from '@/base/common/uri.js';
 
 import {
@@ -30,7 +30,7 @@ export class TestConfigurationService implements IConfigurationService {
     }
 
     private configurationByRoot: TernarySearchTree<string, Record<string, unknown>> =
-        TernarySearchTree.forPaths<Record<string, unknown>>();
+        new TernarySearchTree<string, Record<string, unknown>>(new PathIterator());
 
     public reloadConfiguration<T>(): Promise<T> {
         return Promise.resolve(this.getValue() as T);

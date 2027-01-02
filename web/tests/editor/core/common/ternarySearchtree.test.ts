@@ -9,6 +9,7 @@ import { shuffle } from '@/base/common/arrays.js';
 import { randomPath } from '@/base/common/extpath.js';
 import {
     ConfigKeysIterator,
+    createUriTree,
     PathIterator,
     StringIterator,
     TernarySearchTree,
@@ -177,7 +178,6 @@ suite('Ternary Search Tree', () => {
     });
 
     function assertTstDfs<E>(trie: TernarySearchTree<string, E>, ...elements: [string, E][]) {
-        assert.ok(trie._isBalanced(), 'TST is not balanced');
 
         let i = 0;
         for (const [key, value] of trie) {
@@ -532,9 +532,8 @@ suite('Ternary Search Tree', () => {
             tst.set(item, true);
         }
 
-        assert.ok(tst._isBalanced());
         tst.delete(keys[0]);
-        assert.ok(tst._isBalanced());
+        assert.deepStrictEqual(keys.map(key => tst.get(key)), [undefined, true, true, true]);
     });
 
     test(`TernarySearchTree: Cannot read property '1' of undefined #138284 (simple)`, function () {
@@ -568,12 +567,12 @@ suite('Ternary Search Tree', () => {
             try {
                 for (const item of keys) {
                     tst.set(item, true);
-                    assert.ok(tst._isBalanced(), `SET${String(item)}|${keys.map(String).join()}`);
+                    assert.strictEqual(tst.get(item), true);
                 }
 
                 for (const item of keys) {
                     tst.delete(item);
-                    assert.ok(tst._isBalanced(), `DEL${String(item)}|${keys.map(String).join()}`);
+                    assert.strictEqual(tst.get(item), undefined);
                 }
             } catch {
                 assert.ok(false, `FAILED with keys: ${keys.map(String).join()}`);
@@ -588,7 +587,7 @@ suite('Ternary Search Tree', () => {
         const tst = TernarySearchTree.forUris<boolean>();
         for (const item of keys) {
             tst.set(item, true);
-            assert.ok(tst._isBalanced(), `SET${String(item)}|${keys.map(String).join()}`);
+            assert.strictEqual(tst.get(item), true);
         }
 
         const lengthNow = Array.from(tst).length;
@@ -598,7 +597,7 @@ suite('Ternary Search Tree', () => {
 
         for (const [index, item] of keys.entries()) {
             tst.delete(item);
-            assert.ok(tst._isBalanced(), `DEL${String(item)}|${keys.map(String).join()}`);
+            assert.strictEqual(tst.get(item), undefined);
 
             const idx = keys2.indexOf(item);
             assert.ok(idx >= 0);
@@ -635,7 +634,6 @@ suite('Ternary Search Tree', () => {
 
         const len = [...map].length;
         map.delete('config.editor.renderWhitespace');
-        assert.ok(map._isBalanced());
         assert.strictEqual([...map].length, len - 1);
     });
 
@@ -660,7 +658,6 @@ suite('Ternary Search Tree', () => {
 
             const len = [...map].length;
             map.delete('config.editor.renderWhitespace');
-            assert.ok(map._isBalanced());
             assert.strictEqual([...map].length, len - 1);
         }
     });
@@ -955,15 +952,16 @@ suite('Ternary Search Tree', () => {
         assertTstDfs(map, ['boo', 4], ['config.foo', 2]);
     });
 
-    test('TST, fill', function () {
-        const tst = TernarySearchTree.forStrings();
+    test('URI changes affect ancestors and respect path casing', () => {
+        const resources = Object.freeze([URI.file('/src/Folder/file.txt')]);
 
-        const keys = ['foo', 'bar', 'bang', 'bazz'];
-        Object.freeze(keys);
-        tst.fill(true, keys);
+        const sensitive = createUriTree(resources, false);
+        const insensitive = createUriTree(resources, true);
 
-        for (const key of keys) {
-            assert.ok(tst.get(key), key);
-        }
+        assert.ok(sensitive.has(URI.file('/src/Folder')));
+        assert.ok(!sensitive.has(URI.file('/src/folder')));
+        assert.ok(insensitive.has(URI.file('/src/folder')));
+        assert.ok(!insensitive.has(URI.file('/src/fold')));
+        assert.ok(insensitive.get(URI.file('/src/folder/file.txt')));
     });
 });

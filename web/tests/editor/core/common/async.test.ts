@@ -1221,6 +1221,33 @@ suite('Async', () => {
     });
 
     suite('ResourceQueue', () => {
+        test('waits for work added on another resource and supports a second drain cycle', async () => {
+            const queue = new async.ResourceQueue();
+            const first = new async.DeferredPromise<void>();
+            const second = new async.DeferredPromise<void>();
+            const a = URI.file('/a');
+            const b = URI.file('/b');
+            const running = queue.queueFor(a, () => first.p);
+            let drained = false;
+            const waiting = queue.whenDrained().then(() => { drained = true; });
+
+            const concurrent = queue.queueFor(b, () => second.p);
+            await first.complete();
+            await running;
+
+            assert.strictEqual(queue.queueSize(a), 0);
+            assert.strictEqual(queue.queueSize(b), 1);
+            assert.strictEqual(drained, false);
+            await second.complete();
+            await Promise.all([concurrent, waiting]);
+            assert.strictEqual(drained, true);
+
+            const next = queue.queueFor(a, async () => { throw new Error('write failed'); });
+            await Promise.all([assert.rejects(next, /write failed/), queue.whenDrained()]);
+            assert.strictEqual(queue.queueSize(a), 0);
+            queue.dispose();
+        });
+
         test('simple', async function () {
             const queue = new async.ResourceQueue();
 

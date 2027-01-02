@@ -562,17 +562,6 @@ export function mapArrayOrNot<T, U>(items: T | T[], fn: (_: T) => U): U | U[] {
     return Array.isArray(items) ? items.map(fn) : fn(items);
 }
 
-export function mapFilter<T, U>(array: ReadonlyArray<T>, fn: (t: T) => U | undefined): U[] {
-    const result: U[] = [];
-    for (const item of array) {
-        const mapped = fn(item);
-        if (mapped !== undefined) {
-            result.push(mapped);
-        }
-    }
-    return result;
-}
-
 export function withoutDuplicates<T>(array: ReadonlyArray<T>): T[] {
     const s = new Set(array);
     return Array.from(s);

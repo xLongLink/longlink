@@ -28,6 +28,20 @@ class Disposable implements IDisposable {
 
 // Leaks are allowed here since we test lifecycle stuff:
 suite('Lifecycle', () => {
+    test('cleanup runs once even when it reenters disposal and throws', () => {
+        let calls = 0;
+        const resource = toDisposable(() => {
+            calls++;
+            resource.dispose();
+            throw new Error('cleanup failed');
+        });
+
+        assert.throws(() => resource.dispose(), /cleanup failed/);
+        resource.dispose();
+
+        assert.strictEqual(calls, 1);
+    });
+
     test('dispose single disposable', () => {
         const disposable = new Disposable();
 

@@ -9,6 +9,17 @@ export { layout, layout2d, LayoutAnchorMode } from 'monaco-editor/base/common/la
 export { StringDiffSequence, LcsDiff, stringDiff } from 'monaco-editor/base/common/diff/diff.js';
 export { DiffChange } from 'monaco-editor/base/common/diff/diffChange.js';
 export { getKoreanAltChars } from 'monaco-editor/base/common/naturalLanguage/korean.js';
+export { tryNormalizeToBase } from 'monaco-editor/base/common/normalization.js';
+export { ResourceMap, ResourceSet } from 'monaco-editor/base/common/map.js';
+export {
+    ConfigKeysIterator, PathIterator, StringIterator, TernarySearchTree, UriIterator
+} from 'monaco-editor/base/common/ternarySearchTree.js';
+export {
+    FuzzyScore, FuzzyScoreOptions, anyScore, createMatches, emptyMatches, fuzzyScore,
+    fuzzyScoreGracefulAggressive, isPatternInWord, isUpper, matchesBaseContiguousSubString,
+    matchesCamelCase, matchesContiguousSubString, matchesFuzzy, matchesFuzzy2, matchesPrefix,
+    matchesSubString, matchesWords, or
+} from 'monaco-editor/base/common/filters.js';
 export { TextChange, compressConsecutiveTextChanges } from 'monaco-editor/editor/common/core/textChange.js';
 export { CharacterClassifier, CharacterSet } from 'monaco-editor/editor/common/core/characterClassifier.js';
 export { StringBuilder, decodeUTF16LE, getPlatformTextDecoder } from 'monaco-editor/editor/common/core/stringBuilder.js';

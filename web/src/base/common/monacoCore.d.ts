@@ -61,6 +61,54 @@ export class DiffChange implements IDiffChange {
 }
 
 export function getKoreanAltChars(code: number): ArrayLike<number> | undefined;
+export function tryNormalizeToBase(value: string): string;
+
+type ResourceKey = (resource: Uri) => string;
+export class ResourceMap<T> extends Map<Uri, T> {
+    constructor(toKey?: ResourceKey);
+    constructor(other: ResourceMap<T> | readonly (readonly [Uri, T])[], toKey?: ResourceKey);
+}
+export class ResourceSet extends Set<Uri> {
+    constructor(toKey?: ResourceKey);
+    constructor(entries: readonly Uri[], toKey?: ResourceKey);
+}
+
+interface KeyIterator<K> {
+    reset(key: K): this;
+    next(): this;
+    hasNext(): boolean;
+    cmp(segment: string): number;
+    value(): string;
+}
+
+export const StringIterator: new () => KeyIterator<string>;
+export const ConfigKeysIterator: new (caseSensitive?: boolean) => KeyIterator<string>;
+export type PathIterator = KeyIterator<string>;
+export const PathIterator: new (splitOnBackslash?: boolean, caseSensitive?: boolean) => PathIterator;
+export const UriIterator: new (
+    ignorePathCasing: (key: Uri) => boolean,
+    ignoreQueryAndFragment: (key: Uri) => boolean
+) => KeyIterator<Uri>;
+
+export class TernarySearchTree<K, V> {
+    static forUris<V>(
+        ignorePathCasing?: (key: Uri) => boolean,
+        ignoreQueryAndFragment?: (key: Uri) => boolean
+    ): TernarySearchTree<Uri, V>;
+    static forStrings<V>(): TernarySearchTree<string, V>;
+    static forConfigKeys<V>(): TernarySearchTree<string, V>;
+    constructor(segments: KeyIterator<K>);
+    clear(): void;
+    set(key: K, element: V): V | undefined;
+    get(key: K): V | undefined;
+    has(key: K): boolean;
+    delete(key: K): void;
+    deleteSuperstr(key: K): void;
+    findSubstr(key: K): V | undefined;
+    findSuperstr(key: K): IterableIterator<[K, V]> | undefined;
+    forEach(callback: (value: V, key: K) => unknown): void;
+    [Symbol.iterator](): IterableIterator<[K, V]>;
+}
 export class TfIdfCalculator {
     calculateScores(query: string, token: CancellationToken): TfIdfScore[];
     updateDocuments(documents: readonly TfIdfDocument[]): this;
@@ -207,3 +255,57 @@ export function isLowSurrogate(code: number): boolean;
 export function computeCodePoint(high: number, low: number): number;
 export function isFullWidthCharacter(code: number): boolean;
 export function isEmojiImprecise(code: number): boolean;
+
+export type FuzzyScore = [score: number, wordStart: number, ...matches: number[]];
+export const FuzzyScore: {
+    readonly Default: FuzzyScore;
+    isDefault(score?: FuzzyScore): score is [-100, 0];
+};
+export abstract class FuzzyScoreOptions {
+    static default: FuzzyScoreOptions;
+    readonly firstMatchCanBeWeak: boolean;
+    readonly boostFullMatch: boolean;
+}
+export const fuzzyScore: FuzzyScorer;
+export const fuzzyScoreGracefulAggressive: FuzzyScorer;
+export function anyScore(
+    pattern: string, lowPattern: string, patternPos: number, word: string, lowWord: string, wordPos: number
+): FuzzyScore;
+export function createMatches(score: FuzzyScore | undefined): IMatch[];
+export function isPatternInWord(
+    patternLow: string, patternPos: number, patternLen: number,
+    wordLow: string, wordPos: number, wordLen: number, fillMinWordPosArr?: boolean
+): boolean;
+export function isUpper(code: number): boolean;
+export const emptyMatches: IMatch[];
+export function or(...filters: IFilter[]): IFilter;
+export const matchesPrefix: IFilter;
+export const matchesCamelCase: IFilter;
+export const matchesContiguousSubString: IFilter;
+export const matchesBaseContiguousSubString: IFilter;
+export const matchesSubString: IFilter;
+export const matchesFuzzy2: IFilter;
+export function matchesFuzzy(word: string, target: string, enableSeparateSubstringMatching?: boolean): IMatch[] | null;
+export function matchesWords(word: string, target: string, contiguous?: boolean): IMatch[] | null;
+
+export interface IFilter {
+    // Returns null if word doesn't match.
+    (word: string, wordToMatchAgainst: string): IMatch[] | null;
+}
+
+export interface IMatch {
+    start: number;
+    end: number;
+}
+
+export interface FuzzyScorer {
+    (
+        pattern: string,
+        lowPattern: string,
+        patternPos: number,
+        word: string,
+        lowWord: string,
+        wordPos: number,
+        options?: FuzzyScoreOptions
+    ): FuzzyScore | undefined;
+}
