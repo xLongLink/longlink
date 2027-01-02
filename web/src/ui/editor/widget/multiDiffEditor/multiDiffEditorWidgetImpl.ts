@@ -10,7 +10,6 @@ import { BugIndicatingError, onUnexpectedError } from '@/base/common/errors.js';
 import { Disposable, DisposableStore, MutableDisposable, toDisposable } from '@/base/common/lifecycle.js';
 import {
     autorun,
-    autorunWithStore,
     constObservable,
     derived,
     derivedOpts,
@@ -317,7 +316,8 @@ export class MultiDiffEditorWidgetImpl extends Disposable {
         this._lastDocStates = {};
 
         this._register(
-            autorunWithStore((reader, store) => {
+            autorun((reader) => {
+                const store = reader.store;
                 const viewModel = this._viewModel.read(reader);
                 if (viewModel && viewModel.contextKeys) {
                     for (const [key, value] of Object.entries(viewModel.contextKeys)) {

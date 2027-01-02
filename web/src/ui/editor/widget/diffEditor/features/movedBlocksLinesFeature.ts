@@ -14,7 +14,6 @@ import { Disposable, toDisposable } from '@/base/common/lifecycle.js';
 import {
     autorun,
     autorunHandleChanges,
-    autorunWithStore,
     constObservable,
     derived,
     IObservable,
@@ -263,7 +262,8 @@ export class MovedBlocksLinesFeature extends Disposable {
         );
 
         this._register(
-            autorunWithStore((reader, store) => {
+            autorun((reader) => {
+                const store = reader.store;
                 const blocks = movedBlockViewZones.read(reader);
                 for (const b of blocks) {
                     store.add(

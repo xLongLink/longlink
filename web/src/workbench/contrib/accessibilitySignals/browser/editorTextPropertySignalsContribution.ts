@@ -8,7 +8,6 @@ import { onUnexpectedError } from '@/base/common/errors.js';
 import { Disposable, DisposableStore } from '@/base/common/lifecycle.js';
 import {
     autorun,
-    autorunWithStore,
     derived,
     IReader,
     observableFromEvent,
@@ -88,8 +87,9 @@ export class EditorTextPropertySignalsContribution extends Disposable implements
         });
 
         this._register(
-            autorunWithStore((reader, store) => {
+            autorun((reader) => {
                 /** @description updateSignalsEnabled */
+                const store = reader.store;
                 if (!this._someAccessibilitySignalIsEnabled.read(reader)) {
                     return;
                 }

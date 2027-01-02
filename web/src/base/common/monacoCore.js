@@ -36,5 +36,5 @@ export {
     isFullWidthCharacter, isEmojiImprecise
 } from 'monaco-editor/base/common/strings.js';
 export { prepareQuery, pieceToQuery } from 'monaco-editor/base/common/fuzzyScorer.js';
-export { splitGlobAware } from 'monaco-editor/base/common/glob.js';
+export { GLOB_SPLIT, GLOBSTAR, isRelativePattern, splitGlobAware } from 'monaco-editor/base/common/glob.js';
 export { getActionForAltMode, toAction } from 'monaco-editor/base/common/actions.js';

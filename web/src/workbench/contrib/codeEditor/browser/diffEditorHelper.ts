@@ -5,7 +5,7 @@
 
 import { onUnexpectedError } from '@/base/common/errors.js';
 import { Disposable } from '@/base/common/lifecycle.js';
-import { autorunWithStore, observableFromEvent } from '@/base/common/observable.js';
+import { autorun, observableFromEvent } from '@/base/common/observable.js';
 import { localize } from '@/nls.js';
 import { IDiffEditor } from '@/editor/browser/editorBrowser.js';
 import { registerDiffEditorContribution } from '@/editor/browser/editorExtensions.js';
@@ -46,8 +46,9 @@ class DiffEditorHelperContribution extends Disposable implements IDiffEditorCont
             const onlyWhiteSpaceChange = computationResult.map((r) => r && !r.identical && r.changes2.length === 0);
 
             this._register(
-                autorunWithStore((reader, store) => {
+                autorun((reader) => {
                     /** @description update state */
+                    const store = reader.store;
                     if (onlyWhiteSpaceChange.read(reader)) {
                         const helperWidget = store.add(
                             this._instantiationService.createInstance(

@@ -8,7 +8,7 @@ import { isThenable } from '@/base/common/async.js';
 import { CharCode } from '@/base/common/charCode.js';
 import { isEqualOrParent } from '@/base/common/extpath.js';
 import { LRUCache } from '@/base/common/map.js';
-import { splitGlobAware } from '@/base/common/monacoCore.js';
+import { GLOB_SPLIT, GLOBSTAR, isRelativePattern, splitGlobAware } from '@/base/common/monacoCore.js';
 import { basename, extname, isAbsolute, posix, sep } from '@/base/common/path.js';
 import { isLinux } from '@/base/common/platform.js';
 import {
@@ -20,7 +20,7 @@ import {
     rtrim
 } from '@/base/common/strings.js';
 
-export { splitGlobAware } from '@/base/common/monacoCore.js';
+export { GLOB_SPLIT, GLOBSTAR, isRelativePattern, splitGlobAware } from '@/base/common/monacoCore.js';
 
 export interface IRelativePattern {
     /**
@@ -49,9 +49,6 @@ export function getEmptyExpression(): IExpression {
 interface SiblingClause {
     when: string;
 }
-
-export const GLOBSTAR = '**';
-export const GLOB_SPLIT = '/';
 
 const PATH_REGEX = '[/\\\\]'; // any slash or backslash
 const NO_PATH_REGEX = '[^/\\\\]'; // any non-slash and non-backslash
@@ -1237,15 +1234,6 @@ function couldMatchBeneath(matchers: SegmentMatcher[], folderSegments: string[])
 }
 
 //#endregion
-
-export function isRelativePattern(obj: unknown): obj is IRelativePattern {
-    const rp = obj as IRelativePattern | undefined | null;
-    if (!rp) {
-        return false;
-    }
-
-    return typeof rp.base === 'string' && typeof rp.pattern === 'string';
-}
 
 export function getBasenameTerms(patternOrExpression: ParsedPattern | ParsedExpression): string[] {
     return (<ParsedStringPattern>patternOrExpression).allBasenames || [];

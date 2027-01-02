@@ -7,7 +7,6 @@ import { readHotReloadableExport } from '@/base/common/hotReloadHelpers.js';
 import { DisposableStore, toDisposable } from '@/base/common/lifecycle.js';
 import {
     autorun,
-    autorunWithStore,
     derived,
     derivedDisposable,
     disposableObservableValue,
@@ -617,8 +616,9 @@ export class DiffEditorWidget extends DelegatingEditor implements IDiffEditor {
             return m.diff.read(reader) === undefined && !m.isDiffUpToDate.read(reader);
         });
         this._register(
-            autorunWithStore((reader, store) => {
+            autorun((reader) => {
                 /** @description DiffEditorWidgetHelper.ShowProgress */
+                const store = reader.store;
                 if (isInitializingDiff.read(reader) === true) {
                     const r = this._editorProgressService.show(true, 1000);
                     store.add(toDisposable(() => r.done()));
@@ -627,7 +627,8 @@ export class DiffEditorWidget extends DelegatingEditor implements IDiffEditor {
         );
 
         this._register(
-            autorunWithStore((reader, store) => {
+            autorun((reader) => {
+                const store = reader.store;
                 store.add(
                     new (readHotReloadableExport(RevertButtonsFeature, reader))(
                         this._editors,
@@ -640,7 +641,8 @@ export class DiffEditorWidget extends DelegatingEditor implements IDiffEditor {
         );
 
         this._register(
-            autorunWithStore((reader, store) => {
+            autorun((reader) => {
+                const store = reader.store;
                 const model = this._diffModel.read(reader);
                 if (!model) {
                     return;

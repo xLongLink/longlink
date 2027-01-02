@@ -61,49 +61,6 @@ export function autorunHandleChanges<TChangeSummary>(
     );
 }
 
-/**
- * @see autorunHandleChanges (but with a disposable store that is cleared before the next run or on dispose)
- */
-export function autorunWithStoreHandleChanges<TChangeSummary>(
-    options: IDebugNameData & { changeTracker: IChangeTracker<TChangeSummary> },
-    fn: (reader: IReader, changeSummary: TChangeSummary, store: DisposableStore) => void
-): IDisposable {
-    const store = new DisposableStore();
-    const disposable = autorunHandleChanges(
-        {
-            owner: options.owner,
-            debugName: options.debugName,
-            debugReferenceFn: options.debugReferenceFn ?? fn,
-            changeTracker: options.changeTracker
-        },
-        (reader, changeSummary) => {
-            store.clear();
-            fn(reader, changeSummary, store);
-        }
-    );
-    return toDisposable(() => {
-        disposable.dispose();
-        store.dispose();
-    });
-}
-
-/**
- * @see autorun (but with a disposable store that is cleared before the next run or on dispose)
- *
- * @deprecated Use `autorun(reader => { reader.store.add(...) })` instead!
- */
-export function autorunWithStore(fn: (reader: IReader, store: DisposableStore) => void): IDisposable {
-    const store = new DisposableStore();
-    const disposable = autorunOpts({ owner: undefined, debugName: undefined, debugReferenceFn: fn }, (reader) => {
-        store.clear();
-        fn(reader, store);
-    });
-    return toDisposable(() => {
-        disposable.dispose();
-        store.dispose();
-    });
-}
-
 export function autorunDelta<T>(
     observable: IObservable<T>,
     handler: (args: { lastValue: T | undefined; newValue: T }) => void

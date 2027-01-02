@@ -7,7 +7,7 @@ import { onUnexpectedError } from '@/base/common/errors.js';
 import { IObservableWithChange } from '@/base/common/observableInternal/base.js';
 import { CancellationToken, cancelOnDispose } from '@/base/common/observableInternal/commonFacade/cancellation.js';
 import { DisposableStore, IDisposable } from '@/base/common/observableInternal/commonFacade/deps.js';
-import { autorunWithStoreHandleChanges } from '@/base/common/observableInternal/reactions/autorun.js';
+import { autorunHandleChanges } from '@/base/common/observableInternal/reactions/autorun.js';
 
 export type RemoveUndefined<T> = T extends undefined ? never : T;
 
@@ -17,7 +17,7 @@ export function runOnChange<T, TChange>(
 ): IDisposable {
     let _previousValue: T | undefined;
     let _firstRun = true;
-    return autorunWithStoreHandleChanges(
+    return autorunHandleChanges(
         {
             changeTracker: {
                 createChangeSummary: () => ({ deltas: [] as RemoveUndefined<TChange>[], didChange: false }),

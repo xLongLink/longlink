@@ -10,7 +10,6 @@ import { ValueWithChangeEvent } from '@/base/common/event.js';
 import { Disposable, DisposableStore, MutableDisposable, toDisposable } from '@/base/common/lifecycle.js';
 import {
     autorun,
-    autorunWithStore,
     constObservable,
     derived,
     IObservable,
@@ -449,7 +448,8 @@ class MultiDiffScrollFixtureModel extends Disposable {
             )
         );
         this._register(
-            autorunWithStore((reader, store) => {
+            autorun((reader) => {
+                const store = reader.store;
                 const items = this.items.read(reader);
                 for (let index = 0; index < items.length; index++) {
                     if (!items[index].geometryOscillationEnabled.read(reader)) {

@@ -5,7 +5,7 @@
 
 import { Emitter } from '@/base/common/event.js';
 import { Disposable } from '@/base/common/lifecycle.js';
-import { autorunWithStore, derived, IObservable, observableFromEvent } from '@/base/common/observable.js';
+import { autorun, derived, IObservable, observableFromEvent } from '@/base/common/observable.js';
 
 import { ICodeEditor, MouseTargetType } from '@/editor/browser/editorBrowser.js';
 import { observableCodeEditor } from '@/editor/browser/observableCodeEditor.js';
@@ -301,7 +301,8 @@ export class OriginalEditorInlineDiffView extends Disposable implements IInlineE
 
         const modifiedCodeEditor = this._state.map((s) => s?.modifiedCodeEditor);
         this._register(
-            autorunWithStore((reader, store) => {
+            autorun((reader) => {
+                const store = reader.store;
                 const e = modifiedCodeEditor.read(reader);
                 if (e) {
                     store.add(

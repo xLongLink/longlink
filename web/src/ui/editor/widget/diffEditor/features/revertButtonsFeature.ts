@@ -7,7 +7,7 @@ import { addDisposableListener, EventType, h } from '@/base/browser/dom.js';
 import { renderIcon } from '@/ui/base/iconLabel/iconLabels.js';
 import { Codicon } from '@/base/common/codicons.js';
 import { Disposable, toDisposable } from '@/base/common/lifecycle.js';
-import { autorunWithStore, derived, IObservable } from '@/base/common/observable.js';
+import { autorun, derived, IObservable } from '@/base/common/observable.js';
 import { localize } from '@/nls.js';
 
 import { Range } from '@/editor/common/core/range.js';
@@ -32,7 +32,8 @@ export class RevertButtonsFeature extends Disposable {
         super();
 
         this._register(
-            autorunWithStore((reader, store) => {
+            autorun((reader) => {
+                const store = reader.store;
                 if (!this._options.shouldRenderOldRevertArrows.read(reader)) {
                     return;
                 }

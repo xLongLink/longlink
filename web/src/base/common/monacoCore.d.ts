@@ -11,6 +11,7 @@ import type {
     IRect
 } from '@/base/common/layout.js';
 import type { IPreparedQuery, IPreparedQueryPiece } from '@/base/common/fuzzyScorer.js';
+import type { IRelativePattern } from '@/base/common/glob.js';
 import type { NormalizedTfIdfScore, TfIdfDocument, TfIdfScore } from '@/base/common/tfIdf.js';
 
 export {
@@ -328,6 +329,9 @@ export interface FuzzyScorer {
     ): FuzzyScore | undefined;
 }
 
+export const GLOB_SPLIT: '/';
+export const GLOBSTAR: '**';
+export function isRelativePattern(obj: unknown): obj is IRelativePattern;
 export function splitGlobAware(pattern: string, splitChar: string): string[];
 export function getActionForAltMode(
     action: IAction,

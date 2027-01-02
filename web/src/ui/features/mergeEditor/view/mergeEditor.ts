@@ -26,7 +26,6 @@ import {
 } from '@/base/common/lifecycle.js';
 import {
     autorun,
-    autorunWithStore,
     IObservable,
     IReader,
     observableValue,
@@ -347,7 +346,7 @@ export class MergeEditor extends AbstractTextEditor<IMergeEditorViewState> {
         // Set the view zones before restoring view state!
         // Otherwise scrolling will be off
         this._sessionDisposables.add(
-            autorunWithStore((reader) => {
+            autorun((reader) => {
                 /** @description update alignment view zones */
                 const baseView = this.baseView.read(reader);
 

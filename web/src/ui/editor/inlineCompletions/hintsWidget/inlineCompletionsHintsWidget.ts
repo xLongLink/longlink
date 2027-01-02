@@ -19,7 +19,6 @@ import { createHotClass } from '@/base/common/hotReloadHelpers.js';
 import { Disposable, toDisposable } from '@/base/common/lifecycle.js';
 import {
     autorun,
-    autorunWithStore,
     derived,
     derivedObservableWithCache,
     IObservable,
@@ -103,8 +102,9 @@ export class InlineCompletionsHintsWidget extends Disposable {
         });
 
         this._register(
-            autorunWithStore((reader, store) => {
+            autorun((reader) => {
                 /** @description setup content widget */
+                const store = reader.store;
                 const model = this.model.read(reader);
                 if (!model || !this.alwaysShowToolbar.read(reader)) {
                     return;

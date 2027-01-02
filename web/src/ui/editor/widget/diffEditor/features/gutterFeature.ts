@@ -11,7 +11,6 @@ import { IBoundarySashes } from '@/ui/base/sash/sash.js';
 import { Disposable } from '@/base/common/lifecycle.js';
 import {
     autorun,
-    autorunWithStore,
     derived,
     derivedDisposable,
     derivedWithSetter,
@@ -305,7 +304,8 @@ class DiffToolBar extends Disposable implements IGutterItemView {
         );
 
         this._register(
-            autorunWithStore((reader, store) => {
+            autorun((reader) => {
+                const store = reader.store;
                 this._elements.buttons.replaceChildren();
                 this._buttonsHeight = undefined;
                 const i = store.add(

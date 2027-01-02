@@ -8,7 +8,7 @@ import { handleAsync } from '@/base/common/errors.js';
 import { Event } from '@/base/common/event.js';
 import { Disposable } from '@/base/common/lifecycle.js';
 import {
-    autorunWithStore,
+    autorun,
     IReader,
     observableSignalFromEvent,
     observableValue
@@ -52,8 +52,9 @@ class DiffEditorBreadcrumbsSource extends Disposable implements IDiffEditorBread
         );
 
         this._register(
-            autorunWithStore(
-                handleAsync(async (reader, store) => {
+            autorun(
+                handleAsync(async (reader) => {
+                    const store = reader.store;
                     documentSymbolProviderChanged.read(reader);
                     textModelChanged.read(reader);
 

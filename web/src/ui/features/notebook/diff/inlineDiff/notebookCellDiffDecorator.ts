@@ -6,7 +6,7 @@
 import { ThrottledDelayer } from '@/base/common/async.js';
 import { onUnexpectedError } from '@/base/common/errors.js';
 import { DisposableStore, toDisposable } from '@/base/common/lifecycle.js';
-import { autorunWithStore, derived, observableFromEvent } from '@/base/common/observable.js';
+import { autorun, derived, observableFromEvent } from '@/base/common/observable.js';
 import { themeColorFromId } from '@/base/common/themables.js';
 import { ICodeEditor, IViewZone } from '@/editor/browser/editorBrowser.js';
 import {
@@ -86,7 +86,8 @@ export class NotebookCellDiffDecorator extends DisposableStore {
         });
 
         this.add(
-            autorunWithStore((r, store) => {
+            autorun((r) => {
+                const store = r.store;
                 const editor = editorObs.read(r);
                 this.perEditorDisposables.clear();
 

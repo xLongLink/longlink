@@ -11,7 +11,6 @@ import { Emitter, Event } from '@/base/common/event.js';
 import { Disposable, DisposableStore, MutableDisposable, toDisposable } from '@/base/common/lifecycle.js';
 import {
     autorun,
-    autorunWithStore,
     constObservable,
     derived,
     derivedOpts,
@@ -189,7 +188,8 @@ export class GhostTextView extends Disposable {
         );
 
         this._register(
-            autorunWithStore((reader, store) => {
+            autorun((reader) => {
+                const store = reader.store;
                 if (USE_SQUIGGLES_FOR_WARNING) {
                     return;
                 }

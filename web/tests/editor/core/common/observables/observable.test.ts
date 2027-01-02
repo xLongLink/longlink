@@ -13,7 +13,6 @@ import {
     autorun,
     autorunHandleChanges,
     autorunPerKeyedItem,
-    autorunWithStoreHandleChanges,
     DebugLocation,
     derived,
     derivedDisposable,
@@ -386,8 +385,6 @@ suite('observables', () => {
         });
 
         // That is the end of the tutorial.
-        // There are lots of utilities you can explore now, like `observableFromEvent`, `Event.fromObservableLight`,
-        // autorunWithStore, observableWithStore and so on.
     });
 
     test('topological order', () => {
@@ -1663,7 +1660,7 @@ suite('observables', () => {
             assert.deepStrictEqual(log.getAndClearEntries(), []);
 
             store.add(
-                autorunWithStoreHandleChanges({ changeTracker: recordChanges({ sum }) }, (_reader, changes) => {
+                autorunHandleChanges({ changeTracker: recordChanges({ sum }) }, (_reader, changes) => {
                     log.log(`autorun ${JSON.stringify(changes)}`);
                 })
             );

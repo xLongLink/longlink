@@ -3,22 +3,10 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { assert } from '@/base/common/assert.js';
 import { encodeHex, VSBuffer } from '@/base/common/buffer.js';
 import { stringHash } from '@/base/common/monacoCore.js';
 
 export { ARRAY_HASH_SEED, doHash, hash, numberHash, OBJECT_HASH_SEED, stringHash, StringSHA1 } from '@/base/common/monacoCore.js';
-
-/**
- * Returns whether a string belongs to a stable percentage sample.
- */
-export function isStringInSample(value: string, samplePercentage: number): boolean {
-    assert(
-        Number.isInteger(samplePercentage) && samplePercentage >= 0 && samplePercentage <= 100,
-        'samplePercentage must be an integer between 0 and 100'
-    );
-    return (stringHash(value, 0) >>> 0) % 100 < samplePercentage;
-}
 
 /** Precomputes the affine transform of {@link stringHash} for a fixed string and int32 accumulators. */
 export class ConstantStringHash {

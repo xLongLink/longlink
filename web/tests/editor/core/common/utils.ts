@@ -112,3 +112,8 @@ function computeLeakingDisposables(tracker: DisposableTracker, logToConsole = tr
         throw new Error(`There are ${result.leaks.length} undisposed disposables!${result.details}`);
     }
 }
+
+export function disposeOnReturn(fn: (store: DisposableStore) => void): void {
+    using store = new DisposableStore();
+    fn(store);
+}
