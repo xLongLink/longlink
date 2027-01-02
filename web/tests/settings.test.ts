@@ -5,6 +5,7 @@ import { afterEach, expect, it, vi } from 'vitest';
 
 import { profile } from '@/site/dialogs/profile';
 import { auth } from '@/site/routes/auth';
+import { people } from '@/site/routes/orgs/people';
 import { type Page, settings } from '@/site/routes/settings';
 
 const id = '00000000-0000-4000-8000-000000000001';
@@ -24,8 +25,8 @@ function page(): Page {
     return {
         user,
         organizations: [],
-        signal: new AbortController().signal,
         createOrganization: vi.fn(),
+        signal: new AbortController().signal,
         navigate: vi.fn(),
         refresh: vi.fn(async () => {})
     };
@@ -83,6 +84,20 @@ it('rejects external return URLs for provider login', async () => {
     );
 });
 
+it('opens the host creation dialog from the organizations page', async () => {
+    // Arrange
+    const context = page();
+    const root = mount();
+    vi.stubGlobal('fetch', async () => Response.json([]));
+    render(await settings('/user/organizations', context), root);
+
+    // Act
+    root.querySelector('button')!.click();
+
+    // Assert
+    expect(context.createOrganization).toHaveBeenCalledTimes(1);
+});
+
 it('prevents an administrator from changing the owner role', async () => {
     // Arrange
     history.replaceState(null, '', `/orgs/${id}/settings#members`);
@@ -98,12 +113,82 @@ it('prevents an administrator from changing the owner role', async () => {
     );
     const root = mount();
     // Act
-    render(await settings(page()), root);
+    render(await settings(location.pathname, page()), root);
     // Assert
-    const [owner, member] = root.querySelectorAll('section');
-    expect(owner.textContent).toContain(user.name);
-    expect(owner.querySelector('button')).toBeNull();
-    expect(member.querySelector('button')).not.toBeNull();
+    expect(root.querySelector('h1')!.textContent).toBe(user.name);
+    expect(root.querySelector('button')).toBeNull();
+    history.replaceState(null, '', `/orgs/${id}/settings#members/${other}`);
+    render(await settings(location.pathname, page()), root);
+    expect(root.querySelector('h1')!.textContent).toBe('Member');
+    expect(root.querySelector('button')).not.toBeNull();
+});
+
+it('opens and cancels an invitation from People', async () => {
+    // Arrange
+    history.replaceState(null, '', `/orgs/${id}/settings#members`);
+    vi.stubGlobal('fetch', async (path: string) => {
+        if (path === base) return Response.json({ organization, role: 'owner' });
+        if (path === `${base}/members`) return Response.json([{ user, role: 'owner' }]);
+        return Response.json([]);
+    });
+    const root = mount();
+    render(await people(id, page().signal, vi.fn()), root);
+    expect(root.querySelector('a')?.getAttribute('href')).toBe(`/orgs/${id}/settings#members/${user.id}`);
+
+    // Act
+    root.querySelector<HTMLButtonElement>('button[aria-label="Invite member"]')!.click();
+    const dialog = root.querySelector('dialog')!;
+    expect(dialog.open).toBe(true);
+    dialog.querySelector<HTMLButtonElement>('button[type=button]')!.click();
+
+    // Assert
+    expect(dialog.open).toBe(false);
+});
+
+it('shows only the user selected from the administration sidebar', async () => {
+    // Arrange
+    history.replaceState(null, '', '/admin/users?search=test');
+    const context = page();
+    context.user = { ...user, administrator: true };
+    const sidebar = mount();
+    context.showDirectory = (directory) => render(directory, sidebar);
+    const main = mount();
+    const first = { ...user, created_at: '2025-01-01T00:00:00Z' };
+    const second = { ...first, id: other, name: 'Second', email: 'second@example.org' };
+    vi.stubGlobal('fetch', async () => Response.json({ items: [first, second], total: 2 }));
+    render(await settings(location.pathname, context), main);
+
+    // Act
+    const link = sidebar.querySelectorAll('a')[1];
+    history.pushState(null, '', link.href);
+    render(await settings(location.pathname, context), main);
+
+    // Assert
+    expect(location.search).toBe('?search=test');
+    expect(sidebar.querySelector('[aria-current=page]')?.textContent).toContain(second.name);
+    expect(main.textContent).toContain(second.email);
+    expect(main.textContent).not.toContain(first.email);
+});
+
+it('targets the selected organization when opening its settings from administration', async () => {
+    // Arrange
+    history.replaceState(null, '', `/admin/organizations#${other}`);
+    const context = page();
+    context.user = { ...user, administrator: true };
+    const sidebar = mount();
+    context.showDirectory = (directory) => render(directory, sidebar);
+    const main = mount();
+    const second = { ...organization, id: other, name: 'Second' };
+    vi.stubGlobal('fetch', async () => Response.json({ items: [organization, second], total: 2 }));
+
+    // Act
+    render(await settings(location.pathname, context), main);
+
+    // Assert
+    expect(sidebar.querySelectorAll('a')).toHaveLength(2);
+    expect(main.querySelector('h1')?.textContent).toBe(second.name);
+    expect(main.querySelector('a')?.pathname).toBe(`/orgs/${other}/settings`);
+    expect(main.textContent).not.toContain(organization.name);
 });
 
 it('blocks administration before making a privileged request', async () => {
@@ -113,7 +198,7 @@ it('blocks administration before making a privileged request', async () => {
     vi.stubGlobal('fetch', fetch);
     const root = mount();
     // Act
-    render(await settings(page()), root);
+    render(await settings(location.pathname, page()), root);
     // Assert
     expect(root.textContent).toContain('Page not found');
     expect(fetch).not.toHaveBeenCalled();
@@ -153,7 +238,7 @@ it('edits compute capacity in display units while preserving database and storag
         }
         return Response.json({ space_used: 10, quota_bytes: 100 });
     });
-    render(await settings(context), root);
+    render(await settings(location.pathname, context), root);
     // Act
     const input = root.querySelector<HTMLInputElement>('input[name=compute_cpu_millicores]')!;
     input.value = '1.25';
@@ -172,7 +257,7 @@ it.each(['invoices', 'payment-methods'])(
         vi.stubGlobal('fetch', fetch);
         const root = mount();
         // Act
-        render(await settings(page()), root);
+        render(await settings(location.pathname, page()), root);
         // Assert
         expect(root.textContent).toContain('owner');
         expect(fetch).toHaveBeenCalledTimes(1);

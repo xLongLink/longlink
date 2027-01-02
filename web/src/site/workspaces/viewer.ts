@@ -20,13 +20,19 @@ const languages: Record<string, string> = {
     yml: 'yaml'
 };
 
-async function preview(file: File, url: string): Promise<TemplateResult> {
-    if (/^image\/(png|jpeg|gif|webp|avif|bmp)$/.test(file.type))
-        return html`<img class="mx-auto max-h-full object-contain" src=${url} alt=${file.name} />`;
-    if (file.type.startsWith('audio/')) return html`<audio class="mx-auto max-w-full" controls src=${url}></audio>`;
-    if (file.type.startsWith('video/'))
-        return html`<video class="mx-auto max-h-full max-w-full" controls src=${url}></video>`;
-    if (file.type === 'application/pdf')
+function mediaKind(type: string) {
+    if (/^image\/(png|jpeg|gif|webp|avif|bmp)$/.test(type)) return 'image';
+    if (/^audio\/[\w.+-]+$/.test(type)) return 'audio';
+    if (/^video\/[\w.+-]+$/.test(type)) return 'video';
+    if (type === 'application/pdf') return 'pdf';
+    return undefined;
+}
+
+async function preview(file: File, url: string, media: ReturnType<typeof mediaKind>): Promise<TemplateResult> {
+    if (media === 'image') return html`<img class="mx-auto max-h-full object-contain" src=${url} alt=${file.name} />`;
+    if (media === 'audio') return html`<audio class="mx-auto max-w-full" controls src=${url}></audio>`;
+    if (media === 'video') return html`<video class="mx-auto max-h-full max-w-full" controls src=${url}></video>`;
+    if (media === 'pdf')
         return html`<object class="size-full" aria-label=${file.name} type="application/pdf" data=${url}>
             Download the PDF to view it on this device.
         </object>`;
@@ -100,13 +106,11 @@ class DocumentViewer extends LitElement {
     private async open(file: File) {
         this.clear();
         this.file = file;
-        const media = /^(image\/(png|jpeg|gif|webp|avif|bmp)|application\/pdf|audio\/[\w.+-]+|video\/[\w.+-]+)$/.test(
-            file.type
-        );
+        const media = mediaKind(file.type);
         const url = URL.createObjectURL(media ? file : file.slice(0, file.size, 'application/octet-stream'));
         this.url = url;
         try {
-            const content = await preview(file, url);
+            const content = await preview(file, url, media);
             if (url === this.url) this.content = content;
         } catch (error) {
             if (url === this.url)
