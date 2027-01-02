@@ -116,8 +116,7 @@
             }
         });
 
-        if (host.home)
-            document.title = host.user ? `${current?.frame.title ?? 'Connected editors'} | LongLink` : 'LongLink';
+        if (host.home) document.title = host.user ? `${current?.frame.title ?? 'Projects'} | LongLink` : 'LongLink';
         sample?.setVisible(sample.ready);
         for (const editor of editors.values()) {
             editor.setVisible(editor === current && editor.ready);
@@ -146,7 +145,7 @@
 {#if host.home && host.user && !current}
     {#if host.connecting}
         {#key host.user + ':' + host.organization}
-            <Connection {connect} cancel={host.dismiss} />
+            <Connection {connect} server={host.server} cancel={host.dismiss} />
         {/key}
     {:else if error}
         <p role="alert" class="p-4 text-destructive">{error}</p>

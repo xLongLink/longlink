@@ -3,13 +3,13 @@ import hashlib
 import secrets
 from src import auth
 from uuid import UUID
-from typing import Annotated
+from typing import Literal, Annotated
 from fastapi import Body, Header, APIRouter, HTTPException
 from pydantic import Field, BaseModel, SecretStr
 from sqlmodel import col, select
 from sqlalchemy import delete, update
 from src.database.models.users import User
-from src.database.models.workstations import Workstation
+from src.database.models.workstations import Workstation, TunnelStatus
 
 router = APIRouter(prefix="/workstations")
 pairing_seconds = 300
@@ -49,6 +49,7 @@ class Device(BaseModel):
     id: UUID
     name: str
     online: bool
+    status: TunnelStatus | Literal["offline"]
     projects: list[Project]
 
 
@@ -123,6 +124,7 @@ async def heartbeat(
     session: auth.Session,
     authorization: Annotated[str, Header()],
     projects: Annotated[list[Route], Body(max_length=100)],
+    status: TunnelStatus = "online",
 ) -> None:
     """Refresh routes and short-lived admission tickets for this device.
 
@@ -144,7 +146,9 @@ async def heartbeat(
     if not row:
         raise HTTPException(401)
     row.seen = int(time.time())
-    row.projects = [project.model_dump() for project in projects]
+    row.status = status
+    if status == "online":
+        row.projects = [project.model_dump() for project in projects]
     await session.commit()
 
 
@@ -157,11 +161,13 @@ async def devices(session: auth.Session, user: auth.CurrentUser) -> list[Device]
 
     """
     result = await session.scalars(select(Workstation).where(Workstation.user_id == user.id, col(Workstation.name).is_not(None)))
+    cutoff = time.time() - online_seconds
     return [
         Device(
             id=row.id,
             name=row.name,
-            online=row.seen > time.time() - online_seconds,
+            online=row.seen > cutoff and row.status == "online",
+            status=row.status if row.seen > cutoff else "offline",
             projects=[Project.model_validate(p) for p in row.projects],
         )
         for row in result
@@ -181,7 +187,7 @@ async def access(session: auth.Session, user: auth.CurrentUser, device: UUID, pr
 
     """
     row = await session.get(Workstation, device)
-    if row and row.user_id == user.id and row.seen > time.time() - online_seconds:
+    if row and row.user_id == user.id and row.status == "online" and row.seen > time.time() - online_seconds:
         for route in row.projects:
             if route["origin"] == project.origin and route["name"] == project.name:
                 return route["ticket"]

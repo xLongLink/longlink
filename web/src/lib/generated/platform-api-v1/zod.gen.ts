@@ -473,6 +473,14 @@ export const zDevice = z.object({
     id: z.uuid(),
     name: z.string(),
     online: z.boolean(),
+    status: z.union([
+        z.enum([
+            'connecting',
+            'provisioning',
+            'online'
+        ]),
+        z.literal('offline')
+    ]),
     projects: z.array(zProject)
 });
 

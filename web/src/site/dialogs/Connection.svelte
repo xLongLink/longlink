@@ -2,13 +2,12 @@
     import { onDestroy, onMount } from 'svelte';
     import { z } from 'zod';
 
-    import { api, read } from '@/lib/api';
-    import { zDevice, zProject } from '@/lib/generated/platform-api-v1/zod.gen';
+    import { api } from '@/lib/api';
+    import { zProject } from '@/lib/generated/platform-api-v1/zod.gen';
     import { dialogClass } from '@/site/dialogs/dialog';
     import TitleBar from '@/site/dialogs/TitleBar.svelte';
     import { endpoint } from '@/site/workspaces/discovery';
-
-    const registry = '/api/v1/workstations';
+    import { registry, type Server, watchServers } from '@/site/workspaces/servers';
 
     async function authorize(id: string, project: z.infer<typeof zProject>, signal = AbortSignal.timeout(15000)) {
         const result = await api(`${registry}/${id}/access`, 'POST', project, signal);
@@ -25,36 +24,34 @@
     }
 
     let {
+        server,
         connect,
         cancel
     }: {
+        server?: string;
         connect(origin: string, secret: string, signal: AbortSignal, renew: () => Promise<string>): Promise<void>;
         cancel(): void;
     } = $props();
     let request = $state<AbortController>();
     let error = $state('');
-    let devices = $state.raw<z.infer<typeof zDevice>[]>([]);
+    let devices = $state.raw<Server[]>([]);
+    let selected = $state<string>();
+    const workstation = $derived(devices.find((device) => device.id === selected));
+    const title = $derived(workstation ? 'Projects' : 'Workstations');
     let code = $state('');
     let adding = $state(false);
     let unavailable = $state(false);
     const lifetime = new AbortController();
-    let refresh: ReturnType<typeof setTimeout> | undefined;
     let expiry: ReturnType<typeof setTimeout> | undefined;
     let dialog: HTMLDialogElement;
     onMount(() => {
+        selected = server;
         dialog.showModal();
-        void load();
+        return watchServers((result) => {
+            unavailable = !result;
+            if (result) devices = result;
+        });
     });
-    async function load() {
-        const signal = lifetime.signal;
-        try {
-            devices = await read(registry, z.array(zDevice), signal);
-            unavailable = false;
-        } catch {
-            if (!signal.aborted) unavailable = true;
-        }
-        if (!signal.aborted) refresh = setTimeout(() => void load(), 10000);
-    }
 
     async function add() {
         adding = true;
@@ -102,20 +99,19 @@
 
     onDestroy(() => {
         lifetime.abort();
-        clearTimeout(refresh);
         clearTimeout(expiry);
         request?.abort();
     });
 </script>
 
-<dialog bind:this={dialog} aria-label="Workstations" class={dialogClass} oncancel={cancel}>
-    <TitleBar title="Workstations" icon="server" close={cancel} />
+<dialog bind:this={dialog} aria-label={title} class={dialogClass} oncancel={cancel}>
+    <TitleBar {title} icon={workstation ? 'folder' : 'server'} close={cancel} />
     <section class="grid grid-cols-1 gap-4 p-6">
         {#if !code && !devices.length && !error && !unavailable}
             <p>Add a workstation to get a pairing code.</p>
         {/if}
 
-        {#if code}
+        {#if code && !workstation}
             <div class="grid gap-2">
                 <p>Install once on Linux or macOS:</p>
                 <code class="select-all bg-muted p-2 break-all">curl -fsSL https://longlink.dev/install.sh | sh</code>
@@ -129,31 +125,62 @@
             </div>
         {/if}
 
-        {#each devices as device}
-            <div class="grid gap-1">
-                <div class="flex items-center gap-2">
-                    <span class="flex-1 truncate">{device.name}</span>
-                    <span class="text-xs text-muted-foreground">{device.online ? 'Online' : 'Offline'}</span>
+        {#if workstation}
+            <div class="flex items-center gap-2">
+                <button
+                    class="grid size-7 shrink-0 cursor-pointer place-items-center rounded hover:bg-muted"
+                    aria-label="Back to workstations"
+                    disabled={!!request}
+                    onclick={() => {
+                        selected = undefined;
+                        error = '';
+                    }}
+                >
+                    <i class="codicon codicon-arrow-left" aria-hidden="true"></i>
+                </button>
+                <span class="flex-1 truncate font-medium">{workstation.name}</span>
+                <span class="text-xs text-muted-foreground capitalize" aria-live="polite">{workstation.status}</span>
+            </div>
+            <div class="grid grid-cols-1 gap-1">
+                {#each workstation.projects as project}
                     <button
-                        class="cursor-pointer p-1"
+                        class="flex cursor-pointer items-center gap-2 rounded px-2 py-2 text-left hover:bg-muted disabled:opacity-50"
+                        disabled={!workstation.online || !!request}
+                        onclick={() => workstation && open(workstation.id, project)}
+                    >
+                        <i class="codicon codicon-folder" aria-hidden="true"></i>
+                        <span class="truncate">{project.name}</span>
+                    </button>
+                {:else}
+                    <p class="text-muted-foreground">No projects available.</p>
+                {/each}
+            </div>
+        {:else}
+            {#each devices as device}
+                <div class="flex items-center gap-1">
+                    <button
+                        class="flex min-w-0 flex-1 cursor-pointer items-center gap-2 rounded p-2 text-left hover:bg-muted"
+                        aria-label={`View projects on ${device.name}`}
+                        onclick={() => {
+                            selected = device.id;
+                            error = '';
+                        }}
+                    >
+                        <i class="codicon codicon-server" aria-hidden="true"></i>
+                        <span class="flex-1 truncate">{device.name}</span>
+                        <span class="text-xs text-muted-foreground capitalize" aria-live="polite">{device.status}</span>
+                        <i class="codicon codicon-chevron-right" aria-hidden="true"></i>
+                    </button>
+                    <button
+                        class="grid size-7 shrink-0 cursor-pointer place-items-center rounded hover:bg-muted"
                         aria-label={`Remove ${device.name}`}
                         onclick={() => revoke(device.id)}
                     >
                         <i class="codicon codicon-close" aria-hidden="true"></i>
                     </button>
                 </div>
-
-                {#each device.projects as project}
-                    <button
-                        class="cursor-pointer truncate rounded px-3 py-1 text-left hover:bg-muted disabled:opacity-50"
-                        disabled={!device.online || !!request}
-                        onclick={() => open(device.id, project)}
-                    >
-                        {project.name}
-                    </button>
-                {/each}
-            </div>
-        {/each}
+            {/each}
+        {/if}
 
         {#if error || unavailable}
             <p role="alert" class="text-destructive">
@@ -162,13 +189,15 @@
         {/if}
         <div class="flex items-center justify-end gap-3">
             <button class="cursor-pointer rounded px-3 py-2 hover:bg-muted" onclick={cancel}>Cancel</button>
-            <button
-                class="cursor-pointer rounded bg-primary px-3 py-2 text-primary-foreground disabled:opacity-60"
-                disabled={!!request || adding}
-                onclick={add}
-            >
-                {adding ? 'Creating code…' : code ? 'New pairing code' : 'Add workstation'}
-            </button>
+            {#if !workstation}
+                <button
+                    class="cursor-pointer rounded bg-primary px-3 py-2 text-primary-foreground disabled:opacity-60"
+                    disabled={!!request || adding}
+                    onclick={add}
+                >
+                    {adding ? 'Creating code…' : code ? 'New pairing code' : 'Add workstation'}
+                </button>
+            {/if}
         </div>
     </section>
 </dialog>
