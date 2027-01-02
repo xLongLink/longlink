@@ -47,5 +47,5 @@ await Bun.write(
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.join('\n')}</urlset>`
 );
 await Bun.write(`${directory}/robots.txt`, `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}/sitemap.xml\n`);
-await buildEditor(`${directory}/editor`);
+await buildEditor(directory);
 await publish(directory, '../api/src/.static/web');
