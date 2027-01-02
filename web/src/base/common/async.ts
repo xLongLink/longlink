@@ -509,16 +509,8 @@ export class ThrottledDelayer<T> {
  * A barrier that is initially closed and then becomes opened permanently.
  */
 export class Barrier {
-    private _isOpen: boolean;
-    private _promise: Promise<boolean>;
-    private _completePromise!: (v: boolean) => void;
-
-    constructor() {
-        this._isOpen = false;
-        this._promise = new Promise<boolean>((c, _e) => {
-            this._completePromise = c;
-        });
-    }
+    private _isOpen = false;
+    private readonly gate = Promise.withResolvers<boolean>();
 
     isOpen(): boolean {
         return this._isOpen;
@@ -526,11 +518,11 @@ export class Barrier {
 
     open(): void {
         this._isOpen = true;
-        this._completePromise(true);
+        this.gate.resolve(true);
     }
 
     wait(): Promise<boolean> {
-        return this._promise;
+        return this.gate.promise;
     }
 }
 
@@ -616,29 +608,17 @@ export const MAX_TIMEOUT_DELAY = 2 ** 31 - 1; // ~24.8 days
  * promise will complete to an array of results from each promise.
  */
 
-export function sequence<T>(promiseFactories: ITask<Promise<T>>[]): Promise<T[]> {
+export async function sequence<T>(promiseFactories: ITask<Promise<T>>[]): Promise<T[]> {
     const results: T[] = [];
-    let index = 0;
     const len = promiseFactories.length;
-
-    function next(): Promise<T> | null {
-        return index < len ? promiseFactories[index++]() : null;
-    }
-
-    function thenHandler(result: T | null): Promise<T[]> {
+    await Promise.resolve();
+    for (let i = 0; i < len; i++) {
+        const result = await promiseFactories[i]();
         if (result !== undefined && result !== null) {
             results.push(result);
         }
-
-        const n = next();
-        if (n) {
-            return n.then(thenHandler);
-        }
-
-        return Promise.resolve(results);
     }
-
-    return Promise.resolve(null).then(thenHandler);
+    return results;
 }
 
 export function first<T>(
@@ -925,10 +905,7 @@ export class TimeoutTimer implements IDisposable {
         }
 
         this.cancel();
-        this._token = setTimeout(() => {
-            this._token = undefined;
-            runner();
-        }, timeout);
+        this.setIfNotSet(runner, timeout);
     }
 
     setIfNotSet(runner: () => void, timeout: number): void {

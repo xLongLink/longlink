@@ -5,8 +5,8 @@
 
 import assert from 'assert';
 
-import { DisposableStore, disposeOnReturn } from '@/base/common/lifecycle.js';
-import { ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
+import { DisposableStore } from '@/base/common/lifecycle.js';
+import { disposeOnReturn, ensureNoDisposablesAreLeakedInTestSuite } from '@web/tests/editor/core/common/utils.js';
 
 import { Position } from '@/editor/common/core/position.js';
 import { Range } from '@/editor/common/core/range.js';

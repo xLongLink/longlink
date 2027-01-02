@@ -884,6 +884,26 @@ suite('Async', () => {
     });
 
     suite('sequence', () => {
+        test('defers factories, skips missing values and stops at the first failure', async () => {
+            const calls: number[] = [];
+            const values = async.sequence<number | null>([
+                async () => {
+                    calls.push(1);
+                    return null;
+                },
+                async () => 0
+            ]);
+
+            assert.deepStrictEqual(calls, []);
+            assert.deepStrictEqual(await values, [0]);
+
+            await assert.rejects(async.sequence([
+                async () => { throw new Error('failed'); },
+                async () => calls.push(2)
+            ]), /failed/);
+            assert.deepStrictEqual(calls, [1]);
+        });
+
         test('simple', () => {
             const factoryFactory = (n: number) => () => {
                 return Promise.resolve(n);

@@ -15,7 +15,6 @@ import { KeyCode, KeyMod } from '@/base/common/keyCodes.js';
 import { Disposable, DisposableStore, toDisposable } from '@/base/common/lifecycle.js';
 import {
     autorun,
-    autorunWithStore,
     derived,
     IObservable,
     ITransaction,
@@ -514,8 +513,9 @@ class View extends Disposable {
         this._register(applyStyle(this._content, { width: this._width, height: this._height }));
 
         this._register(
-            autorunWithStore((reader, store) => {
+            autorun((reader) => {
                 /** @description render */
+                const store = reader.store;
                 this._model.currentGroup.read(reader);
                 this._render(store);
             })

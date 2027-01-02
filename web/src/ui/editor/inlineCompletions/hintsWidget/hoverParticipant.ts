@@ -7,7 +7,7 @@ import * as dom from '@/base/browser/dom.js';
 import { onUnexpectedError } from '@/base/common/errors.js';
 import { MarkdownString } from '@/base/common/htmlContent.js';
 import { DisposableStore, IDisposable } from '@/base/common/lifecycle.js';
-import { autorun, autorunWithStore, constObservable } from '@/base/common/observable.js';
+import { autorun, constObservable } from '@/base/common/observable.js';
 import * as nls from '@/nls.js';
 import { IAccessibilityService } from '@/platform/accessibility/common/accessibility.js';
 import { IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
@@ -166,7 +166,8 @@ export class InlineCompletionsHoverParticipant implements IEditorHoverParticipan
         context.fragment.appendChild(widgetNode);
 
         disposables.add(
-            autorunWithStore((reader, store) => {
+            autorun((reader) => {
+                const store = reader.store;
                 const w = store.add(
                     this._instantiationService.createInstance(
                         InlineSuggestionHintsContentWidget.hot.read(reader),

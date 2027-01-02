@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { Disposable, toDisposable } from '@/base/common/lifecycle.js';
-import { autorun, autorunWithStore, IObservable, observableFromEvent } from '@/base/common/observable.js';
+import { autorun, IObservable, observableFromEvent } from '@/base/common/observable.js';
 import { basename } from '@/base/common/resources.js';
 import { URI } from '@/base/common/uri.js';
 import { ILogService, LogLevel } from '@/platform/log/common/log.js';
@@ -88,7 +88,8 @@ export class MultiDiffEditorLogger extends Disposable {
      */
     public logStateChanges(state: ILoggedEditorState): void {
         this._register(
-            autorunWithStore((reader, store) => {
+            autorun((reader) => {
+                const store = reader.store;
                 if (!this._isEnabled.read(reader)) {
                     return;
                 }

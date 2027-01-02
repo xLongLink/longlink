@@ -798,6 +798,19 @@ suite('Event', function () {
             assert.strictEqual(disposables.length, 0);
         });
 
+        test('cancel and resolution remove the listener from its store only once', async () => {
+            const emitter = ds.add(new Emitter<number>());
+            const store = ds.add(new DisposableStoreWithSize());
+            const promise = Event.toPromise(emitter.event, store);
+
+            emitter.fire(42);
+            promise.cancel();
+            promise.cancel();
+
+            assert.strictEqual(await promise, 42);
+            assert.strictEqual(store.size, 0);
+        });
+
         test('cancel removes from DisposableStore', () => {
             const emitter = ds.add(new Emitter<number>());
             const store = ds.add(new DisposableStoreWithSize());

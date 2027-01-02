@@ -891,21 +891,21 @@ export const Event = (() => {
      * Creates a promise out of an event, using the {@link Event.once} helper.
      */
     function toPromise<T>(event: Event<T>, disposables?: IDisposable[] | DisposableStore): CancelablePromise<T> {
-        let cancelRef: () => void;
-        let listener: IDisposable;
-        const promise = new Promise((resolve) => {
+        let listener: IDisposable | undefined;
+        const promise = new Promise<T>((resolve) => {
             listener = once(event)(resolve);
             addToDisposables(listener, disposables);
-
-            // not resolved, matching the behavior of a normal disposal
-            cancelRef = () => {
-                disposeAndRemove(listener, disposables);
-            };
         }) as CancelablePromise<T>;
-        promise.cancel = cancelRef!;
+        promise.cancel = () => {
+            if (listener) {
+                const current = listener;
+                listener = undefined;
+                disposeAndRemove(current, disposables);
+            }
+        };
 
         if (disposables) {
-            promise.finally(() => disposeAndRemove(listener, disposables)).catch(onUnexpectedError);
+            promise.finally(promise.cancel).catch(onUnexpectedError);
         }
 
         return promise;

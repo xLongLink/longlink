@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 import { isHotReloadEnabled } from '@/base/common/hotReload.js';
 import { IDisposable } from '@/base/common/lifecycle.js';
-import { autorunWithStore, IObservable } from '@/base/common/observable.js';
+import { autorun, IObservable } from '@/base/common/observable.js';
 
 import { SyncDescriptor } from '@/platform/instantiation/common/descriptors.js';
 import { BrandedService, IInstantiationService } from '@/platform/instantiation/common/instantiation.js';
@@ -18,7 +18,8 @@ class ReloadableContribution implements IDisposable {
     instance!: IDisposable;
 
     constructor(clazz: Source<never>, service: IInstantiationService, ...args: unknown[]) {
-        this.autorun = autorunWithStore((reader, store) => {
+        this.autorun = autorun((reader) => {
+            const store = reader.store;
             const descriptor = new SyncDescriptor(clazz.read(reader), args);
             this.instance = store.add(service.createInstance(descriptor));
         });

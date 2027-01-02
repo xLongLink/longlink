@@ -758,11 +758,6 @@ export class ImmortalReference<T> implements IReference<T> {
     }
 }
 
-export function disposeOnReturn(fn: (store: DisposableStore) => void): void {
-    using store = new DisposableStore();
-    fn(store);
-}
-
 /**
  * A map the manages the lifecycle of the values that it stores.
  */

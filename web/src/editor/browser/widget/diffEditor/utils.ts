@@ -10,7 +10,6 @@ import {
     autorun,
     autorunHandleChanges,
     autorunOpts,
-    autorunWithStore,
     IObservable,
     IObservableWithChange,
     ISettableObservable,
@@ -307,8 +306,9 @@ export function applyViewZones(
     const lastViewZoneIds: string[] = [];
 
     store.add(
-        autorunWithStore((reader, store) => {
+        autorun((reader) => {
             /** @description applyViewZones */
+            const store = reader.store;
             const curViewZones = viewZones.read(reader);
 
             const viewZonIdsPerViewZone = new Map<IObservableViewZone, string>();

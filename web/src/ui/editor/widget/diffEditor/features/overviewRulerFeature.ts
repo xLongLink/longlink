@@ -11,7 +11,6 @@ import { Color } from '@/base/common/color.js';
 import { Disposable, toDisposable } from '@/base/common/lifecycle.js';
 import {
     autorun,
-    autorunWithStore,
     derived,
     IObservable,
     observableFromEvent,
@@ -97,8 +96,9 @@ export class OverviewRulerFeature extends Disposable {
         this._register(appendRemoveOnDispose(this._rootElement, diffOverviewRoot));
 
         this._register(
-            autorunWithStore((reader, store) => {
+            autorun((reader) => {
                 /** @description recreate overview rules when model changes */
+                const store = reader.store;
                 const m = this._diffModel.read(reader);
 
                 const originalOverviewRuler = this._editors.original.createOverviewRuler('original diffOverviewRuler');

@@ -11,8 +11,6 @@ export {
     autorunDelta,
     autorunHandleChanges,
     autorunOpts,
-    autorunWithStore,
-    autorunWithStoreHandleChanges,
     autorunPerKeyedItem,
     registerAutorunSelfDisposable
 } from '@/base/common/observableInternal/reactions/autorun.js';
